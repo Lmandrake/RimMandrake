@@ -650,6 +650,40 @@ def admit_key(job, train):
 
 
 ADMISSION_WAITS = "admission_waits.json"     # {job id: {"reason", "since"}}: pending jobs admission skipped
+WORKER_HOLD = "worker_hold.json"             # {"reason", "since", "at", "epoch"}: live non-testq guard or pipe hold
+
+
+def deferred_hold_reason(text):
+    """-> TEXT when it names a worker-side non-testq hold (`guard: ...` or `pipe hold: ...`), else None.
+    An orphaned/not-ours testq attempt returns EX_BUSY with an attempt id and no `deferred`, so it is never a hold."""
+    if isinstance(text, str) and text.startswith(("guard: ", "pipe hold: ")):
+        return text
+    return None
+
+
+def worker_hold(host=STEVE):
+    """-> the active worker-side non-testq hold record on HOST (guard or pipe hold), or None."""
+    rec = read_json(lane_file(host, WORKER_HOLD))
+    if isinstance(rec, dict) and deferred_hold_reason(rec.get("reason")):
+        return rec
+    return None
+
+
+def set_worker_hold(host, reason, now=None):
+    """Record or clear HOST's worker-side non-testq hold (lane_file(host, WORKER_HOLD)). Keeps `since` while held."""
+    p = lane_file(host, WORKER_HOLD)
+    why = deferred_hold_reason(reason)
+    if not why:
+        if os.path.exists(p):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+        return
+    prev = read_json(p) or {}
+    t = time.time() if now is None else now
+    S.dump({"reason": why, "since": prev.get("since") if isinstance(prev, dict) and prev.get("since") else S.utcnow(),
+            "at": S.utcnow(), "epoch": t}, p)
 
 
 def _control_snapshot():
@@ -696,19 +730,34 @@ def admit(status, host=STEVE):
     `companion STALE` one after another, 2026-11-12 17:13-18:03 UTC, when the gate covered the filler alone)."""
     remote = worker_for(host)       # noqa: F811 - the same verbs, on this game's worker
     if lane_running(host) or paused() or (host != STEVE and paused(host)) or LS.stopped(sys.modules[__name__], host):
+        set_worker_hold(host, None)
         return
     why_snap = snapshot_stop()
     if why_snap:
+        set_worker_hold(host, None)
         log("snapshot_stop: %s; nothing admitted" % why_snap)
         return
     if status.get("busy"):
+        set_worker_hold(host, None)
         log("worker%s busy with %s (not ours); nothing admitted" % ("" if host == STEVE else " " + host,
                                                                     status.get("current")))
         return
+    has_deferred_field = "deferred_by" in status
+    if has_deferred_field:
+        why_held = deferred_hold_reason(status.get("deferred_by"))
+        if why_held:
+            prev_hold = worker_hold(host)
+            set_worker_hold(host, why_held)
+            if (prev_hold or {}).get("reason") != why_held:
+                log("worker%s held (%s); nothing admitted" % ("" if host == STEVE else " " + host, why_held))
+            return
+        set_worker_hold(host, None)
     now = time.time()
     train = (read_json(lane_file(host, "train.json")) or {}).get("profile")
     cands = [j for j in records("pending") if ready(j, now)]
     if not cands:
+        if not has_deferred_field:
+            set_worker_hold(host, None)
         return
     before = read_json(lane_file(host, ADMISSION_WAITS)) or {}
     waits = {}
@@ -771,11 +820,16 @@ def admit(status, host=STEVE):
     if waits or before:
         S.dump(waits, lane_file(host, ADMISSION_WAITS))
     if job is None:
+        if not has_deferred_field:
+            set_worker_hold(host, None)
         return
     rc, o = remote(["start"], stdin=json.dumps(job))
     if rc == EX_BUSY:
+        held_why = deferred_hold_reason(o.get("busy_with")) if o.get("deferred") else None
+        set_worker_hold(host, held_why)
         log("%s: worker busy (%s); stays pending" % (job["id"], o.get("busy_with")))
         return
+    set_worker_hold(host, None)
     if not o.get("attempt"):
         log("%s: start failed (exit %d): %s; stays pending" % (job["id"], rc, o.get("error") or o))
         return
@@ -851,6 +905,8 @@ def games_reading():
                 games[GAME_NAMES[host]] = {"state": "off"}
             elif paused() or paused(host):
                 games[GAME_NAMES[host]] = {"state": "paused"}
+            elif (wh := worker_hold(host)):
+                games[GAME_NAMES[host]] = {"state": "held", "why": wh["reason"], "since": wh.get("since")}
             else:
                 games[GAME_NAMES[host]] = {"state": "idle"}
         both = all(g["state"] == "busy" for g in games.values())
@@ -2526,7 +2582,7 @@ def fill_plan(mod, n, cap=None, *, now=None):   # now keyword-only: an old (.., 
     # an owner-gated, not-yet-due or other-lane job cannot run, so it does not keep Steve busy
     # busy while a ready job waits or every eligible Steve game runs one; a draining game occupies only its own host
     pend, run = [j for j in records("pending") if ready(j, now)], steve_running()
-    busy_hosts = {host_of(r) for r in run}
+    busy_hosts = {host_of(r) for r in run} | {h for h in steve_lanes() if worker_hold(h)}
     if pend or busy_hosts.issuperset(steve_lanes()):
         return {"verdict": "busy", "text": "busy: %d pending/running" % (len(pend) + len(run))}
     off = held_fill(mod)

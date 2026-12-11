@@ -91,7 +91,8 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
   `QHOME/steve_both_busy.json` (the two jobs), so its age is the time since both games were last busy together.
 - **the-promise-reading-goes-stale-only-for-a-free-game-beside-work.** Each tick that reached SteveDesktop with no
   free Steve game beside a ready pending job writes `QHOME/steve_no_free_game_beside_work.json`. A free game is one
-  that `steve_lanes` lists and that is idle (not running a job, not under the machine's pause or its own). A ready job
+  that `steve_lanes` lists and that is idle (not running a job, not under the machine's pause or its own, and not held
+  outside testq by a live `host_guard` driver or `./pipe off game:<g>` in `worker_hold`). A ready job
   is one that `ready` admits (not owner-gated, due, lane `stevedesktop` or `any`). So the file's age is the time a
   free game has sat idle while a job waits, or the time since a tick reached the machine: the item's `--live` promise
   reads it. A dry queue, `fill.stop` and a pause do not age it. `steve_games.json` names the free games beside work

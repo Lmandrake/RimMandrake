@@ -311,12 +311,124 @@ def t_no_rerun_of_a_same_result_selection():
         RG.git = real
 
 
+def t_steward_reads_worker_held_games_as_no_stall():
+    """STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ_R2, 2026-12-11: both Steve1 and Steve2 were held by live BENCH
+    runs via host_guard, so worker.py start returned EX_BUSY with deferred=True and busy_with='guard: BENCH (...)'.
+    admit logged it and returned without recording the hold; games_reading reported both games idle and steward cried
+    READY and spawned a false alarm. When every eligible Steve game is held outside testq (guard or pipe hold), the
+    steward reads HELD (not READY, settled), games_reading marks each game held with free_beside_work=[], and fill_plan
+    reads busy. A free game beside work, a non-deferred busy worker, or a stopped tick still flags as before."""
+    import steward as ST
+    ST.tick_timer_state = lambda: "active"
+    pause(False)
+    with open(HOLDS, "w") as f:
+        json.dump({"holds": []}, f)
+    T.ensure_dirs()
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+    jid = "J%s-wh01" % time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW - 3600))
+    j = dict(job("FlowWorks"), id=jid, schema=T.S.JOB_SCHEMA, submitted=iso(NOW - 3600), profile="minimal", priority=40)
+    T.S.dump(j, T.q("pending", jid + ".json"))
+    open(T.q("steve2.on"), "w").close()
+    real_wf = T.worker_for
+    real_comp = T.companion_unready
+    real_snap = T.snapshot_stop
+    real_pend_ref = T.pending_refusals
+    T.companion_unready = lambda cand, probe: None
+    T.snapshot_stop = lambda now=None: None
+    T.pending_refusals = lambda cands: {}
+    calls = []
+
+    def fake_workers(resp_by_host):
+        def wf(host):
+            def call(args, stdin=None, timeout=180):
+                calls.append((host, list(args)))
+                return resp_by_host[host]
+            return call
+        return wf
+
+    try:
+        # 1. Older worker.py (no deferred_by on status): EX_BUSY with deferred=True from start records the hold on both games
+        T.worker_for = fake_workers({
+            T.STEVE: (T.EX_BUSY, {"state": "busy", "busy_with": "guard: BENCH (quiet test maps)", "deferred": True}),
+            T.STEVE2: (T.EX_BUSY, {"state": "busy", "busy_with": "guard: BENCH (FlowWorks visit 3)", "deferred": True}),
+        })
+        T.admit({"busy": False}, host=T.STEVE)
+        T.admit({"busy": False}, host=T.STEVE2)
+        T.games_reading()
+        ls = ST.lane_state(NOW, mods=["FlowWorks"])
+        sg = T.read_json(T.q("steve_games.json")) or {}
+        check(ls["state"] == "HELD" and ls["fault_at"] is None and ls["settled"]
+              and "quiet test maps" in ls["reason"] and "FlowWorks visit 3" in ls["reason"],
+              "steward_worker_held_both_games_no_stall: both games deferred by host_guard -> HELD, not READY: %s"
+              % {k: ls.get(k) for k in ("state", "fault_at", "settled", "reason")})
+        check((sg.get("games") or {}).get("Steve1", {}).get("state") == "held"
+              and (sg.get("games") or {}).get("Steve2", {}).get("state") == "held"
+              and sg.get("free_beside_work") == [],
+              "  games_reading marks both held games held with no free_beside_work: %s" % sg)
+
+        # 2. With 0 pending jobs, fill_plan also reads busy while every eligible Steve game has a worker hold
+        os.remove(T.q("pending", jid + ".json"))
+        fp = T.fill_plan("FlowWorks", 4, 200, now=NOW)
+        check(fp["verdict"] == "busy",
+              "  fill_plan reads busy while every eligible Steve game is held outside testq: %s" % fp.get("verdict"))
+        T.S.dump(j, T.q("pending", jid + ".json"))
+
+        # 3. TICK_STOPPED still outranks HELD
+        ST.tick_timer_state = lambda: "inactive"
+        ls_stop = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(ls_stop["state"] == "TICK_STOPPED" and ls_stop["fault_at"] == 0,
+              "  TICK_STOPPED outranks HELD when testq-tick.timer is inactive: %s" % ls_stop.get("state"))
+        ST.tick_timer_state = lambda: "active"
+
+        # 4. Newer worker.py (deferred_by in status): records pipe hold without calling start, clears when deferred_by is None
+        calls.clear()
+        T.worker_for = fake_workers({
+            T.STEVE: (T.EX_BUSY, {"state": "busy", "busy_with": "guard: BENCH (quiet test maps)", "deferred": True}),
+            T.STEVE2: (1, {"error": "simulated start failure on free Steve2"}),
+        })
+        T.admit({"busy": False, "deferred_by": "pipe hold: game:a held for look"}, host=T.STEVE)
+        T.admit({"busy": False, "deferred_by": None}, host=T.STEVE2)
+        T.games_reading()
+        ls_one = ST.lane_state(NOW, mods=["FlowWorks"])
+        sg_one = T.read_json(T.q("steve_games.json")) or {}
+        check(not any(h == T.STEVE and a == ["start"] for h, a in calls),
+              "  status with deferred_by skips worker start on the held game: %s" % calls)
+        check(ls_one["state"] == "READY" and ls_one["fault_at"] == NOW - 3600 + ST.READY_GRACE_S,
+              "  one game held and one eligible game free beside a ready job stays READY (fault): %s"
+              % {k: ls_one.get(k) for k in ("state", "fault_at", "reason")})
+        check(sg_one.get("free_beside_work") == ["Steve2"],
+              "  games_reading names the free game Steve2 beside the waiting job: %s" % sg_one)
+
+        # 5. Non-deferred EX_BUSY (an orphaned/not-ours testq attempt) clears any hold and stays READY
+        T.worker_for = fake_workers({
+            T.STEVE: (T.EX_BUSY, {"state": "busy", "busy_with": "J20261211T000000Z-orphan.a1"}),
+            T.STEVE2: (T.EX_BUSY, {"state": "busy", "busy_with": "J20261211T000000Z-orphan2.a1"}),
+        })
+        T.admit({"busy": False}, host=T.STEVE)
+        T.admit({"busy": False}, host=T.STEVE2)
+        ls_not_ours = ST.lane_state(NOW, mods=["FlowWorks"])
+        check(ls_not_ours["state"] == "READY" and ls_not_ours["fault_at"] == NOW - 3600 + ST.READY_GRACE_S,
+              "  non-deferred EX_BUSY (not-ours attempt) is not a hold and stays READY: %s"
+              % {k: ls_not_ours.get(k) for k in ("state", "fault_at", "reason")})
+    finally:
+        T.worker_for = real_wf
+        T.companion_unready = real_comp
+        T.snapshot_stop = real_snap
+        T.pending_refusals = real_pend_ref
+        ST.tick_timer_state = lambda: "active"
+        for fn in (T.q("pending", jid + ".json"), T.q("steve2.on"),
+                   T.lane_file(T.STEVE, "worker_hold.json"), T.lane_file(T.STEVE2, "worker_hold.json")):
+            if os.path.exists(fn):
+                os.remove(fn)
+
+
 def main():
     stub_rank()
     t_filler_obeys_the_game_work_pause()
     t_steward_reads_the_pause_as_settled()
     t_steward_reads_order_refused_mods_as_settled()
     t_steward_reads_an_order_held_job_as_no_stall()
+    t_steward_reads_worker_held_games_as_no_stall()
     t_no_rerun_of_a_same_result_selection()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0

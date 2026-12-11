@@ -150,6 +150,30 @@ def t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work():
     pend("J_S1")
     at = stamp()
     check(fresh(at), "%s: Steve1 under its lane stop, Steve2 off, a job waits -> rewritten (%s)" % (name, at))
+    # both games held outside testq (live host_guard driver or pipe hold), a job waits: neither game is free
+    clean()
+    touch("steve2.on")
+    touch("worker_hold.json", {"reason": "guard: BENCH (quiet maps)", "since": T.S.utcnow(), "at": T.S.utcnow(), "epoch": time.time()})
+    touch("stevedesktop.b_worker_hold.json", {"reason": "guard: BENCH (FlowWorks visit 3)", "since": T.S.utcnow(), "at": T.S.utcnow(), "epoch": time.time()})
+    pend("J_WH1")
+    at = stamp()
+    with open(p("steve_games.json")) as f:
+        gwh = json.load(f)
+    check(fresh(at) and gwh.get("free_beside_work") == []
+          and (gwh.get("games") or {}).get("Steve1", {}).get("state") == "held"
+          and (gwh.get("games") or {}).get("Steve2", {}).get("state") == "held",
+          "%s: both games held outside testq, a job waits -> rewritten with both held (%s, %s)" % (name, at, gwh))
+    # Steve1 held outside testq, Steve2 on and idle, a ready job waits: Steve2 IS free beside work
+    clean()
+    touch("steve2.on")
+    touch("worker_hold.json", {"reason": "guard: BENCH (quiet maps)", "since": T.S.utcnow(), "at": T.S.utcnow(), "epoch": time.time()})
+    pend("J_WH2")
+    at = stamp()
+    with open(p("steve_games.json")) as f:
+        gwh2 = json.load(f)
+    check(at == OLD and gwh2.get("free_beside_work") == ["Steve2"],
+          "%s: Steve1 held outside testq, Steve2 free beside work -> not rewritten, names Steve2 (%s, %s)"
+          % (name, at, gwh2))
     # the fault: Steve1 busy, Steve2 on and idle, a ready job waits
     clean()
     touch("steve2.on")

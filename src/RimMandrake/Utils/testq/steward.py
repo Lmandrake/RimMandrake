@@ -18,6 +18,9 @@ What it knows (section 6.1), first match wins:
   PAUSED           paused.json: an auto pause (it names an outcome) is a fault at once; a manual pause with an `until`
                    in the future is intentional; any other manual pause (or QHOME/fill.stop with no `until: <ISO>` line, aged by its mtime) turns
                    into a fault 60 min after it began
+  HELD             every eligible Steve game (testq.steve_lanes) is held outside testq by a live host_guard driver or a
+                   live `./pipe off game:<g>` hold (testq.worker_hold): not a fault and never aged; pending jobs wait
+                   for the live driver or pipe hold to finish rather than waking a repair run
   READY            a job is ready but not admitted: a fault once it has waited 5 min (a not-ours busy worker, a
                    dispatcher that stopped admitting); its reason names the wait admission recorded. A job that an
                    owner order holds at admission (his hold, the one-mod rule, the host switch: order_held) is no
@@ -389,6 +392,14 @@ def _lane_state(now, mods, prev, held):
         return _st("TICK_STOPPED", "testq-tick.timer is %s: nothing is dispatched, filled or ingested; "
                    "`systemctl --user start testq-tick.timer` (unless a cutover still needs it held: look for "
                    "~/rm/paused-timers-*.txt)" % tick, 0, at_once=True)
+    lanes = T.steve_lanes()
+    wholds = {h: T.worker_hold(h) for h in lanes}
+    if lanes and all(wholds.values()):
+        waiting = [j for j in T.records("pending") if T.ready(j, now)]
+        parts = ["%s: %s" % (T.GAME_NAMES.get(h, h), wholds[h]["reason"][:160]) for h in lanes]
+        extra = " (%d ready job(s) waiting)" % len(waiting) if waiting else ""
+        return _st("HELD", "every Steve game is held outside testq%s: %s" % (extra, "; ".join(parts)),
+                   None, jobs=[j["id"] for j in waiting], settled=True)
     ready = [j for j in T.records("pending") if T.ready(j, now)]
     held.update(order_held(ready))
     ready = [j for j in ready if j["id"] not in held]

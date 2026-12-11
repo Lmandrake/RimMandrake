@@ -1,9 +1,9 @@
 # BOUNDARY: the test queue's idle filler, Design Version 0.1.0
 
-Code: `fill_plan`, `pause_applies`, `pause_text_for` and `pause_refusal` in `src/RimMandrake/Utils/testq/testq.py`;
+Code: `fill_plan`, `pause_applies`, `pause_text_for`, `pause_refusal`, `worker_hold`, `set_worker_hold`, `admit` and `games_reading` in `src/RimMandrake/Utils/testq/testq.py`;
 `repeat_holds` with `done=True` in `fill_rank`, and `done_hold` in `src/RimMandrake/Utils/testq/repeat_guard.py`;
 `game_pause_text_for` and `game_pause_refusal` in `src/RimMandrake/Utils/testq/pipeline_admit.py`; the pause line of
-`rerun_job` in `src/RimMandrake/Utils/testq/fault_monitor.py`; the GAME_PAUSED state of `lane_state` in
+`rerun_job` in `src/RimMandrake/Utils/testq/fault_monitor.py`; the GAME_PAUSED, ORDER_HELD and HELD states of `lane_state` in
 `src/RimMandrake/Utils/testq/steward.py`. Item: `RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`, written
 Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Each promise has a test of its name in
 `src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py`.
@@ -63,6 +63,7 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
   READY reason names the wait that admission recorded for each job (`admission_waits.json`). The failure: 2026-12-04,
   a GimmeSomeSlack job left the advancing list 2 s after it was queued, and READY raised the lane and woke a repair run
   (item `STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ`).
+- **steward-reads-worker-held-games-as-no-stall.** A live non-testq `host_guard` driver (`guard: ...`) or a live `./pipe off game:<g>` hold (`pipe hold: ...`) defers admission on a SteveDesktop worker. `worker.py status` reports that hold in `deferred_by`, and `worker.py start` returns `EX_BUSY` with `deferred: true`. `testq.admit` writes that hold to `worker_hold` and clears it once the hold ends or a non-deferred busy worker appears. When every eligible Steve game (`steve_lanes`) has a live `worker_hold`, `steward.lane_state` reads `HELD` (settled, never a fault, never `READY`). In that state `games_reading` marks each held game `held` with `free_beside_work` empty, and `fill_plan` reads `busy`. When any eligible Steve game stays free beside a ready job, or a non-deferred `EX_BUSY` attempt holds a worker, the lane stays `READY`. `TICK_STOPPED` still outranks `HELD`. On 2026-12-11, live BENCH runs held Steve1 and Steve2 via `host_guard`, `admit` dropped the defer, and `READY` spawned `STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ_R2`.
 - **no-rerun-of-a-same-result-selection.** The filler does not queue a chain again when the last finished job that
   asked for it ended DONE with a row of that chain not PASS, and nothing that the chain reads changed between that
   job's source sha and origin/main: the mod's folder and walk, the harness paths of `repeat_guard.HARNESS` and the

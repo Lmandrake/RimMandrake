@@ -162,6 +162,10 @@ def main():
         mock = os.path.join(tmp, "mock_modcheck.py")
         open(mock, "w").write(MOCK)
         lock = os.path.join(tmp, "DRIVER_LOCK.json")
+        sys.path.insert(0, os.path.join(RUNNER, "src", "RimMandrake", "rimflow"))
+        import control as C
+        base_cdb = os.path.join(tmp, "base_control.db")
+        C.init(base_cdb)
         env = {k: v for k, v in os.environ.items() if k not in ("RM_HOST_GUARD_GEN", "RIMFLOW_SEAT", "AGENT_SEAT")}   # SteveDesktop's worker has no seat env
         env.update(TESTQ_HOME=home, TESTQ_SHEET_DIR=sheets, TESTQ_MODS_DIR=mods, TESTQ_SKIP_PULL="1",
                    TESTQ_NO_SYSTEMD="1", TESTQ_CMD_DEPLOY="true", TESTQ_CMD_LOAD="true", TESTQ_CMD_DOWN="true",
@@ -169,6 +173,7 @@ def main():
                    TESTQ_CMD_RUN="%s %s run" % (sys.executable, mock), RIMFLOW_DRIVER_LOCK=lock,
                    TESTQ_CMD_STATUS="echo 'running pid=4242 session=1'",  # never the real rw_game.sh status
                    RM_HOST="stevedesktop", RM_GAME_INSTANCE="a", RM_GAME_USERDATA=tmp, RM_GAME_LOGDIR=tmp,
+                   RM_CONTROL_DB=base_cdb,
                    RIMFLOW_LEDGER=os.path.join(tmp, "ev.jsonl"))
         # never the real rimbridge_client: on a host with a real bridge it lists that machine's own UNKNOWN-outcome
         # markers and every kept-game case restarts for them (seen on Archmagi 2026-11-06); a case that wants
@@ -878,12 +883,19 @@ def main():
         import driver_lock as D
         other = {"pid": 4242, "start": 7.0, "boot_id": None, "platform": "wsl", "host": "archmagi-elsewhere"}
         D.acquire(lock, "BENCH", "interactive session", other)
+        rc_st, st_held = w(["status"])
+        check(rc_st == 0 and st_held.get("busy") is False
+              and (st_held.get("deferred_by") or "").startswith("guard: ") and "BENCH" in st_held.get("deferred_by", ""),
+              "status reports deferred_by guard while a live non-testq driver holds the guard: %s %s" % (rc_st, st_held))
         jg = job()
         rc, o = w(["start"], jg)
         check(rc == 75 and o.get("state") == "busy" and o.get("deferred") and "BENCH" in o.get("busy_with", "")
               and not os.path.exists(os.path.join(home, "jobs", jg["id"])),
               "guard held by a live non-testq driver -> deferred busy (75), no attempt made: %s %s" % (rc, o))
         D.release(lock, "BENCH", other)
+        rc_st, st_free = w(["status"])
+        check(rc_st == 0 and "deferred_by" in st_free and st_free.get("deferred_by") is None,
+              "status clears deferred_by once the guard is released: %s %s" % (rc_st, st_free))
         rc, o = w(["start"], jg)
         res = wait_result(o.get("attempt", "x"))
         check(res.get("outcome") == "DONE", "the deferred job runs once the guard is free: %s" % res.get("note"))
@@ -895,6 +907,14 @@ def main():
         cdb = os.path.join(tmp, "control.db")
         C.init(cdb)
         C.switch("game:a", True, "selftest hold of game a", p=cdb, per_ruling="selftest")
+        rc_st, st_pipe = w(["status"], RM_CONTROL_DB=cdb)
+        check(rc_st == 0 and st_pipe.get("busy") is False
+              and (st_pipe.get("deferred_by") or "").startswith("pipe hold: ")
+              and "selftest hold of game a" in st_pipe.get("deferred_by", ""),
+              "status reports deferred_by pipe hold on game a: %s %s" % (rc_st, st_pipe))
+        rc_stb, st_pipe_b = w(["status"], RM_CONTROL_DB=cdb, RM_GAME_INSTANCE="b")
+        check(rc_stb == 0 and "deferred_by" in st_pipe_b and st_pipe_b.get("deferred_by") is None,
+              "status reports no deferred_by on game b while only game a is pipe-held: %s %s" % (rc_stb, st_pipe_b))
         jh = job()
         rc, o = w(["start"], jh, RM_CONTROL_DB=cdb)
         check(rc == 75 and o.get("state") == "busy" and o.get("deferred")

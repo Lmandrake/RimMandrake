@@ -538,12 +538,9 @@ def cmd_start(retry):
                 state, info = attempt_state(last)
             if state == "running" or not retry:
                 return out({"attempt": last, "state": state, "duplicate": True, **info})
-        held = guard_held_by_other()
-        if held:        # a live driver that is not a testq attempt owns this game: defer (busy), never INVALID
-            return out({"state": "busy", "busy_with": "guard: " + held, "deferred": True}, EX_BUSY)
-        held = pipe_held()
-        if held:        # `./pipe off game:<g>` stands on this game: its deploy and start would refuse; defer, never INVALID
-            return out({"state": "busy", "busy_with": "pipe hold: " + held, "deferred": True}, EX_BUSY)
+        held = deferred_hold()
+        if held:        # a live non-testq driver or `./pipe off game:<g>` holds this game: defer (busy), never INVALID
+            return out({"state": "busy", "busy_with": held, "deferred": True}, EX_BUSY)
         n = int(last.rsplit(".a", 1)[1]) + 1 if last else 1
         aid = "%s.a%d" % (job["id"], n)
         d = p("attempts", aid)
@@ -692,6 +689,19 @@ def pipe_held():
     if cause:
         sys.stderr.write("worker: pipe hold unreadable (%s); the deploy decides\n" % cause)
     return why
+
+
+def deferred_hold():
+    """-> 'guard: ...' or 'pipe hold: ...' when a live non-testq driver or `./pipe off game:<g>` defers this worker,
+    else None. Shared by cmd_start (EX_BUSY defer) and cmd_status (`deferred_by`, so the dispatcher and steward know
+    every Steve game is held outside testq without crying READY)."""
+    held = guard_held_by_other()
+    if held:
+        return "guard: " + held
+    held = pipe_held()
+    if held:
+        return "pipe hold: " + held
+    return None
 
 
 VERDICT_RX = re.compile(r"\b(FAIL|PASS)\b")
@@ -2262,7 +2272,9 @@ def cmd_status(job_id):
         return out({"job": job_id, "attempt": aid, "state": state, **info})
     cur = read_text(p("current"))
     state, info = attempt_state(cur)
+    held = None if state == "running" else deferred_hold()
     return out({"busy": state == "running", "current": cur, "current_state": state, **info,
+                "deferred_by": held,
                 "runner_sha": git("rev-parse", "HEAD")[1], "outbox": list_outbox()})
 
 
