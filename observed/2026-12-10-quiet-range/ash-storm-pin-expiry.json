@@ -1,0 +1,26 @@
+{
+  "state": "SITE",
+  "why": "SITE: range environment pins expired during the scene",
+  "fingerprint": "9483efe1d3f1574262f60ecd3793a8d7438eefe3fee206e2285860c300ef15bc",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game Steve1 --speed Ultrafast --scene dn_ash_storm",
+  "game": "Steve1",
+  "rehearsal_speed": "Ultrafast",
+  "control_renewals": 0,
+  "saved": {
+    "save": "RM_Range_Ignition_DIAGNOSTIC",
+    "confirmed": true,
+    "sha256": "93e65a5974806eee2c304078d7204ea27bd30bdb6c64ae5d31212a99466d61b8",
+    "defs": "6f7d3b1dacb628cf207cc96bad805c8752c5a409f2cd8eafab2665030f7bce29",
+    "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition_DIAGNOSTIC.rws"
+  },
+  "null": {
+    "state": "PASS",
+    "interferers": [],
+    "ticks": 250
+  },
+  "null_before_save": {
+    "state": "PASS",
+    "interferers": [],
+    "ticks": 250
+  }
+}

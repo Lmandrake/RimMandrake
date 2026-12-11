@@ -377,24 +377,32 @@ python3 src/RimMandrake/Utils/whats_new.py --all                  # every seat's
 
 ## Quiet range saves
 
-For a pipeline visit, use the mod's small list and its rehearsed
-`RM_Range_<Mod>` save. Run `python3 src/RimMandrake/Utils/range_live.py check <Mod>`
-to check the record against the current repository inputs. This disk check
-covers the small list, plan, locked bars, manifest, scene code and repository
-imports, range code and source XML.
+Use the mod's small list on the named game.
 
-Rebuild a stale range with
-`python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`.
-A changed repository fingerprint triggers a rebuild before the old range
-loads. The driver also compares live Defs after load against the saved or prior
-census when available. A Def mismatch stops the rehearsal and calls for a
-rebuild. `check` reads only the repository inputs and rehearsal record.
-The CLI has no visit command. The visit uses the saved bay and must run the
-null interval after load before any scene act. A dirty interval is a SITE fault.
+```bash
+python3 src/RimMandrake/Utils/range_live.py check MOD
+python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME
+python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]
+```
+
+- `check` compares the rehearsal record with the current repository inputs on disk.
+- Run `rehearse` without `--scene` for a complete production rehearsal. Use
+  `rehearse MOD --game GAME --scene SCENARIO` to diagnose a single instrument.
+  See `skills/live-debugging-proof-harness/SKILL.md` § Quiet range rehearsal.
+- Before loading a previous range save, `rehearse` checks the live loaded mod
+  list and Def census. A saved range is eligible for reuse only on the named game
+  that recorded it. Rehearsal rebuilds stale bays and can reuse a registered empty
+  base with a valid record, an available save and enough map space.
+- Once `report_cards.py live-gate MOD` reads OPEN, `visit` loads the rehearsed
+  `RM_Range_<Mod>` save and replays the saved stages. Use the rehearsal command
+  returned for a stale range.
+- Each load drops the Game-scoped pins. The driver rearms them and runs a null
+  interval before scene acts. A dirty interval is a SITE fault. Visits and null
+  intervals use Normal.
 
 If rehearsal cannot run, record the reason and rerun command with
 `python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
-UNRUN holds the live gate.
+UNRUN never opens live-gate.
 
 ## 8. After the load: harvest the WHOLE log
 

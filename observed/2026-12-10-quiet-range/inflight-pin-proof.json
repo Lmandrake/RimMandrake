@@ -1,0 +1,49 @@
+{
+  "state": "PASS",
+  "run_stage": "running",
+  "before": {
+    "success": true,
+    "timePinned": true,
+    "temperaturePinned": true,
+    "absoluteTick": 20002,
+    "outdoorTemperature": 21.0,
+    "expiresUtc": "2026-12-11T03:13:57.7848602Z",
+    "operation": {
+      "OperationId": "op_5c6f1f754b514a2da1f5e44a0a31b158",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 6
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": false,
+      "timeSpeed": "Normal",
+      "tick": 16
+    }
+  },
+  "wrong_driver": "Only the driver that armed the range pins can renew them.",
+  "after": {
+    "success": true,
+    "timePinned": true,
+    "temperaturePinned": true,
+    "absoluteTick": 20002,
+    "outdoorTemperature": 21.0,
+    "expiresUtc": "2026-12-11T03:13:59.4033245Z",
+    "operation": {
+      "OperationId": "op_e64188808f7b45f2abc8df1acd2f402b",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 12
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": false,
+      "timeSpeed": "Normal",
+      "tick": 28
+    }
+  },
+  "renewals": 1,
+  "receipt_dir": "/mnt/d/RimTest/data/scratch/scene_runs/20261210T190357_script_Steve1_3040570"
+}

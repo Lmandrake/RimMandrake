@@ -67,19 +67,48 @@ separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.
 
 At build stage, run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
 on a free game running the mod's small list. The shared program calls the
-module's `stage(session, bay)` for new bays, confirms the save before scene acts, and
-calls `read(session, staged)`. Return JSON-serializable staged state from
-`stage` and a mapping from bar ID to `value` and `evidence` from `read`.
-The record gives each bar's reading and each scene's staging and reading wall time.
-A FAIL reading can complete a rehearsal. Rehearsal checks the scene and gives
-no mod verdict. Where cheap, rehearse a planted fault to see a red reading.
+module's `stage(session, bay)` for new bays. The program saves the staged range
+before any scene acts so the saved state can be replayed. Return JSON-serializable
+staged state from `stage` and a mapping from bar ID to `value` and `evidence` from
+`read(session, staged)`. After all scenes finish and the restored range passes
+its null check, the driver saves the quiet range again. The rehearsal record
+contains the hash of that final save, the loaded mod list, and each bar's reading
+and evidence. Each scene row records the combined staging and reading wall time
+in `wall_seconds`. A FAIL reading can complete a
+rehearsal. UNMEASURED leaves it incomplete. Where cheap, rehearse a planted fault
+to see a red reading.
+
+To debug a new or later scene's instrument, run
+`python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME --scene SCENARIO`.
+The diagnostic run uses the full manifest layout and cast and reads only the selected
+scene. The diagnostic run writes a separate map save and `scratch/scene_ranges/MOD/diagnostic.json`.
+`rehearsal.json` and the production save are preserved. The diagnostic record is marked
+incomplete for the full manifest and never opens live-gate. Then run the default
+`rehearse MOD --game GAME` to measure all planned scenarios in one current production
+rehearsal.
+
+Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through
+`--speed {Fast,Superfast,Ultrafast,Step}`. All rehearsals check readability and
+produce no mod acceptance verdict. Visits and null intervals use Normal.
+
+For the site proof, `python3 src/RimMandrake/Utils/prove_quiet_range.py --game GAME --mod Ignition --out FILE`
+keeps the initial rehearsal and clock-probe saves under separate names so both
+reported hashes can be checked.
 
 The program takes a null run before staging, before saving and after each load.
 A failed null run stops rehearsal with a SITE fault. The census checks for
 fire, hostiles, downed pawns, new things, errors and weather changes.
 Let the census see those conditions before any clearing.
 `report_cards.py live-gate <Mod>` requires complete rehearsals for all planned
-scenes on the current saved range. Use the commands in
+scenes on the current saved range. UNRUN keeps the gate closed.
+
+Run pipeline visits with
+`python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
+The visit loads and replays the saved stages after live-gate opens. Use standalone
+scene commands in the live plan as recipes and context for individual collectors.
+Use the visit's separate bar readings and captures in the existing live judgement
+process. Give the fresh judge the evidence and the bar through `judge_beside.py`
+and record each run with `maturation.py live-row`. See
 `skills/rimworld-load-round/SKILL.md` § Quiet range saves.
 
 ## The anatomy of an existing proof harness

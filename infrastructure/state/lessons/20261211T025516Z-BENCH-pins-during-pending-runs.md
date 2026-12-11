@@ -1,0 +1,3 @@
+Renewing quiet controls only between scene calls does not cover a long pending native run. The full-range ash-storm diagnostic advanced slowly and returned SITE: range environment pins expired during the scene. The issuing driver was alive, but the read wrapper had no intervening call on which to renew. Keep the controls valid throughout an active bounded run while retaining expiry when no driver or run owns them. A faster rehearsal clock alone does not repair the default visit path. Negative evidence: observed/2026-12-10-quiet-range/ash-storm-pin-expiry.json. Verify the repaired long-run path before treating the scene as rehearsed.
+item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL
+home: skills/live-debugging-proof-harness/SKILL.md

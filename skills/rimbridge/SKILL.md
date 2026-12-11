@@ -369,7 +369,16 @@ declared interferers before staging. When opening a scene directly, pass the lis
 `scene.open(..., needs={"interferers": [...]})`. Supported interferers are `fire`,
 `hostile`, `downed`, `error` and `weather` (anything other than Clear). The check
 names a present interferer and refuses before the calm step can clear it. The
-range program runs a separate null interval before staging and after each load.
+range program runs a separate Normal null interval before staging and after each
+load. Loading drops Game-scoped pins. The range driver rearms the controls before
+the post-load null check.
+
+Active scene calls and clock polling renew the range and calm leases, including
+while a long native advance is running. Renewal preserves the pinned absolute
+tick and current map's pinned temperature without resetting needs. Only the
+driver that armed the pins can renew them. An inactive driver's controls can
+expire, and an expired control is a SITE fault. Use `scene.py help read` for
+field reads and `scene.py help run` for per-tick recording in a collector.
 See `design/specs/2026-12-10-quiet-range/boundary.md`.
 
 **`references/map-authoring.md`** covers structures, terrain paint, batched spawns, ground clearance, and how to stage a

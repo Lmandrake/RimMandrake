@@ -1,0 +1,7 @@
+Writer a396a0e19394452a9d106b3b60e99ed0, 129 segments, 269005165 bytes
+Old full read run 1 17.153s 1633 rows
+Old full read run 2 19.138s 15 rows
+Incremental reader cold start 11.617s 1633 rows
+Incremental reader next run lookup 1.194s 15 rows
+Incremental reader same-run poll 1.233s 15 rows
+Incremental reader earlier run replay 1.241s 1633 rows

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_new_run_does_not_reparse_completed_run (__main__.TraceReparse.test_new_run_does_not_reparse_completed_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/trace-reparse-red.py", line 17, in test_new_run_does_not_reparse_completed_run
+    self.assertLessEqual(parse.call_count,1,"completed trace history was parsed again for a new run")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 101 not less than or equal to 1 : completed trace history was parsed again for a new run
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+FAILED (failures=1)

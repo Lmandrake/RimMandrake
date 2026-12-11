@@ -1,0 +1,3 @@
+RimBridge extension calls default to a one-minute operation window even when the Python socket waits longer. A 464-square quiet range took 143 seconds to generate. The current SDK accepts the reserved _rimBridgeTimeoutMs argument, but the companion argument guard also needs the key declared on the tool. A socket timeout alone cannot extend the server operation. The range builder now supplies the key, partitions large clears and roof edits, and reuses its registered empty base. Evidence: observed/2026-12-10-quiet-range and src/RimMandrake/Utils/stage_map.py.
+item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL
+home: skills/rimbridge/SKILL.md

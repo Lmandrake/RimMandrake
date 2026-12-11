@@ -1,0 +1,3 @@
+A saved scene cannot rely on every staged thing retaining its ThingID. RimWorld save compression changed the IDs of natural granite, and replay refused UNKNOWN_THING for breathing_w_0_0. Keep each bay alias record separate from earlier bays, discard aliases used only during staging, and resolve a required save-compressed thing from measured def and cell data after reload. Refuse an absent or ambiguous match. A real save/reload probe bound all thirteen Ignition bays after the repair; the actor aliases retained their measured IDs. Evidence: observed/2026-12-10-quiet-range/range-alias-probe.json. Repair: c2367f321a0874217e3bb819f88ea7c7dad8ec4e.
+item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL
+home: skills/rimbridge/references/map-authoring.md

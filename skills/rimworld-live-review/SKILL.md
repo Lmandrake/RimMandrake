@@ -32,7 +32,8 @@ This skill drives the live game. Read `skills/rimbridge/SKILL.md` for the protoc
 `skills/rimbridge/references/silent-failures.md`. `success:true` never proves that the game changed. That rule matters
 twice as much here, because the proof is a picture.
 
-🔴 **From WSL, bridge scripts run under `python.exe`, not `python3`**, because the bridge binds Windows loopback.
+🔴 **From WSL, use `python.exe` for direct bridge scripts**, because the bridge binds Windows loopback.
+Use `python3` for the range driver below, which connects through the scene relay.
 Screenshots land in `.../RimWorld by Ludeon Studios/Screenshots/`. Copy them to `Transient/` and view them. **A
 screenshot is a cache, not an observation**, until you have looked at it.
 
@@ -88,11 +89,13 @@ For example, build a new `--two-pass`, a `--biome` preset, or a batch mode that 
 Do not crank such work by hand. The signal is this: you are about to issue the same three bridge calls a third time. Put
 them behind a flag instead.
 
-For a pipeline mechanism scene, take the review from its rehearsed bay in the shared
-range (`RM_Range_<Mod>`). Check the fingerprint and run the null interval after
-loading before taking a reading or capture. Rebuild and rehearse a stale range.
-See `skills/rimworld-load-round/SKILL.md` § Quiet range saves for the commands.
-Keep the scene's site checks and control cases in its shared-library scene module.
+For a pipeline mechanism scene, run
+`python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME --scene SCENARIO`.
+The command checks live-gate, loads the rehearsed bay, runs the null interval and
+replays the saved stage. Take the per-bar readings and captures from that replay.
+Use the standalone live-plan commands as recipes and context for individual
+collectors. Keep site checks and control cases in the shared scene module.
+See `skills/rimworld-load-round/SKILL.md` § Quiet range saves.
 - Before the capture, pause, verify the pause, and read the state of the subject back.
 - To capture pawns after you step time, use `settled_shot` (`rimbench/shotsettle.py`, §2).
 
