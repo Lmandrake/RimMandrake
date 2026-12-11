@@ -2863,7 +2863,6 @@ def t_the_code_review_pause_holds_every_review_ticket():
         "pause on: a ready ticket of another kind (a fix) is launched as before (%s)" % rd["items"][fix])
     ids2, tick2 = _pause_world(dict(on, on=False))
     chk(lambda: tick2()["items"][ids2[0]]["decision"] == "would_launch", "pause off: the same reader ticket reads ready")
-    ids3, tick3 = _pause_world({"on": True, "reason": PAUSE_WHY, "id_patterns": PAUSE_RX})
     ids4, tick4 = _pause_world("{}")
     chk(lambda: tick4()["items"][ids4[0]]["decision"] == "would_launch" and tick4()["pause"]["on"] is False,
         "no code_review_pause key in a readable file: the pause is off, measured")
@@ -3871,8 +3870,7 @@ def _one_gate_tests():
               G.t_the_gates_after_the_check_refuse_in_one_order, G.t_check_gate_reads_a_check_that_cannot_say_fails,
               G.t_a_ticket_that_decide_parks_is_in_no_bundle,
               G.t_a_run_that_ended_by_a_system_cause_is_not_offered_in_the_tick_that_marks_it,
-              G.t_a_ticket_refused_twice_for_one_input_is_offered_and_decide_says_the_rest,
-              G.t_archmagi_room_is_one_answer, G.t_free_room_reads_the_account_gate):
+              G.t_a_ticket_refused_twice_for_one_input_is_offered_and_decide_says_the_rest):
         t()
     return G.FAILS
 
@@ -3890,6 +3888,25 @@ def t_one_function_reads_archmagis_room():
     G.t_archmagi_room_is_one_answer()
     G.t_free_room_reads_the_account_gate()
     chk(lambda: len(G.FAILS) == n, "the room on Archmagi is one answer, and free_room reads the account gate (%s)" % G.FAILS[n:][:3])
+    ld = LD()
+    cfg = dict(CFG, load_line=8, load_per_run=1, machine_load_per_core=1.0, hosts={})
+    facts = {"load": 1.0, "cores": 8, "recent": None, "pool": None, "items": {}, "runs": {}, "other_live": 0}
+    held = [{"item": "A", "decision": "slots_full", "why": "held"}]
+    ir_open, tell_open = ld.idle_room(None, held, [], cfg, facts, {"A": NOW - 3600}, NOW, account=(True, ""))
+    ir_shut, tell_shut = ld.idle_room(None, held, [], cfg, facts, {"A": NOW - 3600}, NOW, account=(False, "gate"))
+    chk(lambda: ir_open["free"] == ["Archmagi"] and ir_open["n"] == 1 and bool(tell_open)
+        and ir_shut["free"] == [] and ir_shut["n"] == 0 and tell_shut is None,
+        "idle_room passes the account gate to free_room: open tells Archmagi, refused tells no free Archmagi slot (%s, %s)"
+        % (ir_open, ir_shut))
+    with tempfile.TemporaryDirectory(prefix="ld_acc_ir_") as d, patch.dict(os.environ, RM_LIST_DISPATCH_DIR=d):
+        base_fx = {"facts": lambda st: dict(facts), "need": lambda *a: None, "reap_chore": lambda *a: [],
+                   "bundle_waits": lambda *a: None}
+        rd_open = ld.tick(dict(cfg), apply=True, fx=dict(base_fx, account=lambda: (True, "")), now=NOW)
+        rd_shut = ld.tick(dict(cfg), apply=True, fx=dict(base_fx, account=lambda: (False, "gate")), now=NOW + 60)
+    chk(lambda: (rd_open.get("idle_room") or {}).get("free") == ["Archmagi"]
+        and (rd_shut.get("idle_room") or {}).get("free") == [],
+        "an applied tick passes its account reading to idle_room (%s, %s)"
+        % (rd_open.get("idle_room"), rd_shut.get("idle_room")))
 
 
 def main():

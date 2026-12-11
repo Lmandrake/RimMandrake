@@ -1,4 +1,3 @@
 # polish: the Workshop Pipeline's Waiting, Ready and Work stages (list_dispatch.py)
 - list_dispatch.py: a close-fix run that ended before its alarm read clear is not launched again when the alarm clears later. risk: an alarm item whose cause is fixed and whose reading clears after its one close-fix run sits open until a hand closes it; not seen yet (the three cases of 2026-12-04 were runs that lacked the true-reading route, fixed in ba39e61a6ce). A re-arm on the item's fingerprint would launch a run on every sweep (its events change each sweep), so it needs its own key. (RIMMANDRAKE_BUILD_CONDUCTOR_REBUILD_STEPS_FOUR_A_SIX_AND_SEVEN)
 
-- selftest_list_dispatch.py:2859: `ids3, tick3 = _pause_world(...)` in `t_the_code_review_pause_holds_every_review_ticket` is created and never called; remove the unused line when next editing the file.
