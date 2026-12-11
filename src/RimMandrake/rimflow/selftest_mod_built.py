@@ -772,6 +772,15 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
                     rcs.append(JB.main(["look", MOD, kind, "--sha", bad], root=R.root, runner=runner))
                 errors.append(err.getvalue())
             out.append((label, rc_l, unit_l, why_l, rcs, errors))
+        missing_file = "design/nothing/validation.py"
+        table = json.loads(BASE[CON + "/version/test_table.json"])
+        table["tests"]["T_K"]["file"] = missing_file
+        R.put({CON + "/version/test_table.json": json.dumps(table)})
+        bad_file = R.commit("a check whose file does not exist")
+        git(R.root, "update-ref", "refs/remotes/origin/main", bad_file)
+        file_error = io.StringIO()
+        with contextlib.redirect_stderr(file_error):
+            file_rc = JB.main(["look", MOD, "code_fix", "--sha", bad_file], root=R.root, runner=runner)
         # a sound table builds the room dry and is not refused by it
         R.put({CON + "/version/test_table.json": BASE[CON + "/version/test_table.json"]})
         good = R.commit("the sound table")
@@ -781,7 +790,11 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
         _CONTROL.blocked = blocked
     want = {"source": ("fire", "nosuch.json", CON + "/nosuch.json"),
             "reads": ("smoke", "design/nothing/here.py", "design/nothing/here.py")}
-    ok = not calls and dry == []
+    file_text = file_error.getvalue()
+    file_repair = file_text.partition("REPAIR:")[2].splitlines()
+    ok = (not calls and dry == [] and file_rc == 2 and FF.fault_class(file_text) == "form"
+          and "bar smoke" in file_text and "check T_K file" in file_text and missing_file in file_text
+          and bool(file_repair) and CON + "/version/test_table.json" in file_repair[0])
     for label, rc_l, unit_l, why_l, rcs, errors in out:
         ident, value, path = want[label]
         for text in [why_l, *errors]:
@@ -791,7 +804,8 @@ def t_a_look_room_is_built_dry_before_a_look_launches():
         ok = ok and rc_l == 2 and unit_l is None and why_l.startswith(FF.FORM_HEAD) and set(rcs) == {2}
     # a refused-for-form launch books no failed try; a failure of substance still does
     ok = ok and MD.card_look_refusal_spends(why_l) is False and MD.card_look_refusal_spends("judge service exited 1")
-    return ok, (calls, dry, [(l, r, u, w[:400], rc, [e[:400] for e in errors]) for l, r, u, w, rc, errors in out])
+    return ok, (file_rc, file_text[:400], calls, dry,
+                [(l, r, u, w[:400], rc, [e[:400] for e in errors]) for l, r, u, w, rc, errors in out])
 
 
 def main():
