@@ -84,6 +84,7 @@ A row with an open ledger item names it.
 | A Designer run left files in the bench clone that blocked publishing | 1 | Open: `RIMMANDRAKE_LAND_DESIGNER_OWNER_SHARD_ITEMS_WITH_HARVEST` |
 | The Designer asked for gaps a later judge had superseded | 1 | Open: `RIMMANDRAKE_CLEAR_PENDING_DECISION_ON_ACCEPT_ROUND_ONE_LINGERS` |
 | The tick ran over its beat and its publish was cut | 1 | Open: `RIMMANDRAKE_FIT_DISPATCH_TICK_IN_ITS_BEAT` |
+| A mod added to the advancing list by a settings edit | 1 | Not built: which mods advance is a choice made on purpose (LeaningScrub, 2026-12-09); the pipeline has no rule to learn from it |
 
 ## Not built, and why, in one place
 
