@@ -72,7 +72,11 @@ SPARK_X = 12                            # cells in from the west edge: room behi
 ROW_STEP = 10                           # candidate spark rows, every 10 cells, HALF_W off the north and south edges
 FUEL_ROWS = 50                          # map rows per jawa/list_things read of the plants (live 2026-11-27: 5 reads, 2.8 s)
 FUEL_LIMIT = (DAY_REACH + 1) * FUEL_ROWS      # one plant a cell at most: a read never truncates (isCompleteList is checked too)
-CAPTURE_HOURS = (1, 6, 12, 24)          # one capture of the burn per quarter day, and the hour-1 spark
+CAPTURE_HOURS = (1, 2, 4, 6, 8, 12, 16, 20, 24)   # the hour-1 spark, then the burn every 2 hours to the 8th, every 4 after, and
+                                        # the end. Visit 1 (fcr_c6, fcr_c7, 2026-12-10): at the shipped pace the head reaches
+                                        # the corridor's end at hour 10, so (1, 6, 12, 24) gave the judge 1, 6 and the end
+                                        # frame only, taken after the head had left the map: two fresh judges split YES/NO
+                                        # on near-identical runs. The judge sees the front's travel, not one jump
 SHOT_PX = 1500                          # a capture's long side at most (the agents' image limit), above PPC_FLOOR
 PPC_FLOOR = 10                          # MEASURED: the game will not zoom out past about 8.3 px per cell (fcr_c4, 2026-12-10:
                                         # a 6 px/cell ask of the whole corridor read 8.3 twice and stopped the burn at hour

@@ -234,3 +234,16 @@ START c2bl3 2026-12-10 17:47:58
 DONE burn_line@burn_line_c3 reload_rc=0 rc=1 1470s 18:12:28
 DONE PYRE_PLANT_SHARE_FLOOD=1:burn_line@burn_line_c3_plant reload_rc=0 rc=1 1956s 18:45:04
 END c2bl3 2026-12-10 18:45:04
+START fcr_c6 2026-12-10 19:31:20
+DONE PYRE_PLANT_FCR_VANILLA_FIRE=1:+fire_catches_and_runs@fcr_c6_plant reload_rc=skipped rc=2 7s 19:31:27
+END fcr_c6 2026-12-10 19:31:27
+START fcr_c6 2026-12-10 19:34:19
+DONE PYRE_PLANT_FCR_VANILLA_FIRE=1:fire_catches_and_runs@fcr_c6_plant reload_rc=0 rc=1 185s 19:37:24
+END fcr_c6 2026-12-10 19:37:24
+START fcr_c6r 2026-12-10 19:37:39
+DONE fire_catches_and_runs@fcr_c6 reload_rc=0 rc=1 375s 19:43:54
+DONE fire_catches_and_runs@fcr_c7 reload_rc=0 rc=1 377s 19:50:11
+END fcr_c6r 2026-12-10 19:50:11
+START fcr_c8 2026-12-10 19:54:47
+DONE fire_catches_and_runs@fcr_c8 reload_rc=0 rc=1 403s 20:01:30
+END fcr_c8 2026-12-10 20:01:30
