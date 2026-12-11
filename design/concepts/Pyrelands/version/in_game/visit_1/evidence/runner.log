@@ -193,3 +193,44 @@ START c2venom2 2026-12-10 14:16:56
 DONE PYRE_PLANT_VENOM_WAITOUT_SHORT=1:flamefang_venom@venom_c3_plant reload_rc=0 rc=1 80s 14:18:16
 DONE flamefang_venom@venom_c3 reload_rc=0 rc=1 186s 14:21:22
 END c2venom2 2026-12-10 14:21:22
+START c2long 2026-12-10 14:25:12
+DONE fire_catches_and_runs@fcr_c2 reload_rc=0 rc=1 624s 14:35:36
+DONE fire_catches_and_runs@fcr_c3 reload_rc=0 rc=1 606s 14:45:42
+DONE PYRE_PLANT_FCR_SHIPPED_AT_MIN=1:fire_catches_and_runs@fcr_c2_plant reload_rc=0 rc=1 473s 14:53:35
+DONE burn_line@burn_line_c2 reload_rc=0 rc=1 2146s 15:29:21
+DONE PYRE_PLANT_SHARE_FLOOD=1:burn_line@burn_line_c2_plant reload_rc=0 rc=1 1832s 15:59:53
+END c2long 2026-12-10 15:59:53
+START c2flood 2026-12-10 16:00:42
+DONE FLOOD_CASE=base:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_base reload_rc=0 rc=0 111s 16:02:33
+DONE FLOOD_CASE=movingoff:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_movingoff reload_rc=0 rc=0 141s 16:04:54
+END c2flood 2026-12-10 16:04:54
+START c2flood2 2026-12-10 16:05:22
+DONE FLOOD_CASE=windoff:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_windoff reload_rc=0 rc=0 398s 16:12:00
+DONE FLOOD_CASE=pacemin:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_pacemin reload_rc=0 rc=0 205s 16:15:25
+END c2flood2 2026-12-10 16:15:25
+START c2fcr 2026-12-10 16:20:37
+DONE fire_catches_and_runs@fcr_c4 reload_rc=0 rc=1 709s 16:32:26
+DONE fire_catches_and_runs@fcr_c5 reload_rc=0 rc=1 732s 16:44:38
+DONE PYRE_PLANT_FCR_SHIPPED_AT_MIN=1:fire_catches_and_runs@fcr_c4_plant reload_rc=0 rc=1 736s 16:56:54
+END c2fcr 2026-12-10 16:56:54
+START c2t17 2026-12-10 16:59:47
+STOPPED at burn_comes_from_upwind@upwind_c17: reload_rc=1 16:59:48
+START c2t17b 2026-12-10 17:00:31
+STOPPED at burn_comes_from_upwind@upwind_c17: reload_rc=1 17:00:41
+START c2t17c 2026-12-10 17:02:20
+DONE burn_comes_from_upwind@upwind_c17 reload_rc=0 rc=1 31s 17:02:51
+DONE one_ash_one_smoke_harm@oneash_c17 reload_rc=0 rc=1 80s 17:04:11
+END c2t17c 2026-12-10 17:04:11
+START c2wfree 2026-12-10 17:09:40
+DONE FLOOD_CASE=weatherfree:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_weatherfree reload_rc=0 rc=0 835s 17:23:35
+END c2wfree 2026-12-10 17:23:36
+START c2wfree2 2026-12-10 17:25:31
+DONE FLOOD_CASE=weatherfree:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_weatherfree reload_rc=0 rc=0 855s 17:39:46
+END c2wfree2 2026-12-10 17:39:46
+START c2st 2026-12-10 17:41:00
+DONE FLOOD_CASE=storyteller:script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/flood_probe.py@flood_storyteller reload_rc=0 rc=0 201s 17:44:21
+END c2st 2026-12-10 17:44:21
+START c2bl3 2026-12-10 17:47:58
+DONE burn_line@burn_line_c3 reload_rc=0 rc=1 1470s 18:12:28
+DONE PYRE_PLANT_SHARE_FLOOD=1:burn_line@burn_line_c3_plant reload_rc=0 rc=1 1956s 18:45:04
+END c2bl3 2026-12-10 18:45:04

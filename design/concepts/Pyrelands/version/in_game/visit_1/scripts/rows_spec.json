@@ -921,5 +921,35 @@
    "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
   ],
   "note": "ArchSmall on the check's own tier (17 mods, all five DLC), fixture v030t17 (tile 190)."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_c3",
+  "site": "fixture",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start; for the share's wind-on days handed back to the biome (storyteller Cassandra/Peaceful, the decider's own roll: black rain at once), the wind-off control on the start save's held Clear (4b41da3c82)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "judges": [
+   {
+    "file": "judges/burn_line_c3.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "repair": {
+   "class": "SITE",
+   "commit": "4b41da3c82",
+   "planted": {
+    "plant": "PYRE_PLANT_SHARE_FLOOD=1 (the wind-on arm keeps the site's held Clear: nothing ends the burn, burn_line_c2's state)",
+    "command": "PYRE_PLANT_SHARE_FLOOD=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_burn_line_c3_plant.json"
+   }
+  },
+  "note": "ArchSmall, continuation 2, same sitting and build as the planted run: burn_line_walks_hourly PASS, burn_line_burned_share PASS (wind on 0.19 -> 0.47 by day 1, 0.473 at day 4, limit 0.50: a thin margin; wind-off control 0.86), burn_line_off_control PASS; planted burn_line_c3_plant burned_share FAIL (0.96). Fresh GPT judge on 4 hourly and 4 day-end captures (scripts/judge_burnline.py): VERDICT YES, FLOOD NO, STANDS STILL NO, high. Repairs: 34dcb78552 (shelter), 4b41da3c82 (the biome's weather for the share's days)."
  }
 ]

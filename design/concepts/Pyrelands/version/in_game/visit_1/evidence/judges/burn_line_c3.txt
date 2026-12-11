@@ -1,0 +1,2 @@
+VERDICT: YES / FLOOD: NO / STANDS STILL: NO / CONFIDENCE: high
+WHY: The flames form a moving boundary between dense grass and cleared, darkened ground, leaving a burned trail behind them. Later whole-map views show localized burn scars with vegetation returning, rather than fire covering the entire map or remaining fixed in place.

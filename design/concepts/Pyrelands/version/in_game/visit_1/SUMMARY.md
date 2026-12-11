@@ -24,49 +24,49 @@ Continuation (run rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-179
 - Pipeline fault fixed: bare ./game read 1.7's RimWorld.exe as NOT RUNNING and corrected the record to DOWN (rimflow/probe.py, cd3b06db02, selftest red then green).
 
 
+Continuation 2 (run rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796937741, 2026-12-10 13:25-19:00 PST,
+ArchSmall; ArchBig was held by another run):
+
+- 13:45 PST: SITE repairs offline, test first (34dcb78552): burn_line walls the site's colonists into R6_SHELTER (sealed steel
+  room on PAD_SLEEP, a fire pad, on a firebreak, stocked); fire_catches shelters them east of the corridors' band and clears
+  the best pawn-free corridor's ruins cell by cell. Its _offsite change was taken back out (c57ae3ce87): _offsite runs inside
+  _comp, so build_match read it as touching all 30 checks (polish.md records the fix for after the visit). Fresh reads of
+  cd3b06db02, 8494cfe127, b976f869bd and 34dcb78552 done, each with its reader's repair landed.
+- 14:20 PST: sc_flamefang_venom. venom_c2 and its plant read RESTART again: a probe showed jawa/colonists_every_map lists
+  corpses, so an earlier patient's corpse read as a colonist off the map. The wait-out now takes the earlier rows' patients
+  off the map first (c335543060). Same sitting: planted venom_c3_plant FAIL (venom still present at the tenth read), real
+  venom_c3 PASS (every row).
+- 14:55-16:57 PST: sc_fire_catches_and_runs. Staging holds now (clean row 70), but no real run reached its verdict:
+  captures at the map edge (x = -1, fixed 541fd6ea69; then the edge zoom 8.3 px/cell), and an unread downed pawn. The planted
+  run reached its verdict and FAILed only on 'fire on a cell no carry reached' (Ignition's edge backs upwind by design) while
+  its head clause saturates (pace 0.25 already reaches the corridor's end): the check is wrong for 0.3.0's fire, not repaired
+  here (row fcr_c5: unrepaired, owner this item).
+- 15:29-18:45 PST: sc_burn_line_walks. burn_line_c2 (colonists sheltered) read the share FAIL: 0.81 of the open ground by
+  day 1. One-day probes, one change each (scripts/flood_probe.py, evidence/flood_*.json): moving fire off 0.09; Ignition
+  wind off 0.55 by half a day; firePace 0.25 0.23 and growing; weather unlocked, and unlocked + the decider's roll: still
+  Clear, 0.95-0.97; storyteller Cassandra/Peaceful + the roll: ash drift, ash fall, fires 1,069 -> 2, 0.127 at the day. Cause:
+  the site's Tutor storyteller makes ChooseNextWeather return Clear (TutorSystem.TutorialMode), so the biome's own end of a
+  big fire (black rain x15 while a large fire burns) never came. Scene repaired (4b41da3c82): the share's wind-on days run on
+  the biome's weather; the wind-off control keeps the held Clear and must flood. Same sitting: planted burn_line_c3_plant
+  (held Clear) share FAIL 0.96; real burn_line_c3 PASS (0.473 at most; control 0.86), hourly watch PASS, fresh GPT judge on
+  the captures YES. A map-gap experiment on Ignition's kernel model (scripts/flood_gap_model.py) is kept as the record of a
+  route not taken.
+- 17:00 PST: sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm on their own 17-mod tier (fixture v030t17 built on that
+  list, gate B CLEAN; the 20-mod fixture refuses that list): both PASS.
+
 ## Result [measured]
 
-38 of 41 stage-6 checks stand PASS in their newest row (ArchBig, tier pyrelands, 20 mods, all five DLC; the table lost
-sc_fire_walks_with_wind). build_match on the walk build baa256ee4a: 39 count, 2 to run (sc_burn_comes_from_upwind and
-sc_one_ash_one_smoke_harm PASS here, but on the 20-mod list, not their own tier's 17-mod list; the SteveDesktop lane refuses
-them: no program reads their verdict there). 3 do not stand PASS: sc_burn_line_walks and sc_fire_catches_and_runs (scene
-repairs owed), sc_flamefang_venom (repaired, real PASS, planted reading not yet shown).
-
-## Mod faults fixed in this continuation
-
-| fault | cause | fix | red / green |
-|---|---|---|---|
-| a burrowed ashwallow downed by smoke (sc_ashwallow, 2 calm-site sightings) | Ignition Breathing.ReadGear read protection only when p.apparel != null; RM_Burrowed declared none | 1870276283, c05f905e72, 3173039dc2 (Ignition + Pyrelands) | check_verdict burrow_r3 rc 1 (57744f6720); burrow_red rc 1 (1870276283, strengthened check); burrow_green2 rc 0 (3173039dc2) |
-| no scorch-fruit stands after a burn (sc_scorchfruit, scorch_fruit_seed, 4 sightings) | Ignition MarkBurned vanished every non-tree plant on a spent cell, fire-born pods included | ef09a9b4ad, baa256ee4a (Ignition) | check_verdict scorch_r3 rc 1 (3173039dc2); scorch_green2 rc 0 (baa256ee4a) |
-
-Fresh reader of these fixes: the steward's run (fix_reviews.jsonl). Ignition is at its blind challenge; its own pipeline
-reruns what the Breathing.cs and Fire.cs changes touch.
-
-## Mod fault fixed in the sitting
-
-| fault | cause | fix | red / green |
-|---|---|---|---|
-| smoke weather never choked anyone (sc_smoke_weather_chokes, sc_one_ash_one_smoke_harm, 3 runs) | Smoke.xml declared Ignition weather smoke 0.65 every 18 cells: ~0.013 at head height, under Ignition's AvoidHarm 0.05 where lungs clear faster than haze adds | 57744f672020: 1.0 every 9 cells (experiments 0.65/18, 3.0/18, 1.0/9, one change each) | check_verdict.py rc 1 on swc_r3, oneash_r2 (build 03f6cb6577b); rc 0 on swc_fix2, oneash_fix2 (57744f672020) |
-
-Fresh reader of 57744f672020: the steward's run (fix_reviews.jsonl).
-
-## Harness and site repairs (pipeline-side, not the mod)
-
-- SITE: northstar_site.settle_site lit the opening front on every fixture reload (fireClockEnabled on for the settle ticks); on 0.3.0's fire a site-wide wildfire. Held off and restored; b976f869bd (the first landing 5826c85823 was ejected for a restore leak on throw, repaired); T_SITE red seen (27838604dc).
-- HARNESS: preflight_pyrelands gate A read LOCALLOW Player.log and dated the game by a RimWorldWin64 process 1.7 lacks; validation.mapgen_log read LOCALLOW Player.log. Fixed test-first (b976f869bd).
-- SITE: the registered site visit5 held a stale drug-policy entry for RM_RimeNoduleEuphoric; rebuilt as NS_Pyrelands_site_1_417df172fdb5_v030 (tile 4326) on current defs; TerminalBiomes item RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES.
-- Fresh reader of b976f869bd: COULD NOT LOOK at 08:20 (Codex waits for Archmagi load room; Gemini at the load line); owed.
-- SITE (8494cfe127): flamefang_venom and roofed_grass_declines hold the suite's fire set off (_isolate, under teardown); the visit fixture's fire switches start a Burn about tick 802,000 (evidence/stall_probe.json). roofed_grass_declines' TorchLamps stand only while a capture is taken (Ignition hearth sparks). Planted readings: rgd_rep3_plant (PYRE_PLANT_RGD=mass_kill) FAIL; real rgd_rep4 PASS. Venom: real venom_rep2 PASS; planted PYRE_PLANT_VENOM_WAITOUT_SHORT read venom 0.30 at the tenth day (a FAIL) but the harness's off-site colonist count turned the row into a RESTART (venom_rep4_plant): not counted.
-- HARNESS: scorchfruit_fire_born and fire_tick_effects note the burn's timeline (pods and fires, pad and map, every 500 ticks); fire_tick_effects' PYRE_SF_SPAWN_DIAG reads pods' and their cells' Fires' spawnedTick (off by default); burrowers holds "health unchanged after" (any hediff the fire adds but RM_Burrowed FAILs, red on 1870276283).
-- Pipeline (cd3b06db02): rimflow/probe.py read RimWorld 1.7's RimWorld.exe as not running (bare ./game corrected the record to DOWN while ArchBig ran); selftest_probe.py red then green. selftest_stage6_checks.py holds the removed wind spec itself (b7b2be95dd). Fresh read of cd3b06db02: COULD NOT LOOK at 13:00 (Codex waits for load room; Gemini over the load line at 28.8); owed.
+40 of 41 stage-6 checks stand PASS in their newest row (ArchBig and ArchSmall, tier pyrelands 20 mods, and the 17-mod tier
+for sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm; all five DLC). One does not: sc_fire_catches_and_runs
+(UNMEASURED; its check is wrong for Ignition's edge kernel and is owed by this item).
 
 ## Open, for the continuation (LEFT OPEN)
 
-- sc_burn_line_walks: burned_share RESTART (burn_line_1): the four-day front reaches the site's colonists; the scene must keep them out of the burn (a sealed roofed room on a firebreak, or off the front's path). Hourly captures' judge owed. The fixture's own Burn (2,420 fires by tick 835,000, strange.jsonl) is this bar's question.
-- sc_fire_catches_and_runs: the rebuilt registered site has no spark corridor clear of pawns and ruins (19 rows, 0 clean); repair the corridor search or stage on the fixture, with a planted reading.
-- sc_flamefang_venom: show the repaired scene's planted FAIL: _offsite counts all-maps colonists minus the current map's, and a carried or despawned patient likely reads off-site (venom_rep, venom_w, venom_rep3_plant, venom_rep4_plant); repair that count, then run PYRE_PLANT_VENOM_WAITOUT_SHORT=1 (must FAIL) and the real chain (PASS) in one sitting.
-- sc_burn_comes_from_upwind, sc_one_ash_one_smoke_harm: PASS on the 20-mod list (upwind_w, oneash_w); build_match wants their own tier (mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor, 17 mods). The SteveDesktop lane refuses them (no program reads their verdict there); run them on an Arch game swapped to that tier, on a site that list loads.
-- Fresh reads owed (COULD NOT LOOK on load): cd3b06db02 (probe.py), 8494cfe127 (scene repairs), b976f869bd. The Ignition and Pyrelands mod fixes' reader is the steward (fix_reviews.jsonl).
+- sc_fire_catches_and_runs: rebuild the check on Ignition's kernel: 'fire on a cell no carry reached' must allow the edge's
+  slow upwind backing; the head clause must tell a slow build from the shipped one before the corridor's end (a shorter
+  window, or the head at a fixed hour); the edge capture zoom (fcr_c4). Then a planted reading (PYRE_PLANT_FCR_SHIPPED_AT_MIN)
+  and real runs (kind B, 2 of 3).
+- After the visit is decided: land polish.md's two held harness fixes (_offsite by mapIndex and living rows; play_zoom clamp).
 
 ## Owed cases
 
@@ -87,7 +87,7 @@ ArchBig's Saves backed up first: D:\ClaudeWork\backups\rimmandrake\archbig_saves
 
 ## Exit
 ```
-ingame_rows: {sc_burn_line_walks: unmeasured, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: unmeasured, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass}
+ingame_rows: {sc_burn_line_walks: pass, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: pass, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass}
 strange_open: 0
 savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED.rws
 exit_met: false
