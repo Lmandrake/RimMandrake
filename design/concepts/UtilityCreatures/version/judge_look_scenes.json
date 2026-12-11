@@ -1,7 +1,7 @@
 {
   "mod": "UtilityCreatures",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json), on the walk saves UtilityCreatures_0.1.0_walk_v1 and _walk_v2 (same layout; v2 is the final build's) that design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py stages on a fresh 250 x 250 quick-test map (Stage 6 visit 1, ArchBig): walk_nature is the walled yard of sc_left_to_nature after two game days (station N1 AFTER, centre 165,125: loose digger and feller, a tiled pen north-east, a wild-ground pen south-east) beside its START twin 70 cells south (centre 165,55, no animal); walk_beasts is the command stations' animals (centre 85,125): the trained feller in its pen, the trained and untrained diggers, the untrained feller, a megavole and a muffalo for scale and look. walk_nature reads the things of the AFTER halves only and shows its START twin as pictures: the four thing lists of the walled yard measured 126,245 characters (walls about 186 rows a half) against judge_beside's look packet guard of 120,000 (2026-12-10, walk_v2 on ArchBig); the AFTER halves read 65,197.",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from test_table.json), on the walk saves UtilityCreatures_0.1.0_walk_v1 and _walk_v2 (same layout; v2 is the final build's) that design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py stages on a fresh 250 x 250 quick-test map (Stage 6 visit 1, ArchBig): walk_nature is the walled yard of sc_left_to_nature after two game days (station N1 AFTER, centre 165,125: loose digger and feller, a tiled pen north-east, a wild-ground pen south-east) beside its START twin 70 cells south (centre 165,55, no animal); walk_beasts is the command stations' animals (centre 85,125): the trained feller in its pen, the trained and untrained diggers, the untrained feller, a megavole and a muffalo for scale and look. walk_nature reads the things of the AFTER halves only and shows its START twin as pictures: the four thing lists of the walled yard measured 126,245 characters (walls about 186 rows a half) against judge_beside's look packet guard of 120,000 (2026-12-10, walk_v2 on ArchBig); the AFTER halves read 65,197. walk_stations (added 2026-12-11 for the fresh judge's read of every station of walk_v6 as staged by walk_stage.py: stations 1 to 4 as the user finds them, the AFTER and START yards as pictures; station 7 is a note sign for the Options page and nothing a picture decides). The five effect bars of the command stations (what one drag does) are decided by the visit's live scenes, not by this look.",
   "scenes": {
     "walk_nature": {
       "bars": [
@@ -63,6 +63,88 @@
       "state_reads": [
         "map",
         "beasts"
+      ]
+    },
+    "walk_stations": {
+      "bars": [
+        "clear_trees",
+        "dig_pit",
+        "refused_at_drag",
+        "trained_command",
+        "two_beasts",
+        "inv_two_new_species",
+        "digger_nature",
+        "feller_nature",
+        "pen_holds"
+      ],
+      "captures": {
+        "s1_clear_trees": [
+          69,
+          122,
+          12,
+          12
+        ],
+        "s2_dig_a_pit": [
+          85,
+          122,
+          10,
+          7
+        ],
+        "s3_refused_at_the_drag": [
+          93,
+          122,
+          8,
+          7
+        ],
+        "s4_button_and_animals": [
+          72,
+          116,
+          17,
+          7
+        ],
+        "s5_nature_after": [
+          146,
+          106,
+          39,
+          39
+        ],
+        "s6_nature_start": [
+          146,
+          36,
+          39,
+          39
+        ]
+      },
+      "capture_with": "screen",
+      "ppc": 48,
+      "thing_reads": {
+        "t1_clear_trees": {
+          "rect": "s1_clear_trees",
+          "members": [
+            "def",
+            "label"
+          ]
+        },
+        "t2_dig_a_pit": {
+          "rect": "s2_dig_a_pit",
+          "members": [
+            "def",
+            "label"
+          ]
+        },
+        "t4_button_and_animals": {
+          "rect": "s4_button_and_animals",
+          "members": [
+            "def",
+            "label"
+          ]
+        }
+      },
+      "state_reads": [
+        "map",
+        "t1_clear_trees",
+        "t2_dig_a_pit",
+        "t4_button_and_animals"
       ]
     }
   }
