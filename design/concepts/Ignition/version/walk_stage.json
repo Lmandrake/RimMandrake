@@ -1,6 +1,6 @@
 {
   "mod": "Ignition",
-  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6. From the next rebuild the walk also stages sc_red_sun's broad pall aloft (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his decision at the walk). The map has one sky, so the pall warms the sky over every station from about 300 ticks after the save loads and clears after +4800. The rebuild adds the station 'Red sky' (bar red_sun) with the rect that its grid key reports; it is not listed here before a build places it. The rebuild loads IGNITION_0.1.0_WALK after the scene run (the scene writes it at +600 and clears its stations at the scenario's end; visit 3, 2026-12-05: the kept REBUILT save was bare).",
+  "why": "Pinned 2026-12-04 (visit 1) to the walk save IGNITION_0.1.0_WALK: the stations of dn_turn_north on the dense stage map (200 x 200), kept at +600 by src/RimMandrake/Ignition/northstar/walk_turn_north.py. The walk bar is whole_fire; the other bars are decided at Stage 6. From the next rebuild the walk also stages sc_red_sun's broad pall aloft (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his decision at the walk). The map has one sky, so the pall warms the sky over every station from about 300 ticks after the save loads and clears after +4800. The rebuild adds the station 'Red sky' (bar red_sun) with the rect that its grid key reports; it is not listed here before a build places it. The rebuild loads IGNITION_0.1.0_WALK after the scene run (the scene writes it at +600 and clears its stations at the scenario's end; visit 3, 2026-12-05: the kept REBUILT save was bare). Red sky moved to (121, 55) on 2026-12-11: the stage map's allocator placed sc_red_sun there once sc_incoming_fire_upwind joined the walk (members.sc_red_sun.origin [121, 55] in the 10:16 PST rebuild's readings.json); the hand-pinned (65, 55) showed the incoming-fire station. Each station's `holds` names a def its scene stages there, so a stale rect stops the stage (walk_stage.py, step stations).",
   "save": "IGNITION_0.1.0_WALK_LABELLED",
   "rebuild": {
     "steps": [
@@ -31,7 +31,10 @@
       "bars": [
         "whole_fire"
       ],
-      "look": "A grass bank (x 117..131) lit at (121, 12) burns east toward a gravel break (x 132..133); the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: open entry; B: shut entry, door on the far side), and sweep the ash mound over the marked steel stack after the fall ends."
+      "look": "A grass bank (x 117..131) lit at (121, 12) burns east toward a gravel break (x 132..133); the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: open entry; B: shut entry, door on the far side), and sweep the ash mound over the marked steel stack after the fall ends.",
+      "holds": [
+        "Door"
+      ]
     },
     {
       "name": "Plumes",
@@ -45,7 +48,10 @@
         "plumes",
         "shelter"
       ],
-      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns."
+      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
+      "holds": [
+        "RM_IgnitionFixture_TarSmoke"
+      ]
     },
     {
       "name": "Ash",
@@ -58,12 +64,15 @@
       "bars": [
         "ash"
       ],
-      "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; marked stacks under the fall, grass and a seedling. Let it settle, then sweep to recover the stacks."
+      "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; marked stacks under the fall, grass and a seedling. Let it settle, then sweep to recover the stacks.",
+      "holds": [
+        "Wall"
+      ]
     },
     {
       "name": "Red sky",
       "rect": [
-        65,
+        121,
         55,
         30,
         20
@@ -71,7 +80,10 @@
       "bars": [
         "red_sun"
       ],
-      "look": "A broad pall of smoke aloft from about +300 ticks after the save, thick from about +1800 to +4200, then gone; the map has one sky, so the pall warms the sky over every station. The water reference is two 7 x 7 pools of shallow water in this station: the right pool (cells x 83-89, z 58-64) is in full sun, the left pool (x 68-74, z 58-64) is under an invisible test shade (no roof, no sun on it). Compare the two pools while the pall is thick: only the sunlit right pool takes a warm amber-to-red glint, and it fades back as the pall clears; the left pool takes only the sky's tint that the whole map takes. While the sky is tinted, the 'smoky sky' condition shows at the bottom right of the screen, above the weather and the temperature. Decide how red the whole sky should go (Conductor act ct_000614)."
+      "look": "A broad pall of smoke aloft from about +300 ticks after the save, thick from about +1800 to +4200, then gone; the map has one sky, so the pall warms the sky over every station. The water reference is two 7 x 7 pools of shallow water in this station: the right pool (cells x 139-145, z 58-64) is in full sun, the left pool (x 124-130, z 58-64) is under an invisible test shade (no roof, no sun on it). Compare the two pools while the pall is thick: only the sunlit right pool takes a warm amber-to-red glint, and it fades back as the pall clears; the left pool takes only the sky's tint that the whole map takes. While the sky is tinted, the 'smoky sky' condition shows at the bottom right of the screen, above the weather and the temperature. Decide how red the whole sky should go (Conductor act ct_000614).",
+      "holds": [
+        "RM_IgnitionFixture_ShadeCanopy"
+      ]
     }
   ]
 }

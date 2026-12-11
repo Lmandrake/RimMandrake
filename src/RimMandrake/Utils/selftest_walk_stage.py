@@ -376,6 +376,51 @@ def t_an_empty_stage_is_not_ready():
     check("an_unread_station_does_not_count_as_empty", unread.get("reached") == "hostiles", str(unread))
 
 
+def t_a_station_holds_what_its_scene_staged():
+    # Ignition visit 1 (2026-12-11): walk_stage.json pinned the Red sky station at (65, 55); after sc_incoming_fire_upwind
+    # joined the walk map the allocator put red_sun at (121, 55), and the station showed the incoming-fire station's
+    # grass and fires instead of the two water pools. A station's `holds` names defs its scene stages in its rect.
+    st = [{"name": "a", "rect": [1, 1, 10, 10]}, {"name": "sky", "rect": [65, 55, 30, 20], "holds": ["RM_Canopy"]}]
+    job = {"do": "stage", "action": "load", "save": "WALK", "stations": st, "mod": "M"}
+
+    def game(canopy):
+        base = _fake_game({"1,1,10,10": 3, "65,55,30,20": 12}, [], [])
+
+        def call(tool, **kw):
+            if tool == "jawa/list_things" and kw.get("defName"):
+                n = canopy.get((kw.get("rect"), kw["defName"]), 0)
+                if n is None:
+                    return {"success": False}
+                return {"success": True, "countMatched": n, "isCompleteList": True, "things": [{"def": kw["defName"]}] * n}
+            return base(tool, **kw)
+        return call
+
+    moved = _run_stage(job, game({}))
+    there = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): 1}))
+    unread = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): None}))
+    check("a_station_without_what_it_holds_is_not_ready",
+          moved.get("ok") is False and moved.get("step") == "stations" and "RM_Canopy" in str(moved.get("why"))
+          and "sky" in str(moved.get("why")), str(moved))
+    check("a_station_with_what_it_holds_goes_on", there.get("reached") == "hostiles", str(there))
+    check("an_unread_holds_count_decides_nothing", unread.get("reached") == "hostiles", str(unread))
+    bad = dict(json.load(open(W.config_path("Ignition"))) if os.path.exists(W.config_path("Ignition")) else {})
+    if bad:
+        bad["stations"] = [dict(bad["stations"][0], holds="RM_Canopy")]
+        d = tempfile.mkdtemp()
+        try:
+            p = os.path.join(d, "walk_stage.json")
+            with open(p, "w") as f:
+                json.dump(bad, f)
+            try:
+                W.load_config("Ignition", p)
+                refused = ""
+            except W.Stop as e:
+                refused = str(e)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+        check("holds_must_be_a_list_of_def_names", "holds" in refused, refused or "accepted")
+
+
 def t_a_rebuild_keeps_the_save_its_scene_wrote():
     # a rebuild step {"load": NAME} loads the save the scene itself wrote mid-run (walk_turn_north's EARLY_LOOK save at
     # +600), so the keeper is that state and not the cleared map at the scenario's end
@@ -785,7 +830,8 @@ def main():
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
-              t_an_empty_stage_is_not_ready, t_a_rebuild_keeps_the_save_its_scene_wrote,
+              t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,
+              t_a_rebuild_keeps_the_save_its_scene_wrote,
               t_each_station_gets_a_label, t_a_label_holds_look_test_now_and_open,
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,

@@ -148,6 +148,9 @@ def load_config(mod, path=None, root=REPO):
             if not (isinstance(s, dict) and str(s.get("name") or "").strip() and isinstance(r, list) and len(r) == 4
                     and all(isinstance(v, int) for v in r) and r[2] > 0 and r[3] > 0):
                 bad.append("station %d needs a name and rect [x, z, w, h]" % i)
+            h = s.get("holds") if isinstance(s, dict) else None
+            if h is not None and not (isinstance(h, list) and h and all(isinstance(d, str) and d.strip() for d in h)):
+                bad.append("station %d's `holds` must be a list of def names its scene stages in its rect" % i)
         names = [s.get("name") for s in st if isinstance(s, dict)]
         dup = sorted({n for n in names if names.count(n) > 1})
         if dup:
@@ -345,7 +348,8 @@ def joint_spec(specs):
 def grid_key(cfgs):
     """[(mod, walk_stage.json), ...] -> one row per station, {mod, n, name, rect}: the mods in the order named, the
     stations of one mod together. A subset can give each station's original number. By default the first is 1."""
-    return [{"mod": m, "n": s.get("number", i), "name": s["name"], "rect": list(s["rect"])}
+    return [dict({"mod": m, "n": s.get("number", i), "name": s["name"], "rect": list(s["rect"])},
+                 **({"holds": list(s["holds"])} if s.get("holds") else {}))
             for m, c in cfgs for i, s in enumerate(c["stations"], 1)]
 
 
@@ -398,7 +402,8 @@ def joint_config(cfgs, save=None):
     import walk_order
     posts = [p for m, c in cfgs if (p := walk_order.signpost(m, c))]
     return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild, "signposts": posts,
-            "stations": [{"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]} for r in rows]}
+            "stations": [dict({"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]},
+                              **({"holds": r["holds"]} if r.get("holds") else {})) for r in rows]}
 
 
 def joint_offer(stages):
@@ -1011,6 +1016,16 @@ def _stage(job, call, res, step):
             fail("stations", "every station is bare (no thing in any station rect): the save holds no staged scene%s" % (
                 "; a rebuild that runs its scene to the end clears it: load the save the scene wrote with a step "
                 "{\"load\": NAME}" if act == "rebuild" else ""))
+        # a station that names what its scene stages must hold it: a hand-pinned rect goes stale when the stage map's
+        # allocator moves the scene (Ignition visit 1, 2026-12-11: the Red sky rect showed the incoming-fire station)
+        for s in job["stations"]:
+            for d in s.get("holds") or []:
+                got = call("jawa/list_things", rect=",".join(str(int(v)) for v in s["rect"]), defName=d, limit=1)
+                n = got.get("countMatched") if got.get("success") is not False else None
+                if n == 0 and isinstance(n, int):                                    # a count not read decides nothing
+                    fail("stations", "station %s holds no %s in its rect %s: the rect is not where its scene staged it; "
+                         "read the scene's origin in the rebuild's readings.json (members.<scene>.origin) and fix the "
+                         "rect in walk_stage.json" % (s["name"], d, s["rect"]))
         step("stations", "things per station: %s" % held)
         k = call("jawa/kill_hostiles", destroyCorpses=True)
         if k.get("success") is False:

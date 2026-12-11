@@ -46,7 +46,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 
 - **a-mod-with-two-files.** `<Mod>` with `design/concepts/<Mod>/version/small_list.json` (a modset_builder tier) and
   `design/concepts/<Mod>/version/walk_stage.json`: `save` (the walk save's name, no `.rws`), `stations` (`name`, `rect` =
-  x, z, w, h, and optional `number` for a subset of the walk), and optional `rebuild` (`steps`:
+  x, z, w, h, optional `number` for a subset of the walk, and optional `holds`: def names its scene stages in the
+  rect), and optional `rebuild` (`steps`:
   `{run: <repo path of a python.exe script>, args}` or `{ticks: N}`;
   `save_as`). `{out}` in an arg is the capture folder.
 - **a-game-name.** `--game` ArchBig or ArchSmall, in any letter case.
@@ -79,6 +80,12 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   every station reads a measured 0 things the stage is NOT READY at step `stations` (a count that was not read decides
   nothing). Measured 2026-12-05 (Ignition visit 3): the rebuild kept the map that its scene had cleared at the
   scenario's end, and a judge's look found bare ground at every station.
+- **a-station-holds-what-its-scene-staged.** A station with `holds` is read for each def it names in its rect
+  (jawa/list_things with defName); a measured 0 makes the stage NOT READY at step `stations`, naming the station,
+  the def and the rect (a count that was not read decides nothing). A joint walk keeps each station's `holds`.
+  Measured 2026-12-11 (Ignition visit 1): the hand-pinned Red sky rect (65, 55) showed the incoming-fire station
+  after the stage map's allocator put sc_red_sun at (121, 55). Test: `selftest_walk_stage.py`
+  (a_station_holds_what_its_scene_staged).
 - **a-rebuild-keeps-the-save-its-scene-wrote.** A rebuild step `{"load": "<save>"}` loads a save that an earlier step
   wrote (a scene's mid-run keeper), so the rebuilt keeper is that state; an empty name is refused, and a joint walk
   refuses a later mod's load step (it would erase the stations of the mods before it).
