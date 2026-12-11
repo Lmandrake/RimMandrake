@@ -70,6 +70,11 @@ def main():
         NV.apply_plan(plan, "his words", lambda argv: ran.append(argv) or 0, dry_run=True, root=root)
         check(len(ran) == 2 and all("--dry-run" in a for a in ran) and all("--owner-said" in a for a in ran),
               f"a dry run passes --dry-run and his words to art.py install ({ran})")
+        ran = []
+        NV.apply_plan(plan, "", lambda argv: ran.append(argv) or 0, dry_run=True, root=root,
+                      per_ruling="R", why="w")
+        check(len(ran) == 2 and all("--per-ruling" in a and "--owner-said" not in a for a in ran),
+              f"the Conductor route passes --per-ruling and no words of his ({ran})")
         pick_map = root / "pick_map.json"
         pick_map.write_text(json.dumps(rows))
         installed = []
@@ -84,6 +89,8 @@ def main():
 
         with patch.object(NV, "REPO", root), patch.object(NV, "_run", install):
             rc = NV.main(["--map", str(pick_map), "--owner-said", "his words", "--apply"])
+        check(NV.main(["--map", str(pick_map)]) == 2 and NV.main(["--map", str(pick_map), "--per-ruling", "R"]) == 2,
+              "no authority, or a ruling with no --why, is refused")
         result = json.loads(pick_map.with_name("redraw_list.json").read_text())
         check(rc == 0 and installed == ["Textures/a.png"] and tgt["b"].read_bytes() == b"newer art",
               f"an edit during an earlier install survives ({installed})")
