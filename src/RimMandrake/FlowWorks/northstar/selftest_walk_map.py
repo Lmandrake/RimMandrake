@@ -79,9 +79,13 @@ big = [st for st in d.stations if st["shows"] == "complex_pit"][0]
 tiles = W.shot_tiles(big["rect"])
 check("can-fail: one capture of the big pit shows a cell under 40 px (the screen is 1351 px tall)",
       W.px_per_cell((big["rect"][0], big["rect"][1], big["rect"][2], big["rect"][3] + 1)) < W.MIN_PX)
-check("so the big pit is captured in tiles, each at >= 40 px a cell, covering it whole",
+x, z, width, height = big["rect"]
+expected_cells = {(cx, cz) for cx in range(x, x + width) for cz in range(z, z + height + 1)}
+captured_cells = [(cx, cz) for tx, tz, tw, th in tiles
+                  for cx in range(tx, tx + tw) for cz in range(tz, tz + th)]
+check("so the big pit is captured in tiles, each at >= 40 px a cell, covering each cell once",
       len(tiles) > 1 and all(W.px_per_cell(r) >= W.MIN_PX for r in tiles)
-      and sum(r[2] * r[3] for r in tiles) == big["rect"][2] * (big["rect"][3] + 1), tiles)
+      and set(captured_cells) == expected_cells and len(captured_cells) == len(expected_cells), tiles)
 _l, p2 = COV.walk_coverage(stations=[st for st in d.stations if st["shows"] != "hose"])
 check("can-fail: a principle with no station is caught", any("hose" in p and "no station" in p for p in p2), p2[:3])
 _l, p3 = COV.walk_coverage(not_on_walk={k: v for k, v in WP.NOT_ON_THE_WALK.items() if k != "ice_cuts_and_melts"})
@@ -345,6 +349,34 @@ with _tf.TemporaryDirectory() as _d:
     _np = _SWS.park_old(_d, "X_STAGED", "t1")
     check("an earlier staged save moves aside, whole, and the name is free",
           _np and os.path.exists(_np) and open(_np).read() == "old" and not os.path.exists(os.path.join(_d, "X_STAGED.rws")))
+
+# A failed copy can leave a truncated save visible to the game before staging even starts.
+with _tf.TemporaryDirectory() as _d:
+    from errno import ENOSPC
+    from pathlib import Path
+
+    _saves = Path(_d)
+    (_saves / (_SWS.CALM + ".rws")).write_bytes(b"calm site")
+    _base = _saves / "FW_WALKBASE_X_STAGED.rws"
+
+    def _copy_out_of_space(src, dst):
+        Path(dst).write_bytes(b"partial")
+        raise OSError(ENOSPC, "No space left on device")
+
+    with patch.dict(sys.modules, {
+        "game_instance": SimpleNamespace(a_saves_dir=lambda: _d),
+        "game_paths": SimpleNamespace(SAVES=_d),
+    }), patch.object(_SWS.shutil, "copyfile", side_effect=_copy_out_of_space), patch.object(
+        _SWS.subprocess, "run"
+    ) as _run:
+        try:
+            _SWS.main(["X_STAGED", _d])
+        except OSError as exc:
+            _copy_failed = exc.errno == ENOSPC
+        else:
+            _copy_failed = False
+    check("an interrupted calm-site copy is removed before staging",
+          _copy_failed and not _base.exists() and not _run.called, list(_saves.iterdir()))
 
 print("SELFTEST walk_map: %d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

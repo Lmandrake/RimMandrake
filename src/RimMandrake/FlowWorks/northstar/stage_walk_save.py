@@ -62,12 +62,12 @@ def main(argv):
     dst = os.path.join(SAVES, base + ".rws")
     if os.path.exists(dst):
         os.remove(dst)                                  # a crashed earlier run's copy
-    shutil.copyfile(src, dst)
-    print("calm site %s -> %s" % (src, dst), flush=True)
-    py = sys.executable
-    argv = [py, "-u", os.path.join(UTILS, "save_guard.py"), "run", "--current-slot", "none", "--target", name, "--",
-            py, "-u", os.path.join(HERE, "walk_map.py"), "--load", base, "--out", out, "--save-name", name]
     try:
+        shutil.copyfile(src, dst)
+        print("calm site %s -> %s" % (src, dst), flush=True)
+        py = sys.executable
+        argv = [py, "-u", os.path.join(UTILS, "save_guard.py"), "run", "--current-slot", "none", "--target", name, "--",
+                py, "-u", os.path.join(HERE, "walk_map.py"), "--load", base, "--out", out, "--save-name", name]
         return subprocess.run(argv).returncode
     finally:
         if os.path.exists(dst):
