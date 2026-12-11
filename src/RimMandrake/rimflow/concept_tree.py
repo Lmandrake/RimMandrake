@@ -691,6 +691,12 @@ def origin_shard(repo):
     or git failed). DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP: the Dispatcher judged a Designer run-now from ~/rm/dispatch
     while that clone was behind origin, and refused WAITING_OWNER with his answer already published. An owner event on
     origin is his word whether or not this working tree has pulled it yet. Cached per clone, keyed on origin/main's sha."""
+    held = origin_shard_bytes(repo)
+    return held.decode("utf-8", "replace") if held is not None else None
+
+
+def origin_shard_bytes(repo):
+    """origin_shard's bytes, undecoded, or None."""
     try:
         r = subprocess.run(["git", "-C", repo, "rev-parse", "--show-toplevel", "origin/main"], capture_output=True,
                            text=True, timeout=20)
@@ -704,29 +710,41 @@ def origin_shard(repo):
             # kept as bytes: the shard holds emoji, so its text is 4 bytes a character (62 MB of the Dispatch tick for
             # an 8 MB shard, 2026-11-29; RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)
             _ORIGIN_SHARD[key] = (sha, g.stdout if g.returncode == 0 else None)
-        held = _ORIGIN_SHARD[key][1]
-        return held.decode("utf-8", "replace") if held is not None else None
+        return _ORIGIN_SHARD[key][1]
     except (OSError, subprocess.SubprocessError):
         return None
 
 
+def _text_lines(data):
+    """The lines of utf-8 bytes as open(errors="replace") then str.splitlines() give them, decoded one line at a time:
+    a line holding an emoji is wide, the shard's other lines are not (the whole shard decoded at once is 4 bytes a
+    character, 82 MB of a tick for two copies of a 10 MB shard, 2026-12-11)."""
+    for piece in data.split(b"\n"):
+        yield from piece.decode("utf-8", "replace").splitlines()
+
+
 def owner_lines(*repos):
     """-> every OWNER.jsonl line any of `repos` holds, in its working tree or on its origin/main, each once (the shard
-    is append-only, so the union is the truest copy), or None when no copy is readable at all."""
+    is append-only, so the union is the truest copy), or None when no copy is readable at all. origin/main's copy is
+    not read line by line when the working tree's file begins with all of it (ends on a whole line): its lines are the
+    file's own."""
     seen, out, read = set(), [], False
     for repo in dict.fromkeys(r for r in repos if r):
-        texts = []
+        blobs = []
         try:
-            with open(os.path.join(repo, OWNER_SHARD), encoding="utf-8", errors="replace") as f:
-                texts.append(f.read())
+            with open(os.path.join(repo, OWNER_SHARD), "rb") as f:
+                blobs.append(f.read())
         except OSError:
             pass
-        texts.append(origin_shard(repo))
-        for t in texts:
-            if t is None:
-                continue
+        o = origin_shard_bytes(repo)
+        if o is not None:
+            if blobs and blobs[0].startswith(o) and (not o or o.endswith(b"\n")):
+                read = True
+            else:
+                blobs.append(o)
+        for b in blobs:
             read = True
-            for ln in t.splitlines():
+            for ln in _text_lines(b):
                 if ln.strip() and ln not in seen:
                     seen.add(ln)
                     out.append(ln)

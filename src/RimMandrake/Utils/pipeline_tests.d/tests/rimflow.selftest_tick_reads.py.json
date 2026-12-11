@@ -1,9 +1,21 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_tick_reads.py",
-  "seconds": 1,
+  "seconds": 5,
   "inputs": [
     "src/RimMandrake/rimflow/tick_reads.py",
-    "src/RimMandrake/rimflow/selftest_tick_reads.py"
+    "src/RimMandrake/rimflow/selftest_tick_reads.py",
+    "src/RimMandrake/rimflow/tick_scope.py",
+    "src/RimMandrake/rimflow/ledger_index.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/helper_checkpoint.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/concept_tree.py",
+    "src/RimMandrake/rimflow/conductor_assert.py",
+    "src/RimMandrake/rimflow/brief_text.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/Utils/modset_builder.py",
+    "src/RimMandrake/Utils/walk_twins.py"
   ],
   "_why": "the tick-reads instrument and its shared reads (design/specs/2026-12-11-dispatch-tick-reads/boundary.md)"
 }

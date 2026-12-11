@@ -1731,11 +1731,18 @@ def read(path=None):
 
 
 def read_clone(head):
-    """-> the WHOLE ledger of the clone whose frozen head is `head` (None: this one), as `read()` orders it."""
-    events = []
-    for f in ledger_files(head):
-        events.extend(_read_one(f))
-    return canonical_order(events)
+    """-> the WHOLE ledger of the clone whose frozen head is `head` (None: this one), as `read()` orders it. Inside a
+    tick scope (tick_scope.py) the files are parsed once while none changes, and every caller gets the same list: it
+    must not change it."""
+    files = ledger_files(head)
+    import tick_scope as TS
+
+    def make():
+        events = []
+        for f in files:
+            events.extend(_read_one(f))
+        return canonical_order(events)
+    return TS.kept(("ledger",) + tuple(os.path.abspath(f) for f in files), files, make)
 
 
 # A second `claim` on an item already held, landing within this many seconds of the
@@ -1787,14 +1794,37 @@ def _order_key(ev, canon):
 
 def canonical_order(events):
     """Reader invariant 2+3: collapse identical events, order by content, never by
-    position. Pure function; `read()` with no path is `canonical_order` of every file."""
-    seen = {}
-    for ev in events:
-        k = event_key(ev)
-        if k not in seen:
-            seen[k] = ev
-    return [ev for _, ev in sorted(((_order_key(ev, k), ev) for k, ev in seen.items()),
-                                   key=lambda t: t[0])]
+    position. Pure function; `read()` with no path is `canonical_order` of every file.
+
+    The order is `_order_key` (ts, tsn, subject, verb rank, seat, canonical JSON). Two identical events share every
+    field of that key, so the events are first sorted on the key without its canonical JSON, and the canonical JSON is
+    made only inside a run of events equal on the rest: the order and the collapse are the same, and the ledger's
+    canonical JSON is no longer held whole at once (278 MB of a 175 MB ledger's read, 2026-12-11;
+    design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    keyed = sorted(((_order_key(ev, ""), i) for i, ev in enumerate(events)), key=lambda t: t[0])
+    out = []
+    j, n = 0, len(keyed)
+    while j < n:
+        k = j + 1
+        while k < n and keyed[k][0] == keyed[j][0]:
+            k += 1
+        if k == j + 1:
+            out.append(events[keyed[j][1]])
+        else:       # a run equal on all but the canonical JSON: collapse identical ones (first kept), order by it
+            seen = {}
+            for _, i in sorted(keyed[j:k], key=lambda t: t[1]):
+                c = event_key(events[i])
+                if c not in seen:
+                    seen[c] = events[i]
+            out.extend(ev for _, ev in sorted(seen.items(), key=lambda t: t[0]))
+        j = k
+    return out
+
+
+def _interned(ev):
+    """-> ev with its keys interned: one copy of each field name across the ledger, not one per event (42 MB of a
+    175 MB ledger, 2026-12-11). The event is equal to the one parsed."""
+    return {sys.intern(k): v for k, v in ev.items()} if isinstance(ev, dict) else ev
 
 
 def _read_one(path):
@@ -1809,7 +1839,7 @@ def _read_one(path):
         if not line:
             continue
         try:
-            out.append(from_disk(json.loads(line)))
+            out.append(from_disk(_interned(json.loads(line))))
         except ValueError as e:
             # The shared lock above rules out a write caught mid-flight for
             # every OTHER writer in this module, but it cannot see one that
@@ -3286,6 +3316,31 @@ def replay(events=None, strict=False, path=None, observe=None):
     """
     if events is None:
         events = read(path)
+    import tick_scope as TS
+    shared = TS.active() and not strict and observe is None
+    if shared:      # inside a tick scope, the fold of the shared event list is made once (tick_scope.py)
+        for key, (st, v) in list(TS._KEPT.items()):
+            if key[0] == "ledger" and v is events:
+                got = TS.get(("world", key, len(events)))
+                if got is not None and got[0] == st:
+                    return got[1]
+                world = _replay_fresh(events, strict, observe)
+                TS.put(("world", key, len(events)), st, world)
+                TS.put(("world_of",) + key[1:], st, world)     # replay_clone's, kept after the events are let go
+                return world
+    return _replay_fresh(events, strict, observe)
+
+
+def replay_clone(head=None):
+    """-> replay(read_clone(head)): the World of the clone's whole ledger. Inside a tick scope the fold is made once and
+    kept while no ledger file changes, also after the scope lets the event list go (tick_scope.forget("ledger")): a
+    reader that needs only the World does not hold the events (150 MB of a 330 MB tick, 2026-12-11)."""
+    files = ledger_files(head)
+    import tick_scope as TS
+    return TS.kept(("world_of",) + tuple(os.path.abspath(f) for f in files), files, lambda: replay(read_clone(head)))
+
+
+def _replay_fresh(events, strict, observe):
     world = World()
     # the notices `_may` makes while folding history describe old events, never the caller's: each is let go as it is
     # made, or a long-lived reader keeps one copy of every historical override per replay (24 MB of the Dispatch tick,

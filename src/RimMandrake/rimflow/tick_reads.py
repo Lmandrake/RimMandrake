@@ -125,9 +125,16 @@ def one(root, trace, profile=0):
         import cProfile
         prof = cProfile.Profile()
         prof.enable()
+    import resource
     t1 = time.time()
+    c0 = resource.getrusage(resource.RUSAGE_SELF)
+    k0 = resource.getrusage(resource.RUSAGE_CHILDREN)
     rd = MD.tick(root, MD.load_cfg(), False)
     wall = time.time() - t1
+    c1 = resource.getrusage(resource.RUSAGE_SELF)
+    k1 = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu = (c1.ru_utime + c1.ru_stime) - (c0.ru_utime + c0.ru_stime)
+    cpu_children = (k1.ru_utime + k1.ru_stime) - (k0.ru_utime + k0.ru_stime)
     top = None
     if prof is not None:
         prof.disable()
@@ -141,10 +148,10 @@ def one(root, trace, profile=0):
         import tracemalloc
         peak = tracemalloc.get_traced_memory()[1] / 1048576.0
         tracemalloc.stop()
-    import resource
     decisions = {m: (r or {}).get("decision") for m, r in sorted((rd.get("mods") or {}).items())
                  if isinstance(r, dict)}
     return {"root": root, "trace": trace, "wall_s": round(wall, 2), "import_s": round(t_import, 2),
+            "cpu_s": round(cpu, 2), "cpu_children_s": round(cpu_children, 2), "load": os.getloadavg()[0],
             "peak_traced_mb": round(peak, 1) if peak is not None else None,
             "maxrss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1),
             "paths": len(opens), "opens": sum(opens.values()), "mb_opened": round(sum(mb.values()), 1),
@@ -170,7 +177,9 @@ def run_child(root, trace, profile=0):
 
 def text(plain, traced, top):
     out = ["dry tick of %s" % plain["root"],
-           "wall: %.1f s (untraced; imports %.1f s more)" % (plain["wall_s"], plain["import_s"]),
+           "wall: %.1f s (untraced; imports %.1f s more); CPU %.1f s in the tick, %.1f s in its subprocesses; load "
+           "average %.1f at its end" % (plain["wall_s"], plain["import_s"], plain["cpu_s"], plain["cpu_children_s"],
+                                        plain["load"]),
            "peak traced memory: %s MB (tracemalloc pass); peak RSS %s MB (untraced pass)" % (
                traced["peak_traced_mb"] if traced else "UNMEASURED", plain["maxrss_mb"]),
            "opened: %d paths, %d opens, %.0f MB" % (plain["paths"], plain["opens"], plain["mb_opened"]),

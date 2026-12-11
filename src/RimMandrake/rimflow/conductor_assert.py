@@ -60,8 +60,16 @@ def record_path(root, mod):
 
 
 def read_rows(root, mod):
-    """-> (rows, None) oldest first, or (None, why) when the file is there and cannot be read. No file: ([], None)."""
+    """-> (rows, None) oldest first, or (None, why) when the file is there and cannot be read. No file: ([], None).
+    Inside a Dispatch tick scope the file is parsed once while its size and time stand (one tick opened FlowWorks's
+    record 213 times, 2026-12-11; tick_scope.py), and each caller gets its own list of its own row copies."""
+    import tick_scope as TS
     p = record_path(root, mod)
+    rows, why = TS.kept(("conductor_asserted", os.path.abspath(p)), [p], lambda: _read_rows(p))
+    return ([dict(r) for r in rows] if rows is not None else None), why
+
+
+def _read_rows(p):
     if not os.path.exists(p):
         return [], None
     out = []

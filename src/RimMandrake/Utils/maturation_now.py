@@ -636,9 +636,15 @@ def held_statements(root, mods):
 
 # ---- live reads (ledger, run records) ----------------------------------------------------------------------------
 
-def live_facts(mods):
+class _TickDone(Exception):
+    """live_facts(tick=True) has read what the tick reads of the ledger."""
+
+
+def live_facts(mods, tick=False):
     """-> {"intake": int|UNM, "intake_why", "questions": [{item, q}], "records": [rec]|None, "notes": [ev]|None,
-    "errors": [..]}. A record carries "live_state", its unit's state as detached_helper.live_status reads it."""
+    "errors": [..]}. A record carries "live_state", its unit's state as detached_helper.live_status reads it.
+    tick: only what the Dispatch tick's decisions read (the notes, titles and run records): no owner's queue, no owed
+    lines and no owner's one view (the page's unit writes that; design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
     out = {"intake": UNM, "intake_why": "", "questions": None, "records": None, "notes": None, "owed": [], "errors": []}
     evs = world = None
     sys.path.insert(0, HERE)
@@ -651,26 +657,33 @@ def live_facts(mods):
         out["notes"] = [e for e in evs if isinstance(e, dict) and e.get("event") == "note"]
         out["titles"] = {k: str(getattr(v, "title", "") or "") for k, v in (world.items or {}).items()}
         out["closed"] = {k for k, v in (world.items or {}).items() if getattr(v, "state", None) in CLOSED_STATES}
+        if tick:
+            raise _TickDone()
         rel = fleet_mods.run_store_states(strict=True)
         n = owner_queue.needs_you(world.items, rel, evs=evs, turns=owner_queue.designer_turns())
         out["intake"] = len(n["awaiting_designer"])
         out["questions"] = n["lines"]
+    except _TickDone:
+        pass
     except Exception as e:      # noqa: BLE001  a ledger it cannot read leaves these fields UNMEASURED, named
         out["errors"].append("ledger: %s: %s" % (e.__class__.__name__, str(e)))
     try:
         import detached_helper as DH  # noqa: E402
-        recs = []
+        recs, raw = [], []
         for rec in DH.all_records():
+            raw.append(rec)
             rec = dict(rec)
             rec["live_state"] = DH.live_status(rec) if rec.get("status") in ("running", "launching") else rec.get("status")
             recs.append(rec)
         out["records"] = recs
-        if world is not None:   # a run that ended success and left its item open (RIMMANDRAKE_FLAG_DETACHED_SUCCESS_LEAVING_ITEM_OPEN)
+        if tick:        # the tick's visit-writer step reads the same records as they are on disk (no live_state)
+            out["records_raw"] = raw
+        if world is not None and not tick:   # a run that ended success and left its item open (RIMMANDRAKE_FLAG_DETACHED_SUCCESS_LEAVING_ITEM_OPEN)
             out["owed"] = DH.owed_lines(recs, world.items, evs)
     except Exception as e:      # noqa: BLE001
         out["errors"].append("run records: %s: %s" % (e.__class__.__name__, str(e)))
     # the owner's one view, written to the shared file (design/specs/2026-11-23-owner-one-view/boundary.md)
-    if world is not None and out["questions"] is not None:
+    if world is not None and out["questions"] is not None and not tick:
         try:
             import no_home  # noqa: E402
             now = time_now()
@@ -1571,8 +1584,13 @@ def dispatch_pipeline(now, errors):
     return out
 
 
-def gather(root, live=True):
+def gather(root, live=True, tick=False):
+    """-> the page's facts. tick: only the facts the Dispatch tick's decisions read (maturation_dispatch.gather reads
+    each mod's name, runs and boxes): the page's other sections are not gathered (_gather_tick)."""
     import waiting_starts
+    if tick:
+        with maturation_read_cache.reading():
+            return _gather_tick(root, live)
     if live:
         with maturation_read_cache.reading():
             data = _gather(root, live)
@@ -1615,6 +1633,58 @@ def _page_steward_provider():
         return raw, MD.steward_provider({"steward_provider": raw})
     except Exception as exc:  # noqa: BLE001 - unreadable provider is named, never crashes the page
         return UNM, "UNMEASURED (%s: %s)" % (type(exc).__name__, exc)
+
+
+def _gather_tick(root, live):
+    """-> {"mods": [mod]} with each mod's name, runs and boxes made as _gather makes them, and none of the page's other
+    sections: held statements, the owner's queue and view, the trend, the restricted section, the non-mod section, the
+    reactions, the bundles, the door time, the concepts and the convergence (42 s of a 107 s dry tick on Archmagi,
+    2026-12-11; design/specs/2026-12-11-dispatch-tick-reads/boundary.md, tick-gathers-what-it-decides-on)."""
+    names = designer_names()
+    croot = os.path.join(root, "design", "concepts")
+    try:
+        folders = sorted(f for f in os.listdir(croot) if not f.startswith("_") and os.path.isdir(os.path.join(croot, f)))
+    except OSError:
+        folders = []
+    versioned = [f for f in folders if os.path.exists(os.path.join(croot, f, "version", "VERSION.json"))
+                 or read_json(os.path.join(croot, f, "stage.json"))[0] is not None]
+    mods = [read_mod(root, f, names, live) for f in versioned]
+    lf = live_facts(versioned, tick=True) if live else {"records": None, "notes": None, "errors": []}
+    now = time_now()
+    whole_all = []
+    if live:
+        try:
+            sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+            import whole_jobs  # noqa: E402
+            whole_all, _ = whole_jobs.fleet_runs(since=now - (MT.HOURS + 1) * 3600)
+        except (OSError, ValueError):
+            whole_all = []
+    journals = {m["name"]: m.pop("_journal") for m in mods}
+    mod_records = None if lf["records"] is None else (list(lf["records"]) + list(whole_all))
+    runs = None if mod_records is None else runs_for_mods(versioned, mod_records, lf["notes"], journals, now,
+                                                          titles=lf.get("titles"))
+    endings = ending_notes(lf["notes"])
+    interventions = {}
+    for e in lf["notes"] or []:
+        if "CONDUCTOR INTERVENED" in str(e.get("text") or "").upper():
+            item = e.get("id")
+            mod = item_mod(item, versioned, (lf.get("titles") or {}).get(item))
+            if mod is not None:
+                interventions.setdefault(mod, []).append(e)
+    for m in mods:
+        m["runs"] = UNM if runs is None else runs.get(m["name"], [])
+        for e in interventions.get(m["name"], []):
+            g, b = parse_interventions(e.get("text"), "ledger note on %s" % e.get("id"))
+            m["ivs"] += g
+            m["iv_bad"] += b
+        m["boxes"] = stage_boxes(m, m["runs"], m["ivs"], m["column"])
+        if isinstance(m["runs"], list):
+            if lf["notes"] is None:
+                for r in m["runs"]:
+                    r["last"] = UNM
+            else:
+                last_words(m["runs"], endings)
+    return {"mods": mods, "errors": lf["errors"], "now": now, "records_raw": lf.get("records_raw")}
 
 
 def _gather(root, live):

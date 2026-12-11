@@ -49,6 +49,7 @@ import re
 import shutil
 import subprocess
 import sys
+import stat
 import time
 import xml.etree.ElementTree as ET
 
@@ -1389,19 +1390,84 @@ def _scan_base(base, keep=False):
     if not os.path.isdir(base):
         return found
     fails0 = PARSE_FAILS
+    abouts = _AboutsKept()
     for d in sorted(_wait_out_enomem(lambda: os.listdir(base), base)):
         about = os.path.join(base, d, "About", "About.xml")
-        if not os.path.isfile(about):
+        rec = abouts.read(about)
+        if rec is _ABSENT:
             continue
-        rec = read_about(about)
         if rec and rec["packageId"] not in found:
             rec["dir"] = os.path.join(base, d)
             found[rec["packageId"]] = rec
+    abouts.save()
     if PARSE_FAILS == fails0:
         SCAN_BASE_SEEN[base] = (time.time(), found)
     else:
         SCAN_BASE_SEEN.pop(base, None)
     return found
+
+
+_ABSENT = object()
+
+
+class _AboutsKept:
+    """read_about's answers kept across Dispatch ticks (design/specs/2026-12-11-dispatch-tick-reads/boundary.md): inside a
+    tick scope that keeps values (tick_scope.kept_dir()), an About.xml whose size and modification time are those it had
+    when it was parsed is not parsed again (1,893 files on /mnt/c, 6.5 s of a 48 s tick on Archmagi, 2026-12-11). A
+    file that cannot be stat'ed, or one that failed to parse, is read as before; outside a tick scope nothing is kept."""
+
+    def __init__(self):
+        self.path, self.old, self.new = None, {}, {}
+        try:
+            import tick_scope as TS
+            d = TS.kept_dir()
+        except ImportError:
+            d = None
+        if d:
+            self.path = os.path.join(d, "about_xml.pickle")
+            try:
+                import pickle
+                with open(self.path, "rb") as f:
+                    got = pickle.load(f)
+                self.old = got if isinstance(got, dict) else {}
+            except Exception:       # noqa: BLE001  a record that cannot be read is made again, never trusted
+                self.old = {}
+
+    def read(self, about):
+        """-> read_about(about) (a copy), None, or _ABSENT when there is no such file (as os.path.isfile says)."""
+        if self.path is None:
+            return read_about(about) if os.path.isfile(about) else _ABSENT
+        try:
+            st = os.stat(about)
+        except OSError:
+            return read_about(about) if os.path.isfile(about) else _ABSENT
+        if not stat.S_ISREG(st.st_mode):
+            return _ABSENT
+        stamp = (st.st_size, st.st_mtime_ns)
+        got = self.old.get(about)
+        if got is not None and got[0] == stamp:
+            self.new[about] = got
+            return None if got[1] is None else _copy_scan_record(got[1])
+        fails0 = PARSE_FAILS
+        rec = read_about(about)
+        if PARSE_FAILS == fails0:       # an About.xml that failed to parse is read again next time
+            self.new[about] = (stamp, None if rec is None else _copy_scan_record(rec))
+        return rec
+
+    def save(self):
+        if self.path is None or self.new == self.old:
+            return
+        try:
+            import pickle
+            merged = dict(self.old)
+            merged.update(self.new)
+            tmp = "%s.%d.tmp" % (self.path, os.getpid())
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            with open(tmp, "wb") as f:
+                pickle.dump(merged, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, self.path)
+        except OSError:     # not kept: the next tick parses again
+            pass
 
 
 def _scan(local_mods=None, keep=False):

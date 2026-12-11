@@ -878,25 +878,53 @@ def _walk_deciders(tt, bar_ids):
     return out
 
 
-def ledger_implemented(root, ids):
-    """-> {id: sha} for these ledger items whose newest `implemented` event (rimflow refuses one whose sha is not on
-    origin/main) has no later reopen (a `live` event with result broken), in time order as ledger_needs reads."""
+def _ledger_ix(root):
+    """-> the tick scope's ledger_index.Index of root's ledger, or None outside a tick scope (tick_scope.py), or when
+    the index cannot be built (then the line scan reads, and raises, as it always did)."""
+    import tick_scope as TS
+    if not TS.active():
+        return None
+    try:
+        import ledger_index as LI
+        ix = LI.index(root)
+    except (OSError, UnicodeDecodeError):
+        ix = None       # not "no events": the caller's line scan then reads, and raises, as it always did
+    return ix
+
+
+def _shard_events(root, keep_line):
+    """The events of every shard under infrastructure/state/ledger/events/, in scan order (sorted names, file order).
+    In a tick scope they come from the one index (ledger_index.py: every event the questions below read, parsed once
+    in the tick); else each line keep_line keeps is parsed here (a line that is not JSON is passed over). The
+    questions read the events the same way from either (design/specs/2026-12-11-dispatch-tick-reads/boundary.md,
+    ledger-questions-from-one-index)."""
+    ix = _ledger_ix(root)
+    if ix is not None:
+        yield from ix.events()
+        return
     d = os.path.join(root, "infrastructure", "state", "ledger", "events")
-    want, seen = set(ids), []
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         if not f.endswith(".jsonl"):
             continue
         with open(os.path.join(d, f), encoding="utf-8") as fh:
             for ln in fh:
-                if '"implemented"' not in ln and '"live"' not in ln:
+                if not keep_line(ln):
                     continue
                 try:
                     e = json.loads(ln)
                 except ValueError:
                     continue
-                k, i = e.get("event"), e.get("id")
-                if i in want and (k == "implemented" and e.get("sha") or k == "live" and e.get("result") == "broken"):
-                    seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, i, e.get("sha") if k == "implemented" else None))
+                yield e
+
+
+def ledger_implemented(root, ids):
+    """-> {id: sha} for these ledger items whose newest `implemented` event (rimflow refuses one whose sha is not on
+    origin/main) has no later reopen (a `live` event with result broken), in time order as ledger_needs reads."""
+    want, seen = set(ids), []
+    for e in _shard_events(root, lambda ln: '"implemented"' in ln or '"live"' in ln) if want else ():
+        k, i = e.get("event"), e.get("id")
+        if i in want and (k == "implemented" and e.get("sha") or k == "live" and e.get("result") == "broken"):
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, i, e.get("sha") if k == "implemented" else None))
     out = {}
     for _, _, i, sha in sorted(seen, key=lambda x: (x[0], x[1])):
         if sha:
@@ -7518,7 +7546,7 @@ def ledger_fold_ended(root, ids):
         files = MO.ledger_files(head)
         key = tuple((f, os.stat(f).st_size, os.stat(f).st_mtime_ns) for f in files)
         if _FOLDS.get(root, (None,))[0] != key:
-            w = MO.replay(MO.read_clone(head))
+            w = MO.replay_clone(head)
             _FOLDS.clear()
             _FOLDS[root] = (key, {i: it.state for i, it in w.items.items()})
         states = _FOLDS[root][1]
@@ -7539,37 +7567,32 @@ def ledger_ended(root, ids):
     about an id that has a verify, implemented or live line on a shard, or any line in the legacy head file
     (ledger/events.jsonl, which only the fold reads): in model's fold only those verbs end an item with no close, drop or
     supersede line, and the whole-ledger fold costs seconds per process (tip_red-20261205212252)."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, last, n, foldable = set(ids), {}, 0, set()
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
+    # two regex gates before the parse: of ~24k end-kind lines, only the wanted ids' are parsed
+    for e in _shard_events(root, lambda ln: bool(_END_KIND_RE.search(ln)) and not want.isdisjoint(
+            _ANY_ID_RE.findall(ln))) if want else ():
+        kind, i = e.get("event"), e.get("id")
+        if i not in want or kind not in ("close", "drop", "supersede", "live", "verify", "implemented"):
             continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:   # two regex gates before the parse: of ~24k end-kind lines, only the wanted ids' are parsed
-                if not _END_KIND_RE.search(ln) or want.isdisjoint(_ANY_ID_RE.findall(ln)):
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                kind, i = e.get("event"), e.get("id")
-                if i not in want or kind not in ("close", "drop", "supersede", "live", "verify", "implemented"):
-                    continue
-                if kind in ("verify", "implemented", "live"):
-                    foldable.add(i)
-                if kind in ("verify", "implemented"):
-                    continue
-                if kind == "live" and e.get("result") != "broken":
-                    continue
-                n += 1
-                key = (int(e["tsn"]) if str(e.get("tsn") or "").isdigit() else 0, n)
-                if i not in last or key > last[i][0]:
-                    last[i] = (key, kind != "live")
+        if kind in ("verify", "implemented", "live"):
+            foldable.add(i)
+        if kind in ("verify", "implemented"):
+            continue
+        if kind == "live" and e.get("result") != "broken":
+            continue
+        n += 1
+        key = (int(e["tsn"]) if str(e.get("tsn") or "").isdigit() else 0, n)
+        if i not in last or key > last[i][0]:
+            last[i] = (key, kind != "live")
     head = os.path.join(root, "infrastructure", "state", "ledger", "events.jsonl")
     if want - foldable and os.path.isfile(head):    # the legacy head file: the fold reads it, the scan above does not
-        with open(head, encoding="utf-8") as fh:
-            for ln in fh:
-                foldable.update(want.intersection(_ANY_ID_RE.findall(ln)))
+        ix = _ledger_ix(root)
+        if ix is not None and ix.head is not None:
+            foldable.update(want & ix.head["head_ids"])
+        else:
+            with open(head, encoding="utf-8") as fh:
+                for ln in fh:
+                    foldable.update(want.intersection(_ANY_ID_RE.findall(ln)))
     scanned = {i for i, (_, done) in last.items() if done}
     return scanned | ledger_fold_ended(root, (want - scanned) & foldable)
 
@@ -7581,29 +7604,43 @@ def ledger_items_caused_by(root, ids, ended_too=False, named=()):
     infrastructure/state/ledger/events/. `needs` is the item's current window (ledger_needs), None when it never had
     one. named: item ids taken as well, whatever their caused_by, when any ledger event names them (the items a visit's
     failed lines cite, visit_cited_items; design/specs/2026-11-21-visit-wait-cited-items/boundary.md)."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, filed, named = set(ids), {}, set(named or ())
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and (want or named) else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if want.isdisjoint(_CAUSED_BY_RE.findall(ln)) and not (named and any(n in ln for n in named)):
-                    continue    # parse only a line caused by a wanted id or naming a named one
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("id") in named and (e.get("id") not in filed or e.get("event") in ("file", "spawn")):
-                    filed[e.get("id")] = e.get("title") or filed.get(e.get("id")) or ""
-                if e.get("event") in ("file", "spawn") and e.get("caused_by") in want:
-                    filed[e.get("id")] = e.get("title") or ""
+    ix = _ledger_ix(root) if want or named else None
+    if ix is not None:
+        _caused_by_from_index(ix, want, named, filed)
+    for e in (_shard_events(root, lambda ln: not want.isdisjoint(_CAUSED_BY_RE.findall(ln)) or bool(
+            named and any(n in ln for n in named))) if (want or named) and ix is None else ()):
+        # parse only a line caused by a wanted id or naming a named one
+        if e.get("id") in named and (e.get("id") not in filed or e.get("event") in ("file", "spawn")):
+            filed[e.get("id")] = e.get("title") or filed.get(e.get("id")) or ""
+        if e.get("event") in ("file", "spawn") and e.get("caused_by") in want:
+            filed[e.get("id")] = e.get("title") or ""
     ended = set() if ended_too else ledger_ended(root, list(filed))
     live = [k for k in sorted(filed) if k not in ended]
     needs = ledger_needs(root, live)
     homes = ledger_homes(root, live)
     return [dict({"id": k, "title": filed[k], "needs": needs.get(k)}, **({"home": homes[k]} if k in homes else {}))
             for k in live]
+
+
+def _caused_by_from_index(ix, want, named, filed):
+    """ledger_items_caused_by's fold, from the index: the same rules over the slim events in scan order. The index keeps
+    no event that has no title and no verb a question reads (a plain note); for a named id such an event matters only
+    when it is the id's first line (it puts the id in with no title), so the id's first line is asked of the index."""
+    seen_first = set()
+    for k, n, e in ix.placed():
+        i = e.get("id")
+        if i in named and i not in seen_first:
+            seen_first.add(i)
+            if ix.first(i) < (k, n) and i not in filed:     # an unkept line named it first: in, with no title yet
+                filed[i] = ""
+        if i in named and (i not in filed or e.get("event") in ("file", "spawn")):
+            filed[i] = e.get("title") or filed.get(i) or ""
+        if e.get("event") in ("file", "spawn") and e.get("caused_by") in want:
+            filed[i] = e.get("title") or ""
+    for i in named - seen_first:        # named only by unkept lines
+        if ix.first(i) is not None and i not in filed:
+            filed[i] = ""
 
 
 def ledger_live_endings(root, ids):
@@ -7616,21 +7653,12 @@ def ledger_live_endings(root, ids):
         return None
     want, notes = set(ids), {i: [] for i in ids}
     try:
-        for f in sorted(os.listdir(d)) if want else []:
-            if not f.endswith(".jsonl"):
-                continue
-            with open(os.path.join(d, f), encoding="utf-8") as fh:
-                for ln in fh:
-                    if '"note"' not in ln or ("LEFT OPEN:" not in ln and "TESTPILOT_SAT" not in ln):
-                        continue
-                    try:
-                        e = json.loads(ln)
-                    except ValueError:
-                        continue
-                    text = e.get("text") or ""
-                    if e.get("event") == "note" and e.get("id") in want and str(e.get("tsn") or "").isdigit() and \
-                            text.startswith(("LEFT OPEN:", "TESTPILOT_SAT")):
-                        notes[e["id"]].append((int(e["tsn"]), text.startswith("TESTPILOT_SAT"), e.get("role_unit")))
+        for e in _shard_events(root, lambda ln: '"note"' in ln and ("LEFT OPEN:" in ln or "TESTPILOT_SAT" in ln)) \
+                if want else ():
+            text = e.get("text") or ""
+            if e.get("event") == "note" and e.get("id") in want and str(e.get("tsn") or "").isdigit() and \
+                    text.startswith(("LEFT OPEN:", "TESTPILOT_SAT")):
+                notes[e["id"]].append((int(e["tsn"]), text.startswith("TESTPILOT_SAT"), e.get("role_unit")))
     except (OSError, UnicodeDecodeError):     # a shard that cannot be read: no partial count
         return None
     out = {}
@@ -7648,21 +7676,10 @@ def ledger_live_endings(root, ids):
 
 def ledger_caused_by(root, ids):
     """-> {id: caused_by} for these ledger items, from their file or spawn event (an item filed with none is absent)."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, out = set(ids), {}
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"caused_by"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("id") in want and e.get("event") in ("file", "spawn") and e.get("caused_by"):
-                    out[e["id"]] = e["caused_by"]
+    for e in _shard_events(root, lambda ln: '"caused_by"' in ln) if want else ():
+        if e.get("id") in want and e.get("event") in ("file", "spawn") and e.get("caused_by"):
+            out[e["id"]] = e["caused_by"]
     return out
 
 
@@ -7670,21 +7687,10 @@ def ledger_homes(root, ids):
     """-> {id: home} for these ledger items: the `home` of their last `home` event (`rimflow home`: mod:<folder>,
     pipeline:<part>, game:<need>, machine:<name>, fix:<Mod> or unplaced), in time order, the fold model.replay does for
     this one field. An item that never had one is absent: no home is no reading, never a home."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, out, seen = set(ids), {}, []
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"home"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("event") == "home" and e.get("id") in want and isinstance(e.get("home"), str):
-                    seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], e["home"]))
+    for e in _shard_events(root, lambda ln: '"home"' in ln) if want else ():
+        if e.get("event") == "home" and e.get("id") in want and isinstance(e.get("home"), str):
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], e["home"]))
     for _, _, i, h in sorted(seen, key=lambda x: (x[0], x[1])):     # shards interleave: time order, not file order
         out[i] = h
     return out
@@ -7694,24 +7700,13 @@ def ledger_needs(root, ids):
     """-> {id: needs} for these ledger items: the `needs` of their file/spawn event, then of each later `needs` event
     (`to`) or `implemented` event that sets one, in shard order (the fold model.replay does for this one field).
     An item that never had one is absent. needs says which window an item's work needs (model.NEEDS)."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, out, seen = set(ids), {}, []
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
+    for e in _shard_events(root, lambda ln: '"needs"' in ln) if want else ():
+        if e.get("id") not in want:
             continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"needs"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("id") not in want:
-                    continue
-                n = e.get("to") if e.get("event") == "needs" else e.get("needs")
-                if n and e.get("event") in ("file", "spawn", "needs", "implemented"):
-                    seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], n))
+        n = e.get("to") if e.get("event") == "needs" else e.get("needs")
+        if n and e.get("event") in ("file", "spawn", "needs", "implemented"):
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], n))
     for _, _, i, n in sorted(seen, key=lambda x: (x[0], x[1])):     # shards interleave: time order, not file order
         out[i] = n
     return out
@@ -7721,21 +7716,10 @@ def ledger_waits(root, ids, now=None):
     """-> {id: "until <date>: <reason>"} for these ledger items whose newest wait or unwait event is a wait still ahead
     of now (model.py's dated wait); a wait date that cannot be read is named as such (the item stays out, never worked as
     free). Shards in time order, as ledger_needs folds them."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, seen = set(ids), []
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"wait"' not in ln and '"unwait"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("id") in want and e.get("event") in ("wait", "unwait"):
-                    seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e))
+    for e in _shard_events(root, lambda ln: '"wait"' in ln or '"unwait"' in ln) if want else ():
+        if e.get("id") in want and e.get("event") in ("wait", "unwait"):
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e))
     last = {}
     for _, _, e in sorted(seen, key=lambda x: (x[0], x[1])):
         last[e["id"]] = e
@@ -7756,21 +7740,10 @@ def ledger_waits(root, ids, now=None):
 def ledger_titles(root, ids):
     """-> {id: title} for these ledger items: the title of the newest event that carries one (file, spawn or a later
     edit), in time order. An item with no titled event is absent."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     want, seen = set(ids), []
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) and want else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"title"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                if e.get("id") in want and e.get("title"):
-                    seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], str(e["title"])))
+    for e in _shard_events(root, lambda ln: '"title"' in ln) if want else ():
+        if e.get("id") in want and e.get("title"):
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], str(e["title"])))
     return {i: t for _, _, i, t in sorted(seen, key=lambda x: (x[0], x[1]))}
 
 
@@ -8173,22 +8146,11 @@ def _visit_cause_re(mod):
 def _ledger_visit_causes(root, mod):
     """-> the ids that file or spawn events under infrastructure/state/ledger/events/ name as caused_by and that are the
     mod's own in-game work (_visit_cause_re). Raises OSError when a shard cannot be read."""
-    d = os.path.join(root, "infrastructure", "state", "ledger", "events")
     pat, out = _visit_cause_re(mod), set()
-    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
-        if not f.endswith(".jsonl"):
-            continue
-        with open(os.path.join(d, f), encoding="utf-8") as fh:
-            for ln in fh:
-                if '"caused_by"' not in ln:
-                    continue
-                try:
-                    e = json.loads(ln)
-                except ValueError:
-                    continue
-                c = e.get("caused_by")
-                if e.get("event") in ("file", "spawn") and isinstance(c, str) and pat.match(c):
-                    out.add(c)
+    for e in _shard_events(root, lambda ln: '"caused_by"' in ln):
+        c = e.get("caused_by")
+        if e.get("event") in ("file", "spawn") and isinstance(c, str) and pat.match(c):
+            out.add(c)
     return out
 
 

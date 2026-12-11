@@ -112,9 +112,21 @@ def reached_lines(tree, roots):
 def rule_bytes(rel, data, roots=()):
     """-> the bytes of brief file `rel` that count. `data` whole for a file that is not Python, that does not parse or
     that reads its own docstrings; else its code lines, with no docstring, comment or blank line between them. With
-    `roots` (names in a `.py` file), only the lines of the top-level statements those names reach (`reached_lines`)."""
+    `roots` (names in a `.py` file), only the lines of the top-level statements those names reach (`reached_lines`).
+    Inside a Dispatch tick scope each answer is made once for the same file bytes and roots (the tick hashed the same
+    eight briefs four times, 4 s, 2026-12-11; tick_scope.py)."""
     if not rel.endswith(".py"):
         return data
+    try:
+        import tick_scope as TS
+    except ImportError:
+        return _rule_bytes(rel, data, roots)
+    import hashlib
+    return TS.kept(("rule_bytes", rel, tuple(roots), hashlib.sha256(data).hexdigest()), [],
+                   lambda: _rule_bytes(rel, data, roots))
+
+
+def _rule_bytes(rel, data, roots=()):
     try:
         text = data.decode("utf-8")
         tree = ast.parse(text)

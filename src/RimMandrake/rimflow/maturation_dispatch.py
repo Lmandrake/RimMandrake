@@ -1036,7 +1036,11 @@ def live_unit_facts(runs, beside=()):
 def gather(root, cfg, live=True):
     """-> {mod: facts}: maturation.build_facts plus, from maturation_now's run placement, the live units, the last run's
     end and the weighted tokens the stage has spent (run_tokens)."""
-    g = MN.gather(root, live=live)
+    g = MN.gather(root, live=live, tick=True)     # only the facts the tick decides on
+    # the page's facts have read the ledger's events; from here the tick reads only its World (model.replay_clone) and
+    # the index, so the events are let go (tick_scope.py; design/specs/2026-12-11-dispatch-tick-reads/boundary.md)
+    import tick_scope as TS
+    TS.forget("ledger")
     by = {m["name"]: m for m in g["mods"]}
     out = {}
     # the one live-game driver is counted over every mod the page reads, not the advancing ones only
@@ -1095,7 +1099,15 @@ def gather(root, cfg, live=True):
         # (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG); the forecast gathers once, then shares its reads
         M.BM.RR.forget()
     # the visit goes first (visit_first.py, line 5): what else changes a mod at in_game, and what is read-only
-    return add_visit_writers(root, out) if live else out
+    # the run records the page's facts read this tick, read once (2 reads of ~2,700 records on /mnt/d, 2026-12-11)
+    return add_visit_writers(root, out, records=g.get("records_raw"), ledger=_world_items) if live else out
+
+
+def _world_items():
+    """add_visit_writers' ledger reader: the items of the ledger's World (model.replay_clone, kept in the tick scope),
+    with no events by id (visit_first.ledger's second part, which add_visit_writers does not read)."""
+    import model as MO
+    return MO.replay_clone().items, None
 
 
 def send_mod_build(do_send, item, prov, brief, mod, *, router_route=None):
@@ -8568,11 +8580,16 @@ def paused_rows(pz, mods, facts, st=None):
 
 @maturation_read_cache.reading()
 def tick(root, cfg, apply, fx=None, now=None, page=False):
-    """One tick; with apply, under the state lock from its read of state.json to its write."""
-    if not apply:
-        return _tick(root, cfg, apply, fx, now, page)
-    with state_lock():
-        return _tick(root, cfg, apply, fx, now, page)
+    """One tick; with apply, under the state lock from its read of state.json to its write. The tick's reads are
+    shared inside one tick scope (tick_scope.py): the ledger is parsed, indexed and folded once, and a tick with no
+    fixtures keeps the ledger's index across ticks in sdir()/kept (ledger_index.py;
+    design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    import tick_scope as TS
+    with TS.scope(kept_dir=None if fx else os.path.join(sdir(), "kept")):
+        if not apply:
+            return _tick(root, cfg, apply, fx, now, page)
+        with state_lock():
+            return _tick(root, cfg, apply, fx, now, page)
 
 
 def size_spend_lines(root, cfg, st, now, fx=None):

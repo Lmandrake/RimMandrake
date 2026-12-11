@@ -1,11 +1,18 @@
 # BOUNDARY: What the Dispatch tick reads, and reads once (`tick_reads.py`, the tick's shared reads), Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/tick_reads.py` (the instrument), `src/RimMandrake/rimflow/tick_scope.py` (the tick's
-shared reads and the kept values across ticks), and the calls into them from `src/RimMandrake/rimflow/model.py`
-(`read`, `read_clone`, `replay`), `src/RimMandrake/rimflow/maturation.py` (`ledger_ended`, `ledger_items_caused_by`,
-`ledger_needs`, `ledger_homes`, `ledger_caused_by`, `ledger_fold_ended`), `src/RimMandrake/Utils/maturation_now.py`
-(`gather(tick=True)`) and `src/RimMandrake/rimflow/maturation_dispatch.py` (`tick`, `gather`). Tests:
-`src/RimMandrake/rimflow/selftest_tick_reads.py`.
+Code: `src/RimMandrake/rimflow/tick_reads.py` (the instrument); `src/RimMandrake/rimflow/tick_scope.py` (the tick's
+shared reads, and `across`: a value kept across ticks); `src/RimMandrake/rimflow/ledger_index.py` (the ledger's shards
+read once, kept across ticks); and the calls into them: `src/RimMandrake/rimflow/model.py` (`read_clone`, `replay`,
+`replay_clone`, `canonical_order`, `_interned`), `src/RimMandrake/rimflow/maturation.py` (`_shard_events`,
+`_caused_by_from_index`, `ledger_ended`, `ledger_items_caused_by`, `ledger_needs`, `ledger_homes`,
+`ledger_caused_by`, `ledger_live_endings`, `ledger_waits`, `ledger_titles`, `ledger_implemented`,
+`_ledger_visit_causes`, `ledger_fold_ended`), `src/RimMandrake/rimflow/helper_checkpoint.py` (`known_items`),
+`src/RimMandrake/rimflow/maturation_dispatch.py` (`tick`, `gather`, `_world_items`),
+`src/RimMandrake/Utils/maturation_now.py` (`gather(tick=True)`, `_gather_tick`, `live_facts(tick=True)`),
+`src/RimMandrake/rimflow/concept_tree.py` (`owner_lines`, `origin_shard_bytes`, `_text_lines`),
+`src/RimMandrake/rimflow/conductor_assert.py` (`read_rows`), `src/RimMandrake/rimflow/brief_text.py` (`rule_bytes`),
+`src/RimMandrake/Utils/modset_builder.py` (`_AboutsKept`) and `src/RimMandrake/Utils/walk_twins.py` (`_read_save`).
+Tests: `src/RimMandrake/rimflow/selftest_tick_reads.py`.
 
 Item (direct line): `RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND`. The user, 2026-12-11: "Do a deep
 dive in the dispatcher. Why in the world does it take 1GB of memory to do that job?"
@@ -23,6 +30,22 @@ accounting (`Reads`) is tested offline.
 took 91.5 s: `maturation_now.gather` 42.2 s (of it the status page's trend 10.7 s, its restricted section 12.3 s, the
 ledger read 9.8 s) and `add_ingame` 35.5 s (of it the small list's mod scan, 1,893 About.xml files, 13.9 s).
 
+After (the same scratch clone with this change, Archmagi at a load average of about 15 on 14 cores, 2026-12-11 7:40
+AM PST): wall 37.4 s on a warm run (56.0 s on the first run, which makes the kept values), peak traced 204.4 MB, 442 MB
+opened, 1 whole-ledger read (`model.read`, once), `model.replay` once, `ticks.jsonl` and `publish_door.jsonl` not read
+at all (only the page read them), FlowWorks' `conductor_asserted.jsonl` opened once (213 before). The wall moves with
+the machine's load (42.7 s and 74.0 s on two later runs at the same load); the instrument prints the tick's CPU
+seconds beside it.
+
+## What the tick reads of the status page's facts
+
+`maturation_dispatch.gather` reads, of `maturation_now.gather`, each mod's `name`, `runs` and `boxes` (and the run
+records the page read, for the visit-writer step). `gather(tick=True)` makes those as the page makes them and nothing
+else: no held statements, owner's queue or owner's one view (the page's own unit writes the view, which its readers
+take as fresh for 45 minutes), trend, restricted section, non-mod section, reactions, bundles, door time, concepts or
+convergence. A live A/B on Archmagi (2026-12-11) gave the same names, runs and boxes for all 18 mods but the `wall_s`
+of the live runs, which is the clock moving between the two reads.
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **The repo root of a clone** whose `infrastructure/state/ledger/` holds the frozen `events.jsonl` and the per-seat
@@ -36,6 +59,11 @@ ledger read 9.8 s) and `add_ingame` 35.5 s (of it the small list's mod scan, 1,8
   (`ledger_lint.py` refuses any other edit at landing).
 - **The instrument's wall under the tracemalloc pass.** Tracing slows the tick; the wall reported is the untraced
   pass's.
+- **A ledger question asked of an id that holds a quote or a backslash.** The line scans found ids by a regex that
+  stops at those characters; the index reads the parsed field. Item ids hold neither (`model.ITEM_RE`).
+- **A file whose size and modification time stay the same while its bytes change.** A kept value is checked by size
+  and time (an About.xml, a savegame, an unchanged ledger file); a changed ledger file is also checked by a hash of the
+  bytes it was made from.
 
 ## LIMITS
 
@@ -47,16 +75,29 @@ ledger read 9.8 s) and `add_ingame` 35.5 s (of it the small list's mod scan, 1,8
 - **instrument-counts-opens-and-scans.** `tick_reads.Reads.hook`, fed the interpreter's `open` audit events, counts each
   path opened for reading once per open and adds its size at that moment; an open for writing or appending is not
   counted. `Reads.ledger(files)` gives the count of whole-ledger scans as the opens of the least-opened ledger file.
-- **ledger-questions-from-one-index.** (PLANNED: RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND) Inside a
+- **ledger-questions-from-one-index.** Inside a
   tick scope, `maturation.ledger_ended`, `ledger_items_caused_by`, `ledger_needs`, `ledger_homes` and
-  `ledger_caused_by` give the same answers as the line scans they replace, for any set of ids, from one pass over the
-  shards.
-- **ledger-read-and-replayed-once.** (PLANNED: RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND) Inside a tick
+  `ledger_caused_by`, `ledger_live_endings`, `ledger_waits`, `ledger_titles`, `ledger_implemented`,
+  `_ledger_visit_causes` and `helper_checkpoint.known_items` give the same answers as the line scans they replace, for
+  any set of ids, opening each shard once in the scope. Checked on a fixture ledger, and by hand (`--ledger`) on a
+  frozen copy of the real ledger: 12,801 ids, all equal (SteveDesktop, 2026-12-11).
+- **ledger-read-and-replayed-once.** Inside a tick
   scope, `model.read()` and `model.read_clone()` of the clone's own ledger parse its files once, and `model.replay` of
-  that same event list folds once; each answer equals what the reads outside a scope give. Outside a scope nothing is
-  kept.
-- **kept-value-checked-against-its-source.** (PLANNED: RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND) A
+  that same event list folds once; each answer equals what the reads outside a scope give, in the same order
+  (`canonical_order` collapses and orders as before). After `tick_scope.forget("ledger")` lets the events go,
+  `model.replay_clone` gives the kept World with no read or fold. Outside a scope nothing is kept.
+- **kept-value-checked-against-its-source.** A
   value kept across ticks carries the size and modification time of every file it was made from; a file whose size
-  or time changed makes the value again, and a value whose source cannot be checked is made again, never trusted.
-- **tick-decisions-unchanged.** (PLANNED: RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND) On recorded
-  inputs, the tick's `decisions` and `launched` are the same with the shared reads as without them.
+  or time changed makes the value again, and a value whose source cannot be checked is made again, never trusted. A
+  ledger file that grew and whose old bytes hash the same has only its new lines parsed; one edited in place, or
+  grown with its old bytes changed, is parsed whole; a kept record that cannot be read is made again.
+- **kept-files-across-ticks.** A savegame reading (`tick_scope.across`, `walk_twins`) and an About.xml parse
+  (`modset_builder`) unchanged since the last tick are not made again, and are made again when the file's size or time
+  moved; outside a scope nothing is kept. Each caller of the kept asserted-checks record gets its own rows, and an
+  appended record is read again in the same tick. A brief file's counted bytes are the same in a scope as outside it.
+- **owner-lines-decoded-line-by-line.** `concept_tree.owner_lines` gives the lines that decoding the whole shard gave,
+  with origin/main's copy read line by line only when the working tree's file does not begin with all of it.
+- **tick-gathers-what-it-decides-on.** `maturation_now.gather(tick=True)` makes each mod's name, runs and boxes as the
+  page's gather makes them, and none of the page's sections.
+- **tick-decisions-unchanged.** On recorded inputs (the dispatcher selftest's fixture mods and a fixture ledger), the
+  tick's `decisions` and `launched` are the same with the shared reads as without them (`RM_TICK_SCOPE=off`).

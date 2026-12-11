@@ -80,7 +80,11 @@ def _read_save(path):
         st = os.stat(path)
     except OSError as e:
         raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
-    return _of_save(path, st.st_size, st.st_mtime_ns)
+    try:        # inside a Dispatch tick scope the reading is kept across ticks while the save keeps its size and time
+        import tick_scope as TS     # (design/specs/2026-12-11-dispatch-tick-reads/boundary.md); outside one: read here
+    except ImportError:
+        return _of_save(path, st.st_size, st.st_mtime_ns)
+    return TS.across("walk_saves", path, lambda: _of_save(path, st.st_size, st.st_mtime_ns))
 
 
 @functools.lru_cache(maxsize=None)
