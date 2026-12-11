@@ -3223,8 +3223,10 @@ def c_process(now, rules, ctx):
                                   commits=len(cs), process_only=p)
     try:  # the live lane's occupancy (FOUNDRY_THROUGHPUT_MEASURE_V2_GAP); a ledger that will not read must not cost the shares above
         import bridge_hours as BH
-        import ops_ledger as pc
-        evs = pc._model().read_clone(str(data_clone() / "infrastructure" / "state" / "ledger" / "events.jsonl"))
+        evs = ctx.get("events")     # the ledger this pass's flow family read: one reader a pass (c_flow)
+        if evs is None:
+            import ops_ledger as pc
+            evs = pc._model().read_clone(str(data_clone() / "infrastructure" / "state" / "ledger" / "events.jsonl"))
         for key, span in (("bridge_h_24h", DAY), ("bridge_h_7d", 7 * DAY)):
             out["process." + key] = M(BH.held_hours(evs, now, span), "hours the bridge lock was held (each hold cut at 6 h)")
     except Exception as e:  # noqa: BLE001
