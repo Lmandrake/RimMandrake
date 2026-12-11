@@ -293,8 +293,15 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
 
             full = _git(repo, "rev-parse", shas["code"])
             store = Path(td, "scratch", "rimmandrake", "fresh_reads")
-            write_record(store / full / "fixture.json",
-                         {"commit": full, "decisions": {"tool.py": {"decision": "PASS"}}})
+            record = store / full / "fixture.json"
+            record.parent.mkdir(parents=True, exist_ok=True)
+            record.write_text("{", encoding="utf-8")
+            rc, out, err = cli(td, "direct", "close", op[0], shas["code"], git_cwd=repo)
+            _, w = world(td)
+            chk(lambda: rc == 2 and w.items[op[0]].state != "done"
+                and "COULD NOT LOOK" in out and "invalid fresh-read record" in out,
+                "direct close with an unreadable read record keeps the line open (rc %s; %s)" % (rc, err or out))
+            write_record(record, {"commit": full, "decisions": {"tool.py": {"decision": "PASS"}}})
             rc, out, err = cli(td, "direct", "close", op[0], shas["code"], git_cwd=repo)
             _, w = world(td)
             chk(lambda: rc == 0 and w.items[op[0]].state == "done",
