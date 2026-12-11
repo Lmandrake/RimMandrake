@@ -113,7 +113,7 @@ namespace RimMandrake.UtilityCreatures
 			{
 				defaultLabel = isDig ? "Dig pit" : "Clear trees",
 				defaultDesc = isDig
-					? "Drag a pit footprint for this animal to dig down to colonist dig depth using its own body."
+					? "Drag a pit footprint for this animal to dig with its own body: an uneven area is dug level with its deepest square, and a level area goes one level down."
 					: "Drag an area for this animal to fell every tree inside it.",
 				icon = ContentFinder<Texture2D>.Get(isDig ? "UI/Designators/Mine" : "UI/Designators/HarvestWood", false) ?? BaseContent.BadTex,
 				action = delegate

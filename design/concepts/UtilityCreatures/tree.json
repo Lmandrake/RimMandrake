@@ -146,15 +146,15 @@
   },
   {
    "id": "dig_pit",
-   "says": "A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free.",
+   "says": "A player drags the footprint of a pit once, and the trained digger digs it into a real pit with its spoil, far faster than a colonist could: an uneven area is dug level with its deepest square, a level area goes one level down, and the digger is then free.",
    "meant": {
-    "intent": "The digger's command digs a big pit of the FlowWorks kind with its own body, no shovel, much faster than a colonist, and to the same depth that a colonist's dig reaches; a deeper dig stays with machines.",
+    "intent": "The digger's command digs a big pit of the FlowWorks kind with its own body, no shovel, much faster than a colonist: an area of uneven depth is dug level with its deepest square, and a level area goes one level down, never past the depth a colonist's dig reaches (a drag that would go past it is refused whole); a deeper dig stays with machines.",
     "source": "OWNER:1796536263089556438",
     "figurative": [
      {
       "word": "real pit",
       "stands_for": "FlowWorks pit cells: depth, rain fill, changed ground, spoil",
-      "accept": "a dug cell that FlowWorks reads as a pit cell of the colonist dig's depth, with its spoil on the ground"
+      "accept": "a dug cell that FlowWorks reads as a pit cell, no deeper than the colonist dig's depth, with its spoil on the ground"
      },
      {
       "word": "far faster than a colonist",
@@ -165,15 +165,17 @@
    },
    "accept": [
     "The digger digs the dragged rectangle cell by cell in FlowWorks' own steps, spoil heaps beside it, and the pit later holds rain water.",
-    "The digger digs a footprint dragged across a home area cell and an outside cell alike, because the player ordered it."
+    "The digger digs a footprint dragged across a home area cell and an outside cell alike, because the player ordered it.",
+    "A drag over an uneven area leaves every square as deep as its deepest square was, and none deeper; a drag over a level area leaves every square one level deeper; a drag over a level area already at the colonist's depth is refused whole."
    ],
    "reject": [
     "The dragged cells turn to a pit-looking terrain at once, with no depth and no spoil.",
-    "The digger digs the pit to the right depth, but no faster than the colonist with a shovel beside it."
+    "The digger digs the pit to the intended depth, but no faster than the colonist with a shovel beside it.",
+    "A drag over an uneven area digs every square down to the colonist's depth, or digs a square below the deepest one."
    ],
    "lazy": "The dragged cells turn to a pit-looking terrain at once, with no depth and no spoil.",
    "range": {
-    "varies": "footprints small and large, soil and gravel ground, inside and outside the home area, the FlowWorks dig-depth setting at its default and changed",
+    "varies": "footprints small and large, soil and gravel ground, inside and outside the home area, areas of uneven depth and level areas (at ground, in a pit, and at the colonist's depth), the FlowWorks dig-depth setting at its default",
     "left_out": "Rock and built floor (refused at the drag, bar refused_at_drag); a dig deeper than a colonist's (machine labour)."
    },
    "sees": {
@@ -192,7 +194,7 @@
     "home_area"
    ],
    "live_only": true,
-   "experience": "A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free."
+   "experience": "A player drags the footprint of a pit once, and the trained digger digs it into a real pit with its spoil, far faster than a colonist could: an uneven area is dug level with its deepest square, a level area goes one level down, and the digger is then free."
   },
   {
    "id": "refused_at_drag",

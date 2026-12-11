@@ -11,7 +11,7 @@
   <TrainableDef>
     <defName>RM_Train_DigPit</defName>
     <label>dig pit</label>
-    <description>Command this digging beast to excavate a dragged pit footprint down to colonist dig depth using its own body, with no shovel.</description>
+    <description>Command this digging beast to excavate a dragged pit footprint using its own body, with no shovel: an uneven area is dug level with its deepest square, and a level area goes one level down.</description>
     <listPriority>100</listPriority>
     <difficulty>200</difficulty>
     <requiredTrainability>Intermediate</requiredTrainability>

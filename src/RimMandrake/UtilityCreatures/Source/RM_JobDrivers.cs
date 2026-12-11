@@ -293,8 +293,14 @@ namespace RimMandrake.UtilityCreatures
 
 				// d_ordered_pit_depth: colonist dig depth from FlowWorks' live setting.
 				int colonistCap = RimMandrakeFlowWorksSettings.MaxDigDepth;
+				CompUtilityCreature comp = pawn.TryGetComp<CompUtilityCreature>();
+				// An ordered pit digs to the command's target depth (flatten, or one level down), never past the colonist cap.
+				int commandTarget = IsCommand && comp != null && comp.CommandRecord.TargetDepth > 0
+					? System.Math.Min(comp.CommandRecord.TargetDepth, colonistCap)
+					: colonistCap;
 				int before = ex.ExcavatedDepthAt(c);
-				int after = ex.DeepenWithin(c, colonistCap);
+				// A square already at the target needs no cut (a cell dug by someone else while the animal walked).
+				int after = IsCommand && before >= commandTarget ? before : ex.DeepenWithin(c, colonistCap);
 				if (after > before)
 				{
 					Map.GetComponent<RM_MapComponent_FillCredit>()?.ClearCredit(c);
@@ -303,12 +309,11 @@ namespace RimMandrake.UtilityCreatures
 					// and soil cut yielded nothing (R_YIELD_AS_COLONIST + inv_digger_ordered_pit).
 				}
 
-				CompUtilityCreature comp = pawn.TryGetComp<CompUtilityCreature>();
 				if (comp != null)
 				{
 					if (IsCommand)
 					{
-						if (after >= colonistCap || after == before)
+						if (after >= commandTarget || after == before)
 						{
 							comp.MarkCommandCellDone(c);
 						}

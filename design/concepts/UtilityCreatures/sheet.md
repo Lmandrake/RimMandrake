@@ -16,7 +16,7 @@ they take one drag for a big, rough job and do it much faster than a colonist.
 - [leaf:two_beasts] A player meets the digger and the feller as two new animals, each with a look of its own, living wild in a home biome of its own, and can tame each.
 - [leaf:trained_command] A player sees the command button only on a digger or feller that has learned its new trainable on the Animals tab, which sits after Obedience.
 - [leaf:clear_trees] A player drags over a stand of trees once, and the trained feller fells every tree in it, one after another, far faster than a colonist could, leaving the wood a colonist's felling leaves, and is then free.
-- [leaf:dig_pit] A player drags the footprint of a pit once, and the trained digger digs every cell of it into a real pit with its spoil, as deep as a colonist's dig would go, far faster than a colonist could, and is then free.
+- [leaf:dig_pit] A player drags the footprint of a pit once, and the trained digger digs it into a real pit with its spoil, far faster than a colonist could: an uneven area is dug level with its deepest square, a level area goes one level down, and the digger is then free.
 - [leaf:refused_at_drag] A player who drags a command that the animal cannot carry out sees it refused at the drag, with the reason on screen, and no order is left waiting.
 - [leaf:given_up] A player whose animal is interrupted mid-command sees that it gave the command up, can read why, and finishes the rest by dragging again; a save and a load does not interrupt it.
 - [leaf:digger_nature] A player sees a digger near it, loose or penned, now and then dig a pit outside the home area, mine natural rock, or fill a pit back in with the spoil that lies near it, and can trace each act to that digger.

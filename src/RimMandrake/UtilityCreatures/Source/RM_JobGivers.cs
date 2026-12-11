@@ -81,7 +81,8 @@ namespace RimMandrake.UtilityCreatures
 			if (rec.Kind == RM_CommandKind.DigPit)
 			{
 				RM_MapComponent_Excavation ex = map.GetComponent<RM_MapComponent_Excavation>();
-				int cap = RimMandrakeFlowWorksSettings.MaxDigDepth;
+				// The command's own target depth (flatten to the deepest square, or one level down on a flat area), never over the colonist cap.
+				int cap = System.Math.Min(rec.TargetDepth > 0 ? rec.TargetDepth : int.MaxValue, RimMandrakeFlowWorksSettings.MaxDigDepth);
 				while (rec.TryPickNextCell(pawnPos, out RM_CellPos next))
 				{
 					IntVec3 c = new IntVec3(next.X, 0, next.Z);

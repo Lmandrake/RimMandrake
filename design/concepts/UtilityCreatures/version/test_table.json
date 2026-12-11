@@ -67,11 +67,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.49,
-    "last": "SUMMARY suite=order checks=275 failures=0",
-    "at": "2026-12-11T15:16:03Z",
+    "seconds": 3.42,
+    "last": "SUMMARY suite=order checks=283 failures=0",
+    "at": "2026-12-11T22:05:58Z",
     "result": "PASS",
-    "build": "55ae75833c2833ce2641",
+    "build": "03af3d948e1dd454faf4",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
     "margins": []
    }
@@ -95,11 +95,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.71,
+    "seconds": 3.45,
     "last": "SUMMARY suite=gizmo checks=2 failures=0",
-    "at": "2026-12-11T15:16:06Z",
+    "at": "2026-12-11T22:06:02Z",
     "result": "PASS",
-    "build": "33fa0b758d0cd907b3ba",
+    "build": "64eeca17bf14b7fa2e2d",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
     "margins": []
    }
@@ -125,11 +125,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.75,
+    "seconds": 3.79,
     "last": "SUMMARY suite=nature checks=46 failures=0",
-    "at": "2026-12-11T15:16:09Z",
+    "at": "2026-12-11T22:06:05Z",
     "result": "PASS",
-    "build": "4818cfacf3824f56b092",
+    "build": "3ebeab0f550adb0ad1bf",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
     "margins": []
    }
@@ -155,11 +155,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.76,
+    "seconds": 5.39,
     "last": "SUMMARY suite=settings checks=27 failures=0",
-    "at": "2026-12-11T15:16:12Z",
+    "at": "2026-12-11T22:06:11Z",
     "result": "PASS",
-    "build": "d66d75b3a3b29bd29502",
+    "build": "b39b0591177f51fa4c9e",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
     "margins": []
    }
@@ -185,11 +185,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.4,
+    "seconds": 0.36,
     "last": "METRICS[species_defs]: cases_read=17 worst_faults=0 limit=0",
-    "at": "2026-12-10T23:56:25Z",
+    "at": "2026-12-11T22:06:11Z",
     "result": "PASS",
-    "build": "3a47fe0d4a7c8d07b43d",
+    "build": "872f8c4bfae565961349",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_species_defs.py",
     "margins": []
    }
@@ -214,11 +214,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "METRICS[out_stays_out]: cases_read=18 worst_faults=0 limit=0",
-    "at": "2026-12-11T15:16:12Z",
+    "at": "2026-12-11T22:06:11Z",
     "result": "PASS",
-    "build": "d09b2b823c4405c93cc1",
+    "build": "3970d0a41893a84f2a1a",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
     "margins": []
    }
@@ -229,7 +229,7 @@
    "stage": "6",
    "file": "src/RimMandrake/UtilityCreatures/validation.py",
    "entry": "sc_command_yard",
-   "observes": "Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every footprint cell, the home-area cells included, a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. At the changed dig-depth setting the digger's cell reaches the colonist depth of that setting, no deeper and no shallower. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit. A dig command dragged while the digger stands in its roper's forced wait, and a dig command that a handler's training interaction pauses, each reach the colonist depth with no give-up. Also: an order dragged over the square the digger stands on ends with the pit at the colonist depth and the digger beside it, never in it (dig_pit.stands_beside_its_pit).",
+   "observes": "Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every square of a footprint of level ground, the home-area squares included, one level deeper, a FlowWorks pit cell with its spoil, and stands free. Over a pair of squares of uneven depth it digs the shallow square level with the deep one and digs no square deeper; a drag over a single square already as deep as a colonist digs is refused whole and leaves it as it was. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit. A dig command dragged while the digger stands in its roper's forced wait, and a dig command that a handler's training interaction pauses, each finish the pit, one level down from level ground, with no give-up. Also: an order dragged over the square the digger stands on ends with the pit one level down and the digger beside it, never in it (dig_pit.stands_beside_its_pit).",
    "reads": [
     "src/RimMandrake/UtilityCreatures/validation.py"
    ],
@@ -403,9 +403,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "METRICS[stumps_not_trees]: cases_read=2 worst_faults=0 limit=0",
-    "at": "2026-12-11T15:16:12Z",
+    "at": "2026-12-11T22:06:11Z",
     "result": "PASS",
-    "build": "5195f30d4ab25f3e4428",
+    "build": "b494dc33ade7701bea3a",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
     "margins": []
    }
@@ -484,11 +484,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.67,
+    "seconds": 10.05,
     "last": "SUMMARY suite=urge checks=10 failures=0",
-    "at": "2026-12-11T15:16:14Z",
+    "at": "2026-12-11T22:06:21Z",
     "result": "PASS",
-    "build": "58287b3523f9cdb82ca6",
+    "build": "b2040010e725d97ad856",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
     "margins": []
    }

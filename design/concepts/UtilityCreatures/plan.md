@@ -48,8 +48,8 @@ roster patch: one biome per animal, parse `<wildAnimals>` as elements, `animalDe
   The record ends when the cells are done or when any other job takes the animal (the give-up). A save and a load keep
   the record (`d_reload_not_interruption`). The give-up shows a short text over the animal and sets its inspect line.
 - **The jobs.** `RM_FellTreeAnimal` fells one tree by the vanilla plant-cut yield rules (R_YIELD_AS_COLONIST).
-  `RM_DigPitAnimal` runs FlowWorks' own dig steps on one cell down to the colonist dig depth that
-  `RM_DigDepthMath.cs` gives under FlowWorks' setting (`d_ordered_pit_depth`), with FlowWorks' spoil, and no shovel
+  `RM_DigPitAnimal` runs FlowWorks' own dig steps on one cell down to the order's target depth (the deepest dragged square of an uneven area, or one level below a level area; never past the colonist dig depth that
+  `RM_DigDepthMath.cs` gives under FlowWorks' setting, `d_ordered_pit_depth`), with FlowWorks' spoil, and no shovel
   (`d_no_shovel_body_digs`). Work speed comes from a stat on the species, set so that `C_SPEED` reads true.
 - **The natures.** One rare-tick check per tamed or wild animal of the two species picks at most one own act when
   the act's dice roll and its conditions hold, in the animal's reach under vanilla pen rules (`d_feller_bounded_by_pen`,

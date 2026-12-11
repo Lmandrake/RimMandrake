@@ -756,8 +756,10 @@ def _read_command_yard(S, staged, mark):
     dig_ok = _drag(b, dig["nid"], cx + 4, cz, cx + 5, cz)
     S.claim("clear_trees.drag_takes_trees_only", fell_ok.get("accepted") == "True" and fell_ok.get("cells") == "4",
             "feller over 4 oaks + bush, grass, chunk, wall: %s" % fell_ok)
-    S.claim("dig_pit.drag_accepted", dig_ok.get("accepted") == "True" and dig_ok.get("cells") == "2",
-            "digger over 2 soil cells, one in the home area: %s" % dig_ok)
+    S.claim("dig_pit.drag_accepted", dig_ok.get("accepted") == "True" and dig_ok.get("cells") == "2"
+            and dig_ok.get("targetDepth") == "1",
+            "digger over 2 level soil cells at ground, one in the home area (a flat area goes one level down: target 1): %s"
+            % dig_ok)
     # Trees take vanilla's chop-wood order (HarvestPlant); CutPlant skips a tree as the wrong type. The colonist's pit
     # is ordered in its own timed section below (_colonist_dig_ticks), never here: a one-cut order given now stands
     # done through the later sections, and that idle time would count as the colonist's digging.
@@ -813,9 +815,9 @@ def _read_command_yard(S, staged, mark):
             "wood on the ground at the end of each cut: feller %s, skill-20 colonist %s" % (wood1_at_done,
                                                                                            wood2_at_done))
     pit = {"%d,%d" % (x, cz): _depth(b, x, cz) for x in (cx + 4, cx + 5)}
-    S.claim("dig_pit.footprint_at_colonist_depth", done["dig"] is not None and all(v >= depth_cap and v <= depth_cap
-                                                                                  for v in pit.values()),
-            "pit depths %s, colonist depth %d (home-area cell %d,%d included)" % (pit, depth_cap, cx + 4, cz))
+    S.claim("dig_pit.flat_ground_goes_one_level", done["dig"] is not None and all(v == 1 for v in pit.values()),
+            "pit depths %s after one drag over level ground (one level down, the colonist depth is %d; home-area cell "
+            "%d,%d included)" % (pit, depth_cap, cx + 4, cz))
     S.notes["spoil_ordered_pit"] = _count(b, _rect(cx + 2, cz - 2, cx + 7, cz + 2), "RM_Gravel")
     mixed_depth = {"%d,%d" % (x, cz): _depth(b, x, cz) for x in (cx + 11, cx + 12)}
     S.claim("refused_at_drag.mixed_not_dug", all(v == 0 for v in mixed_depth.values()),
@@ -845,22 +847,33 @@ def _read_command_yard(S, staged, mark):
     S.claim("clear_trees.back_in_pen", left_pen and back is not None,
             "left the pen %s; back in its pen: %s" % (left_pen, back or _state(b, fel["nid"])))
 
-    # Changed FlowWorks dig-depth setting: the ordered cell reaches the colonist depth of that setting.
-    prior = _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")
-    try:
-        _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="set", field="maxDigDepth", value="6")
-        _ready(b, dig)
-        deep_ok = _drag(b, dig["nid"], cx + 8, cz, cx + 8, cz)
-        for _ in range(480):  # 120,000 ticks: a hang guard (measured: 2 cells to depth 4 in 19,000)
-            _advance(b, 250)
-            if _state(b, dig["nid"]).get("activeCmd") == "False":
-                break
-        d6 = _depth(b, cx + 8, cz)
-        S.notes["changed_depth_end"] = {k: _state(b, dig["nid"]).get(k) for k in ("activeCmd", "giveUp", "remCells")}
-    finally:
-        _call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="set", field="maxDigDepth", value=str(prior))
-    S.claim("dig_pit.changed_setting_depth", deep_ok.get("accepted") == "True" and deep_ok.get("targetDepth") == "6"
-            and d6 == 6, "maxDigDepth 6: drag %s; depth %d" % (deep_ok, d6))
+    # Uneven area: flattened to its DEEPEST square, none dug below it (the user's ruling at his walk, 2026-12-11). One
+    # square is made two levels deep and its neighbour left at ground; the spoil count is read after the staging so
+    # the staging's own spoil is not counted as the animal's.
+    _call(b, "jawa/flowworks_excavation_drive", x=cx + 8, z=cz, deepenLevels=2)
+    flat_cap_cell = (cx + 10, cz)
+    _call(b, "jawa/flowworks_excavation_drive", x=flat_cap_cell[0], z=flat_cap_cell[1], deepenLevels=depth_cap)
+    S.notes["spoil_after_staging"] = _count(b, _rect(cx + 2, cz - 3, cx + 10, cz + 4), "RM_Gravel")
+    before_mixed = [_depth(b, cx + 8, cz), _depth(b, cx + 9, cz)]
+    _ready(b, dig)
+    mixed_ok = _drag(b, dig["nid"], cx + 8, cz, cx + 9, cz)
+    for _ in range(480):  # 120,000 ticks: a hang guard (measured: one level at ground 2,000 to 3,000)
+        _advance(b, 250)
+        if _state(b, dig["nid"]).get("activeCmd") == "False":
+            break
+    after_mixed = [_depth(b, cx + 8, cz), _depth(b, cx + 9, cz)]
+    S.notes["mixed_end"] = {k: _state(b, dig["nid"]).get(k) for k in ("activeCmd", "giveUp", "remCells")}
+    S.claim("dig_pit.mixed_area_flattens_to_deepest", mixed_ok.get("accepted") == "True"
+            and mixed_ok.get("targetDepth") == "2" and mixed_ok.get("cells") == "1" and before_mixed == [2, 0]
+            and after_mixed == [2, 2],
+            "depths before %s, drag %s, depths after %s (the deep square is not dug below 2)" % (before_mixed, mixed_ok,
+                                                                                               after_mixed))
+    # A flat area already at the colonist depth is refused whole and stays as it is.
+    cap_drag = _drag(b, dig["nid"], flat_cap_cell[0], flat_cap_cell[1], flat_cap_cell[0], flat_cap_cell[1])
+    S.claim("dig_pit.flat_at_cap_refused", cap_drag.get("accepted") == "False"
+            and _state(b, dig["nid"]).get("activeCmd") == "False" and _depth(b, *flat_cap_cell) == depth_cap,
+            "drag over a level square already at the colonist depth %d: %s; depth %d" % (depth_cap, cap_drag,
+                                                                                         _depth(b, *flat_cap_cell)))
 
     # given_up (save and load): the loaded game continues the same clearing with no new drag.
     _ready(b, fel)
@@ -899,11 +912,11 @@ def _read_command_yard(S, staged, mark):
             "after hunger: activeCmd %s giveUp %s inspect %s" % (sd_h.get("activeCmd"), sd_h.get("giveUp"),
                                                                 sd_h.get("inspect")))
     _ready(b, dig)
-    rest = [c for c in pit2 if _depth(b, *c) < depth_cap]
+    rest = [c for c in pit2 if _depth(b, *c) < 1]
     READY[:] = [fel, dig, mv, mu]
     _advance(b, 1500)
     sd_nr = _state(b, dig["nid"])
-    S.claim("given_up.no_return", sd_nr.get("activeCmd") == "False" and all(_depth(b, *c) < depth_cap for c in rest),
+    S.claim("given_up.no_return", sd_nr.get("activeCmd") == "False" and all(_depth(b, *c) < 1 for c in rest),
             "fed, no new drag, 1,500 ticks: activeCmd %s, depths %s" % (sd_nr.get("activeCmd"),
                                                                        [_depth(b, *c) for c in pit2]))
     if not rest:
@@ -916,15 +929,15 @@ def _read_command_yard(S, staged, mark):
             if _state(b, dig["nid"]).get("activeCmd") == "False":
                 break
         d2 = [_depth(b, *c) for c in pit2]
-        S.claim("given_up.second_drag_finishes", again.get("accepted") == "True" and all(d >= depth_cap for d in d2),
+        S.claim("given_up.second_drag_finishes", again.get("accepted") == "True" and all(d >= 1 for d in d2),
                 "second drag %s; depths %s" % (again.get("accepted"), d2))
 
-    # T_SPEED_READING, dig half: the skill-20 colonist with a shovel digs its 2-cell pit to the colonist depth, timed
+    # T_SPEED_READING, dig half: the skill-20 colonist with a shovel digs its 2-cell pit one level, as the animal's drag over level ground does, timed
     # from this section's own start (_colonist_dig_ticks); the animal's pit time is its own command's duration.
     col_cells = [(cx + 11, cz + 10), (cx + 12, cz + 10)]
-    a_dig = done["dig"] if gave_up.get("dig") in ok_end and all(v >= depth_cap for v in pit.values()) else None
+    a_dig = done["dig"] if gave_up.get("dig") in ok_end and all(v >= 1 for v in pit.values()) else None
     done["col_dig"], col_depths = _colonist_dig_ticks(b, col_cells, _rect(cx + 11, cz + 10, cx + 12, cz + 10),
-                                                      depth_cap)
+                                                      1)
     S.notes["spoil_colonist_pit"] = _count(b, _rect(cx + 9, cz + 8, cx + 14, cz + 12), "RM_Gravel")
     sp["dig"] = {"animal": a_dig, "animal_end": gave_up.get("dig"), "colonist": done["col_dig"],
                  "colonist_depths": col_depths,
@@ -939,11 +952,12 @@ def _read_command_yard(S, staged, mark):
     # dig_pit spoil: FlowWorks rolls a cut's spoil at random (RM_DigDiscovery.OnCut, the same call a colonist's cut
     # makes), so one 2-cell pit may show none; every animal cut of the scene is read together (the ordered pit, the
     # changed-depth cell and the second pit: about a dozen cuts), the colonist's pit apart for comparison.
-    animal_cells = [(cx + 4, cz), (cx + 5, cz), (cx + 8, cz)] + pit2
+    animal_cells = [(cx + 4, cz), (cx + 5, cz), (cx + 8, cz), (cx + 9, cz)] + pit2
     S.notes["animal_cuts_depths"] = [_depth(b, *c) for c in animal_cells]
     spoil = _count(b, _rect(cx + 2, cz - 3, cx + 10, cz + 4), "RM_Gravel")
-    S.claim("dig_pit.spoil", spoil > 0, "RM_Gravel beside the animal's pits after every cut: %d (depths %s; colonist "
-            "pit's %s)" % (spoil, S.notes["animal_cuts_depths"], S.notes.get("spoil_colonist_pit")))
+    spoil_staged = S.notes.get("spoil_after_staging") or 0
+    S.claim("dig_pit.spoil", spoil > spoil_staged, "RM_Gravel beside the animal's pits after every cut: %d, %d of it there before "
+            "the animal's cuts (depths %s; colonist pit's %s)" % (spoil, spoil_staged, S.notes["animal_cuts_depths"], S.notes.get("spoil_colonist_pit")))
 
     # Last, so that every reading above keeps the timing it was measured at (run 21 of the sitting of 2026-12-10: with
     # these sections before the colonist's pit, the colonist started a night later and missed the 120,000-tick guard).
@@ -959,13 +973,12 @@ def _handler_pauses(S, staged):
     """given_up, the handler's pauses (in-game visit 2: 2 of 10 runs gave a dig up as OtherJob; caught by the job log in
     the sitting of 2026-12-10). Vanilla's ForceWait (a handler's rope, training or tending) starts Wait on the animal and
     suspends its job in hand into the job queue. A pause is not another job that takes the animal: neither claim holds a
-    hunger, a sleep or a danger, and each command must reach the colonist depth with no give-up.
+    hunger, a sleep or a danger, and each command must reach its target (one level down on level ground) with no give-up.
 
     Force used: the training is ordered through the game's own Train giver (jawa/order level=giver), and the rope is the
     handler's own; the drag is timed by reading the animal's job every 5 ticks. The scene waits for the rope: a staged
     rope would step past the handler's choice, which is what collides with the command."""
     b, cx, cz, dig, handler = S.bridge, staged["cx"], staged["cz"], staged["dig"], staged["handler"]
-    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")))
     READY[:] = [staged["fel"], dig, staged["mv"], staged["mu"]]
     # The handler has worked through the whole scene with no bed and no meal: fed and rested, it ropes and trains.
     for need in ("Food", "Rest"):
@@ -1022,12 +1035,12 @@ def _handler_pauses(S, staged):
     else:
         rdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
         sd, _ = finish(250)
-        evidence = "dragged during the roper's forced Wait (%s; pen %s): drag %s; end activeCmd %s giveUp %s depth %d of " \
+        evidence = "dragged during the roper's forced Wait (%s; pen %s): drag %s; end activeCmd %s giveUp %s depth %d, target " \
                    "%d" % (how, waited.get("pen"), rdrag.get("accepted"), sd.get("activeCmd"), sd.get("giveUp"),
-                           _depth(b, *cell), cap)
+                           _depth(b, *cell), 1)
         S.notes["rope_wait"] = evidence
         S.claim("given_up.rope_wait_keeps_command", rdrag.get("accepted") == "True" and sd.get("activeCmd") == "False"
-                and sd.get("giveUp") == "None" and _depth(b, *cell) == cap, evidence)
+                and sd.get("giveUp") == "None" and _depth(b, *cell) == 1, evidence)
 
     # The pause DURING the command: a training interaction forces a Wait on the digging animal.
     cell = (cx + 9, cz - 6)
@@ -1041,8 +1054,8 @@ def _handler_pauses(S, staged):
     sd, paused = finish(20)
     _call(b, "jawa/animal_train_wanted", pawn=dig["sid"], trainable="Release", wanted=False)
     evidence = "drag %s; Train order given %s (%s); a Wait read on the digger mid-command: %s; end activeCmd %s giveUp %s " \
-               "depth %d of %d" % (tdrag.get("accepted"), order.get("given"), order.get("reason"), paused,
-                                   sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap)
+               "depth %d, target %d" % (tdrag.get("accepted"), order.get("given"), order.get("reason"), paused,
+                                   sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), 1)
     S.notes["training_pause"] = evidence
     # A command that the pause dropped ends inside the Wait: its drop is the FAIL reading, read before "no pause seen".
     dropped = sd.get("activeCmd") == "False" and sd.get("giveUp") != "None"
@@ -1050,17 +1063,16 @@ def _handler_pauses(S, staged):
         S.unmeasured("given_up.training_pause_keeps_command", "no training pause fell in the command: " + evidence)
     else:
         S.claim("given_up.training_pause_keeps_command", sd.get("activeCmd") == "False" and sd.get("giveUp") == "None"
-                and _depth(b, *cell) == cap, evidence)
+                and _depth(b, *cell) == 1, evidence)
 
 
 def _own_square_pit(S, staged):
     """dig_pit, the square under the animal (caught in the sitting of 2026-12-10, run 11: the digger stood on the square
     of a one-square order, dug it to depth 6 and stayed in a pit deeper than it climbs; every later command read
     AreaUnreachable). The order is dragged over the square the digger stands on, read on the same paused tick. The
-    working reading: the pit reaches the colonist depth and the digger stands beside it on ground it can leave. The
+    working reading: the pit reaches its target (one level, from level ground) and the digger stands beside it on ground it can leave. The
     failing reading: the digger's square is the pit's square."""
     b, dig = S.bridge, staged["dig"]
-    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")))
     READY[:] = [staged["fel"], dig, staged["mv"], staged["mu"]]
     _ready(b, dig)
     cell = tuple(int(v) for v in _state(b, dig["nid"])["pos"].split(","))
@@ -1077,11 +1089,11 @@ def _own_square_pit(S, staged):
             break
     pos = tuple(int(v) for v in sd["pos"].split(","))
     under = _depth(b, *pos)
-    evidence = "order over the digger's own square %s: end activeCmd %s giveUp %s; pit depth %d of %d; the digger stands " \
-               "on %s at depth %d" % (cell, sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap, pos, under)
+    evidence = "order over the digger's own square %s: end activeCmd %s giveUp %s; pit depth %d, target %d; the digger stands " \
+               "on %s at depth %d" % (cell, sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), 1, pos, under)
     S.notes["own_square_pit"] = evidence
     S.claim("dig_pit.stands_beside_its_pit", sd.get("activeCmd") == "False" and sd.get("giveUp") == "None"
-            and _depth(b, *cell) == cap and pos != cell and under < cap, evidence)
+            and _depth(b, *cell) == 1 and pos != cell and under < 1, evidence)
 
 
 # --------------------------------------------------------------------------------------------------- sc_left_to_nature
@@ -1390,8 +1402,8 @@ def _read_whole_season(S, staged, mark):
         S.notes[label] = {"before": start, "after": now}
         return all(now[k] > start[k] for k in start)
 
-    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get",
-                          field="maxDigDepth").get("value")))
+    # A flat area at ground goes one level down per order (the user's ruling at his walk, 2026-12-11).
+    cap = 1
 
     def plot_finished(order, tree_z, pit_z):
         oaks = _count(b, _rect(cx - 8, tree_z, cx - 6, tree_z), "Plant_TreeOak")
@@ -1447,7 +1459,7 @@ def _read_whole_season(S, staged, mark):
         # The digger's job sequence through the section (each change, every 50 ticks), so a give-up names the job that
         # took the animal (visit 1: a second drag given up 'interrupted' with the cause unread).
         seq, el = [], 0
-        for _ in range(2400):  # 120,000 ticks: a hang guard (2 cells to depth 4 measured at 19,000)
+        for _ in range(2400):  # 120,000 ticks: a hang guard (2 cells one level down: measure it on the next run)
             _advance(b, 50)
             el += 50
             sd2 = _state(b, d["nid"])

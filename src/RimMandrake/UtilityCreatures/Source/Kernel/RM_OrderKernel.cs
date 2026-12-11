@@ -171,9 +171,15 @@ namespace RimMandrake.UtilityCreatures
 		{
 			// R_FOOTPRINT_REFUSED_WHOLE: a pit footprint with ANY cell that cannot be dug is refused whole.
 			// Home area is NOT a barrier for an ordered pit (dig_pit).
+			// Depth rule (user's ruling at his walk, 2026-12-11): an area of uneven depth is flattened to its DEEPEST
+			// square; an area that is already flat goes one level down. No square is dug below the target, and a target
+			// over any square's colonist cap refuses the whole drag.
 			var seen = new HashSet<RM_CellPos>();
-			var cells = new List<RM_CellPos>();
-			int targetDepth = 0;
+			var unique = new List<RM_OrderCellInfo>();
+			int deepest = 0;
+			int shallowest = int.MaxValue;
+			int lowestCap = int.MaxValue;
+			RM_CellPos lowestCapPos = default;
 
 			for (int i = 0; i < draggedCells.Count; i++)
 			{
@@ -194,24 +200,52 @@ namespace RimMandrake.UtilityCreatures
 						: c.DigGroundRefusal.Trim();
 					return Refuse(RM_RefusalReason.CellCannotBeDug, "Cannot dig pit: " + why, c.Pos);
 				}
-				if (c.CurrentDepth >= cap)
+				if (c.CurrentDepth > deepest)
 				{
-					return Refuse(RM_RefusalReason.CellCannotBeDug, "Cannot dig pit: cell is already at colonist dig depth.", c.Pos);
+					deepest = c.CurrentDepth;
+				}
+				if (c.CurrentDepth < shallowest)
+				{
+					shallowest = c.CurrentDepth;
+				}
+				if (cap < lowestCap)
+				{
+					lowestCap = cap;
+					lowestCapPos = c.Pos;
+				}
+				unique.Add(c);
+			}
+
+			if (unique.Count == 0)
+			{
+				return Refuse(RM_RefusalReason.EmptyArea, "No cells selected.");
+			}
+
+			bool flat = deepest == shallowest;
+			int targetDepth = flat ? deepest + 1 : deepest;
+			if (targetDepth > lowestCap)
+			{
+				return Refuse(RM_RefusalReason.CellCannotBeDug,
+					flat
+						? "Cannot dig pit: cell is already at colonist dig depth."
+						: "Cannot dig pit: part of the area is deeper than colonists may dig the rest.",
+					lowestCapPos);
+			}
+
+			// Only the squares shallower than the target are work; a square already at it needs no work and no reach.
+			var cells = new List<RM_CellPos>();
+			for (int i = 0; i < unique.Count; i++)
+			{
+				RM_OrderCellInfo c = unique[i];
+				if (c.CurrentDepth >= targetDepth)
+				{
+					continue;
 				}
 				if (!c.ReachableByAnimal)
 				{
 					return Refuse(RM_RefusalReason.AreaUnreachable, "Cannot dig pit: animal cannot reach the selected footprint.", c.Pos);
 				}
-				if (targetDepth == 0 || cap < targetDepth)
-				{
-					targetDepth = cap;
-				}
 				cells.Add(c.Pos);
-			}
-
-			if (cells.Count == 0)
-			{
-				return Refuse(RM_RefusalReason.EmptyArea, "No cells selected.");
 			}
 
 			return new RM_OrderValidationResult
@@ -220,7 +254,7 @@ namespace RimMandrake.UtilityCreatures
 				Kind = RM_CommandKind.DigPit,
 				Reason = RM_RefusalReason.None,
 				Message = null,
-				TargetDepth = targetDepth > 0 ? targetDepth : 4,
+				TargetDepth = targetDepth,
 				AcceptedCells = cells,
 			};
 		}
