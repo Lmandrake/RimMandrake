@@ -200,12 +200,17 @@ def game_pause_text_for(mod, path=None):
     """-> None when the game work pause lets the lane queue a job of MOD by itself (no pause setting, a pause that is
     off, or MOD in its advancing list), else why not. PATH: the settings file (None: list_dispatch.json). A pause that
     cannot be read admits nothing, and the text says `could not look` with the cause."""
+    d = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))
+    saved = list(sys.path)
+    sys.path.append(d)      # the store read imports control_snapshot lazily; appended, so testq's own modules still win
     try:
         ld = _ld()
         s = ld._game_pause_setting(path)
     except Exception as e:      # noqa: BLE001 - could not look is never "the pause is off"
         return "could not look whether game work is paused: %s (%s: %s)" % (
             os.path.basename(path or "list_dispatch.json"), type(e).__name__, str(e)[:200])
+    finally:
+        sys.path[:] = saved
     if not s or not s["on"]:
         return None
     adv = s["advancing_mods"]

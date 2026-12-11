@@ -650,6 +650,22 @@ def t_a_test_job_of_a_waiting_mod_is_not_queued_or_started():
             ok(T.hold_refusal(job("Ignition")) is None, "testq submit admits Ignition's job")
             ok(T.hold_refusal(job("LeaningScrub", by=PA.OPS_REQUESTERS[0])) is None, "an Ops job passes")
             ok(T.hold_refusal(job("LeaningScrub", sel={"proofs": ["p1"]})) is None, "a --proofs job passes")
+            # The live door reads the pause from the control store (no RM_GAME_PAUSE_FILE), in a process whose sys.path is
+            # testq's own: that read must answer, not fail on a rimflow import (2026-12-11 on Archmagi it read "could not
+            # look ... No module named 'control_snapshot'", so every ticket job was refused and the filler was blind).
+            import subprocess
+            S.set_values({"ticket_lane.game_work_pause.on": False}, "test: the pause is off", p=db)
+            env = dict(os.environ)
+            env.pop("RM_GAME_PAUSE_FILE", None)
+            env.pop("PYTHONPATH", None)
+            code = ("import sys; sys.path[:] = [p for p in sys.path if 'rimflow' not in p]; "
+                    "import pipeline_admit as PA; print(repr(PA.game_pause_text_for('LeaningScrub')))")
+            tq = os.path.join(HERE, "..", "Utils", "testq")
+            pr = subprocess.run([sys.executable, "-c", code], cwd=tq, env=env, capture_output=True, text=True, timeout=300)
+            got = (pr.stdout or "").strip().splitlines()[-1:] or [pr.stderr[-300:]]
+            ok(pr.returncode == 0 and "could not look" not in got[0]
+               and (got[0] == "None" or "game work is paused" in got[0]),
+               "the live door reads the game work pause from the control store (read %r)" % (got[0],))
             # A ticket's own test (--for-item) follows the ticket lane's answer for that ticket: while the game work pause
             # is off the lane admits the ticket's game work, so its test job is not held by the one-mod rule; while the
             # pause is on (or cannot be read) the rule still refuses it. A job that carries no ticket stays bound.
