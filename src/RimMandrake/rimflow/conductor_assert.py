@@ -346,7 +346,7 @@ def _offline_evidence(root, mod, tid, t, rec):
     opened = (rec or {}).get("seeded", {}).get("at") if isinstance((rec or {}).get("seeded"), dict) else None
     rel_tt = "design/concepts/%s/version/test_table.json" % mod
     shas = (_git(root, "log", "--format=%H", *(["--since=%s" % opened] if opened else []), "--", rel_tt) or "").split()
-    for sha in shas[:400]:      # danger: a table with thousands of commits reads for minutes; 400 is a month of stamps
+    for sha in shas[:400]:      # cut-ok: a list of commits, not text. danger: a table with thousands of commits reads for minutes; 400 is a month of stamps
         raw = _git(root, "show", "%s:%s" % (sha, rel_tt))
         try:
             old = ((json.loads(raw or "null") or {}).get("tests") or {}).get(tid) or {}
@@ -516,10 +516,10 @@ def _ledger_note(root, mod, written, why, runner=subprocess.run):
     -> (ok, line)."""
     names = ", ".join(e.get("check") or e.get("card") for e in written)
     w = "delegated: conductor_assert.py pass %s: %d asserted (%s), not run again; the Conductor's why: %s" % (
-        mod, len(written), names[:300], why)
+        mod, len(written), names, why)
     cmd = [sys.executable, os.path.join(root, "src", "RimMandrake", "rimflow", "cli.py"), "note", RULING_ITEM,
            "--seat", "BENCH", "--per-ruling", RULING_ITEM, "--why", w,
-           "--text", "%s: the Conductor asserted %d passed check(s) pass again (%s)" % (mod, len(written), names[:300])]
+           "--text", "%s: the Conductor asserted %d passed check(s) pass again (%s)" % (mod, len(written), names)]
     try:
         p = runner(cmd, cwd=root, capture_output=True, text=True, timeout=GIT_S)
     except (OSError, subprocess.SubprocessError) as e:
