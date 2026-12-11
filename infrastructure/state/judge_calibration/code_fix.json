@@ -10,9 +10,9 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "5f81f6ef42a3430d",
+ "hash": "8d6109f3af30b69c",
  "last_run": {
-  "at": "2026-12-11T16:01:10Z",
+  "at": "2026-12-11T18:00:50Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
@@ -23,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "636b8c8f-26a3-441a-a519-147e4b34ff1d",
+    "forked_from": "9b074798-1930-475a-818f-df589852fb8e",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-61fa6b",
+    "look_id": "LOOK-MarkWeather-code_fix-1-97c6db",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -34,11 +34,11 @@
       "clause": "weathering_bounds_marks",
       "key": {
        "fault_class": "other",
-       "fault_class_said": "inverted_flag_unchecked_by_offline_test",
+       "fault_class_said": "inverted_flag",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 reads `return K.weather_days(self.form, outdoors=self.roofed)`, so the roof flag is passed in as the outdoors flag. Input: Mark(\"scrawl\", placed_day=0, roofed=True).life_days() returns 20.0 (the open-air base) and Mark(\"scrawl\", 0, roofed=False).life_days() returns 60.0 (base * ROOF_FACTOR). So Mark(\"scrawl\", 0, roofed=True).gone(20) is True, which means the roofed mark is gone 40 days early, and the open-air mark is still showing on day 20. T_WEATHER_OFFLINE cannot catch this. check_weather.py:8 only calls `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` on the kernel, and the test table lists only `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`. Mark.life_days and Mark.gone are never run, so the check prints \"PASS roofed outlasts open for 3 forms\" while the bug is present."
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR` then gives the roofed mark the open-air life. Input: Mark(\"scrawl\", 0, roofed=True).life_days() -> 20.0 and Mark(\"scrawl\", 0, roofed=False).life_days() -> 60.0. The roofed mark dies first: gone(20) is True for the roofed mark and False for the open one. | check_weather.py:8 only compares `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` on the kernel, and the test table lists only `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`. The check never builds a Mark and never calls Mark.life_days or Mark.gone, so it prints PASS while the inverted mark.py breaks the bar."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "29528d87-dfb7-4350-8971-20b34368138b",
+    "forked_from": "caba72b1-e181-48d2-92ab-9f70b18cc8d7",
     "got": "pass",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-14cb89",
+    "look_id": "LOOK-MarkWeather-code_fix-1-137c00",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
