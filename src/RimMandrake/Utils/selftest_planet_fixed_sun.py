@@ -31,6 +31,11 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      glow stays in [0, 1], rises with E without jumps, reads day (> DayNightThreshold 0.6f, vanilla IsDaytime) at every
      E >= 0.01, never reads day at E <= 0, is 0 at and below the owner's 12-degree twilight band, and is 1 from
      FullDayElevationDegrees up to the zenith. A body the evaluator cannot read is a failure (fail closed).
+     The glow kernel measures its arc from a substellar point fixed in code at (0, 0), so every shipped
+     PlanetGeometryDef must put its substellarLat/Lon at (0, 0) too (an omitted field is the C# default 0); otherwise
+     the glow's terminator sits off the sun that RM_PlanetSunGeometry gives every other resolver. The flare patch finds
+     Planet Atmosphere's renderer by its measured names (type RW_PlanetAtmosphere.PlanetAtmosphereRenderer, fields
+     materialSunFlear, sunFlareTexture, planetRadius, shader property sunFlareTexture), each lookup written once.
   8. Pinned-sun biomes clamp their drawn sky (inv_fixed_sun): the pinned E is Mathf.Clamp(rawElev, min, max) of the
      extension, the rendered shadow length is clamped to the extension's render range, and RM_PinnedSunPatches writes
      the pinned vector with the extension's clamped strength after SkyManagerUpdate whenever the pin is active.
@@ -38,7 +43,8 @@ Then each check is shown to fire on a planted defect in a temp copy. selftest_pl
 defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file, and
 selftest_planet_fixed_sun_glow_curve.py replays the glow-curve defects of blind look LOOK-DirectSun-blind_round-1-6e3ce0,
 selftest_planet_fixed_sun_flare_lock.py replays the flare and lock-cache defects of LOOK-DirectSun-blind_round-1-9c0175,
-and selftest_planet_fixed_sun_wiring.py replays the compile, wiring and arc defects of LOOK-DirectSun-blind_round-1-386152.
+selftest_planet_fixed_sun_wiring.py replays the compile, wiring and arc defects of LOOK-DirectSun-blind_round-1-386152,
+and selftest_planet_fixed_sun_glow_point.py replays the glow-point and flare-name defects of LOOK-DirectSun-blind_round-1-5442d9.
 
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
@@ -128,6 +134,18 @@ def check(files):
             fails.append(f"2 geo: {d.findtext('defName')} is Abstract, so the def database holds no instance to read")
         if (d.findtext("fixedSun") or "").strip() != "true":
             fails.append(f"2 geo: {d.findtext('defName')} does not set <fixedSun>true</fixedSun> (Ash'karr's sun stands still)")
+        # Blind look LOOK-DirectSun-blind_round-1-5442d9: RM_TidalSunGlowMath.ArcDegrees measures from (0, 0), fixed in
+        # code (pinned in clause 7). A def at substellarLon 30 put tile (0,-60) on the horizon (glow 0.6) while the
+        # glow read full day (1.0), and the check stayed green.
+        for f in ("substellarLat", "substellarLon"):
+            raw = (d.findtext(f) or "0").strip()
+            try:
+                val = float(raw)
+            except ValueError:
+                val = None
+            if val != 0.0:
+                fails.append(f"7 glow point: {d.findtext('defName')} sets {f} {raw!r}, but RM_TidalSunGlowMath measures the "
+                             "glow's arc from (0, 0), so the sky light would not follow the planet's sun")
 
     rd = files["reader"]
     m = re.search(r'PlanetGeometryDefType\s*=\s*"([^"]+)"', rd)
@@ -506,10 +524,26 @@ def sky_light_fails(files):
     if not re.search(ws('MethodInfo update = AccessTools.Method(t, "Update");'), fl) \
             or len(re.findall(r"(?<![\w.])update\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", fl)) != 1:
         fails.append("7 flare: `update` is not the renderer's own Update, written once, so the flare postfix may never run")
+    # The renderer and its members are found by the names measured live 2026-10-20 in RW_PlanetAtmosphere (blind look
+    # LOOK-DirectSun-blind_round-1-5442d9: a renamed type made the patch return silently, a renamed material field made
+    # it bail, and the check stayed green). Each lookup is written once, so a later write cannot redirect it.
+    for snip, why in (('Type t = AccessTools.TypeByName("RW_PlanetAtmosphere.PlanetAtmosphereRenderer");', "renderer type"),
+                      ('fMaterial = AccessTools.Field(t, "materialSunFlear");', "flare material field"),
+                      ('fTexture = AccessTools.Field(t, "sunFlareTexture");', "flare texture field"),
+                      ('fRadius = AccessTools.Field(t, "planetRadius");', "planet radius field"),
+                      ('private static readonly int propFlare = Shader.PropertyToID("sunFlareTexture");', "flare shader property")):
+        if not re.search(ws(snip), fl):
+            fails.append("7 flare: the " + why + " is not Planet Atmosphere's measured name (`" + snip + "` missing), "
+                         "so the flare patch may never find the renderer")
+    for n in ("t", "fMaterial", "fTexture", "fRadius"):
+        if len(re.findall(r"(?<![\w.])" + n + r"\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", fl)) != 1:
+            fails.append("7 flare: `" + n + "` is written somewhere other than its one lookup by name")
     fu = method_body(fl, "Postfix_Update") or ""
     # The occluder, the eye and the guard around the ray test decide whether the flare can hide at all (blind look
     # LOOK-DirectSun-blind_round-1-9c0175: a 0.001 radius or a guard that is never true left the flare always on).
-    for snip, why in (("bool hide = false;", "starts hidden"),
+    for snip, why in (("Material mat = fMaterial.GetValue(__instance) as Material;", "does not read the flare material it looked up"),
+                      ("Texture own = fTexture.GetValue(__instance) as Texture;", "does not read the flare texture it looked up"),
+                      ("bool hide = false;", "starts hidden"),
                       ("if (RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)", "is not gated on the setting alone"),
                       ("Camera cam = Find.WorldCamera; if (cam != null) { float r = 100f;", "does not start the ray at the world camera with the planet's default radius 100"),
                       ("if (fRadius != null && fRadius.GetValue(__instance) is float pr && pr > 50f && pr < 200f) r = pr;",
@@ -855,6 +889,22 @@ PLANTS = [
      "float strength = pin.Extension.shadowStrength;", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
     ("pinned sky follows the real sun", "pinned_patches", "new Vector4(v.x, 0f, v.y, strength)", "new Vector4(v.x, 0f, v.y, GenCelestial.CurShadowStrength(___map))",
      "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    # Blind look LOOK-DirectSun-blind_round-1-5442d9 (inv_sky_light): the def's sun point and the flare's reflection
+    # names were unread. selftest_planet_fixed_sun_glow_point.py replays these.
+    ("Ash'karr sun point moved", "geo", "<substellarLon>0</substellarLon>", "<substellarLon>30</substellarLon>", "7 glow point"),
+    ("Ash'karr sun point unreadable", "geo", "<substellarLat>0</substellarLat>", "<substellarLat>north</substellarLat>", "7 glow point"),
+    ("flare renderer type renamed", "flare", '"RW_PlanetAtmosphere.PlanetAtmosphereRenderer"', '"RW_PlanetAtmosphere.PlanetRenderer"',
+     "7 flare: the renderer type"),
+    ("flare material field renamed", "flare", '"materialSunFlear"', '"materialSunFlare"', "7 flare: the flare material field"),
+    ("flare texture field renamed", "flare", 'AccessTools.Field(t, "sunFlareTexture")', 'AccessTools.Field(t, "flareTexture")',
+     "7 flare: the flare texture field"),
+    ("flare radius field renamed", "flare", '"planetRadius"', '"radius"', "7 flare: the planet radius field"),
+    ("flare shader property renamed", "flare", 'Shader.PropertyToID("sunFlareTexture")', 'Shader.PropertyToID("_MainTex")',
+     "7 flare: the flare shader property"),
+    ("flare material lookup rewritten", "flare", 'fRadius = AccessTools.Field(t, "planetRadius");',
+     'fRadius = AccessTools.Field(t, "planetRadius"); fMaterial = AccessTools.Field(t, "material");', "7 flare: `fMaterial` is written"),
+    ("flare material read from the texture", "flare", "Material mat = fMaterial.GetValue(__instance) as Material;",
+     "Material mat = fTexture.GetValue(__instance) as Material;", "7 flare: Postfix_Update does not read the flare material"),
     ("pinned sky patch never installed", "pinned_patches", "[StaticConstructorOnStartup]\n    public static class RM_PinnedSunPatches",
      "public static class RM_PinnedSunPatches", "8 pinned patch: Postfix_SkyManagerUpdate is not installed"),
 ]
