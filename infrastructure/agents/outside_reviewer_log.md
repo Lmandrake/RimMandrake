@@ -8950,3 +8950,13 @@ Outcome: CLEAN
 - what: Read all five JSON files whole alongside `design/specs/2026-12-04-tests-name-their-part/boundary.md` and the three referenced selftest `.py` files (`selftest_certificate_reads_suffix.py`, `selftest_dispatch_driver_place_and_moot_repair.py`, `selftest_load_per_cpu.py`). Verified `coverage_judge.json` keeps its narrowed `brief` list, both-ways `cases`/`planted` set, and earned `CALIBRATED` status/hash alongside its no-verdict `last_attempt` (`selftest_judge_calibration.py` PASS, `selftest_calibration_rows_current.py` ALL PASS, `refusal_contract.py calibrate --no-run` RC=0). Verified `failure_counter_list.json` (`selftest_failure_counter_lint.py` OK, 0 findings). Verified all three `pipeline_tests.d/tests/*.json` rows (`selftest_shared_lists.py` ALL PASS, `tests_name_their_part.py file` and `check` 0 refused, all referenced test/input paths exist, and all three selftests pass: `CERT_READS_SUFFIX: PASS`, `ALL PASS`, `ALL 9 PASSED`). Marked all five clean at `332985711a8` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE wake-selftest-and-ingame-visit-boundary (2 files)   Thu Dec 10 21:17:22 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_end_wake_result.py, design/specs/2026-11-24-ingame-visit-owed/boundary.md
+- result: CLEAN
+- what: Read both newly updated files whole alongside `design/specs/2026-11-23-wake-carries-result/boundary.md` and `src/RimMandrake/Utils/selftest_ingame_visit_owed.py`. Verified `selftest_run_end_wake_result.py` (`boundary_check.py` `10 of 10` promises covered, `PASS 69/69`, RC=0; 3d checks the exact `LOG_LINES_MAX` tail list `LINE_025..LINE_064`). Verified `design/specs/2026-11-24-ingame-visit-owed/boundary.md` (`boundary_check.py` `9 of 9` promises covered plus all 3 `visit-stuck-*` checks, `selftest_ingame_visit_owed: PASS`, RC=0, all `Code:` paths exist, `t_remote_driver_is_busy` covers `remote-driver-is-busy` without SSH and enforces temp-dir isolation). Marked both clean at `6fb6d5a8b8b` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
