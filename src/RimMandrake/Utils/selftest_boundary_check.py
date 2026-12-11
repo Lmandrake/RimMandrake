@@ -55,6 +55,7 @@ def page_only_change(td, write):
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here)
     import boundary_check as B
+    import style_door as SD
     rel = "design/specs/2099-01-01-fixture/boundary.md"
     tests = "src/RimMandrake/Utils/selftest_fixture_page.py"
     sel = door_selects(B.TOP, [rel])
@@ -74,6 +75,12 @@ def page_only_change(td, write):
     try:
         with contextlib.redirect_stdout(buf):
             rc = B.main([])
+        stray_rel = os.path.relpath(stray, spec)
+        repairs = SD.judge(spec, [rel, stray_rel])["red"]
+        check(any(r.startswith(f"REPAIR: boundary check: {stray_rel}:1:") for r in repairs),
+              "the door gives an unregistered page a file and line", repairs)
+        check(any(r.startswith(f"REPAIR: boundary check: {rel}:8:") and "t_a_promise_nobody_tested" in r
+                  for r in repairs), "the door points to the uncovered promise's line", repairs)
     finally:
         B.TOP, B.PAGES, B.PAGES_UNREADABLE = old
     out = buf.getvalue()

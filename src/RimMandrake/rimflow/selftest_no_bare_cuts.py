@@ -24,6 +24,8 @@ def main():
     # the instrument can see: a planted cut is caught, a marked or routed one is not
     planted = 'rec["detail"] = why[:600]\nrec["why"] = text[-1500:]\nnote = s[:NOTE_MAX]\n'
     check("planted bare cuts are caught (3 of 3)", len(L.scan_text(planted, "planted")) == 3, L.scan_text(planted, "planted"))
+    marker_in_string = "rec['detail'] = why[:600]; label = 'cut-ok: display'\n"
+    check("a string does not exempt a bare cut", len(L.scan_text(marker_in_string, "planted")) == 1)
     fine = ('keys = sorted(names)[:200]  # cut-ok: a list\n'
             'rec["detail"] = fulltext.fit(why, 600)\n'
             'h = sha[:12]\n'

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -80,6 +81,13 @@ def t_atomicity_guard():
     m = re.search(r"whole text \((\d+) chars\): (\S+)\]$", kept)
     assert kept.startswith("word0 word1") and m and int(m.group(1)) == 5000, kept[-160:]
     assert fulltext.read(m.group(2)) == text, "the side file does not hold the whole 5000 chars"
+    # A character count below the argv budget can still exceed Linux MAX_ARG_STRLEN.
+    emoji = "😀" * 40000
+    arg = fulltext.fit(emoji, fulltext.ARGV_MAX)
+    subprocess.run([sys.executable, "-c", "pass", arg], check=True, timeout=30)
+    assert len(arg.encode("utf-8")) <= 100_000
+    pointer = re.search(r"whole text \(40000 chars\): (.+)\]$", arg)
+    assert pointer and fulltext.read(pointer.group(1)) == emoji
     # what cannot be spilled (an owner quote is never moved off the line) is still refused
     big = ev(seat="BUILD", event="note", id="X_Y_1", text="t", ownerSaid="z" * 5000)
     refuses(lambda: model.append(big, os.path.join(TMP, "e.jsonl")),

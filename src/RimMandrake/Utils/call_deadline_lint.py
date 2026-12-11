@@ -49,6 +49,10 @@ ROBO_R = re.compile(r"/R:(\d+)", re.I)
 ROBO_W = re.compile(r"/W:(\d+)", re.I)
 ROBO_WORD = re.compile(r"\brobocopy(?:\.exe)?\b", re.I)
 
+ROBO_TIMEOUT = re.compile(
+    r"""^timeout\s+(?:-\S+\s+)*\d+(?:\.\d+)?[smhd]?\s+(?:--\s+)?"""
+    r"""['"]?(?:[^\s'"]*[/\\])?robocopy(?:\.exe)?['"]?(?=\s|$)""", re.I)
+
 
 def _is_selftest(path):
     return os.path.basename(path).startswith("selftest")
@@ -239,7 +243,7 @@ def robocopy_shell(path, rel):
         if not code or code.startswith(("#", "REM ", "rem ", "::")) or not ROBO_WORD.search(code):
             continue
         need = _robo_bounds(code)
-        if rel.endswith(".sh") and not re.search(r"\btimeout\s+(-\S+\s+)*\d", code):
+        if rel.endswith(".sh") and not ROBO_TIMEOUT.match(code):
             need.append("a `timeout N` prefix")
         if need:
             reds.append("%s:%d robocopy needs %s" % (rel, i, ", ".join(need)))

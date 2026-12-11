@@ -57,8 +57,10 @@ def files(repo=REPO):
 
 def _calls_class(node):
     for n in ast.walk(node):
-        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in ("FC", "failure_class"):
-            return True
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute):
+            owner = n.func.value
+            if isinstance(owner, ast.Name) and owner.id in ("FC", "failure_class"):
+                return True
     return False
 
 

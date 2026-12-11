@@ -22,7 +22,9 @@ import hashlib
 import os
 
 DEFAULT_DIRS = ("/mnt/d/ClaudeWork/rimmandrake/fulltext", os.path.expanduser("~/.cache/rimmandrake/fulltext"))
-ARGV_MAX = 100_000          # one argv element; Linux MAX_ARG_STRLEN is 131072 bytes, kept clear of it for UTF-8
+# fit takes characters. Every UTF-8 character takes at most four bytes, including in the pointer.
+# Keep one argv element within 100,000 bytes, below Linux MAX_ARG_STRLEN (131072, including NUL).
+ARGV_MAX = 100_000 // 4
 
 
 def side_dir():

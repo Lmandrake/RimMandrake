@@ -98,10 +98,11 @@ with tempfile.TemporaryDirectory() as td:
     open(os.path.join(td, "c.ps1"), "w").write(
         "# robocopy a b in a comment\nrobocopy a b /E\nrobocopy a b /E /R:2 /W:5\nrobocopy a b /R:9 /W:5\n")
     open(os.path.join(td, "s.sh"), "w").write(
-        "robocopy.exe a b /R:2 /W:5\ntimeout 600 robocopy.exe a b /R:2 /W:5\n")
+        "robocopy.exe a b /R:2 /W:5\ntimeout 600 robocopy.exe a b /R:2 /W:5\n"
+        "robocopy.exe a b /R:2 /W:5 # timeout 600\n")
     reds = L.scan_robocopy(td, ["r.py", "c.ps1", "s.sh"])
     lines = sorted(r.split(" ")[0] for r in reds)
-    check(lines == ["c.ps1:2", "c.ps1:4", "r.py:2", "r.py:3", "r.py:5", "s.sh:1"], "robocopy reds %s" % lines)
+    check(lines == ["c.ps1:2", "c.ps1:4", "r.py:2", "r.py:3", "r.py:5", "s.sh:1", "s.sh:3"], "robocopy reds %s" % lines)
     check(any("Popen" in r for r in reds), "Popen robocopy names the fix")
     # the caps themselves (/R:<=5, /W:<=30), pinned at the boundary in every file kind
     open(os.path.join(td, "cap.py"), "w").write(

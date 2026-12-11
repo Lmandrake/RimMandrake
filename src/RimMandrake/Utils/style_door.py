@@ -128,7 +128,7 @@ def boundary(repo, changed):
     out = []
     for page in sorted(pages):
         if page not in B.PAGES:
-            out.append("%s: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % page)
+            out.append("%s:1: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % page)
             continue
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -137,8 +137,24 @@ def boundary(repo, changed):
                 print("UNREADABLE %s: no `Code:` or `Source:` line" % page)
                 rc = 3
         if rc:
-            out += ["%s: %s" % (page, line.replace(repo.rstrip("/") + "/", "")) for line in buf.getvalue().splitlines()
-                    if line.startswith(("FAIL", "UNREADABLE", "NO PROMISES"))] or ["%s: boundary_check exit %d" % (page, rc)]
+            page_lines = _text(repo, page).splitlines()
+            entries = {}
+            promises_line = 1
+            for number, source in enumerate(page_lines, 1):
+                heading = B.HEAD_RX.match(source)
+                if heading and heading[1].upper() == "PROMISES":
+                    promises_line = number
+                entry = B.ENTRY_RX.match(source)
+                if entry:
+                    entries.setdefault(entry[1].strip(), number)
+            diagnostics = [line for line in buf.getvalue().splitlines()
+                           if line.startswith(("FAIL", "UNREADABLE", "NO PROMISES"))]
+            for line in diagnostics or ["boundary_check exit %d" % rc]:
+                promise = re.match(r"FAIL promise (.*?): ", line)
+                number = entries.get(promise[1], promises_line) if promise else 1
+                if line.startswith("NO PROMISES"):
+                    number = promises_line
+                out.append("%s:%d: %s" % (page, number, line.replace(repo.rstrip("/") + "/", "")))
     return out
 
 

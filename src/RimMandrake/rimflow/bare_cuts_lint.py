@@ -18,9 +18,11 @@ files: src/RimMandrake/Utils/style_door.py); selftest_no_bare_cuts.py tests it o
 
   bare_cuts_lint.py      exit 0 green, 1 a bare cut (each named), 2 UNMEASURED (the scan saw too few files)
 """
+import io
 import os
 import re
 import sys
+import tokenize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -36,9 +38,19 @@ FLOOR = 250
 
 def scan_text(text, name):
     """-> ["name:line: source"] for every bare cut in `text`."""
+    comments = {}
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type == tokenize.COMMENT:
+                row, column = token.start
+                comments[row] = column, token.string
+    except (tokenize.TokenError, SyntaxError):
+        # Keep scanning lines when Python source is incomplete.
+        pass
     bad = []
     for n, line in enumerate(text.splitlines(), 1):
-        code = "" if "cut-ok:" in line else re.sub(r"(^|\s)#(\s.*)?$", "", line)   # drop a trailing comment
+        column, comment = comments.get(n, (len(line), ""))
+        code = "" if "cut-ok:" in comment else line[:column]
         if not code:
             continue
         for m in CUT.finditer(code):

@@ -1,6 +1,10 @@
 {
  "_doc": "failure_counter_lint.py: each counter of bad outcomes in pipeline machinery whose function does not call failure_class, with what it counts and why no outcome of the work is spent by a machine fault. n: how many times the same text stands in that function.",
  "counters": {
+  "src/RimMandrake/Utils/art/facing_regen_batch.py::run_one::for _ in range(GEN_TRIES)": {
+   "n": 1,
+   "why": "retries one generator call; exhaustion records an apparatus fault, which spends no whole-picture attempt"
+  },
   "src/RimMandrake/Utils/art_eval/policy.py::shadow_status::streak < need": {
    "n": 1,
    "why": "counts consecutive CLEAN owner reviews, not failures"
