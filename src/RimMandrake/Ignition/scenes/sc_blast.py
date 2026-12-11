@@ -42,6 +42,7 @@ the plume's shape and the soot pattern.
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_blast.py --plant blastAftermathEnabled_off
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -74,6 +75,27 @@ SOOTED, ANIMAL, FAR = (13, 14), (13, 11), (34, 8)
 def contract():
     return K.standard_contract("a hot blast leaves downwind smoke, soot where it reaches and fire on exposed fuel",
                                ["door", "shed[0]", "room[0]"])
+
+
+SOOT_HEDIFF, HEDIFF_SLOTS = "RM_IgnitionSoot", 10
+
+
+def pawn_soot(rd, key, alias):
+    """1 when the pawn carries Ignition's soot hediff, 0 when its hediffs were read and none is soot, else unread.
+    The surface field pawnSoot is indexed by each pawn's cell at its last refresh (the blast, a weathering pass), so a pawn
+    that walks after the blast reads 0 at its new cell (Ignition visit 1, 2026-12-11: the muffalo moved (13,11) -> (14,12)
+    and read 0; alone it stood and read 83453 with RM_IgnitionSoot on it). The hediff is the pawn's own state."""
+    found = []
+    for i in range(HEDIFF_SLOTS):
+        got = rd.read("diag.%s.hediff%d" % (key, i), alias, "health.hediffSet.hediffs[%d].def.defName" % i)
+        if re.fullmatch(r"error: step '\[%d\]': index %d of \d+" % (i, i), got.get("detail") or ""):
+            return rd.put(key, K.ok(1 if SOOT_HEDIFF in found else 0))
+        if got.get("state") != K.OK:
+            return rd.put(key, got)
+        found.append(got["v"])
+    if SOOT_HEDIFF in found:
+        return rd.put(key, K.ok(1))
+    return rd.put(key, K.unread("more than %d hediffs and none of them is %s" % (HEDIFF_SLOTS, SOOT_HEDIFF)))
 
 
 def stage_trial(s, rd):
@@ -127,8 +149,9 @@ def read_trial(s, rd):
     rd.pos("first.animal.pos", "animal")
     for name in ("sooted", "far", "animal"):
         got = rd.r.get("first.%s.pos" % name)
-        if got and got.get("state") == K.OK:
-            rd.map_field("first.pawnsoot." + name, "pawnSoot", tuple(got["v"]))
+        if got and got.get("state") == K.OK:   # the surface field, kept beside as a diagnostic only
+            rd.map_field("diag.first.pawnsoot_field." + name, "pawnSoot", tuple(got["v"]))
+        pawn_soot(rd, "first.pawnsoot." + name, name)
     rd.shot("shot.first", (0, 2, 26, 20), "blast_first")
     rd.shot("shot.smoke_show", (6, 7, 14, 12), "blast_smoke_show")
     K.play(s, 600)
@@ -233,7 +256,7 @@ GOOD = {
     "pre.sootlevel": [0, 0, 0], "pre.pawnsoot": [0, 0], "pre.animal.soot": 0,
     "first.sootlevel.wall_facing": 2, "first.sootlevel.wall_far": 0, "first.sootlevel.floor": 2,
     "first.sooted.pos": (13, 14), "first.far.pos": (34, 8), "first.animal.pos": (13, 11),
-    "first.pawnsoot.sooted": 89000, "first.pawnsoot.far": 0, "first.pawnsoot.animal": 88000,
+    "first.pawnsoot.sooted": 1, "first.pawnsoot.far": 0, "first.pawnsoot.animal": 1,
 }
 PLANTS = {
     # no deduplication: the twice-sent notice and the replay are each handled again
@@ -259,7 +282,7 @@ PLANTS = {
     # no pawn soot store: nobody is sooted
     "no_pawn_soot": {"first.pawnsoot.sooted": 0, "first.pawnsoot.animal": 0},
     # soot laid map-wide: the far colonist is sooted too
-    "soot_everywhere": {"first.pawnsoot.far": 60000},
+    "soot_everywhere": {"first.pawnsoot.far": 1},
 }
 
 if __name__ == "__main__":

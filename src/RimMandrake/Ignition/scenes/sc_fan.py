@@ -57,7 +57,12 @@ CORR = {
 }
 WEST, EAST, FIN_END = 1, 16, 21          # west wall x, east (outlet) wall x, outside fins end x
 FAN_X, PUFF_X, FAR_X, OUT_X, MID_X = 3, 6, 14, 18, 9
-TIMES = (("t0", 60), ("t1", 600), ("t2", 1800))
+TIMES = (("t0", 60), ("t1", 600), ("t1b", 900), ("t1c", 1200), ("t2", 1800))
+# the carriers' outlet samples: RotStink reaches the outside cell right about +600 (Ignition visit 1, 2026-12-11: alone
+# 0.078 at +600, in dn_steady_works 0 at +600 with 0.055 still at the far cell), so one sample at +600 read an arrival
+# race. t1b and t1c read only the carriers' outlet kinds; every other row keeps its t0, t1, t2 reads.
+CARRIER_SAMPLES = ("t1", "t1b", "t1c")
+CARRIERS = ("rot_on_open", "dust_on_open")
 SHORT = {"BlindSmoke": "blind", "ToxGas": "tox"}
 EIGHTH = 22.5
 
@@ -120,6 +125,11 @@ def read_trial(s, rd):
     for t, at in TIMES:
         K.play(s, at - done)
         done = at
+        if t in CARRIER_SAMPLES[1:]:
+            for c in CARRIERS:
+                for k in KINDS:
+                    rd.map_field("%s.%s.outkind.%s" % (c, t, k), "gas" + k, (OUT_X, _mid(c)))
+            continue
         for c, (kind, _, _, powered, open_, rot) in CORR.items():
             f, m = "gas" + kind, _mid(c)
             rd.map_field("%s.%s.near" % (c, t), f, (PUFF_X, m))
@@ -207,11 +217,15 @@ def decide(readings):
     R.check("weather_outside", "outside the fans' reach the local vector follows the weather bearing (within one eighth)",
             lambda b, x, z: K.bearing(x, z) is not None and K.ang(K.bearing(x, z), b) <= EIGHTH,
             "t1.weather_bearing", "t1.outside_x", "t1.outside_z")
-    for c in ("rot_on_open", "dust_on_open"):
+    for c in CARRIERS:
         k = CORR[c][0]
-        R.check("carrier_" + k, "%s moves out the powered open outlet as itself (no other kind there)" % k,
-                lambda mine, *o: mine > 0 and all(x == 0 for x in o),
-                "%s.t1.outkind.%s" % (c, k), *["%s.t1.outkind.%s" % (c, x) for x in KINDS if x != k])
+        keys = [("%s.%s.outkind.%s" % (c, t, k), ["%s.%s.outkind.%s" % (c, t, x) for x in KINDS if x != k])
+                for t in CARRIER_SAMPLES]
+        n = len(KINDS)
+        # at one of the samples (+600, +900, +1200) the kind stands outside and no other kind stands there
+        R.check("carrier_" + k, "%s moves out the powered open outlet as itself (no other kind there; +600, +900 or +1200)" % k,
+                lambda *v: any(v[i] > 0 and all(x == 0 for x in v[i + 1:i + n]) for i in range(0, len(v), n)),
+                *[key for mine, others in keys for key in [mine] + others])
     return [r for r in R.rows if r["id"] not in DROPPED]
 
 
@@ -243,6 +257,9 @@ def _good():
             g["%s.t1.out" % c] = 0.1
         for k in KINDS:
             g["%s.t1.outkind.%s" % (c, k)] = g["%s.t1.out" % c] if k == kind else 0.0
+            if c in CARRIERS:
+                for t in CARRIER_SAMPLES[1:]:
+                    g["%s.%s.outkind.%s" % (c, t, k)] = g["%s.t1.out" % c] if k == kind else 0.0
     return g
 
 
@@ -259,6 +276,11 @@ PLANTS = {
     "identity_swapped": {"tox_on_open.t1.outkind.ToxGas": 0.0, "tox_on_open.t1.outkind.BlindSmoke": 2.0},
     # facing ignored: the reversed fan blows toward the outlet like the forward one
     "facing_ignored": {"tox_rev_open.t1.flow_x": 2.0, "tox_rev_open.t1.out": 2.0},
+    # a carrier that never leaves: RotStink stands outside at none of the three samples
+    "rot_never_leaves": {"rot_on_open.%s.outkind.RotStink" % t: 0.0 for t in CARRIER_SAMPLES},
+    # a carrier relabelled at every sample: RotStink leaves the outlet as BlindSmoke
+    "rot_relabelled": dict({"rot_on_open.%s.outkind.RotStink" % t: 0.0 for t in CARRIER_SAMPLES},
+                           **{"rot_on_open.%s.outkind.BlindSmoke" % t: 0.1 for t in CARRIER_SAMPLES}),
     # gas leaks through a sealed end wall
     "sealed_leaks": {"tox_on_sealed.t1.out": 0.5},
 }

@@ -1,0 +1,7 @@
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 2.362s
+
+OK
+sc_each_effect_once    rows=4 plants=5 reads=13 shots=1 PASS
+SCENES: PASS (1 scenes read, 0 problems)

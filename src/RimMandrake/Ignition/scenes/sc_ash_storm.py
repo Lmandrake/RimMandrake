@@ -16,7 +16,7 @@ Rows (each a clause of the bar):
   roof_clear            every roofed lane cell holds no ash (S2)
   mounds_A_B            one mound marks each of A and B, its contentIds hold that stack's ThingID, the stack is off the map
   roofed_R_loose        R still lies loose under the roof, no mound (control)
-  sweep_A / sweep_B     sweeping uncovers each stack: no mound, the same ThingID loose once, the same count; the swept cell
+  sweep_A / sweep_B     sweeping uncovers each stack: no mound, the same ThingID loose once (on its cell or a neighbour), the same count; the swept cell
                         holds no burial ash
 Left to the judge's look: the sheets crossing the view (shot.S1) and the buried yard (shot.S2). Left out: the real reload
 (the act verbs have no reload: RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES; offline T_ASH_STORM_OFFLINE reloads
@@ -75,7 +75,10 @@ def read_trial(s, rd):
 
     def site(ph, k):
         d, c = PAY[k]
-        W.things(s, rd, "%s.%s.loose" % (ph, k), c, d, 0)
+        # radius 1, as sc_ash reads a recovered stack: Moving Dunes' Thing_BuriedCache.Reveal drops each stack Near its own
+        # cell while the cache still stands on it, so the stack comes back on a neighbour (Ignition visit 1, 2026-12-11:
+        # A and B each lay one cell east, same ThingID and count, Spawned; the radius-0 read saw [] and failed sweep_A/B)
+        W.things(s, rd, "%s.%s.loose" % (ph, k), c, d, 1)
         rd.read("%s.%s.count" % (ph, k), "p" + k, "stackCount")
         W.mound(s, rd, "%s.%s" % (ph, k), c, 0)
 

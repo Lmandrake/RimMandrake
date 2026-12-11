@@ -1,0 +1,24 @@
+...........E...........................
+======================================================================
+ERROR: test_each_effect_once_guard_loads_without_fcntl (__main__.ReadingRegressions.test_each_effect_once_guard_loads_without_fcntl)
+The live scene runs under Windows python.exe, which has no fcntl; Explosive Knockback's guard module imports
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_IGNITION_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/Ignition/selftest_ignition_scenes.py", line 608, in test_each_effect_once_guard_loads_without_fcntl
+    guard = effects._load_handoff_guard()
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_IGNITION_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/Ignition/scenes/sc_each_effect_once.py", line 99, in _load_handoff_guard
+    spec.loader.exec_module(guard)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_IGNITION_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py", line 27, in <module>
+    import fcntl
+ModuleNotFoundError: import of fcntl halted; None in sys.modules
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.825s
+
+FAILED (errors=1)
+sc_each_effect_once    rows=4 plants=5 reads=13 shots=1 PASS
+FAIL  shared reading regressions failed
+SCENES: FAIL (1 scenes read, 1 problems)
