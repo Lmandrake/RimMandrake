@@ -19,8 +19,10 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      GlowFromElevation(90 - arc) with an arc of cos(lat) x cos(lon), so it depends on the sun's height alone and is the
      same west and east; the kernel reads no clock. RM_TidalSunGlowPatch is installed as a postfix on
      GenCelestial.CelestialSunGlow(PlanetTile,int) and, while the tidal lock's patch sits there and the setting is on,
-     writes exactly GlowAt(lat, lon, band) over the borrowed lopsided value, with no clock read. The sun flare is
-     blacked out while the ray from the world camera toward the sun hits the planet. Both settings default on.
+     writes exactly GlowAt(lat, lon, band) over the borrowed lopsided value, with no clock read. Between re-checks the
+     lock test returns its last reading, and it re-reads within 10 s. The sun flare is blacked out while the ray from the
+     world camera toward the sun hits the planet (radius 100, or the renderer's own radius in 50..200). Both settings
+     default on.
      The glow CURVE follows the sun: GlowFromElevation's C# body is read and evaluated from E -90 to 90 (step 0.01). The
      glow stays in [0, 1], rises with E without jumps, reads day (> DayNightThreshold 0.6f, vanilla IsDaytime) at every
      E >= 0.01, never reads day at E <= 0, is 0 at and below the owner's 12-degree twilight band, and is 1 from
@@ -30,7 +32,8 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      the pinned vector with the extension's clamped strength after SkyManagerUpdate whenever the pin is active.
 Then each check is shown to fire on a planted defect in a temp copy. selftest_planet_fixed_sun_sky.py replays the six
 defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file, and
-selftest_planet_fixed_sun_glow_curve.py replays the glow-curve defects of blind look LOOK-DirectSun-blind_round-1-6e3ce0.
+selftest_planet_fixed_sun_glow_curve.py replays the glow-curve defects of blind look LOOK-DirectSun-blind_round-1-6e3ce0,
+and selftest_planet_fixed_sun_flare_lock.py replays the flare and lock-cache defects of LOOK-DirectSun-blind_round-1-9c0175.
 
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
@@ -429,21 +432,44 @@ def sky_light_fails(files):
             or not re.search(ws("if (owner == TidalLockHarmonyId) { active = true; break; }"), lock) \
             or not re.search(ws("lockActive = active;"), lock) or not re.search(ws("return active; }") + "$", lock):
         fails.append("7 glow patch: TidalLockActive does not report true exactly while the tidal lock's patch sits on the method")
+    # The cached branch answers every call between re-checks (blind look LOOK-DirectSun-blind_round-1-9c0175): it must
+    # return the last reading, re-read within 10 s, and nothing else may write the cache.
+    elif not re.match(ws("{ int now = Environment.TickCount; if (checkedOnce && now - nextCheckMs < 0) return lockActive;"
+                         " bool active = false;"), lock):
+        fails.append("7 glow patch: TidalLockActive does not open with `int now = Environment.TickCount; "
+                     "if (checkedOnce && now - nextCheckMs < 0) return lockActive;`, so between re-checks the borrowed glow may stay")
+    else:
+        nxt = re.search(r"\bnextCheckMs\s*=\s*now\s*\+\s*(\d+)\s*;\s*checkedOnce\s*=\s*true\s*;\s*return\s+active\s*;\s*\}$", lock)
+        writes = [(n, len(re.findall(r"(?<![\w.])" + n + r"\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", gp)))
+                  for n in ("lockActive", "nextCheckMs", "checkedOnce")]
+        if not nxt or not 0 < int(nxt.group(1)) <= 10000:
+            fails.append("7 glow patch: TidalLockActive does not end with `nextCheckMs = now + N; checkedOnce = true; return active;` "
+                         "with N in (0, 10000] ms, so the lock state may go stale")
+        elif writes != [("lockActive", 1), ("nextCheckMs", 2), ("checkedOnce", 1)]:
+            fails.append("7 glow patch: the lock cache is written somewhere other than TidalLockActive's one store (%s)" % writes)
     # Flare: blacked out while the camera-to-sun ray hits the planet.
     if not re.search(r"\[StaticConstructorOnStartup\]\s*public\s+static\s+class\s+RM_SunFlareOcclusionPatch\b", fl) \
             or not re.search(ws(".Patch(update, postfix: new HarmonyMethod(typeof(RM_SunFlareOcclusionPatch), nameof(Postfix_Update)));"), fl):
         fails.append("7 flare: RM_SunFlareOcclusionPatch does not install Postfix_Update on the renderer's Update")
     fu = method_body(fl, "Postfix_Update") or ""
+    # The occluder, the eye and the guard around the ray test decide whether the flare can hide at all (blind look
+    # LOOK-DirectSun-blind_round-1-9c0175: a 0.001 radius or a guard that is never true left the flare always on).
     for snip, why in (("bool hide = false;", "starts hidden"),
                       ("if (RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)", "is not gated on the setting alone"),
+                      ("Camera cam = Find.WorldCamera; if (cam != null) { float r = 100f;", "does not start the ray at the world camera with the planet's default radius 100"),
+                      ("if (fRadius != null && fRadius.GetValue(__instance) is float pr && pr > 50f && pr < 200f) r = pr;",
+                       "does not take the renderer's own planet radius (sane range 50..200 only)"),
                       ("Vector3 sun = GenCelestial.CurSunPositionInWorldSpace();", "does not aim at the world's sun"),
-                      ("hide = RayHitsPlanet(cam.transform.position, sun.normalized, r);", "does not hide by the camera-to-sun ray"),
+                      ("if (sun.sqrMagnitude > 1e-8f) hide = RayHitsPlanet(cam.transform.position, sun.normalized, r);",
+                       "does not hide by the camera-to-sun ray whenever the sun has a direction"),
                       ("Texture want = hide ? (Texture)Texture2D.blackTexture : own;", "does not black the flare when hidden"),
                       ("if (mat.GetTexture(propFlare) != want) mat.SetTexture(propFlare, want);", "does not write the texture")):
         if not re.search(ws(snip), fu):
             fails.append("7 flare: Postfix_Update " + why + " (`" + snip + "` missing)")
     if len(re.findall(r"\bhide\s*(?:[|&^]?=(?!=))", fu)) != 2:
         fails.append("7 flare: `hide` is set somewhere other than its declaration and the ray test")
+    if len(re.findall(r"(?<![\w.])r\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", fu)) != 2:
+        fails.append("7 flare: the planet radius `r` is set somewhere other than its default and the renderer's radius")
     ray = method_body(fl, "RayHitsPlanet")
     if ray is None or not re.match(ws("{ float b = Vector3.Dot(eye, dir); float c = eye.sqrMagnitude - r * r;"
                                       " if (c <= 0f) return false; if (b >= 0f) return false; return b * b - c > 0f; }") + "$", ray):
@@ -724,6 +750,22 @@ PLANTS = [
     ("flare hide reset", "flare", "hide = RayHitsPlanet(cam.transform.position, sun.normalized, r);",
      "hide = RayHitsPlanet(cam.transform.position, sun.normalized, r); hide = false;", "7 flare: `hide` is set"),
     ("ray test inverted", "flare", "if (b >= 0f) return false;", "if (b < 0f) return false;", "7 flare: RayHitsPlanet"),
+    # Blind look LOOK-DirectSun-blind_round-1-9c0175 (inv_sky_light): the occluder, the ray guard and the lock cache were
+    # unread, so a flare that never hid and a glow override that was off between re-checks stayed green.
+    # selftest_planet_fixed_sun_flare_lock.py replays these.
+    ("flare occluder tiny", "flare", "float r = 100f;", "float r = 0.001f;", "7 flare: Postfix_Update does not start the ray"),
+    ("flare radius override tiny", "flare", "pr > 50f && pr < 200f) r = pr;", "pr > 50f && pr < 200f) r = 0.001f;",
+     "7 flare: Postfix_Update does not take the renderer's own planet radius"),
+    ("flare ray guard never true", "flare", "if (sun.sqrMagnitude > 1e-8f)", "if (sun.sqrMagnitude > 1e8f)",
+     "7 flare: Postfix_Update does not hide by the camera-to-sun ray"),
+    ("flare radius overwritten", "flare", "Vector3 sun = GenCelestial.CurSunPositionInWorldSpace();",
+     "r = 0.001f; Vector3 sun = GenCelestial.CurSunPositionInWorldSpace();", "7 flare: the planet radius `r` is set"),
+    ("lock cache reports false", "glow_patch", "now - nextCheckMs < 0) return lockActive;", "now - nextCheckMs < 0) return false;",
+     "7 glow patch: TidalLockActive does not open"),
+    ("lock cache never refreshed", "glow_patch", "nextCheckMs = now + 2000;", "nextCheckMs = int.MaxValue;",
+     "7 glow patch: TidalLockActive does not end"),
+    ("lock cache cleared elsewhere", "glow_patch", "__result = RM_TidalSunGlowMath.GlowAt(",
+     "lockActive = false; __result = RM_TidalSunGlowMath.GlowAt(", "7 glow patch:"),
     ("flare setting defaults off", "settings", 'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", true);',
      'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", false);', "7 settings: sunFlareHiddenBehindPlanet"),
     ("pinned clamp dropped", "pinned", "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);", "Mathf.Max(rawElev, -90f);",
