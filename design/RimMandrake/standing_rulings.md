@@ -398,6 +398,11 @@
 - Judge test: if renormalizing numbers or adding an art variant would force the bar to be re-passed, it is not a bar.
 - `src/RimMandrake/rimflow/bar_rule.py` enforces this in the coverage judge: every gap names `bar_kind`, and only `experience` gaps block; gaps pinning tuning numbers, variant counts, or declared fields—and new gaps raised at a later look on unchanged material—are advisory (stored and shown, never blocking).
 - Behaviour comparisons visible to a player remain valid bars (for example, "gunfire leaves less mulch than a burn"), and a mod's selftest may still read declared numbers as a regression check without turning them into passing bars.
+- A check that reads a quantity decides by two readings, never by one bare number. The user, 7:27 PM PST 2026-12-10: "I don't like 0.5 limit vs 0.473 measure... bars shouldn't be defined by simple numbers like that, so 0.51 should never fail a 0.5-oriented limit, because the impact is roughly the same."
+  - The check states the reading when the player sees the thing work and the reading when the player sees it fail, and takes both from its own controls or planted fault where it has them.
+  - The check gives PASS or FAIL only when the reading stands within the third of the way nearest one of the two readings. A reading in the band between them reads UNDECIDED (recorded UNMEASURED, its detail starting `UNDECIDED:`), never a PASS or a FAIL, and names the look that decides it: captures and a fresh judge (`judge_beside.py`, or a visit's judge with `replaces` on the component).
+  - A reading of 0.51 against a number of 0.50 can never be a FAIL by itself.
+  - Code: `src/RimMandrake/Utils/two_readings.py` (`decide`, `RULE_TEXT`); tests: `src/RimMandrake/Utils/selftest_two_readings.py`. First check under the rule: Pyrelands `sc_burn_line_walks` (`burned_share_verdict`). The checks that still decide on one number: `design/RimMandrake/bare_number_checks_2026-12-10.md`.
 - Changing an existing north-star bar that pins a number requires the user or the Conductor's mindful act (naming `lost:` and `undo:` if looser or removed, `delegation_policy.md` §2).
 - Scope: all Designer leaves (`src/RimMandrake/rimflow/roles/designer_write.md`), locked bars, and coverage judges.
 - Checked by: `src/RimMandrake/rimflow/bar_rule.py` and `src/RimMandrake/rimflow/selftest_bar_rule_tuning_numbers.py`.

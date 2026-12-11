@@ -58,6 +58,12 @@ import time
 
 from modcheck import Suite, Component, ExpectationFailed
 
+_UTILS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils")
+if _UTILS not in sys.path:
+    sys.path.append(_UTILS)
+import two_readings  # noqa: E402 - a reading decides only clearly on one side of its two readings (owner 2026-12-10)
+UNDECIDED = two_readings.UNDECIDED
+
 suite = Suite("Pyrelands")
 suite.toggles = ["ashDustingEnabled", "scorchFruitEnabled",
                  "ashfallAccumulationEnabled", "biomeGenerationEnabled",
@@ -6237,7 +6243,13 @@ R6_FRONT_CROP = 30               # largest side of the capture rect around the f
 R6_HOUR_TOL = 0.6                # a capture's clock hour may sit this far from its expected hour
 R6_SHARE_DAYS = 4                # sc_burn_line_walks' "a few days": the visit-1 walk saves' flood took 78% of the map in 4
                                  # (T_BURN_ECOLOGY); the model's slowest wind-off flood crosses half only on day 4 (325 map)
-R6_SHARE_MOST = 0.5              # the leaf's "never most of the map": more than half of the open plantable ground is most
+R6_SHARE_MOST = 0.5              # the leaf's "most of the map": the wind-off control must burn more than half, or this seed
+                                 # shows no flood to tell the line from (no verdict; never a PASS or FAIL by itself)
+# The look that decides a share between the start and the flood (two_readings.decide; owner 2026-12-10: "0.51 should
+# never fail a 0.5-oriented limit"): the tree's own judge clause for burn_line_walks.
+R6_SHARE_LOOK = ("a fresh judge shown the hourly front captures (burn_line_hour_NN) and both arms' whole-map day-end "
+                 "captures (burn_share_on_day_N, burn_share_off_day_N), asked: a natural grass fire that moves and leaves "
+                 "a trail, or a flood over the whole map (judge_beside.py while the game is held; else the visit's judge)")
 R6_SHARE_PAD_RADIUS = 18         # the suite's own fire pads are left out, as _fresh_site leaves them (CountBurnedOutside)
 R6_SHARE_SAVE = "burn_line_share_start"   # the start both arms of the share read begin from (same seed, same front)
 R6_ASH_EPS = 1e-3
@@ -6494,24 +6506,32 @@ def open_ground_outside(cells, fert, pads, radius):
 
 def burned_share_verdict(on, off, most=R6_SHARE_MOST):
     """Pure. on, off: the burned share of open plantable ground at the start and at each day end (day 0..N), wind carrying
-    fire and the same start save with Ignition's RM_IgnitionSettings.movingFireEnabled off (vanilla's even spread). -> (True/False/None, why).
-    False: the wind-on map is most of the way burned at any day end (a flood), or its trail never grew. None: unread, or
-    the wind-off control never reached most of the map, so this seed cannot show the read telling a line from a flood.
-    The limit is the leaf's own word ("never most of the map"), held against a control that must cross it."""
+    fire and the same start save with Ignition's RM_IgnitionSettings.movingFireEnabled off (vanilla's even spread).
+    -> (True / False / UNDECIDED / None, why).
+    The two readings it tells apart (two_readings.RULE_TEXT): the start's share (a line that works adds a trail and leaves
+    the map) and the wind-off control's share at the last day end (the flood, measured on the same seed). The worst
+    wind-on day end decides: True when it stands clearly near the start, False when clearly near the flood or past it,
+    UNDECIDED in the band between (the why names R6_SHARE_LOOK, the judge's look that decides it). False also when the
+    trail never grew. None: unread, or the wind-off control never burned most of the map (`most`), so this seed shows no
+    flood to tell the line from. No single number decides: 0.51 against the old limit of 0.50 is never a FAIL by itself."""
     if not on or not off or len(on) != len(off) or any(v is None for v in list(on) + list(off)):
         return None, "share reads missing or uneven (on %r, off %r)" % (on, off)
     days = len(on) - 1
     worst = max(range(len(on)), key=lambda i: on[i])
-    if on[worst] > most:
-        return False, ("wind on: %.2f of the open ground burned by day %d (> %.2f, most of the map): a flood; the wind-off "
-                       "control read %.2f" % (on[worst], worst, most, off[-1]))
     if on[-1] <= on[0]:
         return False, "wind on: the burned share stayed %.3f over %d days: no scorched trail grew" % (on[0], days)
     if off[-1] <= most:
         return None, ("the wind-off control burned only %.2f of the open ground in %d days (<= %.2f): no flood on this seed, "
                       "so the read cannot show it tells the line from one" % (off[-1], days, most))
-    return True, ("wind on: at most %.2f of the open ground burned (day %d) over %d days, limit %.2f; wind off: %.2f, a flood"
-                  % (on[worst], worst, days, most, off[-1]))
+    v, why = two_readings.decide(on[worst], on[0], off[-1], R6_SHARE_LOOK,
+                                 what="wind on: the worst day-end burned share (day %d of %d)" % (worst, days))
+    if v == two_readings.PASS:
+        return True, why + "; wind off: %.2f, a flood" % off[-1]
+    if v == two_readings.FAIL:
+        return False, why + ": a flood"
+    if v == two_readings.UNDECIDED:
+        return UNDECIDED, why
+    return None, why
 
 
 def _r6_share_ground(t):
@@ -6678,14 +6698,17 @@ def _r6_burn_line(t, share=True):
         if _live(t):
             ok, why = burned_share_verdict(on, off)
             _note(t, "burned share of open plantable ground by day end (wind on, then the same start wind off)",
-                  {"groundCells": ground, "days": R6_SHARE_DAYS, "limit": R6_SHARE_MOST, "on": on, "off": off,
+                  {"groundCells": ground, "days": R6_SHARE_DAYS, "on": on, "off": off,
+                   "readings": {"works": on[0], "fails": off[-1], "controlMustExceed": R6_SHARE_MOST},
                    "worstOn": max(v for v in on if v is not None) if any(v is not None for v in on) else None,
                    "casesRead": sum(1 for v in on + off if v is not None), "startSave": st.get("start"),
                    "captures": {"on": on_shots, "off": off_shots}, "verdict": why})
-            if ok is None:
+            if ok is None or ok == UNDECIDED:   # UNDECIDED: the why names the look that decides it; never a pass
                 _unmeasured(t, why)
             if ok is False:
                 _fail(why)
+            if ok is not True:
+                _fail("burned_share_verdict returned %r: no verdict word it knows" % (ok,))
     _burn_line_off_control(t)
 
 

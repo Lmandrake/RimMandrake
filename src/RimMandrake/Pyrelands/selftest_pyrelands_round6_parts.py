@@ -145,9 +145,19 @@ def pure_checks():
         out.append(("burned_share: a line against a flooding control passes", V.burned_share_verdict(line, flood)[0] is True))
         out.append(("burned_share: wind on taking most of the map fails",
                     V.burned_share_verdict([0.01, 0.2, 0.4, 0.55, 0.7], flood)[0] is False))
-        out.append(("burned_share: most of the map on ONE day end fails",
-                    V.burned_share_verdict([0.01, 0.2, 0.51, 0.51, 0.51], flood)[0] is False))
-        out.append(("burned_share: exactly half is not most", V.burned_share_verdict([0.01, 0.1, 0.3, 0.5, 0.5], flood)[0] is True))
+        out.append(("burned_share: a clear flood on ONE day end fails",
+                    V.burned_share_verdict([0.01, 0.2, 0.7, 0.6, 0.6], flood)[0] is False))
+        # owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit" (two_readings.RULE_TEXT): a share between the
+        # start and the wind-off flood is UNDECIDED, and its why names the judge's look
+        out.append(("burned_share: 0.51 against a flood of 0.81 is not a FAIL by itself: UNDECIDED",
+                    V.burned_share_verdict([0.01, 0.2, 0.51, 0.51, 0.51], flood)[0] == V.UNDECIDED))
+        out.append(("burned_share: half the map against a flood of 0.81 is not a PASS by itself: UNDECIDED",
+                    V.burned_share_verdict([0.01, 0.1, 0.3, 0.5, 0.5], flood)[0] == V.UNDECIDED))
+        c3 = V.burned_share_verdict([0.19, 0.4725, 0.4725, 0.4731, 0.4731], [0.19, 0.323, 0.518, 0.777, 0.861])
+        out.append(("burned_share: burn_line_c3 (start 0.19, worst 0.473, control 0.86) is UNDECIDED and names the "
+                    "judge's look", c3[0] == V.UNDECIDED and c3[1].startswith("UNDECIDED") and "judge" in c3[1]))
+        out.append(("burned_share: a short trail from a burned start passes",
+                    V.burned_share_verdict([0.19, 0.22, 0.25, 0.28, 0.3], [0.19, 0.32, 0.52, 0.78, 0.86])[0] is True))
         out.append(("burned_share: a control that never floods is not judged",
                     V.burned_share_verdict(line, [0.01, 0.1, 0.2, 0.3, 0.45])[0] is None))
         out.append(("burned_share: a flood both ways fails, never 'the control floods'",
@@ -248,8 +258,9 @@ def run_fake_burn_line(V, game, real_fires=False):
         try:
             yield t
             res[name] = "PASS"
-        except V._Unmeasured:
+        except V._Unmeasured as ex:
             res[name] = "UNMEASURED"
+            res[name + ":why"] = str(ex)
         except V.ExpectationFailed:
             res[name] = "FAIL"
         t.upstream_failed = False
@@ -309,13 +320,20 @@ def chain_checks():
         out.append(("chain: the wind-off arm is the start save reloaded, movingFireEnabled off at its reads, back on after",
                     g.loads == [V.R6_SHARE_SAVE] and g.wind_at_reads == [True] * (V.R6_SHARE_DAYS + 1) + [False] * V.R6_SHARE_DAYS
                     and g.ign_settings["movingFireEnabled"] is True and "windCarriesFireEnabled" not in g.settings))
-        out.append(("chain: the note prints worst, limit and cases read",
-                    bool(note) and abs((note.get("worstOn") or 0) - max(line)) < 1.0 / g.ground and note.get("limit") == V.R6_SHARE_MOST
+        out.append(("chain: the note prints worst, the two readings it tells apart and cases read",
+                    bool(note) and abs((note.get("worstOn") or 0) - max(line)) < 1.0 / g.ground
+                    and abs(note.get("readings", {}).get("works", -1) - line[0]) < 1.0 / g.ground
+                    and abs(note.get("readings", {}).get("fails", -1) - flood[-1]) < 1.0 / g.ground
                     and note.get("casesRead") == 2 * V.R6_SHARE_DAYS + 2))
         out.append(("chain: the front and burn-line-off rows still run",
                     res.get("burn_line_walks_hourly") == "PASS" and res.get("burn_line_off_control") == "PASS"))
         res, _ = run_fake_burn_line(V, _FakeGame(V, [0.01, 0.2, 0.4, 0.62, 0.8], flood))
         out.append(("chain: a wind-on flood FAILS burn_line_burned_share", res.get("burn_line_burned_share") == "FAIL"))
+        res, _ = run_fake_burn_line(V, _FakeGame(V, [0.01, 0.2, 0.45, 0.51, 0.51], flood))
+        out.append(("chain: a share between the start and the flood reads UNMEASURED with UNDECIDED and its look, never "
+                    "PASS or FAIL", res.get("burn_line_burned_share") == "UNMEASURED"
+                    and str(res.get("burn_line_burned_share:why")).startswith("UNDECIDED")
+                    and "judge" in str(res.get("burn_line_burned_share:why"))))
         res, _ = run_fake_burn_line(V, _FakeGame(V, line, [0.01, 0.05, 0.1, 0.2, 0.3]))
         out.append(("chain: a control that never floods is UNMEASURED, never PASS",
                     res.get("burn_line_burned_share") == "UNMEASURED"))

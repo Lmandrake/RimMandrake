@@ -33,6 +33,10 @@ late gap with a `miss_of` stays advisory as before, because a late gap blocks on
 The detector reads only the DEMAND, never `observed` (which quotes the artifact, numbers and all). It is a word list,
 measured on the 25 Contagion gaps and the calibration cases (selftest_bar_rule_tuning_numbers.py); a new phrasing it
 misses is a line here, with its case in that selftest.
+
+A bar is judged here; a CHECK that reads a quantity is decided by src/RimMandrake/Utils/two_readings.py (owner
+2026-12-10, "0.51 should never fail a 0.5-oriented limit"): two readings from its own controls, PASS or FAIL only
+clearly on one side, UNDECIDED between with the look that decides it.
 """
 import re
 

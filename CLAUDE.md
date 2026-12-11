@@ -307,6 +307,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### A passing bar is an experience, never a tuning number
 
 - State each bar as what the player sees or does, never as a tuning number or variant count (`bar_rule.py`). Full text: `design/RimMandrake/standing_rulings.md` §A passing bar is an experience, never a tuning number.
+- A check that reads a quantity states the reading when the thing works and the reading when it fails, and gives PASS or FAIL only when the reading stands clearly on one side; a reading between them is UNDECIDED and a look (captures and a fresh judge) decides it (`src/RimMandrake/Utils/two_readings.py`). One bare number never decides by itself.
 
 ### The judge refuses flaws, not polish
 
