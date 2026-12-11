@@ -451,7 +451,19 @@ def cleared_group(points, key):
     return {"m": "MEASURED", "v": 0, "x": night["x"]}
 
 
-def trigger_state(clauses, status, now, fresh, since=None):
+def event_reading(inc, key, signals):
+    """A signal-only metric (a tip-check red, or one this incident holds as an event) has no status.json point: its
+    reading is the number of its signals since the ack, so 0 is a reading, not a blind line. -> a point, or None when
+    `key` is no such metric."""
+    if not (key.startswith("tip:red:") or (inc.get("metrics") or {}).get(key, {}).get("event")):
+        return None
+    since = inc.get("acked_t") or 0
+    n = sum(1 for _, r in signals
+            if (r.get("metric") or r.get("kind")) == key and (_epoch(str(r.get("told_at"))[:19] + "Z") or 0) > since)
+    return {"m": "MEASURED", "v": n}
+
+
+def trigger_state(clauses, status, now, fresh, since=None, events=None):
     """-> ("crossed" | "blind" | "held", [one text per clause that decided it]). Crossed when any clause is true; else
     blind when any metric clause could not be read (a stale status, an absent, unmeasured or non-number point: never
     "held" on a reading nobody made); else held, each clause's reading named. `since` is the ack's epoch: a point whose
@@ -465,9 +477,10 @@ def trigger_state(clauses, status, now, fresh, since=None):
             (crossed if now >= c[1] else held).append("after %s%s" % (c[2], ": the time came" if now >= c[1] else ""))
             continue
         _, key, op, n = c
-        p = points.get(key) or cleared_group(points, key)
+        e = None if key in points else (events or {}).get(key)
+        p = e or points.get(key) or cleared_group(points, key)
         v = p.get("v") if isinstance(p, dict) else None
-        if not fresh:
+        if not fresh and not e:
             blind.append("%s: status not fresh" % key)
         elif not isinstance(p, dict):
             blind.append("%s: no reading in status.json" % key)
@@ -488,7 +501,7 @@ def trigger_state(clauses, status, now, fresh, since=None):
     return "held", held
 
 
-def clerk_trigger(inc, status, now, fresh):
+def clerk_trigger(inc, status, now, fresh, signals=()):
     """The incident clerk's reading of an incident's trigger line -> trigger_state, or None when its plan has none (an
     auto-ack's plan is no run's and carries none). A stored line that does not parse is blind, never held."""
     line = inc.get("trigger")
@@ -498,7 +511,8 @@ def clerk_trigger(inc, status, now, fresh):
         clauses = parse_trigger(line)
     except ValueError as e:
         return "blind", ["its stored line does not parse: %s" % e]
-    return trigger_state(clauses, status, now, fresh, since=inc.get("acked_t"))
+    events = {c[1]: event_reading(inc, c[1], signals) for c in clauses if c[0] == "metric"}
+    return trigger_state(clauses, status, now, fresh, since=inc.get("acked_t"), events=events)
 
 
 def clerk_news(inc, tstate, rows, out, now, pol):
@@ -789,7 +803,7 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None, handoff
             emit("relapsing", inc, sane_since=None, sane_quiet=None)
         due = next_due(table, inc)
         at_his = inc["rung"] >= OWNER_RUNG and not inc.get("sane_since") and inc["id"] not in looked
-        tstate = clerk_trigger(inc, status, now, fresh) if at_his else None     # the incident clerk: its plan's line
+        tstate = clerk_trigger(inc, status, now, fresh, signals) if at_his else None     # the incident clerk: its plan's line
         if tstate and tstate[0] == "crossed":
             # a crossing does not wait for the revisit: the plan said this is what calls a run (and the line goes with it)
             looked.add(inc["id"])

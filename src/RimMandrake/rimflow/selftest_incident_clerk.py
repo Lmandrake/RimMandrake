@@ -328,6 +328,28 @@ def t_a_cleared_nightly_group_reads_zero():
     check(p, got[0] == "blind", "a stale status stays blind", got)
 
 
+def t_an_event_metric_reads_its_signals():
+    p = "an-event-metric-reads-its-signals"
+    now = T0 + 240 * M
+    red = "tip:red:src/x/selftest_a.py"
+    other = "tip:red:src/x/selftest_b.py"
+    # a second metric still reads bad, so the incident is not recovering and its line is read
+    mine = {"metrics": {red: {"class": "distressed", "event": True}, "m.c-1": {"class": "distressed", "event": False}},
+            "revisit_read": {"m.c-1": [True, "distressed", 5, True, 0], red: [False, None, None, False, 0]}}
+    for name, clause, signalled, want, kind in (
+            ("no signal since the ack", red + " > 0", T0 - H, "held", None),
+            ("a signal since the ack", red + " > 0", T0 + H, "crossed", None),
+            ("a tip red the incident does not name yet", other + " > 0", None, "held", None)):
+        rows = inc_rows(trigger=clause, **mine)
+        if signalled is not None:
+            rows.append({"kind": red, "metric": red, "told_at": IN.iso(signalled), "class": "distressed"})
+        res = IN.step(table(), rows, status(now, c_1=5), now, cursor=len(rows))
+        got = evs(res, "c-1")
+        news = " ".join(got[0].get("news") or ()) if got else ""
+        check(p, [x["ev"] for x in got] == (["revisited"] if want == "crossed" else ["revisit_quiet"])
+              and "could not be read" not in news, "%s: %s" % (name, want), got)
+
+
 def main():
     t_a_trigger_line_is_parsed_or_refused()
     t_a_held_trigger_writes_the_no_change_row_and_pushes_the_revisit()
@@ -338,7 +360,8 @@ def main():
     t_the_daily_deep_read_launches_once_a_day_on_opus()
     t_a_reading_made_before_the_ack_crosses_nothing()
     t_a_cleared_nightly_group_reads_zero()
-    n = 9
+    t_an_event_metric_reads_its_signals()
+    n = 10
     print("selftest_incident_clerk: %d of %d promises pass%s" % (n - len(FAILED), n,
                                                                  "" if not FAILED else " (FAIL: %s)" % ", ".join(sorted(FAILED))))
     return 1 if FAILED else 0

@@ -61,6 +61,9 @@ plan with no trigger line). Each promise has a test of its name in `src/RimMandr
 - **a-cleared-nightly-group-reads-zero.** A `testing.red_<group>` point exists only while its group is red. Absent
   from a fresh status whose `testing.nightly_unparked_reds` is MEASURED with `detail_read`, a clause on it reads 0, not
   blind. With the night unread or unmeasured, and for every other absent metric, the clause stays blind.
+- **an-event-metric-reads-its-signals.** A `tip:red:<test>` metric, and any metric the incident holds as an event, has
+  no status point. A clause on it reads the number of its signal rows since `acked_t`, so no new signal is held, never
+  "could not be read", and a new signal crosses `> 0`. A status point of the same name wins.
 - **a-plan-with-no-trigger-keeps-its-model-revisit-and-is-asked-for-one.** An incident whose plan has no trigger line
   is graded by `revisit_news` as before (moved readings buy a run); its `revisited` and `revisit_quiet` rows carry
   `trigger_owed: true`, and the run's ring asks for a `--trigger` line.
