@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """selftest_disk_sense.py -- the disk sense reads only; the seat tidy lands in its own unit
 (design/specs/2026-11-22-disk-sense-reads-only/boundary.md). Hermetic: a temp seat clone with its bare origin, empty
-role, pool and scratch roots, and ops_watch's store in a temp dir. `run` and every filer are stubbed: nothing is filed,
+role, pool and scratch roots, and ops_watch's store in a temp dir. Alarm filing is stubbed: nothing is filed,
 fetched from the network or landed on a real remote."""
 import json
 import os
@@ -105,21 +105,26 @@ def t_the_disk_sense_starts_no_fetch_and_no_landing():
     with landable dirt in the seat clone: the disk collector reads the dirt and starts no fetch, land.sh or tidy."""
     seat_with_landable_dirt()
     import metronome
-    real_run, real_may = OW.run, metronome.may_act
-    got = {}
+    from unittest.mock import patch
 
-    def run(filer=None, families=None, compose=False, still_owner=None):
-        if INSTANCE == "tidy-in-sense":     # replay 707fe0c64d..9708495bcd: the disk sense ran the seat tidy itself
-            seat_dirt.tidy(str(SEAT))
-        got.update(OW.c_disk(time.time(), OW.load_rules(), {}))
-        return {"headline": "stub"}
-    OW.run, metronome.may_act = run, (lambda *a, **kw: (True, ""))
-    try:
-        with Spy() as spy:
-            rc = OW.main(["run", "--compose", "--file-alarms", "--metronome-gen", "7", "--family", "disk"])
-    finally:
-        OW.run, metronome.may_act = real_run, real_may
-    sd = got.get("disk.seat_dirt") or {}
+    # A recent flow record keeps this on the disk-only compose beat.
+    OW.append(OW.COMPOSE_ALARM_FAMILY, {"t": time.time(), "points": {}})
+    real_run = OW.run
+
+    def replay_run(*a, **kw):
+        seat_dirt.tidy(str(SEAT))
+        return real_run(*a, **kw)
+
+    with Spy() as spy, patch.object(OW, "real_filer", return_value={}), \
+            patch.object(metronome, "may_act", return_value=(True, "")):
+        argv = ["run", "--compose", "--file-alarms", "--metronome-gen", "7", "--family", "disk"]
+        if INSTANCE == "tidy-in-sense":
+            with patch.object(OW, "run", replay_run):
+                rc = OW.main(argv)
+        else:
+            rc = OW.main(argv)
+    status = OW.read_json(OW.ops_dir() / "status.json") or {}
+    sd = status.get("points", {}).get("disk.seat_dirt", {})
     check(rc == 0 and sd.get("m") == "MEASURED" and sd.get("v") == 0,
           "the-disk-sense-starts-no-fetch-and-no-landing: the reading is measured (rc %s, %s)" % (rc, sd))
     check(spy.acts == [], "the-disk-sense-starts-no-fetch-and-no-landing: no fetch, land or tidy (%s)" % spy.acts)
