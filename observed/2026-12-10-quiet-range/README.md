@@ -28,8 +28,9 @@ is the initial staged save measured during the first scene. Its actual hash
 still matched the restored file at stop. The snapshot proves an initial saved fixture. The final save after a complete
 rehearsal remains unverified.
 
-`production-preflight.json` and `runtime-mod-list.json` preserve measured current
-builds, companion, defs and the dependency-complete 18-mod session. Input hash:
+`production-preflight.json` and `runtime-mod-list.json` preserve builds,
+companion, defs and the dependency-complete 18-mod session measured at the
+20:39 preflight. Input hash of the interrupted run:
 `19648d20723d34444e9fe361305a9d033ae71290355ac85f00ce01149e7ab626`.
 The source runtime record is
 `/mnt/d/RimTest/data/scratch/scene_ranges/Ignition/rehearsal.json`.
@@ -67,7 +68,7 @@ live-plan, build-card and native control checks. The seven primary promises are
 in `design/specs/2026-12-10-quiet-range/boundary.md`.
 
 Utility Creatures remains explicitly UNRUN under the ticket verify clause.
-`utility-rehearsal.json` records its current-source fingerprint, individual
+`utility-rehearsal.json` records its source fingerprint at capture, individual
 scenario declarations, exact command and prerequisite: load Utility Creatures'
 `small_list.json`, then `python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1`.
 No measured Utility Creatures result is claimed.
