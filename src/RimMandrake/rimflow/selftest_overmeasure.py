@@ -411,13 +411,30 @@ def t_disk_sealed_looks_judged_on_tick():
                "kinds": (ok_kinds, got_kinds), "corrupt": (ok_corrupt, rd4["overmeasure"], got4)})
 
 
+def t_reloaded_segment_raises():
+    with Repo() as r:
+        _, tests = OM.table(r.root, MOD)
+        reading = row("B", r.c2[:10])
+        segment = {
+            "segment_id": "after-reload",
+            "rows": [reading],
+            "prev_rows": [reading.copy()],
+            "tests": tests,
+            "relate": lambda passed: {check_id: "untouched" for check_id in passed},
+        }
+        rd, got, _ = tick(r.root, {}, {MOD: {"stage": "offline_build", "reload_segments": [segment]}})
+        check("reloaded-segment-raises",
+              len(got) == 1 and got[0][0] == "reload" and "1 OVER" in got[0][1] and ": B;" in got[0][1],
+              (got, rd["overmeasure"]))
+
+
 def main():
     for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
               t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
               t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
               t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
               t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior,
-              t_disk_sealed_looks_judged_on_tick):
+              t_disk_sealed_looks_judged_on_tick, t_reloaded_segment_raises):
         t()
     print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "all passed")
     return 1 if FAILS else 0
