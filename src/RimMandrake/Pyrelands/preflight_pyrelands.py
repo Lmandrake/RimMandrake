@@ -87,6 +87,7 @@ DEFAULTS = {
     "smokeWeatherEnabled": True, "smokeWeatherFrequency": 1.0,   # bar pyre_smoke_weather_chokes (1 = the shipped table weight)
     "threeSkiesEnabled": True,   # bar mechanics_switch_plain_no_biome: "the three weathers" (ash fall, cinderfall, black rain)
     "ambientAshEnabled": True, "ambientAshShare": 1.0, "ambientAshHeavy": False, "wildPlantRegrowDaysOverride": 0.0,
+    "burnRainEnabled": True, "burnRainHours": 3.0,   # bar burn_line_walks: a big fire under a dry sky brings black rain
 }
 
 # (repo DLL, deployed DLL relative to the Mods folder, owning packageId)
