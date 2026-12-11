@@ -1520,7 +1520,7 @@ namespace RimMandrake.Pyrelands.Fuzz
             return (-1, -1);
         }
 
-        private static List<string> Hawk(int n, int seed)
+        private static List<string> Hawk(int n, int seed, bool requireBothOutcomes)
         {
             var fails = new List<string>();
             try
@@ -1620,7 +1620,8 @@ namespace RimMandrake.Pyrelands.Fuzz
                     else none++;
                     Steps++;
                 }
-                Check(picked > 0 && none > 0, $"hawk maps are blind: {picked} picked, {none} without a target");
+                if (requireBothOutcomes)
+                    Check(picked > 0 && none > 0, $"hawk maps are blind: {picked} picked, {none} without a target");
                 Console.WriteLine($"hawk: scan {scan}, carry unlimited, fuel bucket {bucket}; random maps picked {picked} / no target {none}");
             }
             catch (Exception e) { fails.Add("hawk: " + e.Message); }
@@ -1872,7 +1873,7 @@ namespace RimMandrake.Pyrelands.Fuzz
                 ("burn", () => Burn(N(1200), S(1))),
                 ("furnace", () => Furnace(N(800), S(1))),
                 ("eco", () => Eco(N(4000), S(1))),
-                ("hawk", () => Hawk(N(300), S(1))),
+                ("hawk", () => Hawk(N(300), S(1), !oneSeed.HasValue && scale >= 1)),
                 ("rewards", () => FireHawkRewardsFuzz.Run(N(2000), S(1))),
                 ("wither", () => RoofWitherFuzz.Run(N(3000), S(1))),
                 ("units", () => Units()),

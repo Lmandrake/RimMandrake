@@ -330,8 +330,7 @@ def register(suite, V):
             fl = r.get("things") or []
             return sum(1 for f in fl if (int(f["x"]) - cx) ** 2 + (int(f["z"]) - cz) ** 2 <= FLEE_RADIUS ** 2)
 
-        with V._comp(t, "firehawk_carries_amid_a_blaze"):
-            V._set(t, {"fireHawkSpreadEnabled": True})
+        def stage_blaze():
             t.bridge_call("jawa/set_fog", action="unfog", rect=V._whole(t))
             natives = [q.get("id") for q in (t.bridge_call("jawa/list_pawns", limit=500) or {}).get("pawns") or []
                        if q.get("kindDef") == "RM_FireHawk" and not q.get("dead")]
@@ -342,7 +341,11 @@ def register(suite, V):
             V._soil(t, pad)
             V._plants(t, "RM_FE_Plant_EmberGrass", pad)
             V._fire(t, pad, size=0.5)
-            hawk = V._spawn_wild(t, "RM_FireHawk", hx, hz)
+            return V._spawn_wild(t, "RM_FireHawk", hx, hz)
+
+        with V._comp(t, "firehawk_carries_amid_a_blaze"):
+            V._set(t, {"pyrelandsEnabled": True, "fireHawkSpreadEnabled": True})
+            hawk = stage_blaze()
             if not V._live(t):
                 return
             near0 = fires_near(hx, hz)
@@ -370,6 +373,24 @@ def register(suite, V):
                         "carrying an ember ahead of it" % (fled[0], fled[1], FLEE_RADIUS))
             if carried is None:
                 V._unmeasured(t, "the hawk neither carried nor fled in %d ticks: no reading of the flee" % (BLAZE_SAMPLES * 60))
+
+        with V._comp(t, "firehawk_flees_blaze_with_master_off", toggle="pyrelandsEnabled"):
+            V._set(t, {"pyrelandsEnabled": False, "fireHawkSpreadEnabled": True})
+            t.clear_area(size=V.TEST_SIZE)
+            hawk = stage_blaze()
+            if not V._live(t):
+                return
+            near = fires_near(hx, hz)
+            if near < FLEE_FIRES:
+                V._unmeasured(t, "master-off control has only %d fires within %d cells of the hawk"
+                              % (near, FLEE_RADIUS))
+            for i in range(BLAZE_SAMPLES):
+                V._wait(t, 60)
+                if V._job_of(t, hawk) == "Flee" and fires_near(hx, hz) >= FLEE_FIRES:
+                    V._note(t, "the hawk fled with the master off", {"hawk": hawk, "tick": (i + 1) * 60})
+                    break
+            else:
+                V._fail("the hawk took no Flee job while the blaze stood with Mod enabled off and spread on")
 
     @suite.chain("firehawk_mapwide_carry")
     @V._teardown(fire=True)
