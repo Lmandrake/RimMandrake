@@ -325,7 +325,7 @@
     "src/RimMandrake/WreckedMachines/Patches",
     "src/RimMandrake/WreckedMachines/Source",
     "src/RimMandrake/WreckedMachines/About",
-    "src/RimMandrake/ColdStorage",
+    "src/RimStarWars/ColdStorage",
     "src/RimStarWars/Cuisine",
     "src/RimStarWars/Armoury",
     "src/RimUtinni/ResearchRetag"
@@ -334,11 +334,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.98,
+    "seconds": 4.56,
     "last": "T_NEIGHBOUR_NAMES: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-10T19:10:38Z",
+    "at": "2026-12-11T00:03:20Z",
     "result": "PASS",
-    "build": "01d6d3698770d0f4ea8e",
+    "build": "a71fa983f76b0ca135f6",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
     "margins": []
    }

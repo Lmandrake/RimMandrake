@@ -116,7 +116,7 @@ BUILT_READS = {
     "T_FORGE_GATES_GONE": [WM + "/Defs", WM + "/Patches", WM + "/Source", "src/RimUtinni/ResearchRetag", "src/RimStarWars/Armoury/Patches"],
     "T_ONBOARDING_TABLE_OFFLINE": [WM + "/Defs", "src/RimStarWars/Armoury/Patches"],
     "T_LEVEL_NUMBERS": [WM + "/level_numbers.json", WM + "/Defs", WM + "/Patches", WM + "/Source/WreckedMachinesMod.cs", WM + "/Source/Kernel"],
-    "T_NEIGHBOUR_NAMES": [WM + "/Defs", WM + "/Patches", WM + "/Source", WM + "/About", "src/RimMandrake/ColdStorage", "src/RimStarWars/Cuisine",
+    "T_NEIGHBOUR_NAMES": [WM + "/Defs", WM + "/Patches", WM + "/Source", WM + "/About", "src/RimStarWars/ColdStorage", "src/RimStarWars/Cuisine",
                           "src/RimStarWars/Armoury", "src/RimUtinni/ResearchRetag"],
     # the table is Defs/MachineLines and the judge's records are evidence/art; each is named by its parent here, which exists
     # before the first line and the first record do (the preflight refuses a path that is not there)
