@@ -45,7 +45,8 @@ Where each piece comes from:
   tier list    modset_builder.resolve_tier(tier, scan()) on this machine and this commit; a tier it refuses or that
                misses a mod gives no list, so the row does not count. A row does not name the install it ran on, so a
                list that differs from this process's install is read against the machine's other installs too
-               (ArchBig, ArchSmall: each reads its own Mods folder, so one deployed About.xml can differ).
+               (ArchBig, ArchSmall: each reads its own Mods folder, so one deployed About.xml can differ). A tier
+               this install refuses (a mod it lacks) is read on those installs too, and the refusal is said.
 Packages compare lower-case with a trailing `_steam` dropped (RimWorld's own suffix for a Steam copy of a local mod).
 MATURATION_WALK_BUILD names a JSON file that stands in for the live machine ({mod_hash, game_build, active_mods,
 tiers: {name: [packageIds]}}); selftests use it, and every reading made with it names it.
@@ -868,6 +869,25 @@ def other_tier_match(tier, mods, tiers):
     return None, "".join("; " + x for x in said)
 
 
+def home_refused_tier(tier, mods, tiers):
+    """The tier as this machine's other installs give it, read when this process's install refuses it -> (game, list,
+    "") for the install whose list is the row's, else the first install that builds it, else (None, None, what each
+    install said)."""
+    try:
+        lists = (getattr(tiers, "others", None) or (lambda t: []))(tier)
+    except Exception as e:                  # could not look is said, and counts nothing
+        if could_not_look(e):
+            raise
+        return None, None, "; the other installs could not be read (%s: %s)" % (type(e).__name__, e)
+    built = [(g, ref) for g, ref, _why in lists if ref is not None]
+    for g, ref in built:
+        if same_list(mods, ref):
+            return g, ref, ""
+    if built:
+        return built[0][0], built[0][1], ""
+    return None, None, "".join("; on %s: %s" % (g, why) for g, _ref, why in lists)
+
+
 def could_not_look(e):
     """True when e is a read that failed for want of kernel memory (modset_builder.AboutUnreadable is one): it ends by
     itself, and says nothing of what it read."""
@@ -1104,7 +1124,12 @@ def judge_row(test, spec, r, walk, tiers, relation=None, deploy=None):
         return False, "the row ran on tier %s; the test table names tier %s" % (r["tier"], spec["tier"])
     ref, why = tiers(tier)
     if ref is None:
-        return False, "tier %s gives no list: %s" % (tier, why)
+        # this install refuses the tier (a mod it lacks, as ArchBig after ColdStorage's packageId changed, 2026-12-10):
+        # the row may have run on another install of this machine that builds it, so the tier is read there too
+        game, ref, said = home_refused_tier(tier, r.get("active_mods"), tiers)
+        if ref is None:
+            return False, "tier %s gives no list: %s%s" % (tier, why, said)
+        carried = "%s; this install refuses tier %s (%s), read on %s's install" % (carried, tier, why, game)
     if lists:
         bad = _list_why(ref, "new")
         if bad:

@@ -245,6 +245,20 @@ def t_the_verdict_is_the_checks_own_row():
     r = SC.read_exit012(["p"], {"p": {}}, "Traceback (most recent call last):\nX", [1], None)
     check(r["p"][0] == "UNMEASURED" and SC.read_exit012(["p"], {"p": {}}, "no", [0, 1], None)["p"][0] == "FAIL"
           and SC.read_exit012(["p"], {"p": {}}, "no", [0, 2], None)["p"][0] == "UNMEASURED", n + "exit 1 from a crash is no FAIL")
+    # RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_THREE_FAILURES_BACK_RUN_TWO (2026-12-10): tar_sheet_fire_live loads the calm site
+    # itself (route site None) and writes it, verified, into its result file; the lane row read site_checked false, the
+    # newest row of sc_tar_sheet_fire, so visit 3 of FlowWorks read not met on a PASS
+    sj = os.path.join(TMP, "self_site.json")
+
+    def own_site(site):
+        json.dump({"site": site} if site is not None else {}, open(sj, "w"))
+        return SC.read_exit012(["p"], {"p": {}}, "ok", [0], sj)["p"]
+    good = own_site({"site": "calm", "verified": True, "problems": []})
+    check(good[0] == "PASS" and isinstance(good[2], dict) and good[2].get("verified") is True,
+          n + "a script that loads its own site says it: its verified site is the row's (%s)" % (good,))
+    check(own_site({"site": "calm", "verified": False})[2] is None and own_site(None)[2] is None
+          and SC.read_exit012(["p"], {"p": {}}, "ok", [0], os.path.join(TMP, "no_such.json"))["p"][2] is None,
+          n + "a site not verified, or no site in the file, or no file, is no site on the row")
     check(SS.judge({"biome": "X", "hostile": []}, "X") is None and SS.judge({"biome": "X", "hostile": ["Pirate"]}, "X")
           and SS.judge({}, None) and SS.judge({"biome": "Y"}, "X"), n + "a site with a hostile, no map or another biome is refused")
 

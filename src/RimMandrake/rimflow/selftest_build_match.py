@@ -448,6 +448,7 @@ def io_checks(tmp):
 
     class TwoMB:
         gone = False
+        home_gone = False
         DATA = tmp
 
         @staticmethod
@@ -462,7 +463,8 @@ def io_checks(tmp):
         @staticmethod
         def resolve_tier(t, installed):
             b = installed["where"] == other
-            return (["ludeon.rimworld"] + (["dep.mod"] if b else []), ["gone.mod"] if b and TwoMB.gone else [], [])
+            return (["ludeon.rimworld"] + (["dep.mod"] if b else []), ["gone.mod"] if b and TwoMB.gone else
+                    ["new.mod"] if not b and TwoMB.home_gone else [], [])
     real_dirs = getattr(B, "other_installs", None)
     sys.modules["modset_builder"] = TwoMB
     B.other_installs = lambda: [("ArchSmall", other)]
@@ -474,8 +476,12 @@ def io_checks(tmp):
         lazy = list(scans)
         alt = judged(["ludeon.rimworld", "dep.mod"])
         bad = judged(["ludeon.rimworld", "dep.mod", "stray.mod"])
+        TwoMB.home_gone = True
+        home_refused = judged(["ludeon.rimworld", "dep.mod"])
         TwoMB.gone = True
         lost = judged(["ludeon.rimworld", "dep.mod"])
+        TwoMB.home_gone = False
+        lost_other = judged(["ludeon.rimworld", "dep.mod"])
     finally:
         B.other_installs = real_dirs
         if real is None:
@@ -486,8 +492,15 @@ def io_checks(tmp):
           % (plain, lazy))
     check(alt[0] and "ArchSmall" in alt[1], "a row whose list is the tier's on the other install counts, named: %s" % (alt,))
     check(not bad[0] and "list" in bad[1], "a list that is the tier's on no install does not count: %s" % (bad,))
-    check(not lost[0] and "ArchSmall" in lost[1], "an install the tier cannot be built on counts nothing, and is named: %s"
-          % (lost,))
+    check(not lost_other[0] and "ArchSmall" in lost_other[1],
+          "an install the tier cannot be built on counts nothing, and is named: %s" % (lost_other,))
+    # RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_THREE_FAILURES_BACK_RUN_TWO (2026-12-10): ColdStorage became mandrake.rsw.coldstorage;
+    # ArchBig's install (this process's) still held mandrake.rm.coldstorage, so tier evening_20261113 "gave no list" and two
+    # FlowWorks rows stopped counting, though ArchSmall's install builds the tier
+    check(home_refused[0] and "ArchSmall" in home_refused[1] and "new.mod" in home_refused[1],
+          "a tier this install refuses is read on the other install, which is named with the refusal: %s" % (home_refused,))
+    check(not lost[0] and "new.mod" in lost[1] and "gone.mod" in lost[1],
+          "a tier no install can build counts nothing, and every install's refusal is said: %s" % (lost,))
 
 
 WALK = {"game": "archmagi", "mod_hash": "sha256:aaaa", "game_build": "1.6.4871 rev590",
@@ -868,6 +881,7 @@ MUTANTS = {
     "tier_scans_every_tier": lambda: setattr(B, "_resolve_tier", (lambda o: lambda t, i: o(t, []))(B._resolve_tier)),
     "other_installs_ignored": lambda: setattr(B, "other_tier_match", lambda *a: (None, "")),
     "other_installs_always_match": lambda: setattr(B, "other_tier_match", lambda *a: ("ArchSmall", "")),
+    "home_refusal_is_final": lambda: setattr(B, "home_refused_tier", lambda *a: (None, None, "")),
     "hash_ignored": lambda: setattr(B, "judge_row", _field_ignored("mod_hash")),
     "build_ignored": lambda: setattr(B, "judge_row", _field_ignored("game_build")),
     "list_as_set": lambda: setattr(B, "same_list", lambda a, b: set(B.norm_list(a)) == set(B.norm_list(b))),

@@ -443,9 +443,14 @@ def read_ek_walk(tids, specs, text, rcs, out):
 
 
 def read_exit012(tids, specs, text, rcs, out):
+    """The verdict by exit code. A script that loads its own site (route site None: tar_sheet_fire_live) writes that site
+    into its result file; a verified one is the row's site, so the row says the site was checked first."""
     crash = re.search(r"^Traceback \(most recent call last\)", text or "", re.M)
     v = "FAIL" if 1 in rcs and not crash else "PASS" if rcs and all(r == 0 for r in rcs) else "UNMEASURED"
-    return {t: (v, "exits %s: %s" % (rcs, _tail(text)), None) for t in tids}
+    d = _load(out) if out else None
+    site = d.get("site") if isinstance(d, dict) else None
+    site = site if isinstance(site, dict) and site.get("verified") is True else None
+    return {t: (v, "exits %s: %s" % (rcs, _tail(text)), site) for t in tids}
 
 
 def read_rowfile(tids, specs, text, rcs, out):
