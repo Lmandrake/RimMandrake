@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Ignition",
   "version": "0.2.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-06T11:14:44-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-11T07:00:00-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:44:13-08:00",
@@ -75,6 +75,28 @@
         "mod_built",
         "table_version",
         "one_round",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-11T07:00:00-08:00",
+      "by": "BENCH",
+      "why": "delegated: advancing a mod past a stage gate when the evidence says pass; the blind look ended STOPPED as a circle on one offline census",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the Conductor read rm-card-look-ignition-1-3d7db7154d42: ended STOPPED as a circle on each_effect_once at 2026-12-11T14:18:57Z after five REFUSE verdicts on the census alone; no other bar was refused",
+        "conductor_decision": "Ignition passes the Blind challenge on the Conductor's decision (Troubleshooter, 2026-12-11). Evidence: the blind look refused each_effect_once five times in five hours (1:47, 2:31, 3:24, 4:27 and 5:42 AM PST) on blind spots of the offline census selftest_handoff_census.py, each fixed, each followed by a new one, and the pipeline stopped the sixth as a circle. The census reads PASS now (8 of 8 rows) and its planted fault was replayed red on the file of now. The bar is an experience in the game (each blast's smoke shows once) and its live check sc_each_effect_once decides it at In-game acceptance: a thing that only a later stage can decide never holds an earlier stage back. The census stays as a guard; a further blind spot that no tenant mod uses is polish. lost: a doubled effect that the census misses and that the live scene does not stage is seen only at the walk. undo: maturation.py advance Ignition --to blind_challenge with a decision that names the miss."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }

@@ -65,7 +65,7 @@
   "test_blob": "f8ae6a75f69793a17d74fa2a5cf95571efc9adf3"
  },
  "T_HANDOFF_CENSUS_OFFLINE": {
-  "at": "2026-12-10T18:31:11Z",
+  "at": "2026-12-11T14:59:51Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",
   "file": "src/RimMandrake/Ignition/selftest_handoff_census.py",
   "last": "HANDOFF_CENSUS: FAIL (7 of 8 rows hold; 7 effects, 1 declarations)",
@@ -75,7 +75,7 @@
   ],
   "patch_sha": "e3f9dd8177591786",
   "rc": 1,
-  "test_blob": "2e5779449a8367d6aa55a773bd38dff39c122552"
+  "test_blob": "8e1eafd56bfb7a5ccf3cd8a0a9eb89777df33316"
  },
  "T_INCOMING_FIRE_UPWIND_OFFLINE": {
   "at": "2026-12-07T15:38:57Z",

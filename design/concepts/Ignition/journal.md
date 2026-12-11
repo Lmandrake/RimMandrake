@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:14 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:00 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:14 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:00 AM PST).
 
 ## History
 
@@ -38,6 +38,7 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - The ember warning and player fire-history marks stay outside the lock. The lethal exposure warning remains.
 - The first fire weather is the visible convective column and bounded inflow. The following version list
   holds the wider weather work and the original menu rows.
+- CONDUCTOR INTERVENED (stage 6, 2026-12-11 7:00 AM PST, kind decision): Ignition passes the Blind challenge on the Conductor's decision (Troubleshooter, 2026-12-11). Evidence: the blind look refused each_effect_once five times in five hours (1:47, 2:31, 3:24, 4:27 and 5:42 AM PST) on blind spots of the offline census selftest_handoff_census.py, each fixed, each followed by a new one, and the pipeline stopped the sixth as a circle. The census reads PASS now (8 of 8 rows) and its planted fault was replayed red on the file of now. The bar is an experience in the game (each blast's smoke shows once) and its live check sc_each_effect_once decides it at In-game acceptance: a thing that only a later stage can decide never holds an earlier stage back. The census stays as a guard; a further blind spot that no tenant mod uses is polish. lost: a doubled effect that the census misses and that the live scene does not stage is seen only at the walk. undo: maturation.py advance Ignition --to blind_challenge with a decision that names the miss. Source: maturation.py advance by BENCH, cycle 1.
 
 ### 2026-12-01 11:56 PM PST, version change: UNMEASURED to 0.1.0 (by RUNNER)
 
@@ -205,4 +206,14 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Blind cycle 1 of this visit (1 in all).
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-06 2:04 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 2:04 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 7:00 AM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: delegated: advancing a mod past a stage gate when the evidence says pass; the blind look ended STOPPED as a circle on one offline census
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: the Conductor read rm-card-look-ignition-1-3d7db7154d42: ended STOPPED as a circle on each_effect_once at 2026-12-11T14:18:57Z after five REFUSE verdicts on the census alone; no other bar was refused
+- Conductor decision: Ignition passes the Blind challenge on the Conductor's decision (Troubleshooter, 2026-12-11). Evidence: the blind look refused each_effect_once five times in five hours (1:47, 2:31, 3:24, 4:27 and 5:42 AM PST) on blind spots of the offline census selftest_handoff_census.py, each fixed, each followed by a new one, and the pipeline stopped the sixth as a circle. The census reads PASS now (8 of 8 rows) and its planted fault was replayed red on the file of now. The bar is an experience in the game (each blast's smoke shows once) and its live check sc_each_effect_once decides it at In-game acceptance: a thing that only a later stage can decide never holds an earlier stage back. The census stays as a guard; a further blind spot that no tenant mod uses is polish. lost: a doubled effect that the census misses and that the live scene does not stage is seen only at the walk. undo: maturation.py advance Ignition --to blind_challenge with a decision that names the miss.
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:14 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:14 AM PST).
 - Record: `version/stage_record.json`.
