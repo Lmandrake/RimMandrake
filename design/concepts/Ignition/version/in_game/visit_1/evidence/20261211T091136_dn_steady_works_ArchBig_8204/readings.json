@@ -1,0 +1,4761 @@
+{
+ "scenario": "dn_steady_works",
+ "plant": null,
+ "clock": [
+  [
+   60,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   60,
+   "fan",
+   "resume"
+  ],
+  [
+   60,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   60,
+   "blast",
+   "resume"
+  ],
+  [
+   90,
+   "blast",
+   "resume"
+  ],
+  [
+   180,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   360,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   600,
+   "fan",
+   "resume"
+  ],
+  [
+   660,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   690,
+   "blast",
+   "resume"
+  ],
+  [
+   810,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   870,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   900,
+   "fan",
+   "resume"
+  ],
+  [
+   930,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   960,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   990,
+   "blast",
+   "resume"
+  ],
+  [
+   1080,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   1110,
+   "blast",
+   "resume"
+  ],
+  [
+   1200,
+   "fan",
+   "resume"
+  ],
+  [
+   1230,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   1230,
+   "blast",
+   "resume"
+  ],
+  [
+   1260,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   1380,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   1440,
+   "fire_orders",
+   "resume"
+  ],
+  [
+   1530,
+   "blast",
+   "resume"
+  ],
+  [
+   1560,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   1590,
+   "blast",
+   "resume"
+  ],
+  [
+   1800,
+   "fan",
+   "resume"
+  ],
+  [
+   1860,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   1860,
+   "fan",
+   "resume"
+  ],
+  [
+   2160,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   2460,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   2560,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   30060,
+   "hot_wall",
+   "resume"
+  ],
+  [
+   30120,
+   "hot_wall",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 30120,
+  "seconds": 527.0212788581848
+ },
+ "early_look": null,
+ "members": {
+  "sc_hot_wall": {
+   "bar": "hot_wall",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "pre.stone.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.stone.cue": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.stone.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.stone.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.stone.touch_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.metal.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.metal.cue": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.metal.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.metal.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.metal.touch_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.mild.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.mild_fuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.distant.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.distant.burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.near.pos": {
+     "state": "ok",
+     "v": [
+      11,
+      4
+     ],
+     "detail": ""
+    },
+    "pre.near.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.near.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.foil.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.foil.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.stone.hp": {
+     "state": "ok",
+     "v": 510.0,
+     "detail": ""
+    },
+    "pre.metal.hp": {
+     "state": "ok",
+     "v": 840.0,
+     "detail": ""
+    },
+    "staged.campfire_fuel": {
+     "state": "ok",
+     "v": 19.99004364013672,
+     "detail": ""
+    },
+    "early.stone.far": {
+     "state": "ok",
+     "v": 0.49257445335388184,
+     "detail": ""
+    },
+    "early.stone.cue": {
+     "state": "ok",
+     "v": 0.004925744608044624,
+     "detail": ""
+    },
+    "early.stone.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.stone.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.25,
+      0.0
+     ],
+     "detail": ""
+    },
+    "early.stone.touch_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "early.metal.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.metal.cue": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.metal.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.metal.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "early.metal.touch_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "early.mild.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.mild_fuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "early.distant.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "early.distant.burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "early.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "early.near.pos": {
+     "state": "ok",
+     "v": [
+      11,
+      4
+     ],
+     "detail": ""
+    },
+    "early.near.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.near.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.foil.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "early.foil.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.early": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\hot_wall_hot_wall_early.png",
+     "detail": ""
+    },
+    "held.stone.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      173.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "held.metal.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      220.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "poll.0.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.0.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.0.metal_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.1.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.1.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.1.metal_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.2.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.2.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.2.metal_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.3.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.3.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.3.metal_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.4.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.4.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.4.metal_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.5.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "poll.5.stone_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "poll.5.metal_lit": {
+     "state": "ok",
+     "v": 2220.0,
+     "detail": ""
+    },
+    "hot.stone.far": {
+     "state": "ok",
+     "v": 56.793434143066406,
+     "detail": ""
+    },
+    "hot.stone.cue": {
+     "state": "ok",
+     "v": 0.5679343342781067,
+     "detail": ""
+    },
+    "hot.stone.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.stone.fire": {
+     "state": "ok",
+     "v": [
+      1.6125755310058594,
+      1.7036186456680298,
+      1.6125755310058594
+     ],
+     "detail": ""
+    },
+    "hot.stone.touch_lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "hot.metal.far": {
+     "state": "ok",
+     "v": 79.04444885253906,
+     "detail": ""
+    },
+    "hot.metal.cue": {
+     "state": "ok",
+     "v": 0.7904444932937622,
+     "detail": ""
+    },
+    "hot.metal.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.metal.fire": {
+     "state": "ok",
+     "v": [
+      1.596566081047058,
+      1.6933635473251343,
+      1.596566081047058
+     ],
+     "detail": ""
+    },
+    "hot.metal.touch_lit": {
+     "state": "ok",
+     "v": 2220.0,
+     "detail": ""
+    },
+    "hot.mild.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.mild_fuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "hot.distant.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "hot.distant.burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "hot.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot.near.pos": {
+     "state": "ok",
+     "v": [
+      11,
+      4
+     ],
+     "detail": ""
+    },
+    "hot.near.radiant": {
+     "state": "ok",
+     "v": 0.24480485916137695,
+     "detail": ""
+    },
+    "hot.near.stress": {
+     "state": "ok",
+     "v": 0.10081734508275986,
+     "detail": ""
+    },
+    "hot.foil.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.foil.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.hot": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\hot_wall_hot_wall_hot.png",
+     "detail": ""
+    },
+    "cool.stone.far": {
+     "state": "ok",
+     "v": 0.1970803141593933,
+     "detail": ""
+    },
+    "cool.stone.cue": {
+     "state": "ok",
+     "v": 0.0019708031322807074,
+     "detail": ""
+    },
+    "cool.stone.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.stone.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.stone.touch_lit": {
+     "state": "ok",
+     "v": 2880.0,
+     "detail": ""
+    },
+    "cool.metal.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.metal.cue": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.metal.cue_end": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.metal.fire": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.metal.touch_lit": {
+     "state": "ok",
+     "v": 2220.0,
+     "detail": ""
+    },
+    "cool.mild.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.mild_fuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "cool.distant.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "cool.distant.burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "cool.far_air": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.near.pos": {
+     "state": "ok",
+     "v": [
+      11,
+      4
+     ],
+     "detail": ""
+    },
+    "cool.near.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.near.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.foil.radiant": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.foil.stress": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.cool": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\hot_wall_hot_wall_cool.png",
+     "detail": ""
+    },
+    "cool.stone.hp": {
+     "state": "ok",
+     "v": 510.0,
+     "detail": ""
+    },
+    "cool.metal.hp": {
+     "state": "ok",
+     "v": 840.0,
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_fire_stone",
+     "verdict": "PASS",
+     "text": "the near fire against the stone run burns at the hot sample -- read [[1.6125755310058594, 1.7036186456680298, 1.6125755310058594]]"
+    },
+    {
+     "id": "staged_out_stone",
+     "verdict": "PASS",
+     "text": "the near fire against the stone run is out at the cool sample -- read [[0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "staged_fire_metal",
+     "verdict": "PASS",
+     "text": "the near fire against the metal run burns at the hot sample -- read [[1.596566081047058, 1.6933635473251343, 1.596566081047058]]"
+    },
+    {
+     "id": "staged_out_metal",
+     "verdict": "PASS",
+     "text": "the near fire against the metal run is out at the cool sample -- read [[0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "staged_campfire",
+     "verdict": "PASS",
+     "text": "the mild control's campfire has fuel -- read [19.99004364013672]"
+    },
+    {
+     "id": "staged_near_at_wall",
+     "verdict": "PASS",
+     "text": "the near pawn still stands at the stone run's face (within one cell) -- read [[11, 4]]"
+    },
+    {
+     "id": "far_heat_stone",
+     "verdict": "PASS",
+     "text": "the stone run's far face is warmer at the hot sample than before lighting -- read [56.793434143066406, 0.0]"
+    },
+    {
+     "id": "heat_builds_stone",
+     "verdict": "PASS",
+     "text": "heat crosses the stone run over time (early far face cooler than hot) -- read [0.49257445335388184, 56.793434143066406]"
+    },
+    {
+     "id": "heat_bounded_stone",
+     "verdict": "PASS",
+     "text": "the stone run's far-face heat stays inside 0..100 -- read [0.0, 0.49257445335388184, 56.793434143066406, 0.1970803141593933]"
+    },
+    {
+     "id": "cue_local_stone",
+     "verdict": "PASS",
+     "text": "the stone run shows the hot-face cue at its heated middle, weaker at its end -- read [0.5679343342781067, 0.0]"
+    },
+    {
+     "id": "cools_stone",
+     "verdict": "PASS",
+     "text": "the stone run's far-face heat and cue recede below one tenth once the fire is out -- read [56.793434143066406, 0.1970803141593933, 0.5679343342781067, 0.0019708031322807074]"
+    },
+    {
+     "id": "wall_intact_stone",
+     "verdict": "PASS",
+     "text": "the stone run's middle cell keeps its hit points -- read [510.0, 510.0]"
+    },
+    {
+     "id": "far_heat_metal",
+     "verdict": "PASS",
+     "text": "the metal run's far face is warmer at the hot sample than before lighting -- read [79.04444885253906, 0.0]"
+    },
+    {
+     "id": "heat_builds_metal",
+     "verdict": "PASS",
+     "text": "heat crosses the metal run over time (early far face cooler than hot) -- read [0.0, 79.04444885253906]"
+    },
+    {
+     "id": "heat_bounded_metal",
+     "verdict": "PASS",
+     "text": "the metal run's far-face heat stays inside 0..100 -- read [0.0, 0.0, 79.04444885253906, 0.0]"
+    },
+    {
+     "id": "cue_local_metal",
+     "verdict": "PASS",
+     "text": "the metal run shows the hot-face cue at its heated middle, weaker at its end -- read [0.7904444932937622, 0.0]"
+    },
+    {
+     "id": "cools_metal",
+     "verdict": "PASS",
+     "text": "the metal run's far-face heat and cue recede below one tenth once the fire is out -- read [79.04444885253906, 0.0, 0.7904444932937622, 0.0]"
+    },
+    {
+     "id": "wall_intact_metal",
+     "verdict": "PASS",
+     "text": "the metal run's middle cell keeps its hit points -- read [840.0, 840.0]"
+    },
+    {
+     "id": "near_pawn_distress",
+     "verdict": "PASS",
+     "text": "the near pawn receives radiant wall heat and wall-caused stress at the hot sample -- read [0.24480485916137695, 0.10081734508275986]"
+    },
+    {
+     "id": "foil_safe",
+     "verdict": "PASS",
+     "text": "the distant foil receives no radiant heat and no stress at any sample -- read [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "touch_fuel_lit",
+     "verdict": "PASS",
+     "text": "sustained heat lit fuel touching a far face (stone or metal) -- read [2880.0, 2220.0]"
+    },
+    {
+     "id": "distant_unlit",
+     "verdict": "PASS",
+     "text": "the distant fuel is neither lit through the wall nor burned -- read [-1.0, -1.0]"
+    },
+    {
+     "id": "mild_no_danger",
+     "verdict": "PASS",
+     "text": "the mild near-side heat warms its far face less than the stone fire does and lights nothing -- read [0.0, 56.793434143066406, -1.0]"
+    },
+    {
+     "id": "no_stress_after",
+     "verdict": "PASS",
+     "text": "after cooling the near pawn carries no wall-caused stress -- read [0.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_fan": {
+   "bar": "fan",
+   "error": null,
+   "origin": [
+    55,
+    1
+   ],
+   "readings": {
+    "blind_on_open.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "blind_on_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.501960813999176,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_on_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.5176470875740051,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_on_sealed.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "tox_on_open.t0.near": {
+     "state": "ok",
+     "v": 0.3490196168422699,
+     "detail": ""
+    },
+    "tox_on_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.14901961386203766,
+      0.0,
+      0.0,
+      0.14901961386203766,
+      0.29411765933036804,
+      0.0,
+      0.3019607961177826,
+      0.4941176474094391,
+      0.1764705926179886,
+      0.9019607901573181,
+      0.3490196168422699,
+      0.5882353186607361,
+      0.3607843220233917,
+      0.3490196168422699,
+      0.2549019753932953,
+      0.12156862765550613,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_on_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.24313725531101227,
+      0.21568627655506134,
+      0.1568627506494522,
+      0.24313725531101227,
+      0.3764705955982208,
+      0.16078431904315948,
+      1.0,
+      1.0,
+      0.25882354378700256,
+      0.20392157137393951,
+      0.10588235408067703,
+      0.2862745225429535,
+      0.125490203499794,
+      0.09019608050584793,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_on_sealed.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "tox_rev_open.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "tox_rev_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.10588235408067703,
+      0.07058823853731155,
+      0.07058823853731155,
+      0.12156862765550613,
+      0.7215686440467834,
+      0.30588236451148987,
+      1.0,
+      1.0,
+      0.1568627506494522,
+      0.49803921580314636,
+      0.27450981736183167,
+      0.15294118225574493,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_rev_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "rot_on_open.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "rot_on_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0784313753247261,
+      0.0,
+      0.125490203499794,
+      0.0784313753247261,
+      0.0,
+      0.125490203499794,
+      0.41960784792900085,
+      0.3450980484485626,
+      1.0,
+      1.0,
+      0.5333333611488342,
+      0.49803921580314636,
+      0.06666667014360428,
+      0.13333334028720856,
+      0.0,
+      0.06666667014360428,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "rot_on_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "dust_on_open.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "dust_on_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.6901960968971252,
+      0.1764705926179886,
+      0.250980406999588,
+      0.11764705926179886,
+      0.08235294371843338,
+      0.0,
+      0.11764705926179886,
+      0.06666667014360428,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "dust_on_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "blind_off_open.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "blind_off_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.501960813999176,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_off_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.5176470875740051,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_off_sealed.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "tox_off_open.t0.near": {
+     "state": "ok",
+     "v": 0.40784314274787903,
+     "detail": ""
+    },
+    "tox_off_open.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.054901961237192154,
+      0.0,
+      0.0,
+      0.07058823853731155,
+      0.49803921580314636,
+      0.0,
+      0.2235294133424759,
+      0.6901960968971252,
+      0.30980393290519714,
+      1.0,
+      0.40784314274787903,
+      0.2862745225429535,
+      0.18039216101169586,
+      0.40784314274787903,
+      0.24313725531101227,
+      0.0,
+      0.11764705926179886,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_off_open.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t0.near": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t0.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t0.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t0.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.23137255012989044,
+      0.0,
+      0.5411764979362488,
+      0.24313725531101227,
+      0.48235294222831726,
+      0.8509804010391235,
+      1.0,
+      0.1411764770746231,
+      0.1568627506494522,
+      0.2235294133424759,
+      0.27843138575553894,
+      0.1568627506494522,
+      0.07058823853731155,
+      0.06666667014360428,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_off_sealed.released": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "shot.t0": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fan_fan_t0.png",
+     "detail": ""
+    },
+    "blind_on_open.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t1.far": {
+     "state": "ok",
+     "v": 0.29019609093666077,
+     "detail": ""
+    },
+    "blind_on_open.t1.out": {
+     "state": "ok",
+     "v": 0.062745101749897,
+     "detail": ""
+    },
+    "blind_on_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.0,
+      0.0,
+      0.08627451211214066,
+      0.0,
+      0.01568627543747425,
+      0.2235294133424759,
+      0.019607843831181526,
+      0.04313725605607033,
+      0.29019609093666077,
+      0.0470588244497776,
+      0.16862745583057404,
+      0.29019609093666077,
+      0.19607843458652496
+     ],
+     "detail": ""
+    },
+    "blind_on_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.062745101749897,
+     "detail": ""
+    },
+    "blind_on_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "blind_on_open.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.far": {
+     "state": "ok",
+     "v": 0.7058823704719543,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.out_near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01568627543747425,
+      0.0,
+      0.0,
+      0.7058823704719543,
+      0.0,
+      0.32549020648002625,
+      0.9843137264251709,
+      0.34117648005485535
+     ],
+     "detail": ""
+    },
+    "blind_on_sealed.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "blind_on_sealed.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "tox_on_open.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t1.far": {
+     "state": "ok",
+     "v": 0.1764705926179886,
+     "detail": ""
+    },
+    "tox_on_open.t1.out": {
+     "state": "ok",
+     "v": 0.0784313753247261,
+     "detail": ""
+    },
+    "tox_on_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.003921568859368563,
+      0.0,
+      0.0,
+      0.09019608050584793,
+      0.0,
+      0.0,
+      0.0941176488995552,
+      0.04313725605607033,
+      0.10196078568696976,
+      0.18431372940540314,
+      0.1764705926179886,
+      0.09019608050584793,
+      0.29019609093666077,
+      0.18039216101169586,
+      0.16078431904315948
+     ],
+     "detail": ""
+    },
+    "tox_on_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0784313753247261,
+     "detail": ""
+    },
+    "tox_on_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "tox_on_open.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.far": {
+     "state": "ok",
+     "v": 0.21176470816135406,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.out_near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.11764705926179886,
+      0.0313725508749485,
+      0.003921568859368563,
+      0.10980392247438431,
+      0.10196078568696976,
+      0.0313725508749485,
+      0.21568627655506134,
+      0.21176470816135406,
+      0.14901961386203766,
+      0.3294117748737335,
+      0.22745098173618317,
+      0.14901961386203766
+     ],
+     "detail": ""
+    },
+    "tox_on_sealed.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "tox_on_sealed.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "tox_rev_open.t1.near": {
+     "state": "ok",
+     "v": 0.007843137718737125,
+     "detail": ""
+    },
+    "tox_rev_open.t1.far": {
+     "state": "ok",
+     "v": 0.01568627543747425,
+     "detail": ""
+    },
+    "tox_rev_open.t1.out": {
+     "state": "ok",
+     "v": 0.01568627543747425,
+     "detail": ""
+    },
+    "tox_rev_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.12941177189350128,
+      0.062745101749897,
+      0.062745101749897,
+      0.003921568859368563,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.0,
+      0.054901961237192154,
+      0.04313725605607033,
+      0.05098039284348488,
+      0.0235294122248888,
+      0.019607843831181526,
+      0.007843137718737125,
+      0.003921568859368563,
+      0.003921568859368563,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.0,
+      0.0117647061124444,
+      0.0117647061124444,
+      0.0,
+      0.0117647061124444,
+      0.0117647061124444,
+      0.0,
+      0.054901961237192154,
+      0.01568627543747425,
+      0.0,
+      0.14901961386203766,
+      0.13333334028720856,
+      0.0117647061124444
+     ],
+     "detail": ""
+    },
+    "tox_rev_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.01568627543747425,
+     "detail": ""
+    },
+    "tox_rev_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "tox_rev_open.t1.flow_x": {
+     "state": "ok",
+     "v": 1.5138888359069824,
+     "detail": ""
+    },
+    "rot_on_open.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1.far": {
+     "state": "ok",
+     "v": 0.125490203499794,
+     "detail": ""
+    },
+    "rot_on_open.t1.out": {
+     "state": "ok",
+     "v": 0.03921568766236305,
+     "detail": ""
+    },
+    "rot_on_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0235294122248888,
+      0.019607843831181526,
+      0.10196078568696976,
+      0.125490203499794,
+      0.125490203499794,
+      0.10588235408067703,
+      0.20000000298023224,
+      0.10980392247438431,
+      0.18039216101169586
+     ],
+     "detail": ""
+    },
+    "rot_on_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.03921568766236305,
+     "detail": ""
+    },
+    "rot_on_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "rot_on_open.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "dust_on_open.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1.far": {
+     "state": "ok",
+     "v": 0.1882352977991104,
+     "detail": ""
+    },
+    "dust_on_open.t1.out": {
+     "state": "ok",
+     "v": 0.0313725508749485,
+     "detail": ""
+    },
+    "dust_on_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.027450980618596077,
+      0.019607843831181526,
+      0.0235294122248888,
+      0.062745101749897,
+      0.08235294371843338,
+      0.07450980693101883,
+      0.11372549086809158,
+      0.1882352977991104,
+      0.20000000298023224,
+      0.2823529541492462,
+      0.1921568661928177,
+      0.1921568661928177
+     ],
+     "detail": ""
+    },
+    "dust_on_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0313725508749485,
+     "detail": ""
+    },
+    "dust_on_open.pushing": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "dust_on_open.t1.flow_x": {
+     "state": "ok",
+     "v": 4.847222328186035,
+     "detail": ""
+    },
+    "blind_off_open.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t1.far": {
+     "state": "ok",
+     "v": 0.1568627506494522,
+     "detail": ""
+    },
+    "blind_off_open.t1.out": {
+     "state": "ok",
+     "v": 0.0117647061124444,
+     "detail": ""
+    },
+    "blind_off_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03921568766236305,
+      0.0,
+      0.0,
+      0.06666667014360428,
+      0.0,
+      0.0,
+      0.09019608050584793,
+      0.0,
+      0.0,
+      0.10196078568696976,
+      0.0,
+      0.0,
+      0.13333334028720856,
+      0.0,
+      0.007843137718737125,
+      0.14901961386203766,
+      0.0117647061124444,
+      0.007843137718737125,
+      0.1725490242242813,
+      0.01568627543747425,
+      0.007843137718737125,
+      0.1568627506494522,
+      0.01568627543747425,
+      0.0235294122248888,
+      0.12941177189350128,
+      0.027450980618596077
+     ],
+     "detail": ""
+    },
+    "blind_off_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0117647061124444,
+     "detail": ""
+    },
+    "blind_off_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.pushing": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "blind_off_open.t1.flow_x": {
+     "state": "ok",
+     "v": 2.625,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.far": {
+     "state": "ok",
+     "v": 0.1568627506494522,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0313725508749485,
+      0.0,
+      0.0,
+      0.0784313753247261,
+      0.0,
+      0.0,
+      0.08627451211214066,
+      0.0,
+      0.007843137718737125,
+      0.10588235408067703,
+      0.0,
+      0.019607843831181526,
+      0.13333334028720856,
+      0.003921568859368563,
+      0.007843137718737125,
+      0.14901961386203766,
+      0.007843137718737125,
+      0.007843137718737125,
+      0.16078431904315948,
+      0.01568627543747425,
+      0.0117647061124444,
+      0.1568627506494522,
+      0.0117647061124444,
+      0.05098039284348488,
+      0.40784314274787903,
+      0.03921568766236305
+     ],
+     "detail": ""
+    },
+    "blind_off_sealed.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.pushing": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "blind_off_sealed.t1.flow_x": {
+     "state": "ok",
+     "v": 2.625,
+     "detail": ""
+    },
+    "tox_off_open.t1.near": {
+     "state": "ok",
+     "v": 0.003921568859368563,
+     "detail": ""
+    },
+    "tox_off_open.t1.far": {
+     "state": "ok",
+     "v": 0.04313725605607033,
+     "detail": ""
+    },
+    "tox_off_open.t1.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.01568627543747425,
+      0.01568627543747425,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.003921568859368563,
+      0.0,
+      0.0,
+      0.0117647061124444,
+      0.0,
+      0.0235294122248888,
+      0.0235294122248888,
+      0.0,
+      0.0313725508749485,
+      0.0313725508749485,
+      0.0,
+      0.03529411926865578,
+      0.0313725508749485,
+      0.0117647061124444,
+      0.05098039284348488,
+      0.03529411926865578,
+      0.0117647061124444,
+      0.054901961237192154,
+      0.05098039284348488,
+      0.0117647061124444,
+      0.05882352963089943,
+      0.04313725605607033,
+      0.0117647061124444,
+      0.125490203499794,
+      0.04313725605607033,
+      0.0117647061124444,
+      0.125490203499794,
+      0.03529411926865578,
+      0.0470588244497776
+     ],
+     "detail": ""
+    },
+    "tox_off_open.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.pushing": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "tox_off_open.t1.flow_x": {
+     "state": "ok",
+     "v": 2.625,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.near": {
+     "state": "ok",
+     "v": 0.007843137718737125,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.far": {
+     "state": "ok",
+     "v": 0.125490203499794,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.003921568859368563,
+      0.0,
+      0.0,
+      0.007843137718737125,
+      0.007843137718737125,
+      0.0,
+      0.0313725508749485,
+      0.0,
+      0.0,
+      0.027450980618596077,
+      0.019607843831181526,
+      0.0,
+      0.03921568766236305,
+      0.019607843831181526,
+      0.007843137718737125,
+      0.03921568766236305,
+      0.0313725508749485,
+      0.0117647061124444,
+      0.062745101749897,
+      0.03921568766236305,
+      0.0117647061124444,
+      0.05098039284348488,
+      0.05098039284348488,
+      0.0313725508749485,
+      0.05098039284348488,
+      0.05098039284348488,
+      0.0313725508749485,
+      0.05098039284348488,
+      0.125490203499794,
+      0.0313725508749485,
+      0.1568627506494522,
+      0.125490203499794,
+      0.10196078568696976
+     ],
+     "detail": ""
+    },
+    "tox_off_sealed.t1.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.pushing": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "tox_off_sealed.t1.flow_x": {
+     "state": "ok",
+     "v": 2.625,
+     "detail": ""
+    },
+    "t1.weather_bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "t1.outside_x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "t1.outside_z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.t1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fan_fan_t1.png",
+     "detail": ""
+    },
+    "rot_on_open.t1b.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1b.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1b.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.03921568766236305,
+     "detail": ""
+    },
+    "rot_on_open.t1b.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1b.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1b.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1b.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1b.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.08235294371843338,
+     "detail": ""
+    },
+    "rot_on_open.t1c.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1c.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1c.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t1c.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1c.outkind.BlindSmoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1c.outkind.ToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1c.outkind.RotStink": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t1c.outkind.DeadlifeDust": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_on_sealed.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t2.far": {
+     "state": "ok",
+     "v": 0.12156862765550613,
+     "detail": ""
+    },
+    "blind_on_sealed.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t2.out_near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_on_sealed.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.12156862765550613,
+      0.0,
+      0.027450980618596077,
+      0.9843137264251709,
+      0.04313725605607033
+     ],
+     "detail": ""
+    },
+    "tox_on_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_on_sealed.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t2.out_near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_on_sealed.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05882352963089943,
+      0.08627451211214066,
+      0.0313725508749485
+     ],
+     "detail": ""
+    },
+    "tox_rev_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_rev_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "rot_on_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "rot_on_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "dust_on_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dust_on_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_off_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "blind_off_sealed.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "blind_off_sealed.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6431372761726379,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_off_open.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_open.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "tox_off_sealed.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t2.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t2.out": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tox_off_sealed.t2.mass": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05882352963089943,
+      0.05098039284348488,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.t2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fan_fan_t2.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_released",
+     "verdict": "PASS",
+     "text": "every gas puff ended its finite release by +60 (the source adds nothing after) -- read [62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0]"
+    },
+    {
+     "id": "staged_matched_blind_on_open",
+     "verdict": "PASS",
+     "text": "blind_on_open and blind_off_open start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.501960813999176, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,..."
+    },
+    {
+     "id": "staged_matched_blind_on_sealed",
+     "verdict": "PASS",
+     "text": "blind_on_sealed and blind_off_sealed start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.5176470875740051, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0..."
+    },
+    {
+     "id": "staged_matched_tox_on_open",
+     "verdict": "PASS",
+     "text": "tox_on_open and tox_off_open start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.14901961386203766, 0.0, 0.0, 0.14901961386203766, 0.29411765933036804, 0.0, 0.3019607961177826, 0.4941176474094391, 0.1764705926179886, 0.901..."
+    },
+    {
+     "id": "staged_matched_tox_on_sealed",
+     "verdict": "PASS",
+     "text": "tox_on_sealed and tox_off_sealed start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24313725531101227, 0.21568627655506134, 0.1568627506494522, 0.24313725531101227, 0.3764705955982208, 0.16078431904315948, 1.0,..."
+    },
+    {
+     "id": "staged_powered",
+     "verdict": "PASS",
+     "text": "every powered fan pushes at +600 -- read [true, true, true, true, true, true, true]"
+    },
+    {
+     "id": "identity_blind",
+     "verdict": "PASS",
+     "text": "BlindSmoke stands outside the powered open outlet and no other kind is there -- read [0.062745101749897, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "through_exhaust_blind",
+     "verdict": "PASS",
+     "text": "the powered open corridor puts more BlindSmoke outside than the unpowered one -- read [0.062745101749897, 0.0117647061124444]"
+    },
+    {
+     "id": "toward_exhaust_blind",
+     "verdict": "PASS",
+     "text": "powered airflow carries more BlindSmoke to the far cell than the unpowered corridor -- read [0.29019609093666077, 0.1568627506494522]"
+    },
+    {
+     "id": "exhaust_accounts_blind",
+     "verdict": "PASS",
+     "text": "the powered open corridor holds less BlindSmoke than its sealed twin while BlindSmoke stands outside (the loss went out the exhaust) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0078431377187371..."
+    },
+    {
+     "id": "sealed_no_transfer_blind",
+     "verdict": "PASS",
+     "text": "the sealed powered corridor has no BlindSmoke outside at +600 or +1800 -- read [0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "sealed_no_sink_blind",
+     "verdict": "PASS",
+     "text": "the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's BlindSmoke mass at +1800 (no extra sink) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0..."
+    },
+    {
+     "id": "sealed_redistributes_blind",
+     "verdict": "PASS",
+     "text": "the trapped BlindSmoke still reaches the sealed corridor's far cell -- read [0.7058823704719543]"
+    },
+    {
+     "id": "native_decay_blind",
+     "verdict": "PASS",
+     "text": "both sealed BlindSmoke corridors hold less at +1800 than at +60 (native decay goes on) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0..."
+    },
+    {
+     "id": "identity_tox",
+     "verdict": "PASS",
+     "text": "ToxGas stands outside the powered open outlet and no other kind is there -- read [0.0784313753247261, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "through_exhaust_tox",
+     "verdict": "PASS",
+     "text": "the powered open corridor puts more ToxGas outside than the unpowered one -- read [0.0784313753247261, 0.0]"
+    },
+    {
+     "id": "toward_exhaust_tox",
+     "verdict": "PASS",
+     "text": "powered airflow carries more ToxGas to the far cell than the unpowered corridor -- read [0.1764705926179886, 0.04313725605607033]"
+    },
+    {
+     "id": "exhaust_accounts_tox",
+     "verdict": "PASS",
+     "text": "the powered open corridor holds less ToxGas than its sealed twin while ToxGas stands outside (the loss went out the exhaust) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.003921568859368563, 0..."
+    },
+    {
+     "id": "sealed_no_transfer_tox",
+     "verdict": "PASS",
+     "text": "the sealed powered corridor has no ToxGas outside at +600 or +1800 -- read [0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "sealed_no_sink_tox",
+     "verdict": "PASS",
+     "text": "the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's ToxGas mass at +1800 (no extra sink) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0..."
+    },
+    {
+     "id": "sealed_redistributes_tox",
+     "verdict": "PASS",
+     "text": "the trapped ToxGas still reaches the sealed corridor's far cell -- read [0.21176470816135406]"
+    },
+    {
+     "id": "native_decay_tox",
+     "verdict": "PASS",
+     "text": "both sealed ToxGas corridors hold less at +1800 than at +60 (native decay goes on) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0..."
+    },
+    {
+     "id": "unpowered_no_push",
+     "verdict": "PASS",
+     "text": "no unpowered fan pushes -- read [false, false, false, false]"
+    },
+    {
+     "id": "forced_flow",
+     "verdict": "PASS",
+     "text": "the local flow mid-corridor runs harder toward the outlet with the fan powered than off -- read [4.847222328186035, 2.625]"
+    },
+    {
+     "id": "facing_changes_drift",
+     "verdict": "PASS",
+     "text": "the reversed fan turns the mid-corridor drift back (x below the unpowered corridor's) and puts less ToxGas outside than the forward fan -- read [1.5138888359069824, 2.625, 0.01568627543747425, 0.0784313753247261]"
+    },
+    {
+     "id": "weather_outside",
+     "verdict": "PASS",
+     "text": "outside the fans' reach the local vector follows the weather bearing (within one eighth) -- read [0.0, 3.0, 0.0]"
+    },
+    {
+     "id": "carrier_RotStink",
+     "verdict": "PASS",
+     "text": "RotStink moves out the powered open outlet as itself (no other kind there; +600, +900 or +1200) -- read [0.03921568766236305, 0.0, 0.0, 0.0, 0.03921568766236305, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "carrier_DeadlifeDust",
+     "verdict": "PASS",
+     "text": "DeadlifeDust moves out the powered open outlet as itself (no other kind there; +600, +900 or +1200) -- read [0.0313725508749485, 0.0, 0.0, 0.0, 0.08235294371843338, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_fire_orders": {
+   "bar": "fire_orders",
+   "error": null,
+   "origin": [
+    103,
+    1
+   ],
+   "readings": {
+    "staged.wind": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "direct.job0": {
+     "state": "ok",
+     "v": "RM_IgnitionLightFire",
+     "detail": ""
+    },
+    "nonfuel.job0": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "shot.orders": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fire_orders_fire_orders_issued.png",
+     "detail": ""
+    },
+    "direct.lit": {
+     "state": "ok",
+     "v": 282.0,
+     "detail": ""
+    },
+    "direct.refused": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "direct.reason": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "unreach.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "unreach.refused": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "unreach.reason": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "wet.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "wet.refused": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "wet.reason": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "nonfuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "nonfuel.refused": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "nonfuel.reason": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "twin.lit": {
+     "state": "ok",
+     "v": 235.0,
+     "detail": ""
+    },
+    "twin.refused": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "twin.reason": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "unreach.job1": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "nonfuel.job1": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "direct.dx": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "direct.dz": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "grated.spill": {
+     "state": "ok",
+     "v": 166.0,
+     "detail": ""
+    },
+    "grated.lit": {
+     "state": "ok",
+     "v": 166.0,
+     "detail": ""
+    },
+    "solid.spill": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "solid.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "dry.spill": {
+     "state": "ok",
+     "v": 168.0,
+     "detail": ""
+    },
+    "dry.lit": {
+     "state": "ok",
+     "v": 168.0,
+     "detail": ""
+    },
+    "wetspill.spill": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "wetspill.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "sub.spill": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "sub.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "inert.spill": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "inert.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "grated.deck": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "solid.deck": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "solid.ring": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "wetspill.ring": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "sub.ring": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "inert.ring": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "declared.lit": {
+     "state": "ok",
+     "v": 302.0,
+     "detail": ""
+    },
+    "inert_src.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "undeclared.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "shot.results": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fire_orders_fire_orders_results.png",
+     "detail": ""
+    },
+    "staged.float_lit": {
+     "state": "ok",
+     "v": 921.0,
+     "detail": ""
+    },
+    "w1.a": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "w1.b": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "w1.f": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "w1.wa": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "w1.wf": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.w1.float_burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.w1.w_grass.job": {
+     "state": "ok",
+     "v": "RM_WetGround",
+     "detail": ""
+    },
+    "diag.w1.w_grass.at": {
+     "state": "ok",
+     "v": [
+      9,
+      75
+     ],
+     "detail": ""
+    },
+    "diag.w1.w_float.job": {
+     "state": "ok",
+     "v": "RM_WetGround",
+     "detail": ""
+    },
+    "diag.w1.w_float.at": {
+     "state": "ok",
+     "v": [
+      11,
+      70
+     ],
+     "detail": ""
+    },
+    "w2.a": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "w2.b": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "w2.f": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "w2.wa": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "w2.wf": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "diag.w2.float_burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.w2.w_grass.job": {
+     "state": "ok",
+     "v": "Clean",
+     "detail": ""
+    },
+    "diag.w2.w_grass.at": {
+     "state": "ok",
+     "v": [
+      4,
+      80
+     ],
+     "detail": ""
+    },
+    "diag.w2.w_float.job": {
+     "state": "ok",
+     "v": "Clean",
+     "detail": ""
+    },
+    "diag.w2.w_float.at": {
+     "state": "ok",
+     "v": [
+      8,
+      74
+     ],
+     "detail": ""
+    },
+    "w3.a": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "w3.b": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "w3.f": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "w3.wa": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "w3.wf": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "diag.w3.float_burned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.w3.w_grass.job": {
+     "state": "ok",
+     "v": "Clean",
+     "detail": ""
+    },
+    "diag.w3.w_grass.at": {
+     "state": "ok",
+     "v": [
+      -3,
+      87
+     ],
+     "detail": ""
+    },
+    "diag.w3.w_float.job": {
+     "state": "ok",
+     "v": "Clean",
+     "detail": ""
+    },
+    "diag.w3.w_float.at": {
+     "state": "ok",
+     "v": [
+      1,
+      81
+     ],
+     "detail": ""
+    },
+    "shot.water": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\fire_orders_fire_orders_water.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_wind",
+     "verdict": "PASS",
+     "text": "the steady wind blows (the upwind side is the safe side) -- read [3.0]"
+    },
+    {
+     "id": "staged_grass_wetted",
+     "verdict": "PASS",
+     "text": "the water job wetted the burning grass cell -- read [0.0, 1.0, 1.0]"
+    },
+    {
+     "id": "staged_twin_burns",
+     "verdict": "PASS",
+     "text": "the unwetted grass twin was burning in the first sample -- read [true]"
+    },
+    {
+     "id": "direct_shows_now",
+     "verdict": "PASS",
+     "text": "the direct order runs at once: curJob is RM_IgnitionLightFire on the order's tick -- read [\"RM_IgnitionLightFire\"]"
+    },
+    {
+     "id": "direct_lit",
+     "verdict": "PASS",
+     "text": "the direct target lit -- read [282.0]"
+    },
+    {
+     "id": "direct_safe_side",
+     "verdict": "PASS",
+     "text": "the pawn lit from the upwind (west) side next to the target, though it started downwind -- read [-1.0, 0.0]"
+    },
+    {
+     "id": "unreach_refused",
+     "verdict": "PASS",
+     "text": "the unreach order shows a visible refusal with reason 0 -- read [62.0, 0.0]"
+    },
+    {
+     "id": "unreach_unlit",
+     "verdict": "PASS",
+     "text": "the unreach target stays unlit -- read [-1.0]"
+    },
+    {
+     "id": "wet_refused",
+     "verdict": "PASS",
+     "text": "the wet order shows a visible refusal with reason 1 -- read [62.0, 1.0]"
+    },
+    {
+     "id": "wet_unlit",
+     "verdict": "PASS",
+     "text": "the wet target stays unlit -- read [-1.0]"
+    },
+    {
+     "id": "unreach_job_completes",
+     "verdict": "PASS",
+     "text": "the unreachable job is over (curJob no longer RM_IgnitionLightFire), not stalled -- read [\"GotoWander\"]"
+    },
+    {
+     "id": "nonfuel_refused",
+     "verdict": "PASS",
+     "text": "the bare target is refused with reason 2 (not fuel) and stays unlit -- read [62.0, 2.0, -1.0]"
+    },
+    {
+     "id": "nonfuel_no_job",
+     "verdict": "PASS",
+     "text": "no RM_IgnitionLightFire job was started for the bare target (none at once, none later) -- read [\"GotoWander\", \"GotoWander\"]"
+    },
+    {
+     "id": "twin_lights",
+     "verdict": "PASS",
+     "text": "the dry eligible twin lights and shows no refusal -- read [235.0, -1.0]"
+    },
+    {
+     "id": "rag_grated_reaches_spill",
+     "verdict": "PASS",
+     "text": "the rag aimed at the grated deck lights the dry spill below it -- read [166.0]"
+    },
+    {
+     "id": "rag_grated_aim_unlit",
+     "verdict": "PASS",
+     "text": "the fuel-less deck surface at the aim stays unlit -- read [-1.0]"
+    },
+    {
+     "id": "rag_solid_blocks",
+     "verdict": "PASS",
+     "text": "through the solid deck the spill and the deck both stay unlit -- read [-1.0, -1.0]"
+    },
+    {
+     "id": "rag_dry_spill_lit",
+     "verdict": "PASS",
+     "text": "the rag lights the dry spill on the ground -- read [168.0]"
+    },
+    {
+     "id": "rag_wetspill_unlit",
+     "verdict": "PASS",
+     "text": "the wet landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "rag_sub_unlit",
+     "verdict": "PASS",
+     "text": "the submerged landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "rag_inert_unlit",
+     "verdict": "PASS",
+     "text": "the inert landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "rag_solid_ring_unlit",
+     "verdict": "PASS",
+     "text": "none of the 8 dry grass neighbours below the solid deck lit -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "declared_ignites",
+     "verdict": "PASS",
+     "text": "the declared hot source lights the dry grass beside it -- read [302.0]"
+    },
+    {
+     "id": "inert_declared_no_ignition",
+     "verdict": "PASS",
+     "text": "the declared inert source lights nothing -- read [-1.0]"
+    },
+    {
+     "id": "undeclared_no_ignition",
+     "verdict": "PASS",
+     "text": "an attempt with no source declaration lights nothing -- read [-1.0]"
+    },
+    {
+     "id": "grass_water_suppresses",
+     "verdict": "PASS",
+     "text": "a sample where the wetted grass fire is out while its unwetted twin burns -- read [true, false, false, true, true, true, 0.0, 1.0, 1.0]"
+    },
+    {
+     "id": "grass_wet_stays_out",
+     "verdict": "PASS",
+     "text": "once out, the wetted grass cell does not relight beside its burning twin -- read [true, false, false]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_blast": {
+   "bar": "blast",
+   "error": null,
+   "origin": [
+    1,
+    80
+   ],
+   "readings": {
+    "pre.notices": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.flashes": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "pre.soot": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.inert.pos": {
+     "state": "ok",
+     "v": [
+      15,
+      11
+     ],
+     "detail": ""
+    },
+    "pre.sootlevel": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.pawnsoot": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "pre.animal.pos": {
+     "state": "ok",
+     "v": [
+      13,
+      10
+     ],
+     "detail": ""
+    },
+    "pre.animal.soot": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "first.door_open": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "first.notices": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "first.soot.east": {
+     "state": "ok",
+     "v": 0.5333333611488342,
+     "detail": ""
+    },
+    "first.soot.north": {
+     "state": "ok",
+     "v": 0.18333333730697632,
+     "detail": ""
+    },
+    "first.soot.foil": {
+     "state": "ok",
+     "v": 0.38333332538604736,
+     "detail": ""
+    },
+    "first.soot.shed": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "first.soot.doorway": {
+     "state": "ok",
+     "v": 0.07734374701976776,
+     "detail": ""
+    },
+    "first.smoke.shed": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "first.smoke.far_down": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "first.material": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "first.push": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "first.sootlevel.wall_facing": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "first.sootlevel.wall_far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "first.sootlevel.floor": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "first.sooted.pos": {
+     "state": "ok",
+     "v": [
+      13,
+      14
+     ],
+     "detail": ""
+    },
+    "first.far.pos": {
+     "state": "ok",
+     "v": [
+      34,
+      8
+     ],
+     "detail": ""
+    },
+    "first.animal.pos": {
+     "state": "ok",
+     "v": [
+      13,
+      10
+     ],
+     "detail": ""
+    },
+    "diag.first.pawnsoot_field.sooted": {
+     "state": "ok",
+     "v": 88333.0,
+     "detail": ""
+    },
+    "diag.first.pawnsoot.sooted.hediff0": {
+     "state": "ok",
+     "v": "Bite",
+     "detail": ""
+    },
+    "diag.first.pawnsoot.sooted.hediff1": {
+     "state": "ok",
+     "v": "RM_IgnitionSoot",
+     "detail": ""
+    },
+    "diag.first.pawnsoot.sooted.hediff2": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: step '[2]': index 2 of 2"
+    },
+    "first.pawnsoot.sooted": {
+     "state": "ok",
+     "v": 1,
+     "detail": ""
+    },
+    "diag.first.pawnsoot_field.far": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.first.pawnsoot.far.hediff0": {
+     "state": "ok",
+     "v": "Scratch",
+     "detail": ""
+    },
+    "diag.first.pawnsoot.far.hediff1": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: step '[1]': index 1 of 1"
+    },
+    "first.pawnsoot.far": {
+     "state": "ok",
+     "v": 0,
+     "detail": ""
+    },
+    "diag.first.pawnsoot_field.animal": {
+     "state": "ok",
+     "v": 89512.0,
+     "detail": ""
+    },
+    "diag.first.pawnsoot.animal.hediff0": {
+     "state": "ok",
+     "v": "Scratch",
+     "detail": ""
+    },
+    "diag.first.pawnsoot.animal.hediff1": {
+     "state": "ok",
+     "v": "RM_IgnitionSoot",
+     "detail": ""
+    },
+    "diag.first.pawnsoot.animal.hediff2": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: step '[2]': index 2 of 2"
+    },
+    "first.pawnsoot.animal": {
+     "state": "ok",
+     "v": 1,
+     "detail": ""
+    },
+    "shot.first": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\blast_blast_first.png",
+     "detail": ""
+    },
+    "shot.smoke_show": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\blast_blast_smoke_show.png",
+     "detail": ""
+    },
+    "linger.lit.open": {
+     "state": "ok",
+     "v": 62.0,
+     "detail": ""
+    },
+    "linger.lit.shed": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "linger.lit.inert": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "linger.smoke.down": {
+     "state": "ok",
+     "v": 0.12169352918863297,
+     "detail": ""
+    },
+    "linger.smoke.up": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "linger.smoke.far_down": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "linger.inert.pos": {
+     "state": "ok",
+     "v": [
+      15,
+      11
+     ],
+     "detail": ""
+    },
+    "shot.linger": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\blast_blast_linger.png",
+     "detail": ""
+    },
+    "harmless.notices": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "harmless.soot": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "harmless.smoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "harmless.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "replay.notices": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "replay.push": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "fresh.notices": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "end.flashes": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "end.gas_fuel.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "end.gas_fuel.soot": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.end": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T091136_dn_steady_works_ArchBig_8204\\blast_blast_end.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_door_shut",
+     "verdict": "PASS",
+     "text": "the shed's door is shut -- read [false]"
+    },
+    {
+     "id": "staged_clean",
+     "verdict": "PASS",
+     "text": "before the blast no notice was handled and no soot lies at the read cells -- read [0.0, [0.0, 0.0, 0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "notice_once",
+     "verdict": "PASS",
+     "text": "the hot notice sent twice with one identity is handled once -- read [0.0, 1.0]"
+    },
+    {
+     "id": "open_fuel_lit",
+     "verdict": "PASS",
+     "text": "hot air lit the exposed hay -- read [62.0]"
+    },
+    {
+     "id": "shielded_unlit",
+     "verdict": "PASS",
+     "text": "the hay behind the shut door is not lit -- read [-1.0]"
+    },
+    {
+     "id": "inert_unlit",
+     "verdict": "PASS",
+     "text": "the inert granite stack is not lit -- read [-1.0]"
+    },
+    {
+     "id": "soot_reached",
+     "verdict": "PASS",
+     "text": "soot lies at the reached open cells east and north and on the non-fuel foil -- read [0.5333333611488342, 0.18333333730697632, 0.38333332538604736]"
+    },
+    {
+     "id": "shelter_clean",
+     "verdict": "PASS",
+     "text": "no soot and no head-height smoke inside the shut shed -- read [0.0, 0.0]"
+    },
+    {
+     "id": "doorway_attenuated",
+     "verdict": "PASS",
+     "text": "soot inside the open doorway is less than in open ground at the same distance -- read [0.07734374701976776, 0.18333333730697632]"
+    },
+    {
+     "id": "smoke_is_blast",
+     "verdict": "PASS",
+     "text": "the smoke beside the blast is blast smoke -- read [3.0]"
+    },
+    {
+     "id": "smoke_downwind",
+     "verdict": "PASS",
+     "text": "the lingering smoke is denser downwind than upwind -- read [0.12169352918863297, 0.0]"
+    },
+    {
+     "id": "harmless_no_wake",
+     "verdict": "PASS",
+     "text": "the harmless blast leaves no soot, smoke, fire or hot notice -- read [1.0, 1.0, 0.0, 0.0, -1.0]"
+    },
+    {
+     "id": "replay_no_extra",
+     "verdict": "PASS",
+     "text": "the replayed notice adds no handled notice -- read [1.0, 1.0]"
+    },
+    {
+     "id": "fresh_serviced",
+     "verdict": "PASS",
+     "text": "a fresh hot notice is handled -- read [1.0, 2.0]"
+    },
+    {
+     "id": "push_owned",
+     "verdict": "PASS",
+     "text": "the push consumer receives the blast's push once, and the replay adds none -- read [1.0, 1.0]"
+    },
+    {
+     "id": "no_throw",
+     "verdict": "PASS",
+     "text": "the loose granite stack did not move -- read [[15, 11], [15, 11]]"
+    },
+    {
+     "id": "staged_soot_clean",
+     "verdict": "PASS",
+     "text": "before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]"
+    },
+    {
+     "id": "soot_wall_facing",
+     "verdict": "PASS",
+     "text": "the shed wall that faces the blast wears soot -- read [1.0]"
+    },
+    {
+     "id": "soot_wall_far_clean",
+     "verdict": "PASS",
+     "text": "the wall shielded inside the shed wears no soot -- read [0.0]"
+    },
+    {
+     "id": "soot_floor",
+     "verdict": "PASS",
+     "text": "the built floor beside the blast wears soot -- read [2.0]"
+    },
+    {
+     "id": "soot_on_pawns",
+     "verdict": "PASS",
+     "text": "the colonist and the muffalo caught near the blast are sooted -- read [1, 1]"
+    },
+    {
+     "id": "soot_far_clean",
+     "verdict": "PASS",
+     "text": "the colonist far from every blast is not sooted -- read [0]"
+    },
+    {
+     "id": "flash_once",
+     "verdict": "PASS",
+     "text": "two valid flashes make exactly two flash events -- read [0.0, 2.0]"
+    },
+    {
+     "id": "inert_gas_inert",
+     "verdict": "PASS",
+     "text": "the undeclared gas with a spark lights nothing and lays no soot -- read [-1.0, 0.0]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "commit": "ab1548e8d59b1987d3c5b0050fe4a0627944494d",
+ "contract": "334bd46b48e871a2d3a118a15a8d1c4924cb3606072a61d1a9df419508c23d4f",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_settlement",
+  "sha256": "2793a2f54269c0980c41ed53b8e0e0a8748f17c9381067f627227862c5f36b3a"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_each_effect_once.py",
+ "session": "scn_b628eabe4ce8"
+}

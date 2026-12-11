@@ -1,0 +1,391 @@
+{
+ "scenario": "dn_ash_storm",
+ "plant": null,
+ "clock": [
+  [
+   600,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6000,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6060,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6120,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6180,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6240,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6300,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6360,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6420,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6480,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6540,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6600,
+   "ash_storm",
+   "resume"
+  ],
+  [
+   6660,
+   "ash_storm",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 6660,
+  "seconds": 122.62620186805725
+ },
+ "early_look": null,
+ "members": {
+  "sc_ash_storm": {
+   "bar": "ash_storm",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "t0.A.id": {
+     "state": "ok",
+     "v": 63067.0,
+     "detail": ""
+    },
+    "t0.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.B.id": {
+     "state": "ok",
+     "v": 63068.0,
+     "detail": ""
+    },
+    "t0.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.R.id": {
+     "state": "ok",
+     "v": 63069.0,
+     "detail": ""
+    },
+    "t0.R.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S1.storm": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "shot.S1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T090825_dn_ash_storm_ArchBig_35428\\ash_storm_ash_storm_S1_sheets.png",
+     "detail": ""
+    },
+    "S2.path": {
+     "state": "ok",
+     "v": [
+      0.5077913999557495,
+      0.5333940982818604,
+      0.6552653312683105,
+      0.629325270652771
+     ],
+     "detail": ""
+    },
+    "S2.roof": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "S2.A.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "S2.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S2.A.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache82302"
+     ],
+     "detail": ""
+    },
+    "S2.A.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "S2.A.payload": {
+     "state": "ok",
+     "v": [
+      "Steel63067"
+     ],
+     "detail": ""
+    },
+    "S2.B.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "S2.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S2.B.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache82145"
+     ],
+     "detail": ""
+    },
+    "S2.B.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "S2.B.payload": {
+     "state": "ok",
+     "v": [
+      "WoodLog63068"
+     ],
+     "detail": ""
+    },
+    "S2.R.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel63069"
+     ],
+     "detail": ""
+    },
+    "S2.R.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S2.R.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "S2.R.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "shot.S2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T090825_dn_ash_storm_ArchBig_35428\\ash_storm_ash_storm_S2_buried.png",
+     "detail": ""
+    },
+    "K1.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "diag.K1.job_poll": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "diag.K1.waited": {
+     "state": "ok",
+     "v": 360,
+     "detail": ""
+    },
+    "K1.A.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel63067"
+     ],
+     "detail": ""
+    },
+    "K1.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K1.A.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.A.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.A.depth": {
+     "state": "ok",
+     "v": 0.003117080545052886,
+     "detail": ""
+    },
+    "K2.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "diag.K2.job_poll": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "diag.K2.waited": {
+     "state": "ok",
+     "v": 240,
+     "detail": ""
+    },
+    "K2.B.loose": {
+     "state": "ok",
+     "v": [
+      "thing:WoodLog63068"
+     ],
+     "detail": ""
+    },
+    "K2.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K2.B.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K2.B.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K2.B.depth": {
+     "state": "ok",
+     "v": 0.02188674919307232,
+     "detail": ""
+    },
+    "shot.K2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T090825_dn_ash_storm_ArchBig_35428\\ash_storm_ash_storm_K2_swept.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_stacks",
+     "verdict": "PASS",
+     "text": "the marked stacks have their counts (A, B, R) -- read [1.0, 1.0, 1.0]"
+    },
+    {
+     "id": "staged_sweep_started_K1",
+     "verdict": "PASS",
+     "text": "the sweep of A started its job -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "staged_sweep_started_K2",
+     "verdict": "PASS",
+     "text": "the sweep of B started its job -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "storm_on",
+     "verdict": "PASS",
+     "text": "the map reads an ash storm while the gale holds (S1) -- read [true]"
+    },
+    {
+     "id": "path_buried",
+     "verdict": "PASS",
+     "text": "every open path cell holds burial-depth ash (S2) -- read [[0.5077913999557495, 0.5333940982818604, 0.6552653312683105, 0.629325270652771]]"
+    },
+    {
+     "id": "roof_clear",
+     "verdict": "PASS",
+     "text": "every roofed lane cell holds no ash (S2) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "mound_A",
+     "verdict": "PASS",
+     "text": "one mound marks A, its contentIds hold A's ThingID, A is off the map (S2) -- read [[\"thing:RM_Dunes_BuriedCache82302\"], [\"Steel63067\"], [], 63067.0]"
+    },
+    {
+     "id": "mound_B",
+     "verdict": "PASS",
+     "text": "one mound marks B, its contentIds hold B's ThingID, B is off the map (S2) -- read [[\"thing:RM_Dunes_BuriedCache82145\"], [\"WoodLog63068\"], [], 63068.0]"
+    },
+    {
+     "id": "roofed_R_loose",
+     "verdict": "PASS",
+     "text": "the roofed stack R still lies loose, no mound (control, S2) -- read [[], [\"thing:Steel63069\"], 63069.0]"
+    },
+    {
+     "id": "sweep_A",
+     "verdict": "PASS",
+     "text": "sweeping uncovers A: no mound, the same ThingID loose once, the same count, the cell clear -- read [[], [\"thing:Steel63067\"], 1.0, 63067.0, 1.0, 0.003117080545052886]"
+    },
+    {
+     "id": "sweep_B",
+     "verdict": "PASS",
+     "text": "sweeping uncovers B: no mound, the same ThingID loose once, the same count, the cell clear -- read [[], [\"thing:WoodLog63068\"], 1.0, 63068.0, 1.0, 0.02188674919307232]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

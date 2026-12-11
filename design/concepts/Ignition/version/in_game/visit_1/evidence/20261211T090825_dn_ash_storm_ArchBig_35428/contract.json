@@ -1,0 +1,193 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_ash_storm: sc_ash_storm: an ash fall in a hard wind buries open paths and loose supplies, roofed ground stays clear, and sweeping uncovers them",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w1",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w2",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w3",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w1",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w2",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w3",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_81765950ed",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     6723
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w1",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w2",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w3",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "ash_storm_w4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-50ef17a6c172"
+}

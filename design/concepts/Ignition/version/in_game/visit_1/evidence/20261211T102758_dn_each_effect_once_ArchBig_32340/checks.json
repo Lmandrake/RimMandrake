@@ -1,0 +1,22 @@
+[
+ {
+  "id": "sc_each_effect_once:one_blast_smoke",
+  "text": "Explosive Knockback drew no smoke for the blast while Ignition's blast smoke stands at it -- read [null, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_each_effect_once:one_wall_soot",
+  "text": "the wall wears Ignition's soot colour, never Explosive Knockback's charred paint -- read [\"RM_IgnitionSoot_Smudged\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_each_effect_once:one_floor_soot",
+  "text": "the pad beside the blast wears Ignition's soot and not Explosive Knockback's charring -- read [2.0, \"RM_IgnitionSoot_Charred\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_each_effect_once:one_pawn_soot",
+  "text": "the colonist carries Ignition's soot and not Explosive Knockback's -- read [\"RM_IgnitionSoot\", \"Shredded\", \"Shredded\", \"Bruise\", \"BloodLoss\", \"RM_EyeSting\", null, null]",
+  "verdict": "PASS"
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "cells": {
+  "W1": {
+   "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+   "name": "Whole fire"
+  },
+  "W2": {
+   "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+   "name": "Plumes"
+  },
+  "W3": {
+   "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+   "name": "Ash"
+  },
+  "W4": {
+   "hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+   "name": "Red sky"
+  }
+ },
+ "save": "IGNITION_0.2.0_VISIT1_WALK_SIGNED",
+ "staged_at": "2026-12-11T10:25:38-08:00"
+}

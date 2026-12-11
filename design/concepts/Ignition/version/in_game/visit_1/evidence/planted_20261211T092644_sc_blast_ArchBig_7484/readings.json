@@ -1,0 +1,440 @@
+{
+ "scene": "sc_blast",
+ "bar": "blast",
+ "plant": "blastAftermathEnabled_off",
+ "readings": {
+  "pre.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "pre.flashes": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "pre.soot": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "pre.inert.pos": {
+   "state": "ok",
+   "v": [
+    15,
+    11
+   ],
+   "detail": ""
+  },
+  "pre.sootlevel": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "pre.pawnsoot": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "pre.animal.pos": {
+   "state": "ok",
+   "v": [
+    12,
+    10
+   ],
+   "detail": ""
+  },
+  "pre.animal.soot": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.door_open": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "first.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.soot.east": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.soot.north": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.soot.foil": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.soot.shed": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.soot.doorway": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.smoke.shed": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.smoke.far_down": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.material": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "first.push": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.sootlevel.wall_facing": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.sootlevel.wall_far": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.sootlevel.floor": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "first.sooted.pos": {
+   "state": "ok",
+   "v": [
+    13,
+    14
+   ],
+   "detail": ""
+  },
+  "first.far.pos": {
+   "state": "ok",
+   "v": [
+    34,
+    8
+   ],
+   "detail": ""
+  },
+  "first.animal.pos": {
+   "state": "ok",
+   "v": [
+    12,
+    10
+   ],
+   "detail": ""
+  },
+  "diag.first.pawnsoot_field.sooted": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "diag.first.pawnsoot.sooted.hediff0": {
+   "state": "ok",
+   "v": "Gunshot",
+   "detail": ""
+  },
+  "diag.first.pawnsoot.sooted.hediff1": {
+   "state": "unread",
+   "v": null,
+   "detail": "error: step '[1]': index 1 of 1"
+  },
+  "first.pawnsoot.sooted": {
+   "state": "ok",
+   "v": 0,
+   "detail": ""
+  },
+  "diag.first.pawnsoot_field.far": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "diag.first.pawnsoot.far.hediff0": {
+   "state": "unread",
+   "v": null,
+   "detail": "error: step '[0]': index 0 of 0"
+  },
+  "first.pawnsoot.far": {
+   "state": "ok",
+   "v": 0,
+   "detail": ""
+  },
+  "diag.first.pawnsoot_field.animal": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "diag.first.pawnsoot.animal.hediff0": {
+   "state": "unread",
+   "v": null,
+   "detail": "error: step '[0]': index 0 of 0"
+  },
+  "first.pawnsoot.animal": {
+   "state": "ok",
+   "v": 0,
+   "detail": ""
+  },
+  "shot.first": {
+   "state": "ok",
+   "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T092644_sc_blast_ArchBig_7484\\blast_first.png",
+   "detail": ""
+  },
+  "shot.smoke_show": {
+   "state": "ok",
+   "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T092644_sc_blast_ArchBig_7484\\blast_smoke_show.png",
+   "detail": ""
+  },
+  "linger.lit.open": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "linger.lit.shed": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "linger.lit.inert": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "linger.smoke.down": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "linger.smoke.up": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "linger.smoke.far_down": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "linger.inert.pos": {
+   "state": "ok",
+   "v": [
+    15,
+    11
+   ],
+   "detail": ""
+  },
+  "shot.linger": {
+   "state": "ok",
+   "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T092644_sc_blast_ArchBig_7484\\blast_linger.png",
+   "detail": ""
+  },
+  "harmless.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "harmless.soot": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "harmless.smoke": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "harmless.lit": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "replay.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "replay.push": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "fresh.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "end.flashes": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "end.gas_fuel.lit": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  },
+  "end.gas_fuel.soot": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "shot.end": {
+   "state": "ok",
+   "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T092644_sc_blast_ArchBig_7484\\blast_end.png",
+   "detail": ""
+  }
+ },
+ "rows": [
+  {
+   "id": "staged_door_shut",
+   "verdict": "PASS",
+   "text": "the shed's door is shut -- read [false]"
+  },
+  {
+   "id": "staged_clean",
+   "verdict": "PASS",
+   "text": "before the blast no notice was handled and no soot lies at the read cells -- read [0.0, [0.0, 0.0, 0.0, 0.0, 0.0]]"
+  },
+  {
+   "id": "notice_once",
+   "verdict": "FAIL",
+   "text": "the hot notice sent twice with one identity is handled once -- read [0.0, 0.0]"
+  },
+  {
+   "id": "open_fuel_lit",
+   "verdict": "FAIL",
+   "text": "hot air lit the exposed hay -- read [-1.0]"
+  },
+  {
+   "id": "shielded_unlit",
+   "verdict": "PASS",
+   "text": "the hay behind the shut door is not lit -- read [-1.0]"
+  },
+  {
+   "id": "inert_unlit",
+   "verdict": "PASS",
+   "text": "the inert granite stack is not lit -- read [-1.0]"
+  },
+  {
+   "id": "soot_reached",
+   "verdict": "FAIL",
+   "text": "soot lies at the reached open cells east and north and on the non-fuel foil -- read [0.0, 0.0, 0.0]"
+  },
+  {
+   "id": "shelter_clean",
+   "verdict": "PASS",
+   "text": "no soot and no head-height smoke inside the shut shed -- read [0.0, 0.0]"
+  },
+  {
+   "id": "doorway_attenuated",
+   "verdict": "FAIL",
+   "text": "soot inside the open doorway is less than in open ground at the same distance -- read [0.0, 0.0]"
+  },
+  {
+   "id": "smoke_is_blast",
+   "verdict": "FAIL",
+   "text": "the smoke beside the blast is blast smoke -- read [-1.0]"
+  },
+  {
+   "id": "smoke_downwind",
+   "verdict": "FAIL",
+   "text": "the lingering smoke is denser downwind than upwind -- read [0.0, 0.0]"
+  },
+  {
+   "id": "harmless_no_wake",
+   "verdict": "PASS",
+   "text": "the harmless blast leaves no soot, smoke, fire or hot notice -- read [0.0, 0.0, 0.0, 0.0, -1.0]"
+  },
+  {
+   "id": "replay_no_extra",
+   "verdict": "PASS",
+   "text": "the replayed notice adds no handled notice -- read [0.0, 0.0]"
+  },
+  {
+   "id": "fresh_serviced",
+   "verdict": "FAIL",
+   "text": "a fresh hot notice is handled -- read [0.0, 0.0]"
+  },
+  {
+   "id": "push_owned",
+   "verdict": "FAIL",
+   "text": "the push consumer receives the blast's push once, and the replay adds none -- read [0.0, 0.0]"
+  },
+  {
+   "id": "no_throw",
+   "verdict": "PASS",
+   "text": "the loose granite stack did not move -- read [[15, 11], [15, 11]]"
+  },
+  {
+   "id": "staged_soot_clean",
+   "verdict": "PASS",
+   "text": "before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]"
+  },
+  {
+   "id": "soot_wall_facing",
+   "verdict": "FAIL",
+   "text": "the shed wall that faces the blast wears soot -- read [0.0]"
+  },
+  {
+   "id": "soot_wall_far_clean",
+   "verdict": "PASS",
+   "text": "the wall shielded inside the shed wears no soot -- read [0.0]"
+  },
+  {
+   "id": "soot_floor",
+   "verdict": "FAIL",
+   "text": "the built floor beside the blast wears soot -- read [0.0]"
+  },
+  {
+   "id": "soot_on_pawns",
+   "verdict": "FAIL",
+   "text": "the colonist and the muffalo caught near the blast are sooted -- read [0, 0]"
+  },
+  {
+   "id": "soot_far_clean",
+   "verdict": "PASS",
+   "text": "the colonist far from every blast is not sooted -- read [0]"
+  },
+  {
+   "id": "flash_once",
+   "verdict": "FAIL",
+   "text": "two valid flashes make exactly two flash events -- read [0.0, 0.0]"
+  },
+  {
+   "id": "inert_gas_inert",
+   "verdict": "PASS",
+   "text": "the undeclared gas with a spark lights nothing and lays no soot -- read [-1.0, 0.0]"
+  }
+ ]
+}

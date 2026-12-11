@@ -104,17 +104,17 @@
   "test_blob": "550b76a3ea77c339f7d88aacde4bfc99d52b03c7"
  },
  "T_SCENE_DECISIONS": {
-  "at": "2026-12-05T13:17:51Z",
+  "at": "2026-12-11T17:31:38Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition_scenes.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition_scenes.py",
-  "last": "SCENES: FAIL (18 scenes read, 1 problems)",
-  "patch": "--- a/src/RimMandrake/Ignition/scenes/sc_breathing.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_breathing.py\n@@ -395,7 +395,7 @@\n             lambda d, e, st: d > 0 and e > 0 and st >= 1, \"u.dose\", \"u.eye\", \"u.stage\")\n     R.check(\"gas_distress\", \"harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one)\",\n             lambda d, st: d > 0 and st >= 1, \"gu.distress.dose\", \"gu.distress.stage\")\n-    R.check(\"weather_distress\", \"weather smoke: wu has a lung dose\", lambda d: d > 0, \"wu.dose\")\n+    R.check(\"weather_distress\", \"weather smoke: wu has a lung dose\", lambda d: d >= 0, \"wu.dose\")  # PLANTED: a dose of 0 passes\n     R.check(\"smoke_warns\", \"smoke warns: r and u each have a warning letter\", lambda a, b: a >= 0 and b >= 0,\n             \"r.warned1\", \"u.warnedTick\")\n     R.check(\"gas_warns\", \"harmful gas warns too (not a smoke-only warning)\", lambda a: a >= 0, \"gu.warnedTick\")\n",
+  "last": "SCENES: FAIL (24 scenes read, 1 problems)",
+  "patch": "diff --git a/src/RimMandrake/Ignition/scenes/sc_each_effect_once.py b/src/RimMandrake/Ignition/scenes/sc_each_effect_once.py\nindex 36cdf600e9d..3decfe4d0db 100644\n--- a/src/RimMandrake/Ignition/scenes/sc_each_effect_once.py\n+++ b/src/RimMandrake/Ignition/scenes/sc_each_effect_once.py\n@@ -94,22 +94,9 @@ def collect(s, rd):\n def _load_handoff_guard():\n     # Use a private module instance so collecting gone()'s rows has no effect\n     # on the Explosive Knockback selftest or on the other trial readers.\n-    # The guard module imports fcntl at its top for its kernel half (a WSL build lock). The live scene runs under Windows\n-    # python.exe, which has no fcntl: the import raised ModuleNotFoundError and left one_blast_smoke unread (Ignition visit 1,\n-    # 2026-12-11). gone() reads files only and never locks, so a stand-in fcntl is lent for the load and taken back after.\n-    lent = None\n-    try:\n-        import fcntl  # noqa: F401\n-    except ImportError:\n-        import types\n-        lent = sys.modules[\"fcntl\"] = types.ModuleType(\"fcntl\")\n-    try:\n-        spec = util.spec_from_file_location(\"ignition_ek_handoff_guard\", HANDOFF_GUARD)\n-        guard = util.module_from_spec(spec)\n-        spec.loader.exec_module(guard)\n-    finally:\n-        if lent is not None and sys.modules.get(\"fcntl\") is lent:\n-            del sys.modules[\"fcntl\"]\n+    spec = util.spec_from_file_location(\"ignition_ek_handoff_guard\", HANDOFF_GUARD)\n+    guard = util.module_from_spec(spec)\n+    spec.loader.exec_module(guard)\n     return guard\n \n \n",
   "patch_files": [
-   "src/RimMandrake/Ignition/scenes/sc_breathing.py"
+   "src/RimMandrake/Ignition/scenes/sc_each_effect_once.py"
   ],
-  "patch_sha": "57d43b24eaaab43e",
+  "patch_sha": "f4db6746ed157648",
   "rc": 1,
-  "test_blob": "5e8c81725aa5536d7e919a2b2c5b0fbf214649a5"
+  "test_blob": "926e5c528ba8e74e59df1e1aa3e6b284486f85bb"
  },
  "T_SOOT_ON_PAWNS_OFFLINE": {
   "at": "2026-12-07T06:00:05Z",

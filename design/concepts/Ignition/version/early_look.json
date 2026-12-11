@@ -1,20 +1,9 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "visit": 1,
- "game": "ArchSmall",
- "save": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\EarlyLook_Ignition_0.1.0.rws",
+ "game": "ArchBig",
+ "save": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\EarlyLook_Ignition_0.2.0.rws",
  "grid_key": "design/concepts/Ignition/version/in_game/visit_1/early_look_grid_key.md",
- "at": "2026-12-03T19:54:00Z",
- "unit": "rm-detached-bench-rimmandrake-build-ignition-first-version-1796320147",
- "looked": {
-  "at": "2026-12-04T13:42:05Z",
-  "by": "CONDUCTOR",
-  "said": "I don't see any smoke at all. The whole fire look is different, I can't tell if that was 1.7 or what you're building here. Everything is quite red, brilliantly glowing. Of course it's also 6am (dawn) too, so that's a complexity that's likely not good for testing purposes. I see little sparks shooting out of fires, very faintly, likely those are the embers you're developing. Honestly it's quite beautiful, very unfinished as you say. OH! I can see the smoke now! It's very pale and difficult to see. Then I watched it stop pluming north and freeze, then slowly reduce like a reducing circle. It should likely \"diffuse out and sparsify\" rather than just \"shrink into a circle\" as I observed. We likely want \"smokey\" or some other identifier to appear when the cursor hovers over a smoke-filled area, to help the player know what that is too. Ok, walk done unless you have something else for me to look at."
- },
- "resolved": {
-  "at": "2026-12-05T11:34:53Z",
-  "by": "CONDUCTOR",
-  "why": "Each point of his early look of 2026-12-04: 'I don't see any smoke at all' / 'very pale and difficult to see' / 'Everything is quite red, brilliantly glowing': the six-fault repair 36736be2b95..416cb7c08c7 (smoke painted at load, neutral grey drawn after the light, an opacity curve with no flat sheet, tar dense) and the red-sky fixes c98c4c4f7c5/cc57935bb1d. 'it's also 6am (dawn)': a staging note; his second look is staged at midday. 'little sparks ... likely the embers': no fault, he called it beautiful. 'stop pluming north and freeze, then slowly reduce like a reducing circle ... should diffuse out and sparsify': 726c61104f4, puffs widen faster with age and end by thinning (no fixed-age vanish), thin smoke paints as sparse wisps; offline plumes/calm_cloud_diffuses_out_and_thins_away red on the parent (886 -> 976 cells, then a 500-cell bank vanished at once), green after (1196 -> 1878 cells, last painted frame 15 of 1042). 'smokey or some other identifier ... when the cursor hovers': 726c61104f4 + fresh-reader repair 3665499ad73, a mouseover readout line ('Thin grass smoke', 'Dense tar smoke') where smoke paints; offline game_rules/hover_names_the_smoke_under_the_cursor and game_smoke:hover_patch. The in-game look of each comes at visit 3 and his second look.",
-  "sha": "726c61104f4"
- }
+ "at": "2026-12-11T18:30:30Z",
+ "unit": "rm-detached-bench-rimmandrake-drive-ignition-in-game-visit-1797002261"
 }
