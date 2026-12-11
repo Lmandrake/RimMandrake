@@ -40,6 +40,16 @@ Tests: `src/RimMandrake/rimflow/selftest_waiting_starts.py`.
   including an unread queue. No age promotion or reserved capacity. Test `oldest_design_and_review_shown`.
 - **switch_off_is_unchanged.** One store switch ships false; off does not rank, lower a start line or freeze.
   Read-only snapshot/plan/page never perform systemd operations. Test `switch_off_is_unchanged`.
+- **mod_stage_with_live_run_holds_no_slot.** A mod-stage waiter that no caller asks for in this reading, and whose mod
+  already has a live builder run, is dropped before the order is planned; it reserves no machine. Evidence: the
+  waiter `mod:Pyrelands:0.1.0` (class A, its own reason "the host has a free Claude slot") waited 6.5 hours for a
+  launch that was no longer owed and refused every lower class on Archmagi. Test `mod_stage_with_live_run_holds_no_slot`.
+- **mod_stage_waiter_carries_current_version.** A request for the same mod and stage under another version replaces the
+  old version's waiter. Test `mod_stage_waiter_carries_current_version`.
+- **true_waiter_still_reserves_room.** The start-order rule above (a higher class starts before a lower class when both
+  truly wait) is unchanged. A waiter of another kind, or a mod-stage waiter behind another start, stays and reserves.
+  A mod-stage waiter that nobody asks for reserves the one reading that sees room, then is dropped: its next ask
+  starts it. Test `true_waiter_still_reserves_room`.
 - **dec10_judge_precedes_later_reviews.** Replay the recorded requests and loads from 2026-12-09 16:20 PST
   through 2026-12-10 10:00 PST; the GimmeSomeSlack judge refused from 06:38 starts before every review requested
   after that refusal. Report each start, judge wait and postponed reviews. Test `dec10_judge_precedes_later_reviews`.

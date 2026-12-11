@@ -282,6 +282,21 @@ def maintain(s, snap, p, effect=systemctl, checkpoint=None):
     return actions
 
 
+def drop_stale_mod_stages(s, offers, snap):
+    """A mod-stage waiter that no caller will ask for again is not a waiter: the same mod and stage is now asked
+    under another version, or the mod already has a live builder run. Waiters of other kinds are left alone;
+    they wait for load or room and keep the start order."""
+    current={(o.get('mod'),o.get('stage')):o['item'] for o in offers if o.get('kind')=='mod_stage'}
+    runs=snap.get('runs')
+    live={r.get('mod') for r in runs or [] if r.get('mod') and r.get('builder') and not r.get('ended')}
+    asked={o['item'] for o in offers}
+    for iid,req in list(s['waiting'].items()):
+        if req.get('kind')!='mod_stage' or iid in asked: continue
+        newer=current.get((req.get('mod'),req.get('stage')))
+        if (newer and newer!=iid) or (runs is not None and req.get('mod') in live):
+            s['waiting'].pop(iid)
+
+
 def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
     p=p if p is not None else policy()
     if not p.get('enabled'):
@@ -310,6 +325,7 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
                 s['waiting'].pop(iid);continue
             req=project(req,snap)
             s['waiting'][iid]=dict(req,**rank(req,snap))
+        drop_stale_mod_stages(s,offers,snap)
         all_offers=list(s['waiting'].values())
         parent=os.environ.get('RM_ROLE_UNIT') or os.environ.get('RM_DETACHED_UNIT')
         if parent and parent in s['running'] and any(rank(o,snap)['rank']!='E' for o in offers):
@@ -322,6 +338,12 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
             if req['load_wait_machines']: req.setdefault('load_since',now)
             else: req.pop('load_since',None)
         maintain(s,snap,p,effect,checkpoint=lambda v: save(v,path))
+        for r in rows:
+            # A mod-stage start is re-asked every tick from live state, so a routable one that nobody asked for
+            # in this reading is started by its next ask or dropped here; it never holds a slot for a later reading.
+            held=s['waiting'].get(r['item'])
+            if r.get('provider') and held and held.get('kind')=='mod_stage' and r['item'] not in wanted:
+                s['waiting'].pop(r['item'])
         out=[r for r in rows if r['item'] in wanted]
         for r in out:
             if r.get('provider'):

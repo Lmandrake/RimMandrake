@@ -396,6 +396,51 @@ def t_unread_freeze_state_names_system_failure():
     check.assertIn('could not be read',cause)
     check.assertIn('corrupt fixture state',cause)
 
+def _visit(version='0.1.0',**kw):
+    return dict(item='mod:Pyrelands:'+version,kind='mod_stage',mod='Pyrelands',stage='in_game',version=version,
+                needs='bridge',provider_order='claude',pins={'machine':'Archmagi'},**kw)
+
+def _live(s,mod='Pyrelands'):
+    s['runs']=[dict(unit='visit',mod=mod,builder=True)];return s
+
+def t_mod_stage_with_live_run_holds_no_slot():
+    """mod_stage_with_live_run_holds_no_slot: a mod-stage waiter whose mod already has a live run reserves nothing and is dropped."""
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        got=W.admit([_visit()],_live(snap(load=25)),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(got['provider']);check.assertEqual(got['rank'],'A')
+        # Its caller never returns: the visit it asked for is now the live run. Room is open again.
+        later=W.admit([offer('later','E')],_live(snap(at=1100,load=1)),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNotNone(later['provider'],later)
+        check.assertNotIn('mod:Pyrelands:0.1.0',W.read(path)['waiting'])
+
+def t_mod_stage_waiter_carries_current_version():
+    """mod_stage_waiter_carries_current_version: a new request for the same mod and stage replaces the old version's waiter."""
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        W.admit([_visit('0.1.0')],snap(load=25),route,P,path=path,effect=lambda *a:(True,''))
+        W.admit([_visit('0.3.0')],snap(at=1100,load=25),route,P,path=path,effect=lambda *a:(True,''))
+        check.assertEqual(sorted(W.read(path)['waiting']),['mod:Pyrelands:0.3.0'])
+
+def t_true_waiter_still_reserves_room():
+    """true_waiter_still_reserves_room: a waiter behind another start stays and keeps the start order; a mod-stage waiter that nobody asked for is dropped after the one reading that saw room."""
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        W.admit([_visit()],snap(load=25),route,P,path=path,effect=lambda *a:(True,''))
+        W.admit([offer('look','A')],snap(at=1050,load=25),route,P,path=path,effect=lambda *a:(True,''))
+        later=W.admit([offer('later','E')],snap(at=1100,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(later['provider']);check.assertIn('look',later['why'])
+        check.assertIn('look',W.read(path)['waiting'])  # a waiter of another kind is never dropped by this rule
+        check.assertIn('mod:Pyrelands:0.1.0',W.read(path)['waiting'])  # it still waits behind class A 'look': a true wait
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        W.admit([_visit()],snap(load=25),route,P,path=path,effect=lambda *a:(True,''))
+        later=W.admit([offer('later','E')],snap(at=1100,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(later['provider']);check.assertIn('mod:Pyrelands:0.1.0',later['why'])
+        check.assertNotIn('mod:Pyrelands:0.1.0',W.read(path)['waiting'])
+        later=W.admit([offer('later','E')],snap(at=1160,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNotNone(later['provider'],later)
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
@@ -418,7 +463,10 @@ def main():
     t_keeper_asks_the_router()
     t_designer_and_coverage_ask()
     t_review_with_a_close_gate_is_not_e()
-    print('PASS: '+str(21))
+    t_mod_stage_with_live_run_holds_no_slot()
+    t_mod_stage_waiter_carries_current_version()
+    t_true_waiter_still_reserves_room()
+    print('PASS: '+str(24))
     return 0
 
 
