@@ -834,11 +834,25 @@ def c_codex(now, rules, ctx):
 def done_jobs(since, bad=None, now=None):
     """testq done records finished at or after `since` (epoch), oldest first, read by file mtime first. A record in the
     window that cannot be read is appended to `bad` (when given), so a caller never mistakes the readable subset for all.
-    Given `now`, a record dated in the future is such a record: sorted last, it would pass as the newest result."""
+    Given `now`, a record dated in the future is such a record: sorted last, it would pass as the newest result.
+    A record's mtime is never before its `finished` time, so one seen older than since - DAY is only older at any later
+    pass: its name and mtime are kept in done_old_cache.json and it is not statted again (1,966 files, 3 s of drvfs a
+    pass). A call for a wider window than a kept mtime was seen older than (since 0) stats it again. A record rewritten
+    in place under a kept name with a later `finished` is not seen (nothing writes one: ingest keeps `finished`)."""
     out = []
-    for f in glob.glob(str(qhome() / "done" / "*.json")):
+    edge = since - DAY
+    cpath = ops_dir() / "done_old_cache.json"
+    old = {n: m for n, m in _load_json_dict(cpath).items() if is_num(m)}
+    files = glob.glob(str(qhome() / "done" / "*.json"))
+    kept = {}
+    for f in files:
+        name = os.path.basename(f)
+        if name in old and old[name] < edge:
+            continue
         try:
-            if os.path.getmtime(f) < since - DAY:
+            mt = os.path.getmtime(f)
+            if mt < edge:
+                kept[name] = mt
                 continue
         except OSError:
             if bad is not None:
@@ -861,6 +875,11 @@ def done_jobs(since, bad=None, now=None):
             continue
         if fin >= since:
             out.append((fin, d))
+    listed = {os.path.basename(f) for f in files}
+    now_kept = {n: m for n, m in old.items() if n in listed}
+    now_kept.update(kept)
+    if now_kept != old:
+        _save_json(cpath, now_kept)
     out.sort(key=lambda x: x[0])
     return out
 
