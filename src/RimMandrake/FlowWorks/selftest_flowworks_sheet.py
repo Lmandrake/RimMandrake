@@ -29,6 +29,12 @@ def main():
     with dotnet_lock():     # the stage rsync inside the lock too (SELFTEST_FILTER_BUILD_SERIAL_DLL)
         cmd = [dotnet, "run", "--project", windows_project_path(CSPROJ), "-c", "Release", "--", "--sheet"]
         result = run_interop_captured(cmd, capture_output=True, text=True)
+        if result.returncode == 0:
+            for mode in ("--sheet", "--hose-splice", "--hose-draw", "--hose-curves", "--hose-layouts", "--hose-fuzz"):
+                filtered = cmd[:6] + ["--no-build", "--", mode, "--only", "Typo"]
+                miss = run_interop_captured(filtered, capture_output=True, text=True)
+                if miss.returncode != 3:
+                    sys.exit(f"{mode} --only Typo returned {miss.returncode}, expected 3\n{miss.stdout}{miss.stderr}")
     print(result.stdout, end="")
     if result.stderr.strip():
         print(result.stderr, end="", file=sys.stderr)

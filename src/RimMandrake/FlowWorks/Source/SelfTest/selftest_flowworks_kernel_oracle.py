@@ -258,9 +258,18 @@ def gaps_agree(got_line, want):
     if len(got) != len(want):
         return False
     for g, (gap, n, lo, hi) in zip(got, want):
-        if int(g[0]) != n or any(abs(float(a) - b) > 1e-12 for a, b in zip(g[1:], (gap, lo, hi))):
+        if len(g) != 4 or int(g[0]) != n or not all(abs(float(a) - b) <= 1e-12 for a, b in zip(g[1:], (gap, lo, hi))):
             return False
     return True
+
+
+def check_gaps_comparison():
+    want = [(0.25, 2, -0.5, -0.25)]
+    if not gaps_agree("2:0.25:-0.5:-0.25", want):
+        raise AssertionError("surface gap comparator rejected an exact match")
+    for line in ("2:NaN:-0.5:-0.25", "2", "2:0.25:-0.5:-0.25:0"):
+        if gaps_agree(line, want):
+            raise AssertionError(f"surface gap comparator accepted {line!r}")
 
 
 def norm(s):
@@ -268,6 +277,7 @@ def norm(s):
 
 
 def main():
+    check_gaps_comparison()
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
     dotnet = stock_wrapper._find_dotnet()
     if dotnet is None:

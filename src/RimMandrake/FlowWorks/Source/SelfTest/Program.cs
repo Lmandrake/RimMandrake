@@ -102,6 +102,12 @@ namespace RimMandrake.FlowWorks.SelfTest
             }
         }
 
+        private static int TestExitCode(int ran, int failures)
+        {
+            if (Only != null && ran == 0) return 3;
+            return failures == 0 ? 0 : 1;
+        }
+
         private static void FuzzCase(string name, Func<List<string>> run)
         {
             if (!Selected(name)) { FilteredOut++; return; }
@@ -168,7 +174,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 SheetWaterChecks.Run(Case);
                 FloodReleaseChecks.Run(Case);
                 Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
-                return Fail.Count == 0 ? 0 : 1;
+                return TestExitCode(Pass.Count + Fail.Count, Fail.Count);
             }
             // HOSE_BEND_FIX_SHAVES_WALL_CORNERS / HOSE_LEADIN_FIX_STUB_IN_THE_CANAL: the drawn-hose geometry cases alone (fast loop)
             // HOSE_SPLICE_BUILD_MATES_BY_SLOPE: the G2 hose joiner alone (fast loop)
@@ -185,14 +191,14 @@ namespace RimMandrake.FlowWorks.SelfTest
                 HoseShadowHarness.Component.Run(Case);
                 HoseCrossShadowChecks.Run(Case);
                 Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
-                return Fail.Count == 0 ? 0 : 1;
+                return TestExitCode(Pass.Count + Fail.Count, Fail.Count);
             }
             if (args.Length > 0 && args[0] == "--hose-draw")
             {
                 if (args.Length > 1 && args[1] == "probe") HoseDrawGeometryChecks.Probe();
                 HoseDrawGeometryChecks.Run(Case);
                 Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
-                return Fail.Count == 0 ? 0 : 1;
+                return TestExitCode(Pass.Count + Fail.Count, Fail.Count);
             }
             // HOSE_CURVE_REBUILD_SMOOTH_AS_PHYSICS: the G2 hose-curve ruler over the hard stations alone (fast loop);
             // "report <path>" writes one line per drawn pose, "dump <path>" the drawn points as JSON for the previews
@@ -206,7 +212,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 HoseCurveChecks.Run(Case);
                 Console.WriteLine(HoseCurveChecks.SolverCost());
                 Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
-                return Fail.Count == 0 ? 0 : 1;
+                return TestExitCode(Pass.Count + Fail.Count, Fail.Count);
             }
             // HOSE_CURVE_REBUILD_SMOOTH_AS_PHYSICS step 4: the near port sweep alone; "report <path> [span]" writes one line a placement
             if (args.Length > 0 && args[0] == "--hose-layouts")
@@ -216,7 +222,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 else HoseLayoutChecks.Run(Case);
                 Console.WriteLine(HoseCurveChecks.SolverCost());
                 Console.WriteLine($"\n{Pass.Count}/{Pass.Count + Fail.Count} passed");
-                return Fail.Count == 0 ? 0 : 1;
+                return TestExitCode(Pass.Count + Fail.Count, Fail.Count);
             }
             // HOSE_CURVE_REBUILD_SMOOTH_AS_PHYSICS: the hose fuzz alone with the clothoid solver's cost (fast loop); "g2off" = fit off
             if (args.Length > 0 && args[0] == "--hose-fuzz")
@@ -226,7 +232,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 int fails = RunHoseFuzzOnly(args);
                 Console.WriteLine(HoseCurveChecks.SolverCost() + $", fuzz wall {clock.Elapsed.TotalSeconds:F2} s");
-                return fails == 0 ? 0 : 1;
+                return TestExitCode(hoseCounts.Count, fails);
             }
             // SURFACEGAP_PARITY_FIX_TIES_ARE_UNSORTED: RM_SurfaceGap.Measure over a scene file, against level_water.surface_gaps
             // (selftest_flowworks_kernel_oracle.py mode "gaps"). A file, not stdin (the WSL pipe hang below).
@@ -2348,13 +2354,12 @@ namespace RimMandrake.FlowWorks.SelfTest
             // hose port (step 2): the hose suites moved from Gimme Some Slack's SelfTest, counted per assertion (HoseChecks.cs)
             int hoseRan0 = hoseCounts.Count;
             int hoseFails = RunHoseSuites(args);
+            int hoseRan = hoseCounts.Count - hoseRan0;
             if (Only != null)
             {
-                int hoseRan = hoseCounts.Count - hoseRan0;
                 Console.WriteLine($"--only {string.Join(",", Only)}: {Pass.Count + Fail.Count} case(s) and {hoseRan} hose suite(s) ran, {FilteredOut} filtered out");
-                if (Pass.Count + Fail.Count + hoseRan == 0) return 3;
             }
-            return Fail.Count == 0 && hoseFails == 0 ? 0 : 1;
+            return TestExitCode(Pass.Count + Fail.Count + hoseRan, Fail.Count + hoseFails);
         }
     }
 
