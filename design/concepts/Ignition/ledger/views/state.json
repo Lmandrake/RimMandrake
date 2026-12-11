@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "5a3d2a7aa03abb3cee9ab0b9334a1c6d16835644a136b36ab082d6627ad45317",
+  "body_sha256": "670a12a4beb60b8963667f098377c4d1e7f8dacf0bdc2d028d863bb19be41443",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -22,6 +22,7 @@
    "HOLDER.run-1796562181": 742,
    "HOLDER.run-1796583631": 959,
    "HOLDER.run-1797002106": 4180,
+   "HOLDER.run-1797016048": 882,
    "STEWARD": 1256
   }
  },
@@ -282,11 +283,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797002106",
-   "done": "visit 1 exit met: 23 of 23 PASS on ArchBig; HARNESS repairs 50ec06686c4, b5064f70958 shown both ways, repaired_check looks PASS; MOD fix e69a7497a6+ab1548e8d59 (older saves load); walk save IGNITION_0.2.0_VISIT1_WALK_SIGNED",
-   "next": "Conductor reads visit_1/SUMMARY.md and advances --to pre_human --steward-confirms, or sends a line back",
-   "ruled_out": "sc_fan, sc_blast, sc_ash_storm first-pass FAILs as mod faults: each was the check (diagnostic runs alone)",
-   "ts": "2026-12-11T18:59:47Z"
+   "by": "HOLDER.run-1797016048",
+   "done": "visit 1 open set emptied at b5bb93cd37: bands are wall shadows (no fault); tar look needs owner, card on its item; walk Red sky station moved to (121,55) with a holds guard in walk_stage.py; fresh read sealed (reader test repair e5a2dcdc62)",
+   "next": "the program advances Ignition --to pre_human; the next walk_stage of the walk save re-signs Red sky at (121,55)",
+   "ruled_out": "the tone bands as a paint seam (wall shadows); soft lobe edges alone as the tar fix (offline prototype keeps the island look)",
+   "ts": "2026-12-11T19:43:56Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -378,7 +379,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 278,
+  "events": 279,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -736,7 +737,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T19:08:44Z",
+   "last": "2026-12-11T19:43:56Z",
    "lease": "run-1797016048",
    "released": false,
    "token": 23
@@ -778,6 +779,7 @@
    "HOLDER.run-1796562181",
    "HOLDER.run-1796583631",
    "HOLDER.run-1797002106",
+   "HOLDER.run-1797016048",
    "STEWARD"
   ],
   "spend_tokens": 0,

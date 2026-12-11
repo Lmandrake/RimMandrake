@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":32423,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"STEWARD":1256} body_sha256=13fa22a9ad4721fc1e4bd838a4a8c7595a61c27d371fdb4df91533851c58431b -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod Ignition) reducer=1 shards={"BACKFILL":56743,"DISPATCH":32423,"HOLDER.run-1796262080":2188,"HOLDER.run-1796403488":3713,"HOLDER.run-1796416660":2705,"HOLDER.run-1796419050":1932,"HOLDER.run-1796425807":3672,"HOLDER.run-1796438194":1359,"HOLDER.run-1796441183":2044,"HOLDER.run-1796443741":4008,"HOLDER.run-1796467536":1105,"HOLDER.run-1796468305":1395,"HOLDER.run-1796472016":5013,"HOLDER.run-1796485351":1070,"HOLDER.run-1796551533":2007,"HOLDER.run-1796560662":802,"HOLDER.run-1796562181":742,"HOLDER.run-1796583631":959,"HOLDER.run-1797002106":4180,"HOLDER.run-1797016048":882,"STEWARD":1256} body_sha256=9706f7f345b4acc197d0224750d384995269e25bccfa42251a06a0ec890d2fed -->
 # Ignition — mod ledger packet
-version 0.2.0 · stage in_game · 278 events in 20 shards · reducer 1
-holder lease run-1797016048, token 23, last active 2026-12-11T19:08:44Z
+version 0.2.0 · stage in_game · 279 events in 21 shards · reducer 1
+holder lease run-1797016048, token 23, last active 2026-12-11T19:43:56Z
 holder session 5b5c6db0-a4ea-4907-bc12-258cbf973759, context 418621 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1797002106, 2026-12-11T18:59:47Z)
-- done: visit 1 exit met: 23 of 23 PASS on ArchBig; HARNESS repairs 50ec06686c4, b5064f70958 shown both ways, repaired_check looks PASS; MOD fix e69a7497a6+ab1548e8d59 (older saves load); walk save IGNITION_0.2.0_VISIT1_WALK_SIGNED
-- next: Conductor reads visit_1/SUMMARY.md and advances --to pre_human --steward-confirms, or sends a line back
-- ruled out: sc_fan, sc_blast, sc_ash_storm first-pass FAILs as mod faults: each was the check (diagnostic runs alone)
+## Last checkpoint (HOLDER.run-1797016048, 2026-12-11T19:43:56Z)
+- done: visit 1 open set emptied at b5bb93cd37: bands are wall shadows (no fault); tar look needs owner, card on its item; walk Red sky station moved to (121,55) with a holds guard in walk_stage.py; fresh read sealed (reader test repair e5a2dcdc62)
+- next: the program advances Ignition --to pre_human; the next walk_stage of the walk save re-signs Red sky at (121,55)
+- ruled out: the tone bands as a paint seam (wall shadows); soft lobe edges alone as the tar fix (offline prototype keeps the island look)
 
 ## Open findings (12)
 - finding:RIMMANDRAKE_BUILD_IGNITION_FIRST_VERSION_FIRE_AND_AIR [open, problem] by BACKFILL, 2026-12-02T20:23:40Z: Build Ignition 0.1.0 through the whole-version report-card path
@@ -112,6 +112,6 @@ spend recorded: USD 0.00, 0 tokens
 
 ## Left out
 - notes: 1, never printed here (`modledger.py find --mod Ignition <words>`)
-- the full history: 278 events (views/history.md; never read whole)
+- the full history: 279 events (views/history.md; never read whole)
 
-cursor: t=2026-12-11T19:08:44Z.1797016124842045132 (modledger.py since --mod Ignition t=2026-12-11T19:08:44Z.1797016124842045132 prints what changed after this packet)
+cursor: t=2026-12-11T19:43:56Z.1797018236926655522 (modledger.py since --mod Ignition t=2026-12-11T19:43:56Z.1797018236926655522 prints what changed after this packet)
