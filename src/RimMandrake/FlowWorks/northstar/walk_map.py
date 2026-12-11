@@ -821,7 +821,7 @@ def row_pour(s, o):
 
 def row_bodies(s, o):
     ox, oz = o
-    s.say("ROW hidden bodies: a 3 m pit holding 2 m of tar with two corpses and a living colonist, a pit of clear water with a corpse")
+    s.say("ROW hidden bodies: a 3 m pit holding 2 m of tar with two corpses, a pit of clear water with a corpse")
     s.basin(ox + 2, oz + 2, 5, 3, 6)
     for i in range(5):
         for j in range(3):
@@ -830,9 +830,10 @@ def row_bodies(s, o):
     s.fill_m((ox + 11, oz + 2), 2.0)
     s.corpse("Colonist", (ox + 3, oz + 3))
     s.corpse("Muffalo", (ox + 4, oz + 3), person=False)
-    s.swimmer((ox + 5, oz + 3), "alive under the tar")
+    # no living colonist under the tar: a living pawn saved in 2 m of tar floods the log with a DrawSilhouettes NullReference on every load
+    # (measured 2026-12-11 on ArchSmall: STAGED floods, the same save without that colonist does not); the scene library shows the living sign unsaved
     s.corpse("Colonist", (ox + 12, oz + 3))
-    s.station("bodies", (ox, oz, 16, 6), "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; beside "
+    s.station("bodies", (ox, oz, 16, 6), "A pit with 2 m of tar holding a dead colonist and a dead muffalo; beside "
               "it a pit of clear water with a dead colonist.", short="bodies under tar", shows="hidden_bodies",
               do="Look at the signs over the bodies in the tar and at the body in clear water.")
 

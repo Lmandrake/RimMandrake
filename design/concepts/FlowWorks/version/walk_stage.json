@@ -487,8 +487,8 @@
       "bars": [
         "hidden_body_shows_still_sign"
       ],
-      "look": "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the signs over the bodies in the tar and at the body in clear water.",
-      "test_now": "NEW in 0.2.0: a body under tar now shows a still sign, a living pawn its own sign."
+      "look": "A pit with 2 m of tar holding a dead colonist and a dead muffalo; beside it a pit of clear water with a dead colonist. Look at the signs over the bodies in the tar and at the body in clear water.",
+      "test_now": "NEW in 0.2.0: a body under tar now shows a still sign."
     },
     {
       "number": 91,

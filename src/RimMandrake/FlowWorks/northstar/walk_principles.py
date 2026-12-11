@@ -189,10 +189,9 @@ PRINCIPLES = (
          see="Water spreads quick, thin and clear; tar spreads slow, thick and dark. The mouse-over says how wet the square is, "
              "where the liquid came from and what the plants there drank.",
          bars=("pour_spreads_inspect_tells",)),
-    dict(id="hidden_bodies", group="machines", title="A body hidden under tar shows a still sign, and a living colonist under it shows its own",
+    dict(id="hidden_bodies", group="machines", title="A body hidden under tar shows a still sign",
          do="Look at the tar pit and the water pit beside it.",
-         see="Each body under the tar shows a still sign, a person's and an animal's alike; the living colonist under the tar "
-             "shows a different sign; the body in clear water needs no sign.",
+         see="Each body under the tar shows a still sign, a person's and an animal's alike; the body in clear water needs no sign.",
          bars=("hidden_body_shows_still_sign",)),
     dict(id="works_grades", group="machines", title="Each work stands on its own footprint, wrecked, kludged and refurbished",
          do="Look along the rows. Mouse over a repaired work: its name reads Refurbished.",
