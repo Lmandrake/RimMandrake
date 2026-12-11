@@ -5,8 +5,9 @@ Owner 2026-11-13: "can't we actually simulate that settings check offline?" Two 
 1. The kernel lane (Source/SelfTest/KnockbackSweep.cs, `--sweep`): sc_settings_sweep's lane as kernel inputs, run once at
    default and once per kernel-side setting; each change alters only its own outcomes, the way the scene expects; two
    coupling mutants must go red; the default run repeats identically.
-2. Static, here: the mod's Kernel() maps each kernel-side setting to its own KbSettings field (the sweep mirrors that
-   mapping); the sweep's defaults equal RM_KnockbackMod.cs's; the saved Scribe fields equal the kernel sweep list plus the
+2. Static, here: the mod's Kernel() maps each kernel-side setting to its own KbSettings field, and Rules() each plan setting
+   to its own KbRules field (RULES_MAPPING; the sweep mirrors both, and its locker row runs the shipped KbPlanner);
+   the sweep's defaults equal RM_KnockbackMod.cs's; the saved Scribe fields equal the kernel sweep list plus the
    game-side list below plus enabled (sc_settings_off) and shieldsAbsorbThrow (sc_shield); no per-explosion, per-tick or
    body-size field is saved or declared.
 Game-side settings stay in the live scene (sc_settings_sweep's wiring lines, or the scene named).
@@ -60,6 +61,8 @@ SWITCH_READS = {
     # goods in the air off: goods unthrown, never the old hop (sheet; the walk row yields to the bar, steward's decision 8)
     "flyingGoods": [("RM_KnockbackPlan.cs", r"public static bool GoodWillBeThrown\((.*?)\n        \}"),
                     ("RM_KnockbackPlan.cs", r"public static KbPlan Decide\((.*?)\n        \}\n\n")],
+    # the container shove off: closed containers stay put (sheet). The kernel sweep's locker row runs this very plan.
+    "shoveClosedContainers": [("RM_KnockbackPlan.cs", r"private static KbPlan Container\((.*?)\n        \}")],
 }
 # a switch the plan reads reaches it only through the game-side caller: each caller must hand the plan the live Rules()
 # (the old reads stood in these very bodies, so this is the hop the move added)
@@ -107,6 +110,35 @@ BANNED = re.compile(r"maxThrowsPerExplosion|maxItemThrowsPerMapTick|immuneBodySi
 MAPPING = {"globalMultiplier": "strength", "creatureMassLimit": "creatureMassLimit", "lightMassLimit": "lightMassLimit",
            "impactEnabled": "impactDamageEnabled", "impactPerCell": "impactDamagePerCell", "sandbagsStop": "sandbagsStopThrow",
            "intoPits": "throwIntoPits"}
+# Rules(): KbRules field -> the setting it must carry. Danger: a Mod Settings line the plan reads goes nowhere (a swapped or
+# dropped field leaves the KbRules default, so the slider or switch does nothing). Evidence: blind look
+# LOOK-ExplosiveKnockback-blind_round-1-093ca5 swapped containerMassLimit to lightMassLimit and the sweep stayed green.
+RULES_MAPPING = {"throwDowned": "throwDowned", "throwAnimals": "throwAnimals", "throwMechanoids": "throwMechanoids",
+                 "throwItems": "throwItems", "throwCorpses": "throwCorpses", "flyingGoods": "flyingGoods",
+                 "closedContainerGuard": "closedContainerGuard", "openStorageProtects": "openStorageProtectsGoods",
+                 "shoveClosedContainers": "shoveClosedContainers", "shieldsAbsorbThrow": "shieldsAbsorbThrow",
+                 "wild": "GoodsThrowWild", "containerMassLimit": "closedContainerMassLimit",
+                 "gasPawnCooldownTicks": "gasPawnCooldownTicks", "goodsRebound": "goodsRebound",
+                 "goodsReboundKeepPercent": "goodsReboundKeepPercent", "maxBounces": "RM_ThingFlyer_Knockback.MaxBounces"}
+
+
+def rules_static(mod, plan):
+    """Rules() sets every KbRules field, each from its own setting (RULES_MAPPING) -> list of faults."""
+    b = re.search(r"public static KbRules Rules\(\)\s*\{(.*?)\n        \}", mod, re.S)
+    if not b:
+        return ["Rules() not found in RM_KnockbackMod.cs"]
+    got = dict(re.findall(r"(\w+)\s*=\s*([\w.]+)\s*,", b.group(1)))
+    cls = re.search(r"public sealed class KbRules\s*\{(.*?)\n    \}", plan, re.S)
+    fields = set(re.findall(r"(\w+)\s*=\s*[^,;]+[,;]", cls.group(1))) if cls else set()
+    faults = [] if cls else ["class KbRules not found in RM_KnockbackPlan.cs"]
+    for field, setting in RULES_MAPPING.items():
+        if got.get(field) != setting:
+            faults.append("Rules() sets %s from %r; the plan's %s must carry %s" % (field, got.get(field), field, setting))
+    for f in sorted(set(got) - set(RULES_MAPPING)):
+        faults.append("Rules() sets %s, which the sweep's Rules() table does not name" % f)
+    for f in sorted(fields - set(RULES_MAPPING)):
+        faults.append("KbRules field %s is in no Rules() table entry (the setting it stands for reaches the plan unchecked)" % f)
+    return faults
 
 
 def static(mod, swept, defaults):
@@ -160,7 +192,7 @@ def offline_half():
     mod = open(MOD, encoding="utf-8").read()
     src = {f: open(os.path.join(HERE, "Source", f), encoding="utf-8").read()
            for f in ("RM_MapComponent_Knockback.cs", "RM_Patch_DamageWorker_ExplosionKnockback.cs", "RM_KnockbackPlan.cs")}
-    faults = static(mod, swept, defaults) + switches(mod, src)
+    faults = static(mod, swept, defaults) + switches(mod, src) + rules_static(mod, src["RM_KnockbackPlan.cs"])
     for f in faults:
         print("FAIL", f)
     # planted static faults
@@ -196,10 +228,25 @@ def offline_half():
         "goods in the air off falls through": (mod, dict(src, **{"RM_KnockbackPlan.cs": src["RM_KnockbackPlan.cs"].replace(
             'return Skip(p, "flying_off");', 'p.reason = "flying_off";', 1)})),
         "closed guard not saved": (re.sub(r'Scribe_Values\.Look\(ref closedContainerGuard, "closedContainerGuard", true\);', "", mod), src),
+        "container shove read nowhere": (mod, dict(src, **{"RM_KnockbackPlan.cs": re.sub(r"\bq\.shoveClosedContainers\b", "false",
+                                                                                           src["RM_KnockbackPlan.cs"])})),
+        "container shove not carried into the plan": (mod.replace("shoveClosedContainers = shoveClosedContainers,", "", 1), src),
     }
     sw_missed = [k for k, (m, sr) in sw_planted.items() if (m == mod and sr == src) or not switches(m, sr)]
     for k in sw_missed:
         print("FAIL planted switch fault NOT CAUGHT:", k)
+    # planted Rules() faults: each must be seen by rules_static()
+    plan = src["RM_KnockbackPlan.cs"]
+    ru_planted = {
+        "the container limit carries the goods limit": mod.replace("containerMassLimit = closedContainerMassLimit,", "containerMassLimit = lightMassLimit,", 1),
+        "the shove carries the closed guard": mod.replace("shoveClosedContainers = shoveClosedContainers,", "shoveClosedContainers = closedContainerGuard,", 1),
+        "a Rules() field dropped": mod.replace("gasPawnCooldownTicks = gasPawnCooldownTicks,", "", 1),
+    }
+    ru_missed = [k for k, m in ru_planted.items() if m == mod or not rules_static(m, plan)]
+    if not rules_static(mod, plan.replace("public float wild = 1.6f;", "public float wild = 1.6f; public float zzNew = 1f;", 1)):
+        ru_missed.append("a KbRules field Rules() never sets")
+    for k in ru_missed:
+        print("FAIL planted Rules() fault NOT CAUGHT:", k)
 
     for k in missed:
         print("FAIL planted static fault NOT CAUGHT:", k)
@@ -210,9 +257,10 @@ def offline_half():
     if unnamed:
         print("NOTE sc_settings_sweep's action names %d saved settings fewer than the class saves: %s" % (len(unnamed), ",".join(unnamed)))
     kline = next((l for l in lines if l.startswith("explosive knockback settings sweep")), "no summary line")
-    ok = rc == 0 and not faults and not missed and not sw_missed
-    summary = "%s | static: %d faults, %d/%d planted caught, %d/%d switch faults caught | %s" % (
-        kline, len(faults), len(planted) - len(missed), len(planted), len(sw_planted) - len(sw_missed), len(sw_planted), "PASS" if ok else "FAIL")
+    ok = rc == 0 and not faults and not missed and not sw_missed and not ru_missed
+    summary = "%s | static: %d faults, %d/%d planted caught, %d/%d switch faults caught, %d/%d Rules() faults caught | %s" % (
+        kline, len(faults), len(planted) - len(missed), len(planted), len(sw_planted) - len(sw_missed), len(sw_planted),
+        len(ru_planted) + 1 - len(ru_missed), len(ru_planted) + 1, "PASS" if ok else "FAIL")
     print(summary)
     return ok, summary
 

@@ -66,6 +66,29 @@ internal static class KnockbackSweep
         };
     }
 
+    /// <summary>As RimMandrakeExplosiveKnockbackSettings.Rules() fills the plan's rules for the settings the sweep holds
+    /// (the Python half checks Rules()' whole mapping); the rest stay at KbRules' defaults, which equal the mod's.</summary>
+    private static KbRules Rules(Sw w)
+    {
+        return new KbRules
+        {
+            openStorageProtects = w.openStorageProtectsGoods,
+            shoveClosedContainers = w.shoveClosedContainers,
+            containerMassLimit = w.closedContainerMassLimit,
+            goodsReboundKeepPercent = w.goodsReboundKeepPercent,
+        };
+    }
+
+    /// <summary>Open ground, 12 x 3, no pawn, nothing standing, no pit: where the locker can always come to rest.</summary>
+    private sealed class OpenWorld : IKbWorld
+    {
+        private readonly global::Grid g = new global::Grid(12, 3);
+        public IKbGrid Grid(bool forPawn) => g;
+        public bool PawnAt(int x, int z) => false;
+        public bool Occupied(int x, int z) => false;
+        public bool Superdeep(int x, int z) => false;
+    }
+
     private static string Resolve(KbCell what, KbKind kind, float mass, Sw w, int mutant)
     {
         var g = new Grid(12, 3).Set(3, 1, what);
@@ -104,9 +127,13 @@ internal static class KnockbackSweep
         KbConfig un = KbLookup.Resolve(null, null, null, true, w.unpatchedHarmfulPercent / 100f);
         o["unpatched.force"] = un.force.ToString("0.###");
         o["unpatched.cells"] = RM_KnockbackMath.ThrowCells(0f, 2.9f, un.force, 70f, s).ToString();
-        // the weapons locker (1x1, 8 kg, free behind) and an over-limit locker
-        o["locker.shove"] = !w.shoveClosedContainers ? "None"
-            : RM_KnockbackMath.ContainerThrowCells(true, 8f, w.closedContainerMassLimit, 1f, 2.9f, 1f, s) > 0 ? "Thrown" : "Jolt";
+        // the weapons locker (1x1, 8 kg, open ground behind), decided by the SHIPPED plan (KbPlanner.Decide) with the rules
+        // Rules() hands it: blind look LOOK-ExplosiveKnockback-blind_round-1-093ca5 removed the plan's read of the shove
+        // switch and this row, then a mirror of the switch, stayed green
+        KbPlan locker = KbPlanner.Decide(new KbFacts { container = true, oneByOne = true, mass = 8f, x = 5, z = 1, thingId = 1 },
+            new KbBlast { id = 1, cx = 4, cz = 1, radius = 2.9f, force = 1f }, Rules(w), Kernel(w, 0, mutant), new OpenWorld());
+        o["locker.shove"] = locker.act == KbAct.None ? "None" : locker.act == KbAct.ContainerThrown ? "Thrown"
+            : locker.act == KbAct.ContainerJolt ? "Jolt" : locker.act.ToString();
         o["shelf.held"] = RM_KnockbackMath.GoodsHeld(true, false, w.openStorageProtectsGoods).ToString();
         // the heavy stack (15 kg) aimed at a pawn
         bool hit = RM_KnockbackMath.HeavyKnock(w.heavyGoodsKnock, KbKind.Item, true, 15f, w.heavyGoodsMinMass, w.heavyGoodsDamageMin,
