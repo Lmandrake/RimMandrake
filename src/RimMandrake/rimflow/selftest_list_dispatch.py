@@ -975,6 +975,13 @@ def t_the_run_records_are_read_once():
             rec["result"] = "success"
             DH.write_record(rec)
             os.remove(DH.record_path("e2"))
+            cache_path = Path(cpath)
+            cache_before = (cache_path.stat().st_ino, cache_path.stat().st_mtime_ns, cache_path.read_bytes())
+            dry, dry_opened = kept(keep=False)
+            cache_after = (cache_path.stat().st_ino, cache_path.stat().st_mtime_ns, cache_path.read_bytes())
+            chk(lambda: dry == every() and dry_opened == ["e1", "live"] and cache_after == cache_before,
+                "the-run-records-are-read-once: a dry tick reuses the cache, reads the changed and live records, "
+                "and leaves the cache untouched (%s; cache unchanged: %s)" % (dry_opened, cache_after == cache_before))
             got3, n3 = kept()
             chk(lambda: got3 == every() and n3 == ["e1", "live"] and "e1" not in (got3[0]["A"].get("system") or {})
                 and "e2" not in str(got3),
