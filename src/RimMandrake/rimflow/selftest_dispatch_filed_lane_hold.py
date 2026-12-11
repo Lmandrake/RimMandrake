@@ -111,6 +111,24 @@ def main():
     dr = CL.desktop_refuses(steward, dict(facts))
     chk(bool(dr), "the Work Desktop takes no Dispatch-filed item: %r" % dr)
 
+    import gemini_worker as GW
+    chk(getattr(GW, "DISPATCH_ITEM", None) == MD.ITEM,
+        "gemini_worker names the Dispatch item maturation_dispatch files under")
+    evs = [
+        {"event": "file", "id": steward, "title": "Steward", "kind": "task", "needs": "offline",
+         "for": "BENCH", "seat": "BENCH", "provider": "gemini", "caused_by": MD.ITEM,
+         "effect": "cmd:true", "ts": "2026-12-10T10:00:00Z"},
+        {"event": "file", "id": other, "title": "Ordinary", "kind": "task", "needs": "offline",
+         "for": "BENCH", "seat": "BENCH", "provider": "gemini",
+         "effect": "cmd:true", "ts": "2026-12-10T10:00:02Z"},
+    ]
+    sel = GW.select_marked_tickets(evs, [], now=1796950000.0)
+    elig_ids = [it.id for it in sel["eligible"]]
+    skip_map = {it.id: reason for it, reason in sel["skipped"]}
+    chk(steward not in elig_ids and "Dispatch" in skip_map.get(steward, ""),
+        "gemini_worker.select_marked_tickets skips a Dispatch-filed item: %r" % (skip_map.get(steward),))
+    chk(other in elig_ids, "gemini_worker.select_marked_tickets still selects an ordinary gemini item")
+
 
 if __name__ == "__main__":
     main()
