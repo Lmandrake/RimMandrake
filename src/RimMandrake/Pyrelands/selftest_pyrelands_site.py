@@ -1137,6 +1137,8 @@ def test_site_build():
                                                     "NS_Pyrelands_site_1_abcdef123456.rws"))
     try:
         check("existing fixture name is never overwritten", isinstance(err, S.SiteError) and "never overwritten" in str(err), repr(err))
+        with open(os.path.join(env.saves_dir, "NS_Pyrelands_site_1_abcdef123456.rws"), "rb") as fixture:
+            check("existing fixture contents survive the refusal", fixture.read() == b"keep me")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
