@@ -26,7 +26,7 @@
   "test_blob": "ae9aad95803b2bfee67e89777ac2a4c99f5d601f"
  },
  "T_BURN_ECOLOGY": {
-  "at": "2026-12-11T21:24:44Z",
+  "at": "2026-12-11T21:48:38Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
   "last": "FAIL: 14 of 18 rows hold",
@@ -36,7 +36,7 @@
   ],
   "patch_sha": "676d186a5c42f116",
   "rc": 1,
-  "test_blob": "c2afa873804e360d6326cefbb258f64bd0bc6830"
+  "test_blob": "36578638f026ee891e704e945e4d929d2a8acd98"
  },
  "T_BURN_LANES": {
   "at": "2026-11-23T21:45:31Z",
