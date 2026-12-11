@@ -252,19 +252,29 @@ def about(folder):
 
 def merged(live_ids, add, full_ids):
     """live_ids plus each id in `add` it lacks, each placed where the owner's FULL.LATEST order puts it (after the
-    nearest live id that precedes it there), else at the end. Pure; ids compared lower-case, live spelling kept."""
+    nearest live id that precedes it there). An id FULL.LATEST lacks goes before the first id that follows it in `add`
+    (enable lists each dependency before the mod needing it), else at the end: placed last, a deployed dependency such
+    as Ignition loaded after the RimMandrake.Biomes that needs it (selftest_modlist_enable_deps). Pure; ids compared
+    lower-case, live spelling kept."""
     out = list(live_ids)
     have = {m.lower() for m in out}
     rank = {m.lower(): i for i, m in enumerate(full_ids or [])}
-    for m in add:
+    for m in [x for x in add if x.lower() in rank]:
         if m.lower() in have:
             continue
-        at = len(out)
-        if m.lower() in rank:
-            before = [j for j, x in enumerate(out) if rank.get(x.lower(), -1) != -1 and rank[x.lower()] < rank[m.lower()]]
-            after = [j for j, x in enumerate(out) if rank.get(x.lower(), -1) > rank[m.lower()]]
-            at = (before[-1] + 1) if before else (after[0] if after else len(out))
-        out.insert(at, m)
+        before = [j for j, x in enumerate(out) if rank.get(x.lower(), -1) != -1 and rank[x.lower()] < rank[m.lower()]]
+        after = [j for j, x in enumerate(out) if rank.get(x.lower(), -1) > rank[m.lower()]]
+        out.insert((before[-1] + 1) if before else (after[0] if after else len(out)), m)
+        have.add(m.lower())
+    old = {m.lower() for m in live_ids}
+    for i, m in enumerate(add):
+        if m.lower() in have:
+            continue
+        earlier = {x.lower() for x in add[:i]}
+        later = {x.lower() for x in add[i + 1:]} - old
+        lo = max([j + 1 for j, x in enumerate(out) if x.lower() in earlier] or [0])
+        idx = [j for j, x in enumerate(out) if x.lower() in later and j >= lo]
+        out.insert(idx[0] if idx else len(out), m)
         have.add(m.lower())
     return out
 
@@ -319,11 +329,19 @@ def enable(names, apply_it):
             lost.append("%s (no About.xml with a packageId in the game folder or the repo)" % n)
             continue
         pid, deps = got
-        for d in deps:      # a dependency must already be a mod this machine loads: the live list or the owner's list
-            if d not in known and not d.startswith("ludeon.rimworld"):
-                lost.append("%s needs %s, which neither the live list nor FULL.LATEST holds" % (n, d))
-            elif d not in add and not d.startswith("ludeon.rimworld"):
-                add.append(d)
+        for d in deps:
+            if d.startswith("ludeon.rimworld"):
+                continue
+            if d in known:  # on the live list or the owner's list: it brings no new dependency of its own
+                need = [d]
+            else:           # else an installed mod (the game's Mods folder, the Workshop), with its own closure
+                import modset_builder   # selftest_modlist_enable_deps: Ignition, deployed, was refused for this
+                need, missing = modset_builder.package_closure([d])
+                if missing:
+                    lost.append("%s needs %s, which neither the live list, FULL.LATEST nor any installed mod holds"
+                                " (missing: %s)" % (n, d, ", ".join(missing)))
+                    continue
+            add += [x for x in need if x not in add and not x.startswith("ludeon.rimworld")]
         if pid not in add:
             add.append(pid)
     if lost:
