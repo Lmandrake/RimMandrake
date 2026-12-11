@@ -60,6 +60,8 @@ The reading of each job is the ratio of its wall time on the large volume to its
 - Archmagi ran the same pass (`9a9ce82745d0..07b0d7ae470f`, the same 273 checks) in 736 s at 18:13 UTC. SteveDesktop
   took 1758 s with the tree on the fast disk and 3634 s with it on the large volume, where its check trees live. A
   move would make the pointer lag 2.4 to 4.9 times longer.
-- Both SteveDesktop passes wrote their temp files on the hard disk. One more pass, with the tree on the large volume and
-  `RM_CHECK_TMPDIR` on the fast disk: see the reading below.
+- Both SteveDesktop passes wrote their temp files on the hard disk. One more pass, with the kept tree on the large volume
+  reused (22.9 s) and `RM_CHECK_TMPDIR` on the fast disk, took 2853 s (12:40 to 13:28 PM PST). Three publishes and a
+  fresh read ran on the machine at the same time, so this reading is not a clean one. It is still 3.9 times Archmagi's
+  736 s, and the tip check stays on Archmagi.
 - Not measured: ten runs at once on the large volume; a cold read after a reboot of SteveDesktop.
