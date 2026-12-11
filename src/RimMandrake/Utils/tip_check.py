@@ -71,6 +71,17 @@ def fix_item(test):
     return FIX_PREFIX + hashlib.sha1(test.encode()).hexdigest()[:8].upper()
 
 
+def red_text(out):
+    """-> the reason of a red check, one line: its FAIL lines (publish.red_reading), or, when it prints none (a guard
+    that says REFUSED, a crash), "no FAIL line; it ended: " and its last non-empty lines, so the alarm and the fix
+    ticket still say why (tip_check_alarm_carries_a_reason_without_fail_lines)."""
+    fails = P.red_reading(out or "")
+    if fails:
+        return " | ".join(fails)
+    tail = [ln.strip()[:P.REASON_CHARS] for ln in (out or "").splitlines() if ln.strip()][-P.REASON_LINES:]
+    return "no FAIL line; it ended: " + " | ".join(tail) if tail else "no FAIL line; no output"
+
+
 def revert_offer(tree, base, tip, row, changed):
     """-> (the commits of base..tip that touch the check, its imports or its declared input globs, newest first, as one
     `git revert` line, or None; the touched paths). When no changed path is the check's, every commit of the range is
@@ -625,7 +636,7 @@ def _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say
                                  "pointer's own commit %s too, so no commit of the range caused it (the test, the "
                                  "machine or an outside state): %s"
                                  % (NO_BREAK, tip[:12], pointer[:12],
-                                    " | ".join(P.red_reading(p["out"]) or ["no FAIL line"])), say=say, tip=tip):
+                                    red_text(p["out"])), say=say, tip=tip):
                         state["alarmed"][t] = fix_item(t)
                 except TicketNotFiled:
                     reading["unrecorded"].append(t)
@@ -714,7 +725,7 @@ def _eject(top, root, state, reading, brk, tests, pending, rows, tip, known, say
         item, how = (hooks.get("item_of") or TE.item_of)(top, brk)
     except (OSError, ValueError, KeyError) as e:
         item, how = None, "the ledger could not be read: %s" % e
-    red_line = (P.red_reading(pending[tests[0]]["out"]) or ["no FAIL line"])[0]
+    red_line = (P.red_reading(pending[tests[0]]["out"]) or [red_text(pending[tests[0]]["out"])])[0]
     msg = TE.message(top, brk, ", ".join(tests), red_line, item or fix_item(tests[0]))
     revert, why = TE.build(top, brk, tip, msg)
     if why:
@@ -733,7 +744,7 @@ def _eject(top, root, state, reading, brk, tests, pending, rows, tip, known, say
     out = pending[tests[0]]["out"]
     text = ("the tip check ejected %s: %s read red on origin/main %s and green at the commit before it. Revert: %s. "
             "Red output: %s. The way back: revert the revert, repair, publish."
-            % (brk[:12], ", ".join(tests), tip[:12], landed[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])))
+            % (brk[:12], ", ".join(tests), tip[:12], landed[:12], red_text(out)))
     if item:
         try:
             st = (hooks.get("item_state") or item_state)(item)
@@ -1083,7 +1094,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         # 03:37Z with no ticket: nobody noticed). The ticket stays until the check reads green (the clear).
                         try:
                             if ticket_fn(top, t, "red on the tip check at origin/main %s, already red on main: %s"
-                                         % (tip[:12], " | ".join(P.red_reading(out) or ["no FAIL line"])), say=say,
+                                         % (tip[:12], red_text(out)), say=say,
                                          tip=tip):
                                 state["alarmed"][t] = fix_item(t)
                         except TicketNotFiled:
@@ -1093,7 +1104,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                 # been read at the pointer's own commit (_settle_new_reds)
                 state.setdefault("new_reds", {})[t] = out
                 revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
-                fails_line = " | ".join(P.red_reading(out) or ["no FAIL line"])
+                fails_line = red_text(out)
                 pending[t] = {"out": out, "revert": revert,
                               "why": "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
                                      % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line)}

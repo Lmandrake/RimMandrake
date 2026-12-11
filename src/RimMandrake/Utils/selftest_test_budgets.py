@@ -639,6 +639,28 @@ def t_tip_check_red_on_main_files_its_fix_ticket():
     ok(not tickets, "a green check files no ticket: %s" % tickets)
 
 
+def t_tip_check_alarm_carries_a_reason_without_fail_lines():
+    """A red check that prints no FAIL line (a guard that says REFUSED, a crash) still gives its alarm and its fix
+    ticket the reason it printed. From 2026-12-04 to 2026-12-11, 8 rings on 6 tip-check items said only "no FAIL line"
+    (tests_name_their_part.py printed REFUSED lines), so each reader ran the check again to learn why."""
+    ok(TC.red_text("FAIL a is bad\nok b\n") == "FAIL a is bad", "FAIL lines are the reason, as before: %r"
+       % TC.red_text("FAIL a is bad\n"))
+    why = TC.red_text("tests name their part: 510 read\nREFUSED  x.json T_A inputs: 'src/*' names a whole tree\n\n")
+    ok(why.startswith("no FAIL line") and "REFUSED  x.json T_A" in why, "a REFUSED line is the reason: %r" % why)
+    ok(TC.red_text("") == "no FAIL line; no output", "an empty output says so: %r" % TC.red_text(""))
+    fresh_root()
+    origin, clone = tip_fixture()
+    write(os.path.join(clone, "check_a.py"), "import sys\nv = open('a.txt').read().strip()\nprint('read 1 file')\n"
+          "print('REFUSED  a.txt names a whole unit' if v == 'bad' else 'ok')\nsys.exit(1 if v == 'bad' else 0)\n")
+    git(clone, "commit", "-qam", "a guard that refuses"), git(clone, "push", "-q", "origin", "main")
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    land(clone, "bad", "a change that the guard refuses")
+    alarms, tickets = [], []
+    reading, out = run_tip(clone, alarms, tickets, refresh={"check_a.py": "red"})
+    ok(tickets and "REFUSED  a.txt names a whole unit" in tickets[0][1],
+       "the fix ticket carries the REFUSED line: %s %s" % (tickets, out[-300:]))
+
+
 def t_tip_check_moves_the_pointer_on_green():
     fresh_root()
     origin, clone = tip_fixture()
@@ -3164,7 +3186,7 @@ def main():
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
              t_tip_check_accepts_green_solo_rerun,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
-             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
+             t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,
              t_runner_reset_worktree_rolls_back_on_mixed_reset_failure,
              t_runner_clone_holds_rules_with_their_code, t_runner_sync_is_one_command,

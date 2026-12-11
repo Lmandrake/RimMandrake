@@ -232,6 +232,12 @@ A check holds a place inside a budget by its record: real catches per second of 
   every pass until it reads green and the clear reading is written. Cause: `selftest_start_check.py` was red on main
   from 2026-12-08 03:37Z, known red, and no ticket existed for it (the ledger held none named
   `RIMMANDRAKE_FIX_TIP_CHECK_RED_2D9055ED`).
+- **tip_check_alarm_carries_a_reason_without_fail_lines.** The reason that an alarm, a fix ticket or a note of the tip
+  check gives for a red check is the check's FAIL lines (`publish.red_reading`). When the check prints no FAIL line (a
+  guard that prints `REFUSED`, a crash), the reason is `no FAIL line; it ended:` and the check's last non-empty lines
+  (`red_text()`), never `no FAIL line` alone. Cause: from 2026-12-04 to 2026-12-11, 8 rings on 6 tip-check items gave
+  only `no FAIL line` (`tests_name_their_part.py` printed `REFUSED` lines), so each reader ran the check again to learn
+  why.
 - **tip_check_clears_its_alarm_on_green.** When a check whose fix ticket the tip check filed reads green on a later
   tip, the tip check writes the clear reading on that ticket once. Such a check runs on every pass until it reads green,
   whether or not the range touches it. The clear reading is a RUNNER note that starts `ops_watch: cleared at`
