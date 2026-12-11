@@ -11,10 +11,13 @@ RIMMANDRAKE_FIX_PYRELANDS_REGREEN_FURNACE_CHECKS_TWO_READINGS.
 """
 import os
 import sys
+from contextlib import nullcontext
+from unittest.mock import patch
 
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [H, os.path.join(H, "..", "Utils"), os.path.join(H, "..", "Utils", "modcheck")]
 import validation as V  # noqa: E402
+from modcheck.suite import TestContext  # noqa: E402
 
 NAME = "selftest_pyrelands_two_readings_regreen_furnace"
 BAD = []
@@ -24,6 +27,61 @@ def check(name, cond, detail=""):
     print("%s  %s %s" % ("PASS" if cond else "FAIL", name, ("" if cond else detail)))
     if not cond:
         BAD.append(name)
+
+
+def test_callers_record_undecided():
+    """Run both verdict paths against fake game readings and grade the actual components."""
+    class SceneContext(TestContext):
+        def clear_area(self, size):
+            pass
+
+        def screenshot(self, **kwargs):
+            pass
+
+        def bridge_call(self, tool, **kwargs):
+            if tool == "jawa/room_get":
+                return {"roomsFound": 1}
+            if tool == "jawa/cell_temperature":
+                return {"temperature": 83.5 if kwargs["cell"] == beast_cell else 50.0}
+            return {"success": True}
+
+    beast_at = (V.PAD_ROOMS[0] - 6, V.PAD_ROOMS[1])
+    beast_cell = "%d,%d" % beast_at
+    plant_reads = iter([
+        [{"id": "original-%d" % i} for i in range(256)],
+        [],
+        [{"id": "new-%d" % i} for i in range(3)],
+        [{"id": "new-%d" % i} for i in range(131)],
+        [{"id": "new-%d" % i} for i in range(209)],
+    ])
+
+    def noop(*args, **kwargs):
+        pass
+
+    # Stub game setup and unrelated rows, keeping the callers, verdict helpers and component recording real.
+    bypass = (
+        "_on_site", "_r6_log_calls", "_vitals", "_isolate", "_firebreak", "_plants", "_fire",
+        "_wait", "_extinguish", "_ten_embergrass_regrow", "_r6_embergrass_regrow",
+        "_open_ground", "_set", "_tear_down",
+    )
+    with patch.multiple(
+        V, **dict.fromkeys(bypass, noop),
+        _heat_guarded=lambda t: False,
+        _wildlife_shield=lambda t: nullcontext(),
+        _things=lambda *args, **kwargs: next(plant_reads),
+        _spawn_wild=lambda *args: "beast",
+        _pawn_row=lambda t, pid: dict(zip(("x", "z"), beast_at)),
+    ), patch.dict(os.environ, {V.PLANT_FURNACE_COLD_ENV: "0"}):
+        for chain, name in (
+            (V.embergrass_regrow, "embergrass_regrows"),
+            (V.furnace_room, "furnacebeast_heats_room"),
+        ):
+            t = SceneContext(object())
+            chain(t)
+            rows = [(c.name, c.verdict, c.detail) for c in t.components]
+            check("%s records the undecided reading as UNMEASURED" % name,
+                  any(row == name and verdict == "UNMEASURED" and "judge" in detail
+                      for row, verdict, detail in rows), rows)
 
 
 def main():
@@ -82,14 +140,7 @@ def main():
           v[0] == V.UNDECIDED and "no reading" in v[1] and "judge" in v[1], v)
     check("furnace: an unread room is not judged", rh((None, 50.0))[0] is None and rh(None)[0] is None and rh(())[0] is None)
 
-    # ---- the callers of the two verdicts hold the word UNDECIDED apart from PASS and FAIL
-    src = open(os.path.join(H, "validation.py"), encoding="utf-8").read()
-    reg = src.split("def embergrass_regrow")[1].split("\ndef ")[0]
-    check("embergrass_regrow grades the day 3 share with regreen_day3_verdict and records UNDECIDED as UNMEASURED",
-          "regreen_day3_verdict(" in reg and "_unmeasured(" in reg and "UNDECIDED" in reg)
-    room = src.split("def furnace_room")[1].split("\ndef ")[0]
-    check("furnace_room records UNDECIDED as UNMEASURED, never a pass",
-          "room_heat_verdict(" in room and "UNDECIDED" in room and "_unmeasured(" in room)
+    test_callers_record_undecided()
 
     print("%s: %s" % (NAME, "FAIL" if BAD else "PASS"))
     return 1 if BAD else 0

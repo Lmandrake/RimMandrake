@@ -1002,6 +1002,9 @@ def test_r6_shelter_walk_fits_client_timeout_2026_12_10():
                     if t_s >= rb_timeout:
                         raise RuntimeError("RimBridgeTransportError: timed out: deadline exceeded: bridge request "
                                            "after %.1f s (server timeoutSeconds=%r)" % (rb_timeout, t_s))
+                    # A zero-tick order queues movement without advancing the fake world.
+                    if kw.get("waitTicks", 0) <= 0:
+                        return {"success": True}
                     tx, tz = kw["x"], kw["z"]
                     for pid in [p.strip() for p in str(kw["pawnId"]).split(",") if p.strip()]:
                         px, pz = pos[pid]
