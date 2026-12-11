@@ -51,7 +51,7 @@ def main():
     def facts(iid, now, families=None):
         calls.append(families)
         off = None if families == ("detached",) else "OFF (family:%s, act ct_1 at now): test" % LD.FAMILY
-        return {"items": {iid: {"off": off}}}
+        return {"items": {iid: {"off": off, "effect": "test-effect"}}, "runs": {}}
 
     with patch.object(WJ.CL, "hand_facts", facts):
         f = WJ.CL.mod_facts("X_ITEM", 0, "SomeMod")
@@ -61,10 +61,27 @@ def main():
         f = WJ.CL.mod_facts("X_ITEM", 0, None)
         check("family:" in str(f["items"]["X_ITEM"]["off"]) and calls == [None],
               "a queued ticket with no build_mod still reads off (%r)" % calls)
+    # Pickup gets build_mod from the accepted send. Run gets it from the worker packet.
+    claim = dict(item="X_ITEM", provider="codex", attempt="test-attempt", host=WJ.ARCH)
+    sent = dict(state="sent", attempt=claim["attempt"], host=claim["host"],
+                request=dict(provider=claim["provider"], build_mod="SomeMod"))
+    with patch.object(WJ.CL, "hand_facts", facts), patch.object(WJ, "local_host", return_value=WJ.ARCH), \
+            patch.object(WJ.CL, "saved_status", return_value={"items": {"X_ITEM": sent}}), \
+            patch.object(WJ.CL, "read_advice", return_value={}), \
+            patch.object(WJ.CL, "share", return_value=(True, None)):
+        answer = WJ.pickup(claim)
+        check(answer["why"] is None, "pickup admits the sent mod build past the lane switch (%r)" % answer)
+
+        # An already-satisfied outcome check proves run passed admission without launching a worker.
+        with patch.object(LD, "load_cfg", return_value={}), patch.object(WJ, "local_room", return_value={}), \
+                patch.object(WJ, "room_refusal", return_value=None), \
+                patch.object(WJ.CL, "run_check", return_value=("holds", None)), \
+                patch.object(WJ, "job_root", side_effect=AssertionError("the self-test must not launch a worker")):
+            answer = WJ.run(dict(claim, route_protocol=1, build_mod="SomeMod"))
+        check(answer.get("state") == "whole_returned" and answer.get("outcome") == "done",
+              "run reaches the mod build's outcome check past the lane switch (%r)" % answer)
+
     import inspect
-    for fn in (WJ.pickup, WJ.run):
-        src = inspect.getsource(fn)
-        check("mod_facts(" in src and "CL.hand_facts(" not in src, "%s reads the facts through mod_facts" % fn.__name__)
     drain = inspect.getsource(WJ.CL).split("dispatch_queued(cfg, cst, iid, hand")[0][-400:]
     check("mod_facts(" in drain and "build_mod" in drain, "the lane's queue loop reads a queued mod build through mod_facts")
     print("%d failure(s)" % len(FAILS))
