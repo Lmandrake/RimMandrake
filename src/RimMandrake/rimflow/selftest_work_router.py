@@ -202,6 +202,53 @@ def t_codex_orders_never_fall_back_to_claude():
     row, = R.plan(snapshot(offers=[ordered]))
     check.assertEqual(row["provider"], "Codex")
 
+# The two real tickets that sat refused for 2 hours (Archmagi's waiting file, 2026-12-10): control-store code whose title
+# holds the word "art" ("art_eval.regen_rounds_before_escalate"; "art image call"). Their titles and checks are copied.
+STORE_TICKETS = {
+    "RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK": (
+        "Six testing.* keys of the control store have no runtime reader (synthesis rank 3: art_eval.regen_rounds_before_"
+        "escalate, mutation.workers and four more), and .claude/hooks/block_card_when_he_is_away.py:37 holds AWAY_S = 1200 "
+        "beside slot_allocator.presence.afk_min (rank 8). Wire each key to its reader or delete the key.",
+        "cmd:test -f src/RimMandrake/Utils/selftest_store_keys_have_readers.py && python3 "
+        "src/RimMandrake/Utils/selftest_store_keys_have_readers.py"),
+    "RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE": (
+        "Every role's model and effort lives in the control store: each launched role (builder, fixer, judge, test pilot, "
+        "designer, coverage judge, set-down judge, fresh reader, tweak reader, Codex lander, Gemini lane, outside reviewer, "
+        "art image call, guiding-prose reader) and each .claude/agents/rm-*.md agent.",
+        "cmd:test -f src/RimMandrake/Utils/selftest_role_models_from_store.py && python3 "
+        "src/RimMandrake/Utils/selftest_role_models_from_store.py"),
+}
+
+
+def _claude_ordered_items(titles_effects):
+    items = {}
+    for iid, (title, effect) in titles_effects.items():
+        item = R.model.Item(iid, 0)
+        item.title, item.provider, item.effect, item.home = title, "claude", effect, None
+        items[iid] = item
+    return items
+
+
+def t_a_word_in_the_title_does_not_make_a_ticket_graphics():
+    real = dict(STORE_TICKETS)
+    real["REAL_PICTURE_TICKET"] = ("Redraw the sprites of the tank", "cmd:python3 src/RimMandrake/Utils/selftest_case.py")
+    items = _claude_ordered_items(real)
+    lane = {"items": {iid: {"decision": "launch"} for iid in items}}
+    with patch.object(R.MW, "mods", return_value=set()), patch.object(R.order_signals, "prose_text", return_value=""):
+        offers = R.offer_rows(items, lane, {}, R.LD.load_cfg(), NOW, {})
+    by = {o["item"]: o for o in offers}
+    for iid in STORE_TICKETS:
+        check.assertFalse(by[iid]["art"], iid)
+        check.assertFalse(by[iid]["picture"], iid)
+    check.assertTrue(by["REAL_PICTURE_TICKET"]["art"])
+    rows = {r["item"]: r for r in R.plan(snapshot(offers=offers))}
+    for iid in STORE_TICKETS:                                   # ordered to Claude, no picture: Claude starts it
+        check.assertEqual(rows[iid]["provider"], "Claude", rows[iid])
+    pic = rows["REAL_PICTURE_TICKET"]                           # a real picture stays reserved to Codex
+    check.assertIsNone(pic["provider"])
+    check.assertIn("reservation graphics -> codex", pic["why"])
+
+
 def t_structured_provider_orders_bind_shadow():
     items = {}
     for provider in ("codex", "claude", "gemini"):
@@ -1379,6 +1426,7 @@ def main():
         t_allowance_names_unread_inputs,
         t_daily_allowance_keeps_the_weekly_pool,
         t_codex_orders_never_fall_back_to_claude,
+        t_a_word_in_the_title_does_not_make_a_ticket_graphics,
         t_structured_provider_orders_bind_shadow,
         t_shadow_routes_use_ready_work_and_reported_room,
         t_shadow_names_the_gemini_whole_job_destination,

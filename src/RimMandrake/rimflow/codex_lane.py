@@ -113,7 +113,7 @@ GEMINI_LOW_AVAILABLE_GIB = 16.3
 GEMINI_KINDS = ("gemini", "gemini-review")
 # graphics keep their route (the owner's order of 2026-12-05: "Shift our codex work to Gemini work, except for graphics
 # of course"): art generation, image work, the art pipeline and its judges. A path or a word of the art pipeline in the
-# ticket's check or title.
+# ticket's check (never its title: graphics() says why).
 GRAPHICS_RX = re.compile(r"(?:^|[\s/_.:-])(?:art(?:pipe|_eval|board|_[a-z]+)?|sprites?|textures?|images?|imagegen|"
                          r"pictures?|graphics?|canon_check|prereview)(?=[\s/_.:-]|$)", re.I)
 GEMINI_REVIEW_BRIEF = """
@@ -866,13 +866,18 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
 
 
 def graphics(item):
-    """-> True for graphics work, which keeps its route and never goes to Gemini first: a picture product, the art group
-    (list_home.is_art_work) or an art home (game:art-*), or an art-pipeline path or word in its check or title."""
+    """-> True for graphics work, which keeps its route and never goes to Gemini first and is reserved to Codex: a picture
+    product or an image-generation title (picture_product), the art group (list_home.is_art_work), an art home
+    (game:art-*), or an art-pipeline path or word in its check. A word in the TITLE is not enough: the title of a
+    control-store ticket that names the key `art_eval.regen_rounds_before_escalate` or the role "art image call" made
+    the router refuse it for ever (2026-12-10: two tickets ordered to Claude waited 2 hours, reservation graphics ->
+    codex). The danger a title word would guard, a picture made by a provider the owner did not reserve it to, is
+    guarded by picture_product (title verbs that draw) and by the ticket's home and group."""
     from list_home import is_art_work
 
     it = item or {}
     return bool(picture_product(it) or is_art_work(it) or str(it.get("home") or "").startswith("game:art")
-                or GRAPHICS_RX.search(str(it.get("effect") or "")) or GRAPHICS_RX.search(str(it.get("title") or "")))
+                or GRAPHICS_RX.search(str(it.get("effect") or "")))
 
 
 def picture_product(item):

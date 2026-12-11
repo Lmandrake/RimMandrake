@@ -656,7 +656,10 @@ def t_graphics_keep_their_route():
         assert _decision(rd, iid)[0] == "would_codex", (iid, rd["items"].get(iid))
     for plain in (_item(), _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_start_check.py"),
                   _item(effect="cmd:python3 src/RimMandrake/rimflow/selftest_artifact.py"),
-                  _item(title="Restart the partial startup tool")):
+                  _item(title="Restart the partial startup tool"),
+                  # a word of the art pipeline in the TITLE of control-store work does not make a picture
+                  _item(title="Wire art_eval.regen_rounds_before_escalate to its reader"),
+                  _item(title="Hold the art image call model in the store")):
         assert not CL.graphics(plain), plain
 
 
@@ -781,7 +784,7 @@ def t_claude_for_mod_builds_keeps_blocks_alarms_live_graphics_failed_and_ordered
              "an operations alarm": ("RIMMANDRAKE_OPS_DISK_ALARM", _item(effect=NOTEST)),
              "a broken live promise": ("L", _item(effect=NOTEST, live_broken="rm-foo.timer is dead")),
              "live work": ("N", _item(effect=NOTEST, needs="bridge")),
-             "graphics": ("G", _item(effect=NOTEST, title="art_eval verdicts drop a row")),
+             "graphics": ("G", _item(effect=NOTEST, home="game:art-canon")),
              "an order": ("K", _item(effect=NOTEST, provider="claude"))}
     for case, (iid, it) in cases.items():
         d, why = _kept(iid, it)

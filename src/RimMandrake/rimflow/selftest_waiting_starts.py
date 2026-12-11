@@ -472,6 +472,33 @@ def t_blind_look_waiter_nobody_asks_holds_no_slot():
         W.admit([offer('later','E')],snap(at=1100,load=1),route,P,path=path,effect=lambda *a:(True,''))
         check.assertIn('judge:Ignition:code_fix',W.read(path)['waiting'])
 
+def t_a_refusal_that_no_wait_ends_is_told_once():
+    """A refusal no wait ends is written to the Conductor log once per ticket and reason; a log that fails keeps the wait."""
+    res=[dict(job='graphics',provider='codex',evidence='Owner ruling 2026-12-07: only Codex makes graphics',date='2026-12-07')]
+    rroute=lambda o,s: R._route_offer(o,s,marks=[],reservations=res)
+    told=[]
+    pic=offer('PIC','C',art=True,picture=False)   # a graphics ticket ordered to Claude: refused against the reservation
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        for at in (1000,1060,1120):
+            out=W.admit([pic],snap(at=at),rroute,P,path=path,effect=lambda *a:(True,''),tell=lambda text,now:told.append((text,now)))[0]
+            check.assertIsNone(out['provider']);check.assertIn('refused: ordered to claude',out['why'])
+        check.assertEqual(len(told),1,told)                      # three ticks, one line
+        check.assertIn('PIC',told[0][0]);check.assertIn('reservation graphics -> codex',told[0][0])
+        check.assertIn('PIC',W.read(path)['waiting'])            # still listed: the wait is not dropped
+    with TemporaryDirectory() as t:                              # a log that cannot be written: the list goes on, the next tick tries again
+        path=Path(t)/'wait.json'
+        def broken(text,now): raise OSError('log is read-only')
+        out=W.admit([pic],snap(at=1000),rroute,P,path=path,effect=lambda *a:(True,''),tell=broken)[0]
+        check.assertIsNone(out['provider'])
+        check.assertIn('read-only',W.read(path)['waiting']['PIC']['refusal_tell_error'])
+        W.admit([pic],snap(at=1060),rroute,P,path=path,effect=lambda *a:(True,''),tell=lambda text,now:told.append((text,now)))
+        check.assertEqual(len(told),2,told)
+    with TemporaryDirectory() as t:                              # an ordinary wait is never told
+        path=Path(t)/'wait.json'
+        W.admit([offer('plain','C')],snap(at=1000),route,P,path=path,effect=lambda *a:(True,''),tell=lambda text,now:told.append((text,now)))
+        check.assertEqual(len(told),2,told)
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
@@ -498,7 +525,8 @@ def main():
     t_mod_stage_waiter_carries_current_version()
     t_true_waiter_still_reserves_room()
     t_blind_look_waiter_nobody_asks_holds_no_slot()
-    print('PASS: '+str(25))
+    t_a_refusal_that_no_wait_ends_is_told_once()
+    print('PASS: '+str(26))
     return 0
 
 

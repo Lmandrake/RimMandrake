@@ -297,7 +297,31 @@ def drop_stale_mod_stages(s, offers, snap):
             s['waiting'].pop(iid)
 
 
-def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
+REFUSED_PREFIX='refused: '
+
+
+def tell_refusal(req, row, now, tell=None):
+    """A refusal that no wait ends (an order against a reservation, an order against the stated model) is told to the
+    Conductor once per ticket and per reason, in the Conductor log. Danger: such a ticket sat in the waiting list
+    for 2 hours with no word to anyone (2026-12-10, two control-store tickets ordered to Claude and refused as
+    graphics), and its work was lost without a notice. A log that cannot be written is kept on the request
+    (`refusal_tell_error`) and the admission goes on: the list's order never depends on the log."""
+    why=row.get('why') or ''
+    if row.get('provider') or not why.startswith(REFUSED_PREFIX):
+        req.pop('refusal_told',None);req.pop('refusal_tell_error',None);return
+    if req.get('refusal_told')==why: return
+    text=('router refuses %s for good until its order or the reservation changes: %s. To end it: `rimflow provider %s '
+          '--to <provider>` or lift the reservation (`./pipe settings router.reservations`).' % (row['item'],why[len(REFUSED_PREFIX):],row['item']))
+    try:
+        if tell is None:
+            import detached_helper as DH
+            tell=lambda t,n: DH.conductor_line(t,n,head='NEEDS CONDUCTOR (router refusal)',owed=True)
+        tell(text,now);req['refusal_told']=why;req.pop('refusal_tell_error',None)
+    except Exception as exc:  # noqa: BLE001  the log could not be written: say so on the request, try again next tick
+        req['refusal_tell_error']='%s: %s'%(type(exc).__name__,exc)
+
+
+def admit(offers, snap, route, p=None, *, path=None, effect=systemctl, tell=None):
     p=p if p is not None else policy()
     if not p.get('enabled'):
         # Disabling is reversible: release freezes that this rule owns, and retain the historical events.
@@ -317,6 +341,8 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
                 if fix:
                     req.update(fix_impact=fix.get('impact'),fix_kind=fix.get('kind') or 'repair')
             if 'load_since' in prev: req['load_since']=prev['load_since']
+            for k in ('refusal_told','refusal_tell_error'):
+                if k in prev: req[k]=prev[k]
             s['waiting'][o['item']]=dict(req,**rank(req,snap))
         for iid,req in list(s['waiting'].items()):
             # A synchronous request (fresh reads have generated RIM... ids) is live evidence of owed work.
@@ -337,6 +363,7 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
             req.update(why=row.get('why'),load_wait_machines=row.get('load_wait_machines') or [])
             if req['load_wait_machines']: req.setdefault('load_since',now)
             else: req.pop('load_since',None)
+            tell_refusal(req,row,now,tell)
         maintain(s,snap,p,effect,checkpoint=lambda v: save(v,path))
         for r in rows:
             # A mod-stage start, and a blind-round look (judge, stage blind_challenge: the dispatch tick asks for it
