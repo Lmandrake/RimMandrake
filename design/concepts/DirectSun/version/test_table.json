@@ -49,11 +49,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 39.11,
+    "seconds": 22.65,
     "last": "71/71 passed",
-    "at": "2026-12-11T20:56:58Z",
+    "at": "2026-12-11T23:42:47Z",
     "result": "PASS",
-    "build": "715d810853fc80e87725",
+    "build": "3f296af6fa57149060af",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py",
     "margins": []
    }
@@ -220,11 +220,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 14.62,
+    "seconds": 12.27,
     "last": "71/71 passed",
-    "at": "2026-12-11T20:59:24Z",
+    "at": "2026-12-11T23:42:59Z",
     "result": "PASS",
-    "build": "91c3c4e3d151504d6643",
+    "build": "b07fdcb1c4627733071f",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: the model takes no biome input (same E, same offset and shade in every biome)\"",
     "margins": []
    }
@@ -254,11 +254,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 14.44,
+    "seconds": 10.57,
     "last": "71/71 passed",
-    "at": "2026-12-11T20:59:38Z",
+    "at": "2026-12-11T23:43:10Z",
     "result": "PASS",
-    "build": "91c3c4e3d151504d6643",
+    "build": "b07fdcb1c4627733071f",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"direct sun: a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14\"",
     "margins": []
    }
@@ -291,11 +291,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 13.85,
+    "seconds": 8.86,
     "last": "71/71 passed",
-    "at": "2026-12-11T20:59:52Z",
+    "at": "2026-12-11T23:43:19Z",
     "result": "PASS",
-    "build": "0480e805dbf129715d60",
+    "build": "3698a1183ad0c3eb7874",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_mountain_fake_map\"",
     "margins": []
    }
@@ -329,11 +329,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 14.11,
+    "seconds": 20.8,
     "last": "71/71 passed",
-    "at": "2026-12-11T21:00:06Z",
+    "at": "2026-12-11T23:43:39Z",
     "result": "PASS",
-    "build": "2282b7efe82d91217b06",
+    "build": "0203623be62222411b52",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_band_rebuild_equal\"",
     "margins": []
    }
@@ -374,11 +374,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 14.4,
+    "seconds": 12.92,
     "last": "71/71 passed",
-    "at": "2026-12-11T21:00:21Z",
+    "at": "2026-12-11T23:43:52Z",
     "result": "PASS",
-    "build": "6ea5f9623840a0d1fc74",
+    "build": "78b82d218eab6fc96d6f",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_light_share\"",
     "margins": []
    }
@@ -410,11 +410,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 13.71,
+    "seconds": 8.58,
     "last": "71/71 passed",
-    "at": "2026-12-11T21:00:34Z",
+    "at": "2026-12-11T23:44:01Z",
     "result": "PASS",
-    "build": "7a6ed23a5214948855b2",
+    "build": "1de2609f69d8fa3c127f",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_no_condition_lengthens\"",
     "margins": []
    }
@@ -446,11 +446,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 14.36,
+    "seconds": 9.2,
     "last": "71/71 passed",
-    "at": "2026-12-11T21:00:49Z",
+    "at": "2026-12-11T23:44:10Z",
     "result": "PASS",
-    "build": "7a6ed23a5214948855b2",
+    "build": "1de2609f69d8fa3c127f",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_settings_defaults\"",
     "margins": []
    }
