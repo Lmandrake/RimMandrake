@@ -91,7 +91,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_DIRECT_SUN": {
-  "at": "2026-12-06T09:02:56Z",
+  "at": "2026-12-11T21:01:51Z",
   "command": "python3 src/RimMandrake/Utils/selftest_direct_sun.py",
   "file": "src/RimMandrake/Utils/selftest_direct_sun.py",
   "last": "1 check(s) failed",
@@ -101,7 +101,7 @@
   ],
   "patch_sha": "7bb3a39b0968be9b",
   "rc": 1,
-  "test_blob": "219688095e891437a9998f846cf256581c1e8c71"
+  "test_blob": "f2d2f55a83e6d790637b3b6322e9ce10118301ae"
  },
  "T_PLANET_FIXED_SUN": {
   "at": "2026-12-11T17:54:13Z",
@@ -143,7 +143,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_TREE_CROWNS": {
-  "at": "2026-12-06T09:03:12Z",
+  "at": "2026-12-11T21:02:16Z",
   "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
   "file": "src/RimMandrake/Utils/selftest_tree_crowns.py",
   "last": "1 check(s) failed",
@@ -153,6 +153,6 @@
   ],
   "patch_sha": "efe451eeeaea709b",
   "rc": 1,
-  "test_blob": "7987bd5ce9312aa7be4ee27140accd3d066546a5"
+  "test_blob": "880e5f9794c638e64152d1dca5eec37f9574b7c7"
  }
 }
