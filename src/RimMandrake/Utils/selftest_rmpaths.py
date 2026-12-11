@@ -7,10 +7,13 @@ a new hard-wired `/mnt/d/Luke/dev/_rmscratch` (or any sibling) from growing back
 
     python3 src/RimMandrake/Utils/selftest_rmpaths.py
 """
+from contextlib import nullcontext
 import os
 import re
 import subprocess
 import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -86,33 +89,44 @@ rmpaths._resolve.cache_clear()
 # RM_DATA_ROOT/p, the WSL shell does not set it, and an unset name in WSLENV removes python.exe's inherited Windows value:
 # python.exe read None and every northstar reload died RmDataRootUnset). The same names are read from the user's Windows
 # environment (HKCU\Environment), where the machine sets them; with none there either it still refuses by name.
-_keep_win, _keep_reader = rmpaths.IS_WIN, getattr(rmpaths, "_win_user_env", None)
-try:
-    rmpaths.IS_WIN = True
-    rmpaths._win_user_env = lambda name: {"RM_DATA_ROOT": "D:\\ClaudeWork\\rimmandrake"}.get(name)
-    try:
-        got = resolve("", "")
-    except rmpaths.RmDataRootUnset as e:
-        got = "refused: %s" % e
-    check("windows: an emptied RM_DATA_ROOT is read from the user's Windows environment",
-          got == "D:\\ClaudeWork\\rimmandrake", got)
-    rmpaths._win_user_env = lambda name: {"AGENT_STORAGE_ROOT": "D:\\ClaudeWork"}.get(name)
-    try:
-        got = resolve("", "")
-    except rmpaths.RmDataRootUnset as e:
-        got = "refused: %s" % e
-    check("windows: an emptied AGENT_STORAGE_ROOT is read from the user's Windows environment",
-          got.replace("/", "\\") == "D:\\ClaudeWork\\rimmandrake", got)
-    rmpaths._win_user_env = lambda name: None
+registry = {}
+hkcu = object()
+
+
+def query_registry(key, name):
+    if key != (hkcu, "Environment") or name not in registry:
+        raise FileNotFoundError(name)
+    return registry[name]
+
+
+winreg = SimpleNamespace(
+    HKEY_CURRENT_USER=hkcu,
+    REG_SZ=1,
+    REG_EXPAND_SZ=2,
+    OpenKey=lambda hive, subkey: nullcontext((hive, subkey)),
+    QueryValueEx=query_registry,
+    ExpandEnvironmentStrings=lambda value: value.replace("%USERPROFILE%", r"C:\Users\Mandrake"),
+)
+with patch.object(rmpaths, "IS_WIN", True), patch.dict(sys.modules, winreg=winreg):
+    for name, value, kind, expected in (
+        ("RM_DATA_ROOT", r"D:\ClaudeWork\rimmandrake", winreg.REG_SZ, r"D:\ClaudeWork\rimmandrake"),
+        ("AGENT_STORAGE_ROOT", r"D:\ClaudeWork", winreg.REG_SZ, r"D:\ClaudeWork\rimmandrake"),
+        ("RM_DATA_ROOT", r"%USERPROFILE%\RimMandrake", winreg.REG_EXPAND_SZ, r"C:\Users\Mandrake\RimMandrake"),
+    ):
+        registry.clear()
+        registry[name] = (value, kind)
+        try:
+            got = resolve("", "")
+        except rmpaths.RmDataRootUnset as e:
+            got = "refused: %s" % e
+        check("windows: reads %s from HKCU (registry type %d)" % (name, kind),
+              got.replace("/", "\\") == expected, got)
+    registry.clear()
     try:
         resolve("", "")
         check("windows: no name anywhere is still refused by name", False, "accepted")
     except rmpaths.RmDataRootUnset as e:
         check("windows: no name anywhere is still refused by name", "RM_DATA_ROOT" in str(e), str(e))
-finally:
-    rmpaths.IS_WIN = _keep_win
-    if _keep_reader is not None:
-        rmpaths._win_user_env = _keep_reader
 rmpaths._resolve.cache_clear()
 
 DEV = "/mnt/d/Luke/dev"

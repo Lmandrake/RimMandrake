@@ -83,7 +83,9 @@ def _win_user_env(name: str):
     try:
         import winreg  # noqa: PLC0415 - Windows only
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
-            v, _ = winreg.QueryValueEx(k, name)
+            v, kind = winreg.QueryValueEx(k, name)
+        if kind == winreg.REG_EXPAND_SZ:
+            v = winreg.ExpandEnvironmentStrings(v)
         v = str(v or "").strip()
         return v or None
     except (ImportError, OSError):
