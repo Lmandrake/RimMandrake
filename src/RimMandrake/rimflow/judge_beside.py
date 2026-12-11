@@ -3591,6 +3591,23 @@ def repaired_look_rows(root, mod, commit):
     return selected
 
 
+def repaired_checks_with_sealed_pass(root, mod, commit, checks):
+    """-> {check: look id} for each of `checks` that already holds a sealed, unvoided PASS look of kind `repaired_check`
+    with both readings shown, on this commit: the exit reader (maturation.py) counts such a check, so a second look on it
+    judges the same thing again (Ignition 0.2.0 visit 1: one look sealed PASS on three checks, and two more looks, one
+    per `--scene`, judged the same three). Reads the same rule as `repaired_check_row_counts`."""
+    sealed = [v for v in read_sealed_verdicts(root, mod)
+              if v.get("kind") == "repaired_check" and valid_seal(v) and isinstance(v.get("commit"), str)
+              and v["commit"] and (commit.startswith(v["commit"]) or v["commit"].startswith(commit))]
+    done = {}
+    for check in checks:
+        if repaired_check_row_counts({"check": check, "builder_repaired": True}, sealed)[0]:
+            done[check] = next(v.get("look_id") for v in sealed if v.get("verdict") == "PASS" and not v.get("void")
+                               and v.get("both_readings_shown") is True
+                               and (check in (v.get("scope") or ()) or v.get("repaired_check") == check))
+    return done
+
+
 def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
     """Run one judge process. `remote` (a router machine name) starts it on that machine through judge_remote.py: the room
     goes there, the transcript comes back, and everything else the look reads stays here."""
@@ -3745,6 +3762,11 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     repaired = None
     if kind == "repaired_check":
         repaired = repaired_look_rows(root, mod, commit)
+        done = repaired_checks_with_sealed_pass(root, mod, commit, repaired)
+        repaired = {check: rows for check, rows in repaired.items() if check not in done}
+        if not repaired:
+            raise Refused("no repaired check owes this look: %s already hold a sealed PASS repaired_check look on %s"
+                          % ("; ".join("%s (%s)" % (c, lid) for c, lid in sorted(done.items())), commit[:12]))
         scope = sorted(repaired)
         ev_stage = os.path.join(look_store(), mod, "repair_evidence", commit[:12])     # emptied each look
         shutil.rmtree(ev_stage, ignore_errors=True)

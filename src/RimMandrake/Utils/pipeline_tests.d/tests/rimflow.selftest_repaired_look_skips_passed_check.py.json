@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_repaired_look_skips_passed_check.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_FIND_WHY_IGNITION_REPAIRED_CHECK_LOOKS_READ_OVER_MEASURE: Ignition 0.2.0 visit 1 (2026-12-11) asked one repaired_check look per --scene; the first sealed PASS on all three repaired checks and the other two judged the same three again, because look() ignored sealed PASS looks when it scoped a repaired_check look"
+}
