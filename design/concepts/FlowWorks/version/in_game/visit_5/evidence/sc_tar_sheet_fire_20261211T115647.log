@@ -1,0 +1,8 @@
+TS_a_fire_beside_tar_not_at_once PASS                probe tar unlit right after the fire beside it spawned
+TS_b_tar_sheet_creeps  PASS                tar front reached square 3 in 6000 ticks (square 2 at 500)
+TS_c_tar_no_sooner_than_grass PASS                square 10: tar at None, grass at 2500 (ticks after the light; None = not reached in 6000)
+[bridge split] 113.9 s wall: load 0.1 / ticks 100.2 / reads 1.6 / other 2.9 / outside calls 9.0 s
+[bridge split] WARN 200 calls of jawa/static_call (1.4 s): batch them
+[bridge split] WARN 57 calls of jawa/list_things (0.9 s): batch them
+[bridge split] WARN 51 calls of jawa/time_clock (0.4 s): batch them
+[bridge split] WARN 24 rimworld/step_game_ticks call(s) over 60 ticks reached the game (6000 ticks, one per frame): use tickburst_step.advance

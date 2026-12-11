@@ -1,0 +1,9 @@
+drain 32,119: OK drained 2 kL of all RM_Fluid_Water from the pit at (32, 119) (2 squares)
+drain 35,119: OK drained 3 kL of all RM_Fluid_Water from the pit at (35, 119) (3 squares)
+drain 43,120: OK drained 2 kL of all RM_Fluid_Water from the pit at (43, 120) (2 squares)
+drain 50,116: OK drained 3 kL of all RM_Fluid_Water from the pit at (50, 116) (3 squares)
+ONE_SHEET_PER_WET_SQUARE   PASS       {"squares": 22, "bad": []}
+NO_SECOND_WATER_LAYER      PASS       {"found": []}
+DRAINED_SQUARE_DRAWS_DRY   PASS       {"squares": 8, "bad": []}
+SLUICE_SHEET_ON_WET_HALF   PASS       {"gates": [[7, 0.5], [8, 0.5], [9, 0.5], [10, 0.5]]}
+[bridge split] 5.2 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.5 / outside calls 4.8 s

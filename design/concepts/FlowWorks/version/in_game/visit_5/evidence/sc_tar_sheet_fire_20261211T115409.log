@@ -1,0 +1,8 @@
+TS_a_fire_beside_tar_not_at_once PASS                probe tar unlit right after the fire beside it spawned
+TS_b_tar_sheet_creeps  UNMEASURED          tar front reached square 1 in 6000 ticks (square 2 at None); the lit square burned out by tick 1750 before a catch roll landed: the opportunity spoiled (kind B), run the scene again
+TS_c_tar_no_sooner_than_grass PASS                square 10: tar at None, grass at 2500 (ticks after the light; None = not reached in 6000)
+[bridge split] 118.0 s wall: load 0.0 / ticks 100.3 / reads 3.1 / other 5.0 / outside calls 9.6 s
+[bridge split] WARN 247 calls of jawa/static_call (2.8 s): batch them
+[bridge split] WARN 57 calls of jawa/list_things (0.9 s): batch them
+[bridge split] WARN 51 calls of jawa/time_clock (0.5 s): batch them
+[bridge split] WARN 24 rimworld/step_game_ticks call(s) over 60 ticks reached the game (6000 ticks, one per frame): use tickburst_step.advance

@@ -1,0 +1,586 @@
+{
+ "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_FIVE_RUN_THREE.det\\src\\RimMandrake\\FlowWorks\\northstar\\tar_sheet_fire_live.py",
+ "mode": "live",
+ "started": 1797019008.4442403,
+ "layout": {
+  "tar": [
+   [
+    190,
+    196
+   ],
+   [
+    191,
+    196
+   ],
+   [
+    192,
+    196
+   ],
+   [
+    193,
+    196
+   ],
+   [
+    194,
+    196
+   ],
+   [
+    195,
+    196
+   ],
+   [
+    196,
+    196
+   ],
+   [
+    197,
+    196
+   ],
+   [
+    198,
+    196
+   ],
+   [
+    199,
+    196
+   ]
+  ],
+  "grass": [
+   [
+    190,
+    202
+   ],
+   [
+    191,
+    202
+   ],
+   [
+    192,
+    202
+   ],
+   [
+    193,
+    202
+   ],
+   [
+    194,
+    202
+   ],
+   [
+    195,
+    202
+   ],
+   [
+    196,
+    202
+   ],
+   [
+    197,
+    202
+   ],
+   [
+    198,
+    202
+   ],
+   [
+    199,
+    202
+   ]
+  ],
+  "probe": [
+   [
+    190,
+    208
+   ],
+   [
+    191,
+    208
+   ]
+  ],
+  "clear": [
+   186,
+   192,
+   18,
+   21
+  ],
+  "spill_dl": 500
+ },
+ "site": {
+  "site": "calm",
+  "save": "RM_TestSite_calm_v3",
+  "utc": "2026-12-11T19:56:48Z",
+  "problems": [],
+  "load_s": 3.9,
+  "quietMap": {
+   "profile": "quiet_site",
+   "suite": "isolated",
+   "row": "test_site_saves_load_calm",
+   "topic": null,
+   "controls": [
+    {
+     "name": "threat_structures_cleared",
+     "what": "hostile threat structures vanished at setup (vitals classifier: turret, spawner, dormant, condition causer, non-humanlike faction); keep_defs spared",
+     "hides": "hive/infestation/mech-cluster interactions; insect-faction behaviour on the site",
+     "readBack": {
+      "removed": [],
+      "threatsAfter": 0,
+      "kept": 0,
+      "errors": []
+     }
+    },
+    {
+     "name": "hostiles_removed",
+     "what": "hostile pawns present at setup removed by Vanish (no death action, no corpse)",
+     "hides": "combat interactions with the mod's things",
+     "readBack": {
+      "acted": 0,
+      "residue": []
+     }
+    },
+    {
+     "name": "proximity_letters_sent",
+     "what": "every CompProximityLetter marked sent (the mapgen void monolith's 'Fallen monolith')",
+     "hides": "the Anomaly monolith discovery letter and any mod building's proximity letter",
+     "readBack": {
+      "letters": [
+       [
+        "VoidMonolith",
+        "Fallen monolith",
+        true
+       ]
+      ],
+      "unsentAfter": 0
+     }
+    },
+    {
+     "name": "modal_broker",
+     "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks the row, never closed blindly; the same window still open after its handler escalates",
+     "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+     "readBack": {
+      "handled": [
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 13,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:10:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 14,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:11:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 15,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:12:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 16,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:13:4:18",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 17,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:14:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 18,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:15:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 19,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:16:4:21",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 20,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:17:4:24",
+        "closed": true,
+        "error": null
+       },
+       {
+        "type": "VEF.Factions.Dialog_NewFactionSpawning",
+        "window": 21,
+        "title": null,
+        "handler": "click Do nothing",
+        "target": "ui-element:18:4:24",
+        "closed": true,
+        "error": null
+       }
+      ],
+      "unknown": []
+     }
+    }
+   ],
+   "notSuppressed": [
+    "active quests and their parts (never ended by default: ending a quest changes the world)",
+    "scenario parts (ScenPart_CreateIncident ticks outside the storyteller)",
+    "existing game conditions, map/world/game components and mod tickers",
+    "hives and other pawn-spawning structures, births, egg hatching, breeders",
+    "pending drop pods / shuttles / transporters, caravans and world pawns arriving",
+    "weather transitions, fires, existing hostile behaviour"
+   ],
+   "keepDefs": [],
+   "events": [],
+   "problems": [],
+   "verify": null,
+   "arrivals": [],
+   "note": "enableStoryteller is not saved with the game: re-apply after any load"
+  },
+  "sky": {
+   "weather": [
+    {
+     "after": "Clear",
+     "ok": true
+    },
+    {
+     "after": "Clear",
+     "ok": true
+    }
+   ],
+   "extinguished": 0,
+   "strayFires": 0,
+   "verified": true,
+   "error": null
+  },
+  "check": {
+   "site": "calm",
+   "utc": "2026-12-11T19:56:54Z",
+   "problems": [],
+   "map": {
+    "tile": 112579,
+    "mapId": 0,
+    "sizeX": 250,
+    "sizeZ": 250,
+    "mapBiome": "AridShrubland",
+    "outdoorTempNow": 13.9428425
+   },
+   "foggedCells": 0,
+   "triggers": 0,
+   "danger": [],
+   "ruins": 0,
+   "hostiles": [],
+   "threatStructures": [],
+   "fires": 0,
+   "weather": {
+    "current": "Clear",
+    "rainRate": 0.0
+   },
+   "colonists": [
+    [
+     "Human475",
+     false
+    ],
+    [
+     "Human478",
+     false
+    ],
+    [
+     "Human483",
+     false
+    ]
+   ],
+   "verified": true
+  },
+  "ready_s": 6.2,
+  "verified": true
+ },
+ "colonists": [
+  [
+   "Ellison",
+   {
+    "x": 119,
+    "z": 111
+   }
+  ],
+  [
+   "Rowan",
+   {
+    "x": 124,
+    "z": 119
+   }
+  ],
+  [
+   "Shiki",
+   {
+    "x": 119,
+    "z": 110
+   }
+  ]
+ ],
+ "terrain": {
+  "found": [
+   "Soil"
+  ],
+  "cellsRead": 378,
+  "ops": "Soil:186,192,18,1;Soil:186,193,18,1;Soil:186,194,18,1;Soil:186,195,18,1;Soil:186,196,18,1;Soil:186,197,18,1;Soil:186,198,18,1;Soil:186,199,18,1;Soil:186,200,18,1;Soil:186,201,18,1;Soil:186,202,18,1;Soil:186,203,18,1;Soil:186,204,18,1;Soil:186,205,18,1;Soil:186,206,18,1;Soil:186,207,18,1;Soil:186,208"
+ },
+ "cleared": {
+  "destroyed": 56,
+  "skippedPawns": null,
+  "skippedUndestroyable": null
+ },
+ "plant": {
+  "planted": 11,
+  "rejected": 0,
+  "rejectedCells": []
+ },
+ "tar_before": {
+  "190,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "191,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "192,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "193,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "194,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "195,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "196,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "197,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "198,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "199,196": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "191,208": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  }
+ },
+ "probe": {
+  "tar": {
+   "dl": 500,
+   "fluid": "RM_Fluid_Tar",
+   "burning": false
+  },
+  "fire_reply": "{'success': True, 'action': 'start', 'cellsTried': 1, 'firesStarted': 1, 'firesExtinguished': 0, 'ignitionFrontExtinguished': 0, 'ignitionEmbersCleared': 0, 'cellsFailed': 0, 'errors': [], 'errorsTrun"
+ },
+ "t_reach": {
+  "0": 0,
+  "1": 500,
+  "2": 1250
+ },
+ "g_reach": {
+  "0": 0,
+  "1": 500,
+  "2": 750,
+  "3": 1000,
+  "4": 1250,
+  "5": 1500,
+  "6": 1750,
+  "7": 2000,
+  "8": 2250,
+  "9": 2500
+ },
+ "lit_out": null,
+ "trace": [
+  [
+   250,
+   0,
+   0
+  ],
+  [
+   500,
+   1,
+   1
+  ],
+  [
+   750,
+   1,
+   2
+  ],
+  [
+   1000,
+   1,
+   3
+  ],
+  [
+   1250,
+   2,
+   4
+  ],
+  [
+   1500,
+   2,
+   5
+  ],
+  [
+   1750,
+   2,
+   6
+  ],
+  [
+   2000,
+   2,
+   7
+  ],
+  [
+   2250,
+   2,
+   8
+  ],
+  [
+   2500,
+   2,
+   9
+  ],
+  [
+   2750,
+   2,
+   9
+  ],
+  [
+   3000,
+   2,
+   9
+  ],
+  [
+   3250,
+   2,
+   9
+  ],
+  [
+   3500,
+   2,
+   9
+  ],
+  [
+   3750,
+   2,
+   9
+  ],
+  [
+   4000,
+   2,
+   9
+  ],
+  [
+   4250,
+   2,
+   9
+  ],
+  [
+   4500,
+   2,
+   9
+  ],
+  [
+   4750,
+   2,
+   9
+  ],
+  [
+   5000,
+   2,
+   9
+  ],
+  [
+   5250,
+   2,
+   9
+  ],
+  [
+   5500,
+   2,
+   9
+  ],
+  [
+   5750,
+   2,
+   9
+  ],
+  [
+   6000,
+   2,
+   9
+  ]
+ ],
+ "rows": [
+  {
+   "id": "TS_a_fire_beside_tar_not_at_once",
+   "status": "PASS",
+   "cls": "",
+   "detail": "probe tar unlit right after the fire beside it spawned"
+  },
+  {
+   "id": "TS_b_tar_sheet_creeps",
+   "status": "PASS",
+   "cls": "",
+   "detail": "tar front reached square 3 in 6000 ticks (square 2 at 500)"
+  },
+  {
+   "id": "TS_c_tar_no_sooner_than_grass",
+   "status": "PASS",
+   "cls": "",
+   "detail": "square 10: tar at None, grass at 2500 (ticks after the light; None = not reached in 6000)"
+  }
+ ],
+ "finished": 1797019122.2463439
+}
