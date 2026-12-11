@@ -11,14 +11,20 @@ EXPLORED, so build it after the counting runs of a visit). Signs and the grid ke
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scenes"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "scenes"))
+sys.path.insert(0, HERE)   # the 0.2.0 walk members (wk_*.py, walk_v020.py)
 import dense  # noqa: E402
 import dn_turn_north as D  # noqa: E402
 
 SCENARIO = "walk_turn_north"
 # the red sky joins his walk (Conductor act ct_000614, 2026-12-04: how red the whole sky goes is his call at the walk):
-# sc_red_sun's broad pall aloft warms the walk map's one sky from +900 and clears after +4800 (its fixture schedule)
-MEMBERS = D.MEMBERS + ("sc_red_sun",)
+# sc_red_sun's broad pall aloft warms the walk map's one sky from +900 and clears after +4800 (its fixture schedule).
+# Ignition 0.2.0 (2026-12-11): wk_incoming_fire takes sc_incoming_fire_upwind's place (same size and order, so the
+# allocator keeps every 0.1.0 station where it was), and five walk members stage the other new bars after them
+# (walk_v020.py: their triggers act before the +600 save; none places a wind of its own)
+MEMBERS = tuple("wk_incoming_fire" if m == "sc_incoming_fire_upwind" else m for m in D.MEMBERS) + (
+    "sc_red_sun", "wk_blast", "wk_fire_sense", "wk_foam_path", "wk_fire_start_mark", "wk_ash_storm")
 BIG_MAP = True
 MARGIN = D.MARGIN
 EARLY_LOOK = {"tick": 600, "save": "IGNITION_0.1.0_WALK"}
