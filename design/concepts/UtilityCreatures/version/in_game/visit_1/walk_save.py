@@ -214,7 +214,12 @@ class V_LiveWrap(object):
 
 
 def _saves_dir():
-    """The game's Saves folder, as reviewmap.saves_stat reads it (Windows side under python.exe)."""
+    """The game's Saves folder, as reviewmap.saves_stat reads it (Windows side under python.exe). A named game
+    (`game_instance.py env ArchSmall` exports RM_GAME_USERDATA, carried by WSLENV) keeps its own Saves; USERPROFILE's
+    LocalLow is ArchBig's, so a save on ArchSmall was stat'ed in the wrong folder (visit 3, 2026-12-11)."""
+    own = os.environ.get("RM_GAME_USERDATA")
+    if own:
+        return os.path.join(own, "Saves")
     return os.path.join(os.environ.get("USERPROFILE", ""), "AppData", "LocalLow", "Ludeon Studios", "RimWorld by Ludeon Studios", "Saves")
 
 

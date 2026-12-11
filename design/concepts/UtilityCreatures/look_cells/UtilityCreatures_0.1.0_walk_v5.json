@@ -1,0 +1,30 @@
+{
+ "cells": {
+  "C1": {
+   "hash": "a0081a42ed83d696ed4ec855c136f4f18b059867d13f20d99478afeadec89038",
+   "name": "Clear trees"
+  },
+  "C2": {
+   "hash": "a0081a42ed83d696ed4ec855c136f4f18b059867d13f20d99478afeadec89038",
+   "name": "Dig a pit"
+  },
+  "C3": {
+   "hash": "3bb21f28dcf78a512f0b6e4f9dfb3d9c729f0d7785d68af0710691717caceae5",
+   "name": "Refused at the drag"
+  },
+  "C4": {
+   "hash": "b2696627f5cdc50e22fdbe0fdee7c3332eb05e8b03ce6cbde4153bec7c99a3fc",
+   "name": "The button and the Animals tab"
+  },
+  "N1": {
+   "hash": "00a7902f3724f5fa8b3c1ede9d4529c15d425039bc2d6ffa26eef617e4b7a9f4",
+   "name": "Left to nature"
+  },
+  "S1": {
+   "hash": "54e690d1135fb360a2a16b10166710acf1b5d61fc07311405c509ef629ead47f",
+   "name": "Mod Settings"
+  }
+ },
+ "save": "UtilityCreatures_0.1.0_walk_v5",
+ "staged_at": "2026-12-11T08:26:33-08:00"
+}
