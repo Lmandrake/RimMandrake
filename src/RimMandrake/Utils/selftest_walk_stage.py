@@ -887,6 +887,45 @@ def t_despite_hold_stages_under_a_pipe_hold():
                       "applies=%s stops=%s launches=%s" % (applies, stops, launches))
 
 
+def t_a_load_window_is_answered_before_the_captures():
+    """ArchSmall 2026-12-11: VEF's "New faction" dialog covered all 34 captures and the stage still said READY. A known
+    load window is answered ('Do nothing') before the labels and captures; an unknown force-pause window is NOT READY."""
+    def game(windows):
+        inner = _fake_label_game([], [], [], stop_at="jawa/clear_ui")
+        clicks = []
+
+        def call(tool, **kw):
+            if tool == "jawa/window_list_close":
+                return {"success": True, "windows": [dict(w) for w in windows]}
+            if tool == "rimworld/get_ui_layout":
+                return {"success": True, "surfaces": [{"type": w["type"], "children": [
+                    {"label": "Spawn", "targetId": "spawn-%s" % w["ID"]},
+                    {"label": "Do nothing", "targetId": "nothing-%s" % w["ID"]}]} for w in windows[:1]]}
+            if tool == "rimworld/click_ui_target":
+                clicks.append(kw.get("targetId"))
+                if kw.get("targetId", "").startswith("nothing-"):
+                    windows[:] = [w for w in windows if "nothing-%s" % w["ID"] != kw["targetId"]]
+                return {"success": True}
+            return inner(tool, **kw)
+        return call, clicks
+
+    job = {"do": "stage", "action": "load", "save": "S", "stations": LB_CFG["stations"], "mod": "M", "labels": []}
+    wins = [{"type": "VEF.Factions.Dialog_NewFactionSpawning", "ID": 7, "forcePause": True, "optionalTitle": "New faction"}]
+    call, clicks = game(wins)
+    res = _run_stage(job, call)
+    check("a_faction_dialog_is_answered_do_nothing_before_the_captures",
+          res.get("step") is None and res.get("load_windows") == ["Dialog_NewFactionSpawning -> Do nothing"]
+          and clicks == ["nothing-7"] and not wins, "res=%s clicks=%s" % (res, clicks))
+    stuck = [{"type": "SomeMod.Dialog_Unknown", "ID": 9, "forcePause": True, "optionalTitle": "?"}]
+    call2, clicks2 = game(stuck)
+    res2 = _run_stage(job, call2)
+    check("an_unknown_window_over_the_map_is_not_ready",
+          res2.get("step") == "windows" and "Dialog_Unknown" in str(res2.get("why")) and not clicks2, "res=%s" % res2)
+    call3, _ = game([])
+    res3 = _run_stage(job, call3)
+    check("no_window_no_answer", res3.get("step") is None and res3.get("load_windows") == [], "res=%s" % res3)
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -898,6 +937,7 @@ def main():
               t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,
               t_a_rebuild_keeps_the_save_its_scene_wrote,
               t_each_station_gets_a_label, t_an_older_sign_restating_a_station_is_replaced,
+              t_a_load_window_is_answered_before_the_captures,
               t_a_label_can_be_put_where_it_does_not_cover_a_neighbour, t_a_label_holds_look_test_now_and_open,
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,

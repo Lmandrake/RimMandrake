@@ -23,8 +23,9 @@ namespace RimMandrake.FlowWorks.Machinery
         /// <summary>State read: variant planes printed since load (probe / live look).</summary>
         public static int printed;
 
-        private static bool Prefix(Graphic_Linked __instance, SectionLayer layer, Thing thing, float extraRotation)
+        private static bool Prefix(Graphic_Linked __instance, SectionLayer layer, Thing thing, float extraRotation, bool __runOriginal)
         {
+            if (!__runOriginal) return false;   // an earlier prefix printed this cell (Patch_Pipe_FollowPit at a pit): no second picture
             if (!RM_MachinerySettings.pipeStraightVariants || thing == null || extraRotation != 0f || !thing.Spawned
                 || !RM_LiquidNet.IsPipe(thing)) return true;
             Graphic sub = __instance.SubGraphic;

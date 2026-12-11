@@ -163,6 +163,7 @@ REVIEWED = {
     "src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs::cache": "graphic cache keyed by (Graphic, look stage): Graphic objects are GraphicDatabase assets that outlive games; a pure function of its key, no game ids",
     # FlowWorks, triaged by STATIC_STATE_FIX_RELOAD_TICK_MEMOS (2026-10-26)
     "src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeStraightVariantsDraw.cs::mats": "material cache keyed by (Texture2D, Material) asset objects, never game ids; assets outlive games",
+    "src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitDraw.cs::shaded": "material cache keyed by (Material asset, shade step), never game ids; assets outlive games (pipe_follows_pit_floor_and_wall picture)",
     "src/RimMandrake/FlowWorks/Source/Rivers/RM_Weir.cs::foam": "material cache keyed by frame/variant/alpha; pure function of its key",
     "src/RimMandrake/FlowWorks/Source/RM_Shovels.cs::cacheTick": "per-pawn-per-tick FindShovelFor memo, invalidated when cacheGame != Current.Game",
     "src/RimMandrake/FlowWorks/Source/RM_Shovels.cs::cacheFound": "with cacheTick; also re-checked Spawned and on the pawn's map before reuse",

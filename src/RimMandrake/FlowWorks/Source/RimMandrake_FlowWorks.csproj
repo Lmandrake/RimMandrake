@@ -377,6 +377,7 @@
     <Compile Include="Machinery\RM_BuriedPipe.cs" />
     <Compile Include="Machinery\RM_PipeAtPitMath.cs" />
     <Compile Include="Machinery\RM_PipeAtPit.cs" />
+    <Compile Include="Machinery\RM_PipeAtPitDraw.cs" />
     <Compile Include="Machinery\RM_PoolIntakeMath.cs" />
     <Compile Include="Machinery\RM_PoolIntake.cs" />
     <Compile Include="Machinery\RM_DeckCollapseLinesMath.cs" />

@@ -26,6 +26,8 @@ The steps, each timed and printed as one `step` line:
             else, or with --rebuild, its `rebuild` steps run and the result is saved as a new keeper.
   hostiles  jawa/kill_hostiles (corpses too), then a read: 0 hostile pawns.
   pause     paused, and the tick does not move over 2 s.
+  windows   each load window answered by quiet_site's modal broker (VEF's new-faction dialog: 'Do nothing'); a window
+            still open over the map is NOT READY, since it would cover every capture.
   labels    one jawa/review_label label per station, tag walk_station: STATION <n>: <NAME>, then LOOK (`look`), TEST NOW
             (`test_now`) and OPEN (each deciding test-table row that is not PASS, and `open`); the save READY names gets
             them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
@@ -1058,6 +1060,14 @@ def _stage(job, call, res, step):
             fail("pause", "ticksGame %s -> %s over 2 s" % (a, b), blind=a is None)
         res["tick"] = b
         step("pause", "paused at tick %s" % b)
+        # a window over the map spoils every capture (ArchSmall 2026-12-11: VEF's "New faction: Rough outlander union" covered
+        # all 34 station pictures and the stage still said READY). VEF opens them a few frames after the load, so they are
+        # answered here, after the 2 s pause read, each with its one approved answer (quiet_site.MODAL_HANDLERS)
+        answered, left = answer_load_windows(call)
+        res["load_windows"] = answered
+        if left:
+            fail("windows", "a window still covers the map: %s" % "; ".join(left))
+        step("windows", "answered %d load window(s)" % len(answered) if answered else "no load window open")
         labels = (job.get("labels") or []) + (job.get("signposts") or [])
         if labels:
             _place_labels(labels, call, res, fail)
@@ -1123,6 +1133,25 @@ def _stage(job, call, res, step):
 
 class _Done(Exception):
     pass
+
+
+def answer_load_windows(call):
+    """-> (answered, left): each known load window (quiet_site.MODAL_HANDLERS: VEF's Dialog_NewFactionSpawning -> 'Do
+    nothing', the save's world stays as it is) answered, and what still covers the map (an unknown force-pause window, or
+    a handler that failed). The same broker as scene.py's load settle."""
+    md = os.path.join(HERE, "modcheck")
+    if md not in sys.path:
+        sys.path.append(md)
+    import quiet_site
+
+    class _Hands(object):
+        def call(self, tool, **args):
+            return call(tool, **args)
+
+    qs = quiet_site.QuietSite(_Hands(), controls=["modal_broker"])
+    got = qs.modals()
+    answered = ["%s -> %s" % (h["type"].rsplit(".", 1)[-1], h["handler"].split(" ", 1)[-1]) for h in got["handled"]]
+    return answered, list(qs.problems)
 
 
 def superseded_signs(listed, labels):
