@@ -11,6 +11,7 @@ Driver: RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_THREE_RUN_THREE (detached, BEN
 - 8:30 PM: walk save FLOWWORKS_WALK_V020_VISIT3_20261210 staged, but it carried jawaBenchTuned/jawaBenchSaveDirty True and an 'OVERLAY settings' stamp on every capture: sc_tar_sheet_fire's settings set had tainted the process. Deleted on Steve2 and ArchSmall; Steve2 restarted; WATER_ONE_SURFACE_LIVE rerun on the fresh process (PASS, 8:43 PM); walk restaged as FLOWWORKS_WALK_V020_VISIT3_CLEAN_20261210 (no marks). Guard added so this cannot pass again: walk_twins.py refuses a tuned walk save (d2b5208125, test red 27/34 before, 34/34 after; the fresh reader repaired it further in 69f6c5ab64: marks read only under <game>, a truncated save is could-not-look).
 - 8:47 PM: sc_canal_film_crops on tier flowworks (13 mods, fresh process) failed only FILM_no_new_error_line again: a vanilla OrbitalTraderArrival fired during the advance and Book.GenerateBook logged 'Research book had no valid projects' (no FlowWorks frame). Class SITE: the calm site load resets the storyteller. Scene repaired (e5f13d90bc: storyteller held off for the scene's advance only, restored on exit); planted fault film_off (plants/sc_canal_film_crops_film_off.patch) read FAIL rc 1, the real build PASS rc 0 (8:54 PM); red-seen recorded; repaired_check look LOOK-FlowWorks-repaired_check-1-809aa8 sealed PASS. The 19:05 lane row and the 20:47 row are classed APPARATUS FAULT / SITE; the 19:48 row (28-mod list a lane job left) is APPARATUS FAULT, not on the tier.
 - 8:59 PM: Steve2 bridge released.
+- 9:19 PM: maturation.py next refused sc_ladder_weight and sc_tank_port_first_hose: the scene verdict ledger read ZERO, because the Steve2 receipts carried no map kind (the fixtures' made stage files, scratch/scene_stages/made/*.json, were not copied to SteveDesktop with the saves). APPARATUS FAULT of this run's copy, not the mod. Stage files copied; both scenes rerun on ArchSmall (free; swapped to tier flowworks_list, exact; fresh process) at 9:27 PM: both SUCCESS, receipts map_kind colony, untainted, RELEASE. ArchSmall left on flowworks_list.
 
 ## Failures and what was done
 - sc_canal_film_crops: SITE (storyteller incident during the scene). Repaired e5f13d90bc, planted FAIL and real PASS shown, look PASS. No mod fault.
@@ -19,7 +20,7 @@ Driver: RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_THREE_RUN_THREE (detached, BEN
 
 ## Owed cases
 - WATER_ONE_SURFACE_LIVE: PASS on a fresh untuned process (8:43 PM, evidence/WATER_ONE_SURFACE_LIVE_20261210T204308.log).
-- sc_ladder_weight: PASS (8:21 PM). sc_tank_port_first_hose: PASS (8:22 PM). sc_tar_sheet_fire: PASS (8:24 PM). All on tier flowworks_list, Steve2.
+- sc_ladder_weight and sc_tank_port_first_hose: PASS on Steve2 (8:21, 8:22 PM) but counted for no bar (no map kind); PASS again on ArchSmall (9:27, 9:28 PM) with receipts that count. sc_tar_sheet_fire: PASS (8:24 PM, Steve2). All on tier flowworks_list.
 - sc_canal_film_crops: PASS after the SITE repair (8:54 PM), shown both ways.
 - Raid scenes stay paused (raid_pause); none is among the 39.
 
