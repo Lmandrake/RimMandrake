@@ -1352,8 +1352,9 @@ def lane_hold(iid, it, takes=None):
     it: a model.Item or a lane facts dict. work_router.plan reads this function, so its wait and the lane's reason are
     one text (boundary a-ticket-the-lane-holds-is-a-plan-wait-with-the-lanes-reason)."""
     import codex_lane as CL
-    if str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
-        return CL.STAGE3_WHY
+    held = CL.dispatch_owned(iid, it)       # a Stage 3 build, or any other item the Dispatch step filed and starts
+    if held:
+        return held
     own = _filer_owns(it)
     if own:
         return own
@@ -2188,8 +2189,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if claimed:
             put("claimed", "%s and no lane run is on it" % claimed)
             continue
-        if str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
-            # A Stage 3 build is maturation_dispatch's, ordered or not: one with no provider order (a fixture mod's ticket,
+        if CL.dispatch_owned(iid, it):
+            # A Stage 3 build is maturation_dispatch's, ordered or not, and so is every other item its Dispatch step
+            # filed (a steward run, RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_RUN_FOUR): one with no provider order (a fixture mod's ticket,
             # a build that outlived its stage) never reaches the lane's gates, where it read bundle_hold for 30 min and
             # would have started a Claude Work run (RIMMANDRAKE_STOP_SELFTEST_FILING_FIXTURE_MOD_TICKET_IN_LIVE_LEDGER)
             put("ordered", lane_hold(iid, it))
@@ -2206,7 +2208,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             pk = SC.check_facts(dict(it, blocked=False), now)
         if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
             routes = facts.get("router_routes")
-            if routes is not None and str(iid).startswith(CL.MATURATION_BUILD_PREFIX):
+            if routes is not None and CL.dispatch_owned(iid, it):
                 # a Stage 3 build is the mod pipeline's (maturation_dispatch sends it past the mod's gates): the lane
                 # never starts one, bound or not; bound, its wait is the plan's text (lane_hold)
                 put("ordered", lane_hold(iid, it))

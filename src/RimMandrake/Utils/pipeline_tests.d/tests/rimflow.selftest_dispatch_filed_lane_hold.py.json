@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_filed_lane_hold.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/list_shape.py"
+  ],
+  "_why": "no ticket lane starts an item the Dispatch step filed (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_RUN_FOUR)"
+}

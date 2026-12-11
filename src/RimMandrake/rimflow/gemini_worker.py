@@ -293,6 +293,9 @@ SCOPE_REFUSALS = (
 # A Stage 3 build ticket of the Maturation Pipeline (maturation_dispatch.item_id). It is filed with provider=gemini and
 # no outcome check, and the tick sends it as a whole job; the marked-ticket pass leaves it (no claim, no hand-back).
 MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
+# every item maturation_dispatch files is spawned from this item, and the Dispatch step starts each itself (codex_lane.
+# DISPATCH_ITEM; RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_RUN_FOUR)
+DISPATCH_ITEM = "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE"
 
 FACTION_RX = re.compile(r"\b(?:faction\s+work|RimUtinni|UtinniPatches|tribes\s+sleep|faction\s+def|factions?\s+mod)\b", re.I)
 
@@ -1991,6 +1994,9 @@ def select_marked_tickets(events, claims_records, hands_off_globs=(), held_mods=
             continue
         if it.id.startswith(MATURATION_BUILD_PREFIX):
             skipped.append((it, "a Maturation Pipeline build ticket: the tick sends it as a whole job"))
+            continue
+        if getattr(it, "caused_by", None) == DISPATCH_ITEM:
+            skipped.append((it, "filed by the Maturation Pipeline's Dispatch step, which starts it itself"))
             continue
         if not (getattr(it, "effect", None) or "").strip():
             # The router orders such a ticket to Gemini as a whole job that writes its check first (codex_lane.py

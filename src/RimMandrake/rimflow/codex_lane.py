@@ -90,6 +90,24 @@ MATURATION_BUILD_PREFIX = "RIMMANDRAKE_AUTOBUILD_"
 STAGE3_WHY = ("a Stage 3 build: maturation_dispatch sends it past the mod's gates when the mod's stage runs; no ticket "
               "lane starts it")
 DESKTOP_TAKE_WHY = "the Work Desktop worker holds it (an open take in %s)" % DESKTOP_CLAIMS
+# The item maturation_dispatch.file_and_publish files every one of its own items under (`spawn --from`; its ITEM). The
+# Dispatch step files each and launches it itself (a steward, a blind judge, an in-game driver, a repair run): a lane that
+# starts one races that launch. On 2026-12-10 the router's plan sent the steward item
+# RIMMANDRAKE_ROUTE_UTILITYCREATURES_VISIT_ONE_FAILURES_BACK to Gemini 37 s after its filing, with an empty brief, and the
+# Dispatch step's own launch was refused as a fault of form (RIMMANDRAKE_REPAIR_UTILITYCREATURES_FORM_REFUSAL_AT_THE_RUN_FOUR).
+DISPATCH_ITEM = "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE"
+DISPATCH_FILED_WHY = ("filed by the Maturation Pipeline's Dispatch step (maturation_dispatch.file_and_publish), which "
+                      "launches it itself; no ticket lane starts it")
+
+
+def dispatch_owned(iid, it):
+    """-> why no ticket lane starts this item because the Maturation Pipeline's Dispatch step files and starts it (a Stage
+    3 build: STAGE3_WHY; any other item whose caused_by is DISPATCH_ITEM: DISPATCH_FILED_WHY), else None. it: a lane facts
+    dict or a model.Item (None reads as no parent)."""
+    if str(iid).startswith(MATURATION_BUILD_PREFIX):
+        return STAGE3_WHY
+    cb = it.get("caused_by") if isinstance(it, dict) else getattr(it, "caused_by", None)
+    return DISPATCH_FILED_WHY if cb == DISPATCH_ITEM else None
 GEMINI_JOB_GIB = 2.0
 GEMINI_LOW_AVAILABLE_GIB = 16.3
 GEMINI_KINDS = ("gemini", "gemini-review")
@@ -694,8 +712,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive, gemini=None, lea
             continue
         if iid in (facts.get("bundle_recovery_items") or ()):
             continue
-        if str(iid).startswith(MATURATION_BUILD_PREFIX) and not recs.get(iid):
-            continue        # a Stage 3 build is maturation_dispatch's: the lane starts none (STAGE3_WHY), ordered or not
+        if dispatch_owned(iid, it) and not recs.get(iid):
+            continue        # the Dispatch step's own item (a Stage 3 build, a steward, ...): the lane starts none, ordered or not
         if facts.get("router_routes") is not None:
             continue        # router.binds: the plan gives each ready ticket its route (list_dispatch.router_check)
         # The provider order otherwise masks the ticket's own park in the Claude starter's reading.
@@ -2106,6 +2124,8 @@ def desktop_refuses(iid, it):
         return "it takes offline work only (this ticket needs %s)" % it.get("needs")
     if str(iid).startswith(MATURATION_BUILD_PREFIX):
         return "it takes no Stage 3 build"
+    if dispatch_owned(iid, it):
+        return "it takes no item the Maturation Pipeline's Dispatch step filed (that step starts it)"
     if mw.get("unreadable"):
         return "it takes no ticket whose mod could not be read"
     if mod_item(it) or mw.get("names") or str(it.get("home") or "").startswith("game:"):
@@ -2134,7 +2154,7 @@ def gemini_order_fit(iid, it, rec, now, with_check=False):
             return False
     elif it.get("effect"):
         return False
-    if str(iid).startswith(MATURATION_BUILD_PREFIX) or (it.get("needs") or "offline") != "offline":
+    if dispatch_owned(iid, it) or (it.get("needs") or "offline") != "offline":
         return False
     if it.get("claimed") or gemini_park(it, now):
         return False
