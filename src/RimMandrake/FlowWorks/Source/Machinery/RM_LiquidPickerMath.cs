@@ -121,6 +121,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			public int Capacity;
 			public int InFlowPerDay;
 			public int OutFlowPerDay;
+			public string OutFlowLiquid; // actual liquid when supplied by a transfer meter
 		}
 
 		public sealed class NetworkPanelModel
@@ -152,18 +153,16 @@ namespace RimMandrake.FlowWorks.Machinery
 						model.StockByLiquid[ep.StoredLiquid] = cur + ep.StoredUnits;
 					}
 					string flowKey = !string.IsNullOrEmpty(ep.ChosenLiquid) ? ep.ChosenLiquid : ep.StoredLiquid;
-					if (!string.IsNullOrEmpty(flowKey))
+					if (!string.IsNullOrEmpty(flowKey) && ep.InFlowPerDay > 0)
 					{
-						if (ep.InFlowPerDay > 0)
-						{
-							model.InFlowByLiquid.TryGetValue(flowKey, out int curIn);
-							model.InFlowByLiquid[flowKey] = curIn + ep.InFlowPerDay;
-						}
-						if (ep.OutFlowPerDay > 0)
-						{
-							model.OutFlowByLiquid.TryGetValue(flowKey, out int curOut);
-							model.OutFlowByLiquid[flowKey] = curOut + ep.OutFlowPerDay;
-						}
+						model.InFlowByLiquid.TryGetValue(flowKey, out int curIn);
+						model.InFlowByLiquid[flowKey] = curIn + ep.InFlowPerDay;
+					}
+					string outKey = ep.OutFlowLiquid ?? flowKey;
+					if (!string.IsNullOrEmpty(outKey) && ep.OutFlowPerDay > 0)
+					{
+						model.OutFlowByLiquid.TryGetValue(outKey, out int curOut);
+						model.OutFlowByLiquid[outKey] = (int)Math.Min(int.MaxValue, (long)curOut + ep.OutFlowPerDay);
 					}
 				}
 			}

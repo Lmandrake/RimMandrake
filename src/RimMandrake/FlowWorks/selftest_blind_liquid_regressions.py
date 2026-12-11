@@ -47,10 +47,19 @@ class LiquidRegressions(unittest.TestCase):
         self.assertIn("model.InFlowByLiquid", panel)
         self.assertIn("model.OutFlowByLiquid", panel)
 
+    def test_panel_reads_committed_dump_outflows(self):
+        net = source("Machinery/RM_LiquidNet.cs")
+        drain = method(net, "void DumpDrain(")
+        for outcome in ("gm", "mv"):
+            self.assertIn(f"RecordDumpFlow(port, liquid, {outcome}.Moved)", drain)
+        panel = method(source("Machinery/RM_NetworkMonitor.cs"), " BuildModelFor(")
+        self.assertIn("RM_LiquidNet.RecentDumpFlow(port)", panel)
+
     def test_hose_choice_scribed_and_consumed(self):
         def check(hose):
-            self.assertIn('Scribe_Defs.Look(ref chosenLiquid, "rmOutflowLiquid")',
-                          method(hose, "void PostExposeData("))
+            self.assertRegex(method(hose, "void PostExposeData("),
+                             r'Scribe_Values\.Look\(ref freeEndRole,[^;]+;\s*'
+                             r'Scribe_Defs\.Look\(ref chosenLiquid, "rmOutflowLiquid"\);')
             self.assertIn("picked => chosenLiquid = picked", method(hose, " CompGetGizmosExtra("))
             net = source("Machinery/RM_LiquidNet.cs")
             self.assertIn("reel.chosenLiquid?.defName, liquid?.defName", net)
@@ -59,6 +68,10 @@ class LiquidRegressions(unittest.TestCase):
         check(hose)
         with self.assertRaises(AssertionError):
             check(hose.replace('Scribe_Defs.Look(ref chosenLiquid, "rmOutflowLiquid");', ''))
+        with self.assertRaises(AssertionError):
+            check(hose.replace('Scribe_Defs.Look(ref chosenLiquid, "rmOutflowLiquid");',
+                               'if (Scribe.mode == LoadSaveMode.Saving) '
+                               'Scribe_Defs.Look(ref chosenLiquid, "rmOutflowLiquid");'))
 
 
 if __name__ == "__main__":

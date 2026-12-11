@@ -962,6 +962,37 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>State read (probe, selftests): units Dump tanks drained out of Outflow ends this session.</summary>
 		public static int DumpedUnits;
 
+		private sealed class DumpFlow
+		{
+			public IntVec3 End;
+			public int Tick;
+			public string Liquid;
+			public int Units;
+		}
+
+		private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CompHoseReel, DumpFlow> dumpFlows =
+			new System.Runtime.CompilerServices.ConditionalWeakTable<CompHoseReel, DumpFlow>();
+
+		private static void RecordDumpFlow(RM_NetPort port, LiquidDef liquid, int units)
+		{
+			var flow = dumpFlows.GetValue((CompHoseReel)port.Reel, _ => new DumpFlow());
+			flow.End = (IntVec3)port.Cell;
+			flow.Tick = Find.TickManager.TicksGame;
+			flow.Liquid = liquid.defName;
+			flow.Units = units;
+		}
+
+		/// <summary>Committed discharge in the latest settle window. Pump transfers have their own meter.</summary>
+		internal static (string liquid, int units) RecentDumpFlow(RM_NetPort port)
+		{
+			if (port.Reel is CompHoseReel reel && dumpFlows.TryGetValue(reel, out DumpFlow flow)
+				&& port.Cell is IntVec3 end && end == flow.End && Find.TickManager.TicksGame - flow.Tick < RM_PumpMath.CycleTicks)
+			{
+				return (flow.Liquid, flow.Units);
+			}
+			return (null, 0);
+		}
+
 		/// <summary>Settle step 3 (rev 2 §3.2, §3.5, build step L7): every Dump tank drains slowly, with no pump, out of the Outflow
 		/// ends on its networks (reel-id order; an end takes one drain per settle): a whole level into a channel cell that can take
 		/// it, or up to DumpUnitsPerCycle onto dry ground as a cleanable spill (RM_LiquidNetKernel.DumpTake). A blocked end (full or
@@ -1017,6 +1048,7 @@ namespace RimMandrake.FlowWorks.Machinery
 									CreditRoute(map, route, liquid, gm.Moved, RM_PumpMath.CycleTicks, FillFrom(tank, liquid));   // credit site: gravity overflow
 									left -= gm.Moved;
 									usedEnds.Add(port);
+									RecordDumpFlow(port, liquid, gm.Moved);
 									DumpedUnits += gm.Moved;
 								}
 							}
@@ -1036,6 +1068,7 @@ namespace RimMandrake.FlowWorks.Machinery
 							CreditRoute(map, route, liquid, mv.Moved, RM_PumpMath.CycleTicks, FillFrom(tank, liquid));   // credit site: dump drain
 							left -= mv.Moved;
 							usedEnds.Add(port);
+							RecordDumpFlow(port, liquid, mv.Moved);
 							DumpedUnits += mv.Moved;
 						}
 					}

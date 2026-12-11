@@ -97,6 +97,22 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("network panel fountain and hose ends", bad, 0, n, first);
             });
 
+            Case("LiquidPicker_panel_attributes_measured_hose_discharge", () =>
+            {
+                const string Water = "RM_Liquid_FreshWater", Fuel = "RM_Liquid_Chemfuel";
+                var unset = RM_LiquidPickerMath.HoseEndpoint(1, "Unset reel", null);
+                unset.OutFlowLiquid = Water;
+                unset.OutFlowPerDay = 100;
+                var configured = RM_LiquidPickerMath.HoseEndpoint(2, "Configured reel", Fuel);
+                configured.OutFlowLiquid = Water;
+                configured.OutFlowPerDay = 200;
+                var panel = RM_LiquidPickerMath.BuildPanelModel(true, true, new[] { unset, configured });
+                Assert(panel.OutFlowByLiquid.TryGetValue(Water, out int total) && total == 300,
+                    "committed water from both hoses must appear in the water total");
+                Assert(!panel.OutFlowByLiquid.ContainsKey(Fuel) && panel.Endpoints[1].ChosenLiquid == Fuel,
+                    "the displayed choice must not relabel the measured discharge");
+            });
+
             Case("LiquidPicker_routing_reserve_split_join_and_panel_sweep", () =>
             {
                 int bad = 0, n = 0;

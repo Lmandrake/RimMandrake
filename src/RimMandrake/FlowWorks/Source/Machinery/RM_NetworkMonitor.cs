@@ -233,7 +233,11 @@ namespace RimMandrake.FlowWorks.Machinery
 				{
 					// a hose's Outflow end: its reel is the thing the panel names and changes
 					if (port.Role != RM_FreeEndRole.Outflow || !(port.Reel is Hose.CompHoseReel reel) || reel.parent == null || !reel.parent.Spawned || !seen.Add(reel.parent.thingIDNumber)) continue;
-					endpoints.Add(RM_LiquidPickerMath.HoseEndpoint(reel.parent.thingIDNumber, reel.parent.LabelShortCap, reel.chosenLiquid?.defName));
+					var endpoint = RM_LiquidPickerMath.HoseEndpoint(reel.parent.thingIDNumber, reel.parent.LabelShortCap, reel.chosenLiquid?.defName);
+					var flow = RM_LiquidNet.RecentDumpFlow(port);
+					endpoint.OutFlowLiquid = flow.liquid;
+					endpoint.OutFlowPerDay = (int)Math.Min(int.MaxValue, (long)flow.units * (GenDate.TicksPerDay / RM_PumpMath.CycleTicks));
+					endpoints.Add(endpoint);
 				}
 			}
 			var model = RM_LiquidPickerMath.BuildPanelModel(RM_MachinerySettings.networkMonitorEnabled, true, endpoints);
