@@ -213,6 +213,41 @@ class RangeTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault, 'SITE:.*opening_front'):
             R.visit(OpeningFireGame(), spec(), 'same', record, 'quiet')
 
+    def test_bay_aliases_survive_save_compression_without_importing_other_bays(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        import range_live
+        import scene_names
+
+        session = SimpleNamespace(_aliases={'earlier_wall': 'no-longer-present'}, _receipt=Mock(), run=Mock())
+        driver = range_live.LibraryDriver(session, spec())
+        granite = dict(id='Granite42', defName='Granite', x=4, z=5, spawned=True)
+        granite['def'] = granite.pop('defName')
+        reloaded = dict(granite, id='Granite65')
+        by_tool = {
+            'jawa/list_things': {'isCompleteList': True, 'things': [granite]},
+            'jawa/get_defs': {'defs': [{'defName': 'Granite', 'found': True, 'fields': {'saveCompressible': True}}]},
+        }
+        driver.call = lambda tool, **args: by_tool[tool]
+
+        def stage(_session, _bay):
+            session._aliases.update(rock='Granite42', pawn='Human17')
+            return {'stage': 'data'}
+
+        driver.module = Mock(return_value=SimpleNamespace(stage=stage, read=Mock(return_value={})))
+        bay = driver.bays['quiet']
+        staged = driver.stage(spec()['scenes'][0], bay)
+        self.assertEqual(staged['aliases'], {'rock': 'Granite42', 'pawn': 'Human17'})
+        by_tool['jawa/list_things']['things'] = [reloaded]
+        with patch.object(scene_names, '_bind') as bind:
+            driver.read(spec()['scenes'][0], staged)
+            self.assertEqual(session._aliases, {'rock': 'Granite65', 'pawn': 'Human17'})
+            self.assertEqual(set(bind.call_args.args[2]), {'rock', 'pawn'})
+            by_tool['jawa/list_things']['things'].append(dict(reloaded, id='Granite66'))
+            with self.assertRaisesRegex(R.RangeFault, 'rock.*2'):
+                driver.read(spec()['scenes'][0], staged)
+            self.assertEqual(bind.call_count, 1)
+
     def test_changed_loaded_defs_refuse_before_old_load(self):
         from types import SimpleNamespace
         from unittest.mock import Mock

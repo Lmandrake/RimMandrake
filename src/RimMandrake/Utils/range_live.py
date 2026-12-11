@@ -408,15 +408,60 @@ class LibraryDriver:
             self.modules[name] = module
         return self.modules[name]
 
+    def bay_things(self, rect):
+        out = self.call('jawa/list_things', rect=','.join(map(str, rect)), limit=100000)
+        if out.get('isCompleteList') is not True:
+            raise R.RangeFault('range bay thing census truncated')
+        return out['things']
+
     def stage(self, scene, bay):
+        before = set(self.s._aliases)
         data = self.module(scene).stage(self.s, bay)
-        return dict(data=data, aliases=dict(self.s._aliases))
+        aliases = {name: value for name, value in self.s._aliases.items() if name not in before}
+        rect = bay['rect']
+        ids = {value for alias in aliases.values() for value in (alias if isinstance(alias, list) else [alias])}
+        things = {row['id']: row for row in self.bay_things(rect) if row['spawned'] and row['id'] in ids} if ids else {}
+        defs = sorted({'ThingDef/' + row['def'] for row in things.values()})
+        compressible = set()
+        for at in range(0, len(defs), 100):
+            batch = defs[at:at+100]
+            out = self.call('jawa/get_defs', defs=';'.join(batch), fields='saveCompressible', limit=100)
+            if (len(out.get('defs', [])) != len(batch)
+                    or any(row.get('found') is not True or type(row.get('fields', {}).get('saveCompressible')) is not bool
+                           for row in out.get('defs', []))):
+                raise R.RangeFault('range save compression flags unread for ' + ', '.join(batch))
+            compressible.update(row['defName'] for row in out['defs'] if row['fields']['saveCompressible'])
+        locators = {id_: [row['def'], row['x'], row['z']] for id_, row in things.items() if row['def'] in compressible}
+        return dict(data=data, aliases=aliases, rect=rect, compressed=locators)
+
+    def bind_saved_aliases(self, staged):
+        import scene_names
+
+        aliases = dict(staged['aliases'])
+        locators = staged.get('compressed', {})
+        if locators:
+            by_cell = {}
+            for thing in self.bay_things(staged['rect']):
+                if thing['spawned']:
+                    by_cell.setdefault((thing['def'], thing['x'], thing['z']), []).append(thing['id'])
+
+            def resolve(alias, original):
+                if original not in locators:
+                    return original
+                locator = locators[original]
+                matches = by_cell.get(tuple(locator), [])
+                if len(matches) != 1:
+                    raise R.RangeFault(f'{alias}: expected one save-compressed thing at {locator}, found {len(matches)}')
+                return matches[0]
+
+            aliases = {name: [resolve(name, id_) for id_ in value] if isinstance(value, list) else resolve(name, value)
+                       for name, value in aliases.items()}
+        self.s._aliases = aliases
+        if aliases:
+            scene_names._bind(self.s, self.s._receipt('range.bind'), list(aliases))
 
     def read(self, scene, staged):
-        import scene_names
-        self.s._aliases.update(staged['aliases'])
-        if staged['aliases']:
-            scene_names._bind(self.s, self.s._receipt('range.bind'), list(staged['aliases']))
+        self.bind_saved_aliases(staged)
         original = self.s.run
         original_call = getattr(self.s, '_call', None)
         def rehearsal_run(*args, **kwargs):
