@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-10-bundle-route-holds/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_bundle_route_holds.py"
+}

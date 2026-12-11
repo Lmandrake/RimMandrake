@@ -735,8 +735,20 @@ def _replace_gated(system, bid):
             store_write(dict(old, state="replaced", replaced_by=bid))
 
 
+def route_reader():
+    """-> the reader of Archmagi's routed whole-job claims (whole_jobs.route_holds) for a real launch, else None: a
+    throwaway store (RM_WORK_BUNDLE_DIR: a test or a simulation), a test process (store_dir's detection: a test that
+    mocks the store, selftest_workshop_intake, reached Archmagi over ssh) or a check at the door reads no live machine."""
+    if (os.environ.get("RM_WORK_BUNDLE_DIR") or os.environ.get("RM_UNDER_SELFTEST")
+            or os.environ.get("RM_DOOR_NO_LIVE_READS")
+            or os.path.basename(sys.argv[0] or "").startswith("selftest")):
+        return None
+    import whole_jobs
+    return whole_jobs.route_holds
+
+
 def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None, tests=None, launched_by=None,
-                  onboard=False):
+                  onboard=False, route_holds=None):
     """One bundle for `system`: refused (2, why) while another bundle of it is live; else the record is written, then
     the run starts. A member that a live detached run of its own item holds is left out (run_holds, record `left_out`);
     when every member is held, nothing launches (2, why). -> (0, record) | (1, record with launch_failed) | (2, why). For Workshop work, onboard allows testless members to enter intake.
@@ -744,6 +756,15 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
     now = time.time() if now is None else now
     if not members:
         return 2, "%s has no ready member" % system
+    # A routed whole job (Codex or Gemini) holds its ticket in Archmagi's lane records only, and its own ledger claim
+    # may land minutes later: read before the lock (an ssh read), and launch nothing when it cannot be read.
+    # route_holds: {member: why} reader (a test's); None reads route_reader()'s.
+    reader = route_holds if route_holds is not None else route_reader()
+    try:
+        routed = dict(reader(members)) if reader is not None else {}
+    except Exception as e:  # noqa: BLE001 - an unread claim is not a free ticket: nothing launches, the cause is named
+        return 2, "COULD NOT LOOK: the routed whole-job claims of %s could not be read (%s: %s)" % (
+            system, type(e).__name__, _one(str(e), 300))
     lk = _lock()
     try:
         from kind_bundles import run_kind
@@ -754,6 +775,8 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
         if system in live:
             return 2, "%s already has a live bundle, %s; one live bundle per system" % (system, live[system])
         held = run_holds(members)      # a hand launch cannot land between this read and the write
+        for member, route_why in routed.items():
+            held.setdefault(member, route_why)
         for live_system, bid in live.items():
             if kind or run_kind(live_system):
                 record = records.get(bid) or store_read(bid)

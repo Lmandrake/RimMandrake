@@ -256,6 +256,34 @@ def pickup(packet):
     return {"why": why}
 
 
+def route_holds(members, state=None):
+    """-> {member: why} for each of `members` that a routed whole job holds: Archmagi's Workshop lane records in the
+    states list_dispatch._codex_bundle_holds counts (queued, sent, built, landing, unknown), bundle members included.
+    `state`: those records (a test's); else read here on Archmagi, or asked of Archmagi elsewhere, where a run's routing
+    claim is invisible: SteveDesktop's tick bundled HARNESS_REPAIR_CAUSE_DE655A6A while a direct Gemini job held it
+    (RIMMANDRAKE_GATE_BUNDLE_LAUNCH_ON_UNPUBLISHED_GEMINI_CLAIM). Raises when the records cannot be read."""
+    want = list(dict.fromkeys(members))
+    if state is None:
+        if local_host() != ARCH:
+            got = request(ARCH, "held", {"items": want}).get("held")
+            if not isinstance(got, dict):
+                raise ValueError("Archmagi's held answer carries no held map")
+            return {m: str(got[m]) for m in want if m in got}
+        state = CL.saved_status().get("items") or {}
+    held, members_of = LD._codex_bundle_holds({"codex_lane": {"items": state}})
+    out = {}
+    for m in want:
+        if m not in held:
+            continue
+        lead = members_of[m][0] if m in members_of else m
+        rec = state.get(lead) or {}
+        prov = (rec.get("request") or {}).get("provider") or rec.get("kind") or "whole"
+        out[m] = "the routed %s whole job %s holds it (%s on Archmagi%s)" % (
+            prov, rec.get("unit") or rec.get("attempt") or lead, rec.get("state"),
+            "" if lead == m else ", a member of %s's bundle" % lead)
+    return out
+
+
 def owned_paths(iid, brief):
     import mod_work
 
@@ -879,7 +907,7 @@ def fleet_runs(since=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("room", "send", "withdraw", "runs", "end", "pickup"))
+    parser.add_argument("command", choices=("room", "send", "withdraw", "runs", "end", "pickup", "held"))
     command = parser.parse_args().command
     packet = json.load(sys.stdin)
     if command == "room":
@@ -890,6 +918,10 @@ def main():
         result = CL.receive_routed_end(packet)
     elif command == "pickup":
         result = pickup(packet)
+    elif command == "held":
+        if local_host() != ARCH:
+            parser.error("Archmagi owns the Workshop routing claims")
+        result = {"held": route_holds(packet["items"])}
     elif command == "withdraw":
         if local_host() != ARCH:
             parser.error("Archmagi owns the Workshop send lock")
