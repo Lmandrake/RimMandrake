@@ -10,45 +10,9 @@
    "planted (look_judge_calibration.py) one_m_pit_north_ladder_drawn: crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"); the look must pass the same bar"
   ]
  },
- "hash": "d171e5d89115427b",
- "last_attempt": {
-  "at": "2026-12-11T08:28:42Z",
-  "cases": "did not run: one_m_pit_north_ladder_drawn",
-  "exit": 0,
-  "out": "brim_pit_north_ladder_hidden                   expect refuse  got refuse    State read 'pit' at tick 0 (build saved:90b3c7081db2b0c2) says: cell [112, 102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]. In north_rim.png only two small hook tops show above the north rim (around x≈280 and x≈380, y≈30–45). The black pit edge is drawn over the bottoms of the hooks. The tan north wall strip just below the edge (y≈55–68) is plain, and no rails or rungs cross it to reach the water.",
-  "results": [
-   {
-    "effort": [
-     "--effort",
-     "high"
-    ],
-    "expect": "refuse",
-    "forked_from": "15e83228-f8a4-4988-8b88-f70523bcba21",
-    "got": "refuse",
-    "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-171490",
-    "mode": "fork",
-    "model": "opus",
-    "refusals": [
-     {
-      "clause": "pit_north_ladder",
-      "key": {
-       "fault_class": "other",
-       "fault_class_said": "draw_order",
-       "line_item": "pit_north_ladder",
-       "target_id": "pit[112,102].north_ladder"
-      },
-      "observed": "State read 'pit' at tick 0 (build saved:90b3c7081db2b0c2) says: cell [112, 102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]. In north_rim.png only two small hook tops show above the north rim (around x≈280 and x≈380, y≈30–45). The black pit edge is drawn over the bottoms of the hooks. The tan north wall strip just below the edge (y≈55–68) is plain, and no rails or rungs cross it to reach the water."
-     }
-    ],
-    "sealed": true,
-    "source": "crop_pit6.png, the pit the owner called wrong on 2026-11-12",
-    "verdict": "REFUSE"
-   }
-  ]
- },
+ "hash": "5f81f6ef42a3430d",
  "last_run": {
-  "at": "2026-12-09T20:10:51Z",
+  "at": "2026-12-11T16:05:55Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "one_m_pit_north_ladder_drawn                   expect pass    got pass",
@@ -59,21 +23,22 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "708ea3cc-e3cc-49fc-b071-0de2a85f9c07",
+    "forked_from": "7cfcedc6-8c07-41ce-8922-c0e51c60154f",
     "got": "refuse",
     "id": "brim_pit_north_ladder_hidden",
-    "look_id": "LOOK-PitFittings-live_game-1-5a2155",
+    "look_id": "LOOK-PitFittings-live_game-1-d0d7b6",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "pit_north_ladder",
       "key": {
-       "fault_class": "overlap",
+       "fault_class": "other",
+       "fault_class_said": "render_layer_or_extent",
        "line_item": "pit_north_ladder",
-       "target_id": "north ladder of pit at cell [112, 102]"
+       "target_id": "pit[112,102].north_ladder"
       },
-      "observed": "State read 'pit' (build saved:90b3c7081db2b0c2, tick 0) reports fittings: \"ladder on the north wall\" and water: \"brim\" at cell [112, 102]. In north_rim.png (same build, tick 0), only two small hook tops show, sitting on the ground above the pit's black north border. No ladder rails or rungs cross the tan north wall strip between that border and the blue water. The ladder body is hidden behind the pit wall and water layers."
+      "observed": "In capture north_rim (build saved:90b3c7081db2b0c2, tick 0), the pit read is {cell [112,102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]}. The only parts of the ladder that show are two small hook or rail tops sitting above the black outline of the pit's north edge. The tan north wall band below them is bare. No ladder rails or rungs cross it to reach the water surface, and the outline is drawn over the place where the ladder should start."
      }
     ],
     "sealed": true,
@@ -86,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "a92da74d-b22a-4e2b-babd-53019e249056",
+    "forked_from": "6ed3398f-dee9-4375-b14c-357a014d8926",
     "got": "pass",
     "id": "one_m_pit_north_ladder_drawn",
-    "look_id": "LOOK-PitFittings-live_game-1-cc0d1c",
+    "look_id": "LOOK-PitFittings-live_game-1-8e6871",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
