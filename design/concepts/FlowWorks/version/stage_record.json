@@ -271,9 +271,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "b8587e7953d762bcdee584a7555316652b188759",
-      "at": "2026-12-11T06:35:09Z",
-      "why": "in-game visit 3: exit met (62 of 62 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_canal_film_crops, sc_rain_fills_moat; strange things all explained or filed; savegame D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves\\FLOWWORKS_WALK_V020_VISIT3_CLEAN_20261210.rws; PAUSED: raid tests wait for the tools: sc_raid_finds_its_way; open bars: raiders_find_their_own_way)",
+      "commit": "0a83cf896060be3ee3879a3553f0454925cfe272",
+      "at": "2026-12-11T07:09:03Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.2.0"
     }
   }
