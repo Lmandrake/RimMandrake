@@ -4856,10 +4856,13 @@ EVERY_THING = 1_000_000     # more things than a capture rect can hold: the cap 
 class LiveEvidence:
     """The builder's foreground reader keeps the unit's lock and takes evidence from the committed scene contract."""
 
-    def __init__(self, root, mod, game, contract, folder, bridge, commit, scene=None):
+    def __init__(self, root, mod, game, contract, folder, bridge, commit, scene=None, despite=None):
         self.root, self.mod, self.game = root, mod, game
         self.contract, self.folder, self.bridge = contract, folder, bridge
         self.commit, self.scene = commit, scene
+        # --despite-hold WHY: the look reads its driver lock past the game's pipe hold (the walk card's own hold); his
+        # OWNER hold still refuses (selftest_judge_beside_despite_hold.py)
+        self.despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
 
     def call(self, tool, **args):
         from scene_core import CallFailed, Fault, ReplyLost
@@ -4911,7 +4914,7 @@ class LiveEvidence:
 
     def holder(self, _game):
         import game_lock as GL
-        reading = GL.query(self.game)
+        reading = GL.query(self.game, pipe=not self.despite)
         if not reading.get("mine") or reading.get("pipe_hold") or reading.get("owner_hold"):
             raise Refused("the game's driver lock is unavailable to this run: %s" % reading["line"])
         return reading.get("generation")
@@ -5165,7 +5168,7 @@ def _held_game(game):
     return g, game_names.show(g)
 
 
-def capture_state(root, mod, commit, game, scene, state):
+def capture_state(root, mod, commit, game, scene, state, despite=None):
     """Seal the program's evidence of the earlier state `state` of `scene` as the game stands now (the builder staged
     it), for the live look that follows: -> the record (LiveEvidence.save_state)."""
     import scene_world
@@ -5180,14 +5183,14 @@ def capture_state(root, mod, commit, game, scene, state):
     except Fault as exc:
         raise CouldNotLook(str(exc)) from exc
     try:
-        live = LiveEvidence(root, mod, g, contract, look_store(), bridge, commit, scene=scene)
+        live = LiveEvidence(root, mod, g, contract, look_store(), bridge, commit, scene=scene, despite=despite)
         live.generation = live.holder(g)
         return live.save_state(state)
     finally:
         bridge.close()
 
 
-def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
+def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despite=None):
     import scene_world
     from scene_core import Fault
 
@@ -5208,7 +5211,7 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None):
     try:
         with tempfile.TemporaryDirectory(prefix="evidence-", dir=store) as folder:
             bounded = card_launch_runner(mod, "live_game", model, None, runner, game=g)
-            live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene)
+            live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene, despite=despite)
             generation = live.holder(g)
 
             def inspect(pin, prep, room, scope):
@@ -5343,6 +5346,9 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
         subp.add_argument("--model", default="opus", choices=("opus", "fable"))
     subp.add_argument("--game")
     subp.add_argument("--scene")
+    subp.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
+                      help="act under the named game's pipe hold (pipe off game:<g>), as walk_stage.py does; his OWNER "
+                           "hold still refuses")
     subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
     subp.add_argument("--cap-tokens", type=float, help=argparse.SUPPRESS)
     cp = sub.add_parser("capture", help="seal the program's evidence of an earlier state of a live scene (its contract's "
@@ -5352,12 +5358,14 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     cp.add_argument("--scene", required=True)
     cp.add_argument("--state", required=True)
     cp.add_argument("--game")
+    cp.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
+                    help="act under the named game's pipe hold (pipe off game:<g>)")
     a = ap.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
     if a.cmd == "capture":
         try:
-            rec = capture_state(root, a.mod, published_commit(root, a.sha), a.game, a.scene, a.state)
+            rec = capture_state(root, a.mod, published_commit(root, a.sha), a.game, a.scene, a.state, despite=a.despite)
         except (Refused, CouldNotLook, OSError, ValueError) as exc:
             print("Capture could not finish: %s" % exc, file=sys.stderr)
             return 2
@@ -5371,7 +5379,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
             import control as C
             try:
                 denied = C.blocked({"family": "card_look", "mod": a.mod, "game": getattr(a, "game", None),
-                                    "stage": "blind_challenge" if a.kind == "blind_round" else None})
+                                    "stage": "blind_challenge" if a.kind == "blind_round" else None,
+                                    "despite_hold": getattr(a, "despite", None)})
             except C.Unreadable as exc:
                 raise CouldNotLook(str(exc)) from exc
             if denied:
@@ -5392,7 +5401,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             if a.cmd == "look" and a.kind == "live_game":
-                verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take)
+                verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take, despite=a.despite)
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))
