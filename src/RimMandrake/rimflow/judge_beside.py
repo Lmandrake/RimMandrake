@@ -325,6 +325,50 @@ def _scope_read_paths(tt, scope):
     return sorted(out)
 
 
+SOURCE_TEXT_SUFFIXES = (".py", ".cs", ".xml", ".csproj", ".props", ".targets", ".json", ".dll", ".srchash")
+"""The kinds of file under src/ that a check runs, imports, builds against or reads as code and defs: Python, C#
+and its build files, defs, data, and the committed mod assemblies with their source hashes (a C# selftest loads the
+mod's DLL). Art and sound stay out (2.3 GB of pictures at 2026-12-11), and so do notes (.md, .txt, .jsonl)."""
+SOURCE_TREE_FORBIDDEN_PARTS = ("polish.md", "blind_challenge", "fault_", "/passes/", "scene_runs", "gaps_sorted",
+                               "ledger/", "journal.md")
+SUPPORT_NOTE = ("Support files (code, defs, data and assemblies under src/ that files does not list) are in the room "
+                "so that the checks run: judge only the listed files against the bars.")
+
+
+def copy_source_text(root, commit, room):
+    """Copy the code and defs under src/ at `commit` into `room`: the SUPPORT tree (SOURCE_TEXT_SUFFIXES; regular
+    files only, never a link; no path with a part of SOURCE_TREE_FORBIDDEN_PARTS). A file already in the room is left
+    as it is. -> the sorted paths added.
+    Danger guarded: a check reads more of src/ than its table row declares (the modules it imports, a module it
+    loads by path, the defs of other mods), so in a room with only the declared reads it stops before it decides,
+    and the look ends COULD NOT LOOK after the judge's whole run. Evidence: DirectSun 2026-12-11, look
+    rm-card-look-directsun-1-4516a78b51a4, 22 bars after 1 h 46 min ('No module named rmpaths', 'no BiomeDef found
+    under src/', a missing src/RimMandrake/contracts/jsonl.py, defs of other mods 'not under src/')."""
+    import io
+    import tarfile
+    listed = git_ls_tree(root, commit, "src")
+    if _is_blind(listed):
+        raise CouldNotLook(listed.cause)
+    # git archive refuses a pattern that matches no file, so only the kinds that the tree holds are asked for
+    kinds = [suffix for suffix in SOURCE_TEXT_SUFFIXES if any(path.endswith(suffix) for _, path in listed)]
+    if not kinds:
+        return []
+    raw = _git(root, "archive", "--format=tar", commit, "--", *[":(glob)src/**/*" + suffix for suffix in kinds])
+    if _is_blind(raw):
+        raise CouldNotLook(raw.cause)
+    added = []
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as tar:
+        for member in tar:
+            rel = member.name
+            if (not member.isfile() or not rel.endswith(SOURCE_TEXT_SUFFIXES)
+                    or any(part in rel for part in SOURCE_TREE_FORBIDDEN_PARTS)
+                    or os.path.lexists(os.path.join(room, rel))):
+                continue
+            _write_room_file(room, rel, tar.extractfile(member).read())
+            added.append(rel)
+    return sorted(added)
+
+
 def _is_forbidden_mod_path(mod, rel):
     prefix = "design/concepts/%s/" % mod
     if not rel.startswith(prefix):
@@ -352,8 +396,10 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
                evidence_roots=(), extra_allowed=(), lane=None, kernels=(), settings=()):
     """Build a judge's room at `room` holding ONLY the allowed list at `commit`, with no git history, no polish.md,
     no earlier blind cycle, no fault_*.patch, no ledger or PROGRESS notes.
-    For blind_round lane='lane1': holds ONLY locked bars, logic kernels, and shipped settings.
-    -> {"room", "commit", "kind", "lane", "files": [room-rel paths]}."""
+    "files" is the JUDGED list. With a test table the room also holds the SUPPORT tree (copy_source_text), so that a
+    check of the scope can run in the room; it is listed under "support" and never under "files".
+    For blind_round lane='lane1': holds ONLY locked bars, logic kernels, and shipped settings, and no support tree.
+    -> {"room", "commit", "kind", "lane", "files": [room-rel paths], "support": [room-rel paths]}."""
     if kind not in LOOK_KINDS:
         raise Refused("unknown look kind %r (%s)" % (kind, ", ".join(LOOK_KINDS)))
     empty_room(room)
@@ -377,7 +423,8 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
                 raise Refused("forbidden file requested for lane 1 room: %s" % rel)
             _copy_from_commit(root, commit, rel, room)
             files.append(rel)
-        return {"room": room, "commit": commit, "kind": kind, "lane": "lane1", "files": sorted(set(files))}
+        return {"room": room, "commit": commit, "kind": kind, "lane": "lane1", "files": sorted(set(files)),
+                "support": []}
 
     # 2. Mod source folder at commit (copies only, links refused); a mod built inside other mods' folders: its own
     # code there (code_home.json; item RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER)
@@ -443,7 +490,11 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
         copied = copy_evidence_no_links(evidence_files, evidence_roots, room, subdir="evidence")
         files.extend(copied)
 
-    return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files))}
+    # 7. The support tree, last: every judged file is in the room by now, so none of them is counted as support
+    support = copy_source_text(root, commit, room) if test_table is not None else []
+
+    return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files)),
+            "support": support}
 
 
 def _mod_source_entries(root, commit, mod):
@@ -460,7 +511,8 @@ def _mod_source_entries(root, commit, mod):
 
 
 def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1_committed=False, extra_allowed=()):
-    """Copy the rest of the allowed list into a blind_round lane-1 room ONLY after lane 1's own tests are committed."""
+    """Copy the rest of the allowed list, and with a test table the support tree, into a blind_round lane-1 room ONLY
+    after lane 1's own tests are committed. -> the sorted JUDGED paths added (a support file is never among them)."""
     if not lane1_committed:
         raise Refused("cannot copy full allowed list into lane 1 room before lane 1's tests are committed")
     added = []
@@ -494,6 +546,8 @@ def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1
         if not os.path.exists(os.path.join(room, rel)):
             _copy_from_commit(root, commit, rel, room)
             added.append(rel)
+    if test_table is not None:
+        copy_source_text(root, commit, room)
     return sorted(set(added))
 
 
@@ -752,6 +806,7 @@ def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, 
         "evidence": evidence,
         "room": room_manifest["room"],
         "files": list(room_manifest["files"]),
+        **({"support_note": SUPPORT_NOTE} if room_manifest.get("support") else {}),
     }
     return bound_packet(pkt, mod=req["mod"])
 
@@ -1115,14 +1170,16 @@ def look_given(commit, computed_scope, bars, manifest, room, is_live):
     room are context a verdict may cite and need not. Coverage over the whole tree stopped two of four live looks of
     Ignition on 2026-12-05 after the judge's whole work (RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK)."""
     files = list(manifest["files"])
+    support = list(manifest.get("support") or ())   # a verdict may cite a support file; none is ever owed
     optional = ["scope_bars.json"]
     if is_live:
         optional += [f for f in files if not f.startswith("evidence/") and f != "scope_bars.json"]
     return {
         "sha": commit,
         "criteria": {str(i): str(bars.get(i, i) if isinstance(bars, dict) else i) for i in computed_scope},
-        "inputs": {f: None for f in files},
-        "optional": optional,
+        "inputs": {f: None for f in files + support},
+        "optional": optional + support,
+        "support": support,
         "root": room,
     }
 
@@ -1712,9 +1769,11 @@ def expand_folder_evidence(verdict_obj, given):
     """The tool repairs a fault of form itself (standing_rulings.md §A fault of form is repaired where it is found): a
     refusal, pass, or classed entry that cites a folder holding given inputs cites those inputs. Measured 2026-12-06:
     the third WreckedMachines blind look cited a folder in 18 of 29 refusals, each 'not one of the inputs', and stopped.
+    A cited folder means its judged files; its support files only when it holds no judged one.
     -> the citations repaired, as 'folder -> n inputs' lines (the verdict is changed in place)."""
     import refusal_contract as RCON
     inputs = sorted(RCON._inputs(given))
+    support = set((given or {}).get("support") or ())
     notes = []
     if not isinstance(verdict_obj, dict):
         return notes
@@ -1729,6 +1788,7 @@ def expand_folder_evidence(verdict_obj, given):
         for e in ev:
             ref, a, _b = RCON._split(str(e))
             under = [i for i in inputs if i.startswith(str(e).rstrip("/") + "/")] if a is None and str(e) not in inputs else []
+            under = [i for i in under if i not in support] or under
             if under:
                 notes.append("%s -> %d inputs" % (e, len(under)))
                 out.extend(i for i in under if i not in out)
@@ -1760,9 +1820,11 @@ def repair_fault_classes(verdict_obj):
 def repair_room(root, commit, mod, room, missing_paths, manifest):
     """Copy missing repo-relative paths from `commit` into `room` when a judge returns COULD NOT LOOK for absent
     inputs. Strictly refuses symlinks, paths outside the repo, `.git`, and forbidden mod paths (`FORBIDDEN_MOD_PATHS`).
+    A path that the room already holds, as a judged or a support file, needs no repair.
     Updates `manifest['files']` in place. -> {'added': [...], 'skipped': [...]}."""
     added, skipped = [], []
     existing = set(manifest.get("files") or ())
+    support = set(manifest.get("support") or ())
     for raw in missing_paths or ():
         if not isinstance(raw, str) or not raw.strip():
             continue
@@ -1771,7 +1833,7 @@ def repair_room(root, commit, mod, room, missing_paths, manifest):
         except Refused:
             skipped.append(str(raw))
             continue
-        if _is_forbidden_mod_path(mod, rel) or rel in existing:
+        if _is_forbidden_mod_path(mod, rel) or rel in existing or rel in support:
             skipped.append(rel)
             continue
         ent = git_ls_tree(root, commit, rel)
@@ -1782,7 +1844,7 @@ def repair_room(root, commit, mod, room, missing_paths, manifest):
             skipped.append(rel)
             continue
         for _mode, p in ent:
-            if _is_forbidden_mod_path(mod, p) or p in existing:
+            if _is_forbidden_mod_path(mod, p) or p in existing or p in support:
                 continue
             _copy_from_commit(root, commit, p, room, ent)
             existing.add(p)
@@ -3113,6 +3175,8 @@ round_checks names, for each bar, the checks judged in this look (they run offli
 (the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that
 they decide. A live run is not owed in a blind_round look: its absence is never a refusal. A bar with no check judged
 in this look has nothing to challenge here: put it in later_stage (LATER STAGE), with the test table as its evidence.
+The room also holds support files (code, defs, data and assemblies under src/ that files does not list): they are there
+so that the checks run, and you judge only the listed files against the bars.
 A path ending in "/" in files is a folded folder (files_folded gives its file count): use Glob/Read inside it, and cite
 that folder once instead of listing every file inside it.
 """

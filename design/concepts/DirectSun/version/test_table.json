@@ -175,7 +175,8 @@
     "src/RimMandrake/Utils/selftest_shade_lessons.py",
     "src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessons.cs",
     "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml",
-    "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"
+    "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml",
+    "design/RimMandrake/shadecraft_lessons_design_2026-10-31.md"
    ],
    "new": false,
    "item": null,

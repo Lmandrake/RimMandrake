@@ -318,22 +318,33 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   The look reader reads JSON file sources, including `tree.json + record.json`, and keeps `OWNER:<id>` and prose
   sources as provenance labels. Labels use the bar's supplied text or id and cause no `git show` of a label.
 - **the-room-holds-only-its-allowed-list.**
-  A room built for a look holds the files of its kind's allowed list at the judged commit and no other file.
+  A room built for a look holds the files of its kind's allowed list (the judged list, the manifest's `files`) at the
+  judged commit and, outside the support tree, no other file.
   (Planted: a `polish.md` line with an earlier verdict, a folder of an earlier blind cycle and a `fault_*.patch` in
   the mod's version folder; none is in the room.)
 - **the-room-holds-the-shared-files-of-the-judged-commit.**
   A file outside the mod's folder that a check of the scope reads, and that changed after the lock, is in the room
   as it is at the judged commit.
+- **the-room-holds-the-code-and-defs-of-the-source-tree.**
+  With a test table, a room also holds the support tree: the code, build files, defs, data and committed assemblies
+  under `src/` at the judged commit (no art, no sound, no notes, no planted-fault or earlier-cycle file), so that a
+  check can run there. The manifest lists it under `support` and never under `files`; the room of lane 1 gets it only
+  after its tests are committed. (The case: DirectSun, 2026-12-11, 22 bars `COULD NOT LOOK` on modules and defs under
+  `src/` that no test-table row declared. No size limit: no danger is named for one.)
+- **the-room-support-files-are-never-owed-and-a-cited-folder-means-its-judged-files.**
+  A verdict may cite a support file and never owes one; a cited folder is its judged files (its support files only
+  when it holds no judged one). The packet lists no support file; it and the judge's instructions say that support
+  files exist so that the checks run, and that the judge judges the listed files against the bars.
 - **the-room-has-no-history.**
   A room holds no git history and no commit message of the work.
 - **the-room-holds-the-code-of-a-homed-mod.**
   For a mod built inside other mods' folders, whose `design/concepts/<Mod>/code_home.json` names them (form:
   `design/specs/2026-12-03-mod-built-check/boundary.md`, a-mod-folder), the room holds the mod's own code from there
-  (each home's `only`, or its whole folder) and no other file of those folders; the room of lane 1 gains the same code
+  (each home's `only`, or its whole folder) and its judged list no other file of those folders; the room of lane 1 gains the same code
   after its tests are committed (item `RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER`).
 - **the-room-of-lane-one-holds-no-file-outside-its-list.**
   In the blind round, before the judge's own tests are committed, the room holds the locked bars, the logic kernels
-  and the settings as shipped, and no other file of the judged tree; the rest of the allowed list is copied in only
+  and the settings as shipped, and no other file of the judged tree; the rest of the allowed list and the support tree are copied in only
   after that commit.
 - **the-program-computes-the-scope.**
   The scope of a look is every owed line item of its kind on the judged commit; a request that names a smaller or a
@@ -471,7 +482,7 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   2026-12-06 21:13Z.)
 - **a-look-classes-missing-inputs-later-stage-flawed-bars-and-polish.**
   A look verdict distinguishes `COULD NOT LOOK` (missing room input or unbuildable check: the program copies missing
-  non-forbidden commit files into the room once and asks again; if unrepairable, seals `COULD NOT LOOK` with
+  non-forbidden commit files that the room does not hold, as a judged or a support file, into the room once and asks again; if unrepairable, seals `COULD NOT LOOK` with
   `starts_fix=False` and counts no refusal), `LATER STAGE` (bar needs a later stage such as live game or walk: handed
   off as owed work, never holds an offline card open, starts no fix), `BAR FLAWED` (bar criterion itself is flawed:
   routes to criteria repair via the neutral fixer, never starts a mod or check fixer), and `POLISH` (appends one line

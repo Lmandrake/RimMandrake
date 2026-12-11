@@ -99,7 +99,9 @@ for tid, f, observes, extra in [
      "the shade lessons: research of the parasol, the tent and the shade ideas learned by study",
      ["src/RimMandrake/EnvironmentalHazards/Source/RM_ShadeLessons.cs",
       "src/RimMandrake/EnvironmentalHazards/Defs/ResearchProjectDefs/RM_ShadeLessons_Research.xml",
-      "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml"]),
+      "src/RimMandrake/EnvironmentalHazards/Patches/RM_ShadeLessons_Sources.xml",
+      # the selftest reads its design; a judge's room holds all code under src/, but a design only when declared
+      "design/RimMandrake/shadecraft_lessons_design_2026-10-31.md"]),
 ]:
     reads = ([f] + extra) if tid == "T_SHADE_LESSONS" else keyed(observes, [f] + extra)
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, command="python3 " + f, observes=observes,

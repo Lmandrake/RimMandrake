@@ -165,6 +165,7 @@ def _run_cycle_with_fake(clone, c1, store, fake_claude):
     import control as C
     import detached_helper as DH
     import maturation_dispatch as MD
+    import work_router as WR
 
     published = []
 
@@ -175,6 +176,7 @@ def _run_cycle_with_fake(clone, c1, store, fake_claude):
          patch.object(DH, "find_transcript", fake_claude.find_transcript), \
          patch.object(DH, "carry_session", lambda sid, cwd: True), \
          patch.object(DH, "claude_bin", lambda: "claude"), \
+         patch.object(WR, "router_binds_on", lambda: (False, "off: this test reads no live machine load")), \
          patch.object(C, "blocked", lambda *a, **k: None), \
          patch.object(C, "claude_settings", lambda clone=None: os.path.join(store, "settings.json")), \
          patch.object(MD, "account_gate", lambda: (True, "")), \

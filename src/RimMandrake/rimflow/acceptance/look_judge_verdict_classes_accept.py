@@ -76,8 +76,8 @@ def _make_repo(tmp, *, include_shared_helper=False, missing_declared_read=False)
     _write(root, "src/RimMandrake/%s/selftest_salvage.py" % MOD,
            "print('salvage check')\n")
     if include_shared_helper:
-        _write(root, "src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs",
-               "public static class SettingsKitCore { public static bool Ok => true; }\n")
+        # outside src/: a room holds all the code under src/ (the support tree), so only such a file needs a repair
+        _write(root, "design/RimMandrake/_Shared/SettingsKitCore_fx.md", "public static class SettingsKitCore\n")
     _write(root, "design/concepts/%s/version/polish.md" % MOD,
            "# %s polish list\n\n- existing secret builder polish line\n" % MOD)
 
@@ -207,7 +207,7 @@ def main():
         # ------------------------------------------------------------------
         root_b, sha_b, tt_b = _make_repo(tmp, include_shared_helper=True)
         room_b = os.path.join(tmp, "room_1b")
-        helper_rel = "src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs"
+        helper_rel = "design/RimMandrake/_Shared/SettingsKitCore_fx.md"
         calls_1b = []
 
         def runner_repairable(packet, launch, attempt, retry_errors):

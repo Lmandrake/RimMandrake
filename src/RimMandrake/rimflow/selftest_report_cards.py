@@ -1515,6 +1515,74 @@ def t_the_room_holds_only_its_allowed_list():
               "polish/blind_challenge/fault_patch/ledger absent (hit=%s; walked=%s)" % (forbidden_hit, walked))
 
 
+def t_the_room_holds_the_code_and_defs_of_the_source_tree():
+    """DirectSun's blind round of 2026-12-11 (look rm-card-look-directsun-1-4516a78b51a4, 1 h 46 min): 22 bars ended
+    COULD NOT LOOK. Each check stopped on something under src/ that its table row did not declare: "No module named
+    'rmpaths'", a module loaded by path, "no BiomeDef found under src/", defs of other mods."""
+    root, _, tt = _make_mod_repo()
+    commit_file(root, "src/RimMandrake/Utils/rmpaths_fx.py", "X = 1\n")
+    commit_file(root, "src/RimMandrake/contracts/jsonl_fx.py", "Y = 2\n")
+    commit_file(root, "src/RimUtinni/Weather/Defs/Geometry_fx.xml", "<Defs/>\n")
+    commit_file(root, "src/RimMandrake/OtherMod/Source/Other_fx.cs", "class A {}\n")
+    commit_file(root, "src/RimMandrake/OtherMod/OtherMod_fx.csproj", "<Project/>\n")
+    commit_file(root, "src/RimMandrake/OtherMod/small_list_fx.json", "{}\n")
+    commit_file(root, "src/RimMandrake/OtherMod/Assemblies/Other_fx.dll", "not an assembly\n")
+    commit_file(root, "src/RimMandrake/OtherMod/Textures/pic_fx.png", "not a picture\n")
+    commit_file(root, "src/RimMandrake/OtherMod/notes_fx.md", "builder notes\n")
+    commit_file(root, "src/RimMandrake/OtherMod/fault_one_fx.py", "planted\n")
+    commit_file(root, "src/RimMandrake/OtherMod/blind_challenge/case_fx.py", "earlier cycle\n")
+    commit_file(root, "infrastructure/state/thing_fx.json", "{}\n")
+    sha = commit_file(root, "design/concepts/%s/version/build_state_fx.json" % MOD, "{}\n")
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    man = JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt)
+    lane1 = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    lane1_man = JB.build_room(root, sha, MOD, "blind_round", lane1, ["B1"], test_table=tt, lane="lane1")
+    want = ["src/RimMandrake/Utils/rmpaths_fx.py", "src/RimMandrake/contracts/jsonl_fx.py",
+            "src/RimUtinni/Weather/Defs/Geometry_fx.xml", "src/RimMandrake/OtherMod/Source/Other_fx.cs",
+            "src/RimMandrake/OtherMod/OtherMod_fx.csproj", "src/RimMandrake/OtherMod/small_list_fx.json",
+            "src/RimMandrake/OtherMod/Assemblies/Other_fx.dll"]
+    have = [rel for rel in want if os.path.isfile(os.path.join(room, rel)) and rel in man["support"]]
+    judged = [rel for rel in want if rel in man["files"]]
+    walked = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                    for dp, _ds, fs in os.walk(room) for f in fs)
+    stray = [rel for rel in walked if rel.endswith(("pic_fx.png", "notes_fx.md", "fault_one_fx.py", "case_fx.py",
+                                                    "thing_fx.json", "build_state_fx.json"))]
+    in_lane1 = [rel for rel in want if os.path.exists(os.path.join(lane1, rel))] + lane1_man["support"]
+    JB.expand_after_lane_one(root, sha, MOD, lane1, ["B1"], test_table=tt, lane1_committed=True)
+    expanded = [rel for rel in want if os.path.isfile(os.path.join(lane1, rel))]
+    return ok(have == want and not judged and not set(man["files"]) & set(man["support"]) and not stray
+              and not in_lane1 and expanded == want,
+              "the-room-holds-the-code-and-defs-of-the-source-tree: a blind room with a test table holds the code, "
+              "build files, defs, data and committed assemblies under src/ at the judged commit (a shared module, a "
+              "module loaded by path, another mod's defs and code; a kind with no file in the tree stops nothing), "
+              "listed under support and never under files; it holds no picture, no note, no planted-fault or "
+              "earlier-cycle file, nothing outside src/ beyond the allowed list; lane 1 holds none of it until its "
+              "tests are committed (have=%s; judged=%s; stray=%s; lane1=%s; expanded=%s)"
+              % (have, judged, stray, in_lane1, expanded))
+
+
+def t_the_room_support_files_are_never_owed_and_a_cited_folder_means_its_judged_files():
+    root, sha, tt = _make_mod_repo()
+    sha = commit_file(root, "src/RimMandrake/%s/data_fx/other_fx.json" % MOD, "{}\n")
+    man = {"files": ["scope_bars.json", "src/RimMandrake/M/Kernel.cs"],
+           "support": ["src/RimMandrake/M/Ui.cs", "src/RimMandrake/Other/Defs.xml"]}
+    given = JB.look_given(sha, ["B1"], {"B1": "works"}, man, _TMP, False)
+    owed = sorted(set(given["inputs"]) - set(given["optional"]))
+    verdict = {"passed": [{"clause": "B1", "evidence": ["src/RimMandrake/M", "src/RimMandrake/Other",
+                                                       "src/RimMandrake/Other/Defs.xml"]}]}
+    JB.expand_folder_evidence(verdict, given)
+    cited = verdict["passed"][0]["evidence"]
+    pkt = JB.build_packet({"mod": MOD, "kind": "blind_round", "sha": sha}, ["B1"], "judge.md", {"B1": "works"}, {},
+                          dict(man, room=_TMP), "L1")
+    return ok(owed == ["src/RimMandrake/M/Kernel.cs"] and "src/RimMandrake/Other/Defs.xml" in given["inputs"]
+              and cited == ["src/RimMandrake/M/Kernel.cs", "src/RimMandrake/Other/Defs.xml"]
+              and pkt["files"] == man["files"] and pkt.get("support_note") == JB.SUPPORT_NOTE
+              and "support files" in JB.JUDGE_INSTRUCTIONS,
+              "the-room-support-files-are-never-owed-and-a-cited-folder-means-its-judged-files: a support file may be "
+              "cited and is never owed, a cited folder is its judged files, the packet lists no support file and says "
+              "what they are (owed=%s; cited=%s)" % (owed, cited))
+
+
 def t_the_room_holds_the_shared_files_of_the_judged_commit():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -1554,7 +1622,7 @@ def t_the_room_has_no_history():
 
 def t_the_room_holds_the_code_of_a_homed_mod():
     """A mod built inside another mod's folder (DirectSun in Creature Behaviors) names it in code_home.json; its room
-    holds its own code from there (each home's `only`), and none of the rest of that folder (item
+    holds its own code from there (each home's `only`), and its judged list (`files`) none of the rest of that folder (item
     RIMMANDRAKE_READ_MOD_CODE_HOME_DIRECTSUN_HAS_NO_FOLDER). Red before: the room copied src/RimMandrake/<Mod>, which
     does not exist, so the judge got no code of the mod."""
     root, _sha, tt = _make_mod_repo()
@@ -1563,16 +1631,17 @@ def t_the_room_holds_the_code_of_a_homed_mod():
         {"folder": "src/RimMandrake/%s" % MOD, "only": ["src/RimMandrake/%s/Kernel.cs" % MOD,
                                                          "src/RimMandrake/%s/ModSettings.cs" % MOD]}]}))
     room = tempfile.mkdtemp(prefix="room_homed_", dir=_TMP)
-    JB.build_room(root, sha, homed, "blind_round", room, ["B1"], test_table=tt)
+    judged = JB.build_room(root, sha, homed, "blind_round", room, ["B1"], test_table=tt)["files"]
     walked = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
                     for dp, _ds, fs in os.walk(room) for f in fs)
     room2 = tempfile.mkdtemp(prefix="room_homed_l1_", dir=_TMP)
     JB.build_room(root, sha, homed, "blind_round", room2, ["B1"], test_table=tt, lane="lane1", kernels=[], settings=[])
     added = JB.expand_after_lane_one(root, sha, homed, room2, ["B1"], test_table=tt, lane1_committed=True)
     k, ui = "src/RimMandrake/%s/ModSettings.cs" % MOD, "src/RimMandrake/%s/Ui.cs" % MOD     # Kernel.cs: the test's file
-    return ok(k in walked and ui not in walked and k in added and ui not in added,
+    return ok(k in walked and k in judged and ui not in judged and k in added and ui not in added,
               "the-room-holds-the-code-of-a-homed-mod: the room of a mod with code_home.json holds its own code from "
-              "the named folder and no other file of that folder (walked=%s; added=%s)" % (walked, added))
+              "the named folder, and its judged list no other file of that folder (judged=%s; added=%s)"
+              % (judged, added))
 
 
 def t_the_room_of_lane_one_holds_no_file_outside_its_list():
@@ -2404,8 +2473,8 @@ def t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish():
     (with one-shot room repair for commit files, refusing forbidden paths), LATER STAGE (owed work, never holds offline
     card), BAR FLAWED (criteria repair via neutral fixer), and POLISH (one line on version/polish.md) beside REFUSE."""
     root, sha, tt = _make_mod_repo()
-    # Add a shared helper outside the mod folder to the commit for room repair testing
-    helper_rel = "src/RimMandrake/_Shared/Extra.cs"
+    # Add a shared helper outside src/ (so outside the support tree) to the commit for room repair testing
+    helper_rel = "design/RimMandrake/_Shared/Extra_fx.md"
     helper_abs = os.path.join(root, helper_rel)
     os.makedirs(os.path.dirname(helper_abs), exist_ok=True)
     with open(helper_abs, "w", encoding="utf-8") as fh:
@@ -2433,6 +2502,18 @@ def t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish():
                           tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit, repair_runner, test_table=tt)
     repaired_ok = (len(calls) == 2 and rep_res.get("verdict") == "PASS"
                    and helper_rel in (rep_res.get("repaired_room_files") or []))
+    # a path under src/ that the support tree holds is in the room: a judge that still misses it gets no second ask
+    sha = commit_file(root, "src/RimMandrake/_Shared/Extra_fx.cs", "class Extra {}\n")
+    asked = []
+    held_res = JB.run_look(
+        root, {"mod": MOD, "kind": "blind_round", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit,
+        lambda **kw: asked.append(1) or {
+            "verdict_obj": {"verdict": "COULD NOT LOOK", "passed": [], "refusals": [], "could_not_look": [
+                {"clause": "B1", "missing": ["src/RimMandrake/_Shared/Extra_fx.cs"], "why": "absent"}]},
+            "usage": {"input_tokens": 50, "output_tokens": 10}},
+        test_table=tt,
+    )
+    repaired_ok = repaired_ok and len(asked) == 1 and not held_res.get("repaired_room_files")
 
     # 2. LATER STAGE -> seals LATER STAGE, starts_fix=False, card_looks_complete reads met
     later_res = JB.run_look(
@@ -5239,6 +5320,8 @@ def main(argv=None):
              t_his_hold_ignores_a_mod_word_in_item_id,
              t_a_whole_job_placed_by_its_item_id_is_not_stopped,
              t_the_room_holds_only_its_allowed_list,
+             t_the_room_holds_the_code_and_defs_of_the_source_tree,
+             t_the_room_support_files_are_never_owed_and_a_cited_folder_means_its_judged_files,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
              t_the_room_of_lane_one_holds_no_file_outside_its_list, t_the_room_holds_the_code_of_a_homed_mod,
