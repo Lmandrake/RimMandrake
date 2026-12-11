@@ -87,6 +87,34 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(!RM_SootKernel.ThingTakesSoot(false, false), "a thing with no paint slot takes none");
                 TestRunner.AssertTrue(!RM_SootKernel.ThingTakesSoot(true, true), "a destroyed thing takes none");
             });
+            // The live refusal of 2026-12-11 (look LOOK-Ignition-live_game-1-ea0004, scene wk_blast): a radius-6 hot blast
+            // three cells from the shed's shut door left the door and the walls beside it only smudged, never charred black.
+            // The ground is sc_blast's own (scenes/sc_blast.py: B, SHED, DOOR, ROOM, WALL_FAR). Works: the door and the walls
+            // within about 3.8 cells of the blast read Charred, the shed's far corner reads only Smudged, the wall inside the
+            // shut shed stays clean. Fails: the door reads Smudged (the judged build: the cell beside a wall lost the wall's
+            // own share of its neighbours before the wall took its soot).
+            t.RunCase("soot/walls_and_door_beside_the_blast_are_charred", () =>
+            {
+                var walls = new HashSet<(int, int)>();
+                for (int x = 5; x < 10; x++)
+                    for (int y = 11; y < 16; y++)
+                        if (x == 5 || x == 9 || y == 11 || y == 15) walls.Add((x, y));   // the shed, its door (9,13) shut
+                walls.Add((7, 12));                                                    // the shielded wall inside the shed
+                for (int x = 10; x < 15; x++)
+                    for (int y = 5; y < 10; y++)
+                        if ((x == 10 || x == 14 || y == 5 || y == 9) && (x, y) != (12, 9)) walls.Add((x, y));   // the room, doorway (12,9)
+                var m = Things(Reach(12, 13, 6, walls), walls);
+                foreach (var (x, y, what) in new[] { (9, 13, "the shut door"), (9, 12, "the shed wall north of the door"),
+                                                     (9, 14, "the shed wall south of the door"), (11, 9, "the room wall west of the doorway"),
+                                                     (13, 9, "the room wall east of the doorway") })
+                    TestRunner.AssertEqual(SootLevel.Charred, RM_SootKernel.Level(At(m, x, y)),
+                        $"{what} at ({x},{y}), {Math.Sqrt((x - 12) * (x - 12) + (y - 13) * (y - 13)):F1} cells from the blast, is charred black (strength {At(m, x, y):G3})");
+                TestRunner.AssertEqual(SootLevel.Smudged, RM_SootKernel.Level(At(m, 7, 15)),
+                    $"the shed's far wall at (7,15), 5.4 cells off, takes only the lighter smudge (strength {At(m, 7, 15):G3})");
+                TestRunner.AssertEqual(SootLevel.None, RM_SootKernel.Level(At(m, 7, 12)), "the wall inside the shut shed stays clean");
+                TestRunner.AssertTrue(At(m, 9, 13) > At(m, 7, 15), "strongest at the centre: the door is darker than the far wall");
+                Console.WriteLine($"  soot/walls_and_door_beside_the_blast_are_charred: door {At(m, 9, 13):G3}, far wall {At(m, 7, 15):G3} (charred from {RM_SootKernel.CharredFrom:G3})");
+            });
             t.RunCase("soot/built_floors_only", () =>
             {
                 TestRunner.AssertTrue(RM_SootKernel.FloorTakesSoot(true, false, false), "a built floor takes soot");

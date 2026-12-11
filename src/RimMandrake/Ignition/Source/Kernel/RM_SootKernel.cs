@@ -79,13 +79,18 @@ namespace RimMandrake.Ignition
         /// <summary>The soot strength of each cell whose things can be sooted: every reached cell at its own strength, and
         /// every air-blocking cell (a wall, a shut door) next to a reached cell at the strongest strength beside it: the
         /// wall takes the soot on the side that faced the blast. The air does not pass a wall, so what stands behind it
-        /// stays clean.</summary>
+        /// stays clean. The soot reads the air that ARRIVES at a reached cell: RM_BlastAftermathKernel.Reach multiplies a
+        /// cell's strength by its own openness (the share of its eight neighbours that do not block air), which is what
+        /// the cell passes on; the wall beside it is the very thing that air strikes, so its share is given back here.
+        /// Without that, the wall facing a blast lost three eighths of the blast to itself and never charred (live look
+        /// of 2026-12-11, scene wk_blast: the shut door three cells from a radius-6 blast read only smudged).</summary>
         public static List<BlastCell> ThingCells(List<BlastCell> reach, int width, int height, Func<int, int, bool> blocksAir)
         {
             var best = new Dictionary<(int, int), double>();
             if (reach == null) return new List<BlastCell>();
-            foreach (BlastCell c in reach)
+            foreach (BlastCell r in reach)
             {
+                BlastCell c = new BlastCell(r.X, r.Y, Arriving(r, width, height, blocksAir));
                 Keep(best, c.X, c.Y, c.Strength);
                 for (int dy = -1; dy <= 1; dy++)
                     for (int dx = -1; dx <= 1; dx++)
@@ -99,6 +104,22 @@ namespace RimMandrake.Ignition
             var result = new List<BlastCell>(best.Count);
             foreach (var kv in best) result.Add(new BlastCell(kv.Key.Item1, kv.Key.Item2, kv.Value));
             return result;
+        }
+
+        /// <summary>The strength of the air arriving at a reached cell: its Reach strength with its own openness share
+        /// given back (counted as Reach counts it: a neighbour off the map does not block), never above 1.</summary>
+        private static double Arriving(BlastCell c, int width, int height, Func<int, int, bool> blocksAir)
+        {
+            int free = 0;
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    int nx = c.X + dx, ny = c.Y + dy;
+                    bool blocked = nx >= 0 && ny >= 0 && nx < width && ny < height && blocksAir(nx, ny);
+                    if (!blocked) free++;
+                }
+            return free == 0 ? c.Strength : Math.Min(1.0, c.Strength * 8.0 / free);
         }
 
         private static void Keep(Dictionary<(int, int), double> best, int x, int y, double s)
