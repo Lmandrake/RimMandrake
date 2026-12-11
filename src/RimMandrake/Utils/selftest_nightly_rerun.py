@@ -120,7 +120,7 @@ check("WIRE: the pass reruns a new group before filing it, and a green one files
 check("WIRE: the default rerunner is rerun_at_main", OW.RERUN_REDS is OW.rerun_at_main)
 
 # ---- a filed group gets a fresh, exact rerun after its fix closes, outside sense
-def test_held_rerun(verdict):
+def test_held_rerun(verdict, *, retry=False):
     import ops_ledger
     item, fix = "SELFTEST_FIX_HELD_ABCD", "a" * 12
     tests = ["src/x/selftest_a.py", "src/x/selftest_b.py"]
@@ -148,6 +148,14 @@ def test_held_rerun(verdict):
               before == 2 and after == (0 if verdict == "green" else 2) and len(calls) == 1
               and calls[0].args[0] == tests and calls[0].args[1] >= 540 and calls[0].kwargs.get("fix") == fix,
               (before, after, calls))
+        if retry:
+            age_proof(key)
+            rerun.return_value = ("green", "RESULT: GREEN", fix + "c" * 28)
+            OW.rerun_reds(now=OW.epoch(NIGHT), rules={"fixture": True})
+            reading = OW.nightly_news(OW.epoch(NIGHT), ctx)[key]["v"]
+            calls = rerun.call_args_list
+            check("held rerun retries an aged unmeasured proof and clears the reading",
+                  reading == 0 and len(calls) == 2 and calls[1] == calls[0], (reading, calls))
         if verdict == "green":
             group["tests"] = tests[:1]
             check("a green proof for a different test set leaves the held group red",
@@ -183,6 +191,8 @@ def age_proof(key, at="2026-11-04T11:00:00Z"):
     st["groups"][key]["at"] = at
     OW.atomic_json(OW.rerun_path(), st)
 
+
+test_held_rerun("unmeasured", retry=True)
 
 check("held retry: the first proof rerun is unmeasured",
       OW.RerunGate(NIGHT, seq_run, 100, verify_held=True).verdict(hg, hfix) == "unmeasured" and len(rcalls) == 1, rcalls)
