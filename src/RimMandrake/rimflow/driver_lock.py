@@ -706,7 +706,7 @@ def status(path):
     alive, how = _alive(cur)
     return {"state": "HELD" if alive else "STALE", "seat": cur.get("seat"), "purpose": cur.get("purpose"),
             "identity": cur.get("identity"), "generation": cur.get("generation"), "heartbeat": cur.get("heartbeat"),
-            "how": how}
+            "acquired": cur.get("acquired"), "how": how}
 
 
 if __name__ == "__main__":

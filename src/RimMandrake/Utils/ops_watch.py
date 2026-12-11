@@ -1314,12 +1314,102 @@ def c_steve_takeable(now, rules, ctx):
     return {STEVE_TAKEABLE_KEY: M(v, unit, **x)}
 
 
+# steve.game_hold_max_h (RIMMANDRAKE_MEASURE_STEVE_GAME_HOLD_AGE_PER_HOLDER): the hours the longest current holder has
+# held one Steve game, from each game's own driver lock on SteveDesktop. Danger it guards: on 2026-12-10 one Codex run
+# held Steve1 for 9 h with no progress and no reading saw it (steve.last_done_age_min stays low while the other game
+# keeps finishing jobs); the Conductor found it by hand (ct_000928). Its own ssh in its own thread, never inside the
+# seat probe, so a slow Steve python cannot push that probe past its beat and read the seats as gone.
+STEVE_HOLD_KEY = "steve.game_hold_max_h"
+STEVE_HOLD_UNIT = "h the longest current holder has held one Steve game"
+STEVE_HOLD_GAMES = ("stevedesktop", "stevedesktop.b")
+STEVE_HOLD_MAX_S = 20.0      # hang guard of the one ssh: a hung host must not hold the pass
+STEVE_HOLD_MIN_S = 4.0       # less than this cannot cover ssh + two python starts on Steve: no reading, not "unreachable"
+STEVE_HOLD_RESERVE_S = 2.0   # inside a beat: room left after the ssh for the family to write its readings
+
+
+def steve_hold_probe(run=None, deadline="beat"):
+    """-> {game: its `host_guard.py status --json` output}, a string naming why the probe could not read, or None
+    when the beat leaves no room. One ssh runs both games' status, each framed and in its own subshell."""
+    import host_guard  # noqa: E402 - rimflow is on sys.path
+    parts, argv = [], None
+    for g in STEVE_HOLD_GAMES:
+        argv = host_guard.remote_argv(g, ["status", "--json"])
+        parts.append("echo hold-start %s; ( %s ) 2>&1; echo hold-end" % (g, argv[-1]))
+    budget = STEVE_HOLD_MAX_S
+    dl = beat_deadline() if deadline == "beat" else deadline
+    if dl is not None:
+        budget = min(budget, dl - time.time() - STEVE_HOLD_RESERVE_S)
+    if budget < STEVE_HOLD_MIN_S:
+        return None
+    try:
+        r = (run or subprocess.run)(argv[:-1] + ["; ".join(parts)], capture_output=True, text=True, timeout=budget)
+    except subprocess.TimeoutExpired:
+        return "ssh to %s timed out after %d s" % (argv[-2], budget)
+    except OSError as e:
+        return "ssh: %s" % e
+    out, got, cur = r.stdout or "", {}, None
+    for ln in out.split("\n"):
+        if ln.startswith("hold-start "):
+            cur, buf = ln.split(" ", 1)[1].strip(), []
+        elif ln == "hold-end" and cur:
+            got[cur], cur = "\n".join(buf).strip(), None
+        elif cur:
+            buf.append(ln)
+    if not got:
+        return "ssh to %s gave no framed output (rc %s): %s" % (argv[-2], r.returncode, ((r.stderr or "") + out).strip())
+    return got
+
+
+def c_steve_holds(now, probed):
+    """steve.game_hold_max_h from steve_hold_probe's result. A lock with no acquired time, an unreadable status or a
+    game with no answer reads UNMEASURED, never 0; a STALE lock still counts (the game is not takeable until cleared)."""
+    if probed is None:
+        return {}
+    if isinstance(probed, str):
+        return {STEVE_HOLD_KEY: U(probed, STEVE_HOLD_UNIT)}
+    games, blind, worst = {}, [], 0.0
+    for g in STEVE_HOLD_GAMES:
+        raw = probed.get(g)
+        try:
+            st = json.loads(raw) if raw else None
+        except ValueError:
+            st = None
+        if not isinstance(st, dict):
+            blind.append("%s: %s" % (g, (raw or "no answer").strip()))
+            continue
+        state = st.get("state")
+        if state == "FREE":
+            games[g] = {"state": "FREE"}
+        elif state in ("HELD", "STALE"):
+            acq = epoch(st.get("acquired"))
+            if acq is None:
+                blind.append("%s: %s lock has no acquired time (the Steve runner's driver_lock predates it)" % (g, state))
+                continue
+            h = round(max(0.0, now - acq) / HOUR, 2)
+            games[g] = {"state": state, "seat": st.get("seat"), "purpose": st.get("purpose") or "", "held_h": h}
+            worst = max(worst, h)
+        else:
+            blind.append("%s: state %s" % (g, state))
+    if blind:
+        return {STEVE_HOLD_KEY: U("; ".join(blind), STEVE_HOLD_UNIT)}
+    return {STEVE_HOLD_KEY: M(worst, STEVE_HOLD_UNIT, games=games)}
+
+
 def c_steve_all(now, rules, ctx):
     """The seat probe starts first, beside its siblings (STEVE_SEATS_FIX_SIBLINGS_EAT_THE_BEAT): run after them, a
     c_steve that read testq's done history for the whole 15 s beat left it <SEAT_PROBE_MIN_S, so it returned no
     reading every beat and STEVE_SEATS stayed quiet through an outage. Its budget is the beat's, not what is left."""
     cfg = rules.get("steve_seats")
     box, t = {}, None
+    hold, th = {}, None
+    if cfg:
+        def run_hold():
+            try:
+                hold["r"] = steve_hold_probe()
+            except Exception as e:  # noqa: BLE001  this reading failing never costs the family's other points
+                hold["r"] = "%s: %s" % (type(e).__name__, e)
+        th = threading.Thread(target=run_hold, name="steve_hold_probe", daemon=True)
+        th.start()
     if cfg:
         def run():
             try:
@@ -1344,6 +1434,10 @@ def c_steve_all(now, rules, ctx):
         if box["r"][0] is True:
             out.update(c_steve_runner_sync(now, rules, ctx, runners=box.get("runners"),
                                            runners_err=box.get("runners_err")))
+    if th is not None:
+        th.join(STEVE_HOLD_MAX_S + 1)   # bounded: the probe's ssh has its own timeout inside the beat
+        if not th.is_alive():
+            out.update(c_steve_holds(now, hold.get("r")))
     return out
 
 
