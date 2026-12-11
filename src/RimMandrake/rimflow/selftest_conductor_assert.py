@@ -274,7 +274,13 @@ def t_all_owed_takes_what_the_readers_owe():
     off = sorted(x.split(" ASSERT offline ")[1].split(":")[0] for x in said2 if " ASSERT offline " in x)
     ok = sorted(run) == list(CHECKS) and got == ["sc_a", "sc_b"] and refused == ["T_off", "T_two"] and \
         off == ["T_off", "T_two"]
-    return ok, (run, got, refused, off, said2)
+    pre_walk = Tree()
+    with Exit(rerun=("sc_a", "sc_b")):
+        walk = sorted(M.walk_owed(pre_walk.root, MOD)["owed"])
+        walk_rc, walk_said = pre_walk.assert_(all_owed_=True, kind="in_game")
+    walk_got = sorted(r["check"] for r in pre_walk.record())
+    ok = ok and walk == ["sc_a", "sc_b"] and walk_rc == 0 and walk_got == walk
+    return ok, (run, got, refused, off, said2, walk, walk_rc, walk_got, walk_said)
 
 
 # ---- the in-game readers ---------------------------------------------------------------------------------------------
