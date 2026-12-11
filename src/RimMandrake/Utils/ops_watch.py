@@ -1661,6 +1661,30 @@ def rerun_root() -> Path:
     return Path(os.environ.get("RM_OPS_RERUN_ROOT", "/home/mandrake/rm/dispatch"))
 
 
+def proof_root() -> Path:
+    """The clone the red reruns run in: no other program commits there, so a rerun's checkout holds through it.
+    Danger it guards: the dispatch clone takes a ledger commit every 2-4 min (MEASURED 2026-12-11, 51 commits in 2 h),
+    so a proof longer than that always read "checkout moved" and held a fixed red group until the next night."""
+    return Path(os.environ.get("RM_OPS_PROOF_ROOT", "/home/mandrake/rm/reds-proof"))
+
+
+def ensure_proof_clone(root, seed=None):
+    """Make the proof clone on first use: a local clone of the dispatch clone (hardlinked, fast), then pointed at the
+    dispatch clone's own origin so its pulls track origin/main."""
+    root = Path(root)
+    if (root / ".git").exists():
+        return
+    seed = Path(seed) if seed else rerun_root()
+    url = _git(seed, "remote", "get-url", "origin")
+    root.parent.mkdir(parents=True, exist_ok=True)
+    tmp = root.with_name(root.name + ".making")
+    shutil.rmtree(tmp, ignore_errors=True)
+    subprocess.run(["git", "clone", "-q", str(seed), str(tmp)], check=True, capture_output=True, timeout=600)
+    _git(tmp, "remote", "set-url", "origin", url)
+    _git(tmp, "fetch", "-q", "origin", timeout=300)
+    tmp.rename(root)
+
+
 def rerun_tree_dirty(root):
     """-> why this checkout is not origin/main's code (None when it is). HEAD == origin/main is not the code that runs:
     a tracked edit anywhere, an untracked file under src/, or an untracked *.py anywhere (a skill's selftest imports its
@@ -1693,8 +1717,8 @@ def red_launch_checks(pt):
 
 def rerun_at_main(tests, timeout, root=None, *, fix=None):
     """NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING: one plain rerun (run_selftests --only, no LLM) of a red group's tests in
-    this checkout, brought to origin/main first by a fast-forward pull (as testq-tick/testq-sweep already do to the
-    dispatch clone ops_watch runs from; it trails origin/main by minutes). -> (verdict, said, sha): verdict green
+    the proof clone (proof_root(), made on first use; never the dispatch clone, whose ledger commits move its HEAD
+    every few minutes), brought to origin/main first by a fast-forward pull. -> (verdict, said, sha): verdict green
     (every test ran and passed), red, gone (every test was deleted at origin/main: nothing left to be red, files
     nothing) or unmeasured (could not rerun at origin/main: the group files as before).
     Existence is judged AFTER the pull, at origin/main, and "gone" needs git to show the deletion: a path the history
@@ -1702,13 +1726,14 @@ def rerun_at_main(tests, timeout, root=None, *, fix=None):
     the arena trial's selftest_arena_prompt_rewrites.py, deleted by owner card, refiled because the old check ran
     before the pull and read the missing file as unmeasured). For a closed fix, require that commit and every test,
     and force a fresh run."""
-    root = Path(root) if root else rerun_root()
+    root = Path(root) if root else proof_root()
     try:
+        ensure_proof_clone(root)
         _git(root, "pull", "-q", "--ff-only", "origin", "main", timeout=90)
         head, main = _git(root, "rev-parse", "HEAD"), _git(root, "rev-parse", "origin/main")
         if fix:
             _git(root, "merge-base", "--is-ancestor", fix, head)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
+    except (OSError, RuntimeError, subprocess.SubprocessError) as e:
         return "unmeasured", "git: %s" % str(e), None
     if head != main:
         return "unmeasured", "checkout at %s, origin/main at %s" % (head[:10], main[:10]), None

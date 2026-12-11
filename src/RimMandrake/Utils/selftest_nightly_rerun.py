@@ -298,5 +298,22 @@ v, said, _ = OW.rerun_at_main([U_ + "selftest_ok.py"], 20, root=wc)
 check("rerun_at_main: a checkout that cannot reach origin/main (diverged) does not rerun: unmeasured, files as before",
       v == "unmeasured" and "git" in said, (v, said))
 
+# ---- the proof clone: reruns run in a clone no other program commits in (2026-12-11 testing.red_wiaezy: the dispatch
+# clone took a ledger commit every 2-4 min, so a 6-min proof always read "checkout moved")
+seedc = TMP / "seed"
+sh("git", "clone", "-q", str(org), str(seedc))
+proof = TMP / "proof"
+with patch.dict(os.environ, {"RM_OPS_PROOF_ROOT": str(proof), "RM_OPS_RERUN_ROOT": str(seedc)}):
+    check("proof root: not the dispatch clone the ledger is read from", OW.proof_root() != OW.rerun_root()
+          and OW.proof_root() == proof, (OW.proof_root(), OW.rerun_root()))
+    seed_head = OW._git(seedc, "rev-parse", "HEAD")
+    v, said, sha = OW.rerun_at_main([U_ + "selftest_ok.py"], 20)
+    _org_main = subprocess.run(["git", "--git-dir", str(org), "rev-parse", "main"], capture_output=True, text=True).stdout.strip()
+    check("proof root: an absent proof clone is made from the dispatch clone, tracks its origin, and reruns there",
+          (proof / ".git").is_dir() and v == "green" and sha == _org_main
+          and OW._git(proof, "remote", "get-url", "origin") == OW._git(seedc, "remote", "get-url", "origin"),
+          (v, said, sha, _org_main))
+    check("proof root: the dispatch clone is not moved by a rerun", OW._git(seedc, "rev-parse", "HEAD") == seed_head)
+
 print("RESULT: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)
