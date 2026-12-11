@@ -334,6 +334,15 @@ def t_a_refused_card_look_whose_loop_passed_is_looked_again():
                 "calibration_status": "CALIBRATED"}
 
     passed = run([fix("REFUSE", NOW - 3600), fix("PASS", NOW - 600)])
+    # DirectSun 2026-12-11 2:27 PM PST: the judge loop wrote its own record, cause "validated" (it refused inv_settings,
+    # repaired it and its validation look passed), and the tick read that record as STOPPED and paused the mod
+    x = {"cycle": 1, "visit_id": "0.3.0#1", "at": at0, "program_look": True, "unit": unit, "cap_tokens": 1_000_000}
+    v_rows, v_launches = MD.decide(cfg(), {"mods": {MOD: {"blind_auto": [x]}}}, {MOD: blind_facts(
+        live_units=[], look_rows=[], fix_look_rows=[], look_ends=[
+            {"kind": "judge_loop", "cause": "validated", "unit": unit, "at": stamp(NOW - 600), "stopped": {},
+             "needs_conductor": [], "looks": ["LOOK-1", "LOOK-2"]}])}, NOW)
+    validated = v_rows[0]["decision"] in ("launch", "cert_rerun") and MOD in list(v_launches)
+    circle = MD.loop_passed({"fix_look_rows": []}, {"cause": "circle", "at": stamp(NOW - 600)})
     still = run([fix("PASS", NOW - 3600), fix("REFUSE", NOW - 600)])
     before = run([fix("PASS", NOW - 6000)])
     # a time that cannot be read cannot be placed after the refusal: no fresh look on a blind read (could_not_look_lint)
@@ -341,6 +350,10 @@ def t_a_refused_card_look_whose_loop_passed_is_looked_again():
                                {"cause": "look_refuse", "at": "not a time"})
     blind_row = MD.loop_passed({"fix_look_rows": [fix("PASS", NOW - 600), dict(fix("REFUSE", 0), at="not a time")]},
                                {"cause": "look_refuse", "at": stamp(NOW - 5400)})
+    if not validated or circle is not False:
+        return ok(False, "a-refused-card-look-whose-loop-passed-is-looked-again: a judge loop record with cause "
+                         "'validated' must get a fresh card look (got decision %r), and a 'circle' record must not "
+                         "(got %r)" % (v_rows[0].get("decision"), circle))
     return ok(passed[0]["decision"] in ("launch", "cert_rerun") and MOD in passed[1]
               and still[0]["decision"] == "stopped" and not still[1]
               and before[0]["decision"] == "stopped" and not before[1]

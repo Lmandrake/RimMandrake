@@ -5237,7 +5237,12 @@ def loop_passed(f, end):
     """-> True when the tick's card look ended with a CALIBRATED refusal (cause look_refuse: a repair starts) and the
     judge loop's newest validation look (code_fix) after that refusal PASSED. The validation look writes no cycle record,
     so the card owes a fresh card look on HEAD, which writes it (Ignition 2026-12-03: the loop passed at
-    LOOK-Ignition-code_fix-1-3b5634 and the tick still paused on the card look's REFUSE)."""
+    LOOK-Ignition-code_fix-1-3b5634 and the tick still paused on the card look's REFUSE). A judge loop that wrote its
+    own record with cause "validated" (it repaired what its look refused and its validation look passed; judge_beside)
+    passed the same way and owes the same fresh card look (DirectSun 2026-12-11: the tick read that record as STOPPED
+    and paused the mod)."""
+    if end and end.get("cause") == "validated" and not end.get("stopped") and not end.get("needs_conductor"):
+        return True
     if not (end and end.get("cause") == "look_refuse"):
         return False
     rows = f.get("fix_look_rows")
