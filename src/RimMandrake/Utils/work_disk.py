@@ -82,6 +82,16 @@ def big_pool():
     return big / "runs" if big is not None else None
 
 
+def scratch_roots():
+    """-> every folder of workers' scratch trees, to judge whether a path is one: RM_SCRATCH_ROOT alone when set (a run
+    or a test that names its own), else <FAST_ROOT>/scratch and, when the big root is usable, <big root>/scratch. A
+    clone made there while `scratch` was on the list stays a scratch clone after it is switched off."""
+    if os.environ.get("RM_SCRATCH_ROOT"):
+        return [Path(os.environ["RM_SCRATCH_ROOT"])]
+    big, _why = big_root()
+    return [FAST_ROOT / "scratch"] + ([big / "scratch"] if big is not None else [])
+
+
 def reading():
     big, why = big_root()
     try:

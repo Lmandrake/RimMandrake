@@ -140,8 +140,10 @@ def return_clone(clone, job, item=None):
     try:
         path = Path(clone)
         clone = path.resolve()
-        root = Path(os.environ.get("RM_SCRATCH_ROOT") or Path.home() / "rm/scratch").resolve()
-        if (path.is_symlink() or clone.parent.parent != root or not clone.name.startswith("cx-")
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+        import work_disk     # the scratch folder on either disk (design/specs/2026-12-11-stevedesktop-two-disks/)
+        roots = [r.resolve() for r in work_disk.scratch_roots()]
+        if (path.is_symlink() or clone.parent.parent not in roots or not clone.name.startswith("cx-")
                 or not (clone / ".git").is_dir() or (clone / ".git").is_symlink() or job.is_relative_to(clone)):
             raise RuntimeError("path is outside the job's scratch clones")
         if why := keep_reason(clone, job):

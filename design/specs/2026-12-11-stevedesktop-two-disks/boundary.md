@@ -2,7 +2,8 @@
 
 Code: `src/RimMandrake/Utils/work_disk.py` (the one decider), and its readers: `scratch_clone.py` (pool roots, the disk
 floor), `rimflow/detached_helper.py` (where a run's clone goes and where it is found), `rimflow/list_dispatch.py` and
-`rimflow/work_router.py` (the refusal's words), `Utils/publish.py` (`door_env`: the checks' temp folder). Line `RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE`, written Fri
+`rimflow/work_router.py` (the refusal's words), `Utils/publish.py` (`door_env`: the checks' temp folder), `rimflow/job_clone_return.py` and
+`rimflow/outside_reviewer_keeper.py` (a scratch clone's return). Line `RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE`, written Fri
 2026-12-11. Each promise has a check of its name in `src/RimMandrake/Utils/selftest_work_disk.py`. The readings that
 decided each job type: `measurements.md` beside this page.
 
@@ -55,6 +56,9 @@ decided each job type: `measurements.md` beside this page.
 - **the-refusal-names-the-disk.** When the host's clone room is 0, the router's wait text is the host's disk-floor
   words, never "no free Claude slots".
 
+- **a-scratch-clone-is-returned-from-either-root.** `work_disk.scratch_roots()` names both scratch folders (or
+  `RM_SCRATCH_ROOT` alone when set), and the return of a Codex job clone (`job_clone_return.return_clone`) and of an
+  outside reviewer's clone (`outside_reviewer_keeper`) accepts a clone under either.
 - **a-check-writes-its-temp-files-on-the-fast-disk.** With `RM_CHECK_TMPDIR` set, every check that the door, the tip
   check or the nightly runs (`publish.door_env`) has that folder as its `TMPDIR`, made when missing; with it unset, the
   check keeps the seat's `TMPDIR`. SteveDesktop's seat temp (`~/.seat-tmp`, `claude_bounded.sh`) is on the hard disk,

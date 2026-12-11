@@ -558,8 +558,9 @@ def _default_return_clone(clone_path, unit):
     try:
         path = Path(clone_path)
         resolved = path.resolve()
-        scratch_root = Path(os.environ.get("RM_SCRATCH_ROOT") or Path.home() / "rm" / "scratch").resolve()
-        if (path.is_symlink() or not resolved.is_relative_to(scratch_root)
+        import work_disk     # the scratch folder on either disk (design/specs/2026-12-11-stevedesktop-two-disks/)
+        roots = [r.resolve() for r in work_disk.scratch_roots()]
+        if (path.is_symlink() or not any(resolved.is_relative_to(r) for r in roots)
                 or not (resolved / ".git").is_dir() or (resolved / ".git").is_symlink()):
             return {"status": "kept", "reason": "path is outside scratch clones"}
         effects = run_store.Effects({}, run_store.Store())

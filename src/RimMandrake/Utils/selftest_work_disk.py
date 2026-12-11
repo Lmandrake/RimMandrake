@@ -199,6 +199,22 @@ def t_the_refusal_names_the_disk(fx):
           w + "the host probe reads the helper disk and the mod disk apart (%s)" % v)
 
 
+def t_a_scratch_clone_is_returned_from_either_root(fx):
+    w = "a-scratch-clone-is-returned-from-either-root: "
+    check(WD.scratch_roots() == [fx.F / "scratch", fx.B / "scratch"], w + "both scratch folders are scratch roots")
+    os.environ["RM_SCRATCH_ROOT"] = str(fx.F / "own")
+    check(WD.scratch_roots() == [fx.F / "own"], w + "a named RM_SCRATCH_ROOT is the only one")
+    os.environ.pop("RM_SCRATCH_ROOT")
+    import job_clone_return as J
+    c = fx.B / "scratch" / "CODEX" / "cx-job1"
+    (c / ".git").mkdir(parents=True)
+    job = fx.F / "jobs" / "job1"
+    job.mkdir(parents=True)
+    r = J.return_clone(str(c), job, item="ITEM")
+    check("outside the job's scratch clones" not in str(r.get("reason", "")),
+          w + "a Codex job clone in the big scratch root passes the return's place guard (%s)" % str(r)[:120])
+
+
 def t_a_check_writes_its_temp_files_on_the_fast_disk(fx):
     w = "a-check-writes-its-temp-files-on-the-fast-disk: "
     import publish as P
@@ -214,7 +230,7 @@ def main():
     tests = (t_a_kind_on_the_big_list_goes_to_the_big_root, t_no_big_root_changes_nothing, t_an_unknown_kind_is_refused,
              t_the_floor_reads_the_disk_the_clone_goes_to, t_the_count_cap_counts_both_roots,
              t_a_clone_is_found_in_either_root, t_a_run_owns_its_clone_in_either_root, t_the_refusal_names_the_disk,
-             t_a_check_writes_its_temp_files_on_the_fast_disk)
+             t_a_check_writes_its_temp_files_on_the_fast_disk, t_a_scratch_clone_is_returned_from_either_root)
     for t in tests:
         with tempfile.TemporaryDirectory(prefix="selftest_work_disk_") as td:
             fx = Fixture(td)
