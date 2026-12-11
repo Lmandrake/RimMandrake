@@ -15,4 +15,13 @@ State: done. 1 member, 1 closed.
   FAIL 2 / UNMEASURED 1 (site not fresh: the lane reused the prior job's burned map); `retest.py passed` exit 0. Negative
   control J20261210T214537Z-095b45 still exit 1.
 
+- The item itself was closed at 23:49Z by a parallel Gemini whole job (`76455cc0e0`, the Pyrelands side); this run's
+  client fix is recorded on it as a verify (L2, J20261210T224036Z-3854ac).
+- Found without a ticket: the double launch. Archmagi's routed whole-job claims were invisible to SteveDesktop's tick.
+  Gate `c910f474fa` + polish `8f7796b726`: `work_bundle.launch_bundle` asks `whole_jobs.route_holds` and fails closed
+  (page design/specs/2026-12-10-bundle-route-holds/boundary.md; test selftest_bundle_route_holds.py 5 red on base).
+  Fresh read sealed: page PASS, test gap repaired by the reader (`5bd461a6a0`); code files FLAGGED, no read by rule.
+  Live: route_holds on Archmagi's 475 lane records read 24 holding. UNRUN: the ssh `held` leg, live once the
+  tip-check pointer (b8c434fe053d) passes c910f474fa.
+
 Next: nothing in this bundle.
