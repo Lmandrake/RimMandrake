@@ -422,31 +422,28 @@ class RealWorld(object):
         self._trace_readers = {}
 
     # ---- the driver lock
-    def lock_take(self, letter, purpose, with_owner=None, despite=None):
+    def lock_take(self, letter, purpose, with_owner=None):
         """-> {code: 0 | 75 | 3 | 2, line, inherited}. `inherited`: this process drives under a take that is not its own.
         with_owner: his words that he is present (`--with-owner`): the take passes the game's pipe hold and a flyer's
         flight, and records the words on the lock (game_lock.claim). His OWNER lock still refuses.
-        despite: a run's reason to act under the game's pipe hold (walk_stage.py --despite-hold, scene.Session's
-        RM_DESPITE_HOLD): the take passes the pipe hold only (game_lock.claim's despite), never a flyer's flight.
         A Windows python cannot claim (rimflow's model needs fcntl), so a WSL child of this process holds the lock: it is
         `game_lock.py run <g> -- cat`, and its input closes when this process ends, however it ends."""
         gl, hg = _import("game_lock", RIMFLOW), _import("host_guard", RIMFLOW)
         with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
-        despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
-        q = gl.query(letter, pipe=not (with_owner or despite))   # his words or a run's reason pass the pipe hold; claim still reads the store
+        q = gl.query(letter, pipe=not with_owner)   # his words pass the pipe hold; claim still reads the store
         if q["state"] == "HELD" and q["code"] == gl.EX_HELD:   # never past his hold, nor past a hold store not read
             cur, _problem = gl.driver_lock._read(gl.lock_path(letter))
             mine = os.environ.get(hg.ENV_GEN) and cur and str(cur.get("generation")) == os.environ[hg.ENV_GEN]
             # a take of this clone's window is ours to drive under; the take of another scene of this clone is not: it ends with it
             window = os.name == "nt" and cur and hg._windows_in_holders_clone(cur) and not str(cur.get("purpose")).startswith("scene.open ")
             if cur is None:                         # freed between the two reads
-                q = gl.query(letter, pipe=not (with_owner or despite))
+                q = gl.query(letter, pipe=not with_owner)
             elif mine or q.get("mine") or window:
                 return {"code": 0, "line": "drives under the take of %s" % q["line"], "inherited": True}
         if q["code"] != 0:
             return {"code": q["code"], "line": q["line"], "inherited": False}
         if os.name != "nt":
-            r = gl.claim(letter, purpose, identity=hg.self_identity(), with_owner=with_owner, despite=despite)
+            r = gl.claim(letter, purpose, identity=hg.self_identity(), with_owner=with_owner)
             if r["code"] == 0 and r.get("generation") is not None:
                 os.environ[hg.ENV_GEN] = str(r["generation"])
             return {"code": r["code"], "line": r["line"], "inherited": bool(r.get("reentrant"))}
@@ -461,8 +458,7 @@ class RealWorld(object):
             script = subprocess.run(_wsl(distro, "wslpath", "-u", os.path.join(RIMFLOW, "game_lock.py")), capture_output=True, text=True, timeout=60).stdout.strip()
         env = lock_child_env(os.environ, hg.ENV_GEN)
         p = subprocess.Popen(_wsl(distro, "python3", script, "run", letter, "--for", purpose)
-                             + (["--with-owner", with_owner] if with_owner else [])
-                             + (["--despite-hold", despite] if despite else []) + ["--", "cat"], stdin=subprocess.PIPE,
+                             + (["--with-owner", with_owner] if with_owner else []) + ["--", "cat"], stdin=subprocess.PIPE,
                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, env=env)
         said = p.stderr.readline().strip()          # one line: held, or the refusal; an end of file is a child that died
         m = re.search(r"held for .*\(gen (\d+)", said)

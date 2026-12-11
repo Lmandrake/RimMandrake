@@ -65,7 +65,6 @@ import time_budget  # noqa: E402
 EX_OK, EX_FAULT, EX_BLIND, EX_HELD = 0, 1, 2, 75
 HARNESS = ("brrainz.rimbridgeserver", "ray1203.simplecamerasetting", "brrainz.cameraplus", "void.charactereditor")
 HELD_ENV = "RM_WALK_STAGE_HELD"
-DESPITE_ENV = "RM_DESPITE_HOLD"   # the --despite-hold WHY, given to each rebuild child (scene.Session passes the pipe hold with it)
 # budget: danger=a hung deploy or modset write holds the game's lock for ever; measured need 180 s (deploy, 2026-11-24
 # budget: 09:06-09:09 PST); 10x
 STEP_S = 1800
@@ -269,17 +268,14 @@ def on_game(rebuild, game):
     return dict(rebuild, steps=steps)
 
 
-def stage_job(cfg, action, name, mod, game=None, despite=None):
-    """-> the stage phase's job for save_decision's (action, name); its rebuild steps run on `game` (on_game).
-    despite: the --despite-hold WHY; each rebuild child gets it in DESPITE_ENV, so a scene it runs passes the same
-    pipe hold (scene.Session reads it; the Ignition 0.2.0 walk's rebuild was refused OWNER_HOLD on 2026-12-11)."""
+def stage_job(cfg, action, name, mod, game=None):
+    """-> the stage phase's job for save_decision's (action, name); its rebuild steps run on `game` (on_game)."""
     import walk_order
     post = walk_order.signpost(mod, cfg)
     return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
             "signposts": cfg.get("signposts") or ([post] if post else []),
             "rebuild": on_game(cfg.get("rebuild"), game), "stations": cfg["stations"], "mod": mod,
-            "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now()),
-            "despite": despite.strip() if isinstance(despite, str) and despite.strip() else None}
+            "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now())}
 
 
 def userdata(letter):
@@ -792,7 +788,7 @@ class Run:
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
-        job = stage_job(cfg, action, name, self.mod, game=self.game, despite=self.despite)
+        job = stage_job(cfg, action, name, self.mod, game=self.game)
         job["labels"] = getattr(self, "labels", None) or []
         t0 = time.time()
         r = self.phase(job)
@@ -1224,11 +1220,8 @@ def _rebuild(job, call, step, fail):
             step("rebuild", "loaded %s" % s["load"])
             continue
         argv = [sys.executable, os.path.join(job["repo"], s["run"])] + [a.replace("{out}", job["out"]) for a in s.get("args", [])]
-        env = {k: v for k, v in os.environ.items() if k != DESPITE_ENV}
-        if job.get("despite"):
-            env[DESPITE_ENV] = job["despite"]
         try:
-            p = subprocess.run(argv, cwd=job["repo"], capture_output=True, text=True, timeout=REBUILD_S, env=env)
+            p = subprocess.run(argv, cwd=job["repo"], capture_output=True, text=True, timeout=REBUILD_S)
         except subprocess.TimeoutExpired:
             fail("rebuild", "%s did not end in %d s (the hang guard)" % (s["run"], REBUILD_S), blind=True)
         with open(os.path.join(job["out"], "rebuild_%s.log" % os.path.basename(s["run"])), "w", encoding="utf-8") as f:

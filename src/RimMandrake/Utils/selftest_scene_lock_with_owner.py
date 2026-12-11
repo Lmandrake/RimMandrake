@@ -137,35 +137,6 @@ def main():
           "his OWNER lock still refuses a scene with his words, and stays as it was", (word, lock_record()))
     free()
 
-    # the --despite-hold WHY of walk_stage.py reaches its rebuild scene in RM_DESPITE_HOLD (Ignition 0.2.0 walk, 2026-12-11:
-    # the rebuild's scene was refused OWNER_HOLD under the pipe hold that walk_stage itself had passed)
-    os.environ["RM_DESPITE_HOLD"] = "the user's walk"
-    try:
-        free()
-        word, did, rec = take(with_owner=None)
-        check(word is None, "a scene with RM_DESPITE_HOLD on a pipe-held ArchBig is granted the lock", word)
-        check(any("the user's walk" in d for d in did), "the scene's phase report names the hold reason", did)
-        free()
-        word, did, rec = take(script="scene_flight_takeoff_and_flap.py", with_owner=None)
-        check(word is not None and "OWNER_HOLD" in word and rec is None,
-              "a hold reason never passes the flyer gate (his act)", (word, rec))
-        free()
-        with open(LOCK, "w", encoding="utf-8") as f:
-            json.dump({"seat": "OWNER", "purpose": "his walk", "identity": {"pid": os.getpid()},
-                       "acquired": "2026-11-28T00:00:00Z", "heartbeat": "2026-11-28T00:00:00Z", "generation": 7}, f)
-        before = lock_record()
-        word, did, rec = take(with_owner=None)
-        check(word is not None and "OWNER_HOLD" in word and lock_record() == before,
-              "his OWNER lock still refuses a scene with a hold reason", (word, lock_record()))
-        free()
-        os.environ["RM_DESPITE_HOLD"] = "  "
-        word, did, rec = take(with_owner=None)
-        check(word is not None and "OWNER_HOLD" in word and rec is None, "a blank hold reason is refused OWNER_HOLD",
-              (word, rec))
-    finally:
-        os.environ.pop("RM_DESPITE_HOLD", None)
-        free()
-
     os.environ["RM_CONTROL_DB"] = TMP          # a folder: the store cannot be read
     word, did, rec = take(with_owner=WORDS)
     check(word is not None and ("COULD_NOT_LOOK" in word or "FAULT" in word) and rec is None,

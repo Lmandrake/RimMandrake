@@ -926,43 +926,6 @@ def t_a_load_window_is_answered_before_the_captures():
     check("no_window_no_answer", res3.get("step") is None and res3.get("load_windows") == [], "res=%s" % res3)
 
 
-def t_a_rebuild_child_gets_the_hold_reason():
-    # Ignition 0.2.0 walk (2026-12-11 14:11 PST): `walk_stage.py Ignition --rebuild --despite-hold WHY` passed the pipe hold
-    # itself, but its rebuild child (scene.py accept walk_turn_north.py) was refused OWNER_HOLD: the reason never reached it
-    import walk_stage as WS
-    d = tempfile.mkdtemp()
-    try:
-        marker = os.path.join(d, "env.json")
-        stub = os.path.join(d, "stub_rebuild.py")
-        with open(stub, "w", encoding="utf-8") as f:
-            f.write("import json, os\njson.dump({'despite': os.environ.get(%r)}, open(%r, 'w'))\n"
-                    % (getattr(WS, "DESPITE_ENV", "RM_DESPITE_HOLD"), marker))
-        cfg = {"save": "S", "stations": [{"name": "a", "rect": [1, 1, 10, 10]}],
-               "rebuild": {"steps": [{"run": stub, "args": []}], "save_as": "R"}}
-        job = WS.stage_job(cfg, "rebuild", None, "M", game="ArchBig", despite="the user's walk")
-        check("a_stage_job_carries_the_hold_reason", job.get("despite") == "the user's walk", str(job.get("despite")))
-        job = dict(job, repo=d, out=d)
-        failed = []
-        WS._rebuild(job, lambda *a, **k: {}, lambda *a: None, lambda s, why, blind=False: failed.append(why))
-        got = json.load(open(marker)) if os.path.exists(marker) else {}
-        check("a_rebuild_child_gets_the_hold_reason", not failed and got.get("despite") == "the user's walk",
-              "failed=%s got=%s" % (failed, got))
-        os.remove(marker)
-        job2 = dict(WS.stage_job(cfg, "rebuild", None, "M", game="ArchBig"), repo=d, out=d)
-        saved = os.environ.pop(getattr(WS, "DESPITE_ENV", "RM_DESPITE_HOLD"), None)
-        try:
-            WS._rebuild(job2, lambda *a, **k: {}, lambda *a: None, lambda s, why, blind=False: failed.append(why))
-        finally:
-            if saved is not None:
-                os.environ[getattr(WS, "DESPITE_ENV", "RM_DESPITE_HOLD")] = saved
-        got = json.load(open(marker)) if os.path.exists(marker) else {"despite": "unread"}
-        check("a_rebuild_child_without_a_reason_gets_none", got.get("despite") is None, str(got))
-    except TypeError as e:              # the base: stage_job takes no reason
-        check("a_rebuild_child_gets_the_hold_reason", False, "raised TypeError: %s" % e)
-    finally:
-        shutil.rmtree(d, ignore_errors=True)
-
-
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -979,7 +942,7 @@ def main():
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
-              t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason):
+              t_despite_hold_stages_under_a_pipe_hold):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

@@ -200,10 +200,6 @@ class Session(object):
     def __init__(self, W, name, key, letter, contract=None, with_owner=None):
         self.W, self.game, self.key, self.letter, self.contract = W, name, key, letter, contract
         self.with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None    # his words that he is present (scene.open)
-        # the pipe-hold reason of the run that started this scene (walk_stage.py --despite-hold WHY gives it to its rebuild
-        # children in RM_DESPITE_HOLD): it passes the game's pipe hold only; his OWNER lock and a flyer's flight still refuse
-        despite = os.environ.get("RM_DESPITE_HOLD")
-        self.despite = despite.strip() if isinstance(despite, str) and despite.strip() else None
         self.id = "scn_" + uuid.uuid4().hex[:12]
         self.bridge, self.closed, self.opened, self.receipt = None, False, None, None
         self.build, self.pid, self.stamps, self.hand = None, None, [], None
@@ -362,8 +358,8 @@ class Session(object):
 
     def _lock(self, p):
         purpose = "scene.open %s (%s)" % (self.id, LAUNCH["script"] or LAUNCH["mode"])
-        kw = dict({"with_owner": self.with_owner} if self.with_owner else {}, **({"despite": self.despite} if self.despite else {}))
-        r = self.W.lock_take(self.letter, purpose, **kw)
+        r = (self.W.lock_take(self.letter, purpose, with_owner=self.with_owner) if self.with_owner
+             else self.W.lock_take(self.letter, purpose))
         if r["code"] == 75:
             raise Refused("GAME_HELD", "%s; use a free game (game_lock.py query all)" % r["line"])
         if r["code"] == 3:
@@ -375,8 +371,6 @@ class Session(object):
         p["did"].append("took the driver lock of %s" % self.game if self._locked else "drives under a take that was there: %s" % r["line"])
         if self.with_owner:
             p["did"].append("with the owner present, his words: %s" % self.with_owner)
-        if self.despite:
-            p["did"].append("past the game's pipe hold: %s" % self.despite)
 
     def _identify(self, p, wanted, where, rec):
         rec.could_not_look += self._require_game_health()

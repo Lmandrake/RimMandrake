@@ -440,7 +440,7 @@ class FakeWorld(object):
         self.t += 0.001
         return self.t
 
-    def lock_take(self, letter, purpose, with_owner=None, despite=None):
+    def lock_take(self, letter, purpose, with_owner=None):
         if self.lock_code:
             return {"code": self.lock_code, "line": "ArchSmall: held (planted %d)" % self.lock_code, "inherited": False}
         if self.lock:
