@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1796964570.5480711,
+ "last_act_at": 1796964939.9993474,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -56,14 +56,6 @@
    "mod": "GelatinousSlime",
    "said": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
   },
-  "Ignition": {
-   "act": "ct_000927",
-   "at_pacific": "2026-12-10 08:22:58 PM PST",
-   "control": true,
-   "date": "2026-12-10",
-   "mod": "Ignition",
-   "said": "Conductor: Ignition's zero-token certificate rerun repeats every tick (four reruns 7:58 to 8:19 PM PST, each restamping test_table.json) and its blind look never starts; off until the fix RIMMANDRAKE_FIX_CERTIFICATE_RERUN_LOOPS_ON_OWN_COMMIT_IGNITION closes"
-  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -98,10 +90,10 @@
    "store": true
   }
  },
- "rev": 931,
+ "rev": 934,
  "schema": 1,
- "sent_at": 1796964867.8976734,
- "sent_at_utc": "2026-12-11T04:54:27Z",
+ "sent_at": 1796965767.907377,
+ "sent_at_utc": "2026-12-11T05:09:27Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -788,6 +780,16 @@
  "source_host": "Archmagi",
  "switches": [
   {
+   "act": "ct_000932",
+   "at_pacific": "2026-12-10 08:55:07 PM PST",
+   "date": "2026-12-11",
+   "layer": "control",
+   "said": "Turn off new ticket launching entirely. You are the only launcher.",
+   "scope": "family:list_dispatch",
+   "until": null,
+   "why": "Fixer, on his order of 8:53 PM PST 2026-12-10: new ticket launching is off entirely; this window is the only launcher"
+  },
+  {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
    "date": "2026-12-10",
@@ -836,16 +838,6 @@
    "scope": "mod:GelatinousSlime",
    "until": null,
    "why": "Conductor's choice under his word of 11:45 AM PST 2026-12-10: design-stage mods give way to the build of the lean live visit (quiet test range, rehearsal, delta rerun, drivers on SteveDesktop); live runs go on; switch on again when those jobs have landed"
-  },
-  {
-   "act": "ct_000927",
-   "at_pacific": "2026-12-10 08:22:58 PM PST",
-   "date": "2026-12-11",
-   "layer": "control",
-   "said": null,
-   "scope": "mod:Ignition",
-   "until": null,
-   "why": "Conductor: Ignition's zero-token certificate rerun repeats every tick (four reruns 7:58 to 8:19 PM PST, each restamping test_table.json) and its blind look never starts; off until the fix RIMMANDRAKE_FIX_CERTIFICATE_RERUN_LOOPS_ON_OWN_COMMIT_IGNITION closes"
   },
   {
    "act": "ct_000665",
