@@ -321,6 +321,9 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   a cache that cannot be read reads every record. (Measured 2026-11-29: about 12,000 records, 13.3 s of a 63 s dry tick
   on Archmagi; RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS. Outcome check:
   `acceptance/list_tick_slim_accept.py records`.)
+  The dead-run chore of an applied tick (`reap_dead_lane_runs`) reads the same cache and opens no record that it says
+  ended (`reapable_records`: such a record reads `ended` to `unit_reading` and is never reaped); it opened all 2,712 records,
+  10.1 s, measured 2026-12-11. Test `t_reap_opens_no_record_that_the_cache_says_ended`.
 - **idle-room-beside-startable-work-is-told.** Each applied tick of the whole lane reads the rooms left free after its
   launches (`free_room`: Archmagi below its machine line with no pool refusal and a slot or spare load free; a host of
   `hosts` with room) and every row held at a room gate (`slots_full`, `bundle_hold`, `machine_load`, `pool_full`) whose

@@ -3545,6 +3545,27 @@ def _runs(ids, now, lag, hosts=None, unread_old=None, cache=None):
     return out, PR.could_not_look(unreadable[0]) if unreadable else PR.value(recent)
 
 
+def reapable_records(path=None):
+    """The run records that reap_dead_lane_runs can act on: each record of the folder past the ones that RECORD_CACHE
+    says ended (its entry has the inode of the file now; a record is replaced whole, so a rewritten one is read again).
+    A record that has ended reads "ended" to `detached_helper.unit_reading` and is never reaped, so it is not opened
+    (2,712 records, 10.1 s of an applied tick, measured 2026-12-11). A cache that cannot be read is an empty one. An
+    OSError when the folder cannot be listed, as DH.all_records raises it."""
+    import detached_helper as DH
+    got = _read(path or os.path.join(sdir(create=False), RECORD_CACHE), None)
+    cache = got["ended"] if isinstance(got, dict) and got.get("v") == RECORD_CACHE_V and isinstance(
+        got.get("ended"), dict) else {}
+    with os.scandir(DH.runs_dir()) as it:
+        ents = sorted((u, e.inode()) for e in it for u in (DH.record_unit(e.name),) if u)
+    for u, ino in ents:
+        c = cache.get(u)
+        if isinstance(c, list) and len(c) == 3 and c[0] == ino:
+            continue
+        rec = DH.read_record(u)
+        if DH.is_record(rec, u):
+            yield rec
+
+
 def _paused(now):
     try:
         import pipeline_pause as PP
@@ -5122,7 +5143,7 @@ def reap_dead_lane_runs(st, now, fx=None):
     c = st.setdefault("reap", {})
     seen, said, dead = c.get("seen") or {}, [], {}
     try:
-        recs = list(fx["records"]() if "records" in fx else DH.all_records())
+        recs = list(fx["records"]() if "records" in fx else reapable_records())
     except OSError as e:
         said.append("could not look: the run-record folder could not be listed (%s: %s); no dead run is finished"
                     % (type(e).__name__, e))

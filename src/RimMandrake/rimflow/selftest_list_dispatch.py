@@ -3326,6 +3326,45 @@ def t_a_dead_lane_run_is_finished_and_its_clone_returned():
         "dead lane run: the tick says what it reaped (%s)" % said)
 
 
+def t_reap_opens_no_record_that_the_cache_says_ended():
+    """The dead-run chore opened every run record (2,712, 10.1 s of an applied tick, 2026-12-11) to look at the ones that
+    can be dead. A record that RECORD_CACHE says ended (same inode) is not opened; a record the cache does not know, or
+    whose file was replaced, is. The records it gives are the unended ones the full read gives."""
+    import detached_helper as DH
+    d = tempfile.mkdtemp(prefix="ld_reapcache_")
+    old = os.environ.get("RM_DISPATCHER_STATE")
+    os.environ["RM_DISPATCHER_STATE"] = d
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+    try:
+        DH._RUNS_DIRS.clear()
+        recs = [_lane_rec("rm-live", "running"), _lane_rec("rm-end1", "finished"), _lane_rec("rm-end2", "failed"),
+                _lane_rec("rm-new", "finished")]
+        for r in recs:
+            DH.write_record(r)
+        ino = lambda u: os.stat(DH.record_path(u)).st_ino  # noqa: E731
+        cache = {"rm-end1": [ino("rm-end1"), "ITEM_rm-end1", None], "rm-end2": [ino("rm-end2") + 1, "x", None]}
+        LD()._write(os.path.join(d, LD().RECORD_CACHE), {"v": LD().RECORD_CACHE_V, "ended": cache})
+        opened = []
+        real = DH.read_record
+        with patch.object(DH, "read_record", lambda u, *a, **k: opened.append(u) or real(u, *a, **k)):
+            got = [r["unit"] for r in LD().reapable_records()]
+        chk(lambda: sorted(opened) == ["rm-end2", "rm-live", "rm-new"] and sorted(got) == sorted(opened),
+            "the chore opens the records that the cache does not say ended (%s)" % opened)
+        full = [r["unit"] for r in DH.all_records() if r["status"] in ("launching", "running")]
+        chk(lambda: set(full) <= set(got), "every live-on-disk record is among those it gives (%s, %s)" % (full, got))
+        os.remove(os.path.join(d, LD().RECORD_CACHE))
+        opened[:] = []
+        with patch.object(DH, "read_record", lambda u, *a, **k: opened.append(u) or real(u, *a, **k)):
+            got = [r["unit"] for r in LD().reapable_records()]
+        chk(lambda: len(opened) == 4, "with no cache every record is opened, as before (%d)" % len(opened))
+    finally:
+        DH._RUNS_DIRS.clear()
+        if old is None:
+            os.environ.pop("RM_DISPATCHER_STATE", None)
+        else:
+            os.environ["RM_DISPATCHER_STATE"] = old
+
+
 def t_a_young_launching_record_is_not_touched():
     """Case 2: a launching record younger than LAUNCH_GRACE_S may not have its unit yet: it is not finished, and its dead
     clock does not start."""
@@ -3769,6 +3808,7 @@ def main():
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
               t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
               t_a_dead_lane_run_is_finished_and_its_clone_returned,
+              t_reap_opens_no_record_that_the_cache_says_ended,
               t_a_young_launching_record_is_not_touched,
               t_a_unit_that_cannot_be_read_finishes_nothing,
               t_the_tick_runs_the_dead_run_chore,
