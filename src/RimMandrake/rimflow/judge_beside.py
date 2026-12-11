@@ -2269,6 +2269,32 @@ def fault_key_tuple(refusal):
     )
 
 
+CHECK_REPAIRS_BEFORE_STOP = 2
+"""A blind round stops a bar when one of its checks is refused again after this many repairs of that check in the loop.
+Danger: a check that cannot be closed (it reads an open class by source patterns) is holed by each new judge without
+end, and each hole costs a judge and a fix while the mod stays at the stage. Evidence: Ignition 2026-12-11,
+T_HANDOFF_CENSUS_OFFLINE, six looks and five repairs in five hours before two keys happened to match. Two repairs are
+let through because a second, different hole in a sound check is ordinary (Ignition 2026-12-07, look
+rm-card-look-ignition-1-37c47ab3730f)."""
+
+
+def challenged_check(target_id, check_ids):
+    """-> the id of the check of the test table that a refusal's target_id names, or "". A judge names one check in
+    several ways: its id, its id with a suffix after a separator ("T_X:case", "T_X/case"), or its file (when
+    `check_ids` is a mapping id -> file). The longest id wins, so "T_X_OFFLINE:case" never reads as "T_X"."""
+    target = str(target_id or "").strip()
+    best = ""
+    for cid in check_ids or ():
+        cid = str(cid)
+        if cid and len(cid) > len(best) and target.startswith(cid) and (
+                len(target) == len(cid) or not (target[len(cid)].isalnum() or target[len(cid)] == "_")):
+            best = cid
+    if best or not isinstance(check_ids, dict):
+        return best
+    by_file = sorted(str(cid) for cid, path in check_ids.items() if path and str(path) == target)
+    return by_file[0] if by_file else ""
+
+
 def earlier_reading(readings, test_id):
     """The repair's reading of one earlier test, as {"class": ...}, or None when it gave none. A bare class word
     ("green") is the same reading: a fault of form is repaired here, it does not stop the look (WreckedMachines blind
@@ -2621,6 +2647,9 @@ def run_judge_loop(
       challenge, not an input: two different holes in one check make the same key, so stop 2 does not read it, and a
       real return of a repaired hole is read by stop 1 (the earlier fix's test is run again). Ignition 2026-12-07,
       look rm-card-look-ignition-1-37c47ab3730f: three bars stopped as "returned" on new holes while their fixes held.
+      The check is read from the target_id by `challenged_check` (its id, its id with a suffix, or its file). When
+      one check of a bar is refused again after CHECK_REPAIRS_BEFORE_STOP repairs of it in this loop, the bar stops
+      for the Conductor: the check may be one that can never close, and the Conductor decides what decides the bar.
     - stop 3: refusals alternate A -> B -> A and the fixes between them changed a file in common (stops BOTH),
     - a finding with no concrete case after one re-ask (recorded as polish; no fix, no new look).
     At `judge.bar_refusals` refusals of one bar in one version (counted across PASS), the bar's
@@ -2634,6 +2663,7 @@ def run_judge_loop(
     item_files = line_item_files or {}
     bar_refusals = dict(prior_bar_refusals or {})
     repaired_keys = {}          # line_item -> set of fault_key_tuple already claimed repaired
+    check_repairs = {}          # (line_item, check id) -> repairs of that check in this loop (blind round only)
     open_exit_reran = set()     # {(line_item, commit)} already settled by a no-edit rerun on that commit
     earlier_fix_tests = []      # [{"line_item", "test_id", "commit"}]
     refusal_history = []        # [{"line_item", "fix_files"}]
@@ -2867,7 +2897,16 @@ def run_judge_loop(
             # Stop 2: the exact same fault key came back after an earlier fix claimed to repair it
             # (or an open-exit refusal came back on the same bar and commit after a no-edit rerun)
             is_open_exit = bool(ref.get("open_exit")) or fkey[2].startswith("open_blind_exit")
-            names_a_check = kind == "blind_round" and fkey[1] in check_ids and not is_open_exit
+            check_named = challenged_check(fkey[1], check_ids) if kind == "blind_round" and not is_open_exit else ""
+            names_a_check = bool(check_named)
+            if names_a_check and check_repairs.get((li, check_named), 0) >= CHECK_REPAIRS_BEFORE_STOP:
+                msg = ("%s: check %s of bar %s was holed again after %d repairs of it in this loop (newest hole: %s); "
+                       "decide whether this check can decide the bar, or whether it is a guard and a later stage "
+                       "decides" % (mod, check_named, li, check_repairs[(li, check_named)], fkey[1]))
+                passed.discard(li)
+                stopped[li] = msg
+                needs_conductor.append(msg)
+                continue
             if (not names_a_check and fkey in repaired_keys.get(li, set())) or (
                     is_open_exit and (li, commit) in open_exit_reran):
                 msg = (("%s: open blind exit returned on %s at %s after rerun settlement" % (mod, li, commit[:12]))
@@ -2948,6 +2987,9 @@ def run_judge_loop(
             batch_lis = []
             for li, fkey, _ref in mod_batch:
                 repaired_keys.setdefault(li, set()).add(fkey)
+                chk = challenged_check(fkey[1], check_ids) if kind == "blind_round" and not _ref.get("open_exit") else ""
+                if chk and not is_rerun:
+                    check_repairs[(li, chk)] = check_repairs.get((li, chk), 0) + 1
                 if is_rerun:
                     open_exit_reran.add((li, new_commit))
                 if li not in batch_lis:
@@ -4504,7 +4546,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
                 class_red_test_fn=lambda row, _: regressions[row["test_id"]],
                 touched_since_fn=touched, file_holds=holds, line_item_files=files_for,
                 prep_rec=prep, fixer_clone=get_clone, model=model, prior_bar_refusals=prior,
-                check_ids=set(tt_at.get("tests") or ()),
+                check_ids={tid: (row.get("file") if isinstance(row, dict) else None)
+                           for tid, row in (tt_at.get("tests") or {}).items()},
             )
         cause = ("circle" if loop["needs_conductor"] else "loop_reading") if loop["stopped"] else "validated"
         details = {key: loop[key] for key in ("stopped", "needs_conductor", "alarms", "neutral_reads")}

@@ -4171,6 +4171,59 @@ def t_a_check_id_key_is_not_the_same_fault_again():
               % (sorted(blind["stopped"]), blind["passed"], sorted(live["stopped"])))
 
 
+def t_one_check_holed_after_two_repairs_stops_its_bar():
+    """Ignition's blind round of 2026-12-11 (looks 04c1b6 to 489dca, six looks and five repairs in five hours): each
+    judge planted a new hole in one check, T_HANDOFF_CENSUS_OFFLINE, and named it with a different target_id (the id,
+    the id with a suffix, the check's file). No two keys matched until look 6, so nothing stopped the loop. The danger:
+    a check that reads an open class by source patterns is holed without end, and each hole costs a judge and a fix."""
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
+    checks = {"T_B1_OFFLINE": "src/Mod/selftest_b1.py", "T_B1": "src/Mod/selftest_other.py", "sc_b1": None}
+    names = ["T_B1_OFFLINE:smoke_column:drawn_in_code", "T_B1_OFFLINE", "src/Mod/selftest_b1.py",
+             "T_B1_OFFLINE/second_call"]
+
+    def run_with(kind, targets, check_ids=checks):
+        commits = iter(["b" * 40, "c" * 40, "d" * 40, "e" * 40])
+        seen = []
+
+        def mod_fixer(refusal, launch, judge_session_id, commit):
+            return {"commit": next(commits), "published_from": clone, "changed_files": ["Tests.cs"],
+                    "test_id": "selftest_hole_%s.py" % commit[:1], "red_on_judged": True, "green_on_fix": True}
+
+        def look(packet, mode, commit, round_no, retry_concrete):
+            seen.append(round_no)
+            if round_no <= len(targets):
+                return {"verdict": "REFUSE", "actor": "judge", "writer": "JUDGE.L%d" % round_no,
+                        "refusals": [_loop_ref("B1", targets[round_no - 1], "other",
+                                               observed="planted fault HOLE_%d left the check green" % round_no)]}
+            return {"verdict": "PASS", "actor": "judge", "writer": "JUDGE.LP"}
+
+        out = JB.run_judge_loop(_TMP, MOD, kind, "a" * 40, ["B1"], room, "roles/code_review.md",
+                                {"B1": "works"}, look, mod_fixer_fn=mod_fixer, fixer_clone=clone,
+                                check_ids=check_ids)
+        return out, seen
+
+    holed, holed_looks = run_with("blind_round", names)             # four holes offered: stops at the third look
+    two, _ = run_with("blind_round", names[:2])                     # two holes, then a pass: stops nothing
+    other, _ = run_with("blind_round", ["scene_1", "scene_2", "scene_3"])   # three faults that name no check
+    spread, _ = run_with("blind_round", ["T_B1_OFFLINE", "T_B1:x", "sc_b1"])  # three different checks, one hole each
+    why = holed["stopped"].get("B1", "")
+    return ok("B1" in holed["stopped"] and holed_looks == [1, 2, 3] and len(holed["needs_conductor"]) == 1
+              and "T_B1_OFFLINE" in why and "holed" in why
+              and not two["stopped"] and two["passed"] == ["B1"]
+              and not other["stopped"] and other["passed"] == ["B1"]
+              and not spread["stopped"] and spread["passed"] == ["B1"]
+              and JB.challenged_check("T_B1_OFFLINE_EXTRA", checks) == ""
+              and JB.challenged_check("T_B1:x", checks) == "T_B1"
+              and JB.challenged_check("src/Mod/selftest_b1.py", checks) == "T_B1_OFFLINE"
+              and JB.challenged_check("T_B1_OFFLINE", {"T_B1_OFFLINE"}) == "T_B1_OFFLINE",
+              "one-check-holed-after-two-repairs-stops-its-bar: in a blind round the third refusal that names one "
+              "check (by its id, its id with a suffix, or its file) after two repairs stops the bar for the Conductor "
+              "at look 3; two holes then a pass, three faults that name no check, and one hole in each of three "
+              "checks stop nothing (holed_stopped=%s looks=%s; two=%s; other=%s; spread=%s)"
+              % (sorted(holed["stopped"]), holed_looks, two["passed"], other["passed"], spread["passed"]))
+
+
 def t_two_line_items_that_take_turns_stop_both():
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
     clone = tempfile.mkdtemp(prefix="clone_", dir=_TMP)
@@ -5241,6 +5294,7 @@ def main(argv=None):
              t_a_test_classed_wrong_stops_no_line_item,
              t_the_same_key_again_stops_its_line_item,
              t_a_check_id_key_is_not_the_same_fault_again,
+             t_one_check_holed_after_two_repairs_stops_its_bar,
              t_two_line_items_that_take_turns_stop_both,
              t_three_faults_on_one_bar_do_not_stop_the_loop,
              t_the_third_refusal_of_a_bar_brings_the_neutral_fixer_and_the_alarm,
