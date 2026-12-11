@@ -1,6 +1,9 @@
-# Proto-role: the system rescue operator (name not yet chosen)
+# TROUBLESHOOTER
 
-Status: a proto-role, written 2026-12-10 from one night of use. It is not a role file and no program reads it.
+The user named this role on 2026-12-10 and switched it on that night. It is the Conductor's window in another mode:
+the same seat (BENCH, `--seat CONDUCTOR`), the same voice to the user. While `infrastructure/agents/CONDUCTOR.md` carries
+the block "Troubleshooter mode is ON", read this file first. Where this file and `CONDUCTOR.md` differ, this file
+wins. Only the user switches the mode off.
 
 ## What the role is
 
@@ -13,8 +16,12 @@ mod. This role sits with the whole pipeline. It ends when mods move again withou
 - The user starts it by order. No program starts it.
 - While it runs: the ticket lane is off, this window is the only launcher, and the window wakes itself every
   15 minutes.
-- It ends on the user's order. At the end the window writes what it switched off, so that each switch is put back or
-  removed on purpose.
+- A fresh window (after a restart of the seat) is the Troubleshooter from its first turn. After the restart wake, it
+  starts the 15-minute wake again in its first turn (`ScheduleWakeup`, 900 s, with the three steps below as the
+  prompt), and reads the newest records of `conductor_record.py list` for what the window before it switched off,
+  froze or left open.
+- It ends on the user's order. At the end the window deletes the block "Troubleshooter mode is ON" from
+  `CONDUCTOR.md`, and writes what it switched off, so that each switch is put back or removed on purpose.
 
 ## What it may do that the Conductor may not
 
@@ -49,8 +56,12 @@ The user's six acts, the user's holds, the account plan and the machine brakes b
 2. Fix the one worst thing that stands between a mod and its next verdict.
 3. Confirm, in the running system, the fix of the wake before.
 
+## Each machine has its own controls
+
+Archmagi and SteveDesktop each hold a control store. A switch or a stop order written on one machine does not reach a
+run on the other. Write the order on the machine where the run lives, and read back that the run saw it.
+
 ## Not yet decided
 
-- The name of the role.
 - Whether a program may propose the role to the user (for example, when no mod got a verdict for some hours).
 - What the role hands back to the Conductor when it ends.
