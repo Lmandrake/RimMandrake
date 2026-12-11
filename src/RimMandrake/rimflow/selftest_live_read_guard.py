@@ -125,16 +125,14 @@ def t_the_game_reader_refuses_under_the_door():
 
 def t_the_door_sets_the_flag():
     import publish
-    env = publish.door_env()
+    planted = {k: "planted-%s" % k for k in publish.GAME_CHOICE + publish.LEDGER_IDENTITY + ("RM_PICKED_ACCOUNT",)}
+    with patch.dict(os.environ, planted):
+        env = publish.door_env()
     check(env.get(TP.DOOR_MARK) == "1", "publish.door_env carries %s=1" % TP.DOOR_MARK)
     check(not any(k in env for k in publish.GAME_CHOICE), "publish.door_env still drops the game choice")
-    kept = os.environ.get("RM_PICKED_ACCOUNT")
-    os.environ["RM_PICKED_ACCOUNT"] = "planted-account"
-    try:
-        check("RM_PICKED_ACCOUNT" not in publish.door_env(),
-              "publish.door_env drops the account a launcher picked: a check's own launch reads no live account")
-    finally:
-        os.environ.pop("RM_PICKED_ACCOUNT") if kept is None else os.environ.__setitem__("RM_PICKED_ACCOUNT", kept)
+    check(not any(k in env for k in publish.LEDGER_IDENTITY), "publish.door_env still drops the ledger identity")
+    check("RM_PICKED_ACCOUNT" not in env,
+          "publish.door_env drops the account a launcher picked: a check's own launch reads no live account")
 
 
 def main():
