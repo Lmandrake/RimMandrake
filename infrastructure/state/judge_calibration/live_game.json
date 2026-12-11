@@ -12,11 +12,40 @@
  },
  "hash": "d171e5d89115427b",
  "last_attempt": {
-  "at": "2026-12-11T02:22:47Z",
-  "cases": "did not run: brim_pit_north_ladder_hidden, one_m_pit_north_ladder_drawn",
+  "at": "2026-12-11T08:28:42Z",
+  "cases": "did not run: one_m_pit_north_ladder_drawn",
   "exit": 0,
-  "out": "one_m_pit_north_ladder_drawn                   expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
-  "results": []
+  "out": "brim_pit_north_ladder_hidden                   expect refuse  got refuse    State read 'pit' at tick 0 (build saved:90b3c7081db2b0c2) says: cell [112, 102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]. In north_rim.png only two small hook tops show above the north rim (around x≈280 and x≈380, y≈30–45). The black pit edge is drawn over the bottoms of the hooks. The tan north wall strip just below the edge (y≈55–68) is plain, and no rails or rungs cross it to reach the water.",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "15e83228-f8a4-4988-8b88-f70523bcba21",
+    "got": "refuse",
+    "id": "brim_pit_north_ladder_hidden",
+    "look_id": "LOOK-PitFittings-live_game-1-171490",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "pit_north_ladder",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "draw_order",
+       "line_item": "pit_north_ladder",
+       "target_id": "pit[112,102].north_ladder"
+      },
+      "observed": "State read 'pit' at tick 0 (build saved:90b3c7081db2b0c2) says: cell [112, 102], depth 4, water \"brim\", fittings [\"ladder on the north wall\", \"spikes\"]. In north_rim.png only two small hook tops show above the north rim (around x≈280 and x≈380, y≈30–45). The black pit edge is drawn over the bottoms of the hooks. The tan north wall strip just below the edge (y≈55–68) is plain, and no rails or rungs cross it to reach the water."
+     }
+    ],
+    "sealed": true,
+    "source": "crop_pit6.png, the pit the owner called wrong on 2026-11-12",
+    "verdict": "REFUSE"
+   }
+  ]
  },
  "last_run": {
   "at": "2026-12-09T20:10:51Z",
