@@ -59,8 +59,12 @@ def main():
     check(not ok and "No space left on device" in failed and "LAUNCH_FAILED on stevedesktop" in failed,
           "a remote launch that failed on the host is booked with its deciding line and its cause (%s)" % failed[:400])
     side = failed.rpartition(" lines): ")[2]
-    check("\n" not in failed and os.path.isfile(side) and "launch: making the clone" in open(side).read(),
-          "the booked cause stays one line and points at the whole output (%s)" % side)
+    whole_output = None
+    if os.path.isfile(side):
+        with open(side, encoding="utf-8") as output:
+            whole_output = output.read()
+    check("\n" not in failed and whole_output == ENOSPC,
+          "the booked cause stays one line and points at the exact launch output (%s)" % side)
     ok, text, entry = book(2, POOL, None)
     check(not ok and entry.get("wait") is True,
           "a host's POOL REFUSED after the plan line reads as a wait, not a form refusal (%s)" % text[:300])
