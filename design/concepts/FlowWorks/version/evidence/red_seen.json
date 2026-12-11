@@ -805,6 +805,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "sc_canal_film_crops": {
+  "at": "2026-12-11T04:58:24Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_canal_film_crops --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_canal_film_crops_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+  "last": "FAIL D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_canal_film_crops_20261210T205649.json AssertionError(\"rows not all PASS: [('FILM_wets_two_squares_then_none', 'FAIL'), ('FILM_dry_twin_stays_dry', 'PASS'), ('FILM_reads_damp_not_standing', 'FAIL'), ('FILM_crops_drink_the_film', 'FAIL'), ('FILM_canal_pays_what_ground_takes', 'FAIL'), ('FILM_damp_before_standing', 'FAIL'), ('FILM_plants_drink_standing_water', 'FAIL'), ('FILM_flooded_crop_drowns', 'PASS'), ('FILM_film_crop_lives', 'FAIL'), ('FILM_no_liquid_made', 'PASS'), ('FILM_no_new_error_line', 'PASS')]\")",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/scene_plants.py b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\nindex 0b46e1cfe6..817f3ccb4d 100644\n--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -55,7 +55,7 @@ Names (each check prints the plant it staged in its row detail):\n \n concept_scenes.py also takes `--plant <name>` (repeatable) to switch a name on for one run without editing this file.\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"film_off\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\", \"one_network_hose_laid\",\n          \"refill_rain_stops\", \"rain_moat_roofed\", \"intake_no_pump\", \"psg_catch_drained\",\n          \"film_off\", \"picker_off\", \"panel_no_monitor\", \"gauge_off\", \"bodies_on_dry\",\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
+  ],
+  "patch_sha": "61a9545c01a9c2c7",
+  "rc": 1,
+  "test_blob": "3777b4bfd347bef7160963cc78804d8307801631"
+ },
  "sc_covered_pit": {
   "at": "2026-11-29T08:00:26Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",

@@ -6226,7 +6226,7 @@
     "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidSpill.cs"
    ],
    "why_game": "the film, the crops and the look are a running map's state",
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_canal_film_crops --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_canal_film_crops --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_canal_film_crops_$(date +%Y%m%dT%H%M%S).json",
    "command_note": "entry ABSENT until Stage 3 writes it",
    "built_in_stage": "3",
    "for_bar": "canal_film_crops_drink",

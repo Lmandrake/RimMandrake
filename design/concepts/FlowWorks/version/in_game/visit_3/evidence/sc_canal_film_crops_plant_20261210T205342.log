@@ -1,0 +1,5 @@
+FAIL D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v3r3/sc_canal_film_crops_plant_20261210T205342.json AssertionError("rows not all PASS: [('FILM_wets_two_squares_then_none', 'FAIL'), ('FILM_dry_twin_stays_dry', 'PASS'), ('FILM_reads_damp_not_standing', 'FAIL'), ('FILM_crops_drink_the_film', 'FAIL'), ('FILM_canal_pays_what_ground_takes', 'FAIL'), ('FILM_damp_before_standing', 'FAIL'), ('FILM_plants_drink_standing_water', 'FAIL'), ('FILM_flooded_crop_drowns', 'PASS'), ('FILM_film_crop_lives', 'FAIL'), ('FILM_no_liquid_made', 'PASS'), ('FILM_no_new_error_line', 'PASS')]")
+[bridge split] 71.2 s wall: load 0.7 / ticks 44.8 / reads 3.0 / other 5.6 / outside calls 17.1 s
+[bridge split] WARN 144 calls of jawa/pawn_need (1.9 s): batch them
+[bridge split] WARN 65 calls of jawa/static_call (0.7 s): batch them
+[bridge split] WARN 56 calls of jawa/list_pawns (0.8 s): batch them

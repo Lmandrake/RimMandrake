@@ -1,0 +1,5 @@
+PASS D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v3r3/sc_canal_film_crops_real_20261210T205456.json 
+[bridge split] 71.9 s wall: load 0.6 / ticks 46.7 / reads 2.6 / other 5.6 / outside calls 16.4 s
+[bridge split] WARN 144 calls of jawa/pawn_need (1.8 s): batch them
+[bridge split] WARN 65 calls of jawa/static_call (0.8 s): batch them
+[bridge split] WARN 56 calls of jawa/list_pawns (0.8 s): batch them

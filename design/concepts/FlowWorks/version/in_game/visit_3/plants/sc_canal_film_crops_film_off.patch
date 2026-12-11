@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/FlowWorks/northstar/scene_plants.py b/src/RimMandrake/FlowWorks/northstar/scene_plants.py
+index 0b46e1cfe6..817f3ccb4d 100644
+--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py
++++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py
+@@ -55,7 +55,7 @@ Names (each check prints the plant it staged in its row detail):
+ 
+ concept_scenes.py also takes `--plant <name>` (repeatable) to switch a name on for one run without editing this file.
+ """
+-PLANTS = frozenset()
++PLANTS = frozenset({"film_off"})
+ KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid",
+          "refill_rain_stops", "rain_moat_roofed", "intake_no_pump", "psg_catch_drained",
+          "film_off", "picker_off", "panel_no_monitor", "gauge_off", "bodies_on_dry",
