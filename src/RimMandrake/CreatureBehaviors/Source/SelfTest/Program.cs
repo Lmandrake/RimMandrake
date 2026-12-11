@@ -309,7 +309,12 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 RM_SunHeatMath.CastInto(g, w, h, 2, 2, 1f, 0f, 8f, 0.6f);
                 float before = g[2 * w + 9];
                 Assert(before > 0.6f, "long shadow did not reach x=9");
-                RM_SunHeatMath.CastInto(g, w, h, 8, 2, 1f, 0f, 1f, 0.1f);
+                // A short shadow whose faint tip (not its full body) falls on x=9: first show that it does, alone.
+                float[] alone = new float[w * h];
+                RM_SunHeatMath.CastInto(alone, w, h, 7, 2, 1f, 0f, 1.6f, 0.1f);
+                Assert(alone[2 * w + 9] > 0f && alone[2 * w + 9] < before, "the short shadow's tip does not fall faintly on x=9 ("
+                    + alone[2 * w + 9] + ")");
+                RM_SunHeatMath.CastInto(g, w, h, 7, 2, 1f, 0f, 1.6f, 0.1f);
                 Assert(g[2 * w + 9] == before, "a short shadow's faint tip lightened a long shadow ("
                     + before + " -> " + g[2 * w + 9] + ")");
             });
@@ -659,6 +664,28 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 }
                 Assert(cells >= 3 && cells <= 5, "the lee at E 14 is " + cells + " cells for a height-1 wall, want about 4");
                 Assert(LeeShadeBehindWall(45f, 2) == 0f || LeeShadeBehindWall(14f, 2) > LeeShadeBehindWall(45f, 2), "shade does not grow as the sun drops");
+                // Blind look LOOK-DirectSun-blind_round-1 (inv_wall_lee, solid_things_cast_lee): the same wall under the
+                // same sun throws the same lee wherever it stands. It once depended on whether the wall's column or row
+                // was even (Math.Round's halves-to-even), so a wall at an even column threw no lee from E 54 to E 70.
+                for (int ei = 1; ei <= 89; ei++)
+                {
+                    float e = ei;
+                    float[] want = LeeProfile(e, 20, 20, 1, 0);
+                    foreach (int[] p in new[] { new[] { 21, 20, 1, 0 }, new[] { 20, 21, 1, 0 }, new[] { 20, 20, -1, 0 }, new[] { 21, 20, -1, 0 },
+                                                new[] { 20, 20, 0, 1 }, new[] { 20, 21, 0, 1 }, new[] { 21, 21, 0, -1 }, new[] { 20, 20, 0, -1 } })
+                    {
+                        float[] got = LeeProfile(e, p[0], p[1], p[2], p[3]);
+                        for (int k = 0; k < want.Length; k++)
+                        {
+                            Assert(Math.Abs(got[k] - want[k]) < 1e-6f, "the lee of the same wall at E " + e + " differs at (" + p[0] + "," + p[1]
+                                + ") shadow (" + p[2] + "," + p[3] + ") cell " + (k + 1) + ": " + got[k] + " vs " + want[k] + " at (20,20) shadow (1,0)");
+                        }
+                    }
+                    if (e <= 60f)
+                    {
+                        Assert(want[0] > 0f, "a wall throws no lee at E " + e + " (cot E = " + RM_SunHeatMath.ShadowLengthPerHeight(e) + ")");
+                    }
+                }
                 Console.WriteLine("  lee of a height-1 wall: " + cells + " cells at E 14, " + (LeeShadeBehindWall(85f, 1) > 0f ? "some" : "none") + " at E 85");
             });
 
@@ -1813,6 +1840,22 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
 
         /// <summary>Cast shade at the k-th cell down-sun of a height-1 wall at elevation E, through the shipped
         /// ShadowLengthPerHeight, ShadowLength (cap 16, RM_MapComponent_ShadeGrid.MaxCastCells) and CastInto (tip 0.6).</summary>
+        /// <summary>The lee of a height-1 wall at (cx, cz) under a sun at E, shadow along the axis (dx, dz): the shade of
+        /// the 16 cells behind it, nearest first, on a 48 x 48 grid.</summary>
+        private static float[] LeeProfile(float e, int cx, int cz, int dx, int dz)
+        {
+            const int w = 48;
+            float[] grid = new float[w * w];
+            float len = RM_SunHeatMath.ShadowLength(1f, RM_SunHeatMath.ShadowLengthPerHeight(e), 16f);
+            RM_SunHeatMath.CastInto(grid, w, w, cx, cz, dx, dz, len, 0.6f);
+            float[] lee = new float[16];
+            for (int k = 1; k <= 16; k++)
+            {
+                lee[k - 1] = grid[(cz + dz * k) * w + cx + dx * k];
+            }
+            return lee;
+        }
+
         private static float LeeShadeBehindWall(float e, int k)
         {
             const int w = 40, h = 3;

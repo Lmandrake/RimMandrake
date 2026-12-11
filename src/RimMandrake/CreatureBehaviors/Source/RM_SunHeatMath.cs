@@ -220,8 +220,12 @@ namespace RimMandrake.CreatureBehaviors
             for (int s = 1; s <= steps; s++)
             {
                 float t = s * 0.5f;
-                int x = (int)Math.Round(cx + dirX * t);
-                int z = (int)Math.Round(cz + dirZ * t);
+                // Round the OFFSET from the caster, halves away from zero: the lee is the same at every column and
+                // row and in every direction. Rounding the absolute cell (Math.Round, halves to even) made the first
+                // half step fall back on an even caster's own cell, so a wall at an even column threw a shorter lee,
+                // and none at all from E 54 to E 70 (blind look LOOK-DirectSun-blind_round-1).
+                int x = cx + (int)Math.Round(dirX * t, MidpointRounding.AwayFromZero);
+                int z = cz + (int)Math.Round(dirZ * t, MidpointRounding.AwayFromZero);
                 if (x < 0 || z < 0 || x >= width || z >= height)
                 {
                     return;

@@ -9,7 +9,9 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
   4. RM_PlanetSunGeometry.cs is compiled (listed in RM_CreatureBehaviors.csproj).
   5. Every sun resolver takes E and the bearing through RM_PlanetSunGeometry: ShadeGrid.ResolveSun and
      PinnedSun.ResolveGeometry call TrySunAt and no longer hand a biome extension's substellar point to SunGeometry;
-     the world-view sun reads RM_PlanetSunGeometry and does no reflection of its own.
+     the world-view sun reads RM_PlanetSunGeometry and does no reflection of its own. Each resolver also USES the outputs:
+     E is set once, straight from TrySunAt's elevation (a clamp around it only), the shadow direction is built from its
+     bearing, and the resolver never reads the game clock (the sun must not move during play).
   6. The def's point is actually USED: Resolve binds substellarLat/Lon/fixedSun to the def's same-named fields and
      stores their values in the statics (no shadowing local); FixedSun returns the stored flag; SubstellarPoint returns them exactly when `loaded` (the fallback only otherwise); TrySunAt hands
      SubstellarPoint's output, not the fallback, to SunGeometry and derives E = 90 - arc.
@@ -127,6 +129,22 @@ def check(files):
             fails.append(f"5 {key}: {meth}'s TrySunAt call is not (map.Tile, lat, lon, out <elevation>, out <bearing>) in that order")
         elif re.search(r"\b(?:" + call.group(1) + "|" + call.group(2) + r")\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", body[call.end():]):
             fails.append(f"5 {key}: {meth} overwrites TrySunAt's E or bearing after receiving them")
+        if call:
+            # The outputs must also be USED: E is set once, straight from TrySunAt's elevation (only a clamp around it),
+            # and the shadow direction is built from TrySunAt's bearing. Without this, a resolver could call TrySunAt and
+            # then take E or the bearing from the fallback point, and the map's sun would not be the planet's.
+            elev, bear = call.group(1), call.group(2)
+            after = strip_cs_comments(body[call.end():])
+            target, dirv = {"shade": ("sunElevationDeg", "sunShadowDir"), "pinned": ("elevationDegrees", "shadowDirection")}[key]
+            sets = re.findall(r"\b" + target + r"\s*=(?!=)\s*([^;]+);", after)
+            if len(sets) != 1 or not re.match(r"[\w.]+\(\s*" + elev + r"\s*[,)]", sets[0].strip()):
+                fails.append(f"5 {key}: {meth}'s E is not set once, straight from TrySunAt's {elev} ({target} = {sets})")
+            bm = re.search(r"\bfloat\s+(\w+)\s*=\s*" + bear + r"\s*\*\s*Mathf\.Deg2Rad\s*;", after)
+            if not bm or not re.search(r"\b" + dirv + r"\s*=\s*new\s+Vector2\(\s*-Mathf\.Sin\(\s*" + bm.group(1)
+                                       + r"\s*\)\s*,\s*-Mathf\.Cos\(\s*" + bm.group(1) + r"\s*\)\s*\)\s*;", after):
+                fails.append(f"5 {key}: {meth}'s bearing does not build {dirv} from TrySunAt's {bear}")
+        if re.search(r"\b(?:TicksGame|TicksAbs|TickManager|GenLocalDate|GenDate)\b", strip_cs_comments(body)):
+            fails.append(f"5 {key}: {meth} reads the game clock, so the map's sun could move during play")
         if re.search(r"SunGeometry\([^;]*ext\.substellar", body):
             fails.append(f"5 {key}: {meth} still hands the biome extension's substellar point to SunGeometry")
     if not re.search(r"private\s+static\s+Vector3\?\s+pinned\s*;", files["world"]):
@@ -343,6 +361,22 @@ PLANTS = [
     ("loaded cleared in a condition", "reader", "if (loaded && fFixed == null)", "if (loaded &= fFixed == null)", "6 reader: static `loaded` is written"),
     ("Resolve bails when fixedSun exists", "reader", 'FieldInfo fFixed = AccessTools.Field(geo, "fixedSun");', 'FieldInfo fFixed = AccessTools.Field(geo, "fixedSun"); if (fFixed != null) { return; }', "6 reader: Resolve does not go straight"),
     ("world sun reflects again", "world", "if (RM_PlanetSunGeometry.Loaded)", "var t = GenTypes.GetTypeInAnyAssembly(\"x\"); if (RM_PlanetSunGeometry.Loaded)", "5 world"),
+    # Blind look LOOK-DirectSun-blind_round-1 (inv_fixed_sun, sun_stands_still): TrySunAt was called but its outputs
+    # went unused, and check 5 stayed green. Each plant below takes E or the bearing from somewhere else.
+    ("shade grid E from the fallback latitude", "shade", "sunElevationDeg = RM_SunHeatMath.ClampElevation(rawElev);",
+     "sunElevationDeg = RM_SunHeatMath.ClampElevation(90f - Mathf.Abs(fbLat));", "5 shade: ResolveSun's E"),
+    ("shade grid bearing from the fallback longitude", "shade", "float b = bearingDeg * Mathf.Deg2Rad;",
+     "float b = fbLon * Mathf.Deg2Rad;", "5 shade: ResolveSun's bearing"),
+    ("shade grid E drifts with the clock", "shade", "sunElevationDeg = RM_SunHeatMath.ClampElevation(rawElev);",
+     "sunElevationDeg = RM_SunHeatMath.ClampElevation(rawElev + (Find.TickManager.TicksGame / 60000) * 5f);", "5 shade: ResolveSun"),
+    ("pinned sky E from its own latitude", "pinned", "elevationDegrees = Mathf.Clamp(rawElev, ext.minElevationDegrees",
+     "elevationDegrees = Mathf.Clamp(90f - Mathf.Abs(ext.substellarLatitude), ext.minElevationDegrees", "5 pinned: ResolveGeometry's E"),
+    ("pinned sky bearing from its own longitude", "pinned", "float b = bearingDeg * Mathf.Deg2Rad;",
+     "float b = ext.substellarLongitude * Mathf.Deg2Rad;", "5 pinned: ResolveGeometry's bearing"),
+    ("shade grid direction ignores the bearing", "shade", "sunShadowDir = new Vector2(-Mathf.Sin(b), -Mathf.Cos(b));",
+     "sunShadowDir = new Vector2(-Mathf.Sin(fbLon), -Mathf.Cos(fbLon));", "5 shade: ResolveSun's bearing"),
+    ("shade grid reads the clock", "shade", "sunFixed = true;", "sunFixed = Find.TickManager.TicksGame >= 0;",
+     "5 shade: ResolveSun reads the game clock"),
 ]
 
 
