@@ -8872,3 +8872,13 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/live_game.json` whole alongside `design/specs/2026-12-02-look-judge-calibration/boundary.md`, `polish.md`, `design/specs/2026-12-07-keep-judge-authority/boundary.md`, and `design/specs/2026-11-30-judge-calibration-folder/boundary.md`. The `model_check` row keeps its narrowed `brief` list, both-ways `cases`/`planted` set (`brim_pit_north_ladder_hidden` and `one_m_pit_north_ladder_drawn`), `timeout_s=10800`, and earned `CALIBRATED` status and hash while recording the no-verdict attempt in `last_attempt` (`a-run-with-no-verdict-removes-nothing`). Verified `selftest_look_judge_calibration.py` (`PASS`, RC=0), `selftest_judge_calibration.py` (`PASS`, RC=0), and `refusal_contract.py calibrate --no-run` (`live_game CALIBRATED`, RC=0). Its stale-`note` nit is already recorded in `design/specs/2026-12-02-look-judge-calibration/polish.md`. Marked `infrastructure/state/judge_calibration/live_game.json` clean at `2d145e2b68a` (`RESULT: 1 left of 2452 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE judge-calibration-repaired-check (1 file)   Thu Dec 10 18:31:07 PST 2026
+- files: infrastructure/state/judge_calibration/repaired_check.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/repaired_check.json` whole alongside `design/specs/2026-12-02-look-judge-calibration/boundary.md`, `polish.md`, `design/specs/2026-12-07-keep-judge-authority/boundary.md`, and `design/specs/2026-11-30-judge-calibration-folder/boundary.md`. The `model_check` row keeps its narrowed `brief` list, both-ways `cases`/`planted` set (`repaired_check_red_from_a_crash` and `repaired_check_red_on_the_caller_fault`), `timeout_s=10800`, and earned `CALIBRATED` status and hash while recording the no-verdict attempt in `last_attempt` (`a-run-with-no-verdict-removes-nothing`). Verified `selftest_look_judge_calibration.py` (`PASS`, RC=0), `selftest_judge_calibration.py` (`PASS`, RC=0), and `refusal_contract.py calibrate --no-run` (`repaired_check CALIBRATED`, RC=0). Its stale-`note` nit is already recorded in `design/specs/2026-12-02-look-judge-calibration/polish.md`. Marked `infrastructure/state/judge_calibration/repaired_check.json` clean at `46cae5ee58c` (`RESULT: 1 left of 2452 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
