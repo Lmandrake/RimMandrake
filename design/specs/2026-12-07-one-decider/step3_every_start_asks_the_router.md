@@ -56,7 +56,7 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
   `selftest_step_three.py::t_a_beside_look_uses_the_builders_slot` exercises the judge's actual router door with
   projected run records, including the zero-slot admission and each remaining stop. This prevents a builder holding
   a staged game forever while waiting for a judge that incorrectly needs another run slot.
-- **a_judge_look_moves_off_a_loaded_machine.** A mod judge look (every look kind but a blind cycle look and a pipeline
+- **a_judge_look_moves_off_a_loaded_machine.** A mod judge look (every look kind, a blind cycle look included, but not a pipeline
   calibration) prefers the machine that holds its evidence: the game's machine for a look at a game, else the machine
   that runs `judge_beside.py`. When the router's reading of that machine is over its load line, and only then, the
   look runs on the other machine when that machine is open on its own account, gate, pause, slots, marks and load
@@ -71,6 +71,12 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
   local, so a look that moves starts cold. `selftest_step_three.py::t_a_judge_look_moves_off_a_loaded_machine` and
   `selftest_judge_remote.py` exercise the router door, the remote start with a fake ssh, and a sealed verdict.
   This prevents a builder from holding a staged game for hours on a wait for one light judge process.
+  A blind cycle look is not pinned to its own machine (its room is built from the commit alone, and the judge's test reruns
+  run in a copy of it), and the tick asks the same room question (`judge_beside.look_route`) before it makes a pool clone
+  or starts the loop's unit: a wait launches nothing and the wait with its reason goes on the mod's line. A loop that
+  ends `wait` with no look is a stopped launch (`maturation_dispatch.stopped_launch`) and counts as no look in the visit's
+  count (`./pipe`, the tick). This prevents the five loops of Ignition, 2026-12-10, each a clone on a closed Archmagi that
+  judged nothing while SteveDesktop had room. `selftest_judge_loop_launch_room.py` decides it.
 - **mod_version_run_asks_the_router_once.** With `router.binds` on, starting a mod version run asks the router once and
   stores the route for `(mod, version)`. Subsequent report cards and stages of that same version run reuse the stored
   route and never call the router again.

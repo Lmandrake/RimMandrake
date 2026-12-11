@@ -3539,15 +3539,29 @@ def _remote_machine(routed):
     return machine if machine and machine != _local_machine() else None
 
 
-def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, router_fx=None):
-    rfx = dict(router_fx or {})
-    routed = route_judge_look(
-        mod, kind, model=model, game=game, machine=rfx.get("machine"),
+def look_route(mod, kind, model, *, game=None, maker_session=None, work=None, rfx=None):
+    """-> the router's route for a judge look: the ONE room question of a look. `look()` asks it before it judges, and the
+    tick (maturation_dispatch.launch_card_look) asks it before it starts the unit that runs `look()`, so a tick that sees
+    room never starts a loop that sees none. Raises RouteWait (no room, a hold, a stop: ends by itself) or Refused.
+    A blind cycle look is not pinned to this machine: its room is built from the commit alone (mod source, cut test table,
+    shared read files), so the judge and its test reruns run in a copy of it on the other machine as on this one; it
+    prefers this machine and moves only for the load line (route_judge_look), like every other look kind
+    (RIMMANDRAKE_FIX_JUDGE_LOOP_LAUNCHES_THAT_CANNOT_LOOK_PIN_CLOSED, Ignition 2026-12-10: five loops pinned to a closed
+    Archmagi while SteveDesktop had room)."""
+    rfx = dict(rfx or {})
+    binds = rfx.get("router_binds", rfx.get("binds"))
+    return route_judge_look(
+        mod, kind, model=model, game=game, machine=rfx.get("machine"), maker_session=maker_session,
         work=work if work is not None else rfx.get("work"),
-        binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
+        binds=binds() if callable(binds) else binds,
         snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
         game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
     )
+
+
+def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, router_fx=None):
+    rfx = dict(router_fx or {})
+    routed = look_route(mod, kind, model, game=game, work=work, rfx=rfx)
     if routed.get("bound"):
         model = routed.get("model") or model
     if _remote_machine(routed):
@@ -3586,15 +3600,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     import refusal_contract as RCON
 
     rfx = dict(router_fx or {})
-    routed = route_judge_look(
-        mod, kind, model=model, game=game,
-        machine=rfx.get("machine") or (_local_machine() if cycle else None),    # a cycle look runs tests in its room: here
-        maker_session=maker_session,
-        work=work if work is not None else rfx.get("work"),
-        binds=rfx.get("router_binds")() if callable(rfx.get("router_binds")) else rfx.get("binds"),
-        snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
-        game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
-    )
+    routed = look_route(mod, kind, model, game=game, maker_session=maker_session, work=work, rfx=rfx)
     if routed.get("bound"):
         model = routed.get("model") or model
         if prep and prep.get("session_id") in (routed.get("excluded_sessions") or ()):

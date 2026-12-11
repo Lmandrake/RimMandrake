@@ -3682,12 +3682,11 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
     rfx = dict(router_fx or {})
     binds_on, _ = router_binds_on(rfx)
     if binds_on:
+        # the room question the judge loop asks first (judge_beside.look_route), asked here before any pool clone is made
+        # or unit started: a "wait" here launches nothing and the wait with its reason goes on the mod's line
         try:
-            jroute = JB.route_judge_look(
-                mod, "blind_round", model=model, maker_session=maker_session,
-                binds=True, snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"),
-                stops=rfx.get("stops"), game_lock=rfx.get("game_lock"), router_fn=rfx.get("router_route"),
-            )
+            jroute = JB.look_route(mod, "blind_round", model, maker_session=maker_session,
+                                   rfx=dict(rfx, router_binds=True))
         except JB.RouteWait as exc:     # no room, a hold, a stop: ends by itself, no repair owed (AUT.wait_refusal)
             return 2, "%s the blind look of %s waits on router: %s" % (M.WAIT_MARK, mod, exc), None
         except JB.Refused as exc:
@@ -4929,7 +4928,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
     dec = f.get("cycle_decision")
     if dec:     # the Conductor's recorded decision opened this cycle: it allows this one, past the visit's count
         row["conductor_decision"] = "%s: %s" % (dec.get("at"), str(dec.get("text")))
-    if PC.used(mod, "blind_cycles_visit", len([x for x in ours if x is not retry])) >= per and not dec:
+    if PC.used(mod, "blind_cycles_visit", len([x for x in ours if x is not retry
+                                               and not stopped_launch(look_end(f, x))])) >= per and not dec:
         put("auto_spent", "the visit's %d automatic cycle(s) are spent (cycle %s)" % (
             per, ", ".join(str(x.get("cycle")) for x in ours)),
             "blind cycle %s is open; the Dispatch step runs %d automatic cycle(s) per visit (cycle %s was), so launch "
@@ -5182,6 +5182,14 @@ def look_end(f, x):
         return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
     return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
             "why": "look %s ended %s (brief %s) and wrote no cycle record" % (r.get("look_id"), r.get("verdict"), cal)}
+
+
+def stopped_launch(end):
+    """-> True when a card look's end is a launch that never looked: its judge loop ended on a wait (cause "wait": no room,
+    a hold, a stop) with no look made. Such a unit is a stopped launch, not a look: it spent no trial (look_retriable)
+    and no cycle of the visit's count (Ignition 2026-12-10: five loops ended `wait`, looks [], spend 0, and the visit's
+    count read them as five looks)."""
+    return bool(isinstance(end, dict) and end.get("cause") == "wait" and not end.get("looks"))
 
 
 def loop_passed(f, end):

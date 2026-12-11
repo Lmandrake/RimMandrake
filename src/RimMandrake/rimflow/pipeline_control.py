@@ -518,6 +518,14 @@ def m_blind_visit(ctx, mod):
         return None, None
     vid = "%s#%s" % (f.get("version"), f.get("visit_first"))
     ours = [x for x in ctx.mstate(mod).get("blind_auto") or [] if x.get("visit_id") == vid]
+    if any(x.get("program_look") and x.get("unit") for x in ours):
+        # a card look whose judge loop ended on a wait with no look made is a stopped launch, not a look
+        import maturation_dispatch as MD
+        try:
+            ends = {"look_ends": MD.loop_events(ctx.root, mod, "blind_round")}
+        except OSError as e:     # the look records could not be read: UNMEASURED, never a count of launches
+            return UNM + " (look records: %s: %s)" % (type(e).__name__, e), None
+        ours = [x for x in ours if not MD.stopped_launch(MD.look_end(ends, x))]
     return len(ours), int(ctx.cfg().get("blind_auto_cycles_per_visit", 1))
 
 
