@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "c862d3aaad86a5426a524712d6fc970d81684ceffff81b9325f2817b9d581818",
+  "body_sha256": "bfb1d13ce3a6121fc8c0556dc070b56d8e1bdbeed45700e29f96675f89cd5518",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
-   "DISPATCH": 33085,
+   "DISPATCH": 33421,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
    "HOLDER.run-1796416660": 2705,
@@ -379,7 +379,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 281,
+  "events": 282,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -784,7 +784,7 @@
   ],
   "spend_tokens": 0,
   "spend_usd": 0.0,
-  "stage": "pre_human",
+  "stage": "his_walk",
   "superseded": [],
   "tests": [],
   "traps": {

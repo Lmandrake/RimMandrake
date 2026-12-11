@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 7, the walk brief, since 2026-12-11 11:51 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 8, his live walk, since 2026-12-11 12:54 PM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 11:51 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 12:54 PM PST).
 
 ## History
 
@@ -228,4 +228,16 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Card commit: 7d44f797bfd093e25eb6b3b5c2c70af800084fde
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:00 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:00 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 12:54 PM PST, stage change: Walk brief (Stage 7) to His live walk (Stage 8) (by RUNNER)
+
+- Why: Walk brief complete: the walk configuration and earlier cards can be read
+- Checks passed: order, by, version, hold, walk_checks_stand, walk_brief, walk_stage, walk_items_closed.
+- Steward confirms: the program's reading of the exit on ca7b1123a89f: the walk configuration and earlier cards can be read
+- Card: pre_human
+- Card by: program
+- Card commit: ca7b1123a89fce80e0147d84272e1811e4f96fb1
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-11 11:51 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 11:51 AM PST).
 - Record: `version/stage_record.json`.

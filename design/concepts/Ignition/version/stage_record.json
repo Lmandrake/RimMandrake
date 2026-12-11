@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "Ignition",
   "version": "0.2.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-12-11T11:51:00-08:00",
+  "stage": "his_walk",
+  "stage_label": "His live walk (Stage 8)",
+  "since": "2026-12-11T12:54:36-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -124,6 +124,31 @@
         "build_match",
         "unrun_run"
       ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-12-11T12:54:36-08:00",
+      "by": "RUNNER",
+      "why": "Walk brief complete: the walk configuration and earlier cards can be read",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on ca7b1123a89f: the walk configuration and earlier cards can be read",
+        "card": "pre_human",
+        "card_by": "program",
+        "card_commit": "ca7b1123a89fce80e0147d84272e1811e4f96fb1"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_stage",
+        "walk_items_closed"
+      ]
     }
   ],
   "cards": {
@@ -141,6 +166,14 @@
       "commit": "92afb78b396481a322b39dfb7a236b933502a2eb",
       "at": "2026-12-11T20:52:41Z",
       "why": "its exit reads met on the mod now",
+      "version": "0.2.0"
+    },
+    "pre_human": {
+      "card": "pre_human",
+      "by": "program",
+      "commit": "ca7b1123a89fce80e0147d84272e1811e4f96fb1",
+      "at": "2026-12-11T20:53:51Z",
+      "why": "the walk configuration and earlier cards can be read",
       "version": "0.2.0"
     }
   }
