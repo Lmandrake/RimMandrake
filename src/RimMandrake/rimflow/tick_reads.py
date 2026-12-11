@@ -162,12 +162,21 @@ def one(root, trace, profile=0):
             "decisions": decisions, "launched": rd.get("launched"), "profile": top}
 
 
+CHILD_LIMIT_S = 3600
+
+
 def run_child(root, trace, profile=0):
-    """-> (reading, None) | (None, why): one pass in a child process (its own memory and its own imports). No time
-    limit: a dry tick that hangs is seen by the person who runs this, and stopped by hand."""
+    """-> (reading, None) | (None, why): one pass in a child process (its own memory and its own imports).
+    CHILD_LIMIT_S guards a pass that never returns: it would hold this instrument, and any test that calls it, with
+    no reading. The limit is over 10 times the longest dry tick measured (115 s traced, 2026-12-11). A pass that
+    meets it is UNMEASURED, with the limit named as the cause."""
     cmd = [sys.executable, os.path.abspath(__file__), "--one", "--root", root] + (["--trace"] if trace else []) + (
         ["--profile", str(profile)] if profile else [])
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=CHILD_LIMIT_S)
+    except subprocess.TimeoutExpired:
+        return None, "UNMEASURED: pass %s met the limit of %d s (CHILD_LIMIT_S) and was stopped" % (
+            "traced" if trace else "untraced", CHILD_LIMIT_S)
     for ln in reversed((r.stdout or "").splitlines()):
         if ln.startswith(MARK):
             return json.loads(ln[len(MARK):]), None
