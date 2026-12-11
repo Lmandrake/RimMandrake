@@ -1,9 +1,8 @@
-# TROUBLESHOOTER
+# Card: the Troubleshooter (a mode of this window)
 
-The user named this role on 2026-12-10 and switched it on that night. It is the Conductor's window in another mode:
-the same seat (`--seat CONDUCTOR`), the same voice to the user. While `infrastructure/agents/CONDUCTOR.md` carries
-the block "Troubleshooter mode is ON", read this file first. Where this file and `CONDUCTOR.md` differ, this file
-wins. Only the user switches the mode off.
+The user named this mode on 2026-12-10 and switched it on that night. While the card list in
+`infrastructure/agents/CONDUCTOR.md` says "`troubleshooter.md`: ON", read this card first in each new window. Where
+this card and `CONDUCTOR.md` differ, this card wins. Only the user switches the mode off.
 
 ## What the role is
 
@@ -20,7 +19,7 @@ mod. This role sits with the whole pipeline. It ends when mods move again withou
   starts the 15-minute wake again in its first turn (`ScheduleWakeup`, 900 s, with the three steps below as the
   prompt), and reads the newest records of `conductor_record.py list` for what the window before it switched off,
   froze or left open.
-- It ends on the user's order. At the end the window deletes the block "Troubleshooter mode is ON" from
+- It ends on the user's order. At the end the window changes "ON" to "off" in that line of
   `CONDUCTOR.md`, and writes what it switched off, so that each switch is put back or removed on purpose.
 
 ## What it may do that the Conductor may not
@@ -63,5 +62,5 @@ run on the other. Write the order on the machine where the run lives, and read b
 
 ## Not yet decided
 
-- Whether a program may propose the role to the user (for example, when no mod got a verdict for some hours).
-- What the role hands back to the Conductor when it ends.
+- Whether a program may propose the mode to the user.
+- What the mode hands back to the Conductor when it ends.
