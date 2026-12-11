@@ -336,5 +336,15 @@ check("the complete ladder sheet proves", not O.prove_verdict(_rows, _groups, ["
 _duplicate = [_rows[0]] * 4 + _rows[4:]
 check("four north rows cannot replace the other three walls", O.prove_verdict(_duplicate, _groups, ["ladders"]))
 
+import tempfile as _tf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stage_walk_save as _SWS
+with _tf.TemporaryDirectory() as _d:
+    check("no earlier staged save: nothing parked", _SWS.park_old(_d, "X_STAGED", "t1") is None)
+    open(os.path.join(_d, "X_STAGED.rws"), "w").write("old")
+    _np = _SWS.park_old(_d, "X_STAGED", "t1")
+    check("an earlier staged save moves aside, whole, and the name is free",
+          _np and os.path.exists(_np) and open(_np).read() == "old" and not os.path.exists(os.path.join(_d, "X_STAGED.rws")))
+
 print("SELFTEST walk_map: %d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

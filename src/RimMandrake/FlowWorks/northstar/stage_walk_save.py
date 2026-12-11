@@ -32,6 +32,17 @@ def calm_sources(saves, a_saves):
     return [os.path.join(d, CALM + ".rws") for d in (saves, a_saves)]
 
 
+def park_old(saves, name, stamp):
+    """Move a save NAME.rws left by an earlier rebuild aside to NAME_before_<stamp>.rws, so the guard never meets a name in use
+    (it admits no overwrite) and the earlier map stays. -> the new path, or None when there was none."""
+    old = os.path.join(saves, name + ".rws")
+    if not os.path.exists(old):
+        return None
+    new = os.path.join(saves, "%s_before_%s.rws" % (name, stamp))
+    os.rename(old, new)
+    return new
+
+
 def main(argv):
     if len(argv) != 2:
         print("usage: stage_walk_save.py NAME OUT_DIR")
@@ -43,6 +54,10 @@ def main(argv):
     if src is None:
         print("COULD NOT LOOK: the calm site save %s.rws is in no Saves folder (%s, %s)" % (CALM, SAVES, game_instance.a_saves_dir()))
         return 2
+    import time
+    parked = park_old(SAVES, name, time.strftime("%Y%m%d_%H%M%S"))
+    if parked:
+        print("an earlier %s moved aside to %s" % (name, parked), flush=True)
     base = "FW_WALKBASE_%s" % name
     dst = os.path.join(SAVES, base + ".rws")
     if os.path.exists(dst):
