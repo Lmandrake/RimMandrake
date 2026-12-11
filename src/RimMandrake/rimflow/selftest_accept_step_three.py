@@ -36,6 +36,9 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
         sys.path.insert(0, _p)
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
+# The cases name Archmagi's games (ArchBig = 'a', ArchSmall = 'b'). game_names reads a bare game as THIS machine's, so on
+# SteveDesktop ArchSmall read 'archmagi.b' and pinned_game_is_kept failed there; pin the host the cases are about.
+os.environ["RM_HOST"] = "archmagi"
 _TMP = tempfile.mkdtemp(prefix="selftest_accept_step_three_")
 atexit.register(shutil.rmtree, _TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher")

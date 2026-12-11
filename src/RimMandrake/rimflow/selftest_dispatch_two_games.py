@@ -124,8 +124,12 @@ def main():
             return rd["mods"][mod]["decision"]
 
         base = SD.load_cfg()
+        # host_games [] : these cases are about this machine's two games. The shipped setting also offers SteveDesktop's
+        # games after them (RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES), which on Archmagi made "a driven and b
+        # held" launch on Steve1 and "game_instances [a]" launch on Steve1; those games are
+        # selftest_tick_names_steve_games.py's cases.
         two = dict(base, advancing=["Pyrelands", "PyrelandsTwin"], ingame_enabled=True, max_live=5,
-                   game_instances=["a", "b"])
+                   game_instances=["a", "b"], host_games=[])
         other_live = [{"unit": "rm-detached-x", "item": "RIMMANDRAKE_DRIVE_PYRELANDSTWIN_IN_GAME_ACCEPTANCE_VISIT_ONE",
                        "live": True, "at": T0}]
 
