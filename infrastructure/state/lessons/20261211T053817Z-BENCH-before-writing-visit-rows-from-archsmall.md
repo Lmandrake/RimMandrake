@@ -1,0 +1,2 @@
+Before writing visit rows from ArchSmall, run maturation.py game-repair <Mod> --game ArchSmall --kind visit: a hand-swapped list leaves sibling mods whose build identity cannot be tied to source, and the walk-build read refuses those rows. Over ssh to Archmagi, python.exe is not on PATH (add /mnt/c/Users/Mandrake/AppData/Local/Microsoft/WindowsApps) and a claim dies with the ssh shell: wrap each act in game_lock.py run.
+item: RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_THREE_RUN_THREE
