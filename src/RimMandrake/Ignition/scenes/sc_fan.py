@@ -18,7 +18,7 @@ carries its power, holds BlindSmoke and ToxGas off/open and off/sealed. Weather:
   clears_sooner_<k>    on/open's near cell is clear at +1800 (a tenth of its start or less: this scene's choice of usable
                        clear air) and below off/open's near cell then (power off reaches clear air later)
   exhaust_accounts_<k> on/open holds less mass than on/sealed at +600 while gas stands outside (the loss went out the exhaust)
-  sealed_no_transfer_<k>  on/sealed: nothing outside at +600 and +1800
+  sealed_no_transfer_<k>  on/sealed: nothing at either exterior probe at +600 and +1800
   sealed_no_sink_<k>   on/sealed keeps at least nine tenths of off/sealed's mass at +1800 (the tenth is this scene's
                        allowance for sampling a redistributing cloud; a fan cannot make mass vanish)
   sealed_redistributes_<k>  on/sealed: the kind reaches the far cell
@@ -125,6 +125,8 @@ def read_trial(s, rd):
             rd.map_field("%s.%s.near" % (c, t), f, (PUFF_X, m))
             rd.map_field("%s.%s.far" % (c, t), f, (FAR_X, m))
             rd.map_field("%s.%s.out" % (c, t), f, (OUT_X, m))
+            if powered and not open_ and t != "t0":
+                rd.map_field("%s.%s.out_near" % (c, t), f, (EAST + 1, m))
             rd.cells("%s.%s.mass" % (c, t), f, _interior(c))
             if t == "t0":
                 rd.read("%s.released" % c, c + "_puff", S.comp("RM_CompAirFixture", "releasedTick"))
@@ -182,7 +184,8 @@ def decide(readings):
                 "outside (the loss went out the exhaust)" % (k, k),
                 lambda mo, ms, out: _sum(mo) < _sum(ms) and out > 0, on + ".t1.mass", ons + ".t1.mass", on + ".t1.out")
         R.check("sealed_no_transfer_" + p, "the sealed powered corridor has no %s outside at +600 or +1800" % k,
-                lambda a, b: a == 0 and b == 0, ons + ".t1.out", ons + ".t2.out")
+                lambda *samples: all(value == 0 for value in samples),
+                ons + ".t1.out", ons + ".t1.out_near", ons + ".t2.out", ons + ".t2.out_near")
         R.check("sealed_no_sink_" + p, "the sealed powered corridor keeps at least nine tenths of the sealed unpowered "
                 "corridor's %s mass at +1800 (no extra sink)" % k,
                 lambda a, b: _sum(a) >= 0.9 * _sum(b), ons + ".t2.mass", offs + ".t2.mass")
@@ -234,6 +237,8 @@ def _good():
             g["%s.%s.far" % (c, t)] = (3.0 if fwd else 1.0) if t != "t0" else 0.0
             g["%s.%s.out" % (c, t)] = (2.0 if (fwd and open_) else (0.3 if open_ and not powered else 0.0)) if t != "t0" \
                 else 0.0
+            if powered and not open_ and t != "t0":
+                g["%s.%s.out_near" % (c, t)] = 0.0
         if rot == 3:
             g["%s.t1.out" % c] = 0.1
         for k in KINDS:

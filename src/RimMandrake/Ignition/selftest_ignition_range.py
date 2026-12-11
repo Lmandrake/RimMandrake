@@ -208,6 +208,38 @@ class SceneEvidenceTests(unittest.TestCase):
             # A two-cell generator must fit either way around the center cell.
             # Overlap with a divider displaced the generator when the game loaded the saved map.
             self.assertTrue(all((x, row) not in walls for row in (z - 1, z, z + 1)), name)
+            footprint = {(x, row) for row in (z - 1, z, z + 1)}
+            self.assertNotIn(tuple(things[name + '_fan']['at']), footprint, name)
+
+    def test_fan_detects_gas_immediately_outside_a_sealed_outlet(self):
+        from selftest_ignition_scenes import FakeSession, ORIGIN, S, _V
+        import common as K
+        import sc_fan
+
+        corridor = "tox_on_sealed"
+        leak_cell = (ORIGIN[0] + sc_fan.EAST + 1, ORIGIN[1] + sc_fan._mid(corridor))
+
+        class SealedLeak(FakeSession):
+            def run(self, until=None, limit=None, **kwargs):
+                self.tick += until
+                return super().run(until=until, limit=limit, **kwargs)
+
+            def _answer(self, target, path):
+                value = super()._answer(target, path)
+                if target == "map" and self.tick == self.leak_tick and path == S.mp("gasToxGas", leak_cell):
+                    return _V(1)
+                return value
+
+        for tick in (600, 1800):
+            with self.subTest(tick=tick):
+                session = SealedLeak()
+                session.tick, session.leak_tick = 0, tick
+                reader = K.Reader(session)
+                sc_fan.collect(session, reader)
+                measured = {key: value for key, value in reader.r.items() if key.startswith(corridor + ".")
+                            and (".out" in key)}
+                observations = dict(sc_fan.GOOD, **measured)
+                self.assert_row(sc_fan, observations, "sealed_no_transfer_tox", "FAIL")
 
     def test_fire_duty_observes_no_job_then_eating_while_fire_is_live(self):
         import common as K
