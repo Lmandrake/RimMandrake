@@ -9796,3 +9796,12 @@ Outcome: CLEAN
 - what: Read `selftest_steering_retries.py` whole beside `design/specs/2026-12-08-steering-numbers/boundary.md`, `inventory.md`, `list_dispatch.gemini_slots_full`, and `codex_lane.gemini_order_fit`. All 8 assigned retry and slot keys flip real decisions in both directions on a temp control store. `selftest_steering_retries.py` passed (8 tests OK), `selftest_steering_numbers.py` passed (59 tests OK), `boundary_check.py` covered 3 of 3, and `style_door.py` read GREEN. Noted unused local `cfg` dicts on lines 119 and 132 in `design/specs/2026-12-08-steering-numbers/polish.md`. Marked clean at `c3c7f0cc6b8` (`RESULT: 2 left of 2474 matched`).
 - landed: main (1 clean record, 1 polish file, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE tweak-selftest (1 file)   Fri Dec 11 14:34:39 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read `selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. All 19 test functions run in `main` and stay isolated inside temporary directories. `boundary_check.py` covered 18 of 18 promises, `style_door.py` read GREEN, and `code_review_status.py check tweak.py` read CLEAN. `selftest_tweak.py --mutants` passed all 19 tests and caught all 8 planted faults. No broken promise, test gap, or wrong test line found. Marked clean at `d45dcd074fa` (`RESULT: 2 left of 2474 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
