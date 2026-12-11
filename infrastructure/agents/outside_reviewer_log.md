@@ -8970,3 +8970,13 @@ Outcome: CLEAN
 - what: Read all four newly updated files whole alongside `src/RimMandrake/Utils/walk_twins.py` and verified all referenced `Code:` paths exist (`ALL PATHS EXIST`). Verified `2026-11-24-walk-save-start-twin/boundary.md` and `selftest_walk_twins.py` (`boundary_check.py` `12 of 12` promises covered, `ok walk_twins: 42 of 42`, RC=0, covering tuned/dirty marks, meta-element isolation, truncated XML, and all three repair steps). Verified `2026-11-23-steve-two-games-lane/boundary.md` (`boundary_check.py` `18 of 18`, `selftest_testq_steve2.py` RC=0) and `2026-11-30-testq-filler/boundary.md` (`boundary_check.py` `6 of 6`, `selftest_fill_game_work_pause.py` `0 failure(s)`, RC=0, including `steward-reads-worker-held-games-as-no-stall`). Marked all four clean at `dc3bae88730` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Thu Dec 10 21:42:46 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `361e22439 -> e0c500a55 -> 9ba1da863`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf36` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Re-checking Kinds 1 through 5 after landing PREFLIGHT on `9ba1da863`.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
