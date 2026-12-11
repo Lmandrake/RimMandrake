@@ -7,7 +7,9 @@ ship either of them half-built. An absence check, read from the mod's shipped fi
   no_turret_line       no def or patch of the mod names a turret: no <turretGunDef>, no thingClass or Class with Turret in it,
                        no defName, label or line key with "turret" in it (record.json, inv_turret_line, search_scope)
   no_wealth_exclusion  no C# of the mod (comments taken out, tests and tools left out) names WealthWatcher, wealth or the
-                       MarketValue stat, and no def of the mod gives a building a MarketValue of zero or less
+                       MarketValue stat, and no def of the mod gives a building a MarketValue of zero or less; a def is
+                       read through its ParentName chain in the mod, so a grade that gets its building, size or
+                       MarketValue from an abstract parent (the cell and emanator grades) is read too
                        (record.json, inv_wealth_exclusion, search_scope)
 
 The version that builds either one deletes its row here with the bar's move out of `later`.
@@ -66,17 +68,35 @@ def wealth_hits(root):
             m = WEALTH.search(re.sub(r"//.*", "", line))
             if m:
                 hits.append("%s:%d: %s" % (os.path.relpath(p, root), i, m.group(0)))
+    # Read through ParentName: the cell and emanator grades get <building>, <size> and may get their MarketValue from an
+    # abstract parent (RM_WM_PowerCellBase, RM_WM_EmanatorBase), so the def's own fields alone miss them.
+    defs, named = [], {}
     for sub in ("Defs", "Patches"):
         for p in _files(root, sub, ".xml"):
             for d in ET.parse(p).getroot().iter("ThingDef"):
-                ndefs += 1
-                mv = d.findtext("statBases/MarketValue")
-                try:
-                    zero = mv is not None and float(mv) <= 0
-                except ValueError:
-                    zero = True
-                if zero and (d.find("building") is not None or d.find("size") is not None):
-                    hits.append("%s: %s MarketValue %s" % (os.path.relpath(p, root), d.findtext("defName"), mv))
+                defs.append((p, d))
+                if d.get("Name"):
+                    named[d.get("Name")] = d
+    for p, d in defs:
+        ndefs += 1
+        if d.get("Abstract", "").lower() == "true":
+            continue                      # an abstract parent is read through each concrete child
+        chain, seen, el, outer = [], set(), d, None
+        while el is not None and id(el) not in seen:
+            seen.add(id(el))
+            chain.append(el)
+            outer = el.get("ParentName")
+            el = named.get(outer) if outer else None
+        mv = next((a.findtext("statBases/MarketValue") for a in chain if a.find("statBases/MarketValue") is not None), None)
+        try:
+            zero = mv is not None and float(mv) <= 0
+        except ValueError:
+            zero = True
+        # a building: it or a parent in this mod holds <building> or <size>, or its chain ends in the game's building parent
+        building = any(a.find("building") is not None or a.find("size") is not None for a in chain) \
+            or bool(outer and el is None and "building" in outer.lower())
+        if zero and building:
+            hits.append("%s: %s MarketValue %s" % (os.path.relpath(p, root), d.findtext("defName"), mv))
     return hits, n, ndefs
 
 
@@ -106,11 +126,16 @@ def _planted(kind):
         open(os.path.join(d, "Defs", "Z.xml"), "w").write(
             "<Defs><ThingDef><defName>RM_WM_Relic_Kludged</defName><size>(2,2)</size>"
             "<statBases><MarketValue>0</MarketValue></statBases></ThingDef></Defs>")
+    elif kind == "zero_value_inherited":
+        open(os.path.join(d, "Defs", "Z.xml"), "w").write(
+            '<Defs><ThingDef Name="RM_WM_RelicBase" Abstract="True"><size>(1,2)</size><building /></ThingDef>'
+            '<ThingDef ParentName="RM_WM_RelicBase"><defName>RM_WM_Relic_Kludged</defName>'
+            "<statBases><MarketValue>0</MarketValue></statBases></ThingDef></Defs>")
     return d
 
 
 PLANTS = (("turret_def", "turret"), ("turret_patch", "turret"), ("wealth_patch", "wealth"), ("wealth_stat", "wealth"),
-          ("zero_value", "wealth"), ("clean", None))
+          ("zero_value", "wealth"), ("zero_value_inherited", "wealth"), ("clean", None))
 
 
 def main():
