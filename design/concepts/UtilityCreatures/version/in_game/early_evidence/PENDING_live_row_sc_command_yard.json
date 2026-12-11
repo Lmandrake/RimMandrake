@@ -1,0 +1,58 @@
+{
+ "row": {
+  "at": "2026-12-11T14:54:56-08:00",
+  "by": "BENCH",
+  "command": "python3 src/RimMandrake/UtilityCreatures/validation.py --scene sc_command_yard",
+  "evidence": "design/concepts/UtilityCreatures/version/in_game/early_evidence/dig_rule_run3_sc_command_yard.json",
+  "forbidden": [],
+  "held": [
+   "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+   "the quick-test colony's own colonists drafted at the map centre"
+  ],
+  "observed": "35 of 35 claims PASS on ArchSmall (AridShrubland quick-test map, site read clear): dig rule readings level ground -> depth 1 after one drag (2 squares, home-area square included), pair at depths 2 and 0 -> 2 and 2 with one square of work (targetDepth 2, cells 1), lone square at the colonist dig depth 4 refused (CellCannotBeDug) and unchanged; spoil 2 gravel on gravel ground; rope_wait, training_pause (Wait read mid-command) and stands_beside PASS. Run 1 of the visit read dig_pit.spoil FAIL, given_up.rope_wait FAIL (depth 2), training_pause UNMEASURED; all three were the scene's (soil leaves no spoil; the loose digger dug the rope-wait square itself; a one-square command ended before the training Wait) and are repaired in e84cac981c3; run 2 UNMEASURED (training_pause); run 3 PASS.",
+  "outcome": "SUCCESS",
+  "site_checked": true,
+  "spoiled_by": null,
+  "test": "sc_command_yard",
+  "tier": "utilitycreatures_list",
+  "verdict": "PASS",
+  "unit": "rm-detached-bench-rimmandrake-run-utilitycreatures-dig-rul-1797028425"
+ },
+ "identity": {
+  "game": "archmagi",
+  "mod_sha": "e84cac981c3",
+  "mod_hash": "sha256:ab9393120637a925b1404770a3a005b12c1f2367f2e331585aca7a47068ba96f",
+  "game_build": "1.7.5028 rev893",
+  "active_mods": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "owlchemist.cherrypicker",
+   "ray1203.simplecamerasetting",
+   "void.charactereditor",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.utilitycreatures"
+  ],
+  "deployed_folder": "/mnt/d/ClaudeWork/rimmandrake/instances/b/game/Mods/UtilityCreatures",
+  "list_builds": {
+   "FlowWorks": {
+    "pid": "mandrake.rm.flowworks",
+    "deployed_folder": "/mnt/d/ClaudeWork/rimmandrake/instances/b/game/Mods/FlowWorks",
+    "current": true,
+    "why": "its stamps and DLLs equal the source's"
+   }
+  },
+  "unit": "rm-detached-bench-rimmandrake-run-utilitycreatures-dig-rul-1797028425",
+  "tier": "utilitycreatures_list"
+ },
+ "why_pending": "maturation.py live-row refused 2026-12-11: the live card of UtilityCreatures is not open (Offline build open: a change since its completion touches what its exit reads). Record with: python3 src/RimMandrake/rimflow/maturation.py live-row UtilityCreatures --item <item> --row <row file> --identity <identity JSON> once report_cards.py live-gate UtilityCreatures reads OPEN, or by the Conductor's assertion.",
+ "train_list_order": {
+  "read": "Training tab of Burrow digger 1 (ArchSmall, 2026-12-11): Tameness, Guard, Attack, Rescue, Haul, Dig pit; listPriority high to low for the digger: Tameness 2000, Obedience 1000, Release 800, Rescue 600, Haul 400, RM_Train_DigPit 100; for the feller: same, RM_Train_ClearTrees 99. PASS: the special training is after Haul.",
+  "capture": "design/concepts/UtilityCreatures/version/in_game/early_evidence/train_tab_digger_dig_pit_last.jpg"
+ }
+}
