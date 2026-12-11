@@ -1269,6 +1269,23 @@ def t_tip_check_reads_a_landed_fix_first():
     ok(not old_reads and r4.get("fix_read_first") == ["check_a.py"] and VP.sha(ROOT) == fixed,
        "a cut check's landed fix is read first, with untouched greens carried: %s %s" % (r4, out4[-400:]))
 
+    # A broadly declared input changing is not evidence that the cut test itself was repaired.
+    fresh_root()
+    clone = _two_check_fixture()
+    land_files(clone, {P.TREE_CHECKS: json.dumps({"checks": [
+        {"test": "check_a.py", "inputs": ["a.txt", "b.txt"]},
+        {"test": "check_b.py", "inputs": ["b.txt"]}]})}, "broad input on a")
+    base = git(clone, "rev-parse", "HEAD")
+    VP.write(base, ROOT)
+    pinned = land_files(clone, {"a.txt": "still good", "b.txt": "b2"}, "pinned cut pass")
+    write(os.path.join(ROOT, "tip-check", "state.json"), json.dumps({
+        "base": base, "tip": pinned, "finished": False, "done": ["check_b.py"], "green_at": ["check_b.py"],
+        "new_reds": {}, "deadline_cut": ["check_a.py"]}))
+    land_b(clone, "b3", "later traffic selects a but does not edit its file")
+    r5, out5 = run_tip(clone, [])
+    ok(r5["tip"] == pinned and VP.sha(ROOT) == pinned and not r5.get("fix_read_first"),
+       "a cut pass keeps its progress through unrelated broad-input traffic: %s %s" % (r5, out5[-400:]))
+
 
 # ---- tip_check_ejects_a_break (design 0.2.0, part 1): the seven cases of the design's offline simulation ----------
 

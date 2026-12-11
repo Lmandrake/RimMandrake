@@ -793,17 +793,21 @@ def _revert_is_green(top, revert, tip, tests, tip_rows, allowed, say):
 
 
 def _read_fix_first(top, state, tip, newest, say):
-    """A new red or a deadline-cut check holds a pinned pass, and a later commit selects it (the door's own selection).
-    Read that check alone on the newest tip first. -> the held checks that read green there."""
-    held = sorted(set(state.get("new_reds") or {}) | set(state.get("deadline_cut") or ()))
+    """Read the newest tip first for selected held reds, or cut checks whose own file changed.
+    -> the held checks that read green there. Broad input traffic alone leaves a cut pass pinned."""
+    reds = set(state.get("new_reds") or {})
+    cut = set(state.get("deadline_cut") or ())
     green = set()
-    if not held or not tip or tip == newest:
+    if not (reds or cut) or not tip or tip == newest:
+        return green
+    changed = _diff(top, tip, newest)
+    if not changed:
+        return green
+    held = sorted(reds | (cut & set(changed)))
+    if not held:
         return green
     with P.full_head_tree(top, rev=newest, what="the newest tip (a fix may have landed)", lands=True,
                           lane=TIP_LANE) as tree:
-        changed = _diff(tree, tip, newest)
-        if not changed:
-            return green
         rows = _selected(tree, changed, tip)[0]
         for t in held:
             if t not in rows or not os.path.exists(os.path.join(tree, t)):

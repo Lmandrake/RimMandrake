@@ -153,15 +153,17 @@ A check holds a place inside a budget by its record: real catches per second of 
   class), no alarm is raised, and the pointer is not held for it. Green at the pointer, or a reading that could not
   tell: a new red, as before. Instance: on 2026-12-09 `selftest_designer_mend.py` read the live Codex meter and went red
   when Codex had no quota left, and the pointer was held for it.
-- **tip_check_reads_a_landed_fix_first.** A new red or a deadline-cut check holds the pointer on a pinned pass
+- **tip_check_reads_a_landed_fix_first.** A new red holds the pointer on a pinned pass
   (tip_check_moves_the_pointer_on_green), and a later commit of `tip..newest` selects that check (the door's own
-  selection). Then the next run first runs
+  selection); or a check was cut at the deadline and the later commit edits the check's own file. Then the next run first runs
   that check alone on the newest tip. Green there ends the pinned pass: the pass takes the newest tip, with the check
   counted green and the greens of the old tip carried as tip_check_carries_green_checks_while_red_holds_pointer says, and
   the pointer moves by the ordinary rule. Red there, or a later range that does not select it: the pinned pass goes on.
   Cause: a pass pinned on an old tip ended before the tip check read a fix that landed after that tip (2026-12-09).
   A deadline-cut check needs the same route: on 2026-12-10 the Stop-hold fixture's clone return scanned live borrower
   roots and was repeatedly cut on the pinned pass. The offline fixture verifies that a landed repair can end that pin.
+  A broad input selection alone does not promote a cut pass: unrelated factory traffic otherwise keeps retiring
+  its saved progress. The cut check gets its ordinary full attempt on the pinned tip instead.
 - **tip_check_ejects_a_break.** Design 0.2.0, part 1 (`design/specs/2026-12-09-pointer-ejects-a-break/design.md`). A
   new red (red on the tip, red again alone, not red on main before, green at the pointer's own commit) has its break
   searched: the first commit of the check's suspects in `pointer..tip` at which the check reads red, its parent green
