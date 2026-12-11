@@ -117,7 +117,7 @@
   "test_blob": "259b427682312ef711aea690327dba735d974e96"
  },
  "PY_PUMP_DRAW_CONSERVES": {
-  "at": "2026-12-11T01:26:57Z",
+  "at": "2026-12-11T01:47:42Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py",
   "file": "src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py",
   "last": "FAIL (2)",
@@ -127,7 +127,7 @@
   ],
   "patch_sha": "155aba03b8240bb4",
   "rc": 1,
-  "test_blob": "382be20f8081f05c1a41400548ec5ff95841c0f6"
+  "test_blob": "20f01fca212cce9dea5272af0377d126b332545f"
  },
  "PY_SETTINGS_REGISTRY": {
   "at": "2026-12-06T17:24:03Z",
