@@ -95,7 +95,7 @@ def pins(root):
     pin("P1", "int take = TankTake(ex, s, l);" in tryd
         and "RM_TransferLeg world = RM_TransferLeg.World(k => ex.IsExcavated(cell) && ex.WaterDlAt(cell) >= k, k => ex.TryTakeDl(cell, k, out _) == k);" in ch
         and re.search(r"RM_LiquidTransfer\.Move\(take, world, RM_TransferLeg\.Split\(plan\.Count, i => plan\[i\]\.units, .*?\) == take\)", ch) is not None
-        and "plan[i].tank.TryAddLiquid(l, k)" in ch and "plan[i].tank.TryRemoveLiquid(k)" in ch and "Stamp(take);" in ch,
+        and "plan[i].tank.TryAddLiquid(l, k)" in ch and "plan[i].tank.TryRemoveLiquid(k)" in ch and "Stamp(take, l);" in ch,
         "the channel draw must take exactly k from the cell and move the same `take` whole into the tank plan")
 
     xfer = strip_cs(read(root, XFER))

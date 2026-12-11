@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905362,"DISPATCH":119572,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"HOLDER.run-1796630038":11260,"HOLDER.run-1796662380":951,"HOLDER.run-1796871856":8013,"HOLDER.run-1796932248":3110,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"JUDGE.judge-1796584913":49662,"JUDGE.judge-1796608921":3079,"STEWARD":2597} body_sha256=b0fe480f2629b6d4d8906d07c3e8f16646ab8b46d0b5036723733482fe0c0135 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905362,"DISPATCH":119898,"HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT":3224,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"HOLDER.run-1796630038":11260,"HOLDER.run-1796662380":951,"HOLDER.run-1796871856":8013,"HOLDER.run-1796932248":3110,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"JUDGE.judge-1796584913":49662,"JUDGE.judge-1796608921":3079,"STEWARD":2597} body_sha256=e38d001ddff53edcff752f2973f08a2698cd85ca12b0b428916d69795a859085 -->
 # FlowWorks — mod ledger packet
-version 0.2.0 · stage in_game · 2248 events in 61 shards · reducer 1
-holder lease run-1796932248, token 78, last active 2026-12-10T21:43:32Z
+version 0.2.0 · stage in_game · 2253 events in 62 shards · reducer 1
+holder lease RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT, token 79, last active 2026-12-11T00:42:14Z, released
 holder session 5db78db7-e48a-4549-881c-77ef9a0a2958, context 401726 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796932248, 2026-12-10T21:43:32Z)
@@ -10,6 +10,7 @@ holder session 5db78db7-e48a-4549-881c-77ef9a0a2958, context 401726 of ceiling 4
 - ruled out: sc_tar_sheet_fire run 1 as a mod fault: a 13% burn-out miss of a healthy build; 3 later runs PASS on it
 
 ## Open findings (125)
+(claimed fixes, awaiting a judge, on one line each with the oldest 122 open findings, named without their 'finding:': `modledger.py show --mod FlowWorks finding:<NAME>`)
 - RIMMANDRAKE_ANCHOR_CROP_DROWN_DELAY_IN_DAYS_NOT_PULSES [open, polish · bars inv_overflow_sheet]
 - RIMMANDRAKE_PIN_MACHINE_RATES_A_TENFOLD_STILL_PASSES [open, polish · bars inv_converters]
 - ALL_OFF_FIX_DEPTH_ENGINE_STAYS_ON [open, problem]
@@ -132,9 +133,9 @@ holder session 5db78db7-e48a-4549-881c-77ef9a0a2958, context 401726 of ceiling 4
 - RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_FED_FOUNTAIN_DRAWS_DRY [open, problem · bars fountain_liquid_reads_by_motion]
 - RIMMANDRAKE_REPAIR_FLOWWORKS_MODNAME_CHECK_EARLY_RETURN [open, problem · bars mod_named_earth_and_water]
 - RIMMANDRAKE_FIX_FLOWWORKS_UNSET_FOUNTAIN_DRAWS_FUEL [open, problem · bars set_liquid_per_tank_and_outlet, fountain_runs_and_returns]
-- RIMMANDRAKE_CHARGE_FOUNTAIN_DRAW_TO_PUMP_RATE [open, problem · bars bigger_pump_serves_more, fountain_runs_and_returns]
-- RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE [open, problem · bars set_liquid_per_tank_and_outlet]
-- RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL [open, problem · bars monitor_opens_network_panel]
+- RIMMANDRAKE_CHARGE_FOUNTAIN_DRAW_TO_PUMP_RATE on 2ef8d9cea633
+- RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE on 2ef8d9cea633
+- RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL on 2ef8d9cea633
 
 ## Traps (278) — what a reader would otherwise get wrong (each cut to 60 chars; `modledger.py show --mod FlowWorks <subject>` for the whole)
 - trap:the-inventory-s-proof-field-reads-stale-20
@@ -469,10 +470,11 @@ spend recorded: USD 78.94, 45401435 tokens
 - closed findings: 243, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - closed traps: 2, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - tests: 70, oldest first (`modledger.py show --mod FlowWorks <subject>`)
-- open findings in brief: the oldest 125 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
+- claimed fixes in brief: 3 on one line (name and sha), their claim, test and fix by `show`
+- open findings in brief: the oldest 122 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
 - notes: 11, never printed here (`modledger.py find --mod FlowWorks <words>`)
-- the full history: 2248 events (views/history.md; never read whole)
+- the full history: 2253 events (views/history.md; never read whole)
 
 cursor: t=2026-12-11T00:49:10Z.1796950150944858342 (modledger.py since --mod FlowWorks t=2026-12-11T00:49:10Z.1796950150944858342 prints what changed after this packet)

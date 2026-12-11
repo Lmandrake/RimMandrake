@@ -117,17 +117,17 @@
   "test_blob": "259b427682312ef711aea690327dba735d974e96"
  },
  "PY_PUMP_DRAW_CONSERVES": {
-  "at": "2026-11-23T10:12:38Z",
+  "at": "2026-12-11T01:26:57Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py",
   "file": "src/RimMandrake/FlowWorks/selftest_pump_draw_conserves.py",
   "last": "FAIL (2)",
-  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/extensions.py b/src/RimMandrake/FlowWorks/northstar/extensions.py\nindex b631450d95..84ebdaa94c 100644\n--- a/src/RimMandrake/FlowWorks/northstar/extensions.py\n+++ b/src/RimMandrake/FlowWorks/northstar/extensions.py\n@@ -3661,7 +3661,7 @@ def _pit_prison_room_body(t, x0, z0):\n \n \n PUMP_DX = 12   # liquid_pump's channel starts at x0+PUMP_DX on plot D\n-PUMP_LEVEL_TOL = 0.02   # levels: 200 dL of slack on the exact channel sum (a pump move is 10,000 dL)\n+PUMP_LEVEL_TOL = 1.5   # levels: 200 dL of slack on the exact channel sum (a pump move is 10,000 dL)\n \n \n @suite.chain(\"liquid_pump\")\n",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs b/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\nindex 175b11ad51..618bf37cb8 100644\n--- a/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\n+++ b/src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs\n@@ -479,7 +479,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes\n \t\t\t\t\t// L1 (\u00a74): the tank leg is reserved first, the channel water (TryTakeDl, never undone) taken last.\n \t\t\t\t\t// LIQUID_DEPTH_REWIRE_FIVE_IS_DEAD: up to one notch in DECILITRES, so a thin sheet (4.5 cm = 900 dL) is\n \t\t\t\t\t// pumped dry rather than left behind for want of a whole notch; the tank plan is for what is taken (TankTake).\n-\t\t\t\t\tRM_TransferLeg world = RM_TransferLeg.World(k => ex.IsExcavated(cell) && ex.WaterDlAt(cell) >= k, k => ex.TryTakeDl(cell, k, out _) == k);\n+\t\t\t\t\tRM_TransferLeg world = RM_TransferLeg.World(k => ex.IsExcavated(cell) && ex.WaterDlAt(cell) >= k, k => ex.TryTakeDl(cell, k, out _) > 0);\n \t\t\t\t\tif (RM_LiquidTransfer.Move(take, world, RM_TransferLeg.Split(plan.Count, i => plan[i].units, (i, k) => plan[i].tank.CanAccept(l, k), (i, k) => plan[i].tank.TryAddLiquid(l, k), (i, k) => plan[i].tank.TryRemoveLiquid(k)), out _) == take)\n \t\t\t\t\t{\n \t\t\t\t\t\tforeach ((Building_LiquidTank tank, int units) p in plan) Machinery.RM_LiquidNet.Credit(this, p.tank, l, p.units, RM_PumpMath.CycleTicks);   // credit site: pump draw (channel)\n",
   "patch_files": [
-   "src/RimMandrake/FlowWorks/northstar/extensions.py"
+   "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs"
   ],
-  "patch_sha": "203fcc4c60ff60d2",
+  "patch_sha": "155aba03b8240bb4",
   "rc": 1,
-  "test_blob": "0ed59c90e93bfa03d2770eb8f47ae4fa44fe7b82"
+  "test_blob": "382be20f8081f05c1a41400548ec5ff95841c0f6"
  },
  "PY_SETTINGS_REGISTRY": {
   "at": "2026-12-06T17:24:03Z",

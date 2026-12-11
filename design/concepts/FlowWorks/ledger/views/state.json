@@ -1,10 +1,11 @@
 {
  "_view": {
-  "body_sha256": "18d0eed14fdb8f6a05f5d9ca2ecf641bdf3473fc8e31de469c46e01845eaab4b",
+  "body_sha256": "cfa5e40bd3814ff2443cd809fa8a6f659263f89c2ed3be9dd15ae991606bf909",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
-   "DISPATCH": 119572,
+   "DISPATCH": 119898,
+   "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT": 3224,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
    "HOLDER.run-1794861652": 2822,
@@ -1915,7 +1916,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2248,
+  "events": 2253,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -5834,14 +5835,14 @@
      "set_liquid_per_tank_and_outlet"
     ],
     "by": "JUDGE.judge-1796608921",
-    "claim": null,
+    "claim": "An Outflow hose end keeps a saved liquid choice (button on the end); the pump's Outlet and the Dump drain let no other liquid out of a set end; unset or picker off is 0.1.0.",
     "class": "problem",
-    "code_sha": null,
+    "code_sha": "2ef8d9cea633",
     "proposed_fix": "CompHoseReel: a saved chosenLiquid with a picker on an Outflow end; RM_LiquidPickerMath.OutflowAllows; the outflow paths skip an end that does not allow the liquid (it waits)",
-    "status": "open",
+    "status": "claimed_fixed",
     "tags": [],
     "text": "set_liquid_per_tank_and_outlet names the outflow hose, but CompHoseReel has no chosen liquid, and the outflow paths (DumpDrain, the pump's outflow draw and pour) release whatever liquid the tank or source holds.",
-    "ts": "2026-12-07T02:19:53Z",
+    "ts": "2026-12-11T00:41:49Z",
     "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_ANCHOR_CROP_DROWN_DELAY_IN_DAYS_NOT_PULSES": {
@@ -5937,14 +5938,14 @@
      "fountain_runs_and_returns"
     ],
     "by": "JUDGE.judge-1796608921",
-    "claim": null,
+    "claim": "A fountain offers min(1000, FlowRoom) dL for each working pump and charges its draw to those pump ledgers; rate switch off keeps 1000 dL for each pump.",
     "class": "problem",
-    "code_sha": null,
+    "code_sha": "2ef8d9cea633",
     "proposed_fix": "Building_RM_Fountain.cs: with pumpRateEnabled, offer per pump min(1000, FlowRoom) through a Verse-free kernel and charge the drawn dL to the pumps' ledgers; rate off keeps 1000 per pump",
-    "status": "open",
+    "status": "claimed_fixed",
     "tags": [],
     "text": "The fountain draws 1000 dL per working pump each cycle without charging any pump's rate ledger: one small pump keeps any number of fountains at full jet, and a refurbished station gives a fountain no more than a small pump.",
-    "ts": "2026-12-07T02:19:53Z",
+    "ts": "2026-12-11T00:41:44Z",
     "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_CHECK_SHOOTING_RULE_OFF_PICKS_FARTHER_PIT_FOE": {
@@ -6407,14 +6408,14 @@
      "monitor_opens_network_panel"
     ],
     "by": "JUDGE.judge-1796608921",
-    "claim": null,
+    "claim": "The network panel lists each fountain and each hose Outflow end with its choice and changes it through ApplyChoiceById.",
     "class": "problem",
-    "code_sha": null,
+    "code_sha": "2ef8d9cea633",
     "proposed_fix": "RM_NetworkMonitor: list Fountain and Hose outflow ends with their choice; ApplyChoiceById sets the fountain's and the reel's chosenLiquid",
-    "status": "open",
+    "status": "claimed_fixed",
     "tags": [],
     "text": "monitor_opens_network_panel: the panel model lists tanks, sprinklers, pumps and the monitor only; fountains and outflow hose ends are not listed, and ApplyChoiceById changes only tanks and sprinklers.",
-    "ts": "2026-12-07T02:19:53Z",
+    "ts": "2026-12-11T00:41:55Z",
     "version": "0.2.0"
    },
    "finding:RIMMANDRAKE_LIST_TOSS_FLAME_TOGGLE_MOCK_RED_ON_LANDING": {
@@ -8161,10 +8162,10 @@
    }
   },
   "lease": {
-   "last": "2026-12-10T21:43:32Z",
-   "lease": "run-1796932248",
-   "released": false,
-   "token": 78
+   "last": "2026-12-11T00:42:14Z",
+   "lease": "RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT",
+   "released": true,
+   "token": 79
   },
   "notes": [
    {
@@ -8246,6 +8247,7 @@
   "shards": [
    "BACKFILL",
    "DISPATCH",
+   "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT",
    "HOLDER.run-1794816885",
    "HOLDER.run-1794848129",
    "HOLDER.run-1794861652",
