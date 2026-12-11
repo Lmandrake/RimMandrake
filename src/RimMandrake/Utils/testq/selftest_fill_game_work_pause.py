@@ -340,7 +340,7 @@ def t_steward_reads_worker_held_games_as_no_stall():
 
     def fake_workers(resp_by_host):
         def wf(host):
-            def call(args, stdin=None, timeout=180):
+            def call(args, stdin=None, timeout=None):
                 calls.append((host, list(args)))
                 return resp_by_host[host]
             return call
