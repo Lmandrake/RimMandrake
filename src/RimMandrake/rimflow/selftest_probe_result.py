@@ -5,6 +5,7 @@ design/specs/2026-11-19-probe-result/boundary.md, each named after it (boundary_
     python3 src/RimMandrake/rimflow/selftest_probe_result.py                 every test; exit 0 PASS, 1 FAILED
     python3 src/RimMandrake/rimflow/selftest_probe_result.py --only t_x ...  those alone (the promise-breaks check)
 """
+import atexit
 import json
 import operator
 import os
@@ -17,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 LINT = os.path.join(HERE, "..", "Utils", "could_not_look_lint.py")
 TMP = tempfile.mkdtemp(prefix="selftest_probe_result_")
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 FAILS = []
 
 
@@ -38,12 +40,14 @@ def refuses(fn):
     return False
 
 
-def lint(text, *args, name="fixture.py"):
+def lint(text, *args, name="fixture.py", env=None):
     """-> (exit code, output) of the lint on one fixture file holding `text`."""
     p = os.path.join(TMP, name)
     with open(p, "w") as f:
         f.write(text)
-    r = subprocess.run([sys.executable, LINT, "--files", p] + list(args), capture_output=True, text=True, timeout=60)
+    run_env = None if env is None else dict(os.environ, **env)
+    r = subprocess.run([sys.executable, LINT, "--files", p] + list(args), capture_output=True, text=True, timeout=60,
+                       env=run_env)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -212,6 +216,18 @@ def t_lint_reports_new_places_in_the_nightly():
     doc = json.load(open(rep, encoding="utf-8")) if os.path.isfile(rep) else {}
     check(rc == 0 and len(doc.get("new") or ()) == 7 and all("fixture.py:" in x for x in doc["new"]),
           "--report writes the 7 new places to its report and exits 0", (rc, doc, out[-300:]))
+    rm_root = os.path.join(TMP, "rm-root")
+    def_rep = os.path.join(rm_root, "could-not-look", "new_places.json")
+    rc, out = lint(SHAPES, "--report", env={"PUBLISH_RM_ROOT": rm_root})
+    def_doc = json.load(open(def_rep, encoding="utf-8")) if os.path.isfile(def_rep) else {}
+    check(rc == 0 and len(def_doc.get("new") or ()) == 7 and all("fixture.py:" in x for x in def_doc["new"]),
+          "bare --report writes the 7 new places to <RM root>/could-not-look/new_places.json and exits 0",
+          (rc, def_doc, out[-300:]))
+    bad_rep = os.path.join(TMP, "report", "unreadable.json")
+    rc, out = lint("def f(:\n", "--report", bad_rep, name="broken.py")
+    bad_doc = json.load(open(bad_rep, encoding="utf-8")) if os.path.isfile(bad_rep) else {}
+    check(rc == 0 and "UNREADABLE" in out and any("broken.py" in x for x in (bad_doc.get("unreadable") or ())),
+          "--report records an unparsable file in unreadable and exits 0", (rc, bad_doc, out[-300:]))
     cfg = os.path.join(HERE, "..", "Utils", "publish_tree_checks.json")
     with open(cfg, encoding="utf-8") as fh:
         rows = [c for c in json.load(fh)["checks"] if c["test"].endswith("could_not_look_lint.py")]
