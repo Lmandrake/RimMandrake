@@ -1,0 +1,67 @@
+[
+ {
+  "id": "sc_foam_path_through_fire:staged_equipped",
+  "text": "carrier equipped RM_IgnitionFirefoamSprayer -- read [\"RM_IgnitionFirefoamSprayer\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_foam_path_through_fire:foamed_path",
+  "text": "automatic foam fired and Filth_FireFoam landed along the fire line (S1) -- read [0.0, 1.0, [\"thing:Filth_FireFoam68122\", \"thing:Filth_FireFoam68123\", \"thing:Filth_FireFoam68104\", \"thing:Filth_FireFoam68114\", \"thing:Filth_FireFoam68125\", \"th...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_foam_path_through_fire:reached_and_returned",
+  "text": "carrier crossed past the fire line to GOAL (S1) and returned to START (S2) -- read [[15, 8], [3, 8]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_foam_path_through_fire:unburned",
+  "text": "carrier returned unburned with full summary health (S2) -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_sense:staged_hungry",
+  "text": "hungry colonist started urgently hungry (food < 0.2) -- read [0.07999999821186066]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_sense:stepped_off_fire",
+  "text": "stepper moved clear of the fire beside them without burn injury (S1) -- read [0.0, 1.0, [13, 8], 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_sense:wall_shields",
+  "text": "walled colonist behind a stone wall stayed put (control, S1) -- read [[16, 13]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_sense:ate_before_fire_duty",
+  "text": "urgently hungry colonist ate before fighting the home-area fire (S1) -- read [true, 0.07999999821186066, 0.9759999513626099]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_start_mark:marks_placed",
+  "text": "at least three fire-start marks placed after three large fires (S1) -- read [0.0, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_start_mark:mark_lightning",
+  "text": "Patch L holds a mark whose inspect text names lightning (S1) -- read [[\"thing:RM_FireStartMark67905\"], \"Fire started here. Lit by lightning. Spread across 7 cells.\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_start_mark:mark_blast",
+  "text": "Patch B holds a mark whose inspect text names a blast (S1) -- read [[\"thing:RM_FireStartMark66964\"], \"Fire started here. Lit by a hot blast. Spread across 15 cells.\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_start_mark:mark_device",
+  "text": "Patch D holds a mark whose inspect text names a device (S1) -- read [[\"thing:RM_FireStartMark70106\"], \"Fire started here. Lit by device: RM_IgnitionFixture_DeclaredIgniter66963. Spread across 7 cells.\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_start_mark:three_distinct_texts",
+  "text": "the three fire-start marks carry three distinct inspect texts (S1) -- read [\"Fire started here. Lit by lightning. Spread across 7 cells.\", \"Fire started here. Lit by a hot blast. Spread across 15 cells.\", \"Fire started here. Lit by dev...",
+  "verdict": "PASS"
+ }
+]

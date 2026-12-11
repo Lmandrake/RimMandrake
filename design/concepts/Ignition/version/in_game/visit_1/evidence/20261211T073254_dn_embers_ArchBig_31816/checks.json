@@ -1,0 +1,97 @@
+[
+ {
+  "id": "sc_embers:staged_calm",
+  "text": "the weather is true calm during the calm samples -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:staged_gale",
+  "text": "the ramp ends stronger than it begins (r6 > r1 > 0) -- read [2.930000066757202, 17.93000030517578]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:staged_front_broad",
+  "text": "the front is broad (frontCellCount >= half the 24-cell ignition line) -- read [288.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:staged_wet_landings",
+  "text": "flights touched down on the wet bank -- read [[44.0, 26.0, 24.0, 17.0, 13.0, 4.0, 3.0, 4.0, 38.0, 30.0, 24.0, 7.0, 3.0, 0.0, 0.0, 0.0, 34.0, 16.0, 27.0, 8.0, 1.0, 0.0, 0.0, 0.0, 30.0, 31.0, 9.0, 6.0, 1.0, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:staged_inert_landings",
+  "text": "flights touched down on the bare inert band -- read [[44.0, 31.0, 11.0, 7.0, 1.0, 2.0, 0.0, 0.0, 53.0, 27.0, 24.0, 6.0, 1.0, 1.0, 0.0, 0.0, 50.0, 42.0, 25.0, 11.0, 4.0, 1.0, 0.0, 0.0, 54.0, 35.0, 26.0, 15.0, 4.0,...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:calm_sparks",
+  "text": "the calm hearth launches flights (c0 -> c2) -- read [45.0, 114.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:calm_drifts_less",
+  "text": "calm flights over the hearth drift slower than the same hearth's gale flights -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:gale_longer_arcs",
+  "text": "the hearth's latest reach in the gale exceeds its mean calm reach -- read [1.4142135381698608, 1.4142135381698608, 1.4142135381698608, 3.1622776985168457]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:every_window_flies",
+  "text": "the hearth launches in every ramp window (none switched off) -- read [114.0, 137.0, 169.0, 203.0, 259.0, 326.0, 380.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:drift_rises",
+  "text": "mean flight drift x over the hearth is higher at the gale than at the ramp's start -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:drift_smooth",
+  "text": "no ramp step carries more than half of the drift's rise (no switch) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:drift_with_wind",
+  "text": "in the gale every hearth cell with a flight drifts within one quarter of its local wind -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:attached_sparks",
+  "text": "the burning muffalo's attached Fire launches flights in ordinary wind -- read [0.0, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:bank_lit_across_break",
+  "text": "an ember touch-down lit the dry bank across the bare break -- read [[5910.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6160.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6480.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6560.0, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:bank_ember_first",
+  "text": "no direct spread lit the dry bank before its first ember lighting -- read [[5910.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6160.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6480.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6560.0, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:ember_lit_needs_landing",
+  "text": "an only touchdown coincides with ignition, and the latest cannot precede it -- read [[5910.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6160.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6480.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 6560.0, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:wet_unlit",
+  "text": "no cell of the wet bank lit -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:inert_unlit",
+  "text": "no fire stood on the bare inert band -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_embers:heat_more_activity",
+  "text": "in the held gale the big patch launches more flights than the small one -- read [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0...",
+  "verdict": "PASS"
+ }
+]

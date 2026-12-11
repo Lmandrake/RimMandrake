@@ -1,0 +1,15 @@
+{
+ "commit": "85b2e0ca2c8e33b5751499f08fd1422a279f0bfb",
+ "contract": "a55db96e7a9f77af5dccf8eef7d6de3fc0a9728e14dfe2a86403d9f1f4b79824",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_settlement",
+  "sha256": "2793a2f54269c0980c41ed53b8e0e0a8748f17c9381067f627227862c5f36b3a"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_turning_wind.py",
+ "session": "scn_a959844caf0d"
+}

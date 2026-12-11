@@ -1,0 +1,53 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_each_effect_once: sc_each_effect_once: one blast shows one smoke and one soot with Ignition beside Explosive Knockback",
+ "exposure": {
+  "cmp": [
+   {
+    "of": "each_effect_once_wall[0]",
+    "p": "value.state",
+    "path": "positionInt"
+   },
+   "==",
+   "ok"
+  ]
+ },
+ "forbidden": {
+  "cmp": [
+   {
+    "of": "each_effect_once_wall[0]",
+    "p": "value.state",
+    "path": "positionInt"
+   },
+   "==",
+   "gone"
+  ]
+ },
+ "kind": "A",
+ "request": "run_d9a10a7fbc",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     243
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "each_effect_once_wall[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-334bd46b48e8"
+}

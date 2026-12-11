@@ -1,0 +1,15 @@
+{
+ "commit": "31db1e5316f8a833d5193510609fbc7d6ac631a0",
+ "contract": "72c42ef143810951f4ac0a15f54e7e51ae65ee48c8be89876ca0ebc2110e8438",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_dense",
+  "sha256": "b41be6b36ac50b030a2a01cd3462428c8c8725969a67571220e5f956f97d3c0f"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_calm_air.py",
+ "session": "scn_f19810b65263"
+}

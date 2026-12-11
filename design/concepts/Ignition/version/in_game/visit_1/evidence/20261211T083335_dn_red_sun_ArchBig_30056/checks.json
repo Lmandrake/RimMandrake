@@ -1,0 +1,57 @@
+[
+ {
+  "id": "sc_red_sun:staged_daylight",
+  "text": "Direct Sun reads on the lit water at every sample and none on the shaded water -- read [0.7185449600219727, 0.8886301517486572, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:staged_pall",
+  "text": "the actual smoke grows clear < mid < thick and falls after -- read [[0.0, 0.0, 0.0, 0.0, 0.0], [0.262728750705719, 0.2573877274990082, 0.253263920545578, 0.24702782928943634, 0.2543215751647949], [1.0411516427993774, 1.06129503...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:density_follows",
+  "text": "the optical density on the light path orders as the actual smoke does -- read [[0.0, 0.0, 0.0, 0.0, 0.0], [0.262728750705719, 0.2573877274990082, 0.253263920545578, 0.24702782928943634, 0.2543215751647949], [1.0411516427993774, 1.06129503...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:sky_warms",
+  "text": "the sky's redness grows clear < mid < thick -- read [0.0, 0.2877669036388397, 0.5112195611000061]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:sky_tracks_density",
+  "text": "across the four samples the redness orders as the optical density does -- read [0.0, 0.033935002982616425, 0.07158419489860535, 0.0, 0.0, 0.2877669036388397, 0.5112195611000061, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:sky_clears",
+  "text": "the dispersed sky returns within one tenth of its rise above clear -- read [0.0, 0.5112195611000061, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:trigger_alone_clear",
+  "text": "with the weather trigger held and no pall the redness is below one tenth of the thick -- read [0.0, 0.5112195611000061]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:water_warms",
+  "text": "the lit water's tint above the shaded reference grows clear < mid < thick -- read [0.0, 0.0, 0.2877669036388397, 0.0, 0.5112195611000061, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:water_tracks",
+  "text": "the lit water's tint orders as the optical density does -- read [0.0, 0.033935002982616425, 0.07158419489860535, 0.0, 0.0, 0.2877669036388397, 0.5112195611000061, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:water_returns",
+  "text": "the lit water's tint above the reference returns within one tenth of its rise above clear -- read [0.0, 0.0, 0.5112195611000061, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_red_sun:water_not_uniform",
+  "text": "at the thick sample the lit water is warmer than the shaded reference -- read [0.5112195611000061, 0.0]",
+  "verdict": "PASS"
+ }
+]

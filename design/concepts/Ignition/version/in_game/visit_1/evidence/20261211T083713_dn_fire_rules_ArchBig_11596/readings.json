@@ -1,0 +1,634 @@
+{
+ "scenario": "dn_fire_rules",
+ "plant": null,
+ "clock": [
+  [
+   1,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   16,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   30,
+   "fire_start_mark",
+   "resume"
+  ],
+  [
+   31,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   46,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   61,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   76,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   91,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   106,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   121,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   136,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   151,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   166,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   181,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   196,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   211,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   226,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   241,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   256,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   271,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   286,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   300,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   301,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   316,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   330,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   331,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   346,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   360,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   361,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   376,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   390,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   391,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   406,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   420,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   421,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   436,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   450,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   451,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   466,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   480,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   481,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   496,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   510,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   511,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   526,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   540,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   541,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   556,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   570,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   600,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   601,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   630,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   660,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   661,
+   "fire_sense",
+   "resume"
+  ],
+  [
+   690,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   720,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   750,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   780,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   810,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   840,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   870,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   900,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   930,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   960,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   990,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   1020,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   1080,
+   "foam_path_through_fire",
+   "resume"
+  ],
+  [
+   1830,
+   "fire_start_mark",
+   "resume"
+  ],
+  [
+   1890,
+   "fire_start_mark",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 1890,
+  "seconds": 80.98128509521484
+ },
+ "early_look": null,
+ "members": {
+  "sc_foam_path_through_fire": {
+   "bar": "foam_path_through_fire",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "t0.gun": {
+     "state": "ok",
+     "v": "RM_IgnitionFirefoamSprayer",
+     "detail": ""
+    },
+    "t0.casts": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "S1.pos": {
+     "state": "ok",
+     "v": [
+      15,
+      8
+     ],
+     "detail": ""
+    },
+    "S1.casts": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S1.foam": {
+     "state": "ok",
+     "v": [
+      "thing:Filth_FireFoam68122",
+      "thing:Filth_FireFoam68123",
+      "thing:Filth_FireFoam68104",
+      "thing:Filth_FireFoam68114",
+      "thing:Filth_FireFoam68125",
+      "thing:Filth_FireFoam68102",
+      "thing:Filth_FireFoam68103",
+      "thing:Filth_FireFoam68120"
+     ],
+     "detail": ""
+    },
+    "shot.S1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083713_dn_fire_rules_ArchBig_11596\\foam_path_through_fire_foam_path_S1_crossed.png",
+     "detail": ""
+    },
+    "S2.pos": {
+     "state": "ok",
+     "v": [
+      3,
+      8
+     ],
+     "detail": ""
+    },
+    "S2.health": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "shot.S2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083713_dn_fire_rules_ArchBig_11596\\foam_path_through_fire_foam_path_S2_returned.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_equipped",
+     "verdict": "PASS",
+     "text": "carrier equipped RM_IgnitionFirefoamSprayer -- read [\"RM_IgnitionFirefoamSprayer\"]"
+    },
+    {
+     "id": "foamed_path",
+     "verdict": "PASS",
+     "text": "automatic foam fired and Filth_FireFoam landed along the fire line (S1) -- read [0.0, 1.0, [\"thing:Filth_FireFoam68122\", \"thing:Filth_FireFoam68123\", \"thing:Filth_FireFoam68104\", \"thing:Filth_FireFoam68114\", \"thing:Filth_FireFoam68125\", \"th..."
+    },
+    {
+     "id": "reached_and_returned",
+     "verdict": "PASS",
+     "text": "carrier crossed past the fire line to GOAL (S1) and returned to START (S2) -- read [[15, 8], [3, 8]]"
+    },
+    {
+     "id": "unburned",
+     "verdict": "PASS",
+     "text": "carrier returned unburned with full summary health (S2) -- read [1.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_fire_sense": {
+   "bar": "fire_sense",
+   "error": null,
+   "origin": [
+    45,
+    1
+   ],
+   "readings": {
+    "t0.steps": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "t0.food": {
+     "state": "ok",
+     "v": 0.07999999821186066,
+     "detail": ""
+    },
+    "diag.hungry.job": {
+     "state": "ok",
+     "v": "BuildRoof",
+     "detail": ""
+    },
+    "S1.food": {
+     "state": "ok",
+     "v": 0.9759999513626099,
+     "detail": ""
+    },
+    "diag.hungry.home_fire": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "hungry.ate_before_duty": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "S1.steps": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S1.stepper.pos": {
+     "state": "ok",
+     "v": [
+      13,
+      8
+     ],
+     "detail": ""
+    },
+    "S1.stepper.health": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "S1.walled.pos": {
+     "state": "ok",
+     "v": [
+      16,
+      13
+     ],
+     "detail": ""
+    },
+    "shot.S1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083713_dn_fire_rules_ArchBig_11596\\fire_sense_fire_sense_S1.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_hungry",
+     "verdict": "PASS",
+     "text": "hungry colonist started urgently hungry (food < 0.2) -- read [0.07999999821186066]"
+    },
+    {
+     "id": "stepped_off_fire",
+     "verdict": "PASS",
+     "text": "stepper moved clear of the fire beside them without burn injury (S1) -- read [0.0, 1.0, [13, 8], 1.0]"
+    },
+    {
+     "id": "wall_shields",
+     "verdict": "PASS",
+     "text": "walled colonist behind a stone wall stayed put (control, S1) -- read [[16, 13]]"
+    },
+    {
+     "id": "ate_before_fire_duty",
+     "verdict": "PASS",
+     "text": "urgently hungry colonist ate before fighting the home-area fire (S1) -- read [true, 0.07999999821186066, 0.9759999513626099]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_fire_start_mark": {
+   "bar": "fire_start_mark",
+   "error": null,
+   "origin": [
+    91,
+    1
+   ],
+   "readings": {
+    "t0.marks": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "S1.marks": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "S1.marks_L": {
+     "state": "ok",
+     "v": [
+      "thing:RM_FireStartMark67905"
+     ],
+     "detail": ""
+    },
+    "S1.inspect_L": {
+     "state": "ok",
+     "v": "Fire started here. Lit by lightning. Spread across 7 cells.",
+     "detail": ""
+    },
+    "S1.marks_B": {
+     "state": "ok",
+     "v": [
+      "thing:RM_FireStartMark66964"
+     ],
+     "detail": ""
+    },
+    "S1.inspect_B": {
+     "state": "ok",
+     "v": "Fire started here. Lit by a hot blast. Spread across 15 cells.",
+     "detail": ""
+    },
+    "S1.marks_D": {
+     "state": "ok",
+     "v": [
+      "thing:RM_FireStartMark70106"
+     ],
+     "detail": ""
+    },
+    "S1.inspect_D": {
+     "state": "ok",
+     "v": "Fire started here. Lit by device: RM_IgnitionFixture_DeclaredIgniter66963. Spread across 7 cells.",
+     "detail": ""
+    },
+    "shot.S1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083713_dn_fire_rules_ArchBig_11596\\fire_start_mark_fire_start_mark_S1_three_causes.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "marks_placed",
+     "verdict": "PASS",
+     "text": "at least three fire-start marks placed after three large fires (S1) -- read [0.0, 3.0]"
+    },
+    {
+     "id": "mark_lightning",
+     "verdict": "PASS",
+     "text": "Patch L holds a mark whose inspect text names lightning (S1) -- read [[\"thing:RM_FireStartMark67905\"], \"Fire started here. Lit by lightning. Spread across 7 cells.\"]"
+    },
+    {
+     "id": "mark_blast",
+     "verdict": "PASS",
+     "text": "Patch B holds a mark whose inspect text names a blast (S1) -- read [[\"thing:RM_FireStartMark66964\"], \"Fire started here. Lit by a hot blast. Spread across 15 cells.\"]"
+    },
+    {
+     "id": "mark_device",
+     "verdict": "PASS",
+     "text": "Patch D holds a mark whose inspect text names a device (S1) -- read [[\"thing:RM_FireStartMark70106\"], \"Fire started here. Lit by device: RM_IgnitionFixture_DeclaredIgniter66963. Spread across 7 cells.\"]"
+    },
+    {
+     "id": "three_distinct_texts",
+     "verdict": "PASS",
+     "text": "the three fire-start marks carry three distinct inspect texts (S1) -- read [\"Fire started here. Lit by lightning. Spread across 7 cells.\", \"Fire started here. Lit by a hot blast. Spread across 15 cells.\", \"Fire started here. Lit by dev..."
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

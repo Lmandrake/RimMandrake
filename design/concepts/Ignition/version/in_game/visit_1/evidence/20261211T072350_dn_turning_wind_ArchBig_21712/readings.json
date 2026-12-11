@@ -1,0 +1,805 @@
+{
+ "scenario": "dn_turning_wind",
+ "plant": null,
+ "clock": [
+  [
+   900,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   1800,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   3000,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   4800,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   6000,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   7200,
+   "turning_wind",
+   "resume"
+  ],
+  [
+   7260,
+   "turning_wind",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 7260,
+  "seconds": 126.82934045791626
+ },
+ "early_look": null,
+ "members": {
+  "sc_turning_wind": {
+   "bar": "turning_wind",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "staged.fire_fuel": {
+     "state": "ok",
+     "v": 20.0,
+     "detail": ""
+    },
+    "ordinary.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "ordinary.calm": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "ordinary.bearing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "ordinary.lane_x": {
+     "state": "ok",
+     "v": 2.598076105117798,
+     "detail": ""
+    },
+    "ordinary.lane_z": {
+     "state": "ok",
+     "v": 1.5,
+     "detail": ""
+    },
+    "ordinary.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "ordinary.sock.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "ordinary.sock.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "ordinary.vane.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "ordinary.vane.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "ordinary.turbine.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "ordinary.turbine.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "ordinary.spray.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "ordinary.spray.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "ordinary.plume": {
+     "state": "ok",
+     "v": [
+      0.03556717187166214,
+      0.06699754297733307,
+      0.004408087581396103,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0015291380695998669
+     ],
+     "detail": ""
+    },
+    "shot.ordinary": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_ordinary.png",
+     "detail": ""
+    },
+    "gust.strength": {
+     "state": "ok",
+     "v": 7.0,
+     "detail": ""
+    },
+    "gust.calm": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "gust.bearing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "gust.lane_x": {
+     "state": "ok",
+     "v": 6.062177658081055,
+     "detail": ""
+    },
+    "gust.lane_z": {
+     "state": "ok",
+     "v": 3.5,
+     "detail": ""
+    },
+    "gust.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "gust.sock.facing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "gust.sock.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "gust.vane.facing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "gust.vane.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "gust.turbine.facing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "gust.turbine.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "gust.spray.facing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "gust.spray.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "gust.plume": {
+     "state": "ok",
+     "v": [
+      0.013274754397571087,
+      0.034335728734731674,
+      0.00038109419983811677,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.gust": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_gust.png",
+     "detail": ""
+    },
+    "calm.strength": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.calm": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "calm.bearing": {
+     "state": "ok",
+     "v": 30.0,
+     "detail": ""
+    },
+    "calm.lane_x": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.lane_z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "calm.sock.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "calm.sock.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.vane.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "calm.vane.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.turbine.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "calm.turbine.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.spray.facing": {
+     "state": "ok",
+     "v": 30.000001907348633,
+     "detail": ""
+    },
+    "calm.spray.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "calm.plume": {
+     "state": "ok",
+     "v": [
+      0.03203202784061432,
+      0.03867628425359726,
+      0.026729309931397438,
+      0.026614908128976822,
+      0.01996336504817009,
+      0.02464371919631958,
+      0.02084222622215748,
+      0.02953380160033703
+     ],
+     "detail": ""
+    },
+    "shot.calm": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_calm.png",
+     "detail": ""
+    },
+    "turned.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "turned.calm": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "turned.bearing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "turned.lane_x": {
+     "state": "ok",
+     "v": -1.9283628463745117,
+     "detail": ""
+    },
+    "turned.lane_z": {
+     "state": "ok",
+     "v": 2.298133373260498,
+     "detail": ""
+    },
+    "turned.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "turned.sock.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "turned.sock.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "turned.vane.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "turned.vane.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "turned.turbine.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "turned.turbine.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "turned.spray.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "turned.spray.lean": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "turned.plume": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.019858505576848984,
+      0.07914578914642334,
+      0.009815881960093975,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.turned": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_turned.png",
+     "detail": ""
+    },
+    "hold_gust.strength": {
+     "state": "ok",
+     "v": 7.0,
+     "detail": ""
+    },
+    "hold_gust.calm": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "hold_gust.bearing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_gust.lane_x": {
+     "state": "ok",
+     "v": -4.499513149261475,
+     "detail": ""
+    },
+    "hold_gust.lane_z": {
+     "state": "ok",
+     "v": 5.362310886383057,
+     "detail": ""
+    },
+    "hold_gust.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "hold_gust.sock.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_gust.sock.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "hold_gust.vane.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_gust.vane.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "hold_gust.turbine.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_gust.turbine.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "hold_gust.spray.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_gust.spray.lean": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "hold_gust.plume": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.005457588937133551,
+      0.04451645165681839,
+      0.0018225061940029263,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.hold_gust": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_hold_gust.png",
+     "detail": ""
+    },
+    "hold_calm.strength": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.calm": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "hold_calm.bearing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_calm.lane_x": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.lane_z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.prevailing": {
+     "state": "ok",
+     "v": 60.0,
+     "detail": ""
+    },
+    "hold_calm.sock.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_calm.sock.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.vane.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_calm.vane.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.turbine.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_calm.turbine.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.spray.facing": {
+     "state": "ok",
+     "v": 130.0,
+     "detail": ""
+    },
+    "hold_calm.spray.lean": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hold_calm.plume": {
+     "state": "ok",
+     "v": [
+      0.017736176028847694,
+      0.023704716935753822,
+      0.023130351677536964,
+      0.0307135209441185,
+      0.021933279931545258,
+      0.02324008382856846,
+      0.017606737092137337,
+      0.02201061323285103
+     ],
+     "detail": ""
+    },
+    "shot.hold_calm": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072350_dn_turning_wind_ArchBig_21712\\turning_wind_turning_wind_hold_calm.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_fire_lit",
+     "verdict": "PASS",
+     "text": "the campfire has fuel (the plume's source burns) -- read [20.0]"
+    },
+    {
+     "id": "gust_lifts_sock",
+     "verdict": "PASS",
+     "text": "sock leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]"
+    },
+    {
+     "id": "calm_slack_sock",
+     "verdict": "PASS",
+     "text": "sock is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]"
+    },
+    {
+     "id": "faces_flow_ordinary_sock",
+     "verdict": "PASS",
+     "text": "sock faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]"
+    },
+    {
+     "id": "faces_flow_turned_sock",
+     "verdict": "PASS",
+     "text": "sock faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]"
+    },
+    {
+     "id": "foil_no_turn_sock",
+     "verdict": "PASS",
+     "text": "sock keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]"
+    },
+    {
+     "id": "foil_calm_slack_sock",
+     "verdict": "PASS",
+     "text": "sock is slack during the held-bearing calm -- read [0.0, 0.5]"
+    },
+    {
+     "id": "foil_calm_heading_sock",
+     "verdict": "PASS",
+     "text": "sock keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]"
+    },
+    {
+     "id": "foil_gust_lifts_sock",
+     "verdict": "PASS",
+     "text": "sock leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]"
+    },
+    {
+     "id": "gust_lifts_vane",
+     "verdict": "PASS",
+     "text": "vane leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]"
+    },
+    {
+     "id": "calm_slack_vane",
+     "verdict": "PASS",
+     "text": "vane is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]"
+    },
+    {
+     "id": "faces_flow_ordinary_vane",
+     "verdict": "PASS",
+     "text": "vane faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]"
+    },
+    {
+     "id": "faces_flow_turned_vane",
+     "verdict": "PASS",
+     "text": "vane faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]"
+    },
+    {
+     "id": "foil_no_turn_vane",
+     "verdict": "PASS",
+     "text": "vane keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]"
+    },
+    {
+     "id": "foil_calm_slack_vane",
+     "verdict": "PASS",
+     "text": "vane is slack during the held-bearing calm -- read [0.0, 0.5]"
+    },
+    {
+     "id": "foil_calm_heading_vane",
+     "verdict": "PASS",
+     "text": "vane keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]"
+    },
+    {
+     "id": "foil_gust_lifts_vane",
+     "verdict": "PASS",
+     "text": "vane leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]"
+    },
+    {
+     "id": "gust_lifts_turbine",
+     "verdict": "PASS",
+     "text": "turbine leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]"
+    },
+    {
+     "id": "calm_slack_turbine",
+     "verdict": "PASS",
+     "text": "turbine is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]"
+    },
+    {
+     "id": "faces_flow_ordinary_turbine",
+     "verdict": "PASS",
+     "text": "turbine faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]"
+    },
+    {
+     "id": "faces_flow_turned_turbine",
+     "verdict": "PASS",
+     "text": "turbine faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]"
+    },
+    {
+     "id": "foil_no_turn_turbine",
+     "verdict": "PASS",
+     "text": "turbine keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]"
+    },
+    {
+     "id": "foil_calm_slack_turbine",
+     "verdict": "PASS",
+     "text": "turbine is slack during the held-bearing calm -- read [0.0, 0.5]"
+    },
+    {
+     "id": "foil_calm_heading_turbine",
+     "verdict": "PASS",
+     "text": "turbine keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]"
+    },
+    {
+     "id": "foil_gust_lifts_turbine",
+     "verdict": "PASS",
+     "text": "turbine leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]"
+    },
+    {
+     "id": "gust_lifts_spray",
+     "verdict": "PASS",
+     "text": "spray leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]"
+    },
+    {
+     "id": "calm_slack_spray",
+     "verdict": "PASS",
+     "text": "spray is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]"
+    },
+    {
+     "id": "faces_flow_ordinary_spray",
+     "verdict": "PASS",
+     "text": "spray faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]"
+    },
+    {
+     "id": "faces_flow_turned_spray",
+     "verdict": "PASS",
+     "text": "spray faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]"
+    },
+    {
+     "id": "foil_no_turn_spray",
+     "verdict": "PASS",
+     "text": "spray keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]"
+    },
+    {
+     "id": "foil_calm_slack_spray",
+     "verdict": "PASS",
+     "text": "spray is slack during the held-bearing calm -- read [0.0, 0.5]"
+    },
+    {
+     "id": "foil_calm_heading_spray",
+     "verdict": "PASS",
+     "text": "spray keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]"
+    },
+    {
+     "id": "foil_gust_lifts_spray",
+     "verdict": "PASS",
+     "text": "spray leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]"
+    },
+    {
+     "id": "calm_vector_zero",
+     "verdict": "PASS",
+     "text": "true calm: the map reads calm and the lane vector is zero -- read [true, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "foil_calm_vector_zero",
+     "verdict": "PASS",
+     "text": "the held-bearing calm is true calm too -- read [true, 0.0, 0.0]"
+    },
+    {
+     "id": "readers_agree_ordinary",
+     "verdict": "PASS",
+     "text": "the four readers agree on one heading in ordinary wind (within one eighth) -- read [30.000001907348633, 30.000001907348633, 30.000001907348633, 30.000001907348633]"
+    },
+    {
+     "id": "plume_trails_ordinary",
+     "verdict": "PASS",
+     "text": "the plume trails along the lane flow in ordinary wind (within one quarter) -- read [[0.03556717187166214, 0.06699754297733307, 0.004408087581396103, 0.0, 0.0, 0.0, 0.0, 0.0015291380695998669], 2.598076105117798, 1.5]"
+    },
+    {
+     "id": "readers_agree_turned",
+     "verdict": "PASS",
+     "text": "the four readers agree on one heading in turned wind (within one eighth) -- read [130.0, 130.0, 130.0, 130.0]"
+    },
+    {
+     "id": "plume_trails_turned",
+     "verdict": "PASS",
+     "text": "the plume trails along the lane flow in turned wind (within one quarter) -- read [[0.0, 0.0, 0.019858505576848984, 0.07914578914642334, 0.009815881960093975, 0.0, 0.0, 0.0], -1.9283628463745117, 2.298133373260498]"
+    },
+    {
+     "id": "turn_is_seen",
+     "verdict": "PASS",
+     "text": "the settled turn moves every reader's heading by more than two eighths -- read [30.000001907348633, 30.000001907348633, 30.000001907348633, 30.000001907348633, 130.0, 130.0, 130.0, 130.0]"
+    },
+    {
+     "id": "prevailing_no_lock",
+     "verdict": "PASS",
+     "text": "the registered prevailing bearing is in force and the turn still reached its own bearing -- read [60.0, 130.0]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

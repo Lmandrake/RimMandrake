@@ -1,0 +1,57 @@
+[
+ {
+  "id": "sc_ash_storm:staged_stacks",
+  "text": "the marked stacks have their counts (A, B, R) -- read [1.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:staged_sweep_started_K1",
+  "text": "the sweep of A started its job -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:staged_sweep_started_K2",
+  "text": "the sweep of B started its job -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:storm_on",
+  "text": "the map reads an ash storm while the gale holds (S1) -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:path_buried",
+  "text": "every open path cell holds burial-depth ash (S2) -- read [[0.5077913999557495, 0.5333940982818604, 0.6552653312683105, 0.629325270652771]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:roof_clear",
+  "text": "every roofed lane cell holds no ash (S2) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:mound_A",
+  "text": "one mound marks A, its contentIds hold A's ThingID, A is off the map (S2) -- read [[\"thing:RM_Dunes_BuriedCache82298\"], [\"Steel63067\"], [], 63067.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:mound_B",
+  "text": "one mound marks B, its contentIds hold B's ThingID, B is off the map (S2) -- read [[\"thing:RM_Dunes_BuriedCache82146\"], [\"WoodLog63068\"], [], 63068.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:roofed_R_loose",
+  "text": "the roofed stack R still lies loose, no mound (control, S2) -- read [[], [\"thing:Steel63069\"], 63069.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash_storm:sweep_A",
+  "text": "sweeping uncovers A: no mound, the same ThingID loose once, the same count, the cell clear -- read [[], [], 1.0, 63067.0, 1.0, 0.003117080545052886]",
+  "verdict": "FAIL"
+ },
+ {
+  "id": "sc_ash_storm:sweep_B",
+  "text": "sweeping uncovers B: no mound, the same ThingID loose once, the same count, the cell clear -- read [[], [], 1.0, 63068.0, 1.0, 0.02188674919307232]",
+  "verdict": "FAIL"
+ }
+]

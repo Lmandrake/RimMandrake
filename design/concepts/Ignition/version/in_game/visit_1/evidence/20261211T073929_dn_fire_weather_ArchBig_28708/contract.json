@@ -1,0 +1,94 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_fire_weather: sc_fire_weather: a broad hot fire raises a smoke column and draws nearby ground air toward it",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_8eadee5435",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     6423
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_weather_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-d95294b150f6"
+}

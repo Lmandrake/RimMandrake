@@ -1,0 +1,15 @@
+{
+ "commit": "31db1e5316f8a833d5193510609fbc7d6ac631a0",
+ "contract": "0804a59614d89813ba50a73108a054ad2e1f208e30ffa99b707c5d8c073f0227",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_dense",
+  "sha256": "b41be6b36ac50b030a2a01cd3462428c8c8725969a67571220e5f956f97d3c0f"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_steady_front.py",
+ "session": "scn_0d764d3aed75"
+}

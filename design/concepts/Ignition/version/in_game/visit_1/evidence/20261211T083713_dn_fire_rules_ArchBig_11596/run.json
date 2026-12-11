@@ -1,0 +1,15 @@
+{
+ "commit": "31db1e5316f8a833d5193510609fbc7d6ac631a0",
+ "contract": "4dd1d18ca8046e720f7ed1ee777b48e7b6e621249cc74ecd6d5e682bef18966a",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_dense",
+  "sha256": "b41be6b36ac50b030a2a01cd3462428c8c8725969a67571220e5f956f97d3c0f"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_fire_rules.py",
+ "session": "scn_c58ccb32ee29"
+}

@@ -1,0 +1,589 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_calm_air: sc_cover: smoke on the firing line worsens the shot report and blocks gas-blockable targeting; sc_breathing: smoke and gas harm, warn, kill when held and ease in clean air; sc_shelter: roofed rooms keep, fill, clear and vent smoke by their real ports; sc_shimmer: heat shimmer shows over hot sunny ground and hot sources, never over cold ones",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_ring[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_ring[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_19d509212d",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     17353
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_0_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "cover_w_39_70",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_0",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_0_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "breathing_w_30_36",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_4",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_1_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shelter_w_37_20",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_stove",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_idle_smelter",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "shimmer_ring[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-72c42ef14381"
+}

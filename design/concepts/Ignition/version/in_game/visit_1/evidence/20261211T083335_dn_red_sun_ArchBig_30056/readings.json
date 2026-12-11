@@ -1,0 +1,290 @@
+{
+ "scenario": "dn_red_sun",
+ "plant": null,
+ "clock": [
+  [
+   600,
+   "red_sun",
+   "resume"
+  ],
+  [
+   2100,
+   "red_sun",
+   "resume"
+  ],
+  [
+   4500,
+   "red_sun",
+   "resume"
+  ],
+  [
+   9000,
+   "red_sun",
+   "resume"
+  ],
+  [
+   9060,
+   "red_sun",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 9060,
+  "seconds": 155.72414302825928
+ },
+ "early_look": null,
+ "members": {
+  "sc_red_sun": {
+   "bar": "red_sun",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "clear.density": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.redness": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.lit": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.sun_lit": {
+     "state": "ok",
+     "v": 0.7185449600219727,
+     "detail": ""
+    },
+    "clear.sun_shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.smoke": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.clear": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083335_dn_red_sun_ArchBig_30056\\red_sun_red_sun_clear.png",
+     "detail": ""
+    },
+    "mid.density": {
+     "state": "ok",
+     "v": 0.033935002982616425,
+     "detail": ""
+    },
+    "mid.redness": {
+     "state": "ok",
+     "v": 0.2877669036388397,
+     "detail": ""
+    },
+    "mid.lit": {
+     "state": "ok",
+     "v": 0.2877669036388397,
+     "detail": ""
+    },
+    "mid.shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "mid.sun_lit": {
+     "state": "ok",
+     "v": 0.8886301517486572,
+     "detail": ""
+    },
+    "mid.sun_shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "mid.smoke": {
+     "state": "ok",
+     "v": [
+      0.262728750705719,
+      0.2573877274990082,
+      0.253263920545578,
+      0.24702782928943634,
+      0.2543215751647949
+     ],
+     "detail": ""
+    },
+    "shot.mid": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083335_dn_red_sun_ArchBig_30056\\red_sun_red_sun_mid.png",
+     "detail": ""
+    },
+    "thick.density": {
+     "state": "ok",
+     "v": 0.07158419489860535,
+     "detail": ""
+    },
+    "thick.redness": {
+     "state": "ok",
+     "v": 0.5112195611000061,
+     "detail": ""
+    },
+    "thick.lit": {
+     "state": "ok",
+     "v": 0.5112195611000061,
+     "detail": ""
+    },
+    "thick.shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "thick.sun_lit": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "thick.sun_shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "thick.smoke": {
+     "state": "ok",
+     "v": [
+      1.0411516427993774,
+      1.0612950325012207,
+      0.9899439215660095,
+      0.9843461513519287,
+      1.017799735069275
+     ],
+     "detail": ""
+    },
+    "shot.thick": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083335_dn_red_sun_ArchBig_30056\\red_sun_red_sun_thick.png",
+     "detail": ""
+    },
+    "dispersed.density": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dispersed.redness": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dispersed.lit": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dispersed.shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dispersed.sun_lit": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "dispersed.sun_shaded": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "dispersed.smoke": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.dispersed": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T083335_dn_red_sun_ArchBig_30056\\red_sun_red_sun_dispersed.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_daylight",
+     "verdict": "PASS",
+     "text": "Direct Sun reads on the lit water at every sample and none on the shaded water -- read [0.7185449600219727, 0.8886301517486572, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_pall",
+     "verdict": "PASS",
+     "text": "the actual smoke grows clear < mid < thick and falls after -- read [[0.0, 0.0, 0.0, 0.0, 0.0], [0.262728750705719, 0.2573877274990082, 0.253263920545578, 0.24702782928943634, 0.2543215751647949], [1.0411516427993774, 1.06129503..."
+    },
+    {
+     "id": "density_follows",
+     "verdict": "PASS",
+     "text": "the optical density on the light path orders as the actual smoke does -- read [[0.0, 0.0, 0.0, 0.0, 0.0], [0.262728750705719, 0.2573877274990082, 0.253263920545578, 0.24702782928943634, 0.2543215751647949], [1.0411516427993774, 1.06129503..."
+    },
+    {
+     "id": "sky_warms",
+     "verdict": "PASS",
+     "text": "the sky's redness grows clear < mid < thick -- read [0.0, 0.2877669036388397, 0.5112195611000061]"
+    },
+    {
+     "id": "sky_tracks_density",
+     "verdict": "PASS",
+     "text": "across the four samples the redness orders as the optical density does -- read [0.0, 0.033935002982616425, 0.07158419489860535, 0.0, 0.0, 0.2877669036388397, 0.5112195611000061, 0.0]"
+    },
+    {
+     "id": "sky_clears",
+     "verdict": "PASS",
+     "text": "the dispersed sky returns within one tenth of its rise above clear -- read [0.0, 0.5112195611000061, 0.0]"
+    },
+    {
+     "id": "trigger_alone_clear",
+     "verdict": "PASS",
+     "text": "with the weather trigger held and no pall the redness is below one tenth of the thick -- read [0.0, 0.5112195611000061]"
+    },
+    {
+     "id": "water_warms",
+     "verdict": "PASS",
+     "text": "the lit water's tint above the shaded reference grows clear < mid < thick -- read [0.0, 0.0, 0.2877669036388397, 0.0, 0.5112195611000061, 0.0]"
+    },
+    {
+     "id": "water_tracks",
+     "verdict": "PASS",
+     "text": "the lit water's tint orders as the optical density does -- read [0.0, 0.033935002982616425, 0.07158419489860535, 0.0, 0.0, 0.2877669036388397, 0.5112195611000061, 0.0]"
+    },
+    {
+     "id": "water_returns",
+     "verdict": "PASS",
+     "text": "the lit water's tint above the reference returns within one tenth of its rise above clear -- read [0.0, 0.0, 0.5112195611000061, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "water_not_uniform",
+     "verdict": "PASS",
+     "text": "at the thick sample the lit water is warmer than the shaded reference -- read [0.5112195611000061, 0.0]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

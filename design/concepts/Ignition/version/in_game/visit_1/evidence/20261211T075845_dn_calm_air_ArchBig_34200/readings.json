@@ -1,0 +1,4771 @@
+{
+ "scenario": "dn_calm_air",
+ "plant": null,
+ "clock": [
+  [
+   30,
+   "breathing",
+   "resume"
+  ],
+  [
+   60,
+   "cover",
+   "resume"
+  ],
+  [
+   90,
+   "shelter",
+   "resume"
+  ],
+  [
+   120,
+   "cover",
+   "resume"
+  ],
+  [
+   120,
+   "shelter",
+   "resume"
+  ],
+  [
+   150,
+   "shelter",
+   "resume"
+  ],
+  [
+   180,
+   "cover",
+   "resume"
+  ],
+  [
+   240,
+   "cover",
+   "resume"
+  ],
+  [
+   240,
+   "shelter",
+   "resume"
+  ],
+  [
+   300,
+   "cover",
+   "resume"
+  ],
+  [
+   360,
+   "cover",
+   "resume"
+  ],
+  [
+   420,
+   "cover",
+   "resume"
+  ],
+  [
+   450,
+   "shelter",
+   "resume"
+  ],
+  [
+   480,
+   "cover",
+   "resume"
+  ],
+  [
+   540,
+   "cover",
+   "resume"
+  ],
+  [
+   540,
+   "shelter",
+   "resume"
+  ],
+  [
+   600,
+   "cover",
+   "resume"
+  ],
+  [
+   630,
+   "breathing",
+   "resume"
+  ],
+  [
+   640,
+   "breathing",
+   "resume"
+  ],
+  [
+   650,
+   "breathing",
+   "resume"
+  ],
+  [
+   660,
+   "cover",
+   "resume"
+  ],
+  [
+   660,
+   "breathing",
+   "resume"
+  ],
+  [
+   670,
+   "breathing",
+   "resume"
+  ],
+  [
+   680,
+   "breathing",
+   "resume"
+  ],
+  [
+   690,
+   "breathing",
+   "resume"
+  ],
+  [
+   700,
+   "breathing",
+   "resume"
+  ],
+  [
+   710,
+   "breathing",
+   "resume"
+  ],
+  [
+   720,
+   "cover",
+   "resume"
+  ],
+  [
+   720,
+   "breathing",
+   "resume"
+  ],
+  [
+   730,
+   "breathing",
+   "resume"
+  ],
+  [
+   740,
+   "breathing",
+   "resume"
+  ],
+  [
+   750,
+   "breathing",
+   "resume"
+  ],
+  [
+   750,
+   "shelter",
+   "resume"
+  ],
+  [
+   760,
+   "breathing",
+   "resume"
+  ],
+  [
+   770,
+   "breathing",
+   "resume"
+  ],
+  [
+   780,
+   "cover",
+   "resume"
+  ],
+  [
+   780,
+   "breathing",
+   "resume"
+  ],
+  [
+   790,
+   "breathing",
+   "resume"
+  ],
+  [
+   800,
+   "breathing",
+   "resume"
+  ],
+  [
+   810,
+   "breathing",
+   "resume"
+  ],
+  [
+   820,
+   "breathing",
+   "resume"
+  ],
+  [
+   830,
+   "breathing",
+   "resume"
+  ],
+  [
+   840,
+   "cover",
+   "resume"
+  ],
+  [
+   840,
+   "breathing",
+   "resume"
+  ],
+  [
+   840,
+   "shelter",
+   "resume"
+  ],
+  [
+   850,
+   "breathing",
+   "resume"
+  ],
+  [
+   860,
+   "breathing",
+   "resume"
+  ],
+  [
+   870,
+   "breathing",
+   "resume"
+  ],
+  [
+   880,
+   "breathing",
+   "resume"
+  ],
+  [
+   890,
+   "breathing",
+   "resume"
+  ],
+  [
+   900,
+   "cover",
+   "resume"
+  ],
+  [
+   900,
+   "breathing",
+   "resume"
+  ],
+  [
+   910,
+   "breathing",
+   "resume"
+  ],
+  [
+   930,
+   "breathing",
+   "resume"
+  ],
+  [
+   960,
+   "cover",
+   "resume"
+  ],
+  [
+   1020,
+   "cover",
+   "resume"
+  ],
+  [
+   1050,
+   "shelter",
+   "resume"
+  ],
+  [
+   1080,
+   "cover",
+   "resume"
+  ],
+  [
+   1080,
+   "breathing",
+   "resume"
+  ],
+  [
+   1140,
+   "cover",
+   "resume"
+  ],
+  [
+   1140,
+   "shelter",
+   "resume"
+  ],
+  [
+   1200,
+   "cover",
+   "resume"
+  ],
+  [
+   1200,
+   "shelter",
+   "resume"
+  ],
+  [
+   1200,
+   "shimmer",
+   "resume"
+  ],
+  [
+   1230,
+   "breathing",
+   "resume"
+  ],
+  [
+   1260,
+   "cover",
+   "resume"
+  ],
+  [
+   1290,
+   "shelter",
+   "resume"
+  ],
+  [
+   1320,
+   "cover",
+   "resume"
+  ],
+  [
+   1380,
+   "cover",
+   "resume"
+  ],
+  [
+   1380,
+   "breathing",
+   "resume"
+  ],
+  [
+   1440,
+   "cover",
+   "resume"
+  ],
+  [
+   1499,
+   "cover",
+   "resume"
+  ],
+  [
+   1500,
+   "cover",
+   "resume"
+  ],
+  [
+   1500,
+   "shelter",
+   "resume"
+  ],
+  [
+   1530,
+   "breathing",
+   "resume"
+  ],
+  [
+   1560,
+   "cover",
+   "resume"
+  ],
+  [
+   1590,
+   "shelter",
+   "resume"
+  ],
+  [
+   1620,
+   "cover",
+   "resume"
+  ],
+  [
+   1680,
+   "cover",
+   "resume"
+  ],
+  [
+   1680,
+   "breathing",
+   "resume"
+  ],
+  [
+   1740,
+   "cover",
+   "resume"
+  ],
+  [
+   1800,
+   "cover",
+   "resume"
+  ],
+  [
+   1800,
+   "shelter",
+   "resume"
+  ],
+  [
+   1830,
+   "breathing",
+   "resume"
+  ],
+  [
+   1860,
+   "cover",
+   "resume"
+  ],
+  [
+   1890,
+   "shelter",
+   "resume"
+  ],
+  [
+   1920,
+   "cover",
+   "resume"
+  ],
+  [
+   1980,
+   "cover",
+   "resume"
+  ],
+  [
+   1980,
+   "breathing",
+   "resume"
+  ],
+  [
+   2040,
+   "cover",
+   "resume"
+  ],
+  [
+   2100,
+   "cover",
+   "resume"
+  ],
+  [
+   2100,
+   "shelter",
+   "resume"
+  ],
+  [
+   2130,
+   "breathing",
+   "resume"
+  ],
+  [
+   2160,
+   "cover",
+   "resume"
+  ],
+  [
+   2190,
+   "shelter",
+   "resume"
+  ],
+  [
+   2220,
+   "cover",
+   "resume"
+  ],
+  [
+   2280,
+   "cover",
+   "resume"
+  ],
+  [
+   2280,
+   "breathing",
+   "resume"
+  ],
+  [
+   2340,
+   "cover",
+   "resume"
+  ],
+  [
+   2400,
+   "cover",
+   "resume"
+  ],
+  [
+   2400,
+   "shelter",
+   "resume"
+  ],
+  [
+   2430,
+   "breathing",
+   "resume"
+  ],
+  [
+   2460,
+   "cover",
+   "resume"
+  ],
+  [
+   2490,
+   "shelter",
+   "resume"
+  ],
+  [
+   2520,
+   "cover",
+   "resume"
+  ],
+  [
+   2580,
+   "cover",
+   "resume"
+  ],
+  [
+   2580,
+   "breathing",
+   "resume"
+  ],
+  [
+   2640,
+   "cover",
+   "resume"
+  ],
+  [
+   2700,
+   "cover",
+   "resume"
+  ],
+  [
+   2700,
+   "shelter",
+   "resume"
+  ],
+  [
+   2730,
+   "breathing",
+   "resume"
+  ],
+  [
+   2760,
+   "cover",
+   "resume"
+  ],
+  [
+   2790,
+   "shelter",
+   "resume"
+  ],
+  [
+   2880,
+   "breathing",
+   "resume"
+  ],
+  [
+   3000,
+   "shelter",
+   "resume"
+  ],
+  [
+   3030,
+   "breathing",
+   "resume"
+  ],
+  [
+   3060,
+   "shelter",
+   "resume"
+  ],
+  [
+   3180,
+   "breathing",
+   "resume"
+  ],
+  [
+   3330,
+   "breathing",
+   "resume"
+  ],
+  [
+   3480,
+   "breathing",
+   "resume"
+  ],
+  [
+   3630,
+   "breathing",
+   "resume"
+  ],
+  [
+   3780,
+   "breathing",
+   "resume"
+  ],
+  [
+   3930,
+   "breathing",
+   "resume"
+  ],
+  [
+   4080,
+   "breathing",
+   "resume"
+  ],
+  [
+   4230,
+   "breathing",
+   "resume"
+  ],
+  [
+   4380,
+   "breathing",
+   "resume"
+  ],
+  [
+   4530,
+   "breathing",
+   "resume"
+  ],
+  [
+   4680,
+   "breathing",
+   "resume"
+  ],
+  [
+   4830,
+   "breathing",
+   "resume"
+  ],
+  [
+   4980,
+   "breathing",
+   "resume"
+  ],
+  [
+   5130,
+   "breathing",
+   "resume"
+  ],
+  [
+   5280,
+   "breathing",
+   "resume"
+  ],
+  [
+   5430,
+   "breathing",
+   "resume"
+  ],
+  [
+   5440,
+   "breathing",
+   "resume"
+  ],
+  [
+   5450,
+   "breathing",
+   "resume"
+  ],
+  [
+   5460,
+   "breathing",
+   "resume"
+  ],
+  [
+   5470,
+   "breathing",
+   "resume"
+  ],
+  [
+   5480,
+   "breathing",
+   "resume"
+  ],
+  [
+   5490,
+   "breathing",
+   "resume"
+  ],
+  [
+   5500,
+   "breathing",
+   "resume"
+  ],
+  [
+   5510,
+   "breathing",
+   "resume"
+  ],
+  [
+   5520,
+   "breathing",
+   "resume"
+  ],
+  [
+   5530,
+   "breathing",
+   "resume"
+  ],
+  [
+   5540,
+   "breathing",
+   "resume"
+  ],
+  [
+   5550,
+   "breathing",
+   "resume"
+  ],
+  [
+   5560,
+   "breathing",
+   "resume"
+  ],
+  [
+   5570,
+   "breathing",
+   "resume"
+  ],
+  [
+   5580,
+   "breathing",
+   "resume"
+  ],
+  [
+   5590,
+   "breathing",
+   "resume"
+  ],
+  [
+   5600,
+   "breathing",
+   "resume"
+  ],
+  [
+   5610,
+   "breathing",
+   "resume"
+  ],
+  [
+   5620,
+   "breathing",
+   "resume"
+  ],
+  [
+   5630,
+   "breathing",
+   "resume"
+  ],
+  [
+   5640,
+   "breathing",
+   "resume"
+  ],
+  [
+   5650,
+   "breathing",
+   "resume"
+  ],
+  [
+   5660,
+   "breathing",
+   "resume"
+  ],
+  [
+   5670,
+   "breathing",
+   "resume"
+  ],
+  [
+   5680,
+   "breathing",
+   "resume"
+  ],
+  [
+   5690,
+   "breathing",
+   "resume"
+  ],
+  [
+   5700,
+   "breathing",
+   "resume"
+  ],
+  [
+   5710,
+   "breathing",
+   "resume"
+  ],
+  [
+   5720,
+   "breathing",
+   "resume"
+  ],
+  [
+   5730,
+   "breathing",
+   "resume"
+  ],
+  [
+   5740,
+   "breathing",
+   "resume"
+  ],
+  [
+   5750,
+   "breathing",
+   "resume"
+  ],
+  [
+   5760,
+   "breathing",
+   "resume"
+  ],
+  [
+   5770,
+   "breathing",
+   "resume"
+  ],
+  [
+   5780,
+   "breathing",
+   "resume"
+  ],
+  [
+   5790,
+   "breathing",
+   "resume"
+  ],
+  [
+   5800,
+   "breathing",
+   "resume"
+  ],
+  [
+   5810,
+   "breathing",
+   "resume"
+  ],
+  [
+   5820,
+   "breathing",
+   "resume"
+  ],
+  [
+   5830,
+   "breathing",
+   "resume"
+  ],
+  [
+   5840,
+   "breathing",
+   "resume"
+  ],
+  [
+   6000,
+   "shimmer",
+   "resume"
+  ],
+  [
+   6060,
+   "shimmer",
+   "resume"
+  ],
+  [
+   6630,
+   "breathing",
+   "resume"
+  ],
+  [
+   7230,
+   "breathing",
+   "resume"
+  ],
+  [
+   7240,
+   "breathing",
+   "resume"
+  ],
+  [
+   7250,
+   "breathing",
+   "resume"
+  ],
+  [
+   7260,
+   "breathing",
+   "resume"
+  ],
+  [
+   7270,
+   "breathing",
+   "resume"
+  ],
+  [
+   7280,
+   "breathing",
+   "resume"
+  ],
+  [
+   7290,
+   "breathing",
+   "resume"
+  ],
+  [
+   7300,
+   "breathing",
+   "resume"
+  ],
+  [
+   7310,
+   "breathing",
+   "resume"
+  ],
+  [
+   7320,
+   "breathing",
+   "resume"
+  ],
+  [
+   7330,
+   "breathing",
+   "resume"
+  ],
+  [
+   7340,
+   "breathing",
+   "resume"
+  ],
+  [
+   7350,
+   "breathing",
+   "resume"
+  ],
+  [
+   7360,
+   "breathing",
+   "resume"
+  ],
+  [
+   7370,
+   "breathing",
+   "resume"
+  ],
+  [
+   7380,
+   "breathing",
+   "resume"
+  ],
+  [
+   7390,
+   "breathing",
+   "resume"
+  ],
+  [
+   7400,
+   "breathing",
+   "resume"
+  ],
+  [
+   7410,
+   "breathing",
+   "resume"
+  ],
+  [
+   7420,
+   "breathing",
+   "resume"
+  ],
+  [
+   7430,
+   "breathing",
+   "resume"
+  ],
+  [
+   7440,
+   "breathing",
+   "resume"
+  ],
+  [
+   7450,
+   "breathing",
+   "resume"
+  ],
+  [
+   7460,
+   "breathing",
+   "resume"
+  ],
+  [
+   7470,
+   "breathing",
+   "resume"
+  ],
+  [
+   7480,
+   "breathing",
+   "resume"
+  ],
+  [
+   7490,
+   "breathing",
+   "resume"
+  ],
+  [
+   7500,
+   "breathing",
+   "resume"
+  ],
+  [
+   7510,
+   "breathing",
+   "resume"
+  ],
+  [
+   7520,
+   "breathing",
+   "resume"
+  ],
+  [
+   7530,
+   "breathing",
+   "resume"
+  ],
+  [
+   7540,
+   "breathing",
+   "resume"
+  ],
+  [
+   7550,
+   "breathing",
+   "resume"
+  ],
+  [
+   7560,
+   "breathing",
+   "resume"
+  ],
+  [
+   7570,
+   "breathing",
+   "resume"
+  ],
+  [
+   7580,
+   "breathing",
+   "resume"
+  ],
+  [
+   7590,
+   "breathing",
+   "resume"
+  ],
+  [
+   7600,
+   "breathing",
+   "resume"
+  ],
+  [
+   7610,
+   "breathing",
+   "resume"
+  ],
+  [
+   7620,
+   "breathing",
+   "resume"
+  ],
+  [
+   7630,
+   "breathing",
+   "resume"
+  ],
+  [
+   7780,
+   "breathing",
+   "resume"
+  ],
+  [
+   7930,
+   "breathing",
+   "resume"
+  ],
+  [
+   8080,
+   "breathing",
+   "resume"
+  ],
+  [
+   8230,
+   "breathing",
+   "resume"
+  ],
+  [
+   8380,
+   "breathing",
+   "resume"
+  ],
+  [
+   8530,
+   "breathing",
+   "resume"
+  ],
+  [
+   8680,
+   "breathing",
+   "resume"
+  ],
+  [
+   8830,
+   "breathing",
+   "resume"
+  ],
+  [
+   8980,
+   "breathing",
+   "resume"
+  ],
+  [
+   9130,
+   "breathing",
+   "resume"
+  ],
+  [
+   9280,
+   "breathing",
+   "resume"
+  ],
+  [
+   9430,
+   "breathing",
+   "resume"
+  ],
+  [
+   9580,
+   "breathing",
+   "resume"
+  ],
+  [
+   9730,
+   "breathing",
+   "resume"
+  ],
+  [
+   9880,
+   "breathing",
+   "resume"
+  ],
+  [
+   10030,
+   "breathing",
+   "resume"
+  ],
+  [
+   10180,
+   "breathing",
+   "resume"
+  ],
+  [
+   10330,
+   "breathing",
+   "resume"
+  ],
+  [
+   10480,
+   "breathing",
+   "resume"
+  ],
+  [
+   10630,
+   "breathing",
+   "resume"
+  ],
+  [
+   10780,
+   "breathing",
+   "resume"
+  ],
+  [
+   10930,
+   "breathing",
+   "resume"
+  ],
+  [
+   11080,
+   "breathing",
+   "resume"
+  ],
+  [
+   11230,
+   "breathing",
+   "resume"
+  ],
+  [
+   11380,
+   "breathing",
+   "resume"
+  ],
+  [
+   11530,
+   "breathing",
+   "resume"
+  ],
+  [
+   11590,
+   "breathing",
+   "resume"
+  ],
+  [
+   11650,
+   "breathing",
+   "resume"
+  ],
+  [
+   11710,
+   "breathing",
+   "resume"
+  ],
+  [
+   11770,
+   "breathing",
+   "resume"
+  ],
+  [
+   11830,
+   "breathing",
+   "resume"
+  ],
+  [
+   11890,
+   "breathing",
+   "resume"
+  ],
+  [
+   11950,
+   "breathing",
+   "resume"
+  ],
+  [
+   12010,
+   "breathing",
+   "resume"
+  ],
+  [
+   12070,
+   "breathing",
+   "resume"
+  ],
+  [
+   12130,
+   "breathing",
+   "resume"
+  ],
+  [
+   12190,
+   "breathing",
+   "resume"
+  ],
+  [
+   12250,
+   "breathing",
+   "resume"
+  ],
+  [
+   12310,
+   "breathing",
+   "resume"
+  ],
+  [
+   12370,
+   "breathing",
+   "resume"
+  ],
+  [
+   12430,
+   "breathing",
+   "resume"
+  ],
+  [
+   12490,
+   "breathing",
+   "resume"
+  ],
+  [
+   12550,
+   "breathing",
+   "resume"
+  ],
+  [
+   12610,
+   "breathing",
+   "resume"
+  ],
+  [
+   12670,
+   "breathing",
+   "resume"
+  ],
+  [
+   12730,
+   "breathing",
+   "resume"
+  ],
+  [
+   12790,
+   "breathing",
+   "resume"
+  ],
+  [
+   12850,
+   "breathing",
+   "resume"
+  ],
+  [
+   12910,
+   "breathing",
+   "resume"
+  ],
+  [
+   12970,
+   "breathing",
+   "resume"
+  ],
+  [
+   13030,
+   "breathing",
+   "resume"
+  ],
+  [
+   13090,
+   "breathing",
+   "resume"
+  ],
+  [
+   13150,
+   "breathing",
+   "resume"
+  ],
+  [
+   13210,
+   "breathing",
+   "resume"
+  ],
+  [
+   13270,
+   "breathing",
+   "resume"
+  ],
+  [
+   13330,
+   "breathing",
+   "resume"
+  ],
+  [
+   13390,
+   "breathing",
+   "resume"
+  ],
+  [
+   13450,
+   "breathing",
+   "resume"
+  ],
+  [
+   13510,
+   "breathing",
+   "resume"
+  ],
+  [
+   13570,
+   "breathing",
+   "resume"
+  ],
+  [
+   13630,
+   "breathing",
+   "resume"
+  ],
+  [
+   13690,
+   "breathing",
+   "resume"
+  ],
+  [
+   13750,
+   "breathing",
+   "resume"
+  ],
+  [
+   13810,
+   "breathing",
+   "resume"
+  ],
+  [
+   13870,
+   "breathing",
+   "resume"
+  ],
+  [
+   13930,
+   "breathing",
+   "resume"
+  ],
+  [
+   13990,
+   "breathing",
+   "resume"
+  ],
+  [
+   14050,
+   "breathing",
+   "resume"
+  ],
+  [
+   14110,
+   "breathing",
+   "resume"
+  ],
+  [
+   14170,
+   "breathing",
+   "resume"
+  ],
+  [
+   14230,
+   "breathing",
+   "resume"
+  ],
+  [
+   14290,
+   "breathing",
+   "resume"
+  ],
+  [
+   14350,
+   "breathing",
+   "resume"
+  ],
+  [
+   14410,
+   "breathing",
+   "resume"
+  ],
+  [
+   14470,
+   "breathing",
+   "resume"
+  ],
+  [
+   14530,
+   "breathing",
+   "resume"
+  ],
+  [
+   14590,
+   "breathing",
+   "resume"
+  ],
+  [
+   14650,
+   "breathing",
+   "resume"
+  ],
+  [
+   14710,
+   "breathing",
+   "resume"
+  ],
+  [
+   14770,
+   "breathing",
+   "resume"
+  ],
+  [
+   14830,
+   "breathing",
+   "resume"
+  ],
+  [
+   14890,
+   "breathing",
+   "resume"
+  ],
+  [
+   14950,
+   "breathing",
+   "resume"
+  ],
+  [
+   15010,
+   "breathing",
+   "resume"
+  ],
+  [
+   15070,
+   "breathing",
+   "resume"
+  ],
+  [
+   15130,
+   "breathing",
+   "resume"
+  ],
+  [
+   15190,
+   "breathing",
+   "resume"
+  ],
+  [
+   15250,
+   "breathing",
+   "resume"
+  ],
+  [
+   15310,
+   "breathing",
+   "resume"
+  ],
+  [
+   15370,
+   "breathing",
+   "resume"
+  ],
+  [
+   15430,
+   "breathing",
+   "resume"
+  ],
+  [
+   15490,
+   "breathing",
+   "resume"
+  ],
+  [
+   15550,
+   "breathing",
+   "resume"
+  ],
+  [
+   15610,
+   "breathing",
+   "resume"
+  ],
+  [
+   15670,
+   "breathing",
+   "resume"
+  ],
+  [
+   15730,
+   "breathing",
+   "resume"
+  ],
+  [
+   15790,
+   "breathing",
+   "resume"
+  ],
+  [
+   15850,
+   "breathing",
+   "resume"
+  ],
+  [
+   15910,
+   "breathing",
+   "resume"
+  ],
+  [
+   15970,
+   "breathing",
+   "resume"
+  ],
+  [
+   16030,
+   "breathing",
+   "resume"
+  ],
+  [
+   16090,
+   "breathing",
+   "resume"
+  ],
+  [
+   16150,
+   "breathing",
+   "resume"
+  ],
+  [
+   16210,
+   "breathing",
+   "resume"
+  ],
+  [
+   16270,
+   "breathing",
+   "resume"
+  ],
+  [
+   16330,
+   "breathing",
+   "resume"
+  ],
+  [
+   16390,
+   "breathing",
+   "resume"
+  ],
+  [
+   16450,
+   "breathing",
+   "resume"
+  ],
+  [
+   16510,
+   "breathing",
+   "resume"
+  ],
+  [
+   16570,
+   "breathing",
+   "resume"
+  ],
+  [
+   16630,
+   "breathing",
+   "resume"
+  ],
+  [
+   16690,
+   "breathing",
+   "resume"
+  ],
+  [
+   16750,
+   "breathing",
+   "resume"
+  ],
+  [
+   16810,
+   "breathing",
+   "resume"
+  ],
+  [
+   16870,
+   "breathing",
+   "resume"
+  ],
+  [
+   16930,
+   "breathing",
+   "resume"
+  ],
+  [
+   16990,
+   "breathing",
+   "resume"
+  ],
+  [
+   17050,
+   "breathing",
+   "resume"
+  ],
+  [
+   17110,
+   "breathing",
+   "resume"
+  ],
+  [
+   17170,
+   "breathing",
+   "resume"
+  ],
+  [
+   17230,
+   "breathing",
+   "resume"
+  ],
+  [
+   17290,
+   "breathing",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 17290,
+  "seconds": 545.743882894516
+ },
+ "early_look": null,
+ "members": {
+  "sc_cover": {
+   "bar": "cover",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "clear.id": {
+     "state": "ok",
+     "v": 67219.0,
+     "detail": ""
+    },
+    "native.id": {
+     "state": "ok",
+     "v": 67222.0,
+     "detail": ""
+    },
+    "ignition.id": {
+     "state": "ok",
+     "v": 67230.0,
+     "detail": ""
+    },
+    "overlap.id": {
+     "state": "ok",
+     "v": 67236.0,
+     "detail": ""
+    },
+    "offline.id": {
+     "state": "ok",
+     "v": 67241.0,
+     "detail": ""
+    },
+    "overhead.id": {
+     "state": "ok",
+     "v": 67246.0,
+     "detail": ""
+    },
+    "shift.id": {
+     "state": "ok",
+     "v": 67251.0,
+     "detail": ""
+    },
+    "hold.clear.at": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "hold.native.at": {
+     "state": "ok",
+     "v": [
+      18,
+      15
+     ],
+     "detail": ""
+    },
+    "hold.ignition.at": {
+     "state": "ok",
+     "v": [
+      18,
+      25
+     ],
+     "detail": ""
+    },
+    "hold.overlap.at": {
+     "state": "ok",
+     "v": [
+      18,
+      35
+     ],
+     "detail": ""
+    },
+    "hold.offline.at": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "hold.overhead.at": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "hold.shift.at": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "clear.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "clear.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "clear.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      5
+     ],
+     "detail": ""
+    },
+    "native.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "native.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "native.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      15
+     ],
+     "detail": ""
+    },
+    "ignition.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "ignition.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "ignition.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      25
+     ],
+     "detail": ""
+    },
+    "overlap.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "overlap.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "overlap.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      35
+     ],
+     "detail": ""
+    },
+    "offline.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "offline.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "offline.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      45
+     ],
+     "detail": ""
+    },
+    "overhead.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "overhead.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "overhead.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      55
+     ],
+     "detail": ""
+    },
+    "shift.t0.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "shift.t0.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "shift.t0.at": {
+     "state": "ok",
+     "v": [
+      36,
+      65
+     ],
+     "detail": ""
+    },
+    "tick.order": {
+     "state": "ok",
+     "v": 302.0,
+     "detail": ""
+    },
+    "clear.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "clear.t1.factor": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "clear.t1.source": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.t1.hit": {
+     "state": "ok",
+     "v": 0.26335108280181885,
+     "detail": ""
+    },
+    "clear.t1.report": {
+     "state": "ok",
+     "v": 1181.0,
+     "detail": ""
+    },
+    "clear.t1.found": {
+     "state": "ok",
+     "v": 1122.0,
+     "detail": ""
+    },
+    "clear.t1.found_id": {
+     "state": "ok",
+     "v": 67219.0,
+     "detail": ""
+    },
+    "clear.t1.search": {
+     "state": "ok",
+     "v": 1122.0,
+     "detail": ""
+    },
+    "clear.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "clear.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.t1.line_gas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.t1.line_over": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "clear.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      5
+     ],
+     "detail": ""
+    },
+    "native.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "native.t1.factor": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "native.t1.source": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "native.t1.hit": {
+     "state": "ok",
+     "v": 0.18434575200080872,
+     "detail": ""
+    },
+    "native.t1.report": {
+     "state": "ok",
+     "v": 1188.0,
+     "detail": ""
+    },
+    "native.t1.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "native.t1.found_id": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "native.t1.search": {
+     "state": "ok",
+     "v": 1197.0,
+     "detail": ""
+    },
+    "native.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "native.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "native.t1.line_gas": {
+     "state": "ok",
+     "v": 0.8901960849761963,
+     "detail": ""
+    },
+    "native.t1.line_over": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "native.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      15
+     ],
+     "detail": ""
+    },
+    "ignition.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "ignition.t1.factor": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "ignition.t1.source": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "ignition.t1.hit": {
+     "state": "ok",
+     "v": 0.18434575200080872,
+     "detail": ""
+    },
+    "ignition.t1.report": {
+     "state": "ok",
+     "v": 1198.0,
+     "detail": ""
+    },
+    "ignition.t1.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "ignition.t1.found_id": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "ignition.t1.search": {
+     "state": "ok",
+     "v": 1191.0,
+     "detail": ""
+    },
+    "ignition.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "ignition.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.29632818698883057,
+     "detail": ""
+    },
+    "ignition.t1.line_gas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "ignition.t1.line_over": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "ignition.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      25
+     ],
+     "detail": ""
+    },
+    "overlap.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "overlap.t1.factor": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "overlap.t1.source": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "overlap.t1.hit": {
+     "state": "ok",
+     "v": 0.18434575200080872,
+     "detail": ""
+    },
+    "overlap.t1.report": {
+     "state": "ok",
+     "v": 1190.0,
+     "detail": ""
+    },
+    "overlap.t1.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "overlap.t1.found_id": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "overlap.t1.search": {
+     "state": "ok",
+     "v": 1201.0,
+     "detail": ""
+    },
+    "overlap.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "overlap.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.29632818698883057,
+     "detail": ""
+    },
+    "overlap.t1.line_gas": {
+     "state": "ok",
+     "v": 0.8745098114013672,
+     "detail": ""
+    },
+    "overlap.t1.line_over": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "overlap.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      35
+     ],
+     "detail": ""
+    },
+    "offline.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "offline.t1.factor": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "offline.t1.source": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "offline.t1.hit": {
+     "state": "ok",
+     "v": 0.26335108280181885,
+     "detail": ""
+    },
+    "offline.t1.report": {
+     "state": "ok",
+     "v": 1189.0,
+     "detail": ""
+    },
+    "offline.t1.found": {
+     "state": "ok",
+     "v": 1080.0,
+     "detail": ""
+    },
+    "offline.t1.found_id": {
+     "state": "ok",
+     "v": 67241.0,
+     "detail": ""
+    },
+    "offline.t1.search": {
+     "state": "ok",
+     "v": 1080.0,
+     "detail": ""
+    },
+    "offline.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "offline.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.06652356684207916,
+     "detail": ""
+    },
+    "offline.t1.line_gas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "offline.t1.line_over": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "offline.t1.crosser_at": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "overhead.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "overhead.t1.factor": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "overhead.t1.source": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "overhead.t1.hit": {
+     "state": "ok",
+     "v": 0.26335108280181885,
+     "detail": ""
+    },
+    "overhead.t1.report": {
+     "state": "ok",
+     "v": 1179.0,
+     "detail": ""
+    },
+    "overhead.t1.found": {
+     "state": "ok",
+     "v": 1081.0,
+     "detail": ""
+    },
+    "overhead.t1.found_id": {
+     "state": "ok",
+     "v": 67246.0,
+     "detail": ""
+    },
+    "overhead.t1.search": {
+     "state": "ok",
+     "v": 1081.0,
+     "detail": ""
+    },
+    "overhead.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "overhead.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "overhead.t1.line_gas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "overhead.t1.line_over": {
+     "state": "ok",
+     "v": 0.29632818698883057,
+     "detail": ""
+    },
+    "overhead.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      55
+     ],
+     "detail": ""
+    },
+    "shift.t1.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "shift.t1.factor": {
+     "state": "ok",
+     "v": 0.699999988079071,
+     "detail": ""
+    },
+    "shift.t1.source": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "shift.t1.hit": {
+     "state": "ok",
+     "v": 0.18434575200080872,
+     "detail": ""
+    },
+    "shift.t1.report": {
+     "state": "ok",
+     "v": 1202.0,
+     "detail": ""
+    },
+    "shift.t1.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "shift.t1.found_id": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "shift.t1.search": {
+     "state": "ok",
+     "v": 1191.0,
+     "detail": ""
+    },
+    "shift.t1.flag": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "shift.t1.line_smoke": {
+     "state": "ok",
+     "v": 0.29632818698883057,
+     "detail": ""
+    },
+    "shift.t1.line_gas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shift.t1.line_over": {
+     "state": "ok",
+     "v": 0.00030396634247154,
+     "detail": ""
+    },
+    "shift.t1.crosser_at": {
+     "state": "ok",
+     "v": [
+      18,
+      65
+     ],
+     "detail": ""
+    },
+    "offline.t1.off_smoke": {
+     "state": "ok",
+     "v": 0.3802656829357147,
+     "detail": ""
+    },
+    "shot.t1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\cover_cover_t1.png",
+     "detail": ""
+    },
+    "shift.before_move.found": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "tick.shift": {
+     "state": "ok",
+     "v": 1502.0,
+     "detail": ""
+    },
+    "shift.t2.found": {
+     "state": "ok",
+     "v": 1866.0,
+     "detail": ""
+    },
+    "shift.t2.found_id": {
+     "state": "ok",
+     "v": 67251.0,
+     "detail": ""
+    },
+    "shift.t2.line_smoke": {
+     "state": "ok",
+     "v": 0.07833738625049591,
+     "detail": ""
+    },
+    "shift.t2.moved_smoke": {
+     "state": "ok",
+     "v": 0.3876896798610687,
+     "detail": ""
+    },
+    "shot.t2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\cover_cover_t2.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_none_before",
+     "verdict": "PASS",
+     "text": "no turret had found a target before the crossing order -- read [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]"
+    },
+    {
+     "id": "staged_power",
+     "verdict": "PASS",
+     "text": "every turret was unpowered before the crossing order and powered after it -- read [false, false, false, false, false, false, false, true, true, true, true, true, true, true]"
+    },
+    {
+     "id": "staged_start_on_line",
+     "verdict": "PASS",
+     "text": "every crosser stood on its start cell on its line at the crossing order -- read [[36, 5], [36, 15], [36, 25], [36, 35], [36, 45], [36, 55], [36, 65]]"
+    },
+    {
+     "id": "staged_on_crossing",
+     "verdict": "PASS",
+     "text": "every smoke-covered crosser stood on its crossing cell at +1200 -- read [[18, 15], [18, 25], [18, 35], [18, 65]]"
+    },
+    {
+     "id": "staged_turrets_search",
+     "verdict": "PASS",
+     "text": "every turret searched gas-blockably after the crossing order -- read [302.0, 1122.0, true, 1197.0, true, 1191.0, true, 1201.0, true, 1080.0, true, 1081.0, true, 1191.0, true]"
+    },
+    {
+     "id": "staged_reports",
+     "verdict": "PASS",
+     "text": "every turret's shot report was made after the crossing order -- read [302.0, 1181.0, 1188.0, 1198.0, 1190.0, 1189.0, 1179.0, 1202.0]"
+    },
+    {
+     "id": "staged_smoke_on_line",
+     "verdict": "PASS",
+     "text": "head-height smoke stands on the line in the ignition, overlap and shift lanes -- read [0.29632818698883057, 0.29632818698883057, 0.29632818698883057]"
+    },
+    {
+     "id": "staged_native_on_line",
+     "verdict": "PASS",
+     "text": "native BlindSmoke stands on the line in the native and overlap lanes -- read [0.8901960849761963, 0.8745098114013672]"
+    },
+    {
+     "id": "staged_native_only",
+     "verdict": "PASS",
+     "text": "the native lane's line holds no Ignition smoke and the ignition lane's no native gas -- read [0.0, 0.0]"
+    },
+    {
+     "id": "staged_offline",
+     "verdict": "PASS",
+     "text": "the offline bank stands off the line and leaves the line clear -- read [0.3802656829357147, 0.06652356684207916, 0.0]"
+    },
+    {
+     "id": "staged_overhead",
+     "verdict": "PASS",
+     "text": "the overhead bank is over the line in the overhead layer and absent at head height -- read [0.29632818698883057, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_clear",
+     "verdict": "PASS",
+     "text": "the clear lane's line holds no smoke and no native gas -- read [0.0, 0.0]"
+    },
+    {
+     "id": "staged_shift_moved",
+     "verdict": "PASS",
+     "text": "after +1500 the shift bank left the line and stands 3 cells south -- read [0.07833738625049591, 0.3876896798610687]"
+    },
+    {
+     "id": "clear_baseline",
+     "verdict": "PASS",
+     "text": "the clear lane's report: smoke factor 1, source clear -- read [1.0, 0.0]"
+    },
+    {
+     "id": "ignition_worsens",
+     "verdict": "PASS",
+     "text": "an eligible shot through Ignition smoke: factor < 1, source Ignition, hit chance under clear -- read [0.699999988079071, 2.0, 0.18434575200080872, 0.26335108280181885]"
+    },
+    {
+     "id": "native_response",
+     "verdict": "PASS",
+     "text": "a shot through native BlindSmoke: factor < 1, source BlindSmoke -- read [0.699999988079071, 1.0]"
+    },
+    {
+     "id": "one_response",
+     "verdict": "PASS",
+     "text": "Ignition smoke gives the same one smoke factor as native BlindSmoke -- read [0.699999988079071, 0.699999988079071]"
+    },
+    {
+     "id": "overlap_no_second",
+     "verdict": "PASS",
+     "text": "overlapping native and Ignition smoke: source both, the one factor (never multiplied) -- read [0.699999988079071, 3.0, 0.699999988079071]"
+    },
+    {
+     "id": "offline_clear",
+     "verdict": "PASS",
+     "text": "the offline bank leaves the clear report and targeting: factor 1, source clear, crosser found -- read [1.0, 0.0, 67241.0, 67241.0]"
+    },
+    {
+     "id": "overhead_clear",
+     "verdict": "PASS",
+     "text": "the overhead bank leaves the clear report and targeting: factor 1, source clear, crosser found -- read [1.0, 0.0, 67246.0, 67246.0]"
+    },
+    {
+     "id": "turret_blocked_native",
+     "verdict": "PASS",
+     "text": "the native turret searched after the crossing and never found the crosser -- read [-1.0, 1197.0, 302.0]"
+    },
+    {
+     "id": "turret_blocked_ignition",
+     "verdict": "PASS",
+     "text": "the ignition turret searched after the crossing and never found the crosser -- read [-1.0, 1191.0, 302.0]"
+    },
+    {
+     "id": "turret_blocked_overlap",
+     "verdict": "PASS",
+     "text": "the overlap turret searched after the crossing and never found the crosser -- read [-1.0, 1201.0, 302.0]"
+    },
+    {
+     "id": "clear_acquires",
+     "verdict": "PASS",
+     "text": "the clear turret found this lane's crosser after the crossing -- read [67219.0, 67219.0, 1122.0, 302.0]"
+    },
+    {
+     "id": "shift_returns",
+     "verdict": "PASS",
+     "text": "the shift turret found nothing while the bank stood and found the crosser after it moved -- read [-1.0, -1.0, 1866.0, 67251.0, 67251.0, 1502.0]"
+    },
+    {
+     "id": "report_matches_targeting",
+     "verdict": "PASS",
+     "text": "in every lane a clear report goes with a found target and a smoked report with none -- read [1.0, 1122.0, 0.699999988079071, -1.0, 0.699999988079071, -1.0, 0.699999988079071, -1.0, 1.0, 1080.0, 1.0, 1081.0, 0.699999988079071, -1.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_breathing": {
+   "bar": "breathing",
+   "error": null,
+   "origin": [
+    57,
+    1
+   ],
+   "readings": {
+    "u.base_dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "u.base_eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "m.base_dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "m.base_eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "g.base_dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "g.base_eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.base_dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.base_eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.m_job": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "diag.mask_at": {
+     "state": "ok",
+     "v": [
+      15,
+      2
+     ],
+     "detail": ""
+    },
+    "diag.m_toxres": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: Refused: PATH_CALLS_METHOD: PATH_CALLS_METHOD: 'thing:Human67541' 'apparel.WornApparelCount': PATH_CALLS_METHOD: property 'WornApparelCount' of RimWorld.Pawn_ApparelTracker is not on the reviewed list (`help read`)"
+    },
+    "u.bp": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "u.ep": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "m.bp": {
+     "state": "ok",
+     "v": 0.949999988079071,
+     "detail": ""
+    },
+    "m.ep": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "g.bp": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "g.ep": {
+     "state": "ok",
+     "v": 0.8500000238418579,
+     "detail": ""
+    },
+    "l.lungless": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "diag.hold.bu": {
+     "state": "ok",
+     "v": [
+      20,
+      20
+     ],
+     "detail": ""
+    },
+    "diag.hold.bu.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.cu": {
+     "state": "ok",
+     "v": [
+      21,
+      32
+     ],
+     "detail": ""
+    },
+    "diag.hold.cu.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.g": {
+     "state": "ok",
+     "v": [
+      8,
+      2
+     ],
+     "detail": ""
+    },
+    "diag.hold.g.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.gu": {
+     "state": "ok",
+     "v": [
+      8,
+      9
+     ],
+     "detail": ""
+    },
+    "diag.hold.gu.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.m": {
+     "state": "ok",
+     "v": [
+      7,
+      2
+     ],
+     "detail": ""
+    },
+    "diag.hold.m.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.ou": {
+     "state": "ok",
+     "v": [
+      6,
+      26
+     ],
+     "detail": ""
+    },
+    "diag.hold.ou.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.r": {
+     "state": "ok",
+     "v": [
+      6,
+      4
+     ],
+     "detail": ""
+    },
+    "diag.hold.r.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.u": {
+     "state": "ok",
+     "v": [
+      6,
+      2
+     ],
+     "detail": ""
+    },
+    "diag.hold.u.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "diag.hold.wu": {
+     "state": "ok",
+     "v": [
+      8,
+      14
+     ],
+     "detail": ""
+    },
+    "diag.hold.wu.job": {
+     "state": "ok",
+     "v": "Goto",
+     "detail": ""
+    },
+    "tmp.u.warnedTick": {
+     "state": "ok",
+     "v": 5100.0,
+     "detail": ""
+    },
+    "u.warnedTick": {
+     "state": "ok",
+     "v": 5100.0,
+     "detail": ""
+    },
+    "u.firstWarnedTick": {
+     "state": "ok",
+     "v": 5100.0,
+     "detail": ""
+    },
+    "tmp.u.collapseTick": {
+     "state": "ok",
+     "v": 17220.0,
+     "detail": ""
+    },
+    "u.collapseTick": {
+     "state": "ok",
+     "v": 17220.0,
+     "detail": ""
+    },
+    "tmp.gu.warnedTick": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "gu.warnedTick": {
+     "state": "ok",
+     "v": 1920.0,
+     "detail": ""
+    },
+    "gu.firstWarnedTick": {
+     "state": "ok",
+     "v": 1920.0,
+     "detail": ""
+    },
+    "tmp.gu.collapseTick": {
+     "state": "unread",
+     "v": null,
+     "detail": "gone: dead"
+    },
+    "gu.collapseTick": {
+     "state": "ok",
+     "v": 3360.0,
+     "detail": ""
+    },
+    "tmp.gu.distress.dose": {
+     "state": "ok",
+     "v": 0.06799999624490738,
+     "detail": ""
+    },
+    "tmp.gu.distress.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "gu.distress.dose": {
+     "state": "ok",
+     "v": 0.06799999624490738,
+     "detail": ""
+    },
+    "gu.distress.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "r.warned1": {
+     "state": "ok",
+     "v": 5400.0,
+     "detail": ""
+    },
+    "u.dose": {
+     "state": "ok",
+     "v": 0.042563602328300476,
+     "detail": ""
+    },
+    "u.eye": {
+     "state": "ok",
+     "v": 0.28781652450561523,
+     "detail": ""
+    },
+    "u.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "u.at": {
+     "state": "ok",
+     "v": [
+      6,
+      2
+     ],
+     "detail": ""
+    },
+    "m.dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "m.eye": {
+     "state": "ok",
+     "v": 0.3181554973125458,
+     "detail": ""
+    },
+    "m.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "m.at": {
+     "state": "ok",
+     "v": [
+      7,
+      2
+     ],
+     "detail": ""
+    },
+    "g.dose": {
+     "state": "ok",
+     "v": 0.04387993365526199,
+     "detail": ""
+    },
+    "g.eye": {
+     "state": "ok",
+     "v": 0.04560239240527153,
+     "detail": ""
+    },
+    "g.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "g.at": {
+     "state": "ok",
+     "v": [
+      8,
+      2
+     ],
+     "detail": ""
+    },
+    "gu.dose": {
+     "state": "ok",
+     "v": 0.24317649006843567,
+     "detail": ""
+    },
+    "gu.eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "gu.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "gu.at": {
+     "state": "ok",
+     "v": [
+      8,
+      9
+     ],
+     "detail": ""
+    },
+    "wu.dose": {
+     "state": "ok",
+     "v": 0.0455688014626503,
+     "detail": ""
+    },
+    "wu.eye": {
+     "state": "ok",
+     "v": 0.3071605861186981,
+     "detail": ""
+    },
+    "wu.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "wu.at": {
+     "state": "ok",
+     "v": [
+      8,
+      14
+     ],
+     "detail": ""
+    },
+    "bu.dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "bu.eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "bu.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "bu.at": {
+     "state": "ok",
+     "v": [
+      20,
+      20
+     ],
+     "detail": ""
+    },
+    "ou.dose": {
+     "state": "ok",
+     "v": 0.042563602328300476,
+     "detail": ""
+    },
+    "ou.eye": {
+     "state": "ok",
+     "v": 0.28781652450561523,
+     "detail": ""
+    },
+    "ou.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "ou.at": {
+     "state": "ok",
+     "v": [
+      6,
+      26
+     ],
+     "detail": ""
+    },
+    "cu.dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.eye": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.at": {
+     "state": "ok",
+     "v": [
+      21,
+      32
+     ],
+     "detail": ""
+    },
+    "gu.cell_hazard": {
+     "state": "ok",
+     "v": 1.1941176652908325,
+     "detail": ""
+    },
+    "l.dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.warned": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.wu.cell_smoke": {
+     "state": "ok",
+     "v": 0.3191138803958893,
+     "detail": ""
+    },
+    "diag.wu.cell_hazard": {
+     "state": "ok",
+     "v": 0.3191138803958893,
+     "detail": ""
+    },
+    "diag.wu.bank_smoke": {
+     "state": "ok",
+     "v": 0.41304075717926025,
+     "detail": ""
+    },
+    "u.cell_smoke": {
+     "state": "ok",
+     "v": 0.30046290159225464,
+     "detail": ""
+    },
+    "ou.cell_smoke": {
+     "state": "ok",
+     "v": 0.30046290159225464,
+     "detail": ""
+    },
+    "cu.cell_smoke": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cu.cell_hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "bu.cell_blind": {
+     "state": "ok",
+     "v": 0.8745098114013672,
+     "detail": ""
+    },
+    "ou.cell_blind": {
+     "state": "ok",
+     "v": 0.8745098114013672,
+     "detail": ""
+    },
+    "refuge0.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "refuge1.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "refuge2.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.compare": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\breathing_breathing_compare.png",
+     "detail": ""
+    },
+    "r.ordered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "r.order.dose": {
+     "state": "ok",
+     "v": 0.20237864553928375,
+     "detail": ""
+    },
+    "r.order.stage": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "r.later.dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "r.later.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "r.later.at": {
+     "state": "ok",
+     "v": [
+      28,
+      4
+     ],
+     "detail": ""
+    },
+    "r.later.air": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "r.recovered_open": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "r.collapse": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "w.collapse": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "w.avoid": {
+     "state": "ok",
+     "v": 6420.0,
+     "detail": ""
+    },
+    "refuge0.held_hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.r.back_at": {
+     "state": "ok",
+     "v": [
+      6,
+      4
+     ],
+     "detail": ""
+    },
+    "r.warned2": {
+     "state": "ok",
+     "v": 11520.0,
+     "detail": ""
+    },
+    "diag.r2.dose": {
+     "state": "ok",
+     "v": 0.20095014572143555,
+     "detail": ""
+    },
+    "diag.r2.lastStage": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "diag.r2.episodeOpen": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "diag.r2.at": {
+     "state": "ok",
+     "v": [
+      6,
+      4
+     ],
+     "detail": ""
+    },
+    "deaths.smoke": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "deaths.gas": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "diag.cw.hazardHead": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.cw.smokeHead": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.cw.gasToxGas": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cw.avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.w.end_collapse": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "diag.r.end_collapse": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "l.end_dose": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.r.end_at": {
+     "state": "ok",
+     "v": [
+      14,
+      1
+     ],
+     "detail": ""
+    },
+    "diag.r.end_job": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "shot.end": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\breathing_breathing_end.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_gear",
+     "verdict": "PASS",
+     "text": "the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing -- read [0.949999988079071, 0.8500000238418579, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_baseline",
+     "verdict": "PASS",
+     "text": "u, m, g and cu start with clean lungs and eyes -- read [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_lungless",
+     "verdict": "PASS",
+     "text": "the militor reads lungless -- read [true]"
+    },
+    {
+     "id": "staged_refuges",
+     "verdict": "PASS",
+     "text": "the refuges of the smoke, gas and weather lanes are breathable (harm under the avoid level) -- read [0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_blind",
+     "verdict": "PASS",
+     "text": "native BlindSmoke stands at bu and at ou -- read [0.8745098114013672, 0.8745098114013672]"
+    },
+    {
+     "id": "staged_field",
+     "verdict": "PASS",
+     "text": "harmful smoke (at or over the avoid level) stands at u and at ou -- read [0.30046290159225464, 0.30046290159225464]"
+    },
+    {
+     "id": "staged_held",
+     "verdict": "PASS",
+     "text": "u, m, g and ou stand on their exposure cells at the comparison -- read [[6, 2], [7, 2], [8, 2], [6, 26]]"
+    },
+    {
+     "id": "staged_weather_held",
+     "verdict": "PASS",
+     "text": "wu stands on its weather-smoke cell at the comparison, and that cell holds the bank's smoke -- read [[8, 14], 0.3191138803958893]"
+    },
+    {
+     "id": "staged_gas",
+     "verdict": "PASS",
+     "text": "gu stands on its ToxGas hold at the comparison and the hold's air is harmful -- read [[8, 9], 1.1941176652908325]"
+    },
+    {
+     "id": "staged_retreat_held",
+     "verdict": "PASS",
+     "text": "r stands in lane 0's refuge in breathable air when its later dose is read -- read [[28, 4], 0.0]"
+    },
+    {
+     "id": "staged_clear",
+     "verdict": "PASS",
+     "text": "the clear lane reads no smoke and no hazard at cu -- read [0.0, 0.0]"
+    },
+    {
+     "id": "staged_refuge_held",
+     "verdict": "PASS",
+     "text": "lane 0's refuge is still breathable when r's recovery and w's avoidance are read -- read [0.0]"
+    },
+    {
+     "id": "staged_retreat_ordered",
+     "verdict": "PASS",
+     "text": "r was warned and the retreat order was issued -- read [true]"
+    },
+    {
+     "id": "smoke_distress",
+     "verdict": "PASS",
+     "text": "harmful smoke: u has a lung dose, eye irritant and a symptom stage -- read [0.042563602328300476, 0.28781652450561523, 1.0]"
+    },
+    {
+     "id": "gas_distress",
+     "verdict": "PASS",
+     "text": "harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one) -- read [0.06799999624490738, 1.0]"
+    },
+    {
+     "id": "weather_distress",
+     "verdict": "PASS",
+     "text": "weather smoke: wu has a lung dose -- read [0.0455688014626503]"
+    },
+    {
+     "id": "smoke_warns",
+     "verdict": "PASS",
+     "text": "smoke warns: r and u each have a warning letter -- read [5400.0, 5100.0]"
+    },
+    {
+     "id": "gas_warns",
+     "verdict": "PASS",
+     "text": "harmful gas warns too (not a smoke-only warning) -- read [1920.0]"
+    },
+    {
+     "id": "warn_before_collapse_smoke",
+     "verdict": "PASS",
+     "text": "the smoke lethality arm was warned before it collapsed -- read [5100.0, 17220.0]"
+    },
+    {
+     "id": "warn_before_collapse_gas",
+     "verdict": "PASS",
+     "text": "the gas lethality arm was warned before it collapsed -- read [1920.0, 3360.0]"
+    },
+    {
+     "id": "smoke_lethal",
+     "verdict": "PASS",
+     "text": "sustained smoke reaches a death the map records as smoke -- read [2.0]"
+    },
+    {
+     "id": "gas_lethal",
+     "verdict": "PASS",
+     "text": "sustained harmful gas reaches a death the map records as gas -- read [1.0]"
+    },
+    {
+     "id": "retreat_dose_falls",
+     "verdict": "PASS",
+     "text": "in the refuge r's dose falls -- read [0.20237864553928375, 0.0]"
+    },
+    {
+     "id": "retreat_eases",
+     "verdict": "PASS",
+     "text": "in the refuge r's symptom stage eases -- read [2.0, 0.0]"
+    },
+    {
+     "id": "retreat_recovers",
+     "verdict": "PASS",
+     "text": "r recovers (episode closed) and has not collapsed -- read [false, -1.0]"
+    },
+    {
+     "id": "new_episode_warns",
+     "verdict": "PASS",
+     "text": "after true recovery, r's re-entry warns again (a later warning) -- read [5400.0, 11520.0]"
+    },
+    {
+     "id": "mask_window",
+     "verdict": "PASS",
+     "text": "the mask lowers the lung dose against matched exposure -- read [0.0, 0.042563602328300476]"
+    },
+    {
+     "id": "goggles_eyes",
+     "verdict": "PASS",
+     "text": "the goggles lower the eye irritant against matched exposure -- read [0.04560239240527153, 0.28781652450561523]"
+    },
+    {
+     "id": "goggles_not_mask",
+     "verdict": "PASS",
+     "text": "the goggles do not match the mask's breath benefit -- read [0.04387993365526199, 0.0]"
+    },
+    {
+     "id": "lungless_no_dose",
+     "verdict": "PASS",
+     "text": "the lungless militor takes no dose (at the comparison and at the end) -- read [0.0, 0.0]"
+    },
+    {
+     "id": "blind_no_lung",
+     "verdict": "PASS",
+     "text": "native BlindSmoke alone adds no lung dose -- read [0.0]"
+    },
+    {
+     "id": "overlap_no_double",
+     "verdict": "PASS",
+     "text": "BlindSmoke over the smoke field does not double-charge: ou's dose is positive and under 1.5 x u's (halfway to double) -- read [0.042563602328300476, 0.042563602328300476]"
+    },
+    {
+     "id": "worker_avoids",
+     "verdict": "PASS",
+     "text": "the uncommanded worker's own AI left the plume and it never collapsed -- read [6420.0, -1.0]"
+    },
+    {
+     "id": "clear_worker_keeps",
+     "verdict": "PASS",
+     "text": "the clear-air worker had no smoke-induced job change -- read [-1.0]"
+    },
+    {
+     "id": "clean_air_clean",
+     "verdict": "PASS",
+     "text": "clean air: cu has no dose, no eye irritant, stage 0 and no warning -- read [0.0, 0.0, 0.0, -1.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_shelter": {
+   "bar": "shelter",
+   "error": null,
+   "origin": [
+    104,
+    1
+   ],
+   "readings": {
+    "C.hold_at": {
+     "state": "ok",
+     "v": [
+      4,
+      4
+     ],
+     "detail": ""
+    },
+    "E.hold_at": {
+     "state": "ok",
+     "v": [
+      4,
+      20
+     ],
+     "detail": ""
+    },
+    "F.hold_at": {
+     "state": "ok",
+     "v": [
+      14,
+      4
+     ],
+     "detail": ""
+    },
+    "G.hold_at": {
+     "state": "ok",
+     "v": [
+      24,
+      4
+     ],
+     "detail": ""
+    },
+    "H.hold_at": {
+     "state": "ok",
+     "v": [
+      34,
+      4
+     ],
+     "detail": ""
+    },
+    "I.hold_at": {
+     "state": "ok",
+     "v": [
+      14,
+      20
+     ],
+     "detail": ""
+    },
+    "C.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "F.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "G.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "H.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "E.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "I.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "J.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "D.roof": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "C.fuel": {
+     "state": "ok",
+     "v": 19.980087280273438,
+     "detail": ""
+    },
+    "E.fuel": {
+     "state": "ok",
+     "v": 19.980087280273438,
+     "detail": ""
+    },
+    "D.fuel": {
+     "state": "ok",
+     "v": 19.980087280273438,
+     "detail": ""
+    },
+    "C.tE.head": {
+     "state": "ok",
+     "v": 0.0011380992364138365,
+     "detail": ""
+    },
+    "C.tE.roofl": {
+     "state": "ok",
+     "v": 0.13606412708759308,
+     "detail": ""
+    },
+    "F.tE.head": {
+     "state": "ok",
+     "v": 0.002987045096233487,
+     "detail": ""
+    },
+    "F.tE.roofl": {
+     "state": "ok",
+     "v": 0.2671821415424347,
+     "detail": ""
+    },
+    "G.tE.head": {
+     "state": "ok",
+     "v": 0.0024193921126425266,
+     "detail": ""
+    },
+    "G.tE.roofl": {
+     "state": "ok",
+     "v": 0.1381327360868454,
+     "detail": ""
+    },
+    "H.tE.head": {
+     "state": "ok",
+     "v": 0.0026229750365018845,
+     "detail": ""
+    },
+    "H.tE.roofl": {
+     "state": "ok",
+     "v": 0.18128280341625214,
+     "detail": ""
+    },
+    "E.tE.head": {
+     "state": "ok",
+     "v": 0.00921422429382801,
+     "detail": ""
+    },
+    "E.tE.roofl": {
+     "state": "ok",
+     "v": 0.13606412708759308,
+     "detail": ""
+    },
+    "I.tE.head": {
+     "state": "ok",
+     "v": 0.00866619311273098,
+     "detail": ""
+    },
+    "I.tE.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.tE.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.tE.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "D.tE.head": {
+     "state": "ok",
+     "v": 0.007722871843725443,
+     "detail": ""
+    },
+    "D.tE.roofl": {
+     "state": "ok",
+     "v": 0.1361420899629593,
+     "detail": ""
+    },
+    "shot.tE": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\shelter_shelter_tE.png",
+     "detail": ""
+    },
+    "C.t1.head": {
+     "state": "ok",
+     "v": 0.0506705567240715,
+     "detail": ""
+    },
+    "C.t1.roofl": {
+     "state": "ok",
+     "v": 0.6524034738540649,
+     "detail": ""
+    },
+    "C.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "F.t1.head": {
+     "state": "ok",
+     "v": 0.11024832725524902,
+     "detail": ""
+    },
+    "F.t1.roofl": {
+     "state": "ok",
+     "v": 1.0319440364837646,
+     "detail": ""
+    },
+    "F.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "G.t1.head": {
+     "state": "ok",
+     "v": 0.026192478835582733,
+     "detail": ""
+    },
+    "G.t1.roofl": {
+     "state": "ok",
+     "v": 0.27732977271080017,
+     "detail": ""
+    },
+    "G.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "H.t1.head": {
+     "state": "ok",
+     "v": 0.03773745149374008,
+     "detail": ""
+    },
+    "H.t1.roofl": {
+     "state": "ok",
+     "v": 0.4027813971042633,
+     "detail": ""
+    },
+    "H.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "E.t1.head": {
+     "state": "ok",
+     "v": 0.10626698285341263,
+     "detail": ""
+    },
+    "E.t1.roofl": {
+     "state": "ok",
+     "v": 0.6797218322753906,
+     "detail": ""
+    },
+    "E.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "I.t1.head": {
+     "state": "ok",
+     "v": 0.0626121461391449,
+     "detail": ""
+    },
+    "I.t1.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "I.t1.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "J.t1.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t1.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t1.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "D.t1.head": {
+     "state": "ok",
+     "v": 0.5252837538719177,
+     "detail": ""
+    },
+    "D.t1.roofl": {
+     "state": "ok",
+     "v": 0.8355885744094849,
+     "detail": ""
+    },
+    "D.t1.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "C.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "C.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "C.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "C.keeper_at": {
+     "state": "ok",
+     "v": [
+      4,
+      4
+     ],
+     "detail": ""
+    },
+    "E.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "E.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "E.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "E.keeper_at": {
+     "state": "ok",
+     "v": [
+      4,
+      20
+     ],
+     "detail": ""
+    },
+    "F.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "F.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "F.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "F.keeper_at": {
+     "state": "ok",
+     "v": [
+      14,
+      4
+     ],
+     "detail": ""
+    },
+    "G.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "G.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "G.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "G.keeper_at": {
+     "state": "ok",
+     "v": [
+      24,
+      4
+     ],
+     "detail": ""
+    },
+    "H.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "H.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "H.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "H.keeper_at": {
+     "state": "ok",
+     "v": [
+      34,
+      4
+     ],
+     "detail": ""
+    },
+    "I.keeper_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "I.keeper_forced": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "I.keeper_avoid": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "I.keeper_at": {
+     "state": "ok",
+     "v": [
+      14,
+      20
+     ],
+     "detail": ""
+    },
+    "F.material": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "G.material": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "H.material": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "G.vent_port": {
+     "state": "ok",
+     "v": 0.800000011920929,
+     "detail": ""
+    },
+    "H.vent_port": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "E.outside": {
+     "state": "ok",
+     "v": 0.5006424784660339,
+     "detail": ""
+    },
+    "I.outside": {
+     "state": "ok",
+     "v": 0.37626704573631287,
+     "detail": ""
+    },
+    "J.outside": {
+     "state": "ok",
+     "v": 0.38032492995262146,
+     "detail": ""
+    },
+    "C.outside": {
+     "state": "ok",
+     "v": 0.13925158977508545,
+     "detail": ""
+    },
+    "I.t1.near": {
+     "state": "ok",
+     "v": 0.0626121461391449,
+     "detail": ""
+    },
+    "I.t1.far": {
+     "state": "ok",
+     "v": 0.0626121461391449,
+     "detail": ""
+    },
+    "I.t1.near_hazard": {
+     "state": "ok",
+     "v": 0.0626121461391449,
+     "detail": ""
+    },
+    "shot.t1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\shelter_shelter_t1.png",
+     "detail": ""
+    },
+    "C.t2.head": {
+     "state": "ok",
+     "v": 0.0683823972940445,
+     "detail": ""
+    },
+    "C.t2.roofl": {
+     "state": "ok",
+     "v": 0.6981974840164185,
+     "detail": ""
+    },
+    "C.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "F.t2.head": {
+     "state": "ok",
+     "v": 0.13691525161266327,
+     "detail": ""
+    },
+    "F.t2.roofl": {
+     "state": "ok",
+     "v": 1.1367698907852173,
+     "detail": ""
+    },
+    "F.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "G.t2.head": {
+     "state": "ok",
+     "v": 0.030911885201931,
+     "detail": ""
+    },
+    "G.t2.roofl": {
+     "state": "ok",
+     "v": 0.2835122048854828,
+     "detail": ""
+    },
+    "G.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "H.t2.head": {
+     "state": "ok",
+     "v": 0.043697651475667953,
+     "detail": ""
+    },
+    "H.t2.roofl": {
+     "state": "ok",
+     "v": 0.4101913571357727,
+     "detail": ""
+    },
+    "H.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "E.t2.head": {
+     "state": "ok",
+     "v": 0.12849031388759613,
+     "detail": ""
+    },
+    "E.t2.roofl": {
+     "state": "ok",
+     "v": 0.7340447902679443,
+     "detail": ""
+    },
+    "E.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "I.t2.head": {
+     "state": "ok",
+     "v": 0.0667208656668663,
+     "detail": ""
+    },
+    "I.t2.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "I.t2.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "J.t2.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t2.roofl": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t2.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "D.t2.head": {
+     "state": "ok",
+     "v": 1.3838539123535156,
+     "detail": ""
+    },
+    "D.t2.roofl": {
+     "state": "ok",
+     "v": 1.669891119003296,
+     "detail": ""
+    },
+    "D.t2.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t2.near": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "J.t2.near_hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.t2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\shelter_shelter_t2.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_roofs",
+     "verdict": "PASS",
+     "text": "every room's roof was laid -- read [true, true, true, true, true, true, true, true]"
+    },
+    {
+     "id": "staged_fuel",
+     "verdict": "PASS",
+     "text": "the three campfires have fuel -- read [19.980087280273438, 19.980087280273438, 19.980087280273438]"
+    },
+    {
+     "id": "staged_tar",
+     "verdict": "PASS",
+     "text": "the dirtier hearths burn tar (smoke material Tar at the hearth) -- read [1.0, 1.0, 1.0]"
+    },
+    {
+     "id": "staged_doors_open",
+     "verdict": "PASS",
+     "text": "every held door is an open port at +1200 and +3000 -- read [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
+    },
+    {
+     "id": "staged_doors_shut",
+     "verdict": "PASS",
+     "text": "the shut doors are shut ports at +1200 and +3000 -- read [0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "staged_vents_are_ports",
+     "verdict": "PASS",
+     "text": "the chimney and the smoke hole are room ports -- read [0.800000011920929, 0.5]"
+    },
+    {
+     "id": "staged_outside",
+     "verdict": "PASS",
+     "text": "the outside banks stand before E, I and J, and C's outside is cleaner than each of them -- read [0.5006424784660339, 0.37626704573631287, 0.38032492995262146, 0.13925158977508545]"
+    },
+    {
+     "id": "staged_dirtier",
+     "verdict": "PASS",
+     "text": "the tar room with its door alone is smokier than the campfire room with its door (dirtier) -- read [0.13691525161266327, 0.0683823972940445]"
+    },
+    {
+     "id": "clean_room_clear",
+     "verdict": "PASS",
+     "text": "the clean shut room J stays clear at head height and reads no breathing hazard at its door -- read [0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "source_fills_roof_first",
+     "verdict": "PASS",
+     "text": "the closed source room D holds more smoke under its roof than at head height at +150 -- read [0.1361420899629593, 0.007722871843725443]"
+    },
+    {
+     "id": "roof_lets_fill",
+     "verdict": "PASS",
+     "text": "D's head-height smoke rises from +150 to +3000 (the roof never blocks an internal source) -- read [0.007722871843725443, 1.3838539123535156]"
+    },
+    {
+     "id": "door_clears_ordinary",
+     "verdict": "PASS",
+     "text": "the open clean door clears the campfire room C to under half of the shut room D -- read [0.0683823972940445, 1.3838539123535156]"
+    },
+    {
+     "id": "shut_trapped",
+     "verdict": "PASS",
+     "text": "with its only port shut, D holds more head-height smoke than the open room C -- read [1.3838539123535156, 0.0683823972940445]"
+    },
+    {
+     "id": "dense_door_no_clear",
+     "verdict": "PASS",
+     "text": "the same hearth and door onto a dense bank (E) hold more smoke than onto clean air (C) -- read [0.12849031388759613, 0.0683823972940445]"
+    },
+    {
+     "id": "chimney_vents",
+     "verdict": "PASS",
+     "text": "the working chimney clears the tar room G to under half of the door-only tar room F -- read [0.030911885201931, 0.13691525161266327]"
+    },
+    {
+     "id": "hole_vents",
+     "verdict": "PASS",
+     "text": "the working smoke hole clears the tar room H to under half of the door-only tar room F -- read [0.043697651475667953, 0.13691525161266327]"
+    },
+    {
+     "id": "admit_front",
+     "verdict": "PASS",
+     "text": "the open door admits the outside plume into I: smoke at the door cell, at least as much as far in -- read [0.0626121461391449, 0.0626121461391449]"
+    },
+    {
+     "id": "admit_breath",
+     "verdict": "PASS",
+     "text": "I's breathing-height read at the door cell is positive -- read [0.0626121461391449]"
+    },
+    {
+     "id": "admit_rises",
+     "verdict": "PASS",
+     "text": "I's head-height smoke in the middle rises from +150 to +3000 -- read [0.00866619311273098, 0.0667208656668663]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_shimmer": {
+   "bar": "shimmer",
+   "error": null,
+   "origin": [
+    160,
+    1
+   ],
+   "readings": {
+    "staged.campfire_fuel": {
+     "state": "ok",
+     "v": 20.0,
+     "detail": ""
+    },
+    "hot.fire.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "hot.stove.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "hot.smelter.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "hot.idle_stove.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "hot.idle_smelter.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "hot.sunny.shimmer": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hot.sunny.heat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hot.fire.shimmer": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "hot.fire.heat": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "hot.stove.shimmer": {
+     "state": "ok",
+     "v": 0.0714285746216774,
+     "detail": ""
+    },
+    "hot.stove.heat": {
+     "state": "ok",
+     "v": 0.0714285746216774,
+     "detail": ""
+    },
+    "hot.smelter.shimmer": {
+     "state": "ok",
+     "v": 0.2142857164144516,
+     "detail": ""
+    },
+    "hot.smelter.heat": {
+     "state": "ok",
+     "v": 0.2142857164144516,
+     "detail": ""
+    },
+    "hot.foreign.shimmer": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hot.foreign.heat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hot.shaded.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.shaded.heat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hot.cool.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.cool.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.idle_stove.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.idle_stove.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.idle_smelter.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.idle_smelter.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.tar.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.tar.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.pawn.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.pawn.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.sunny.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.fire.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.stove.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.smelter.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.foreign.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.sunny.sun": {
+     "state": "ok",
+     "v": 0.7888394594192505,
+     "detail": ""
+    },
+    "hot.shaded.sun": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot.cool.sun": {
+     "state": "ok",
+     "v": 0.7888394594192505,
+     "detail": ""
+    },
+    "hot.tar.smoke": {
+     "state": "ok",
+     "v": 0.5673801898956299,
+     "detail": ""
+    },
+    "hot.watcher.pos": {
+     "state": "ok",
+     "v": [
+      8,
+      20
+     ],
+     "detail": ""
+    },
+    "shot.hot": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\shimmer_shimmer_hot.png",
+     "detail": ""
+    },
+    "late.sunny.shimmer": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "late.sunny.heat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "late.fire.shimmer": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "late.fire.heat": {
+     "state": "ok",
+     "v": 0.5,
+     "detail": ""
+    },
+    "late.stove.shimmer": {
+     "state": "ok",
+     "v": 0.0714285746216774,
+     "detail": ""
+    },
+    "late.stove.heat": {
+     "state": "ok",
+     "v": 0.0714285746216774,
+     "detail": ""
+    },
+    "late.smelter.shimmer": {
+     "state": "ok",
+     "v": 0.2142857164144516,
+     "detail": ""
+    },
+    "late.smelter.heat": {
+     "state": "ok",
+     "v": 0.2142857164144516,
+     "detail": ""
+    },
+    "late.foreign.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.foreign.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.shaded.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.shaded.heat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "late.cool.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.cool.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.idle_stove.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.idle_stove.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.idle_smelter.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.idle_smelter.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.tar.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.tar.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.pawn.shimmer": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.pawn.heat": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.sunny.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.fire.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.stove.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.smelter.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.foreign.beyond": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.sunny.sun": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "late.shaded.sun": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "late.cool.sun": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "late.tar.smoke": {
+     "state": "ok",
+     "v": 0.5847901701927185,
+     "detail": ""
+    },
+    "late.watcher.pos": {
+     "state": "ok",
+     "v": [
+      8,
+      20
+     ],
+     "detail": ""
+    },
+    "shot.late": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T075845_dn_calm_air_ArchBig_34200\\shimmer_shimmer_late.png",
+     "detail": ""
+    },
+    "hot.stove.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "hot.smelter.powered": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "hot.idle_stove.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "hot.idle_smelter.powered": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_sun",
+     "verdict": "PASS",
+     "text": "Direct Sun reads on both sunlit patches and none under the canopy -- read [0.7888394594192505, 0.7888394594192505, 0.0]"
+    },
+    {
+     "id": "staged_patch_heat",
+     "verdict": "PASS",
+     "text": "source heat reads on both hot patches and none on the cool patch -- read [1.0, 1.0, 0.0]"
+    },
+    {
+     "id": "staged_roofs",
+     "verdict": "PASS",
+     "text": "the fire and all four appliances stand under constructed roofs -- read [\"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\"]"
+    },
+    {
+     "id": "staged_sources_hot",
+     "verdict": "PASS",
+     "text": "the walled fire, the active stove and smelter and the foreign source read hot -- read [0.5, 0.0714285746216774, 0.2142857164144516, 1.0]"
+    },
+    {
+     "id": "staged_idle_cold",
+     "verdict": "PASS",
+     "text": "the idle stove and smelter read no heat -- read [0.0, 0.0]"
+    },
+    {
+     "id": "staged_power",
+     "verdict": "PASS",
+     "text": "the active appliances are powered and the idle ones are not -- read [true, true, false, false]"
+    },
+    {
+     "id": "staged_campfire",
+     "verdict": "PASS",
+     "text": "the walled campfire has fuel -- read [20.0]"
+    },
+    {
+     "id": "staged_smoke",
+     "verdict": "PASS",
+     "text": "the smoke hazard stands at both samples -- read [0.5673801898956299, 0.5847901701927185]"
+    },
+    {
+     "id": "staged_pulse_cold",
+     "verdict": "PASS",
+     "text": "the foreign source is cold at the late sample -- read [0.0]"
+    },
+    {
+     "id": "staged_watcher",
+     "verdict": "PASS",
+     "text": "the colonist stands at his cell (within one cell) -- read [[8, 20]]"
+    },
+    {
+     "id": "sunny_hot_ripples",
+     "verdict": "PASS",
+     "text": "shimmer shows over the hot sunlit patch -- read [1.0]"
+    },
+    {
+     "id": "shaded_hot_sharp",
+     "verdict": "PASS",
+     "text": "no shimmer over the hot shaded patch -- read [0.0]"
+    },
+    {
+     "id": "cool_sunny_sharp",
+     "verdict": "PASS",
+     "text": "no shimmer over the cool sunlit patch -- read [0.0]"
+    },
+    {
+     "id": "fire_wavers",
+     "verdict": "PASS",
+     "text": "shimmer shows over the hot fire -- read [0.5]"
+    },
+    {
+     "id": "stove_wavers",
+     "verdict": "PASS",
+     "text": "shimmer shows over the hot stove -- read [0.0714285746216774]"
+    },
+    {
+     "id": "smelter_wavers",
+     "verdict": "PASS",
+     "text": "shimmer shows over the hot smelter -- read [0.2142857164144516]"
+    },
+    {
+     "id": "foreign_wavers",
+     "verdict": "PASS",
+     "text": "shimmer shows over the hot foreign -- read [1.0]"
+    },
+    {
+     "id": "idle_stove_sharp",
+     "verdict": "PASS",
+     "text": "no shimmer over the idle stove -- read [0.0]"
+    },
+    {
+     "id": "idle_smelter_sharp",
+     "verdict": "PASS",
+     "text": "no shimmer over the idle smelter -- read [0.0]"
+    },
+    {
+     "id": "narrow_sunny",
+     "verdict": "PASS",
+     "text": "no shimmer three cells past the sunny source's edge (narrow, local) -- read [0.0]"
+    },
+    {
+     "id": "narrow_fire",
+     "verdict": "PASS",
+     "text": "no shimmer three cells past the fire source's edge (narrow, local) -- read [0.0]"
+    },
+    {
+     "id": "narrow_stove",
+     "verdict": "PASS",
+     "text": "no shimmer three cells past the stove source's edge (narrow, local) -- read [0.0]"
+    },
+    {
+     "id": "narrow_smelter",
+     "verdict": "PASS",
+     "text": "no shimmer three cells past the smelter source's edge (narrow, local) -- read [0.0]"
+    },
+    {
+     "id": "narrow_foreign",
+     "verdict": "PASS",
+     "text": "no shimmer three cells past the foreign source's edge (narrow, local) -- read [0.0]"
+    },
+    {
+     "id": "pulse_fades",
+     "verdict": "PASS",
+     "text": "the foreign source's shimmer falls below one tenth once it is cold -- read [1.0, 0.0]"
+    },
+    {
+     "id": "smoke_not_shimmer",
+     "verdict": "PASS",
+     "text": "no shimmer over the smoke hazard at either sample -- read [0.0, 0.0]"
+    },
+    {
+     "id": "pawn_sharp",
+     "verdict": "PASS",
+     "text": "no shimmer over the colonist's cell -- read [0.0]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

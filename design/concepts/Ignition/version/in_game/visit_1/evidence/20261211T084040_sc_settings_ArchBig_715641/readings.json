@@ -1,0 +1,280 @@
+{
+ "scene": "sc_settings",
+ "bar": "settings",
+ "plant": null,
+ "overlay": "ignition_all_off",
+ "readings": {
+  "pre.stove_on": {
+   "state": "ok",
+   "v": true,
+   "detail": ""
+  },
+  "pre.stove_wait": {
+   "state": "ok",
+   "v": 180,
+   "detail": ""
+  },
+  "static.windEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.fireWeatherEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.fireOrdersEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.breathingAndEyesEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.smokeCoverEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.gasDriftAndFansEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.ashEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "static.redSunEnabled": {
+   "state": "ok",
+   "v": false,
+   "detail": ""
+  },
+  "pre.campfire_fuel": {
+   "state": "ok",
+   "v": 19.960174560546875,
+   "detail": ""
+  },
+  "pre.job": {
+   "state": "ok",
+   "v": "Wait",
+   "detail": ""
+  },
+  "pre.embers": {
+   "state": "ok",
+   "v": 3.0,
+   "detail": ""
+  },
+  "early.wall_hp": {
+   "state": "ok",
+   "v": 178.0,
+   "detail": ""
+  },
+  "early.job": {
+   "state": "ok",
+   "v": "Wait",
+   "detail": ""
+  },
+  "late.wall_hp": {
+   "state": "ok",
+   "v": 142.0,
+   "detail": ""
+  },
+  "late.campfire_fuel": {
+   "state": "ok",
+   "v": 19.551963806152344,
+   "detail": ""
+  },
+  "late.stove_on": {
+   "state": "ok",
+   "v": true,
+   "detail": ""
+  },
+  "late.job": {
+   "state": "ok",
+   "v": "Wait",
+   "detail": ""
+  },
+  "late.embers": {
+   "state": "ok",
+   "v": 3.0,
+   "detail": ""
+  },
+  "late.column": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "late.far_heat": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "late.smoke": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "late.dose": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "late.sight": {
+   "state": "ok",
+   "v": 1.0,
+   "detail": ""
+  },
+  "late.shimmer": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "late.ash": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "late.soot": {
+   "state": "ok",
+   "v": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "detail": ""
+  },
+  "late.sky": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "late.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "shot.late": {
+   "state": "ok",
+   "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T084040_sc_settings_ArchBig_715641\\settings_all_off_late.png",
+   "detail": ""
+  },
+  "blast.notices": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "blast.soot": {
+   "state": "ok",
+   "v": 0.0,
+   "detail": ""
+  },
+  "blast.hay_lit": {
+   "state": "ok",
+   "v": -1.0,
+   "detail": ""
+  }
+ },
+ "rows": [
+  {
+   "id": "staged_overlay",
+   "verdict": "PASS",
+   "text": "the switches no live plant leaves on read off -- read [false, false, false, false, false, false, false, false]"
+  },
+  {
+   "id": "staged_campfire",
+   "verdict": "PASS",
+   "text": "the campfire has fuel -- read [19.960174560546875]"
+  },
+  {
+   "id": "staged_stove",
+   "verdict": "PASS",
+   "text": "the stove is powered by the cell beside it before anything is lit (the scene waits for the net, up to 25200 ticks; the second reading is the wait) -- read [true, 180]"
+  },
+  {
+   "id": "vanilla_fire_burns",
+   "verdict": "PASS",
+   "text": "the flame-lit wooden wall keeps losing hit points -- read [178.0, 142.0]"
+  },
+  {
+   "id": "campfire_burns",
+   "verdict": "PASS",
+   "text": "the campfire's fuel falls -- read [19.960174560546875, 19.551963806152344]"
+  },
+  {
+   "id": "orders_work",
+   "verdict": "PASS",
+   "text": "the colonist runs the player-ordered Wait job at every sample -- read [\"Wait\", \"Wait\", \"Wait\"]"
+  },
+  {
+   "id": "equipment_usable",
+   "verdict": "PASS",
+   "text": "the electric stove is still powered -- read [true]"
+  },
+  {
+   "id": "embers_off",
+   "verdict": "PASS",
+   "text": "no ember flight was launched during the scene (emberLaunched counts since load: the scene reads its own rise) -- read [3.0, 3.0]"
+  },
+  {
+   "id": "weather_off",
+   "verdict": "PASS",
+   "text": "no fire-weather column stands over the fire -- read [0.0]"
+  },
+  {
+   "id": "hot_wall_off",
+   "verdict": "PASS",
+   "text": "the granite wall beside the fire has no far-face heat -- read [0.0]"
+  },
+  {
+   "id": "smoke_off",
+   "verdict": "PASS",
+   "text": "no head-height smoke around the fire -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]"
+  },
+  {
+   "id": "air_harmless",
+   "verdict": "PASS",
+   "text": "the colonist beside the fire has no lung dose and an unchanged Sight factor -- read [0.0, 1.0]"
+  },
+  {
+   "id": "shimmer_off",
+   "verdict": "PASS",
+   "text": "no shimmer over the campfire or the working stove -- read [[0.0, 0.0]]"
+  },
+  {
+   "id": "residue_off",
+   "verdict": "PASS",
+   "text": "no ash on the burning logs' cells and no soot around the fire -- read [[0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]"
+  },
+  {
+   "id": "sky_off",
+   "verdict": "PASS",
+   "text": "the sky is not tinted -- read [0.0]"
+  },
+  {
+   "id": "blast_off",
+   "verdict": "PASS",
+   "text": "the hot blast adds no handled notice, lays no soot and does not light the hay -- read [0.0, 0.0, 0.0, -1.0]"
+  }
+ ]
+}

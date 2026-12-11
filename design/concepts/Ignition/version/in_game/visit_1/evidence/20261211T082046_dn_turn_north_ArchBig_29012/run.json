@@ -1,0 +1,15 @@
+{
+ "commit": "31db1e5316f8a833d5193510609fbc7d6ac631a0",
+ "contract": "36fb1d1a74236252139058b10964b91ea652410f3c973e4f24df0da85cce1007",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_dense",
+  "sha256": "b41be6b36ac50b030a2a01cd3462428c8c8725969a67571220e5f956f97d3c0f"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_turn_north.py",
+ "session": "scn_5c8b66090807"
+}

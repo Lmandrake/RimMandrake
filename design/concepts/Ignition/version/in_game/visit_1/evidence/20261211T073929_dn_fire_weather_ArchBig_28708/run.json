@@ -1,0 +1,15 @@
+{
+ "commit": "85b2e0ca2c8e33b5751499f08fd1422a279f0bfb",
+ "contract": "d95294b150f62f6f68c0d1464600038dcf26a45db1b2a2abd6391375d36d6e99",
+ "fixture": {
+  "name": "RM_Stage_ArchBig_settlement",
+  "sha256": "2793a2f54269c0980c41ed53b8e0e0a8748f17c9381067f627227862c5f36b3a"
+ },
+ "game": "ArchBig",
+ "identity_pending": true,
+ "library": "0.3.0",
+ "mode": "accept",
+ "plant": null,
+ "script": "src/RimMandrake/Ignition/scenes/dn_fire_weather.py",
+ "session": "scn_4f46c34b3730"
+}

@@ -1,0 +1,1540 @@
+{
+ "scenario": "dn_fire_weather",
+ "plant": null,
+ "clock": [
+  [
+   300,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   700,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   715,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   730,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   745,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   760,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   775,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   790,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   805,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   820,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   835,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   850,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   865,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1100,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1115,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1130,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1145,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1160,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1175,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1190,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1205,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1220,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1235,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1250,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1265,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1500,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1515,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1530,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1545,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1560,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1575,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1590,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1605,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1620,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1635,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1650,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   1665,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   6300,
+   "fire_weather",
+   "resume"
+  ],
+  [
+   6360,
+   "fire_weather",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 6360,
+  "seconds": 132.75625109672546
+ },
+ "early_look": null,
+ "members": {
+  "sc_fire_weather": {
+   "bar": "fire_weather",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "staged.roof": {
+     "state": "ok",
+     "v": "RoofConstructed",
+     "detail": ""
+    },
+    "staged.cool_smoke": {
+     "state": "ok",
+     "v": 0.08696112781763077,
+     "detail": ""
+    },
+    "before.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "before.bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "before.column": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "before.colx": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "before.colz": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "before.broad.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "before.broad.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "before.roof.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "before.roof.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "before.small.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "before.small.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "before.cool.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "before.cool.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "before.far.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "before.far.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "before.loft": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "before.tracer.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "before.tracer.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "before.plume": {
+     "state": "ok",
+     "v": [
+      0.18188033998012543,
+      0.03236197307705879,
+      0.016327038407325745,
+      0.0,
+      0.008246418088674545,
+      0.0,
+      0.016327038407325745,
+      0.03236197307705879
+     ],
+     "detail": ""
+    },
+    "shot.before": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T073929_dn_fire_weather_ArchBig_28708\\fire_weather_fire_weather_before.png",
+     "detail": ""
+    },
+    "hot0.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot0.bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot0.column": {
+     "state": "ok",
+     "v": 7.0624518394470215,
+     "detail": ""
+    },
+    "hot0.colx": {
+     "state": "ok",
+     "v": 8.759681701660156,
+     "detail": ""
+    },
+    "hot0.colz": {
+     "state": "ok",
+     "v": 43.5,
+     "detail": ""
+    },
+    "hot0.broad.wx": {
+     "state": "ok",
+     "v": [
+      4.724723815917969,
+      2.016256809234619,
+      2.73431396484375,
+      2.793654203414917
+     ],
+     "detail": ""
+    },
+    "hot0.broad.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      1.062744379043579,
+      -0.9285566210746765
+     ],
+     "detail": ""
+    },
+    "hot0.roof.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      2.724400758743286,
+      2.9413464069366455,
+      2.9244790077209473
+     ],
+     "detail": ""
+    },
+    "hot0.roof.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.03062213398516178,
+      0.26394152641296387,
+      -0.3020842969417572
+     ],
+     "detail": ""
+    },
+    "hot0.small.wx": {
+     "state": "ok",
+     "v": [
+      3.0521364212036133,
+      2.9534261226654053,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot0.small.wz": {
+     "state": "ok",
+     "v": [
+      0.017378821969032288,
+      0.011643443256616592,
+      0.048897549510002136,
+      -0.056130390614271164
+     ],
+     "detail": ""
+    },
+    "hot0.cool.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot0.cool.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot0.far.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot0.far.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot0.loft": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.06331280618906021,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot0.tracer.x": {
+     "state": "ok",
+     "v": 3.619037628173828,
+     "detail": ""
+    },
+    "hot0.tracer.z": {
+     "state": "ok",
+     "v": -0.722210705280304,
+     "detail": ""
+    },
+    "hot0.plume": {
+     "state": "ok",
+     "v": [
+      0.16357363760471344,
+      0.012943307869136333,
+      0.01090310513973236,
+      0.0,
+      0.008246418088674545,
+      0.0,
+      0.017434844747185707,
+      0.055014412850141525
+     ],
+     "detail": ""
+    },
+    "hot0.front": {
+     "state": "ok",
+     "v": 100.0,
+     "detail": ""
+    },
+    "hot0.ember.wx": {
+     "state": "ok",
+     "v": [
+      2.2203257083892822,
+      2.015618324279785,
+      1.8859566450119019,
+      1.8859566450119019,
+      2.015618324279785,
+      2.2203257083892822,
+      3.1392555236816406,
+      2.8607444763183594,
+      2.63085675239563,
+      2.5127036571502686,
+      3.179548978805542,
+      2.820451021194458,
+      2.531677007675171,
+      2.393956184387207,
+      3.7477598190307617,
+      4.1941375732421875,
+      4.753993034362793,
+      4.753993034362793,
+      4.1941375732421875,
+      3.7477598190307617
+     ],
+     "detail": ""
+    },
+    "hot0.ember.wz": {
+     "state": "ok",
+     "v": [
+      0.4872964024543762,
+      0.36914315819740295,
+      0.13925541937351227,
+      -0.13925541937351227,
+      -0.36914315819740295,
+      -0.4872964024543762,
+      -1.1140433549880981,
+      -1.1140433549880981,
+      -0.9843817353248596,
+      -0.779674232006073,
+      1.2568433284759521,
+      1.2568433284759521,
+      1.0927534103393555,
+      0.8484612703323364,
+      1.2462663650512695,
+      1.194137454032898,
+      0.5846643447875977,
+      -0.5846643447875977,
+      -1.194137454032898,
+      -1.2462663650512695
+     ],
+     "detail": ""
+    },
+    "hot0.ember.over": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot0.ember.dx": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot0.ember.dz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.hot0": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T073929_dn_fire_weather_ArchBig_28708\\fire_weather_fire_weather_hot0.png",
+     "detail": ""
+    },
+    "hot1.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot1.bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot1.column": {
+     "state": "ok",
+     "v": 30.39719581604004,
+     "detail": ""
+    },
+    "hot1.colx": {
+     "state": "ok",
+     "v": 10.091496467590332,
+     "detail": ""
+    },
+    "hot1.colz": {
+     "state": "ok",
+     "v": 43.5,
+     "detail": ""
+    },
+    "hot1.broad.wx": {
+     "state": "ok",
+     "v": [
+      6.2756876945495605,
+      0.5284870266914368,
+      2.7563955783843994,
+      2.691060781478882
+     ],
+     "detail": ""
+    },
+    "hot1.broad.wz": {
+     "state": "ok",
+     "v": [
+      0.6551375389099121,
+      0.308939129114151,
+      2.1924407482147217,
+      -2.471513032913208
+     ],
+     "detail": ""
+    },
+    "hot1.roof.wx": {
+     "state": "ok",
+     "v": [
+      4.580074310302734,
+      1.823440670967102,
+      2.855104446411133,
+      2.885746955871582
+     ],
+     "detail": ""
+    },
+    "hot1.roof.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      1.1591644287109375,
+      -1.028276801109314
+     ],
+     "detail": ""
+    },
+    "hot1.small.wx": {
+     "state": "ok",
+     "v": [
+      3.094956398010254,
+      2.9152274131774902,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot1.small.wz": {
+     "state": "ok",
+     "v": [
+      0.03165214881300926,
+      0.02119317278265953,
+      0.08901030570268631,
+      -0.10223972052335739
+     ],
+     "detail": ""
+    },
+    "hot1.cool.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot1.cool.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot1.far.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot1.far.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot1.loft": {
+     "state": "ok",
+     "v": [
+      0.37572547793388367,
+      0.07514509558677673,
+      0.10865338891744614,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot1.tracer.x": {
+     "state": "ok",
+     "v": 4.639124393463135,
+     "detail": ""
+    },
+    "hot1.tracer.z": {
+     "state": "ok",
+     "v": -1.4049638509750366,
+     "detail": ""
+    },
+    "hot1.plume": {
+     "state": "ok",
+     "v": [
+      0.11269868910312653,
+      0.0036037543322890997,
+      0.008246418088674545,
+      0.0,
+      0.008246418088674545,
+      0.0,
+      0.01504023838788271,
+      0.05582369491457939
+     ],
+     "detail": ""
+    },
+    "hot1.front": {
+     "state": "ok",
+     "v": 172.0,
+     "detail": ""
+    },
+    "hot1.ember.wx": {
+     "state": "ok",
+     "v": [
+      1.3608756065368652,
+      0.8374261856079102,
+      0.38940954208374023,
+      0.20461364090442657,
+      0.38940954208374023,
+      0.8374261856079102,
+      3.745882987976074,
+      3.0,
+      2.254117012023926,
+      1.764243483543396,
+      3.5912997722625732,
+      3.0,
+      2.4087002277374268,
+      1.9992260932922363,
+      4.517019271850586,
+      5.24901008605957,
+      6.148687839508057,
+      6.655741214752197,
+      6.148687839508057,
+      5.24901008605957
+     ],
+     "detail": ""
+    },
+    "hot1.ember.wz": {
+     "state": "ok",
+     "v": [
+      1.4049638509750366,
+      1.235756516456604,
+      0.7458829879760742,
+      0.0,
+      -0.7458829879760742,
+      -1.235756516456604,
+      -2.6105904579162598,
+      -2.79538631439209,
+      -2.6105904579162598,
+      -2.16257381439209,
+      2.365199327468872,
+      2.508601427078247,
+      2.365199327468872,
+      2.0015478134155273,
+      2.275528907775879,
+      2.249009847640991,
+      1.5743438005447388,
+      0.0,
+      -1.5743438005447388,
+      -2.249009847640991
+     ],
+     "detail": ""
+    },
+    "hot1.ember.over": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot1.ember.dx": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot1.ember.dz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.hot1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T073929_dn_fire_weather_ArchBig_28708\\fire_weather_fire_weather_hot1.png",
+     "detail": ""
+    },
+    "hot2.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot2.bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot2.column": {
+     "state": "ok",
+     "v": 56.064918518066406,
+     "detail": ""
+    },
+    "hot2.colx": {
+     "state": "ok",
+     "v": 10.911048889160156,
+     "detail": ""
+    },
+    "hot2.colz": {
+     "state": "ok",
+     "v": 43.5,
+     "detail": ""
+    },
+    "hot2.broad.wx": {
+     "state": "ok",
+     "v": [
+      6.551855087280273,
+      -0.22575034201145172,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot2.broad.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      2.8996455669403076,
+      -2.573540687561035
+     ],
+     "detail": ""
+    },
+    "hot2.roof.wx": {
+     "state": "ok",
+     "v": [
+      5.0425262451171875,
+      1.145003080368042,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot2.roof.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      1.6674673557281494,
+      -1.4799377918243408
+     ],
+     "detail": ""
+    },
+    "hot2.small.wx": {
+     "state": "ok",
+     "v": [
+      3.1217470169067383,
+      2.891329288482666,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot2.small.wz": {
+     "state": "ok",
+     "v": [
+      0.04058230668306351,
+      0.02716769650578499,
+      0.11410592496395111,
+      -0.13108839094638824
+     ],
+     "detail": ""
+    },
+    "hot2.cool.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "hot2.cool.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot2.far.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "hot2.far.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "hot2.loft": {
+     "state": "ok",
+     "v": [
+      0.6322129368782043,
+      0.1264425814151764,
+      0.1413159966468811,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot2.tracer.x": {
+     "state": "ok",
+     "v": 4.536718368530273,
+     "detail": ""
+    },
+    "hot2.tracer.z": {
+     "state": "ok",
+     "v": -1.3446284532546997,
+     "detail": ""
+    },
+    "hot2.plume": {
+     "state": "ok",
+     "v": [
+      0.1054583415389061,
+      0.0033589601516723633,
+      0.008246418088674545,
+      0.0,
+      0.008246418088674545,
+      0.0,
+      0.015184576623141766,
+      0.052884291857481
+     ],
+     "detail": ""
+    },
+    "hot2.front": {
+     "state": "ok",
+     "v": 196.0,
+     "detail": ""
+    },
+    "hot2.ember.wx": {
+     "state": "ok",
+     "v": [
+      0.7248942255973816,
+      0.029690979048609734,
+      -0.47690629959106445,
+      -0.47690629959106445,
+      0.029690979048609734,
+      0.7248942255973816,
+      3.955843448638916,
+      3.3571386337280273,
+      2.6428613662719727,
+      2.044156551361084,
+      4.191583633422852,
+      3.4529125690460205,
+      2.5470874309539795,
+      1.8084162473678589,
+      5.264562129974365,
+      6.09296178817749,
+      6.770988941192627,
+      6.770988941192627,
+      6.09296178817749,
+      5.264562129974365
+     ],
+     "detail": ""
+    },
+    "hot2.ember.wz": {
+     "state": "ok",
+     "v": [
+      1.8959214687347412,
+      1.4851545095443726,
+      0.5794844031333923,
+      -0.5794844031333923,
+      -1.4851545095443726,
+      -1.8959214687347412,
+      -2.5489158630371094,
+      -2.8571083545684814,
+      -2.8571083545684814,
+      -2.5489158630371094,
+      2.780362129211426,
+      3.1703872680664062,
+      3.1703872680664062,
+      2.780362129211426,
+      2.2645623683929443,
+      1.8557772636413574,
+      0.7541977763175964,
+      -0.7541977763175964,
+      -1.8557772636413574,
+      -2.2645623683929443
+     ],
+     "detail": ""
+    },
+    "hot2.ember.over": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot2.ember.dx": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "hot2.ember.dz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "shot.hot2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T073929_dn_fire_weather_ArchBig_28708\\fire_weather_fire_weather_hot2.png",
+     "detail": ""
+    },
+    "cool.strength": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "cool.bearing": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.column": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.colx": {
+     "state": "ok",
+     "v": 15.0,
+     "detail": ""
+    },
+    "cool.colz": {
+     "state": "ok",
+     "v": 43.5,
+     "detail": ""
+    },
+    "cool.broad.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "cool.broad.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.roof.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "cool.roof.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.small.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "cool.small.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.cool.wx": {
+     "state": "ok",
+     "v": [
+      3.0,
+      3.0,
+      3.0,
+      3.0
+     ],
+     "detail": ""
+    },
+    "cool.cool.wz": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.far.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "cool.far.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.loft": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "cool.tracer.x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "cool.tracer.z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "cool.plume": {
+     "state": "ok",
+     "v": [
+      0.18487140536308289,
+      0.0333416610956192,
+      0.016327038407325745,
+      0.0,
+      0.008246418088674545,
+      0.0,
+      0.016327038407325745,
+      0.0333416610956192
+     ],
+     "detail": ""
+    },
+    "cool.burned": {
+     "state": "ok",
+     "v": [
+      2900.0,
+      2900.0,
+      2520.0
+     ],
+     "detail": ""
+    },
+    "shot.cool": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T073929_dn_fire_weather_ArchBig_28708\\fire_weather_fire_weather_cool.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_background",
+     "verdict": "PASS",
+     "text": "the steady background wind blows before and through the fire -- read [3.0, 3.0, 3.0, 3.0]"
+    },
+    {
+     "id": "staged_broad_front",
+     "verdict": "PASS",
+     "text": "the front is broad: frontCellCount reaches the 12-cell ignition line in a hot sample -- read [100.0, 172.0, 196.0]"
+    },
+    {
+     "id": "staged_arms_burned",
+     "verdict": "PASS",
+     "text": "the broad, roofed and small patches burned (burnedTick at each centre >= 0) -- read [[2900.0, 2900.0, 2520.0]]"
+    },
+    {
+     "id": "staged_roof",
+     "verdict": "PASS",
+     "text": "the roofed arm stands under a roof (roofGrid at its centre names a roof) -- read [\"RoofConstructed\"]"
+    },
+    {
+     "id": "staged_cool_smokes",
+     "verdict": "PASS",
+     "text": "the cool source emits smoke over its cell -- read [0.08696112781763077]"
+    },
+    {
+     "id": "before_no_draw",
+     "verdict": "PASS",
+     "text": "before ignition every broad near reader reads the background (deviation <= 1/10 of it) -- read [3.0, 0.0, [3.0, 3.0, 3.0, 3.0], [0.0, 0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "column_lofts",
+     "verdict": "PASS",
+     "text": "the broad front raises a column (columnStrength > 0, broad loft > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0...."
+    },
+    {
+     "id": "column_coherent",
+     "verdict": "PASS",
+     "text": "the column's centre stands over the broad patch (grown by the 3-cell reader distance) -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 8.759681701660156, 10.091496467590332, 10.911048889160156, 43.5, 43.5, 43.5]"
+    },
+    {
+     "id": "inflow_broad_W",
+     "verdict": "PASS",
+     "text": "the W near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "inflow_broad_E",
+     "verdict": "PASS",
+     "text": "the E near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "inflow_broad_S",
+     "verdict": "PASS",
+     "text": "the S near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "inflow_broad_N",
+     "verdict": "PASS",
+     "text": "the N near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "far_background_hot",
+     "verdict": "PASS",
+     "text": "the far reader keeps the background bearing and strength at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "far_background_cool",
+     "verdict": "PASS",
+     "text": "the far reader keeps the background when the front has cooled -- read [3.0, 0.0, 3.0, 0.0]"
+    },
+    {
+     "id": "draw_weakens",
+     "verdict": "PASS",
+     "text": "the broad loft is weaker when cool than at peak (cool < max over the hot samples) -- read [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614, 0.0], [0.6322129368782043, 0.126442..."
+    },
+    {
+     "id": "near_returns",
+     "verdict": "PASS",
+     "text": "every broad near reader deviates less from the background when cool than at peak -- read [3.0, 0.0, [3.0, 3.0, 3.0, 3.0], [0.0, 0.0, 0.0, 0.0], 7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.7247238159179..."
+    },
+    {
+     "id": "small_smaller_loft",
+     "verdict": "PASS",
+     "text": "the small fire lofts less than the broad front at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614..."
+    },
+    {
+     "id": "roof_damps_loft",
+     "verdict": "PASS",
+     "text": "the roofed patch lofts less than the open broad front at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614..."
+    },
+    {
+     "id": "small_draws_less",
+     "verdict": "PASS",
+     "text": "the small arm's mean draw over its 4 readers is less than the broad's -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "roof_draws_less",
+     "verdict": "PASS",
+     "text": "the roof arm's mean draw over its 4 readers is less than the broad's -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341..."
+    },
+    {
+     "id": "cool_no_loft",
+     "verdict": "PASS",
+     "text": "the cool smoke source raises no loft at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614..."
+    },
+    {
+     "id": "cool_no_inflow",
+     "verdict": "PASS",
+     "text": "the cool source's readers read the background (deviation <= 1/10 of it) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [3.0, 3.0, 3.0, 3.0], [3.0, 3.0, 3.0, 3.0], [3.0, 3.0, 3.0, 3.0], [0.0..."
+    },
+    {
+     "id": "smoke_follows_flow",
+     "verdict": "PASS",
+     "text": "the tracer plume heads along the measured local flow (within one quarter) -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.16357363760471344, 0.012943307869136333, 0.01090310513973236, 0.0, 0.008246418088674545, 0.0, 0.0..."
+    },
+    {
+     "id": "smoke_bends_toward_heat",
+     "verdict": "PASS",
+     "text": "the tracer plume heads closer to the fire at peak than before ignition -- read [[0.18188033998012543, 0.03236197307705879, 0.016327038407325745, 0.0, 0.008246418088674545, 0.0, 0.016327038407325745, 0.03236197307705879], 7.0624518394470215..."
+    },
+    {
+     "id": "flow_bends_at_tracer",
+     "verdict": "PASS",
+     "text": "the tracer's local flow is drawn toward the fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 3.619037628173828, 4.639124393463135, 4.536718368530273, -0.7222107052..."
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

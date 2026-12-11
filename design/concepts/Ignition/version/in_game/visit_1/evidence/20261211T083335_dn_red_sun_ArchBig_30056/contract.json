@@ -1,0 +1,53 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_red_sun: sc_red_sun: the sky and lit water warm toward red as the pall thickens and clear as it disperses",
+ "exposure": {
+  "cmp": [
+   {
+    "of": "red_sun_stub",
+    "p": "value.state",
+    "path": "positionInt"
+   },
+   "==",
+   "ok"
+  ]
+ },
+ "forbidden": {
+  "cmp": [
+   {
+    "of": "red_sun_stub",
+    "p": "value.state",
+    "path": "positionInt"
+   },
+   "==",
+   "gone"
+  ]
+ },
+ "kind": "A",
+ "request": "run_2dd538207b",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     9123
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "red_sun_stub",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-e30234fcac89"
+}

@@ -1,0 +1,193 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_fire_rules: sc_foam_path_through_fire: sprayer carrier foams a way through live fire to do an ordered job and returns unburned; sc_fire_sense: person steps clear of nearby fire on their side of a wall and hungry colonist eats before fire duty; sc_fire_start_mark: three large fires with distinct causes each leave a selectable fire-start mark naming what lit it",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "foam_path_through_fire_carrier",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_stepper",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_walled",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_hungry",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_start_mark_wind",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "foam_path_through_fire_carrier",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_stepper",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_walled",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_hungry",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_start_mark_wind",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_feeb4ecf6e",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     1953
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "foam_path_through_fire_carrier",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_stepper",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_walled",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_sense_hungry",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_start_mark_wind",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-4dd1d18ca804"
+}

@@ -1,0 +1,94 @@
+{
+ "allowed_miss": false,
+ "claim": "all Ignition effects off: vanilla fire, orders and equipment keep working, no effect shows",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "stone[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "stone[6]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "stone[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "stone[6]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_20b7ec172d",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     2882
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "stone[0]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "stone[6]",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-77ffb826cf0f"
+}

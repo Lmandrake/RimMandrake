@@ -1,0 +1,94 @@
+{
+ "allowed_miss": false,
+ "claim": "dn_fire_edge: sc_fire_edge: grass fire spreads downwind and stops at wet, bare and spent breaks",
+ "exposure": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "forbidden": {
+  "any": [
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "gone"
+    ]
+   }
+  ]
+ },
+ "kind": "A",
+ "request": "run_9091092a99",
+ "success": {
+  "all": [
+   {
+    "cmp": [
+     {
+      "p": "game.tick"
+     },
+     ">=",
+     11323
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_a",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   },
+   {
+    "cmp": [
+     {
+      "of": "fire_edge_stub_b",
+      "p": "value.state",
+      "path": "positionInt"
+     },
+     "==",
+     "ok"
+    ]
+   }
+  ]
+ },
+ "version": "contract-6bf7fd37faff"
+}

@@ -1,0 +1,452 @@
+[
+ {
+  "id": "sc_plumes:staged_fuel",
+  "text": "the campfire has fuel -- read [20.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_materials",
+  "text": "tar smoke reads material Tar at the tar source and grass smoke reads Grass at the lit patch -- read [1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_banks",
+  "text": "both weather banks stand at +150 -- read [0.11999217420816422, 0.11999217420816422]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_under_deck",
+  "text": "both decks hold under-deck smoke over the common source -- read [0.13075119256973267, 0.1256161630153656]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_roofs",
+  "text": "both rooms' roofs were laid -- read [true, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_ports",
+  "text": "the doorway is an open port and the shut door a shut port -- read [1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_shut_exposed",
+  "text": "the shut room's door faces the bank (smoke in front of it at +1200) -- read [0.08763008564710617]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_door_forbidden",
+  "text": "the shut door carries the player's forbid at +150 and +2700 (no colonist paths through it) -- read [true, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:staged_door_unopened",
+  "text": "no pawn approached or passed the shut door before +2700 (its last friendly touch is still -9999) -- read [-9999.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:campfire_downwind_ord",
+  "text": "the campfire ring's heading lies within a quarter of the lane flow (ord) -- read [[0.07890342175960541, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01667082868516445], 3.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:campfire_downwind_turned",
+  "text": "the campfire ring's heading lies within a quarter of the lane flow (turned) -- read [[0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0], 1.8369701465288538e-16, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:plume_turns",
+  "text": "the ring heading moves by more than two eighths with the wind turn -- read [[0.07890342175960541, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01667082868516445], [0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:campfire_thins",
+  "text": "the campfire plume thins downwind: 2 cells > 6 cells > 0 -- read [0.09243570268154144, 0.05140739679336548]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:grass_thinner_than_tar",
+  "text": "grass smoke reads thinner than tar smoke at matched distance and time -- read [0.07524494081735611, 0.13131070137023926]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:bank_travels",
+  "text": "the weather bank's centroid moves within a quarter of the measured lane flow -- read [[0.0, 0.0016910347621887922, 0.009154905565083027, 0.024564998224377632, 0.039536502212285995, 0.039412107318639755, 0.025038955733180046, 0.010254483669996262...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:bank_reaches_doorway",
+  "text": "the bank reaches the open doorway -- read [0.09286612272262573]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:open_room_rises",
+  "text": "the open room's middle rises from +150 to +1200 -- read [0.0, 0.01816951110959053]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:open_room_breath",
+  "text": "the open room's breathing-height read is positive at +1200 -- read [0.01816951110959053]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:shut_room_clean",
+  "text": "the shut room's middle reads no smoke and no hazard at +1200 and +2700 -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:grate_passes",
+  "text": "smoke passes the grate: positive above it -- read [0.06435471028089523]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:grate_agrees",
+  "text": "above the grate the breathing-height hazard is positive with the drawn smoke -- read [0.06435471028089523, 0.06435471028089523]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:solid_blocks",
+  "text": "nothing above the solid deck's centre: smoke 0 and hazard 0 -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_plumes:draw_hazard_agree",
+  "text": "around the turned plume, a ring cell has drawn smoke exactly where it charges a hazard -- read [[0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0], [0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_stacks",
+  "text": "the marked stacks have their counts (A, B, C, R, S1, S2) -- read [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_seedling",
+  "text": "the potato is a very small seedling (less than a quarter grown, the growth a player reads) and the bush is a low plant with its own show-through depth -- read [0.15000000596046448, 0.550000011920929]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sand",
+  "text": "each sand fixture buried its meal in one Moving Dunes cache (P2) -- read [[\"thing:RM_Dunes_BuriedCache66818\"], [\"thing:RM_Dunes_BuriedCache66821\"], [], []]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_shovel_in_pack",
+  "text": "the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets him clear sand -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_overlap",
+  "text": "ash really lies over S2's sand cache (P2) -- read [0.02055124193429947]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_clear_ended",
+  "text": "the sweeper's sand clear of S2 had ended when K4 read it (his job is no longer ClearSnow) -- read [\"Wait_MaintainPosture\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_ended_K1",
+  "text": "the sweeper's ash sweep had ended when K1 read it (his job is no longer RM_SweepAsh) -- read [\"Wait_MaintainPosture\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_ended_K2",
+  "text": "the sweeper's ash sweep had ended when K2 read it (his job is no longer RM_SweepAsh) -- read [\"GotoWander\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_ended_K3",
+  "text": "the sweeper's ash sweep had ended when K3 read it (his job is no longer RM_SweepAsh) -- read [\"Wait_Wander\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_started_K1",
+  "text": "the K1 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_started_K2",
+  "text": "the K2 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_sweep_started_K3",
+  "text": "the K3 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_clear_started",
+  "text": "the K4 sand clear order started the clear (his job read at once after the order is ClearSnow) -- read [\"ClearSnow\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:staged_matched_plants",
+  "text": "grass and seedling lie under matched ash (depths within one eighth of each other, P3) -- read [0.08496163040399551, 0.08617201447486877]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:drift_east",
+  "text": "before the turn ash lands downwind: the east ring's mean beats the west's and the north's -- read [[0.23340074717998505, 0.15836197137832642, 0.10087360441684723], [0.0, 0.0, 0.0], [3.23913764077588e-06, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:drift_turns",
+  "text": "after the turn the north ring gains more than the south ring and more than the east ring -- read [[3.23913764077588e-06, 0.0, 0.0], [0.521453857421875, 0.36163991689682007, 0.2364804446697235], [3.23913764077588e-06, 0.0, 0.0], [4.244319825374987e-06, 0.0, ...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:roof_lane_clear_P1",
+  "text": "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P1) -- read [[0.0, 0.0, 0.0], [0.06046464294195175, 0.04931280389428139, 0.037625715136528015]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:roof_lane_clear_P2",
+  "text": "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P2) -- read [[0.0, 0.0, 0.0], [0.07651443034410477, 0.062012024223804474, 0.04717082157731056]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:mound_marks_A",
+  "text": "one visible mound marks A: its contentIds hold A's ThingID and A is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache77342\"], [\"Steel66812\"], [], 66812.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:mound_marks_B",
+  "text": "one visible mound marks B: its contentIds hold B's ThingID and B is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache78169\"], [\"WoodLog66813\"], [], 66813.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:mound_marks_C",
+  "text": "one visible mound marks C: its contentIds hold C's ThingID and C is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache72097\"], [\"ComponentIndustrial66814\"], [], 66814.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:covered_no_mound",
+  "text": "no mound by the roofed stack R, which still lies loose there (control, P3) -- read [[], [\"thing:Steel66815\"], 66815.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:ash_slows",
+  "text": "ash on A's path adds path cost; a clean cell adds none (P3) -- read [12.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:grass_shows",
+  "text": "ordinary ash leaves the grass visible (P3) -- read [0.08496163040399551, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:seedling_hidden",
+  "text": "the same ash covers the very small seedling (P3) -- read [true, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:bush_hidden_deep",
+  "text": "deeper ash (more than at the grass) hides the bush (P3) -- read [true, 0.7950025200843811, 0.08496163040399551]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:bush_alive",
+  "text": "the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain -- read [[\"thing:Plant_Bush66810\"], [\"thing:Plant_Bush66810\"]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:bush_reappears",
+  "text": "the bush shows again once the rain has lowered the ash -- read [false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:sweep_recovers_A",
+  "text": "sweeping recovers A: no mound, the same ThingID loose once, the same count -- read [[], [\"thing:Steel66812\"], 1.0, 66812.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:sweep_restores_travel",
+  "text": "after the sweep A's cell adds no ash path cost -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:dry_control_C",
+  "text": "the untouched marked stack C stays buried under its mound after A's sweep (control) -- read [[\"thing:RM_Dunes_BuriedCache72097\"], [\"ComponentIndustrial66814\"], [], 66814.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:B_waits_for_rain",
+  "text": "B, not yet cleared, stays buried under its mound after A's sweep -- read [[\"thing:RM_Dunes_BuriedCache78169\"], [\"WoodLog66813\"], [], 66813.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:rain_recovers_B",
+  "text": "rain recovers B: no mound, the same ThingID loose once, the same count -- read [[], [\"thing:WoodLog66813\"], 1.0, 66813.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:rain_restores_travel",
+  "text": "after the rain B's cell adds no ash path cost -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:once_A",
+  "text": "the rain neither duplicates nor removes the recovered A -- read [[\"thing:Steel66812\"], 66812.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:sand_keeps_S2",
+  "text": "sweeping the ash over S2 clears the ash but leaves the sand cache hidden and the meal buried -- read [[\"thing:RM_Dunes_BuriedCache66818\"], [], 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:sand_reveals_S2",
+  "text": "clearing S2's sand gives the same meal exactly once and no mound -- read [[], [], [\"thing:MealSurvivalPack66816\"], 1.0, 66816.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_ash:no_sand_payload_K3",
+  "text": "sweeping ash does not open, copy or consume the sand-only cache S1, nor make a mound -- read [[\"thing:RM_Dunes_BuriedCache66821\"], [], []]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:staged_payload",
+  "text": "the marked stack is there with its count -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:staged_exposed",
+  "text": "the crew is really exposed when the order is given (lung dose above 0 for both, O) -- read [0.0009556093136779964, 0.0011169036151841283]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:staged_front_at_break",
+  "text": "the fire reached the break (a cell of the bank's last column burned by END) -- read [[5920.0, 5560.0, 5210.0, 4850.0, 4500.0, 4140.0, 3780.0, 3580.0, 3750.0, 3880.0, 4000.0, 4130.0, 4250.0, 4370.0, 4500.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:ran_east",
+  "text": "before the turn the lit cells lie east of the ignition more than north or south of it (P1) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:turned_north",
+  "text": "after the turn the newly lit cells lie north of the earlier lit cells more than east of them (P2) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:front_continues",
+  "text": "the same front still has cells at P1 and P2 -- read [133.0, 382.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:footprint_spent",
+  "text": "every cell burned by P1 keeps its burn tick at P2 and END (the spent footprint does not reburn) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:break_holds",
+  "text": "the break holds: no cell of the far bank burns (END) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:smoke_follows_P1",
+  "text": "before the turn the east probes read more smoke than the north probes (P1) -- read [[0.15764495730400085, 0.11005894094705582, 0.03520650044083595], [0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:smoke_follows_P2",
+  "text": "after the turn the north probes read more smoke than the east probes (P2) -- read [[0.002438223222270608, 0.002323270309716463, 0.0024371303152292967], [2.148282289505005, 2.561955690383911, 2.04885196685791]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:plume_carries_P2",
+  "text": "the turned plume carries the fire's smoke out: the north probes read at least a tenth of the densest smoke over the bank (P2) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.0, 0.005058076698333025, 0.020492589101195335, 0.046202681958675385, 0.08373996615409851, 0.109800...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:crew_no_collapse_A",
+  "text": "crew A never collapses (lastStage below 4 at every sample) -- read [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:crew_sheltered_A",
+  "text": "crew A ends inside its refuge and Mobile (END) -- read [[28, 22], \"Mobile\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:crew_no_collapse_B",
+  "text": "crew B never collapses (lastStage below 4 at every sample) -- read [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:crew_sheltered_B",
+  "text": "crew B ends inside its refuge and Mobile (END) -- read [[28, 8], \"Mobile\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:shut_entry_detour",
+  "text": "with its clean entry shut, B reaches the refuge through its far door: seen east of the refuge before it is first inside, and later than A -- read [[11, 24], [12, 23], [14, 22], [16, 22], [18, 22], [20, 22], [22, 22], [24, 22], [25, 21], [25, 21], [25, 21], [25, 21], [27, 21], [28, 22], [28, 22], [28, 22],...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:refuge_clear_P1",
+  "text": "both refuges read under an eighth of the plume probes' mean smoke inside (P1) -- read [[0.15764495730400085, 0.11005894094705582, 0.03520650044083595], [0.0, 0.0], [0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:refuge_clear_P2",
+  "text": "both refuges read under an eighth of the plume probes' mean smoke inside (P2) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.009095791727304459, 0.009095791727304459], [0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:refuge_clear_T",
+  "text": "both refuges read under an eighth of the plume probes' mean smoke inside (T) -- read [[2.710468053817749, 2.7605552673339844, 2.677793025970459], [0.008079830557107925, 0.008079830557107925], [0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:refuge_clear_END",
+  "text": "both refuges still read under an eighth of the plume's smoke at P2 (END) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.005338206887245178, 0.005338206887245178], [0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:no_invented_tar",
+  "text": "before its declaration the tar cell has no tar smoke, no burn and no ember -- read [-1.0, -1.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:tar_declared",
+  "text": "once declared, the tar source's smoke reads as tar (T) -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:native_loop",
+  "text": "the lighter is still Mobile after the fire (END) -- read [\"Mobile\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:mound_marks_payload",
+  "text": "one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the map (END) -- read [[\"thing:RM_Dunes_BuriedCache78170\"], [\"Steel67227\"], [], 67227.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:staged_sweep_started",
+  "text": "the lighter starts the RM_SweepAsh order -- read [\"RM_SweepAsh\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_whole_fire:sweep_recovers_payload",
+  "text": "the sweep recovers the same stack once with the same count, and no mound (SW) -- read [[], [\"thing:Steel67227\"], 1.0, 67227.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_incoming_fire_upwind:upwind_east_wind",
+  "text": "in east wind, Patch A took on its west upwind edge and the warning points at it (S1) -- read [71.0, 65.0, 71.0, 65.0, 65, 55, [-1.0, -1.0, -1.0, 650.0, 312.0, 650.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_incoming_fire_upwind:blocked_upwind_waits",
+  "text": "Patch B with a bare upwind edge waited and never lit downwind fuel (S1) -- read [2.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1....",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_incoming_fire_upwind:turned_wind_north_upwind",
+  "text": "after wind turned north, Patch C took on its south upwind edge and warning points at it (S2) -- read [75.0, 75.0, 75.0, 75.0, 65, 55, [-1.0, -1.0, -1.0, 2390.0, 2052.0, 2390.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ }
+]

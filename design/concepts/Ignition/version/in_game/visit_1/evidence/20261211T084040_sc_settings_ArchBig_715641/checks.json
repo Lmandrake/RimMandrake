@@ -1,0 +1,82 @@
+[
+ {
+  "id": "staged_overlay",
+  "text": "the switches no live plant leaves on read off -- read [false, false, false, false, false, false, false, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "staged_campfire",
+  "text": "the campfire has fuel -- read [19.960174560546875]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "staged_stove",
+  "text": "the stove is powered by the cell beside it before anything is lit (the scene waits for the net, up to 25200 ticks; the second reading is the wait) -- read [true, 180]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "vanilla_fire_burns",
+  "text": "the flame-lit wooden wall keeps losing hit points -- read [178.0, 142.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "campfire_burns",
+  "text": "the campfire's fuel falls -- read [19.960174560546875, 19.551963806152344]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "orders_work",
+  "text": "the colonist runs the player-ordered Wait job at every sample -- read [\"Wait\", \"Wait\", \"Wait\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "equipment_usable",
+  "text": "the electric stove is still powered -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "embers_off",
+  "text": "no ember flight was launched during the scene (emberLaunched counts since load: the scene reads its own rise) -- read [3.0, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "weather_off",
+  "text": "no fire-weather column stands over the fire -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "hot_wall_off",
+  "text": "the granite wall beside the fire has no far-face heat -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "smoke_off",
+  "text": "no head-height smoke around the fire -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "air_harmless",
+  "text": "the colonist beside the fire has no lung dose and an unchanged Sight factor -- read [0.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "shimmer_off",
+  "text": "no shimmer over the campfire or the working stove -- read [[0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "residue_off",
+  "text": "no ash on the burning logs' cells and no soot around the fire -- read [[0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sky_off",
+  "text": "the sky is not tinted -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "blast_off",
+  "text": "the hot blast adds no handled notice, lays no soot and does not light the hay -- read [0.0, 0.0, 0.0, -1.0]",
+  "verdict": "PASS"
+ }
+]

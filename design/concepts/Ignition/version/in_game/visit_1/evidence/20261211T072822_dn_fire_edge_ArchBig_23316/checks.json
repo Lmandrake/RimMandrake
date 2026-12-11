@@ -1,0 +1,142 @@
+[
+ {
+  "id": "sc_fire_edge:staged_weather",
+  "text": "the script gave true calm, then ordinary wind, then a stronger gale -- read [true, 3.0, 18.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_lanes_lit",
+  "text": "every lane's starting fire stood (litTick >= 0 at each ignition cell) -- read [[2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0], 310.0, 6010.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_spent_burned",
+  "text": "the spent band burned out before its gaps were re-grassed -- read [[2220.0, 2530.0, 2220.0, 2530.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_strip_cut",
+  "text": "the crew cut the bare strip by ordinary work (the cut plant is gone) -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_foam_popped",
+  "text": "the vanilla foam popper went off (it is gone) -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_native_dry_lit",
+  "text": "the free-standing native source lit its dry neighbour (spread happened) -- read [[320.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_turn_unlit",
+  "text": "the turn field stood unlit until its own ignition -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:staged_turn_fuel_left",
+  "text": "fuel was left east of the head at the turn (the east probes were not all lit) -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:foil_crosses",
+  "text": "the dry foil carries the front through x32-33 and beyond (not a dead source) -- read [[3610.0, 3730.0], [3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 3980.0, 4110.0, 4230.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:wet_holds",
+  "text": "the wet break does not burn and no direct spread passes it -- read [[-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:bare_holds",
+  "text": "the bare break stops direct spread -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:spent_holds",
+  "text": "the spent (burned) band stops direct spread -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:foam_holds",
+  "text": "vanilla foam brakes the exposed grass: no direct spread past the foam -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:crew_water_job",
+  "text": "the crew's water order runs as the supported job (curJob RM_WetGround) -- read [\"RM_WetGround\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:crew_wet_holds",
+  "text": "the crew-wetted strip does not burn and holds the front -- read [-1.0, [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], 1]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:crew_bare_holds",
+  "text": "the crew-cut strip holds the front -- read [[-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], 1]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:twin_crosses",
+  "text": "the same edge continues across the identical untreated strip -- read [3610.0, [3730.0, 3860.0, 3980.0, 4110.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:spread_ember_apart",
+  "text": "every lit cell beyond a break records exactly one of direct spread and ember lighting -- read [[3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 3980.0, 4110.0, 4230.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 39...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:gale_cuts_window",
+  "text": "the gale front covers 10 cells faster than the ordinary front -- read [6010.0, 6110.0, 2110.0, 3360.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:calm_moderates",
+  "text": "in calm the front covers 2 cells slower than the ordinary front downwind -- read [310.0, 930.0, 930.0, 2110.0, 2360.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:calm_even",
+  "text": "in calm the front has no head: neither side reaches 2 cells twice as fast as the other -- read [310.0, 930.0, 930.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:native_free_wet_holds",
+  "text": "the free-standing vanilla fire does not light its wet neighbour -- read [[320.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:burn_selects_upwind",
+  "text": "the Burn lights the eligible upwind block first -- read [[2690.0, 2650.0, 2780.0, 2352.0, 2480.0, 2610.0, 2690.0, 2650.0, 2780.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:burn_waits_blocked",
+  "text": "with the upwind entry absent in wind the Burn waits (no block lit by +5900) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:burn_calm_alternate",
+  "text": "in calm the Burn starts on the alternate (downwind-only) fuel -- read [[552.0, 860.0, 1170.0, 860.0, 990.0, 1300.0, 1170.0, 1300.0, 1430.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:downwind_fastest",
+  "text": "the head runs downwind: 3 cells east is reached before 3 cells west, north and south -- read [[8390.0, 9450.0, 9010.0, 9010.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:turn_head_before",
+  "text": "before the turn (unchanged wind) the north flank does not become head: east > north -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0], [8810.0, 8980.0, 9150.0, 9320.0, 9490.0, -1.0, -1...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_edge:flank_becomes_head",
+  "text": "after the turn the former north flank gains more than the old head -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0], [8810.0, 8980.0, 9150.0, 9320.0, 9490.0, -1.0, -1...",
+  "verdict": "PASS"
+ }
+]

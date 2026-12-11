@@ -94,9 +94,22 @@ def collect(s, rd):
 def _load_handoff_guard():
     # Use a private module instance so collecting gone()'s rows has no effect
     # on the Explosive Knockback selftest or on the other trial readers.
-    spec = util.spec_from_file_location("ignition_ek_handoff_guard", HANDOFF_GUARD)
-    guard = util.module_from_spec(spec)
-    spec.loader.exec_module(guard)
+    # The guard module imports fcntl at its top for its kernel half (a WSL build lock). The live scene runs under Windows
+    # python.exe, which has no fcntl: the import raised ModuleNotFoundError and left one_blast_smoke unread (Ignition visit 1,
+    # 2026-12-11). gone() reads files only and never locks, so a stand-in fcntl is lent for the load and taken back after.
+    lent = None
+    try:
+        import fcntl  # noqa: F401
+    except ImportError:
+        import types
+        lent = sys.modules["fcntl"] = types.ModuleType("fcntl")
+    try:
+        spec = util.spec_from_file_location("ignition_ek_handoff_guard", HANDOFF_GUARD)
+        guard = util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+    finally:
+        if lent is not None and sys.modules.get("fcntl") is lent:
+            del sys.modules["fcntl"]
     return guard
 
 

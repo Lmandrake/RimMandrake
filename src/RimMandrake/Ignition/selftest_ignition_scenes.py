@@ -597,6 +597,26 @@ class ReadingRegressions(unittest.TestCase):
                 row = next(r for r in effects.decide(readings) if r["id"] == "one_blast_smoke")
                 self.assertEqual(row["verdict"], expected)
 
+    def test_each_effect_once_guard_loads_without_fcntl(self):
+        """The live scene runs under Windows python.exe, which has no fcntl; Explosive Knockback's guard module imports
+        it at its top. Ignition visit 1 (2026-12-11): one_blast_smoke read ModuleNotFoundError. The guard must load and
+        its gone() must run with fcntl unavailable, and the stand-in must not stay in sys.modules."""
+        import sc_each_effect_once as effects
+        saved = sys.modules.get("fcntl", "absent")
+        sys.modules["fcntl"] = None          # a None entry makes `import fcntl` raise ImportError, as on Windows
+        try:
+            guard = effects._load_handoff_guard()
+            self.assertIs(sys.modules.get("fcntl"), None)
+            rows = {}
+            guard.line = lambda ok, ident, *a: rows.__setitem__(ident, ok)
+            guard.gone()
+            self.assertTrue({"G_CODE_GONE", "G_PLANTED_VANILLA_SMOKE", "G_DEFS_GONE", "G_ART_GONE"} <= rows.keys())
+        finally:
+            if saved == "absent":
+                sys.modules.pop("fcntl", None)
+            else:
+                sys.modules["fcntl"] = saved
+
     def test_blast_detects_wall_soot_leaking_within_radius(self):
         import sc_blast as blast
 

@@ -1,0 +1,5622 @@
+{
+ "scenario": "dn_turn_north",
+ "plant": null,
+ "clock": [
+  [
+   60,
+   "incoming_fire_upwind",
+   "resume"
+  ],
+  [
+   150,
+   "plumes",
+   "resume"
+  ],
+  [
+   300,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   450,
+   "plumes",
+   "resume"
+  ],
+  [
+   600,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   660,
+   "incoming_fire_upwind",
+   "resume"
+  ],
+  [
+   900,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1200,
+   "plumes",
+   "resume"
+  ],
+  [
+   1200,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1400,
+   "ash",
+   "resume"
+  ],
+  [
+   1400,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1500,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1530,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1560,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1590,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1620,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1650,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1680,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1710,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1740,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1770,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1800,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1800,
+   "incoming_fire_upwind",
+   "resume"
+  ],
+  [
+   1830,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1860,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1890,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1920,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1950,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   1980,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2010,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2040,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2070,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2100,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2130,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2160,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2190,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2220,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2250,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2280,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2310,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2340,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2370,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2400,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2400,
+   "incoming_fire_upwind",
+   "resume"
+  ],
+  [
+   2430,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2460,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2460,
+   "incoming_fire_upwind",
+   "resume"
+  ],
+  [
+   2490,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2520,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2550,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2580,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2600,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2610,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2640,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2670,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2700,
+   "plumes",
+   "resume"
+  ],
+  [
+   2700,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2730,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2760,
+   "plumes",
+   "resume"
+  ],
+  [
+   2760,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2790,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   2820,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   3000,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   3300,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   3600,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   3900,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   4200,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   4500,
+   "ash",
+   "resume"
+  ],
+  [
+   4500,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   4800,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   5100,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   5400,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   5700,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   6000,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   6300,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   6600,
+   "ash",
+   "resume"
+  ],
+  [
+   6600,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   6660,
+   "ash",
+   "resume"
+  ],
+  [
+   6720,
+   "ash",
+   "resume"
+  ],
+  [
+   6780,
+   "ash",
+   "resume"
+  ],
+  [
+   6840,
+   "ash",
+   "resume"
+  ],
+  [
+   6900,
+   "ash",
+   "resume"
+  ],
+  [
+   6900,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   6960,
+   "ash",
+   "resume"
+  ],
+  [
+   7020,
+   "ash",
+   "resume"
+  ],
+  [
+   7080,
+   "ash",
+   "resume"
+  ],
+  [
+   7140,
+   "ash",
+   "resume"
+  ],
+  [
+   7200,
+   "ash",
+   "resume"
+  ],
+  [
+   7200,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   7260,
+   "ash",
+   "resume"
+  ],
+  [
+   7320,
+   "ash",
+   "resume"
+  ],
+  [
+   7380,
+   "ash",
+   "resume"
+  ],
+  [
+   7440,
+   "ash",
+   "resume"
+  ],
+  [
+   7500,
+   "ash",
+   "resume"
+  ],
+  [
+   7500,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   7560,
+   "ash",
+   "resume"
+  ],
+  [
+   7620,
+   "ash",
+   "resume"
+  ],
+  [
+   7680,
+   "ash",
+   "resume"
+  ],
+  [
+   7740,
+   "ash",
+   "resume"
+  ],
+  [
+   7800,
+   "ash",
+   "resume"
+  ],
+  [
+   7800,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   7860,
+   "ash",
+   "resume"
+  ],
+  [
+   7860,
+   "whole_fire",
+   "resume"
+  ],
+  [
+   7920,
+   "ash",
+   "resume"
+  ],
+  [
+   7980,
+   "ash",
+   "resume"
+  ],
+  [
+   8040,
+   "ash",
+   "resume"
+  ],
+  [
+   8100,
+   "ash",
+   "resume"
+  ],
+  [
+   8160,
+   "ash",
+   "resume"
+  ],
+  [
+   8220,
+   "ash",
+   "resume"
+  ],
+  [
+   8280,
+   "ash",
+   "resume"
+  ],
+  [
+   8340,
+   "ash",
+   "resume"
+  ],
+  [
+   8400,
+   "ash",
+   "resume"
+  ],
+  [
+   8460,
+   "ash",
+   "resume"
+  ],
+  [
+   8520,
+   "ash",
+   "resume"
+  ],
+  [
+   8580,
+   "ash",
+   "resume"
+  ],
+  [
+   8640,
+   "ash",
+   "resume"
+  ],
+  [
+   8700,
+   "ash",
+   "resume"
+  ],
+  [
+   8760,
+   "ash",
+   "resume"
+  ],
+  [
+   8820,
+   "ash",
+   "resume"
+  ],
+  [
+   8880,
+   "ash",
+   "resume"
+  ],
+  [
+   8940,
+   "ash",
+   "resume"
+  ],
+  [
+   9000,
+   "ash",
+   "resume"
+  ],
+  [
+   9300,
+   "ash",
+   "resume"
+  ],
+  [
+   13800,
+   "ash",
+   "resume"
+  ],
+  [
+   13860,
+   "ash",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 13860,
+  "seconds": 327.61206221580505
+ },
+ "early_look": null,
+ "members": {
+  "sc_plumes": {
+   "bar": "plumes",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "camp.fuel": {
+     "state": "ok",
+     "v": 20.0,
+     "detail": ""
+    },
+    "roof_open": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "roof_shut": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "door.forbidden": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "bank.tE": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0016910347621887922,
+      0.009154905565083027,
+      0.024564998224377632,
+      0.039536502212285995,
+      0.039412107318639755,
+      0.025038955733180046,
+      0.010254483669996262,
+      0.0024598008021712303,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004044806119054556,
+      0.021465137600898743,
+      0.05712183937430382,
+      0.09087510406970978,
+      0.08929076790809631,
+      0.05588078498840332,
+      0.022599058225750923,
+      0.005329600535333157,
+      0.0009142874041572213,
+      0.0,
+      0.0,
+      0.0,
+      0.006259995047003031,
+      0.028526147827506065,
+      0.07571016997098923,
+      0.11999217420816422,
+      0.11733650416135788,
+      0.07305971533060074,
+      0.02941841445863247,
+      0.006896459963172674,
+      0.0011830804869532585,
+      0.0,
+      0.0,
+      0.0,
+      0.004044806119054556,
+      0.021465137600898743,
+      0.05712183937430382,
+      0.09087510406970978,
+      0.08929076790809631,
+      0.05588078498840332,
+      0.022599058225750923,
+      0.005329600535333157,
+      0.0009142874041572213,
+      0.0,
+      0.0,
+      0.0,
+      0.0016910347621887922,
+      0.009154905565083027,
+      0.024564998224377632,
+      0.039536502212285995,
+      0.039412107318639755,
+      0.025038955733180046,
+      0.010254483669996262,
+      0.0024598008021712303,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "bank_open.tE": {
+     "state": "ok",
+     "v": 0.11999217420816422,
+     "detail": ""
+    },
+    "bank_shut.tE": {
+     "state": "ok",
+     "v": 0.11999217420816422,
+     "detail": ""
+    },
+    "open.tE": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.tE": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\plumes_plumes_tE.png",
+     "detail": ""
+    },
+    "tar.material": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "grass.material": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "tar.sample": {
+     "state": "ok",
+     "v": 0.13131070137023926,
+     "detail": ""
+    },
+    "grass.sample": {
+     "state": "ok",
+     "v": 0.07524494081735611,
+     "detail": ""
+    },
+    "shot.tg": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\plumes_plumes_tg.png",
+     "detail": ""
+    },
+    "hold.lighter.at": {
+     "state": "ok",
+     "v": [
+      6,
+      3
+     ],
+     "detail": ""
+    },
+    "ord.ring": {
+     "state": "ok",
+     "v": [
+      0.07890342175960541,
+      0.01667082868516445,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01667082868516445
+     ],
+     "detail": ""
+    },
+    "ord.lane_x": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "ord.lane_z": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "camp.d2": {
+     "state": "ok",
+     "v": 0.09243570268154144,
+     "detail": ""
+    },
+    "camp.d6": {
+     "state": "ok",
+     "v": 0.05140739679336548,
+     "detail": ""
+    },
+    "camp.d12": {
+     "state": "ok",
+     "v": 0.025223424658179283,
+     "detail": ""
+    },
+    "bank.t1": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0016910347621887922,
+      0.009154905565083027,
+      0.027253704145550728,
+      0.049801185727119446,
+      0.06522944569587708,
+      0.07080255448818207,
+      0.07095199823379517,
+      0.06877081841230392,
+      0.06249557435512543,
+      0.05470902472734451,
+      0.04341748729348183,
+      0.0,
+      0.004044806119054556,
+      0.02227320335805416,
+      0.062356069684028625,
+      0.11061736941337585,
+      0.1385693997144699,
+      0.14060942828655243,
+      0.13156872987747192,
+      0.12003877758979797,
+      0.10915070027112961,
+      0.09416739642620087,
+      0.06679508835077286,
+      0.0,
+      0.006259995047003031,
+      0.02954040840268135,
+      0.0822473093867302,
+      0.14455546438694,
+      0.17833293974399567,
+      0.1772257685661316,
+      0.16198526322841644,
+      0.1444658786058426,
+      0.1298464685678482,
+      0.11633220314979553,
+      0.10406545549631119,
+      0.0,
+      0.004044806119054556,
+      0.02227320335805416,
+      0.062356069684028625,
+      0.11061736941337585,
+      0.1385693997144699,
+      0.14060942828655243,
+      0.13156872987747192,
+      0.12003877758979797,
+      0.10915070027112961,
+      0.09416739642620087,
+      0.06679508835077286,
+      0.0,
+      0.0016910347621887922,
+      0.009154905565083027,
+      0.027253704145550728,
+      0.049801185727119446,
+      0.06522944569587708,
+      0.07080255448818207,
+      0.07095199823379517,
+      0.06877081841230392,
+      0.06234750524163246,
+      0.05459192767739296,
+      0.043346431106328964
+     ],
+     "detail": ""
+    },
+    "doorway.head": {
+     "state": "ok",
+     "v": 0.09286612272262573,
+     "detail": ""
+    },
+    "doorway.port": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "door.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shut.front": {
+     "state": "ok",
+     "v": 0.08763008564710617,
+     "detail": ""
+    },
+    "open.t1": {
+     "state": "ok",
+     "v": 0.01816951110959053,
+     "detail": ""
+    },
+    "open.t1.hazard": {
+     "state": "ok",
+     "v": 0.01816951110959053,
+     "detail": ""
+    },
+    "solid.under": {
+     "state": "ok",
+     "v": 0.13075119256973267,
+     "detail": ""
+    },
+    "solid.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "solid.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "grated.under": {
+     "state": "ok",
+     "v": 0.1256161630153656,
+     "detail": ""
+    },
+    "grated.head": {
+     "state": "ok",
+     "v": 0.06435471028089523,
+     "detail": ""
+    },
+    "grated.hazard": {
+     "state": "ok",
+     "v": 0.06435471028089523,
+     "detail": ""
+    },
+    "shut.t1.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shut.t1.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.t1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\plumes_plumes_t1.png",
+     "detail": ""
+    },
+    "shut.t2.head": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shut.t2.hazard": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "door.touch": {
+     "state": "ok",
+     "v": -9999.0,
+     "detail": ""
+    },
+    "door.forbidden_t2": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "diag.shut.t2.roof": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "diag.door.t2.port": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "turned.ring": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.01667082868516445,
+      0.07890749722719193,
+      0.01667082868516445,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "turned.ring_hazard": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.01667082868516445,
+      0.07890749722719193,
+      0.01667082868516445,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "turned.lane_x": {
+     "state": "ok",
+     "v": 1.8369701465288538e-16,
+     "detail": ""
+    },
+    "turned.lane_z": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "shot.t2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\plumes_plumes_t2.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_fuel",
+     "verdict": "PASS",
+     "text": "the campfire has fuel -- read [20.0]"
+    },
+    {
+     "id": "staged_materials",
+     "verdict": "PASS",
+     "text": "tar smoke reads material Tar at the tar source and grass smoke reads Grass at the lit patch -- read [1.0, 0.0]"
+    },
+    {
+     "id": "staged_banks",
+     "verdict": "PASS",
+     "text": "both weather banks stand at +150 -- read [0.11999217420816422, 0.11999217420816422]"
+    },
+    {
+     "id": "staged_under_deck",
+     "verdict": "PASS",
+     "text": "both decks hold under-deck smoke over the common source -- read [0.13075119256973267, 0.1256161630153656]"
+    },
+    {
+     "id": "staged_roofs",
+     "verdict": "PASS",
+     "text": "both rooms' roofs were laid -- read [true, true]"
+    },
+    {
+     "id": "staged_ports",
+     "verdict": "PASS",
+     "text": "the doorway is an open port and the shut door a shut port -- read [1.0, 0.0]"
+    },
+    {
+     "id": "staged_shut_exposed",
+     "verdict": "PASS",
+     "text": "the shut room's door faces the bank (smoke in front of it at +1200) -- read [0.08763008564710617]"
+    },
+    {
+     "id": "staged_door_forbidden",
+     "verdict": "PASS",
+     "text": "the shut door carries the player's forbid at +150 and +2700 (no colonist paths through it) -- read [true, true]"
+    },
+    {
+     "id": "staged_door_unopened",
+     "verdict": "PASS",
+     "text": "no pawn approached or passed the shut door before +2700 (its last friendly touch is still -9999) -- read [-9999.0]"
+    },
+    {
+     "id": "campfire_downwind_ord",
+     "verdict": "PASS",
+     "text": "the campfire ring's heading lies within a quarter of the lane flow (ord) -- read [[0.07890342175960541, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01667082868516445], 3.0, 0.0]"
+    },
+    {
+     "id": "campfire_downwind_turned",
+     "verdict": "PASS",
+     "text": "the campfire ring's heading lies within a quarter of the lane flow (turned) -- read [[0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0], 1.8369701465288538e-16, 3.0]"
+    },
+    {
+     "id": "plume_turns",
+     "verdict": "PASS",
+     "text": "the ring heading moves by more than two eighths with the wind turn -- read [[0.07890342175960541, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01667082868516445], [0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, ..."
+    },
+    {
+     "id": "campfire_thins",
+     "verdict": "PASS",
+     "text": "the campfire plume thins downwind: 2 cells > 6 cells > 0 -- read [0.09243570268154144, 0.05140739679336548]"
+    },
+    {
+     "id": "grass_thinner_than_tar",
+     "verdict": "PASS",
+     "text": "grass smoke reads thinner than tar smoke at matched distance and time -- read [0.07524494081735611, 0.13131070137023926]"
+    },
+    {
+     "id": "bank_travels",
+     "verdict": "PASS",
+     "text": "the weather bank's centroid moves within a quarter of the measured lane flow -- read [[0.0, 0.0016910347621887922, 0.009154905565083027, 0.024564998224377632, 0.039536502212285995, 0.039412107318639755, 0.025038955733180046, 0.010254483669996262..."
+    },
+    {
+     "id": "bank_reaches_doorway",
+     "verdict": "PASS",
+     "text": "the bank reaches the open doorway -- read [0.09286612272262573]"
+    },
+    {
+     "id": "open_room_rises",
+     "verdict": "PASS",
+     "text": "the open room's middle rises from +150 to +1200 -- read [0.0, 0.01816951110959053]"
+    },
+    {
+     "id": "open_room_breath",
+     "verdict": "PASS",
+     "text": "the open room's breathing-height read is positive at +1200 -- read [0.01816951110959053]"
+    },
+    {
+     "id": "shut_room_clean",
+     "verdict": "PASS",
+     "text": "the shut room's middle reads no smoke and no hazard at +1200 and +2700 -- read [0.0, 0.0, 0.0, 0.0]"
+    },
+    {
+     "id": "grate_passes",
+     "verdict": "PASS",
+     "text": "smoke passes the grate: positive above it -- read [0.06435471028089523]"
+    },
+    {
+     "id": "grate_agrees",
+     "verdict": "PASS",
+     "text": "above the grate the breathing-height hazard is positive with the drawn smoke -- read [0.06435471028089523, 0.06435471028089523]"
+    },
+    {
+     "id": "solid_blocks",
+     "verdict": "PASS",
+     "text": "nothing above the solid deck's centre: smoke 0 and hazard 0 -- read [0.0, 0.0]"
+    },
+    {
+     "id": "draw_hazard_agree",
+     "verdict": "PASS",
+     "text": "around the turned plume, a ring cell has drawn smoke exactly where it charges a hazard -- read [[0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, 0.0, 0.0, 0.0, 0.0], [0.0, 0.01667082868516445, 0.07890749722719193, 0.01667082868516445, ..."
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_ash": {
+   "bar": "ash",
+   "error": null,
+   "origin": [
+    65,
+    1
+   ],
+   "readings": {
+    "t0.A.id": {
+     "state": "ok",
+     "v": 66812.0,
+     "detail": ""
+    },
+    "t0.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.B.id": {
+     "state": "ok",
+     "v": 66813.0,
+     "detail": ""
+    },
+    "t0.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.C.id": {
+     "state": "ok",
+     "v": 66814.0,
+     "detail": ""
+    },
+    "t0.C.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.R.id": {
+     "state": "ok",
+     "v": 66815.0,
+     "detail": ""
+    },
+    "t0.R.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.S2.id": {
+     "state": "ok",
+     "v": 66816.0,
+     "detail": ""
+    },
+    "t0.S2.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.S1.id": {
+     "state": "ok",
+     "v": 66819.0,
+     "detail": ""
+    },
+    "t0.S1.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "t0.seedling.growth": {
+     "state": "ok",
+     "v": 0.15000000596046448,
+     "detail": ""
+    },
+    "t0.grass.growth": {
+     "state": "ok",
+     "v": 0.15000000596046448,
+     "detail": ""
+    },
+    "t0.bush.growth": {
+     "state": "ok",
+     "v": 0.15000000596046448,
+     "detail": ""
+    },
+    "t0.bush.hide": {
+     "state": "ok",
+     "v": 0.550000011920929,
+     "detail": ""
+    },
+    "t0.R.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel66815"
+     ],
+     "detail": ""
+    },
+    "P1.pack": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "P1.ringE": {
+     "state": "ok",
+     "v": [
+      0.23340074717998505,
+      0.15836197137832642,
+      0.10087360441684723
+     ],
+     "detail": ""
+    },
+    "P1.ringW": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.ringN": {
+     "state": "ok",
+     "v": [
+      3.23913764077588e-06,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.ringS": {
+     "state": "ok",
+     "v": [
+      3.23913764077588e-06,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.lane_roof": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.lane_open": {
+     "state": "ok",
+     "v": [
+      0.06046464294195175,
+      0.04931280389428139,
+      0.037625715136528015
+     ],
+     "detail": ""
+    },
+    "shot.P1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\ash_ash_P1_east.png",
+     "detail": ""
+    },
+    "P2.ringE": {
+     "state": "ok",
+     "v": [
+      0.2622007131576538,
+      0.1810351461172104,
+      0.11672666668891907
+     ],
+     "detail": ""
+    },
+    "P2.ringW": {
+     "state": "ok",
+     "v": [
+      7.214443485281663e-06,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P2.ringN": {
+     "state": "ok",
+     "v": [
+      0.521453857421875,
+      0.36163991689682007,
+      0.2364804446697235
+     ],
+     "detail": ""
+    },
+    "P2.ringS": {
+     "state": "ok",
+     "v": [
+      4.244319825374987e-06,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P2.lane_roof": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P2.lane_open": {
+     "state": "ok",
+     "v": [
+      0.07651443034410477,
+      0.062012024223804474,
+      0.04717082157731056
+     ],
+     "detail": ""
+    },
+    "P2.grass.depth": {
+     "state": "ok",
+     "v": 0.050719793885946274,
+     "detail": ""
+    },
+    "P2.grass.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "P2.seedling.depth": {
+     "state": "ok",
+     "v": 0.05193018540740013,
+     "detail": ""
+    },
+    "P2.seedling.hidden": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "P2.bush.depth": {
+     "state": "ok",
+     "v": 0.521453857421875,
+     "detail": ""
+    },
+    "P2.bush.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "P2.bush.alive": {
+     "state": "ok",
+     "v": [
+      "thing:Plant_Bush66810"
+     ],
+     "detail": ""
+    },
+    "P2.S2.depth": {
+     "state": "ok",
+     "v": 0.02055124193429947,
+     "detail": ""
+    },
+    "P2.S2.cache": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache66818"
+     ],
+     "detail": ""
+    },
+    "P2.S2.cache.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "P2.S2.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S2.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P2.S2.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S2.mounds.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "P2.S2.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S2.sand": {
+     "state": "ok",
+     "v": 0.9833332896232605,
+     "detail": ""
+    },
+    "P2.S1.cache": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache66821"
+     ],
+     "detail": ""
+    },
+    "P2.S1.cache.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "P2.S1.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S1.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P2.S1.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S1.mounds.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "P2.S1.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P2.S1.sand": {
+     "state": "ok",
+     "v": 0.9833332896232605,
+     "detail": ""
+    },
+    "P3.grass.depth": {
+     "state": "ok",
+     "v": 0.08496163040399551,
+     "detail": ""
+    },
+    "P3.grass.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "P3.seedling.depth": {
+     "state": "ok",
+     "v": 0.08617201447486877,
+     "detail": ""
+    },
+    "P3.seedling.hidden": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "P3.bush.depth": {
+     "state": "ok",
+     "v": 0.7950025200843811,
+     "detail": ""
+    },
+    "P3.bush.hidden": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "P3.bush.alive": {
+     "state": "ok",
+     "v": [
+      "thing:Plant_Bush66810"
+     ],
+     "detail": ""
+    },
+    "P3.A.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P3.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P3.A.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache77342"
+     ],
+     "detail": ""
+    },
+    "P3.A.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "P3.A.payload": {
+     "state": "ok",
+     "v": [
+      "Steel66812"
+     ],
+     "detail": ""
+    },
+    "P3.B.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P3.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P3.B.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache78169"
+     ],
+     "detail": ""
+    },
+    "P3.B.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "P3.B.payload": {
+     "state": "ok",
+     "v": [
+      "WoodLog66813"
+     ],
+     "detail": ""
+    },
+    "P3.C.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P3.C.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P3.C.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache72097"
+     ],
+     "detail": ""
+    },
+    "P3.C.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "P3.C.payload": {
+     "state": "ok",
+     "v": [
+      "ComponentIndustrial66814"
+     ],
+     "detail": ""
+    },
+    "P3.R.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel66815"
+     ],
+     "detail": ""
+    },
+    "P3.R.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "P3.R.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P3.R.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "P3.A.path": {
+     "state": "ok",
+     "v": 12.0,
+     "detail": ""
+    },
+    "P3.clean.path": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.P3": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\ash_ash_P3_mounds_and_plants.png",
+     "detail": ""
+    },
+    "K1.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "diag.K1.job_poll": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "diag.K1.waited": {
+     "state": "ok",
+     "v": 360,
+     "detail": ""
+    },
+    "K1.sweeper_job": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "K1.A.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel66812"
+     ],
+     "detail": ""
+    },
+    "K1.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K1.A.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.A.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.B.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K1.B.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache78169"
+     ],
+     "detail": ""
+    },
+    "K1.B.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "K1.B.payload": {
+     "state": "ok",
+     "v": [
+      "WoodLog66813"
+     ],
+     "detail": ""
+    },
+    "K1.C.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K1.C.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K1.C.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache72097"
+     ],
+     "detail": ""
+    },
+    "K1.C.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "K1.C.payload": {
+     "state": "ok",
+     "v": [
+      "ComponentIndustrial66814"
+     ],
+     "detail": ""
+    },
+    "K1.A.path": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.K1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\ash_ash_K1_swept.png",
+     "detail": ""
+    },
+    "K2.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "diag.K2.job_poll": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "diag.K2.waited": {
+     "state": "ok",
+     "v": 360,
+     "detail": ""
+    },
+    "K2.sweeper_job": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "K2.S2.cache": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache66818"
+     ],
+     "detail": ""
+    },
+    "K2.S2.cache.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K2.S2.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K2.S2.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K2.S2.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K2.S2.mounds.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K2.S2.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K2.S2.sand": {
+     "state": "ok",
+     "v": 0.9777777194976807,
+     "detail": ""
+    },
+    "K2.S2.depth": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K3.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "diag.K3.job_poll": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "diag.K3.waited": {
+     "state": "ok",
+     "v": 540,
+     "detail": ""
+    },
+    "K3.sweeper_job": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "K3.S1.cache": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache66821"
+     ],
+     "detail": ""
+    },
+    "K3.S1.cache.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K3.S1.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K3.S1.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K3.S1.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K3.S1.mounds.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K3.S1.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K3.S1.sand": {
+     "state": "ok",
+     "v": 0.9722221493721008,
+     "detail": ""
+    },
+    "diag.K4.job_before": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "K4.job_started": {
+     "state": "ok",
+     "v": "ClearSnow",
+     "detail": ""
+    },
+    "diag.K4.job_poll": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "diag.K4.waited": {
+     "state": "ok",
+     "v": 1140,
+     "detail": ""
+    },
+    "K4.sweeper_job": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "K4.S2.cache": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K4.S2.loose": {
+     "state": "ok",
+     "v": [
+      "thing:MealSurvivalPack66816"
+     ],
+     "detail": ""
+    },
+    "K4.S2.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K4.S2.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K4.S2.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K4.S2.sand": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K5.A.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel66812"
+     ],
+     "detail": ""
+    },
+    "K5.A.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K5.A.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.A.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.B.loose": {
+     "state": "ok",
+     "v": [
+      "thing:WoodLog66813"
+     ],
+     "detail": ""
+    },
+    "K5.B.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K5.B.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.B.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.B.path": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K5.S1.cache": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache66821"
+     ],
+     "detail": ""
+    },
+    "K5.S1.cache.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K5.S1.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.S1.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "K5.S1.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.S1.mounds.provider0": {
+     "state": "ok",
+     "v": null,
+     "detail": ""
+    },
+    "K5.S1.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "K5.S1.sand": {
+     "state": "ok",
+     "v": 0.9499998688697815,
+     "detail": ""
+    },
+    "K5.grass.depth": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K5.grass.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "K5.seedling.depth": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K5.seedling.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "K5.bush.depth": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "K5.bush.hidden": {
+     "state": "ok",
+     "v": false,
+     "detail": ""
+    },
+    "K5.bush.alive": {
+     "state": "ok",
+     "v": [
+      "thing:Plant_Bush66810"
+     ],
+     "detail": ""
+    },
+    "shot.K5": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\ash_ash_K5_after_rain.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_stacks",
+     "verdict": "PASS",
+     "text": "the marked stacks have their counts (A, B, C, R, S1, S2) -- read [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
+    },
+    {
+     "id": "staged_seedling",
+     "verdict": "PASS",
+     "text": "the potato is a very small seedling (less than a quarter grown, the growth a player reads) and the bush is a low plant with its own show-through depth -- read [0.15000000596046448, 0.550000011920929]"
+    },
+    {
+     "id": "staged_sand",
+     "verdict": "PASS",
+     "text": "each sand fixture buried its meal in one Moving Dunes cache (P2) -- read [[\"thing:RM_Dunes_BuriedCache66818\"], [\"thing:RM_Dunes_BuriedCache66821\"], [], []]"
+    },
+    {
+     "id": "staged_shovel_in_pack",
+     "verdict": "PASS",
+     "text": "the sweeper carries a shovel in his pack (P1), so FlowWorks' shovel rule lets him clear sand -- read [true]"
+    },
+    {
+     "id": "staged_overlap",
+     "verdict": "PASS",
+     "text": "ash really lies over S2's sand cache (P2) -- read [0.02055124193429947]"
+    },
+    {
+     "id": "staged_clear_ended",
+     "verdict": "PASS",
+     "text": "the sweeper's sand clear of S2 had ended when K4 read it (his job is no longer ClearSnow) -- read [\"Wait_MaintainPosture\"]"
+    },
+    {
+     "id": "staged_sweep_ended_K1",
+     "verdict": "PASS",
+     "text": "the sweeper's ash sweep had ended when K1 read it (his job is no longer RM_SweepAsh) -- read [\"Wait_MaintainPosture\"]"
+    },
+    {
+     "id": "staged_sweep_ended_K2",
+     "verdict": "PASS",
+     "text": "the sweeper's ash sweep had ended when K2 read it (his job is no longer RM_SweepAsh) -- read [\"GotoWander\"]"
+    },
+    {
+     "id": "staged_sweep_ended_K3",
+     "verdict": "PASS",
+     "text": "the sweeper's ash sweep had ended when K3 read it (his job is no longer RM_SweepAsh) -- read [\"Wait_Wander\"]"
+    },
+    {
+     "id": "staged_sweep_started_K1",
+     "verdict": "PASS",
+     "text": "the K1 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "staged_sweep_started_K2",
+     "verdict": "PASS",
+     "text": "the K2 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "staged_sweep_started_K3",
+     "verdict": "PASS",
+     "text": "the K3 sweep order started the sweep (his job read at once after the order is RM_SweepAsh) -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "staged_clear_started",
+     "verdict": "PASS",
+     "text": "the K4 sand clear order started the clear (his job read at once after the order is ClearSnow) -- read [\"ClearSnow\"]"
+    },
+    {
+     "id": "staged_matched_plants",
+     "verdict": "PASS",
+     "text": "grass and seedling lie under matched ash (depths within one eighth of each other, P3) -- read [0.08496163040399551, 0.08617201447486877]"
+    },
+    {
+     "id": "drift_east",
+     "verdict": "PASS",
+     "text": "before the turn ash lands downwind: the east ring's mean beats the west's and the north's -- read [[0.23340074717998505, 0.15836197137832642, 0.10087360441684723], [0.0, 0.0, 0.0], [3.23913764077588e-06, 0.0, 0.0]]"
+    },
+    {
+     "id": "drift_turns",
+     "verdict": "PASS",
+     "text": "after the turn the north ring gains more than the south ring and more than the east ring -- read [[3.23913764077588e-06, 0.0, 0.0], [0.521453857421875, 0.36163991689682007, 0.2364804446697235], [3.23913764077588e-06, 0.0, 0.0], [4.244319825374987e-06, 0.0, ..."
+    },
+    {
+     "id": "roof_lane_clear_P1",
+     "verdict": "PASS",
+     "text": "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P1) -- read [[0.0, 0.0, 0.0], [0.06046464294195175, 0.04931280389428139, 0.037625715136528015]]"
+    },
+    {
+     "id": "roof_lane_clear_P2",
+     "verdict": "PASS",
+     "text": "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P2) -- read [[0.0, 0.0, 0.0], [0.07651443034410477, 0.062012024223804474, 0.04717082157731056]]"
+    },
+    {
+     "id": "mound_marks_A",
+     "verdict": "PASS",
+     "text": "one visible mound marks A: its contentIds hold A's ThingID and A is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache77342\"], [\"Steel66812\"], [], 66812.0]"
+    },
+    {
+     "id": "mound_marks_B",
+     "verdict": "PASS",
+     "text": "one visible mound marks B: its contentIds hold B's ThingID and B is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache78169\"], [\"WoodLog66813\"], [], 66813.0]"
+    },
+    {
+     "id": "mound_marks_C",
+     "verdict": "PASS",
+     "text": "one visible mound marks C: its contentIds hold C's ThingID and C is off the map (P3) -- read [[\"thing:RM_Dunes_BuriedCache72097\"], [\"ComponentIndustrial66814\"], [], 66814.0]"
+    },
+    {
+     "id": "covered_no_mound",
+     "verdict": "PASS",
+     "text": "no mound by the roofed stack R, which still lies loose there (control, P3) -- read [[], [\"thing:Steel66815\"], 66815.0]"
+    },
+    {
+     "id": "ash_slows",
+     "verdict": "PASS",
+     "text": "ash on A's path adds path cost; a clean cell adds none (P3) -- read [12.0, 0.0]"
+    },
+    {
+     "id": "grass_shows",
+     "verdict": "PASS",
+     "text": "ordinary ash leaves the grass visible (P3) -- read [0.08496163040399551, false]"
+    },
+    {
+     "id": "seedling_hidden",
+     "verdict": "PASS",
+     "text": "the same ash covers the very small seedling (P3) -- read [true, false]"
+    },
+    {
+     "id": "bush_hidden_deep",
+     "verdict": "PASS",
+     "text": "deeper ash (more than at the grass) hides the bush (P3) -- read [true, 0.7950025200843811, 0.08496163040399551]"
+    },
+    {
+     "id": "bush_alive",
+     "verdict": "PASS",
+     "text": "the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain -- read [[\"thing:Plant_Bush66810\"], [\"thing:Plant_Bush66810\"]]"
+    },
+    {
+     "id": "bush_reappears",
+     "verdict": "PASS",
+     "text": "the bush shows again once the rain has lowered the ash -- read [false]"
+    },
+    {
+     "id": "sweep_recovers_A",
+     "verdict": "PASS",
+     "text": "sweeping recovers A: no mound, the same ThingID loose once, the same count -- read [[], [\"thing:Steel66812\"], 1.0, 66812.0, 1.0]"
+    },
+    {
+     "id": "sweep_restores_travel",
+     "verdict": "PASS",
+     "text": "after the sweep A's cell adds no ash path cost -- read [0.0]"
+    },
+    {
+     "id": "dry_control_C",
+     "verdict": "PASS",
+     "text": "the untouched marked stack C stays buried under its mound after A's sweep (control) -- read [[\"thing:RM_Dunes_BuriedCache72097\"], [\"ComponentIndustrial66814\"], [], 66814.0]"
+    },
+    {
+     "id": "B_waits_for_rain",
+     "verdict": "PASS",
+     "text": "B, not yet cleared, stays buried under its mound after A's sweep -- read [[\"thing:RM_Dunes_BuriedCache78169\"], [\"WoodLog66813\"], [], 66813.0]"
+    },
+    {
+     "id": "rain_recovers_B",
+     "verdict": "PASS",
+     "text": "rain recovers B: no mound, the same ThingID loose once, the same count -- read [[], [\"thing:WoodLog66813\"], 1.0, 66813.0, 1.0]"
+    },
+    {
+     "id": "rain_restores_travel",
+     "verdict": "PASS",
+     "text": "after the rain B's cell adds no ash path cost -- read [0.0]"
+    },
+    {
+     "id": "once_A",
+     "verdict": "PASS",
+     "text": "the rain neither duplicates nor removes the recovered A -- read [[\"thing:Steel66812\"], 66812.0]"
+    },
+    {
+     "id": "sand_keeps_S2",
+     "verdict": "PASS",
+     "text": "sweeping the ash over S2 clears the ash but leaves the sand cache hidden and the meal buried -- read [[\"thing:RM_Dunes_BuriedCache66818\"], [], 0.0]"
+    },
+    {
+     "id": "sand_reveals_S2",
+     "verdict": "PASS",
+     "text": "clearing S2's sand gives the same meal exactly once and no mound -- read [[], [], [\"thing:MealSurvivalPack66816\"], 1.0, 66816.0, 1.0]"
+    },
+    {
+     "id": "no_sand_payload_K3",
+     "verdict": "PASS",
+     "text": "sweeping ash does not open, copy or consume the sand-only cache S1, nor make a mound -- read [[\"thing:RM_Dunes_BuriedCache66821\"], [], []]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_whole_fire": {
+   "bar": "whole_fire",
+   "error": null,
+   "origin": [
+    113,
+    1
+   ],
+   "readings": {
+    "t0.pay.id": {
+     "state": "ok",
+     "v": 67227.0,
+     "detail": ""
+    },
+    "t0.pay.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "hold.crewA.at": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "hold.crewB.at": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "hold.lighter.at": {
+     "state": "ok",
+     "v": [
+      1,
+      11
+     ],
+     "detail": ""
+    },
+    "P1.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1380.0,
+      1340.0,
+      1310.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1120.0,
+      1090.0,
+      1050.0,
+      1010.0,
+      1140.0,
+      1260.0,
+      1390.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1360.0,
+      1080.0,
+      790.0,
+      750.0,
+      720.0,
+      840.0,
+      970.0,
+      1090.0,
+      1220.0,
+      1340.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1220.0,
+      740.0,
+      460.0,
+      420.0,
+      550.0,
+      670.0,
+      800.0,
+      920.0,
+      1050.0,
+      1170.0,
+      1300.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1090.0,
+      610.0,
+      124.0,
+      250.0,
+      380.0,
+      500.0,
+      630.0,
+      750.0,
+      880.0,
+      1000.0,
+      1120.0,
+      1250.0,
+      1370.0,
+      -1.0,
+      -1.0,
+      1220.0,
+      740.0,
+      460.0,
+      420.0,
+      550.0,
+      670.0,
+      800.0,
+      920.0,
+      1050.0,
+      1170.0,
+      1300.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1360.0,
+      1080.0,
+      790.0,
+      750.0,
+      720.0,
+      840.0,
+      970.0,
+      1090.0,
+      1220.0,
+      1340.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1120.0,
+      1090.0,
+      1050.0,
+      1010.0,
+      1140.0,
+      1260.0,
+      1390.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      1380.0,
+      1340.0,
+      1310.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "P1.bank": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "P1.front": {
+     "state": "ok",
+     "v": 133.0,
+     "detail": ""
+    },
+    "P1.probeE": {
+     "state": "ok",
+     "v": [
+      0.15764495730400085,
+      0.11005894094705582,
+      0.03520650044083595
+     ],
+     "detail": ""
+    },
+    "P1.probeN": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.inA": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.inB": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P1.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "P1.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.P1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\whole_fire_whole_fire_P1_east.png",
+     "detail": ""
+    },
+    "O.A.dose": {
+     "state": "ok",
+     "v": 0.0009556093136779964,
+     "detail": ""
+    },
+    "O.B.dose": {
+     "state": "ok",
+     "v": 0.0011169036151841283,
+     "detail": ""
+    },
+    "O.tick": {
+     "state": "ok",
+     "v": 1920,
+     "detail": ""
+    },
+    "O.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "O.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W00.A.pos": {
+     "state": "ok",
+     "v": [
+      11,
+      24
+     ],
+     "detail": ""
+    },
+    "W00.B.pos": {
+     "state": "ok",
+     "v": [
+      13,
+      24
+     ],
+     "detail": ""
+    },
+    "W00.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W00.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W01.A.pos": {
+     "state": "ok",
+     "v": [
+      12,
+      23
+     ],
+     "detail": ""
+    },
+    "W01.B.pos": {
+     "state": "ok",
+     "v": [
+      14,
+      23
+     ],
+     "detail": ""
+    },
+    "W01.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W01.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W02.A.pos": {
+     "state": "ok",
+     "v": [
+      14,
+      22
+     ],
+     "detail": ""
+    },
+    "W02.B.pos": {
+     "state": "ok",
+     "v": [
+      16,
+      21
+     ],
+     "detail": ""
+    },
+    "W02.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W02.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W03.A.pos": {
+     "state": "ok",
+     "v": [
+      16,
+      22
+     ],
+     "detail": ""
+    },
+    "W03.B.pos": {
+     "state": "ok",
+     "v": [
+      17,
+      20
+     ],
+     "detail": ""
+    },
+    "W03.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W03.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W04.A.pos": {
+     "state": "ok",
+     "v": [
+      18,
+      22
+     ],
+     "detail": ""
+    },
+    "W04.B.pos": {
+     "state": "ok",
+     "v": [
+      18,
+      19
+     ],
+     "detail": ""
+    },
+    "W04.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W04.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W05.A.pos": {
+     "state": "ok",
+     "v": [
+      20,
+      22
+     ],
+     "detail": ""
+    },
+    "W05.B.pos": {
+     "state": "ok",
+     "v": [
+      20,
+      17
+     ],
+     "detail": ""
+    },
+    "W05.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W05.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W06.A.pos": {
+     "state": "ok",
+     "v": [
+      22,
+      22
+     ],
+     "detail": ""
+    },
+    "W06.B.pos": {
+     "state": "ok",
+     "v": [
+      21,
+      16
+     ],
+     "detail": ""
+    },
+    "W06.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W06.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W07.A.pos": {
+     "state": "ok",
+     "v": [
+      24,
+      22
+     ],
+     "detail": ""
+    },
+    "W07.B.pos": {
+     "state": "ok",
+     "v": [
+      22,
+      15
+     ],
+     "detail": ""
+    },
+    "W07.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W07.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W08.A.pos": {
+     "state": "ok",
+     "v": [
+      25,
+      21
+     ],
+     "detail": ""
+    },
+    "W08.B.pos": {
+     "state": "ok",
+     "v": [
+      24,
+      13
+     ],
+     "detail": ""
+    },
+    "W08.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W08.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W09.A.pos": {
+     "state": "ok",
+     "v": [
+      25,
+      21
+     ],
+     "detail": ""
+    },
+    "W09.B.pos": {
+     "state": "ok",
+     "v": [
+      25,
+      12
+     ],
+     "detail": ""
+    },
+    "W09.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W09.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W10.A.pos": {
+     "state": "ok",
+     "v": [
+      25,
+      21
+     ],
+     "detail": ""
+    },
+    "W10.B.pos": {
+     "state": "ok",
+     "v": [
+      27,
+      11
+     ],
+     "detail": ""
+    },
+    "W10.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W10.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W11.A.pos": {
+     "state": "ok",
+     "v": [
+      25,
+      21
+     ],
+     "detail": ""
+    },
+    "W11.B.pos": {
+     "state": "ok",
+     "v": [
+      29,
+      11
+     ],
+     "detail": ""
+    },
+    "W11.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W11.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W12.A.pos": {
+     "state": "ok",
+     "v": [
+      27,
+      21
+     ],
+     "detail": ""
+    },
+    "W12.B.pos": {
+     "state": "ok",
+     "v": [
+      31,
+      11
+     ],
+     "detail": ""
+    },
+    "W12.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W12.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W13.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W13.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      11
+     ],
+     "detail": ""
+    },
+    "W13.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W13.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W14.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W14.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      9
+     ],
+     "detail": ""
+    },
+    "W14.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W14.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W15.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W15.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      8
+     ],
+     "detail": ""
+    },
+    "W15.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W15.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W16.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W16.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      7
+     ],
+     "detail": ""
+    },
+    "W16.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W16.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W17.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W17.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      7
+     ],
+     "detail": ""
+    },
+    "W17.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W17.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W18.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W18.B.pos": {
+     "state": "ok",
+     "v": [
+      33,
+      7
+     ],
+     "detail": ""
+    },
+    "W18.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W18.B.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W19.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W19.B.pos": {
+     "state": "ok",
+     "v": [
+      32,
+      7
+     ],
+     "detail": ""
+    },
+    "W19.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W19.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "shot.walk": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\whole_fire_whole_fire_retreat.png",
+     "detail": ""
+    },
+    "W20.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W20.B.pos": {
+     "state": "ok",
+     "v": [
+      31,
+      7
+     ],
+     "detail": ""
+    },
+    "W20.A.stage": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "W20.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W21.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W21.B.pos": {
+     "state": "ok",
+     "v": [
+      30,
+      8
+     ],
+     "detail": ""
+    },
+    "W21.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W21.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "P2.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      2520.0,
+      2380.0,
+      2330.0,
+      2280.0,
+      2230.0,
+      2170.0,
+      2180.0,
+      2320.0,
+      2580.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      2350.0,
+      2070.0,
+      1900.0,
+      1850.0,
+      1800.0,
+      1750.0,
+      1700.0,
+      1700.0,
+      1960.0,
+      2220.0,
+      2480.0,
+      -1.0,
+      -1.0,
+      2590.0,
+      2310.0,
+      2020.0,
+      1740.0,
+      1450.0,
+      1420.0,
+      1380.0,
+      1340.0,
+      1310.0,
+      1430.0,
+      1600.0,
+      1860.0,
+      2120.0,
+      2380.0,
+      -1.0,
+      2310.0,
+      1980.0,
+      1690.0,
+      1410.0,
+      1120.0,
+      1090.0,
+      1050.0,
+      1010.0,
+      1140.0,
+      1260.0,
+      1390.0,
+      1510.0,
+      1770.0,
+      2030.0,
+      2290.0,
+      2070.0,
+      1740.0,
+      1360.0,
+      1080.0,
+      790.0,
+      750.0,
+      720.0,
+      840.0,
+      970.0,
+      1090.0,
+      1220.0,
+      1340.0,
+      1470.0,
+      1670.0,
+      1930.0,
+      1970.0,
+      1640.0,
+      1220.0,
+      740.0,
+      460.0,
+      420.0,
+      550.0,
+      670.0,
+      800.0,
+      920.0,
+      1050.0,
+      1170.0,
+      1300.0,
+      1420.0,
+      1580.0,
+      1880.0,
+      1550.0,
+      1090.0,
+      610.0,
+      124.0,
+      250.0,
+      380.0,
+      500.0,
+      630.0,
+      750.0,
+      880.0,
+      1000.0,
+      1120.0,
+      1250.0,
+      1370.0,
+      1840.0,
+      1600.0,
+      1220.0,
+      740.0,
+      460.0,
+      420.0,
+      550.0,
+      670.0,
+      800.0,
+      920.0,
+      1050.0,
+      1170.0,
+      1300.0,
+      1420.0,
+      1540.0,
+      1900.0,
+      1670.0,
+      1360.0,
+      1080.0,
+      790.0,
+      750.0,
+      720.0,
+      840.0,
+      970.0,
+      1090.0,
+      1220.0,
+      1340.0,
+      1470.0,
+      1590.0,
+      1670.0,
+      1960.0,
+      1740.0,
+      1580.0,
+      1410.0,
+      1120.0,
+      1090.0,
+      1050.0,
+      1010.0,
+      1140.0,
+      1260.0,
+      1390.0,
+      1510.0,
+      1620.0,
+      1710.0,
+      1790.0,
+      2030.0,
+      1860.0,
+      1710.0,
+      1600.0,
+      1450.0,
+      1420.0,
+      1380.0,
+      1340.0,
+      1310.0,
+      1430.0,
+      1560.0,
+      1640.0,
+      1750.0,
+      1840.0,
+      1920.0,
+      2160.0,
+      1980.0,
+      1830.0,
+      1720.0,
+      1620.0,
+      1600.0,
+      1590.0,
+      1580.0,
+      1560.0,
+      1600.0,
+      1680.0,
+      1760.0,
+      1870.0,
+      1960.0,
+      2040.0,
+      2280.0,
+      2110.0,
+      1950.0,
+      1850.0,
+      1740.0,
+      1730.0,
+      1710.0,
+      1700.0,
+      1690.0,
+      1730.0,
+      1810.0,
+      1890.0,
+      1990.0,
+      2090.0,
+      2170.0,
+      2400.0,
+      2230.0,
+      2080.0,
+      1970.0,
+      1860.0,
+      1850.0,
+      1840.0,
+      1820.0,
+      1810.0,
+      1850.0,
+      1930.0,
+      2010.0,
+      2120.0,
+      2210.0,
+      2290.0,
+      2530.0,
+      2360.0,
+      2200.0,
+      2100.0,
+      1990.0,
+      1980.0,
+      1960.0,
+      1950.0,
+      1940.0,
+      1980.0,
+      2060.0,
+      2140.0,
+      2240.0,
+      2340.0,
+      2420.0,
+      -1.0,
+      2480.0,
+      2330.0,
+      2220.0,
+      2110.0,
+      2100.0,
+      2090.0,
+      2070.0,
+      2060.0,
+      2100.0,
+      2180.0,
+      2260.0,
+      2370.0,
+      2460.0,
+      2540.0,
+      -1.0,
+      -1.0,
+      2450.0,
+      2350.0,
+      2240.0,
+      2220.0,
+      2210.0,
+      2200.0,
+      2180.0,
+      2230.0,
+      2300.0,
+      2390.0,
+      2490.0,
+      2590.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      2580.0,
+      2470.0,
+      2360.0,
+      2350.0,
+      2340.0,
+      2320.0,
+      2310.0,
+      2350.0,
+      2430.0,
+      2510.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      2590.0,
+      2490.0,
+      2470.0,
+      2460.0,
+      2450.0,
+      2430.0,
+      2480.0,
+      2550.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "P2.bank": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      2340.0,
+      2460.0,
+      2590.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "P2.front": {
+     "state": "ok",
+     "v": 382.0,
+     "detail": ""
+    },
+    "P2.probeE": {
+     "state": "ok",
+     "v": [
+      0.002438223222270608,
+      0.002323270309716463,
+      0.0024371303152292967
+     ],
+     "detail": ""
+    },
+    "P2.probeN": {
+     "state": "ok",
+     "v": [
+      2.148282289505005,
+      2.561955690383911,
+      2.04885196685791
+     ],
+     "detail": ""
+    },
+    "P2.inA": {
+     "state": "ok",
+     "v": [
+      0.009095791727304459,
+      0.009095791727304459
+     ],
+     "detail": ""
+    },
+    "P2.inB": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "P2.core": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.005058076698333025,
+      0.020492589101195335,
+      0.046202681958675385,
+      0.08373996615409851,
+      0.10980069637298584,
+      0.10990097373723984,
+      0.08397453278303146,
+      0.055752672255039215,
+      0.04630015417933464,
+      0.04717924818396568,
+      0.05096938833594322,
+      0.045700542628765106,
+      0.030391845852136612,
+      0.012302486225962639,
+      0.008271317929029465,
+      0.028863076120615005,
+      0.06423207372426987,
+      0.12651272118091583,
+      0.21324323117733002,
+      0.2792623043060303,
+      0.2797295153141022,
+      0.22313465178012848,
+      0.15705153346061707,
+      0.13512937724590302,
+      0.14747564494609833,
+      0.15765368938446045,
+      0.14131604135036469,
+      0.09411734342575073,
+      0.044027138501405716,
+      0.05480760708451271,
+      0.10773209482431412,
+      0.17082706093788147,
+      0.2767292261123657,
+      0.43325167894363403,
+      0.5579606890678406,
+      0.5594919323921204,
+      0.4560960531234741,
+      0.33810633420944214,
+      0.30178093910217285,
+      0.34199488162994385,
+      0.37222909927368164,
+      0.3294571340084076,
+      0.2201625555753708,
+      0.10960061848163605,
+      0.17916220426559448,
+      0.29902970790863037,
+      0.38144198060035706,
+      0.5022778511047363,
+      0.7130186557769775,
+      0.8962306380271912,
+      0.911052405834198,
+      0.7505584955215454,
+      0.5745025277137756,
+      0.5325979590415955,
+      0.6172975301742554,
+      0.6762672066688538,
+      0.5961751937866211,
+      0.40011900663375854,
+      0.2010696977376938,
+      0.36089637875556946,
+      0.5680670738220215,
+      0.6540273427963257,
+      0.7454500198364258,
+      0.9758946299552917,
+      1.1978862285614014,
+      1.2203623056411743,
+      1.0161155462265015,
+      0.8004301190376282,
+      0.7656551599502563,
+      0.9000016450881958,
+      0.9921709299087524,
+      0.8688234090805054,
+      0.5872256755828857,
+      0.2959508001804352,
+      0.5149248242378235,
+      0.7794637084007263,
+      0.8632319569587708,
+      0.9276060461997986,
+      1.1500762701034546,
+      1.3930838108062744,
+      1.4174630641937256,
+      1.1961820125579834,
+      0.9703646898269653,
+      0.9436281323432922,
+      1.111126184463501,
+      1.2177519798278809,
+      1.0697485208511353,
+      0.7312470078468323,
+      0.37652409076690674,
+      0.5766928195953369,
+      0.8545116186141968,
+      0.9508818984031677,
+      1.0177159309387207,
+      1.241528868675232,
+      1.4764931201934814,
+      1.5067187547683716,
+      1.3028360605239868,
+      1.0801029205322266,
+      1.06303870677948,
+      1.2385586500167847,
+      1.3525419235229492,
+      1.1950534582138062,
+      0.8311794400215149,
+      0.4402819871902466,
+      0.6162078976631165,
+      0.8946268558502197,
+      1.0050597190856934,
+      1.0909281969070435,
+      1.3185522556304932,
+      1.5592690706253052,
+      1.5915488004684448,
+      1.3957575559616089,
+      1.1797783374786377,
+      1.1805102825164795,
+      1.362602710723877,
+      1.474695086479187,
+      1.321142315864563,
+      0.9407480359077454,
+      0.5185810327529907,
+      0.7224884629249573,
+      1.0199151039123535,
+      1.135357141494751,
+      1.2305524349212646,
+      1.465680718421936,
+      1.7195521593093872,
+      1.7493855953216553,
+      1.5471374988555908,
+      1.3259629011154175,
+      1.3271398544311523,
+      1.5289597511291504,
+      1.6673455238342285,
+      1.5242589712142944,
+      1.1062170267105103,
+      0.6296072006225586,
+      0.9087209105491638,
+      1.2339701652526855,
+      1.352304220199585,
+      1.442764401435852,
+      1.690950632095337,
+      1.9647767543792725,
+      1.9916110038757324,
+      1.7588696479797363,
+      1.508626937866211,
+      1.5078272819519043,
+      1.7448108196258545,
+      1.9236016273498535,
+      1.778042197227478,
+      1.3119544982910156,
+      0.7668160200119019,
+      1.072824478149414,
+      1.4340307712554932,
+      1.563804268836975,
+      1.6579272747039795,
+      1.926669716835022,
+      2.2143306732177734,
+      2.236146926879883,
+      1.9790070056915283,
+      1.689418077468872,
+      1.6879699230194092,
+      1.9482358694076538,
+      2.1532771587371826,
+      2.0075769424438477,
+      1.509423017501831,
+      0.8943469524383545,
+      1.147135853767395,
+      1.5289890766143799,
+      1.6849595308303833,
+      1.811785340309143,
+      2.090402603149414,
+      2.3816933631896973,
+      2.405257225036621,
+      2.1256964206695557,
+      1.8336089849472046,
+      1.817461371421814,
+      2.077867031097412,
+      2.2910146713256836,
+      2.141355037689209,
+      1.6272368431091309,
+      0.9886986017227173,
+      1.1595728397369385,
+      1.547932744026184,
+      1.7329717874526978,
+      1.8978501558303833,
+      2.1916606426239014,
+      2.470003604888916,
+      2.4927310943603516,
+      2.215787649154663,
+      1.9246047735214233,
+      1.911954641342163,
+      2.1553125381469727,
+      2.350526809692383,
+      2.197021722793579,
+      1.6849383115768433,
+      1.0396994352340698,
+      1.1816247701644897,
+      1.5931029319763184,
+      1.8147625923156738,
+      1.9974035024642944,
+      2.2940287590026855,
+      2.5676774978637695,
+      2.581165313720703,
+      2.3088459968566895,
+      2.0316967964172363,
+      2.017279624938965,
+      2.2612838745117188,
+      2.442150831222534,
+      2.271237373352051,
+      1.7413949966430664,
+      1.0839155912399292,
+      1.2681708335876465,
+      1.7282394170761108,
+      1.978258728981018,
+      2.1575989723205566,
+      2.4582815170288086,
+      2.739344835281372,
+      2.7481706142425537,
+      2.4638872146606445,
+      2.1828629970550537,
+      2.183109760284424,
+      2.433880090713501,
+      2.6115729808807373,
+      2.41459584236145,
+      1.8401025533676147,
+      1.1470130681991577,
+      1.358394980430603,
+      1.8815476894378662,
+      2.157949686050415,
+      2.3463120460510254,
+      2.656006097793579,
+      2.9570794105529785,
+      2.9695494174957275,
+      2.672039270401001,
+      2.3729324340820312,
+      2.376992702484131,
+      2.6468894481658936,
+      2.814951181411743,
+      2.578148126602173,
+      1.9510233402252197,
+      1.2118542194366455,
+      1.3618133068084717,
+      1.904514193534851,
+      2.2200403213500977,
+      2.4502110481262207,
+      2.8039889335632324,
+      3.145416498184204,
+      3.1672444343566895,
+      2.8600857257843018,
+      2.5448155403137207,
+      2.5332210063934326,
+      2.7931957244873047,
+      2.94891619682312,
+      2.669649124145508,
+      2.0039727687835693,
+      1.246986746788025,
+      1.2552201747894287,
+      1.770655870437622,
+      2.117849588394165,
+      2.427811861038208,
+      2.851513385772705,
+      3.230952024459839,
+      3.2794225215911865,
+      2.9804491996765137,
+      2.6427063941955566,
+      2.612842559814453,
+      2.8269829750061035,
+      2.9249629974365234,
+      2.6168742179870605,
+      1.9667949676513672,
+      1.2349472045898438,
+      1.0917776823043823,
+      1.5551258325576782,
+      1.9232544898986816,
+      2.305060386657715,
+      2.7869679927825928,
+      3.205728769302368,
+      3.3034441471099854,
+      3.0138769149780273,
+      2.676633358001709,
+      2.624054193496704,
+      2.7561328411102295,
+      2.758234977722168,
+      2.433189630508423,
+      1.8343275785446167,
+      1.1716629266738892,
+      0.9225360751152039,
+      1.3276296854019165,
+      1.7094597816467285,
+      2.1231963634490967,
+      2.633573055267334,
+      3.0903406143188477,
+      3.221719980239868,
+      2.9621410369873047,
+      2.6456072330474854,
+      2.571765899658203,
+      2.6071221828460693,
+      2.5103511810302734,
+      2.1822128295898438,
+      1.653184175491333,
+      1.0774918794631958
+     ],
+     "detail": ""
+    },
+    "pre.tar.mat": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.tar.burn": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "pre.tar.ember": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "shot.P2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\whole_fire_whole_fire_P2_turned.png",
+     "detail": ""
+    },
+    "W22.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W22.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W22.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W22.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W23.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W23.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W23.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W23.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W24.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W24.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W24.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W24.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W25.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W25.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W25.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W25.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W26.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W26.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W26.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W26.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W27.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W27.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W27.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W27.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W28.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W28.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W28.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W28.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W29.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "W29.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "W29.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "W29.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "T.tar.mat": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "T.probeE": {
+     "state": "ok",
+     "v": [
+      0.0005740425549447536,
+      0.0005459749372676015,
+      0.00046077079605311155
+     ],
+     "detail": ""
+    },
+    "T.probeN": {
+     "state": "ok",
+     "v": [
+      2.710468053817749,
+      2.7605552673339844,
+      2.677793025970459
+     ],
+     "detail": ""
+    },
+    "T.inA": {
+     "state": "ok",
+     "v": [
+      0.008079830557107925,
+      0.008079830557107925
+     ],
+     "detail": ""
+    },
+    "T.inB": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "T.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "T.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "END.bank": {
+     "state": "ok",
+     "v": [
+      5790.0,
+      5510.0,
+      5340.0,
+      5200.0,
+      5070.0,
+      5020.0,
+      4960.0,
+      4910.0,
+      4860.0,
+      4870.0,
+      5000.0,
+      5140.0,
+      5400.0,
+      5630.0,
+      5920.0,
+      5460.0,
+      5180.0,
+      4890.0,
+      4730.0,
+      4590.0,
+      4540.0,
+      4490.0,
+      4430.0,
+      4380.0,
+      4390.0,
+      4520.0,
+      4780.0,
+      5040.0,
+      5300.0,
+      5560.0,
+      5130.0,
+      4840.0,
+      4560.0,
+      4280.0,
+      4110.0,
+      4060.0,
+      4010.0,
+      3960.0,
+      3900.0,
+      3910.0,
+      4170.0,
+      4430.0,
+      4690.0,
+      4950.0,
+      5210.0,
+      4800.0,
+      4510.0,
+      4230.0,
+      3940.0,
+      3660.0,
+      3620.0,
+      3590.0,
+      3550.0,
+      3520.0,
+      3640.0,
+      3810.0,
+      4070.0,
+      4330.0,
+      4590.0,
+      4850.0,
+      4510.0,
+      4180.0,
+      3900.0,
+      3610.0,
+      3330.0,
+      3290.0,
+      3260.0,
+      3220.0,
+      3350.0,
+      3470.0,
+      3600.0,
+      3720.0,
+      3980.0,
+      4240.0,
+      4500.0,
+      4280.0,
+      3950.0,
+      3570.0,
+      3280.0,
+      3000.0,
+      2960.0,
+      2930.0,
+      3050.0,
+      3180.0,
+      3300.0,
+      3420.0,
+      3550.0,
+      3670.0,
+      3880.0,
+      4140.0,
+      4180.0,
+      3850.0,
+      3430.0,
+      2950.0,
+      2670.0,
+      2630.0,
+      2760.0,
+      2880.0,
+      3010.0,
+      3130.0,
+      3250.0,
+      3380.0,
+      3500.0,
+      3630.0,
+      3780.0,
+      4090.0,
+      3760.0,
+      3290.0,
+      2820.0,
+      2340.0,
+      2460.0,
+      2590.0,
+      2710.0,
+      2830.0,
+      2960.0,
+      3080.0,
+      3210.0,
+      3330.0,
+      3460.0,
+      3580.0,
+      4050.0,
+      3810.0,
+      3430.0,
+      2950.0,
+      2670.0,
+      2630.0,
+      2760.0,
+      2880.0,
+      3010.0,
+      3130.0,
+      3250.0,
+      3380.0,
+      3500.0,
+      3630.0,
+      3750.0,
+      4110.0,
+      3880.0,
+      3570.0,
+      3280.0,
+      3000.0,
+      2960.0,
+      2930.0,
+      3050.0,
+      3180.0,
+      3300.0,
+      3420.0,
+      3550.0,
+      3670.0,
+      3800.0,
+      3880.0,
+      4170.0,
+      3940.0,
+      3790.0,
+      3610.0,
+      3330.0,
+      3290.0,
+      3260.0,
+      3220.0,
+      3350.0,
+      3470.0,
+      3600.0,
+      3720.0,
+      3830.0,
+      3920.0,
+      4000.0,
+      4240.0,
+      4070.0,
+      3910.0,
+      3810.0,
+      3660.0,
+      3620.0,
+      3590.0,
+      3550.0,
+      3520.0,
+      3640.0,
+      3770.0,
+      3850.0,
+      3950.0,
+      4050.0,
+      4130.0,
+      4360.0,
+      4190.0,
+      4040.0,
+      3930.0,
+      3820.0,
+      3810.0,
+      3800.0,
+      3780.0,
+      3770.0,
+      3810.0,
+      3890.0,
+      3970.0,
+      4080.0,
+      4170.0,
+      4250.0,
+      4490.0,
+      4320.0,
+      4160.0,
+      4060.0,
+      3950.0,
+      3930.0,
+      3920.0,
+      3910.0,
+      3890.0,
+      3940.0,
+      4010.0,
+      4100.0,
+      4200.0,
+      4300.0,
+      4370.0,
+      4610.0,
+      4440.0,
+      4290.0,
+      4180.0,
+      4070.0,
+      4060.0,
+      4050.0,
+      4030.0,
+      4020.0,
+      4060.0,
+      4140.0,
+      4220.0,
+      4330.0,
+      4420.0,
+      4500.0,
+      4740.0,
+      4570.0,
+      4410.0,
+      4300.0,
+      4200.0,
+      4180.0,
+      4170.0,
+      4160.0,
+      4140.0,
+      4190.0,
+      4260.0,
+      4340.0,
+      4450.0,
+      4550.0,
+      4620.0,
+      4860.0,
+      4690.0,
+      4540.0,
+      4430.0,
+      4320.0,
+      4310.0,
+      4290.0,
+      4280.0,
+      4270.0,
+      4310.0,
+      4390.0,
+      4470.0,
+      4580.0,
+      4670.0,
+      4750.0,
+      4990.0,
+      4810.0,
+      4660.0,
+      4550.0,
+      4450.0,
+      4430.0,
+      4420.0,
+      4410.0,
+      4390.0,
+      4430.0,
+      4510.0,
+      4590.0,
+      4700.0,
+      4790.0,
+      4870.0,
+      5110.0,
+      4940.0,
+      4780.0,
+      4680.0,
+      4570.0,
+      4560.0,
+      4540.0,
+      4530.0,
+      4520.0,
+      4560.0,
+      4640.0,
+      4720.0,
+      4820.0,
+      4920.0,
+      5000.0,
+      5230.0,
+      5060.0,
+      4910.0,
+      4800.0,
+      4700.0,
+      4680.0,
+      4670.0,
+      4650.0,
+      4640.0,
+      4680.0,
+      4760.0,
+      4840.0,
+      4950.0,
+      5040.0,
+      5120.0
+     ],
+     "detail": ""
+    },
+    "END.far": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "END.edge": {
+     "state": "ok",
+     "v": [
+      5920.0,
+      5560.0,
+      5210.0,
+      4850.0,
+      4500.0,
+      4140.0,
+      3780.0,
+      3580.0,
+      3750.0,
+      3880.0,
+      4000.0,
+      4130.0,
+      4250.0,
+      4370.0,
+      4500.0
+     ],
+     "detail": ""
+    },
+    "END.inA": {
+     "state": "ok",
+     "v": [
+      0.005338206887245178,
+      0.005338206887245178
+     ],
+     "detail": ""
+    },
+    "END.inB": {
+     "state": "ok",
+     "v": [
+      0.0,
+      0.0
+     ],
+     "detail": ""
+    },
+    "END.A.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "END.B.stage": {
+     "state": "ok",
+     "v": 0.0,
+     "detail": ""
+    },
+    "END.A.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      22
+     ],
+     "detail": ""
+    },
+    "END.A.health": {
+     "state": "ok",
+     "v": "Mobile",
+     "detail": ""
+    },
+    "END.B.pos": {
+     "state": "ok",
+     "v": [
+      28,
+      8
+     ],
+     "detail": ""
+    },
+    "END.B.health": {
+     "state": "ok",
+     "v": "Mobile",
+     "detail": ""
+    },
+    "END.lighter.health": {
+     "state": "ok",
+     "v": "Mobile",
+     "detail": ""
+    },
+    "END.pay.loose": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "END.pay.mounds": {
+     "state": "ok",
+     "v": [
+      "thing:RM_Dunes_BuriedCache78170"
+     ],
+     "detail": ""
+    },
+    "END.pay.mounds.provider0": {
+     "state": "ok",
+     "v": "mandrake.rm.ignition/ash",
+     "detail": ""
+    },
+    "END.pay.payload": {
+     "state": "ok",
+     "v": [
+      "Steel67227"
+     ],
+     "detail": ""
+    },
+    "shot.END": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\whole_fire_whole_fire_END_settled.png",
+     "detail": ""
+    },
+    "SW.job_started": {
+     "state": "ok",
+     "v": "RM_SweepAsh",
+     "detail": ""
+    },
+    "SW.pay.loose": {
+     "state": "ok",
+     "v": [
+      "thing:Steel67227"
+     ],
+     "detail": ""
+    },
+    "SW.pay.mounds": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "SW.pay.payload": {
+     "state": "ok",
+     "v": [],
+     "detail": ""
+    },
+    "SW.pay.count": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "shot.SW": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\whole_fire_whole_fire_reclaimed.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_payload",
+     "verdict": "PASS",
+     "text": "the marked stack is there with its count -- read [1.0]"
+    },
+    {
+     "id": "staged_exposed",
+     "verdict": "PASS",
+     "text": "the crew is really exposed when the order is given (lung dose above 0 for both, O) -- read [0.0009556093136779964, 0.0011169036151841283]"
+    },
+    {
+     "id": "staged_front_at_break",
+     "verdict": "PASS",
+     "text": "the fire reached the break (a cell of the bank's last column burned by END) -- read [[5920.0, 5560.0, 5210.0, 4850.0, 4500.0, 4140.0, 3780.0, 3580.0, 3750.0, 3880.0, 4000.0, 4130.0, 4250.0, 4370.0, 4500.0]]"
+    },
+    {
+     "id": "ran_east",
+     "verdict": "PASS",
+     "text": "before the turn the lit cells lie east of the ignition more than north or south of it (P1) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "turned_north",
+     "verdict": "PASS",
+     "text": "after the turn the newly lit cells lie north of the earlier lit cells more than east of them (P2) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "front_continues",
+     "verdict": "PASS",
+     "text": "the same front still has cells at P1 and P2 -- read [133.0, 382.0]"
+    },
+    {
+     "id": "footprint_spent",
+     "verdict": "PASS",
+     "text": "every cell burned by P1 keeps its burn tick at P2 and END (the spent footprint does not reburn) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "break_holds",
+     "verdict": "PASS",
+     "text": "the break holds: no cell of the far bank burns (END) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "smoke_follows_P1",
+     "verdict": "PASS",
+     "text": "before the turn the east probes read more smoke than the north probes (P1) -- read [[0.15764495730400085, 0.11005894094705582, 0.03520650044083595], [0.0, 0.0, 0.0]]"
+    },
+    {
+     "id": "smoke_follows_P2",
+     "verdict": "PASS",
+     "text": "after the turn the north probes read more smoke than the east probes (P2) -- read [[0.002438223222270608, 0.002323270309716463, 0.0024371303152292967], [2.148282289505005, 2.561955690383911, 2.04885196685791]]"
+    },
+    {
+     "id": "plume_carries_P2",
+     "verdict": "PASS",
+     "text": "the turned plume carries the fire's smoke out: the north probes read at least a tenth of the densest smoke over the bank (P2) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.0, 0.005058076698333025, 0.020492589101195335, 0.046202681958675385, 0.08373996615409851, 0.109800..."
+    },
+    {
+     "id": "crew_no_collapse_A",
+     "verdict": "PASS",
+     "text": "crew A never collapses (lastStage below 4 at every sample) -- read [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,..."
+    },
+    {
+     "id": "crew_sheltered_A",
+     "verdict": "PASS",
+     "text": "crew A ends inside its refuge and Mobile (END) -- read [[28, 22], \"Mobile\"]"
+    },
+    {
+     "id": "crew_no_collapse_B",
+     "verdict": "PASS",
+     "text": "crew B never collapses (lastStage below 4 at every sample) -- read [0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,..."
+    },
+    {
+     "id": "crew_sheltered_B",
+     "verdict": "PASS",
+     "text": "crew B ends inside its refuge and Mobile (END) -- read [[28, 8], \"Mobile\"]"
+    },
+    {
+     "id": "shut_entry_detour",
+     "verdict": "PASS",
+     "text": "with its clean entry shut, B reaches the refuge through its far door: seen east of the refuge before it is first inside, and later than A -- read [[11, 24], [12, 23], [14, 22], [16, 22], [18, 22], [20, 22], [22, 22], [24, 22], [25, 21], [25, 21], [25, 21], [25, 21], [27, 21], [28, 22], [28, 22], [28, 22],..."
+    },
+    {
+     "id": "refuge_clear_P1",
+     "verdict": "PASS",
+     "text": "both refuges read under an eighth of the plume probes' mean smoke inside (P1) -- read [[0.15764495730400085, 0.11005894094705582, 0.03520650044083595], [0.0, 0.0], [0.0, 0.0]]"
+    },
+    {
+     "id": "refuge_clear_P2",
+     "verdict": "PASS",
+     "text": "both refuges read under an eighth of the plume probes' mean smoke inside (P2) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.009095791727304459, 0.009095791727304459], [0.0, 0.0]]"
+    },
+    {
+     "id": "refuge_clear_T",
+     "verdict": "PASS",
+     "text": "both refuges read under an eighth of the plume probes' mean smoke inside (T) -- read [[2.710468053817749, 2.7605552673339844, 2.677793025970459], [0.008079830557107925, 0.008079830557107925], [0.0, 0.0]]"
+    },
+    {
+     "id": "refuge_clear_END",
+     "verdict": "PASS",
+     "text": "both refuges still read under an eighth of the plume's smoke at P2 (END) -- read [[2.148282289505005, 2.561955690383911, 2.04885196685791], [0.005338206887245178, 0.005338206887245178], [0.0, 0.0]]"
+    },
+    {
+     "id": "no_invented_tar",
+     "verdict": "PASS",
+     "text": "before its declaration the tar cell has no tar smoke, no burn and no ember -- read [-1.0, -1.0, -1.0]"
+    },
+    {
+     "id": "tar_declared",
+     "verdict": "PASS",
+     "text": "once declared, the tar source's smoke reads as tar (T) -- read [1.0]"
+    },
+    {
+     "id": "native_loop",
+     "verdict": "PASS",
+     "text": "the lighter is still Mobile after the fire (END) -- read [\"Mobile\"]"
+    },
+    {
+     "id": "mound_marks_payload",
+     "verdict": "PASS",
+     "text": "one mound marks the marked stack: its contentIds hold the ThingID, the stack is off the map (END) -- read [[\"thing:RM_Dunes_BuriedCache78170\"], [\"Steel67227\"], [], 67227.0]"
+    },
+    {
+     "id": "staged_sweep_started",
+     "verdict": "PASS",
+     "text": "the lighter starts the RM_SweepAsh order -- read [\"RM_SweepAsh\"]"
+    },
+    {
+     "id": "sweep_recovers_payload",
+     "verdict": "PASS",
+     "text": "the sweep recovers the same stack once with the same count, and no mound (SW) -- read [[], [\"thing:Steel67227\"], 1.0, 67227.0, 1.0]"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  "sc_incoming_fire_upwind": {
+   "bar": "incoming_fire_from_upwind",
+   "error": null,
+   "origin": [
+    65,
+    55
+   ],
+   "readings": {
+    "station.origin_x": {
+     "state": "ok",
+     "v": 65,
+     "detail": ""
+    },
+    "station.origin_z": {
+     "state": "ok",
+     "v": 55,
+     "detail": ""
+    },
+    "S1.litX": {
+     "state": "ok",
+     "v": 71.0,
+     "detail": ""
+    },
+    "S1.litZ": {
+     "state": "ok",
+     "v": 65.0,
+     "detail": ""
+    },
+    "S1.warnX": {
+     "state": "ok",
+     "v": 71.0,
+     "detail": ""
+    },
+    "S1.warnZ": {
+     "state": "ok",
+     "v": 65.0,
+     "detail": ""
+    },
+    "S1.waited": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "S1.A.west": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      650.0,
+      312.0,
+      650.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "S1.B.east": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "shot.S1": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\incoming_fire_upwind_incoming_fire_S1_east_wind.png",
+     "detail": ""
+    },
+    "S2.litX": {
+     "state": "ok",
+     "v": 75.0,
+     "detail": ""
+    },
+    "S2.litZ": {
+     "state": "ok",
+     "v": 75.0,
+     "detail": ""
+    },
+    "S2.warnX": {
+     "state": "ok",
+     "v": 75.0,
+     "detail": ""
+    },
+    "S2.warnZ": {
+     "state": "ok",
+     "v": 75.0,
+     "detail": ""
+    },
+    "S2.C.south": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      2390.0,
+      2052.0,
+      2390.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "shot.S2": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082046_dn_turn_north_ArchBig_29012\\incoming_fire_upwind_incoming_fire_S2_north_wind.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "upwind_east_wind",
+     "verdict": "PASS",
+     "text": "in east wind, Patch A took on its west upwind edge and the warning points at it (S1) -- read [71.0, 65.0, 71.0, 65.0, 65, 55, [-1.0, -1.0, -1.0, 650.0, 312.0, 650.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "blocked_upwind_waits",
+     "verdict": "PASS",
+     "text": "Patch B with a bare upwind edge waited and never lit downwind fuel (S1) -- read [2.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1...."
+    },
+    {
+     "id": "turned_wind_north_upwind",
+     "verdict": "PASS",
+     "text": "after wind turned north, Patch C took on its south upwind edge and warning points at it (S2) -- read [75.0, 75.0, 75.0, 75.0, 65, 55, [-1.0, -1.0, -1.0, 2390.0, 2052.0, 2390.0, -1.0, -1.0, -1.0]]"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

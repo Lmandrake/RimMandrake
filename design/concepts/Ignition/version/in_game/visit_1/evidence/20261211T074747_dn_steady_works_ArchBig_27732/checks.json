@@ -1,0 +1,517 @@
+[
+ {
+  "id": "sc_hot_wall:staged_fire_stone",
+  "text": "the near fire against the stone run burns at the hot sample -- read [[1.58456289768219, 1.6853069067001343, 1.58456289768219]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:staged_out_stone",
+  "text": "the near fire against the stone run is out at the cool sample -- read [[0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:staged_fire_metal",
+  "text": "the near fire against the metal run burns at the hot sample -- read [[1.5983015298843384, 1.6945046186447144, 1.5983015298843384]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:staged_out_metal",
+  "text": "the near fire against the metal run is out at the cool sample -- read [[0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:staged_campfire",
+  "text": "the mild control's campfire has fuel -- read [19.99004364013672]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:staged_near_at_wall",
+  "text": "the near pawn still stands at the stone run's face (within one cell) -- read [[11, 4]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:far_heat_stone",
+  "text": "the stone run's far face is warmer at the hot sample than before lighting -- read [54.92144775390625, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:heat_builds_stone",
+  "text": "heat crosses the stone run over time (early far face cooler than hot) -- read [0.0, 54.92144775390625]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:heat_bounded_stone",
+  "text": "the stone run's far-face heat stays inside 0..100 -- read [0.0, 0.0, 54.92144775390625, 0.17784728109836578]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:cue_local_stone",
+  "text": "the stone run shows the hot-face cue at its heated middle, weaker at its end -- read [0.5492144823074341, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:cools_stone",
+  "text": "the stone run's far-face heat and cue recede below one tenth once the fire is out -- read [54.92144775390625, 0.17784728109836578, 0.5492144823074341, 0.0017784727970138192]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:wall_intact_stone",
+  "text": "the stone run's middle cell keeps its hit points -- read [510.0, 510.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:far_heat_metal",
+  "text": "the metal run's far face is warmer at the hot sample than before lighting -- read [79.11091613769531, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:heat_builds_metal",
+  "text": "heat crosses the metal run over time (early far face cooler than hot) -- read [0.0, 79.11091613769531]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:heat_bounded_metal",
+  "text": "the metal run's far-face heat stays inside 0..100 -- read [0.0, 0.0, 79.11091613769531, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:cue_local_metal",
+  "text": "the metal run shows the hot-face cue at its heated middle, weaker at its end -- read [0.7911091446876526, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:cools_metal",
+  "text": "the metal run's far-face heat and cue recede below one tenth once the fire is out -- read [79.11091613769531, 0.0, 0.7911091446876526, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:wall_intact_metal",
+  "text": "the metal run's middle cell keeps its hit points -- read [840.0, 840.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:near_pawn_distress",
+  "text": "the near pawn receives radiant wall heat and wall-caused stress at the hot sample -- read [0.2344111055135727, 0.09424667060375214]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:foil_safe",
+  "text": "the distant foil receives no radiant heat and no stress at any sample -- read [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:touch_fuel_lit",
+  "text": "sustained heat lit fuel touching a far face (stone or metal) -- read [3000.0, 2220.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:distant_unlit",
+  "text": "the distant fuel is neither lit through the wall nor burned -- read [-1.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:mild_no_danger",
+  "text": "the mild near-side heat warms its far face less than the stone fire does and lights nothing -- read [0.0, 54.92144775390625, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_hot_wall:no_stress_after",
+  "text": "after cooling the near pawn carries no wall-caused stress -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_released",
+  "text": "every gas puff ended its finite release by +60 (the source adds nothing after) -- read [62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0, 62.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_matched_blind_on_open",
+  "text": "blind_on_open and blind_off_open start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.501960813999176, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_matched_blind_on_sealed",
+  "text": "blind_on_sealed and blind_off_sealed start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 0.0, 0.5176470875740051, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_matched_tox_on_open",
+  "text": "tox_on_open and tox_off_open start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.1568627506494522, 0.0, 0.0, 0.1568627506494522, 0.41960784792900085, 0.06666667014360428, 0.3176470696926117, 0.5254902243614197, 0.066666670...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_matched_tox_on_sealed",
+  "text": "tox_on_sealed and tox_off_sealed start with matched mass (within a quarter) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.24313725531101227, 0.20000000298023224, 0.1921568661928177, 0.24313725531101227, 0.6000000238418579, 0.19607843458652496, 0.82...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:staged_powered",
+  "text": "every powered fan pushes at +600 -- read [true, true, true, true, true, true, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:identity_blind",
+  "text": "BlindSmoke stands outside the powered open outlet and no other kind is there -- read [0.18431372940540314, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:through_exhaust_blind",
+  "text": "the powered open corridor puts more BlindSmoke outside than the unpowered one -- read [0.18431372940540314, 0.01568627543747425]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:toward_exhaust_blind",
+  "text": "powered airflow carries more BlindSmoke to the far cell than the unpowered corridor -- read [0.16862745583057404, 0.15294118225574493]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:exhaust_accounts_blind",
+  "text": "the powered open corridor holds less BlindSmoke than its sealed twin while BlindSmoke stands outside (the loss went out the exhaust) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_no_transfer_blind",
+  "text": "the sealed powered corridor has no BlindSmoke outside at +600 or +1800 -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_no_sink_blind",
+  "text": "the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's BlindSmoke mass at +1800 (no extra sink) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_redistributes_blind",
+  "text": "the trapped BlindSmoke still reaches the sealed corridor's far cell -- read [0.46666666865348816]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:native_decay_blind",
+  "text": "both sealed BlindSmoke corridors hold less at +1800 than at +60 (native decay goes on) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:identity_tox",
+  "text": "ToxGas stands outside the powered open outlet and no other kind is there -- read [0.03529411926865578, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:through_exhaust_tox",
+  "text": "the powered open corridor puts more ToxGas outside than the unpowered one -- read [0.03529411926865578, 0.01568627543747425]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:toward_exhaust_tox",
+  "text": "powered airflow carries more ToxGas to the far cell than the unpowered corridor -- read [0.18431372940540314, 0.0784313753247261]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:exhaust_accounts_tox",
+  "text": "the powered open corridor holds less ToxGas than its sealed twin while ToxGas stands outside (the loss went out the exhaust) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01568627543747425, 0....",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_no_transfer_tox",
+  "text": "the sealed powered corridor has no ToxGas outside at +600 or +1800 -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_no_sink_tox",
+  "text": "the sealed powered corridor keeps at least nine tenths of the sealed unpowered corridor's ToxGas mass at +1800 (no extra sink) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:sealed_redistributes_tox",
+  "text": "the trapped ToxGas still reaches the sealed corridor's far cell -- read [0.250980406999588]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:native_decay_tox",
+  "text": "both sealed ToxGas corridors hold less at +1800 than at +60 (native decay goes on) -- read [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:unpowered_no_push",
+  "text": "no unpowered fan pushes -- read [false, false, false, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:forced_flow",
+  "text": "the local flow mid-corridor runs harder toward the outlet with the fan powered than off -- read [4.847222328186035, 2.625]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:facing_changes_drift",
+  "text": "the reversed fan turns the mid-corridor drift back (x below the unpowered corridor's) and puts less ToxGas outside than the forward fan -- read [1.5138888359069824, 2.625, 0.0117647061124444, 0.03529411926865578]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:weather_outside",
+  "text": "outside the fans' reach the local vector follows the weather bearing (within one eighth) -- read [0.0, 3.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fan:carrier_RotStink",
+  "text": "RotStink moves out the powered open outlet as itself (no other kind there) -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "FAIL"
+ },
+ {
+  "id": "sc_fan:carrier_DeadlifeDust",
+  "text": "DeadlifeDust moves out the powered open outlet as itself (no other kind there) -- read [0.054901961237192154, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:staged_wind",
+  "text": "the steady wind blows (the upwind side is the safe side) -- read [3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:staged_grass_wetted",
+  "text": "the water job wetted the burning grass cell -- read [0.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:staged_twin_burns",
+  "text": "the unwetted grass twin was burning in the first sample -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:direct_shows_now",
+  "text": "the direct order runs at once: curJob is RM_IgnitionLightFire on the order's tick -- read [\"RM_IgnitionLightFire\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:direct_lit",
+  "text": "the direct target lit -- read [216.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:direct_safe_side",
+  "text": "the pawn lit from the upwind (west) side next to the target, though it started downwind -- read [-1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:unreach_refused",
+  "text": "the unreach order shows a visible refusal with reason 0 -- read [62.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:unreach_unlit",
+  "text": "the unreach target stays unlit -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:wet_refused",
+  "text": "the wet order shows a visible refusal with reason 1 -- read [62.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:wet_unlit",
+  "text": "the wet target stays unlit -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:unreach_job_completes",
+  "text": "the unreachable job is over (curJob no longer RM_IgnitionLightFire), not stalled -- read [\"GotoWander\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:nonfuel_refused",
+  "text": "the bare target is refused with reason 2 (not fuel) and stays unlit -- read [62.0, 2.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:nonfuel_no_job",
+  "text": "no RM_IgnitionLightFire job was started for the bare target (none at once, none later) -- read [\"BuildRoof\", \"RM_IgnitionStepAwayFromFire\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:twin_lights",
+  "text": "the dry eligible twin lights and shows no refusal -- read [228.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_grated_reaches_spill",
+  "text": "the rag aimed at the grated deck lights the dry spill below it -- read [164.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_grated_aim_unlit",
+  "text": "the fuel-less deck surface at the aim stays unlit -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_solid_blocks",
+  "text": "through the solid deck the spill and the deck both stay unlit -- read [-1.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_dry_spill_lit",
+  "text": "the rag lights the dry spill on the ground -- read [168.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_wetspill_unlit",
+  "text": "the wet landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_sub_unlit",
+  "text": "the submerged landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_inert_unlit",
+  "text": "the inert landing lights neither its spill, its cell nor its 8 dry grass neighbours -- read [-1.0, -1.0, [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:rag_solid_ring_unlit",
+  "text": "none of the 8 dry grass neighbours below the solid deck lit -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:declared_ignites",
+  "text": "the declared hot source lights the dry grass beside it -- read [302.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:inert_declared_no_ignition",
+  "text": "the declared inert source lights nothing -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:undeclared_no_ignition",
+  "text": "an attempt with no source declaration lights nothing -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:grass_water_suppresses",
+  "text": "a sample where the wetted grass fire is out while its unwetted twin burns -- read [true, false, false, true, true, true, 0.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_orders:grass_wet_stays_out",
+  "text": "once out, the wetted grass cell does not relight beside its burning twin -- read [true, false, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:staged_door_shut",
+  "text": "the shed's door is shut -- read [false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:staged_clean",
+  "text": "before the blast no notice was handled and no soot lies at the read cells -- read [0.0, [0.0, 0.0, 0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:notice_once",
+  "text": "the hot notice sent twice with one identity is handled once -- read [0.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:open_fuel_lit",
+  "text": "hot air lit the exposed hay -- read [62.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:shielded_unlit",
+  "text": "the hay behind the shut door is not lit -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:inert_unlit",
+  "text": "the inert granite stack is not lit -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:soot_reached",
+  "text": "soot lies at the reached open cells east and north and on the non-fuel foil -- read [0.5333333611488342, 0.18333333730697632, 0.38333332538604736]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:shelter_clean",
+  "text": "no soot and no head-height smoke inside the shut shed -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:doorway_attenuated",
+  "text": "soot inside the open doorway is less than in open ground at the same distance -- read [0.07734374701976776, 0.18333333730697632]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:smoke_is_blast",
+  "text": "the smoke beside the blast is blast smoke -- read [3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:smoke_downwind",
+  "text": "the lingering smoke is denser downwind than upwind -- read [0.12169352918863297, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:harmless_no_wake",
+  "text": "the harmless blast leaves no soot, smoke, fire or hot notice -- read [1.0, 1.0, 0.0, 0.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:replay_no_extra",
+  "text": "the replayed notice adds no handled notice -- read [1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:fresh_serviced",
+  "text": "a fresh hot notice is handled -- read [1.0, 2.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:push_owned",
+  "text": "the push consumer receives the blast's push once, and the replay adds none -- read [1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:no_throw",
+  "text": "the loose granite stack did not move -- read [[15, 11], [15, 11]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:staged_soot_clean",
+  "text": "before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:soot_wall_facing",
+  "text": "the shed wall that faces the blast wears soot -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:soot_wall_far_clean",
+  "text": "the wall shielded inside the shed wears no soot -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:soot_floor",
+  "text": "the built floor beside the blast wears soot -- read [2.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:soot_on_pawns",
+  "text": "the colonist and the muffalo caught near the blast are sooted -- read [88333.0, 0.0]",
+  "verdict": "FAIL"
+ },
+ {
+  "id": "sc_blast:soot_far_clean",
+  "text": "the colonist far from every blast is not sooted -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:flash_once",
+  "text": "two valid flashes make exactly two flash events -- read [0.0, 2.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_blast:inert_gas_inert",
+  "text": "the undeclared gas with a spark lights nothing and lays no soot -- read [-1.0, 0.0]",
+  "verdict": "PASS"
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "id": "sc_fire_weather:staged_background",
+  "text": "the steady background wind blows before and through the fire -- read [3.0, 3.0, 3.0, 3.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:staged_broad_front",
+  "text": "the front is broad: frontCellCount reaches the 12-cell ignition line in a hot sample -- read [100.0, 172.0, 196.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:staged_arms_burned",
+  "text": "the broad, roofed and small patches burned (burnedTick at each centre >= 0) -- read [[2900.0, 2900.0, 2520.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:staged_roof",
+  "text": "the roofed arm stands under a roof (roofGrid at its centre names a roof) -- read [\"RoofConstructed\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:staged_cool_smokes",
+  "text": "the cool source emits smoke over its cell -- read [0.08696112781763077]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:before_no_draw",
+  "text": "before ignition every broad near reader reads the background (deviation <= 1/10 of it) -- read [3.0, 0.0, [3.0, 3.0, 3.0, 3.0], [0.0, 0.0, 0.0, 0.0]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:column_lofts",
+  "text": "the broad front raises a column (columnStrength > 0, broad loft > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0....",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:column_coherent",
+  "text": "the column's centre stands over the broad patch (grown by the 3-cell reader distance) -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 8.759681701660156, 10.091496467590332, 10.911048889160156, 43.5, 43.5, 43.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:inflow_broad_W",
+  "text": "the W near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:inflow_broad_E",
+  "text": "the E near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:inflow_broad_S",
+  "text": "the S near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:inflow_broad_N",
+  "text": "the N near reader's air is drawn toward the broad fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:far_background_hot",
+  "text": "the far reader keeps the background bearing and strength at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:far_background_cool",
+  "text": "the far reader keeps the background when the front has cooled -- read [3.0, 0.0, 3.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:draw_weakens",
+  "text": "the broad loft is weaker when cool than at peak (cool < max over the hot samples) -- read [[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614, 0.0], [0.6322129368782043, 0.126442...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:near_returns",
+  "text": "every broad near reader deviates less from the background when cool than at peak -- read [3.0, 0.0, [3.0, 3.0, 3.0, 3.0], [0.0, 0.0, 0.0, 0.0], 7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.7247238159179...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:small_smaller_loft",
+  "text": "the small fire lofts less than the broad front at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:roof_damps_loft",
+  "text": "the roofed patch lofts less than the open broad front at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:small_draws_less",
+  "text": "the small arm's mean draw over its 4 readers is less than the broad's -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:roof_draws_less",
+  "text": "the roof arm's mean draw over its 4 readers is less than the broad's -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [4.724723815917969, 2.016256809234619, 2.73431396484375, 2.79365420341...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:cool_no_loft",
+  "text": "the cool smoke source raises no loft at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.0, 0.0, 0.06331280618906021, 0.0], [0.37572547793388367, 0.07514509558677673, 0.10865338891744614...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:cool_no_inflow",
+  "text": "the cool source's readers read the background (deviation <= 1/10 of it) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, [3.0, 3.0, 3.0, 3.0], [3.0, 3.0, 3.0, 3.0], [3.0, 3.0, 3.0, 3.0], [0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:smoke_follows_flow",
+  "text": "the tracer plume heads along the measured local flow (within one quarter) -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, [0.16357363760471344, 0.012943307869136333, 0.01090310513973236, 0.0, 0.008246418088674545, 0.0, 0.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:smoke_bends_toward_heat",
+  "text": "the tracer plume heads closer to the fire at peak than before ignition -- read [[0.18188033998012543, 0.03236197307705879, 0.016327038407325745, 0.0, 0.008246418088674545, 0.0, 0.016327038407325745, 0.03236197307705879], 7.0624518394470215...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_fire_weather:flow_bends_at_tracer",
+  "text": "the tracer's local flow is drawn toward the fire (draw > 0) at peak -- read [7.0624518394470215, 30.39719581604004, 56.064918518066406, 3.0, 3.0, 3.0, 0.0, 0.0, 0.0, 3.619037628173828, 4.639124393463135, 4.536718368530273, -0.7222107052...",
+  "verdict": "PASS"
+ }
+]

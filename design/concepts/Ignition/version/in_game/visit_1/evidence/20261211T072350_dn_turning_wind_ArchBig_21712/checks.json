@@ -1,0 +1,207 @@
+[
+ {
+  "id": "sc_turning_wind:staged_fire_lit",
+  "text": "the campfire has fuel (the plume's source burns) -- read [20.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:gust_lifts_sock",
+  "text": "sock leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:calm_slack_sock",
+  "text": "sock is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_ordinary_sock",
+  "text": "sock faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_turned_sock",
+  "text": "sock faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_no_turn_sock",
+  "text": "sock keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_slack_sock",
+  "text": "sock is slack during the held-bearing calm -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_heading_sock",
+  "text": "sock keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_gust_lifts_sock",
+  "text": "sock leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:gust_lifts_vane",
+  "text": "vane leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:calm_slack_vane",
+  "text": "vane is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_ordinary_vane",
+  "text": "vane faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_turned_vane",
+  "text": "vane faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_no_turn_vane",
+  "text": "vane keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_slack_vane",
+  "text": "vane is slack during the held-bearing calm -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_heading_vane",
+  "text": "vane keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_gust_lifts_vane",
+  "text": "vane leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:gust_lifts_turbine",
+  "text": "turbine leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:calm_slack_turbine",
+  "text": "turbine is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_ordinary_turbine",
+  "text": "turbine faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_turned_turbine",
+  "text": "turbine faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_no_turn_turbine",
+  "text": "turbine keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_slack_turbine",
+  "text": "turbine is slack during the held-bearing calm -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_heading_turbine",
+  "text": "turbine keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_gust_lifts_turbine",
+  "text": "turbine leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:gust_lifts_spray",
+  "text": "spray leans more in the gust than in ordinary wind, and more in ordinary than in calm -- read [0.699999988079071, 0.5, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:calm_slack_spray",
+  "text": "spray is slack in true calm (calm lean <= ordinary lean / 10) -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_ordinary_spray",
+  "text": "spray faces the measured lane flow in ordinary wind (within one eighth) -- read [30.000001907348633, 2.598076105117798, 1.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:faces_flow_turned_spray",
+  "text": "spray faces the measured lane flow in turned wind (within one eighth) -- read [130.0, -1.9283628463745117, 2.298133373260498]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_no_turn_spray",
+  "text": "spray keeps its heading through the held-bearing gust (within one eighth) -- read [130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_slack_spray",
+  "text": "spray is slack during the held-bearing calm -- read [0.0, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_heading_spray",
+  "text": "spray keeps its heading if visibly leaning in the held-bearing calm -- read [0.0, 0.5, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_gust_lifts_spray",
+  "text": "spray leans more in the held-bearing gust than after the turn -- read [0.699999988079071, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:calm_vector_zero",
+  "text": "true calm: the map reads calm and the lane vector is zero -- read [true, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:foil_calm_vector_zero",
+  "text": "the held-bearing calm is true calm too -- read [true, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:readers_agree_ordinary",
+  "text": "the four readers agree on one heading in ordinary wind (within one eighth) -- read [30.000001907348633, 30.000001907348633, 30.000001907348633, 30.000001907348633]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:plume_trails_ordinary",
+  "text": "the plume trails along the lane flow in ordinary wind (within one quarter) -- read [[0.03556717187166214, 0.06699754297733307, 0.004408087581396103, 0.0, 0.0, 0.0, 0.0, 0.0015291380695998669], 2.598076105117798, 1.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:readers_agree_turned",
+  "text": "the four readers agree on one heading in turned wind (within one eighth) -- read [130.0, 130.0, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:plume_trails_turned",
+  "text": "the plume trails along the lane flow in turned wind (within one quarter) -- read [[0.0, 0.0, 0.019858505576848984, 0.07914578914642334, 0.009815881960093975, 0.0, 0.0, 0.0], -1.9283628463745117, 2.298133373260498]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:turn_is_seen",
+  "text": "the settled turn moves every reader's heading by more than two eighths -- read [30.000001907348633, 30.000001907348633, 30.000001907348633, 30.000001907348633, 130.0, 130.0, 130.0, 130.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_turning_wind:prevailing_no_lock",
+  "text": "the registered prevailing bearing is in force and the turn still reached its own bearing -- read [60.0, 130.0]",
+  "verdict": "PASS"
+ }
+]

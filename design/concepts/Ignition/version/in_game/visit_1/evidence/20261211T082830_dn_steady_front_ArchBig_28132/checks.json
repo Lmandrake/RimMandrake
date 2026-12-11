@@ -1,0 +1,92 @@
+[
+ {
+  "id": "sc_black:staged_black_spent",
+  "text": "every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_black_left",
+  "text": "every black keeps at least one cell with no plant regrown on it (a regrown cell is not black: Fire.cs FuelRegrown), at T_FLEE and the hot black again when cool -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_animal_held",
+  "text": "each animal waits (a player Wait) at its start (12, 10) when the field is lit, every cell of its black under 12.59 cells away (vanilla's flee never lands nearer) in every arm -- read [[12, 10], \"Wait\", [12, 38], \"Wait\", [12, 66], \"Wait\", [12, 94], \"Wait\", [12, 122], \"Wait\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_animal_flees",
+  "text": "each animal's first job after the field is lit is the fire flee (Flee), in every arm -- read [\"Flee\", \"Flee\", \"Flee\", \"Flee\", \"Flee\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_hot_still_hot",
+  "text": "the hot black's flame left it under 900 ticks before T_FLEE (still hot, not burning) -- read [6002.0, [5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_route_smoke",
+  "text": "the smoky_route black qualifies (some cell) and is clean (hazardHead < 0.18), and harmful smoke lies on every cell where a shortest walk to it crosses row 13 -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:staged_dest_smoke",
+  "text": "harmful smoke (hazardHead >= 0.18) lies over the smoky_dest black -- read [[0.3052767217159271, 0.31542980670928955, 0.30434003472328186, 0.28990286588668823, 0.27427151799201965, 0.2569103538990021, 0.5730210542678833, 0.556017160415...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:safe_clear",
+  "text": "the shared read: every cell of the clear black that is still spent (no plant regrown on it) qualifies (cool, breathable, connected) -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:unsafe_disconnected",
+  "text": "no cell of the walled-off black qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:unsafe_hot",
+  "text": "no cell of the still-hot black qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:unsafe_smoky",
+  "text": "no cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18) qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:hot_requalifies",
+  "text": "every still-spent cell of the hot black qualifies once cool (T_FLEE + 4000) -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:clear_animal_uses_black",
+  "text": "the fleeing animal's flee destination is a cell of the clear black that qualified at T_FLEE -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:disconnected_animal_avoids",
+  "text": "the fleeing animal's flee destination is not on the disconnected black -- read [[23, 55]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:hot_animal_avoids",
+  "text": "the fleeing animal's flee destination is not on the hot black -- read [[30, 57]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:smoky_route_animal_avoids",
+  "text": "the fleeing animal's flee destination is not on the smoky_route black -- read [[18, 113]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:smoky_dest_animal_avoids",
+  "text": "the fleeing animal's flee destination is no cell of the smoky_dest black that does not qualify (under its harmful plume) -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals...",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_black:fire_live",
+  "text": "the clear arm's field still burns at the window's end -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr...",
+  "verdict": "PASS"
+ }
+]

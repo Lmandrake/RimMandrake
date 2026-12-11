@@ -1,0 +1,537 @@
+[
+ {
+  "id": "sc_cover:staged_none_before",
+  "text": "no turret had found a target before the crossing order -- read [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_power",
+  "text": "every turret was unpowered before the crossing order and powered after it -- read [false, false, false, false, false, false, false, true, true, true, true, true, true, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_start_on_line",
+  "text": "every crosser stood on its start cell on its line at the crossing order -- read [[36, 5], [36, 15], [36, 25], [36, 35], [36, 45], [36, 55], [36, 65]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_on_crossing",
+  "text": "every smoke-covered crosser stood on its crossing cell at +1200 -- read [[18, 15], [18, 25], [18, 35], [18, 65]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_turrets_search",
+  "text": "every turret searched gas-blockably after the crossing order -- read [302.0, 1122.0, true, 1197.0, true, 1191.0, true, 1201.0, true, 1080.0, true, 1081.0, true, 1191.0, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_reports",
+  "text": "every turret's shot report was made after the crossing order -- read [302.0, 1181.0, 1188.0, 1198.0, 1190.0, 1189.0, 1179.0, 1202.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_smoke_on_line",
+  "text": "head-height smoke stands on the line in the ignition, overlap and shift lanes -- read [0.29632818698883057, 0.29632818698883057, 0.29632818698883057]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_native_on_line",
+  "text": "native BlindSmoke stands on the line in the native and overlap lanes -- read [0.8901960849761963, 0.8745098114013672]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_native_only",
+  "text": "the native lane's line holds no Ignition smoke and the ignition lane's no native gas -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_offline",
+  "text": "the offline bank stands off the line and leaves the line clear -- read [0.3802656829357147, 0.06652356684207916, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_overhead",
+  "text": "the overhead bank is over the line in the overhead layer and absent at head height -- read [0.29632818698883057, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_clear",
+  "text": "the clear lane's line holds no smoke and no native gas -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:staged_shift_moved",
+  "text": "after +1500 the shift bank left the line and stands 3 cells south -- read [0.07833738625049591, 0.3876896798610687]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:clear_baseline",
+  "text": "the clear lane's report: smoke factor 1, source clear -- read [1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:ignition_worsens",
+  "text": "an eligible shot through Ignition smoke: factor < 1, source Ignition, hit chance under clear -- read [0.699999988079071, 2.0, 0.18434575200080872, 0.26335108280181885]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:native_response",
+  "text": "a shot through native BlindSmoke: factor < 1, source BlindSmoke -- read [0.699999988079071, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:one_response",
+  "text": "Ignition smoke gives the same one smoke factor as native BlindSmoke -- read [0.699999988079071, 0.699999988079071]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:overlap_no_second",
+  "text": "overlapping native and Ignition smoke: source both, the one factor (never multiplied) -- read [0.699999988079071, 3.0, 0.699999988079071]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:offline_clear",
+  "text": "the offline bank leaves the clear report and targeting: factor 1, source clear, crosser found -- read [1.0, 0.0, 67241.0, 67241.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:overhead_clear",
+  "text": "the overhead bank leaves the clear report and targeting: factor 1, source clear, crosser found -- read [1.0, 0.0, 67246.0, 67246.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:turret_blocked_native",
+  "text": "the native turret searched after the crossing and never found the crosser -- read [-1.0, 1197.0, 302.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:turret_blocked_ignition",
+  "text": "the ignition turret searched after the crossing and never found the crosser -- read [-1.0, 1191.0, 302.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:turret_blocked_overlap",
+  "text": "the overlap turret searched after the crossing and never found the crosser -- read [-1.0, 1201.0, 302.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:clear_acquires",
+  "text": "the clear turret found this lane's crosser after the crossing -- read [67219.0, 67219.0, 1122.0, 302.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:shift_returns",
+  "text": "the shift turret found nothing while the bank stood and found the crosser after it moved -- read [-1.0, -1.0, 1866.0, 67251.0, 67251.0, 1502.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_cover:report_matches_targeting",
+  "text": "in every lane a clear report goes with a found target and a smoked report with none -- read [1.0, 1122.0, 0.699999988079071, -1.0, 0.699999988079071, -1.0, 0.699999988079071, -1.0, 1.0, 1080.0, 1.0, 1081.0, 0.699999988079071, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_gear",
+  "text": "the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing -- read [0.949999988079071, 0.8500000238418579, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_baseline",
+  "text": "u, m, g and cu start with clean lungs and eyes -- read [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_lungless",
+  "text": "the militor reads lungless -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_refuges",
+  "text": "the refuges of the smoke, gas and weather lanes are breathable (harm under the avoid level) -- read [0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_blind",
+  "text": "native BlindSmoke stands at bu and at ou -- read [0.8745098114013672, 0.8745098114013672]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_field",
+  "text": "harmful smoke (at or over the avoid level) stands at u and at ou -- read [0.30046290159225464, 0.30046290159225464]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_held",
+  "text": "u, m, g and ou stand on their exposure cells at the comparison -- read [[6, 2], [7, 2], [8, 2], [6, 26]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_weather_held",
+  "text": "wu stands on its weather-smoke cell at the comparison, and that cell holds the bank's smoke -- read [[8, 14], 0.3191138803958893]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_gas",
+  "text": "gu stands on its ToxGas hold at the comparison and the hold's air is harmful -- read [[8, 9], 1.1941176652908325]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_retreat_held",
+  "text": "r stands in lane 0's refuge in breathable air when its later dose is read -- read [[28, 4], 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_clear",
+  "text": "the clear lane reads no smoke and no hazard at cu -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_refuge_held",
+  "text": "lane 0's refuge is still breathable when r's recovery and w's avoidance are read -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:staged_retreat_ordered",
+  "text": "r was warned and the retreat order was issued -- read [true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:smoke_distress",
+  "text": "harmful smoke: u has a lung dose, eye irritant and a symptom stage -- read [0.042563602328300476, 0.28781652450561523, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:gas_distress",
+  "text": "harmful gas: gu has a lung dose and a symptom stage (read the first poll it shows one) -- read [0.06799999624490738, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:weather_distress",
+  "text": "weather smoke: wu has a lung dose -- read [0.0455688014626503]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:smoke_warns",
+  "text": "smoke warns: r and u each have a warning letter -- read [5400.0, 5100.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:gas_warns",
+  "text": "harmful gas warns too (not a smoke-only warning) -- read [1920.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:warn_before_collapse_smoke",
+  "text": "the smoke lethality arm was warned before it collapsed -- read [5100.0, 17220.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:warn_before_collapse_gas",
+  "text": "the gas lethality arm was warned before it collapsed -- read [1920.0, 3360.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:smoke_lethal",
+  "text": "sustained smoke reaches a death the map records as smoke -- read [2.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:gas_lethal",
+  "text": "sustained harmful gas reaches a death the map records as gas -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:retreat_dose_falls",
+  "text": "in the refuge r's dose falls -- read [0.20237864553928375, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:retreat_eases",
+  "text": "in the refuge r's symptom stage eases -- read [2.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:retreat_recovers",
+  "text": "r recovers (episode closed) and has not collapsed -- read [false, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:new_episode_warns",
+  "text": "after true recovery, r's re-entry warns again (a later warning) -- read [5400.0, 11520.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:mask_window",
+  "text": "the mask lowers the lung dose against matched exposure -- read [0.0, 0.042563602328300476]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:goggles_eyes",
+  "text": "the goggles lower the eye irritant against matched exposure -- read [0.04560239240527153, 0.28781652450561523]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:goggles_not_mask",
+  "text": "the goggles do not match the mask's breath benefit -- read [0.04387993365526199, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:lungless_no_dose",
+  "text": "the lungless militor takes no dose (at the comparison and at the end) -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:blind_no_lung",
+  "text": "native BlindSmoke alone adds no lung dose -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:overlap_no_double",
+  "text": "BlindSmoke over the smoke field does not double-charge: ou's dose is positive and under 1.5 x u's (halfway to double) -- read [0.042563602328300476, 0.042563602328300476]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:worker_avoids",
+  "text": "the uncommanded worker's own AI left the plume and it never collapsed -- read [6420.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:clear_worker_keeps",
+  "text": "the clear-air worker had no smoke-induced job change -- read [-1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_breathing:clean_air_clean",
+  "text": "clean air: cu has no dose, no eye irritant, stage 0 and no warning -- read [0.0, 0.0, 0.0, -1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_roofs",
+  "text": "every room's roof was laid -- read [true, true, true, true, true, true, true, true]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_fuel",
+  "text": "the three campfires have fuel -- read [19.980087280273438, 19.980087280273438, 19.980087280273438]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_tar",
+  "text": "the dirtier hearths burn tar (smoke material Tar at the hearth) -- read [1.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_doors_open",
+  "text": "every held door is an open port at +1200 and +3000 -- read [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_doors_shut",
+  "text": "the shut doors are shut ports at +1200 and +3000 -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_vents_are_ports",
+  "text": "the chimney and the smoke hole are room ports -- read [0.800000011920929, 0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_outside",
+  "text": "the outside banks stand before E, I and J, and C's outside is cleaner than each of them -- read [0.5006424784660339, 0.37626704573631287, 0.38032492995262146, 0.13925158977508545]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:staged_dirtier",
+  "text": "the tar room with its door alone is smokier than the campfire room with its door (dirtier) -- read [0.13691525161266327, 0.0683823972940445]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:clean_room_clear",
+  "text": "the clean shut room J stays clear at head height and reads no breathing hazard at its door -- read [0.0, 0.0, 0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:source_fills_roof_first",
+  "text": "the closed source room D holds more smoke under its roof than at head height at +150 -- read [0.1361420899629593, 0.007722871843725443]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:roof_lets_fill",
+  "text": "D's head-height smoke rises from +150 to +3000 (the roof never blocks an internal source) -- read [0.007722871843725443, 1.3838539123535156]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:door_clears_ordinary",
+  "text": "the open clean door clears the campfire room C to under half of the shut room D -- read [0.0683823972940445, 1.3838539123535156]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:shut_trapped",
+  "text": "with its only port shut, D holds more head-height smoke than the open room C -- read [1.3838539123535156, 0.0683823972940445]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:dense_door_no_clear",
+  "text": "the same hearth and door onto a dense bank (E) hold more smoke than onto clean air (C) -- read [0.12849031388759613, 0.0683823972940445]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:chimney_vents",
+  "text": "the working chimney clears the tar room G to under half of the door-only tar room F -- read [0.030911885201931, 0.13691525161266327]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:hole_vents",
+  "text": "the working smoke hole clears the tar room H to under half of the door-only tar room F -- read [0.043697651475667953, 0.13691525161266327]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:admit_front",
+  "text": "the open door admits the outside plume into I: smoke at the door cell, at least as much as far in -- read [0.0626121461391449, 0.0626121461391449]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:admit_breath",
+  "text": "I's breathing-height read at the door cell is positive -- read [0.0626121461391449]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shelter:admit_rises",
+  "text": "I's head-height smoke in the middle rises from +150 to +3000 -- read [0.00866619311273098, 0.0667208656668663]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_sun",
+  "text": "Direct Sun reads on both sunlit patches and none under the canopy -- read [0.7888394594192505, 0.7888394594192505, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_patch_heat",
+  "text": "source heat reads on both hot patches and none on the cool patch -- read [1.0, 1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_roofs",
+  "text": "the fire and all four appliances stand under constructed roofs -- read [\"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\", \"RoofConstructed\"]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_sources_hot",
+  "text": "the walled fire, the active stove and smelter and the foreign source read hot -- read [0.5, 0.0714285746216774, 0.2142857164144516, 1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_idle_cold",
+  "text": "the idle stove and smelter read no heat -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_power",
+  "text": "the active appliances are powered and the idle ones are not -- read [true, true, false, false]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_campfire",
+  "text": "the walled campfire has fuel -- read [20.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_smoke",
+  "text": "the smoke hazard stands at both samples -- read [0.5673801898956299, 0.5847901701927185]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_pulse_cold",
+  "text": "the foreign source is cold at the late sample -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:staged_watcher",
+  "text": "the colonist stands at his cell (within one cell) -- read [[8, 20]]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:sunny_hot_ripples",
+  "text": "shimmer shows over the hot sunlit patch -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:shaded_hot_sharp",
+  "text": "no shimmer over the hot shaded patch -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:cool_sunny_sharp",
+  "text": "no shimmer over the cool sunlit patch -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:fire_wavers",
+  "text": "shimmer shows over the hot fire -- read [0.5]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:stove_wavers",
+  "text": "shimmer shows over the hot stove -- read [0.0714285746216774]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:smelter_wavers",
+  "text": "shimmer shows over the hot smelter -- read [0.2142857164144516]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:foreign_wavers",
+  "text": "shimmer shows over the hot foreign -- read [1.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:idle_stove_sharp",
+  "text": "no shimmer over the idle stove -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:idle_smelter_sharp",
+  "text": "no shimmer over the idle smelter -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:narrow_sunny",
+  "text": "no shimmer three cells past the sunny source's edge (narrow, local) -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:narrow_fire",
+  "text": "no shimmer three cells past the fire source's edge (narrow, local) -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:narrow_stove",
+  "text": "no shimmer three cells past the stove source's edge (narrow, local) -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:narrow_smelter",
+  "text": "no shimmer three cells past the smelter source's edge (narrow, local) -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:narrow_foreign",
+  "text": "no shimmer three cells past the foreign source's edge (narrow, local) -- read [0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:pulse_fades",
+  "text": "the foreign source's shimmer falls below one tenth once it is cold -- read [1.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:smoke_not_shimmer",
+  "text": "no shimmer over the smoke hazard at either sample -- read [0.0, 0.0]",
+  "verdict": "PASS"
+ },
+ {
+  "id": "sc_shimmer:pawn_sharp",
+  "text": "no shimmer over the colonist's cell -- read [0.0]",
+  "verdict": "PASS"
+ }
+]

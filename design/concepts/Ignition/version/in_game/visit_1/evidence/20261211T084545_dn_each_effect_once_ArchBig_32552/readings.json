@@ -1,0 +1,141 @@
+{
+ "scenario": "dn_each_effect_once",
+ "plant": null,
+ "clock": [
+  [
+   60,
+   "each_effect_once",
+   "resume"
+  ],
+  [
+   62,
+   "each_effect_once",
+   "resume"
+  ],
+  [
+   120,
+   "each_effect_once",
+   "resume"
+  ],
+  [
+   180,
+   "each_effect_once",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 180,
+  "seconds": 6.724822521209717
+ },
+ "early_look": null,
+ "members": {
+  "sc_each_effect_once": {
+   "bar": "each_effect_once",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "t2.ek_smoke": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: step 'smokeInWindow': no field 'smokeInWindow' on RimMandrake.ExplosiveKnockback.RM_KnockbackShow; it has: DisappearAfterTicks, MarksLastFactor, ScarPrefix, lastShakeKick, lastShakeTick | ModuleNotFoundError: No module named 'fcntl'"
+    },
+    "diag.t2.ek_smoke": {
+     "state": "unread",
+     "v": null,
+     "detail": "error: step 'smokeInWindow': no field 'smokeInWindow' on RimMandrake.ExplosiveKnockback.RM_KnockbackShow; it has: DisappearAfterTicks, MarksLastFactor, ScarPrefix, lastShakeKick, lastShakeTick"
+    },
+    "t2.material": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "t60.wall_paint": {
+     "state": "ok",
+     "v": "RM_IgnitionSoot_Smudged",
+     "detail": ""
+    },
+    "t60.floor_soot": {
+     "state": "ok",
+     "v": 2.0,
+     "detail": ""
+    },
+    "t60.floor_color": {
+     "state": "ok",
+     "v": "RM_IgnitionSoot_Charred",
+     "detail": ""
+    },
+    "t60.pw.hediff0": {
+     "state": "ok",
+     "v": "Stab",
+     "detail": ""
+    },
+    "t60.pw.hediff1": {
+     "state": "ok",
+     "v": "RM_IgnitionSoot",
+     "detail": ""
+    },
+    "t60.pw.hediff2": {
+     "state": "ok",
+     "v": "Crack",
+     "detail": ""
+    },
+    "t60.pw.hediff3": {
+     "state": "ok",
+     "v": "Shredded",
+     "detail": ""
+    },
+    "t60.pw.hediff4": {
+     "state": "ok",
+     "v": "Bruise",
+     "detail": ""
+    },
+    "t60.pw.hediff5": {
+     "state": "ok",
+     "v": "Crack",
+     "detail": ""
+    },
+    "t60.pw.hediff6": {
+     "state": "ok",
+     "v": "BloodLoss",
+     "detail": ""
+    },
+    "t60.pw.hediff7": {
+     "state": "ok",
+     "v": "RM_EyeSting",
+     "detail": ""
+    },
+    "shot.t60": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T084545_dn_each_effect_once_ArchBig_32552\\each_effect_once_each_effect_once_blast.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "one_blast_smoke",
+     "verdict": "UNMEASURED",
+     "text": "Explosive Knockback drew no smoke for the blast while Ignition's blast smoke stands at it -- could not read t2.ek_smoke"
+    },
+    {
+     "id": "one_wall_soot",
+     "verdict": "PASS",
+     "text": "the wall wears Ignition's soot colour, never Explosive Knockback's charred paint -- read [\"RM_IgnitionSoot_Smudged\"]"
+    },
+    {
+     "id": "one_floor_soot",
+     "verdict": "PASS",
+     "text": "the pad beside the blast wears Ignition's soot and not Explosive Knockback's charring -- read [2.0, \"RM_IgnitionSoot_Charred\"]"
+    },
+    {
+     "id": "one_pawn_soot",
+     "verdict": "PASS",
+     "text": "the colonist carries Ignition's soot and not Explosive Knockback's -- read [\"Stab\", \"RM_IgnitionSoot\", \"Crack\", \"Shredded\", \"Bruise\", \"Crack\", \"BloodLoss\", \"RM_EyeSting\"]"
+    }
+   ],
+   "verdict": "UNMEASURED"
+  }
+ }
+}

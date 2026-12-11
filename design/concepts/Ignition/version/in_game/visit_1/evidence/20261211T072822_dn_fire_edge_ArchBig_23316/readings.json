@@ -1,0 +1,988 @@
+{
+ "scenario": "dn_fire_edge",
+ "plant": null,
+ "clock": [
+  [
+   300,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   600,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   1800,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   2100,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   2160,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   2700,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   5900,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   6000,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   6300,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   7800,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   7990,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   8000,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   9600,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   11200,
+   "fire_edge",
+   "resume"
+  ],
+  [
+   11260,
+   "fire_edge",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 11260,
+  "seconds": 199.5749900341034
+ },
+ "early_look": null,
+ "members": {
+  "sc_fire_edge": {
+   "bar": "fire_edge",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "weather.calm": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "calm.t0": {
+     "state": "ok",
+     "v": 310.0,
+     "detail": ""
+    },
+    "calm.w": {
+     "state": "ok",
+     "v": 930.0,
+     "detail": ""
+    },
+    "calm.e": {
+     "state": "ok",
+     "v": 930.0,
+     "detail": ""
+    },
+    "burnC.east": {
+     "state": "ok",
+     "v": [
+      552.0,
+      860.0,
+      1170.0,
+      860.0,
+      990.0,
+      1300.0,
+      1170.0,
+      1300.0,
+      1430.0
+     ],
+     "detail": ""
+    },
+    "shot.calm": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072822_dn_fire_edge_ArchBig_23316\\fire_edge_fire_edge_calm.png",
+     "detail": ""
+    },
+    "crew.job": {
+     "state": "ok",
+     "v": "RM_WetGround",
+     "detail": ""
+    },
+    "spent.burned": {
+     "state": "ok",
+     "v": [
+      2220.0,
+      2530.0,
+      2220.0,
+      2530.0
+     ],
+     "detail": ""
+    },
+    "weather.ord": {
+     "state": "ok",
+     "v": 3.0,
+     "detail": ""
+    },
+    "crew.wet": {
+     "state": "ok",
+     "v": 1.0,
+     "detail": ""
+    },
+    "crew.fire": {
+     "state": "ok",
+     "v": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "ign.main": {
+     "state": "ok",
+     "v": [
+      2110.0,
+      2110.0,
+      2110.0,
+      2110.0,
+      2110.0,
+      2110.0,
+      2110.0,
+      2110.0
+     ],
+     "detail": ""
+    },
+    "station.origin_x": {
+     "state": "ok",
+     "v": 1,
+     "detail": ""
+    },
+    "beyond.foil.spread": {
+     "state": "ok",
+     "v": [
+      3860.0,
+      3980.0,
+      4110.0,
+      4230.0,
+      3860.0,
+      3980.0,
+      4110.0,
+      4230.0
+     ],
+     "detail": ""
+    },
+    "beyond.foil.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.foil.lit": {
+     "state": "ok",
+     "v": [
+      3860.0,
+      3980.0,
+      4110.0,
+      4230.0,
+      3860.0,
+      3980.0,
+      4110.0,
+      4230.0
+     ],
+     "detail": ""
+    },
+    "beyond.wet.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.wet.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.wet.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.wet.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.bare.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.bare.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.bare.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.bare.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.spent.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.spent.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.spent.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.spent.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.foam.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.foam.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.foam.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.foam.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewwet.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewwet.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewwet.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewwet.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewbare.spread": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewbare.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewbare.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.crewbare.source_x": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.twin.spread": {
+     "state": "ok",
+     "v": [
+      3730.0,
+      3860.0,
+      3980.0,
+      4110.0
+     ],
+     "detail": ""
+    },
+    "beyond.twin.ember": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "beyond.twin.lit": {
+     "state": "ok",
+     "v": [
+      3730.0,
+      3860.0,
+      3980.0,
+      4110.0
+     ],
+     "detail": ""
+    },
+    "break.wet.lit": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "break.foil.spread": {
+     "state": "ok",
+     "v": [
+      3610.0,
+      3730.0
+     ],
+     "detail": ""
+    },
+    "break.twin.spread": {
+     "state": "ok",
+     "v": 3610.0,
+     "detail": ""
+    },
+    "break.crewwet.lit": {
+     "state": "ok",
+     "v": -1.0,
+     "detail": ""
+    },
+    "foil.t0": {
+     "state": "ok",
+     "v": 2110.0,
+     "detail": ""
+    },
+    "foil.t2": {
+     "state": "ok",
+     "v": 2360.0,
+     "detail": ""
+    },
+    "foil.t10": {
+     "state": "ok",
+     "v": 3360.0,
+     "detail": ""
+    },
+    "native": {
+     "state": "ok",
+     "v": [
+      320.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "burnA.west": {
+     "state": "ok",
+     "v": [
+      2690.0,
+      2650.0,
+      2780.0,
+      2352.0,
+      2480.0,
+      2610.0,
+      2690.0,
+      2650.0,
+      2780.0
+     ],
+     "detail": ""
+    },
+    "burnA.east": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "burnB.east": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "gone.cutme": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "gone.popper": {
+     "state": "ok",
+     "v": true,
+     "detail": ""
+    },
+    "shot.breaks": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072822_dn_fire_edge_ArchBig_23316\\fire_edge_fire_edge_breaks.png",
+     "detail": ""
+    },
+    "weather.gale": {
+     "state": "ok",
+     "v": 18.0,
+     "detail": ""
+    },
+    "shot.gale": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072822_dn_fire_edge_ArchBig_23316\\fire_edge_fire_edge_gale.png",
+     "detail": ""
+    },
+    "gale.t0": {
+     "state": "ok",
+     "v": 6010.0,
+     "detail": ""
+    },
+    "gale.t10": {
+     "state": "ok",
+     "v": 6110.0,
+     "detail": ""
+    },
+    "turn.pre": {
+     "state": "ok",
+     "v": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "turn.d3": {
+     "state": "ok",
+     "v": [
+      8390.0,
+      9450.0,
+      9010.0,
+      9010.0
+     ],
+     "detail": ""
+    },
+    "turn.e1": {
+     "state": "ok",
+     "v": [
+      8140.0,
+      8260.0,
+      8390.0,
+      8510.0,
+      8640.0,
+      8760.0,
+      8890.0,
+      9010.0,
+      9140.0,
+      9260.0,
+      9380.0,
+      9510.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "turn.n1": {
+     "state": "ok",
+     "v": [
+      8810.0,
+      8980.0,
+      9150.0,
+      9320.0,
+      9490.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+     ],
+     "detail": ""
+    },
+    "shot.turn_before": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072822_dn_fire_edge_ArchBig_23316\\fire_edge_fire_edge_turn_before.png",
+     "detail": ""
+    },
+    "turn.e2": {
+     "state": "ok",
+     "v": [
+      8140.0,
+      8260.0,
+      8390.0,
+      8510.0,
+      8640.0,
+      8760.0,
+      8890.0,
+      9010.0,
+      9140.0,
+      9260.0,
+      9380.0,
+      9510.0,
+      9660.0,
+      9990.0
+     ],
+     "detail": ""
+    },
+    "turn.n2": {
+     "state": "ok",
+     "v": [
+      8810.0,
+      8980.0,
+      9150.0,
+      9320.0,
+      9490.0,
+      9690.0,
+      9820.0,
+      9940.0,
+      10070.0,
+      10190.0,
+      10310.0,
+      10440.0,
+      10560.0,
+      10690.0
+     ],
+     "detail": ""
+    },
+    "shot.turn_after": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T072822_dn_fire_edge_ArchBig_23316\\fire_edge_fire_edge_turn_after.png",
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_weather",
+     "verdict": "PASS",
+     "text": "the script gave true calm, then ordinary wind, then a stronger gale -- read [true, 3.0, 18.0]"
+    },
+    {
+     "id": "staged_lanes_lit",
+     "verdict": "PASS",
+     "text": "every lane's starting fire stood (litTick >= 0 at each ignition cell) -- read [[2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0, 2110.0], 310.0, 6010.0]"
+    },
+    {
+     "id": "staged_spent_burned",
+     "verdict": "PASS",
+     "text": "the spent band burned out before its gaps were re-grassed -- read [[2220.0, 2530.0, 2220.0, 2530.0]]"
+    },
+    {
+     "id": "staged_strip_cut",
+     "verdict": "PASS",
+     "text": "the crew cut the bare strip by ordinary work (the cut plant is gone) -- read [true]"
+    },
+    {
+     "id": "staged_foam_popped",
+     "verdict": "PASS",
+     "text": "the vanilla foam popper went off (it is gone) -- read [true]"
+    },
+    {
+     "id": "staged_native_dry_lit",
+     "verdict": "PASS",
+     "text": "the free-standing native source lit its dry neighbour (spread happened) -- read [[320.0, -1.0]]"
+    },
+    {
+     "id": "staged_turn_unlit",
+     "verdict": "PASS",
+     "text": "the turn field stood unlit until its own ignition -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "staged_turn_fuel_left",
+     "verdict": "PASS",
+     "text": "fuel was left east of the head at the turn (the east probes were not all lit) -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "foil_crosses",
+     "verdict": "PASS",
+     "text": "the dry foil carries the front through x32-33 and beyond (not a dead source) -- read [[3610.0, 3730.0], [3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 3980.0, 4110.0, 4230.0]]"
+    },
+    {
+     "id": "wet_holds",
+     "verdict": "PASS",
+     "text": "the wet break does not burn and no direct spread passes it -- read [[-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1..."
+    },
+    {
+     "id": "bare_holds",
+     "verdict": "PASS",
+     "text": "the bare break stops direct spread -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]"
+    },
+    {
+     "id": "spent_holds",
+     "verdict": "PASS",
+     "text": "the spent (burned) band stops direct spread -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]"
+    },
+    {
+     "id": "foam_holds",
+     "verdict": "PASS",
+     "text": "vanilla foam brakes the exposed grass: no direct spread past the foam -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], 1]"
+    },
+    {
+     "id": "crew_water_job",
+     "verdict": "PASS",
+     "text": "the crew's water order runs as the supported job (curJob RM_WetGround) -- read [\"RM_WetGround\"]"
+    },
+    {
+     "id": "crew_wet_holds",
+     "verdict": "PASS",
+     "text": "the crew-wetted strip does not burn and holds the front -- read [-1.0, [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], 1]"
+    },
+    {
+     "id": "crew_bare_holds",
+     "verdict": "PASS",
+     "text": "the crew-cut strip holds the front -- read [[-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], [-1.0, -1.0, -1.0, -1.0], 1]"
+    },
+    {
+     "id": "twin_crosses",
+     "verdict": "PASS",
+     "text": "the same edge continues across the identical untreated strip -- read [3610.0, [3730.0, 3860.0, 3980.0, 4110.0]]"
+    },
+    {
+     "id": "spread_ember_apart",
+     "verdict": "PASS",
+     "text": "every lit cell beyond a break records exactly one of direct spread and ember lighting -- read [[3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 3980.0, 4110.0, 4230.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0], [3860.0, 3980.0, 4110.0, 4230.0, 3860.0, 39..."
+    },
+    {
+     "id": "gale_cuts_window",
+     "verdict": "PASS",
+     "text": "the gale front covers 10 cells faster than the ordinary front -- read [6010.0, 6110.0, 2110.0, 3360.0]"
+    },
+    {
+     "id": "calm_moderates",
+     "verdict": "PASS",
+     "text": "in calm the front covers 2 cells slower than the ordinary front downwind -- read [310.0, 930.0, 930.0, 2110.0, 2360.0]"
+    },
+    {
+     "id": "calm_even",
+     "verdict": "PASS",
+     "text": "in calm the front has no head: neither side reaches 2 cells twice as fast as the other -- read [310.0, 930.0, 930.0]"
+    },
+    {
+     "id": "native_free_wet_holds",
+     "verdict": "PASS",
+     "text": "the free-standing vanilla fire does not light its wet neighbour -- read [[320.0, -1.0]]"
+    },
+    {
+     "id": "burn_selects_upwind",
+     "verdict": "PASS",
+     "text": "the Burn lights the eligible upwind block first -- read [[2690.0, 2650.0, 2780.0, 2352.0, 2480.0, 2610.0, 2690.0, 2650.0, 2780.0], [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "burn_waits_blocked",
+     "verdict": "PASS",
+     "text": "with the upwind entry absent in wind the Burn waits (no block lit by +5900) -- read [[-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]]"
+    },
+    {
+     "id": "burn_calm_alternate",
+     "verdict": "PASS",
+     "text": "in calm the Burn starts on the alternate (downwind-only) fuel -- read [[552.0, 860.0, 1170.0, 860.0, 990.0, 1300.0, 1170.0, 1300.0, 1430.0]]"
+    },
+    {
+     "id": "downwind_fastest",
+     "verdict": "PASS",
+     "text": "the head runs downwind: 3 cells east is reached before 3 cells west, north and south -- read [[8390.0, 9450.0, 9010.0, 9010.0]]"
+    },
+    {
+     "id": "turn_head_before",
+     "verdict": "PASS",
+     "text": "before the turn (unchanged wind) the north flank does not become head: east > north -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0], [8810.0, 8980.0, 9150.0, 9320.0, 9490.0, -1.0, -1..."
+    },
+    {
+     "id": "flank_becomes_head",
+     "verdict": "PASS",
+     "text": "after the turn the former north flank gains more than the old head -- read [[8140.0, 8260.0, 8390.0, 8510.0, 8640.0, 8760.0, 8890.0, 9010.0, 9140.0, 9260.0, 9380.0, 9510.0, -1.0, -1.0], [8810.0, 8980.0, 9150.0, 9320.0, 9490.0, -1.0, -1..."
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

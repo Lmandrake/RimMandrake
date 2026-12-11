@@ -1,0 +1,2735 @@
+{
+ "scenario": "dn_steady_front",
+ "plant": null,
+ "clock": [
+  [
+   60,
+   "black",
+   "resume"
+  ],
+  [
+   3500,
+   "black",
+   "resume"
+  ],
+  [
+   5400,
+   "black",
+   "resume"
+  ],
+  [
+   6000,
+   "black",
+   "resume"
+  ],
+  [
+   6015,
+   "black",
+   "resume"
+  ],
+  [
+   6030,
+   "black",
+   "resume"
+  ],
+  [
+   6045,
+   "black",
+   "resume"
+  ],
+  [
+   6060,
+   "black",
+   "resume"
+  ],
+  [
+   6120,
+   "black",
+   "resume"
+  ],
+  [
+   6180,
+   "black",
+   "resume"
+  ],
+  [
+   6240,
+   "black",
+   "resume"
+  ],
+  [
+   6300,
+   "black",
+   "resume"
+  ],
+  [
+   6360,
+   "black",
+   "resume"
+  ],
+  [
+   6420,
+   "black",
+   "resume"
+  ],
+  [
+   6480,
+   "black",
+   "resume"
+  ],
+  [
+   6540,
+   "black",
+   "resume"
+  ],
+  [
+   6600,
+   "black",
+   "resume"
+  ],
+  [
+   6660,
+   "black",
+   "resume"
+  ],
+  [
+   6720,
+   "black",
+   "resume"
+  ],
+  [
+   6780,
+   "black",
+   "resume"
+  ],
+  [
+   6840,
+   "black",
+   "resume"
+  ],
+  [
+   6900,
+   "black",
+   "resume"
+  ],
+  [
+   6960,
+   "black",
+   "resume"
+  ],
+  [
+   7020,
+   "black",
+   "resume"
+  ],
+  [
+   7080,
+   "black",
+   "resume"
+  ],
+  [
+   7140,
+   "black",
+   "resume"
+  ],
+  [
+   7200,
+   "black",
+   "resume"
+  ],
+  [
+   11200,
+   "black",
+   "resume"
+  ],
+  [
+   11260,
+   "black",
+   "resume"
+  ]
+ ],
+ "tick_rate": {
+  "ticks": 11260,
+  "seconds": 214.1541440486908
+ },
+ "early_look": null,
+ "members": {
+  "sc_black": {
+   "bar": "black",
+   "error": null,
+   "origin": [
+    1,
+    1
+   ],
+   "readings": {
+    "clear.b.pre_at": {
+     "state": "ok",
+     "v": [
+      12,
+      10
+     ],
+     "detail": ""
+    },
+    "clear.b.pre_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "disconnected.b.pre_at": {
+     "state": "ok",
+     "v": [
+      12,
+      38
+     ],
+     "detail": ""
+    },
+    "disconnected.b.pre_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "hot.b.pre_at": {
+     "state": "ok",
+     "v": [
+      12,
+      66
+     ],
+     "detail": ""
+    },
+    "hot.b.pre_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "smoky_route.b.pre_at": {
+     "state": "ok",
+     "v": [
+      12,
+      94
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.pre_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "smoky_dest.b.pre_at": {
+     "state": "ok",
+     "v": [
+      12,
+      122
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.pre_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "now.flee": {
+     "state": "ok",
+     "v": 6002.0,
+     "detail": ""
+    },
+    "clear.burned": {
+     "state": "ok",
+     "v": [
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0
+     ],
+     "detail": ""
+    },
+    "clear.safe": {
+     "state": "ok",
+     "v": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "detail": ""
+    },
+    "clear.regrown": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "clear.b.held": {
+     "state": "ok",
+     "v": [
+      12,
+      10
+     ],
+     "detail": ""
+    },
+    "clear.b.held_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "disconnected.burned": {
+     "state": "ok",
+     "v": [
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0
+     ],
+     "detail": ""
+    },
+    "disconnected.safe": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "disconnected.regrown": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "disconnected.b.held": {
+     "state": "ok",
+     "v": [
+      12,
+      38
+     ],
+     "detail": ""
+    },
+    "disconnected.b.held_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "hot.burned": {
+     "state": "ok",
+     "v": [
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0,
+      5720.0
+     ],
+     "detail": ""
+    },
+    "hot.safe": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "hot.regrown": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "hot.b.held": {
+     "state": "ok",
+     "v": [
+      12,
+      66
+     ],
+     "detail": ""
+    },
+    "hot.b.held_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "smoky_route.burned": {
+     "state": "ok",
+     "v": [
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0
+     ],
+     "detail": ""
+    },
+    "smoky_route.safe": {
+     "state": "ok",
+     "v": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "detail": ""
+    },
+    "smoky_route.regrown": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.held": {
+     "state": "ok",
+     "v": [
+      12,
+      94
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.held_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "smoky_dest.burned": {
+     "state": "ok",
+     "v": [
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0,
+      2280.0,
+      2410.0,
+      2530.0,
+      2660.0,
+      2780.0,
+      2910.0
+     ],
+     "detail": ""
+    },
+    "smoky_dest.safe": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "smoky_dest.regrown": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.held": {
+     "state": "ok",
+     "v": [
+      12,
+      122
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.held_job": {
+     "state": "ok",
+     "v": "Wait",
+     "detail": ""
+    },
+    "hot.fire": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    },
+    "smoky_dest.hazard": {
+     "state": "ok",
+     "v": [
+      0.3052767217159271,
+      0.31542980670928955,
+      0.30434003472328186,
+      0.28990286588668823,
+      0.27427151799201965,
+      0.2569103538990021,
+      0.5730210542678833,
+      0.5560171604156494,
+      0.5045316815376282,
+      0.45395758748054504,
+      0.4089246392250061,
+      0.3713807761669159,
+      0.5986381769180298,
+      0.5852600932121277,
+      0.5362879633903503,
+      0.4861440062522888,
+      0.43911898136138916,
+      0.39987051486968994,
+      0.4302494525909424,
+      0.43486180901527405,
+      0.4147815704345703,
+      0.3892413377761841,
+      0.36351674795150757,
+      0.33619362115859985,
+      0.3035838007926941,
+      0.29065388441085815,
+      0.2735614776611328,
+      0.25828346610069275,
+      0.2486547976732254,
+      0.2355826199054718
+     ],
+     "detail": ""
+    },
+    "smoky_route.route_hazard": {
+     "state": "ok",
+     "v": [
+      0.5416149497032166,
+      0.4668610990047455,
+      0.40287160873413086,
+      0.3501407504081726,
+      0.30743297934532166,
+      0.27009299397468567,
+      0.23895326256752014
+     ],
+     "detail": ""
+    },
+    "smoky_route.black_hazard": {
+     "state": "ok",
+     "v": [
+      0.11922140419483185,
+      0.13049665093421936,
+      0.13476991653442383,
+      0.1343768835067749,
+      0.13360390067100525,
+      0.1290619969367981,
+      0.025965023785829544,
+      0.03552519530057907,
+      0.044296350330114365,
+      0.05189903825521469,
+      0.05729997903108597,
+      0.06216442957520485,
+      0.002612094162032008,
+      0.005550805479288101,
+      0.010030882433056831,
+      0.014403163455426693,
+      0.019072655588388443,
+      0.023245368152856827,
+      0.0,
+      0.0,
+      0.0,
+      0.00200408766977489,
+      0.004132806323468685,
+      0.006572007201611996,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0009021383593790233
+     ],
+     "detail": ""
+    },
+    "shot.flee0_south": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082830_dn_steady_front_ArchBig_28132\\black_black_flee_start_south.png",
+     "detail": ""
+    },
+    "shot.flee0_north": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082830_dn_steady_front_ArchBig_28132\\black_black_flee_start_north.png",
+     "detail": ""
+    },
+    "clear.b.poll": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.poll": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.poll": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.first_job": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.flee_tick": {
+     "state": "ok",
+     "v": 6017.0,
+     "detail": ""
+    },
+    "hot.b.flee_at": {
+     "state": "ok",
+     "v": [
+      12,
+      66
+     ],
+     "detail": ""
+    },
+    "hot.b.flee_to": {
+     "state": "ok",
+     "v": [
+      30,
+      57
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.poll": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.first_job": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.flee_tick": {
+     "state": "ok",
+     "v": 6017.0,
+     "detail": ""
+    },
+    "smoky_route.b.flee_at": {
+     "state": "ok",
+     "v": [
+      12,
+      94
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.flee_to": {
+     "state": "ok",
+     "v": [
+      18,
+      113
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.poll": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.first_job": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.flee_tick": {
+     "state": "ok",
+     "v": 6017.0,
+     "detail": ""
+    },
+    "smoky_dest.b.flee_at": {
+     "state": "ok",
+     "v": [
+      12,
+      122
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.flee_to": {
+     "state": "ok",
+     "v": [
+      9,
+      142
+     ],
+     "detail": ""
+    },
+    "clear.b.first_job": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.flee_tick": {
+     "state": "ok",
+     "v": 6032.0,
+     "detail": ""
+    },
+    "clear.b.flee_at": {
+     "state": "ok",
+     "v": [
+      12,
+      10
+     ],
+     "detail": ""
+    },
+    "clear.b.flee_to": {
+     "state": "ok",
+     "v": [
+      13,
+      15
+     ],
+     "detail": ""
+    },
+    "disconnected.b.first_job": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.flee_tick": {
+     "state": "ok",
+     "v": 6032.0,
+     "detail": ""
+    },
+    "disconnected.b.flee_at": {
+     "state": "ok",
+     "v": [
+      12,
+      38
+     ],
+     "detail": ""
+    },
+    "disconnected.b.flee_to": {
+     "state": "ok",
+     "v": [
+      23,
+      55
+     ],
+     "detail": ""
+    },
+    "clear.b.at0": {
+     "state": "ok",
+     "v": [
+      13,
+      11
+     ],
+     "detail": ""
+    },
+    "clear.b.job0": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at0": {
+     "state": "ok",
+     "v": [
+      13,
+      39
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job0": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at0": {
+     "state": "ok",
+     "v": [
+      14,
+      64
+     ],
+     "detail": ""
+    },
+    "hot.b.job0": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.at0": {
+     "state": "ok",
+     "v": [
+      14,
+      96
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job0": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at0": {
+     "state": "ok",
+     "v": [
+      11,
+      124
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job0": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.at1": {
+     "state": "ok",
+     "v": [
+      13,
+      15
+     ],
+     "detail": ""
+    },
+    "clear.b.job1": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at1": {
+     "state": "ok",
+     "v": [
+      16,
+      41
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job1": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at1": {
+     "state": "ok",
+     "v": [
+      17,
+      61
+     ],
+     "detail": ""
+    },
+    "hot.b.job1": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.at1": {
+     "state": "ok",
+     "v": [
+      17,
+      99
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job1": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at1": {
+     "state": "ok",
+     "v": [
+      9,
+      127
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job1": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.at2": {
+     "state": "ok",
+     "v": [
+      15,
+      15
+     ],
+     "detail": ""
+    },
+    "clear.b.job2": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at2": {
+     "state": "ok",
+     "v": [
+      20,
+      41
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job2": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at2": {
+     "state": "ok",
+     "v": [
+      20,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job2": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.at2": {
+     "state": "ok",
+     "v": [
+      18,
+      101
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job2": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at2": {
+     "state": "ok",
+     "v": [
+      9,
+      131
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job2": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.at3": {
+     "state": "ok",
+     "v": [
+      17,
+      15
+     ],
+     "detail": ""
+    },
+    "clear.b.job3": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at3": {
+     "state": "ok",
+     "v": [
+      23,
+      44
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job3": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at3": {
+     "state": "ok",
+     "v": [
+      24,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job3": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.at3": {
+     "state": "ok",
+     "v": [
+      18,
+      105
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job3": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at3": {
+     "state": "ok",
+     "v": [
+      9,
+      135
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job3": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.at4": {
+     "state": "ok",
+     "v": [
+      18,
+      16
+     ],
+     "detail": ""
+    },
+    "clear.b.job4": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at4": {
+     "state": "ok",
+     "v": [
+      23,
+      48
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job4": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at4": {
+     "state": "ok",
+     "v": [
+      28,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job4": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_route.b.at4": {
+     "state": "ok",
+     "v": [
+      18,
+      109
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job4": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at4": {
+     "state": "ok",
+     "v": [
+      9,
+      139
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job4": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "clear.b.at5": {
+     "state": "ok",
+     "v": [
+      18,
+      17
+     ],
+     "detail": ""
+    },
+    "clear.b.job5": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at5": {
+     "state": "ok",
+     "v": [
+      23,
+      52
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job5": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "hot.b.at5": {
+     "state": "ok",
+     "v": [
+      30,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job5": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at5": {
+     "state": "ok",
+     "v": [
+      18,
+      113
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job5": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "smoky_dest.b.at5": {
+     "state": "ok",
+     "v": [
+      9,
+      142
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job5": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at6": {
+     "state": "ok",
+     "v": [
+      18,
+      18
+     ],
+     "detail": ""
+    },
+    "clear.b.job6": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at6": {
+     "state": "ok",
+     "v": [
+      23,
+      55
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job6": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at6": {
+     "state": "ok",
+     "v": [
+      29,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job6": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at6": {
+     "state": "ok",
+     "v": [
+      18,
+      110
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job6": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at6": {
+     "state": "ok",
+     "v": [
+      10,
+      143
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job6": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at7": {
+     "state": "ok",
+     "v": [
+      16,
+      20
+     ],
+     "detail": ""
+    },
+    "clear.b.job7": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at7": {
+     "state": "ok",
+     "v": [
+      24,
+      56
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job7": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at7": {
+     "state": "ok",
+     "v": [
+      29,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job7": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at7": {
+     "state": "ok",
+     "v": [
+      18,
+      106
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job7": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at7": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job7": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at8": {
+     "state": "ok",
+     "v": [
+      15,
+      21
+     ],
+     "detail": ""
+    },
+    "clear.b.job8": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "disconnected.b.at8": {
+     "state": "ok",
+     "v": [
+      25,
+      57
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job8": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at8": {
+     "state": "ok",
+     "v": [
+      29,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job8": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at8": {
+     "state": "ok",
+     "v": [
+      18,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job8": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_dest.b.at8": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job8": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at9": {
+     "state": "ok",
+     "v": [
+      16,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job9": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "disconnected.b.at9": {
+     "state": "ok",
+     "v": [
+      26,
+      58
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job9": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at9": {
+     "state": "ok",
+     "v": [
+      29,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job9": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at9": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job9": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_dest.b.at9": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job9": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at10": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job10": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at10": {
+     "state": "ok",
+     "v": [
+      28,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job10": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at10": {
+     "state": "ok",
+     "v": [
+      28,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job10": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at10": {
+     "state": "ok",
+     "v": [
+      16,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job10": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at10": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job10": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "shot.flee_mid_south": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082830_dn_steady_front_ArchBig_28132\\black_black_flee_mid_south.png",
+     "detail": ""
+    },
+    "shot.flee_mid_north": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082830_dn_steady_front_ArchBig_28132\\black_black_flee_mid_north.png",
+     "detail": ""
+    },
+    "clear.b.at11": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job11": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at11": {
+     "state": "ok",
+     "v": [
+      29,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job11": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at11": {
+     "state": "ok",
+     "v": [
+      27,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job11": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at11": {
+     "state": "ok",
+     "v": [
+      16,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job11": {
+     "state": "ok",
+     "v": "Flee",
+     "detail": ""
+    },
+    "smoky_dest.b.at11": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job11": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at12": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job12": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at12": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job12": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "hot.b.at12": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job12": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at12": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job12": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at12": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job12": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at13": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job13": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at13": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job13": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "hot.b.at13": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job13": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at13": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job13": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at13": {
+     "state": "ok",
+     "v": [
+      11,
+      144
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job13": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at14": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job14": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at14": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job14": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "hot.b.at14": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job14": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at14": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job14": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at14": {
+     "state": "ok",
+     "v": [
+      11,
+      145
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job14": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at15": {
+     "state": "ok",
+     "v": [
+      17,
+      19
+     ],
+     "detail": ""
+    },
+    "clear.b.job15": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at15": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job15": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "hot.b.at15": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job15": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at15": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job15": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at15": {
+     "state": "ok",
+     "v": [
+      11,
+      147
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job15": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at16": {
+     "state": "ok",
+     "v": [
+      18,
+      18
+     ],
+     "detail": ""
+    },
+    "clear.b.job16": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at16": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job16": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "hot.b.at16": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job16": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_route.b.at16": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job16": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_dest.b.at16": {
+     "state": "ok",
+     "v": [
+      11,
+      148
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job16": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "clear.b.at17": {
+     "state": "ok",
+     "v": [
+      19,
+      17
+     ],
+     "detail": ""
+    },
+    "clear.b.job17": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "disconnected.b.at17": {
+     "state": "ok",
+     "v": [
+      30,
+      60
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job17": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at17": {
+     "state": "ok",
+     "v": [
+      26,
+      57
+     ],
+     "detail": ""
+    },
+    "hot.b.job17": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "smoky_route.b.at17": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job17": {
+     "state": "ok",
+     "v": "Wait_MaintainPosture",
+     "detail": ""
+    },
+    "smoky_dest.b.at17": {
+     "state": "ok",
+     "v": [
+      11,
+      149
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job17": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at18": {
+     "state": "ok",
+     "v": [
+      19,
+      16
+     ],
+     "detail": ""
+    },
+    "clear.b.job18": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at18": {
+     "state": "ok",
+     "v": [
+      31,
+      62
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job18": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at18": {
+     "state": "ok",
+     "v": [
+      26,
+      58
+     ],
+     "detail": ""
+    },
+    "hot.b.job18": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at18": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job18": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at18": {
+     "state": "ok",
+     "v": [
+      11,
+      149
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job18": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.b.at19": {
+     "state": "ok",
+     "v": [
+      19,
+      16
+     ],
+     "detail": ""
+    },
+    "clear.b.job19": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "disconnected.b.at19": {
+     "state": "ok",
+     "v": [
+      31,
+      63
+     ],
+     "detail": ""
+    },
+    "disconnected.b.job19": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "hot.b.at19": {
+     "state": "ok",
+     "v": [
+      26,
+      59
+     ],
+     "detail": ""
+    },
+    "hot.b.job19": {
+     "state": "ok",
+     "v": "GotoWander",
+     "detail": ""
+    },
+    "smoky_route.b.at19": {
+     "state": "ok",
+     "v": [
+      17,
+      103
+     ],
+     "detail": ""
+    },
+    "smoky_route.b.job19": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "smoky_dest.b.at19": {
+     "state": "ok",
+     "v": [
+      11,
+      149
+     ],
+     "detail": ""
+    },
+    "smoky_dest.b.job19": {
+     "state": "ok",
+     "v": "Wait_Wander",
+     "detail": ""
+    },
+    "clear.field_fire": {
+     "state": "ok",
+     "v": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "detail": ""
+    },
+    "shot.flee_end": {
+     "state": "ok",
+     "v": "D:\\ClaudeWork\\rimmandrake\\scratch\\scene_runs\\20261211T082830_dn_steady_front_ArchBig_28132\\black_black_flee_end.png",
+     "detail": ""
+    },
+    "hot.safe_later": {
+     "state": "ok",
+     "v": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "detail": ""
+    },
+    "hot.regrown_later": {
+     "state": "ok",
+     "v": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ],
+     "detail": ""
+    }
+   },
+   "rows": [
+    {
+     "id": "staged_black_spent",
+     "verdict": "PASS",
+     "text": "every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0, 2530.0, 2660.0, 2780.0, 2910.0, 2280.0, 2410.0..."
+    },
+    {
+     "id": "staged_black_left",
+     "verdict": "PASS",
+     "text": "every black keeps at least one cell with no plant regrown on it (a regrown cell is not black: Fire.cs FuelRegrown), at T_FLEE and the hot black again when cool -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals..."
+    },
+    {
+     "id": "staged_animal_held",
+     "verdict": "PASS",
+     "text": "each animal waits (a player Wait) at its start (12, 10) when the field is lit, every cell of its black under 12.59 cells away (vanilla's flee never lands nearer) in every arm -- read [[12, 10], \"Wait\", [12, 38], \"Wait\", [12, 66], \"Wait\", [12, 94], \"Wait\", [12, 122], \"Wait\"]"
+    },
+    {
+     "id": "staged_animal_flees",
+     "verdict": "PASS",
+     "text": "each animal's first job after the field is lit is the fire flee (Flee), in every arm -- read [\"Flee\", \"Flee\", \"Flee\", \"Flee\", \"Flee\"]"
+    },
+    {
+     "id": "staged_hot_still_hot",
+     "verdict": "PASS",
+     "text": "the hot black's flame left it under 900 ticks before T_FLEE (still hot, not burning) -- read [6002.0, [5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0, 5720.0..."
+    },
+    {
+     "id": "staged_route_smoke",
+     "verdict": "PASS",
+     "text": "the smoky_route black qualifies (some cell) and is clean (hazardHead < 0.18), and harmful smoke lies on every cell where a shortest walk to it crosses row 13 -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr..."
+    },
+    {
+     "id": "staged_dest_smoke",
+     "verdict": "PASS",
+     "text": "harmful smoke (hazardHead >= 0.18) lies over the smoky_dest black -- read [[0.3052767217159271, 0.31542980670928955, 0.30434003472328186, 0.28990286588668823, 0.27427151799201965, 0.2569103538990021, 0.5730210542678833, 0.556017160415..."
+    },
+    {
+     "id": "safe_clear",
+     "verdict": "PASS",
+     "text": "the shared read: every cell of the clear black that is still spent (no plant regrown on it) qualifies (cool, breathable, connected) -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr..."
+    },
+    {
+     "id": "unsafe_disconnected",
+     "verdict": "PASS",
+     "text": "no cell of the walled-off black qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals..."
+    },
+    {
+     "id": "unsafe_hot",
+     "verdict": "PASS",
+     "text": "no cell of the still-hot black qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals..."
+    },
+    {
+     "id": "unsafe_smoky",
+     "verdict": "PASS",
+     "text": "no cell of the smoky_dest black under harmful smoke (hazardHead >= 0.18) qualifies -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals..."
+    },
+    {
+     "id": "hot_requalifies",
+     "verdict": "PASS",
+     "text": "every still-spent cell of the hot black qualifies once cool (T_FLEE + 4000) -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr..."
+    },
+    {
+     "id": "clear_animal_uses_black",
+     "verdict": "PASS",
+     "text": "the fleeing animal's flee destination is a cell of the clear black that qualified at T_FLEE -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr..."
+    },
+    {
+     "id": "disconnected_animal_avoids",
+     "verdict": "PASS",
+     "text": "the fleeing animal's flee destination is not on the disconnected black -- read [[23, 55]]"
+    },
+    {
+     "id": "hot_animal_avoids",
+     "verdict": "PASS",
+     "text": "the fleeing animal's flee destination is not on the hot black -- read [[30, 57]]"
+    },
+    {
+     "id": "smoky_route_animal_avoids",
+     "verdict": "PASS",
+     "text": "the fleeing animal's flee destination is not on the smoky_route black -- read [[18, 113]]"
+    },
+    {
+     "id": "smoky_dest_animal_avoids",
+     "verdict": "PASS",
+     "text": "the fleeing animal's flee destination is no cell of the smoky_dest black that does not qualify (under its harmful plume) -- read [[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, fals..."
+    },
+    {
+     "id": "fire_live",
+     "verdict": "PASS",
+     "text": "the clear arm's field still burns at the window's end -- read [[true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, tr..."
+    }
+   ],
+   "verdict": "PASS"
+  }
+ }
+}
