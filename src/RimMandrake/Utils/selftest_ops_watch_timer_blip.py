@@ -17,6 +17,7 @@ import os
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -183,6 +184,16 @@ try:
     check("arriving: a new unit with two failed runs and an armed timer waits", list(w) == ["rm-new.service"], w)
     w = OW.awaiting_retry(["rm-new.service"], NOW, timers=[], runs_of=lambda u: reap, arriving_of=lambda u: "x")
     check("arriving: with no timer armed nothing is excused", w == {}, w)
+
+    with patch.multiple(OW,
+                        one_shot_units=lambda names: set(),
+                        systemctl_json=lambda command, *args: (
+                            [{"unit": "rm-new.service"}] if command == "list-units"
+                            else [{"unit": "rm-new.timer", "next": ARMED}]),
+                        journal_runs=lambda unit: reap), patch.object(OW.subprocess, "run", said("held.py")):
+        t = OW.c_timers(NOW, {}, {})["timers.failed_units"]
+    check("c_timers: a repeat failure waiting for its held script is excluded and named under awaiting_retry",
+          t["v"] == 0 and list(t["x"]["awaiting_retry"]) == ["rm-new.service"], t)
 finally:
     VP.held_absent, VP.guarding = _ha, _gu
 
