@@ -2397,7 +2397,7 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
     check(len(notes) == 1 and reason in nt,
           "despite-load: origin/main's BENCH shard holds one `note` on %s with the reason (%d notes, %r)"
           % (item, len(notes), nt[:200]))
-    check(all(("%.1f" % over[k]) in nt for k in ("load1", "load5", "load15")) and "14 cores" in nt
+    check(all(("%.1f" % over[k]) in nt for k in ("load1", "load5", "load15")) and "per CPU (load" in nt and "14 CPUs" in nt
           and "--despite-load" in nt,
           "despite-load: ledger note text holds all three load readings (1m/5m/15m) and cores (%r)" % (nt[:200],))
 

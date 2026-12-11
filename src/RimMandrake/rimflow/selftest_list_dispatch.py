@@ -482,7 +482,7 @@ def t_the_gates_launch_nothing():
     ml = dict(CFG, machine_load_per_core=2)
     chk(lambda: dec({"A": it()}, cfg=ml, load=40.0, cores=14) == ("machine_load", []),
         "load 40 on 14 cores: a ready item reads machine_load and launches nothing, own slots free")
-    chk(lambda: "40.0" in run({"A": it()}, cfg=ml, load=40.0, cores=14)[0]["A"]["why"], "and the row names the load")
+    chk(lambda: "load 40" in run({"A": it()}, cfg=ml, load=40.0, cores=14)[0]["A"]["why"], "and the row names the load")
     chk(lambda: dec({"A": it()}, cfg=ml, load=10.0, cores=14) == ("launch", ["A"]), "load 10 on 14 cores launches")
     chk(lambda: dec({"A": it()}, cfg=ml, load=28.0, cores=14) == ("machine_load", []), "at the line launches nothing")
     for what, top in (("load", {"load": None, "cores": 14}), ("core count", {"load": 40.0, "cores": None})):

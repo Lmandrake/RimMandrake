@@ -4236,7 +4236,9 @@ def despite_load_note_text(unit, why, load_reading):
             float(load_reading["load1"]), float(load_reading["load5"]), float(load_reading["load15"]))
         cores = load_reading.get("cores")
         if cores:
-            load_str += " on %d cores" % int(cores)
+            import machine_line
+            load_str = "%s; averages %s" % (machine_line.per_cpu_text(
+                max(float(load_reading["load1"]), float(load_reading["load5"])), int(cores)), load_str)
     else:
         load_str = "UNMEASURED (%s)" % (load_reading,)
     return "DETACHED run %s launched with --despite-load (%s): %s" % (unit, load_str, why)

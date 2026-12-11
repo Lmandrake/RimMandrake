@@ -161,8 +161,34 @@ def read_local(getloadavg=None, cpu_count=os.cpu_count):
     return {"load1": float(l1), "load5": float(l5), "load15": float(l15), "cores": int(cores)}
 
 
-def _loads(r):
-    return "1 min %.1f, 5 min %.1f, 15 min %.1f on %d cores" % (r["load1"], r["load5"], r["load15"], r["cores"])
+def per_cpu(load, cores):
+    """-> load divided by the CPU count, rounded to two decimals (1.00 = every CPU busy), or None when either cannot be
+    read as a finite load at or over 0 and a whole CPU count over 0. Pure."""
+    if isinstance(load, bool) or not isinstance(load, (int, float)) or not math.isfinite(load) or load < 0:
+        return None
+    if isinstance(cores, bool) or not isinstance(cores, int) or cores <= 0:
+        return None
+    return round(float(load) / cores, 2)
+
+
+def per_cpu_text(load, cores):
+    """-> the one wording of a machine's load for a person: load per CPU first, the raw load and the CPU count in brackets
+    ("1.44 per CPU (load 20.13, 14 CPUs)"). A load or a core count that cannot be read -> "COULD NOT LOOK (...)", never 0.
+    Pure."""
+    val = per_cpu(load, cores)
+    if val is None:
+        return "COULD NOT LOOK (load %s, CPUs %s)" % (
+            "unreadable" if per_cpu(load, 1) is None else "%g" % round(float(load), 2),
+            "unreadable" if per_cpu(0, cores) is None else cores)
+    return "%.2f per CPU (load %g, %d CPU%s)" % (val, round(float(load), 2), cores, "" if cores == 1 else "s")
+
+
+def _loads(r, deciding=None):
+    """-> one reading for a person: the load that decides, per CPU first (default: the larger of the 1 and 5 minute
+    averages, the lane gate's reading), then the three raw averages."""
+    d = max(r["load1"], r["load5"]) if deciding is None else deciding
+    return "%s; averages 1 min %.1f, 5 min %.1f, 15 min %.1f" % (per_cpu_text(d, r["cores"]), r["load1"], r["load5"],
+                                                              r["load15"])
 
 
 def sustained_over(reading, cfg=None):
@@ -185,7 +211,8 @@ def sustained_over(reading, cfg=None):
     key = "alarm_load_per_core" if "alarm_load_per_core" in cfg else "machine_load_per_core"
     over = reading["load5"] >= line and reading["load15"] >= line
     return over, "%s: %s the alarm line of %g (%g per core, list_dispatch.json %s)" % (
-        _loads(reading), "the 5 and 15 minute loads are at or over" if over else "under", line, per, key)
+        _loads(reading, min(reading["load5"], reading["load15"])),
+        "the 5 and 15 minute loads are at or over" if over else "under", line, per, key)
 
 
 def over_line(reading, cfg=None):

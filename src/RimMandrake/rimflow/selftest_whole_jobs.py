@@ -319,7 +319,7 @@ def t_routed_load_rise_at_pickup_stays_queued():
             patch.object(WJ, "local_host", return_value=WR.ARCH), \
             patch.object(WJ, "local_room", return_value={"load": 15.0, "cores": 14}):
         reply = WJ.run(packet)
-        assert reply["state"] == "queued" and "load average 15.0" in reply["reason"], reply
+        assert reply["state"] == "queued" and "1.07 per CPU (load 15, 14 CPUs)" in reply["reason"], reply
 
 
 def t_routed_ends_wake_the_conductor_once():

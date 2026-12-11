@@ -375,6 +375,11 @@ def supply_capacity(plan: dict, frame: dict, decision: dict | None, bm: dict | N
     return base
 
 
+def _ml():
+    import machine_line
+    return machine_line
+
+
 def load_capacity(
     load,
     ncpu,
@@ -385,12 +390,14 @@ def load_capacity(
     load_per_run: float,
     ceiling: int,
 ) -> dict:
-    """Compute concurrent Claude mod slots allowed by machine load headroom.
+    """Compute concurrent Claude mod slots allowed by ONE machine's load headroom.
 
     Pure function. At or above launch_line (or alarm_line) returns cap=0 (no new runs; never
-    kills live runs). Below launch_line returns min(ceiling, live_mod_runs + floor(headroom / load_per_run)).
-    Unreadable load/cores/line returns status COULD NOT LOOK with cap=None.
+    kills live runs) and over_line=True. Below launch_line returns min(ceiling, live_mod_runs + floor(headroom / load_per_run)).
+    Unreadable load/cores/line returns status COULD NOT LOOK with cap=None. Every why line states load per CPU first
+    (machine_line.per_cpu_text); load_per_cpu is stored beside load and ncpu.
     """
+    ML = _ml()
     ceil_n = max(1, int(ceiling))
     live_n = max(0, int(live_mod_runs))
     if not _is_num(load) or load < 0 or not isinstance(ncpu, int) or isinstance(ncpu, bool) or ncpu <= 0:
@@ -399,28 +406,37 @@ def load_capacity(
             "cap": None,
             "load": load if _is_num(load) else None,
             "ncpu": ncpu if isinstance(ncpu, int) and not isinstance(ncpu, bool) else None,
+            "load_per_cpu": None,
             "launch_line": None,
             "alarm_line": None,
             "headroom": None,
             "add_slots": None,
+            "over_line": None,
             "why": "machine load or core count is unreadable",
         }
+    per_cpu = ML.per_cpu(load, ncpu)
     if not _is_num(launch_per_core) or launch_per_core <= 0 or not _is_num(load_per_run) or load_per_run <= 0:
         return {
             "status": CNL,
             "cap": None,
             "load": round(float(load), 2),
             "ncpu": ncpu,
+            "load_per_cpu": per_cpu,
             "launch_line": None,
             "alarm_line": None,
             "headroom": None,
             "add_slots": None,
+            "over_line": None,
             "why": "machine load line settings are unreadable",
         }
 
     launch_line = float(launch_per_core) * ncpu
     alarm_line = float(alarm_per_core) * ncpu if (_is_num(alarm_per_core) and alarm_per_core > 0) else launch_line
     load_val = float(load)
+    seen = ML.per_cpu_text(load_val, ncpu)
+
+    def line_text(line, per):
+        return "%s (%s per CPU)" % (_fmt_num(line), _fmt_num(per))
 
     if load_val >= alarm_line:
         return {
@@ -428,12 +444,14 @@ def load_capacity(
             "cap": 0,
             "load": round(load_val, 2),
             "ncpu": ncpu,
+            "load_per_cpu": per_cpu,
             "launch_line": round(launch_line, 2),
             "alarm_line": round(alarm_line, 2),
             "headroom": 0.0,
             "add_slots": 0,
-            "why": "machine load %s is at or over alarm line %s (%d cores): cap 0" % (
-                _fmt_num(load_val), _fmt_num(alarm_line), ncpu,
+            "over_line": True,
+            "why": "machine load %s is at or over alarm line %s: cap 0" % (
+                seen, line_text(alarm_line, alarm_line / ncpu),
             ),
         }
 
@@ -443,12 +461,14 @@ def load_capacity(
             "cap": 0,
             "load": round(load_val, 2),
             "ncpu": ncpu,
+            "load_per_cpu": per_cpu,
             "launch_line": round(launch_line, 2),
             "alarm_line": round(alarm_line, 2),
             "headroom": 0.0,
             "add_slots": 0,
-            "why": "machine load %s is at or over launch line %s (%d cores): cap 0" % (
-                _fmt_num(load_val), _fmt_num(launch_line), ncpu,
+            "over_line": True,
+            "why": "machine load %s is at or over launch line %s: cap 0" % (
+                seen, line_text(launch_line, float(launch_per_core)),
             ),
         }
 
@@ -460,14 +480,121 @@ def load_capacity(
         "cap": cap,
         "load": round(load_val, 2),
         "ncpu": ncpu,
+        "load_per_cpu": per_cpu,
         "launch_line": round(launch_line, 2),
         "alarm_line": round(alarm_line, 2),
         "headroom": round(headroom, 2),
         "add_slots": add_slots,
+        "over_line": False,
         "why": "machine load %s under launch line %s (%s headroom -> %d live + %d add = cap %d)" % (
-            _fmt_num(load_val), _fmt_num(launch_line), _fmt_num(headroom), live_n, add_slots, cap,
+            seen, line_text(launch_line, float(launch_per_core)), _fmt_num(headroom), live_n, add_slots, cap,
         ),
     }
+
+
+def fleet_load_capacity(
+    machines: dict,
+    live_mod_runs: int,
+    *,
+    launch_per_core: float,
+    alarm_per_core: float,
+    load_per_run: float,
+    ceiling: int,
+) -> dict:
+    """Compute concurrent Claude mod slots allowed by the load room of EACH machine that can take a run, added.
+
+    machines: {name: {"load", "ncpu", optional "why" (the cause when the load could not be read)}}, in the order they
+    are named. Pure function. A machine under its own launch line gives floor(headroom / load_per_run) more runs; a
+    machine at or over its line gives none and takes none; a machine whose load cannot be read gives none and is named
+    COULD NOT LOOK. cap = min(ceiling, live_mod_runs + the sum of the rooms): live_mod_runs are the live Claude mod runs on
+    every machine, already inside each machine's load. No machine readable -> COULD NOT LOOK, cap None. Readable machines
+    all over their lines and none with room -> cap 0 (the hard stop). The top-level load, ncpu, load_per_cpu,
+    launch_line, alarm_line, headroom and add_slots fields are those of the first machine named (Archmagi), unchanged in
+    meaning; `machines` holds every machine's own result.
+    """
+    ceil_n = max(1, int(ceiling))
+    live_n = max(0, int(live_mod_runs))
+    per = {}
+    for name, m in (machines or {}).items():
+        m = m if isinstance(m, dict) else {}
+        r = load_capacity(m.get("load"), m.get("ncpu"), 0, launch_per_core=launch_per_core,
+                          alarm_per_core=alarm_per_core, load_per_run=load_per_run, ceiling=ceil_n)
+        if r["status"] == CNL and m.get("why"):
+            r["why"] = "%s (%s)" % (r["why"], m["why"])
+        elif r["status"] == "MEASURED" and not r["over_line"]:
+            r["why"] = "machine load %s under launch line %s (%s headroom -> %d more run(s))" % (
+                _ml().per_cpu_text(r["load"], r["ncpu"]), _fmt_num(r["launch_line"]), _fmt_num(r["headroom"]),
+                r["add_slots"])
+        per[name] = r
+    measured = {n: r for n, r in per.items() if r["status"] == "MEASURED"}
+    blind = {n: r for n, r in per.items() if r["status"] != "MEASURED"}
+    room = sum(r["add_slots"] for r in measured.values())
+    if not per:
+        base: dict = {"load": None, "ncpu": None, "load_per_cpu": None, "launch_line": None, "alarm_line": None,
+                      "headroom": None, "add_slots": None}
+    else:
+        first = per[next(iter(per))]
+        base = {k: first.get(k) for k in ("load", "ncpu", "load_per_cpu", "launch_line", "alarm_line", "headroom",
+                                          "add_slots")}
+    parts = []
+    for n, r in per.items():
+        if r["status"] != "MEASURED":
+            parts.append("%s %s: %s, no room" % (n, CNL, r["why"]))
+        elif r["over_line"]:
+            parts.append("%s %s is at or over its launch line %s, no room" % (
+                n, _ml().per_cpu_text(r["load"], r["ncpu"]), _fmt_num(r["launch_line"])))
+        else:
+            parts.append("%s %s under its launch line %s, room for %d more" % (
+                n, _ml().per_cpu_text(r["load"], r["ncpu"]), _fmt_num(r["launch_line"]), r["add_slots"]))
+    detail = "; ".join(parts) if parts else "no machine named"
+    if not measured:
+        status, cap = CNL, None
+        why = "no machine's load could be read: %s" % detail
+    elif room == 0 and all(r["over_line"] for r in measured.values()):
+        status, cap = "MEASURED", 0
+        why = "no machine has load room (cap 0): %s" % detail
+    else:
+        status = "MEASURED"
+        cap = min(ceil_n, live_n + room)
+        why = "load room by machine: %s (%d live + %d add = cap %d)" % (detail, live_n, room, cap)
+    out = dict(base, status=status, cap=cap, room=room, why=why,
+               machines={n: {k: r.get(k) for k in ("status", "load", "ncpu", "load_per_cpu", "launch_line", "alarm_line",
+                                                   "headroom", "add_slots", "over_line", "why")}
+                         for n, r in per.items()})
+    out["could_not_look_machines"] = sorted(blind)
+    return out
+
+
+DEFAULT_REMOTE_HOSTS = ("SteveDesktop",)
+LOCAL_MACHINE = "Archmagi"
+
+
+def gather_machine_loads(frame: dict, *, host_load=None) -> dict:
+    """-> {machine: {"load", "ncpu", "why"}} for every machine that can take a Claude run: this machine from the frame, the
+    others (list_dispatch.json "hosts") read over ssh by list_dispatch.host_load. A machine that cannot be read carries its
+    cause in "why" and load None. Under a selftest only the frame's own machine is read (no ssh)."""
+    out = {LOCAL_MACHINE: {"load": (frame or {}).get("load"), "ncpu": (frame or {}).get("ncpu"),
+                           "why": None if _is_num((frame or {}).get("load")) else "the local load average could not be read"}}
+    if os.environ.get("RM_UNDER_SELFTEST") and host_load is None:
+        return out
+    try:
+        names = [n for n in (_ml().lane_cfg().get("hosts") or {}) if n != LOCAL_MACHINE] or list(DEFAULT_REMOTE_HOSTS)
+    except Exception:  # noqa: BLE001 - the host list is static data; an unreadable file names the shipped default
+        names = list(DEFAULT_REMOTE_HOSTS)
+    if host_load is None:
+        import list_dispatch as LD
+        host_load = LD.host_load
+    for name in names:
+        try:
+            ans = host_load(name)
+        except Exception as exc:  # noqa: BLE001 - could not look: this machine gives no room
+            out[name] = {"load": None, "ncpu": None, "why": "%s: %s" % (type(exc).__name__, exc)}
+            continue
+        if ans.ok and ans.kind == "value":
+            out[name] = {"load": ans.value.get("load"), "ncpu": ans.value.get("cores"), "why": None}
+        else:
+            out[name] = {"load": None, "ncpu": None, "why": getattr(ans, "cause", None) or "no reading"}
+    return out
 
 
 def _claude_live_count(row: dict) -> int:
@@ -630,9 +757,11 @@ def compute_live_count(
     dem = demand_summary(mat_reading, demand_reading, now=now_f)
     live_mod_runs = dem["maturation_live"] if isinstance(dem.get("maturation_live"), int) else 0
     sup = supply_capacity(plan, frame, decision, bm, now=now_f, ceiling=ceil_n)
-    ld = load_capacity(
-        (frame or {}).get("load"),
-        (frame or {}).get("ncpu"),
+    machines = (frame or {}).get("machine_loads")
+    if not isinstance(machines, dict) or not machines:
+        machines = {LOCAL_MACHINE: {"load": (frame or {}).get("load"), "ncpu": (frame or {}).get("ncpu")}}
+    ld = fleet_load_capacity(
+        machines,
         live_mod_runs,
         launch_per_core=lpc,
         alarm_per_core=apc,
@@ -828,6 +957,8 @@ def timed_pass(
     if demand_reading is None:
         dem_ans = _read_demand_reading(base)
         demand_reading = dem_ans.value if (dem_ans.ok and dem_ans.kind == "value") else None
+    if isinstance(frame, dict) and "machine_loads" not in frame:
+        frame = dict(frame, machine_loads=gather_machine_loads(frame))
     if ceiling is None:
         ceiling = int(_read_store_setting("mod_pipeline.auto_max_live_ceiling", DEFAULT_CEILING))
     if fallback_max_live is None:

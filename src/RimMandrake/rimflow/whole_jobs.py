@@ -20,6 +20,7 @@ import codex_lane as CL
 from gemini_lane import WORK_DESKTOP
 import handoff_record as HR
 import list_dispatch as LD
+import machine_line as ML
 import probe_result as PR
 import run_host
 
@@ -199,7 +200,7 @@ def place(cfg, item, provider, preferred=None, room=read_room, *, model=None, bu
     if not candidates:
         return None, "; ".join(reasons)
     _, host, reading = min(candidates)
-    return host, f"{host} has room (load {reading['load']:.1f} on {reading['cores']} cores)"
+    return host, f"{host} has room ({ML.per_cpu_text(reading['load'], reading['cores'])})"
 
 
 def refusal(facts, iid, provider, now, *, model=None, host=None):

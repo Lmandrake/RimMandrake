@@ -522,8 +522,9 @@ def _assets():
     else:
         line, _per, why = ML.line_of(r["cores"])
         import socket
-        out.append("%s: load %.1f %s its line %s" % (socket.gethostname(), max(r["load1"], r["load5"]), "under" if line and max(
-            r["load1"], r["load5"]) < line else "at or over" if line else "against", "%g" % line if line else why))
+        out.append("%s: load %s %s its line %s" % (socket.gethostname(), ML.per_cpu_text(max(r["load1"], r["load5"]), r["cores"]),
+                                                   "under" if line and max(r["load1"], r["load5"]) < line else
+                                                   "at or over" if line else "against", "%g" % line if line else why))
     for q in GL.query_all():
         if q.get("state") == "FREE":
             out.append("%s: FREE" % game_names.show(q.get("game")))

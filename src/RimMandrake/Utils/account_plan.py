@@ -2006,8 +2006,18 @@ def burn_mode(plan, f) -> dict:
     raise_ok = load is not None and load <= cap
     return {"at": iso(now), "accounts": out, "raise_ok": raise_ok,
             "load": load, "load_why": "UNMEASURED load: no raise" if load is None else (
-                "machine load %s is %s the %s that %s cores carry" % (g(load), "under" if raise_ok else "over", g(cap), n)),
+                "machine load %s is %s the %s that %s cores carry" % (
+                    _per_cpu_text(load, n), "under" if raise_ok else "over", g(cap), n)),
             "on": sorted(a for a, v in out.items() if v["state"] == "on")}
+
+
+def _per_cpu_text(load, cores):
+    """-> machine_line.per_cpu_text: a load for a person, per CPU first, the raw load and the CPU count in brackets."""
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import machine_line
+    return machine_line.per_cpu_text(load, cores)
 
 
 def can_use(plan, f, a, carried=False):

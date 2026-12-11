@@ -401,8 +401,9 @@ def machine_load(cfg, load, cores):
         return False, None, "the core count could not be read, so the machine_load gate did not look"
     line = float(per) * int(cores)
     if float(load) >= line:
-        return True, "load average %.1f on %d cores is at or over the machine's line of %g (%g per core)" % (
-            float(load), int(cores), line, float(per)), None
+        import machine_line
+        return True, "%s is at or over the machine's line of %g (%g per core)" % (
+            machine_line.per_cpu_text(float(load), int(cores)), line, float(per)), None
     return False, None, None
 
 

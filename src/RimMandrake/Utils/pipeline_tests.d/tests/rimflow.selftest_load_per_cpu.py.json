@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_load_per_cpu.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/selftest_load_per_cpu.py",
+    "src/RimMandrake/rimflow/selftest_mod_live_count.py",
+    "src/RimMandrake/rimflow/mod_live_count.py",
+    "src/RimMandrake/rimflow/machine_line.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/idle_assets_check.py",
+    "src/RimMandrake/rimflow/whole_jobs.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/Utils/account_plan.py"
+  ],
+  "_why": "each machine's load room counts separately in the Claude run cap; every line a person reads states load per CPU first"
+}
