@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Visit 1 continuation 2: can fuel gaps in Pyrelands' own map stop the flood on Ignition's edge kernel? The kernel's Python
+"""Visit 1 continuation 2 (a record of an experiment that was superseded): can fuel gaps in Pyrelands' own map stop the
+flood on Ignition's edge kernel? Superseded by the cause: the staged site's Tutor storyteller held the weather at Clear, and
+the biome's own weather ends a big fire (4b41da3c82); this model has no weather. The kernel's Python
 model (selftest_pyrelands_burn_share_ignition_kernel.py's case) with ONE map change per case, burned share at each day end
 for DAYS days, calm and ordinary wind. Cases: base (synthetic_map cover 0.97); cover_<c> (grass on a random share c of
 the plantable cells); bands_<w>_<p> (bare bands w cells wide every p cells, both axes); scars_<s> (old burned discs, radius
@@ -8,9 +10,16 @@ python3 flood_gap_model.py"""
 import json, os, random, sys
 H = os.path.dirname(os.path.abspath(__file__)); VD = os.path.dirname(H)
 ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
+sys.path.insert(0, os.path.join(ROOT, "design", "specs", "2026-12-01-ignition-engine-proof", "sim"))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Pyrelands"))
-import selftest_pyrelands_burn_share_ignition_kernel as K  # noqa: E402
-M, PB = K.M, K.PB
+import model as M  # noqa: E402   Ignition's edge kernel, the Python model RM_FireEdgeKernel.cs was ported from
+from kernel import KernelFire  # noqa: E402
+import pyre_burn_sim as PB  # noqa: E402
+import types  # noqa: E402
+# the case of the deleted kernel selftest (it claimed a mod fault; the flood was the site's held Clear, 4b41da3c82):
+# an opening front of 28 cells, calm air and an ordinary wind, weather left out (the model has none)
+K = types.SimpleNamespace(M=M, PB=PB, KernelFire=KernelFire, DAY=60000, SHARE_MOST=0.5, OPENING=28,
+                          CASES=(("calm", M.Wind(0.0, 0.0)), ("ordinary wind", M.Wind(6.0, 270.0))))
 DAYS = 4
 EMBERS = os.environ.get("FLOOD_EMBERS") == "1"   # Ignition's ember spotting (the model's EmberField) on: a gap can be jumped
 

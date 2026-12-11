@@ -15,7 +15,8 @@ OUT = {"PASS": "SUCCESS", "FAIL": "MOD FAILURE"}
 SITES = {"fixture": "NS_Pyrelands_site_1_417df172fdb5_v030v1big (tile 4326), gate B CLEAN",
          "registered": "NS_Pyrelands_site_1_417df172fdb5_v030 (tile 4326, test_site_saves pyrelands), built from v030v1big",
          "burning": "NS_Pyrelands_site_1_417df172fdb5_v030v1big (tile 4326) before 5826c85823: every reload lit the opening front",
-         "visit5": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496, registered until this visit)"}
+         "visit5": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496, registered until this visit)",
+         "t17": "NS_Pyrelands_site_1_417df172fdb5_v030t17 (tile 190), built on the 17-mod tier of its checks, gate B CLEAN (evidence/gateB_v030t17.log)"}
 
 
 def row_of(s):

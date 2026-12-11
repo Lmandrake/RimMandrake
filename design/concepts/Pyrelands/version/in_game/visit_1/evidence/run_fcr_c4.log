@@ -1,0 +1,246 @@
+[fcr-check] stage (pace 0.25): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] baseline: firePace read back 0.25 (asked 0.25)
+[fcr-check] stage (pace 1.0): wind set None (asked 90); spark (12, 125); corridor None; rows read 1; fuel_walk None of 150 (walkable rows 0 of 1)
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] Ignition's wind fixture not cleared: 'NoneType' object has no attribute 'call'
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] Ignition's wind fixture not cleared: 'NoneType' object has no attribute 'call'
+[modcheck] chain fire_catches_and_runs START 00:20:56Z
+[pyre-note] open ground 214,154,13,13 (margin 4): {"left": [], "terrain": {"RM_FE_Ground_Soil": 441}, "roofed": 0}
+[pyre-note] the colony's shelter for the burn (SITE: the front must not reach the site's own pawns): {"rect": [214, 154, 13, 13], "pawns": ["Human68787", "Human68790", "Human68793"], "inside": ["Human68787", "Human68790", "Human68793"], "wallsSurvived": 48, "wallsWanted": 48}
+[fcr-check] stage (pace 0.25): wind set 'True' (asked 90); spark (12, 70); corridor {'cells': '9060', 'open': '8945', 'ember': '8629', 'emberAt': '1', 'pawns': '0', 'buildings': '0', 'edge': '237'}; rows read 19; fuel_walk 150 of 150 (walkable rows 16 of 19)
+[pyre-note] buildings cleared from a corridor (pace 0.25): {"70": {"rect": [12, 40, 151, 61], "cells": 16, "defs": ["AncientFence", "AncientWarwalkerTorso", "Wall"], "complete": true}}
+[pyre-note] the spark row and its corridor (pace 0.25): {"spark": [12, 70], "corridor": {"cells": "9060", "open": "8945", "ember": "8629", "emberAt": "1", "pawns": "0", "buildings": "0", "edge": "237"}, "rows": 19, "wind": "True"}
+[fcr-check] baseline: firePace read back 0.25 (asked 0.25)
+[fcr-check] before the spark: fires 0 [], burned 0 [] (set aside)
+[fcr-check] hour 1: fires 27, burned 28, head 6.0, width 5, share 0.0005, unreached 1
+[fcr-check] hour 1: the head cell (18, 70), unreached [(11, 70)], tick 687514
+[fcr-check] hour 2: fires 79, burned 114, head 13.0, width 11, share 0.0019, unreached 9
+[fcr-check] hour 2: the head cell (25, 70), unreached [(10, 69), (10, 70), (10, 71), (11, 67)], tick 690014
+[fcr-check] hour 3: fires 124, burned 247, head 20.0, width 15, share 0.0042, unreached 23
+[fcr-check] hour 3: the head cell (32, 70), unreached [(8, 70), (9, 68), (9, 69), (9, 70)], tick 692514
+[fcr-check] hour 4: fires 170, burned 442, head 27.0, width 22, share 0.0075, unreached 42
+[fcr-check] hour 4: the head cell (39, 70), unreached [(7, 70), (8, 67), (8, 68), (8, 69)], tick 695014
+[fcr-check] hour 5: fires 221, burned 687, head 34.0, width 27, share 0.0117, unreached 70
+[fcr-check] hour 5: the head cell (46, 70), unreached [(6, 69), (6, 70), (6, 71), (7, 67)], tick 697514
+[fcr-check] hour 6: fires 266, burned 986, head 41.0, width 32, share 0.0168, unreached 100
+[fcr-check] hour 6: the head cell (53, 70), unreached [(4, 69), (5, 69), (5, 70), (5, 71)], tick 700014
+[fcr-check] hour 7: fires 305, burned 1333, head 48.0, width 37, share 0.0226, unreached 133
+[fcr-check] hour 7: the head cell (60, 70), unreached [(3, 69), (4, 68), (4, 69), (4, 70)], tick 702514
+[fcr-check] hour 8: fires 347, burned 1718, head 55.0, width 42, share 0.0292, unreached 165
+[fcr-check] hour 8: the head cell (67, 70), unreached [(2, 68), (2, 69), (2, 70), (2, 72)], tick 705014
+[fcr-check] hour 9: fires 396, burned 2165, head 62.0, width 47, share 0.0367, unreached 200
+[fcr-check] hour 9: the head cell (74, 70), unreached [(1, 67), (1, 68), (1, 69), (1, 70)], tick 707514
+[fcr-check] hour 10: fires 453, burned 2672, head 69.0, width 52, share 0.0454, unreached 246
+[fcr-check] hour 10: the head cell (81, 70), unreached [(0, 67), (0, 68), (0, 69), (0, 70)], tick 710014
+[fcr-check] hour 11: fires 460, burned 3189, head 76.0, width 58, share 0.0541, unreached 286
+[fcr-check] hour 11: the head cell (88, 71), unreached [(0, 64), (0, 65), (0, 66), (0, 67)], tick 712514
+[fcr-check] hour 12: fires 472, burned 3723, head 83.0, width 62, share 0.0632, unreached 330
+[fcr-check] hour 12: the head cell (95, 71), unreached [(0, 63), (0, 64), (0, 65), (0, 66)], tick 715014
+[fcr-check] hour 13: fires 510, burned 4292, head 89.0, width 67, share 0.0729, unreached 385
+[fcr-check] hour 13: the head cell (101, 70), unreached [(0, 60), (0, 61), (0, 62), (0, 63)], tick 717514
+[fcr-check] hour 14: fires 508, burned 4865, head 92.0, width 71, share 0.0826, unreached 436
+[fcr-check] hour 14: the head cell (104, 74), unreached [(0, 57), (0, 58), (0, 59), (0, 60)], tick 720014
+[fcr-check] hour 15: fires 502, burned 5421, head 96.0, width 34, share 0.0920, unreached 488
+[fcr-check] hour 15: the head cell (108, 76), unreached [(0, 55), (0, 56), (0, 57), (0, 58)], tick 722514
+[fcr-check] hour 16: fires 538, burned 6013, head 102.0, width 37, share 0.1021, unreached 538
+[fcr-check] hour 16: the head cell (114, 76), unreached [(0, 53), (0, 54), (0, 55), (0, 56)], tick 725014
+[fcr-check] hour 17: fires 578, burned 6648, head 109.0, width 43, share 0.1129, unreached 584
+[fcr-check] hour 17: the head cell (121, 76), unreached [(0, 51), (0, 52), (0, 53), (0, 54)], tick 727514
+[fcr-check] hour 18: fires 613, burned 7323, head 116.0, width 88, share 0.1243, unreached 631
+[fcr-check] hour 18: the head cell (128, 76), unreached [(0, 49), (0, 50), (0, 51), (0, 52)], tick 730014
+[fcr-check] hour 19: fires 653, burned 8041, head 123.0, width 92, share 0.1365, unreached 678
+[fcr-check] hour 19: the head cell (135, 76), unreached [(0, 47), (0, 48), (0, 49), (0, 50)], tick 732514
+[fcr-check] hour 20: fires 658, burned 8761, head 130.0, width 95, share 0.1488, unreached 718
+[fcr-check] hour 20: the head cell (142, 76), unreached [(0, 46), (0, 47), (0, 48), (0, 49)], tick 735014
+[fcr-check] hour 21: fires 708, burned 9533, head 137.0, width 100, share 0.1618, unreached 761
+[fcr-check] hour 21: the head cell (149, 76), unreached [(0, 43), (0, 44), (0, 45), (0, 46)], tick 737514
+[fcr-check] hour 22: fires 738, burned 10336, head 144.0, width 105, share 0.1755, unreached 803
+[fcr-check] hour 22: the head cell (156, 76), unreached [(0, 41), (0, 42), (0, 43), (0, 44)], tick 740014
+[fcr-check] hour 23: fires 726, burned 11125, head 151.0, width 110, share 0.1889, unreached 850
+[fcr-check] hour 23: the head cell (163, 76), unreached [(0, 38), (0, 39), (0, 40), (0, 41)], tick 742514
+[fcr-check] hour 24: fires 762, burned 11959, head 158.0, width 115, share 0.2030, unreached 884
+[fcr-check] hour 24: the head cell (170, 76), unreached [(0, 36), (0, 37), (0, 38), (0, 39)], tick 745014
+[fcr-check] baseline: pace 0.25 head 158.0 at (12, 70), 24 hours (cases 1)
+[pyre-note] colony vitals after fire_catches_baseline: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:26:32 fire_catches_baseline PASS 
+[fcr-check] baseline error lines: 0 (limit 0) of 0 lines read
+[pyre-note] colony vitals after fire_catches_baseline_log: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:26:32 fire_catches_baseline_log PASS 
+[pyre-note] open ground 214,154,13,13 (margin 4): {"left": [], "terrain": {"RM_FE_Ground_Soil": 441}, "roofed": 0}
+[pyre-note] the colony's shelter for the burn (SITE: the front must not reach the site's own pawns): {"rect": [214, 154, 13, 13], "pawns": ["Human68787", "Human68790", "Human68793"], "inside": ["Human68787", "Human68790", "Human68793"], "wallsSurvived": 48, "wallsWanted": 48}
+[fcr-check] stage (pace 1.0): wind set 'True' (asked 90); spark (12, 70); corridor {'cells': '9060', 'open': '8945', 'ember': '8629', 'emberAt': '1', 'pawns': '0', 'buildings': '0', 'edge': '237'}; rows read 1; fuel_walk 150 of 150 (walkable rows 1 of 1)
+[pyre-note] buildings cleared from a corridor (pace 1.0): {"70": {"rect": [12, 40, 151, 61], "cells": 16, "defs": ["AncientFence", "AncientWarwalkerTorso", "Wall"], "complete": true}}
+[pyre-note] the spark row and its corridor (pace 1.0): {"spark": [12, 70], "corridor": {"cells": "9060", "open": "8945", "ember": "8629", "emberAt": "1", "pawns": "0", "buildings": "0", "edge": "237"}, "rows": 1, "wind": "True"}
+[pyre-note] colony vitals after fire_catches_stage: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:27:30 fire_catches_stage PASS 
+[fcr-check] before the spark: fires 0 [], burned 0 [] (set aside)
+[fcr-check] hour 1: fires 395, burned 403, head 27.0, width 21, share 0.0069, unreached 38
+[fcr-check] hour 1: the head cell (39, 70), unreached [(8, 68), (8, 69), (8, 70), (8, 71)], tick 687517
+[fcr-check] hour 2: fires 1092, burned 1591, head 55.0, width 41, share 0.0271, unreached 147
+[fcr-check] hour 2: the head cell (67, 70), unreached [(3, 69), (3, 70), (3, 71), (4, 67)], tick 690017
+[fcr-check] hour 3: fires 1698, burned 3493, head 82.0, width 60, share 0.0593, unreached 317
+[fcr-check] hour 3: the head cell (94, 70), unreached [(0, 63), (0, 64), (0, 65), (0, 66)], tick 692517
+[fcr-check] hour 4: fires 1939, burned 5689, head 100.0, width 77, share 0.0966, unreached 504
+[fcr-check] hour 4: the head cell (112, 76), unreached [(0, 56), (0, 57), (0, 58), (0, 59)], tick 695017
+[fcr-check] hour 5: fires 2394, burned 8318, head 127.0, width 91, share 0.1412, unreached 682
+[fcr-check] hour 5: the head cell (139, 76), unreached [(0, 47), (0, 48), (0, 49), (0, 50)], tick 697517
+[fcr-check] hour 6: fires 2852, burned 11448, head 155.0, width 110, share 0.1944, unreached 847
+[fcr-check] hour 6: the head cell (167, 76), unreached [(0, 38), (0, 39), (0, 40), (0, 41)], tick 700017
+[fcr-check] hour 7: fires 2991, burned 14695, head 181.0, width 131, share 0.2495, unreached 988
+[fcr-check] hour 7: the head cell (193, 75), unreached [(0, 31), (0, 32), (0, 33), (0, 34)], tick 702517
+[fcr-check] hour 8: fires 3466, burned 18316, head 201.0, width 148, share 0.3110, unreached 1215
+[fcr-check] hour 8: the head cell (213, 73), unreached [(0, 23), (0, 24), (0, 25), (0, 26)], tick 705017
+[fcr-check] hour 9: fires 3520, burned 21954, head 226.0, width 78, share 0.3728, unreached 1493
+[fcr-check] hour 9: the head cell (238, 57), unreached [(0, 16), (0, 17), (0, 18), (0, 19)], tick 707517
+[fcr-check] hour 10: fires 3559, burned 25701, head 237.0, width 75, share 0.4363, unreached 1818
+[fcr-check] hour 10: the head cell (249, 48), unreached [(0, 9), (0, 10), (0, 11), (0, 12)], tick 710017
+[pyre-note] colony vitals after fire_catches_burn: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:32:24 fire_catches_burn UNMEASURED ExpectationFailed: UNMEASURED: play-zoom shot fcr_h10_1796949142553_3 measured 8.297425287356322 px per cell, wanted 6 +/- 5%
+[pyre-note] colony vitals after fire_catches_verdict: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:32:24 fire_catches_verdict UNMEASURED UNMEASURED: the burn stopped at hour 10, before its end (a day or the edge): no verdict
+[fcr-check] shipped error lines: 0 (limit 0) of 0 lines read
+[pyre-note] colony vitals after fire_catches_no_error_line: {"colonists": 3, "offsite": 0, "damage": []}
+[pyre] 16:32:24 fire_catches_no_error_line PASS 
+[modcheck] chain fire_catches_and_runs END 689s PASS=4 FAIL=0 UNMEASURED=2 NOT_RUN=0 hold=0.1s body=689.3s teardown=0.0s
+component fire_catches_and_runs/fire_catches_burn: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "ExpectationFailed: UNMEASURED: play-zoom shot fcr_h10_1796949142553_3 measured 8.297425287356322 px per cell, wanted 6 +/- 5%", "evidence": [{"call": "bridge_call jawa/static_call", "result": {"success": true, "method": "System.String Burn(System.String)", "result": "tick=685017;open=58924;stamps=1;fires=;burned=", "thingArgs": [], "ticksGame": 685017, "operation": {"OperationId": "op_0679f37c8b044dac92dd3c6dc2ca2b12", "Status": "Completed", "Success": true, "DurationMs": 10}, "state": {"programSta
+component fire_catches_and_runs/fire_catches_verdict: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "UNMEASURED: the burn stopped at hour 10, before its end (a day or the edge): no verdict", "evidence": [{"call": "UNMEASURED", "result": "the burn stopped at hour 10, before its end (a day or the edge): no verdict"}], "screenshots": [], "sequences": [], "checkpoints": [], "shows": [], "surprises": null, "freshness": "fresh", "validity": null, "suspected_cause": null, "cause_confidence": null, "lead": null}
+component mapgen_log/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_mapgen_log_clean"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component plant_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_plant_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component plant_census/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component plant_census/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component animal_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_animal_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component grass_cover/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_grass_chokes_ground"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ruins/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ruins_scorched"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ruins/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component opening_front/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component opening_front/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component startup_and_def_wiring/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "biomeGenerationEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ground_deep_ash/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ground_deep_ash"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ash_fertility_watered/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ash_fertile_when_watered"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ash_fertility_watered/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ash_fertility_watered/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fresh_burn_bonus/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_fresh_burn_feeds_the_field"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fresh_burn_bonus/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ambient_ash_drift/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ambientAshEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_tick_effects/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashDustingEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_tick_effects/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "scorchFruitEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ashfall_weather_accumulation/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashfallAccumulationEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ashfall_drifts/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ashfall_darkens_drifts"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component cinderfall/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cinderfall_distinct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component cinderfall/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component cinderfall/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component cinderfall/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component blackrain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_blackrain_reads"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component blackrain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component blackrain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": "blackRainDousingEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component soaked_map_stays_smooth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component no_ordinary_rain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cannot_ordinary_rain"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component no_ordinary_rain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component no_ordinary_rain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component scorchfruit_fire_born/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_fire_born"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component scorchfruit_fire_born/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component scorchfruit_produces/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_produces"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component scorchfruit_spoils/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_spoils_fast"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_firehawk_carries_ember"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component furnace_warmth/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_warmth"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component furnace_room/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_heats_room"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component furnace_sleep/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burrowers/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burrowers_dive"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component heat_dome/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component heat_dome/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component heat_dome/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component embergrass_regrow/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_embergrass_regrows"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component embergrass_regrow/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component embergrass_regrow/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component embergrass_regrow/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ullai_and_giant/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ullaiEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ullai_and_giant/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "furnaceBeastGiant", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component ullai_and_giant/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component gpt_hunt_plausible/skipped#8: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component sand_shovel/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component flamefang_venom/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component flamefang_venom/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component flamefang_venom/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component flamefang_venom/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component flamefang_venom/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component rite_hook_alone/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component rite_hook_alone/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firefoam_sprayer/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firefoam_sprayer/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component walk_season/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component foreign_arrivals/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component foreign_arrivals/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component foreign_arrivals/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_sense/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_sense/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_sense/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_sense/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component fire_sense/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component regrow_growth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line_walk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line_walk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_line_off_control/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component furnace_hide_bank/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roof_withers/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roof_withers/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roof_withers/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component herd_thirst/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk_first_sighting_letter/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk_first_sighting_letter/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireHawkSightingLetterEnabled", "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk_first_sighting_letter/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk_crestfeather_yield/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component firehawk_mapwide_carry/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component reload_keeps_the_burn/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component full_list_smoke/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component grass_seen_under_ash/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component grass_seen_under_ash/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component grass_seen_under_ash/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component grass_seen_under_ash/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component roofed_grass_declines/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component smoke_weather_chokes/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component burn_comes_from_upwind/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+component one_ash_one_smoke_harm/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains fire_catches_and_runs)"}
+Pyrelands: NOT GREEN  PASS=4 FAIL=0 UNMEASURED=131  calls=1199 mean=568.553ms  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c4.json
+[bridge split] 699.4 s wall: load 0.3 / ticks 552.5 / reads 13.5 / other 108.1 / outside calls 24.9 s
+[bridge split] WARN 268 calls of jawa/pawn_need (3.9 s): batch them
+[bridge split] WARN 148 calls of jawa/static_call (1.3 s): batch them
+[bridge split] WARN 130 calls of rimworld/get_game_info (1.9 s): batch them
+[bridge split] WARN 125 calls of jawa/list_pawns (2.2 s): batch them
+[bridge split] WARN 77 calls of jawa/safe_advance (552.5 s): batch them
+[bridge split] WARN 72 calls of jawa/map_info (1.3 s): batch them
+[bridge split] WARN 67 calls of jawa/mod_settings_field (0.6 s): batch them

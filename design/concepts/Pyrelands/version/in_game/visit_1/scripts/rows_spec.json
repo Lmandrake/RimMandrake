@@ -825,5 +825,101 @@
    }
   },
   "note": "ArchSmall, continuation 2, same sitting as the planted run: planted venom_c3_plant venom_wait_out FAIL (venom 0.126 -> 0.258 still present at the tenth read); real venom_c3 every row PASS (wait-out severity 0.20, 0.55, 0.17, gone by day 3). Repairs: 8494cfe127 (_isolate, the fixture's Burn stall) and c335543060 (earlier patients off the map before the wait-out)."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c2",
+  "site": "registered",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "ArchSmall, continuation 2. Staging now holds (34dcb78552: the site's colonists sheltered east of the corridors' band; the best pawn-free corridor cleared of 16 ruin cells, row 70). The shipped pass stopped at hour 6: its capture asked for x = -1 (play_zoom.shoot pads unclamped at the map's west edge). Repaired 541fd6ea69 (padding=0; fake game red without it)."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c3",
+  "site": "registered",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "ArchSmall, continuation 2. Staging now holds (34dcb78552: the site's colonists sheltered east of the corridors' band; the best pawn-free corridor cleared of 16 ruin cells, row 70). Same capture fault as fcr_c2 (hour 6, x = -1); repaired 541fd6ea69."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c4",
+  "site": "registered",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "ArchSmall, continuation 2. Staging now holds (34dcb78552: the site's colonists sheltered east of the corridors' band; the best pawn-free corridor cleared of 16 ruin cells, row 70). On 541fd6ea69 the hour-10 capture at the map edge read 8.30 px per cell against the 6 asked (play_zoom's camera clamps at the edge); the burn stopped there. Not repaired in this run."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c5",
+  "site": "registered",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "outcome": "UNRESOLVED",
+  "class": "HARNESS",
+  "note": "ArchSmall, continuation 2. Staging now holds (34dcb78552: the site's colonists sheltered east of the corridors' band; the best pawn-free corridor cleared of 16 ruin cells, row 70). safe_advance stopped at hour ~10: 'downed (health 1)', the pawn unread (the colonists were walled in). The planted run fcr_c4_plant (PYRE_PLANT_FCR_SHIPPED_AT_MIN=1) reached its verdict and FAILed only on the forbidden 'fire on a cell no carry reached' (890 cells at the west edge, upwind of the spark), not on its planted slowness: both the pace-0.25 baseline and the planted pass reach the corridor's end (heads 157 and 158), so the head clause cannot tell them apart.",
+  "unrepaired": "the check is wrong for 0.3.0's fire in two ways this run found and did not repair: (1) its forbidden 'fire on a cell no carry reached' (unreached(), the retired Pyrelands carry's steps) counts Ignition's edge backing upwind, which RM_FireEdgeKernel does by design (travel() is slow upwind, never infinite); (2) its head clause saturates: at pace 0.25 the head already reaches the corridor's end (157 of DAY_REACH 150 + spark) in a day, so 'beats the baseline' cannot FAIL a slow build; plus the map-edge capture zoom (fcr_c4). Each needs the check rebuilt on Ignition's kernel and a planted reading.",
+  "owner": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_c2",
+  "site": "fixture",
+  "identity": "identity_small_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "ArchSmall, continuation 2, colonists sheltered (34dcb78552). burn_line_burned_share read FAIL (wind on 0.81 by day 1, 0.95 by day 2; wind off 0.28, 0.85 by day 4) and the planted run FAILed too, but the scene held off the biome's own end of a big fire: the site's storyteller is Tutor, and WeatherDecider.ChooseNextWeather returns Clear whenever TutorSystem.TutorialMode is on (weather Clear for the whole run; Clear is weight 0 in the Pyrelands table; curWeatherDuration 139,214). One-day probes, one change each (evidence/flood_*.json): moving fire off 0.09; Ignition wind off 0.55 by half a day; firePace 0.25 0.23 and growing; weather unlocked, and unlocked + the decider's roll: still Clear, 0.95-0.97; storyteller Cassandra/Peaceful + roll: ash drift then ash fall, 1,069 fires to 2 by +15,000 ticks, 0.127 at the day end. Scene repaired in 4b41da3c82 (the wind-on arm's days run on the biome's weather)."
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_c17",
+  "site": "t17",
+  "identity": "identity_small17_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "note": "ArchSmall on the check's own tier (17 mods, all five DLC; build_match's reference), fresh fixture v030t17 built on that list (the 20-mod fixture refuses it: save.missing_mods, then a world-object NullReferenceException with --ignore-mods)."
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_c17",
+  "site": "t17",
+  "identity": "identity_small17_c2.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "note": "ArchSmall on the check's own tier (17 mods, all five DLC), fixture v030t17 (tile 190)."
  }
 ]
