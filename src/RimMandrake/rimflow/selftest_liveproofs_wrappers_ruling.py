@@ -74,6 +74,7 @@ def t_rule_bites():
     mutants = {
         "stray extension": ("%s_notes.md" % PROOF, "live-proof A1: echo x\n"),
         "orphan wrapper": ("NO_SUCH_ITEM_EVER_FILED_live.py", "print(1)\n"),
+        "orphan reading": ("NO_SUCH_ITEM_EVER_FILED.reading", "PASS all 1 report x\n"),
         "unparseable proof line": ("%s.txt" % PROOF, "this is not a proof line\n"),
     }
     with tempfile.TemporaryDirectory() as d:

@@ -27,13 +27,20 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
+# A proof's own files, never parsed as proof lines: its script, its fixture, and its measured reading. `.reading` is the
+# verdict a live proof writes for its item's outcome check (flyer_tier_three_state_read.py writes
+# live_proofs/<ITEM>.reading, and FLYER_TIER_THREE_REBUILD_EASY_WINGS_ONLY's effect is path-has: on it); it still must
+# name a ledger item (the orphan check below).
+DATA_EXT = (".py", ".json", ".reading")
+
+
 def t_proofs_file():
     real = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), R.PROOFS_DIR)
     names = sorted(os.listdir(real)) if os.path.isdir(real) else []
     bad = []
     crit_line = re.compile(r"^[A-Z]+\d+ [A-Z0-9-]+: \S")     # <ID>.criteria: `A2 L1: what is observed` (worker brief)
     for n in names:
-        if n.endswith((".py", ".json")) or n.count(".") > 1 and n.endswith(".txt"):   # <ID>.<kind>.txt is data
+        if n.endswith(DATA_EXT) or n.count(".") > 1 and n.endswith(".txt"):   # <ID>.<kind>.txt is data
             continue        # a proof's own script/fixture (`live-proof A1: python3 <ID>_live.py`), not a proof file
         with open(os.path.join(real, n), encoding="utf-8") as f:
             for line in f:
@@ -47,8 +54,9 @@ def t_proofs_file():
                                                                              or R.LIVE_TOGGLE.match(line.rstrip("\n")))
                 if line.strip() and not line.startswith("#") and not ok:
                     bad.append("%s: %s" % (n, line[:60]))
-    check("proofs: every real live_proofs file is .txt/.criteria (or a proof's .py/.json) and every line parses", names and all(
-        n.endswith((".txt", ".criteria", ".py", ".json")) for n in names) and not bad, "%s %s" % (names[:3], bad[:3]))
+    check("proofs: every real live_proofs file is .txt/.criteria (or a proof's .py/.json/.reading) and every line parses",
+          names and all(n.endswith((".txt", ".criteria") + DATA_EXT) for n in names) and not bad,
+          "%s %s" % (names[:3], bad[:3]))
     # LIVE_PROOFS_STRAY_PRUNE_RED_SELFTEST: a proof's own .py/.json/.<kind>.txt may sit here, but every file is
     # <ID>[_suffix].<ext> for an item the ledger knows; an orphan (typo'd id, item deleted) is a stray to prune.
     ids = set()
