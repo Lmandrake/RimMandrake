@@ -54,7 +54,7 @@ def stage_trial(s, rd):
 def read_trial(s, rd):
     s.act.job("carrier", "Equip", target="sprayer")
     K.play(s, 300)
-    rd.read("t0.gun", "carrier", "equipment.primary.def.defName")
+    rd.read("t0.gun", "carrier", "equipment.Primary.def.defName")
     rd.map_field("t0.casts", "foamCastsStarted")
     with s.act.batch() as b:
         for cell in FIRE_LINE:

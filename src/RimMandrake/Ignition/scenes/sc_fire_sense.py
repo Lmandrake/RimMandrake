@@ -31,7 +31,7 @@ MEAL = (9, 4)
 HOME_FIRE = (10, 4)
 DUTY_POLL, DUTY_WINDOW = 15, 600
 FOOD = "needs.food.CurLevelPercentage"
-JOB = "jobs.curJob.def.defName"
+JOB = "CurJobDef"  # A pawn with no current job returns a measured null.
 
 
 def contract():

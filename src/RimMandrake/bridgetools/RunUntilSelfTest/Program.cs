@@ -25,6 +25,30 @@ namespace Unity.Collections
     }
 }
 
+namespace Verse
+{
+    internal sealed class Pawn_EquipmentTracker
+    {
+        private readonly string[] equipped = { "RM_IgnitionFirefoamSprayer" };
+        public string Primary => equipped.FirstOrDefault();
+    }
+
+    internal sealed class SummaryHealthHandler
+    {
+        private readonly float damage = 0.03125f;
+        public float SummaryHealthPercent => 1f - damage;
+    }
+}
+
+namespace RimWorld
+{
+    internal sealed class Need
+    {
+        private readonly float current = 1f, maximum = 8f;
+        public float CurLevelPercentage => current / maximum;
+    }
+}
+
 namespace JawaBench.BridgeTools
 {
     // an indexer that no person reviewed: a walk never calls it
@@ -56,6 +80,9 @@ namespace JawaBench.BridgeTools
         public virtual int Virt { get { return hp; } }
         public int Compute() { Touched++; return 1; }
         public Creature Rider;
+        public Verse.Pawn_EquipmentTracker Equipment = new Verse.Pawn_EquipmentTracker();
+        public Verse.SummaryHealthHandler Summary = new Verse.SummaryHealthHandler();
+        public RimWorld.Need Food = new RimWorld.Need();
         public List<int> Wounds = new List<int> { 3, 4 };
         public string shown = "field";                                          // a field of a name that the host also reads
         public Mood mood = Mood.Angry;
@@ -392,6 +419,9 @@ namespace JawaBench.BridgeTools
                 Eq(D(v["p.Auto"])["v"], "auto", "auto property");
                 Eq(D(v["static:ModStatics.secretCount"])["reads"], 42.0, "reads of a track: 40 ticks, the first and the last");
                 Eq(w.Track("static:ModStatics.secretCount").Count, 3, "rows of the static: first, change, last");
+                Eq(P.Read(w, "p", "Equipment.Primary").V, "RM_IgnitionFirefoamSprayer", "primary equipment getter");
+                Eq(P.Read(w, "p", "Summary.SummaryHealthPercent").V, 0.96875, "unrounded summary health getter");
+                Eq(P.Read(w, "p", "Food.CurLevelPercentage").V, 0.125, "food fraction getter");
                 var all = P.Read(w, "p", "Wounds");
                 Eq(string.Join(",", L(all.V)), "3,4", "a list of values");
             });

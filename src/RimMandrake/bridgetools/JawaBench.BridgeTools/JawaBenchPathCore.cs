@@ -59,6 +59,9 @@ namespace JawaBench.BridgeTools
             "Verse.Thing.Destroyed", "Verse.Thing.Spawned", "Verse.Thing.Map", "Verse.Pawn.CurJob", "Verse.Pawn.CurJobDef", "Verse.Pawn.Dead",
             "Verse.Pawn.Downed", "Verse.Pawn.Drafted", "Verse.Pawn.InMentalState", "Verse.Pawn.MentalState", "Verse.Pawn.MentalStateDef",
             "Verse.Pawn_HealthTracker.Downed", "Verse.Pawn_HealthTracker.Dead", "Verse.AI.MentalStateHandler.InMentalState",
+            // Reviewed on the installed 1.7 assembly. Primary selects from equipment and need percentage divides
+            // the current level by its maximum. Summary health only refreshes its derived cache when dirty.
+            "Verse.Pawn_EquipmentTracker.Primary", "RimWorld.Need.CurLevelPercentage", "Verse.SummaryHealthHandler.SummaryHealthPercent",
             "System.Array.Length", "System.Collections.Generic.List`1.Count", "System.Collections.Generic.Dictionary`2.Count",
             "System.Collections.Generic.HashSet`1.Count", "System.Collections.Generic.Queue`1.Count", "System.Collections.Generic.Stack`1.Count",
             "System.Collections.Generic.List`1.Capacity",

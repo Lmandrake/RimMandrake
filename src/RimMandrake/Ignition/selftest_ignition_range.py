@@ -192,6 +192,29 @@ class RangeTests(unittest.TestCase):
 
 
 class SceneEvidenceTests(unittest.TestCase):
+    def test_fire_duty_observes_no_job_then_eating_while_fire_is_live(self):
+        import common as K
+        import sc_fire_sense as fire_sense
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        session = Mock()
+        def read(_pawn, path):
+            poll = session.run.call_count
+            if path == 'CurJobDef':
+                return SimpleNamespace(state='ok', v='Ingest' if poll == 1 else None, detail='')
+            if path == 'needs.food.CurLevelPercentage':
+                return SimpleNamespace(state='ok', v=[0.08, 0.08, 0.32, 0.35][min(poll, 3)], detail='')
+            return SimpleNamespace(state='error', v=None, detail="null at 'curJob'")
+
+        session.read.side_effect = read
+        rd = K.Reader(session)
+        rd.map_field = Mock(return_value=K.ok(True))
+        fire_sense._watch_fire_duty(session, rd, K.ok(0.08))
+        self.assertEqual(rd.r['hungry.ate_before_duty'], K.ok(True))
+        rd.map_field.assert_called_once_with('diag.hungry.home_fire', 'fireNow', fire_sense.HOME_FIRE)
+        self.assertGreater(rd.r['S1.food']['v'], 0.23)
+
     def assert_row(self, scene, readings, row_id, expected):
         row = next(row for row in scene.decide(readings) if row["id"] == row_id)
         self.assertEqual(row["verdict"], expected, row["text"])
