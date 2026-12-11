@@ -1,0 +1,13 @@
+PASS: empty_map paints with clearOverlays
+PASS: empty_map refuses failed unfog
+PASS: large empty maps have complete disjoint chunks
+PASS: late generation finalizes only a confirmed map
+PASS: slow generation keeps its result
+PASS: wrong size and failed finalize refuse
+PASS: outer unquotes shlex-quoted game_instance env lines
+PASS: pick_tile clamps at 0 and searches above home when needed
+COULD NOT LOOK: the game state could not be read: {'success': False, 'error': 'bridge read failed'}
+the game holds 2 maps: leaving it for the main menu (a test game is disposable)
+REFUSED: the game did not reach the main menu in 120 s: {'programState': 'Playing'}
+PASS: make treats unreadable game_info as exit 2 and stuck menu as exit 1
+PASS selftest_stage_map_terrain: 9 of 9

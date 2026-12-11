@@ -1,0 +1,666 @@
+{
+  "records": [
+    {
+      "file": "8437ddd848-392bb9d528cf4289beb2be8582d73bd2.json",
+      "file_sha256": "e679e0588c69f10dc9ffa5fdb7e623e31b1e505d47622ad0cd0c765632d9c151",
+      "published_fix": "8437ddd84808032ba26f435191adbff605107bce",
+      "sealed_commit": "8437ddd84808032ba26f435191adbff605107bce",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_bridge_relay.py": {
+          "case": "If judge_beside.live_look calls scene_world.bridge(\"a\") for a live look targeting game \"b\", the source-string assertion still passes. The live look can query the wrong game or return NO_GAME when only game \"b\" is running.",
+          "decision": "TEST GAP",
+          "repair": "Replace the source-string assertion with a behavioral test that runs live_look for game \"b\" using a mocked scene_world.bridge and asserts that the chooser receives \"b\"."
+        }
+      },
+      "seal_sha256": "56ff49ff09ed58c4e0cdc07446ce9d3b2ffe8b704e5964f70228fc1f2a5e01bd"
+    },
+    {
+      "file": "7955eb4537-19721774f901467e93b1f849399dc3f2.json",
+      "file_sha256": "34dc0462d07db4fc6db9f91507732e2974280274b32e8aa11c7861f1c696d854",
+      "published_fix": "7955eb453768685efd6b78d749b8de45fbe6acf0",
+      "sealed_commit": "7955eb453768685efd6b78d749b8de45fbe6acf0",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/UtilityCreatures/range_scenes.py": {
+          "case": "If the reader records every required claim and the bridge then fails to restore the original settings, the adapter catches the restore failure and returns the completed claims. The failure reason only fills missing observations, so rehearsal can be marked COMPLETE while the original settings remain unrestored.",
+          "decision": "FIX",
+          "repair": "Propagate the restoration failure as an unread scene so rehearsal cannot complete, and retain the restore error in the diagnostic."
+        },
+        "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py": {
+          "case": "The settings test passes if the adapter reports complete readings after a restore failure. Its fake always accepts the restore request, so the assertion on the original frequency only exercises successful cleanup.",
+          "decision": "TEST GAP",
+          "repair": "Have the fake return a mismatched settings snapshot on restoration after all claims are recorded, and assert that the adapter reports an unread scene."
+        },
+        "src/RimMandrake/Utils/prove_quiet_range.py": {
+          "case": "The proof names its fixture RM_Range_Ignition_SITE_PROOF, but its call to rehearse writes RM_Range_Ignition first, overwriting an existing normal rehearsal save. The proof also marks the fire-scene check true for a COMPLETE rehearsal whose opening_front reading is FAIL.",
+          "decision": "FIX",
+          "repair": "Pass the proof fixture name into rehearsal so every proof save uses that name or its empty-stage variant. Require an opening_front PASS reading for the fire-scene check."
+        },
+        "src/RimMandrake/Utils/range_live.py": {
+          "case": "Replace a previously confirmed range save with a quiet save missing one bay wall, then rehearse with unchanged repository inputs. The reuse path checks the stored confirmation flag but skips the save digest and wall verification. The null census sees a stable map, so successful scene readings can certify the altered save with a fresh digest.",
+          "decision": "FIX",
+          "repair": "Verify the saved file digest before selecting the reuse path. Rebuild from an empty stage if the file is missing or differs from the confirmed save."
+        },
+        "src/RimMandrake/Utils/scene_range.py": {
+          "case": "If a scene starts a fire and then returns an UNMEASURED bar, rehearse exits before reloading the staged save and leaves the scene's fire on the map. A visit also returns COMPLETE if a fire appears on its final restore, because that load gets no null interval.",
+          "decision": "FIX",
+          "repair": "Restore and run a null interval after every scene act, including when readings are incomplete. Check the final visit restore before returning success."
+        },
+        "src/RimMandrake/Utils/selftest_bridge_relay.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "A visit can load a save that produces a fire on the final restore and return COMPLETE. The visit test uses the same clean snapshot for every load, so it passes even if the final load skips the null interval.",
+          "decision": "TEST GAP",
+          "repair": "Make the fake game introduce a fire only on the final restore and assert that visit refuses it as SITE."
+        },
+        "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs": {
+          "case": "Removing the Game identity check would let the absolute-time pin continue on a newly loaded game. The supplied live proof re-arms after loading and reads the pins only after re-arming, so the stale pin could pass the checks.",
+          "decision": "TEST GAP",
+          "repair": "Arm pins, load a different Game within the expiry window, and verify that both pins are inactive and absolute time advances before re-arming."
+        },
+        "src/RimMandrake/rimflow/selftest_live_plan_gate.py": {
+          "case": "The tick could ignore a live_plan steward request or dispatch it twice and the owed-plan test would still pass. It calls the routing helper and checks the returned row and brief, so it observes no launches.",
+          "decision": "TEST GAP",
+          "repair": "Exercise the tick's dispatch path with a fake launcher and assert exactly one live_plan steward launch when the plan is owed and no run is live."
+        },
+        "src/RimMandrake/rimflow/selftest_mod_built.py": {
+          "case": "Judge remediation could accept a production-code fix that leaves build_state.md stale and proceed to validation. The test checks the freshness helper and later mod_built readings, so it still passes if remediation ignores the helper's result.",
+          "decision": "TEST GAP",
+          "repair": "Exercise run_card_remediation with a production-code fix that leaves the census stale and assert refusal before validation. Include a test-only fix to verify that it can proceed."
+        }
+      },
+      "seal_sha256": "f6066a3dd27add93223f5dd88eda665cfc02eacb5b959d215923c2f02ffed608"
+    },
+    {
+      "file": "7955eb4537-19721774f901467e93b1f849399dc3f2.repair.json",
+      "file_sha256": "d9086229ca42c92a1e5baf1f95c8da50953b4fc04b51cbe0fd779ca4f401c5da",
+      "published_fix": "7955eb453768685efd6b78d749b8de45fbe6acf0",
+      "sealed_commit": null,
+      "repair_commit": "2e2dc605f9b0080af0a3b32a478b3eaa3a0142eb",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "8b674fcd11c8a503ae8d2df3e020e8a767980070caf3f2485bca5a0ecef880f4"
+    },
+    {
+      "file": "2e2dc605f9-covered-f6066a3dd27add93223f5dd88eda665cfc02eacb5b959d215923c2f02ffed608.json",
+      "file_sha256": "d9086229ca42c92a1e5baf1f95c8da50953b4fc04b51cbe0fd779ca4f401c5da",
+      "published_fix": "2e2dc605f9b0080af0a3b32a478b3eaa3a0142eb",
+      "sealed_commit": null,
+      "repair_commit": "2e2dc605f9b0080af0a3b32a478b3eaa3a0142eb",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "8b674fcd11c8a503ae8d2df3e020e8a767980070caf3f2485bca5a0ecef880f4"
+    },
+    {
+      "file": "1684bd9d34-9164cddf7a1c4665a20445f09ba6f94d.json",
+      "file_sha256": "7f71861b2e104c1f56ced47cc8bd544259dbbc5b7edb8faaf7a38508af3d68d0",
+      "published_fix": "1684bd9d3413198bc74d05d40e0aff2d490bcaf9",
+      "sealed_commit": "1684bd9d3413198bc74d05d40e0aff2d490bcaf9",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Ignition/scenes/range_scenes.py": {
+          "case": "BLAST_ROWS requests smoke_drifts, but sc_blast.decide filters that row out. With a valid screenshot and all returned rows green, blast_show_smoke reports PASS for a plume that never gains smoke farther downwind, even though its selected movement check failed.",
+          "decision": "FIX",
+          "repair": "Expose the smoke_drifts row to the range adapter and include it in the blast_show_smoke verdict."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_ash_storm.py": {
+          "case": "The roof fixture covers x=8..12 and z=9..11, but roof_clear reads only four cells. Burial-depth ash at roofed cell (8, 9), with the four sampled cells clear, still gives PASS.",
+          "decision": "FIX",
+          "repair": "Read and check all 15 cells in the roof lane. Plant a leak at a previously unsampled cell."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_black.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_blast.py": {
+          "case": "The clean baseline reads pawn soot at SOOTED and FAR but skips ANIMAL. A muffalo already carrying soot can make soot_on_pawns pass even if the blast applies soot only to the colonist.",
+          "decision": "FIX",
+          "repair": "Read the muffalo's position and soot before placing the blast, and require its baseline soot to be zero."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_cover.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_embers.py": {
+          "case": "With dry.ember[3] at 5000 and the first and only touchdown on that cell at 5100, ember_lit_needs_landing passes because 5100 >= 5000. The fuel lit before the spark arrived.",
+          "decision": "FIX",
+          "repair": "Require a touchdown at the ignition tick, using event or first-touchdown evidence if emberLandTick can be overwritten by a later landing. Add the delayed first-touchdown case."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_fan.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_fire_orders.py": {
+          "case": "Starting from GOOD, let w2.wa be 0 and w3.wa be 1. The grass goes out while still dry at w2, and the water arrives at w3 after both fires are out. The staging and suppression rows still pass.",
+          "decision": "FIX",
+          "repair": "Require positive wetness in the same sample where the treated grass is out and its twin still burns."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_fire_sense.py": {
+          "case": "The hungry pawn can fight the home-area fire first and eat by S1. The food increase still passes ate_before_fire_duty because no observation establishes which action came first.",
+          "decision": "FIX",
+          "repair": "Observe the hungry pawn's first eating and firefighting actions while the home fire is live, and require eating first."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_fire_start_mark.py": {
+          "case": "W.things searches within one cell of each start. A lightning marker shifted from (4, 6) to (5, 6) still passes mark_lightning if its inspection text names lightning.",
+          "decision": "FIX",
+          "repair": "Query the exact start cell for each marker and plant a one-cell displacement."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_fire_weather.py": {
+          "case": "columnX and columnZ are read as map coordinates, then checked against station-local bounds. At station origin (100, 60), a correct column at map cell (112, 104) fails the local bounds x=5..18 and z=35..52.",
+          "decision": "FIX",
+          "repair": "Subtract the reader's station origin when collecting the column coordinates. Exercise a nonzero origin in the regression."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_foam_path_through_fire.py": {
+          "case": "With the other GOOD readings unchanged, S1.pos=(13, 2) and S2.pos=(5, 2) pass reached_and_returned. The carrier can travel around the burning strip and reach neither ordered destination.",
+          "decision": "FIX",
+          "repair": "Constrain the route through the fire line and verify arrival at GOAL and START using both coordinates."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_hot_wall.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_incoming_fire_upwind.py": {
+          "case": "In the GOOD snapshot, change S1.litZ and S1.warnZ to 94. The reported ignition and warning are outside Patch A, but upwind_east_wind still passes. blocked_upwind_waits also passes if Patch B lights at x=25 and its sampled x=28 edge stays clear.",
+          "decision": "FIX",
+          "repair": "Require the reported warning and ignition to identify the same lit cell on the intended edge of A and C. Check all of B's downwind fuel for ignition."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_plumes.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_red_sun.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_shelter.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/scenes/sc_shimmer.py": {
+          "case": "A regression that makes both idle appliances shimmer under intact roofs passes the no_shimmer_under_roofs plant if the idle appliances are left unroofed. The scene asserts roofs only over active sources, so the idle readings cannot expose that indoor regression.",
+          "decision": "TEST GAP",
+          "repair": "If the idle appliances are used as matched indoor controls, give them equivalent roof coverage, assert it, and plant shimmer on a roofed idle appliance."
+        },
+        "src/RimMandrake/Ignition/scenes/sc_turning_wind.py": {
+          "case": "A vane that stays at gust lean 0.9 and snaps to 220 degrees at hold_calm passes every row. The held calm checks the lane vector only, so the player sees a false gust and turn during the lull.",
+          "decision": "FIX",
+          "repair": "Check each reader's held-calm lean and apply the held-bearing tolerance to any reader that is still visibly leaning. Add the stuck-vane plant."
+        },
+        "src/RimMandrake/Ignition/selftest_ignition_range.py": {
+          "case": "The blast capture test gives _reading a synthetic PASS row. It stays green if the production dispatch omits smoke_drifts from blast_show_smoke and reports PASS for a plume that never advances.",
+          "decision": "TEST GAP",
+          "repair": "Exercise the adapter's actual bar dispatch with a valid capture and a failing movement reading. Assert the blast_show_smoke result."
+        },
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "A gate regression that returns a generic refusal for UNRUN passes the current tests. The report-card test supplies a prebuilt refusal and checks only the gate state, so the user can lose the exact rehearsal command promised by the boundary.",
+          "decision": "TEST GAP",
+          "repair": "Exercise the real gate reader with a missing rehearsal record and assert that its refusal includes the exact rehearsal command."
+        }
+      },
+      "seal_sha256": "94b5155246ddd7b8348b1b3b9e362fa3058158fd727c2ec4a50561814eb89ae4"
+    },
+    {
+      "file": "1684bd9d34-9164cddf7a1c4665a20445f09ba6f94d.repair.json",
+      "file_sha256": "c86a9f1dd196b0e940d3b6f7e2d19798327d8c6846a58c26905769c1883c4d4e",
+      "published_fix": "1684bd9d3413198bc74d05d40e0aff2d490bcaf9",
+      "sealed_commit": null,
+      "repair_commit": "dc3a906553e40113017c1a4547ad1248aa4d0563",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "3113f00ea51611b6bfc1e41d9cb001708d8e6d1670066b8c3a29711768bbc9e5"
+    },
+    {
+      "file": "dc3a906553-covered-94b5155246ddd7b8348b1b3b9e362fa3058158fd727c2ec4a50561814eb89ae4.json",
+      "file_sha256": "c86a9f1dd196b0e940d3b6f7e2d19798327d8c6846a58c26905769c1883c4d4e",
+      "published_fix": "dc3a906553e40113017c1a4547ad1248aa4d0563",
+      "sealed_commit": null,
+      "repair_commit": "dc3a906553e40113017c1a4547ad1248aa4d0563",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "3113f00ea51611b6bfc1e41d9cb001708d8e6d1670066b8c3a29711768bbc9e5"
+    },
+    {
+      "file": "0d4666f8a0-fde68858754a4ef3a803a2591b457cf9.json",
+      "file_sha256": "9025a8143e4675ec9d0cec2b3cea9b2a67e835c44a33a2fb5cf69311c14bb4d4",
+      "published_fix": "0d4666f8a06374ba8386446b881923fa30288242",
+      "sealed_commit": "0d4666f8a06374ba8386446b881923fa30288242",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_stage_map_terrain.py": {
+          "case": "On the 214\u00d7164 test map, issuing all six clear calls against `0,0,100,100` while painting the six correct rectangles would pass. The test checks the clear count and the paint coverage, allowing 25,096 cells to go uncleared.",
+          "decision": "TEST GAP",
+          "repair": "Assert that the clear rectangles match the paint rectangles one for one and that every clear uses `dryRun=False`."
+        },
+        "src/RimMandrake/Utils/stage_map.py": {
+          "case": "If `jawa/set_fog` returns `{\"success\": false, \"error\": \"The operation did not finish within 60000 ms.\"}` and the pawn census is empty, `make` logs the fog failure, saves and registers the stage, and exits 0. The saved fixture can still be fogged.",
+          "decision": "FIX",
+          "repair": "Pass the `unfogAll` reply through `must()` so a fog-lift failure stops `make` before it saves or registers the stage."
+        }
+      },
+      "seal_sha256": "a13112a13ff28c77df84c4cef994074be8ea594cff0807bccf498dedee2236df"
+    },
+    {
+      "file": "0d4666f8a0-fde68858754a4ef3a803a2591b457cf9.repair.json",
+      "file_sha256": "8dea03ba3cd62b271e746034590e57110ff726bcc0cf6d970a093d3d6ac9e05f",
+      "published_fix": "0d4666f8a06374ba8386446b881923fa30288242",
+      "sealed_commit": null,
+      "repair_commit": "57f2426b0af878e81f16d7bfefb1033796337690",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "70641290badd3060877820d71d1171bb8d41e404d54966cbe6c171fd0c282810"
+    },
+    {
+      "file": "57f2426b0a-covered-a13112a13ff28c77df84c4cef994074be8ea594cff0807bccf498dedee2236df.json",
+      "file_sha256": "8dea03ba3cd62b271e746034590e57110ff726bcc0cf6d970a093d3d6ac9e05f",
+      "published_fix": "57f2426b0af878e81f16d7bfefb1033796337690",
+      "sealed_commit": null,
+      "repair_commit": "57f2426b0af878e81f16d7bfefb1033796337690",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "70641290badd3060877820d71d1171bb8d41e404d54966cbe6c171fd0c282810"
+    },
+    {
+      "file": "0d7d651e17-037b0f876bc746babbeb9865399e682f.json",
+      "file_sha256": "488cf45547d51312d7e4efeb4dbf939676bddc51becf7151422186dff59254e0",
+      "published_fix": "0d7d651e17844a86c8b2b65fa1c1257fe4c79880",
+      "sealed_commit": "0d7d651e17844a86c8b2b65fa1c1257fe4c79880",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs": {
+          "case": "Generate a 100\u00d7100 map, then dry-run generation for the same tile on a world with a 250\u00d7250 default. The dry run reports wasAlreadyGenerated=true and mapSize=250\u00d7250. The live call reuses the existing 100\u00d7100 map.",
+          "decision": "FIX",
+          "repair": "Use the existing map's Size for dry-run mapSize whenever a map is found. Use the requested or default size only when generation is needed."
+        }
+      },
+      "seal_sha256": "f2594eaa742f58a63866676939fb0c7569939c5fc5da3bcc37efca40d6755f8c"
+    },
+    {
+      "file": "0d7d651e17-037b0f876bc746babbeb9865399e682f.repair.json",
+      "file_sha256": "71a7e453fa83aba5efbcd76990944296bbe84ca83575d3e74f91f41e13f6e86a",
+      "published_fix": "0d7d651e17844a86c8b2b65fa1c1257fe4c79880",
+      "sealed_commit": null,
+      "repair_commit": "49bc73308aab1c30bfa7baf49a874f589cc9342b",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "1bc2b1092731481ab821131ea2f194c67d73f434b5557518846905adf2d1c607"
+    },
+    {
+      "file": "49bc73308a-covered-f2594eaa742f58a63866676939fb0c7569939c5fc5da3bcc37efca40d6755f8c.json",
+      "file_sha256": "71a7e453fa83aba5efbcd76990944296bbe84ca83575d3e74f91f41e13f6e86a",
+      "published_fix": "49bc73308aab1c30bfa7baf49a874f589cc9342b",
+      "sealed_commit": null,
+      "repair_commit": "49bc73308aab1c30bfa7baf49a874f589cc9342b",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "1bc2b1092731481ab821131ea2f194c67d73f434b5557518846905adf2d1c607"
+    },
+    {
+      "file": "57fd1e1e34-e798e77b13724a2aafa801242d67b8a7.json",
+      "file_sha256": "a782fcc8d58fe5f11d5e293680cb43714768edada6ffd1bc765d860f5aa28bdb",
+      "published_fix": "57fd1e1e3415663b93b588b27c824ec54cf92ee0",
+      "sealed_commit": "57fd1e1e3415663b93b588b27c824ec54cf92ee0",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "An implementation that reports a newly started fire in `interferers` but still returns `state: PASS` would pass the direct null test. An implementation that rejects a fire already present at opening but lets a fire ignited during `advance(120)` through would also pass the rehearsal refusal test and could proceed to stage scenes on a dirty range.",
+          "decision": "TEST GAP",
+          "repair": "Assert a non-PASS state for each dirty census pair. Add a fake game that starts a fire during `advance(120)` and assert that rehearsal returns SITE without staging any scene."
+        }
+      },
+      "seal_sha256": "0b31687b4176fea2b118c8c64a34e5d62fe68c517dbb15a32d12a5beeaaad8ca"
+    },
+    {
+      "file": "57fd1e1e34-e798e77b13724a2aafa801242d67b8a7.repair.json",
+      "file_sha256": "be43724d4427ee4811e11f60e491c199056db194d0e9af3e54d3e46e6f511318",
+      "published_fix": "57fd1e1e3415663b93b588b27c824ec54cf92ee0",
+      "sealed_commit": null,
+      "repair_commit": "986098a6e5fcc28af6d1bb17f289db482a972bee",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "9032659356991af50c064b7fc76b0770f1e902b19d9254c251d91694c86fd65b"
+    },
+    {
+      "file": "986098a6e5-covered-0b31687b4176fea2b118c8c64a34e5d62fe68c517dbb15a32d12a5beeaaad8ca.json",
+      "file_sha256": "be43724d4427ee4811e11f60e491c199056db194d0e9af3e54d3e46e6f511318",
+      "published_fix": "986098a6e5fcc28af6d1bb17f289db482a972bee",
+      "sealed_commit": null,
+      "repair_commit": "986098a6e5fcc28af6d1bb17f289db482a972bee",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "9032659356991af50c064b7fc76b0770f1e902b19d9254c251d91694c86fd65b"
+    },
+    {
+      "file": "061fb3aead-29f85acf36d944ca9a69dea54663e893.json",
+      "file_sha256": "ba9fe97d6b66ae9329653e4b3de3e2f295166dc96aa9a795ff843eaab58aa14c",
+      "published_fix": "061fb3aeadfcb474702f1ed59ec57823f670876e",
+      "sealed_commit": "061fb3aeadfcb474702f1ed59ec57823f670876e",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Ignition/scenes/range_scenes.py": {
+          "decision": "PASS"
+        },
+        "src/RimMandrake/Ignition/selftest_ignition_range.py": {
+          "case": "The mech fallback test would still pass if the bridge accepted the order but left Mech1 on its previous job and the adapter ignored that result. The fake always reports that Wait started. It also returns Mech1's success response regardless of the requested pawn ID.",
+          "decision": "TEST GAP",
+          "repair": "Assert that the fallback orders Wait for Mech1 with waitTicks=0. Add a case where the bridge returns success=true and nowRunningRequested=false while the mech remains at the expected cell, and assert that _pin raises RangeFault."
+        }
+      },
+      "seal_sha256": "b2666ba9100736652647cb10254e68dc7ff3491775874b0163bfbe4042d5d4de"
+    },
+    {
+      "file": "061fb3aead-29f85acf36d944ca9a69dea54663e893.repair.json",
+      "file_sha256": "76c39d9520993506ed323406f435510984d988c9a916b47f198d697367c6efa2",
+      "published_fix": "061fb3aeadfcb474702f1ed59ec57823f670876e",
+      "sealed_commit": null,
+      "repair_commit": "46698ff6749930babbca2c82b146eddfbf989899",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "03a2c5e332de9d9ce9e295c6770d7e013a00cab33befcf78e84e50d246e49d0f"
+    },
+    {
+      "file": "b7032426b8-1719894378054bb08c0dea75b88dccdb.json",
+      "file_sha256": "799bcb6da582dd2f97fc0432b0ff53e66ece47f7b13b3978410939b58ee6ec27",
+      "published_fix": "b7032426b853ab33eaf66e9b786fd9f0ed004acc",
+      "sealed_commit": "b7032426b853ab33eaf66e9b786fd9f0ed004acc",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs": {
+          "case": "Call jawa/connect_cells with mode='bridge', thing='PowerConduit', a start cell on bridgeable shallow water, and an adjacent dry end cell. The endpoint check returns failure and tells the caller to retry with mode='bridge', even though that mode is already active and the start cell can be bridged.",
+          "decision": "FIX",
+          "repair": "Allow bridgeable endpoints through the initial check when mode='bridge' so the existing route validation and bridge placement can handle them."
+        }
+      },
+      "seal_sha256": "d079fbe1b9c1469e62cb84252e16826573a52ce5e7876b2593717aa1d135e7a0"
+    },
+    {
+      "file": "b7032426b8-1719894378054bb08c0dea75b88dccdb.repair.json",
+      "file_sha256": "754d4a7931ffa972c308ea25995b6da7f026557a7976e6b4dd579783473b911a",
+      "published_fix": "b7032426b853ab33eaf66e9b786fd9f0ed004acc",
+      "sealed_commit": null,
+      "repair_commit": "535cf7e2caf546b3b0e51b7495b87b622f0b7be3",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "ab551222dc33d1b7d14bdeef6a8e8f54612515139b791f24d9f89ec6bcdc456c"
+    },
+    {
+      "file": "46698ff674-covered-b2666ba9100736652647cb10254e68dc7ff3491775874b0163bfbe4042d5d4de.json",
+      "file_sha256": "76c39d9520993506ed323406f435510984d988c9a916b47f198d697367c6efa2",
+      "published_fix": "46698ff6749930babbca2c82b146eddfbf989899",
+      "sealed_commit": null,
+      "repair_commit": "46698ff6749930babbca2c82b146eddfbf989899",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "03a2c5e332de9d9ce9e295c6770d7e013a00cab33befcf78e84e50d246e49d0f"
+    },
+    {
+      "file": "535cf7e2ca-covered-d079fbe1b9c1469e62cb84252e16826573a52ce5e7876b2593717aa1d135e7a0.json",
+      "file_sha256": "754d4a7931ffa972c308ea25995b6da7f026557a7976e6b4dd579783473b911a",
+      "published_fix": "535cf7e2caf546b3b0e51b7495b87b622f0b7be3",
+      "sealed_commit": null,
+      "repair_commit": "535cf7e2caf546b3b0e51b7495b87b622f0b7be3",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "ab551222dc33d1b7d14bdeef6a8e8f54612515139b791f24d9f89ec6bcdc456c"
+    },
+    {
+      "file": "7d941969db-2bc08d26fb8b458c9bcb68701beb08aa.json",
+      "file_sha256": "99959a563e08aad309dd7afc3ce769199a79de93b92d20e913d18264da356f56",
+      "published_fix": "7d941969db9f2e094e213ced9fb34d85f5a56f72",
+      "sealed_commit": "7d941969db9f2e094e213ced9fb34d85f5a56f72",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "If range_live.input_hash omits the live plan, editing a bar in live_plan.md can leave the fingerprint unchanged and allow reuse of the old rehearsal. The fingerprint test edits a def file and the mod list, while the CLI tests mock input_hash, so this regression would pass.",
+          "decision": "TEST GAP",
+          "repair": "Add a test that calls the real input_hash on a temporary range fixture before and after changing only live_plan.md, and assert that the fingerprint changes."
+        }
+      },
+      "seal_sha256": "e30d58fdcc1e4d73f4651eca1b1df3072c25b2bcd164a7ccd1f5d5281a113eb7"
+    },
+    {
+      "file": "7d941969db-2bc08d26fb8b458c9bcb68701beb08aa.repair.json",
+      "file_sha256": "7aed06c9efb98c368420017025c99a8742563b541e4b4bfba3413756052da7a1",
+      "published_fix": "7d941969db9f2e094e213ced9fb34d85f5a56f72",
+      "sealed_commit": null,
+      "repair_commit": "a88f05d36244168e33069af6a8607d0e41c3882e",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "7355817f22be821c0c10412c70fdcbbd66e305a5c7c760555ff1d8777f522afc"
+    },
+    {
+      "file": "a88f05d362-covered-e30d58fdcc1e4d73f4651eca1b1df3072c25b2bcd164a7ccd1f5d5281a113eb7.json",
+      "file_sha256": "7aed06c9efb98c368420017025c99a8742563b541e4b4bfba3413756052da7a1",
+      "published_fix": "a88f05d36244168e33069af6a8607d0e41c3882e",
+      "sealed_commit": null,
+      "repair_commit": "a88f05d36244168e33069af6a8607d0e41c3882e",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "7355817f22be821c0c10412c70fdcbbd66e305a5c7c760555ff1d8777f522afc"
+    },
+    {
+      "file": "c2367f321a-f96be2744c6f4854a258cf32f7df1921.json",
+      "file_sha256": "4c5ac877d507651670721b16d3b27278bd2d7499dbe032b27434ee8f7d895eb2",
+      "published_fix": "c2367f321a0874217e3bb819f88ea7c7dad8ec4e",
+      "sealed_commit": "c2367f321a0874217e3bb819f88ea7c7dad8ec4e",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "A layout that reserves firebreaks only for scenes declaring `fire` would pass the suite while placing a smoke-only or explosion-only bay next to a quiet bay without the promised separation. Both layout tests use `fire` as their only hazardous disturbance.",
+          "decision": "TEST GAP",
+          "repair": "Run the existing separation and firebreak assertions in subtests for `fire`, `smoke`, and `explosion`, with each disturbance declared on its own."
+        }
+      },
+      "seal_sha256": "c5b8b1b3dd3716a795f33ba4c6e96700b3b89ed1bf7e350d3eb3342a782e1518"
+    },
+    {
+      "file": "c2367f321a-f96be2744c6f4854a258cf32f7df1921.repair.json",
+      "file_sha256": "453ec39d371cba1cc93bcd944356e6041ce6813c7783701b367d522687e16cc5",
+      "published_fix": "c2367f321a0874217e3bb819f88ea7c7dad8ec4e",
+      "sealed_commit": null,
+      "repair_commit": "07eb3660b81f8e510b4bf8fc801ce55c3a5156fb",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "e1d79cfc343a249ad7e23a15239ad21753f6f411c71e2b139509d7414ce7b677"
+    },
+    {
+      "file": "8beb730c51-b65d66a150944b84bcc33edfa37c0d19.json",
+      "file_sha256": "c9b56e622b887596a939858172612b1ce26d3c555ff93f74edc05f509e347868",
+      "published_fix": "8beb730c51f198a4f62d8a5b0c5517f21b211994",
+      "sealed_commit": "8beb730c51f198a4f62d8a5b0c5517f21b211994",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "The site-proof test requires two writes to RM_Range_Example_SITE_PROOF. A proof that writes the rehearsal save once and writes the clock probe to RM_Range_Example_SITE_PROOF_PINS satisfies the boundary but fails the test. The current assertion accepts an overwrite of the rehearsal save, which can invalidate its reported hash.",
+          "decision": "FIX",
+          "repair": "Change the expected number of writes to RM_Range_Example_SITE_PROOF from two to one. Keep the assertions that the two saves use separate names."
+        }
+      },
+      "seal_sha256": "f8761bc580b84665a34029838063d20714c8333f6616869725d9766da75cc7ec"
+    },
+    {
+      "file": "8beb730c51-b65d66a150944b84bcc33edfa37c0d19.repair.json",
+      "file_sha256": "d7316eedd5c6c50ec4432b56cdcd95a667d9cdf70a56a7c4f29313697052f544",
+      "published_fix": "8beb730c51f198a4f62d8a5b0c5517f21b211994",
+      "sealed_commit": null,
+      "repair_commit": null,
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "33984c92bd017294c10825d1757a8d702ef7c5e98a9ad347457a3c3e89dd4936"
+    },
+    {
+      "file": "20a2bbe85c-bf6adde5a95b43fbbd4651676d14a691.json",
+      "file_sha256": "7134c36027b6e8229e62799369cd2e858c5dedbc8e7d290a3a11a5beab6592c4",
+      "published_fix": "20a2bbe85cd32b1441be0c72a48a5077b858a4cb",
+      "sealed_commit": "20a2bbe85cd32b1441be0c72a48a5077b858a4cb",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Ignition/selftest_ignition_range.py": {
+          "case": "The mech pin test would pass if _pin stopped checking the pawn's position after ordering Wait. Its successful reply always places Mech1 at the requested cell (10, 20), so it cannot detect acceptance of Mech1 waiting at the wrong cell.",
+          "decision": "TEST GAP",
+          "repair": "Add a subcase where the Wait order succeeds but list_pawns places Mech1 at (11, 20), and assert that _pin raises RangeFault."
+        },
+        "src/RimMandrake/bridgetools/RunUntilSelfTest/Program.cs": {
+          "case": "The Equipment.Primary check would pass if the production reader always returned RM_IgnitionFirefoamSprayer. A pawn with empty equipment would then be reported as carrying the sprayer.",
+          "decision": "TEST GAP",
+          "repair": "Make the equipment stand-in configurable and add a read for an empty tracker that asserts state ok and a null value."
+        }
+      },
+      "seal_sha256": "d4d088a7b4b26ec5a42c4248bb5c51efea8217c987c36355a82cbdee3e044345"
+    },
+    {
+      "file": "20a2bbe85c-bf6adde5a95b43fbbd4651676d14a691.repair.json",
+      "file_sha256": "7dc867509291b641aceff3a46241e04f5eb307e6ee62e57dca7b3a7936f641cd",
+      "published_fix": "20a2bbe85cd32b1441be0c72a48a5077b858a4cb",
+      "sealed_commit": null,
+      "repair_commit": "176bf02741650c43626b957d2e1d178622face28",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "f1aded90a708e350cfc0d820c837d7a3396656ed1cc9c3ac26c87359bff47b08"
+    },
+    {
+      "file": "176bf02741-covered-d4d088a7b4b26ec5a42c4248bb5c51efea8217c987c36355a82cbdee3e044345.json",
+      "file_sha256": "7dc867509291b641aceff3a46241e04f5eb307e6ee62e57dca7b3a7936f641cd",
+      "published_fix": "176bf02741650c43626b957d2e1d178622face28",
+      "sealed_commit": null,
+      "repair_commit": "176bf02741650c43626b957d2e1d178622face28",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "f1aded90a708e350cfc0d820c837d7a3396656ed1cc9c3ac26c87359bff47b08"
+    },
+    {
+      "file": "25f29ecd1a-4eac25958593423c9e97259d42d11a9b.json",
+      "file_sha256": "b27bde18c5932bf380257543ed44778923d3563ae40cea0e50150e22adc14603",
+      "published_fix": "25f29ecd1ab0a8be9bde6f96a5fef2a6916e90a7",
+      "sealed_commit": "25f29ecd1ab0a8be9bde6f96a5fef2a6916e90a7",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "A gate that checks that every scene is present but validates bar readings only for the first scene would pass the current tests. It could accept a record where burn is present but its only bar, c, has no reading.",
+          "decision": "TEST GAP",
+          "repair": "Remove c from the burn readings in an otherwise valid record and assert that the gate refuses it."
+        },
+        "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs": {
+          "case": "Arm the temperature pin on map A, then switch to map B in the same Game before the lease expires. The getter correctly returns map B's unpinned temperature, but range_environment read and renew still report temperaturePinned=true and return map A's setpoint.",
+          "decision": "FIX",
+          "repair": "Report temperaturePinned only when the active lease targets the current map's MapTemperature, using the same instance check as the getter prefix."
+        },
+        "src/RimMandrake/bridgetools/RunLifeCycleSelfTest/Program.cs": {
+          "decision": "PASS"
+        }
+      },
+      "seal_sha256": "546e3e7bc4ddba6173b4566cba90ab26607f423209016cc80e385d054a415326"
+    },
+    {
+      "file": "25f29ecd1a-4eac25958593423c9e97259d42d11a9b.repair.json",
+      "file_sha256": "9709bb65fac86d5ba0e695543da16e30ded507ce33aa2ec2ba3dcc4612f53dc2",
+      "published_fix": "25f29ecd1ab0a8be9bde6f96a5fef2a6916e90a7",
+      "sealed_commit": null,
+      "repair_commit": "9967ac69c134733808bb8bce6ea50d25329b63d0",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "4a0e142e6db6b967436db5e7d4c6975fdde5116d5cb616d442f70999cc4fe92b"
+    },
+    {
+      "file": "e6829cef99-cbf47fb7af234f4e98dee5b6abf894d7.json",
+      "file_sha256": "633adfcf73d4331eb69034900a905039a1d97b67bfe4dac2b8a735898854525a",
+      "published_fix": "e6829cef99d6a3093e5b017caca8f5928ba00802",
+      "sealed_commit": "e6829cef99d6a3093e5b017caca8f5928ba00802",
+      "repair_commit": null,
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "decisions": {
+        "src/RimMandrake/Ignition/scenes/sc_fan.py": {
+          "case": "If ToxGas leaks through the sealed east wall into the first exterior cell at x=17 at +600, sealed_no_transfer_tox still passes when x=18 stays clear at both samples. The scene reads only x=18, so it can certify a sealed outlet that leaked.",
+          "decision": "FIX",
+          "repair": "Include the first exterior cell immediately beyond each sealed outlet in both sealed-transfer samples and require zero gas there as well as at the existing probe."
+        },
+        "src/RimMandrake/Ignition/selftest_ignition_range.py": {
+          "case": "Moving a powered corridor's generator onto its fan's cell still passes the generator-fit regression because it checks only for divider walls. The test accepts overlapping buildings that can displace the generator or fan during staging or reload.",
+          "decision": "TEST GAP",
+          "repair": "Assert that the generator's footprint stays clear of the fan's occupied cell, in addition to checking the divider walls."
+        },
+        "src/RimMandrake/Utils/selftest_scene_range.py": {
+          "case": "A rehearsal that reloads the final save and immediately takes a clean snapshot without advancing the null interval can pass the suite. The final restore tests check the reported state or inject fire at load time. They miss fire that appears only when ticks advance after the final load.",
+          "decision": "TEST GAP",
+          "repair": "Add a fake that starts a fire during the null advance after the final reload. Assert that the rehearsal refuses to publish a complete record and names the fire."
+        }
+      },
+      "seal_sha256": "7dc7c8b72af46da090f11c20f7534db287c408def93e6f0c15c4c24136694271"
+    },
+    {
+      "file": "e6829cef99-cbf47fb7af234f4e98dee5b6abf894d7.repair.json",
+      "file_sha256": "746b633375a4cc47d70c78367989c9f8c6849cee4c9e929b2b6adb1160975fe9",
+      "published_fix": "e6829cef99d6a3093e5b017caca8f5928ba00802",
+      "sealed_commit": null,
+      "repair_commit": "f631aeb525be50527946cac652510a400c30334b",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "cbe2920949bb281641e0910a62170005551d1ecce9c048f0e84e200eb2e5488e"
+    },
+    {
+      "file": "f631aeb525-covered-7dc7c8b72af46da090f11c20f7534db287c408def93e6f0c15c4c24136694271.json",
+      "file_sha256": "746b633375a4cc47d70c78367989c9f8c6849cee4c9e929b2b6adb1160975fe9",
+      "published_fix": "f631aeb525be50527946cac652510a400c30334b",
+      "sealed_commit": null,
+      "repair_commit": "f631aeb525be50527946cac652510a400c30334b",
+      "reader": null,
+      "decisions": null,
+      "seal_sha256": "cbe2920949bb281641e0910a62170005551d1ecce9c048f0e84e200eb2e5488e"
+    }
+  ],
+  "note": "Published fix identifies the landed unit; sealed commit or repair may name its pre-publish equivalent. Immutable seals are copied without alteration.",
+  "trace_read": {
+    "result": "No paths need a fresh read.",
+    "reason": "scene_world.py and selftest_scene_library.py already FLAGGED on 2026-12-05; no further blind read",
+    "receipt": "trace-fresh-read.txt"
+  }
+}

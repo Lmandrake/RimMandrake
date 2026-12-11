@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_bay_aliases_survive_save_compression_without_importing_other_bays (selftest_scene_range.RangeTests.test_bay_aliases_survive_save_compression_without_importing_other_bays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Utils/selftest_scene_range.py", line 240, in test_bay_aliases_survive_save_compression_without_importing_other_bays
+    self.assertEqual(staged['aliases'], {'rock': 'Granite42', 'pawn': 'Human17'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'earlier_wall': 'no-longer-present', 'rock': 'Granite42', 'pawn': 'Human17'} != {'rock': 'Granite42', 'pawn': 'Human17'}
+- {'earlier_wall': 'no-longer-present', 'pawn': 'Human17', 'rock': 'Granite42'}
++ {'pawn': 'Human17', 'rock': 'Granite42'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+FAILED (failures=1)

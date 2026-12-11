@@ -1,0 +1,48 @@
+Original run outputs extracted from the job events, before the corresponding implementation.
+
+item_26; command contained python3 src/RimMandrake/Utils/selftest_scene_range.py; exit 1
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Utils/selftest_scene_range.py", line 7, in <module>
+    import scene_range as R
+ModuleNotFoundError: No module named 'scene_range'
+
+
+item_27; command contained python3 src/RimMandrake/Utils/selftest_scene_range.py; exit 1
+..F....
+======================================================================
+FAIL: test_fire_bays_are_separated (__main__.RangeTests.test_fire_bays_are_separated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Utils/selftest_scene_range.py", line 51, in test_fire_bays_are_separated
+    self.assertGreaterEqual(fire['rect'][0] - (quiet['rect'][0] + quiet['rect'][2]), 2 * R.FIREBREAK)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 not greater than or equal to 16
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (failures=1)
+
+
+item_43; command contained python3 src/RimMandrake/Utils/selftest_scene_range.py; exit 1
+.......E
+======================================================================
+ERROR: test_report_cards_reads_rehearsal (__main__.RangeTests.test_report_cards_reads_rehearsal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Utils/selftest_scene_range.py", line 106, in test_report_cards_reads_rehearsal
+    with patch.object(RC, 'rehearsal_read', return_value=dict(state='REFUSED', why=['UNRUN quiet'], path='rehearse')):
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1510, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1480, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'report_cards' from '/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/rimflow/report_cards.py'> does not have the attribute 'rehearsal_read'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.062s
+
+FAILED (errors=1)

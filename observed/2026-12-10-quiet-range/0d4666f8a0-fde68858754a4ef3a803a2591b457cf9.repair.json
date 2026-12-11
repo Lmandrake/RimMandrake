@@ -1,0 +1,1 @@
+{"at": "2026-12-10T21:36:00Z", "decision_seal": "a13112a13ff28c77df84c4cef994074be8ea594cff0807bccf498dedee2236df", "paths": ["src/RimMandrake/Utils/selftest_stage_map_terrain.py", "src/RimMandrake/Utils/stage_map.py"], "repair_commit": "57f2426b0af878e81f16d7bfefb1033796337690", "seal_sha256": "70641290badd3060877820d71d1171bb8d41e404d54966cbe6c171fd0c282810"}

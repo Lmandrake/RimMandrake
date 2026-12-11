@@ -1,0 +1,5 @@
+{
+  "state": "INCOMPLETE",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game Steve1 --speed Ultrafast",
+  "fingerprint": "19648d20723d34444e9fe361305a9d033ae71290355ac85f00ce01149e7ab626"
+}

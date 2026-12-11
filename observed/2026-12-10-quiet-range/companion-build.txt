@@ -1,0 +1,68 @@
+canonical saves: list is current
+*** companion sources are DIRTY in /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795:
+  ?? src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs
+staging src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBench.BridgeTools.csproj -> D:\RimTest\data\build\JawaBench
+  src/RimMandrake/Oracle/Assemblies/
+  src/RimMandrake/RimDefDump/1.6/Assemblies/
+  src/RimMandrake/bridgetools/JawaBench.BridgeTools/
+staging src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBench.BridgeTools.csproj -> D:\RimTest\data\build\JawaBench
+  src/RimMandrake/Oracle/Assemblies/
+  src/RimMandrake/RimDefDump/1.6/Assemblies/
+  src/RimMandrake/bridgetools/JawaBench.BridgeTools/
++ dotnet.exe build D:\RimTest\data\build\JawaBench\src\RimMandrake\bridgetools\JawaBench.BridgeTools\JawaBench.BridgeTools.csproj -c Release
+  Determining projects to restore...
+  Restored D:\RimTest\data\build\JawaBench\src\RimMandrake\bridgetools\JawaBench.BridgeTools\JawaBench.BridgeTools.csproj (in 159 ms).
+  JawaBench.BridgeTools -> D:\RimTest\data\build\JawaBench\src\RimMandrake\bridgetools\artifacts\BridgeTools\JawaBench\JawaBench.BridgeTools.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:20.54
+
+Welcome to .NET 10.0!
+---------------------
+SDK Version: 10.0.405
+
+Telemetry
+---------
+The .NET tools collect usage data in order to help us improve your experience. It is collected by Microsoft and shared with the community. You can opt-out of telemetry by setting the DOTNET_CLI_TELEMETRY_OPTOUT environment variable to '1' or 'true' using your favorite shell.
+
+Read more about .NET CLI Tools telemetry: https://aka.ms/dotnet-cli-telemetry
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, run 'dotnet dev-certs https --trust'
+Learn about HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+
+bundle contents (/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/bridgetools/artifacts/BridgeTools/JawaBench):
+  JawaBench.BridgeTools.dll                 6032384 B
+
+OK: bundle ships only JawaBench.BridgeTools.dll
+source hash embedded: 0c638abefbddcfb1 (companion_identity.py checks it on every lane)
+
+*** GM TOOLS INCLUDED - this build can act on the player. ***
+  jawa/fire_incident       in DLL
+  jawa/send_letter         in DLL
+
+closure_scan: clean - 773 fields on 2 shared types, none names an optional mod's type
+deploy target: Steve2, /mnt/d/ClaudeWork/rimmandrake/instances/b/game/BridgeTools/JawaBench
+
+deploy plan
+  from : /home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/bridgetools/artifacts/BridgeTools/JawaBench/JawaBench.BridgeTools.dll
+  to   : /mnt/d/ClaudeWork/rimmandrake/instances/b/game/BridgeTools/JawaBench/JawaBench.BridgeTools.dll
+  state: differs -- built from a DIFFERENT COMMIT (expected after any commit)
+         game copy : baa256ee4ae2
+         this build: 13db22f49fb1
+         The build is deterministic per commit, so this alone does NOT mean
+         the tool code changed. Deploy to make them agree.
+
+plan only. Re-run with --apply to deploy.

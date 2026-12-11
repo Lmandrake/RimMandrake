@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "timePinned": true,
+  "temperaturePinned": true,
+  "absoluteTick": 387499,
+  "outdoorTemperature": 21.0,
+  "expiresUtc": "2026-12-10T22:44:53.7129692Z",
+  "operation": {
+    "OperationId": "op_7f73d3049b58467daf354cb5cc73cec5",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 13
+  },
+  "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 18739
+  }
+}

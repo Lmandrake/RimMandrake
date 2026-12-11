@@ -1,0 +1,57 @@
+{
+  "state": "UNRUN",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1",
+  "why": "Steve1 carries the Ignition joint rehearsal list. Utility Creatures was not driven; the ticket verify clause permits UNRUN with its exact command. Load Utility Creatures small_list.json before the named-game rehearsal.",
+  "fingerprint": "f7e229dfb023f12c2de05b1b9dfdc6baff69e73752bc7e83fedf2466eadad096",
+  "scenes": {
+    "command_yard": {
+      "state": "UNRUN",
+      "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1",
+      "bars": [
+        "inv_two_new_species",
+        "two_beasts",
+        "inv_training_directs",
+        "trained_command",
+        "inv_drag_command_one_area",
+        "inv_cutter_ordered_cut",
+        "clear_trees",
+        "inv_digger_ordered_pit",
+        "dig_pit",
+        "inv_exceptional_at_task",
+        "inv_refuse_at_click",
+        "refused_at_drag",
+        "inv_interrupted_dropped",
+        "given_up"
+      ]
+    },
+    "left_to_nature": {
+      "state": "UNRUN",
+      "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1",
+      "bars": [
+        "inv_digger_own_digging",
+        "digger_nature",
+        "inv_digger_backfills",
+        "inv_cutter_own_behaviour",
+        "feller_nature",
+        "inv_feller_replants",
+        "inv_pen_contains_habit",
+        "pen_holds"
+      ]
+    },
+    "whole_season": {
+      "state": "UNRUN",
+      "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1",
+      "bars": [
+        "whole_utility"
+      ]
+    },
+    "settings_page": {
+      "state": "UNRUN",
+      "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve1",
+      "bars": [
+        "inv_mod_settings",
+        "settings"
+      ]
+    }
+  }
+}

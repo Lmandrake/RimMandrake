@@ -1,0 +1,19 @@
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+PASS test_live_look_opens_the_bridge_through_the_chooser
+PASS test_relay_answers_a_call
+PASS test_relay_carries_each_kind_of_failure
+PASS test_relay_env_crosses_the_take
+PASS test_relay_hang_is_reply_lost_and_the_child_ends
+PASS test_relay_no_game_is_a_fault_at_open
+PASS test_relay_python_that_will_not_start_is_no_game
+PASS test_relay_write_stall_ends_the_child_at_the_call_deadline
+PASS test_scene_open_connects_through_the_platform_bridge
+PASS test_wsl_picks_the_relay_windows_the_socket
+BRIDGE_RELAY: PASS (10/10)

@@ -1,0 +1,95 @@
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+noise on stdout from a client print
+ok    test_open_refuses_unknown_game
+ok    test_open_refuses_game_held
+ok    test_open_refuses_owner_hold
+ok    test_open_refuses_session_open
+ok    test_open_refuses_mod_not_loaded
+ok    test_open_refuses_wrong_build
+ok    test_open_refuses_canonical_save
+ok    test_open_refuses_fixture_missing
+ok    test_open_phase_report_names_refusing_phase_and_what_was_put_back
+ok    test_open_receipt_build_comes_from_game
+ok    test_run_refuses_no_limit
+ok    test_run_refuses_game_running
+ok    test_run_refuses_run_active
+ok    test_run_refuses_unrecorded_value
+ok    test_run_refuses_bad_path
+ok    test_run_refuses_session_closed
+ok    test_run_unreadable_value_stops_as_unknown
+ok    test_run_lost_reply_is_recovered_by_request_id
+ok    test_raw_undeclared_tool_marks_the_process_and_a_new_session_carries_it
+ok    test_accept_refuses_a_dirty_tree_and_an_older_layer
+ok    test_explore_run_is_explored
+ok    test_help_prints_ten_names_and_each_built_page_matches_its_signature
+scene library: 22 of 22 checks passed
+ok    test_wsl_calls_pass_no_shell
+ok    test_wsl_reaches_the_bridge_through_a_relay
+ok    test_windows_scene_selftest_does_not_open_relay_pipes
+ok    test_open_unreadable_hold_store_does_not_inherit_a_take
+ok    t_a_refusal_changes_nothing
+ok    test_accept_game_names_the_free_game_over_the_script_default
+ok    test_accept_ignores_the_mod_ledger_a_lease_renews
+ok    test_open_refuses_owner_hold_under_an_inherited_take
+ok    test_run_unreadable_thing_target_stops_as_unknown
+ok    test_run_lost_reply_passes_the_pending_guard
+ok    test_run_true_at_start_plays_no_tick
+ok    test_run_limit_is_not_a_hit
+ok    test_fake_run_limit_before_first_track_sample
+ok    test_run_dead_member_stays_in_group_as_gone
+ok    test_run_stalled_clock_is_cancelled
+ok    test_run_bind_refusal_is_by_name
+ok    test_raw_refuses_unknown_tool
+ok    test_raw_refuses_bad_args
+ok    test_raw_refuses_session_closed
+ok    test_raw_refuses_life_cycle_tool
+ok    test_raw_changing_call_stamps_explored
+ok    test_raw_undeclared_tool_is_treated_as_changing
+ok    test_raw_call_is_in_the_trace
+ok    test_raw_batch_arguments_are_in_the_trace
+ok    test_raw_call_without_a_mark_is_not_made
+ok    test_lock_that_could_not_be_read_is_a_fault
+ok    test_trace_that_is_not_whole
+ok    test_game_that_ran_on
+ok    test_close_puts_back_also_after_an_error
+ok    test_close_waits_for_the_session_writer
+ok    test_session_of_another_is_lost_not_used
+ok    test_end_session_ends_a_dead_driver_only
+ok    test_attach_refuses_no_session
+ok    test_attach_refuses_driver_alive
+ok    test_attach_refuses_owner_hold
+ok    test_attach_refuses_unknown_game
+ok    test_attach_pauses_a_running_game
+ok    test_attach_then_run_is_refused
+ok    test_abort_writes_closing_record
+ok    test_names_not_built_say_so
+ok    test_tools_and_raw_census
+ok    test_lock_child_env_names_no_dropped_variable
+ok    test_load_answers_the_known_load_windows_only
+ok    test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger
+ok    test_row_scenes_hand_their_rows_to_the_judge
+ok    t_with_owner_passes_the_pipe_hold
+ok    test_review_scene_open_lost_reply_keeps_cleanup
+ok    test_review_cleanup_continues_after_station_refusal
+ok    test_review_run_transport_fault_has_receipt
+ok    test_review_receipt_write_failure_releases_open_and_attach
+ArchSmall: ended session scn_863d21beb6a6 (None); the game's session: aborted
+driver lock: released
+ok    test_review_end_session_recovers_unmarked_session_and_drains
+ok    t_a_thing_may_be_staged_unowned
+ok    t_a_station_leaves_the_roof_areas
+ok    t_a_run_receipt_carries_the_marks_it_measured
+ok    t_a_mark_nobody_measured_is_left_out
+ok    t_an_absent_stage_record_leaves_no_diagnostic
+ok    t_an_unreadable_stage_record_is_reported
+ok    t_trace_append_does_not_read_completed_history_again
+ok    t_trace_poll_keeps_partial_rows_and_follows_rotation
+ok    t_trace_scene_breach_keeps_its_payload_kind
+other promises of the pages: 60 of 60 passed
+[bridge split] 5.2 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.0 / outside calls 5.2 s

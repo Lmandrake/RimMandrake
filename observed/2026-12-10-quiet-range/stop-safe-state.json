@@ -1,0 +1,60 @@
+{
+  "state": "STOPPED",
+  "game": "Steve1",
+  "purpose": "safe restore on stop ct_000048",
+  "pause": {
+    "programState": "Playing",
+    "inEntryScene": false,
+    "hasCurrentGame": true,
+    "currentMapId": "Map_1",
+    "longEventPending": false,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "playable": true,
+    "visualReady": true,
+    "automationReady": true,
+    "tick": 18250
+  },
+  "controls": {
+    "timePinned": false,
+    "temperaturePinned": false,
+    "calmArmed": false
+  },
+  "restore_null": {
+    "state": "PASS",
+    "ticks": 250,
+    "interval_receipt": {
+      "entry": "s.run",
+      "tick": 18250,
+      "did": [
+        "played ticks 18000 to 18250 at speed Normal; paused on 18250"
+      ],
+      "error": null
+    },
+    "cleanup_receipt": {
+      "entry": "close",
+      "tick": 18250,
+      "did": [
+        "the game's session: closed",
+        "cleared the session record",
+        "closed the socket"
+      ],
+      "error": null
+    }
+  },
+  "save": {
+    "path": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Range_Ignition.rws",
+    "sha256": "8039adbe8fce1964c2cdf7ce296b3fc4f3f6110da2d55c5f12043e382d293793"
+  },
+  "rehearsal": {
+    "state": "INCOMPLETE",
+    "path": "/mnt/d/RimTest/data/scratch/scene_ranges/Ignition/rehearsal.json",
+    "fingerprint": "19648d20723d34444e9fe361305a9d033ae71290355ac85f00ce01149e7ab626",
+    "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game Steve1 --speed Ultrafast"
+  },
+  "receipts": "/mnt/d/RimTest/data/scratch/scene_runs/20261210T203921_script_Steve1_4096135",
+  "hold": {
+    "pid": 33769,
+    "generation": 3419
+  }
+}

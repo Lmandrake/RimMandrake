@@ -1,0 +1,22 @@
+ok     t_check_exits_by_state
+ok     t_a_page_is_owed
+ok     t_a_page_older_than_the_code_is_stale
+ok     t_a_change_to_the_offline_tests_leaves_the_page_fresh
+ok     t_a_not_built_row_is_red
+ok     t_every_locked_bar_has_a_row
+ok     t_every_contract_has_a_row
+ok     t_a_where_resolves
+ok     t_about_and_package_id
+ok     t_the_dll_matches_its_source
+ok     t_defs_parse
+ok     t_each_bar_has_a_runnable_test_row
+ok     t_the_runtime_surface_is_present
+ok     t_form_faults_are_repaired_with_a_note
+ok     t_the_offline_build_exit_reads_it
+ok     t_show_names_the_reading_on_the_offline_card
+ok     t_the_live_gate_refuses_an_unbuilt_mod
+ok     t_a_look_starts_only_on_a_built_mod
+ok     t_a_code_home_names_the_folders
+ok     t_a_judge_loop_fix_keeps_the_page_fresh
+ok     t_a_path_check_starts_one_git_process
+0 of 21 tests failed

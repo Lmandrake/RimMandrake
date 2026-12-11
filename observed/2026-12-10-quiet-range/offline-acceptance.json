@@ -1,0 +1,147 @@
+{
+  "command": "python3 src/RimMandrake/Utils/selftest_scene_range.py",
+  "simulation": "offline; synthetic game census and real file fingerprints",
+  "nulls": {
+    "clean": {
+      "state": "PASS",
+      "interferers": [],
+      "before": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      },
+      "after": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      }
+    },
+    "fire": {
+      "state": "SITE",
+      "interferers": [
+        "after fire: ['planted_fire']"
+      ],
+      "before": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      },
+      "after": {
+        "fires": [
+          "planted_fire"
+        ],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      }
+    },
+    "hostile": {
+      "state": "SITE",
+      "interferers": [
+        "after hostile: ['planted_hostile']"
+      ],
+      "before": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      },
+      "after": {
+        "fires": [],
+        "hostiles": [
+          "planted_hostile"
+        ],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      }
+    },
+    "weather": {
+      "state": "SITE",
+      "interferers": [
+        "weather: Clear -> Rain"
+      ],
+      "before": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Clear"
+      },
+      "after": {
+        "fires": [],
+        "hostiles": [],
+        "downed": [],
+        "things": [
+          "wall1"
+        ],
+        "errors": [],
+        "weather": "Rain"
+      }
+    }
+  },
+  "def_change": {
+    "old": "0b10ab2d59fd144c9cb9befbded8d02786b9830ad2c06adc75b1dcb77c4f090d",
+    "new": "3896bb08d1d713b49d872f845314147865e43c0948b411d3858ab2e8e0bc1600",
+    "different": true,
+    "first_action": "build",
+    "loaded_stale": false
+  },
+  "bays": [
+    {
+      "name": "quiet",
+      "rect": [
+        10,
+        10,
+        20,
+        20
+      ],
+      "firebreak": 2,
+      "terrain": "Granite_Rough",
+      "wall": "BlocksGranite"
+    },
+    {
+      "name": "burn",
+      "rect": [
+        48,
+        24,
+        20,
+        20
+      ],
+      "firebreak": 8,
+      "terrain": "Granite_Rough",
+      "wall": "BlocksGranite"
+    }
+  ],
+  "fire_separated": true,
+  "state": "PASS"
+}

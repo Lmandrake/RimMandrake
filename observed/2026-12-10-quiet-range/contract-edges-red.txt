@@ -1,0 +1,30 @@
+FF
+======================================================================
+FAIL: test_changed_loaded_defs_refuse_before_old_load (__main__.ContractEdges.test_changed_loaded_defs_refuse_before_old_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/contract-edges-red.py", line 18, in test_changed_loaded_defs_refuse_before_old_load
+    self.assertEqual(loads,[],"changed held defs must refuse before loading old range")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [({'did': []}, 'old_saved_range', {})] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+({'did': []}, 'old_saved_range', {})
+
+- [({'did': []}, 'old_saved_range', {})]
++ [] : changed held defs must refuse before loading old range
+
+======================================================================
+FAIL: test_kept_save_follows_last_rehearsed_scene (__main__.ContractEdges.test_kept_save_follows_last_rehearsed_scene)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/contract-edges-red.py", line 11, in test_kept_save_follows_last_rehearsed_scene
+    self.assertGreater(max(i for i,c in enumerate(g.calls) if c[0]=="save"),max(i for i,c in enumerate(g.calls) if c[0]=="read"))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 not greater than 14
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+FAILED (failures=2)

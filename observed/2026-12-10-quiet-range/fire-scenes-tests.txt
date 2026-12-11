@@ -1,0 +1,30 @@
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 2.967s
+
+OK
+sc_turning_wind        rows=41 plants=6 reads=133 shots=6 PASS
+sc_fire_edge           rows=28 plants=11 reads=373 shots=5 PASS
+sc_embers              rows=19 plants=7 reads=33639 shots=5 PASS
+sc_fire_weather        rows=25 plants=6 reads=2553 shots=5 PASS
+sc_fire_orders         rows=27 plants=9 reads=102 shots=3 PASS
+sc_hot_wall            rows=24 plants=8 reads=155 shots=3 PASS
+sc_plumes              rows=23 plants=7 reads=183 shots=4 PASS
+sc_shelter             rows=19 plants=7 reads=257 shots=3 PASS
+sc_breathing           rows=35 plants=13 reads=10272 shots=2 PASS
+sc_cover               rows=26 plants=7 reads=442 shots=2 PASS
+sc_fan                 rows=28 plants=6 reads=1565 shots=3 PASS
+sc_blast               rows=24 plants=12 reads=52 shots=4 PASS
+sc_ash                 rows=38 plants=11 reads=187 shots=4 PASS
+sc_black               rows=18 plants=12 reads=794 shots=5 PASS
+sc_red_sun             rows=11 plants=7 reads=44 shots=4 PASS
+sc_shimmer             rows=27 plants=8 reads=74 shots=2 PASS
+sc_settings            rows=16 plants=8 reads=44 shots=1 PASS
+sc_whole_fire          rows=26 plants=11 reads=2195 shots=5 PASS
+sc_ash_storm           rows=11 plants=7 reads=57 shots=3 PASS
+sc_each_effect_once    rows=4 plants=5 reads=13 shots=1 PASS
+sc_foam_path_through_fire rows=4 plants=3 reads=36 shots=2 PASS
+sc_fire_sense          rows=4 plants=3 reads=88 shots=1 PASS
+sc_incoming_fire_upwind rows=3 plants=3 reads=63 shots=2 PASS
+sc_fire_start_mark     rows=5 plants=3 reads=5 shots=1 PASS
+SCENES: PASS (24 scenes read, 0 problems)

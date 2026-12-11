@@ -1,0 +1,14 @@
+**STOPPED under `ct_000048`.** The production Ignition rehearsal remains `INCOMPLETE`. It was interrupted in `dn_steady_works`, before a complete 13-scenario, 27-bar record was written. Production bar coverage, timings, and the renewal count remain unconfirmed. The final freshness check and eight-check site proof are pending.
+
+Steve1 reloaded `RM_Range_Ignition.rws`, passed a 250-tick Normal null, and was verified paused at tick 18,250 with both pins and the calm profile released. The outer hold, generation 3419, remains with the parent.
+
+- Source fingerprint: `19648d20723d34444e9fe361305a9d033ae71290355ac85f00ce01149e7ab626`
+- Measured mod list: 18 mods, hash `eb646b2c9b49dedcbb212880442e29fc152d73a88831df27631ab6b3ba9f594d`
+- Restored save: `/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Range_Ignition.rws`
+- Restored save SHA-256: `8039adbe8fce1964c2cdf7ce296b3fc4f3f6110da2d55c5f12043e382d293793`
+
+The saved-load diagnostic confirmed that all seven powered fans pushed at +600 ticks. It produced seven readable bars, including a measured `FAIL` for the fan bar. The ash-storm diagnostic recorded three successful renewals. These are diagnostic readings. Utility Creatures remains `UNRUN`.
+
+- Stop verification: `/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/stop-safe-state.json`
+- Interrupted production record: `/mnt/d/RimTest/data/scratch/scene_ranges/Ignition/rehearsal.json`
+- Published repairs and full SHAs: `/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/progress.md`

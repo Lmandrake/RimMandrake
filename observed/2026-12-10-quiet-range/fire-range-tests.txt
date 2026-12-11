@@ -1,0 +1,8 @@
+Original helper output after the saved-load and reader repairs (f631aeb525be50527946cac652510a400c30334b):
+OK
+PASS quiet range boundary and adapter checks
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 2.643s
+
+OK

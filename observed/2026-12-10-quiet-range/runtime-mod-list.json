@@ -1,0 +1,24 @@
+{
+  "hash": "eb646b2c9b49dedcbb212880442e29fc152d73a88831df27631ab6b3ba9f594d",
+  "packages": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.rimbridgeserver",
+    "owlchemist.cherrypicker",
+    "ray1203.simplecamerasetting",
+    "void.charactereditor",
+    "mandrake.rm.gimmesomeslack",
+    "mandrake.rm.flowworks",
+    "mandrake.rm.explosiveknockback",
+    "mandrake.rm.hugethings",
+    "mandrake.rm.ignition",
+    "mandrake.rm.luminouspigment",
+    "mandrake.rm.biomes"
+  ],
+  "loaded_session_hash": "12302875051d0764"
+}
