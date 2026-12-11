@@ -38,6 +38,8 @@ Distance is the reading minus the number; `share` is that distance over the numb
 | 15 | Pyrelands | P_animal_census | `src/RimMandrake/Pyrelands/validation.py:1529` | `len(wild) < 12` | 12 | 33 | +21 | 175% | `design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_animal_r2.log: wild animal census total 33` |
 | 16 | Pyrelands | sc_burn_line_walks | `src/RimMandrake/Pyrelands/validation.py:6488` | `shift < min_shift` | 3.0 (min_shift) | 25.95 | +22.9 | 765% | `design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_burn_line_c3.log: the centroid moved 25.95 cells` |
 
+Changed after this table was ranked (sha `8442b1cbbd`, repair `7f194c6387`): ranks 1 and 12 (the day-3 ceiling and floor) of `sc_grass_regreens`, which now decide by two readings, and rank 5 and rank 14 of `P_furnace_room`, which now decide by two readings (Conductor 2026-12-10: the two checks nearest their number get the rule; the rest stay). `sc_grass_regreens` places the day-3 share between the cohort's own start share and its own day-7 share (works = the straight-line pace between them; newest reading 0.492 reads PASS); `P_furnace_room` places the room's heat over its control between the control (+0) and the ceiling (+25); past +33 no run holds a no-ceiling reading, so it reads UNDECIDED. A reading between the two reads UNDECIDED and goes to a fresh judge. Rank 7 (`REGROW_WEEK_FRAC`) and every other rank are unchanged.
+
 Rank 0 is the check this run changed: it now decides by two readings (below). Rank 1 is the next hairline: `sc_grass_regreens` fails when more than 0.55 of the burned cohort is green by day 3, and its newest reading is 0.492.
 
 ## sc_burn_line_walks, changed in this run
