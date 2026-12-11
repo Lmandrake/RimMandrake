@@ -659,7 +659,7 @@ def host_facts(cfg, live, runner=None):
             if pr.ok and "more_mod" in pr.value:
                 d["pool_more_mod"], d["pool_why_mod"] = pr.value["more_mod"], pr.value["why_mod"]
             import account_usage as AU
-            acct = run_host.read_facts(name, "-", **({"runner": runner} if runner else {})).get("account")
+            acct = run_host.read_account(name, **({"runner": runner} if runner else {}))     # the account only: 1 ssh, not 7
             d["account"] = acct
             row = (AU.read_now().get("accounts") or {}).get(acct) if acct else None
             if not acct:
@@ -706,6 +706,26 @@ def lane_off(fx=None):
     except Exception:  # noqa: BLE001 - could not look: the lane gathers all, and `_off` says it per ticket
         return None
     return None
+
+
+def pool_of(facts):
+    """-> the clone pool's refusal text (or None) of this tick's facts. A tick's gather leaves it as `pool_fn`, read at
+    the first row that would take an Archmagi slot and kept for the tick: a tick with no such row never walks the pool."""
+    if "pool" in facts:
+        return facts["pool"]
+    fn = facts.get("pool_fn")
+    return fn() if fn else None
+
+
+def once(fn):
+    """-> fn, called at most once; later calls give the first answer."""
+    cell = []
+
+    def run():
+        if not cell:
+            cell.append(fn())
+        return cell[0]
+    return run
 
 
 def host_facts_unread(cfg, live, why):
@@ -1951,7 +1971,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     kind_ready = {}  # ready kind tickets, before room and bundle packing
     led = set()     # the systems whose bundle a launch row of this tick leads (work_bundle.group)
     games_taken = set()     # the games this tick's judge launches took: a second judge never takes the same one
-    paused, pool = facts.get("paused"), facts.get("pool")
+    paused = facts.get("paused")
     claude_hold = claude_pause_reason(cfg)
     recent = facts.get("recent")
     max_runs = int(cfg.get("max_runs_per_item", 2))
@@ -2616,8 +2636,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     row["could_not_look"] = ("the load average could not be read" if facts.get("load") is None
                                              else recent.cause)
                 continue
-        if pool and not it.get("clone_exists") and not host:     # Archmagi's pool: a host run makes its clone there
-            put("pool_full", climb_prefix + pool)
+        if not it.get("clone_exists") and not host and pool_of(facts):     # Archmagi's pool: a host run makes its clone there
+            put("pool_full", climb_prefix + pool_of(facts))
             continue
         climb_effort = None
         if cs["pending"] and cs["pending"]["provider"] == "claude" and not (judge or ctake or dline or solo or close_fix):
@@ -2837,8 +2857,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                                    recent=0 if recent is None else recent.value if recent.ok else None)
             if not free:
                 return None, full + no_host
-            if pool and not clone_exists:
-                return None, pool
+            if not clone_exists and pool_of(facts):
+                return None, pool_of(facts)
             room_st["live_total"] += 1
             return "", None
         if kind_ready:
@@ -3030,9 +3050,10 @@ def readiness_texts(root=None):
     import pipe_off_end as POE
     root = root or POE.CONCEPTS
     out = {}
-    for mod in C.known_mods(advancing_only=True):
-        if _held(mod):
-            continue
+    mods = [m for m in C.known_mods(advancing_only=True) if not _held(m)]
+    lists = [POE.readiness_files(m, root) for m in mods]
+    POE.prime_git_times([p for files in lists if len(files) > 1 for p in files])     # one git read for every mod
+    for mod in mods:
         newest = POE.newest_readiness(mod, root)
         if newest:
             with open(newest, encoding="utf-8") as f:
@@ -3416,9 +3437,13 @@ def _off(iid, mod, work=None, families=None):
 
 
 def _pool():
+    """-> the clone pool's refusal for a new Archmagi clone, or None. Sizes come from the pool's last walk when it is under
+    an hour old (scratch_clone.SIZE_MAX_AGE_S): only the count and the free space are read live (9 `find` walks of the
+    clones, 1.1 s and 460 MB of kernel slab, measured 2026-12-11)."""
     try:
         import scratch_clone as SC
-        return SC.pool_admit(SC.pool_root_for("helper") / "list-dispatch-probe.det")
+        dest = SC.pool_root_for("helper") / "list-dispatch-probe.det"
+        return SC.pool_admit(dest, SC.pool_reading(risk=False, cached_sizes=True, root=dest.parent))
     except Exception as e:  # noqa: BLE001 - a pool that cannot be read admits no new clone
         return "the clone pool could not be read (%s: %s)" % (type(e).__name__, e)
 
@@ -4663,7 +4688,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "block_wait": block_wait,
-            "pool": skipped or _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
+            **({"pool": skipped} if skipped else {"pool_fn": once(_pool)}), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
             "cores": os.cpu_count(), "checks": cstats,
             "hosts": hosts, "unread_old": unread_old,
             # which game is free, read only when a row may take one (games_wanted)
@@ -6016,7 +6041,7 @@ def free_room(cfg, facts, rows, launches):
             out[host] = True
     over, _w, _c = machine_load(cfg, facts.get("load"), facts.get("cores"))
     recent = facts.get("recent")
-    if not over and not facts.get("pool"):
+    if not over and not pool_of(facts):
         ok, _w = slot_free(cfg, own_live(facts) + arch, arch, facts.get("load"),
                            recent=0 if recent is None else recent.value if recent.ok else None)
         if ok:

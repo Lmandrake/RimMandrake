@@ -423,6 +423,17 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   folded (`RM_ROUTER_WORLD_PICKLE`, a file the tick removes after the child ends) and reads the ledger itself only when no
   World was handed on or the file cannot be read. Measured 2026-12-11: 10 whole reads of the ledger in one dry tick.
   Test `t_the_tick_reads_the_ledger_once`: the same rows, each of 3 fixture files parsed once (9 parses before).
+- **a-host-row-asks-the-host-for-its-account-only.** `host_facts` reads a host's live login with `run_host.read_account`
+  (one ssh call), not `read_facts` (7 calls: echo up, claude, account, push route, launcher, free disk; 2.7 s, measured
+  2026-12-11). A host with no door, or a login that cannot be read, has no account and reads `left_why`.
+- **the-clone-pool-is-read-when-a-row-would-take-an-archmagi-slot.** `gather` leaves the clone pool's refusal as
+  `pool_fn` (`once(_pool)`); `decide` and `free_room` ask it (`pool_of`) at the first row that reaches the pool gate, and
+  a tick whose rows stop earlier never walks the pool. `_pool` reads `pool_reading(risk=False, cached_sizes=True)`: sizes
+  from the pool's last walk when it is under `SIZE_MAX_AGE_S` old; count and free space live. (9 `find` walks, 1.1 s.)
+- **one-git-read-primes-every-readiness-time.** `readiness_texts` asks `pipe_off_end.prime_git_times` once for the lists of
+  every advancing mod: one `git status` and one `git log` for all (18 `git` processes for 9 lists, measured 2026-12-11);
+  each commit time equals the one asked alone, and a dirty or untracked list is left to `_git_time`. Test in
+  `selftest_pipe_off_end.py`: `t_one_git_read_primes_every_readiness_time`.
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.

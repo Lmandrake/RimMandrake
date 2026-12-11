@@ -595,6 +595,21 @@ def push_route(said):
     return None
 
 
+def read_account(host, runner=subprocess.run):
+    """-> the host's own live login (account_live: `claude-account --json status` over its door), or None when the host
+    has no door or its login cannot be read. One ssh call: a caller that needs only the account (the ticket lane's host
+    row) does not pay for the other facts of read_facts. Raises what the reader raises (ssh missing or a bad run)."""
+    h = door(host)
+    if not h:
+        return None
+    import account_live as AL       # the one reader of `live` in `claude-account --json status`
+
+    def run_status(argv, timeout):  # its ssh argv, through this door with the login PATH
+        r = runner(_ssh(h, argv[-1]), capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        return r.returncode, r.stdout
+    return AL.name_of(AL.read(target=h, run=run_status)) or None
+
+
 def read_facts(host, item, picked_account=None, runner=subprocess.run):
     """Facts over ssh; a fact that could not be read stays None. picked_account None: the host's own live login."""
     h = door(host)
@@ -615,12 +630,7 @@ def read_facts(host, item, picked_account=None, runner=subprocess.run):
     if up != "up":
         return f
     f["claude"] = sh("$HOME/.local/bin/claude --version") or None     # its full path: a systemd PATH lacks ~/.local/bin
-    import account_live as AL       # the one reader of `live` in `claude-account --json status`
-
-    def run_status(argv, timeout):  # its ssh argv, through this door with the login PATH
-        r = runner(_ssh(h, argv[-1]), capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
-        return r.returncode, r.stdout
-    f["account"] = AL.name_of(AL.read(target=h, run=run_status)) or None
+    f["account"] = read_account(host, runner)
     f["picked_account"] = picked_account or f["account"]
     f["push"] = push_route(sh("ssh -T -o BatchMode=yes git@%s 2>&1; true" % PUSH_ALIAS))
     f["launcher"] = {"yes": True, "no": False}.get(sh("test -f %s/%s && echo yes || echo no" % (BENCH, LAUNCHER)))

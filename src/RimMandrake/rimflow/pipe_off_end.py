@@ -83,12 +83,55 @@ def _git_time_read(path):
     return int(lg.stdout.strip()) if lg.stdout.strip() else None
 
 
+def readiness_files(mod, root=CONCEPTS):
+    """-> the sorted paths of `mod`'s readiness lists, in any of their three forms (LIST_GLOBS)."""
+    return sorted({p for g in LIST_GLOBS for p in glob.glob(os.path.join(root, mod, *g))})
+
+
+def prime_git_times(paths):
+    """Fill the commit times that `_git_time` would read for these paths, with one `git status` and one `git log` for all
+    of them (18 `git` processes for 9 files, 1.0 s, measured 2026-12-11). A path that the one log does not reach is left
+    to `_git_time`, which asks for it alone; a git that cannot answer fills nothing and `_git_time` says why."""
+    paths = [p for p in paths if os.path.isfile(p)]
+    if len(paths) < 2:
+        return
+    d = os.path.commonpath([os.path.dirname(p) for p in paths])
+    rel = {os.path.relpath(p, d): p for p in paths}
+    try:
+        st = subprocess.run(["git", "-c", "status.relativePaths=true", "status", "--short", "--"] + list(rel), cwd=d,
+                            capture_output=True, text=True, timeout=CMD_DEADLINE_S)
+        if st.returncode != 0:
+            return
+        dirty = {ln[3:].strip().strip('"') for ln in st.stdout.splitlines()}
+        clean = [r for r in rel if r not in dirty]
+        if not clean:
+            return
+        # the newest commit that touches a path comes first (as `git log -1` gives it): each path keeps its first line
+        lg = subprocess.run(["git", "log", "--relative", "--name-only", "--format=@%ct", "--"] + clean, cwd=d,
+                            capture_output=True, text=True, timeout=CMD_DEADLINE_S)
+    except (subprocess.TimeoutExpired, OSError):
+        return
+    if lg.returncode != 0:
+        return
+    found, when = {}, None
+    for ln in lg.stdout.splitlines():
+        if ln.startswith("@"):
+            when = int(ln[1:])
+        elif ln.strip() and ln not in found:
+            found[ln] = when
+    for r, t in found.items():
+        p = rel.get(r)
+        if p is not None and t is not None:
+            s = os.stat(p)
+            _GIT_TIMES[(p, s.st_mtime_ns, s.st_size)] = t
+
+
 def newest_readiness(mod, root=CONCEPTS):
     """-> the path of `mod`'s newest readiness list in any of its three forms (LIST_GLOBS), or None when it has none.
     The one owner of "the readiness list of a mod" (page: the-newest-readiness-list-decides). Newest: the last commit
     of a clean tracked file, else the file time; a tie falls to the visit number, then the name. Raises OSError when
     the lists cannot be ordered."""
-    files = sorted({p for g in LIST_GLOBS for p in glob.glob(os.path.join(root, mod, *g))})
+    files = readiness_files(mod, root)
     if len(files) < 2:
         return files[0] if files else None
 

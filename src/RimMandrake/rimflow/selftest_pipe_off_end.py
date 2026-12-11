@@ -324,13 +324,52 @@ def t_the_newest_readiness_list_decides():
                 os.environ[k] = v
 
 
+def t_one_git_read_primes_every_readiness_time():
+    """18 `git` processes for 9 readiness lists (one status and one log each, 1.0 s, 2026-12-11): the lane asks for the
+    commit times of all the lists at once, with one status and one log, and each time equals the one asked alone."""
+    e = E()
+    root = tempfile.mkdtemp(dir=TMP)
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+
+    def git(*args, when=None):
+        subprocess.run(["git", "-C", root] + list(args), check=True, capture_output=True, env=dict(
+            env, **({"GIT_COMMITTER_DATE": "%d +0000" % when, "GIT_AUTHOR_DATE": "%d +0000" % when} if when else {})))
+    git("init", "-q")
+    paths = {}
+    for k, (mod, name, when) in enumerate((("A", "readiness.md", 1_700_000_100), ("A", "readiness_2.md", 1_700_000_300),
+                                           ("B", "readiness.md", 1_700_000_200), ("B", "readiness_1.md", 1_700_000_400),
+                                           ("C", "readiness.md", 1_700_000_500), ("C", "readiness_1.md", 1_700_000_600))):
+        paths[(mod, name)] = _list(root, mod, name, "READY %d\n" % k)
+        git("add", "--", os.path.join(mod, "version", name))
+        git("commit", "-q", "-m", "x", when=when)
+    _list(root, "B", "readiness_1.md", "READY, then edited\n")       # a clean file's time is its commit; a dirty one has none
+    untracked = _list(root, "A", "readiness_3.md", "never committed\n")
+    paths[("A", "readiness_3.md")] = untracked
+    files = list(paths.values())
+    alone = {}
+    for p in files:
+        alone[p] = e._git_time(p)
+    e._GIT_TIMES.clear()
+    calls = []
+    real = subprocess.run
+    with patch.object(e.subprocess, "run", lambda *a, **k: calls.append(a[0][:4]) or real(*a, **k)):
+        e.prime_git_times(files)
+    primed = {p: e._GIT_TIMES.get((p, os.stat(p).st_mtime_ns, os.stat(p).st_size), "unfilled") for p in files}
+    assert len(calls) == 2, calls
+    for p in files:      # a clean file is filled with the time asked alone; a dirty or untracked one is left to `_git_time`
+        assert primed[p] == (alone[p] if alone[p] is not None else "unfilled"), (p, primed[p], alone[p])
+    assert alone[paths[("A", "readiness_2.md")]] == 1_700_000_300
+    assert alone[paths[("B", "readiness_1.md")]] is None and alone[untracked] is None, alone
+
+
 def main():
     failed = 0
     tests = [t_an_end_is_parsed_or_refused, t_a_true_end_lifts_the_off, t_an_unread_end_lifts_nothing,
              t_undecodable_readiness_does_not_stop_the_sweep, t_git_failures_keep_their_diagnostics,
              t_undo_preserves_literal_shell_arguments,
              t_his_holds_are_never_touched, t_every_off_shows_its_reason_age_and_end, t_the_tick_and_the_page_read_it,
-             t_each_limit_names_its_danger, t_the_newest_readiness_list_decides]
+             t_each_limit_names_its_danger, t_the_newest_readiness_list_decides,
+             t_one_git_read_primes_every_readiness_time]
     for t in tests:
         try:
             t()

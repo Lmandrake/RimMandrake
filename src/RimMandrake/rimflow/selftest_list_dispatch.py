@@ -630,7 +630,7 @@ def t_the_reading_says_each_machines_room():
         with patch.object(run_host, "live_units", return_value=there), \
                 patch.object(ld, "pool_room", return_value=PR.value({"more": 3, "why": "x"})), \
                 patch.object(ld, "host_load", return_value=PR.value({"load": 4.0, "cores": 18})), \
-                patch.object(run_host, "read_facts", return_value={}), \
+                patch.object(run_host, "read_account", return_value=None), \
                 patch.object(run_host, "host_gate", return_value=(True, "ok")):
             got = ld.host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]["live"]
         chk(lambda got=got, want=want: got == want, "host_facts: %s (%r)" % (what, got))
@@ -667,7 +667,7 @@ def t_a_host_row_carries_its_load_and_machine_line():
     with patch.object(run_host, "live_units", return_value=2), \
             patch.object(ld, "pool_room", return_value=PR.value({"more": 3, "why": None})), \
             patch.object(ld, "host_load", return_value=PR.value({"load": 5.56, "cores": 18})), \
-            patch.object(run_host, "read_facts", return_value={"account": "steven"}), \
+            patch.object(run_host, "read_account", return_value="steven"), \
             patch.object(run_host, "host_gate", return_value=(True, "yes")):
         hf = ld.host_facts(hc, {"SteveDesktop": 1})
     chk(lambda: hf["SteveDesktop"].get("load") == 5.56 and hf["SteveDesktop"].get("cores") == 18
@@ -1603,8 +1603,11 @@ def t_a_switched_off_lane_reads_no_launch_room():
         chk(lambda: set(off["hosts"]) == {"SteveDesktop"} and off["hosts"]["SteveDesktop"]["left"] is None
             and why in off["hosts"]["SteveDesktop"]["left_why"] and why in off["pool"],
             "the unread host and pool say that the lane is off, and carry no room (%s)" % off["hosts"])
-        LD().gather({}, NOW)
-        chk(lambda: calls == ["host", "pool"], "a gather for a lane that is on reads both, as before (%s)" % calls)
+        on = LD().gather({}, NOW)
+        chk(lambda: calls == ["host"] and "pool" not in on, "a gather for a lane that is on reads the hosts, and leaves "
+            "the pool to the first row that needs it (%s)" % calls)
+        on["pool_fn"]()
+        chk(lambda: calls == ["host", "pool"] and LD().pool_of(on) is None, "the pool is read when asked (%s)" % calls)
     seen = {}
 
     def fake_gather(st, now, **kw):
@@ -1630,6 +1633,72 @@ def t_a_switched_off_lane_reads_no_launch_room():
         chk(lambda: LD().lane_off({}) == why, "lane_off reads the family switch")
     with patch("control.blocked", lambda spec, *a, **k: (_ for _ in ()).throw(OSError("store"))):
         chk(lambda: LD().lane_off({}) is None, "a store that cannot be read is no reading of off")
+
+
+def t_a_host_row_asks_the_host_for_its_account_only():
+    """host_facts read run_host.read_facts for one field: 7 ssh calls (echo up, claude, account, push route, launcher,
+    free disk) to use `account` (2.7 s of a tick, 2026-12-11). It asks `read_account`: the one call of the account."""
+    import run_host
+    import probe_result as PR
+    import account_usage as AU
+    ssh = []
+    hc = {"hosts": {"SteveDesktop": {"max_live": 6}}}
+
+    def fake_run(argv, **kw):
+        ssh.append(argv)
+        from subprocess import CompletedProcess
+        return CompletedProcess(argv, 0, json.dumps({"ok": True, "live": "steven", "accounts": []}), "")
+    with patch.object(run_host, "live_units", return_value=1), \
+            patch.object(LD(), "pool_room", return_value=PR.value({"more": 1, "why": None})), \
+            patch.object(LD(), "host_load", return_value=PR.value({"load": 1.0, "cores": 8})), \
+            patch.object(run_host, "host_gate", return_value=(True, "ok")), \
+            patch.object(run_host, "read_facts", side_effect=AssertionError("read_facts is the 7-call reader")), \
+            patch.object(run_host, "read_account", side_effect=lambda h, runner=None: (ssh.append(h) or "steven")), \
+            patch.object(AU, "read_now", return_value={"accounts": {"steven": {"week": 1}}}), \
+            patch.object(AU, "week_left_for", return_value=(61.0, "ok")):
+        row = LD().host_facts(hc, {"SteveDesktop": 1})["SteveDesktop"]
+    chk(lambda: ssh == ["SteveDesktop"] and row.get("account") == "steven" and row.get("left") == 61.0,
+        "the host row asks for the account once and reads the week left (%s, %s)" % (ssh, row))
+    with patch.object(run_host, "door", lambda h: "fake-door"), \
+            patch.dict("sys.modules", {}):
+        import account_live as AL
+        calls = []
+        with patch.object(AL, "read", lambda target=None, run=None, **k: calls.append(target) or
+                          PR.value({"live": "steven", "accounts": []})), \
+                patch.object(AL, "name_of", lambda r: r.value["live"]):
+            got = run_host.read_account("SteveDesktop", runner=lambda *a, **k: None)
+        chk(lambda: got == "steven" and calls == ["fake-door"], "read_account reads `live` over the host's door (%s)" % calls)
+    chk(lambda: run_host.read_account("NoSuchHost") is None, "a host with no door has no account")
+
+
+def t_the_clone_pool_is_read_when_a_row_would_take_an_archmagi_slot():
+    """gather leaves the pool as `pool_fn`; decide asks it at the first row that reaches the pool gate, once, and a
+    tick whose rows stop earlier never walks the pool (9 `find` walks, 1.1 s, 2026-12-11). `_pool` reads cached sizes."""
+    import scratch_clone as SC
+    asked = []
+    pool_fn = LD().once(lambda: asked.append(1) or "pool full: 9 clones, cap 9")
+    base = {"items": {"A": it(), "B": it()}, "runs": {}, "other_live": 0, "pool_fn": pool_fn}
+    # rows that stop before the pool gate: the ticket is off
+    off = {"items": {"A": it(off="pipe off item:A"), "B": it(off="pipe off item:B")}, "runs": {}, "other_live": 0,
+           "pool_fn": LD().once(lambda: asked.append(1) or "pool full")}
+    rows, launches = LD().decide(dict(CFG), {}, off, NOW, (True, ""))
+    chk(lambda: asked == [] and [r["decision"] for r in rows] == ["off", "off"],
+        "rows that read off ask no pool (%s, %s)" % (asked, [r["decision"] for r in rows]))
+    rows, launches = LD().decide(dict(CFG), {}, base, NOW, (True, ""))
+    chk(lambda: asked == [1] and {r["decision"] for r in rows} == {"pool_full"} and not launches,
+        "a row that would take an Archmagi slot asks the pool once; its refusal is the row (%s, %s)" % (asked, rows))
+    chk(lambda: LD().pool_of({"pool": None, "pool_fn": pool_fn}) is None and LD().pool_of({}) is None,
+        "a given `pool` wins over the lazy one; none given is no refusal")
+    seen = {}
+    real = SC.pool_reading
+
+    def reading(**k):
+        seen.update(k)
+        return real(**k)
+    with patch.object(SC, "pool_reading", reading), patch.object(SC, "pool_admit", lambda dest, r=None: None):
+        LD()._pool()
+    chk(lambda: seen.get("cached_sizes") is True and seen.get("risk") is False,
+        "_pool reads the pool with cached sizes and no git (%s)" % seen)
 
 
 def t_the_tick_reads_the_ledger_once():
@@ -3782,6 +3851,8 @@ def main():
               t_a_dry_tick_asks_the_router_to_admit_nothing,
               t_a_switched_off_lane_reads_no_launch_room,
               t_the_tick_reads_the_ledger_once,
+              t_a_host_row_asks_the_host_for_its_account_only,
+              t_the_clone_pool_is_read_when_a_row_would_take_an_archmagi_slot,
               t_no_router_child_for_nothing_to_plan,
               t_only_narrows_the_items_never_the_gates,
               t_a_run_now_tick_keeps_the_whole_lane_reading,
