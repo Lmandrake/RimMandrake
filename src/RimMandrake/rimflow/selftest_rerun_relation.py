@@ -1792,7 +1792,6 @@ def t_one_status_read_starts_a_few_git_processes():
     read of Pyrelands in its in-game visit started 412 git processes, 6 to 12 s (2026-12-06). Here 12 old commits, 30
     checks and 33 C# files: the count follows the commits (a tree read, a batch of its files, a batch of the files
     outside the mod and one diff for each), never the files or the checks."""
-    import tempfile as _t
     tr = Tree()
     try:
         src = "src/RimMandrake/Planted/Source/"
@@ -3056,6 +3055,19 @@ def t_python_blob_is_parsed_once_for_imports_and_symbols():
         ok(name + ": relation answer matches expected touched/untouched rows",
            res["rows"]["sc_a"]["state"] == "touched" and res["rows"]["sc_b"]["state"] == "untouched",
            res["rows"])
+        RR.forget()
+        rel_drop = RR.Relation(tr.root, MOD, tests)
+        rel_drop.py_closure([P + "/validation.py"], c0)
+        had_tmp = bool(rel_drop._ast_tmp)
+        rel_drop.drop(c0)
+        ok(name + ": drop clears the transient AST cache",
+           had_tmp and not rel_drop._ast_tmp, {"had_tmp": had_tmp, "after_drop": len(rel_drop._ast_tmp)})
+        RR.forget()
+        rel_end = RR.Relation(tr.root, MOD, tests)
+        rel_end._ast_tmp["planted_blob"] = ("x = 1\n", None)
+        RR._relate(rel_end, tests, {})
+        ok(name + ": _relate clears the transient AST cache on finish",
+           not rel_end._ast_tmp, {"after_relate": len(rel_end._ast_tmp)})
     finally:
         tr.close()
 
