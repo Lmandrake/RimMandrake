@@ -1,0 +1,1 @@
+A helper clone that borrows another clone's objects through .git/objects/info/alternates breaks ('bad object HEAD') when that clone is removed mid-run; repoint alternates at /home/mandrake/rm/mirror.git/objects (the clone's own working files stay intact).
