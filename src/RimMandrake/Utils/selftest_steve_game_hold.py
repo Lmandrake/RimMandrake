@@ -57,6 +57,9 @@ r = OW.c_steve_holds(NOW, {A: json.dumps({"state": "HELD", "seat": "X"}), B: FRE
 check("a held lock with no acquired time is UNMEASURED, never 0", r["m"] == "UNMEASURED" and "acquired" in r["why"], r)
 r = OW.c_steve_holds(NOW, {A: "steve runner on stevedesktop has no game_instance.py: update it", B: FREE})[OW.STEVE_HOLD_KEY]
 check("an unreadable status is UNMEASURED, naming the game", r["m"] == "UNMEASURED" and A in r["why"], r)
+r = OW.c_steve_holds(NOW, {A: held(9.0), B: "unreadable status"})[OW.STEVE_HOLD_KEY]
+check("an unreadable game makes the maximum UNMEASURED even when the other game is held",
+      r["m"] == "UNMEASURED" and B in r["why"], r)
 r = OW.c_steve_holds(NOW, {A: FREE})[OW.STEVE_HOLD_KEY]
 check("a game the probe did not answer for is UNMEASURED", r["m"] == "UNMEASURED" and B in r["why"], r)
 r = OW.c_steve_holds(NOW, "ssh to mandrake@stevedesktop-wsl timed out")[OW.STEVE_HOLD_KEY]
