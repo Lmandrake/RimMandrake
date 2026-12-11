@@ -137,6 +137,14 @@ This file is unbudgeted, like everything in `facts/`.
 - **A repair item that holds chains must have a cause that closes itself or an owner.**
   - A stale companion item sat 2 days and held 59 FlowWorks chains. So the fixed lane read EXHAUSTED ("nothing to test").
   - When the filler says exhausted, group `gaps.settled()`'s held chains by repair item before you believe the filler.
+- **A repair item with no worker does not hold its chain, so the filler re-files the same reds on each run.**
+  - Week of 2026-12-04: FlowWorks chain `core_live_rows` on the SteveDesktop filler gave 21 new signatures (E2, E4,
+    E6, E6n, E7a, E7b, S3, S5, G, P2, X7). The findings judge merged all of them into
+    `RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS`, which stayed `proposed` with no claim from 2026-11-23.
+  - A row that reads a quantity gets a new signature for each new number (`findings_fold.py` keeps a doubtful pair
+    as two rows), so one cause shows as several NEW lines on each run.
+  - The judge merges, but the cost of the run and the judge's read repeat until the item gets a worker. When the
+    judge merges the same open item on three days in one week, file it for the Conductor (worker or chain hold).
 - **A scene that leaves a mod's test table still runs while a live chain calls its rows.**
   - The SteveDesktop filler runs the mod's chains, not its test table. A removal recorded only in `polish.md` or the
     test table leaves the rows in the chain. The rows fail again on each run and file findings that the judge retires.
