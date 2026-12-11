@@ -9805,3 +9805,12 @@ Outcome: CLEAN
 - what: Read `selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. All 19 test functions run in `main` and stay isolated inside temporary directories. `boundary_check.py` covered 18 of 18 promises, `style_door.py` read GREEN, and `code_review_status.py check tweak.py` read CLEAN. `selftest_tweak.py --mutants` passed all 19 tests and caught all 8 planted faults. No broken promise, test gap, or wrong test line found. Marked clean at `d45dcd074fa` (`RESULT: 2 left of 2474 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE restricted-now-boundary (1 file)   Fri Dec 11 14:37:13 PST 2026
+- files: design/specs/2026-11-29-restricted-now-section/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-restricted-now-section/boundary.md` whole beside `maturation_restricted.py`, `selftest_maturation_restricted.py`, and `list_dispatch.py` (`main`). All 5 cited paths exist (`MISSING=[]`). `boundary_check.py` covered 13 of 13 promises, `style_door.py` read GREEN, and `code_review_status.py check maturation_restricted.py` read CLEAN. `selftest_maturation_restricted.py` passed all 13 tests (`ALL PASS`). Noted stale header reference to removed `set_pause` and legacy JSON store wording in `design/specs/2026-11-29-restricted-now-section/polish.md`. Marked clean at `b486e700d84` (`RESULT: 1 left of 2474 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (1 clean record, 1 polish file, and this log entry)
+- machine: nothing
