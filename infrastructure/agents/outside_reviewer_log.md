@@ -9868,3 +9868,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/failure_counter_list.json` whole beside `failure_counter_lint.py`, `selftest_failure_counter_lint.py`, and `design/specs/2026-11-23-one-failure-classifier/boundary.md`. Verified all 85 entries (89 counters) match the tree with valid files, counts, and reasons. `failure_counter_lint.py` returned `89 listed counter(s), OK`. `selftest_failure_counter_lint.py` returned `OK`, `code_review_status.py check failure_counter_lint.py` read `CLEAN`, and `style_door.py` read `RESULT: GREEN`. Spot-checked `list_dispatch.py::_decide::tail >= max_never` and recent entries against live source lines. No broken promise, test gap, or stale entry found. Marked clean at `fdd6e5639d1` (`RESULT: 1 left of 2474 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Fri Dec 11 15:56:41 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `437fb3f85 -> 8a28031b5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2474 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then syncing and checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
