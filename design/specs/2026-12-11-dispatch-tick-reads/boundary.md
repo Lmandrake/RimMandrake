@@ -103,6 +103,9 @@ of the live runs, which is the clock moving between the two reads.
   that same event list folds once; each answer equals what the reads outside a scope give, in the same order
   (`canonical_order` collapses and orders as before). After `tick_scope.forget("ledger")` lets the events go,
   `model.replay_clone` gives the kept World with no read or fold. Outside a scope nothing is kept.
+- **an-observed-fold-is-the-worlds-fold.** Inside a tick scope, `model.replay(events, observe=f)` of the shared event list
+  folds with its observer (an observer needs its own fold) and keeps the World it made: a later `replay` or
+  `replay_clone` of those events is given that World with no second fold (`list_dispatch`'s Openings observer).
 - **kept-value-checked-against-its-source.** A
   value kept across ticks carries the size and modification time of every file it was made from; a file whose size
   or time changed makes the value again, and a value whose source cannot be checked is made again, never trusted. A

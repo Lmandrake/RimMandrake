@@ -1632,6 +1632,69 @@ def t_a_switched_off_lane_reads_no_launch_room():
         chk(lambda: LD().lane_off({}) is None, "a store that cannot be read is no reading of off")
 
 
+def t_the_tick_reads_the_ledger_once():
+    """One tick parses each ledger file once and folds it once (a tick read the whole ledger 10 times: the World, the
+    visit-first waits, the ended runs, the cited bundles, the onboarding facts, four maturation scans and the router
+    child's own read; measured 2026-12-11). The router child is handed the World that the tick folded."""
+    import model
+    import tick_scope as TS
+    import selftest_tick_reads as STR
+    import pickle
+    import work_router as WR
+    lines, _ = STR.fixture_events()
+    lines = {k: [x for x in v if x.startswith("{")] for k, v in lines.items()}
+    with tempfile.TemporaryDirectory() as root:
+        base = STR.write_ledger(root, lines)
+        was, calls = model.EVENTS, {"one": 0, "fold": 0}
+        real_one, real_fold = model._read_one, model._replay_fresh
+
+        def one(p):
+            calls["one"] += 1
+            return real_one(p)
+
+        def fold(*a):
+            calls["fold"] += 1
+            return real_fold(*a)
+        model.EVENTS = os.path.join(base, "events.jsonl")
+        model._read_one, model._replay_fresh = one, fold
+        d = tempfile.mkdtemp(prefix="ld_once_")
+        os.environ["RM_LIST_DISPATCH_DIR"] = d
+        try:
+            n_files = len(model.ledger_files())
+            fx = {"lane_off": lambda: "OFF (family:list_dispatch)"}
+            rd = LD().tick(dict(CFG), apply=False, fx=fx, now=NOW)
+            chk(lambda: calls["one"] == n_files and calls["fold"] == 1,
+                "a tick parses each of the %d ledger files once and folds once (%s)" % (n_files, calls))
+            with TS.scope():
+                model.replay(model.read(), observe=lambda ev, w, ok: None)
+                calls.update(one=0, fold=0)
+                chk(lambda: model.replay(model.read()) is model.replay_clone() and calls["fold"] == 0,
+                    "a fold made for an observer is the World that every later reader of the tick is given")
+                path = LD()._world_for_child()
+            chk(lambda: path and os.path.isfile(path), "a tick scope hands the router child a file of its World")
+            os.environ[LD().ROUTER_WORLD_ENV] = path
+            try:
+                got = WR.given_world()
+            finally:
+                del os.environ[LD().ROUTER_WORLD_ENV]
+            chk(lambda: got is not None and {k: (v.state, v.title) for k, v in got.items.items()}
+                == {k: (v.state, v.title) for k, v in model.replay_clone().items.items()},
+                "the router child loads the World that the tick folded, item for item")
+            with open(path, "wb") as f:
+                f.write(b"not a pickle")
+            os.environ[LD().ROUTER_WORLD_ENV] = path
+            try:
+                chk(lambda: WR.given_world() is None, "a World file that cannot be read is no World: the child reads")
+            finally:
+                del os.environ[LD().ROUTER_WORLD_ENV]
+            os.remove(path)
+            chk(lambda: LD()._world_for_child() is None, "outside a tick scope no World is handed on")
+        finally:
+            model._read_one, model._replay_fresh = real_one, real_fold
+            model.EVENTS = was
+    chk(lambda: set(rd["items"]) <= {"-onboard"}, "the fixture ledger gives no ticket row (%s)" % list(rd["items"]))
+
+
 def t_only_narrows_the_items_never_the_gates():
     base = {"items": {"A": it(), "B": it()}, "runs": {}, "other_live": 0}
     fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, "")}
@@ -3679,6 +3742,7 @@ def main():
               t_a_dry_tick_writes_nothing,
               t_a_dry_tick_asks_the_router_to_admit_nothing,
               t_a_switched_off_lane_reads_no_launch_room,
+              t_the_tick_reads_the_ledger_once,
               t_no_router_child_for_nothing_to_plan,
               t_only_narrows_the_items_never_the_gates,
               t_a_run_now_tick_keeps_the_whole_lane_reading,

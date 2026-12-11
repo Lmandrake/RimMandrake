@@ -413,6 +413,13 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   the lane (`lane_off`), every ticket reads `off` before any room gate, so the tick reads no host (`host_facts`: ssh),
   no clone pool, no account gate and no Codex room: those fields read "the ticket lane is switched off: launch room is
   not read", with no room. A run-now (`--only`) still reads every gate. Measured 2026-12-11: about 12 s of a 46 s tick.
+- **the-tick-reads-the-ledger-once.** A tick runs inside `tick_scope.scope()` (an applied tick keeps the shard index in
+  the Dispatcher's `kept` folder, a dry tick keeps nothing). Each ledger file is parsed once and folded once: the
+  World, the visit-first waits (`visit_first.Waits` is given the tick's World), the ended runs, the cited bundles, the
+  onboarding facts and the maturation scans all answer from that read. The router child is handed the World that the tick
+  folded (`RM_ROUTER_WORLD_PICKLE`, a file the tick removes after the child ends) and reads the ledger itself only when no
+  World was handed on or the file cannot be read. Measured 2026-12-11: 10 whole reads of the ledger in one dry tick.
+  Test `t_the_tick_reads_the_ledger_once`: the same rows, each of 3 fixture files parsed once (9 parses before).
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.

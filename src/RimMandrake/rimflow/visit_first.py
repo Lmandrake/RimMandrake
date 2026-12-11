@@ -455,15 +455,20 @@ class Waits(object):
 
 # ---- the ledger readers (the callers' fakes replace these) ----------------------------------------------------------
 
-def ledger():
-    """-> (items, events_by_id) from the real ledger."""
-    import model as LM
-    evs = LM.read()
+def events_by_id(evs):
+    """-> {id: [its events, in order]} of these ledger events."""
     by = {}
     for e in evs:
         if e.get("id"):
             by.setdefault(e["id"], []).append(e)
-    return LM.replay(evs).items, by
+    return by
+
+
+def ledger():
+    """-> (items, events_by_id) from the real ledger."""
+    import model as LM
+    evs = LM.read()
+    return LM.replay(evs).items, events_by_id(evs)
 
 
 def prose_reader():

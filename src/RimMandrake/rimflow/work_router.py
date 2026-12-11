@@ -2155,6 +2155,21 @@ def whole_job_rows(state, records):
         row["status"] == "ended", row["status"] != "running", -(row["since"] or 0), row["item"]))
 
 
+def given_world():
+    """-> the World that the lane's tick folded and pickled for this plan (list_dispatch._world_for_child), or None when
+    none was given or the file cannot be read: the plan then reads and folds the ledger itself."""
+    path = os.environ.get(LD.ROUTER_WORLD_ENV)
+    if not path:
+        return None
+    try:
+        import pickle
+        with open(path, "rb") as f:
+            world = pickle.load(f)
+    except Exception:  # noqa: BLE001 - a World that cannot be read is made again, never trusted
+        return None
+    return world if hasattr(world, "items") else None
+
+
 def collect():
     from whole_jobs import fleet_runs
 
@@ -2183,8 +2198,10 @@ def collect():
     cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
     machines = machines_of(dispatch, cfg, frame, policy, now, errors)
     cl_state = read_value(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
-    evs = read_value(errors, "Ticket ledger (checkout)", model.read)
-    world = read_value(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
+    world = read_value(errors, "Ticket ledger (checkout)", given_world)    # the lane's own World, when it passed one
+    if world is None:
+        evs = read_value(errors, "Ticket ledger (checkout)", model.read)
+        world = read_value(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
     items = world.items if world is not None else None
     outside = outside_tickets(items) if items is not None else None
     offers = (read_value(errors, "Ready offers", offer_rows, items, dispatch, state, cfg, now, errors)

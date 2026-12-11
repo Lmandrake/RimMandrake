@@ -3326,13 +3326,14 @@ def replay(events=None, strict=False, path=None, observe=None):
     if events is None:
         events = read(path)
     import tick_scope as TS
-    shared = TS.active() and not strict and observe is None
+    shared = TS.active() and not strict
     if shared:      # inside a tick scope, the fold of the shared event list is made once (tick_scope.py)
         for key, (st, v) in list(TS._KEPT.items()):
             if key[0] == "ledger" and v is events:
                 got = TS.get(("world", key, len(events)))
-                if got is not None and got[0] == st:
+                if got is not None and got[0] == st and observe is None:
                     return got[1]
+                # an observer needs its own fold; the World that fold makes is the one every later reader is given
                 world = _replay_fresh(events, strict, observe)
                 TS.put(("world", key, len(events)), st, world)
                 TS.put(("world_of",) + key[1:], st, world)     # replay_clone's, kept after the events are let go

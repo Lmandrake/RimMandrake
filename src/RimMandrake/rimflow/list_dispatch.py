@@ -810,6 +810,29 @@ def router_binds_on(fx=None):
     return False, "the switch %s is off: the lanes' own rules" % ROUTER_BINDS
 
 
+ROUTER_WORLD_ENV = "RM_ROUTER_WORLD_PICKLE"
+
+
+def _world_for_child():
+    """-> the path of a file that holds this tick's folded World, for the router child to load instead of reading and
+    folding the whole ledger a second time (17.0 s of child, 4.4 s of it the ledger), or None: outside a tick scope there
+    is no shared World, and the child reads for itself."""
+    import tick_scope as TS
+    if not TS.active():
+        return None
+    try:
+        import model as LM
+        import pickle
+        import tempfile
+        world = LM.replay_clone()
+        fd, path = tempfile.mkstemp(prefix="router_world_", suffix=".pickle")
+        with os.fdopen(fd, "wb") as f:
+            pickle.dump(world, f, protocol=pickle.HIGHEST_PROTOCOL)
+        return path
+    except Exception:  # noqa: BLE001 - the child reads the ledger itself, as before
+        return None
+
+
 def _router_plan_run(bundles=None, admit=True):
     """The live plan: `work_router.py plan` in its own process, so that a crash or a hang of the router is one fault of
     this pass, never of the lane. When `bundles` is given, passes the grouped bundles on stdin so the router evaluates
@@ -820,7 +843,16 @@ def _router_plan_run(bundles=None, admit=True):
     if bundles is not None:
         argv += ["--bundles", "-"]
         kw = {"input": json.dumps({"bundles": bundles})}
-    r = subprocess.run(argv, capture_output=True, text=True, timeout=ROUTER_PLAN_HANG_S, cwd=REPO, **kw)
+    world_file = _world_for_child()
+    env = dict(os.environ, **({ROUTER_WORLD_ENV: world_file} if world_file else {}))
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=ROUTER_PLAN_HANG_S, cwd=REPO, env=env, **kw)
+    finally:
+        if world_file:
+            try:
+                os.remove(world_file)
+            except OSError:
+                pass
     if r.returncode:
         raise RuntimeError("work_router.py plan exited %d: %s" % (r.returncode, _one(r.stderr or r.stdout, 300)))
     return json.loads(r.stdout)
@@ -4370,7 +4402,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
             try:
                 if vfw is None:
                     import visit_first as VF
-                    vfw = VF.Waits(w.items)
+                    # the World this tick folded, not a second read and fold of the ledger (the events are the tick's
+                    # shared read inside tick_scope)
+                    vfw = VF.Waits(w.items, ledger_fn=lambda: (w.items, VF.events_by_id(LM.read())))
                 ww = vfw.of(mw["mod"], iid)
             except Exception as e:  # noqa: BLE001 - could not look: it waits as a mod ticket does, and says so
                 ww = "could not look whether it is on the path of %s's owed visit (%s: %s), so it waits and holds no " \
@@ -5676,6 +5710,19 @@ def _held_by(p, rows, prefix):
 
 
 def tick(cfg, apply, fx=None, now=None, only=None):
+    """One tick of the lane. The ledger is read once inside it (tick_scope.py: the events, the fold and the shard
+    index that maturation's ledger questions use), and the index is kept across applied ticks in the Dispatcher's
+    folder. A dry tick writes nothing, so it keeps nothing."""
+    import tick_scope as TS
+    kept = None
+    if apply and not fx:
+        import maturation_dispatch as MD
+        kept = os.path.join(MD.sdir(), "kept")
+    with TS.scope(kept_dir=kept):
+        return _tick(cfg, apply, fx, now, only)
+
+
+def _tick(cfg, apply, fx=None, now=None, only=None):
     fx = fx or {}
     now = time.time() if now is None else now
     d = sdir(create=apply)

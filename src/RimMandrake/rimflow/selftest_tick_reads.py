@@ -686,6 +686,41 @@ def real_ledger(src):
                           mods=("FlowWorks", "Pyrelands", "GimmeSomeSlack", "Ignition"))
 
 
+def t_an_observed_fold_is_the_worlds_fold():
+    with tempfile.TemporaryDirectory() as root:
+        lines, _ = fixture_events()
+        lines = {k: [x for x in v if x.startswith("{")] for k, v in lines.items()}
+        base = write_ledger(root, lines)
+        was = model.EVENTS
+        model.EVENTS = os.path.join(base, "events.jsonl")
+        folds = [0]
+        real_fold = model._replay_fresh
+
+        def fold(*a):
+            folds[0] += 1
+            return real_fold(*a)
+        model._replay_fresh = fold
+        try:
+            seen = []
+            with TS.scope():
+                evs = model.read()
+                w1 = model.replay(evs, observe=lambda ev, w, ok: seen.append(ev.get("event")))
+                w2, w3 = model.replay(model.read()), model.replay_clone()
+                check(w1 is w2 is w3 and folds[0] == 1, "an observed fold is the World that later readers are given, "
+                      "with no second fold (%d folds)" % folds[0])
+                check(len(seen) == len(evs), "the observer saw every event (%d of %d)" % (len(seen), len(evs)))
+                again = []
+                model.replay(evs, observe=lambda ev, w, ok: again.append(1))
+                check(len(again) == len(evs) and folds[0] == 2, "a second observer still gets its own fold")
+            folds[0] = 0
+            model.replay(model.read(), observe=lambda *a: None)
+            model.replay(model.read())
+            check(folds[0] == 2, "outside a scope nothing is shared (%d folds)" % folds[0])
+        finally:
+            model._replay_fresh = real_fold
+            model.EVENTS = was
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", help="also compare on a frozen copy of this clone's ledger")
@@ -697,6 +732,7 @@ def main(argv=None):
     t_kept_save_recovers_malformed_entry()
     t_ledger_questions_from_one_index()
     t_ledger_read_and_replayed_once()
+    t_an_observed_fold_is_the_worlds_fold()
     t_kept_value_checked_against_its_source()
     t_kept_files_across_ticks()
     t_owner_lines_decoded_line_by_line()
