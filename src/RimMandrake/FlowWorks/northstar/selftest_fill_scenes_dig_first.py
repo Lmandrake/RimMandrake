@@ -45,8 +45,19 @@ class SceneFake(object):
 
     def __init__(self):
         self.dug, self.fills, self.undug = set(), [], []
+        # a scene that holds the storyteller off reads these back after each write (helpers.SettingsTransaction)
+        self.debug = {"enableStoryteller": True}
+        self.difficulty = {"threatScale": 1.0, "allowBigThreats": True}
 
     def call(self, tool, **kw):
+        if tool == "jawa/debug_settings":
+            if kw.get("action") == "set":
+                self.debug[kw["field"]] = kw["value"]
+            return {"success": True, "fields": [{"name": k, "value": v} for k, v in self.debug.items()]}
+        if tool == "jawa/difficulty_tune":
+            before = dict(self.difficulty)
+            self.difficulty.update(kw)
+            return {"success": True, "before": before, "after": dict(self.difficulty)}
         if tool == "jawa/flowworks_excavation_drive":
             if kw.get("deepenLevels", 0) > 0:
                 self.dug.add((kw["x"], kw["z"]))

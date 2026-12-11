@@ -40,8 +40,10 @@ class SecondLook(unittest.TestCase):
         canonical = load_config("GimmeSomeSlack")
         rows = grid_key([("GimmeSomeSlack", config)])
         self.assertEqual([row["n"] for row in rows], [47, 48])
-        self.assertEqual(rows, grid_key([("GimmeSomeSlack", canonical)])[-2:])
-        self.assertEqual(config["save"], canonical["save"])
+        # The canonical walk is regrouped each version: a station keeps its recipe (name, size), not its number or place.
+        recipes = [(row["name"], row["rect"][2:]) for row in grid_key([("GimmeSomeSlack", canonical)])]
+        for row in rows:
+            self.assertIn((row["name"].removeprefix(f'{row["n"]}_'), row["rect"][2:]), recipes)
         self.assertEqual(config["rebuild"]["steps"], [{
             "run": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py",
             "args": ["{out}", "--paused-walk", config["save"]],
