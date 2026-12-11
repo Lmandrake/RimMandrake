@@ -29,8 +29,9 @@ TILES = [{"tile": 0, "biome": "TemperateForest", "hilliness": "Flat", "waterCove
 
 
 class FakeT:
-    def __init__(self, v, probe="allowed=True enabled=True biome=RM_Stillsand cells=14", tiles=TILES, taken=(), gen=None):
+    def __init__(self, v, probe="allowed=True enabled=True biome=RM_Stillsand cells=14", tiles=TILES, taken=(), gen=None, occupancy_failed=False):
         self.v, self.probe, self.tiles, self.taken, self.gen = v, probe, tiles, set(taken), gen
+        self.occupancy_failed = occupancy_failed
         self.session, self.upstream_failed, self.calls, self.rows, self.current = object(), False, [], {}, 0
 
     def _guard(self):
@@ -58,6 +59,8 @@ class FakeT:
             a, b = (int(x) for x in kw["range"].split("-"))
             return {"success": True, "tiles": [w for w in self.tiles if a <= w["tile"] <= b]}
         if tool == "jawa/world_objects_get":
+            if self.occupancy_failed:
+                return {"success": False, "message": "world objects unavailable"}
             want = set(int(x) for x in kw["tiles"].split(","))
             return {"success": True, "objects": [{"tile": x} for x in sorted(want & self.taken)]}
         if tool == "jawa/world_tile_map_generate":
@@ -102,6 +105,10 @@ def main():
     g = gen_call(t)
     check("no native hilly Stillsand tile: the rockiest free land tile gets the biome write",
           g and g[0]["tile"] == 2 and g[0].get("biome") == "RM_Stillsand", g)
+    t = run(v, occupancy_failed=True)
+    check("a failed occupancy lookup leaves the tile unverified and does not generate",
+          t.rows.get(row, ("",))[0] == "UNMEASURED" and not gen_call(t), t.rows)
+
     t = run(v, taken=(2,))
     g = gen_call(t)
     check("a tile with a world object is never used", g and g[0]["tile"] == 3, g)

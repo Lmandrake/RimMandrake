@@ -931,7 +931,12 @@ def _free_orbit_tile(t, precious):
     if not orbit:
         raise ExpectationFailed("UNMEASURED: no Orbit planet layer on this world (Odyssey off?): %r" % lay.get("layers"))
     n = int(orbit[0].get("tilesCount") or 0)
-    for tile in range(0, n, max(1, n // 60)):
+    from itertools import chain
+
+    stride = max(1, n // 60)
+    sampled = range(0, n, stride)
+    remaining = (tile for tile in range(n) if tile % stride)
+    for tile in chain(sampled, remaining):
         d = t.bridge_call("jawa/world_tile_map_generate", tile=tile, layer="Orbit", suggestedMapParent="AsteroidBasic",
                           preciousResource=precious, dryRun=True) or {}
         if "preciousResource" not in d and d.get("success"):

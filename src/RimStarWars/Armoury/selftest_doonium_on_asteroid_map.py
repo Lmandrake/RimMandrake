@@ -103,6 +103,11 @@ def main():
     check("the asteroid map is dropped, home is current", drops == [{"mapIndex": 1, "notifyPlayer": False}] and t.current == 0,
           (drops, t.current))
 
+    t = run(v, taken=set(range(600)) - {1})
+    gens = [kw for tool, kw in t.calls if tool == "jawa/world_tile_map_generate" and not kw.get("dryRun")]
+    check("finds the only free Orbit tile between stride positions",
+          t.rows.get(row) == "PASS" and [g["tile"] for g in gens] == [1], (t.rows, gens))
+
     t = run(v, ore=0)
     check("ore 0 on a seen asteroid is FAIL", isinstance(t.rows.get(row), tuple) and t.rows[row][0] == "FAIL", t.rows)
     check("a FAIL still drops the map", any(tool == "jawa/map_drop" for tool, _ in t.calls), t.calls[-3:])

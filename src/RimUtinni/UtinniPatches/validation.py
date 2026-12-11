@@ -628,6 +628,8 @@ def _phrikite_tile(t):
         if not cands:
             continue
         objs = t.bridge_call("jawa/world_objects_get", tiles=",".join(str(w.get("tile")) for w in cands), limit=200) or {}
+        if objs.get("success") is not True:
+            continue
         taken = set(o.get("tile") for o in objs.get("objects") or [])
         for w in cands:
             if w.get("tile") in taken:

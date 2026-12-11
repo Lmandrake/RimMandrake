@@ -342,14 +342,17 @@ def advancing_refusal(job, p=None, pause_path=None):
     mod = job.get("mod")
     if job.get("item") and game_pause_text_for(mod, pause_path) is None:
         return None
+    lift = "./pipe set mod_pipeline.advancing '[...]' --why ..."
     try:
-        why = _omr().advancing_why({"family": "testq", "mod": mod}, p=p)
+        rule = _omr()
+        lift = rule.ADVANCING_LIFT
+        why = rule.advancing_why({"family": "testq", "mod": mod}, p=p)
     except Exception as e:      # noqa: BLE001 - could not look is never "it advances"
         why = "could not look at the advancing list (%s: %s)" % (type(e).__name__, e)
     if not why:
         return None
     r = _refuse(mod, "test job of a mod that is not advancing: " + why, "%s is on the advancing list" % mod,
-                "the owner or the Conductor adds it: " + _omr().ADVANCING_LIFT, "held")
+                "the owner or the Conductor adds it: " + lift, "held")
     r.update(clause=ADVANCING_CLAUSE, criterion=ADVANCING_CRITERION,
              criterion_why="his ruling of 9:28 AM PST 2026-12-02 (design/specs/2026-12-02-noon-holds-off/boundary.md)")
     return r

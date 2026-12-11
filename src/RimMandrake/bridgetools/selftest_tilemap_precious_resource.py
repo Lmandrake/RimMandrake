@@ -14,6 +14,7 @@ import re
 import sys
 from pathlib import Path
 
+EXISTING_MAP_GUARD = r'if\s*\(\s*existing\s*!=\s*null\s*\)\s*return\s+Fail\("A map already stands at tile'
 SRC = Path(__file__).resolve().parent / "JawaBench.BridgeTools" / "JawaBenchSocietyTools.cs"
 
 
@@ -34,10 +35,11 @@ def problems(body):
         return out + ["GetOrGenerateMap call or dryRun branch not found"]
     head = body[:dry]
     for needle, why in (("building.mineableThing == null", "a def that is not a mineable is not refused"),
-                        ("typeof(SpaceMapParent).IsAssignableFrom", "a parent class that is not a SpaceMapParent is not refused"),
-                        ("A map already stands at tile", "a tile that already carries a map is not refused")):
+                        ("typeof(SpaceMapParent).IsAssignableFrom", "a parent class that is not a SpaceMapParent is not refused")):
         if needle not in head:
             out.append(why + " before the dryRun return")
+    if not re.search(EXISTING_MAP_GUARD, head):
+        out.append("a tile that already carries a map is not refused before the dryRun return")
     pre = body[dry:gen]
     m_set = pre.find("sp.preciousResource = preciousDef;")
     m_add = pre.find("Find.WorldObjects.Add(sp)")
@@ -64,7 +66,8 @@ def main():
                                                           "Find.WorldObjects.Add(sp); sp.preciousResource = preciousDef;"),
         "mineable_check_dropped": body.replace("building.mineableThing == null", "false"),
         "class_check_dropped": body.replace("typeof(SpaceMapParent).IsAssignableFrom", "true || X"),
-        "existing_map_allowed": body.replace("A map already stands at tile", "map stands"),
+        "existing_map_allowed": re.sub(EXISTING_MAP_GUARD,
+                                       'if (false) return Fail("A map already stands at tile', body),
         "standing_parent_ignored": body.replace("else sp.preciousResource = preciousDef;", ""),
         "no_readback": body.replace("preciousResource = map.Parent is SpaceMapParent", "preciousResource = null && x is"),
     }
