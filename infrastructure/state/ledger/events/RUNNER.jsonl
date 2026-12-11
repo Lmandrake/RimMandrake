@@ -15199,3 +15199,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_INGAME_VISIT_NO_PROGRESS_FYQL","result":"kept","detail":"sweep: running again","ts":"2026-12-11T04:33:30Z","tsn":1796963610634859162}
 {"seat":"RUNNER","event":"live","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","result":"broken","detail":"Ops alarm QUEUE_STALLED: queues.testq.stalled_min = 25.6 min pending > 0 with no claim, finish or heartbeat (MEASURED), line > 20","ts":"2026-12-11T04:48:18Z","tsn":1796964498437293854}
 {"seat":"RUNNER","event":"raise","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-11T04:48:33Z","tsn":1796964513340749073}
+{"seat":"RUNNER","event":"raise","id":"STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ_R2","reason":"steward: lane unowned 32 min (READY)","ts":"2026-12-11T04:52:17Z","tsn":1796964737109795156}
