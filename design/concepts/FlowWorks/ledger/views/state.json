@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "2659c3e7763217ca06b2c16b99466b3e2170c480a412aee2e1da266d709516b0",
+  "body_sha256": "f646ef824f67fa374f120b1cc5a932205bc0ee2a35e57baa81fbd5d64842782d",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
@@ -59,6 +59,7 @@
    "HOLDER.run-1796871856": 8013,
    "HOLDER.run-1796932248": 3110,
    "HOLDER.run-1796960054": 2253,
+   "HOLDER.run-1796968033": 2501,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1461,11 +1462,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796960054",
-   "done": "visit 3 complete: 39 of 39 checks PASS (newest rows); sc_canal_film_crops SITE repair e5f13d90bc shown both ways; walk save FLOWWORKS_WALK_V020_VISIT3_CLEAN_20261210 on ArchSmall (fresh process, untuned); maturation next on Archmagi reads exit met, 62 of 62",
-   "next": "Conductor reads visit_3/SUMMARY.md and advances with --steward-confirms; no driver work owed",
-   "ruled_out": "the canal error line is vanilla (Book.GenerateBook from OrbitalTraderArrival), not FlowWorks; the OVERLAY stamp was the process taint from sc_tar_sheet_fire, not a mod setting",
-   "ts": "2026-12-11T05:38:37Z"
+   "by": "HOLDER.run-1796968033",
+   "done": "visit 3 not-met lines were two pipeline defects, fixed test first in bca999f33e (lane self-site rows; a tier one install refuses read on the others); visit_3 row 48 re-read from its job run_00.json; HEAD build_match on Archmagi reads 62 of 62 count",
+   "next": "None by hand: when the verified pointer passes bca999f33e the tick reads exit met and the program completes the In-game card",
+   "ruled_out": "no mod fault in any line; dispatch clone old bytes are the verified-pointer overlay by design",
+   "ts": "2026-12-11T06:29:51Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1917,7 +1918,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2272,
+  "events": 2275,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8163,7 +8164,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-11T05:49:36Z",
+   "last": "2026-12-11T06:30:13Z",
    "lease": "run-1796968033",
    "released": false,
    "token": 83
@@ -8302,6 +8303,7 @@
    "HOLDER.run-1796871856",
    "HOLDER.run-1796932248",
    "HOLDER.run-1796960054",
+   "HOLDER.run-1796968033",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
@@ -9051,6 +9053,14 @@
     "version": "0.1.0",
     "where": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py _moat_stage; design/validation_walks/RimMandrake/FlowWorks.md anti-guessing notes"
    },
+   "trap:a-lane-row-of-a-self-site-scene-read-site-unchecked": {
+    "by": "HOLDER.run-1796968033",
+    "status": "noted",
+    "text": "sc_tar_sheet_fire loads its own calm site (route site None); before bca999f33e its lane rows read site_checked false, and a late lane job (J20261211T041841Z-1390cc) wrote the newest row, so visit 3 read not met on a PASS. Row 48 was re-read from that job's run_00.json (site_reread).",
+    "ts": "2026-12-11T06:30:13Z",
+    "version": "0.2.0",
+    "where": "src/RimMandrake/Utils/testq/stage6_checks.py read_exit012"
+   },
    "trap:a-lidded-trench-is-one-deck-a-lone-raider-crosses": {
     "by": "HOLDER.run-1795263747",
     "status": "noted",
@@ -9122,6 +9132,14 @@
     "ts": "2026-11-21T22:08:43Z",
     "version": "0.1.0",
     "where": "src/RimMandrake/rimflow/driver_lock.py my_identity"
+   },
+   "trap:a-tier-wanting-coldstorage-resolves-only-on-archsmall": {
+    "by": "HOLDER.run-1796968033",
+    "status": "noted",
+    "text": "ArchBig's Steam Mods hold ColdStorage as mandrake.rm.coldstorage; tier evening_20261113 wants mandrake.rsw.coldstorage (02eb3efec7), so it builds only on ArchSmall's install. Before bca999f33e build_match read that as 'gives no list' and OL_OWNER_LOOK_READS, PIT_LOOK_1114_LIVE stopped counting.",
+    "ts": "2026-12-11T06:30:08Z",
+    "version": "0.2.0",
+    "where": "src/RimMandrake/rimflow/build_match.py judge_row, home_refused_tier"
    },
    "trap:a-weaker-blast-that-leaves-the-first-cover": {
     "by": "BACKFILL",

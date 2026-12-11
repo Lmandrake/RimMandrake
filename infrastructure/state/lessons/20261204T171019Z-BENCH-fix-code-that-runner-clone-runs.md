@@ -34,6 +34,8 @@ A list-effect check of the form cmd:python3 <tool> reads exit 2 'No such file' i
 The same pointer holds a newly landed file ABSENT in the runner clone: a check naming it exits 2 'can't open file' there although the check is sound. Since 0316bd6148 list_dispatch reads such a row system_wait (verified_pointer.held_absent); verified_pointer.py show lists the path '(held absent)'.
 
 Cross-machine case: a new whole_jobs.py command that SteveDesktop asks of Archmagi over ssh (whole_jobs.request runs 'cd ~/rm/dispatch && python3 whole_jobs.py <cmd>') answers 'invalid choice' until the pointer passes its commit, while git log there already shows the commit (HEAD moves, the file stays overlaid). Read verified_pointer.py show before calling it a defect; record the ssh leg UNRUN with its command.
+
+To read a pipeline fix's effect on Archmagi's real installs before the verified pointer passes it, run HEAD's file from a scratch copy (git show <sha>:<path>, loaded with importlib and its REPO set to ~/rm/dispatch) against that clone, read-only (FlowWorks visit 3, 2026-12-10: build_match read 62 of 62 count this way).
 item: RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS
 item: OPS_TESTQ_UNSTICK_ECPK_LZZW
 home: skills/clone-landing-commits/SKILL.md
