@@ -1,0 +1,33 @@
+{"after": 100, "secs": 2.56, "state": "done", "executed": 100, "fires": 3916}
+{"after": 200, "secs": 2.27, "state": "done", "executed": 100, "fires": 3939}
+{"after": 300, "secs": 2.56, "state": "done", "executed": 100, "fires": 3978}
+{"after": 400, "secs": 2.69, "state": "done", "executed": 100, "fires": 4008}
+{"after": 500, "secs": 1.96, "state": "done", "executed": 100, "fires": 4037}
+{"after": 600, "secs": 2.26, "state": "done", "executed": 100, "fires": 4076}
+{"after": 700, "secs": 2.26, "state": "done", "executed": 100, "fires": 4096}
+{"after": 800, "secs": 1.83, "state": "done", "executed": 100, "fires": 4116}
+{"after": 900, "secs": 2.35, "state": "done", "executed": 100, "fires": 4170}
+{"after": 1000, "secs": 2.35, "state": "done", "executed": 100, "fires": 4188}
+{"after": 1100, "secs": 1.86, "state": "done", "executed": 100, "fires": 4215}
+{"after": 1200, "secs": 2.35, "state": "done", "executed": 100, "fires": 4238}
+{"after": 1300, "secs": 2.45, "state": "done", "executed": 100, "fires": 4256}
+{"after": 1400, "secs": 2.05, "state": "done", "executed": 100, "fires": 4275}
+{"after": 1500, "secs": 2.56, "state": "done", "executed": 100, "fires": 4275}
+{"after": 1600, "secs": 2.58, "state": "done", "executed": 100, "fires": 4318}
+{"after": 1700, "secs": 2.39, "state": "done", "executed": 100, "fires": 4338}
+{"after": 1800, "secs": 2.92, "state": "done", "executed": 100, "fires": 4347}
+{"after": 1900, "secs": 2.97, "state": "done", "executed": 100, "fires": 4382}
+{"after": 2000, "secs": 2.36, "state": "done", "executed": 100, "fires": 4381}
+{"after": 2100, "secs": 2.87, "state": "done", "executed": 100, "fires": 4422}
+{"after": 2200, "secs": 2.97, "state": "done", "executed": 100, "fires": 4437}
+{"after": 2300, "secs": 2.61, "state": "done", "executed": 100, "fires": 4489}
+{"after": 2400, "secs": 3.11, "state": "done", "executed": 100, "fires": 4509}
+{"after": 2500, "secs": 3.0, "state": "done", "executed": 100, "fires": 4542}
+{"after": 2600, "secs": 2.5, "state": "done", "executed": 100, "fires": 4574}
+{"after": 2700, "secs": 2.97, "state": "done", "executed": 100, "fires": 4585}
+{"after": 2800, "secs": 2.96, "state": "done", "executed": 100, "fires": 4606}
+{"after": 2900, "secs": 2.38, "state": "done", "executed": 100, "fires": 4642}
+{"after": 3000, "secs": 2.99, "state": "done", "executed": 100, "fires": 4645}
+RESULT clear: fires 3886 -> 4645 over 3000 ticks in 76.6 s; slowest chunk 3.11 s
+[bridge split] 384.1 s wall: load 0.1 / ticks 75.5 / reads 2.4 / other 0.0 / outside calls 306.1 s
+[bridge split] WARN 100 calls of rimworld/get_game_info (1.8 s): batch them

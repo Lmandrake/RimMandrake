@@ -23,6 +23,12 @@ FCR5 = ("the scene cleared wild animals only from a day-reach band, and the ship
         "(GOVERNOR_STOP seq 591-592, evidence/run_fcr_c5.log), stopping safe_advance; the fire-hawk declares no smoke protection "
         "and no bar claims it; scene repaired in b15e667749 (wild animals cleared to the map's east edge): fcr_c6..c8 ran to "
         "their end")
+BY4 = "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796976024"
+FCR_F2 = ("judge noise on a state PASS: the same six frames (f2_h01..h10, the manifest's captures) given again to two fresh "
+          "judges both read YES (judges/fcr_f2_rep1.txt high, fcr_f2_rep2.txt medium: 'advances predominantly rightward ... "
+          "asymmetric rather than an evenly expanding ring'); the driver's own look at the hour-6 frame shows an arrowhead "
+          "front running east with the black trail behind it. The single NO is the judge's, not the fire's; the run is no valid "
+          "opportunity either way, so one more run on the build decides the scene's 2 of 3")
 CLASS = {("sc_smoke_weather_chokes", "swc_r3"): ("MOD FAILURE", "MOD", WHY, BY1),
          ("sc_one_ash_one_smoke_harm", "oneash_r2"): ("MOD FAILURE", "MOD", WHY, BY1),
          ("sc_ashwallow", "burrow_r2"): ("MOD FAILURE", "MOD", ASH, BY2),
@@ -30,7 +36,8 @@ CLASS = {("sc_smoke_weather_chokes", "swc_r3"): ("MOD FAILURE", "MOD", WHY, BY1)
          ("sc_scorchfruit", "scorch_r2"): ("MOD FAILURE", "MOD", SCORCH, BY2),
          ("sc_fire_walks_with_wind", "wind_r2"): ("APPARATUS FAULT", "HARNESS", WIND, BY2),
          ("sc_fire_walks_with_wind", None): ("APPARATUS FAULT", "HARNESS", WIND, BY2),
-         ("sc_fire_catches_and_runs", "fcr_c5"): ("APPARATUS FAULT", "SITE", FCR5, BY3)}
+         ("sc_fire_catches_and_runs", "fcr_c5"): ("APPARATUS FAULT", "SITE", FCR5, BY3),
+         ("sc_fire_catches_and_runs", "fcr_f2"): ("APPARATUS FAULT", "HARNESS", FCR_F2, BY4)}
 MODFIX = {("sc_smoke_weather_chokes", "swc_w"): {"commit": "57744f672020", "unit": BY1,
               "red": {"cmd": CV + " swc_r3 smoke_weather_chokes --skip smoke_sky_reads_as_smoke smoke_mask_helps", "rc": 1, "on": "03f6cb6577b"},
               "green": {"cmd": CV + " swc_w smoke_weather_chokes --skip smoke_sky_reads_as_smoke", "rc": 0, "on": "baa256ee4ae2"}},

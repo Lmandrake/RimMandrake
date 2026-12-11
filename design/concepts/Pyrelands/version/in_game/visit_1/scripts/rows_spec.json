@@ -1819,5 +1819,110 @@
   ],
   "outcome": "UNRESOLVED",
   "note": "fixed build b12c073d0d, ArchBig, continuation 3. Every state component PASS (the same readings as fcr_c8, c9, f1 within a cell: downwind head 55 vs backing 9 at hour 2, head at the corridor's end at hour 10). The fresh judge read NO (medium): 'Flames spread around several sides of that area, forming an uneven expanding ring rather than a clearly one-way' front. Six judges of this scene on this visit: c6 YES, c7 NO (three frames, apparatus), c8 YES, c9 YES, f1 YES, f2 NO. Unresolved: whether the split is the judge's noise on a borderline look (Ignition's flanks run about a quarter of the head's speed, so by hour 8-10 the burn is a long blob with fire on its sides) or a visual flaw of the bar 'a single burning spot becomes a downwind front'. It holds the scene until classed."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start; the share's wind-on days on the biome's own decider, re-rolled until dry (rolled cinderfall)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "continuation 4, ArchBig, the parent build b12c073d0d with the check strengthened to a dry hand-back (the decider re-rolled until a dry sky; it rolled cinderfall at once). Before any share day-end was written, one advance ran past the bridge server's 60,000 ms operation limit at tick 929,400 with thousands of fires burning (the trial's 2,000-tick chunk at ~40 ticks/s; evidence/douse_*.json), and burn_line_present / burn_line_walks_hourly read UNMEASURED on list_things(Fire)'s 2,000 cap (2,717 and 2,501 fires). The red reading on the parent stands as burn_line_f1 (a dry cinderfall roll, 0.804 by day 3). Harness repaired in c7ace8ef84 (R6_BURN_CHUNK_TICKS 300, FIRE_LIST_LIMIT 20,000)."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g1",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Tutor's held Clear for the walk; the share's days on the biome's own decider, re-rolled until dry (rolled ash drift)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. The walk read 0 fires at every hour: burn_line_present's 1,351-fire quiet-arm burn drew the Burn's rain (draws=1 at tick 690,750) and the opening front, lit 3,029 ticks later, died under it; the walk had relied on the Tutor storyteller's held Clear, which the drawn rain is not stopped by. The share read UNDECIDED (0.459 at day 3, 50% of the way to the flood 0.701). Scene repaired in c7ace8ef84: the walk holds Clear with a weather lock and waits the blend out."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g2",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Clear locked for the walk (weather_set lockWeather); the share's hand-back read the lock",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. Under the new weather lock the front still read 0 fires every hour: it was lit inside WeatherManager's 4,000-tick blend out of the drawn black rain, and Pyrelands' black-rain dousing follows the blend (BlackRainShare); and the hand-back's roll in the unlock's own tick still read the lock (lockedTo Clear: UNMEASURED). Repaired in c7ace8ef84: R6_SKY_SETTLE_TICKS 4,200 before the re-arm, R6_UNLOCK_SETTLE_TICKS 2 before the roll."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g3",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Clear locked for the walk, waited out 4,200 ticks; the share's days on the biome's own decider (rolled RM_VolcanicAsh)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. The front walked (2,158 fires at the walk's read) but list_things(Fire)'s 2,000 cap read burn_line_present and the walk UNMEASURED, and the share stopped at tick 881,700 on the bridge server's 60 s operation limit (hand-back rolled RM_VolcanicAsh, the ash storm UtinniPatches adds to the table). Repaired in c7ace8ef84 (FIRE_LIST_LIMIT, R6_BURN_CHUNK_TICKS)."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g4",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Clear locked for the walk, waited out 4,200 ticks; the share's days on the biome's own decider (rolled RM_VolcanicAsh)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. burn_line_present PASS and burn_line_walks_hourly PASS (fire every hour, 876 -> 4,378 fires). The share stopped at tick 771,240, 3,000 ticks after the Burn's rain was drawn (draws=3), on the server's 60 s operation limit: the watch chunk was set small but this wait takes the trial's own 2,000-tick loop. Repaired in c7ace8ef84 (_r6_small_chunks covers both paths)."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g5",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Clear locked for the walk, waited out 4,200 ticks",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. The walk stopped at tick 711,491: a wild emberscythe mantis downed in the fire rode with the mod's own letter 'The burn is coming' (the fire clock is on in this scene), and the burn shield accepted the harm but not the letter. Repaired in c7ace8ef84 (burn_own_letter: RM_BurnApproachLabel read from the keyed file; any other letter still stops)."
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_g6",
+  "site": "fixture",
+  "identity": "identity_burnrain.json",
+  "held": [
+   "weather: Clear locked for the 8-hour walk (holds off the Burn's own rain), waited out 4,200 ticks; the share's days on the biome's own decider (rolled ash drift)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the fixed build b60237c605 (the Burn's own rain: a large fire 3 h under a dry sky draws black rain; rain is not cut to a quarter while it burns), ArchBig, tier pyrelands 20 mods, continuation 4. burn_line_present PASS, burn_line_walks_hourly PASS (939 -> 7,123 fires; a second Burn arrived mid-walk), burn_line_off_control PASS; burn_line_burned_share FAIL 0.948 by day 1 (start 0.148, wind-off flood 0.879). Classed SITE (a held scene): the walk's 8 hours ran under the weather lock this continuation added, which holds off the Burn's rain, the mechanic the share's bar claims, and day 1 counts from the start save before the walk. Experiment g7 (the walk on the biome's own weather, burnRainHours 8, knobs PYRE_EXP_BURN_NATURAL_WALK / PYRE_EXP_BURN_RAIN_HOURS): walk PASS, share FAIL 0.577 by day 1 and 0.730 by day 4. At Ignition's 0.3.0 pace one 8-hour Burn burns ~0.44 of the open ground, so the bar's 8-hour walk and 'never most of the map' cannot both hold: the Conductor's call (LEFT OPEN note)."
  }
 ]

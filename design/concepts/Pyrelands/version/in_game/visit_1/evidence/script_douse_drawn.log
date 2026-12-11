@@ -1,0 +1,35 @@
+{"after": 100, "secs": 2.76, "state": "done", "executed": 100, "fires": 3921, "weather": "Clear", "msg": ""}
+{"after": 200, "secs": 2.26, "state": "done", "executed": 100, "fires": 3970, "weather": "Clear", "msg": ""}
+{"after": 300, "secs": 2.87, "state": "done", "executed": 100, "fires": 4033, "weather": "Clear", "msg": ""}
+{"after": 400, "secs": 2.78, "state": "done", "executed": 100, "fires": 4057, "weather": "Clear", "msg": ""}
+{"after": 500, "secs": 2.27, "state": "done", "executed": 100, "fires": 4106, "weather": "Clear", "msg": ""}
+{"after": 600, "secs": 2.77, "state": "done", "executed": 100, "fires": 4160, "weather": "Clear", "msg": ""}
+{"after": 700, "secs": 2.87, "state": "done", "executed": 100, "fires": 4174, "weather": "Clear", "msg": ""}
+{"after": 800, "secs": 2.27, "state": "done", "executed": 100, "fires": 4215, "weather": "Clear", "msg": ""}
+{"after": 900, "secs": 2.79, "state": "done", "executed": 100, "fires": 4257, "weather": "Clear", "msg": ""}
+{"after": 1000, "secs": 2.69, "state": "done", "executed": 100, "fires": 4312, "weather": "Clear", "msg": ""}
+{"after": 1100, "secs": 2.34, "state": "done", "executed": 100, "fires": 4317, "weather": "Clear", "msg": ""}
+{"after": 1200, "secs": 2.98, "state": "done", "executed": 100, "fires": 4350, "weather": "Clear", "msg": ""}
+{"after": 1300, "secs": 2.88, "state": "done", "executed": 100, "fires": 4393, "weather": "Clear", "msg": ""}
+{"after": 1400, "secs": 2.36, "state": "done", "executed": 100, "fires": 4426, "weather": "Clear", "msg": ""}
+{"after": 1500, "secs": 2.78, "state": "done", "executed": 100, "fires": 4450, "weather": "Clear", "msg": ""}
+{"after": 1600, "secs": 2.79, "state": "done", "executed": 100, "fires": 4486, "weather": "Clear", "msg": ""}
+{"after": 1700, "secs": 2.47, "state": "done", "executed": 100, "fires": 4530, "weather": "Clear", "msg": ""}
+{"after": 1800, "secs": 2.89, "state": "done", "executed": 100, "fires": 4560, "weather": "Clear", "msg": ""}
+{"after": 1900, "secs": 2.86, "state": "done", "executed": 100, "fires": 4586, "weather": "Clear", "msg": ""}
+{"after": 2000, "secs": 2.56, "state": "done", "executed": 100, "fires": 4603, "weather": "Clear", "msg": ""}
+{"after": 2100, "secs": 3.17, "state": "done", "executed": 100, "fires": 4643, "weather": "Clear", "msg": ""}
+{"after": 2200, "secs": 2.98, "state": "done", "executed": 100, "fires": 4649, "weather": "Clear", "msg": ""}
+{"after": 2300, "secs": 2.74, "state": "done", "executed": 100, "fires": 4695, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2400, "secs": 3.28, "state": "done", "executed": 100, "fires": 4704, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2500, "secs": 3.08, "state": "done", "executed": 100, "fires": 4696, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2600, "secs": 2.66, "state": "done", "executed": 100, "fires": 4676, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2700, "secs": 3.33, "state": "done", "executed": 100, "fires": 4497, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2800, "secs": 3.23, "state": "done", "executed": 100, "fires": 4166, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 2900, "secs": 2.57, "state": "done", "executed": 100, "fires": 3932, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 3000, "secs": 3.16, "state": "done", "executed": 100, "fires": 3645, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 3100, "secs": 3.06, "state": "done", "executed": 100, "fires": 3366, "weather": "RM_FE_BlackRain", "msg": ""}
+{"after": 3200, "secs": 1.68, "state": "stopped", "executed": 60, "fires": 3174, "weather": "RM_FE_BlackRain", "msg": ""}
+RESULT drawn: fires 3886 -> 3174 over 3200 ticks in 89.7 s; slowest chunk 3.33 s
+[bridge split] 398.2 s wall: load 0.1 / ticks 87.7 / reads 3.2 / other 0.7 / outside calls 306.6 s
+[bridge split] WARN 100 calls of rimworld/get_game_info (2.5 s): batch them

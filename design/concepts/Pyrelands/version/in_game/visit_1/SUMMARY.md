@@ -89,6 +89,54 @@ FlowWorks' visit 3):
 - 21:52: the fixed DLL moves every check: full pass of 42 on b12c073d0d (runner tag pass_f1), then the 17-mod tier pair
   (fixture v030t17 copied to ArchBig's Saves), the visual judges, and the walk savegame staged again on the fixed build.
 
+Continuation 4 (rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796976024, 2026-12-11 00:00-05:00 PST, ArchBig):
+
+- 00:10 PST: the burn_line flood read. Vanilla 1.7 WeatherDecider under a large fire (FireWatcher.LargeFireDangerPresent,
+  fireDanger > 90) only quarters the current weather and weights rain x15 at the next roll: black rain is ~1 roll in 3, never in
+  the first 8 days after settling (VeryBad), and a black rain that comes is quartered too (2,500-6,000 -> 625-1,500 ticks).
+- 00:45 PST: MOD fix b60237c605 (the Burn's own rain): MapComponent_PyrelandsBurnRain counts a large fire's ticks under a dry,
+  unforced sky and draws black rain at burnRainHours (shipped 3); Patch_RainOutlastsBurn keeps rain falling its own duration
+  while the fire burns; biome trait burnMakesRain; switch burnRainEnabled ("A big fire brings black rain", 1-24 h slider).
+  Fuzz family eco red on the parent (kernel absent), green on the fix; settings sweep and settings screens green. The check now
+  hands back a dry sky (the decider re-rolled until dry): the worst case. Red on the parent: burn_line_f1 (0.804). Fresh read
+  sealed 4 TEST GAPs, reader repair d3b6b9e011 (selftest_pyrelands_burn_rain.py).
+- Probes (scripts/burnrain_probe.py, douse_probe.py, Transient front_try): the mechanic works: a lightning Burn grew to 3,357
+  fires, black rain was drawn after 3 h of large fire, every fire out within ~1 h, +0.12 of the open ground (burnrain_s3).
+  The game runs ~40 ticks/s at 3,900-4,700 fires under black rain, ash storm or clear alike: the douse is not slow.
+- Scene and harness repairs (c7ace8ef84), each from a run: g1 SITE (the rain drawn in burn_line_present's 1,351-fire burn put
+  out the walk's front: the walk now holds Clear by a lock and waits WeatherManager's 4,000-tick blend out), g2 SITE (the lock
+  ends on the next tick; the roll ticks past it), g3 HARNESS (list_things(Fire) cap 2,000 -> FIRE_LIST_LIMIT 20,000), g3/g4
+  HARNESS (a 2,000-tick trial chunk at ~40 ticks/s passed the bridge server's 60 s operation limit -> 300-tick chunks on both
+  wait paths), g5 HARNESS (the mod's own letter 'The burn is coming' riding with a wild mantis's downing -> the burn shield
+  accepts that letter only). selftest_pyrelands_round6_parts 100 green.
+- 02:05 PST: pipeline fault fixed 77620cee2f: 72db3c89784 (FlowWorks visit 4) put RM_DATA_ROOT/p in the agent shells' WSLENV;
+  on Archmagi the WSL shell does not set it, and that entry erases python.exe's inherited Windows value, so every python.exe
+  tool died RmDataRootUnset. rmpaths now reads the user's Windows environment (HKCU) when both names are empty; fresh read
+  sealed with reader repair 8c00779b48 (REG_EXPAND_SZ expanded).
+- g6 (repaired scene, shipped 3 h): burn_line_present, burn_line_walks_hourly and burn_line_off_control PASS; burned share FAIL
+  0.948 by day 1, classed SITE: the walk's 8 hours ran under the lock this continuation added, holding off the Burn's rain the
+  share's bar claims (a second Burn arrived mid-walk: 7,123 fires). g7 (experiment knobs PYRE_EXP_BURN_NATURAL_WALK=1,
+  PYRE_EXP_BURN_RAIN_HOURS=8: the walk on the biome's own weather): walk PASS, share FAIL 0.577 by day 1, 0.730 by day 4.
+- fcr_f2 classed APPARATUS FAULT (HARNESS, judge noise): the same six frames to two fresh judges read YES twice
+  (judges/fcr_f2_rep1.txt high, fcr_f2_rep2.txt medium).
+
+### The open question for the Conductor (sc_burn_line_walks)
+
+At Ignition's 0.3.0 pace a Burn's front grows to ~4,000 fires within 7 hours and one 8-hour Burn burns ~0.44 of the open
+plantable ground (g7). The bar asks for both "8 hourly captures show grass fire moving across the map" and "never most of the
+map (at most half) at any day end" over four days. Readings [measured]:
+
+| the Burn's rain after | the 8-hour walk | worst day-end share |
+|---|---|---|
+| never (b12c073d0d, burn_line_f1) | not watched under natural weather | 0.804 FAIL |
+| 3 h (shipped, b60237c605; probe s3) | a front is rained out at ~4 h: the walk's later hours read no fire [guess ~85%] | a lightning Burn +0.12 |
+| 8 h (g7, experiment) | PASS | 0.730 FAIL |
+| the walk's 8-hour lock (g6) | PASS | 0.948 FAIL |
+
+No shipped hours value meets both clauses on this map. Either the bar's walk length or its share limit moves (a looser bar is
+the Conductor's act), or Ignition's lateral spread is slowed (Ignition's bar, another mod). Nothing else here waits on it except
+what depends on the final DLL: the build_match reruns (40 named on b60237c605), the third fire_catches run and the walk save.
+
 ## Result [measured]
 
 On the fixed build b12c073d0d (ArchBig; tier pyrelands 20 mods, and the 17-mod tier for sc_burn_comes_from_upwind and
@@ -101,6 +149,10 @@ fix in the sitting: b12c073d0d (a fire-hawk skips vanilla's large-fire flee), fr
 walk save is refused as tuned (a rule of 2026-12-10 21:13: staged by a process whose scenes had set settings).
 
 ## Open, for the continuation (LEFT OPEN)
+
+Superseded by continuation 4 (above): the burn fix is b60237c605; fcr_f2 is classed. What stays open: the Conductor's call on
+sc_burn_line_walks (the table above), then, on the final build: build_match's reruns, one more fire_catches run (kind B, 2 of
+3), the walk save in a fresh process, and polish.md's held fixes. The notes below are continuation 3's, kept as written.
 
 - sc_burn_line_walks (MOD, owner this item): on 0.3.0's Ignition pace a Burn floods the map when the sky stays dry.
   Vanilla's WeatherDecider only cuts the current weather to a quarter of its duration while LargeFireDangerPresent and
@@ -136,7 +188,7 @@ ArchBig's Saves backed up first: D:\ClaudeWork\backups\rimmandrake\archbig_saves
 
 ## Exit
 ```
-ingame_rows: {sc_burn_line_walks: fail, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: pass, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass, sc_firehawk_amid_blaze: pass}
+ingame_rows: {sc_burn_line_walks: unmeasured, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: pass, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass, sc_firehawk_amid_blaze: pass}
 strange_open: 0
 savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED.rws
 exit_met: false

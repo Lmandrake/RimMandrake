@@ -355,3 +355,62 @@ END t17_f1 2026-12-10 23:29:34
 START fcr_f2 2026-12-10 23:39:46
 DONE fire_catches_and_runs@fcr_f2 reload_rc=0 rc=1 375s 23:46:01
 END fcr_f2 2026-12-10 23:46:01
+START burnrain_red 2026-12-11 00:16:20
+DONE burn_line@burn_line_r1 reload_rc=0 rc=1 1439s 00:40:19
+END burnrain_red 2026-12-11 00:40:19
+START burnrain_green 2026-12-11 00:51:37
+DONE burn_line@burn_line_g1 reload_rc=0 rc=1 1269s 01:12:46
+END burnrain_green 2026-12-11 01:12:46
+START burnrain_probe 2026-12-11 01:15:20
+DONE BURNRAIN_LABEL=h3:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_h3 reload_rc=skipped rc=0 366s 01:21:26
+END burnrain_probe 2026-12-11 01:21:26
+START burnrain_probe 2026-12-11 01:21:46
+DONE BURNRAIN_HOURS=3:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_r3 reload_rc=skipped rc=0 375s 01:28:01
+END burnrain_probe 2026-12-11 01:28:01
+START burnrain_probe 2026-12-11 01:28:10
+DONE BURNRAIN_HOURS=10:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_r10 reload_rc=skipped rc=0 404s 01:34:54
+END burnrain_probe 2026-12-11 01:34:54
+START burnrain_probe 2026-12-11 01:36:34
+DONE BURNRAIN_HOURS=3:BURNRAIN_LABEL=s3:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_s3 reload_rc=0 rc=1 13s 01:36:47
+END burnrain_probe 2026-12-11 01:36:47
+START burnrain_probe 2026-12-11 01:36:53
+DONE BURNRAIN_HOURS=10:BURNRAIN_LABEL=s10:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_s10 reload_rc=0 rc=1 13s 01:37:06
+END burnrain_probe 2026-12-11 01:37:06
+START burnrain_probe 2026-12-11 01:37:25
+DONE BURNRAIN_HOURS=3:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_s3 reload_rc=skipped rc=0 454s 01:44:59
+END burnrain_probe 2026-12-11 01:44:59
+START burnrain_probe 2026-12-11 01:45:09
+DONE BURNRAIN_HOURS=10:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/burnrain_probe.py@burnrain_s10 reload_rc=skipped rc=0 372s 01:51:21
+END burnrain_probe 2026-12-11 01:51:21
+START burnrain_g2 2026-12-11 01:53:11
+DONE burn_line@burn_line_g2 reload_rc=0 rc=1 170s 01:56:01
+END burnrain_g2 2026-12-11 01:56:01
+START burnrain_g3 2026-12-11 01:57:55
+STOPPED at burn_line@burn_line_g3: reload_rc=1 01:57:55
+START burnrain_g3 2026-12-11 02:03:55
+DONE burn_line@burn_line_g3 reload_rc=0 rc=1 849s 02:18:04
+END burnrain_g3 2026-12-11 02:18:04
+START burnrain_g4 2026-12-11 02:21:31
+DONE burn_line@burn_line_g4 reload_rc=0 rc=1 854s 02:35:45
+END burnrain_g4 2026-12-11 02:35:45
+START douse 2026-12-11 02:37:59
+DONE DOUSE_CASE=clear:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/douse_probe.py@douse_clear reload_rc=skipped rc=0 385s 02:44:24
+END douse 2026-12-11 02:44:24
+START douse 2026-12-11 02:44:24
+DONE DOUSE_CASE=base:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/douse_probe.py@douse_base reload_rc=skipped rc=0 361s 02:50:25
+END douse 2026-12-11 02:50:25
+START douse 2026-12-11 02:50:47
+DONE DOUSE_CASE=drawn:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/douse_probe.py@douse_drawn reload_rc=skipped rc=0 399s 02:57:26
+END douse 2026-12-11 02:57:26
+START douse 2026-12-11 02:58:03
+DONE DOUSE_CASE=volcanic:+script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/douse_probe.py@douse_volcanic reload_rc=skipped rc=0 398s 03:04:41
+END douse 2026-12-11 03:04:41
+START burnrain_g5 2026-12-11 03:05:48
+DONE burn_line@burn_line_g5 reload_rc=0 rc=1 399s 03:12:27
+END burnrain_g5 2026-12-11 03:12:27
+START burnrain_g6 2026-12-11 03:16:07
+DONE burn_line@burn_line_g6 reload_rc=0 rc=1 2347s 03:55:14
+END burnrain_g6 2026-12-11 03:55:14
+START burnrain_g7 2026-12-11 04:01:00
+DONE PYRE_EXP_BURN_NATURAL_WALK=1:burn_line@burn_line_g7 reload_rc=0 rc=1 2304s 04:39:24
+END burnrain_g7 2026-12-11 04:39:24
