@@ -226,6 +226,37 @@ def t_a_scratch_clone_is_returned_from_either_root(fx):
     r = J.return_clone(str(c), job, item="ITEM")
     check("outside the job's scratch clones" not in str(r.get("reason", "")),
           w + "a Codex job clone in the big scratch root passes the return's place guard (%s)" % str(r)[:120])
+    import clone_park
+    import outside_reviewer_keeper as ORK
+    import run_store as R
+    rev_big = fx.B / "scratch" / "BENCH" / "gemini-outside-reviewer-1"
+    rev_fast = fx.F / "scratch" / "BENCH" / "gemini-outside-reviewer-2"
+    rev_out = fx.B / "elsewhere" / "gemini-outside-reviewer-3"
+    for p in (rev_big, rev_fast, rev_out):
+        (p / ".git").mkdir(parents=True)
+    removed = []
+
+    class FakeEffects:
+        def __init__(self, rules, store):
+            pass
+
+        def bundle_clone(self, unit, path, upstream="origin/main"):
+            return None
+
+    saved = R.Effects, R.Store, clone_park.remove_tree
+    R.Effects, R.Store, clone_park.remove_tree = FakeEffects, (lambda: None), (lambda p: removed.append(p) or None)
+    try:
+        rb = ORK._default_return_clone(str(rev_big), "unit-big")
+        rf = ORK._default_return_clone(str(rev_fast), "unit-fast")
+        ro = ORK._default_return_clone(str(rev_out), "unit-out")
+    finally:
+        R.Effects, R.Store, clone_park.remove_tree = saved
+    check(rb.get("status") == "freed" and str(rev_big.resolve()) in removed,
+          w + "outside_reviewer_keeper accepts a scratch clone in the big root (%s)" % rb)
+    check(rf.get("status") == "freed" and str(rev_fast.resolve()) in removed,
+          w + "outside_reviewer_keeper accepts a scratch clone in the fast root (%s)" % rf)
+    check(ro.get("status") == "kept" and "outside scratch clones" in str(ro.get("reason", "")),
+          w + "outside_reviewer_keeper still refuses a clone outside both scratch roots (%s)" % ro)
 
 
 def t_a_check_writes_its_temp_files_on_the_fast_disk(fx):
