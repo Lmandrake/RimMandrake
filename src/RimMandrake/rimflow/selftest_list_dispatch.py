@@ -3856,6 +3856,35 @@ def t_the_pacific_time_the_lane_prints_follows_the_clock_change():
     chk(lambda: ld.pac(winter) == "2027-01-15 12:00 PM PST", "pac prints a winter date in Pacific standard time (%s)" % ld.pac(winter))
 
 
+def _one_gate_tests():
+    import selftest_list_dispatch_one_gate as G
+    G.FAILS.clear()
+    for t in (G.t_a_run_that_ended_by_a_system_cause_is_marked_void_in_place_or_in_a_copy,
+              G.t_a_passed_wait_that_names_the_conductor_is_one_take, G.t_intake_reads_a_ticket_with_no_check_one_way,
+              G.t_the_gates_after_the_check_refuse_in_one_order, G.t_check_gate_reads_a_check_that_cannot_say_fails,
+              G.t_a_ticket_that_decide_parks_is_in_no_bundle,
+              G.t_a_run_that_ended_by_a_system_cause_is_not_offered_in_the_tick_that_marks_it,
+              G.t_a_ticket_refused_twice_for_one_input_is_offered_and_decide_says_the_rest,
+              G.t_archmagi_room_is_one_answer, G.t_free_room_reads_the_account_gate):
+        t()
+    return G.FAILS
+
+
+def t_a_ticket_is_ready_by_one_gate():
+    """Promise a-ticket-is-ready-by-one-gate: ready_bundles and decide ask the same gate functions (selftest_list_dispatch_one_gate.py)."""
+    fails = _one_gate_tests()
+    chk(lambda: not fails, "ready_bundles and decide ask each ticket gate once (%s)" % fails[:3])
+
+
+def t_one_function_reads_archmagis_room():
+    """Promise one-function-reads-archmagis-room: the row, room() and free_room ask archmagi_room (selftest_list_dispatch_one_gate.py)."""
+    import selftest_list_dispatch_one_gate as G
+    n = len(G.FAILS)
+    G.t_archmagi_room_is_one_answer()
+    G.t_free_room_reads_the_account_gate()
+    chk(lambda: len(G.FAILS) == n, "the room on Archmagi is one answer, and free_room reads the account gate (%s)" % G.FAILS[n:][:3])
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -3948,7 +3977,9 @@ def main():
               t_a_host_reads_its_clone_room_fresh_at_the_tick,
               t_a_host_row_carries_its_load_and_machine_line,
               t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop,
-              t_the_pacific_time_the_lane_prints_follows_the_clock_change):
+              t_the_pacific_time_the_lane_prints_follows_the_clock_change,
+              t_a_ticket_is_ready_by_one_gate,
+              t_one_function_reads_archmagis_room):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash

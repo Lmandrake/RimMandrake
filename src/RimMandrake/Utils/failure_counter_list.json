@@ -245,6 +245,10 @@
    "n": 1,
    "why": "hands a committed whole job back to the Conductor (never closes or fails it) after two consecutive sessions leave with no landed commit and no new log entry, guarding the Gemini allowance"
   },
+  "src/RimMandrake/rimflow/list_dispatch.py::_decide::tail >= max_never": {
+   "n": 1,
+   "why": "reads the count that park_gate made with failure_class (it asks which launches count: never.counts) only to look for a repeat refusal of the same candidate route; it spends no outcome of the work"
+  },
   "src/RimMandrake/rimflow/maturation_autonomy.py::tries_left::PC.used(mod, 'launch_tries', int(tries or 1)) < PC.limit(mod, 'launch_tries', int((cfg or {}).get('launch_tries', 3)))": {
    "n": 1,
    "why": "launches that never started; past the limit run_void classes the entry void_system, no trial is spent"
