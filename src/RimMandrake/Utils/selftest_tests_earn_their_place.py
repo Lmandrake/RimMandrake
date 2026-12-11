@@ -27,10 +27,9 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-if "PUBLISH_RM_ROOT" not in os.environ:
-    _OWN_RM_ROOT = tempfile.mkdtemp(prefix="tests-earn-root-")
-    os.environ["PUBLISH_RM_ROOT"] = _OWN_RM_ROOT
-    atexit.register(shutil.rmtree, _OWN_RM_ROOT, True)
+_OWN_RM_ROOT = tempfile.mkdtemp(prefix="tests-earn-root-")
+os.environ["PUBLISH_RM_ROOT"] = _OWN_RM_ROOT
+atexit.register(shutil.rmtree, _OWN_RM_ROOT, True)
 import publish as P  # noqa: E402
 import style_door as SD  # noqa: E402
 
@@ -753,8 +752,27 @@ def t_a_move_alone_keeps_a_red_proof():
         shutil.rmtree(root, True)
 
 
+def t_the_selftest_preserves_the_inherited_rm_root():
+    TB = P._test_budget()
+    with tempfile.TemporaryDirectory(prefix="tests-earn-inherited-") as root:
+        TB.note_landing_left(["left.py"], "pending-base", "pending-tip", root)
+        before, _ = TB.read_landing_left(root)
+        probe = (
+            "import runpy, sys\n"
+            "test = runpy.run_path(sys.argv[1])\n"
+            "test['_nightly_runner_cases']()\n"
+            "sys.exit(bool(test['BAD']))\n"
+        )
+        r = subprocess.run([sys.executable, "-B", "-c", probe, __file__],
+                           env=dict(os.environ, PUBLISH_RM_ROOT=root), capture_output=True, text=True, timeout=600)
+        after, _ = TB.read_landing_left(root)
+        check(r.returncode == 0 and after == before,
+              "the nightly runner fixture leaves the inherited root's pending test and range intact",
+              (before, after, r.stdout, r.stderr))
+
+
 def main():
-    for t in (t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
+    for t in (t_the_selftest_preserves_the_inherited_rm_root, t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
