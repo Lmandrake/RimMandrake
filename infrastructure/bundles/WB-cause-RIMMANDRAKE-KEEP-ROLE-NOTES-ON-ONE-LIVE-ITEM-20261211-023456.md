@@ -1,6 +1,6 @@
 # WB-cause-RIMMANDRAKE-KEEP-ROLE-NOTES-ON-ONE-LIVE-ITEM-20261211-023456
 
-State: working. 4 members, all ALREADY FIXED by landed work; each check runs green on origin/main 1b360eaa4778.
+State: done. 4 members, 4 closed --ring-class true-reading; all ALREADY FIXED by landed work; each check runs green on origin/main 1b360eaa4778.
 
 - `RIMMANDRAKE_FIX_TIP_CHECK_RED_06AFF897` (selftest_boundary_check.py): the ring at 7e9fb99fcb36 was a true reading.
   1c2d2d1051 put `t_`-prefixed promises on design/specs/2026-12-01-conductor-jobs/boundary.md. 7209a24b7d cleared it.
@@ -15,4 +15,6 @@ State: working. 4 members, all ALREADY FIXED by landed work; each check runs gre
   2026-12-04 to 2026-12-11). tip_check.red_text() now gives a check's last lines when it prints no FAIL line. Test
   t_tip_check_alarm_carries_a_reason_without_fail_lines: red on a planted fault, green on the fix.
 
-Next: land the fix, run the fresh reader, close the four members.
+Landed: a680e20ded92 (tip_check.red_text), f11061f6fa6e (whole-unit list pruned, 55 entries). Fresh read: none owed (both code files FLAGGED, kind older).
+
+Next: nothing in this bundle.
