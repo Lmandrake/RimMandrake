@@ -916,8 +916,17 @@ def test_burn_line_shelter_sealed_2026_12_10():
         upstream_failed = False
         locked_to = "Clear"
 
+        unlocking = False
+
         def _record(self, *args):
             pass
+
+        def wait_ticks(self, n):
+            # the WeatherController lock ends by its Duration on the next tick, not at the unlock call (05fb42bcc2)
+            calls.append(("wait", {"ticks": n}))
+            if self.unlocking and n >= 1:
+                self.locked_to, self.unlocking = None, False
+            return {"success": True}
 
         def bridge_call(self, tool, **kw):
             calls.append((tool, kw))
@@ -925,22 +934,22 @@ def test_burn_line_shelter_sealed_2026_12_10():
                 return {"after": {"storytellerDef": kw["storytellerDef"]}}
             if tool == "jawa/weather_set":
                 if kw.get("unlock") is True:
-                    self.locked_to = None
+                    self.unlocking = True
                 if kw.get("lockWeather") and kw.get("weather"):
                     self.locked_to = kw["weather"]
             if tool == "jawa/weather_roll_next":
                 return {"after": {"weather": self.locked_to or "RM_FE_Weather_AshDrift"}, "lockedTo": self.locked_to}
             return {"success": True}
-    keep = v._live, v._note
-    v._live, v._note = (lambda t: True), (lambda t, a, b: None)
+    keep = v._live, v._note, v._on_site
+    v._live, v._note, v._on_site = (lambda t: True), (lambda t, a, b: None), (lambda t: None)
     try:
         got = v._r6_natural_weather(_T())
     except v._Unmeasured:
         got = None
     finally:
-        v._live, v._note = keep
-    check("handback: storyteller swapped, Clear unlocked, the decider rolls, in that order",
-          [tool for tool, _ in calls] == ["jawa/storyteller_swap", "jawa/weather_set", "jawa/weather_roll_next"]
+        v._live, v._note, v._on_site = keep
+    check("handback: storyteller swapped, Clear unlocked, a tick past the lock, the decider rolls, in that order",
+          [tool for tool, _ in calls] == ["jawa/storyteller_swap", "jawa/weather_set", "wait", "jawa/weather_roll_next"]
           and calls[1][1].get("unlock") is True and got is not None
           and got["lockedTo"] is None and got["roll"]["weather"] == "RM_FE_Weather_AshDrift", (calls, got))
 
