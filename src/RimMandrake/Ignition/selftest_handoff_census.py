@@ -18,6 +18,9 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
     explosion fleck or mote is smoke, in either tenant; and Ignition's own smoke throws, paint calls and lung or
     pawn-overlay hediffs each sit in one named site (IGN_SITES, IGN_DEFS), so a second one under another call is doubled
     (selftest_handoff_census_self_and_patches.py plants these);
+  - a producer counts by what it does, not only by its API: smoke drawn from code with a smoke texture, a thing tinted
+    with SetColor, a hediff added on a lung or where code reads smoke gas, and a fire started by flame damage or
+    TryAttachFire (selftest_handoff_census_drawn_tinted_lung_flame.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -126,6 +129,16 @@ EFFECTS = [
 # smoke gas or a smoke thing that a blast leaves, set in a def or a patch, is blast smoke (EXPLOSION_SMOKE_XML).
 # selftest_handoff_census_by_name_and_def.py plants these, and an order by name that starts no fire, a fire count by name
 # with no smoke and a blast gas that is not smoke, which stay green.
+# Judge look LOOK-Ignition-blind_round-1-04c1b6 (sealed refusal each_effect_once on 3d7db7154d42): a Pyrelands column drawn
+# over fires by Graphics.DrawMesh with MaterialPool.MatFrom("Things/Mote/Smoke"), a Pyrelands 'Light pyre' gizmo that sets
+# off a DamageDefOf.Flame blast, a Pyrelands 'soot cough' given on the lung part to colonists in smoke gas, and Explosive
+# Knockback tinting blast-hit buildings dark with SetColor all read PASS, because smoke was known only as a vanilla fleck,
+# mote, gas or smoke def, a fire start only by five calls, a lung condition only by its def, and soot paint only as
+# ChangePaint. So a smoke texture named in code is smoke (SMOKE_TEX: a path that names smoke, or vanilla's gas cloud), flame
+# damage and TryAttachFire start a fire (FLAME_START), a hediff added on a lung or added by code that reads smoke gas is a
+# lung condition (LUNG_GIVEN), and SetColor or the DrawColor setter is paint (PAINT). Ignition's own smoke textures sit in
+# named sites too (IGN_SITES). selftest_handoff_census_drawn_tinted_lung_flame.py plants these, and a Bomb gizmo, sparks
+# over fires, a numbing hediff on a leg and a dye gizmo, which stay green.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
@@ -142,6 +155,11 @@ SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\
 # the same vanilla smoke fetched by its defName
 SMOKE_BY_NAME = (r"(?:DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*|\b(?:FleckDef|ThingDef)\s*\.\s*Named\w*)"
                  r"\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\"")
+# smoke drawn from code (judge look LOOK-Ignition-blind_round-1-04c1b6): a string in code that names a smoke texture, a path
+# with "smoke" in it or vanilla's gas cloud (Things/Gas/), however the code draws it (a mesh, a graphic, a const field)
+SMOKE_TEX = r"\"[^\"\n]*/[^\"\n]*(?i:smoke)[^\"\n]*\"|\"Things/Gas/[^\"\n]*\""
+# any smoke a player sees: a vanilla smoke API, vanilla smoke by name, or a smoke texture drawn from code
+SMOKE_ANY = "|".join((SMOKE_API, SMOKE_BY_NAME, SMOKE_TEX))
 # vanilla's Fire def, by DefOf or fetched by its defName (judge look LOOK-Ignition-blind_round-1-cfc007)
 FIRE_DEF = (r"(?:ThingDefOf\.Fire\b|(?:DefDatabase\s*<\s*ThingDef\s*>\s*\.\s*GetNamed\w*|\bThingDef\s*\.\s*Named\w*)"
             r"\s*\(\s*\"Fire\"\s*[,)]|\bdefName\s*==\s*\"Fire\")")
@@ -153,7 +171,11 @@ ORDER_HOOK = r"\bFloatMenuOptionProvider\b|\bFloatMenuOption\b|\bDesignator\b|\b
 # vanilla's Ignite job, by DefOf or fetched by its defName
 IGNITE_JOB = (r"JobDefOf\.Ignite\b"
               r"|(?:DefDatabase\s*<\s*JobDef\s*>\s*\.\s*GetNamed\w*|\bJobDef\s*\.\s*Named\w*)\s*\(\s*\"Ignite\"\s*[,)]")
-FIRE_START = (r"\bTryStartFireIn\(|" + IGNITE_JOB + r"|\bTryIgnite\(|\bSubmitFireAttempt\("
+# flame damage (vanilla's Flame DamageDef, by DefOf or by name: a flame blast or a DamageInfo sets cells and things alight)
+# and attaching fire to a thing (judge look LOOK-Ignition-blind_round-1-04c1b6)
+FLAME_START = (r"\bTryAttachFire\s*\(|\bDamageDefOf\s*\.\s*Flame\b"
+               r"|(?:DefDatabase\s*<\s*DamageDef\s*>\s*\.\s*GetNamed\w*|\bDamageDef\s*\.\s*Named\w*)\s*\(\s*\"Flame\"\s*[,)]")
+FIRE_START = (r"\bTryStartFireIn\(|" + IGNITE_JOB + r"|\bTryIgnite\(|\bSubmitFireAttempt\(|" + FLAME_START +
               r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?(?:" + FIRE_DEF + ")")
 # a job of the tenant's own that vanilla's Ignite driver runs starts a fire (JobDef driverClass)
 IGNITE_DRIVER = r"^(?:RimWorld\.)?JobDriver_Ignite$"
@@ -176,6 +198,13 @@ VANILLA_LUNG = r"ToxGasExposure|LungRotExposure|LungRot"
 LUNG_CODE = (r"\bHediffDefOf\s*\.\s*(?:%s)\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"(?:%s)\"|\bGasType\s*\.\s*ToxGas\b"
              % (VANILLA_LUNG, VANILLA_LUNG))
 LUNG_XML = r">\s*(?:%s)\s*</" % VANILLA_LUNG
+# Lung by what is given (judge look LOOK-Ignition-blind_round-1-04c1b6): code that adds a hediff on a lung, or adds a hediff
+# where it reads smoke gas, gives a lung condition whatever the hediff's def says; so does a hediff giver aimed at a lung
+HEDIFF_GIVE = r"\.AddHediff\s*\(|\bHediffMaker\s*\.\s*MakeHediff\s*\(|\bHealthUtility\s*\.\s*AdjustSeverity\s*\("
+LUNG_PART = r"\bBodyPartDefOf\s*\.\s*Lung\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"Lung\"|\bBodyPartTagDefOf\s*\.\s*BreathingSource\b"
+SMOKE_GAS_READ = r"\bGasType\s*\.\s*BlindSmoke\b|\bThingDefOf\s*\.\s*Gas_Smoke\b"
+LUNG_PART_XML = r"<partsToAffect>(?:(?!</partsToAffect>)[\s\S])*<li>\s*Lung\s*</li>"
+LUNG_GIVEN = [("cs_all", (HEDIFF_GIVE, LUNG_PART)), ("cs_all", (HEDIFF_GIVE, SMOKE_GAS_READ)), ("xml", LUNG_PART_XML)]
 # Blast soot laid as filth: a filth whose name reads soot (the crater and scorch scars do not)
 SOOT_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?:soot|grime|grimy|blacken|smudge|charr))"
 # A smoke def of the tenant's own: a FleckDef or ThingDef that wears a smoke texture or is named smoke (or inherits from one)
@@ -213,7 +242,9 @@ KEPT_ASH_GROUND = {
 EXPLOSION_READ = (r"\bExplosion\b|\bGenExplosion\b|\bExplosion(?:Start|AffectCell|CellsToHit|DamageThing|DamageTerrain)\b"
                   r"|\bDoExplosion\b|\bCompExplosive\b|\bCompProperties_Explosive\b|\bDamageDefOf\s*\.\s*Bomb\b"
                   r"|\bexplosion(?:Cell|Interior|Center)(?:Fleck|Mote)\b")
-PAINT = r"\.ChangePaint\(|\bSetTerrainColor\("
+# paint: a thing's paint or colour, or a terrain colour (SetColor and the DrawColor setter: judge look
+# LOOK-Ignition-blind_round-1-04c1b6)
+PAINT = r"\.ChangePaint\(|\bSetTerrainColor\(|\.SetColor\s*\(|\.DrawColor\s*=(?![=>])"
 EXPLOSION_SMOKE_XML = (r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
                        # the smoke a blast leaves (judge look LOOK-Ignition-blind_round-1-cfc007): smoke gas, or a smoke
                        # thing spawned before or after it, set in a projectile, an explosive comp, a DamageDef or a patch
@@ -226,11 +257,12 @@ PRODUCER_APIS = {
     "blast smoke": [
         ("ExplosiveKnockback", "cs", SMOKE_API),
         ("ExplosiveKnockback", "cs", SMOKE_BY_NAME),
+        ("ExplosiveKnockback", "cs", SMOKE_TEX),
         ("ExplosiveKnockback", "def", r"(?i)<defName>[^<]*smoke[^<]*</defName>"),
         ("ExplosiveKnockback", "own_smoke", ()),
-        ("Pyrelands", "cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, EXPLOSION_READ)),
+        ("Pyrelands", "cs_all", (SMOKE_ANY, EXPLOSION_READ)),
         ("Pyrelands", "own_smoke", (EXPLOSION_READ,)),
-        ("Pyrelands", "reach", (EXPLOSION_READ, (SMOKE_API + "|" + SMOKE_BY_NAME,), False)),
+        ("Pyrelands", "reach", (EXPLOSION_READ, (SMOKE_ANY,), False)),
         ("Pyrelands", "reach", (EXPLOSION_READ, ("OWN_SMOKE",), False)),
     ] + [(m, "explosion_smoke_xml", ()) for m in TENANTS],
     "blast soot on walls, doors, furniture and floors": [
@@ -256,7 +288,7 @@ PRODUCER_APIS = {
     ],
     "lung condition from smoke": [
         (m, kind, pattern) for m in TENANTS
-        for kind, pattern in LUNG_DEFS + [("cs", LUNG_CODE), ("xml", LUNG_XML)]
+        for kind, pattern in LUNG_DEFS + [("cs", LUNG_CODE), ("xml", LUNG_XML)] + LUNG_GIVEN
     ],
     "order to light a fire": [
         ("MandrakePatches", "cs", r"\bFloatMenuOptionProvider\b|\bTryStartFireIn\(|JobDefOf\.Ignite\b|\bTryIgnite\("),
@@ -266,8 +298,8 @@ PRODUCER_APIS = {
       + [(m, "order_jobdef", (ORDER_HOOK, IGNITE_DRIVER)) for m in TENANTS],
     "smoke column over a large fire": [
         (m, kind, pattern) for m in ("EnvironmentalHazards",) + TENANTS
-        for kind, pattern in (("cs_all", (SMOKE_API + "|" + SMOKE_BY_NAME, FIRE_READ)), ("own_smoke", (FIRE_READ,)),
-                              ("reach", (FIRE_READ, (SMOKE_API + "|" + SMOKE_BY_NAME,), False)),
+        for kind, pattern in (("cs_all", (SMOKE_ANY, FIRE_READ)), ("own_smoke", (FIRE_READ,)),
+                              ("reach", (FIRE_READ, (SMOKE_ANY,), False)),
                               ("reach", (FIRE_READ, ("OWN_SMOKE",), False)))
     ],
 }
@@ -295,7 +327,7 @@ DEF_BLOCK = re.compile(r"<(HediffDef|FleckDef|ThingDef)\b[\s\S]*?</\1>")
 # at an unnamed site (named here, it is one producer or it is not). And each Ignition HediffDef that is a lung condition or
 # draws on the pawn is the one named one.
 IGN_SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
-                 r"|ThingDefOf\.Gas_Smoke\b|\bAddGas\s*\([^;]*GasType\.BlindSmoke\b|" + SMOKE_BY_NAME)
+                 r"|ThingDefOf\.Gas_Smoke\b|\bAddGas\s*\([^;]*GasType\.BlindSmoke\b|" + SMOKE_BY_NAME + "|" + SMOKE_TEX)
 IGN_SITES = {
     # (API, file under Ignition, class, method) -> the effect it makes (None: none of the bar's effects), why
     ("smoke", "Source/Game/Blast.cs", "RM_IgnitionMapComponent", "ShowBlastSmoke"):
@@ -304,6 +336,9 @@ IGN_SITES = {
         ("smoke column over a large fire", "the fire-weather column's one look"),
     ("smoke", "Source/Game/Jobs.cs", "RM_Projectile_BurningRag", "Tick"):
         (None, "the trail of a thrown burning rag in flight (an order's fire start, not a blast and not a column)"),
+    ("smoke", "Source/Game/SmokePaint.cs", "SectionLayer_RMSmoke", ""):
+        (None, "the cloud texture of the air's one smoke field, painted where the smoke is (all smoke alike, no second "
+               "smoke of its own)"),
     ("paint", "Source/Game/Soot.cs", "RM_IgnitionMapComponent", "LaySoot"):
         ("blast soot on walls, doors, furniture and floors", "the blast soot's one coat"),
     ("paint", "Source/Game/Soot.cs", "RM_IgnitionMapComponent", "TickSoot"):
