@@ -52,13 +52,17 @@ class RangeTests(unittest.TestCase):
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
     def test_fire_bays_are_separated(self):
-        bays = R.layout(spec()['scenes'])
-        quiet, fire = bays
-        qx, qz, qw, qh = quiet['rect']; fx, fz, fw, fh = fire['rect']
-        self.assertTrue(fx - (qx+qw) >= 2*R.FIREBREAK or fz - (qz+qh) >= 2*R.FIREBREAK)
-        self.assertEqual(fire['firebreak'], R.FIREBREAK)
-        self.assertEqual(fire['terrain'], 'Granite_Rough')
-        self.assertEqual(fire['wall'], 'BlocksGranite')
+        for disturbance in ('fire', 'smoke', 'explosion'):
+            with self.subTest(disturbance=disturbance):
+                scenes = spec()['scenes']
+                scenes[1]['disturbs'] = [disturbance]
+                quiet, hazard = R.layout(scenes)
+                qx, qz, qw, qh = quiet['rect']
+                hx, hz, _, _ = hazard['rect']
+                self.assertTrue(hx - (qx + qw) >= 2 * R.FIREBREAK or hz - (qz + qh) >= 2 * R.FIREBREAK)
+                self.assertEqual(hazard['firebreak'], R.FIREBREAK)
+                self.assertEqual(hazard['terrain'], 'Granite_Rough')
+                self.assertEqual(hazard['wall'], 'BlocksGranite')
 
     def test_fingerprint_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
