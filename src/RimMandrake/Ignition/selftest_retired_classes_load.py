@@ -32,7 +32,7 @@ RETIRED_ELSEWHERE = [("Pyrelands", "MapComponent_RM_FoamPath"),       # 74758faf
 def retired_map_components(census_text: str) -> list[tuple[str, str]]:
     """(mod folder, class) for each census stand-down written as `("<Mod>", "class <Name>"` whose name names a map
     component (every removed one is named RM_MapComponent_*)."""
-    return [(m, c) for m, c in re.findall(r'\("(\w+)",\s*"class (\w+)"', census_text) if "MapComponent" in c]
+    return [(m, c) for m, c in re.findall(r'\(\s*"(\w+)",\s*"class (\w+)"', census_text) if "MapComponent" in c]
 
 
 def namespace_of(mod: str) -> str:
@@ -49,10 +49,11 @@ def main() -> int:
     except OSError as e:
         print("UNMEASURED retired_classes: could not read %s" % e)
         return 2
-    wanted = retired_map_components(census) + RETIRED_ELSEWHERE
-    if not wanted:
+    census_components = retired_map_components(census)
+    if not census_components:
         print("UNMEASURED retired_classes: the census names no removed map component (its form changed?)")
         return 2
+    wanted = census_components + RETIRED_ELSEWHERE
     have = table(shim)
     stub_ok = re.search(r"class RM_RetiredMapComponent\s*:\s*MapComponent", shim) is not None
     patch_ok = "[HarmonyPatch(typeof(BackCompatibility), nameof(BackCompatibility.GetBackCompatibleType))]" in shim
