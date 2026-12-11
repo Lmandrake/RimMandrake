@@ -12,6 +12,10 @@ cases named "tree crowns: ...". This file reads defs and source:
   giants           Patches/RM_TreeCrowns_Giants.xml gives each of the six day-side giants the crown factors measured
                    from its art (src/RimMandrake/HugeThings/tree_crowns_measured.json, rounded to 0.01), aimed at a
                    ThingDef that exists under src/ with a <plant> node; nothing else.
+  default_crown    inv_tree_crowns' "radius 0.8 x drawn/2" for every tree without its own measured factor (blind look
+                   LOOK-DirectSun-blind_round-1-9c9562): RM_TreeCrown.RadiusFactorDefault is 0.8f, and both ways an
+                   ordinary tree reads its factor (RM_TreeCrownExtension's field initialiser and RadiusFactorOf's
+                   no-extension fallback) read that constant. 0.8 is written here, from the bar, not read from the code.
   plant_only       every RM_TreeCrownExtension in XML under src/ sits on a ThingDef (a def or a patch xpath on ThingDef).
   settings         Creature Behaviors has the canopy rows of design §4.6: treeCanopyShadeEnabled (on),
                    canopyShadeStrength (1), shadeOverlayButton (on), canopyGroundTint (on), renderedCrownShadows (on),
@@ -203,6 +207,29 @@ def check_plant_only(root, rows, fails):
         rows.append("PASS plant_only: %d crown extensions, each on a ThingDef" % n)
 
 
+# The bar's number (inv_tree_crowns: "Its shade disc (radius 0.8 x drawn/2)"), written here and never read from the code.
+BAR_RADIUS_FACTOR = 0.8
+
+
+def check_default_crown(root, rows, fails):
+    math_src = _read(root, CB + "/Source/RM_SunHeatMath.cs")
+    ext_src = _read(root, CB + "/Source/RM_TreeCrownExtension.cs")
+    m = re.findall(r"public const float RadiusFactorDefault = ([0-9.]+)f;", math_src)
+    if len(m) != 1:
+        fails.append("default_crown: RM_SunHeatMath.cs declares RadiusFactorDefault %d times as a float constant, want once"
+                     % len(m))
+    elif abs(float(m[0]) - BAR_RADIUS_FACTOR) > 1e-6:
+        fails.append("default_crown: RadiusFactorDefault is %s, the bar's crown radius factor is %s (every tree but the "
+                     "six giants shades a disc of that factor x drawn/2)" % (m[0], BAR_RADIUS_FACTOR))
+    if not re.search(r"public float crownRadiusFactor = RM_TreeCrown\.RadiusFactorDefault;", ext_src):
+        fails.append("default_crown: RM_TreeCrownExtension.crownRadiusFactor does not start at RM_TreeCrown.RadiusFactorDefault")
+    if not re.search(r"return e != null \? e\.crownRadiusFactor : RM_TreeCrown\.RadiusFactorDefault;", ext_src):
+        fails.append("default_crown: RadiusFactorOf does not fall back to RM_TreeCrown.RadiusFactorDefault for a tree "
+                     "with no extension")
+    rows.append("PASS default_crown: an ordinary tree's crown radius factor is the bar's 0.8" if not any(
+        f.startswith("default_crown") for f in fails) else "FAIL default_crown")
+
+
 def check_settings(root, rows, fails):
     src = _read(root, CB + "/Source/RM_CreatureBehaviorsMod.cs")
     group = re.search(r'Group\(list, "Direct Sun", new\[\] \{([^}]*)\}', src)
@@ -299,12 +326,14 @@ def check_wiring(root, rows, fails):
 # The promises of design/specs/2026-11-26-tree-crowns/boundary.md (boundary_check.py: a test of each name).
 t_no_biome_carries_a_crown_field = check_no_biome_field
 t_the_giants_carry_their_measured_crowns = check_giants
+t_an_ordinary_tree_has_the_bar_crown_radius = check_default_crown
 t_the_extension_sits_on_plant_thingdefs_only = check_plant_only
 t_the_canopy_settings_match_the_design = check_settings
 t_the_grid_casts_crowns_and_clears_on_despawn = check_wiring
 t_the_greatbole_alone_draws_its_shadow_down_sun = check_drawn_shadow
 
-CHECKS = [("no_biome_field", check_no_biome_field), ("giants", check_giants), ("plant_only", check_plant_only),
+CHECKS = [("no_biome_field", check_no_biome_field), ("giants", check_giants),
+          ("default_crown", check_default_crown), ("plant_only", check_plant_only),
           ("settings", check_settings), ("wiring", check_wiring), ("drawn_shadow", check_drawn_shadow)]
 
 
@@ -335,6 +364,8 @@ PLANTS = [
     ("no_biome_field", "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml", "<defName>RM_Pyrelands</defName>",
      "<defName>RM_Pyrelands</defName>\n    <canopyShadeFactor>0.5</canopyShadeFactor>"),
     ("giants", GIANTS_XML, "<crownRadiusFactor>0.97</crownRadiusFactor>", "<crownRadiusFactor>0.8</crownRadiusFactor>"),
+    ("default_crown", CB + "/Source/RM_SunHeatMath.cs", "public const float RadiusFactorDefault = 0.8f;",
+     "public const float RadiusFactorDefault = 0.5f;"),
     # One giant's AddModExtension aimed at a BiomeDef (its Conditional still matches the ThingDef).
     ("plant_only", GIANTS_XML, '<match Class="PatchOperationAddModExtension">\n      <xpath>Defs/ThingDef[defName="RM_Kaddrath"]',
      '<match Class="PatchOperationAddModExtension">\n      <xpath>Defs/BiomeDef[defName="RM_Greentide"]'),
@@ -376,6 +407,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     # Every promise's test runs by default; --only narrows a run by hand.
     promised = (t_no_biome_carries_a_crown_field, t_the_giants_carry_their_measured_crowns,
+                t_an_ordinary_tree_has_the_bar_crown_radius,
                 t_the_extension_sits_on_plant_thingdefs_only, t_the_canopy_settings_match_the_design,
                 t_the_grid_casts_crowns_and_clears_on_despawn, t_the_greatbole_alone_draws_its_shadow_down_sun)
     assert all(fn in dict(CHECKS).values() for fn in promised)

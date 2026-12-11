@@ -1137,11 +1137,13 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 float hcGiant = RM_TreeCrown.Height(16f, 0.79f);
                 RM_SunHeatMath.CrownFootprint(10, 40, hcGiant, 0f, -1f, cot14, 16f, out ox, out oz);
                 Assert(Math.Abs((40f - oz) - 16f) < 1e-3f, "a giant's crown at E 14 lands " + (40f - oz) + " cells away, not the cap 16");
-                // The disc under the crown at E 90: every cell within r of the root, and none beyond. r is the design's
-                // r = k x s / 2 (design §4.2), written here and not read from RM_TreeCrown.Radius, so a wrong kernel
-                // radius moves the cast disc away from it.
-                float r = RM_TreeCrown.RadiusFactorDefault * 4f / 2f;
-                Assert(Math.Abs(RM_TreeCrown.Radius(4f, RM_TreeCrown.RadiusFactorDefault) - r) < 1e-4f, "the crown radius of a 4-cell tree is " + RM_TreeCrown.Radius(4f, RM_TreeCrown.RadiusFactorDefault) + ", want k x s / 2 = " + r);
+                // The disc under the crown at E 90: every cell within r of the root, and none beyond. r is the bar's
+                // r = 0.8 x s / 2 (inv_tree_crowns, design §4.2), with k = 0.8 written here and read neither from
+                // RM_TreeCrown.RadiusFactorDefault nor from RM_TreeCrown.Radius, so a wrong default factor or a wrong
+                // kernel radius moves the cast disc away from it (blind look LOOK-DirectSun-blind_round-1-9c9562).
+                float r = 0.8f * 4f / 2f;
+                Assert(RM_TreeCrown.RadiusFactorDefault == 0.8f, "the default crown radius factor is " + RM_TreeCrown.RadiusFactorDefault + ", the bar's is 0.8");
+                Assert(Math.Abs(RM_TreeCrown.Radius(4f, RM_TreeCrown.RadiusFactorDefault) - r) < 1e-4f, "the crown radius of a 4-cell tree is " + RM_TreeCrown.Radius(4f, RM_TreeCrown.RadiusFactorDefault) + ", want 0.8 x s / 2 = " + r);
                 float[] g = ForestRaster(21, 21, new List<Tree> { new Tree(10, 10, 4f, 4f, 1f) }, 90f, 0f, -1f, true, 1f);
                 for (int z = 0; z < 21; z++)
                     for (int x = 0; x < 21; x++)
