@@ -11,6 +11,13 @@
   ]
  },
  "hash": "5f81f6ef42a3430d",
+ "last_attempt": {
+  "at": "2026-12-11T18:09:19Z",
+  "cases": "did not run: repaired_check_red_from_a_crash, repaired_check_red_on_the_caller_fault",
+  "exit": 0,
+  "out": "repaired_check_red_on_the_caller_fault         expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.39 per CPU (load 19.49, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
+  "results": []
+ },
  "last_run": {
   "at": "2026-12-11T16:10:58Z",
   "cases": "2 planted case(s) ran and came out as planted",
