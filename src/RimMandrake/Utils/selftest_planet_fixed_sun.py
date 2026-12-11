@@ -6,7 +6,9 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
   2. The one shipped PlanetGeometryDef (Ash'karr, RimUtinni) sets <fixedSun>true</fixedSun>.
   3. CreatureBehaviors' RM_PlanetSunGeometry names the def's real full type name, and every field it reflects on
      (AccessTools.Field(geo, "x")) is a field the def declares: a rename on either side would read silently as "no def".
-  4. RM_PlanetSunGeometry.cs is compiled (listed in RM_CreatureBehaviors.csproj).
+  4. RM_PlanetSunGeometry.cs and the sky-light files (RM_TidalSunGlowMath, RM_TidalSunGlowPatch,
+     RM_SunFlareOcclusionPatch, RM_WorldSunPatch) are compiled: each has its own entry in RM_CreatureBehaviors.csproj,
+     outside comments (EnableDefaultCompileItems is false, and CreatureBehaviors still builds without the patch classes).
   5. Every sun resolver takes E and the bearing through RM_PlanetSunGeometry: ShadeGrid.ResolveSun and
      PinnedSun.ResolveGeometry call TrySunAt and no longer hand a biome extension's substellar point to SunGeometry;
      the world-view sun reads RM_PlanetSunGeometry and does no reflection of its own. Each resolver also USES the outputs:
@@ -17,12 +19,14 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      SubstellarPoint's output, not the fallback, to SunGeometry and derives E = 90 - arc.
   7. The map's sky light follows the fixed sun (inv_sky_light, sun_stands_still): RM_TidalSunGlowMath's glow is
      GlowFromElevation(90 - arc) with an arc of cos(lat) x cos(lon), so it depends on the sun's height alone and is the
-     same west and east; the kernel reads no clock. RM_TidalSunGlowPatch is installed as a postfix on
+     same west and east; the kernel reads no clock. ArcDegrees' C# body is read and evaluated on a 5-degree lat/lon grid
+     against acos(cos(lat) x cos(lon)). RM_TidalSunGlowPatch is installed as a postfix on
      GenCelestial.CelestialSunGlow(PlanetTile,int) and, while the tidal lock's patch sits there and the setting is on,
      writes exactly GlowAt(lat, lon, band) over the borrowed lopsided value, with no clock read. Between re-checks the
-     lock test returns its last reading, and it re-reads within 10 s. The sun flare is blacked out while the ray from the
-     world camera toward the sun hits the planet (radius 100, or the renderer's own radius in 50..200). Both settings
-     default on.
+     lock test returns its last reading, and it re-reads within 10 s; it reads the owners of
+     Harmony.GetPatchInfo(target), and `target` is written once. The sun flare is blacked out while the ray from the
+     world camera toward the sun hits the planet (radius 100, or the renderer's own radius in 50..200), and the postfix goes on the renderer's
+     own Update (written once). Both settings default on, and the dusk-band setting defaults to the owner's 12.
      The glow CURVE follows the sun: GlowFromElevation's C# body is read and evaluated from E -90 to 90 (step 0.01). The
      glow stays in [0, 1], rises with E without jumps, reads day (> DayNightThreshold 0.6f, vanilla IsDaytime) at every
      E >= 0.01, never reads day at E <= 0, is 0 at and below the owner's 12-degree twilight band, and is 1 from
@@ -33,7 +37,8 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
 Then each check is shown to fire on a planted defect in a temp copy. selftest_planet_fixed_sun_sky.py replays the six
 defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file, and
 selftest_planet_fixed_sun_glow_curve.py replays the glow-curve defects of blind look LOOK-DirectSun-blind_round-1-6e3ce0,
-and selftest_planet_fixed_sun_flare_lock.py replays the flare and lock-cache defects of LOOK-DirectSun-blind_round-1-9c0175.
+selftest_planet_fixed_sun_flare_lock.py replays the flare and lock-cache defects of LOOK-DirectSun-blind_round-1-9c0175,
+and selftest_planet_fixed_sun_wiring.py replays the compile, wiring and arc defects of LOOK-DirectSun-blind_round-1-386152.
 
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
@@ -60,6 +65,7 @@ GLOW_PATCH = os.path.join(CB, "RM_TidalSunGlowPatch.cs")
 FLARE = os.path.join(CB, "RM_SunFlareOcclusionPatch.cs")
 PINNED_PATCHES = os.path.join(CB, "RM_PinnedSunPatches.cs")
 SETTINGS = os.path.join(CB, "RM_CreatureBehaviorsMod.cs")
+SKY_LIGHT_COMPILED = ("RM_TidalSunGlowMath.cs", "RM_TidalSunGlowPatch.cs", "RM_SunFlareOcclusionPatch.cs", "RM_WorldSunPatch.cs")
 CLOCK = r"\b(?:TicksGame|TicksAbs|TickManager|GenLocalDate|GenDate|GenTicks|DateTime|Time\.time|Rand)\b"
 
 
@@ -137,8 +143,15 @@ def check(files):
         if f not in fields:
             fails.append(f"3 reader: reflects on field {f!r}, which PlanetGeometryDef does not declare")
 
-    if '<Compile Include="RM_PlanetSunGeometry.cs" />' not in re.sub(r"<!--.*?-->", "", files["csproj"], flags=re.S):
+    csproj = re.sub(r"<!--.*?-->", "", files["csproj"], flags=re.S)
+    if '<Compile Include="RM_PlanetSunGeometry.cs" />' not in csproj:
         fails.append("4 csproj: RM_PlanetSunGeometry.cs is not compiled into CreatureBehaviors")
+    # The sky-light files: without an entry the patch class is never built, and CreatureBehaviors still builds without
+    # it, so the borrowed glow stays, the flare shows through the planet, or the world sun is not pinned (blind look
+    # LOOK-DirectSun-blind_round-1-386152).
+    for name in SKY_LIGHT_COMPILED:
+        if not re.search(r'<Compile\s+Include="' + re.escape(name) + r'"\s*/>', csproj):
+            fails.append("4 csproj: sky-light file " + name + " is not compiled into CreatureBehaviors")
 
     for key, meth in (("shade", "ResolveSun"), ("pinned", "ResolveGeometry")):
         body = method_body(files[key], meth)
@@ -224,10 +237,15 @@ def f32(x):
     return struct.unpack("f", struct.pack("f", float(x)))[0]
 
 
+def cs_acos(x):
+    """C#'s Math.Acos: NaN outside [-1, 1] (Python's math.acos raises instead)."""
+    return math.acos(x) if -1.0 <= x <= 1.0 else float("nan")
+
+
 CS_TOKEN = re.compile(r"\s*(?:(\d+\.\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?|\d+(?:[eE][-+]?\d+)?)([fFdD]?)"
                       r"|([A-Za-z_][\w.]*)|(<=|>=|==|!=|&&|\|\||[-+*/<>!(){};=,?:]))")
 CS_FUNCS = {"Math.Sin": "math.sin", "Math.Cos": "math.cos", "Math.Tan": "math.tan", "Math.Sqrt": "math.sqrt",
-            "Math.Abs": "abs", "Math.Min": "min", "Math.Max": "max", "Math.PI": "math.pi"}
+            "Math.Acos": "_acos", "Math.Abs": "abs", "Math.Min": "min", "Math.Max": "max", "Math.PI": "math.pi"}
 CS_TYPES = ("double", "float", "var")
 
 
@@ -316,6 +334,9 @@ def cs_function(body, params, consts):
             take(";")
             return [pad + "return " + e]
         typ = None
+        if t == ("id", "const") and peek(1)[0] == "id" and peek(1)[1] in CS_TYPES:
+            take()
+            t = peek()
         if t[0] == "id" and t[1] in CS_TYPES and peek(1)[0] == "id":
             typ = take()[1]
         n = take()
@@ -332,9 +353,31 @@ def cs_function(body, params, consts):
     if pos[0] != len(toks):
         raise ValueError("text after the body")
     src = "def _fn(%s):\n" % ", ".join(p for p, _ in params) + "\n".join(lines) + "\n"
-    env = {"_f32": f32, "math": math, "__builtins__": {"abs": abs, "min": min, "max": max, "float": float}}
+    env = {"_f32": f32, "_acos": cs_acos, "math": math, "__builtins__": {"abs": abs, "min": min, "max": max, "float": float}}
     exec(src, env)
     return env["_fn"]
+
+
+def arc_value_fails(body):
+    """Clause 7, the arc VALUE: E = 90 - arc is the sun's real height only if ArcDegrees is the great-circle arc
+    acos(cos(lat) x cos(lon)). Its text alone does not say so: a later write to c (blind look
+    LOOK-DirectSun-blind_round-1-386152: `c = c + 0.05;`) moves the terminator ~3 degrees and lights the night side."""
+    try:
+        arc = cs_function(body, [("latDeg", "double"), ("lonDeg", "double")], {})
+        off = []
+        for lat in range(-90, 91, 5):
+            for lon in range(-180, 181, 5):
+                want = math.degrees(math.acos(max(-1.0, min(1.0, math.cos(math.radians(lat)) * math.cos(math.radians(lon))))))
+                got = float(arc(float(lat), float(lon)))
+                if not abs(got - want) <= 1e-6:  # NaN (C#'s Math.Acos outside [-1, 1]) is off too
+                    off.append((lat, lon, want, got))
+    except Exception as e:  # an unreadable body fails closed
+        return ["7 glow arc: cannot evaluate ArcDegrees' body (%s), so the sun's height is unchecked" % e]
+    if off:
+        lat, lon, want, got = off[0]
+        return ["7 glow arc: ArcDegrees(%d, %d) is %r, not the great-circle arc %.4f (%d of 2701 grid tiles off), so the "
+                "light does not follow the sun's real height" % (lat, lon, got, want, len(off))]
+    return []
 
 
 def glow_curve_fails(gm, body):
@@ -396,6 +439,8 @@ def sky_light_fails(files):
             or len(re.findall(r"\blonDeg\b", arc)) != 1 or len(re.findall(r"\blatDeg\b", arc)) != 1:
         fails.append("7 glow: ArcDegrees is not acos(cos(lat) x cos(lon)) with each of lat and lon read once, "
                      "so west and east (or north and south) may differ")
+    if arc is not None:
+        fails += arc_value_fails(arc)
     gfe = re.search(ws("public static float GlowFromElevation(double elevationDeg, float twilightBandDegrees)"), gm)
     body = method_body(gm, "GlowFromElevation")
     if not gfe or body is None:
@@ -415,6 +460,9 @@ def sky_light_fails(files):
                                 " nameof(Postfix_CelestialSunGlow)));"), gp):
         fails.append("7 glow patch: the static constructor does not patch GenCelestial.CelestialSunGlow(PlanetTile,int) "
                      "with Postfix_CelestialSunGlow")
+    if len(re.findall(r"(?<![\w.])target\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", gp)) != 1:
+        fails.append("7 glow patch: `target` is written somewhere other than its one CelestialSunGlow(PlanetTile,int) lookup, "
+                     "so the postfix may go on another method")
     post = method_body(gp, "Postfix_CelestialSunGlow")
     want = ws("{ if (!RM_CreatureBehaviorsSettings.tidalSunGlowByGeometry || !TidalLockActive()) return;"
               " try { if (Find.WorldGrid == null) return; Vector2 longLat = Find.WorldGrid.LongLatOf(tile);"
@@ -434,6 +482,10 @@ def sky_light_fails(files):
         fails.append("7 glow patch: TidalLockActive does not report true exactly while the tidal lock's patch sits on the method")
     # The cached branch answers every call between re-checks (blind look LOOK-DirectSun-blind_round-1-9c0175): it must
     # return the last reading, re-read within 10 s, and nothing else may write the cache.
+    elif not re.search(ws("Patches info = target == null ? null : Harmony.GetPatchInfo(target);"
+                          " if (info != null) { foreach (string owner in info.Owners) {"), lock):
+        fails.append("7 glow patch: TidalLockActive does not read the owners of Harmony.GetPatchInfo(target), "
+                     "so the tidal lock's patch may never be seen")
     elif not re.match(ws("{ int now = Environment.TickCount; if (checkedOnce && now - nextCheckMs < 0) return lockActive;"
                          " bool active = false;"), lock):
         fails.append("7 glow patch: TidalLockActive does not open with `int now = Environment.TickCount; "
@@ -451,6 +503,9 @@ def sky_light_fails(files):
     if not re.search(r"\[StaticConstructorOnStartup\]\s*public\s+static\s+class\s+RM_SunFlareOcclusionPatch\b", fl) \
             or not re.search(ws(".Patch(update, postfix: new HarmonyMethod(typeof(RM_SunFlareOcclusionPatch), nameof(Postfix_Update)));"), fl):
         fails.append("7 flare: RM_SunFlareOcclusionPatch does not install Postfix_Update on the renderer's Update")
+    if not re.search(ws('MethodInfo update = AccessTools.Method(t, "Update");'), fl) \
+            or len(re.findall(r"(?<![\w.])update\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)", fl)) != 1:
+        fails.append("7 flare: `update` is not the renderer's own Update, written once, so the flare postfix may never run")
     fu = method_body(fl, "Postfix_Update") or ""
     # The occluder, the eye and the guard around the ray test decide whether the flare can hide at all (blind look
     # LOOK-DirectSun-blind_round-1-9c0175: a 0.001 radius or a guard that is never true left the flare always on).
@@ -478,6 +533,11 @@ def sky_light_fails(files):
         if not re.search(r"public\s+static\s+bool\s+" + name + r"\s*=\s*true\s*;", st) \
                 or not re.search(ws('Scribe_Values.Look(ref ' + name + ', "' + name + '", true);'), st):
             fails.append("7 settings: " + name + " does not default on (field and Scribe), so a new game keeps the borrowed sky")
+    if not re.search(ws("public static float tidalTwilightBandDegrees = RM_TidalSunGlowMath.DefaultTwilightBandDegrees;"), st) \
+            or not re.search(ws('Scribe_Values.Look(ref tidalTwilightBandDegrees, "tidalTwilightBandDegrees",'
+                                ' RM_TidalSunGlowMath.DefaultTwilightBandDegrees);'), st):
+        fails.append("7 settings: tidalTwilightBandDegrees does not default to RM_TidalSunGlowMath.DefaultTwilightBandDegrees "
+                     "(field and Scribe), so the game's dusk band is not the owner's 12 degrees")
     return fails
 
 
@@ -768,6 +828,22 @@ PLANTS = [
      "lockActive = false; __result = RM_TidalSunGlowMath.GlowAt(", "7 glow patch:"),
     ("flare setting defaults off", "settings", 'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", true);',
      'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", false);', "7 settings: sunFlareHiddenBehindPlanet"),
+    # Blind look LOOK-DirectSun-blind_round-1-386152 (inv_sky_light): compile entries, the lock lookup, the patch targets,
+    # the arc's value and the dusk-band default were unread. selftest_planet_fixed_sun_wiring.py replays these.
+    ("glow patch not compiled", "csproj", '<Compile Include="RM_TidalSunGlowPatch.cs" />', "", "4 csproj: sky-light file RM_TidalSunGlowPatch.cs"),
+    ("glow kernel compile entry commented out", "csproj", '<Compile Include="RM_TidalSunGlowMath.cs" />',
+     '<!-- <Compile Include="RM_TidalSunGlowMath.cs" /> -->', "4 csproj: sky-light file RM_TidalSunGlowMath.cs"),
+    ("flare patch not compiled", "csproj", '<Compile Include="RM_SunFlareOcclusionPatch.cs" />', "", "4 csproj: sky-light file RM_SunFlareOcclusionPatch.cs"),
+    ("world sun patch not compiled", "csproj", '<Compile Include="RM_WorldSunPatch.cs" />', "", "4 csproj: sky-light file RM_WorldSunPatch.cs"),
+    ("lock check reads no patch info", "glow_patch", "target == null ? null : Harmony.GetPatchInfo(target);",
+     "target == null ? null : (Patches)null;", "7 glow patch: TidalLockActive does not read the owners"),
+    ("glow target rewritten", "glow_patch", "if (target == null)\n",
+     "target = AccessTools.Method(typeof(GenCelestial), nameof(GenCelestial.CurCelestialSunGlow));\n                if (target == null)\n",
+     "7 glow patch: `target` is written"),
+    ("flare patches the wrong method", "flare", 'AccessTools.Method(t, "Update")', 'AccessTools.Method(t, "OnDestroy")', "7 flare: `update`"),
+    ("arc shifted after the clamps", "glow_math", "if (c < -1.0) c = -1.0;", "if (c < -1.0) c = -1.0; c = c + 0.05;", "7 glow arc: ArcDegrees"),
+    ("dusk band defaults to 0", "settings", "public static float tidalTwilightBandDegrees = RM_TidalSunGlowMath.DefaultTwilightBandDegrees;",
+     "public static float tidalTwilightBandDegrees = 0f;", "7 settings: tidalTwilightBandDegrees"),
     ("pinned clamp dropped", "pinned", "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);", "Mathf.Max(rawElev, -90f);",
      "8 pinned: ResolveGeometry does not clamp"),
     ("pinned clamp to the wrong bound", "pinned", "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);",
