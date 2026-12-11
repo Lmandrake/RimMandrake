@@ -154,8 +154,11 @@ class RangeTests(unittest.TestCase):
         for bad in [None, dict(out, state='UNRUN'), dict(out, fingerprint='stale'), dict(out, saved={}),
                     dict(out, scenes={'quiet': out['scenes']['quiet']})]:
             self.assertNotEqual(R.record_reading(bad, spec(), 'hash')['state'], 'OK')
-        out['scenes']['quiet']['readings'].pop('b')
-        self.assertNotEqual(R.record_reading(out, spec(), 'hash')['state'], 'OK')
+        for scene, bar in (('quiet', 'b'), ('burn', 'c')):
+            with self.subTest(scene=scene, bar=bar):
+                incomplete = copy.deepcopy(out)
+                incomplete['scenes'][scene]['readings'].pop(bar)
+                self.assertEqual(R.record_reading(incomplete, spec(), 'hash')['state'], 'REFUSED')
 
     def test_saved_range_is_not_staged_again(self):
         previous = R.rehearse(Game(), spec(), 'same')

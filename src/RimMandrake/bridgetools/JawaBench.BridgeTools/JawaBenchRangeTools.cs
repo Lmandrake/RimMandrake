@@ -105,7 +105,8 @@ namespace JawaBench.BridgeTools
                     }
                     else if (action != "read") return Fail("action must be arm, read, renew or release");
                     return new { success = rangeFault == null, fault = rangeFault, timePinned = RangeActive && rangeTimeOn,
-                        temperaturePinned = RangeActive && rangeTemperatureOn, absoluteTick = rangeAbsolute,
+                        temperaturePinned = RangeActive && rangeTemperatureOn && ReferenceEquals(rangeTemperature, Find.CurrentMap?.mapTemperature),
+                        absoluteTick = rangeAbsolute,
                         outdoorTemperature = rangeDegrees, expiresUtc = rangeUntil.ToString("O") };
                 }
             });
