@@ -138,9 +138,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "7d44f797bfd093e25eb6b3b5c2c70af800084fde",
-      "at": "2026-12-11T19:49:52Z",
-      "why": "in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)",
+      "commit": "d20c2bbeb16f69b9ac5bf5e7732b9edb7d78b225",
+      "at": "2026-12-11T20:13:51Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.2.0"
     }
   }
