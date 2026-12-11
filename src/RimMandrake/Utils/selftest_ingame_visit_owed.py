@@ -22,7 +22,7 @@ os.environ.update({
     "RM_PIPELINE_PAUSE_FILE": str(TMP / "pause.json"), "RM_RUN_VOIDS_FILE": str(TMP / "voids.json"),
     "RIMFLOW_LEDGER": str(TMP / "ledger.jsonl"), "RIMFLOW_DRIVER_LOCK": str(TMP / "ArchBig.json"),
     "RM_INSTANCES_ROOT": str(TMP / "instances"), "RM_GAME_INSTANCE": "a", "RM_GAME_INSTANCES": "a,b",
-    "RM_HOST": "archmagi",
+    "RM_HOST": "archmagi", "RM_DISPATCHER_STATE": str(TMP / "dispatcher"),
 })
 os.environ.pop("METRONOME_DEADLINE", None)
 os.environ.pop("RM_OPS_WATCH_RULES", None)
@@ -477,6 +477,48 @@ def t_slot_queue_is_driven():
           % ((s.get("x") or {}).get("state"), s.get("v")))
 
 
+def t_remote_driver_is_busy():
+    """2026-12-10 8:54 PM PST: FlowWorks visit 3 owed 3 bridge checks while its driver
+    rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1796960248 ran on SteveDesktop (active since 7:38 PM
+    PST, named in the row's live list and waits_on; `maturation_dispatch status` read it "[on stevedesktop: not read
+    from here]"). This machine's systemd never holds a run on another host, so the alarm read the unit as not found and
+    rang "no driver" at 34 min, reopening OPS_INGAME_VISIT_DRIVE_DPOF. A dispatch-named unit whose run record here puts
+    it on another host, still launching or running, is that host's run: the dispatch tick read it live through its host
+    (detached_helper.live_status); the alarm takes that reading and runs no ssh in the sense beat."""
+    import detached_helper as DH
+    # run records live under RM_DISPATCHER_STATE (doorbell.state_dir), set to TMP above: a first draft of this test
+    # wrote and deleted the live driver's own record there (2026-12-10 8:55 PM PST), so it refuses any folder outside TMP
+    if not os.path.realpath(DH.runs_dir()).startswith(os.path.realpath(str(TMP)) + os.sep):
+        raise AssertionError("run records outside the test's temp folder: %s" % DH.runs_dir())
+    unit = "rm-detached-bench-selftest-flowworks-in-game-visit-remote"
+    run = subprocess.run
+    asked = []
+
+    def probe(cmd, **kw):
+        asked.append(cmd[0])
+        if cmd[0] == "systemctl":
+            return subprocess.CompletedProcess(cmd, 0, "inactive\n", "")
+        if cmd[0] == "ssh":
+            raise AssertionError("the alarm ran ssh in the sense beat")
+        return run(cmd, **kw)
+
+    for host, status, expected in (("stevedesktop", "running", "busy"), ("stevedesktop", "launching", "busy"),
+                                   ("stevedesktop", "finished", "waiting"), (None, "running", "waiting")):
+        rd = dispatch()
+        rd["mods"]["FlowWorks"].update(decision="live", live=[unit], waits_on=unit)
+        write(READING, rd)
+        DH.write_record(dict({"unit": unit, "item": "RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_THREE_RUN_THREE",
+                              "status": status, "at": NOW - 600}, **({"host": host, "remote": True} if host else {})))
+        del asked[:]
+        with patch.object(subprocess, "run", side_effect=probe):
+            p = point()
+        got = state(p) or p.get("m")
+        check(got == expected and (expected != "busy" or p.get("v") == 0) and "ssh" not in asked,
+              "remote-driver-is-busy: a %s run record on %s, expected %s, got %s (asked %s)"
+              % (status, host or "this machine", expected, got, sorted(set(asked))))
+    os.remove(DH.record_path(unit))
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -484,6 +526,10 @@ def main():
     t_live_pipeline_visit_is_busy()
     t_zero_token_rerun_wait_is_busy()
     t_visit_writer_wait_is_busy()
+    try:
+        t_remote_driver_is_busy()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "t_remote_driver_is_busy raised %s: %s" % (type(e).__name__, e))
     try:
         t_planned_stop_is_quiet()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest

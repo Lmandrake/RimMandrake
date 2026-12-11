@@ -3960,10 +3960,25 @@ def planned_stop(rd, mod):
     return str(row.get("why") or row.get("klass")) if row.get("klass") in ("planned", "held") else ""
 
 
+def far_run(unit):
+    """True when this machine's run record puts `unit` on another host, still launching or running: that host's run,
+    which this machine's systemd never holds. The dispatch tick named it live after reading it through its host
+    (detached_helper.live_status, which copies a host's end into the record), so the sense beat runs no ssh. An
+    unreadable or absent record is False: the unit is then probed here as before. (FlowWorks visit 3, 2026-12-10: the
+    driver ran on SteveDesktop and the alarm rang "no driver" at 34 min.)"""
+    import detached_helper as DH
+    try:
+        rec = DH.read_record(unit, create=False)
+    except Exception:  # noqa: BLE001 - no record read: the local probe decides, as before
+        return False
+    return isinstance(rec, dict) and bool(rec.get("host")) and rec.get("status") in ("launching", "running")
+
+
 def ingame_visit_owed(now, rd, last, rules):
     """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
     planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
-    by the tick: with nothing else waiting it reads 0 `queued`."""
+    by the tick: with nothing else waiting it reads 0 `queued`. A named unit that runs on another host (`far_run`) is
+    a driver."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
     if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
@@ -4043,7 +4058,7 @@ def ingame_visit_owed(now, rd, last, rules):
         if live:
             import role_launch
             import run_alive
-            lives = {name: run_alive.unit_fact(role_launch.unit_state(name, runner=probe))
+            lives = {name: "active" if far_run(name) else run_alive.unit_fact(role_launch.unit_state(name, runner=probe))
                      for name in live if isinstance(name, str) and name}
             if "active" in lives.values():
                 del waiting[mod]

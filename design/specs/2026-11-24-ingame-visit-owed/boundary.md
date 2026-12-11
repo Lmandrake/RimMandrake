@@ -1,7 +1,7 @@
 # BOUNDARY: an in-game visit owed a driver
 
-Code: `ingame_testq` in `src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation` and
-`ingame_visit_owed` in `src/RimMandrake/Utils/ops_watch.py`, and the target in
+Code: `ingame_testq` in `src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation`,
+`far_run` and `ingame_visit_owed` in `src/RimMandrake/Utils/ops_watch.py`, and the target in
 `src/RimMandrake/Utils/ops_watch_rules.json`.
 Item: `RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN`.
 
@@ -29,6 +29,12 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   The dispatch row names the unit in its live list (an in-game run) or in its waits_on (a run that the visit gate waits
   on: a zero-token certificate rerun or deploy, or a writer of the mod's files that is placed on no mod, such as a fast
   add). Confirmed dead units leave the visit uncovered. An unreadable unit or occupancy reads UNMEASURED.
+- **remote-driver-is-busy.** A dispatch-named unit (live list or waits_on) whose run record on this machine puts it on
+  another host (`host` set) and still reads `launching` or `running` covers its visit: the dispatch tick named it live
+  after reading it through its host (`detached_helper.live_status`), and this machine's systemd never holds it. The
+  sense beat runs no ssh. A record that reads an end (a host's end copied back) or names no host leaves the local probe
+  to decide, as in `live-pipeline-visit-is-busy`. Why: FlowWorks visit 3 owed 3 bridge checks on 2026-12-10 while its
+  driver ran on SteveDesktop from 7:38 PM PST, and the alarm rang "no driver" at 34 min.
 - **planned-stop-is-quiet.** A visit whose dispatch row carries a planned stop reads like a held visit: measured zero
   `quiet` when nothing else waits. A planned stop is the pipeline's pause of all or of the mod (`pipeline_paused`,
   klass `planned`) or `pipe off` (klass `held`). Any other stop, an owner card included, still waits. A paused mod
