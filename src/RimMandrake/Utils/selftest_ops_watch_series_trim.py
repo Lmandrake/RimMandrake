@@ -108,6 +108,49 @@ finally:
 check("a failed trim read keeps every row", ages(p) == [30.0, 1.0, 0.0], ages(p))
 check("a failed trim leaves no temp file", sorted(x.name for x in p.parent.iterdir()) == [p.name],
       sorted(x.name for x in p.parent.iterdir()))
+# Fail after a kept row reaches the temporary copy.
+p = seed([30.0, 2.0, 1.0])
+interrupted = []
+
+
+class InterruptedTrim:
+    def __init__(self, f):
+        self.f = f
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.f.close()
+
+    def readline(self):
+        return self.f.readline()
+
+    def seek(self, offset):
+        return self.f.seek(offset)
+
+    def __iter__(self):
+        yield next(self.f)
+        yield next(self.f)
+        interrupted.append(True)
+        raise OSError(errno.EIO, "trim read interrupted")
+
+
+def interrupted_open(f, mode="r", *a, **k):
+    opened = real_open(f, mode, *a, **k)
+    if str(f) == str(p) and mode == "rb" and k.get("buffering") is None:
+        return InterruptedTrim(opened)
+    return opened
+
+
+OW.open = interrupted_open
+try:
+    one_pass()
+finally:
+    del OW.open
+check("a partial trim read keeps every row", interrupted and ages(p) == [30.0, 2.0, 1.0, 0.0], ages(p))
+check("a partial trim leaves no temp file", sorted(x.name for x in p.parent.iterdir()) == [p.name])
+
 shutil.rmtree(_TMP, ignore_errors=True)
 print("\n%d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

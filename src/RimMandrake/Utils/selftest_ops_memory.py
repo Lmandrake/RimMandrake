@@ -272,6 +272,13 @@ md = om.render(mem, 1)
 ok("- empty (whole family) blind: no rows" in md and "- empty: BLIND, no rows" in md and "- t: 1 normal" in md,
    "no rows: an empty family is blind on the page")
 
+# A successful but empty export also leaves the whole generation blind.
+write([])
+out_empty = Path(TMP) / "out_empty"
+om.publish(om.build(NOW, ["t", "empty"], RULES, VM.get), out_empty)
+good, why = om.check(out_empty, NOW + 60)
+ok(not good and why.startswith("blind"), "no rows: check refuses an entirely blind store (%s)" % why)
+
 # 16c. the newest row is UNMEASURED after a healthy week: blind now, not a fresh-looking normal (review r1 of the
 # VM wiring: the old reading kept the previous measurement and coverage and the key vanished from the page)
 rows = grid(lambda t: 50.0)

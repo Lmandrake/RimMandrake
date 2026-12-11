@@ -71,6 +71,10 @@ check("shared: the pass's own events are used and no ledger is read", reads == [
 check("shared: the readings are the same as when it reads itself",
       {k: v["v"] for k, v in shared.items()} == {k: v["v"] for k, v in alone.items()}, (shared, alone))
 
+empty = process({"events": []})
+check("shared empty: no ledger reread and zero bridge hours",
+      not reads and empty["process.bridge_h_24h"]["v"] == empty["process.bridge_h_7d"]["v"] == 0, (reads, empty))
+
 FakeModel.fail = True
 failed = process({})
 check("failed: an unreadable ledger leaves the bridge hours UNMEASURED with the cause",

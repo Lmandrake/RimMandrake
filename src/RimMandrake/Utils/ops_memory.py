@@ -613,6 +613,12 @@ def publish(mem, outdir=None, names=()):
     return gen, md
 
 
+def no_family_rows(mem):
+    families = mem.get("families") or {}
+    blind = mem.get("blind_families") or {}
+    return bool(families) and all(fam in blind for fam in families)
+
+
 def check(outdir=None, now=None, max_age_min=MAX_AGE_MIN):
     """-> (ok, why). One generation in both files, written within max_age_min."""
     d = Path(outdir) if outdir else out_dir()
@@ -629,6 +635,8 @@ def check(outdir=None, now=None, max_age_min=MAX_AGE_MIN):
         return False, "blind: generation %s could not read VictoriaMetrics (%s)" % (g_md, j["store_error"])
     if (j.get("ingest") or {}).get("error"):
         return False, "blind: generation %s lacks the pass that ran (%s)" % (g_md, j["ingest"]["error"])
+    if no_family_rows(j):
+        return False, "blind: generation %s holds no ops_watch rows in VictoriaMetrics" % g_md
     age = (now - float(j.get("written_at", 0))) / 60.0
     if age > max_age_min:
         return False, "stale: generation %s written %.0f min ago (limit %.0f)" % (g_md, age, max_age_min)
@@ -663,7 +671,7 @@ def main(argv=None):
         if (mem.get("ingest") or {}).get("error"):
             print("ops_memory: INGEST BLIND: " + mem["ingest"]["error"])
             return 1
-        if not mem.get("store_error") and len(mem.get("blind_families") or {}) == len(mem["families"]):
+        if not mem.get("store_error") and no_family_rows(mem):
             print("ops_memory: VictoriaMetrics holds no ops_watch rows at all: is telemetryd ingesting?")
             return 1
         return 1 if mem.get("store_error") else 0

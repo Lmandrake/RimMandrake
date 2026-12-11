@@ -590,6 +590,9 @@ def test_census_forms():
                       ('def f(q):\n    act(do="alarm", kind=g(q))\n', "a call"),
                       ('def f(a):\n    act(do="alarm", kind="%s" % a)\n', "a format with no literal")):
         check("the census fails loudly on " + name, AC.of_source(src)[1], src)
+    src = 'def f(left, right):\n    act(do="alarm", kind=f"{left}.{right}")\n'
+    k, bad = AC.of_source(src)
+    check("the census rejects a dynamic kind joined only by punctuation", not k and bad, (k, bad))
     for src, name in (('import incident as IN\ndef f(q):\n    IN.signal({}, q["kind"], "w", 1)\n', "a signal it cannot name"),
                       ('def f(x):\n    sig = getattr(x, "alarm_signal", None)\n    sig(g(x))\n', "a record it cannot name")):
         check("the census fails loudly on " + name, AC.of_source(src)[1], src)

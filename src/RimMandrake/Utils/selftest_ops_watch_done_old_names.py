@@ -73,6 +73,11 @@ check("fewer: a second pass stats only the files that are not old", sorted(set(s
 cache = json.loads((OW.ops_dir() / "done_old_cache.json").read_text())
 check("memory: the 40 old names are kept, and not the recent ones", sorted(cache) == ["old%02d.json" % i for i in range(40)], sorted(cache)[:5])
 
+wider_ids, wider_bad, wider_stats = done(NOW - 21 * DAY)
+check("wider nonzero: cached records now inside the window are returned",
+      wider_ids == ["old%02d.json" % i for i in range(10, -1, -1)] + ["edge.json", "new1.json", "new2.json"]
+      and wider_bad == ["torn.json"], (wider_ids, wider_bad, wider_stats))
+
 wide_ids, wide_bad, wide_stats = done(0)
 check("wider: since 0 reads every record again", len(wide_stats) >= 43 and len(wide_ids) == 43, (len(wide_stats), len(wide_ids)))
 check("wider: and leaves the memory as it was", json.loads((OW.ops_dir() / "done_old_cache.json").read_text()) == cache)

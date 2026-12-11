@@ -257,7 +257,7 @@ def forwarded_literals(tree, fns):
                 out += values(n.args[FORWARDERS[_callee(n)]], tree, fns)
             except Unresolved:
                 pass
-    return [k for k in out if k.replace(WILD, "").strip(":")]
+    return [k for k in out if k.replace(WILD, "").strip(".:_")]
 
 
 def of_source(src, where="<source>", sibling=None):
@@ -274,7 +274,7 @@ def of_source(src, where="<source>", sibling=None):
             bad.append("%s:%d %s" % (where, node.lineno, e))
             continue
         for k in got:
-            if k.replace(WILD, "").strip(":"):
+            if k.replace(WILD, "").strip(".:_"):
                 kinds.add(k)
             else:
                 bad.append("%s:%d no literal in %r" % (where, node.lineno, k))

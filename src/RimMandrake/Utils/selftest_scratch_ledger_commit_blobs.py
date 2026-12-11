@@ -62,6 +62,7 @@ try:
     root = sh("git", "rev-parse", "HEAD")
     LINES = "".join('{"n":%d}\n' % i for i in range(1, 6))
     tip = commit(root, {LED: LINES, OTHER: '{"o":1}\n'}, "main holds five lines")
+    next_tip = commit(root, {LED: '{"n":1}\n{"n":2}\n'}, "new tip drops lines 3 to 5")
     same = commit(root, {LED: LINES}, "a re-made close: the tip's own bytes")
     held1 = commit(root, {LED: '{"n":2}\n{"n":4}\n'}, "two of the five lines")
     held2 = commit(root, {LED: '{"n":1}\n{"n":5}\n'}, "two others")
@@ -91,6 +92,8 @@ try:
     sc.forget_tip_lines()
     del reads[:]
     check(ok(held2) is True and len(reads) == 2, "forgotten: the tip's blob is read again after forget_tip_lines (%d)" % len(reads))
+    check(sc.ledger_commit_on_mirror(REPO, held2, next_tip) is False,
+          "changed tip: the old cached shard cannot prove lines held by the new tip")
     check(ok(new) is False, "new: a line the tip lacks is work")
     check(ok(elsewhere) is False, "absent: a shard the tip lacks is work")
     check(ok(code) is False, "absent: a commit that touches another path is work")

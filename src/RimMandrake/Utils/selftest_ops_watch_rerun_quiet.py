@@ -91,7 +91,7 @@ check("listed: a known-red list entry reads the ledger (its item's state decides
 
 G2 = [grp("aaaaaa", T1 + ["src/x/selftest_new.py"]), grp("bbbbbb", T2)]
 line, reads, reruns = one_pass(G2, {"testing.red_aaaaaa": "green", "testing.red_bbbbbb": "red"}, recorded=G)
-check("changed: a group whose tests changed since its verdict reruns", reads == 1 and len(reruns) == 1, (reads, reruns))
+check("changed: a group whose tests changed since its verdict reruns", reads == 1 and reruns == [G2[0]["tests"]], (reads, reruns))
 
 print("\n%d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)
