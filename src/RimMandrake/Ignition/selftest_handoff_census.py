@@ -31,6 +31,11 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
     (chanceToStartFire) and vanilla's Spark start a fire; and a tenant's code is what its Source/*.csproj compiles (a
     source linked from _Shared, a compiled file in a folder named Scenario) as well as its folder
     (selftest_handoff_census_effecter_spark_compile_set.py plants these);
+  - a tenant that compiles against Ignition and calls Ignition's own producers (its column draw, its incoming fire or fire
+    jobs, its blast show or soot coat, its lung condition) makes that effect a second time; a hediff given where a tenant
+    reads Ignition's smoke is a lung condition; a floor charred where a blast is read is blast soot; vanilla smoke found by
+    comparing defNames is smoke; and a reference to one member of a class reaches a producer only when that member makes it
+    (selftest_handoff_census_tenant_calls_ignition.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -170,9 +175,17 @@ EFFECTS = [
 # Smoke a player sees: the vanilla smoke fleck or mote, or vanilla smoke gas (GasUtility.AddGas with GasType.BlindSmoke).
 SMOKE_API = (r"FleckMaker\.ThrowSmoke|FleckDefOf\.Smoke\b|FleckDefOf\.SmokeGlow\b|ThingDefOf\.Mote_Smoke\b"
              r"|GasType\.BlindSmoke\b|ThingDefOf\.Gas_Smoke\b")
-# the same vanilla smoke fetched by its defName
+# the same vanilla smoke fetched by its defName, or found by comparing defNames (judge look LOOK-Ignition-blind_round-1-96c5c9:
+# Explosive Knockback throwing the fleck that 'AllDefsListForReading.Find(d => d.defName == "Smoke")' found read PASS): a
+# defName compared with a vanilla smoke def's name, or searched for a part of one (a defName that merely holds the word, such
+# as the hediff RM_SmokeInhalation, is not smoke)
+SMOKE_NAMES = r"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)"
 SMOKE_BY_NAME = (r"(?:DefDatabase\s*<\s*(?:FleckDef|ThingDef)\s*>\s*\.\s*GetNamed\w*|\b(?:FleckDef|ThingDef)\s*\.\s*Named\w*)"
-                 r"\s*\(\s*\"(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke)\"")
+                 r"\s*\(\s*\"" + SMOKE_NAMES + r"\""
+                 r"|\bdefName\s*(?:==|\.\s*Equals\s*\()\s*\"" + SMOKE_NAMES + r"\""
+                 r"|\"" + SMOKE_NAMES + r"\"\s*(?:==\s*[\w.?]*\bdefName\b|\.\s*Equals\s*\(\s*[\w.?]*\bdefName\b)"
+                 r"|\bdefName\s*(?:\.\s*ToLower\w*\s*\(\s*\)\s*)?\.\s*(?:StartsWith|EndsWith|Contains|IndexOf)\s*\(\s*"
+                 r"\"(?i:smoke|smokeglow|mote_smoke|gas_smoke|mote_|gas_)\"")
 # smoke drawn from code (judge look LOOK-Ignition-blind_round-1-04c1b6): a string in code that names a smoke texture, a path
 # with "smoke" in it or vanilla's gas cloud (Things/Gas/), however the code draws it (a mesh, a graphic, a const field)
 SMOKE_TEX = r"\"[^\"\n]*/[^\"\n]*(?i:smoke)[^\"\n]*\"|\"Things/Gas/[^\"\n]*\""
@@ -201,8 +214,13 @@ FLAME_START = (r"\bTryAttachFire\s*\(|\bDamageDefOf\s*\.\s*Flame\b"
 CHANCE_FIRE = r"\bchanceToStartFire\s*[:=](?!=)(?!\s*0*(?:\.0*)?[fFdDmM]?\s*[,)};\n])\s*[^,)};\s][^,)};\n]*"
 SPARK = (r"\bThingDefOf\s*\.\s*Spark\b|\btypeof\s*\(\s*Spark\s*\)|\bnew\s+Spark\b"
          r"|(?:DefDatabase\s*<\s*ThingDef\s*>\s*\.\s*GetNamed\w*|\bThingDef\s*\.\s*Named\w*)\s*\(\s*\"Spark\"\s*[,)]")
+# Ignition's own fire starts, called from a tenant (judge look LOOK-Ignition-blind_round-1-96c5c9: a Pyrelands 'Light pyre'
+# gizmo calling RM_IgnitionIncomingFire.TryStart read PASS): its incoming-fire contract, and its light-fire and burning-rag
+# jobs, by name or by RM_FireOrders
+IGN_FIRE_START = (r"\bRM_IgnitionIncomingFire\s*\.\s*TryStart\b|\"(?:RM_IgnitionLightFire|RM_ThrowBurningRag)\""
+                  r"|\bRM_FireOrders\s*\.\s*(?:LightFire|ThrowRag)\b")
 FIRE_START = (r"\bTryStartFireIn\(|" + IGNITE_JOB + r"|\bTryIgnite\(|\bSubmitFireAttempt\(|" + FLAME_START +
-              "|" + CHANCE_FIRE + "|" + SPARK +
+              "|" + CHANCE_FIRE + "|" + SPARK + "|" + IGN_FIRE_START +
               r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?(?:" + FIRE_DEF + ")")
 # a job of the tenant's own that vanilla's Ignite driver runs starts a fire (JobDef driverClass)
 IGNITE_DRIVER = r"^(?:RimWorld\.)?JobDriver_Ignite$"
@@ -235,9 +253,17 @@ LUNG_XML = r">\s*(?:%s)\s*</" % VANILLA_LUNG
 # where it reads smoke gas, gives a lung condition whatever the hediff's def says; so does a hediff giver aimed at a lung
 HEDIFF_GIVE = r"\.AddHediff\s*\(|\bHediffMaker\s*\.\s*MakeHediff\s*\(|\bHealthUtility\s*\.\s*AdjustSeverity\s*\("
 LUNG_PART = r"\bBodyPartDefOf\s*\.\s*Lung\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"Lung\"|\bBodyPartTagDefOf\s*\.\s*BreathingSource\b"
-SMOKE_GAS_READ = r"\bGasType\s*\.\s*BlindSmoke\b|\bThingDefOf\s*\.\s*Gas_Smoke\b"
+# smoke read where a hediff is given: vanilla smoke gas, or Ignition's own smoke field read by a tenant that compiles
+# against Ignition (judge look LOOK-Ignition-blind_round-1-96c5c9: a Pyrelands 'ash cough' given where SmokeHeadAt is high
+# read PASS)
+IGN_SMOKE_READ = (r"\bSmokeHeadAt\s*\(|\bSmokeWordAt\s*\("
+                  r"|\bsmoke(?:Head|Overhead|UnderDeck|RoofLayer|Material)\b")
+SMOKE_GAS_READ = r"\bGasType\s*\.\s*BlindSmoke\b|\bThingDefOf\s*\.\s*Gas_Smoke\b|" + IGN_SMOKE_READ
 LUNG_PART_XML = r"<partsToAffect>(?:(?!</partsToAffect>)[\s\S])*<li>\s*Lung\s*</li>"
-LUNG_GIVEN = [("cs_all", (HEDIFF_GIVE, LUNG_PART)), ("cs_all", (HEDIFF_GIVE, SMOKE_GAS_READ)), ("xml", LUNG_PART_XML)]
+# Ignition's own lung condition given by a tenant's code is a second producer of it
+IGN_LUNG_NAME = r"\"RM_SmokeInhalation\""
+LUNG_GIVEN = [("cs_all", (HEDIFF_GIVE, LUNG_PART)), ("cs_all", (HEDIFF_GIVE, SMOKE_GAS_READ)), ("xml", LUNG_PART_XML),
+              ("reach", (SMOKE_GAS_READ, (HEDIFF_GIVE,), False)), ("cs_all", (HEDIFF_GIVE, IGN_LUNG_NAME))]
 # Blast soot laid as filth: a filth whose name reads soot (the crater and scorch scars do not)
 SOOT_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?:soot|grime|grimy|blacken|smudge|charr))"
 # A smoke def of the tenant's own: a FleckDef or ThingDef that wears a smoke texture or is named smoke (or inherits from one)
@@ -278,6 +304,17 @@ EXPLOSION_READ = (r"\bExplosion\b|\bGenExplosion\b|\bExplosion(?:Start|AffectCel
 # paint: a thing's paint or colour, or a terrain colour (SetColor and the DrawColor setter: judge look
 # LOOK-Ignition-blind_round-1-04c1b6)
 PAINT = r"\.ChangePaint\(|\bSetTerrainColor\(|\.SetColor\s*\(|\.DrawColor\s*=(?![=>])"
+# a floor charred (judge look LOOK-Ignition-blind_round-1-96c5c9: an Explosive Knockback ExplosionAffectCell postfix calling
+# terrainGrid.Notify_TerrainBurned read PASS; scenes.json sc_each_effect_once: "the pad wears Ignition's soot and no other
+# charring"): vanilla's burn of a cell to its burnedDef, a terrain set to a burnedDef, or a burned TerrainDef fetched. A
+# terrain set to anything else (staging Soil in a proof) is no charring.
+FLOOR_BURN = (r"\bNotify_TerrainBurned\s*\(|\.\s*burnedDef\b|\bTerrainDefOf\s*\.\s*Burned\w*"
+              r"|\b(?:GetNamed\w*|Named\w*)\s*\(\s*\"Burned\w*\"")
+# Ignition's own producers, called from a tenant that compiles against Ignition (judge look LOOK-Ignition-blind_round-1-96c5c9:
+# a Pyrelands map component calling RM_IgnitionDraw.Column over every fire read PASS): each draws or lays the effect again
+IGN_BLAST_SHOW = r"\b(?:SubmitBlast|ReplayLastHotBlast|ShowBlastSmoke)\s*\("
+IGN_SOOT_LAY = r"\bLaySoot\s*\("
+IGN_COLUMN_DRAW = r"\bRM_IgnitionDraw\s*\.\s*Column\b"
 EXPLOSION_SMOKE_XML = (r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
                        # the smoke a blast leaves (judge look LOOK-Ignition-blind_round-1-cfc007): smoke gas, or a smoke
                        # thing spawned before or after it, set in a projectile, an explosive comp, a DamageDef or a patch
@@ -300,14 +337,17 @@ PRODUCER_APIS = {
         ("Pyrelands", "own_smoke", (EXPLOSION_READ,)),
         ("Pyrelands", "reach", (EXPLOSION_READ, (SMOKE_ANY,), False)),
         ("Pyrelands", "reach", (EXPLOSION_READ, ("OWN_SMOKE",), False)),
-    ] + [(m, "explosion_smoke_xml", ()) for m in TENANTS],
+    ] + [(m, "explosion_smoke_xml", ()) for m in TENANTS] + [(m, "cs", IGN_BLAST_SHOW) for m in TENANTS],
     "blast soot on walls, doors, furniture and floors": [
         ("ExplosiveKnockback", "cs", PAINT),
+        ("ExplosiveKnockback", "cs", FLOOR_BURN),
         ("ExplosiveKnockback", "def", SOOT_FILTH),
         ("Pyrelands", "cs_all", (PAINT, EXPLOSION_READ)),
+        ("Pyrelands", "cs_all", (FLOOR_BURN, EXPLOSION_READ)),
         ("Pyrelands", "reach", (EXPLOSION_READ, (PAINT,), False)),
+        ("Pyrelands", "reach", (EXPLOSION_READ, (FLOOR_BURN,), False)),
         ("Pyrelands", "def_used_with", (SOOT_FILTH, (EXPLOSION_READ,))),
-    ],
+    ] + [(m, "cs", IGN_SOOT_LAY) for m in TENANTS],
     "blast soot on pawns": [
         ("ExplosiveKnockback", "def", SOOT_HEDIFF),
         # whatever its name: a hediff that draws on the pawn's body is a visible blackening
@@ -336,7 +376,7 @@ PRODUCER_APIS = {
         (m, kind, pattern) for m in ("EnvironmentalHazards",) + TENANTS
         for kind, pattern in (("cs_all", (SMOKE_ANY, FIRE_READ)), ("own_smoke", (FIRE_READ,)),
                               ("reach", (FIRE_READ, (SMOKE_ANY,), False)),
-                              ("reach", (FIRE_READ, ("OWN_SMOKE",), False)))
+                              ("reach", (FIRE_READ, ("OWN_SMOKE",), False)), ("cs", IGN_COLUMN_DRAW))
     ],
 }
 
@@ -726,6 +766,34 @@ def _reach(mod_dir: Path, hook: str, body_all: tuple, jobs: bool) -> list[tuple[
         for name, body in _class_slices(code):
             if all(re.search(p, body) for p in pats):
                 homes.setdefault(name, (rel, body))
+    # A reference 'Class.Member' to a method of the class counts only when that method, or a method of the same class it
+    # calls, holds every body regex (judge look LOOK-Ignition-blind_round-1-96c5c9: a gizmo showing
+    # PyrelandsIgnitionBridge.BurnTickFromIgnition read as an order to light a fire, because the bridge's
+    # SubmitAnimalFireAttempt starts one). Any other reference to the class (a type, a new, a field or property) counts.
+    members = {}
+    for cls, (_, body) in homes.items():
+        meths = {}
+        for o, c, kind, name in _blocks(body):
+            if kind == "method":
+                meths[name] = meths.get(name, "") + body[o:c]
+        live = {n for n, b in meths.items() if all(re.search(p, b) for p in pats)}
+        grew = True
+        while grew:
+            grew = False
+            for n, b in meths.items():
+                if n not in live and any(re.search(r"\b%s\s*\(" % re.escape(m), b) for m in live):
+                    live.add(n)
+                    grew = True
+        members[cls] = (set(meths), live)
+
+    def reaches(cls: str, word: str, text: str) -> bool:
+        if word != cls:
+            return bool(re.search(r"\b%s\b" % re.escape(word), text))
+        meths, live = members[cls]
+        for m in re.finditer(r"\b%s\b(\s*\.\s*(\w+))?" % re.escape(cls), text):
+            if not m.group(2) or m.group(2) not in meths or m.group(2) in live:
+                return True
+        return False
     named = {name: [name] for name in homes}
     if jobs:
         for code in _mod_code(mod_dir, ".xml").values():
@@ -742,7 +810,7 @@ def _reach(mod_dir: Path, hook: str, body_all: tuple, jobs: bool) -> list[tuple[
             if not h:
                 continue
             for word in named[cls]:
-                if re.search(r"\b%s\b" % re.escape(word), outside):
+                if reaches(cls, word, outside):
                     via = word if word == cls else "JobDef %s (driver %s)" % (word, cls)
                     hits.append((rel, "%s -> %s in %s" % (h.group(0), via, home)))
                     break
