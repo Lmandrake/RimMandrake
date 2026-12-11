@@ -84,7 +84,13 @@ NEVER_TRANSIENT = re.compile(r"finish step never ran")
 # returns its clone, which the next launch reuses without that check; the pool's own alarm (disk.pool_breach) owns a pool
 # that never frees (RIMMANDRAKE_UNBLOCK_PYRE_VISIT_SIX_HELD_BY_AN_ART_PICK_THAT_IS_HIS: Pyrelands' certificate rerun and
 # its form repair were refused a clone 4 times on 2026-11-22, and the repair's third refusal named the Conductor)
-WAIT_REFUSAL = re.compile(r"ACCOUNT GATE \(|is (?:draining|out) \(switching plan notice|REFUSED \S+ by control:|POOL REFUSED: pool (?:full|at )|%s"
+# ... and control's switch read by a lane that sends work (control.off_text: "OFF (<scope>, act ct_N at ...)"), and the
+# work router's wait for a slot of the stated model ("stated model opus waits: ...: no free Claude slots"). Each ends when
+# the switch is lifted or a slot frees. Read as faults of form they owed a repair run that had nothing to repair:
+# ExplosiveKnockback sat 85 min at `repairing` on 2026-12-11, its Codex send refused by the ticket lane switch, then the
+# repair run of that refusal refused three times for a Claude slot, after a50812467b93 had removed the refusal
+WAIT_REFUSAL = re.compile(r"ACCOUNT GATE \(|is (?:draining|out) \(switching plan notice|REFUSED \S+ by control:|POOL REFUSED: pool (?:full|at )"
+                          r"|\bOFF \([^()]*\bact ct_\d+ at |\bstated model \S+ waits: |%s"
                           % re.escape(M.WAIT_MARK))
 
 
