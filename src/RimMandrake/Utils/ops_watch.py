@@ -33,8 +33,9 @@ rimflow/dispatcher_schedule.json "measure":
                          the Dispatcher's journal.jsonl and state.json (OP2); blind when either is missing or frozen
              roles       RO1, report-only: roles.<role>.acted_share, runs, silent_days, weeks_under, from the ledger
                          (role_use.py); class under rings nothing and lint refuses anything that would
-   STORE   append-only JSONL, one file per family: $RM_OPS_WATCH_DIR/series/<family>.jsonl (default
-           D:\\ClaudeWork\\rimmandrake\\ops_watch). Every point is {v, m: MEASURED|ESTIMATE|UNMEASURED, why?, unit?}.
+   STORE   JSONL, one file per family: $RM_OPS_WATCH_DIR/series/<family>.jsonl (default
+           D:\\ClaudeWork\\rimmandrake\\ops_watch), appended each pass and trimmed to series_days + 1 about once a
+           day (trim_series). Every point is {v, m: MEASURED|ESTIMATE|UNMEASURED, why?, unit?}.
            An instrument that errors writes UNMEASURED with the error, never 0.
    RANGES  the rules' ranges block (OP1): each metric's idle, sane, distressed, emergency classes with owner, ack_within_min
            and max_age_min. The seats verdict reads it; each reading carries its class. `lint` refuses a
@@ -4587,6 +4588,43 @@ def append(fam, rec):
         f.write(json.dumps(rec, sort_keys=True, default=str) + "\n")
 
 
+# a file is rewritten when its oldest row is this far past the kept window, so about once a day: telemetry's tailer
+# reads a rewritten file again from its start (telemetry/ingest.py), and ops_memory folds the repeated rows
+SERIES_TRIM_SLACK_S = DAY
+
+
+def _row_t(line):
+    try:
+        t = json.loads(line).get("t")
+    except (ValueError, AttributeError):
+        return None
+    return t if is_num(t) else None
+
+
+def trim_series(fam, keep_from):
+    """Drop from `fam`'s series the rows older than `keep_from` (and any torn row), once its oldest row is
+    SERIES_TRIM_SLACK_S older still. Every pass parses the whole file, and nothing reads past series_days.
+    -> None, or why the file could not be trimmed; it is then as it was."""
+    p = series_path(fam)
+    tmp = p.with_name(p.name + ".tmp")      # not *.jsonl: no reader of the series takes it up
+    try:
+        with open(p, "rb") as f:
+            t = _row_t(f.readline())
+            if t is not None and t >= keep_from - SERIES_TRIM_SLACK_S:
+                return None
+            f.seek(0)
+            with open(tmp, "wb") as out:
+                for ln in f:
+                    t = _row_t(ln)
+                    if t is not None and t >= keep_from:
+                        out.write(ln)
+        os.replace(tmp, p)
+    except OSError as e:
+        tmp.unlink(missing_ok=True)
+        return "%s: %s" % (type(e).__name__, e)
+    return None
+
+
 def atomic_json(p, obj):
     p = Path(p)
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -6366,6 +6404,10 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
             except Exception as e:  # noqa: BLE001  the pass and the alarms outlive a series that cannot be written
                 sick.append({"rule": "series_write", "key": "%s._series" % fam, "value": None, "window": "now",
                              "detail": "this pass's %s points were not kept: %s: %s" % (fam, type(e).__name__, str(e))})
+            else:
+                why = trim_series(fam, since - DAY)
+                if why:     # the readings are kept; the next pass tries the trim again
+                    print("ops_watch: the %s series was not trimmed: %s" % (fam, why), file=sys.stderr)
         points.update(pts)
     if compose:
         sense_stage("carry")
