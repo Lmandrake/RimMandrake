@@ -35,6 +35,7 @@ os.environ["RM_OPS_DISKS"] = "root=%s" % TMP
 os.environ["RM_TESTING_METRICS_DIR"] = str(TMP / "no_testing_metrics")     # no collector call may read the real one
 os.environ["RM_DATA_ROOT"] = str(TMP / "data")      # REAL mint_name reaches rmpaths: a bare box has no root and no Lodestar
 import ops_watch as OW  # noqa: E402
+OW.CENSUS_MAX_AGE_S = -1        # the disk cases read the censuses in the pass (the census record is selftest_ops_watch_census.py's)
 
 # Operations and the owner tune these alarm lines: the cases run on the ones shipped 2026-11-15
 # (RIMMANDRAKE_PIN_TUNABLES_OUT_OF_SELFTESTS; tunable_sweep.py ops_watch_rules.json --only 'targets/*').

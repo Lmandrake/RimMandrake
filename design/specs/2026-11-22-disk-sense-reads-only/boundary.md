@@ -49,6 +49,13 @@ a test of its name in `src/RimMandrake/Utils/selftest_disk_sense.py`.
   same time, and the seat_dirt reading reads its clones at the same time. The family's wall time is then the slowest
   read, not the sum. In series the reads took 21 to 29 s at load 45 on 2026-11-22. The pool is read with
   `cached_sizes=True` (the clone pool page's `the-sense-reading-walks-few-clones-a-pass`).
+- **the-censuses-are-carried-with-their-age.** The pool, stranded-clone and seat-dirt readings are the census
+  (`ops_watch.run_census`). `rm-ops-census.timer` (every 30 min, `ops_watch.py census`) keeps it in `census.json`, and the
+  disk pass carries it: its `disk.pool_breach` and `disk.seat_dirt` say `census_age_min`. A record that is missing, has a
+  failed part, or is older than `CENSUS_MAX_AGE_S` (45 min, guarding a dead clock) is not carried: the pass reads the
+  censuses itself, as before the clock, and keeps the record. A part that cannot be read reads `pool unreadable` (9999),
+  never 0. Guard: `selftest_ops_watch_census.py`. Measured on a frozen store, `disk`+`timers` pass, before -> after: 135 to
+  138 process starts -> 4 to 5, child CPU 16 to 17 s -> 0.1 s. A `disk.pool_breach` ring can now be up to 30 min later.
 - **the-tidy-lands-a-shards-lines-never-the-whole-shard.** The tidy lands a ledger shard's appended lines with
   `publish.land_ledger`, which rebuilds them on the newest origin at each try. A line that a peer lands during the
   tidy's push stays on origin, and the clone's line lands once. A push that fails while origin moved is tried again,

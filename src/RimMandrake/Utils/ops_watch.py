@@ -2596,28 +2596,89 @@ def rimworld_version_reading(now):
                            unread=unread, cause=cause + ("; not read: " + "; ".join(unread) if unread else ""))}
 
 
+CENSUS_FILE = "census.json"
+CENSUS_PARTS = ("pool", "stranded", "seat")
+# The clone censuses (the worker-clone pool, the stranded scratch clones, the seat and role clones' dirt) are about 75 % of
+# the disk pass's cost (a git process or six for every clone, 144 starts a pass) and do not change in one round. The clock
+# rm-ops-census.timer (every 30 min) reads them into census.json and the disk family carries that reading with its age. The
+# bound guards a dead clock: past it the pass reads the censuses itself, as it did before the clock, so no reading freezes.
+CENSUS_MAX_AGE_S = 45 * 60
+
+
+def run_census(now=None):
+    """Read the three censuses (each is git and find subprocesses, so in parallel) and keep them in census.json:
+    {"v", "t", "at", "took_s", "errors": {part: why}, "pool", "stranded", "seat"}. A part that failed is in `errors` and
+    the record is then not carried (census_kept): the next pass reads again. -> the record."""
+    from concurrent.futures import ThreadPoolExecutor
+    now = time.time() if now is None else now
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    t0 = time.time()
+    rec = {"v": 1, "t": now, "at": iso(now), "errors": {}}
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = {}
+        try:
+            import scratch_clone
+            try:
+                import scratch_reap
+                scratch_reap.mirror_tips()     # its cache fills by appending: fill it before scratch_stranded's threads read it
+            except Exception:  # noqa: BLE001 - scratch_stranded raises the same cause in its own future, read below
+                pass
+            futs["pool"] = ex.submit(scratch_clone.pool_reading, cached_sizes=True)     # sizes up to SIZE_MAX_AGE_S old
+            futs["stranded"] = ex.submit(scratch_clone.scratch_stranded)
+        except Exception as e:  # noqa: BLE001 - an import that fails is the pool alarm, never silence
+            rec["errors"]["pool"] = rec["errors"]["stranded"] = "%s: %s" % (type(e).__name__, e)
+        futs["seat"] = ex.submit(seat_dirt_reading)
+        for part, f in futs.items():
+            try:
+                rec[part] = f.result()
+            except Exception as e:  # noqa: BLE001 - one census failing never costs the others
+                rec["errors"][part] = "%s: %s" % (type(e).__name__, e)
+    rec["took_s"] = round(time.time() - t0, 1)
+    atomic_json(ops_dir() / CENSUS_FILE, rec)
+    return rec
+
+
+def census_kept(now):
+    """-> the census record when it is whole (a part that failed is absent from it) and not older than CENSUS_MAX_AGE_S,
+    else None."""
+    p = ops_dir() / CENSUS_FILE
+    rec = _obj(read_json(p)) if p.exists() else {}
+    if (rec.get("v") == 1 and is_num(rec.get("t")) and all(isinstance(rec.get(k), dict) for k in CENSUS_PARTS)
+            and -300 <= now - rec["t"] <= CENSUS_MAX_AGE_S):
+        return rec
+    return None
+
+
+class _Census:
+    """One part of a census record, as the future that c_disk's readers took (result() raises when the part failed)."""
+
+    def __init__(self, fut, part, age_s):
+        self.fut, self.part, self.age_s = fut, part, age_s
+
+    def result(self):
+        rec = self.fut.result() if hasattr(self.fut, "result") else self.fut
+        if self.part in (rec.get("errors") or {}):
+            raise RuntimeError(rec["errors"][self.part])
+        return rec[self.part]
+
+
 def c_disk(now, rules, ctx):
-    # The three slow reads wait on subprocesses (find over the pool, git over the scratch clones and the seat and role
-    # clones). They start first and overlap the rest: in series they took 21-29 s at load 45 on 2026-11-22, past the
-    # sense phase's 15 s kill (RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT).
+    # The slow reads wait on subprocesses (find over the pool, git over the scratch clones and the seat and role clones).
+    # They are the censuses (run_census): rm-ops-census.timer keeps them, this pass carries the last reading with its age,
+    # and takes them itself only when that record is missing, failed or older than CENSUS_MAX_AGE_S. In series they took
+    # 21-29 s at load 45 on 2026-11-22, past the sense phase's 15 s kill (RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT).
     from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    ex = ThreadPoolExecutor(max_workers=5)
+    ex = ThreadPoolExecutor(max_workers=3)
     f_load = ex.submit(load_reading, now)       # an ssh to each host: overlaps the slow reads below
     f_ver = ex.submit(rimworld_version_reading, now)     # the same door, the same overlap
     try:
-        import scratch_clone
-        try:
-            import scratch_reap
-            scratch_reap.mirror_tips()     # its cache fills by appending: fill it before scratch_stranded's threads read it
-        except Exception:  # noqa: BLE001 - scratch_stranded raises the same cause in its own future, read below
-            pass
-        f_pool = ex.submit(scratch_clone.pool_reading, cached_sizes=True)     # sizes up to SIZE_MAX_AGE_S old
-        f_scr = ex.submit(scratch_clone.scratch_stranded)
-    except Exception as e:  # noqa: BLE001 - an import that fails is the pool alarm below, never silence
-        f_pool = f_scr = e
-    f_seat = ex.submit(seat_dirt_reading)
-    try:
+        rec = census_kept(now)
+        if rec is None:
+            f_cen, age_s = ex.submit(run_census, now), 0.0
+        else:
+            f_cen, age_s = rec, max(0.0, now - rec["t"])
+        f_pool, f_scr, f_seat = (_Census(f_cen, k, age_s) for k in CENSUS_PARTS)
         out = _c_disk(now, rules, ctx, f_pool, f_scr, f_seat)
         try:
             out.update(f_load.result())
@@ -2720,9 +2781,8 @@ def _c_disk(now, rules, ctx, f_pool, f_scr, f_seat):
     # One number alarms: clones over the cap, bytes over the cap, plus every clone holding unpushed work nobody is using,
     # in the pool or anywhere else a helper clones (rm/scratch, session dirs: LIQUIDNET_SURFACEGAP_FIX_UNLANDED_CLONES).
     # A pool that cannot be read is the alarm too (9999), not silence.
+    age_min = round(f_pool.age_s / 60.0, 1)     # how old the censuses are (0: read by this pass)
     try:
-        if isinstance(f_pool, Exception):
-            raise f_pool
         pr, ss = f_pool.result(), f_scr.result()
         out["disk.pool_clones"] = M(pr["count"], "worker clones in the pool (cap %d)" % pr["max_clones"])
         out["disk.pool_gb"] = M(pr["gb"], "GB the pool holds")
@@ -2736,10 +2796,14 @@ def _c_disk(now, rules, ctx, f_pool, f_scr, f_seat):
         holds = {r["path"]: r.get("holds") for r in ss.get("rows") or () if r.get("stranded")}
         holds.update({r["name"]: r.get("unpushed") for r in pr.get("clones") or () if r.get("stranded")})
         out["disk.pool_breach"] = M(pr["breach"] + len(ss["stranded"]), "pool breaches: over count, under the disk floor, stranded unpushed clones",
-                                    stranded=pr["stranded"] + ss["stranded"], unpushed=pr["unpushed"], holds=holds)
+                                    stranded=pr["stranded"] + ss["stranded"], unpushed=pr["unpushed"], holds=holds, census_age_min=age_min)
     except Exception as e:
         out["disk.pool_breach"] = M(9999, "pool breaches", why="pool unreadable: %s" % str(e))
-    out.update(f_seat.result())
+    seat = f_seat.result()
+    for p in seat.values():
+        if isinstance(p, dict):
+            p["x"] = dict(p.get("x") or {}, census_age_min=age_min)
+    out.update(seat)
     return out
 
 
@@ -6370,6 +6434,7 @@ def main(argv=None):
     d.add_argument("--blind", action="store_true", help="print digest_blind.md (the token-blind roles' digest)")
     sub.add_parser("backfill", help="seed an empty production series from rm-streams-collect' history")
     sub.add_parser("rerun-reds", help="rerun new nightly-red groups and verify closed fixes at origin/main")
+    sub.add_parser("census", help="read the pool, stranded-clone and seat-dirt censuses into census.json (rm-ops-census.timer)")
     wq = sub.add_parser("whea-quiet", help="exit 0 when no drive WHEA event in --hours, 1 when one, 2 when blind")
     wq.add_argument("--hours", type=int, default=WHEA_QUIET_HOURS)
     ln = sub.add_parser("lint", help="refuse a ranges block with a metric short of owner, class, age, ack or why")
@@ -6423,6 +6488,12 @@ def main(argv=None):
         problems = ranges_problems(json.loads(Path(a.rules or rules_path()).read_text(encoding="utf-8")))
         print("\n".join("REFUSED: " + p for p in problems) or "ranges clean")
         return 1 if problems else 0
+    if a.cmd == "census":
+        rec = run_census()
+        print("census: %d part(s) read in %s s%s" % (len([k for k in CENSUS_PARTS if k in rec]), rec["took_s"],
+                                                      ("; failed: " + "; ".join("%s %s" % kv for kv in sorted(rec["errors"].items())))
+                                                      if rec["errors"] else ""))
+        return 0
     if a.cmd == "rerun-reds":
         try:
             print(rerun_reds())

@@ -1,0 +1,9 @@
+[Unit]
+Description=Read the clone censuses of the disk family every 30 minutes (ops_watch census)
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=30min
+
+[Install]
+WantedBy=timers.target

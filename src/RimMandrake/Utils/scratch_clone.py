@@ -1112,12 +1112,49 @@ def shard_lines_on_main(c: Path, sha: str, tip: str) -> bool:
         return False
 
 
+_TIP_LINES: dict[str, frozenset] = {}      # blob id -> the lines of that blob: the mirror's main, read once for every clone
+_TIP_LINES_LOCK = threading.Lock()
+
+
+def forget_tip_lines() -> None:
+    """Let go of the lines kept for ledger_commit_on_mirror (a pass's end: one tip shard is 40 MB)."""
+    with _TIP_LINES_LOCK:
+        _TIP_LINES.clear()
+
+
+def _blob_ids(sr, c: Path, rev: str, files: list[str]) -> dict[str, str] | None:
+    """{path: blob id} of `files` at `rev` from one ls-tree, no blob read; a path `rev` lacks is not in it. None: git could
+    not say."""
+    r = sr.git(c, "ls-tree", "-z", rev, "--", *files)
+    if r.returncode:
+        return None
+    out = {}
+    for rec in r.stdout.split("\0"):
+        meta, _, path = rec.partition("\t")
+        parts = meta.split()
+        if len(parts) == 3 and parts[1] == "blob":
+            out[path] = parts[2]
+    return out
+
+
+def _tip_lines(sr, c: Path, blob: str) -> frozenset | None:
+    """The lines of one blob of the mirror's main, read once while the others wait (the pass's clones ask in threads)."""
+    with _TIP_LINES_LOCK:
+        if blob not in _TIP_LINES:
+            r = sr.git(c, "cat-file", "blob", blob)
+            if r.returncode:
+                return None
+            _TIP_LINES[blob] = frozenset(r.stdout.encode("utf-8", "surrogateescape").splitlines())
+        return _TIP_LINES[blob]
+
+
 def ledger_commit_on_mirror(c: Path, sha: str, tip: str) -> bool:
     """RIMMANDRAKE_EXCUSE_STRANDED_LEDGER_COMMIT_MAIN_HOLDS_ITS_LINES: a single-parent commit that touches only POOL_NOISE
     .jsonl shards, each of whose lines at that commit the mirror's main (tip) already holds. A helper's ledger close that its
     ./publish re-made on a newer main lands under another hash and another patch (the append's context moved), so neither the
     print nor rebased_on_main sees it (2026-11-23: a false strand took a disk incident to his rung). A deletion, any other
-    path, an unreadable blob, or any doubt is work."""
+    path, an unreadable blob, or any doubt is work. A shard whose blob id is the tip's holds without a read, and the tip's
+    own blob is read once for all the clones a pass judges (forget_tip_lines)."""
     import scratch_reap as sr
     try:
         if len(sr.git(c, "rev-list", "--parents", "-n1", sha).stdout.split()) != 2:
@@ -1126,10 +1163,18 @@ def ledger_commit_on_mirror(c: Path, sha: str, tip: str) -> bool:
         files = [f for f in r.stdout.split("\0") if f]
         if r.returncode or not files or not all(f.startswith(POOL_NOISE) and f.endswith(".jsonl") for f in files):
             return False
+        mine_ids, their_ids = _blob_ids(sr, c, sha, files), _blob_ids(sr, c, tip, files)
+        if mine_ids is None or their_ids is None:
+            return False
         for f in files:
-            mine, theirs = sr.git(c, "cat-file", "blob", f"{sha}:{f}"), sr.git(c, "cat-file", "blob", f"{tip}:{f}")
-            if mine.returncode or theirs.returncode or not holds_content(
-                    f, mine.stdout.encode("utf-8", "surrogateescape"), theirs.stdout.encode("utf-8", "surrogateescape")):
+            m, t = mine_ids.get(f), their_ids.get(f)
+            if m is None or t is None:
+                return False
+            if m == t:
+                continue
+            mine = sr.git(c, "cat-file", "blob", m)
+            theirs = _tip_lines(sr, c, t)
+            if mine.returncode or theirs is None or not set(mine.stdout.encode("utf-8", "surrogateescape").splitlines()) <= theirs:
                 return False
         return True
     except (OSError, subprocess.SubprocessError):
@@ -1367,7 +1412,10 @@ def scratch_stranded() -> dict:
             row["stranded"] = idle >= POOL_IDLE_S and not clone_in_use(c)
         return row
 
-    rows = [r for r in _per_clone(one, scratch_clone_dirs()) if r is not None]
+    try:
+        rows = [r for r in _per_clone(one, scratch_clone_dirs()) if r is not None]
+    finally:
+        forget_tip_lines()
     d = {"ts": now_iso(), "epoch": now, "stranded": [r["path"] for r in rows if r["stranded"]], "rows": rows,
          "live_seen": live_seen}
     try:

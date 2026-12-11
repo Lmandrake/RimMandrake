@@ -1,0 +1,16 @@
+# The clone censuses of the disk family (the worker-clone pool, the stranded scratch clones, the seat and role clones' dirt:
+# `ops_watch.py census`), read here every 30 minutes so the sense phase's disk pass carries the last reading with its age
+# instead of starting about 144 git and find processes every round (design/specs/2026-12-11-waste-reads/ops_watch.md). A
+# census older than 45 min, or one that failed, is read again by the disk pass itself, so a dead clock freezes nothing.
+# Install:  ops_clocks.py install rm-ops-census --apply --enable
+[Unit]
+Description=RimMandrake ops_watch: read the pool, stranded-clone and seat-dirt censuses into census.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/ops_watch.py census
+Nice=10
+MemoryMax=2G
+# budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=43s of CPU in one disk pass (user journal, 24 h to 2026-12-11), 18 s of wall at the median
+TimeoutStartSec=1800

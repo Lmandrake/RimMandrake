@@ -31,6 +31,7 @@ os.environ.update({
 sys.path.insert(0, str(HERE))
 import seat_dirt  # noqa: E402
 import ops_watch as OW  # noqa: E402
+OW.CENSUS_MAX_AGE_S = -1        # these cases read the censuses in the pass (the census record is selftest_ops_watch_census.py's)
 
 FAILS = []
 
