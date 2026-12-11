@@ -8757,3 +8757,13 @@ Outcome: CLEAN
 - what: Read all 3 files whole with `codex_lane.py`, `list_dispatch.py`, `gemini_worker.py`, and `work_router.py`. Test gap (Reason 2) in `selftest_dispatch_filed_lane_hold.py`: the test promised Work Desktop takes no Dispatch-filed item and declared `gemini_worker.py` as an input, yet never called `gemini_worker.select_marked_tickets`. Added checks for `GW.DISPATCH_ITEM == MD.ITEM` and `GW.select_marked_tickets` skipping a Dispatch-filed item while selecting an ordinary gemini item. Confirmed FAIL (`rc=1`) on removing the `caused_by == DISPATCH_ITEM` skip in `gemini_worker.py:1998` and PASS (`ALL PASS`, `tests_name_their_part.py file` 0 refused, `selftest_shared_lists.py` ALL PASS) on real code. Landed the test-gap fix as `6ba5e75d7db5` and marked all 3 files clean at `6ba5e75d7db` (`RESULT: 1 left of 2450 matched`: `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main 6ba5e75d7db5 (test gap fix in `selftest_dispatch_filed_lane_hold.py`); main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Thu Dec 10 16:26:46 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED c717393dd -> f373472f9`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2450 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf36` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets, including both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218`), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). No jobs remain across Kinds 1–5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
