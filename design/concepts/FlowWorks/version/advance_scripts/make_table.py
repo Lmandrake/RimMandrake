@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
 """Throwaway (Maturation advance, FlowWorks row 2): build design/concepts/FlowWorks/version/test_table.{json,md}.
-Columns match the pilot's design/concepts/ExplosiveKnockback/version/test_table.json.
+Refresh the locked table in this checkout when present.
+The original pilot used columns that match the pilot's design/concepts/ExplosiveKnockback/version/test_table.json.
 Inputs: tree.json, record.json, scenes.json; /tmp/fw_pilot/selftests.tsv (python selftest runs);
 /tmp/fw_pilot/cs_suite.log (one full C# SelfTest run); the held-statement files."""
 import json, os, re, sys, glob, datetime, subprocess
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[5]
+if (root / "design/concepts/FlowWorks/version/test_table.json").is_file():
+    sys.path.insert(0, str(root / "design/concepts"))
+    from refresh_test_table import refresh
+    refresh(root, "FlowWorks")
+    sys.exit(0)
 
 ROOT = "/home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_FLOWWORKS_OFFLINE_BESIDE_THE_PILOT.det"
 os.chdir(ROOT)

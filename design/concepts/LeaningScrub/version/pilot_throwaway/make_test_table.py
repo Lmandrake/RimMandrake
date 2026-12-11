@@ -200,6 +200,11 @@ def runnable(tid):
     return False
 
 
+def offline_green(tid):
+    result = T[tid]["runs_today"]
+    return result.get("ran") is True and result.get("result") == "PASS"
+
+
 ORDER = {"4-5": 1, "6": 2, "8": 3}
 held = held_rows()
 bars = []
@@ -213,7 +218,7 @@ for bid in LOCKED:
         scope=(INV[bid].get("scope") if src == "record" else None),
         proves_at=max((T[d]["stage"] for d in dec), key=lambda s: ORDER[s]) if dec else None,
         decides=dec, supports=sup, held=[r["row"] for r in held if bid in r["bars"]], offline_decides=offd,
-        offline_green_today=bool(offd) and all(runnable(d) for d in offd),
+        offline_green_today=bool(offd) and all(offline_green(d) for d in offd),
         every_decider_runnable_today=bool(dec) and all(runnable(d) for d in dec),
         any_test_runnable_today=any(runnable(x) for x in dec + sup)))
 

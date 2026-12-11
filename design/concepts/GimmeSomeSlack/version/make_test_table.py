@@ -14,6 +14,7 @@ import glob
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -368,7 +369,8 @@ def run(cmd, timeout=900):
 
 
 PREV = {}
-if "--reuse" in sys.argv:  # re-render from the last measured run instead of running every test again
+reuse = "--reuse" in sys.argv
+if reuse:  # re-render from the last measured run instead of running every test again
     PREV = json.load(open(C + "version/test_table.json"))["tests"]
 tests = {}
 for k, t in OFF.items():
@@ -560,6 +562,7 @@ for rid, leaves in proof_leaves.ROW_LEAVES.items():
 # bar's support of them; regenerating without this dropped six offline tests (2026-11-20, steward run of 0.1.1 preflight)
 _committed = json.load(open(C + "version/test_table.json"))
 CARRIED = sorted(k for k in _committed["tests"] if k not in tests)
+_carried_runs = {}
 for k in CARRIED:
     tests[k] = dict(_committed["tests"][k])
     # a carried in-game row re-reads whether its entry is in the code: a run that writes the entry flips it to runnable
@@ -573,18 +576,25 @@ for k in CARRIED:
             _t["entry_exists"] = _ex
             _t["runs_today"] = dict(ran=False, why="live: this run is offline only; entry %s in the code" % ("exists" if _ex else "ABSENT"))
             _t.pop("command_note", None) if _ex else None
-    # a carried offline row that names a section of the C# selftest ("AerialSelfTest FallenTouchdown") ran when that section is in the code
-    # and T_CORE (or --aerial-only), the same command, ran on this build: it is part of that run (a red run fails it too)
-    if _t.get("kind") == "offline" and _t.get("section"):
-        _cls, _, _meth = _t["section"].partition(" ")
-        _src = " ".join(open(f).read() for f in glob.glob(G + "Source/SelfTest/*.cs"))
-        _has_sec = bool(_meth and re.search(r"\bclass %s\b" % re.escape(_cls), _src) and re.search(r"\bvoid %s\(" % re.escape(_meth), _src))
-        if _has_sec and "T_CORE" in tests and _t.get("command") == tests["T_CORE"].get("command") and tests["T_CORE"]["runs_today"].get("ran"):
-            _t["runs_today"] = dict(tests["T_CORE"]["runs_today"], via="T_CORE", section=_t["section"])
-        elif _has_sec and _t.get("command") == "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only":
-            if "_AERIAL_ONLY_RUN" not in globals():
-                globals()["_AERIAL_ONLY_RUN"] = run([sys.executable, "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--aerial-only"])
-            _t["runs_today"] = dict(globals()["_AERIAL_ONLY_RUN"], via="aerial-only", section=_t["section"])
+    if _t.get("kind") == "offline" and not reuse and not _t.get("new") and _t.get("command"):
+        command = _t["command"]
+        section = _t.get("section")
+        if section:
+            cls, _, method = section.partition(" ")
+            source = " ".join(open(f).read() for f in glob.glob(G + "Source/SelfTest/*.cs"))
+            if not (method and re.search(r"\bclass %s\b" % re.escape(cls), source)
+                    and re.search(r"\bvoid %s\(" % re.escape(method), source)):
+                _t["runs_today"] = dict(ran=False, why="offline section absent", section=section)
+                continue
+        core = tests.get("T_CORE", {})
+        if command == core.get("command"):
+            _t["runs_today"] = dict(core["runs_today"], via="T_CORE")
+        else:
+            if command not in _carried_runs:
+                _carried_runs[command] = run(shlex.split(command))
+            _t["runs_today"] = dict(_carried_runs[command])
+        if section:
+            _t["runs_today"]["section"] = section
 for _b in _committed["bars"]:
     for _s in _b["supports"]:
         if _s in CARRIED:

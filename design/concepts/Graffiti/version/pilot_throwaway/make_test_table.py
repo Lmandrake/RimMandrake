@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """THROWAWAY (Maturation Pipeline Stage 2, Graffiti 0.1.0): build the test table.
 
-Shape copied from design/concepts/Pyrelands/version/pilot_throwaway/make_test_table.py.
+Refresh the locked table in this checkout when present. The initial pilot
+shape was copied from design/concepts/Pyrelands/version/pilot_throwaway/make_test_table.py.
 Every locked bar names the tests that DECIDE it and the tests that only SUPPORT
 it. runs_today is MEASURED: every built offline test is run now (logs under
 D:\\ClaudeWork\\rimmandrake\\graffiti_preflight\\runs); a live test's entry
@@ -15,6 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[5]
 CON = ROOT / "design/concepts/Graffiti"
 VER = CON / "version"
+if (VER / "test_table.json").is_file():
+    sys.path.insert(0, str(ROOT / "design/concepts"))
+    from refresh_test_table import refresh
+    refresh(ROOT, "Graffiti", write=os.environ.get("GRAFFITI_TABLE_DRYRUN") != "1")
+    sys.exit(0)
+
 GRF = "src/RimMandrake/Graffiti"
 RUNS = Path("/mnt/d/ClaudeWork/rimmandrake/graffiti_preflight/runs")
 HELD_FILE = "design/RimMandrake/validation_holding/walk_defects_2026-11-14_graffiti.md"

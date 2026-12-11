@@ -3,6 +3,7 @@
 The bar -> test placement below is hand judgment; runs_today is MEASURED by running every offline test now.
 Usage: python3 make_test_table.py <repo>   writes design/concepts/ExplosiveKnockback/version/test_table.{json,md}"""
 import json, os, re, subprocess, sys, time, datetime
+from pathlib import Path
 REPO = os.path.abspath(sys.argv[1]); os.chdir(REPO)
 C = "design/concepts/ExplosiveKnockback"; M = "src/RimMandrake/ExplosiveKnockback"
 PROOF = M + "/Source/RM_KnockbackProof.cs"; MATH = M + "/Source/RM_KnockbackMath.cs"; MC = M + "/Source/RM_MapComponent_Knockback.cs"
@@ -182,6 +183,11 @@ def run(cmd, timeout=600):
     return dict(ran=True, rc=r.returncode, seconds=round(time.time() - t, 2), last=(out[-1] if out else "")[:200])
 
 def main():
+    root = Path(REPO)
+    if (root / C / "version/test_table.json").is_file():
+        sys.path.insert(0, str(root / "design/concepts"))
+        from refresh_test_table import refresh
+        return refresh(root, "ExplosiveKnockback")
     scenes = json.load(open(C + "/scenes.json")); S = {s["id"]: s for s in scenes["scenes"]}
     tree = json.load(open(C + "/tree.json")); rec = json.load(open(C + "/record.json"))
     proof = open(PROOF).read()

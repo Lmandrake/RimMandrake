@@ -88,7 +88,21 @@ T['LOOK_STAGE8'] = dict(id='LOOK_STAGE8', kind='look', stage='8', file='(his wal
 # testq blocks, round-6 tests, a record's rerun command). Keep every test this file does not define and every key it does not
 # write (never runs_today or new: those are measured here); carried offline tests are rerun below with the rest.
 import os
-PREV = json.load(open(V + 'test_table.json')) if os.path.exists(V + 'test_table.json') else {}
+def previous_table():
+    path = V + 'test_table.json'
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as source:
+            return json.load(source)
+    committed = subprocess.run(['git', 'show', 'HEAD:' + path], capture_output=True, text=True)
+    if committed.returncode != 0:
+        raise SystemExit('No committed test mappings for Pyrelands ' + VER)
+    table = json.loads(committed.stdout)
+    if table['version'] != VER:
+        raise SystemExit('The committed Pyrelands test mappings are for ' + table['version'] + ', expected ' + VER)
+    return table
+
+
+PREV = previous_table()
 MADE = set(T)
 # The previous table is the record for its tests too: later runs rewrote commands (the northstar driver), texts, items and
 # files there, so its every key wins over this file's definition except the three this file measures (runs_today, new,
