@@ -156,7 +156,7 @@ def _file_hash(p, store=None):
     return digest
 
 
-def build_id(root, paths, skip_media=False, skip_records=False, only_suffix=None):
+def build_id(root, paths, skip_media=False, skip_records=False, only_suffix=None, head=None):
     """-> a hash of the CONTENT of these repo-relative files, in a fixed order; a directory hashes every file under it
     (by its path inside the directory), a missing path hashes as missing. Content, never a time: the same bytes give
     the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store).
@@ -165,37 +165,143 @@ def build_id(root, paths, skip_media=False, skip_records=False, only_suffix=None
     skip_records: skip the certificate's own records (OWN_RECORDS_RX) when walking a directory; a record named as a path
     itself is still hashed.
     only_suffix: a tuple of file endings; a directory hashes only files with these endings (a file named as a path itself
-    is hashed whatever its ending)."""
+    is hashed whatever its ending).
+    head: {repo-relative path: sha256 of HEAD's bytes, or None when HEAD lacks it} (_head_view): each such path hashes as
+    HEAD holds it, whatever its bytes on disk, so a runner clone gives the id a plain clone at HEAD gives."""
     h = hashlib.sha256()
     store = _hash_store(root)
-    seen = _scope.setdefault(("file", os.path.normpath(root)), {}) if _scope is not None else None
+    head = head or {}
+    seen = (_scope.setdefault(("file", os.path.normpath(root), bool(head)), {}) if _scope is not None else None)
     for p in sorted(dict.fromkeys(str(x).rstrip("/") for x in paths or [] if x)):
         full = os.path.join(root, p)
         if seen is not None and p in seen:          # one certify() call: a file is stat'ed once, however many tests
             h.update(seen[p])
             continue
-        if os.path.isfile(full):
+        under = sorted(q for q in head if q.startswith(p + "/") and head[q])    # HEAD's laid files in a folder p
+        if p in head:
+            line = ("F %s %s\n" % (p, head[p]) if head[p] else "M %s\n" % p).encode()
+            if seen is not None:
+                seen[p] = line
+            h.update(line)
+        elif os.path.isfile(full):
             line = ("F %s %s\n" % (p, _file_hash(full, store))).encode()
             if seen is not None:
                 seen[p] = line
             h.update(line)
-        elif os.path.isdir(full):
+        elif os.path.isdir(full) or under:
             drop_media = skip_media and not any(part in MEDIA_DIRS for part in p.replace("\\", "/").split("/"))
             h.update(("D %s\n" % p).encode())
+
+            def kept(rel_in, f):
+                if drop_media and f.lower().endswith(MEDIA_EXT):
+                    return False
+                if only_suffix and not f.endswith(only_suffix):
+                    return False
+                return not (skip_records and OWN_RECORDS_RX.search(_rel(root, os.path.join(full, rel_in))))
+            lines = []          # (walk-order key, line): files of a folder before its subfolders, each sorted by name
             for d, dirs, files in os.walk(full):
                 dirs[:] = sorted(x for x in dirs if x not in ("bin", "obj", "__pycache__", ".git"))
                 for f in sorted(files):
-                    if drop_media and f.lower().endswith(MEDIA_EXT):
-                        continue
-                    if only_suffix and not f.endswith(only_suffix):
-                        continue
                     fp = os.path.join(d, f)
-                    if skip_records and OWN_RECORDS_RX.search(_rel(root, fp)):
+                    rel_in = os.path.relpath(fp, full).replace(os.sep, "/")
+                    if not kept(rel_in, f):
                         continue
-                    h.update(("  %s %s\n" % (os.path.relpath(fp, full), _file_hash(fp, store))).encode())
+                    q = p + "/" + rel_in
+                    if q in head:
+                        if not head[q]:
+                            continue        # laid from the pointer, absent at HEAD
+                        digest = head[q]
+                    else:
+                        digest = _file_hash(fp, store)
+                    lines.append((_walk_key(rel_in), "  %s %s\n" % (rel_in, digest)))
+            extra = []          # HEAD's files that the pointer lacks: absent on disk
+            for q in under:
+                rel_in = q[len(p) + 1:]
+                parts = rel_in.split("/")
+                if (os.path.lexists(os.path.join(root, q)) or not kept(rel_in, parts[-1])
+                        or any(x in ("bin", "obj", "__pycache__", ".git") for x in parts[:-1])):
+                    continue
+                extra.append((_walk_key(rel_in), "  %s %s\n" % (rel_in, head[q])))
+            if extra:
+                lines = sorted(lines + extra, key=lambda x: x[0])
+            for _k, line in lines:
+                h.update(line.encode())
         else:
             h.update(("M %s\n" % p).encode())
     return h.hexdigest()[:20]
+
+
+def _walk_key(rel_in):
+    """-> the sort key of a path inside a walked folder that gives os.walk's order (top-down, sorted names): a folder's
+    own files before its subfolders."""
+    parts = rel_in.split("/")
+    return tuple((1, x) for x in parts[:-1]) + ((0, parts[-1]),)
+
+
+_RUNNER = {}            # realpath of a root -> is it a runner clone (read once per process)
+
+
+def _head_view(root):
+    """-> {repo-relative path: sha256 of the bytes HEAD holds there, or None when HEAD lacks the path} for each path that
+    a runner clone holds at the verified pointer's bytes (verified_pointer.laid_paths); {} in any other clone.
+    A runner clone (the dispatch clone the tick reads from) keeps the newest data under the pointer's pipeline code, and a
+    mod's test can read a pipeline file (src/RimMandrake/Utils/rmpaths.py). Hashed as laid, that test's build differed
+    from the build every other clone stamps, so the zero-token rerun found it fresh and the tick found it stale, for
+    good (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_SIX, 2026-12-11: T_SALVAGE_RULE and
+    T_REPAIR_STATE_WALK). When the overlay or HEAD cannot be read, the view is {} and says why on stderr: the bytes on
+    disk are hashed, which can only refuse a stamp (stale), never pass one."""
+    try:
+        utils = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils")
+        if utils not in sys.path:
+            sys.path.append(utils)
+        import verified_pointer as VP
+        key = os.path.realpath(root)
+        if key not in _RUNNER:      # a clone is a runner or not for the life of a process (git config rm.runsVerified)
+            _RUNNER[key] = os.path.exists(os.path.join(root, ".git")) and VP.is_runner(root)
+        if not _RUNNER[key]:
+            return {}
+        laid = sorted(VP.laid_paths(root))
+    except (ImportError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+        print("judge_certificate: the runner overlay of %s was not read (%s: %s); hashing the bytes on disk"
+              % (root, type(e).__name__, e), file=sys.stderr)
+        return {}
+    if not laid:
+        return {}
+    try:
+        # budget: danger=a hung git call holds the tick's certificate reading; ends no work (the bytes on disk are hashed)
+        lt = subprocess.run(["git", "-C", root, "--literal-pathspecs", "ls-tree", "-z", "HEAD", "--", *laid],
+                            capture_output=True, timeout=120, stdin=subprocess.DEVNULL)
+        if lt.returncode:
+            raise RuntimeError("git ls-tree HEAD exit %d: %s" % (lt.returncode, lt.stderr.decode(errors="replace")))
+        blobs = {}
+        for ent in lt.stdout.split(b"\0"):
+            if not ent:
+                continue
+            meta, _tab, path = ent.partition(b"\t")
+            m = meta.split()
+            if len(m) == 3 and m[1] == b"blob":
+                blobs[path.decode("utf-8", "surrogateescape")] = m[2].decode()
+        view = {q: None for q in laid}
+        if blobs:
+            order = sorted(blobs)
+            cf = subprocess.run(["git", "-C", root, "cat-file", "--batch"], capture_output=True, timeout=120,
+                                input="".join(blobs[q] + "\n" for q in order).encode())
+            if cf.returncode:
+                raise RuntimeError("git cat-file exit %d: %s" % (cf.returncode, cf.stderr.decode(errors="replace")))
+            out, i = cf.stdout, 0
+            for q in order:
+                nl = out.index(b"\n", i)
+                hdr = out[i:nl].split()
+                if len(hdr) != 3 or hdr[1] != b"blob":
+                    raise RuntimeError("git cat-file: no blob for %s (%r)" % (q, out[i:nl]))
+                size = int(hdr[2])
+                view[q] = hashlib.sha256(out[nl + 1:nl + 1 + size]).hexdigest()
+                i = nl + 1 + size + 1
+        return view
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+        print("judge_certificate: HEAD's bytes of the laid paths of %s were not read (%s: %s); hashing the bytes on "
+              "disk" % (root, type(e).__name__, e), file=sys.stderr)
+        return {}
 
 
 APPEND_ONLY = ("infrastructure/state/ledger/",)
@@ -346,12 +452,17 @@ def reads_suffix(t):
     return out or None
 
 
-def test_build(root, t):
-    """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads."""
+def test_build(root, t, as_run=False):
+    """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads. In a runner
+    clone a path laid at the pointer's bytes reads as HEAD holds it (_head_view), so the reading equals every other
+    clone's stamp. as_run: the bytes on disk, as a run here uses them; a run's stamp (run_offline) takes this, so a runner
+    clone never stamps HEAD's build for a run on the pointer's code."""
     paths = test_paths(root, t)
     suffix = reads_suffix(t)
-    key = ("build", os.path.normpath(root), tuple(paths), suffix)
-    return _scoped(key, lambda: build_id(root, paths, skip_media=True, skip_records=True, only_suffix=suffix))
+    key = ("build", os.path.normpath(root), tuple(paths), suffix, bool(as_run))
+    return _scoped(key, lambda: build_id(root, paths, skip_media=True, skip_records=True, only_suffix=suffix,
+                                         head=None if as_run else _scoped(("head", os.path.normpath(root)),
+                                                                          lambda: _head_view(root))))
 
 
 def read_table(root, mod):
@@ -529,7 +640,7 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     for tid, t in tt["tests"].items():
         if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
             continue
-        build = test_build(root, t)      # the content the run reads, taken before it runs
+        build = test_build(root, t, as_run=True)    # the content the run reads, taken before it runs
         if resume and CA.standing(root, mod, tid, {"build": build, "command": t["command"]}):
             skipped += 1                 # the Conductor asserted it on this build: no rerun, no new stamp
             continue

@@ -677,7 +677,7 @@ def run_one(root, name, spec, *, red=False):
         full(f"{name} did not pass offline (exit {result.returncode}: {last})")
     print(f"{'RED' if red else 'PASS'} {name}: {last}", flush=True)
     return {"ran": True, "result": "FAIL" if red else "PASS", "rc": result.returncode,
-            "last": last, "command": command, "build": JC.test_build(str(root), spec),
+            "last": last, "command": command, "build": JC.test_build(str(root), spec, as_run=True),
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "margins": JC.CM.parse(result.stdout),
             "seconds": round(time.monotonic() - start, 3)}
 

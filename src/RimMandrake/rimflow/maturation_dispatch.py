@@ -3370,9 +3370,13 @@ def cert_rerun_launch(cfg, st, row, now, fx):
     """execute's act for cert_rerun_decide's launch: start the unit, book it against the build key. -> True when up."""
     mod, s, key = row["mod"], st["mods"][row["mod"]], row["cert_rerun_key"]
     prior = s.get("cert_rerun") if isinstance(s.get("cert_rerun"), dict) else {}
-    # the rerun stamps at the code this tick runs (a runner clone's verified pointer under a newer HEAD), so its stamps
-    # and its key_after are hashed by the same build function the tick reads them with (cert_rerun_worker)
-    run_code = code_commit(fx["running_code"]())[0] if "running_code" in fx else None
+    # The applying tick (`tick --apply`) has no fx["running_code"], so run_code is None and the rerun stamps at HEAD's
+    # code and bytes; the tick in its runner clone reads each laid pipeline file as HEAD holds it
+    # (judge_certificate._head_view), so the stamp and the reading agree. Only a caller that stands in running_code (the
+    # forecast, a selftest) hands a code here: laid in the pool clone, a run's stamp hashes the pointer's bytes of a
+    # pipeline file the test reads (as_run), which the runner reads as stale until the pointer reaches HEAD
+    # (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_SIX, 2026-12-11).
+    run_code =code_commit(fx["running_code"]())[0] if "running_code" in fx else None
     try:
         start = fx.get("cert_rerun") or cert_rerun_unit
         rc, text, unit = start(mod, key, code=run_code) if run_code else start(mod, key)

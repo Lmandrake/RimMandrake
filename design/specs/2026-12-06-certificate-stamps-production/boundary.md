@@ -64,6 +64,15 @@ Python bar deciders declared only their own file. After a production change, the
   read one stamp, so no second zero-token rerun is asked for. Evidence: Ignition's T_HANDOFF_CENSUS_OFFLINE declared
   four tenant folders but scans only `.cs` and `.xml`; Pyrelands `.py` commits staled it four times in 36 minutes
   (2026-12-10) and the blind look never started. Test `selftest_certificate_reads_suffix.py`.
+- **runner-reads-head-bytes.** In a runner clone (`verified_pointer.py`: the pointer's pipeline code laid under a newer
+  HEAD), `test_build` hashes each laid path as HEAD holds it (a path that HEAD lacks counts as missing; a file that HEAD
+  holds and the pointer lacks counts in a declared folder), so the tick's reading equals the stamp that a plain clone at
+  HEAD writes. A hand edit, whose bytes match no overlay entry, is hashed as it is on disk. `test_build(as_run=True)`,
+  which `run_offline` and `tweak` stamp, hashes the bytes on disk: a run on the pointer's code never stamps HEAD's build.
+  An unreadable overlay or HEAD hashes the bytes on disk and says so on stderr (a stale refusal, never a false pass).
+  Evidence: WreckedMachines' T_SALVAGE_RULE and T_REPAIR_STATE_WALK read `src/RimMandrake/Utils/rmpaths.py`; the
+  dispatch clone held it at the pointer's bytes, the zero-token rerun at HEAD found both fresh and published nothing,
+  and six form repairs were filed (2026-12-11). Test `selftest_certificate_reads_head_in_runner.py`.
 - **certify-memo-ends-with-the-call.** One `certify()` call reads each file once (a test program's list, a mod
   folder's hash), and a later call after a change sees the change. FlowWorks certifies in about 0.3 s.
 - **run-offline-batches-only-lists.** Tests whose commands differ only in their `--only` case list run as one command
