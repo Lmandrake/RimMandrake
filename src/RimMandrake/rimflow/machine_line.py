@@ -18,6 +18,7 @@ The line is list_dispatch.json `machine_load_per_core` times the machine's cores
                                key is absent. An alarm on the launch line itself relapses on every crossing, because
                                the gates steer the load to that line (RELAPSE_DISK_FIX_DIED_TWICE)
 """
+import base64
 import json
 import math
 import os
@@ -29,8 +30,33 @@ else:
 HERE = os.path.dirname(os.path.abspath(__file__))
 _DEFAULT_CFG = os.path.join(HERE, "list_dispatch.json")
 CFG = _DEFAULT_CFG
-# what a host prints for its reading over ssh: /proc/loadavg's line, then its core count
-REMOTE_CMD = "cat /proc/loadavg; nproc"
+# The whole machine's load (the user, 2026-12-10: "We need total machine load now just wsl load. That is not a valuable
+# number."). Each machine runs its games on the Windows side and its runs inside WSL. /proc/loadavg sees only WSL, and
+# counts tasks that wait on the disk. Read 2026-12-10 9:36 PM PST: SteveDesktop WSL load 0.35 per CPU while the machine
+# was 46% busy (the two games alone took 2.3 CPUs); Archmagi WSL load 1.20 per CPU while WSL used 7.1 of 14 CPUs.
+# The machine load is: the CPUs that Windows reads busy (games, the WSL VM, all else) + the threads that Windows holds
+# ready with no CPU (its processor queue) + WSL's own CPU pressure (the share of the last 10 s in which a WSL task
+# waited for a CPU, from /proc/pressure/cpu, times WSL's CPUs). 1.00 per CPU = every CPU busy and nothing waiting.
+# The count of runnable WSL tasks at one instant was tried first and dropped: it read 21 while Windows read the
+# machine 58% busy (2026-12-10), a burst of one moment.
+WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+WIN_SCRIPT = ("$s=(Get-Counter '\\Processor(_Total)\\% Processor Time','\\System\\Processor Queue Length' "
+              "-SampleInterval 1 -MaxSamples 3).CounterSamples; "
+              "$b=($s | Where-Object { $_.Path -like '*processor time' } | Measure-Object CookedValue -Average).Average; "
+              "$q=($s | Where-Object { $_.Path -like '*queue length' } | Measure-Object CookedValue -Average).Average; "
+              "'{0:F2} {1:F2} {2}' -f $b,$q,[Environment]::ProcessorCount")
+WIN_B64 = base64.b64encode(WIN_SCRIPT.encode("utf-16-le")).decode("ascii")
+# budget: danger=a Windows counter read that never answers holds each launch and tick that asks for the load;
+# budget: evidence=the read took 4.1 s and 4.4 s on Archmagi and SteveDesktop (2026-12-10); 45 s is 10 times that; a
+# budget: read that this limit ends is no reading of the machine: the WSL load stands in, and the reading says so
+WIN_READ_S = 45
+WIN_MARK = "WIN"
+# what a host prints for its reading over ssh: the mark and Windows' line (busy percent, queue length, CPUs; absent
+# when Windows cannot be read), then /proc/loadavg's line, WSL's CPU count and WSL's CPU pressure line
+REMOTE_CMD = ("echo %s; timeout %d %s -NoProfile -EncodedCommand %s 2>/dev/null | tail -n 1; "
+              "cat /proc/loadavg; nproc; head -n 1 /proc/pressure/cpu" % (WIN_MARK, WIN_READ_S, WIN_POWERSHELL, WIN_B64))
+# the local reading is taken at most this often; between readings the last one stands
+CACHE_S = 30
 FLAG = "--despite-load"
 
 
@@ -114,9 +140,61 @@ def alarm_line_of(cores, cfg=None):
     return float(per) * cores, float(per), None
 
 
+def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None):
+    """-> the whole machine's load: busy CPUs + Windows' ready queue + WSL's CPU pressure (percent of time a task
+    waited) times WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
+    try:
+        b, q, n = float(busy_pct), float(queue), int(win_cpus)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(b) and math.isfinite(q)) or b < 0 or b > 100.5 or q < 0 or n <= 0:
+        return None
+    extra = 0.0
+    if (isinstance(wsl_wait_pct, (int, float)) and math.isfinite(wsl_wait_pct) and 0 <= wsl_wait_pct <= 100
+            and isinstance(wsl_cpus, int) and wsl_cpus > 0):
+        extra = float(wsl_wait_pct) / 100.0 * wsl_cpus
+    return b / 100.0 * n + q + extra
+
+
+def _pressure_pct(line):
+    """-> the avg10 percent of /proc/pressure/cpu's "some" line, or None when the line is not that line. Pure."""
+    f = (line or "").split()
+    if not f or f[0] != "some":
+        return None
+    for tok in f[1:]:
+        if tok.startswith("avg10="):
+            try:
+                v = float(tok[6:])
+            except ValueError:
+                return None
+            return v if math.isfinite(v) and 0 <= v <= 100 else None
+    return None
+
+
+def _win_line(line):
+    """-> (busy percent, queue length, CPUs) from Windows' line, or None when it is not that line. Pure."""
+    f = (line or "").split()
+    if len(f) != 3:
+        return None
+    try:
+        b, q, n = float(f[0]), float(f[1]), int(f[2])
+    except ValueError:
+        return None
+    return (b, q, n) if machine_load(b, q, n) is not None else None
+
+
 def parse(text):
-    """-> a reading from REMOTE_CMD's output (/proc/loadavg's line, then nproc), or {"could_not_look": why}."""
+    """-> a reading from REMOTE_CMD's output, or {"could_not_look": why}. With Windows' line the three loads are the
+    whole machine's load (machine_load) and "source" is "machine". Without it (an older host, or Windows could not be
+    read) they are WSL's load averages and "source" is "wsl": a known under-reading, said, never taken for the machine."""
     lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    win = None
+    if lines and lines[0] == WIN_MARK:
+        lines = lines[1:]
+        if lines:
+            win = _win_line(lines[0])
+            if win is not None:
+                lines = lines[1:]
     if len(lines) < 2:
         return {"could_not_look": "the load reading has %d line(s), want the loadavg line and the core count" % len(lines)}
     f = lines[0].split()
@@ -127,7 +205,11 @@ def parse(text):
         return {"could_not_look": "the load reading %r does not parse" % "\n".join(lines[:2])}
     if any(x != x or x < 0 for x in (l1, l5, l15)) or cores <= 0:
         return {"could_not_look": "the load reading %r is out of range" % "\n".join(lines[:2])}
-    return {"load1": l1, "load5": l5, "load15": l15, "cores": cores}
+    if win is None:
+        return {"load1": l1, "load5": l5, "load15": l15, "cores": cores, "source": "wsl"}
+    total = machine_load(win[0], win[1], win[2], _pressure_pct(lines[2]) if len(lines) > 2 else None, cores)
+    return {"load1": total, "load5": total, "load15": total, "cores": win[2], "source": "machine",
+            "busy_pct": win[0], "queue": win[1], "wsl_load1": l1}
 
 
 try:
@@ -137,15 +219,123 @@ except (ImportError, AttributeError):
     _LIVE_LOADAVG = getattr(os, "getloadavg", None)
 
 
+def _cache_path():
+    import sys
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import doorbell
+    return os.path.join(doorbell.state_dir(), "machine_load.json")
+
+
+def smooth(prev, x, dt_s):
+    """-> (1 min, 5 min, 15 min) averages after one new reading x taken dt_s after prev (a tuple of three, or None).
+    Each average moves toward x by 1 - exp(-dt/its minutes). With no prev, or a prev older than 15 minutes, all three
+    start at x. Pure."""
+    if prev is None or dt_s is None or dt_s < 0 or dt_s > 900:
+        return (x, x, x)
+    return tuple(p + (1.0 - math.exp(-dt_s / tau)) * (x - p) for p, tau in zip(prev, (60.0, 300.0, 900.0)))
+
+
+def _probe():
+    import sys
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import probe_result
+    return probe_result
+
+
+def _read_windows(runner=None):
+    """-> probe_result: (busy percent, queue length, CPUs) read from Windows now, or could_not_look/failed(cause)."""
+    import subprocess
+    PR = _probe()
+    try:
+        r = (runner or subprocess.run)([WIN_POWERSHELL, "-NoProfile", "-EncodedCommand", WIN_B64],
+                                       stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=WIN_READ_S)
+    except (OSError, subprocess.SubprocessError) as e:
+        return PR.could_not_look("Windows' CPU counters: %s: %s" % (type(e).__name__, e))
+    out = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip()]
+    win = _win_line(out[-1]) if out else None
+    if win is None:
+        return PR.failed("Windows' CPU counters answered %r (exit %s), not busy percent, queue length and CPUs" % (
+            (out[-1] if out else ""), r.returncode))
+    return PR.value(win)
+
+
+def _wsl_wait_pct():
+    """-> probe_result: the percent of the last 10 s in which a WSL task waited for a CPU, or could_not_look/failed."""
+    PR = _probe()
+    try:
+        with open("/proc/pressure/cpu", encoding="ascii") as fh:
+            line = fh.readline()
+    except OSError as e:
+        return PR.could_not_look("/proc/pressure/cpu: %s" % e)
+    pct = _pressure_pct(line)
+    return PR.failed("/proc/pressure/cpu's first line is %r" % line.strip()) if pct is None else PR.value(pct)
+
+
+def machine_loadavg(now=None, read_windows=_read_windows, path=None):
+    """-> (1 min, 5 min, 15 min) of the WHOLE machine's load (machine_load), read at most every CACHE_S seconds and
+    smoothed over the readings in machine_load.json. When Windows cannot be read: WSL's os.getloadavg() (an
+    under-reading of the machine, better than no brake), and the cache records source "wsl"."""
+    import time
+    now = time.time() if now is None else now
+    path = path or _cache_path()
+    rec = None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+    except (OSError, ValueError):
+        rec = None
+    ok = (isinstance(rec, dict) and isinstance(rec.get("at"), (int, float)) and isinstance(rec.get("avg"), list)
+          and len(rec["avg"]) == 3 and all(isinstance(v, (int, float)) and math.isfinite(v) for v in rec["avg"]))
+    if ok and rec.get("source") == "machine" and 0 <= now - rec["at"] < CACHE_S:
+        return tuple(float(v) for v in rec["avg"])
+    got = read_windows()
+    if not got.ok:
+        # Windows could not be read: WSL's averages stand in, and the cache keeps why (the next caller reads again)
+        _note_stand_in(path, rec if ok else None, now, got.cause)
+        return tuple(float(v) for v in os.getloadavg())
+    win = got.value
+    wait = _wsl_wait_pct()
+    x = machine_load(win[0], win[1], win[2], wait.value if wait.ok else None, os.cpu_count())
+    prev = tuple(float(v) for v in rec["avg"]) if ok and rec.get("source") == "machine" else None
+    avg = smooth(prev, x, (now - rec["at"]) if prev is not None else None)
+    _write_cache(path, {"at": now, "avg": list(avg), "source": "machine", "busy_pct": win[0], "queue": win[1],
+                        "cpus": win[2], "now": x, "wsl_wait": wait.value if wait.ok else "could not look: %s" % wait.cause})
+    return avg
+
+
+def _write_cache(path, rec):
+    """Write the cache. A write that fails leaves the old file: this caller keeps its reading and the next caller
+    reads Windows again."""
+    tmp = "%s.%d.tmp" % (path, os.getpid())
+    try:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(rec, fh)
+        os.replace(tmp, path)
+    except OSError as e:
+        import sys
+        print("machine_line: the load cache %s was not written: %s" % (path, e), file=sys.stderr)
+
+
+def _note_stand_in(path, rec, now, cause):
+    """Keep in the cache that the last reading was WSL's stand-in and why; the machine's averages stay as they were."""
+    keep = dict(rec) if isinstance(rec, dict) else {}
+    keep["stand_in_at"], keep["stand_in_why"] = now, str(cause)
+    _write_cache(path, keep)
+
+
 def loadavg():
-    """os.getloadavg(): the one reader of this machine's load. Under the door's flag (test_process.DOOR_MARK) the live
-    reading raises TEST READ LIVE STATE (test_process.TestReadLiveState); a stubbed os.getloadavg passes."""
+    """The one reader of this machine's load: the whole machine (machine_loadavg), Windows side included. Under the
+    door's flag (test_process.DOOR_MARK) the live reading raises TEST READ LIVE STATE (test_process.TestReadLiveState);
+    a stubbed os.getloadavg passes and is returned as it is (a test's own load)."""
     if os.getloadavg is _LIVE_LOADAVG:
         import sys
         if HERE not in sys.path:
             sys.path.insert(0, HERE)
         import test_process
         test_process.refuse_live_read("the machine load (os.getloadavg)")
+        return machine_loadavg()
     return os.getloadavg()
 
 

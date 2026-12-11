@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""selftest_machine_load_whole.py - the machine load is the whole machine's, not WSL's alone (machine_line.py).
+
+The harm it guards: /proc/loadavg sees only WSL. On 2026-12-10 it read SteveDesktop at 0.35 per CPU while the machine
+was 46% busy with two games on the Windows side, and it read Archmagi at 1.20 per CPU (over the launch line most of
+the evening) while WSL used 7 of 14 CPUs. The user: "We need total machine load now just wsl load."
+
+Files and pure functions only: no Windows read, no ssh, no live state.
+"""
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import machine_line as M  # noqa: E402
+
+FAILS = []
+
+
+def check(ok, name):
+    print(("ok   " if ok else "FAIL ") + name)
+    if not ok:
+        FAILS.append(name)
+
+
+def near(a, b):
+    return abs(a - b) < 1e-6
+
+
+LOADAVG = "6.31 6.24 7.12 4/619 308836"
+PRESSURE = "some avg10=10.00 avg60=9.40 avg300=11.68 total=1"
+
+# the machine's load from its parts
+check(near(M.machine_load(46.1, 0.33, 18), 46.1 / 100 * 18 + 0.33), "busy CPUs plus Windows' queue")
+check(near(M.machine_load(50, 0, 14, 10.0, 14), 7.0 + 1.4), "WSL's CPU pressure adds its share of WSL's CPUs")
+check(M.machine_load("x", 0, 14) is None and M.machine_load(50, 0, 0) is None and M.machine_load(140, 0, 14) is None
+      and M.machine_load(50, -1, 14) is None, "figures out of range are no load, never 0")
+
+# a host's answer with Windows' line: the whole machine
+r = M.parse("%s\n46.10 0.33 18\n%s\n18\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE))
+check(r.get("source") == "machine" and r["cores"] == 18 and near(r["load1"], 46.1 / 100 * 18 + 0.33 + 1.8)
+      and r["load1"] == r["load5"] == r["load15"] and near(r["wsl_load1"], 6.31),
+      "a reading with Windows' line is the whole machine's load (the games' CPUs are in it)")
+check(r["load1"] > 6.31, "SteveDesktop's case: the machine reads busier than WSL's 6.31")
+
+# Windows could not be read on the host: WSL's averages, and the reading says so
+r2 = M.parse("%s\n%s\n18\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE))
+check(r2 == {"load1": 6.31, "load5": 6.24, "load15": 7.12, "cores": 18, "source": "wsl"},
+      "with no Windows line the reading is WSL's, marked source wsl")
+# an older host that prints the two old lines still parses
+r3 = M.parse("%s\n18\n" % LOADAVG)
+check(r3.get("source") == "wsl" and r3["load5"] == 6.24, "the old two-line answer still parses")
+check("could_not_look" in M.parse("") and "could_not_look" in M.parse("%s\n" % M.WIN_MARK)
+      and "could_not_look" in M.parse("nonsense\n18\n"), "an empty or broken answer is could not look")
+check("procs_running" not in M.REMOTE_CMD and "/proc/pressure/cpu" in M.REMOTE_CMD and "'" not in M.REMOTE_CMD
+      and '"' not in M.REMOTE_CMD, "the remote command carries no quote character (it crosses ssh and wsl)")
+
+# smoothing
+check(M.smooth(None, 10, None) == (10, 10, 10), "the first reading starts all three averages")
+a = M.smooth((10.0, 10.0, 10.0), 20.0, 60.0)
+check(10 < a[2] < a[1] < a[0] < 20, "a new reading moves the 1 minute average most and the 15 minute average least")
+check(M.smooth((10.0, 10.0, 10.0), 20.0, 3600.0) == (20.0, 20.0, 20.0), "a reading after a long gap starts again")
+
+# the local reader: cache, smoothing, and the WSL stand-in when Windows cannot be read
+d = tempfile.mkdtemp()
+path = os.path.join(d, "machine_load.json")
+calls = []
+
+
+import probe_result as PR  # noqa: E402
+
+
+def win_ok():
+    calls.append(1)
+    return PR.value((50.0, 1.0, 14))
+
+
+real_wait = M._wsl_wait_pct
+M._wsl_wait_pct = lambda: PR.value(0.0)
+try:
+    first = M.machine_loadavg(now=1000.0, read_windows=win_ok, path=path)
+    check(all(near(v, 8.0) for v in first) and len(calls) == 1, "the first local reading is busy CPUs plus the queue")
+    again = M.machine_loadavg(now=1000.0 + M.CACHE_S - 1, read_windows=win_ok, path=path)
+    check(again == first and len(calls) == 1, "inside the cache time Windows is not read again")
+    later = M.machine_loadavg(now=1000.0 + M.CACHE_S + 30, read_windows=lambda: PR.value((100.0, 0.0, 14)), path=path)
+    check(8.0 < later[2] < later[1] < later[0] < 14.0, "a later reading is smoothed into the three averages")
+    rec = json.load(open(path))
+    check(rec.get("source") == "machine" and rec.get("cpus") == 14, "the cache file names its source and CPUs")
+    real_get = os.getloadavg
+    os.getloadavg = lambda: (1.0, 2.0, 3.0)
+    try:
+        fall = M.machine_loadavg(now=5000.0, read_windows=lambda: PR.could_not_look("no powershell"), path=path)
+    finally:
+        os.getloadavg = real_get
+    check(fall == (1.0, 2.0, 3.0), "when Windows cannot be read, WSL's averages stand in")
+    kept = json.load(open(path))
+    check(kept.get("source") == "machine" and kept.get("stand_in_why") == "no powershell" and kept.get("at") != 5000.0,
+          "a stand-in reading is not written as the machine's, and the cache keeps why Windows was not read")
+finally:
+    M._wsl_wait_pct = real_wait
+
+# a test's own load still passes straight through loadavg()
+real_get = os.getloadavg
+os.getloadavg = lambda: (4.0, 5.0, 6.0)
+try:
+    check(M.loadavg() == (4.0, 5.0, 6.0), "a stubbed os.getloadavg is returned as it is (a test's own load)")
+finally:
+    os.getloadavg = real_get
+
+print(("FAIL %d" % len(FAILS)) if FAILS else "PASS selftest_machine_load_whole")
+sys.exit(1 if FAILS else 0)

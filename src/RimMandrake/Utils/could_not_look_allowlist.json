@@ -425,7 +425,10 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::_pin_game_letter::except-returns-empty": 1,
   "src/RimMandrake/rimflow/report_cards.py::mod_built::or-empty": 1,
   "src/RimMandrake/rimflow/visit_fix_reads.py::defer_census::or-empty": 1,
-  "src/RimMandrake/rimflow/visit_fix_reads.py::main::or-empty": 1
+  "src/RimMandrake/rimflow/visit_fix_reads.py::main::or-empty": 1,
+  "src/RimMandrake/rimflow/machine_line.py::machine_load::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/machine_line.py::_pressure_pct::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/machine_line.py::_win_line::except-returns-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/gemini_worker.py::_module_rel_path::except-returns-empty": [
@@ -1768,6 +1771,15 @@
   ],
   "src/RimMandrake/rimflow/maturation_dispatch.py::place_drivers::or-empty": [
    "NOT A COLLAPSE: a run record that cannot be read gives no clone name, so the unit is placed by its role_unit or stays on its record's game; nothing is decided from the empty value. Place written by defdc35fd1, 2026-12-10."
+  ],
+  "src/RimMandrake/rimflow/machine_line.py::machine_load::except-returns-empty": [
+   "NOT A COLLAPSE: a pure function over figures already read; None means 'these figures are no load' and each caller (parse, _win_line, machine_loadavg through _win_line) turns it into could_not_look, a failed answer or the WSL stand-in with its cause. Nothing is read here."
+  ],
+  "src/RimMandrake/rimflow/machine_line.py::_pressure_pct::except-returns-empty": [
+   "NOT A COLLAPSE: a pure parser of one text line; None means 'not the pressure line', and the reader _wsl_wait_pct turns it into a failed answer that names the line."
+  ],
+  "src/RimMandrake/rimflow/machine_line.py::_win_line::except-returns-empty": [
+   "NOT A COLLAPSE: a pure parser of one text line; None means 'not Windows' line', and parse then reads the answer as WSL's (source wsl) while _read_windows returns a failed answer that names the text."
   ]
  }
 }
