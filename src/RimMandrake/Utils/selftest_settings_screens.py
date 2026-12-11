@@ -3,7 +3,8 @@
 
 For each mod listed in MODS below: every setting the settings class Scribes sits inside exactly one named Group(...) block whose
 names array lists it (so it collapses, searches and resets with its group); every control drawn in a block is listed by it;
-groups are brace-balanced and do not swallow the next group; the group scope tags equal the AUDITED scopes recorded here (the
+every setting a block lists is written by a control in that block (else the player has no line for it; the few written
+by a helper outside their block are named in CONTROL_OUTSIDE_BLOCK); groups are brace-balanced and do not swallow the next group; the group scope tags equal the AUDITED scopes recorded here (the
 audit is per setting, against its read site: a worldgen step is NewMapsOnly, a Gale-onset or storyteller-roll read is
 NextPulse, a tick/job/patch read is Now); the SettingsKit files are in the csproj; the shippedDefaults snapshot exists.
 Then plants one defect at a time per mod and requires the check to fail on each.
@@ -863,6 +864,32 @@ DELIBERATE_KEY_RENAMES = {("scorchFruitChance", "scorchFruitChancePerCell")}
 DELIBERATE_KEY_PREFIXES = ("hose_",)
 # Scribed migration flags with no control and no reset (resetting one would re-run its one-time migration)
 INTERNAL_FLAGS = {"hoseSettingsImported"}
+# Every setting a group lists must be WRITTEN inside that group's block (`ref X` in a checkbox, `X = ...list.Slider(...)`,
+# `X[k] = ...`, `X.Add(...)`). Danger: a control dropped from the page while the setting stays saved, grouped and reset, so
+# the player sees no line and can never change it (ExplosiveKnockback blind look: the heavy-threshold slider deleted, the
+# check stayed 7/7 ok). These listed names are written by a helper method outside their group's block (a per-def table, a
+# biome picker, a radio list), so this block scan cannot see their control; it does not vouch for them. A name here that
+# its group no longer lists is an error (the exemption went stale).
+CONTROL_OUTSIDE_BLOCK = {
+    "GimmeSomeSlack#Cables": {"excludedConduits"},
+    "FlowWorks#Hose": {"maxLengthDefaults"},
+    "RustCathedral": {"crossBiomeEverywhere", "crossBiomeBiomeList", "crossBiomeCoverage"},
+    "Scarlands": {"crossBiomeBiomeList"},
+    "Stillsand#Main": {"rowEnabled", "rowWeight"},
+    "Stillsand#Events": {"leviathanDisabled", "leviathanOdds"},
+    "Stillsand#DuneGale": {"emergenceOff"},
+    "Atlas": {"disabledCategories"},
+    "LuminousPigment": {"familyEnabled"},
+    "Wreckage": {"disabledFields"},
+}
+
+
+def writes_setting(name, text):
+    """True if `text` writes the setting `name`: a ref/out argument, an assignment (not `==`), an indexed assignment, or a
+    collection edit."""
+    return bool(re.search(r"\b(?:ref|out) %s\b" % name, text)
+                or re.search(r"(?<![\w.])%s\s*(?:\[[^\]]*\]\s*)?(?:=(?!=)|\+=|-=)" % name, text)
+                or re.search(r"\b%s(?:\[[^\]]*\])?\.(?:Add|Remove|Clear|Set|Toggle|AddRange|RemoveWhere)\w*\(" % name, text))
 
 
 # a group may be dev-only: `if (Prefs.DevMode && Group(list, ...))` (ExplosiveKnockback's Debug group)
@@ -884,11 +911,12 @@ def english_keyed(mod_dir):
     return out
 
 
-def check(cs, csproj, expected, extra=(), keyed=None):
+def check(cs, csproj, expected, extra=(), keyed=None, outside=()):
     """errs, groups; each group is (title, scope, names, block text, the title argument as written in the source). A title
     written `"KEY".Translate()` is the KEY's English Keyed text (HUGETHINGS_KEYS_FIX_ORPHAN_HEADERS), and an unresolved key
-    is an error."""
+    is an error. `outside`: the mod's CONTROL_OUTSIDE_BLOCK names (written by a helper outside their block)."""
     errs = []
+    outside = set(outside)
     keyed = keyed or {}
     for perr in keyed.get("__parse_errors__") or ():
         errs.append(f"English Keyed XML parse error: {perr}")
@@ -945,9 +973,14 @@ def check(cs, csproj, expected, extra=(), keyed=None):
         drawn -= set(re.findall(r'\b(?:bool|int|float|string|var)\s+(\w+)\s*=', text))   # a block-local (per-def checkbox), not a setting
         for d in drawn - set(names):
             errs.append(f"group {title!r} draws {d} but does not list it (it would not reset)")
+        for n in names:
+            if n not in outside and not writes_setting(n, text):
+                errs.append(f"group {title!r} lists {n} but no control in its block writes it (the player has no line for it)")
     for f in scribed:
         if f not in seen:
             errs.append(f"setting {f} is in no group (no reset, not searchable)")
+    for n in sorted(outside - set(seen)):
+        errs.append(f"CONTROL_OUTSIDE_BLOCK names {n}, which no group lists (a stale exemption)")
     for kit in ("SettingsKitCore.cs", "SettingsKitDrawer.cs"):
         if kit not in csproj:
             errs.append(f"csproj lacks the {kit} Compile Include")
@@ -1029,7 +1062,8 @@ def run_mod(name, cs_name, pj_name, expected, extra):
     pj = open(os.path.join(src, pj_name), encoding="utf-8").read()
     keyed = english_keyed(os.path.join(tier, base))
     bad = total = 0
-    e, groups = check(cs, pj, expected, extra, keyed)
+    outside = CONTROL_OUTSIDE_BLOCK.get(name, ())
+    e, groups = check(cs, pj, expected, extra, keyed, outside)
     total += 1
     print(("ok   " if not e else "FAIL ") + f"{name}: real screen, every setting grouped, resettable, scopes as audited" + ("" if not e else " | " + "; ".join(e[:4])))
     bad += bool(e)
@@ -1046,6 +1080,12 @@ def run_mod(name, cs_name, pj_name, expected, extra):
         ("kit dropped from the csproj", lambda c, p: (c, p.replace("SettingsKitDrawer.cs", "SettingsKitDrawr.cs")), "SettingsKitDrawer.cs"),
         ("snapshot removed", lambda c, p: (c.replace("shippedDefaults = SnapshotDefaults()", "shippedDefaultz = SnapshotDefaults()"), p), "shippedDefaults"),
     ]
+    # a setting's control dropped (the line that writes it in its block; the ExplosiveKnockback blind look's case)
+    ctl = next(((n, ln) for g in groups for n in g[2] if n not in outside for ln in g[3].splitlines(keepends=True)
+                if writes_setting(n, ln) and ln.rstrip().endswith(";") and g[3].count(ln) == 1
+                and sum(writes_setting(n, x) for x in g[3].splitlines()) == 1), None)
+    if ctl:
+        plants.append(("a setting's control dropped", lambda c, p: (c.replace(ctl[1], "", 1), p), f"lists {ctl[0]} but no control"))
     local_search = re.search(r'(\w+)\s*=\s*list\.TextEntryLabeled\(\s*"(\w+)"\.Translate\(\),\s*\1\s*\?\?\s*""\s*\)', cs)
     if local_search:
         call = local_search.group(0)
@@ -1103,7 +1143,7 @@ def run_mod(name, cs_name, pj_name, expected, extra):
             bad += 1
             continue
         try:
-            e, _ = check(c2, p2, expected, extra, keyed)
+            e, _ = check(c2, p2, expected, extra, keyed, outside)
         except Exception as ex:   # a broken file must still be a failure, not a crash
             e = [f"exception {ex}"]
         hit = any(w in x for x in e for w in want.split('|'))
