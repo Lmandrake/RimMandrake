@@ -7,8 +7,14 @@ Page: design/specs/2026-11-24-walk-save-start-twin/boundary.md. Why: on 2026-11-
     python3 src/RimMandrake/Utils/walk_twins.py check <save name or path, .rws>     one save
     python3 src/RimMandrake/Utils/walk_twins.py check --mod <Mod>                    the save the newest visit's Exit block names
 
-Exit 0 every aftermath station has its twin (or the save has stations and none is an aftermath); 1 one has not, each named;
-2 could not look (no such save, no station sign in it, no visit).
+Exit 0 every aftermath station has its twin (or the save has stations and none is an aftermath); 1 one has not, each named,
+or the save is marked tuned; 2 could not look (no such save, no station sign in it, no visit).
+
+A walk save marked tuned is refused too: JawaBench writes <jawaBenchTuned> and <jawaBenchSaveDirty> into the game element of
+each save (JawaBenchDeviations.SaveMarkPostfix), True when the process that wrote it carried a settings deviation. A scene's
+settings set taints the whole process even after it restores the value, so a walk staged after it is staged on a tuned build,
+and he would judge settings the mod does not ship (FLOWWORKS_WALK_V020_VISIT3_20261210, 2026-12-10: staged after
+sc_tar_sheet_fire set sheetOverflowEnabled; both marks True).
 
 A sign's title is "SIGN <key> <name>[ - DO: ...]" (reviewmap.sign_book). The name's last word is the tag:
     AFTER   the station stands as the event left it
@@ -94,6 +100,29 @@ def _of_save(path, _size, _mtime):
     return out
 
 
+TUNED_MARKS = (b"<jawaBenchTuned>True</jawaBenchTuned>", b"<jawaBenchSaveDirty>True</jawaBenchSaveDirty>")
+TUNED_REPAIR = ("restart the game (a fresh game process carries no deviation), stage the walk again before any scene sets a "
+                "setting, and save under a new name")
+
+
+def tuned_marks(path):
+    """-> the JawaBench deviation marks set True in the save ([] for a clean save). Raises CouldNotLook when unreadable."""
+    try:
+        with open(path, "rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as m:
+            return [t[1:t.index(b">")].decode() for t in TUNED_MARKS if m.find(t) >= 0]
+    except (OSError, ValueError) as e:
+        raise CouldNotLook("%s could not be read (%s: %s)" % (path, type(e).__name__, e))
+
+
+def tuned_why(path):
+    """-> None, or the refusal of a walk save written by a tuned game process, with its repair."""
+    marks = tuned_marks(path)
+    if not marks:
+        return None
+    return ("the walk save %s is marked tuned (%s True): the game process that wrote it carried a settings deviation, so he "
+            "would walk settings the mod does not ship; %s" % (os.path.basename(path), " and ".join(marks), TUNED_REPAIR))
+
+
 def lacking(stations):
     """The aftermath stations that have no START twin (same key and name, on another cell)."""
     return [s for s in stations if s["tag"] == "AFTER" and not any(
@@ -113,7 +142,7 @@ def why(stations):
 def save_why(path):
     """The Stage 6 exit's reading of a walk save: None, the refusal, or that it could not be read."""
     try:
-        return why(of_save(path))
+        return "; ".join(w for w in (why(of_save(path)), tuned_why(path)) if w) or None
     except CouldNotLook as e:
         return "%s, so its start-state twins are not checked" % e
 
@@ -160,7 +189,7 @@ def main(argv=None):
     except CouldNotLook as e:
         print("COULD NOT LOOK: %s" % e)
         return 2
-    w = why(st)
+    w = "; ".join(x for x in (why(st), tuned_why(p)) if x) or None
     print("%s  %s: %s" % ("FAIL" if w else "ok  ", os.path.basename(p), w or "%d station sign(s), %d aftermath, each with its START twin" % (
         len(st), sum(s["tag"] == "AFTER" for s in st))))
     return 1 if w else 0

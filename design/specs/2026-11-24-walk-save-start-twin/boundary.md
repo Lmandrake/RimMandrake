@@ -32,6 +32,11 @@ could not judge stations 10 and 14 of `EK_VISIT4_WALK_20261123`, because its 16 
 - **a-save-that-cannot-be-read-is-said.** It never reads as clean.
 - **could-not-look-exits-two.** An absent save and a save with no station sign exit 2, never 0 or 1.
 - **the-driver-brief-says-the-rule.**
+- **a-tuned-save-is-refused.** A walk save whose game element holds `<jawaBenchTuned>True` or `<jawaBenchSaveDirty>True` (the
+  JawaBench deviation marks: the process that wrote it carried a settings deviation) is refused by `check` (exit 1) and by the
+  Stage 6 exit, with the repair: a fresh game process, staged again, a new name. A save with the marks False or absent passes.
+  Why: `FLOWWORKS_WALK_V020_VISIT3_20261210` (2026-12-10) was staged after a scene set a setting and restored it; the process
+  stayed tuned and the save carried both marks, and this check read it ok.
 
 ## LIMITS
 

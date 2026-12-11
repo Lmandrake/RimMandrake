@@ -35,9 +35,10 @@ START = RM.sign_book(12, 39, "01", "calibration START", look="as it stood before
 ACT = RM.sign_book(50, 9, "3", "GROUND CORDS: MODERN", do="flick the switch")
 
 
-def rws(ops):
-    """A save with each sign as a book, its fields in the order the game writes them, other things between."""
-    out = ['<?xml version="1.0"?>\n<savegame><meta/><things><thing Class="Building"><def>Wall</def><pos>(1, 0, 1)</pos></thing>']
+def rws(ops, game=""):
+    """A save with each sign as a book, its fields in the order the game writes them, other things between. game: what the
+    <game> element holds before the things (the JawaBench deviation marks are written there)."""
+    out = ['<?xml version="1.0"?>\n<savegame><meta/><game>' + game + '</game><things><thing Class="Building"><def>Wall</def><pos>(1, 0, 1)</pos></thing>']
     for o in ops:
         x, z, title, body = o.split("|", 3)
         t, b = html.escape(title, quote=False), html.escape(body.replace(RM.SIGN_BREAK, "\n"), quote=False)
@@ -46,10 +47,10 @@ def rws(ops):
     return "\n".join(out) + "</things></savegame>"
 
 
-def put_save(ops, name="w"):
+def put_save(ops, name="w", game=""):
     p = os.path.join(tempfile.mkdtemp(dir=S.TMP), name + ".rws")
     with open(p, "w", encoding="utf-8") as f:
-        f.write(rws(ops))
+        f.write(rws(ops, game))
     return p
 
 
@@ -115,10 +116,10 @@ def t_save_keeper_refuses_before_the_save():
         check(r["ok"] and b.calls == ["rimworld/save_game"], "...and a save with nothing lacking is made: %s" % str(signs)[:40])
 
 
-def exit_of(ops, name):
+def exit_of(ops, name, game=""):
     root = S.visit(name, S.ALL_PASS)
     with open(os.path.join(root, "saves", "w.rws"), "w", encoding="utf-8") as f:
-        f.write(rws(ops))
+        f.write(rws(ops, game))
     return M.read_ingame_exit(root, MOD, 1)
 
 
@@ -150,8 +151,25 @@ def t_the_driver_brief_says_the_rule():
     check("START twin beside it" in txt and "walk_twins.py check" in txt, "the-driver-brief-says-the-rule")
 
 
+# as on FLOWWORKS_WALK_V020_VISIT3_20261210 (2026-12-10): staged on a process that an earlier scene's settings set had tuned
+TUNED = "<jawaBenchTuned>True</jawaBenchTuned><jawaBenchSaveDirty>True</jawaBenchSaveDirty>"
+
+
+def t_a_tuned_save_is_refused():
+    for game, what in ((TUNED, "both marks"), ("<jawaBenchTuned>True</jawaBenchTuned>", "tuned only"),
+                       ("<jawaBenchSaveDirty>True</jawaBenchSaveDirty>", "dirty only")):
+        p = put_save([AFTER, START], game=game)
+        w = WT.save_why(p) or ""
+        check("tuned" in w and "fresh game process" in w, "a-tuned-save-is-refused: %s (%s)" % (what, w[:80]))
+        check(run("check", p)[0] == 1, "...and check exits 1: %s" % what)
+    ex = exit_of([AFTER, START], "twins_tuned", game=TUNED)
+    check(ex["state"] == "not_met" and any("tuned" in w for w in ex["why"]), "...and the exit refuses it (%s)" % ex["state"])
+    for game in ("", "<jawaBenchTuned>False</jawaBenchTuned><jawaBenchSaveDirty>False</jawaBenchSaveDirty>"):
+        check(WT.save_why(put_save([AFTER, START], game=game)) is None, "...and a clean save passes: %r" % game[:30])
+
+
 def main():
-    for t in (t_an_aftermath_with_no_twin_is_refused, t_an_aftermath_with_its_twin_passes,
+    for t in (t_a_tuned_save_is_refused, t_an_aftermath_with_no_twin_is_refused, t_an_aftermath_with_its_twin_passes,
               t_a_finished_scene_is_an_aftermath_without_the_tag, t_a_station_he_acts_on_needs_no_twin,
               t_a_twin_of_another_station_does_not_count, t_the_save_itself_is_read, t_save_keeper_refuses_before_the_save,
               t_the_exit_refuses_it, t_a_save_that_cannot_be_read_is_said, t_could_not_look_exits_two, t_the_driver_brief_says_the_rule):
