@@ -26,6 +26,7 @@ Run: python3 <this file>      exit 0 = PASS, 1 = FAIL
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -208,6 +209,12 @@ def check(d):
         for _, _, trait in DATA:
             if not re.search(r"<%s>\s*true\s*</%s>" % (trait, trait), p):
                 errs.append("data: the traits patch does not set %s true on RM_Pyrelands" % trait)
+        extensions = ET.fromstring(p).findall(
+            "./Operation[xpath='Defs/BiomeDef[defName=\"RM_Pyrelands\"]']/value/li"
+        )
+        if not any(e.get("Class") == "RimMandrake.Pyrelands." + TRAITS
+                   and (e.findtext("burnMakesRain") or "").strip() == "true" for e in extensions):
+            errs.append("data: the RM_Pyrelands extension does not set burnMakesRain true")
     cases += 1
     if not re.search(r"\.weatherCommonalities|baseWeatherCommonalities", cs.get("PyrelandsAshField.cs", "")):
         errs.append("data: PyrelandsAshField.cs no longer reads the BiomeDef's own weather table")
@@ -256,6 +263,7 @@ MUTANTS = [
     ("a mechanic switch's kit name names the biome (herd thirst)", SETTINGS,
      '.Name("herdThirstEnabled", "Herds reach the water one at a time")',
      '.Name("herdThirstEnabled", "Pyrelands herds reach the water one at a time")', "cs"),
+    ("the traits patch drops the Burn's rain", None, "<burnMakesRain>true</burnMakesRain>", "", "patch"),
     ("the traits patch drops the standing burn", None, "<standingBurn>true</standingBurn>",
      "<standingBurn>false</standingBurn>", "patch"),
     ("the traits patch drops the native fire plants", None, "<nativeFirePlants>true</nativeFirePlants>", "", "patch"),
