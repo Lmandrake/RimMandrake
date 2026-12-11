@@ -15175,3 +15175,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_TIMER_REPAIR_PRXC_XKGA","text":"ops_watch: cleared at 2026-12-11T01:36:21Z (timers.failed_units now 0)","ts":"2026-12-11T01:36:42Z","tsn":1796953002078375268}
 {"seat":"RUNNER","event":"note","id":"OPS_TIMERS_REVIVE","text":"timers_guard: watched timers are active again (2026-12-11T01:48:00Z)","ts":"2026-12-11T01:48:06Z","tsn":1796953686777420853}
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_TIP_CHECK","result":"kept","detail":"sweep: running again","ts":"2026-12-11T01:48:33Z","tsn":1796953713287205438}
+{"seat":"RUNNER","event":"verify","id":"RIVER_STEAM_ANIMATION_1","result":"partial","config":"steve-targeted","evidence":"stevedesktop.b:/home/mandrake/rm/runner_b/Transient/modcheck/FlowWorks_20261211T014821Z.html (testq J20261211T010545Z-e2dc97.a1)","sha":"da521677b530f7421395e847a51adc555657e5b2","outcome":"COULD NOT LOOK","ts":"2026-12-11T01:53:10Z","tsn":1796953990060321098}
