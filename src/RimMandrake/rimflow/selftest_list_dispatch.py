@@ -1520,12 +1520,25 @@ def t_a_dry_tick_asks_the_router_to_admit_nothing():
     def fake_run(argv, **kw):
         argvs.append(argv)
         return type("R", (), {"returncode": 0, "stdout": json.dumps({"rows": []}), "stderr": ""})()
-    with patch.object(LD().subprocess, "run", fake_run):
-        LD()._router_plan_run([{"system": "s"}], admit=False)
-        LD()._router_plan_run([{"system": "s"}], admit=True)
-        LD().router_routes({}, bundles=[{"system": "s"}], apply=False)
-        LD().router_routes({}, bundles=[{"system": "s"}], apply=True)
-    chk(lambda: ["--admit" in a for a in argvs] == [False, True, False, True],
+    ld = LD()
+    binds = {"router_binds": lambda: True}
+    with patch.object(ld.subprocess, "run", fake_run):
+        ld._router_plan_run([{"system": "s"}], admit=False)
+        ld._router_plan_run([{"system": "s"}], admit=True)
+        ld.router_routes({}, bundles=[{"system": "s"}], apply=False)
+        ld.router_routes({}, bundles=[{"system": "s"}], apply=True)
+        ld.router_reading({}, binds, NOW, apply=False, only=None, bundles=[{"system": "s"}])
+        ld.router_reading({}, binds, NOW, apply=True, only=None, bundles=[{"system": "s"}])
+        with tempfile.TemporaryDirectory(prefix="ld_dry_router_") as d, \
+                patch.dict(os.environ, RM_LIST_DISPATCH_DIR=d):
+            fx = {"facts": lambda st: {"items": {"A": it()}, "runs": {}, "other_live": 0},
+                  "account": lambda: (True, ""), "router_binds": lambda: True,
+                  "gemini_desktop_takes": lambda: {}, "reap_chore": lambda *a: [], "bundle_waits": lambda *a: None,
+                  "launch": lambda *a, **k: (0, "DETACHED u1", "u1"), "need": lambda *a: None,
+                  "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
+            ld.tick(dict(CFG), apply=False, fx=fx, now=NOW)
+            ld.tick(dict(CFG), apply=True, fx=fx, now=NOW)
+    chk(lambda: ["--admit" in a for a in argvs] == [False, True, False, True, False, True, False, True],
         "--admit goes to the router child on an applied tick only (%s)" % [a[2:] for a in argvs])
 
 
