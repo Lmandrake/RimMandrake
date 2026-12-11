@@ -37,13 +37,20 @@ class Bridge:
         if tool == "jawa/list_pawns":
             return {"pawns": []}
         if tool == "jawa/spawn_batch":
-            for op in kw["ops"].split(";"):
+            ops = kw["ops"].split(";")
+            failed = 0
+            if self.mode == "missing_adjacent_dirt" and ops[0] == "Filth_Dirt:107,20":
+                ops = ops[1:]
+                failed = 1
+            if self.mode == "failed_front_filth" and ops[0] == "Filth_Dirt:106,19":
+                return {"success": False}
+            for op in ops:
                 if not op:
                     continue
                 name, xz = op.split(":")
                 x, z = map(int, xz.split(","))
                 self.add(name, x, z)
-            return {"success": True, "failed": 0}
+            return {"success": True, "failed": failed}
         if tool == "jawa/static_call" and kw["method"] == "GallerySigils":
             if self.mode == "no_maker":
                 return {"success": True, "result": "REFUSED no colony believer"}
@@ -88,13 +95,22 @@ class GallerySigilStaging(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("REFUSED", out)
 
+    def test_failed_filth_placement_refuses_the_look(self):
+        for mode in ("missing_adjacent_dirt", "failed_front_filth"):
+            with self.subTest(mode=mode):
+                code, out, _ = run(mode)
+                self.assertEqual(code, 1, out)
+                self.assertIn("REFUSED", out)
+
     def test_other_variants_dirt_and_page_layout_stay(self):
         code, out, bridge = run()
         self.assertEqual(code, 0, out)
         ids = [int(t["id"].split("Glyph")[-1]) for t in bridge.things
                if t["defName"] == "RM_Graffiti_WarningGlyph"]
         self.assertEqual({i % 3 for i in ids}, {0, 1, 2})
-        self.assertEqual(sum(t["defName"] == "Filth_Dirt" for t in bridge.things), sum(COUNTS.values()) + 1)
+        dirt = [(t["x"], t["z"]) for t in bridge.things if t["defName"] == "Filth_Dirt"]
+        self.assertCountEqual(dirt, [(106, 19), (107, 20), (111, 20), (115, 20),
+                                     (119, 20), (123, 20), (127, 20)])
         self.assertIn("pages [[104, 18, 41, 4]]", out)
 
 

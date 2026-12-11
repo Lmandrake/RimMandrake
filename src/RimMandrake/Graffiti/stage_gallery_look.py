@@ -134,8 +134,13 @@ def main():
                    for t in rows for field in ("maker", "makerIdeo"))):
         print("REFUSED sigil maker read back: %r" % (read,))
         return 1
-    B.call("jawa/spawn_batch", ops=";".join("Filth_Dirt:%d,%d" % (c[0] + 2, c[1]) for _, c in cells))
-    B.call("jawa/spawn_batch", ops=";".join("%s:%d,%d" % (f, x0 + 2 + 5 * i, z0 - 1) for i, f in enumerate(FILTH)))
+    dirt_ops = ";".join("Filth_Dirt:%d,%d" % (c[0] + 2, c[1]) for _, c in cells)
+    front_ops = ";".join("%s:%d,%d" % (f, x0 + 2 + 5 * i, z0 - 1) for i, f in enumerate(FILTH))
+    for label, ops in (("dirt beside the marks", dirt_ops), ("front filth row", front_ops)):
+        result = B.call("jawa/spawn_batch", ops=ops) or {}
+        if not result.get("success") or result.get("failed"):
+            print("REFUSED could not place %s: %r" % (label, result))
+            return 1
     got = B.call("jawa/list_things", rect=area, limit=2000) or {}
     ids = {}
     for t in got.get("things") or []:
