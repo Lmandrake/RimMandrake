@@ -171,7 +171,7 @@ def hist_stats(frame_ticks, frame_ms):
 
 def owed_trials(state, configs, arms, trials):
     """(config, arm, trial) still to run, in a balanced order: trial-major, arms in a fixed rotation."""
-    done = {(r["config"], r["arm"], r["trial"]) for r in state.get("runs", []) if r.get("complete")}
+    done = {(r["config"], r["arm"], r["trial"]) for r in state.get("runs", []) if r.get("complete") and not r.get("unmeasured")}
     out = []
     for t in range(trials):
         for c in configs:
@@ -555,6 +555,9 @@ def run_trial(call, config, arm, trial, out_dir, reload=None, mock_runner=None, 
         argv = list(cfg["argv"]) + (["--out", out] if cfg["out"] == "--out" else [out])
         argv += ["--step", mode, "--step-budget-ms", str(budget), "--step-cap", str(cap)]
         env = dict(os.environ, TICKBURST_STEP_LOG=clog)
+        for path in (out, clog):
+            if os.path.isfile(path):
+                os.remove(path)
         try:
             p = subprocess.run(argv, cwd=REPO, env=env, capture_output=True, text=True, timeout=3000, stdin=subprocess.DEVNULL)
             code = p.returncode
@@ -563,8 +566,10 @@ def run_trial(call, config, arm, trial, out_dir, reload=None, mock_runner=None, 
         except subprocess.TimeoutExpired:
             code = None
         try:
-            with open(out, encoding="utf-8") as f:
-                result = json.load(f)
+            result = None
+            if code is not None:
+                with open(out, encoding="utf-8") as f:
+                    result = json.load(f)
         except (OSError, ValueError):
             result = None
     rec["exit"] = code
@@ -594,7 +599,9 @@ def cmd_equiv(call, out_dir, configs, trials, max_s, mock_runner=None, reload=No
     for c, a, t in owed_trials(state, configs, EQUIV_ARMS, trials):
         if time.time() - t0 > max_s:
             break
-        state["runs"].append(run_trial(call, c, a, t, out_dir, reload, mock_runner))
+        trial = run_trial(call, c, a, t, out_dir, reload, mock_runner)
+        state["runs"] = [r for r in state["runs"] if (r["config"], r["arm"], r["trial"]) != (c, a, t)]
+        state["runs"].append(trial)
         with open(sp, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=1, default=str)
     by = {(r["config"], r["arm"], r["trial"]): r for r in state["runs"]}

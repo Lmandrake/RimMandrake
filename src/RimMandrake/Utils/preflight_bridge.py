@@ -246,6 +246,8 @@ def c_modsconfig(ctx):
     ctx['have'] = have
     if have == want:
         return PASS('ModsConfig == %s (%d mods, ordered)' % (src, len(want)))
+    if ctx.get('live'):
+        return NOTE('next-load ModsConfig (%d mods) differs from %s (%d mods)' % (len(have), src, len(want)))
     ws, hs = set(want), set(have)
     miss, extra = [p for p in want if p not in hs], [p for p in have if p not in ws]
     core = ' -- looks like a Core-only RESET' if len(have) <= 8 else ''

@@ -48,7 +48,7 @@ class Fake(object):
             if pw == I.OLD:
                 return {"success": True, "pawns": [{"id": I.OLD, "def": "AA_Eyeling",
                                                     "position": {"x": 175, "z": 134}}]} if self.old_present else \
-                    {"success": False, "error": "no pawn"}
+                    {"success": False, "message": "No pawn matching '%s'. 3 pawns are spawned." % I.OLD}
             return {"success": True, "pawns": [{"id": pw, "def": I.NEW_KIND, "name": I.NAME}]}
         if tool == "jawa/pawn_relations":
             if params["action"] == "remove":

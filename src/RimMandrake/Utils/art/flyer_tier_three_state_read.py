@@ -93,13 +93,35 @@ def main(argv=None):
                 return 2
             info = rb.call("jawa/map_info", {})
             cx, cz = int(info["sizeX"]) // 2, int(info["sizeZ"]) // 2
-            for j, k in enumerate(kinds):
-                rb.call("jawa/spawn_pawn", {"kindDef": k, "x": cx + 3 * j, "z": cz, "faction": "player", "count": 1})
-                r = rb.call("jawa/pawn_flight", {"action": "report", "kind": k, "maxPawns": 5, "maintainTicks": 0, "unpause": False})
-                rows[k] = [p for p in (r.get("pawns") or []) if isinstance(p, dict)]
-                print(k, rows[k])
+            spawned = []
+            try:
+                for j, k in enumerate(kinds):
+                    spawn = rb.call("jawa/spawn_pawn", {"kindDef": k, "x": cx + 3 * j, "z": cz,
+                                                       "faction": "player", "count": 1}, check=False)
+                    spawn, _ = rc._reply_dict(spawn)
+                    ids = [p["id"] for p in (spawn or {}).get("pawns") or []
+                           if p.get("id") and p.get("spawned") is not False]
+                    spawned.extend(ids)
+                    if not spawn or spawn.get("success") is not True or len(ids) != 1:
+                        raise RuntimeError("could not identify one spawned " + k)
+                    r = rb.call("jawa/pawn_flight", {"action": "report", "kind": k, "maxPawns": 5,
+                                                    "maintainTicks": 0, "unpause": False})
+                    rows[k] = [p for p in (r.get("pawns") or []) if isinstance(p, dict)]
+                    print(k, rows[k])
+            finally:
+                cleanup_failed = []
+                for pawn in spawned:
+                    try:
+                        gone = rb.call("jawa/pawn_force_incapacitate", {"pawn": pawn, "action": "vanish"})
+                        gone, _ = rc._reply_dict(gone)
+                        if not gone or gone.get("destroyedAfter") is not True:
+                            cleanup_failed.append(pawn)
+                    except Exception:
+                        cleanup_failed.append(pawn)
+                if cleanup_failed:
+                    print("UNMEASURED: could not remove probe pawns " + ", ".join(cleanup_failed))
+                    raise RuntimeError("flyer cleanup failed")
             s1, t1 = _still(rb)
-            rb.call("jawa/destroy_bulk", {"filter": "playerAnimals", "dryRun": False})
             why = paused_read_guard(s0, t0, s1, t1)
             if why:
                 print("REFUSED: " + why)

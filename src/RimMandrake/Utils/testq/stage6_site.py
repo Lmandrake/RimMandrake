@@ -28,7 +28,12 @@ def read(rb, sweep):
     info = rb.call("jawa/map_info", {}) or {}
     out["biome"] = info.get("mapBiome")
     out["ticksGame"] = (rb.call("jawa/time_clock", {}) or {}).get("ticksGame")
-    live = [q for q in (rb.call("jawa/list_pawns", {}) or {}).get("pawns") or [] if q.get("spawned") and not q.get("dead")]
+    from rimbridge_client import _reply_dict
+    pawns, _ = _reply_dict(rb.call("jawa/list_pawns", {}))
+    if (not isinstance(pawns, dict) or pawns.get("success") is not True
+            or not isinstance(pawns.get("pawns"), list) or pawns.get("truncated")):
+        raise RuntimeError("list_pawns did not return a complete list: %s" % str(pawns)[:200])
+    live = [q for q in pawns["pawns"] if q.get("spawned") and not q.get("dead")]
     out["hostile"] = [q.get("def") for q in live if q.get("hostile")][:10]
     out["colonists"] = sum(1 for q in live if q.get("isPlayer") and q.get("intelligence") == "Humanlike")
     return out

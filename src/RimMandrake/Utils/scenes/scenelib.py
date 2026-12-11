@@ -291,6 +291,6 @@ class Scene:
     def teardown(self):
         r = self.clear()
         left = self.things()
-        if ok(r) and isinstance(left, dict) and not left.get("things"):   # read back empty, not success:true
+        if ok(r) and ok(left) and left.get("things") == [] and left.get("isCompleteList") is not False:
             wrapup_debt.paid(self.debt); self.debt = None
         return r

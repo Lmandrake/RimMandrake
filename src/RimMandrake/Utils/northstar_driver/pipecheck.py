@@ -75,12 +75,17 @@ def check(serial_tx, pipe_tx, calls):
     p, ms_p = _timed(pipe_tx, calls)
     n = len(calls)
     serial_err = sum(isinstance(r, Exception) for r in s1)
+    serial_readable = len(s1) == len(s2) == n and serial_err < n
     pipe_err = [i for i, r in enumerate(p) if isinstance(r, Exception)]
-    fields = {i: _stable_fields(s1[i], s2[i]) for i in range(n) if not isinstance(s1[i], Exception)}
+    fields = {}
+    if serial_readable and len(p) == n and not pipe_err:
+        fields = {i: _stable_fields(a, b) for i, (a, b) in enumerate(zip(s1, s2))
+                  if not isinstance(a, Exception) and not isinstance(b, Exception)}
     stable = [i for i, f in fields.items() if f]
     mismatch = [i for i in stable if any(_leaves(p[i]).get(k) != v for k, v in fields[i].items())]
-    if serial_err == n:
-        status, why = "UNMEASURED", "serial batch did not run (%d/%d errors)" % (serial_err, n)
+    if not serial_readable:
+        status, why = "UNMEASURED", "serial batch incomplete (%d and %d replies for %d calls, %d first-batch errors)" % (
+            len(s1), len(s2), n, serial_err)
     elif pipe_err or len(p) != n:
         status, why = "FAIL", "pipelined replies missing/errored at %s: %s" % (
             pipe_err[:5], "; ".join(str(p[i])[:120] for i in pipe_err[:3]))

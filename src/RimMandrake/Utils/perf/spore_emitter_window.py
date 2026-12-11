@@ -240,11 +240,16 @@ def main(argv=None):
             done = 0
             for total in [int(x) for x in a.place.split(",") if x.strip()]:
                 place(call, total - done, size, print)
-                done = total
+                done = count(call, (EMITTERS[0],)).get(EMITTERS[0])
+                if done != total:
+                    why = "placement read back %s of %d %s" % (done, total, EMITTERS[0])
+                    print("VERDICT BLIND " + why)
+                    recs.append({"label": "placement_incomplete", "verdict": [1, "BLIND", why]})
+                    break
                 run("placed_%d" % total)
         else:
             run("as_found")
-        if a.strip:
+        if a.strip and (not recs or recs[-1]["label"] != "placement_incomplete"):
             strip(call, print)
             run("stripped")
     if a.out:

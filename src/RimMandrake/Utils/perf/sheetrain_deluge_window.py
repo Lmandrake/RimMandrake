@@ -106,14 +106,10 @@ def verdict(profile, ticks, package_ids, map_size, rain_before, rain_after, *, s
         mx = us(m.get("maxUs"))
         short = name.split(":")[-1]
         if not m.get("calls") or mx is None:
-            parts.append("%s untimed(calls=%s)" % (short, m.get("calls")))
-            continue
+            return 1, "BLIND", "%s untimed (calls=%s maxUs=%s)" % (short, m.get("calls"), m.get("maxUs"))
         parts.append("%s max %.2f ms/%d calls" % (short, mx / 1000.0, m["calls"]))
         if mx / 1000.0 >= bar_ms:
             over.append(short)
-    sheet = r.get(JUDGED[2]) or {}
-    if not sheet.get("calls"):
-        return 1, "BLIND", "the sheet pulse never ran in the window (EnginePulse calls=%s): %s" % (sheet.get("calls"), "; ".join(parts))
     text = "%s; ticks=%d; sheet took %d dL of rain" % ("; ".join(parts), ticks, took)
     if over:
         return 1, "SPIKE", "%s at or over %.0f ms: %s" % (", ".join(over), bar_ms, text)

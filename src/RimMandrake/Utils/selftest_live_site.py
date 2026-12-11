@@ -103,7 +103,7 @@ def run(argv, running=("ludeon.rimworld", "7f.alienworlds"), **kw):
     FakeRB.spawns = []
     FakeRB.spawn_fails = kw.pop("spawn_fails", 0)
     FakeRB.spawn_reads_back = kw.pop("spawn_reads_back", True)
-    L.connect = lambda timeout: FakeRB(log, **kw)
+    L.connect = lambda timeout=None: FakeRB(log, **kw)
     clock = [0.0]       # a fake clock: every sleep advances it, so a wait that never succeeds ends at once
     L.time = types.SimpleNamespace(time=lambda: clock[0], sleep=lambda s: clock.__setitem__(0, clock[0] + s))
     guard = types.ModuleType("bridge_concurrency_guard")

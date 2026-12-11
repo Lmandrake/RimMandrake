@@ -175,6 +175,12 @@ def connect(timeout=None):
     return rc.RimBridge(host, port, token) if timeout is None else rc.RimBridge(host, port, token, timeout=timeout)
 
 
+def read_ticks(rb):
+    reading = reply(rb.call("jawa/time_clock", {}))
+    ticks = reading.get("ticksGame") if reading.get("success") is not False else None
+    return ticks if type(ticks) is int and ticks >= 0 else None
+
+
 def biome_site(a):
     # 300 s: a timed-out mutation leaves an UNKNOWN-outcome marker that refuses every later write (the client's
     # guard), and Regenerate Current Map is the one call here slow enough to hit a short timeout.
@@ -188,7 +194,10 @@ def biome_site(a):
             print(("READY: " if verdict == "ok" else "NOT READY: ") + why)
             return READY if verdict == "ok" else NOT_READY
         target = a.biome
-        ticks = int((rb.call("jawa/time_clock", {}) or {}).get("ticksGame") or 0)
+        ticks = read_ticks(rb)
+        if ticks is None:
+            print("NOT READY: ticksGame unreadable; no regen")
+            return NOT_READY
         if ticks > a.max_ticks:
             print("NOT READY: the game is at tick %d (> %d): a colony, not a test map; no regen" % (ticks, a.max_ticks))
             return NOT_READY
@@ -454,8 +463,14 @@ def menu_site(a):
             info = rb.call("jawa/map_info", {})
         except Exception as e:      # noqa: BLE001  at the menu already there is no map to describe
             info = {"error": str(e)}
-        ticks = int((rb.call("jawa/time_clock", {}) or {}).get("ticksGame") or 0) \
-            if isinstance(info, dict) and info.get("tile") is not None else 0
+        from await_lifecycle import phase_of
+        if isinstance(info, dict) and info.get("tile") is not None:
+            ticks = read_ticks(rb)
+        else:
+            ticks = 0 if phase_of(_lc_call(rb))[0] == "menu" else None
+        if ticks is None:
+            print("NOT READY: ticksGame unreadable outside the main menu; not leaving the game")
+            return NOT_READY
         if ticks > a.max_ticks:
             print("NOT READY: the game is at tick %d (> %d): a colony, not a test map; not leaving it" % (ticks, a.max_ticks))
             return NOT_READY

@@ -118,8 +118,11 @@ def run(rb, apply, paths, log, source=SOURCE_SAVE):
     bar(r.get("offenderCount") == 0, "mutators audit", r)
     r = call("jawa/world_features_get", {"limit": 100})
     bar(r.get("count") == EXPECT_LABELS, "labels", {"count": r.get("count")})
-    r = call("rimworld/save_game", {"saveName": TARGET_SAVE})
-    bar(r.get("success", True) is not False, "save", r)
+    from modcheck import reviewmap
+    from types import SimpleNamespace
+    keeper_bridge = SimpleNamespace(call=lambda tool, **params: call(tool, params))
+    receipt = reviewmap.save_keeper(keeper_bridge, TARGET_SAVE, saves=game_paths.SAVES)
+    bar(receipt["ok"], "save read-back", receipt)
     return "STAMPED and saved as %s; next: repaint_biomes.py verify-save" % TARGET_SAVE
 
 
@@ -148,7 +151,7 @@ def main(argv=None):
         with RimBridge(host, port, token) as rb:
             print(run(rb, a.apply, paths, log, a.source))
     except Stop as e:
-        print("STOPPED, nothing saved: %s" % e)
+        print("STOPPED: %s" % e)
         code = 1
     out = a.log or os.path.join(storage_root(), "rimmandrake", "repaint_2026-10-21",
                                 "stamp_%s.json" % time.strftime("%Y%m%dT%H%M%S"))

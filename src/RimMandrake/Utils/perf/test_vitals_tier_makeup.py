@@ -82,7 +82,14 @@ def _live_ids():
 
 
 def main(argv):
-    ids = _read_ids(argv[argv.index("--ids") + 1]) if "--ids" in argv else _live_ids()
+    if "--ids" in argv:
+        ids = _read_ids(argv[argv.index("--ids") + 1])
+    else:
+        try:
+            ids = _live_ids()
+        except Exception as exc:
+            print("BLIND could not read running packageIds: %s" % exc, flush=True)
+            return 2
     code, word, why = makeup(ids)
     print("%s %s" % (word, why), flush=True)
     return code

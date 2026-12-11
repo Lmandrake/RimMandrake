@@ -55,11 +55,13 @@ def game_pid():
         return str(mine) if mine else ""
     try:
         r = subprocess.run([PS, "-NoProfile", "-NonInteractive", "-Command",
-                            "(Get-Process RimWorldWin64 -ErrorAction SilentlyContinue | Select-Object -First 1).Id"],
+                            "(Get-Process -ErrorAction Stop | Where-Object ProcessName -eq RimWorldWin64 | Select-Object -First 1).Id"],
                            # budget: danger=a hung Windows program (interop) holds the Archmagi lane; never reached in the 14
                            # budget: days to 2026-11-24; no record of its run
                            capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
         return None
     out = r.stdout.replace("\r", "").strip()
     return out if out.isdigit() or out == "" else None

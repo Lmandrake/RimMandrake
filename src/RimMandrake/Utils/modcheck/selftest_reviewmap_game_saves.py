@@ -49,8 +49,10 @@ def t_saves_follow_the_named_game():
 def t_signs_sit_beside_the_games_saves():
     root = tempfile.mkdtemp(prefix="selftest_reviewmap_game_saves_")
     got = read({"RM_GAME_INSTANCE": "b", "RM_INSTANCES_ROOT": root})
-    check(os.path.dirname((got.get("SIGNS") or "").replace("\\", "/")) == os.path.dirname((got.get("SAVES") or "").replace("\\", "/")),
-          "b: the sign sidecar folder sits beside game b's Saves (%r)" % got.get("SIGNS"))
+    saves = (got.get("SAVES") or "").replace("\\", "/")
+    signs = (got.get("SIGNS") or "").replace("\\", "/")
+    expected = os.path.dirname(saves) + "/JawaBenchReviewSigns"
+    check(signs == expected, "b: sign sidecars are in %r (%r)" % (expected, signs))
 
 
 def t_game_a_keeps_its_saves():

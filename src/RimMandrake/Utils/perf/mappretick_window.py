@@ -286,9 +286,9 @@ def _live(a):
             except Exception:                                   # noqa: BLE001
                 pass
             restored = restore_quiet(qs)
-        dk = (k1 or 0) - (k0 or 0)
+        dk = k1 - k0 if type(k0) is int and type(k1) is int else None
         gcd = [(y - x) if (x is not None and y is not None) else None for x, y in zip(g0, g1)]
-        say("WINDOW speed=%s wall=%.1fs ticks=%s TPS=%.0f gcDelta(gen0,1,2)=%s" % (a.speed, dt, dk, dk / dt if dt else 0, gcd))
+        say("WINDOW speed=%s wall=%.1fs ticks=%s TPS=%.0f gcDelta(gen0,1,2)=%s" % (a.speed, dt, dk, (dk or 0) / dt if dt else 0, gcd))
         say("REFUSED", prof.get("refused"))
         r = rows(prof)
         for name in (PRETICK,) + CHILDREN + ("Verse.TickManager:DoSingleTick",):

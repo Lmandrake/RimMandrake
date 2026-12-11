@@ -127,10 +127,17 @@ class Swap(object):
         self.live = live
         if self.live:
             try:
-                r = self.rb.call("jawa/pawn_get", {"pawn": OLD})
-                old = _pawn(r.get("result", r) if isinstance(r, dict) else r)
-            except Exception:                                            # noqa: BLE001
-                old = None
+                from rimbridge_client import _reply_dict
+                r, _ = _reply_dict(self.rb.call("jawa/pawn_get", {"pawn": OLD}))
+            except Exception as exc:
+                raise Stop("could not look up the old ikee: %s" % exc) from exc
+            if isinstance(r, dict) and isinstance(r.get("result"), dict):
+                r = r["result"]
+            if isinstance(r, dict) and r.get("success") is True:
+                old = _pawn(r)
+            absent = (isinstance(r, dict) and r.get("success") is False
+                      and str(r.get("message", "")).startswith("No pawn matching '%s'." % OLD))
+            self.need(old is not None or absent, "old ikee lookup answered", r)
             self.log.append({"n": self.n, "tool": "jawa/pawn_get", "params": {"pawn": OLD}, "found": old is not None})
             self.out("    old ikee %s" % ("PRESENT (def %s)" % old.get("def") if old else "absent: Scribe dropped it"))
         cell = CELL
