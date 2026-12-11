@@ -65,7 +65,7 @@ export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept
 # 3.1-3.7 s on ~/rm. Switch a kind on or off here only; a clone already made on the volume stays seen either way.
 # Undo: delete these two lines.
 export RM_BIG_ROOT=/home/mandrake/rmbig
-export RM_BIG_KINDS=scratch
+export RM_BIG_KINDS=scratch,helper
 # The door's checks write their temp files on ~/rm, not in the seat temp on the hard disk (publish.door_env): one sqlite-heavy
 # check took 129-198 s with TMPDIR on the hard disk and 30-33 s on ~/rm (measurements.md above). Under ~/rm/scratch, so
 # rm-scratch-reap ages out what a killed check leaves. Undo: delete this line.
