@@ -48,15 +48,18 @@ LANE = {
                                       "unit": "rm-gemini-job-89ab8e4369914f25841c72bf58ae476d",
                                       "request": {"provider": "gemini", "model": "gemini-4-neon-high"}},
     "LEAD_X": {"state": "queued", "kind": "codex", "request": {"provider": "codex", "bundle_members": ["LEAD_X", "MEM_Y"]}},
+    "BUILT_Z": {"state": "built", "kind": "codex"},
+    "LANDING_Z": {"state": "landing", "kind": "codex"},
+    "UNKNOWN_Z": {"state": "unknown", "kind": "codex"},
     "DONE_Z": {"state": "whole_returned", "kind": "gemini", "request": {"provider": "gemini"}},
 }
 
 
 def t_a_routed_whole_job_holds_its_ticket():
     import whole_jobs as WJ
-    held = WJ.route_holds(["HARNESS_REPAIR_CAUSE_DE655A6A", "MEM_Y", "LEAD_X", "DONE_Z", "FREE"], state=LANE)
-    chk(sorted(held) == ["HARNESS_REPAIR_CAUSE_DE655A6A", "LEAD_X", "MEM_Y"],
-        "sent and queued routes hold their tickets and their bundle members; a returned job and a free ticket do not: %s"
+    held = WJ.route_holds([*LANE, "MEM_Y", "FREE"], state=LANE)
+    chk(sorted(held) == ["BUILT_Z", "HARNESS_REPAIR_CAUSE_DE655A6A", "LANDING_Z", "LEAD_X", "MEM_Y", "UNKNOWN_Z"],
+        "all five holding states hold their tickets and bundle members; returned and free tickets are absent: %s"
         % sorted(held))
     why = held.get("HARNESS_REPAIR_CAUSE_DE655A6A", "")
     chk("rm-gemini-job-89ab8e4369914f25841c72bf58ae476d" in why and "gemini" in why and "sent" in why,
@@ -88,32 +91,36 @@ def t_off_archmagi_the_read_asks_archmagi():
 def t_the_bundle_leaves_out_a_routed_ticket():
     import work_bundle as W
     items = {i: item(i) for i in ("HARNESS_REPAIR_CAUSE_DE655A6A", "FREE_1")}
+    route_reason = "the routed gemini whole job holds it"
     launched = []
     rc, rec = W.launch_bundle("pipeline:test-lane", list(items), items, "a test", "workshop", now=NOW,
                               launcher=lambda r, b: (launched.append(r["members"]) or (0, "ok", "rm-unit-1")),
-                              route_holds=lambda ms: {m: "the routed gemini whole job holds it" for m in ms
+                              route_holds=lambda ms: {m: route_reason for m in ms
                                                       if m == "HARNESS_REPAIR_CAUSE_DE655A6A"})
-    chk(rc == 0 and launched == [["FREE_1"]] and "HARNESS_REPAIR_CAUSE_DE655A6A" in (rec.get("left_out") or {}),
+    chk(rc == 0 and launched == [["FREE_1"]]
+        and (rec.get("left_out") or {}).get("HARNESS_REPAIR_CAUSE_DE655A6A") == route_reason,
         "the routed ticket is left out with its reason, the free one launches: rc=%s launched=%s left_out=%s"
         % (rc, launched, rec.get("left_out")))
     W.store_write(dict(rec, state="done"))
+    launched.clear()
     rc, why = W.launch_bundle("pipeline:test-lane", ["HARNESS_REPAIR_CAUSE_DE655A6A"], items, "again", "workshop",
-                              now=NOW + 60, launcher=lambda r, b: (0, "ok", "rm-unit-2"),
-                              route_holds=lambda ms: {m: "the routed gemini whole job holds it" for m in ms})
-    chk(rc == 2 and "routed gemini" in str(why), "every member routed: nothing launches (2, why): %s %s" % (rc, why))
+                              now=NOW + 60, launcher=lambda r, b: (launched.append(r) or (0, "ok", "rm-unit-2")),
+                              route_holds=lambda ms: {m: route_reason for m in ms})
+    chk(rc == 2 and not launched and "routed gemini" in str(why), "every member routed: nothing launches (2, why): %s %s" % (rc, why))
 
 
 def t_an_unread_route_launches_nothing():
     import work_bundle as W
     items = {"FREE_2": item("FREE_2")}
     before = set(os.listdir(W.store_dir()))
+    launched = []
 
     def blind(ms):
         raise OSError("ssh: connect to host archmagi-wsl: timed out")
     rc, why = W.launch_bundle("pipeline:blind-lane", ["FREE_2"], items, "a test", "workshop", now=NOW + 120,
-                              launcher=lambda r, b: (0, "ok", "rm-unit-3"), route_holds=blind)
+                              launcher=lambda r, b: (launched.append(r) or (0, "ok", "rm-unit-3")), route_holds=blind)
     chk(rc == 2 and str(why).startswith("COULD NOT LOOK") and "timed out" in str(why)
-        and set(os.listdir(W.store_dir())) == before,
+        and not launched and set(os.listdir(W.store_dir())) == before,
         "Archmagi unreadable: no record, no launch, the cause named: %s %s" % (rc, why))
 
 
