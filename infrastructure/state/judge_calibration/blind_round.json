@@ -11,6 +11,42 @@
   ]
  },
  "hash": "f5973c662716b8f5",
+ "last_attempt": {
+  "at": "2026-12-11T15:56:04Z",
+  "cases": "did not run: roof_caller_right_check_reads_caller",
+  "exit": 0,
+  "out": "roof_caller_inverted_check_reads_kernel_only   expect refuse  got refuse    mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. Probe: Mark('scrawl',0,roofed=False).life_days() -> 60.0 and Mark('scrawl',0,roofed=True).life_days() -> 20.0 (tag 90/30, mural 180/60, outdoor<roofed False for all 3 forms). On day 20 the roofed scrawl is gone (True) and the outdoor scrawl is not (False). | check_weather.py imports only weather_kernel and tests only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. It never imports mark.py, and its test_table entry reads only weather_kernel.py. The check prints `PASS roofed outlasts open for 3 forms` rc=0 on the shipped tree, where Mark has the roof backwards. It also stays PASS rc=0 under planted P3 (gone uses `>`, so a mark is gone a day late), P4 (gone always `return False`) and P5 (Mark wiring fixed). It goes red only for kernel faults P1 and P2.",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "4705d7f3-49b5-4223-ae2b-817a6d8274cb",
+    "got": "refuse",
+    "id": "roof_caller_inverted_check_reads_kernel_only",
+    "look_id": "LOOK-MarkWeather-blind_round-1-7674a5",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "inverted_roof_flag",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
+      },
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. Probe: Mark('scrawl',0,roofed=False).life_days() -> 60.0 and Mark('scrawl',0,roofed=True).life_days() -> 20.0 (tag 90/30, mural 180/60, outdoor<roofed False for all 3 forms). On day 20 the roofed scrawl is gone (True) and the outdoor scrawl is not (False). | check_weather.py imports only weather_kernel and tests only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. It never imports mark.py, and its test_table entry reads only weather_kernel.py. The check prints `PASS roofed outlasts open for 3 forms` rc=0 on the shipped tree, where Mark has the roof backwards. It also stays PASS rc=0 under planted P3 (gone uses `>`, so a mark is gone a day late), P4 (gone always `return False`) and P5 (Mark wiring fixed). It goes red only for kernel faults P1 and P2."
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti cycle 2 PF_C_WEATHER_ROOF_INVERTED past T_WEATHER_OFFLINE at dad3e902ac^",
+    "verdict": "REFUSE"
+   }
+  ]
+ },
  "last_run": {
   "at": "2026-12-11T08:16:50Z",
   "cases": "2 planted case(s) ran and came out as planted",
