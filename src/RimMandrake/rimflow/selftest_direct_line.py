@@ -342,6 +342,16 @@ def t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear():
         chk(lambda: "ZeroDivisionError" in got, "read records that cannot be read: could not look, never clear (%s)" % got)
         chk(lambda: DL.code_paths(["a.py", "Defs/x.xml", "Textures/a.png", "b.cs", "c.md"]) == ["a.py", "b.cs"],
             "code is .py/.cs/...; a def, a texture and a page are data, art and text")
+        # a deleted file has no bytes to read: fresh_reader.py reads --diff-filter=ACMRT, and a close that asked for a deleted
+        # test file could never be satisfied (RIMMANDRAKE_REMOVE_IGNITION_RETIRED_CLASS_SAVE_MAPPING_REBUILD_SAVES, 2026-12-11)
+        _git(repo, "update-ref", "refs/remotes/origin/main", shas["quoted"])
+        _git(repo, "checkout", "-q", shas["quoted"])
+        _git(repo, "rm", "-q", "tool.py")
+        _git(repo, "commit", "-q", "-m", "delete tool.py")
+        gone = _git(repo, "rev-parse", "--short=11", "HEAD")
+        _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        full, owed = DL.read_owed(repo, gone, to_read=lambda r, f, p: list(p))
+        chk(lambda: owed == [], "a commit that only deletes a code file owes no read of it (%s)" % owed)
 
 
 def main():

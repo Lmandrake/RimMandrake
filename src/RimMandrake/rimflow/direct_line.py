@@ -58,6 +58,15 @@ def changed_paths(root, sha):
     return list(dict.fromkeys(p for p in out.split("\0") if p))
 
 
+def readable_paths(root, sha):
+    """-> the repo paths the commit `sha` added, changed or renamed: those that a fresh read can read. A deleted path has no
+    bytes to read, and fresh_reader.py reads the same filter. changed_paths keeps the deleted paths, which the direct
+    record needs. Raises CouldNotLook."""
+    out = git(root, "diff-tree", "--no-commit-id", "--name-only", "-z", "-r", "--root", "-m", "--first-parent",
+              "--diff-filter=ACMRT", sha, preserve_output=True)
+    return list(dict.fromkeys(p for p in out.split("\0") if p))
+
+
 def code_paths(paths):
     return [p for p in paths if p.endswith(CODE_EXTS)]
 
@@ -82,7 +91,7 @@ def read_owed(root, sha, to_read=None):
     except CouldNotLook:
         raise CouldNotLook("%s is not on origin/main: ./publish rebases a local commit and its sha stops existing, so "
                            "publish it first, then close with the sha ./publish prints" % full[:11])
-    code = code_paths(changed_paths(root, full))
+    code = code_paths(readable_paths(root, full))
     if not code:
         return full, []
     try:
