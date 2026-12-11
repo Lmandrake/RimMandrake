@@ -155,14 +155,16 @@ def _file_hash(p, store=None):
     return digest
 
 
-def build_id(root, paths, skip_media=False, skip_records=False):
+def build_id(root, paths, skip_media=False, skip_records=False, only_suffix=None):
     """-> a hash of the CONTENT of these repo-relative files, in a fixed order; a directory hashes every file under it
     (by its path inside the directory), a missing path hashes as missing. Content, never a time: the same bytes give
     the same id. A file is read only when its stat stamp moved since its last hash (_file_hash's store).
     skip_media: skip MEDIA_EXT files when walking a directory whose own path is not under MEDIA_DIRS (Textures/Sounds),
     so a slim clone (no media on disk) and a full clone give the same id for declared mod/evidence directories.
     skip_records: skip the certificate's own records (OWN_RECORDS_RX) when walking a directory; a record named as a path
-    itself is still hashed."""
+    itself is still hashed.
+    only_suffix: a tuple of file endings; a directory hashes only files with these endings (a file named as a path itself
+    is hashed whatever its ending)."""
     h = hashlib.sha256()
     store = _hash_store(root)
     seen = _scope.setdefault(("file", os.path.normpath(root)), {}) if _scope is not None else None
@@ -183,6 +185,8 @@ def build_id(root, paths, skip_media=False, skip_records=False):
                 dirs[:] = sorted(x for x in dirs if x not in ("bin", "obj", "__pycache__", ".git"))
                 for f in sorted(files):
                     if drop_media and f.lower().endswith(MEDIA_EXT):
+                        continue
+                    if only_suffix and not f.endswith(only_suffix):
                         continue
                     fp = os.path.join(d, f)
                     if skip_records and OWN_RECORDS_RX.search(_rel(root, fp)):
@@ -331,11 +335,22 @@ def test_paths(root, t):
     return list(dict.fromkeys(paths + extra))
 
 
+def reads_suffix(t):
+    """-> the tuple of file endings a test declares in `reads_suffix`, or None: a folder in its reads then counts only the
+    files that end so. A check that scans a whole tenant mod for .cs and .xml declares the folder and [".cs", ".xml"], so
+    another seat's commit to a .py file there does not stale its certificate again after each zero-token rerun
+    (Ignition's T_HANDOFF_CENSUS_OFFLINE, 2026-12-10: four reruns in 36 minutes and no blind look)."""
+    v = t.get("reads_suffix")
+    out = tuple(str(x) for x in v if isinstance(x, str) and x) if isinstance(v, list) else ()
+    return out or None
+
+
 def test_build(root, t):
     """-> build_id of test_paths: the test's reads and file, and the production code its run builds or reads."""
     paths = test_paths(root, t)
-    key = ("build", os.path.normpath(root), tuple(paths))
-    return _scoped(key, lambda: build_id(root, paths, skip_media=True, skip_records=True))
+    suffix = reads_suffix(t)
+    key = ("build", os.path.normpath(root), tuple(paths), suffix)
+    return _scoped(key, lambda: build_id(root, paths, skip_media=True, skip_records=True, only_suffix=suffix))
 
 
 def read_table(root, mod):

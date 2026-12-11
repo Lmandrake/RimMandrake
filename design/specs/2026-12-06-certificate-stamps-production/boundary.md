@@ -58,6 +58,12 @@ Python bar deciders declared only their own file. After a production change, the
 - **test-build-skips-media-in-declared-dirs.** A test that declares a mod or general folder in `reads` (or as its
   directory `file`) skips `MEDIA_EXT` files, so a slim clone and a full clone give the same id, while an explicit
   `Textures/` or `Sounds/` directory read still hashes media.
+- **reads-suffix-two-ticks-unchanged.** A test that declares whole folders and `reads_suffix` (a list of file endings)
+  hashes only the files of those folders that end so; a file named in `reads` hashes whatever its ending, and a row
+  with no `reads_suffix` hashes every file. Two ticks on a build whose only change is a file the check never reads
+  read one stamp, so no second zero-token rerun is asked for. Evidence: Ignition's T_HANDOFF_CENSUS_OFFLINE declared
+  four tenant folders but scans only `.cs` and `.xml`; Pyrelands `.py` commits staled it four times in 36 minutes
+  (2026-12-10) and the blind look never started. Test `selftest_certificate_reads_suffix.py`.
 - **certify-memo-ends-with-the-call.** One `certify()` call reads each file once (a test program's list, a mod
   folder's hash), and a later call after a change sees the change. FlowWorks certifies in about 0.3 s.
 - **run-offline-batches-only-lists.** Tests whose commands differ only in their `--only` case list run as one command

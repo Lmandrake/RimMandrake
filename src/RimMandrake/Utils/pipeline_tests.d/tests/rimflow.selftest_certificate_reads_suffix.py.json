@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_certificate_reads_suffix.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_certificate.py"
+  ],
+  "_why": "RIMMANDRAKE_FIX_CERTIFICATE_RERUN_LOOPS_ON_OWN_COMMIT_IGNITION: a stamp of a check that declares whole folders moves only with the files whose endings the check reads (reads_suffix)"
+}

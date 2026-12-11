@@ -44,6 +44,11 @@ Tests: `src/RimMandrake/rimflow/selftest_waiting_starts.py`.
   already has a live builder run, is dropped before the order is planned; it reserves no machine. Evidence: the
   waiter `mod:Pyrelands:0.1.0` (class A, its own reason "the host has a free Claude slot") waited 6.5 hours for a
   launch that was no longer owed and refused every lower class on Archmagi. Test `mod_stage_with_live_run_holds_no_slot`.
+- **blind_look_waiter_nobody_asks_holds_no_slot.** A blind-round look waiter (judge, stage `blind_challenge`, with a
+  mod) is re-asked every tick like a mod-stage waiter, so it follows the same rule: routable and not asked in this
+  reading, it reserves the one reading that sees room and is then dropped; a waiter of another judge kind stays.
+  Evidence: `judge:Ignition:blind_round` read "has a free Claude slot" for 40 minutes while every class C launch
+  queued behind it (2026-12-10). Test `blind_look_waiter_nobody_asks_holds_no_slot`.
 - **mod_stage_waiter_carries_current_version.** A request for the same mod and stage under another version replaces the
   old version's waiter. Test `mod_stage_waiter_carries_current_version`.
 - **true_waiter_still_reserves_room.** The start-order rule above (a higher class starts before a lower class when both

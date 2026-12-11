@@ -1024,6 +1024,10 @@
     "src/RimMandrake/MandrakePatches",
     "src/RimMandrake/EnvironmentalHazards"
    ],
+   "reads_suffix": [
+    ".cs",
+    ".xml"
+   ],
    "observes": "Census check that Explosive Knockback and Pyrelands declare to Ignition, no second producer is registered for blast smoke, soot, ash or smoke lung harm, and MandrakePatches LightOrder and EnvironmentalHazards ThresholdSmokeColumn are removed. Red first on 0.1.0.",
    "new": true,
    "built_in_stage": "3",

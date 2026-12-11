@@ -339,10 +339,14 @@ def admit(offers, snap, route, p=None, *, path=None, effect=systemctl):
             else: req.pop('load_since',None)
         maintain(s,snap,p,effect,checkpoint=lambda v: save(v,path))
         for r in rows:
-            # A mod-stage start is re-asked every tick from live state, so a routable one that nobody asked for
-            # in this reading is started by its next ask or dropped here; it never holds a slot for a later reading.
+            # A mod-stage start, and a blind-round look (judge, stage blind_challenge: the dispatch tick asks for it
+            # only while its mod reaches that stage), is re-asked every tick from live state, so a routable one that
+            # nobody asked for in this reading is started by its next ask or dropped here; it never holds a slot for a
+            # later reading. Evidence: judge:Ignition:blind_round read "has a free Claude slot" for 40 minutes while
+            # every class C launch queued behind it, 2026-12-10 (the tick no longer reached the look).
             held=s['waiting'].get(r['item'])
-            if r.get('provider') and held and held.get('kind')=='mod_stage' and r['item'] not in wanted:
+            if r.get('provider') and held and r['item'] not in wanted and (held.get('kind')=='mod_stage' or (
+                    held.get('kind')=='judge' and held.get('stage')=='blind_challenge' and held.get('mod'))):
                 s['waiting'].pop(r['item'])
         out=[r for r in rows if r['item'] in wanted]
         for r in out:

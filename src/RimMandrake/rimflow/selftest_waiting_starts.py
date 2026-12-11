@@ -441,6 +441,37 @@ def t_true_waiter_still_reserves_room():
         later=W.admit([offer('later','E')],snap(at=1160,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
         check.assertIsNotNone(later['provider'],later)
 
+def _blind(mod='Ignition'):
+    return dict(item='judge:%s:blind_round'%mod,kind='judge',mod=mod,stage='blind_challenge',needs='offline',
+                blind_judge=True,provider_order='claude',pins={'machine':'Archmagi'})
+
+def t_blind_look_waiter_nobody_asks_holds_no_slot():
+    """blind_look_waiter_nobody_asks_holds_no_slot: a blind-round look waiter that no caller asks for in this reading reserves the one reading that sees room, then is dropped; a waiter of another judge kind stays."""
+    with TemporaryDirectory() as t:
+        path=Path(t)/'wait.json'
+        asked=snap(load=25);asked['runs']=[]
+        got=W.admit([_blind()],asked,route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(got['provider'])
+        # The dispatch tick no longer reaches the look (its mod's certificate was stale): nobody asks again. Room is open.
+        later=W.admit([offer('later','E')],snap(at=1100,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNone(later['provider']);check.assertIn('judge:Ignition:blind_round',later['why'])
+        check.assertNotIn('judge:Ignition:blind_round',W.read(path)['waiting'])
+        later=W.admit([offer('later','E')],snap(at=1160,load=1),route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNotNone(later['provider'],later)
+    with TemporaryDirectory() as t:     # the caller that does come back for its look is still routed, and keeps its order
+        path=Path(t)/'wait.json'
+        asked=snap(load=25);asked['runs']=[]
+        W.admit([_blind()],asked,route,P,path=path,effect=lambda *a:(True,''))
+        room=snap(at=1100,load=1);room['runs']=[]
+        got=W.admit([_blind()],room,route,P,path=path,effect=lambda *a:(True,''))[0]
+        check.assertIsNotNone(got['provider'],got)
+    with TemporaryDirectory() as t:     # a judge waiter with no stage (a live-game look, a code-fix look) is left alone
+        path=Path(t)/'wait.json'
+        other=dict(_blind(),item='judge:Ignition:code_fix',stage=None)
+        W.admit([other],snap(load=25),route,P,path=path,effect=lambda *a:(True,''))
+        W.admit([offer('later','E')],snap(at=1100,load=1),route,P,path=path,effect=lambda *a:(True,''))
+        check.assertIn('judge:Ignition:code_fix',W.read(path)['waiting'])
+
 def main():
     t_dec10_judge_precedes_later_reviews()
     t_facts_decide_class()
@@ -466,7 +497,8 @@ def main():
     t_mod_stage_with_live_run_holds_no_slot()
     t_mod_stage_waiter_carries_current_version()
     t_true_waiter_still_reserves_room()
-    print('PASS: '+str(24))
+    t_blind_look_waiter_nobody_asks_holds_no_slot()
+    print('PASS: '+str(25))
     return 0
 
 
