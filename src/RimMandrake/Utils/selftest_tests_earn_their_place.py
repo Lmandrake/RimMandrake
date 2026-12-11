@@ -239,11 +239,13 @@ def t_style_lints_first_at_the_door():
 def t_style_lints_are_never_deferred():
     import inspect
     import progress_guard
-    seen = {}
+    seen = []
     real = progress_guard.run
+    signature = inspect.signature(real)
 
     def spy(argv, *a, **k):
-        seen.update(k)
+        if len(argv) > 1 and os.path.basename(argv[1]) == "style_door.py":
+            seen.append(signature.bind(argv, *a, **k).arguments.get("cap_s"))
         return real(argv, *a, **k)
     check("deadline" not in inspect.signature(P.style_gate).parameters,
           "style-lints-are-never-deferred: the style gate takes no deadline")
@@ -251,7 +253,7 @@ def t_style_lints_are_never_deferred():
         rev = commit(fx, {PLANT: open(os.path.join(fx, PLANT), encoding="utf-8").read() + CLEAN})
         with patch.object(progress_guard, "run", spy):
             got, err, out = gate(fx, rev, [PLANT])
-        check(err is None and "cap_s" not in seen, "style-lints-are-never-deferred: the style door runs with no wall "
+        check(err is None and seen == [None], "style-lints-are-never-deferred: the style door runs with no wall "
               "cap (only progress_guard's silence guard)", (seen, err))
         rev2 = commit(fx, {"src/RimMandrake/Utils/call_deadline_allowlist.json":
                            open(os.path.join(fx, "src/RimMandrake/Utils/call_deadline_allowlist.json")).read() + "\n"})
