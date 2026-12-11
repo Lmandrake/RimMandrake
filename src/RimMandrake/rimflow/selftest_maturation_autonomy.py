@@ -1154,6 +1154,24 @@ def polish_checks():
        "limit 2/2; 1 case)" % (len(set(seen)), len(files)))
 
 
+def launch_wait_checks():
+    """A refused launch that waits is a named wait, not a stall (measured 2026-12-10 5:08 PM PST: DirectSun's card look
+    waited on a full Claude slot, read 'waiting on nothing running (launch_wait)' and MATURATION_STALLED rang)."""
+    import maturation_autonomy as A
+
+    def row(**kw):
+        r = dict({"mod": "DirectSun", "stage": "blind_challenge", "decision": "launch_wait", "live": []}, **kw)
+        A._klass(CFG, {"klass_since": {"k": "wait", "d": "launch_wait", "w": bool(kw.get("why")), "at": CLOCK - 3600}},
+                 r, CLOCK, {})
+        return r
+    why = ("REFUSED (a wait, not a fault): the blind look of DirectSun waits on router: pinned machine Archmagi is "
+           "closed: Archmagi: no free Claude slots")
+    r = row(why=why)
+    ok("no free Claude slots" in str(r.get("waits_on")) and not r.get("stalled"),
+       "launch wait: a refused launch that waits names its cause and never reads stalled (read %s)" % r.get("status"))
+    ok(row().get("stalled"), "launch wait: a launch wait that names no cause still reads stalled")
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="maturation_autonomy_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -1408,6 +1426,7 @@ def main():
         preflight_unit_checks(root)
         designer_lock_checks(root)
         designer_hold_checks(root)
+        launch_wait_checks()
         launch_retry_checks(root)
         live_steward_checks(root)
         polish_checks()

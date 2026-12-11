@@ -2664,6 +2664,8 @@ def _klass(cfg, s, row, now, queue):
             on = "a retry next tick (%s)" % row.get("why")
         if dec == "repairing":
             on = row.get("repairing") or row.get("why")
+        if dec == "launch_wait" and not on:     # the refusal that made the launch wait names the cause
+            on = row.get("why")
         row["waits_on"] = on
         k, txt = "wait", "waiting on %s" % (on or "nothing running (%s)" % dec)
     elif dec == "owner":
