@@ -124,9 +124,11 @@ BUILT_READS = {
     "T_ONBOARDING_COMPLETE": [WM + "/Defs", WM + "/Patches", WM + "/Textures", WM + "/Source/WreckedMachinesMod.cs",
                               "design/concepts/WreckedMachines/version/evidence"],
     "T_REPAIR_STATE_WALK": [WM + "/Source/Kernel", WM + "/Source/SelfTest"],
-    "T_DISTILLATION_LOADS": [WM + "/Patches/WreckedMachines_DistillationModule.xml", "src/RimMandrake/FlowWorks/About/About.xml",
+    # the clause rows (blind round 0.1.0) read every texPath of the mod's Defs and Patches, the distillation sprites, and
+    # whether a texPath is a picture that this mod or FlowWorks ships
+    "T_DISTILLATION_LOADS": [WM + "/Patches", WM + "/Defs", WM + "/Textures", "src/RimMandrake/FlowWorks/About/About.xml",
                              "src/RimMandrake/FlowWorks/Defs", "src/RimMandrake/FlowWorks/Patches",
-                             "src/RimMandrake/FlowWorks/Source"],
+                             "src/RimMandrake/FlowWorks/Source", "src/RimMandrake/FlowWorks/Textures"],
 }
 CHECK_ALIAS = {"C_power_mark": ("sc_marks_agree", "the scene's kind_note: 'this scene re-reads the fault of the first look "
                                 "(record contradiction c_bolt_on_powered_machine) and classes it'")}

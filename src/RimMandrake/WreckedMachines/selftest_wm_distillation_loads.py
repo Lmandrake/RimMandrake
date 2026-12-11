@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """T_DISTILLATION_LOADS (tree check C_distillation_loads, bar inv_distillation_module): the distillation machine's patch
-still applies to FlowWorks' defs, read offline from the shipped files of both mods.
+still applies to FlowWorks' defs, and the clauses of its bar that the shipped files decide hold. Read offline from the
+shipped files of both mods.
 
     python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py
 
-The machine is outside the promise of 0.1.0 (rule R_riders): it works as built until its working form moves to FlowWorks. So
-this test reads only that the patch still LOADS against FlowWorks as FlowWorks is today:
+The machine is outside the promise of 0.1.0 (rule R_riders): it works as built until its working form moves to FlowWorks.
+The first seven rows read that the patch LOADS against FlowWorks as FlowWorks is today:
 
   finds_flowworks      the patch's one top-level operation is a PatchOperationFindMod that names FlowWorks by the <name> of
                        FlowWorks' own About.xml (a FindMod matches the mod's name, not its packageId)
@@ -19,8 +20,24 @@ this test reads only that the patch still LOADS against FlowWorks as FlowWorks i
   config_rules         FlowWorks' own ConfigErrors rules for the converter hold on each added def (a product for distillsAny,
                        the Rare ticker); read from the def as the patch writes it
 
-Left out, and why: the base game's parent def and textures (BuildingBase, the placeholder texPaths) are the game's files, not
-FlowWorks'; whether the machine distills is play, and no bar of 0.1.0 judges it.
+The next four rows read the clauses of the bar that the data decides. No later card reads them: the blind round of 0.1.0
+planted each fault below into the shipped files, and the seven rows above stayed green
+(selftest_wm_distillation_clauses_seen.py keeps that from coming back):
+
+  rate_per_grade       each working level makes fresh water at its own rate (litres of input a day x tierRate x output per
+                       input, FlowWorks' defaults where a field is not written). PASS when 0 < Kludged < Refurbished; FAIL
+                       when Kludged is 0 or at or above Refurbished.
+  refuses_named        the converter takes a liquid only through <distillable> (distillsAny) or a <processes> step. So
+                       no FlowWorks LiquidDef whose name is tar, oil, fuel, propane or slime is distillable, no level names
+                       a process that such a liquid's conversions use, at least one other liquid is distillable, and the
+                       product is not one of them. The rows found must include tar, a fuel and a slime (sanity probe).
+  tinted_vanilla       each of the three levels draws a vanilla picture (a texPath under Things/ that is no file of
+                       WreckedMachines or FlowWorks) with a <color> that is not white
+  sprites_unused       the three sprites Textures/WreckedMachines/Modules/Distillation/<level>/RM_WM_Distillation.png are
+                       in the mod, and no def or patch of WreckedMachines draws them
+
+Left out, and why: whether a pawn-free module really fills a tank in play is play; FlowWorks' converter code is FlowWorks'
+own and its selftests read it.
 
 Verdicts per row PASS / FAIL. Exit 0 all PASS; 1 a FAIL; 2 COULD NOT LOOK (a file of either mod is missing or unreadable),
 which is never a verdict on the patch. The planted faults at the end show each row able to fail: a row that a fault does not
@@ -40,6 +57,162 @@ NS = "RimMandrake.FlowWorks"
 CONVERTER = NS + ".Machinery.CompProperties_LiquidConverter"
 # Fields the game's own base classes give (Verse.CompProperties, Verse.DefModExtension), read through RimSage 2026-11-27.
 BASE_FIELDS = {"CompProperties": {"compClass"}, "DefModExtension": set()}
+LIQUID_DEF = NS + ".LiquidTypes.LiquidDef"
+WORKING = (LEVELS[1], LEVELS[2])                     # the levels that distil: the wreck is rubble with no converter
+RATE_FIELDS = ("inputLitresPerDay", "tierRate", "distillInputLitres", "distillOutputLitres")
+SPRITE_DIR = os.path.join(HERE, "Textures", "WreckedMachines", "Modules", "Distillation")
+SPRITE_LEVELS = ("Wrecked", "Kludged", "Repaired")
+SPRITE_TEX = "WreckedMachines/Modules/Distillation"
+WHITE = {"(255,255,255)", "(1,1,1)", "(1.0,1.0,1.0)", "(255,255,255,255)", "(1,1,1,1)"}
+
+
+def refused_word(defname):
+    """The bar's word (tar, oil, fuel, slime; propane is a fuel) that a LiquidDef's name carries, or None. Read by the camel-case
+    parts after the prefix, so ChalkWater is no 'tar' and Chemfuel is a fuel."""
+    parts = [p.lower() for p in re.findall(r"[A-Z][a-z]*|[a-z]+", defname.split("_")[-1])]
+    for p in parts:
+        if p in ("tar", "oil", "slime"):
+            return p
+        if p == "propane" or p.endswith("fuel"):
+            return "fuel"
+    return None
+
+
+def flowworks_liquids():
+    """defName -> (distillable, set of conversion processes), over every LiquidDef in FlowWorks' Defs and Patches."""
+    out = {}
+    for sub in ("Defs", "Patches"):
+        for dp, _, fs in os.walk(os.path.join(FLOW, sub)):
+            for f in fs:
+                if not f.endswith(".xml"):
+                    continue
+                try:
+                    root = ET.fromstring(_read(os.path.join(dp, f)))
+                except ET.ParseError as e:
+                    raise CouldNotLook("%s does not parse: %s" % (os.path.join(dp, f), e))
+                for el in root.iter(LIQUID_DEF):
+                    dn = (el.findtext("defName") or "").strip()
+                    if not dn:
+                        continue
+                    procs = {(li.findtext("process") or "").strip() for li in el.findall("conversions/li")} - {""}
+                    out[dn] = ((el.findtext("distillable") or "").strip().lower() == "true", procs)
+    if len(out) < 10:
+        raise CouldNotLook("read %d LiquidDefs in FlowWorks (sanity probe: at least 10)" % len(out))
+    return out
+
+
+def converter_defaults():
+    """The converter's own defaults for the rate fields, read from FlowWorks' Source: a level that leaves a field out gets it."""
+    for dp, _, fs in os.walk(os.path.join(FLOW, "Source")):
+        for f in fs:
+            if f == "CompLiquidConverter.cs":
+                txt = _read(os.path.join(dp, f))
+                got = {m.group(1): float(m.group(2)) for m in
+                       re.finditer(r"public\s+float\s+(\w+)\s*=\s*(-?[\d.]+)f?\s*;", txt) if m.group(1) in RATE_FIELDS}
+                if set(got) != set(RATE_FIELDS):
+                    raise CouldNotLook("CompLiquidConverter.cs gives defaults for %s, want %s" % (sorted(got), list(RATE_FIELDS)))
+                return got
+    raise CouldNotLook("FlowWorks' Source holds no CompLiquidConverter.cs")
+
+
+def mod_texpaths(skip):
+    """(file, texPath) of every def and patch of WreckedMachines except the file `skip` (the distillation patch, read apart)."""
+    out = []
+    for sub in ("Defs", "Patches"):
+        for dp, _, fs in os.walk(os.path.join(HERE, sub)):
+            for f in fs:
+                p = os.path.join(dp, f)
+                if not f.endswith(".xml") or os.path.abspath(p) == os.path.abspath(skip):
+                    continue
+                try:
+                    root = ET.fromstring(_read(p))
+                except ET.ParseError as e:
+                    raise CouldNotLook("%s does not parse: %s" % (p, e))
+                out += [(os.path.relpath(p, HERE), (t.text or "").strip()) for t in root.iter("texPath")]
+    return out
+
+
+def mod_texture(texpath):
+    """True when a texPath names a picture that WreckedMachines or FlowWorks ships (a file, or a folder for Graphic_Random)."""
+    for mod in (HERE, FLOW):
+        base = os.path.join(mod, "Textures", *texpath.split("/"))
+        if os.path.isdir(base) or any(os.path.isfile(base + s) for s in ("", ".png", "_south.png", "_north.png")):
+            return True
+    return False
+
+
+def sprites_present():
+    return {lv for lv in SPRITE_LEVELS if os.path.isfile(os.path.join(SPRITE_DIR, lv, "RM_WM_Distillation.png"))}
+
+
+def _added_by_name(patch_root):
+    match = patch_root.find("Operation/match/value")
+    return {} if match is None else {(d.findtext("defName") or "").strip(): d for d in match.findall("ThingDef")}
+
+
+def clause_rows(patch_root, liquids, defaults, other_texpaths, sprites, is_mod_texture=mod_texture):
+    """The four rows of the bar's clauses that the shipped data decides. -> [(row, ok, detail)]"""
+    rows, defs = [], _added_by_name(patch_root)
+
+    # rate_per_grade: litres of fresh water a day at each working level
+    rate, why = {}, []
+    for lv in WORKING:
+        conv = [c for c in (defs[lv].iter("li") if lv in defs else []) if c.get("Class") == CONVERTER]
+        if len(conv) != 1:
+            why.append("%s has %d converters" % (lv, len(conv)))
+            continue
+        try:
+            v = {k: float((conv[0].findtext(k) or "").strip() or defaults[k]) for k in RATE_FIELDS}
+        except ValueError as e:
+            why.append("%s: a rate field is no number (%s)" % (lv, e))
+            continue
+        rate[lv] = (v["inputLitresPerDay"] * v["tierRate"] * v["distillOutputLitres"] / v["distillInputLitres"]
+                    if v["distillInputLitres"] > 0 else 0.0)
+    k, r = rate.get(WORKING[0]), rate.get(WORKING[1])
+    ok = not why and k is not None and r is not None and 0 < k < r
+    rows.append(("rate_per_grade", ok, "; ".join(why) or "fresh water a day: Kludged %.0f L, Refurbished %.0f L (PASS 0 < Kludged < "
+                 "Refurbished; FAIL Kludged 0 or at or above Refurbished)" % (k, r)))
+
+    # refuses_named: tar, oil, fuel and slime reach no level
+    named = {dn: refused_word(dn) for dn in liquids if refused_word(dn)}
+    bad = ["%s is distillable" % dn for dn in sorted(named) if liquids[dn][0]]
+    their = {p for dn in named for p in liquids[dn][1]}
+    for lv in WORKING:
+        for conv in [c for c in (defs[lv].iter("li") if lv in defs else []) if c.get("Class") == CONVERTER]:
+            hit = sorted({(li.text or "").strip() for li in conv.findall("processes/li")} & their)
+            if hit:
+                bad.append("%s names process %s, which converts %s" % (lv, hit, sorted(dn for dn in named if set(hit) & liquids[dn][1])))
+            prod = (conv.findtext("distillProduct") or "").strip()
+            if prod in named:
+                bad.append("%s makes %s" % (lv, prod))
+    missing = {"tar", "fuel", "slime"} - set(named.values())
+    if missing:
+        bad.append("sanity: no FlowWorks liquid read as %s, so the reader cannot see them" % sorted(missing))
+    takes = sorted(dn for dn, (d, _) in liquids.items() if d and dn not in named)
+    if not takes:
+        bad.append("no other liquid is distillable, so the module takes nothing")
+    rows.append(("refuses_named", not bad, "; ".join(bad) or "%d tar, oil, fuel and slime rows, none distillable or on a level's "
+                 "process; %d others distillable" % (len(named), len(takes))))
+
+    # tinted_vanilla: a vanilla picture under a colour, at every level
+    bad = []
+    for lv in LEVELS:
+        g = defs[lv].find("graphicData") if lv in defs else None
+        tex = (g.findtext("texPath") or "").strip() if g is not None else ""
+        color = re.sub(r"\s", "", (g.findtext("color") or "")) if g is not None else ""
+        if not tex.startswith("Things/") or is_mod_texture(tex):
+            bad.append("%s draws %r, not a vanilla picture" % (lv, tex))
+        if not color or color in WHITE:
+            bad.append("%s has no tint (color %r)" % (lv, color))
+    rows.append(("tinted_vanilla", not bad, "; ".join(bad) or "%d levels on tinted vanilla pictures" % len(LEVELS)))
+
+    # sprites_unused: the three sprites ship, and nothing draws them
+    bad = ["the %s sprite is not in Textures" % lv for lv in SPRITE_LEVELS if lv not in sprites]
+    own = [("Patches/" + os.path.basename(PATCH), (t.text or "").strip()) for t in patch_root.iter("texPath")]
+    bad += ["%s draws %s" % (f, t) for f, t in other_texpaths + own if t.startswith(SPRITE_TEX)]
+    rows.append(("sprites_unused", not bad, "; ".join(bad) or "%d sprites in Textures, drawn by none of %d texPaths"
+                 % (len(sprites), len(other_texpaths) + len(own))))
+    return rows
 
 
 class CouldNotLook(Exception):
@@ -228,15 +401,74 @@ PLANTS = (("mod_name", "finds_flowworks"), ("drop_level", "adds_three_levels"), 
           ("product", "values_resolve"), ("ticker", "config_rules"))
 
 
+def _child(parent, tag):
+    """The child `tag` of `parent`, made when it is not there. An Element with no children is falsy: test for None, never `or`."""
+    node = parent.find(tag)
+    return node if node is not None else ET.SubElement(parent, tag)
+
+
+def _clause_plant(root, liquids, other, sprites, how):
+    """One fault in a copy of the clause rows' inputs. -> (patch root, liquids, other texPaths, sprites). A field that the
+    shipped def leaves out is made, so a plant applies whatever the def writes (a missing level or converter is caught by the
+    rows themselves, before any plant: main() plants only on a patch that adds the three levels, each working one with one
+    converter)."""
+    r, liq = copy.deepcopy(root), dict(liquids)
+    defs = _added_by_name(r)
+    conv = {lv: [c for c in defs[lv].iter("li") if c.get("Class") == CONVERTER][0] for lv in WORKING}
+    graphic = {lv: _child(defs[lv], "graphicData") for lv in LEVELS}
+    if how == "rate_equal":
+        for k in RATE_FIELDS:
+            node = conv[LEVELS[1]].find(k)
+            if node is not None:
+                conv[LEVELS[1]].remove(node)
+            if conv[LEVELS[2]].find(k) is not None:
+                ET.SubElement(conv[LEVELS[1]], k).text = conv[LEVELS[2]].findtext(k)
+    elif how == "rate_zero":
+        _child(conv[LEVELS[1]], "tierRate").text = "0"
+    elif how in ("tar", "slime", "fuel"):
+        dn = sorted(d for d in liq if refused_word(d) == how)[0]
+        liq[dn] = (True, liq[dn][1])
+    elif how == "process":
+        their = sorted(p for d in liq if refused_word(d) for p in liq[d][1])
+        if their:
+            ET.SubElement(_child(conv[LEVELS[2]], "processes"), "li").text = their[0]
+        else:                                           # no conversion on such a row today: plant one with its step
+            dn = sorted(d for d in liq if refused_word(d) == "tar")[0]
+            liq[dn] = (False, {"RM_PlantedCrack"})
+            ET.SubElement(ET.SubElement(conv[LEVELS[2]], "processes"), "li").text = "RM_PlantedCrack"
+    elif how == "untinted":
+        node = graphic[LEVELS[0]].find("color")
+        if node is not None:
+            graphic[LEVELS[0]].remove(node)
+    elif how == "white":
+        _child(graphic[LEVELS[2]], "color").text = "(255,255,255)"
+    elif how == "mod_picture":
+        _child(graphic[LEVELS[1]], "texPath").text = SPRITE_TEX + "/Kludged/RM_WM_Distillation"
+    elif how == "drawn_elsewhere":
+        other = list(other) + [("Defs/Planted.xml", SPRITE_TEX + "/Repaired/RM_WM_Distillation")]
+    elif how == "sprite_gone":
+        sprites = set(sprites) - {"Repaired"}
+    return r, liq, other, sprites
+
+
+CLAUSE_PLANTS = (("rate_equal", "rate_per_grade"), ("rate_zero", "rate_per_grade"), ("tar", "refuses_named"),
+                 ("slime", "refuses_named"), ("fuel", "refuses_named"), ("process", "refuses_named"),
+                 ("untinted", "tinted_vanilla"), ("white", "tinted_vanilla"), ("mod_picture", "tinted_vanilla"),
+                 ("mod_picture", "sprites_unused"), ("drawn_elsewhere", "sprites_unused"), ("sprite_gone", "sprites_unused"))
+
+
 def main():
     try:
         name, shipped = flowworks_name(), flowworks_defs()
         classes, enums = flowworks_classes()
         patch_root = ET.fromstring(_read(PATCH))
+        liquids, defaults = flowworks_liquids(), converter_defaults()
+        other, sprites = mod_texpaths(PATCH), sprites_present()
     except (CouldNotLook, ET.ParseError) as e:
         print("T_DISTILLATION_LOADS: COULD NOT LOOK: %s" % e)
         return 2
     rows, n = rows_for(patch_root, name, shipped, classes, enums)
+    rows += clause_rows(patch_root, liquids, defaults, other, sprites)
     for row, ok, detail in rows:
         print("%-18s %-4s %s" % (row, "PASS" if ok else "FAIL", detail))
     bad = [r for r, ok, _ in rows if not ok]
@@ -246,7 +478,19 @@ def main():
         prow, _ = rows_for(planted, name, dict(shipped, **extra), classes, enums)
         if dict((r, ok) for r, ok, _ in prow)[want]:
             blind.append("%s did not turn %s red" % (how, want))
-    print("planted faults: %d of %d caught%s" % (len(PLANTS) - len(blind), len(PLANTS), "; " + "; ".join(blind) if blind else ""))
+    added = _added_by_name(patch_root)
+    plantable = sorted(added) == sorted(LEVELS) and all(
+        len([c for c in added[lv].iter("li") if c.get("Class") == CONVERTER]) == 1 for lv in WORKING)
+    for how, want in CLAUSE_PLANTS:
+        if not plantable:
+            blind.append("%s not planted: the patch does not add the three levels, each working one with one converter" % how)
+            continue
+        p_root, p_liquids, p_other, p_sprites = _clause_plant(patch_root, liquids, other, sprites, how)
+        prow = clause_rows(p_root, p_liquids, defaults, p_other, p_sprites)
+        if dict((r, ok) for r, ok, _ in prow)[want]:
+            blind.append("%s did not turn %s red" % (how, want))
+    total = len(PLANTS) + len(CLAUSE_PLANTS)
+    print("planted faults: %d of %d caught%s" % (total - len(blind), total, "; " + "; ".join(blind) if blind else ""))
     print("read: FlowWorks %d defs, %d classes; the patch adds %d defs with %d FlowWorks class references and %d fields"
           % (len(shipped), len(classes), n["defs"], n["classes"], n["fields"]))
     fail = bool(bad or blind)

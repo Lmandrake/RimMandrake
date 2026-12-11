@@ -368,12 +368,16 @@
    "observes": "The distillation machine's patch still applies to FlowWorks' defs (an offline patch read), until the machine moves to FlowWorks.",
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
-    "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml",
+    "src/RimMandrake/WreckedMachines/Patches",
+    "src/RimMandrake/WreckedMachines/Defs",
+    "src/RimMandrake/WreckedMachines/Textures",
     "src/RimMandrake/FlowWorks/About/About.xml",
     "src/RimMandrake/FlowWorks/Defs",
     "src/RimMandrake/FlowWorks/Patches",
-    "src/RimMandrake/FlowWorks/Source"
+    "src/RimMandrake/FlowWorks/Source",
+    "src/RimMandrake/FlowWorks/Textures"
    ],
+   "whole_why": "The clause rows of the blind round read every texPath of every XML in WreckedMachines' Defs and Patches (sprites_unused: none may draw the three distillation sprites, and a new def anywhere could), and look up each level's texPath under the Textures roots of WreckedMachines and FlowWorks (tinted_vanilla: a picture of either mod is not vanilla), so no list of parts can be complete.",
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
    "runs_today": {
     "ran": true,
