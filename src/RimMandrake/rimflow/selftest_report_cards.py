@@ -1583,6 +1583,29 @@ def t_the_room_support_files_are_never_owed_and_a_cited_folder_means_its_judged_
               "what they are (owed=%s; cited=%s)" % (owed, cited))
 
 
+def t_rooms_are_not_built_on_a_windows_drive_and_the_dry_room_has_no_support_tree():
+    """Measured 2026-12-11: DirectSun's room with its support tree (14,555 files) built in 619 s under the look store on
+    /mnt/d and in 12.2 s on the Linux disk; the tick builds a dry room before it starts a look."""
+    drive = os.path.join(os.sep, "mnt", "d", "store_fx")
+    local = tempfile.mkdtemp(prefix="store_", dir=_TMP)
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": drive}):
+        off_drive = JB.look_rooms()
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": local}):
+        beside = JB.look_rooms()
+    root, sha, tt = _make_mod_repo()
+    tt["bars"] = [{"id": "B1", "source": "OWNER:fx", "text": "works", "decides": ["B1"]}]
+    sha = commit_file(root, "design/concepts/%s/version/test_table.json" % MOD, json.dumps(tt))
+    asked = []
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": local}), \
+            patch.object(JB, "copy_source_text", lambda *a: asked.append(1) or []), \
+            patch.object(JB, "_look_owed", return_value=(tt, ["B1"])):
+        faults = JB.dry_room_faults(root, MOD, "blind_round", sha)
+    return ok(not off_drive.startswith(os.sep + "mnt" + os.sep) and beside == local and faults == [] and not asked,
+              "rooms-are-not-built-on-a-windows-drive-and-the-dry-room-has-no-support-tree: a look store on a Windows "
+              "drive keeps its records and its rooms are made on the Linux disk; the dry room copies no support tree "
+              "(off=%s; beside=%s; faults=%s; support_built=%d)" % (off_drive, beside == local, faults, len(asked)))
+
+
 def t_the_room_holds_the_shared_files_of_the_judged_commit():
     root, sha, tt = _make_mod_repo()
     room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
@@ -5322,6 +5345,7 @@ def main(argv=None):
              t_the_room_holds_only_its_allowed_list,
              t_the_room_holds_the_code_and_defs_of_the_source_tree,
              t_the_room_support_files_are_never_owed_and_a_cited_folder_means_its_judged_files,
+             t_rooms_are_not_built_on_a_windows_drive_and_the_dry_room_has_no_support_tree,
              t_the_room_holds_the_shared_files_of_the_judged_commit,
              t_the_room_has_no_history,
              t_the_room_of_lane_one_holds_no_file_outside_its_list, t_the_room_holds_the_code_of_a_homed_mod,

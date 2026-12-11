@@ -393,7 +393,7 @@ def _copy_from_commit(root, commit, rel, room, tree_entries=None):
 
 
 def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None, evidence_files=(),
-               evidence_roots=(), extra_allowed=(), lane=None, kernels=(), settings=()):
+               evidence_roots=(), extra_allowed=(), lane=None, kernels=(), settings=(), support_tree=True):
     """Build a judge's room at `room` holding ONLY the allowed list at `commit`, with no git history, no polish.md,
     no earlier blind cycle, no fault_*.patch, no ledger or PROGRESS notes.
     "files" is the JUDGED list. With a test table the room also holds the SUPPORT tree (copy_source_text), so that a
@@ -491,7 +491,7 @@ def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None,
         files.extend(copied)
 
     # 7. The support tree, last: every judged file is in the room by now, so none of them is counted as support
-    support = copy_source_text(root, commit, room) if test_table is not None else []
+    support = copy_source_text(root, commit, room) if support_tree and test_table is not None else []
 
     return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files)),
             "support": support}
@@ -3187,6 +3187,23 @@ def look_store():
     return os.environ.get("RM_CARDS_LOOK_STORE") or os.path.join(DH.state_dir(), "judge_looks")
 
 
+def look_rooms():
+    """The folder that judges' rooms are made in: the look store, or the Linux disk when the store is on a Windows
+    drive. The records stay in the store. Measured 2026-12-11: DirectSun's room with its support tree (14,555 files,
+    307 MB) built in 619 s under /mnt/d and in 12.2 s on the Linux disk. Both machines hold the same home folder, so
+    a remote judge's room is carried to the same path (judge_remote.py)."""
+    store = look_store()
+    if store.startswith(os.sep + "mnt" + os.sep):
+        return os.path.expanduser("~/rm/runs/judge_rooms")
+    return store
+
+
+def _room_parent(mod, kind):
+    parent = os.path.join(look_rooms(), mod, kind)
+    os.makedirs(parent, mode=0o700, exist_ok=True)
+    return parent
+
+
 def state_dir(mod, game, scene, state):
     """-> where the kept evidence of an earlier state of a live scene lives (LiveEvidence.save_state), under the look
     store: one folder per mod, game, scene and state, replaced by each new capture."""
@@ -3590,7 +3607,7 @@ def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
     if remote:
         argv[0] = "claude"      # the other machine's own claude, on its login PATH
         argv = [sys.executable, os.path.join(HERE, "judge_remote.py"), "--machine", remote, "--room", cwd,
-                "--store", look_store(), "--kind", (env or {}).get("RM_JUDGE_KIND", ""), "--", *argv]
+                "--store", look_rooms(), "--kind", (env or {}).get("RM_JUDGE_KIND", ""), "--", *argv]
     else:
         argv[0] = DH.claude_bin()
     env = dict(env, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1", CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1")
@@ -3797,7 +3814,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         result["verdict_obj"] = answer
         return result
 
-    workspace = contextlib.nullcontext(room) if room else tempfile.TemporaryDirectory(prefix="look-", dir=store)
+    workspace = (contextlib.nullcontext(room) if room
+                 else tempfile.TemporaryDirectory(prefix="look-", dir=_room_parent(mod, kind)))
     with workspace as judge_room:
         return run_look(root, request, judge_room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
                         calibration_status=RCON.status(kind), work_markers=["design/concepts/" + mod, commit],
@@ -4585,7 +4603,7 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
 
     fix_tests = []
     try:
-        with tempfile.TemporaryDirectory(prefix="loop-", dir=store) as room:
+        with tempfile.TemporaryDirectory(prefix="loop-", dir=_room_parent(mod, kind)) as room:
             prep = prepare(root, mod, kind, commit, model, runner, game=game)
             first = inspect(commit, prep, room, None)
             round_records.append(first)
@@ -5234,7 +5252,9 @@ def dry_room_faults(root, mod, kind, commit, *, current_build=None, mod_list_has
     os.makedirs(look_store(), mode=0o700, exist_ok=True)
     room = tempfile.mkdtemp(prefix="dry-room-", dir=look_store())
     try:
-        build_room(root, commit, mod, kind, room, owed, test_table=tt, bars=_bar_words(root, mod, commit, tt, owed))
+        # no support tree: it holds no input that a table row names, and the tick waits for this dry build
+        build_room(root, commit, mod, kind, room, owed, test_table=tt, bars=_bar_words(root, mod, commit, tt, owed),
+                   support_tree=False)
     finally:
         shutil.rmtree(room, ignore_errors=True)
     return []

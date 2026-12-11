@@ -176,6 +176,17 @@ def t_a_look_over_its_machines_load_line_starts_on_the_other_machine_and_seals()
           "the sealed verdict is where `judge_beside.py show` reads it (%d rows)" % len(rows))
 
 
+def t_a_look_makes_its_room_in_the_rooms_folder_and_carries_it_from_there():
+    rooms = tempfile.mkdtemp(prefix="rooms_")
+    with patch.object(JB, "look_rooms", return_value=rooms):
+        _root, verdict, seen = _look(_open_snapshot(arch_open=False), ARCH)
+    remote = [a for a in seen if len(a) > 1 and a[1].endswith("judge_remote.py")]
+    room = remote[0][remote[0].index("--room") + 1] if remote else ""
+    check(room.startswith(rooms + os.sep) and remote[0][remote[0].index("--store") + 1] == rooms
+          and verdict.get("verdict") == "PASS",
+          "red before: the room is made under look_rooms() and that folder is what judge_remote may carry (%s)" % room)
+
+
 def t_a_look_under_its_machines_line_starts_there_as_now():
     root, verdict, seen = _look(_open_snapshot(arch_open=True), ARCH)
     check(seen and not any(len(a) > 1 and a[1].endswith("judge_remote.py") for a in seen) and verdict.get("verdict") == "PASS",

@@ -335,6 +335,10 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A verdict may cite a support file and never owes one; a cited folder is its judged files (its support files only
   when it holds no judged one). The packet lists no support file; it and the judge's instructions say that support
   files exist so that the checks run, and that the judge judges the listed files against the bars.
+- **rooms-are-not-built-on-a-windows-drive-and-the-dry-room-has-no-support-tree.**
+  Records stay in the look store; when the store is on a Windows drive, rooms are made on the Linux disk. The dry room
+  that is built before a look starts copies no support tree. (Measured 2026-12-11: DirectSun's room, 14,555 files,
+  built in 619 s on `/mnt/d` and in 12.2 s on the Linux disk.)
 - **the-room-has-no-history.**
   A room holds no git history and no commit message of the work.
 - **the-room-holds-the-code-of-a-homed-mod.**

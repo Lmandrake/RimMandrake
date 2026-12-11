@@ -9,10 +9,10 @@ elsewhere, when the router read its own machine over the load line and the other
     judge_remote.py --machine <Archmagi|SteveDesktop> --room <dir> --store <dir> [--kind <look kind>] -- claude <args>
         stdin: the judge prompt. stdout: the judge's own JSON answer. exit: the judge's exit code (255: the carry failed).
 
-The room is copied to the same path on the other machine (both keep the look store under D:\\ClaudeWork), the judge runs
-there in that room with its own live Claude account, and its transcript is copied back to the folder where a local judge's
+The room is copied to the same path on the other machine (judge_beside.look_rooms: the same home folder or the same
+drive on both), the judge runs there in that room with its own live Claude account, and its transcript is copied back to the folder where a local judge's
 transcript lives (detached_helper.project_dir of the room), so the blindness checks read it as they read a local one.
-The remote room is removed afterwards, and only when it lies under the look store.
+The remote room is removed afterwards, and only when it lies under --store (the rooms folder).
 """
 import argparse
 import os
@@ -32,9 +32,9 @@ CARRY_FAILED = 255
 SSH_OPTS = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=%d" % MR.CONNECT_S, "-o", "ServerAliveInterval=30",
             "-o", "ServerAliveCountMax=4")
 LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude is on PATH only in a login shell
-# danger: a room carried in or a transcript carried out that never ends. Rooms and transcripts measure under 100 MB, and
-# a transfer of that size takes under a minute on Tailscale; 600 s is ten times that.
-CARRY_S = 600
+# danger: a room carried in or a transcript carried out that never ends. The longest measured carry is a room with its
+# support tree (DirectSun, 14,555 files, 320 MB packed): 121 s to SteveDesktop on 2026-12-11; 1800 s is over ten times that.
+CARRY_S = 1800
 
 
 def _ssh(machine, cmd):
