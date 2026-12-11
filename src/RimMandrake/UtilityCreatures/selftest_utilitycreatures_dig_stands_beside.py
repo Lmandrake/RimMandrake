@@ -46,7 +46,7 @@ def faults():
     out = []
     try:
         with open(DRIVERS, encoding="utf-8") as fh:
-            drivers = fh.read()
+            drivers = re.sub(r"/\*.*?\*/|//[^\n]*", "", fh.read(), flags=re.S)
         with open(KERNEL, encoding="utf-8") as fh:
             kernel = fh.read()
     except OSError as e:
@@ -72,6 +72,18 @@ def faults():
             out.append("the step-off toil does not ask TryFindStandBeside for the square to stand on")
         elif "TargetLocA" not in dig[step:work] or "pawn.Position" not in dig[step:work]:
             out.append("the step-off toil does not compare the animal's square with the square to dig")
+
+        else:
+            step_var = re.search(r'\bToil\s+(\w+)\s*=\s*ToilMaker\.MakeToil\("RM_DigPitAnimal_StepOff"\)', dig)
+            work_var = re.search(r'\bToil\s+(\w+)\s*=\s*ToilMaker\.MakeToil\("RM_DigPitAnimal_Dig"\)', dig)
+            if (
+                not re.search(r"\byield\s+return\s+$", dig[:walk])
+                or not step_var
+                or not re.search(r"\byield\s+return\s+" + re.escape(step_var[1]) + r"\s*;", dig[step:work])
+                or not work_var
+                or not re.search(r"\byield\s+return\s+" + re.escape(work_var[1]) + r"\s*;", dig[work:])
+            ):
+                out.append("the driver must yield the walk, step-off, and dig in order")
 
     cases += 1
     helper = _body(drivers, r"bool\s+TryFindStandBeside\s*\(")

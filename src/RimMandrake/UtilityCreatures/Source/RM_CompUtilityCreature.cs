@@ -228,6 +228,11 @@ namespace RimMandrake.UtilityCreatures
 						}
 
 						reachable = map.reachability.CanReach(p.Position, c, PathEndMode.Touch, cmdParms);
+						if (Role == RM_UtilitySpeciesRole.Digger && c == p.Position)
+						{
+							// Touch is already satisfied here, but the animal needs somewhere to step off to dig.
+							reachable = reachable && RM_UtilityJobHelper.TryFindStandBeside(p, c, out _);
+						}
 					}
 
 					cellInfos.Add(new RM_OrderCellInfo

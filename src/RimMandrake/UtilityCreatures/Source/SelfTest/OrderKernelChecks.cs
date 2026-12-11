@@ -219,6 +219,11 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 			rec.MarkCellDone(new RM_CellPos(9, 9));
 			rec.MarkCellDone(new RM_CellPos(10, 9));
 			Program.Assert(!rec.Active, "after replaced command finishes, nothing from area1 may resume");
+			Program.Assert(rec.InspectSummary(2200) == null, "a finished replacement must not show the previous command's give-up");
+			RM_CommandRecord completedReplacement = RM_CommandRecord.DeserializeState(rec.SerializeState());
+			Program.Assert(completedReplacement.LastGiveUpReason == RM_GiveUpReason.None
+				&& completedReplacement.LastGiveUpTick < 0 && string.IsNullOrEmpty(completedReplacement.LastGiveUpText)
+				&& completedReplacement.InspectSummary(2200) == null, "reload must not show a finished replacement's old give-up");
 
 			// Every interruption cause drops the record cleanly and produces readable floating text + inspect line.
 			var causes = new[]

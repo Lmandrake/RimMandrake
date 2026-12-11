@@ -52,6 +52,22 @@ def main():
     elif not accept < clear < start:
         bad.append("TryIssueCommand clears the queued jobs outside the accept and the start of the animal")
 
+    elif not re.search(
+        r"commandRecord\.Accept\([^;]*\);\s*ReleaseFromHandlers\(p\);\s*"
+        r"p\.jobs\?\.ClearQueuedJobs\(\);\s*p\.jobs\?\.CheckForJobOverride\(\);\s*return result;",
+        body,
+    ):
+        bad.append("the accepted command must clear the animal's queue even during Wait, before the job override")
+
+    # Touch is met on the target itself. A dig there also needs a usable stand beside it.
+    cases += 1
+    if not re.search(
+        r"if\s*\(\s*Role\s*==\s*RM_UtilitySpeciesRole\.Digger\s*&&\s*c\s*==\s*p\.Position\s*\)\s*"
+        r"\{\s*reachable\s*=\s*reachable\s*&&\s*RM_UtilityJobHelper\.TryFindStandBeside\(p,\s*c,\s*out _\);\s*\}",
+        body,
+    ):
+        bad.append("Touch alone accepts a dig under the animal even if every neighboring stand is blocked")
+
     # The wait during the command: the StartJob prefix tells the kernel when vanilla resumes the job in hand.
     cases += 1
     m = re.search(r"public static class RM_Patch_InterruptDropsCommand\s*\{.*?\n\t}\n", text, flags=re.S)

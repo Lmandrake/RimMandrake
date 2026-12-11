@@ -381,6 +381,12 @@ namespace RimMandrake.UtilityCreatures
 			{
 				kind = RM_CommandKind.None;
 				targetDepth = 0;
+				if (lastGiveUpReason == RM_GiveUpReason.ReplacedByNewCommand)
+				{
+					lastGiveUpReason = RM_GiveUpReason.None;
+					lastGiveUpTick = -1;
+					lastGiveUpText = "";
+				}
 			}
 			return removed;
 		}
