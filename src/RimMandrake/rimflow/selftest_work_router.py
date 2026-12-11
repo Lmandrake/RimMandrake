@@ -1403,6 +1403,16 @@ def t_reachable_machine_without_load_fails_check():
     healthy["machines"][R.STEVE].update(live=2, gate=True, load=5.5, load_line=22.5, load_open=True)
     check.assertEqual(R.machine_load_check(healthy, reachable={R.ARCH: True, R.STEVE: True}), [])
 
+    # Non-finite load or line values leave a reachable machine without a usable reading.
+    for field in ("load", "load_line"):
+        for value in (float("nan"), float("inf")):
+            with check.subTest(field=field, value=value):
+                nonfinite = copy.deepcopy(healthy)
+                nonfinite["machines"][R.STEVE][field] = value
+                bad = R.machine_load_check(nonfinite)
+                check.assertEqual(len(bad), 1, bad)
+                check.assertIn(f"{R.STEVE}: reachable machine has no {field} reading", bad[0])
+
     # Stays green: genuinely unreachable SteveDesktop with null load/load_line does not false-alarm.
     unreachable = snapshot()
     unreachable["machines"][R.ARCH].update(load=4.0, load_line=17.5, load_open=True)

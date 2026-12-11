@@ -1501,12 +1501,13 @@ def t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_
                 patch.object(LD, "REPO", watcher3):
             C.init(db3)
             cst3 = make_cst(iid3, attempt3, unit3)
-            just_before = t_send + CL.DESKTOP_NO_PASS_ALARM_S - 60.0
+            alarm_deadline = t_send + 88_410  # 10 times the measured 8,841 s gap in the boundary.
+            just_before = alarm_deadline - 1.0
             CL.sync_host_results(cst3, now=just_before)
             CL.reconcile_routed(cst3, iid3, just_before, {"control_db": db3})
             assert RC.open_alarms() == [], RC.open_alarms()
 
-            at_cap = t_send + CL.DESKTOP_NO_PASS_ALARM_S
+            at_cap = alarm_deadline
             CL.sync_host_results(cst3, now=at_cap)
             CL.reconcile_routed(cst3, iid3, at_cap, {"control_db": db3})
             alarms3 = RC.open_alarms()
