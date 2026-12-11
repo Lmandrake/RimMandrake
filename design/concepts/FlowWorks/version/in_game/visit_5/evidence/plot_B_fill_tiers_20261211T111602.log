@@ -1,0 +1,7 @@
+site save calm: CLEAN load 3.3s ready 5.8s 
+[modcheck] chain plot_B_fill_tiers START 19:16:25Z
+[modcheck] chain plot_B_fill_tiers END 9s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=2.4s body=5.7s teardown=0.5s
+extensions: {'PASS': 4} in 31.3s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v5r3/plot_B_fill_tiers_20261211T111602.json
+[bridge split] 31.4 s wall: load 0.1 / ticks 0.0 / reads 1.5 / other 5.0 / outside calls 24.9 s
+[bridge split] WARN 115 calls of jawa/time_clock (0.7 s): batch them
+[bridge split] WARN 76 calls of jawa/flowworks_excavation_drive (0.5 s): batch them

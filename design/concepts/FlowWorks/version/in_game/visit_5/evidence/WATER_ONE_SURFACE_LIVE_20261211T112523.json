@@ -1,0 +1,70 @@
+{
+ "item": "RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE",
+ "when": "2026-12-11T11:25:29",
+ "rows": [
+  {
+   "id": "ONE_SHEET_PER_WET_SQUARE",
+   "status": "UNMEASURED",
+   "detail": {
+    "squares": 0,
+    "bad": []
+   }
+  },
+  {
+   "id": "NO_SECOND_WATER_LAYER",
+   "status": "PASS",
+   "detail": {
+    "found": []
+   }
+  },
+  {
+   "id": "DRAINED_SQUARE_DRAWS_DRY",
+   "status": "UNMEASURED",
+   "detail": {
+    "squares": 0,
+    "bad": []
+   }
+  },
+  {
+   "id": "SLUICE_SHEET_ON_WET_HALF",
+   "status": "UNMEASURED",
+   "detail": {
+    "gates": []
+   }
+  }
+ ],
+ "wet": {
+  "33,110": null,
+  "34,110": null,
+  "35,110": null,
+  "33,109": null,
+  "34,109": null,
+  "35,108": null,
+  "55,136": null,
+  "56,136": null,
+  "57,136": null,
+  "55,135": null,
+  "56,135": null,
+  "57,134": null,
+  "28,119": null,
+  "29,119": null,
+  "30,119": null,
+  "31,119": null,
+  "32,119": null,
+  "35,119": null,
+  "36,119": null,
+  "37,119": null,
+  "38,119": null,
+  "39,119": null,
+  "43,116": null,
+  "43,117": null,
+  "43,118": null,
+  "43,119": null,
+  "43,120": null,
+  "50,116": null,
+  "50,117": null,
+  "50,118": null,
+  "50,119": null,
+  "50,120": null
+ }
+}

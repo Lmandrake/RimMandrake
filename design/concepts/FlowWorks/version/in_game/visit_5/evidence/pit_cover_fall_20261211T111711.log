@@ -1,0 +1,7 @@
+site save calm: CLEAN load 3.2s ready 5.3s 
+[modcheck] chain pit_cover_fall START 19:17:32Z
+pit_cover_fall: spikes under the deck 1 (want 1; plant pit_no_spikes False; placement ACCEPT depth 4 drop 4)
+[modcheck] chain pit_cover_fall END 6s PASS=0 FAIL=0 UNMEASURED=2 NOT_RUN=0 hold=2.4s body=3.6s teardown=0.5s
+extensions: {'UNMEASURED': 2} in 26.6s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v5r3/pit_cover_fall_20261211T111711.json
+[bridge split] 26.7 s wall: load 0.0 / ticks 0.4 / reads 1.4 / other 2.7 / outside calls 22.1 s
+[bridge split] WARN 69 calls of jawa/time_clock (0.5 s): batch them

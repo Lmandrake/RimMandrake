@@ -1,0 +1,6 @@
+site save calm: CLEAN load 4.9s ready 7.7s 
+[modcheck] chain plot_H_depth_ladder START 19:15:12Z
+[modcheck] chain plot_H_depth_ladder END 50s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=3.3s body=46.0s teardown=0.5s
+extensions: {'PASS': 4} in 76.6s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v5r3/plot_H_depth_ladder_20261211T111444.json
+[bridge split] 76.8 s wall: load 0.1 / ticks 1.5 / reads 4.6 / other 39.4 / outside calls 31.2 s
+[bridge split] WARN 118 calls of jawa/time_clock (0.8 s): batch them

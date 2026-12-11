@@ -1,0 +1,6 @@
+site save calm: CLEAN load 3.1s ready 5.2s 
+[modcheck] chain plot_G_pit START 19:16:56Z
+[modcheck] chain plot_G_pit END 14s PASS=7 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=2.4s body=11.1s teardown=0.5s
+extensions: {'PASS': 7} in 35.4s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v5r3/plot_G_pit_20261211T111634.json
+[bridge split] 35.5 s wall: load 0.0 / ticks 1.1 / reads 1.7 / other 6.5 / outside calls 26.1 s
+[bridge split] WARN 98 calls of jawa/time_clock (0.6 s): batch them

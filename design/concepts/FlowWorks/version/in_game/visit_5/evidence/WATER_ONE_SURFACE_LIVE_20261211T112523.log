@@ -1,0 +1,9 @@
+drain 32,119: REFUSED: no spilled liquid within 12.9 squares of undug (32, 119) (a natural pond or lake is not drained by this tool)
+drain 35,119: REFUSED: no spilled liquid within 12.9 squares of undug (35, 119) (a natural pond or lake is not drained by this tool)
+drain 43,120: REFUSED: no spilled liquid within 12.9 squares of undug (43, 120) (a natural pond or lake is not drained by this tool)
+drain 50,116: REFUSED: no spilled liquid within 12.9 squares of undug (50, 116) (a natural pond or lake is not drained by this tool)
+ONE_SHEET_PER_WET_SQUARE   UNMEASURED {"squares": 0, "bad": []}
+NO_SECOND_WATER_LAYER      PASS       {"found": []}
+DRAINED_SQUARE_DRAWS_DRY   UNMEASURED {"squares": 0, "bad": []}
+SLUICE_SHEET_ON_WET_HALF   UNMEASURED {"gates": []}
+[bridge split] 5.7 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.9 / outside calls 4.8 s

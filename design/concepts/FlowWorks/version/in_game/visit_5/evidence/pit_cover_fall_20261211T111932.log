@@ -1,0 +1,10 @@
+site save calm: CLEAN load 3.2s ready 5.3s 
+[modcheck] chain pit_cover_fall START 19:19:55Z
+pit_cover_fall: spikes under the deck 1 (want 1; plant pit_no_spikes False; placement ACCEPT depth 4 drop 4)
+pit_cover_fall: new Stab hediffs 3 (want >= 1; hediffs before 0, after 8: BloodLoss,Bruise,Crack,Stab)
+pit_cover_fall: light hostile at 93,160 (want on the frame (93, 160))
+pit_cover_fall: light colonist at 92,160 (want on the frame (92, 160))
+[modcheck] chain pit_cover_fall END 10s PASS=2 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=2.4s body=7.6s teardown=0.5s
+extensions: {'PASS': 2} in 32.6s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/v5r3/pit_cover_fall_20261211T111932.json
+[bridge split] 32.7 s wall: load 0.0 / ticks 1.3 / reads 1.8 / other 3.1 / outside calls 26.4 s
+[bridge split] WARN 95 calls of jawa/time_clock (0.6 s): batch them
