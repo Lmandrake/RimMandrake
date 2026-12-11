@@ -143,6 +143,10 @@ def main(argv=None):
                     print("%s\t%d" % (k, line))
         return 0
     try:
+        if not files():
+            # a blind scan (a wrong root, an empty pipeline list) sees no file: never read as green
+            print("failure_counter_lint: COULD NOT LOOK: the scan sees no file in scope")
+            return 2
         bad, n = check()
     except (OSError, ValueError, KeyError, SyntaxError) as e:
         print("failure_counter_lint: COULD NOT LOOK: %s: %s" % (type(e).__name__, e))

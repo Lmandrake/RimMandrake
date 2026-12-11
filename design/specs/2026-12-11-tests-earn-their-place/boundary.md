@@ -6,7 +6,7 @@ more"; "Can we reduce the self testing further by removing any tests that haven'
 catastrophic if a lint checker voids a whole run after passing just because of a style violation"; "Why do mod checks
 read pipeline code at all?". The measured record of the week: `replay.md` beside this page.
 
-Code: `src/RimMandrake/Utils/style_door.py` (the style door), the `nightly_only` rows (`publish.tree_selection`,
+Code: `src/RimMandrake/Utils/style_door.py` (the style door), `src/RimMandrake/rimflow/bare_cuts_lint.py`, the `nightly_only` rows (`publish.tree_selection`,
 `tip_check._pass`, the could-not-look row of `publish_tree_checks.json`), the style parts of `src/RimMandrake/Utils/publish.py`
 (`style_tree`, `style_gate`, `style_judged_out`, `_STYLE`, and their calls in `door_checks`, `_tree_selected`,
 `selected_pipeline`, `lane_deadline`, `_budgeted_checks`).
@@ -67,10 +67,20 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   `--report` writes its new places to `<RM root>/could-not-look/new_places.json` and exits 0. The allowlist stays as its
   record. Its danger and the evidence for the change: `design/specs/2026-11-19-probe-result/boundary.md`,
   lint-reports-new-places-in-the-nightly.
+- **one-fault-one-red.** Part 2. A style fault in the tree is a red of its lint's whole-tree row alone (and, at a
+  landing, of the style door on the change's own files). Each lint's selftest reads fixtures and planted faults, never
+  the live tree, and stays green with the fault in the tree: `rimflow/selftest_no_bare_cuts.py` (the lint moved to
+  `rimflow/bare_cuts_lint.py`, its own row), `selftest_time_budget_lint.py` (its tree row removed),
+  `selftest_call_deadline_lint.py` (the tree row is now `call_deadline_lint.py`, whose main also refuses allowlist slack
+  and a missing burn-down date), `selftest_failure_counter_lint.py` and `selftest_boundary_check.py`. A whole-tree lint
+  that sees no file reads UNMEASURED or COULD NOT LOOK, never green. The danger: before part 2 each of these five faults
+  was read by two rows (the lint and its selftest: for example `time_budget_lint.py` and `selftest_time_budget_lint.py`,
+  both rows of `publish_tree_checks.json`), so one fault made two reds, two alarms and two fix tickets, and a selftest
+  that is red for the tree cannot say whether its lint still works.
 
 ## Not yet promised
 
-- Part 2 (one fault, one red), part 4 (a repair of form stales no mod check) and part 5 (EVER RED OR CHEAP at the tip
+- Part 4 (a repair of form stales no mod check) and part 5 (EVER RED OR CHEAP at the tip
   check and the door) add their promises here as each lands.
 
 ## Limits

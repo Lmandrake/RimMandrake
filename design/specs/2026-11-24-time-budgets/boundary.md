@@ -53,7 +53,10 @@ we can't see a value now, shouldn't we just delete it?"* So each budget has a cl
 - **a-call-that-waits-for-a-long-unit-is-held-to-that-unit-not-to-a-small-call.** A call that waits for a unit (`systemctl
   start` of a oneshot, `systemctl stop` of a run) carries the longest run of the unit, not of a small call. Three such
   calls stood in `time_budgets.json` with the record of a `git` call and two were cut while they worked.
-- **the-tree.** This tree is green.
+- **the-tree-is-the-lint's-own-row.** The whole tree is read by the lint's own row (`time_budget_lint.py` in
+  `publish_tree_checks.json`) and, at a landing, by the style door on the change's own files; the selftest reads
+  fixtures and planted faults alone, so one budget fault makes one red, not two
+  (`design/specs/2026-12-11-tests-earn-their-place/boundary.md`, one fault, one red).
 
 ## LIMITS
 

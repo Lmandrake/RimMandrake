@@ -1,13 +1,9 @@
 {
-  "form_diagnostic": "^FAIL\\s+no bare cut of stored text",
-  "fix": "declare a display cut or use fulltext to retain the complete record",
+  "fix": "the bare cuts lint (src/RimMandrake/rimflow/bare_cuts_lint.py) misreads a fixture: repair the lint",
   "test": "src/RimMandrake/rimflow/selftest_no_bare_cuts.py",
   "seconds": 2,
-  "any_change": true,
   "inputs": [
-    "src/RimMandrake/rimflow/*.py",
-    "src/RimMandrake/Utils/*.py"
+    "src/RimMandrake/rimflow/bare_cuts_lint.py"
   ],
-  "_why": "RIMMANDRAKE_GUARD_TEXT_CUTS_AT_PUBLISH_THIRTY_NINE_RETURNED: 39 bare cuts of stored text came back in 9 files within one afternoon of the sweep that removed them, because nothing ran the lint at the door. any_change: a cut can land in any rimflow or Utils tool, pipeline file or not, so a change to any file the lint scans runs it (publish.py pipeline_selection).",
-  "door_first": "a bare cut of stored text lands and holds the last-verified marker (three form reds landed past the door on 2026-12-10)"
+  "_why": "fixtures and planted faults alone (design/specs/2026-12-11-tests-earn-their-place/boundary.md, one fault, one red): a bare cut in the tree is the red of the lint's own row in publish_tree_checks.json and of the style door at the landing, never this test's. Before 2026-12-11 this test also read the live tree, so one cut made two reds (13 of the week's 54 lint breaks)."
 }

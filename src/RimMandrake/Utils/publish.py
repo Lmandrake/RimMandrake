@@ -2050,7 +2050,7 @@ def pipeline_selection(top, changed, cfg):
 
 def _any_change_hit(changed, cfg):
     """True when a test marked `any_change` in pipeline_tests.d has an `inputs` glob that the change matches. Such a
-    test guards a rule over files that are not all pipeline files (selftest_no_bare_cuts: a cut can land in any rimflow or
+    test guards a rule over files that are not all pipeline files (a rule whose fault can land in any rimflow or
     Utils tool), so it runs at the door even when no pipeline_files path changed."""
     return any(c.get("any_change") and fnmatch.fnmatch(p, g) for c in cfg.get("tests", ())
                for p in changed for g in c.get("inputs", ()))

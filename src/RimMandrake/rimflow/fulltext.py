@@ -16,7 +16,7 @@ bound, and nothing else may cut:
 
 Side files are content-addressed (same text -> same file), so a caller that compares `fit(t, n)` with a stored field
 gets the same string every time. `RM_FULLTEXT_DIR` overrides the side directory (selftests point it at a temp dir).
-The lint `selftest_no_bare_cuts.py` fails on a new bare `[:NNN]` cut on a text field.
+The lint `bare_cuts_lint.py` fails on a new bare `[:NNN]` cut on a text field.
 """
 import hashlib
 import os

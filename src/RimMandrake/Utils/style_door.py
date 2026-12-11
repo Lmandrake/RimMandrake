@@ -8,7 +8,7 @@ The door (publish.door_checks) runs this script before every other check, inside
 commit, with the paths that the change edits. For each style lint below it reads only the changed files in the lint's
 scope, with the lint's own rules and allowlist as the candidate holds them:
 
-  bare cuts         rimflow/selftest_no_bare_cuts.scan_text   (rimflow and Utils tools)
+  bare cuts         rimflow/bare_cuts_lint.scan_text          (rimflow and Utils tools)
   time budget       time_budget_lint.scan + judge             (pipeline files)
   call deadline     call_deadline_lint.calls_in + check_deadlines, scan_robocopy
   failure counter   failure_counter_lint.check(only=...)      (and a stale list entry of a changed file)
@@ -60,13 +60,10 @@ def _exists(repo, rel):
 
 
 def bare_cuts(repo, changed):
-    L = _imp("selftest_no_bare_cuts", RIMFLOW)
+    L = _imp("bare_cuts_lint", RIMFLOW)
     out = []
     for rel in changed:
-        d, f = os.path.dirname(rel) + "/", os.path.basename(rel)
-        scanned = (d == R and f.endswith(".py") and not f.startswith("selftest_") and f not in L.SKIP) or (
-            d == U and f.endswith(".py") and not f.startswith(("selftest_", "test_")))
-        if scanned and _exists(repo, rel):
+        if L.scanned(rel) and _exists(repo, rel):
             out += ["%s: a bare cut of stored text" % x for x in L.scan_text(_text(repo, rel), rel)]
     return out
 
@@ -93,7 +90,11 @@ def call_deadline(repo, changed):
         for scope, callee, node in calls:
             if callee in L.BLOCKING and not L._bounded(node):
                 opened.append((rel, scope, callee, node.lineno, L._external(node)))
-    reds = [r for r in L.check_deadlines(opened, L.load_allowlist()) if not r.startswith("burn-down date")]
+    allow = L.load_allowlist()
+    reds = [r for r in L.check_deadlines(opened, allow) if not r.startswith("burn-down date")]
+    # a call the change fixed (or a file it removed) leaves an allowlist entry: slack of the change's own files
+    reds += ["allowlist slack %s: %d allowed, %d open (run call_deadline_lint.py --prune)" % (k, was, now)
+             for k, (was, now) in sorted(L.slack(opened, allow).items()) if k.split("::")[0] in changed]
     return reds + (L.scan_robocopy(repo, [p for p in changed if _exists(repo, p)]) or [])
 
 
@@ -142,13 +143,13 @@ def boundary(repo, changed):
 
 
 LINTS = (
-    Lint("bare cuts", [R + "selftest_no_bare_cuts.py"], [R + "selftest_no_bare_cuts.py"], bare_cuts,
+    Lint("bare cuts", [R + "bare_cuts_lint.py"], [R + "bare_cuts_lint.py"], bare_cuts,
          "declare a display cut (`# cut-ok: <why>`) or store the text whole with fulltext.fit"),
     Lint("time budget", [U + "time_budget_lint.py"],
          [U + "time_budget_lint.py", U + "time_budget.py", U + "time_budgets.json", U + "pipeline_tests.d/pipeline_files/"],
          time_budget, "use time_budget.CALL_S, or tag the number `# budget: danger=...; evidence=...; longest=<N>s "
                       "(<record>)` at 10 times its longest run or more, or guard on progress (progress_guard.py)"),
-    Lint("call deadline", [U + "selftest_call_deadline_lint.py"],
+    Lint("call deadline", [U + "call_deadline_lint.py"],
          [U + "call_deadline_lint.py", U + "call_deadline_allowlist.json"], call_deadline,
          "pass timeout= to the subprocess call"),
     Lint("failure counter", [U + "failure_counter_lint.py"],

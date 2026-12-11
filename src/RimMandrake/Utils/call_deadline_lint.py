@@ -273,11 +273,11 @@ def scan_robocopy(repo=REPO, files=None):
 
 
 def main(argv):
-    total, opened, unparsed = scan_deadlines()
+    total, opened, unparsed = scan_deadlines(REPO, SCAN_ROOTS)
     if total == 0:
         print("UNMEASURED: no subprocess call found under %s (the scan is blind)" % ", ".join(SCAN_ROOTS))
         return 2
-    allow = load_allowlist()
+    allow = load_allowlist(ALLOWLIST)
     if "--census" in argv:
         by = Counter(r for r, *_ in opened)
         for rel, n in by.most_common():
@@ -294,7 +294,12 @@ def main(argv):
             json.dump(allow, fh, indent=1)
             fh.write("\n")
     reds = check_deadlines(opened, allow)
-    robo = scan_robocopy()
+    if not allow.get("burn_down_by"):
+        reds.append("the allowlist has no burn-down date (burn_down_by in %s)" % os.path.basename(ALLOWLIST))
+    # a fixed call whose allowlist entry stays is slack: the allowance would let a new open call land in its place
+    reds += ["allowlist slack %s: %d allowed, %d open (run call_deadline_lint.py --prune)" % (k, was, now)
+             for k, (was, now) in sorted(slack(opened, allow).items())]
+    robo = scan_robocopy(REPO)
     if robo is None:
         reds.append("UNMEASURED robocopy scan: git ls-files failed")
     else:

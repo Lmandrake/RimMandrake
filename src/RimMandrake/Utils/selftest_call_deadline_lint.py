@@ -9,8 +9,8 @@
    allowlisted; a passed burn-down date is RED; selftest files are skipped; an empty tree scans 0 calls.
 2. robocopy: in .py an unbounded run, a missing timeout= and any Popen are RED, /R:2 /W:5 with timeout= is
    GREEN; in .ps1 the /R /W bounds decide; a .sh line also needs `timeout N`; comments never count.
-3. The repo: the scan sees calls (sanity probe: total > 0 and a known bounded call is counted), the lint
-   exits 0, and no allowlist entry is slack (every fixed call has been pruned).
+3. main on a fixture repo: an allowlisted call is green; a new open call, allowlist slack and a missing burn-down
+   date are red; a blind scan is UNMEASURED. The live tree is never read here (one fault, one red).
 """
 import contextlib
 import datetime as dt
@@ -119,21 +119,46 @@ with tempfile.TemporaryDirectory() as td:
     check(clines == ["cap.ps1:1", "cap.ps1:2", "cap.py:2", "cap.py:3", "cap.sh:1", "cap.sh:2"],
           "robocopy caps: /R:6 and /W:31 red, /R:5 /W:30 green: %s" % clines)
 
-# 3. The repo itself.
-total, opened, _u = L.scan_deadlines()
-check(total > 100, "repo sanity: the scan sees %d calls (expected hundreds)" % total)
-pub = os.path.join(L.REPO, "src/RimMandrake/Utils/publish.py")
-check(any(c == "run" and L._bounded(n) for _s, c, n in L.calls_in(pub) or []),
-      "repo sanity: publish.py's bounded git run is visible")
-check(not any(o[4] for o in opened), "repo: no external call without timeout=")
-allow = L.load_allowlist()
-check(allow.get("burn_down_by"), "repo: allowlist has a burn-down date")
-check(not L.slack(opened, allow), "repo: allowlist slack, run call_deadline_lint.py --prune: %s"
-      % sorted(L.slack(opened, allow))[:5])
-buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    rc = L.main([])
-check(rc == 0, "repo lint exit %d:\n%s" % (rc, buf.getvalue()[-1500:]))
+# 3. The lint's main on a fixture repo (never the live tree: the live tree is the lint's own row in
+#    publish_tree_checks.json and the style door's reading of a change's files; one fault, one red,
+#    design/specs/2026-12-11-tests-earn-their-place/boundary.md).
+def run_main(repo, allow):
+    old = (L.REPO, L.ALLOWLIST)
+    path = os.path.join(repo, "allow.json")
+    with open(path, "w") as fh:
+        fh.write(__import__("json").dumps(allow))
+    L.REPO, L.ALLOWLIST = repo, path
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = L.main([])
+    finally:
+        L.REPO, L.ALLOWLIST = old
+    return rc, buf.getvalue()
+
+
+with tempfile.TemporaryDirectory() as repo:
+    pkg = os.path.join(repo, "src", "RimMandrake", "Utils")
+    os.makedirs(pkg)
+    os.makedirs(os.path.join(repo, "src", "RimMandrake", "rimflow"))
+    with open(os.path.join(pkg, "tool.py"), "w") as fh:
+        fh.write("import subprocess\n\ndef go():\n    subprocess.run(['ls'], timeout=60)\n    subprocess.run(['ls'])\n")
+    import subprocess as _sp
+    _sp.run(["git", "init", "-q", repo], check=True, timeout=60)
+    _sp.run(["git", "-C", repo, "add", "-A"], check=True, timeout=60)
+    entry = "src/RimMandrake/Utils/tool.py::go::run"
+    rc, out = run_main(repo, {"burn_down_by": "2099-01-01", "calls": {entry: 1}})
+    check(rc == 0, "fixture main: an allowlisted open call is green (exit %d)\n%s" % (rc, out))
+    rc, out = run_main(repo, {"burn_down_by": "2099-01-01", "calls": {}})
+    check(rc == 1 and "new call: pass timeout=" in out, "fixture main: a new open call is red (exit %d)" % rc)
+    rc, out = run_main(repo, {"burn_down_by": "2099-01-01", "calls": {entry: 2}})
+    check(rc == 1 and "allowlist slack" in out, "fixture main: allowlist slack is red (exit %d)" % rc)
+    rc, out = run_main(repo, {"calls": {entry: 1}})
+    check(rc == 1 and "no burn-down date" in out, "fixture main: an allowlist with no burn-down date is red (exit %d)" % rc)
+    empty = os.path.join(repo, "empty")
+    os.makedirs(empty)
+    rc, out = run_main(empty, {"burn_down_by": "2099-01-01", "calls": {}})
+    check(rc == 2 and "UNMEASURED" in out, "fixture main: a scan that sees no call is UNMEASURED (exit %d)" % rc)
 
 for f in FAILS:
     print("FAIL " + f)

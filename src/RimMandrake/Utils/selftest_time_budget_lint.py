@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""time_budget_lint goes red on a planted tight budget and on one with no danger, and stays green on this tree.
+"""time_budget_lint goes red on a planted tight budget and on one with no danger (fixtures and planted faults alone:
+the live tree is the lint's own row in publish_tree_checks.json).
 
 Page: design/specs/2026-11-24-time-budgets/boundary.md. exit 0 all pass, 1 a promise is broken.
 """
@@ -239,18 +240,18 @@ def t_blind():
     check(status == 2 and "UNMEASURED" in out.getvalue(), "blind: an empty scan reports UNMEASURED and exits 2")
 
 
-def t_the_tree():
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
-    from settings_source import settings_path
-
-    budgets, unread = L.scan(path_for=settings_path)
-    check(budgets is not None and len(budgets) > 400 and not unread, "the-tree: the scan can see (%d budgets)" % len(budgets or ()))
-    reds = L.judge(budgets or [], L.load_known())
-    n = L.classes(budgets or [], L.load_known())
-    check("NO CLASS" not in n and n.get("IN A TEST", 0) > 100, "the-tree: every budget has a class (%s)" % n)
-    for x in reds[:10]:
-        print("     RED " + x)
-    check(not reds, "the-tree: green (%d red)" % len(reds))
+def t_the_tree_is_the_lints_own_row():
+    """the-tree-is-the-lint's-own-row: the lint's own row reads the whole tree; no row runs this selftest on it."""
+    import json
+    rows = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "publish_tree_checks.json"),
+                          encoding="utf-8"))["checks"]
+    own = [c for c in rows if c["test"] == "src/RimMandrake/Utils/time_budget_lint.py"]
+    check(own and own[0].get("form") and not own[0].get("nightly_only"),
+          "the-tree-is-the-lint's-own-row: time_budget_lint.py is a form row of publish_tree_checks.json")
+    check(not [c for c in rows if c["test"].endswith("/selftest_time_budget_lint.py")],
+          "the-tree-is-the-lint's-own-row: no tree row runs this selftest on the live tree")
+    check("L.scan(path_for" not in open(os.path.abspath(__file__), encoding="utf-8").read().replace(
+        '"L.scan(path_for"', ""), "the-tree-is-the-lint's-own-row: this selftest never scans the live tree")
 
 
 SCOPE_FLOOR = 10        # measured: a blind tree read keeps 0 (the edge paths alone); 46-56 kept on a real tree
@@ -286,7 +287,7 @@ def main():
               t_a_call_that_waits_for_a_long_unit_is_held_to_that_unit_not_to_a_small_call, t_one_constant, t_stays_green,
               t_known_stands, t_lowered_is_refused, t_added_is_refused,
               t_known_is_held_to_the_factor, t_no_class_is_refused, t_a_class_with_no_record_is_green,
-              t_a_test_budget_is_read, t_blind, t_the_scope_is_the_globs, t_the_tree):
+              t_a_test_budget_is_read, t_blind, t_the_scope_is_the_globs, t_the_tree_is_the_lints_own_row):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

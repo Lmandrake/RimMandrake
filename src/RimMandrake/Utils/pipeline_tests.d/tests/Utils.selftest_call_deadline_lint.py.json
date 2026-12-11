@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/call_deadline_lint.py"
+  ],
+  "_why": "fixtures and planted faults alone (design/specs/2026-12-11-tests-earn-their-place/boundary.md, one fault, one red); the live tree is the lint's own row in publish_tree_checks.json"
+}

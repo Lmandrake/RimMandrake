@@ -171,10 +171,14 @@ def t_door_runs_a_class_guard_first():
     pnames = [c["test"] for c in ran.get("pipe", [])]
     ok("pguard.py" in pnames, "a door_first pipeline test runs inside a tight budget: %s" % pnames)
     tdir = os.path.join(HERE, "pipeline_tests.d", "tests")
-    for row in ("Utils.boundary_check.py.json", "rimflow.selftest_no_bare_cuts.py.json",
-                "Utils.selftest_failure_counter_lint.py.json"):
-        doc = json.load(open(os.path.join(tdir, row), encoding="utf-8"))
-        ok(str(doc.get("door_first", "")).strip(), "the form check row %s names its door_first danger" % row)
+    doc = json.load(open(os.path.join(tdir, "Utils.boundary_check.py.json"), encoding="utf-8"))
+    ok(str(doc.get("door_first", "")).strip(), "the form check row Utils.boundary_check.py.json names its door_first danger")
+    # the bare cuts and failure counter lints are read on the change's own files by the style door, before any fit
+    # (design/specs/2026-12-11-tests-earn-their-place/boundary.md); their selftests read fixtures alone (one fault, one red)
+    import style_door
+    rows = {r for lint in style_door.LINTS for r in lint.rows}
+    ok({"src/RimMandrake/rimflow/bare_cuts_lint.py", "src/RimMandrake/Utils/failure_counter_lint.py"} <= rows,
+       "the style door reads the bare cuts and failure counter lints first: %s" % sorted(rows))
 
 
 _REAL_FIT = TB.fit

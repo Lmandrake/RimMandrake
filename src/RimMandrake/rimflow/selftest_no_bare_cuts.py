@@ -1,56 +1,16 @@
 #!/usr/bin/env python3
-"""selftest_no_bare_cuts.py -- no new silent cut of stored text (RIMMANDRAKE_STORE_TEXT_WHOLE_NO_CUTS).
+"""selftest_no_bare_cuts.py -- the bare cuts lint (bare_cuts_lint.py) on fixtures and planted faults alone.
 
-Owner, 2026-11-12, when 687 of 813 stored judge refusals ended at character 600: "WHY would anything cut off text at
-600 characters?! please get rid of these arbitrary cuts!" Every such cut in rimflow was removed or routed through
-`fulltext.fit` (a real bound: whole text to a side file, pointer + full length in the field) or `fulltext.clip`
-(a display line that says it is cut and where the rest is). Census:
-D:\\ClaudeWork\\rimmandrake\\refusal_contract\\truncation_census.md
-
-This lint fails on a bare literal slice of 3+ digits (`x[:600]`, `x[-1500:]`) or a NOTE_MAX/SUMMARY_MAX slice in the
-scanned files (rimflow and every Utils tool). A slice that is not a text cut (a list, a dedup key, a filename, a search window) carries
-`# cut-ok: <why>` on its line. Selftests are not scanned (they build long strings on purpose).
-
-OWED: designer_stage.py, coverage_judge.py, and refusal_contract.py were being rebuilt by another
-helper (refusal-contract T1-T3) and are not scanned yet; their sites are listed in the census. Two-digit slices
-(`[:80]`) are not caught: most are ids, slugs and hashes, and a pass over them is owed.
+The live tree is the lint's own row (publish_tree_checks.json) and the style door's reading of a change's own files;
+this selftest never reads it, so a bare cut anywhere in the tree makes one red, the lint's, and not two
+(design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 2: one fault, one red).
 """
 import os
-import re
 import sys
+import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-UTILS = os.path.join(os.path.dirname(HERE), "Utils")
-
-CUT = re.compile(r"\[\s*:\s*(\d{3,}|NOTE_MAX|SUMMARY_MAX)\b[^\]]*\]|\[\s*-\s*(\d{3,})\s*:\s*\]")
-SKIP = {"fulltext.py"}
-# Utils: every tool, fixed in the same pass (its evidence, verdicts, refusals, notes and reports are stored whole too).
-SCAN_UTILS = True
-
-
-def scan_text(text, name):
-    """-> ["name:line: source"] for every bare cut in `text`."""
-    bad = []
-    for n, line in enumerate(text.splitlines(), 1):
-        code = "" if "cut-ok:" in line else re.sub(r"(^|\s)#(\s.*)?$", "", line)   # drop a trailing comment
-        if not code:
-            continue
-        for m in CUT.finditer(code):
-            if "fulltext." in code[max(0, m.start() - 200):m.start()]:
-                continue
-            bad.append("%s:%d: %s" % (name, n, line.strip()[:160]))   # cut-ok: a lint report line
-            break
-    return bad
-
-
-def targets():
-    for f in sorted(os.listdir(HERE)):
-        if f.endswith(".py") and not f.startswith("selftest_") and f not in SKIP:
-            yield os.path.join(HERE, f)
-    if SCAN_UTILS:
-        for f in sorted(os.listdir(UTILS)):
-            if f.endswith(".py") and not f.startswith(("selftest_", "test_")):
-                yield os.path.join(UTILS, f)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bare_cuts_lint as L   # noqa: E402
 
 
 def main():
@@ -63,21 +23,42 @@ def main():
 
     # the instrument can see: a planted cut is caught, a marked or routed one is not
     planted = 'rec["detail"] = why[:600]\nrec["why"] = text[-1500:]\nnote = s[:NOTE_MAX]\n'
-    check("planted bare cuts are caught (3 of 3)", len(scan_text(planted, "planted")) == 3, scan_text(planted, "planted"))
+    check("planted bare cuts are caught (3 of 3)", len(L.scan_text(planted, "planted")) == 3, L.scan_text(planted, "planted"))
     fine = ('keys = sorted(names)[:200]  # cut-ok: a list\n'
             'rec["detail"] = fulltext.fit(why, 600)\n'
             'h = sha[:12]\n'
             '# an old comment said [:600]\n')
-    check("cut-ok, fulltext.fit, short slices and comments pass", scan_text(fine, "fine") == [], scan_text(fine, "fine"))
+    check("cut-ok, fulltext.fit, short slices and comments pass", L.scan_text(fine, "fine") == [], L.scan_text(fine, "fine"))
 
-    bad = []
-    n = 0
-    for p in targets():
-        n += 1
-        with open(p, encoding="utf-8") as f:
-            bad += scan_text(f.read(), os.path.relpath(p, os.path.dirname(HERE)))
-    check("scanned files are many (instrument sees the tree)", n >= 250, n)
-    check("no bare cut of stored text (%d files)" % n, not bad, "\n  " + "\n  ".join(bad))
+    # the scope: tools in rimflow and Utils are read; selftests, fulltext.py and other folders are not
+    check("scope: a rimflow tool and a Utils tool are scanned",
+          L.scanned("src/RimMandrake/rimflow/publish_x.py") and L.scanned("src/RimMandrake/Utils/tool.py"))
+    check("scope: selftests, test_ files, fulltext.py and other folders are not",
+          not any(L.scanned(r) for r in ("src/RimMandrake/rimflow/selftest_x.py", "src/RimMandrake/Utils/test_x.py",
+                                         "src/RimMandrake/rimflow/fulltext.py", "src/RimMandrake/Utils/sub/tool.py",
+                                         "src/RimMandrake/Utils/notes.md")))
+
+    # the whole-tree main on a fixture tree: a planted cut is red and named, a clean tree green, a blind scan UNMEASURED
+    with tempfile.TemporaryDirectory() as d:
+        here, utils = os.path.join(d, "rimflow"), os.path.join(d, "Utils")
+        os.makedirs(here), os.makedirs(utils)
+        for i in range(L.FLOOR):
+            with open(os.path.join(utils, "tool%03d.py" % i), "w") as f:
+                f.write("x = 1\n")
+        with open(os.path.join(here, "selftest_long.py"), "w") as f:
+            f.write("s = t[:600]\n")   # a selftest is not scanned
+        old = (L.HERE, L.UTILS)
+        L.HERE, L.UTILS = here, utils
+        try:
+            check("a clean fixture tree reads green (exit 0)", L.main([]) == 0)
+            with open(os.path.join(here, "store.py"), "w") as f:
+                f.write("rec['why'] = why[:600]\n")
+            check("a planted cut in a fixture tool reads red (exit 1)", L.main([]) == 1)
+            L.UTILS = os.path.join(d, "nowhere")
+            os.makedirs(L.UTILS)
+            check("a scan that sees too few files reads UNMEASURED (exit 2), never green", L.main([]) == 2)
+        finally:
+            L.HERE, L.UTILS = old
     print("%d fail(s)" % fails)
     return 1 if fails else 0
 

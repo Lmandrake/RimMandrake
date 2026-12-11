@@ -1,6 +1,5 @@
 {
-  "form": true,
-  "fix": "give the new budget its evidence or use the shared budget",
+  "fix": "the time budget lint misreads a fixture: repair src/RimMandrake/Utils/time_budget_lint.py",
   "test": "src/RimMandrake/Utils/selftest_time_budget_lint.py",
   "seconds": 4.4,
   "inputs": [

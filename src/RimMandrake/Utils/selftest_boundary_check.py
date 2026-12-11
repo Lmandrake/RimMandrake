@@ -5,7 +5,8 @@ RIMMANDRAKE_BUILD_BOUNDARY_CHECK_PROMISE_WITHOUT_TEST_REFUSED (owner by card 202
 boundary page before pipeline code): each promise on a boundary page has a test of the same name. The four answers:
 every promise tested (exit 0, `promises covered N of M`); a promise with no test (exit 1, named); a page with no
 promises (exit 4, its own outcome); a page or tests file that cannot be read or parsed (exit 3, UNREADABLE with the
-cause, never `0 of 0`). Last, every page the tool checks by default (what ./publish runs) passes today.
+cause, never `0 of 0`). The tree's own pages are boundary_check's row, never read here (one fault, one red:
+design/specs/2026-12-11-tests-earn-their-place/boundary.md).
 
 RIMMANDRAKE_CHECK_PAGE_ONLY_EDIT_AT_PUBLISH_SLIPS_PAST: a promise is covered only by a test the tests file's `main()`
 runs (a test nothing runs is not a cover; a `main()` that picks its tests at run time, or none, is UNREADABLE), and a
@@ -46,35 +47,35 @@ def door_selects(top, changed, listed=()):
 
 def page_only_change(td, write):
     """Hole 1: a commit that touches only a boundary page selects boundary_check at ./publish, and the tool refuses the
-    page when a promise added to it has no test; a page nobody registered is not passed by silence."""
-    import json
+    page when a promise added to it has no test; a page nobody registered is not passed by silence. On a fixture page
+    alone: the tree's own pages are boundary_check's row, never this test's (one fault, one red,
+    design/specs/2026-12-11-tests-earn-their-place/boundary.md)."""
+    import contextlib
+    import io
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here)
     import boundary_check as B
-    top = B.TOP
-    rel = sorted(B.PAGES)[0]
-    sel = door_selects(top, [rel])
+    rel = "design/specs/2099-01-01-fixture/boundary.md"
+    tests = "src/RimMandrake/Utils/selftest_fixture_page.py"
+    sel = door_selects(B.TOP, [rel])
     check("src/RimMandrake/Utils/boundary_check.py" in sel, "a change to %s alone selects boundary_check at ./publish"
           % rel, sel)
     spec = os.path.join(td, "spec")
-    os.makedirs(os.path.join(spec, os.path.dirname(rel)))
-    with open(os.path.join(top, rel), encoding="utf-8") as f:
-        text = f.read()
-    write(os.path.join(spec, rel), text.replace("## PROMISES", "## PROMISES\n\n- **a-promise-nobody-tested.** new.", 1))
-    tests = B.PAGES[rel]
-    os.makedirs(os.path.join(spec, os.path.dirname(tests)))
-    write(os.path.join(spec, tests), open(os.path.join(top, tests), encoding="utf-8").read())
+    for r, text in ((rel, "# BOUNDARY: fixture\n\nCode: `%s`\n\n## PROMISES\n\n- **kept.** a.\n"
+                          "- **a-promise-nobody-tested.** new.\n" % tests),
+                    (tests, "def t_kept():\n    pass\n\n\ndef main():\n    t_kept()\n")):
+        os.makedirs(os.path.join(spec, os.path.dirname(r)), exist_ok=True)
+        write(os.path.join(spec, r), text)
     stray = os.path.join(spec, "design", "specs", "2099-01-01-unregistered", "boundary.md")
     os.makedirs(os.path.dirname(stray))
     write(stray, "# BOUNDARY: u\n\nCode: `%s`\n\n## PROMISES\n\n- **x.** y.\n" % tests)
-    import contextlib
-    import io
-    B.TOP, buf = spec, io.StringIO()
+    old = (B.TOP, B.PAGES, B.PAGES_UNREADABLE)
+    B.TOP, B.PAGES, B.PAGES_UNREADABLE, buf = spec, {rel: tests}, None, io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
             rc = B.main([])
     finally:
-        B.TOP = top
+        B.TOP, B.PAGES, B.PAGES_UNREADABLE = old
     out = buf.getvalue()
     check(rc != 0 and "t_a_promise_nobody_tested" in out, "that page with an untested promise added is refused by the "
           "run ./publish makes", (rc, out[-600:]))
@@ -118,7 +119,8 @@ def pages_live_in_data_file(td, write):
     import shared_lists as SL
     data = os.path.join(B.TOP, SL.PAGES_DIR)
     check(B.PAGES_DIR == data and os.path.isdir(data), "the list is the folder beside the tool", B.PAGES_DIR)
-    check(B.PAGES_UNREADABLE is None and B.PAGES == B.load_pages() and len(B.PAGES) > 0,
+    # an unreadable row of the tree is boundary_check's own red (UNREADABLE), not this test's (one fault, one red)
+    check(B.PAGES_UNREADABLE is not None or B.PAGES == B.load_pages(),
           "PAGES is the folder's rows, read at import", (B.PAGES_UNREADABLE, len(B.PAGES)))
     check(CRS.PAGES is B.PAGES, "code_review_status check reads the same rows", type(CRS.PAGES))
     row = SL.PAGES_DIR + "/" + SL.row_name("design/specs/2099-01-01-x/boundary.md")
@@ -302,12 +304,6 @@ def main():
     rc, out = run(empty, "--tests", tests)
     check(rc == 4 and "NO PROMISES" in out and "covered" not in out, "a page with an empty PROMISES section: exit 4, "
           "its own outcome", (rc, out))
-    rc, out = run()
-    # an UNREADABLE verdict opens its line; the word alone can sit in a clone's path (a helper clone is named for its
-    # item, and RIMMANDRAKE_RENAME_GAMES_..._LETTERS_UNREADABLE read as a blind page on every line, 2026-11-22)
-    check(rc == 0 and "promises covered" in out and not re.search(r"^UNREADABLE", out, re.M),
-          "every page the tool checks by default "
-          "(what ./publish runs) has a test for each promise", (rc, out[-600:]))
     page_only_change(td, write)
     pages_live_in_data_file(td, write)
     a_page_before_its_code(td, write)

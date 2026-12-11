@@ -1,11 +1,10 @@
 {
-  "form_diagnostic": "^FAIL the real tree has no counter lint findings",
-  "fix": "class the counters named in the diagnostic",
+  "fix": "the failure counter lint misreads a fixture: repair src/RimMandrake/Utils/failure_counter_lint.py",
   "test": "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
   "seconds": 8,
   "inputs": [
     "src/RimMandrake/Utils/failure_counter_lint.py",
     "src/RimMandrake/Utils/failure_counter_list.json"
   ],
-  "door_first": "an unclassed failure counter lands and holds the last-verified marker (three form reds landed past the door on 2026-12-10)"
+  "_why": "fixtures and planted faults alone (design/specs/2026-12-11-tests-earn-their-place/boundary.md, one fault, one red): an unclassed counter in the tree is the red of the lint's own row and of the style door, never this test's."
 }

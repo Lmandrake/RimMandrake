@@ -274,7 +274,7 @@ TREE_13 = (
         "src/RimMandrake/Utils/selftest_fuelsnows_name_cull.py",
         "src/RimMandrake/Utils/art/selftest_drawn_art_ruled.py",
         "src/RimMandrake/rimflow/selftest_entrypoint_inventory.py",
-        "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
+        "src/RimMandrake/Utils/call_deadline_lint.py",     # the lint's own row since 2026-12-11 (one fault, one red)
         "src/RimMandrake/Utils/selftest_alpha_biomes_census.py",
 )
 gone = [t for t in TREE_13 if t not in {c.get("test") for c in tc["checks"]}]

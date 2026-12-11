@@ -112,7 +112,8 @@ request gives the same refusal).
 - **a-dead-render-spends-no-attempt** (`Utils/art/selftest_facing_regen_batch_trailer.py`,
   `Utils/artpipe/selftest_requeue_flakes.py`). A render that died spends no attempt and no requeue.
 - **the-lint-refuses-a-new-counter** (`Utils/selftest_failure_counter_lint.py`). A new counter in pipeline machinery whose file does not call the function, and that
-  is not in the lint's list with its reason, is refused by name. The real tree passes. An entry of the list that no
+  is not in the lint's list with its reason, is refused by name. The real tree is read by the lint's own row (`failure_counter_lint.py` in
+  `publish_tree_checks.json`) and the style door, never by the selftest (one fault, one red). An entry of the list that no
   longer matches anything is refused as stale.
 
 ## LIMITS

@@ -7,6 +7,9 @@ green on the change is not run again at that door; a lint whose own code or list
 row, never deferred. The danger: 30 of the 38 form-lint breaks of 2026-12-04..11 whose culprit was bisected landed with
 the lint deferred by the door's budget fit, and each held the last-verified pointer (the page's evidence).
 
+Part 2, one fault, one red: a style fault in the tree is a red of its lint's whole-tree run alone; each lint's selftest
+reads fixtures and planted faults and stays green with the fault in the tree.
+
 Offline: a shared sparse clone of this repo's HEAD, with this working tree's style door and lints laid over it, stands in
 for a candidate. Exit 0 = every case passes, 1 = a case failed.
 """
@@ -49,7 +52,20 @@ LAID = ["src/RimMandrake/Utils/style_door.py", "src/RimMandrake/rimflow/selftest
         "src/RimMandrake/Utils/call_deadline_allowlist.json", "src/RimMandrake/Utils/failure_counter_lint.py",
         "src/RimMandrake/Utils/failure_counter_list.json", "src/RimMandrake/Utils/boundary_check.py",
         "src/RimMandrake/Utils/shared_lists.py", "src/RimMandrake/Utils/selftest_tests_earn_their_place.py",
-        "src/RimMandrake/Utils/boundary_pages.d/2026-12-11-tests-earn-their-place.boundary.md.json"]
+        "src/RimMandrake/Utils/boundary_pages.d/2026-12-11-tests-earn-their-place.boundary.md.json",
+        "src/RimMandrake/rimflow/bare_cuts_lint.py", "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
+        "src/RimMandrake/Utils/selftest_time_budget_lint.py", "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
+        "src/RimMandrake/Utils/selftest_boundary_check.py", "src/RimMandrake/Utils/publish_tree_checks.json"]
+# each lint: its fixture selftest and its whole-tree run (the lint's own row)
+ONE_RED = [("bare cuts", "src/RimMandrake/rimflow/selftest_no_bare_cuts.py", ["src/RimMandrake/rimflow/bare_cuts_lint.py"]),
+           ("time budget", "src/RimMandrake/Utils/selftest_time_budget_lint.py",
+            ["src/RimMandrake/Utils/time_budget_lint.py"]),
+           ("call deadline", "src/RimMandrake/Utils/selftest_call_deadline_lint.py",
+            ["src/RimMandrake/Utils/call_deadline_lint.py"]),
+           ("failure counter", "src/RimMandrake/Utils/selftest_failure_counter_lint.py",
+            ["src/RimMandrake/Utils/failure_counter_lint.py"]),
+           ("boundary check", "src/RimMandrake/Utils/selftest_boundary_check.py",
+            ["src/RimMandrake/Utils/boundary_check.py"])]
 PAGE = "design/specs/2026-12-11-tests-earn-their-place/boundary.md"
 # the plants go into a pipeline file each lint scans (a new file is outside the time budget lint's scope until it is
 # registered as a pipeline file: its own rule)
@@ -150,6 +166,17 @@ def t_style_lints_judge_the_changes_own_files():
         check(err is not None and "stale entry of failure_counter_list.json" in str(err) and gone in str(err),
               "style-lints-judge-the-changes-own-files: removing a file leaves its counter list entries stale: refused",
               (err, out))
+        # a call the change bounds leaves its allowlist entry: slack of the change's own file is refused at the door
+        allow_rel = "src/RimMandrake/Utils/call_deadline_allowlist.json"
+        allow = _json.load(open(os.path.join(fx, allow_rel)))
+        allow["calls"][PLANT + "::planted_style::run"] = 1
+        git(fx, "reset", "-q", "--hard", rev3)
+        commit(fx, {allow_rel: _json.dumps(allow, indent=1) + "\n",
+                    PLANT: base + PLANTED.replace("    if fails >= MAX_TRIES:\n        return note\n", "    return note\n")})
+        rev6 = commit(fx, {PLANT: base + CLEAN})
+        got, err, out = gate(fx, rev6, [PLANT])
+        check(err is not None and "allowlist slack %s::planted_style::run" % PLANT in str(err),
+              "style-lints-judge-the-changes-own-files: a call the change bounds leaves allowlist slack: refused", (err, out))
 
 
 def t_a_style_red_touches_no_mod_stage():
@@ -227,11 +254,11 @@ def t_style_lints_are_never_deferred():
                            open(os.path.join(fx, "src/RimMandrake/Utils/call_deadline_allowlist.json")).read() + "\n"})
         got, err, out = gate(fx, rev2, ["src/RimMandrake/Utils/call_deadline_allowlist.json"])
         whole = got["whole"] if got else set()
-        check(err is None and "src/RimMandrake/Utils/selftest_call_deadline_lint.py" in whole
-              and "src/RimMandrake/Utils/selftest_call_deadline_lint.py" not in got["judged"],
+        check(err is None and "src/RimMandrake/Utils/call_deadline_lint.py" in whole
+              and "src/RimMandrake/Utils/call_deadline_lint.py" not in got["judged"],
               "style-lints-are-never-deferred: an edit of a lint's list owes its whole-tree row, not judged", (got, out))
     # the door marks an owed row as an edited check: never deferred, run even when red on main
-    row = "src/RimMandrake/Utils/selftest_call_deadline_lint.py"
+    row = "src/RimMandrake/Utils/call_deadline_lint.py"
     ran = {}
 
     class Rec:
@@ -306,8 +333,39 @@ def t_the_could_not_look_lint_reports_and_does_not_block():
           "exits 0 and says where it wrote", r.stdout[-300:])
 
 
+def _py(fx, rel, *args):
+    r = subprocess.run([sys.executable, os.path.join(fx, rel)] + list(args), cwd=fx, capture_output=True, text=True,
+                       timeout=600, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+    return r.returncode, r.stdout + r.stderr
+
+
+def t_one_fault_one_red():
+    """one-fault-one-red: a style fault planted in the tree is a red of the lint's whole-tree run alone; each lint's
+    selftest reads fixtures and planted faults and stays green."""
+    with fixture() as fx:
+        base = open(os.path.join(fx, PLANT), encoding="utf-8").read()
+        page = open(os.path.join(fx, PAGE), encoding="utf-8").read()
+        commit(fx, {PLANT: base + PLANTED,
+                    PAGE: page.replace("## Promises\n", "## Promises\n\n- **a-promise-nobody-tested.** x.\n", 1)})
+        line = len(base.splitlines())
+        for lint, selftest, whole in ONE_RED:
+            rc, out = _py(fx, selftest)
+            check(rc == 0, "one-fault-one-red: the %s selftest stays green with a %s fault in the tree" % (lint, lint),
+                  out)
+            rc, out = _py(fx, *whole)
+            if lint == "boundary check":
+                # the sparse fixture lacks some pages' tests outside its tree (UNREADABLE, exit 3): the planted page is
+                # named either way, and exit 0 never comes
+                hit, red = "t_a_promise_nobody_tested" in out, rc in (1, 3)
+            else:
+                rel = PLANT.split("src/RimMandrake/", 1)[1] if lint == "bare cuts" else PLANT
+                hit, red = any("%s:%d" % (rel, n) in out for n in range(line + 1, line + 8)), rc == 1
+            check(red and hit, "one-fault-one-red: the %s lint's whole-tree run is red and names the planted fault"
+                  % lint, (rc, [ln for ln in out.splitlines() if "planted" in ln or "nobody" in ln or PLANT in ln][:5]))
+
+
 def main():
-    for t in (t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
+    for t in (t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block):
         t()

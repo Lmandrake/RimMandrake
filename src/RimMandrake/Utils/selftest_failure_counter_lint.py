@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""the-lint-refuses-a-new-counter: failure_counter_lint refuses a planted counter and passes the real tree
-(design/specs/2026-11-23-one-failure-classifier/boundary.md)."""
+"""the-lint-refuses-a-new-counter: failure_counter_lint refuses a planted counter, on fixtures and planted faults alone
+(design/specs/2026-11-23-one-failure-classifier/boundary.md; the live tree is the lint's own row)."""
 import sys
 import tempfile
 from pathlib import Path
@@ -19,9 +19,18 @@ def check(ok, what, got=""):
         FAILS.append(what)
 
 
-bad, n = L.check()
-check(n >= 40, "the real tree lists at least 40 counters", n)
-check(not bad, "the real tree has no counter lint findings", bad[:5])
+# fixtures and planted faults alone: the live tree is the lint's own row in publish_tree_checks.json and the style
+# door's reading of a change's files (one fault, one red: design/specs/2026-12-11-tests-earn-their-place/boundary.md)
+import contextlib  # noqa: E402
+import io  # noqa: E402
+from unittest import mock  # noqa: E402
+with mock.patch.object(L, "files", return_value=[]), contextlib.redirect_stdout(io.StringIO()) as out:
+    rc = L.main([])
+check(rc == 2 and "COULD NOT LOOK" in out.getvalue(), "a scan that sees no file reads COULD NOT LOOK (exit 2)", rc)
+with mock.patch.object(L, "check", return_value=(["planted: a counter"], 1)), \
+        contextlib.redirect_stdout(io.StringIO()) as out:
+    rc = L.main([])
+check(rc == 1 and "FAIL planted: a counter" in out.getvalue(), "main names a finding and exits 1", rc)
 rels = L.files()
 check(all(p in rels for p in ("src/RimMandrake/Utils/testq/visit_feed.py", "src/RimMandrake/rimflow/list_dispatch.py",
                               "src/RimMandrake/rimflow/maturation_dispatch.py", "infrastructure/stevedesktop/worker.py")),
