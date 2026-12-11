@@ -1,0 +1,478 @@
+[
+  {
+    "def": "Wall",
+    "id": "Wall198754",
+    "x": 141,
+    "z": 36,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198755",
+    "x": 141,
+    "z": 37,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198756",
+    "x": 141,
+    "z": 38,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198757",
+    "x": 141,
+    "z": 39,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198758",
+    "x": 141,
+    "z": 40,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198759",
+    "x": 141,
+    "z": 41,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198760",
+    "x": 141,
+    "z": 42,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198761",
+    "x": 141,
+    "z": 43,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198762",
+    "x": 141,
+    "z": 44,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198763",
+    "x": 141,
+    "z": 45,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198764",
+    "x": 141,
+    "z": 46,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198765",
+    "x": 141,
+    "z": 47,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198766",
+    "x": 141,
+    "z": 48,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198767",
+    "x": 141,
+    "z": 49,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198768",
+    "x": 141,
+    "z": 50,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198769",
+    "x": 141,
+    "z": 51,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198770",
+    "x": 141,
+    "z": 52,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198771",
+    "x": 141,
+    "z": 53,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198772",
+    "x": 141,
+    "z": 54,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198773",
+    "x": 141,
+    "z": 55,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198774",
+    "x": 141,
+    "z": 56,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198775",
+    "x": 141,
+    "z": 57,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198776",
+    "x": 141,
+    "z": 58,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198777",
+    "x": 141,
+    "z": 59,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198778",
+    "x": 141,
+    "z": 60,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198779",
+    "x": 141,
+    "z": 61,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198780",
+    "x": 141,
+    "z": 62,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198781",
+    "x": 141,
+    "z": 63,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198782",
+    "x": 141,
+    "z": 64,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198800",
+    "x": 142,
+    "z": 36,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198801",
+    "x": 142,
+    "z": 40,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198802",
+    "x": 142,
+    "z": 44,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198803",
+    "x": 142,
+    "z": 48,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198804",
+    "x": 142,
+    "z": 52,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198805",
+    "x": 142,
+    "z": 56,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198806",
+    "x": 142,
+    "z": 60,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198807",
+    "x": 142,
+    "z": 64,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198813",
+    "x": 143,
+    "z": 36,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198814",
+    "x": 143,
+    "z": 40,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198815",
+    "x": 143,
+    "z": 44,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198816",
+    "x": 143,
+    "z": 48,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198817",
+    "x": 143,
+    "z": 52,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198818",
+    "x": 143,
+    "z": 56,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198819",
+    "x": 143,
+    "z": 60,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198820",
+    "x": 143,
+    "z": 64,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198826",
+    "x": 144,
+    "z": 36,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198827",
+    "x": 144,
+    "z": 40,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198828",
+    "x": 144,
+    "z": 44,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198829",
+    "x": 144,
+    "z": 48,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198830",
+    "x": 144,
+    "z": 52,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198831",
+    "x": 144,
+    "z": 56,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198832",
+    "x": 144,
+    "z": 60,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198833",
+    "x": 144,
+    "z": 64,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198839",
+    "x": 145,
+    "z": 36,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198840",
+    "x": 145,
+    "z": 40,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198841",
+    "x": 145,
+    "z": 44,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198842",
+    "x": 145,
+    "z": 48,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198843",
+    "x": 145,
+    "z": 52,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198844",
+    "x": 145,
+    "z": 56,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198845",
+    "x": 145,
+    "z": 60,
+    "label": "Granite wall"
+  },
+  {
+    "def": "Wall",
+    "id": "Wall198846",
+    "x": 145,
+    "z": 64,
+    "label": "Granite wall"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209734",
+    "x": 142,
+    "z": 37,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209735",
+    "x": 142,
+    "z": 41,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209736",
+    "x": 142,
+    "z": 45,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209737",
+    "x": 142,
+    "z": 49,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209738",
+    "x": 142,
+    "z": 53,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209739",
+    "x": 142,
+    "z": 57,
+    "label": "Vanometric power cell"
+  },
+  {
+    "def": "MinifiedThing",
+    "id": "MinifiedThing209740",
+    "x": 142,
+    "z": 61,
+    "label": "Vanometric power cell"
+  }
+]

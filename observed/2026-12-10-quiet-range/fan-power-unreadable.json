@@ -1,0 +1,23 @@
+{
+  "state": "INCOMPLETE",
+  "why": "dn_steady_works: missing readings []; unread ['fan']",
+  "fingerprint": "a70eeac665980c7e6165f35bedcc0ab1d54f9da0457c328fe4c84f96221619fe",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game Steve1 --speed Ultrafast",
+  "game": "Steve1",
+  "control_renewals": 5,
+  "fan": {
+    "value": "UNMEASURED",
+    "staging_faults": [
+      {
+        "id": "staged_powered",
+        "verdict": "INVALID",
+        "text": "every powered fan pushes at +600 -- read [true, false, false, false, false, false, false]"
+      }
+    ]
+  },
+  "restored_nulls": {
+    "dn_calm_air": "PASS",
+    "dn_steady_works": "PASS"
+  },
+  "source_record": "/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/production-fan-unreadable.json"
+}

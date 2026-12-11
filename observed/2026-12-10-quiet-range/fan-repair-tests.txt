@@ -1,0 +1,21 @@
+Original helper command output before publishing e6829cef99d6a3093e5b017caca8f5928ba00802.
+Commands: selftest_scene_range.py; selftest_ignition_range.py; selftest_ignition_scenes.py --only sc_fan; git diff --check.
+
+..........................................
+----------------------------------------------------------------------
+Ran 42 tests in 0.241s
+
+OK
+PASS quiet range boundary and adapter checks
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 2.408s
+
+OK
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 3.360s
+
+OK
+sc_fan                 rows=28 plants=6 reads=1565 shots=3 PASS
+SCENES: PASS (1 scenes read, 0 problems)

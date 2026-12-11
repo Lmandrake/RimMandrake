@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_fan_generator_fits_its_corridor_after_reload (__main__.SceneEvidenceTests.test_fan_generator_fits_its_corridor_after_reload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Ignition/selftest_ignition_range.py", line 210, in test_fan_generator_fits_its_corridor_after_reload
+    self.assertTrue(all((x, row) not in walls for row in (z - 1, z, z + 1)), name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : blind_on_open
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

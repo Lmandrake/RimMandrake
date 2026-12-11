@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_rehearsal_records_each_bar (selftest_scene_range.RangeTests.test_rehearsal_records_each_bar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-build-quiet-test-m-154f8ff4-1796931795/src/RimMandrake/Utils/selftest_scene_range.py", line 119, in test_rehearsal_records_each_bar
+    self.assertIn(('load', out['save']), game.calls[:first_read])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('load', 'RM_Range_Example') not found in [('build', [{'name': 'quiet', 'rect': [10, 10, 20, 20], 'firebreak': 2, 'terrain': 'Granite_Rough', 'wall': 'BlocksGranite'}, {'name': 'burn', 'rect': [48, 24, 20, 20], 'firebreak': 8, 'terrain': 'Granite_Rough', 'wall': 'BlocksGranite'}]), ('quiet', None), ('advance', 120), ('stage', 'quiet'), ('stage', 'burn'), ('quiet', None), ('advance', 120), ('save', 'RM_Range_Example'), ('quiet', {'name': 'quiet', 'bars': ['a', 'b'], 'disturbs': ['none'], 'size': [20, 20], 'interferers': ['fire', 'hostile']})]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -67,11 +67,19 @@ separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.
 
 At build stage, run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
 on a free game running the mod's small list. The shared program calls the
-module's `stage(session, bay)` for new bays. The program saves the staged range
-before any scene acts so the saved state can be replayed. Return JSON-serializable
-staged state from `stage` and a mapping from bar ID to `value` and `evidence` from
-`read(session, staged)`. After all scenes finish and the restored range passes
-its null check, the driver saves the quiet range again. The rehearsal record
+module's `stage(session, bay)` for new bays. Return JSON-serializable staged
+state from `stage` and a mapping from bar ID to `value` and `evidence` from
+`read(session, staged)`.
+
+Before the first read in either mode, the driver saves and reloads the staged
+range and requires a clean null interval recorded in `null_before_first_scene`.
+Reserve each fixture's complete rotated footprint clear of divider walls.
+On reload, check that the power source is still installed and the powered
+baseline holds before using the instrument readings.
+
+After all requested scenes finish and the restored range passes its null check,
+the driver saves the quiet range again and reloads it for `null_after_final_load`.
+The rehearsal record
 contains the hash of that final save, the loaded mod list, and each bar's reading
 and evidence. Each scene row records the combined staging and reading wall time
 in `wall_seconds`. A FAIL reading can complete a
@@ -82,10 +90,10 @@ To debug a new or later scene's instrument, run
 `python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME --scene SCENARIO`.
 The diagnostic run uses the full manifest layout and cast and reads only the selected
 scene. The diagnostic run writes a separate map save and `scratch/scene_ranges/MOD/diagnostic.json`.
-`rehearsal.json` and the production save are preserved. The diagnostic record is marked
-incomplete for the full manifest and never opens live-gate. Then run the default
-`rehearse MOD --game GAME` to measure all planned scenarios in one current production
-rehearsal.
+`rehearsal.json` and the production save are preserved. A successful diagnostic
+records PARTIAL and never opens live-gate. Then run the default
+`rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE
+production rehearsal.
 
 Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through
 `--speed {Fast,Superfast,Ultrafast,Step}`. All rehearsals check readability and

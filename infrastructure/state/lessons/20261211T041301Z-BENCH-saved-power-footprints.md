@@ -1,0 +1,3 @@
+A staged building's anchor cell can fit while the building overlaps a fixture wall. In the Ignition fan range, the 1-by-2 vanometric power cells initially powered the fans, but reload minified the overlapping cells and left six powered baselines false. A diagnostic that reads the fresh stage can miss a failure on the next saved-range replay. Reserve the complete rotated footprint, reload the saved fixture, and read the installed source and fan power before treating the instrument as rehearsed. Negative evidence: observed/2026-12-10-quiet-range/fan-power-unreadable.json; the focused geometry test failed before the placement repair.
+item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL
+home: skills/live-debugging-proof-harness/SKILL.md

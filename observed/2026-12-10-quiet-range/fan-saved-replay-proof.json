@@ -1,0 +1,61 @@
+{
+  "state": "PARTIAL",
+  "why": "single-scene instrument diagnostic",
+  "fingerprint": "19648d20723d34444e9fe361305a9d033ae71290355ac85f00ce01149e7ab626",
+  "game": "Steve1",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game Steve1 --speed Ultrafast --scene dn_steady_works",
+  "saved": {
+    "save": "RM_Range_Ignition_DIAGNOSTIC",
+    "confirmed": true,
+    "sha256": "9b3fe55e4392b8ea05c27abe0f693006ce58c55eb7a97391a0289d1e23161ada",
+    "defs": "734e3d152c3742ffbc36b72a83daddde50521ea22d35c08cbeb0ddff2240ec24",
+    "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition_DIAGNOSTIC.rws"
+  },
+  "control_renewals": 1,
+  "rehearsal_speed": "Ultrafast",
+  "readings": {
+    "hot_wall": "PASS",
+    "fan": "FAIL",
+    "fire_orders": "PASS",
+    "blast": "PASS",
+    "blast_show_smoke": "PASS",
+    "blast_show_soot_on_things": "PASS",
+    "blast_show_soot_on_pawns": "PASS"
+  },
+  "powered_baseline": [
+    {
+      "id": "staged_powered",
+      "verdict": "PASS",
+      "text": "every powered fan pushes at +600 -- read [true, true, true, true, true, true, true]"
+    }
+  ],
+  "wall_seconds": 534.0139986050199,
+  "nulls": {
+    "null": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_save": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_first_scene": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_after_final_load": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    }
+  },
+  "restored_null": {
+    "state": "PASS",
+    "ticks": 250,
+    "interferers": []
+  },
+  "source_record": "/home/mandrake/rm/runs/conductor_jobs/9565ed28f4e84452a7dfacf408c99746/diagnostic-dn_steady_works.json"
+}

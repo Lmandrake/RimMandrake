@@ -1,0 +1,23 @@
+Original helper command output after the independent reader repair, published as f631aeb525be50527946cac652510a400c30334b.
+Commands: selftest_scene_range.py; selftest_ignition_range.py; selftest_ignition_scenes.py --only sc_fan.
+
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 0.289s
+
+OK
+PASS quiet range boundary and adapter checks
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 2.643s
+
+OK
+......................................
+----------------------------------------------------------------------
+Ran 38 tests in 3.162s
+
+OK
+sc_fan                 rows=28 plants=6 reads=1569 shots=3 PASS
+SCENES: PASS (1 scenes read, 0 problems)
+
+ succeeded in 218750ms:
