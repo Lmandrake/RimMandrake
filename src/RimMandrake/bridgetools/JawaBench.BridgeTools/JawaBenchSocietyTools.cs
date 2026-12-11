@@ -613,9 +613,15 @@ namespace JawaBench.BridgeTools
                 "TILEMAP_GENERATE_FIX_FACTIONLESS_PARENT: when no MapParent exists yet and the parent def is a " +
                 "Settlement class, it is created HERE with 'faction' (default Player) before GetOrGenerateMap - " +
                 "vanilla would add a FACTIONLESS Settlement (a Base_Faction ruin map full of hostiles, and a " +
-                "NullReferenceException per frame drawing it on the world layer). An unknown faction refuses.",
+                "NullReferenceException per frame drawing it on the world layer). An unknown faction refuses. " +
+                "PRECIOUS RESOURCE (RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO): Odyssey's asteroid " +
+                "GenStep places ONE ore per map, SpaceMapParent.preciousResource, else a random entry of its mineableCounts. " +
+                "'preciousResource' (a mineable ThingDef) sets it on the tile's space map parent before generation - the " +
+                "value WorldComponent_LocationGenerator draws from a GeneratedLocationDef's preciousResources - creating " +
+                "the parent of 'suggestedMapParent' (e.g. Orbit layer + AsteroidBasic) when none stands. Refused when the " +
+                "parent class is not a SpaceMapParent, the def is not a mineable, or a map already stands on the tile.",
             ResultDescription =
-                "success, tile, layer, mapParentDef, parentFaction, parentCreated, biome, biomeWas, wasAlreadyGenerated, mapSize{x,z}, mapIndex " +
+                "success, tile, layer, mapParentDef, parentFaction, parentCreated, preciousResource, biome, biomeWas, wasAlreadyGenerated, mapSize{x,z}, mapIndex " +
                 "(Find.Maps position), pawnCount, thingCount, mapFinalize{failedSteps, steps[]}.")]
         public static async Task<object> WorldTileMapGenerate(
             IRimBridgeContext ctx,
@@ -632,6 +638,8 @@ namespace JawaBench.BridgeTools
             string biome = "",
             [ToolParameter(Description = "Faction of a Settlement-class parent this call has to CREATE: FactionDef defName, or 'Player'/'PlayerColony'. Default 'Player'. Ignored when a MapParent already stands on the tile.")]
             string faction = "Player",
+            [ToolParameter(Description = "Space maps only: a mineable ThingDef defName set as the space map parent's preciousResource before generation (the one ore an Odyssey asteroid GenStep places). Empty = untouched.")]
+            string preciousResource = "",
             [ToolParameter(Description = "RimBridge SDK operation window in milliseconds. Declare the SDK key so the companion argument guard accepts it; the stage builder supplies 600000 for its measured 150-second large-map generation.")]
             int _rimBridgeTimeoutMs = 60000)
         {
@@ -708,6 +716,23 @@ namespace JawaBench.BridgeTools
                         if (parentFac == null) return Fail("FactionDef '" + faction + "' exists but no such faction is in this world.");
                     }
                 }
+                // RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO: the asteroid GenStep reads
+                // ((SpaceMapParent)map.ParentHolder).preciousResource, so it must be on the parent BEFORE generation.
+                ThingDef preciousDef = null;
+                if (!string.IsNullOrEmpty(preciousResource))
+                {
+                    preciousDef = DefDatabase<ThingDef>.GetNamedSilentFail(preciousResource.Trim());
+                    if (preciousDef == null) return Fail("No ThingDef '" + preciousResource + "'.", DefSuggestions<ThingDef>(preciousResource));
+                    if (preciousDef.building == null || preciousDef.building.mineableThing == null)
+                        return Fail("'" + preciousDef.defName + "' is not a mineable (no building.mineableThing); an asteroid's precious resource is a mineable rock def such as MineableGold.");
+                    if (existing != null)
+                        return Fail("A map already stands at tile " + tile + "; its ore was placed when it was generated. Drop it (jawa/settlement_remove mode=map) or pick a free tile.");
+                    if (standingParent != null && !(standingParent is SpaceMapParent))
+                        return Fail("The map parent standing at tile " + tile + " is a " + standingParent.def.defName + ", not a SpaceMapParent: it has no preciousResource.");
+                    if (standingParent == null && (wod.worldObjectClass == null || !typeof(SpaceMapParent).IsAssignableFrom(wod.worldObjectClass)))
+                        return Fail("'" + wod.defName + "' (" + (wod.worldObjectClass != null ? wod.worldObjectClass.Name : "no class") + ") is not a SpaceMapParent; give suggestedMapParent=AsteroidBasic or AsteroidMiningSite on the Orbit layer.");
+                }
+
                 var parentFactionOut = mustCreateParent ? parentFac.def.defName
                     : (standingParent != null && standingParent.Faction != null ? standingParent.Faction.def.defName : null);
 
@@ -727,7 +752,9 @@ namespace JawaBench.BridgeTools
                         biomeWas,
                         mapParentDef = wod.defName,
                         parentFaction = parentFactionOut,
-                        parentCreated = mustCreateParent,
+                        parentCreated = mustCreateParent || (preciousDef != null && standingParent == null),
+                        preciousResource = preciousDef != null ? preciousDef.defName
+                            : (standingParent is SpaceMapParent sp0 && sp0.preciousResource != null ? sp0.preciousResource.defName : null),
                         wasAlreadyGenerated = existing != null,
                         mapSize = new { x = previewSize.x, z = previewSize.z }
                     };
@@ -769,6 +796,25 @@ namespace JawaBench.BridgeTools
                         }
                     }
                     catch (Exception e) { return Fail("Creating the '" + wod.defName + "' parent for faction " + parentFac.def.defName + " threw: " + e.GetType().Name + ": " + e.Message); }
+                }
+
+                bool preciousParentCreated = false;
+                if (preciousDef != null)
+                {
+                    try
+                    {
+                        var sp = standingParent as SpaceMapParent;
+                        if (sp == null)
+                        {
+                            sp = (SpaceMapParent)WorldObjectMaker.MakeWorldObject(wod);
+                            sp.Tile = pt;
+                            sp.preciousResource = preciousDef;   // before Add: ResourceAsteroidMapParent.SpawnSetup reads it
+                            Find.WorldObjects.Add(sp);
+                            preciousParentCreated = true;
+                        }
+                        else sp.preciousResource = preciousDef;
+                    }
+                    catch (Exception e) { return Fail("Setting preciousResource " + preciousDef.defName + " on a '" + wod.defName + "' parent threw: " + e.GetType().Name + ": " + e.Message); }
                 }
 
                 Map map;
@@ -822,7 +868,8 @@ namespace JawaBench.BridgeTools
                     mapGenerator = map.generatorDef != null ? map.generatorDef.defName : null,
                     mapParentDef = map.Parent != null ? map.Parent.def.defName : wod.defName,
                     parentFaction = map.Parent != null && map.Parent.Faction != null ? map.Parent.Faction.def.defName : null,
-                    parentCreated = mustCreateParent,
+                    parentCreated = mustCreateParent || preciousParentCreated,
+                    preciousResource = map.Parent is SpaceMapParent spm && spm.preciousResource != null ? spm.preciousResource.defName : null,
                     wasAlreadyGenerated = existing != null,
                     mapSize = new { x = map.Size.x, z = map.Size.z },
                     // mapId is the STABLE identity (Map.uniqueID, the convention every other

@@ -604,6 +604,102 @@ def phrikite_desert(t):
                 raise ExpectationFailed("phrikite ore outside the desert: %r" % res)
 
 
+# RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO (ASTEROID_DESERT_ORES_1 A3): phrikite on its OWN map.
+# phrikite_only_in_desert reads whatever map the run stands on (a TemperateForest quicktest: cells 0, allowed False), so it
+# never saw a desert map. This chain generates a fresh RM_Stillsand player map (a native Stillsand tile when the world has
+# one, else a hilly land tile set to RM_Stillsand before generation: the test-fixture write, so the GenStep sees the biome)
+# and reads RUT_PhrikiteDesertProof on it. PASS: allowed=True enabled=True cells>0. FAIL: allowed=True enabled=True cells=0.
+# Not a desert map, the setting off, or a failed probe: UNMEASURED. The lumps need natural rock, so hilly tiles only.
+PHRIKITE_BIOME = "RM_Stillsand"
+PHRIKITE_MAP_SIDE = 150
+PHRIKITE_TILE_SCAN = 4000
+_ROCKY = ("Mountainous", "LargeHills", "SmallHills")
+
+
+def _phrikite_tile(t):
+    """-> (tile, native) of the rockiest free land tile among the first PHRIKITE_TILE_SCAN: a native RM_Stillsand tile
+    first, else any land tile (its biome is then set by the fixture write). Read only."""
+    best = {}
+    for start in range(0, PHRIKITE_TILE_SCAN, 200):
+        rows = (t.bridge_call("jawa/world_tile_get", range="%d-%d" % (start, start + 199), limit=200) or {}).get("tiles") or []
+        if not rows:
+            break
+        cands = [w for w in rows if not w.get("waterCovered") and w.get("hilliness") in _ROCKY]
+        if not cands:
+            continue
+        objs = t.bridge_call("jawa/world_objects_get", tiles=",".join(str(w.get("tile")) for w in cands), limit=200) or {}
+        taken = set(o.get("tile") for o in objs.get("objects") or [])
+        for w in cands:
+            if w.get("tile") in taken:
+                continue
+            key = (w.get("biome") == PHRIKITE_BIOME, _ROCKY[::-1].index(w["hilliness"]))
+            if key not in best:
+                best[key] = w.get("tile")
+        if (True, 2) in best:
+            break
+    if not best:
+        return None, False
+    k = max(best)
+    return best[k], k[0]
+
+
+def phrikite_reading(gen, probe):
+    """-> (PASS|FAIL|UNMEASURED, why) of one generated map: `gen` the world_tile_map_generate reply, `probe` the
+    RUT_PhrikiteDesertProof.Probe result string (None: not probed)."""
+    if not isinstance(gen, dict) or gen.get("success") is not True:
+        return "UNMEASURED", "no map was generated: %r" % (gen,)
+    if gen.get("wasAlreadyGenerated") or gen.get("biome") != PHRIKITE_BIOME:
+        return "UNMEASURED", "the map is %s (already generated: %r), not a fresh %s map" % (
+            gen.get("biome"), gen.get("wasAlreadyGenerated"), PHRIKITE_BIOME)
+    if probe is None:
+        return "UNMEASURED", "not probed"
+    f = dict(kv.split("=", 1) for kv in str(probe).split() if "=" in kv)
+    if f.get("biome") != PHRIKITE_BIOME or not str(f.get("cells", "")).isdigit():
+        return "UNMEASURED", "the probe did not read the %s map: %r" % (PHRIKITE_BIOME, probe)
+    if f.get("enabled") != "True":
+        return "UNMEASURED", "phrikiteDesertEnabled is off on this run: %r" % probe
+    if f.get("allowed") != "True":
+        return "FAIL", "the phrikite GenStep does not allow its own biome %s: %r" % (PHRIKITE_BIOME, probe)
+    if int(f["cells"]) == 0:
+        return "FAIL", "a fresh %s map carries no phrikite ore: %r" % (PHRIKITE_BIOME, probe)
+    return "PASS", str(probe)
+
+
+@suite.chain("phrikite_on_stillsand_map")
+def phrikite_on_stillsand_map(t):
+    with t.component("phrikite_lumps_on_generated_stillsand", toggle="phrikiteDesertEnabled"):
+        if t.session is None or not t._guard():
+            raise RowDone
+        home = (t.bridge_call("jawa/map_info") or {}).get("mapId")
+        tile, native = _phrikite_tile(t)
+        if tile is None:
+            raise ExpectationFailed("UNMEASURED: no free hilly land tile among the first %d world tiles" % PHRIKITE_TILE_SCAN)
+        kw = {} if native else {"biome": PHRIKITE_BIOME}
+        g = t.bridge_call("jawa/world_tile_map_generate", tile=tile, sizeX=PHRIKITE_MAP_SIDE, sizeZ=PHRIKITE_MAP_SIDE, **kw) or {}
+        if g.get("success") is not True:
+            raise ExpectationFailed("UNMEASURED: no map generated at tile %s: %r" % (tile, g))
+        try:
+            res = None
+            if phrikite_reading(g, "biome=%s enabled=True allowed=True cells=1" % PHRIKITE_BIOME)[0] == "PASS":
+                sc = t.bridge_call("jawa/set_current_map", mapId=g["mapId"]) or {}
+                if sc.get("success") is not True:
+                    raise ExpectationFailed("UNMEASURED: set_current_map(%s) refused: %r" % (g["mapId"], sc))
+                r = t.bridge_call("jawa/static_call", type="RimMandrake.Utinni.UtinniPatches.RUT_PhrikiteDesertProof",
+                                  method="Probe", args="x")
+                res = str((r or {}).get("result", ""))
+                t.screenshot()
+            verdict, why = phrikite_reading(g, res)
+            why = "tile %s (%s): %s" % (tile, "native" if native else "biome set", why)
+            if verdict != "PASS":
+                raise ExpectationFailed(why if verdict == "FAIL" else "UNMEASURED: " + why)
+            print("phrikite_on_stillsand_map: " + why)
+        finally:
+            if home is not None:
+                t.bridge_call("jawa/set_current_map", mapId=home)
+            if not g.get("wasAlreadyGenerated") and g.get("mapIndex") is not None:   # never drop a map this run did not make
+                t.bridge_call("jawa/map_drop", mapIndex=g.get("mapIndex"), notifyPlayer=False)
+
+
 @suite.chain("mindstone_matrix_recipes")
 def mindstone_matrix_recipes(t):
     """MINDSTONE_MATRIX_KINDLED_BUILD_1: RUT_Mindstone -> RUT_MindstoneMatrix -> RSW_DW_Head_Mindstone, both at

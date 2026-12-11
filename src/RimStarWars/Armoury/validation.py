@@ -904,6 +904,104 @@ def ores_and_smelts(t):
             t.upstream_failed = False
 
 
+# RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO (ASTEROID_DESERT_ORES_1 A2): doonium on its OWN map.
+# Odyssey's asteroid GenStep places ONE ore per map: SpaceMapParent.preciousResource, which WorldComponent_LocationGenerator
+# draws from GeneratedLocationDef Asteroids.preciousResources (patched to carry doonium). So the bar is two readings:
+# (1) the live draw pool carries RSW_MineableDoonium; (2) a fresh AsteroidBasic map on the Orbit layer whose precious resource
+# is doonium carries doonium ore cells. PASS: cells > 0 with the asteroid's vacstone > 0. FAIL: cells 0 on a map whose
+# vacstone > 0 (the census saw the asteroid). Vacstone 0 = the instrument saw no asteroid: UNMEASURED, never a verdict.
+DOONIUM_ORE = "RSW_MineableDoonium"
+ASTEROID_MAP_SIDE = 150      # the GenStep's ore count is per map, not per area: the smallest map that holds the asteroid
+
+
+def _count_on_current(t, def_name):
+    """-> countMatched of `def_name` on the current map; UNMEASURED when the census scanned nothing."""
+    r = t.bridge_call("jawa/list_things", defName=def_name, limit=1) or {}
+    if r.get("success") is False or not r.get("scanned") or "countMatched" not in r:
+        raise ExpectationFailed("UNMEASURED: census of %s could not ask (scanned=%r): %r"
+                                % (def_name, r.get("scanned"), r.get("message")))
+    return int(r["countMatched"])
+
+
+def _free_orbit_tile(t, precious):
+    """-> the first Orbit-layer tile with no map and no world object (the dry run of world_tile_map_generate would
+    create the parent), or None. Read only."""
+    lay = t.bridge_call("jawa/world_layers") or {}
+    orbit = [x for x in lay.get("layers") or [] if x.get("def") == "Orbit"]
+    if not orbit:
+        raise ExpectationFailed("UNMEASURED: no Orbit planet layer on this world (Odyssey off?): %r" % lay.get("layers"))
+    n = int(orbit[0].get("tilesCount") or 0)
+    for tile in range(0, n, max(1, n // 60)):
+        d = t.bridge_call("jawa/world_tile_map_generate", tile=tile, layer="Orbit", suggestedMapParent="AsteroidBasic",
+                          preciousResource=precious, dryRun=True) or {}
+        if "preciousResource" not in d and d.get("success"):
+            raise ExpectationFailed("UNMEASURED: world_tile_map_generate has no preciousResource= (deployed companion "
+                                    "older than RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO)")
+        if d.get("success") and d.get("parentCreated") and not d.get("wasAlreadyGenerated"):
+            return tile
+    return None
+
+
+def doonium_reading(gen, rock, ore):
+    """-> (PASS|FAIL|UNMEASURED, why) of one generated asteroid: `gen` the world_tile_map_generate reply, `rock` and
+    `ore` the vacstone and doonium-ore counts on it (None: not counted)."""
+    if not isinstance(gen, dict) or gen.get("success") is not True:
+        return "UNMEASURED", "no asteroid map was generated: %r" % (gen,)
+    if gen.get("wasAlreadyGenerated"):
+        return "UNMEASURED", "the tile already carried a map: not a fresh asteroid"
+    if (gen.get("mapGenerator"), gen.get("preciousResource")) != ("AsteroidBasic", DOONIUM_ORE):
+        return "UNMEASURED", "the map is %s with precious %s, not an AsteroidBasic doonium asteroid" % (
+            gen.get("mapGenerator"), gen.get("preciousResource"))
+    if rock is None or ore is None:
+        return "UNMEASURED", "the census did not count (vacstone %r, doonium %r)" % (rock, ore)
+    if rock <= 0:
+        return "UNMEASURED", "the census saw no vacstone, so no asteroid"
+    if ore <= 0:
+        return "FAIL", "a fresh doonium asteroid (%d vacstone) carries no doonium ore" % rock
+    return "PASS", "%d vacstone, %d doonium ore cells" % (rock, ore)
+
+
+@suite.chain("doonium_on_asteroid_map")
+def doonium_on_asteroid_map(t):
+    with t.component("doonium_in_asteroid_draw_pool", toggle="dooniumAsteroidEnabled"):
+        if t.session is None:
+            raise RowDone
+        pool = _def_field(t, "GeneratedLocationDef/Asteroids", "preciousResources")
+        if not isinstance(pool, list) or not pool:
+            raise ExpectationFailed("UNMEASURED: Asteroids.preciousResources read as %r" % (pool,))
+        if DOONIUM_ORE not in [str(x) for x in pool]:
+            raise ExpectationFailed("the asteroid draw pool lacks %s: %r" % (DOONIUM_ORE, pool))
+    with t.component("doonium_ore_on_generated_asteroid", toggle="dooniumAsteroidEnabled"):
+        if t.session is None or not t._guard():
+            raise RowDone
+        home = (t.bridge_call("jawa/map_info") or {}).get("mapId")
+        tile = _free_orbit_tile(t, DOONIUM_ORE)
+        if tile is None:
+            raise ExpectationFailed("UNMEASURED: no free Orbit-layer tile for a fresh asteroid map")
+        g = t.bridge_call("jawa/world_tile_map_generate", tile=tile, layer="Orbit", suggestedMapParent="AsteroidBasic",
+                          preciousResource=DOONIUM_ORE, sizeX=ASTEROID_MAP_SIDE, sizeZ=ASTEROID_MAP_SIDE) or {}
+        if g.get("success") is not True:
+            raise ExpectationFailed("UNMEASURED: no asteroid map generated at Orbit tile %s: %r" % (tile, g))
+        try:
+            rock = ore = None
+            if doonium_reading(g, 1, 1)[0] == "PASS":     # the map is the asked asteroid: count on it
+                sc = t.bridge_call("jawa/set_current_map", mapId=g["mapId"]) or {}
+                if sc.get("success") is not True:
+                    raise ExpectationFailed("UNMEASURED: set_current_map(%s) refused: %r" % (g["mapId"], sc))
+                rock, ore = _count_on_current(t, "Vacstone"), _count_on_current(t, DOONIUM_ORE)
+                t.screenshot()
+            verdict, why = doonium_reading(g, rock, ore)
+            why = "Orbit tile %s: %s" % (tile, why)
+            if verdict != "PASS":
+                raise ExpectationFailed(why if verdict == "FAIL" else "UNMEASURED: " + why)
+            print("doonium_on_asteroid_map: " + why)
+        finally:
+            if home is not None:
+                t.bridge_call("jawa/set_current_map", mapId=home)
+            if not g.get("wasAlreadyGenerated") and g.get("mapIndex") is not None:   # never drop a map this run did not make
+                t.bridge_call("jawa/map_drop", mapIndex=g.get("mapIndex"), notifyPlayer=False)
+
+
 @suite.chain("durasteel_convert")
 def durasteel_convert(t):
     with t.component("durasteel_convert_shape", beyond_toggle=True):
