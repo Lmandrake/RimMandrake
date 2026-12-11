@@ -1,16 +1,16 @@
 {
  "T_ASH_STORM_OFFLINE": {
-  "at": "2026-12-07T06:56:37Z",
+  "at": "2026-12-11T08:35:27Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ash_storm",
   "file": "src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs",
-  "last": "IGNITION_KERNELS (ash_storm): FAIL (8/9 passed, 1 failed)",
+  "last": "IGNITION_KERNELS (ash_storm): FAIL (9/10 passed, 1 failed)",
   "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs\t2026-12-06 22:56:18.581897632 -0800\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs\t2026-12-06 22:56:18.584376349 -0800\n@@ -228,7 +228,7 @@\n         /// that vanishes when dropped, a stack a pawn has reserved (it is being carried off), or anything under a roof.</summary>\n         public static bool IsBurialCandidate(bool spawned, bool isItem, bool haulable, bool destroyOnDrop, bool reserved, bool roofed)\n         {\n-            return spawned && isItem && haulable && !destroyOnDrop && !reserved && !roofed;\n+            return false;\n         }\n \n         public AshSnapshot SaveState() => new AshSnapshot { Parcels = new List<AshParcel>(parcels), LostMass = LostMass };\n",
   "patch_files": [
    "src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs"
   ],
   "patch_sha": "fc3567841a7e48ca",
   "rc": 1,
-  "test_blob": "d027593056676ab6afee09628394944aeea28414"
+  "test_blob": "cbe18dcd8101ca3b947e20c2691e435b1e330fd5"
  },
  "T_BLAST_SHOW_SMOKE_OFFLINE": {
   "at": "2026-12-07T05:55:26Z",
