@@ -93,6 +93,16 @@ def t_a_declared_read_still_stales():
         shutil.rmtree(d)
 
 
+def t_uses_the_declared_suffixes():
+    d = fixture()
+    try:
+        row = dict(ROW, reads_suffix=[".py"])
+        ok(moves(d, row, TENANT + "/validation.py"), "a declared .py suffix makes changes to .py files stale the stamp")
+        ok(not moves(d, row, TENANT + "/Source/A.cs"), "with only .py declared, .cs changes leave the stamp unchanged")
+    finally:
+        shutil.rmtree(d)
+
+
 def t_a_row_without_suffix_is_unchanged():
     d = fixture()
     try:
@@ -113,7 +123,7 @@ def t_a_named_file_is_never_filtered():
 
 def main():
     for t in (t_two_ticks_on_an_unchanged_read_set, t_a_declared_read_still_stales,
-              t_a_row_without_suffix_is_unchanged, t_a_named_file_is_never_filtered):
+              t_uses_the_declared_suffixes, t_a_row_without_suffix_is_unchanged, t_a_named_file_is_never_filtered):
         print(t.__name__)
         t()
     print("CERT_READS_SUFFIX: %s" % ("FAIL (%d)" % len(FAILS) if FAILS else "PASS"))
