@@ -244,6 +244,13 @@ def t_real_ledger_survives_union_scramble():
     _assert_same_world(want, got)
 
 
+def t_reads_a_one_pass_iterable():
+    """ops_ledger.read_ledger hands canonical_order a generator (9c1f6feefcf made it index its argument: TypeError)."""
+    base = [CLAIM, FILE, dict(FILE), START]
+    want = model.canonical_order(base)
+    assert model.canonical_order(e for e in base) == want, "a generator read differently from the list"
+
+
 for n, f in sorted((k, v) for k, v in globals().items() if k.startswith("t_")):
     case(n, f)
 print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))

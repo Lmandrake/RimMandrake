@@ -1801,6 +1801,8 @@ def canonical_order(events):
     made only inside a run of events equal on the rest: the order and the collapse are the same, and the ledger's
     canonical JSON is no longer held whole at once (278 MB of a 175 MB ledger's read, 2026-12-11;
     design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    if not isinstance(events, (list, tuple)):     # indexed below: a one-pass iterable (ops_ledger) is listed first
+        events = list(events)
     keyed = sorted(((_order_key(ev, ""), i) for i, ev in enumerate(events)), key=lambda t: t[0])
     out = []
     j, n = 0, len(keyed)
