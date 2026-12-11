@@ -38,6 +38,43 @@ class _Item:
         self.direct, self.window_claim = None, False
 
 
+def check_router_plan(steward, other, dispatch_parent, why):
+    from unittest.mock import patch
+
+    import model
+    import router_sim as RS
+    import work_router as R
+
+    items = {}
+    for iid, parent in ((steward, dispatch_parent), (other, "RIMMANDRAKE_SOME_OTHER_PARENT")):
+        item = model.Item(iid, 0)
+        item.title = "Fix the tool"
+        item.provider = "gemini"
+        item.effect = "path-has:design/x.md::y"
+        item.state = "ready"
+        item.caused_by = parent
+        items[iid] = item
+
+    sim = RS.Simulation()
+    sim.hosts[RS.ARCH].gemini = True
+    snap = sim.snapshot()
+    status = {"items": {iid: {"decision": "launch", "stage": "ready"} for iid in items}}
+    errors = {}
+    with patch.object(R.order_signals, "prose_text", return_value=""), \
+            patch.object(R.MW, "mods", return_value=set()), \
+            patch.object(R.MW, "reading", side_effect=R.MW.of), \
+            patch.object(R.CL, "desktop_takes", return_value=set()):
+        snap["offers"] = R.offer_rows(items, status, {}, sim.cfg, sim.now, errors)
+
+    rows = {row["item"]: row for row in R.plan(snap)}
+    held = rows.get(steward)
+    chk(held is not None and held["provider"] is None and held["why"] == why,
+        "the router plan waits on the Dispatch-filed ticket with the lane reason: %r" % held)
+    control = rows.get(other)
+    chk(control is not None and control["provider"] == "Gemini",
+        "the router plan routes the otherwise identical ticket from another parent: %r" % control)
+
+
 def main():
     import codex_lane as CL
     import list_dispatch as LD
@@ -59,11 +96,13 @@ def main():
     chk(own(other, {"caused_by": "RIMMANDRAKE_SOME_OTHER_PARENT"}) is None, "a ticket of another parent is not held")
     chk(own(other, {}) is None and own(other, None) is None, "a ticket with no parent is not held")
 
-    # the list lane and the router's plan (work_router.plan reads lane_hold): the reason, not a route
+    # The list lane and router plan share the hold reason.
     chk(LD.lane_hold(steward, dict(facts)) == why, "list_dispatch.lane_hold holds the steward item with that reason")
     chk(LD.lane_hold(steward, _Item(steward, MD.ITEM)) == why, "lane_hold holds it read as a model.Item")
     chk(LD.lane_hold(other, {"caused_by": "RIMMANDRAKE_SOME_OTHER_PARENT", "kind": "task"}) is None,
         "lane_hold leaves an ordinary ticket to the lane")
+
+    check_router_plan(steward, other, MD.ITEM, why)
 
     # the Gemini order pass and the Work Desktop: neither takes it
     chk(CL.gemini_order_fit(steward, dict(facts), {}, 0) is False, "the Gemini order pass takes no Dispatch-filed item")
