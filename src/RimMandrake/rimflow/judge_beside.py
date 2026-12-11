@@ -5358,6 +5358,9 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                     _write_unit_spend(role_unit, mod=a.mod, kind=a.kind, tokens=0, processes=0,
                                       unmeasured=False, complete=True)
             print("Look could not finish: %s" % exc, file=sys.stderr)
+            if isinstance(exc, OSError):    # an OSError with no path (ENOMEM at 8 s, WreckedMachines 2026-12-11) names no cause:
+                import traceback            # the log keeps where it rose, so the next one can be diagnosed
+                traceback.print_exc(file=sys.stderr)
             return 2
     recs = read_sealed_verdicts(root, a.mod)
     if a.json:
