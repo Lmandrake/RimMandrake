@@ -278,8 +278,23 @@ def t_a_ring_names_its_paths():
 INSTANCE = sys.argv[1] if len(sys.argv) > 1 else ""
 
 
+def t_the_censuses_are_carried_with_their_age():
+    """The census record and its clock live in their own guard file, which keeps its own store; this check runs it whole
+    and also holds that the clock's unit is in the folder and named in ops_clocks.json."""
+    r = subprocess.run([sys.executable, str(HERE / "selftest_ops_watch_census.py")], capture_output=True, text=True,
+                       timeout=600)     # danger: a hung child holds the door; longest: under 2 s
+    last = (r.stdout.strip().splitlines() or [""])[-1]
+    check(r.returncode == 0 and last.endswith("0 failed"), "the-censuses-are-carried-with-their-age: the guard passes (rc %s, %s)"
+          % (r.returncode, "; ".join(ln for ln in r.stdout.splitlines() if ln.startswith("FAIL"))[:400]))
+    units = HERE / "systemd"
+    clocks = json.loads((units / "ops_clocks.json").read_text())["clocks"]
+    check((units / "rm-ops-census.service").is_file() and (units / "rm-ops-census.timer").is_file()
+          and clocks.get("rm-ops-census") == "rm-ops-census.timer",
+          "the-censuses-are-carried-with-their-age: rm-ops-census's service and timer exist and ops_clocks.json names the timer")
+
+
 def main():
-    for t in (t_the_disk_sense_starts_no_fetch_and_no_landing, t_the_seat_tidy_runs_in_its_own_unit,
+    for t in (t_the_disk_sense_starts_no_fetch_and_no_landing, t_the_censuses_are_carried_with_their_age, t_the_seat_tidy_runs_in_its_own_unit,
               t_a_safe_path_the_tidy_left_counts_as_dirt, t_a_closed_items_leftover_copy_is_removed_not_landed,
               t_the_disk_reads_overlap, t_the_tidy_lands_a_shards_lines_never_the_whole_shard, t_a_ring_names_its_paths):
         try:
