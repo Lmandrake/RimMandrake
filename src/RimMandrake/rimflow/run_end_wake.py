@@ -579,6 +579,9 @@ CLONE_RETURN_LOG_CLIP = 1600
 _CLONE_RETURN_RE = re.compile(r"\bclone \S+ (?:returned|KEPT)\b")
 
 
+LOG_LINES_MAX = 40      # the most Conductor log lines one Stop shows (see _read_new_log_lines for the danger)
+
+
 def default_conductor_log():
     """The Conductor log path (RM_CONDUCTOR_LOG, else dispatcher schedule's BENCH seat_log / detached_helper)."""
     p = os.environ.get("RM_CONDUCTOR_LOG")
@@ -685,8 +688,17 @@ def _read_new_log_lines(path, root=None):
     try:
         with open(path, "rb") as f:
             st = os.fstat(f.fileno())
-            if (prev_ino is not None and st.st_ino != prev_ino) or st.st_size < off:
+            # The log only grows. A new inode with a size at or past the cursor is the same log written again by
+            # a replace (2026-12-10: the inode changed, the cursor fell to 0, and one Stop replayed 6504 lines, the
+            # whole log from October, into the window). Only a log shorter than the cursor is a new log.
+            # A rotated log (another file under the same name) is told apart by the byte before the cursor: the
+            # cursor always stands just past a newline of the log it read, and a rotated file has none there.
+            if st.st_size < off:
                 off = 0
+            elif prev_ino is not None and st.st_ino != prev_ino and off > 0:
+                f.seek(off - 1)
+                if f.read(1) != b"\n":
+                    off = 0
             if st.st_size <= off:
                 return [], off, st.st_ino, None
             f.seek(off)
@@ -704,6 +716,11 @@ def _read_new_log_lines(path, root=None):
         if parsed is None:
             continue
         out.append(_clip_log_line(parsed[1], path))
+    if len(out) > LOG_LINES_MAX:
+        # Danger guarded: a lost cursor replays the whole log into the window's context (6504 lines at one Stop,
+        # 2026-12-10). The newest lines are shown and the count of older ones is stated; the log file holds all.
+        left = len(out) - LOG_LINES_MAX
+        out = ["(%d older line(s) not shown here: a lost log cursor; read them in %s)" % (left, path)] + out[-LOG_LINES_MAX:]
     return out, new_off, st.st_ino, None
 
 

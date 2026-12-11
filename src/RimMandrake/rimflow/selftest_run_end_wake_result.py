@@ -333,6 +333,33 @@ def t_standing_conductor_log_watcher():
     check(code3b == 2 and "INODE_ROTATED_LINE" in text3b,
           "standing-conductor-log-watcher: inode rotation to larger file resets cursor and delivers new line")
 
+    # 3c. The same log written again by a replace (a new inode, the old text kept) delivers only what is new.
+    # 2026-12-10: the inode changed, the cursor fell to 0 and one Stop replayed 6504 lines into the window.
+    with open(log, encoding="utf-8") as f:
+        kept_text = f.read()
+    rep_tmp = log + ".rep"
+    with open(rep_tmp, "w", encoding="utf-8") as f:
+        f.write(kept_text + "2026-12-05T23:24:00Z — NEEDS CONDUCTOR (rep): AFTER_REPLACE_LINE\n")
+    os.replace(rep_tmp, log)
+    t3c = iter(range(0, 10)).__next__
+    code3c, text3c = RW.wait("S-log", 4242, root=STATE, me=99, clock=lambda: t3c(), sleep=lambda s: None,
+                             max_wait=4, alive=lambda pid: True, log_path=log)  # budget: fixture
+    check(code3c == 2 and "AFTER_REPLACE_LINE" in text3c and "INODE_ROTATED_LINE" not in text3c,
+          "standing-conductor-log-watcher: a log replaced with its old text kept does not replay the old lines")
+
+    # 3d. A lost cursor shows the newest LOG_LINES_MAX lines and states how many older ones it left out.
+    many = os.path.join(os.path.dirname(log), "many_log.md")
+    with open(many, "w", encoding="utf-8") as f:
+        for i in range(RW.LOG_LINES_MAX + 25):
+            f.write("2026-12-05T23:%02d:00Z — NEEDS CONDUCTOR (many): LINE_%03d\n" % (i % 60, i))
+    many_root = os.path.join(os.path.dirname(log), "many_root")
+    os.makedirs(many_root, exist_ok=True)
+    RW.advance_log_cursor(many, 0, inode=os.stat(many).st_ino, root=many_root)
+    lines3d, _off3d, _ino3d, err3d = RW._read_new_log_lines(many, many_root)
+    check(err3d is None and len(lines3d) == RW.LOG_LINES_MAX + 1 and "25 older line(s) not shown" in lines3d[0]
+          and "LINE_%03d" % (RW.LOG_LINES_MAX + 24) in lines3d[-1],
+          "standing-conductor-log-watcher: a lost cursor shows the newest lines only and counts the rest")
+
     # 4. Dedup against simultaneous pending run-end wake for the same unit
     r = rec("dedup-unit-1")
     arm_and_post(r)
