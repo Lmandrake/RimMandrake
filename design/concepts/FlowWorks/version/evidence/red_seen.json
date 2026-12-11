@@ -51,6 +51,19 @@
   "rc": 1,
   "test_blob": "5707be7a506a839d96164ebf0881adaea24a234f"
  },
+ "PY_FLOWWORKS_RIVERS": {
+  "at": "2026-12-11T23:22:00Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_rivers.py",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_rivers.py",
+  "last": "FAIL: 2 failure(s): ['setting surfaceCurrentEnabled is scribed', \"commenting out surfaceCurrentEnabled's scribe call fails\"]",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Rivers/RM_RiversSettings.cs b/src/RimMandrake/FlowWorks/Source/Rivers/RM_RiversSettings.cs\nindex cb3acf584b5..47cf2b2e47d 100644\n--- a/src/RimMandrake/FlowWorks/Source/Rivers/RM_RiversSettings.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Rivers/RM_RiversSettings.cs\n@@ -91,7 +91,6 @@ namespace RimMandrake.FlowWorks.Rivers\n \t\tpublic static void ExposeData()\n \t\t{\n \t\t\tScribe_Values.Look(ref riverWorksEnabled, \"riverWorksEnabled\", true);\n-\t\t\tScribe_Values.Look(ref surfaceCurrentEnabled, \"surfaceCurrentEnabled\", true);\n \t\t\tScribe_Values.Look(ref currentStrength, \"currentStrength\", 1f);\n \t\t\tScribe_Values.Look(ref centreTicksPerCell, \"centreTicksPerCell\", 45);\n \t\t\tScribe_Values.Look(ref marginTicksPerCell, \"marginTicksPerCell\", 90);\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Rivers/RM_RiversSettings.cs"
+  ],
+  "patch_sha": "37d7aa7e1bc774e5",
+  "rc": 1,
+  "test_blob": "960230b9448d1badd4a091ace9a85d8e15aa75c2"
+ },
  "PY_FLOWWORKS_SHEET_DROWN_MESSAGE": {
   "at": "2026-12-06T17:22:15Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_sheet_drown_message.py",
