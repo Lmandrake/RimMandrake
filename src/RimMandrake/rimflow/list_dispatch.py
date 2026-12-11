@@ -781,11 +781,12 @@ def router_binds_on(fx=None):
     return False, "the switch %s is off: the lanes' own rules" % ROUTER_BINDS
 
 
-def _router_plan_run(bundles=None):
+def _router_plan_run(bundles=None, admit=True):
     """The live plan: `work_router.py plan` in its own process, so that a crash or a hang of the router is one fault of
     this pass, never of the lane. When `bundles` is given, passes the grouped bundles on stdin so the router evaluates
-    each bundle once."""
-    argv = [sys.executable, os.path.join(HERE, "work_router.py"), "plan", "--admit"]
+    each bundle once. `--admit` writes the router's waiting-start state, so only an applied tick passes it (a dry tick
+    writes nothing: a-dry-tick-writes-nothing)."""
+    argv = [sys.executable, os.path.join(HERE, "work_router.py"), "plan"] + (["--admit"] if admit else [])
     kw = {"stdin": subprocess.DEVNULL}
     if bundles is not None:
         argv += ["--bundles", "-"]
@@ -809,13 +810,14 @@ def _call_router_plan(fn, bundles):
     return fn()
 
 
-def router_routes(fx=None, bundles=None):
+def router_routes(fx=None, bundles=None, apply=True):
     """-> ({item: plan row}, None) from the router's plan, or (None, "COULD NOT LOOK: <cause>") when the plan cannot be
     read: an error, a timeout or a malformed plan. Each row names its item, its provider (one of ROUTER_PROVIDERS, or
     None for a wait) and the router's reason."""
     fx = fx or {}
     try:
-        data = _call_router_plan(fx["router_plan"], bundles) if "router_plan" in fx else _router_plan_run(bundles)
+        data = (_call_router_plan(fx["router_plan"], bundles) if "router_plan" in fx
+                else _router_plan_run(bundles, admit=apply))
         rows = data.get("rows") if isinstance(data, dict) else None
         if not isinstance(rows, list):
             raise ValueError("the plan has no list of rows")
@@ -846,7 +848,7 @@ def router_reading(st, fx, now, apply, only, bundles=None):
         if only and on:
             reading["why"] = "a run-now is the Conductor's act: the lane's own rule"
         return None, reading
-    routes, fault = router_routes(fx, bundles=bundles)
+    routes, fault = router_routes(fx, bundles=bundles, apply=apply)
     if fault:
         reading["fault"] = fault
         if apply and (st.get("router") or {}).get("fault") != fault:

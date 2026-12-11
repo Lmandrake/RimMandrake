@@ -1512,6 +1512,23 @@ def t_a_dry_tick_writes_nothing():
         "a dry tick acts on nothing and writes no state (%s, %s)" % (acts, os.listdir(d)))
 
 
+def t_a_dry_tick_asks_the_router_to_admit_nothing():
+    """promise a-dry-tick-writes-nothing, the router's part: `work_router.py plan --admit` saves the waiting-start
+    state, so only an applied tick passes it (seen 2026-12-11: a dry tick rewrote waiting_starts.json)."""
+    argvs = []
+
+    def fake_run(argv, **kw):
+        argvs.append(argv)
+        return type("R", (), {"returncode": 0, "stdout": json.dumps({"rows": []}), "stderr": ""})()
+    with patch.object(LD().subprocess, "run", fake_run):
+        LD()._router_plan_run([{"system": "s"}], admit=False)
+        LD()._router_plan_run([{"system": "s"}], admit=True)
+        LD().router_routes({}, bundles=[{"system": "s"}], apply=False)
+        LD().router_routes({}, bundles=[{"system": "s"}], apply=True)
+    chk(lambda: ["--admit" in a for a in argvs] == [False, True, False, True],
+        "--admit goes to the router child on an applied tick only (%s)" % [a[2:] for a in argvs])
+
+
 def t_only_narrows_the_items_never_the_gates():
     base = {"items": {"A": it(), "B": it()}, "runs": {}, "other_live": 0}
     fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, "")}
@@ -3557,6 +3574,7 @@ def main():
               t_a_heavy_acceptance_script_is_not_adopted,
               t_a_write_that_stands_unlanded_is_not_a_refusal, t_a_refused_close_a_run_can_repair_gets_one_run,
               t_a_dry_tick_writes_nothing,
+              t_a_dry_tick_asks_the_router_to_admit_nothing,
               t_only_narrows_the_items_never_the_gates,
               t_a_run_now_tick_keeps_the_whole_lane_reading,
               t_a_mod_ticket_is_not_the_list_pipelines,

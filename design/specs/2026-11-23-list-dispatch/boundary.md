@@ -402,7 +402,9 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   rule homes and Shape names of the promise old-no-home-tickets-are-placed-then-named-for-shape.
 - **a-dry-tick-writes-nothing.** A tick without `--apply` launches nothing, closes nothing, attaches nothing and writes no
   state of the lane. It may write one thing that is not the lane's: a remote bundle's marker that takes the host's own
-  reading (`work_bundle.refresh_remote`), the same write that the next applied tick makes.
+  reading (`work_bundle.refresh_remote`), the same write that the next applied tick makes. The router child takes
+  `--admit` (which saves the waiting-start state) only on an applied tick (test
+  `t_a_dry_tick_asks_the_router_to_admit_nothing`).
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.
