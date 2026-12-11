@@ -2,7 +2,9 @@
 blast_show_soot_on_pawns). sc_blast's ground (the granite shed with its shut door and its shielded inner wall, the granite
 room with an open doorway, a concrete floor patch, hay in open reach, a granite-block stack, a colonist held two cells from
 the blast, a loose muffalo beside it and a colonist held far away), with one hot blast (RM_IgnitionFixture_HotBlastRadiusSix)
-at +450, so the save holds fresh soot and blast smoke 150 ticks old. No wind fixture, no later acts (walk_v020.py).
+at +570, so the save holds fresh soot and blast smoke 30 ticks old (at +450 the smoke 6 cells downwind read 0.0 by the
+save: walk rebuild of 2026-12-11 14:49 PST). The muffalo is held too (forced Wait): loose, it wandered out of reach before
+the blast and wore no soot in that rebuild. No wind fixture, no later acts (walk_v020.py).
 """
 import os
 import sys
@@ -15,7 +17,7 @@ import walk_v020 as V  # noqa: E402
 
 BAR, SCENE, FEATURE = "blast_show_soot_on_things", "wk_blast", None
 STATION = SRC.STATION
-BLAST_AT = 450
+BLAST_AT = 570
 
 
 def contract():
@@ -37,6 +39,7 @@ def collect(s, rd):
     rd.put("station.origin", K.ok(list(rd.origin)))
     s.act.job("sooted", "Wait", cell=rd.at(SRC.SOOTED))
     s.act.job("far", "Wait", cell=rd.at(SRC.FAR))
+    s.act.job("animal", "Wait", cell=rd.at(SRC.ANIMAL))
     c = V.Clock(K, s)
     c.to(BLAST_AT)
     s.act.place("RM_IgnitionFixture_HotBlastRadiusSix", rd.at(SRC.B))
@@ -46,8 +49,8 @@ def collect(s, rd):
     for name in ("sooted", "far", "animal"):
         SRC.pawn_soot(rd, "diag.pawnsoot." + name, name)
     rd.map_field("diag.smoke.material", "smokeMaterial", (SRC.B[0] + 2, SRC.B[1]))
-    c.to(V.SAVE_AT)
     rd.map_field("diag.save.smoke_down", "smokeHead", SRC.DOWN)
+    rd.map_field("diag.save.smoke_root", "smokeHead", (SRC.B[0] + 2, SRC.B[1]))
 
 
 def decide(readings):
