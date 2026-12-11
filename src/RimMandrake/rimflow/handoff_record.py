@@ -309,8 +309,15 @@ def _locked(path):
 
 def read_events(path=None):
     """-> list of events. An absent journal is an empty one (no record was ever written). A line that does not parse
-    raises CouldNotLook: a reader never skips a record."""
+    raises CouldNotLook: a reader never skips a record. Inside a tick scope (tick_scope.py) the journal is parsed once
+    while its size and time stay the same (the ticket lane read it 5 times a tick, 2026-12-11); the list is shared, and
+    a reader does not change it."""
     p = journal_path(path)
+    import tick_scope as TS
+    return TS.kept(("handoffs", os.path.abspath(p)), [p], lambda: _read_events(p))
+
+
+def _read_events(p):
     if not os.path.exists(p):
         return []
     out = []

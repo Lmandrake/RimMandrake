@@ -364,6 +364,13 @@ def t_the_lane_launches_one_bundle_per_system():
                       live=lambda u: False)
     chk(lambda: "bundle" not in over2["Y"] and over2["Y"]["ended"] == ["u1"],
         "overlay: an ended bundle's units read ended on each member, so its own run count goes on")
+    asked = []
+    over3 = W.overlay({}, ["Y"], {"WB-1": {"id": "WB-1", "state": "ended", "members": ["Y"], "units": [{"unit": "u1"}]},
+                                  "WB-2": {"id": "WB-2", "state": "launch_failed", "members": ["Y"], "units": [{"unit": "u2"}]},
+                                  "WB-3": {"id": "WB-3", "state": "gated", "members": ["Y"], "units": [{"unit": "u3"}]}},
+                      live=lambda u: asked.append(u) or False)
+    chk(lambda: asked == ["u3"] and over3["Y"]["ended"] == ["u1", "u2", "u3"],
+        "overlay: the units of an ended or never-started bundle are not asked whether they live (asked %s)" % asked)
 
 
 # ---- part 3: the worker's context guard -----------------------------------------------------------------------------

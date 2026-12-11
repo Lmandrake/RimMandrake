@@ -365,6 +365,7 @@ SETTING = "Work Bundle"
 STATE_FILES = "infrastructure/bundles"
 ENV = "RM_WORK_BUNDLE"
 LIVE_STATES = ("launching", "live", "restarting")
+ENDED_STATES = ("ended", "replaced", "launch_failed")     # a bundle in one of these has no live unit (overlay)
 REFUSED_HEAD = "REFUSED BY BUNDLE:"
 REFUSED_HEADS = (REFUSED_HEAD, "BUNDLE REFUSED:")     # the role (roles/builder.md) writes the first
 BUNDLE_REFUSAL_KIND = "bundle refused or stopped"
@@ -1233,8 +1234,11 @@ def overlay(runs, ids, bundles, live):
             r.setdefault("live", [])
             r.setdefault("ended", [])
             for u in b.get("units") or []:
-                # a remote marker's units live on its host: they are live while the marker is (refresh_remote)
-                on = (b.get("state") in LIVE_STATES) if b.get("host") else live(u["unit"])
+                # a remote marker's units live on its host: they are live while the marker is (refresh_remote); a bundle
+                # that has ended has no live unit (509 units of 6 ended states: none was live, 2026-12-11), so its
+                # units are not asked
+                on = (b.get("state") in LIVE_STATES) if b.get("host") or b.get("state") in ENDED_STATES \
+                    else live(u["unit"])
                 key = "live" if on else "ended"
                 if u["unit"] not in r["live"] + r["ended"] and key == "ended":
                     r["ended"].append(u["unit"])

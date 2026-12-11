@@ -1713,6 +1713,49 @@ def t_one_git_read_primes_every_readiness_time():
         chk(lambda: True, "one git read primes every readiness time, each equal to the one asked alone")
 
 
+def t_the_handoff_journal_is_parsed_once_a_tick():
+    """The ticket lane read handoffs.jsonl 5 times a tick (1,618 lines, 2.4 MB, 2026-12-11). Inside a tick scope the
+    journal is parsed once while it keeps its size and time; a record written in the tick is read at once."""
+    import handoff_record as HR
+    import tick_scope as TS
+    d = tempfile.mkdtemp(prefix="ld_hand_")
+    path = os.path.join(d, "handoffs.jsonl")
+    with open(path, "w") as f:
+        f.write(json.dumps({"ev": "record", "key": "k1"}) + "\n")
+    parsed = []
+    real = HR._read_events
+    with patch.object(HR, "_read_events", lambda p: parsed.append(p) or real(p)):
+        with TS.scope():
+            a, b, c = HR.read_events(path), HR.read_events(path), HR.read_events(path)
+            with open(path, "a") as f:
+                f.write(json.dumps({"ev": "record", "key": "k2"}) + "\n")
+            e = HR.read_events(path)
+        chk(lambda: a is b is c and len(parsed) == 2 and len(e) == 2 and len(a) == 1,
+            "in a scope the journal is parsed once and again when it grew (%d parses)" % len(parsed))
+        del parsed[:]
+        HR.read_events(path), HR.read_events(path)
+        chk(lambda: len(parsed) == 2, "outside a scope nothing is kept (%d parses)" % len(parsed))
+
+
+def t_a_state_file_holds_no_empty_ticket_entry():
+    """An applied tick wrote an empty entry for each row it only looked at (1,297 of 2,532 held nothing, 2026-12-11).
+    The entries that hold something stay, and the file still reads."""
+    d = tempfile.mkdtemp(prefix="ld_empty_")
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+    base = {"items": {"A": it(off="pipe off item:A"), "B": it(off="pipe off item:B"), "C": it()}, "runs": {},
+            "other_live": 0}
+    fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, ""),
+          "launch": lambda *a, **k: (0, "DETACHED u1", "u1"), "need": lambda *a: None, "close": lambda *a: (0, ""),
+          "effect": lambda *a: (0, ""), "reap_chore": lambda st, now, fx: [], "bundle_waits": lambda *a: None}
+    with patch.object(LD(), "old_step", lambda *a, **k: {}):
+        import codex_lane as CL
+        with patch.object(CL, "step", lambda cfg, st, facts, now, fx, apply, account: (facts, [])):
+            rd = LD().tick(dict(CFG), True, fx=fx, now=NOW)
+    st = json.load(open(os.path.join(d, "state.json")))
+    chk(lambda: set(st["items"]) == {"C"} and st["items"]["C"].get("attempts") and rd["items"]["A"]["decision"] == "off",
+        "the state holds the launched ticket's entry and no empty one (%s)" % list(st["items"]))
+
+
 def t_the_tick_reads_the_ledger_once():
     """One tick parses each ledger file once and folds it once (a tick read the whole ledger 10 times: the World, the
     visit-first waits, the ended runs, the cited bundles, the onboarding facts, four maturation scans and the router
@@ -3863,6 +3906,8 @@ def main():
               t_a_dry_tick_asks_the_router_to_admit_nothing,
               t_a_switched_off_lane_reads_no_launch_room,
               t_the_tick_reads_the_ledger_once,
+              t_the_handoff_journal_is_parsed_once_a_tick,
+              t_a_state_file_holds_no_empty_ticket_entry,
               t_a_host_row_asks_the_host_for_its_account_only,
               t_one_git_read_primes_every_readiness_time,
               t_the_clone_pool_is_read_when_a_row_would_take_an_archmagi_slot,

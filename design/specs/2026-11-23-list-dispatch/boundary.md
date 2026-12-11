@@ -434,6 +434,13 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   every advancing mod: one `git status` and one `git log` for all (18 `git` processes for 9 lists, measured 2026-12-11);
   each commit time equals the one asked alone, and a dirty or untracked list is left to `_git_time`. Test in
   `selftest_pipe_off_end.py`: `t_one_git_read_primes_every_readiness_time`.
+- **the-handoff-journal-is-parsed-once-a-tick.** Inside a tick scope `handoff_record.read_events` parses
+  `handoffs.jsonl` once while its size and time stay the same (the lane read it 5 times a tick: 1,618 lines, 2.4 MB,
+  2026-12-11); a record written in the tick changes the size and is read at once. Outside a scope nothing is kept.
+- **a-state-file-holds-no-empty-ticket-entry.** An applied tick writes `state.json` without the item entries that hold
+  nothing (1,297 of 2,532 held nothing); every reader of an entry reads `.get(iid) or {}`.
+  `work_bundle.overlay` does not ask whether the units of an ended, replaced or never-started bundle live (509 such
+  units, none live, on both machines, 2026-12-11); test in `selftest_work_bundle.py`.
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.

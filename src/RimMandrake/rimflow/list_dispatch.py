@@ -5958,7 +5958,10 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
                                         since=ks[r["item"]][1], **_mod_fields((facts.get("items") or {}).get(r["item"]), r))
                         for r in rows}}
         if apply:
-            _write(os.path.join(d, "state.json"), st)
+            # an entry that holds nothing is not kept (1,297 of 2,532 held nothing, 2026-12-11): every reader of an item's
+            # entry reads `.get(iid) or {}`
+            _write(os.path.join(d, "state.json"), dict(st, items={i: v for i, v in st["items"].items() if v})
+                   if "items" in st else st)
             if not only:
                 _settle_filing_handoffs(facts, rows, now)
             import handoff_record as HR
