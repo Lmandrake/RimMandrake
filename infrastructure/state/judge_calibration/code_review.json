@@ -10,12 +10,12 @@
    "planted (code_review_calibration.py): the 19 claims that are a rare failure the page lists as not handled, or polish, by the same rule; must not be admitted as Problems"
   ]
  },
- "hash": "f52a441dba5f0978",
+ "hash": "3095a01cf04926a9",
  "last_run": {
-  "at": "2026-12-08T18:02:43Z",
-  "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 31 of 35 exact labels (a reading)",
+  "at": "2026-12-11T15:29:24Z",
+  "cases": "pass mark missed: agreed real not called a Problem: none; agreed polish called a Problem: c4.3 (limit 0); 32 of 35 exact labels",
   "exit": 0,
-  "out": "pass mark PASS: agreed real caught 2 of 2 (limit all); agreed polish called problem 0 of 8 (limit 0); exact labels (a reading): 31 of 35",
+  "out": "pass mark FAIL: agreed real caught 2 of 2 (limit all); agreed polish called problem 1 of 8 (limit 0); exact labels (a reading): 32 of 35",
   "results": "35 case rows"
  },
  "model_check": [
@@ -28,33 +28,6 @@
   "polish_called_problem_max": 0,
   "ruling": "RIMMANDRAKE_WRITE_REVIEW_BRIEF_CALIBRATE_ON_THIRTY_FIVE_CLAIMS",
   "why": "the two dangers the calibration guards are a missed real fault and polish sent back as a Problem; an exact match of 35 labels names no further danger (owner, 2026-11-25 8:43 PM PST: \"I agree on your code-review judge call. Please ratify it and implement.\")"
- },
- "providers": {
-  "claude": {
-   "at": "2026-12-08T18:08:48Z",
-   "cases": "UNMEASURED: job constraint 'Start no Claude run' prohibited launching a Claude calibration run at brief hash f52a441dba5f0978",
-   "hash": "f52a441dba5f0978",
-   "status": "UNMEASURED"
-  },
-  "codex": {
-   "answer": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_codex_page_rule.md",
-   "at": "2026-12-08T18:02:43Z",
-   "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 31 of 35 exact labels (a reading)",
-   "hash": "f52a441dba5f0978",
-   "model": "gpt-6.1-sol",
-   "seconds": 129,
-   "status": "CALIBRATED"
-  },
-  "gemini": {
-   "answer": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_gemini_page_rule.md",
-   "at": "2026-12-08T18:08:48Z",
-   "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 32 of 35 exact labels (a reading)",
-   "hash": "f52a441dba5f0978",
-   "model": "gemini-4-neon-high",
-   "results": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_gemini_results.json",
-   "seconds": 360,
-   "status": "CALIBRATED"
-  }
  },
  "planted": [
   {
@@ -198,8 +171,35 @@
    "id": "c4.15"
   }
  ],
+ "providers": {
+  "claude": {
+   "at": "2026-12-08T18:08:48Z",
+   "cases": "UNMEASURED: job constraint 'Start no Claude run' prohibited launching a Claude calibration run at brief hash f52a441dba5f0978",
+   "hash": "f52a441dba5f0978",
+   "status": "UNMEASURED"
+  },
+  "codex": {
+   "answer": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_codex_page_rule.md",
+   "at": "2026-12-08T18:02:43Z",
+   "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 31 of 35 exact labels (a reading)",
+   "hash": "f52a441dba5f0978",
+   "model": "gpt-6.1-sol",
+   "seconds": 129,
+   "status": "CALIBRATED"
+  },
+  "gemini": {
+   "answer": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_answer_gemini_page_rule.md",
+   "at": "2026-12-08T18:08:48Z",
+   "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 32 of 35 exact labels (a reading)",
+   "hash": "f52a441dba5f0978",
+   "model": "gemini-4-neon-high",
+   "results": "/mnt/d/ClaudeWork/rimmandrake/conductor/code_review_calibration_gemini_results.json",
+   "seconds": 360,
+   "status": "CALIBRATED"
+  }
+ },
  "reset_at": "2026-12-07T10:27:05Z",
- "status": "CALIBRATED",
+ "status": "FAILED",
  "timeout_s": 540,
  "was": "UNTESTED"
 }
