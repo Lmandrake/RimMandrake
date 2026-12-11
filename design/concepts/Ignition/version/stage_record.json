@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Ignition",
   "version": "0.2.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-11T07:00:00-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-11T11:51:00-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:44:13-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 0,
+  "pre_human_arrivals": 1,
   "spend": [],
   "moves": [
     {
@@ -99,6 +99,31 @@
         "exit_met",
         "judge_certificate"
       ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-11T11:51:00-08:00",
+      "by": "RUNNER",
+      "why": "In-game acceptance complete: in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 7d44f797bfd0: in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)",
+        "card": "in_game",
+        "card_by": "program",
+        "card_commit": "7d44f797bfd093e25eb6b3b5c2c70af800084fde"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
     }
   ],
   "cards": {
@@ -108,6 +133,14 @@
       "commit": "74decf241ca17fe9894725bedd824c3d1e1c2508",
       "at": "2026-12-11T03:41:29Z",
       "why": "its exit reads met on the mod now",
+      "version": "0.2.0"
+    },
+    "in_game": {
+      "card": "in_game",
+      "by": "program",
+      "commit": "7d44f797bfd093e25eb6b3b5c2c70af800084fde",
+      "at": "2026-12-11T19:49:52Z",
+      "why": "in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)",
       "version": "0.2.0"
     }
   }

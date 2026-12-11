@@ -2,12 +2,12 @@
 
 ## The mod as it stands
 
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:00 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-11 11:51 AM PST (`version/stage_record.json`).
 - **Version:** 0.1.0, first version under Evidence-for-Ask.
 - **Bars:** See [the player sheet](sheet.md) and [the test table](version/test_table.md).
 - **Open questions for him:** None. The December scope is his ruling. The record names the delegated root,
   flagship, ash implementation, local fire weather and the black-ground retreat decision.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:00 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 11:51 AM PST).
 
 ## History
 
@@ -216,4 +216,16 @@ gate signed the unchanged tree and sheet, and the launcher accepted Lock.
 - Conductor decision: Ignition passes the Blind challenge on the Conductor's decision (Troubleshooter, 2026-12-11). Evidence: the blind look refused each_effect_once five times in five hours (1:47, 2:31, 3:24, 4:27 and 5:42 AM PST) on blind spots of the offline census selftest_handoff_census.py, each fixed, each followed by a new one, and the pipeline stopped the sixth as a circle. The census reads PASS now (8 of 8 rows) and its planted fault was replayed red on the file of now. The bar is an experience in the game (each blast's smoke shows once) and its live check sc_each_effect_once decides it at In-game acceptance: a thing that only a later stage can decide never holds an earlier stage back. The census stays as a guard; a further blind spot that no tenant mod uses is polish. lost: a doubled effect that the census misses and that the live scene does not stage is seen only at the walk. undo: maturation.py advance Ignition --to blind_challenge with a decision that names the miss.
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:14 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:14 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 11:51 AM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on 7d44f797bfd0: in-game visit 1: exit met (23 of 23 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_ash_storm, sc_blast, sc_fan; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\IGNITION_0.2.0_VISIT1_WALK_SIGNED.rws)
+- Card: in_game
+- Card by: program
+- Card commit: 7d44f797bfd093e25eb6b3b5c2c70af800084fde
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:00 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:00 AM PST).
 - Record: `version/stage_record.json`.
