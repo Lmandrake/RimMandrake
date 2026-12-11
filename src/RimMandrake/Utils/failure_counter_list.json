@@ -245,9 +245,9 @@
    "n": 1,
    "why": "launches that never started; past the limit run_void classes the entry void_system, no trial is spent"
   },
-  "src/RimMandrake/rimflow/maturation_dispatch.py::decide_blind::PC.used(mod, 'blind_cycles_visit', len([x for x in ours if x is not retry])) >= per": {
+  "src/RimMandrake/rimflow/maturation_dispatch.py::decide_blind::PC.used(mod, 'blind_cycles_visit', len([x for x in ours if x is not retry and (not stopped_launch(look_end(f, x)))])) >= per": {
    "n": 1,
-   "why": "run_void takes killed, timed out and never started runs out of `ours` first"
+   "why": "run_void takes killed, timed out and never started runs out of `ours` first; stopped_launch then drops a look that ended on a wait with no look made (a launch that never looked)"
   },
   "src/RimMandrake/rimflow/maturation_dispatch.py::decide_ingame::PC.used(mod, 'ingame_runs_visit', len([x for x in ours if x is not retry])) >= per": {
    "n": 1,

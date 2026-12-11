@@ -8354,7 +8354,7 @@ def remote_idle(game, runner=subprocess.run):
         q = json.loads(lines[-1])
     except (IndexError, ValueError):
         return False, "NOT TAKEABLE  %s: its lock could not be read over %s (rc %s): %s" % (
-            name, target, r.returncode, ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:200])
+            name, target, r.returncode, ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:200])  # cut-ok: terminal display of the last line of a failed ssh read
     line = q.get("line") or "%s: %s" % (name, q.get("state"))
     if q.get("state") == "FREE" and not q.get("pipe_hold"):
         return True, "TAKEABLE  " + line

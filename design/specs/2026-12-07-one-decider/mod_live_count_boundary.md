@@ -85,11 +85,11 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   under its own launch line gives `floor((launch_line - load) / load_per_run)` more runs; a machine at or over its line
   gives none; a machine whose load cannot be read gives none and is named COULD NOT LOOK in the line. `cap =
   min(ceiling, live_mod_runs + the sum of the rooms)`; every readable machine over its line, with none having room, is
-  `cap = 0`; no readable machine is COULD NOT LOOK. Test: `selftest_load_per_cpu.py`.
+  `cap = 0`; no readable machine is COULD NOT LOOK. Test: `selftest_mod_live_count.py` (runs the tests of `selftest_load_per_cpu.py`).
 - **load_lines_state_load_per_cpu_first.** Every line a person reads about machine load states load divided by the CPU
   count (two decimals, 1.00 = every CPU busy) first, then the raw load and the CPU count in brackets
   (`machine_line.per_cpu_text`). Stored fields keep their meaning; `load_per_cpu` is stored beside `load` and `ncpu`.
-  Test: `selftest_load_per_cpu.py`.
+  Test: `selftest_mod_live_count.py` (runs the tests of `selftest_load_per_cpu.py`).
 - **demand_counts_live_plus_waiting_claude_mod_work.** `demand_summary` counts live Claude runs on advancing mods
   (excluding Codex and Gemini units) plus advancing mods waiting for a Claude slot (`slots_full` or runnable owed
   work). The summary yields `demand_slots = max(1, maturation_live + maturation_waiting)`, keeping one ready slot available when

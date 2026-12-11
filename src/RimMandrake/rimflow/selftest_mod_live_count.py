@@ -521,6 +521,26 @@ def t_genuine_hand_edit_of_max_live_still_records_hand_act():
             assert len(edits) == 1 and "2 -> 4" in edits[0]["what"], edits
 
 
+def _run_load_per_cpu(*names):
+    """Run the named tests of selftest_load_per_cpu.py (imported late: that file imports this one)."""
+    import selftest_load_per_cpu as L
+    for n in names:
+        getattr(L, n)()
+
+
+def t_load_room_counts_each_machine_separately():
+    _run_load_per_cpu("t_an_over_line_machine_does_not_block_a_machine_with_room", "t_room_of_two_machines_adds",
+                      "t_every_machine_over_its_line_is_a_hard_stop", "t_an_unreadable_machine_gives_no_room_and_is_named",
+                      "t_compute_live_count_sums_machine_rooms_and_stored_fields_stay",
+                      "t_timed_pass_reads_remote_load_before_computing_the_cap")
+
+
+def t_load_lines_state_load_per_cpu_first():
+    _run_load_per_cpu("t_per_cpu_text_states_load_per_cpu_first",
+                      "t_why_lines_state_load_per_cpu_first_then_the_raw_load_in_brackets",
+                      "t_other_line_texts_state_load_per_cpu_first")
+
+
 def main():
     tests = [
         t_supply_cap_follows_account_runway_and_gate,
@@ -528,6 +548,8 @@ def main():
         t_supply_counts_points_expiring_in_fifteen_seconds,
         t_codex_gemini_agy_are_not_in_the_count,
         t_load_cap_bounds_slots_by_machine_headroom,
+        t_load_room_counts_each_machine_separately,
+        t_load_lines_state_load_per_cpu_first,
         t_demand_counts_live_plus_waiting_claude_mod_work,
         t_auto_max_live_never_mutates_plan_or_triggers_hand_act,
         t_switch_off_or_stale_reading_falls_back_to_static,
