@@ -1,0 +1,1 @@
+A run on SteveDesktop keeps its report, clone and logs on SteveDesktop: read them there at once with ssh mandrake@stevedesktop-wsl (the launcher's 'could not look: it runs on SteveDesktop' line prints the command). Never report 'could not read it from this machine' to the user; on 2026-12-11 a fresh Conductor window did, and the user had to correct it twice.
