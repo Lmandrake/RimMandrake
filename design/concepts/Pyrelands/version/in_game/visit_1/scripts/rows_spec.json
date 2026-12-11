@@ -951,5 +951,99 @@
    }
   },
   "note": "ArchSmall, continuation 2, same sitting and build as the planted run: burn_line_walks_hourly PASS, burn_line_burned_share PASS (wind on 0.19 -> 0.47 by day 1, 0.473 at day 4, limit 0.50: a thin margin; wind-off control 0.86), burn_line_off_control PASS; planted burn_line_c3_plant burned_share FAIL (0.96). Fresh GPT judge on 4 hourly and 4 day-end captures (scripts/judge_burnline.py): VERDICT YES, FLOOD NO, STANDS STILL NO, high. Repairs: 34dcb78552 (shelter), 4b41da3c82 (the biome's weather for the share's days)."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c6",
+  "site": "registered",
+  "identity": "identity_big_c3.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "judges": [
+   {
+    "file": "judges/fcr_c6.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "note": "Check rebuilt on Ignition's edge kernel and 0.3.0's restated bar (b15e667749): the retired carry's 'fire on a cell no carry reached' and the pace-0.25 head comparison replaced by the downwind reading (head >= 2 x upwind backing), the scorched trail and Ignition's burn record; captures at PPC_FLOOR 10; wild animals cleared to the east edge. ArchBig, continuation 3. Every state component PASS (spark 397 fires at hour 1; front from hour 1; downwind head 55 vs backing 9 at hour 2; head at the corridor's end at hour 10; 22,136 black cells; 0 fires without an Ignition record). Judge reading not counted: CAPTURE_HOURS (1, 6, 12, 24) gave the judge hours 1, 6 and the end frame (hour 10, after the head had left the map), and two fresh judges split on near-identical runs (this one YES medium, fcr_c7 NO high); the capture set was repaired in 969a5bbb06, so this run's judge clause is an apparatus reading."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c7",
+  "site": "registered",
+  "identity": "identity_big_c3.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "judges": [
+   {
+    "file": "judges/fcr_c7.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "note": "Check rebuilt on Ignition's edge kernel and 0.3.0's restated bar (b15e667749): the retired carry's 'fire on a cell no carry reached' and the pace-0.25 head comparison replaced by the downwind reading (head >= 2 x upwind backing), the scorched trail and Ignition's burn record; captures at PPC_FLOOR 10; wild animals cleared to the east edge. ArchBig, continuation 3. Every state component PASS (the same readings as fcr_c6 within a few cells). The fresh judge read NO (high): 'Active flames spread around multiple sides of that area, showing an expanding, irregular perimeter rather than a front running mostly one way' on the three-frame capture set whose last frame is taken after the head left the map; fcr_c6's judge read YES on the same set. Capture set repaired in 969a5bbb06 (every 2 hours and the end); not a reading of the mod."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_c8",
+  "site": "registered",
+  "identity": "identity_big_c3.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "judges": [
+   {
+    "file": "judges/fcr_c8.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "repair": {
+   "class": "HARNESS",
+   "commit": "b15e667749",
+   "planted": {
+    "plant": "PYRE_PLANT_FCR_VANILLA_FIRE=1 (Ignition's moving fire off for the pass: vanilla's windless spread burns the spark)",
+    "command": "PYRE_PLANT_FCR_VANILLA_FIRE=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_catches_and_runs",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json"
+   },
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py fcr_c6_plant fire_catches_and_runs",
+    "rc": 1,
+    "on": "b15e667749",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c6_plant.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c6_plant.json"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py fcr_c8 fire_catches_and_runs",
+    "rc": 0,
+    "on": "969a5bbb06",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c8.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/judges/fcr_c8.txt"
+   }
+  },
+  "builder_repaired": true,
+  "repair_commit": "969a5bbb06",
+  "note": "Check rebuilt on Ignition's edge kernel and 0.3.0's restated bar (b15e667749): the retired carry's 'fire on a cell no carry reached' and the pace-0.25 head comparison replaced by the downwind reading (head >= 2 x upwind backing), the scorched trail and Ignition's burn record; captures at PPC_FLOOR 10; wild animals cleared to the east edge. ArchBig, continuation 3, same sitting and build as the planted reading fcr_c6_plant (FAIL: downwind head 11 vs backing 10 at hour 4, vanilla's windless spread). Every state component PASS (spark 395 fires at hour 1; front from hour 1; downwind head 55 vs backing 9 at hour 2, about 6 as Ignition's TravelTicks gives at strength 4; head at the corridor's end at hour 10; 22,175 black cells; 0 fires without an Ignition record; 0 new error lines). Captures at hours 1, 2, 4, 6, 8 and 10 (969a5bbb06); a fresh judge (judge_fcr.py, gpt_consult --lockdown): VERDICT YES, TOOK HOLD YES, RUNS ONE WAY YES, BURNED TRAIL YES, confidence high. Kind B, x_of_y [2, 3] needed: SUCCESS 1."
  }
 ]

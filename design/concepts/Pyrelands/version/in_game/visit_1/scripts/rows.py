@@ -45,7 +45,8 @@ def row_of(s):
            "site_checked": s.get("site_checked", True), "game": "archmagi", "command": cmd,
            "evidence": os.path.join(REL, os.path.relpath(p, VD)), "held": s.get("held", HELD), "detail": det, "run": lab,
            "by": "visit_1/scripts/rows.py", "site": SITES[s.get("site", "fixture")]}
-    for k in ("class", "note", "repair", "mod_fix", "unrepaired", "owner", "unfixed", "filed", "classed", "judges"):
+    for k in ("class", "note", "repair", "mod_fix", "unrepaired", "owner", "unfixed", "filed", "classed", "judges",
+              "builder_repaired", "repair_commit"):
         if s.get(k):
             row[k] = s[k]
     if row["outcome"] not in ("SUCCESS", "MOD FAILURE"):

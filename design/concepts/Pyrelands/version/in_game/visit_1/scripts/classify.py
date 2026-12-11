@@ -17,19 +17,30 @@ SCORCH = ("Ignition's MarkBurned vanished every non-tree plant on a spent cell, 
           "scorch_green2 PASS")
 WIND = ("the check's line limit models the retired Pyrelands carry while Ignition drives 0.3.0's spread, and its bar "
         "fire_walks_with_wind moved to Ignition 0.2.0 at the 0.3.0 lock; the check left the table (b7b2be95dd, polish.md)")
+BY3 = "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337"
+FCR5 = ("the scene cleared wild animals only from a day-reach band, and the shipped pace burned past it: at hour 9 a gizka "
+        "died of RM_SmokeInhalation and a wild fire-hawk went down at full health in the burn's smoke outside the band "
+        "(GOVERNOR_STOP seq 591-592, evidence/run_fcr_c5.log), stopping safe_advance; the fire-hawk declares no smoke protection "
+        "and no bar claims it; scene repaired in b15e667749 (wild animals cleared to the map's east edge): fcr_c6..c8 ran to "
+        "their end")
 CLASS = {("sc_smoke_weather_chokes", "swc_r3"): ("MOD FAILURE", "MOD", WHY, BY1),
          ("sc_one_ash_one_smoke_harm", "oneash_r2"): ("MOD FAILURE", "MOD", WHY, BY1),
          ("sc_ashwallow", "burrow_r2"): ("MOD FAILURE", "MOD", ASH, BY2),
          ("sc_ashwallow", "burrow_r3"): ("MOD FAILURE", "MOD", ASH, BY2),
          ("sc_scorchfruit", "scorch_r2"): ("MOD FAILURE", "MOD", SCORCH, BY2),
          ("sc_fire_walks_with_wind", "wind_r2"): ("APPARATUS FAULT", "HARNESS", WIND, BY2),
-         ("sc_fire_walks_with_wind", None): ("APPARATUS FAULT", "HARNESS", WIND, BY2)}
+         ("sc_fire_walks_with_wind", None): ("APPARATUS FAULT", "HARNESS", WIND, BY2),
+         ("sc_fire_catches_and_runs", "fcr_c5"): ("APPARATUS FAULT", "SITE", FCR5, BY3)}
 MODFIX = {("sc_smoke_weather_chokes", "swc_w"): {"commit": "57744f672020", "unit": BY1,
               "red": {"cmd": CV + " swc_r3 smoke_weather_chokes --skip smoke_sky_reads_as_smoke smoke_mask_helps", "rc": 1, "on": "03f6cb6577b"},
               "green": {"cmd": CV + " swc_w smoke_weather_chokes --skip smoke_sky_reads_as_smoke", "rc": 0, "on": "baa256ee4ae2"}},
           ("sc_one_ash_one_smoke_harm", "oneash_w"): {"commit": "57744f672020", "unit": BY1,
               "red": {"cmd": CV + " oneash_r2 one_ash_one_smoke_harm", "rc": 1, "on": "03f6cb6577b"},
               "green": {"cmd": CV + " oneash_w one_ash_one_smoke_harm", "rc": 0, "on": "baa256ee4ae2"}}}
+# a written row's fields set again once (its spec entry carries the same): fcr_c8's repair readings name their evidence for
+# the repaired_check look's room, and repair_commit is the one sha the look's commit starts with
+AMEND = {("sc_fire_catches_and_runs", "fcr_c8"): {"repair_commit": "969a5bbb06", "repair.red.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c6_plant.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c6_plant.json',
+                                                  "repair.green.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c8.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/judges/fcr_c8.txt'}}
 rows = [json.loads(l) for l in open(rp) if l.strip()]
 n = m = 0
 for r in rows:
@@ -40,5 +51,12 @@ for r in rows:
         r["class"] = c; n += 1
     if k in MODFIX and r.get("verdict") == "PASS" and not r.get("mod_fix"):
         r["mod_fix"] = MODFIX[k]; m += 1
+    for key, val in AMEND.get(k, {}).items():
+        *path, leaf = key.split(".")
+        d = r
+        for part in path:
+            d = d.setdefault(part, {})
+        if d.get(leaf) != val:
+            d[leaf] = val; m += 1
 open(rp, "w").write("".join(json.dumps(r) + "\n" for r in rows))
 print("classed", n, "mod_fix added", m)
