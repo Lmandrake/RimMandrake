@@ -1421,6 +1421,24 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     Assert(init == scribe, f + ": the field ships " + init + " but a save without the row loads " + scribe);
                     Assert(HasWidget(src, f), f + ": no row on the settings screen (no checkbox or slider writes it)");
                 }
+                // inv_settings: "In the group 'Direct Sun', all shipped on", and the parasol, shade tent, shade grid and
+                // moving shade rows ship on. The field = Scribe check above is blind to a row shipped off in both
+                // (blind look LOOK-DirectSun-blind_round-1-387495: sandGlareEnabled and shadeHopEnabled planted off
+                // passed), so the shipped value of every such on/off row is pinned here.
+                {
+                    var shipOn = new List<string>();
+                    foreach (string f in GroupNames(src, "Direct Sun"))
+                    {
+                        if (System.Text.RegularExpressions.Regex.IsMatch(src, "public static bool " + f + "\\s*=")) shipOn.Add(f);
+                    }
+                    Assert(shipOn.Count > 0, "no on/off row read in the Direct Sun group (renamed? read the file; the check is blind to it)");
+                    shipOn.AddRange(new[] { "parasolShadeEnabled", "shadeTentEnabled", "shadeGridEnabled", "movingShadeEnabled" });
+                    foreach (string f in shipOn)
+                    {
+                        Assert(FieldInit(src, f) == "true", f + ": the row ships " + (FieldInit(src, f) ?? "no initialiser")
+                            + " (inv_settings: it ships on)");
+                    }
+                }
                 Assert(FieldInit(src, "decoyShadeEnabled") == "false", "the decoy tarp ships on (next version: off as shipped)");
                 Assert(FieldInit(src, "smokeHazeEffectsEnabled") == "false", "the smoke haze ships on (off until it is ruled on)");
                 Assert(FieldInit(src, "mountainShadeEnabled") == "true", "mountain shade ships off (R_new_rows: default on)");
