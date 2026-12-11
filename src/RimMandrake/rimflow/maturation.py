@@ -4681,7 +4681,7 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict
         out["overruled"] = {"state": out.get("state"), "why": list(out.get("why") or [])}
         out.update(state="met", asserted=CA.words(a), why=["the Blind challenge card is %s; the reading it overrules: "
                                                          "%s: %s" % (CA.words(a), out["overruled"]["state"],
-                                                                     "; ".join(out["overruled"]["why"][:3]) or "none")])
+                                                                     "; ".join(out["overruled"]["why"]) or "none")])
     return out
 
 
