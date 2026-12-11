@@ -5566,8 +5566,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     unit = (rec.get("units") or [{}])[-1].get("unit") if rc == 0 else None
     out = str(rec.get("launch_out") or "")
     if not unit and POOL_NO in out:     # no room for its clone: a wait for every member, no attempt
-        row.update(decision="pool_full", why="at launch of work bundle %s: %s" % (
-            rec.get("id"), _one(out[out.index(POOL_NO):], 300)))
+        why = "at launch of work bundle %s: %s" % (rec.get("id"), _one(out[out.index(POOL_NO):], 300))
+        row.update(decision="pool_full", why=why)
+        for member in rows:
+            if member["decision"] == "bundled" and member["item"] in b["members"]:
+                member.update(decision="pool_full", why=why)
         return
     for m in (rec.get("members") if unit else None) or b["members"]:
         s = sti.setdefault(m, {})

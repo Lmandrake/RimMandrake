@@ -231,6 +231,8 @@ def t_a_launch_refused_for_disk_room_is_a_wait():
         LD().launch_bundle_row(dict(CFG), st, row, items, NOW, None, rows=[row, other])
     chk(lambda: row["decision"] == "pool_full" and "POOL REFUSED" in row["why"],
         "a bundle launch the pool refused reads pool_full (%s: %s)" % (row["decision"], str(row.get("why"))[:100]))
+    chk(lambda: other["decision"] == "pool_full" and "POOL REFUSED" in other.get("why", "")
+        and not other.get("need"), "a bundle member waits for pool room too (%s)" % other)
     chk(lambda: not any((st["items"].get(m) or {}).get("attempts") for m in "AB"),
         "and writes no attempt on any member")
     # planted: any other launch failure still counts as never started

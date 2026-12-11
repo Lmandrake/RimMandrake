@@ -109,6 +109,23 @@ def t_compute_live_count_sums_machine_rooms_and_stored_fields_stay():
     assert res0["max_live"] == 0 and res0["limiting_factor"] == "load", res0
 
 
+def t_timed_pass_reads_remote_load_before_computing_the_cap():
+    import probe_result as PR
+    import selftest_mod_live_count as T
+
+    plan = T._make_plan(steven_line=10.0)
+    frame = T._make_frame(steven_left=90.0, steven_reset=T.RESET_15H, system_reset=T.RESET_15H,
+                          load=20.13, ncpu=14)
+    mat = T._mat_reading({"A": {"decision": "slots_full", "owed": "build", "live": []}})
+    # Exercise the live gathering branch with a fake probe and no state writes.
+    with patch.dict(os.environ), patch.object(MLC._ml(), "lane_cfg", return_value={"hosts": {STEVE: {}}}), \
+            patch.object(LD, "host_load", return_value=PR.value({"load": 2.5, "cores": 18})):
+        os.environ.pop("RM_UNDER_SELFTEST", None)
+        res = MLC.timed_pass(plan=plan, frame=frame, mat_reading=mat, demand_reading={}, out_dir=HERE,
+                             ceiling=4, fallback_max_live=2, now=T.NOW, dry=True, **KW)
+    assert res["max_live"] > 0 and res["load"]["machines"][STEVE]["load"] == 2.5, res
+
+
 def t_other_line_texts_state_load_per_cpu_first():
     why = LD.machine_load({"machine_load_per_core": 1.25}, 20.13, 14)[1]
     assert why.startswith("1.44 per CPU (load 20.13, 14 CPUs)"), why
@@ -131,7 +148,8 @@ TESTS = [t_per_cpu_text_states_load_per_cpu_first, t_an_over_line_machine_does_n
          t_room_of_two_machines_adds, t_every_machine_over_its_line_is_a_hard_stop,
          t_an_unreadable_machine_gives_no_room_and_is_named,
          t_why_lines_state_load_per_cpu_first_then_the_raw_load_in_brackets,
-         t_compute_live_count_sums_machine_rooms_and_stored_fields_stay, t_other_line_texts_state_load_per_cpu_first]
+         t_compute_live_count_sums_machine_rooms_and_stored_fields_stay, t_timed_pass_reads_remote_load_before_computing_the_cap,
+         t_other_line_texts_state_load_per_cpu_first]
 
 
 def main():

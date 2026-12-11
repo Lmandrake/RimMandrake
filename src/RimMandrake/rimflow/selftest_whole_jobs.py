@@ -58,6 +58,12 @@ def t_whole_send_uses_measured_room_and_ticket_order():
             with patch.dict(item, change):
                 reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
                 assert reply["decision"] == "refused" and phrase in reply["why"], reply
+        missing = "Codex CLI or Dispatch door is missing"
+        no_codex = dict(fx, whole_room=lambda host, provider: {
+            "load": 2, "cores": 18, "why": missing, "missing_provider": True,
+        })
+        reply = CL.send(ITEM, provider="codex", host=WR.STEVE, cfg=cfg, fx=no_codex, now=NOW, routed=True)
+        assert reply["decision"] == "refused" and missing in reply["why"] and not calls, (reply, calls)
         assert not calls
         reply = CL.send(ITEM, cfg=cfg, fx=fx, now=NOW, routed=True)
         assert reply["decision"] == "queued" and reply["host"] == WR.STEVE, reply
