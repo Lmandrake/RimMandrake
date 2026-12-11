@@ -8922,3 +8922,31 @@ Outcome: CLEAN
 - what: Read both selftest files whole alongside their boundary pages (`design/specs/2026-11-23-list-dispatch/boundary.md` + `polish.md`, `design/specs/2026-12-01-whole-job-routing/boundary.md`), `whole_jobs.py` (`record_end`), `run_end_class.py`, and `route_journal.py`. Verified `boundary_check.py` covers `77 of 77` promises on `2026-11-23-list-dispatch/boundary.md` (RC=0) and `26 of 26` promises on `2026-12-01-whole-job-routing/boundary.md` (RC=0). Verified `selftest_list_dispatch.py` passes (`PASS (0 fail)`, RC=0) and `selftest_whole_jobs.py` passes all 27 checks (RC=0), with live ledger/store/dispatcher/handoff/run-end-class/route-journal writes isolated or guarded under test. Marked both clean at `0a2f6f82954`.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE run-end-wake-result-selftest (1 file)   Thu Dec 10 21:08:54 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_end_wake_result.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_run_end_wake_result.py` whole alongside `design/specs/2026-11-23-wake-carries-result/boundary.md`, `polish.md`, and `run_end_wake.py` (`_read_new_log_lines`, `LOG_LINES_MAX`). Verified `boundary_check.py` covers `10 of 10` promises (RC=0) and `selftest_run_end_wake_result.py` passes `PASS 69/69` (RC=0), including replace-preserving-old-text cursor behavior (3c) and `LOG_LINES_MAX` lost-cursor capping (3d), with state/log/config isolated in a temp dir. Marked `src/RimMandrake/rimflow/selftest_run_end_wake_result.py` clean at `332985711a8`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE boundary-pages-batch (3 files)   Thu Dec 10 21:08:54 PST 2026
+- files: design/specs/2026-12-02-noon-holds-off/boundary.md, design/specs/2026-12-10-bridge-server-wait/boundary.md, design/specs/2026-12-10-who-starts-next/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole and verified every referenced `Code:` and `Tests:` path exists on disk (`MISSING: []`). Verified `boundary_check.py` and matching selftests for each: `2026-12-02-noon-holds-off/boundary.md` (`13 of 13` promises covered, `selftest_one_mod_rule.py` `0 failure(s)`, RC=0), `2026-12-10-bridge-server-wait/boundary.md` (`5 of 5` promises covered, `selftest_rimbridge_server_wait.py` `all ok`, `selftest_rimbridge_call_limit.py` `all ok`, RC=0), and `2026-12-10-who-starts-next/boundary.md` (`18 of 18` promises covered, `selftest_waiting_starts.py` `PASS: 26`, RC=0). Marked all three clean at `332985711a8`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE json-pipeline-batch (5 files)   Thu Dec 10 21:10:26 PST 2026
+- files: infrastructure/state/judge_calibration/coverage_judge.json, src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_certificate_reads_suffix.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_dispatch_driver_place_and_moot_repair.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_load_per_cpu.py.json
+- result: CLEAN
+- what: Read all five JSON files whole alongside `design/specs/2026-12-04-tests-name-their-part/boundary.md` and the three referenced selftest `.py` files (`selftest_certificate_reads_suffix.py`, `selftest_dispatch_driver_place_and_moot_repair.py`, `selftest_load_per_cpu.py`). Verified `coverage_judge.json` keeps its narrowed `brief` list, both-ways `cases`/`planted` set, and earned `CALIBRATED` status/hash alongside its no-verdict `last_attempt` (`selftest_judge_calibration.py` PASS, `selftest_calibration_rows_current.py` ALL PASS, `refusal_contract.py calibrate --no-run` RC=0). Verified `failure_counter_list.json` (`selftest_failure_counter_lint.py` OK, 0 findings). Verified all three `pipeline_tests.d/tests/*.json` rows (`selftest_shared_lists.py` ALL PASS, `tests_name_their_part.py file` and `check` 0 refused, all referenced test/input paths exist, and all three selftests pass: `CERT_READS_SUFFIX: PASS`, `ALL PASS`, `ALL 9 PASSED`). Marked all five clean at `332985711a8` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
