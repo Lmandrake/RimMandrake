@@ -111,6 +111,7 @@ def one(root, trace, profile=0):
     t0 = time.time()
     import maturation_dispatch as MD
     import model
+    import ledger_index as LI
     import maturation_now as MN
     import maturation as M
     import fleet_mods as FM
@@ -155,7 +156,7 @@ def one(root, trace, profile=0):
             "peak_traced_mb": round(peak, 1) if peak is not None else None,
             "maxrss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1),
             "paths": len(opens), "opens": sum(opens.values()), "mb_opened": round(sum(mb.values()), 1),
-            **rr.ledger(model.ledger_files()),
+            **rr.ledger(model.ledger_files(LI.head_path(root))),
             "calls": counts, "call_s": {k: round(v, 2) for k, v in secs.items()},
             "subprocesses": len(procs), "subprocess_heads": collections.Counter(procs).most_common(8),
             "files": sorted(([p, opens[p], round(mb[p], 1)] for p in opens), key=lambda x: -x[2]),

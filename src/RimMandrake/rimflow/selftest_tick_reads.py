@@ -16,6 +16,7 @@ import random
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -170,6 +171,100 @@ def t_instrument_counts_opens_and_scans():
         check(rr.ledger([a, b, c])["ledger_scans_min"] == 0, "a ledger file never opened means no whole scan")
         rr.hook("subprocess.Popen", ("git", ["git", "rev-parse", "HEAD", "--x"], None, None))
         check(rr.procs == ["git rev-parse HEAD"], "subprocess heads recorded: %s" % rr.procs)
+
+
+def t_instrument_counts_selected_clone():
+    import maturation_dispatch as MD
+
+    with tempfile.TemporaryDirectory() as root:
+        base = write_ledger(root, {"events.jsonl": [], "events/BENCH.jsonl": []})
+        head = os.path.join(base, "events.jsonl")
+        files = model.ledger_files(head)
+
+        def dry_tick(selected, cfg, apply):
+            assert selected == root and not apply
+            for path in files:
+                audit.call_args.args[0]("open", (path, "r", os.O_RDONLY))
+            return {}
+
+        with patch.object(sys, "addaudithook") as audit, patch.object(TR, "_wrap"), \
+                patch.object(MD, "load_cfg", return_value={}), patch.object(MD, "tick", side_effect=dry_tick), \
+                patch.object(model, "EVENTS", os.path.join(root, "other", "events.jsonl")):
+            result = TR.one(root, False)
+        check(result["ledger_files"] == 2 and result["ledger_opens"] == 2 and result["ledger_scans_min"] == 1,
+              "the instrument counts ledger scans of the selected clone")
+
+
+def t_known_items_keeps_line_scan_selection():
+    import helper_checkpoint as HC
+
+    with tempfile.TemporaryDirectory() as root:
+        write_ledger(root, {"events/BENCH.jsonl": [
+            '{"event": "file", "id": "KNOWN_NORMAL_ITEM"}',
+            '{"event":\t"file", "id": "KNOWN_TAB_ITEM"}',
+        ]})
+        expected = HC.known_items(root)
+        check(expected == {"KNOWN_NORMAL_ITEM"} and in_scope(lambda: HC.known_items(root)) == expected,
+              "known items use the same event filter in and out of a tick")
+
+
+def t_kept_ledger_checks_unterminated_line():
+    with tempfile.TemporaryDirectory() as root:
+        base = write_ledger(root, {"events/BENCH.jsonl": ['{"event":"file","id":"FIRST_FILE_ITEM"}']})
+        path = os.path.join(base, "events", "BENCH.jsonl")
+
+        def write_last(title, suffix=b""):
+            with open(path, "ab") as f:
+                f.write(json.dumps({"event": "file", "id": "LAST_FILE_ITEM", "title": title}).encode() + suffix)
+
+        write_last("Old")
+        initial, _ = LI._record(path, None, False)
+        prefix = initial["upto"]
+
+        def replace_last(prior, title, suffix=b""):
+            with open(path, "r+b") as f:
+                f.truncate(prefix)
+            write_last(title, suffix)
+            st = os.stat(path)
+            os.utime(path, ns=(st.st_atime_ns, prior["mtime_ns"] + 1_000_000_000))
+            return LI._record(path, prior, False)
+
+        edited, how = replace_last(initial, "New")
+        check(how == "whole" and edited["rest"]["slim"][0][1]["title"] == "New",
+              "an in-place edit to the unterminated line parses the whole shard")
+        _, how = replace_last(edited, "Alt", b"\n")
+        check(how == "whole", "a shard that grew with changed unterminated bytes parses whole")
+        prior, _ = LI._record(path, None, False)
+        write_last("App")
+        prior, _ = LI._record(path, prior, False)
+        with open(path, "ab") as f:
+            f.write(b"\n")
+        completed, how = LI._record(path, prior, False)
+        check(how == "tail" and completed["done"]["slim"][-1][1]["title"] == "App",
+              "an append can complete the unchanged unterminated line")
+
+
+def t_kept_save_recovers_malformed_entry():
+    import pickle
+
+    with tempfile.TemporaryDirectory() as root:
+        save = os.path.join(root, "test.rws")
+        store = os.path.join(root, "saves.pickle")
+        with open(save, "w", encoding="utf-8") as f:
+            f.write("current")
+        with open(store, "wb") as f:
+            pickle.dump({save: ()}, f)
+
+        def read_save():
+            with open(save, encoding="utf-8") as f:
+                return f.read()
+
+        try:
+            with TS.scope(kept_dir=root):
+                got = TS.across("saves", save, read_save)
+        except IndexError:
+            got = None
+        check(got == "current", "an unreadable save cache entry is made again")
 
 
 def compare_questions(root, label, id_sets, mods=("FlowWorks",)):
@@ -587,6 +682,10 @@ def main(argv=None):
     ap.add_argument("--ledger", help="also compare on a frozen copy of this clone's ledger")
     o = ap.parse_args(argv)
     t_instrument_counts_opens_and_scans()
+    t_instrument_counts_selected_clone()
+    t_known_items_keeps_line_scan_selection()
+    t_kept_ledger_checks_unterminated_line()
+    t_kept_save_recovers_malformed_entry()
     t_ledger_questions_from_one_index()
     t_ledger_read_and_replayed_once()
     t_kept_value_checked_against_its_source()

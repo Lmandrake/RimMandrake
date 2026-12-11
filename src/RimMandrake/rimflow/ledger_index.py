@@ -11,7 +11,7 @@ instead: each file of the ledger parsed once, kept as its SLIM events (only the 
 read, in file order), the set of ids it names, and the items it files.
 
 Kept across ticks (tick_scope.kept_dir(), one file per clone): each file's record carries what it was made from, its
-size, modification time, the offset of its last complete line and a hash of the bytes before that offset. A file with
+size, modification time, the offset of its last complete line and a hash of all the bytes read. A file with
 the same size and time is not read again; a file that grew and whose old bytes hash the same has only its new tail
 parsed (the ledger is append-only); any other file is parsed whole. A record that cannot be read is made again.
 
@@ -27,7 +27,7 @@ import re
 
 import tick_scope as TS
 
-FORMAT = 2      # a change to what a record holds raises this: a record of another format is made again
+FORMAT = 3      # a change to what a record holds raises this: a record of another format is made again
 MARKS = ("LEFT OPEN:", "TESTPILOT_SAT")
 VERBS = frozenset(("close", "drop", "supersede", "live", "verify", "implemented", "file", "spawn", "needs", "home",
                    "wait", "unwait"))
@@ -74,6 +74,12 @@ def _slim(e):
     return out
 
 
+def known_item_line(line):
+    """Match the file and spawn lines selected by the legacy known-items scan."""
+    squeezed = line.replace(" ", "")
+    return '"event":"file"' in squeezed or '"event":"spawn"' in squeezed
+
+
 def _parse(data, head, base=0):
     """-> part {"slim": [(n, event)], "first": {id: n}, "known": set, "head_ids": set} of these bytes, read as open()
     reads text (utf-8, universal newlines; a bad byte raises UnicodeDecodeError, as the scans do). n is the line's
@@ -92,9 +98,9 @@ def _parse(data, head, base=0):
         i = e.get("id")
         if i is not None and i not in first:
             first[i] = n
-        if e.get("event") == "file" and e.get("id"):
+        if e.get("event") == "file" and e.get("id") and known_item_line(ln):
             known.add(e["id"])
-        elif e.get("event") == "spawn" and e.get("name"):
+        elif e.get("event") == "spawn" and e.get("name") and known_item_line(ln):
             known.add(e["name"])
         s = _slim(e)
         if s is not None:
@@ -122,14 +128,14 @@ def _record(path, old, head):
     with open(path, "rb") as f:
         data = f.read()
     upto = data.rfind(b"\n") + 1
-    if old and old.get("format") == FORMAT and 0 < old.get("upto", 0) <= upto and \
-            _digest(data[:old["upto"]]) == old.get("hash"):
+    if old and old.get("format") == FORMAT and len(data) > old["size"] and old["upto"] <= upto and \
+            _digest(data[:old["size"]]) == old.get("hash"):
         done = _join(old["done"], _parse(data[old["upto"]:upto], head, old["done"]["lines"]))
         how = "tail"
     else:
         done = _parse(data[:upto], head)
         how = "whole"
-    rec = {"format": FORMAT, "size": len(data), "mtime_ns": st.st_mtime_ns, "upto": upto, "hash": _digest(data[:upto]),
+    rec = {"format": FORMAT, "size": len(data), "mtime_ns": st.st_mtime_ns, "upto": upto, "hash": _digest(data),
            "done": done, "rest": _parse(data[upto:], head, done["lines"])}
     if len(data) != st.st_size:     # the file moved while it was read: its time is not the one read, never kept
         rec["mtime_ns"] = None

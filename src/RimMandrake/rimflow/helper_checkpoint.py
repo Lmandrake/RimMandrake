@@ -88,10 +88,10 @@ def known_items(repo=REPO):
     `events.jsonl` an old item is filed in, and the shards). A cheap line filter stands in for model.read(), which would
     parse and order all of it at each launch. The instrument: a set of 0 means blind. Inside a tick scope the ledger's
     one index answers (ledger_index.py; design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+    import ledger_index as LI
     import tick_scope as TS
     if TS.active():
         try:
-            import ledger_index as LI
             return LI.index(repo).known()
         except (OSError, UnicodeDecodeError):
             pass    # the line filter below reads what it can, as it always did
@@ -100,8 +100,7 @@ def known_items(repo=REPO):
         try:
             with open(path, encoding="utf-8", errors="replace") as f:
                 for line in f:
-                    squeezed = line.replace(" ", "")
-                    if '"event":"file"' not in squeezed and '"event":"spawn"' not in squeezed:
+                    if not LI.known_item_line(line):
                         continue
                     try:
                         ev = json.loads(line)

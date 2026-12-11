@@ -109,7 +109,7 @@ def across(name, path, make):
     except Exception:       # noqa: BLE001  a kept record that cannot be read is made again, never trusted
         got = {}
     hit = got.get(path)
-    if hit is not None and hit[0] == st:
+    if isinstance(hit, tuple) and len(hit) == 2 and hit[0] == st:
         return hit[1]
     v = make()
     got[path] = (st, v)
