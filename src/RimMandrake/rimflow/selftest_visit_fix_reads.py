@@ -273,6 +273,10 @@ class VisitReads(unittest.TestCase):
         self.assertEqual(calls[0][-1], 'hook')
         self.assertNotIn('--provider', calls[1])
         self.assertIn('--publish', calls[1])
+        # The filing names its seat: the visit driver's service sets no RIMFLOW_SEAT, and cli.py refuses a filing
+        # with no seat ('I cannot tell which seat I am'), so no read was ever queued (Pyrelands visit 1, 2026-12-10).
+        self.assertIn('--seat', calls[1])
+        self.assertEqual(calls[1][calls[1].index('--seat') + 1], 'BENCH')
         with patch.object(M, '_not_own_repo', return_value=None), patch.object(model, 'read', return_value=[]), \
              patch.object(model, 'replay', return_value=SimpleNamespace(items={job['item']:object()})), patch.object(V, 'offers', return_value=[job]):
             self.assertEqual(V.enqueue('/fixture', 'WMod', 1, run=run), [])

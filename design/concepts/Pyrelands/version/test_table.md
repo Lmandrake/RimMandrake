@@ -16,7 +16,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 
 | bar | from | proves at | decides | supports | runnable today |
 |---|---|---|---|---|---|
-| `burn_line_walks` | tree | 6 | sc_burn_line_walks | T_FUZZ, T_BURN_ECOLOGY, T_BURN_LANES, LOOK_STAGE8 | all |
+| `burn_line_walks` | tree | 6 | sc_burn_line_walks, T_BURN_ECOLOGY | T_FUZZ, T_BURN_LANES, LOOK_STAGE8 | all |
 | `ash_ground_and_blowing_ash` | tree | 6 | sc_fire_dusts_ash | T_LINT, T_FUZZ, T_TRACKS, P_ambient_ash_drift | all |
 | `ash_fertile_when_watered` | tree | 6 | sc_ash_watered | T_FUZZ | all |
 | `fresh_burn_compounds_with_black_rain` | tree | 6 | sc_burn_compounds | T_FUZZ, T_ASH_PROBE_OFFLINE | all |

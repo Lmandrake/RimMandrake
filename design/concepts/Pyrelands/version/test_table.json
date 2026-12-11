@@ -116,12 +116,21 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
-   "observes": "the burn as one whole-map system over a season with the sky free (the whole-map model pyre_burn_sim.py, checked against the visit-1 walk saves): a lit line crosses the map and never widens, never a flood, the carpet stays, never out for long, the everyday line does not call black rain, black rain puts a pad fire out; red on vanilla even spread and on a fire that lights two cells; the model wind step equals RM_BurnKernel.WindProbes",
+   "observes": "the burn as one whole-map system: sections 1-3 on pyre_burn_sim.py (vanilla Fire and the retired carry, checked against the visit-1 walk saves): a lit line crosses the map and never widens, a fresh scar does not carry it, black rain puts a pad fire out; section 4 on pyre_burn_rain_sim.py (Ignition 0.3.0's edge kernel, its travel constants equal RM_FireEdgeKernel.TravelTicks, and the Burn's own rain, its constants equal the mod's), calibrated on Pyrelands 0.3.0 visit 1's readings (burnrain_s3, burn_line_g7, burn_line_f1): with the rain off the Burn floods (red control); with the rain at the shipped hours never a flood at any day end of 1-4 (two_readings against the rain-off arm, and at most half), never out for long, the carpet stays (Conductor's call 2 on sc_burn_line_walks, 2026-12-11)",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs",
     "src/RimMandrake/Pyrelands/pyre_burn_sim.py",
     "src/RimMandrake/Pyrelands/testdata/pyre_walk_visit1.npz",
-    "src/RimMandrake/Pyrelands/Source/SelfTest/Fuzz/PyrelandsFuzz.cs"
+    "src/RimMandrake/Pyrelands/Source/SelfTest/Fuzz/PyrelandsFuzz.cs",
+    "src/RimMandrake/Pyrelands/pyre_burn_rain_sim.py",
+    "src/RimMandrake/Pyrelands/Source/PyrelandsBurnRain.cs",
+    "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+    "src/RimMandrake/Pyrelands/Defs/WeatherDefs/BlackRain.xml",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_FireEdgeKernel.cs",
+    "design/specs/2026-12-01-ignition-engine-proof/sim/kernel.py",
+    "design/specs/2026-12-01-ignition-engine-proof/sim/model.py",
+    "design/specs/2026-12-01-ignition-engine-proof/sim/embers.py",
+    "src/RimMandrake/Utils/two_readings.py"
    ],
    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
    "runs_today": {
@@ -134,7 +143,8 @@
     "build": "b4e727a86616400a7f10",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
     "margins": []
-   }
+   },
+   "changed_in_0_3_0": "section 4 (the Burn on Ignition's moving fire with the Burn's rain) replaces the season rows of the retired carry and decides burn_line_walks' flood and 'never out for long' clauses (Conductor's call 2, 2026-12-11, RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_ONE_FAILURES_BACK_RUN_THREE)"
   },
   "T_BURN_LANES": {
    "id": "T_BURN_LANES",
@@ -2292,16 +2302,18 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_burn_line_walks"
+    "sc_burn_line_walks",
+    "T_BURN_ECOLOGY"
    ],
    "supports": [
     "T_FUZZ",
-    "T_BURN_ECOLOGY",
     "T_BURN_LANES",
     "LOOK_STAGE8"
    ],
    "held": [],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_BURN_ECOLOGY"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,

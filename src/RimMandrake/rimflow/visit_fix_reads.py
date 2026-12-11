@@ -80,8 +80,10 @@ def enqueue(root, mod, visit, run=subprocess.run):
     for job in offers(root, mod, visit):
         if job['item'] in known:
             continue
+        # --seat: the program files on BENCH's behalf; a driver's service sets no RIMFLOW_SEAT and cli.py refuses a
+        # filing that names no seat (Pyrelands visit 1, 2026-12-10: no fix read was ever queued).
         cmd = [sys.executable, str(ROOT / 'src/RimMandrake/rimflow/cli.py'), 'file', job['item'],
-               '--for', 'BENCH', '--kind', 'fix', '--needs', 'offline', '--title', job['title'],
+               '--for', 'BENCH', '--seat', 'BENCH', '--kind', 'fix', '--needs', 'offline', '--title', job['title'],
                '--effect', job['effect'], '--spec', 'design/specs/2026-12-10-visit-fix-reads/boundary.md',
                '--independent', 'The read holds the pass tag and runs beside the visit; no preceding job must end.',
                '--why', 'The recorded visit fix owes one independent read beside the visit.', '--publish']
