@@ -15214,3 +15214,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_UNSTICK_UNCLAIMED_ETBS_JTIY","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:05Z","tsn":1796966345896769834}
 {"seat":"RUNNER","event":"live","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:15Z","tsn":1796966355996684722}
 {"seat":"RUNNER","event":"live","id":"OPS_TIMER_REPAIR_PRXC_XKGA","result":"kept","detail":"sweep: running again","ts":"2026-12-11T05:19:27Z","tsn":1796966367713965651}
+{"seat":"RUNNER","event":"note","id":"STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ_R2","text":"steward: SteveDesktop lane proven again: job J20261211T041841Z-1390cc DONE with its canary on at 2026-12-11T05:20:25Z, after READY since 2026-12-11T04:19:06Z (48 min unowned, 61 min impact)","ts":"2026-12-11T05:21:08Z","tsn":1796966468161790491}
