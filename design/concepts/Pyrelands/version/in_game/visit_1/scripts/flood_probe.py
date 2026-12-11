@@ -20,7 +20,8 @@ ASH_FIELD = "RimMandrake.Pyrelands.MapComponent_PyrelandsAshField"
 PADS = "60,60;60,190;190,190;190,60;60,125;190,125;125,30;30,100;220,100;220,160"   # validation.FIRE_PADS
 GROUND = 42552                                                                          # burn_line_c2 groundCells
 CASES = {"base": ({}, {}), "windoff": ({}, {"windEnabled": False}), "pacemin": ({}, {"firePace": 0.25}),
-         "noclock": ({"fireClockEnabled": False}, {}), "movingoff": ({}, {"movingFireEnabled": False})}
+         "noclock": ({"fireClockEnabled": False}, {}), "movingoff": ({}, {"movingFireEnabled": False}),
+         "weatherfree": ({}, {}), "storyteller": ({}, {})}   # weatherfree: the site's Clear lock taken off, the biome's own weather decider runs
 case = os.environ.get("FLOOD_CASE", "base")
 pyre_change, ign_change = CASES[case]
 B = RM.LiveBridge(); c = B.call
@@ -40,7 +41,9 @@ def tick():
 def read(label):
     f = c("jawa/list_things", defName="Fire", limit=1)
     n = c("jawa/static_call", type=ASH_FIELD, method="CountBurnedOutside", args="%s|18" % PADS).get("result")
+    wx = c("jawa/weather_get") if hasattr(c, "__call__") else {}
     row = {"at": label, "tick": tick(), "fires": f.get("countMatched"), "burned": n,
+           "weather": ((wx or {}).get("weather") or {}).get("current") if isinstance((wx or {}).get("weather"), dict) else (wx or {}).get("current"),
            "share": round(int(str(n).strip()) / float(GROUND), 4) if str(n).strip().lstrip("-").isdigit() else None}
     out["reads"].append(row)
     print(json.dumps(row), flush=True)
@@ -61,6 +64,11 @@ try:
         out["set"][k] = setf(PYRE, k, v)
     for k, v in ign_change.items():
         out["set"][k] = setf(IGN, k, v)
+    if case == "storyteller":   # the site's Tutor storyteller holds every roll at Clear (TutorSystem.TutorialMode)
+        out["storyteller"] = c("jawa/storyteller_swap", storytellerDef="Cassandra", difficultyDef="Peaceful")
+    if case in ("weatherfree", "storyteller"):   # the staged Clear (commonality 0 in this biome, duration up to 160,000) handed back:
+        out["unlock"] = c("jawa/weather_set", unlock=True)          # no lock, and the decider's own roll now
+        out["roll"] = c("jawa/weather_roll_next")
     read("start")
     t0 = time.time()
     start = tick()

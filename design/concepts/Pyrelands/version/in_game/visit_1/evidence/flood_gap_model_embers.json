@@ -1,0 +1,103 @@
+{
+ "base": {
+  "calm": {
+   "fuelCells": 54063,
+   "lit": 28,
+   "shares": [
+    0.724,
+    0.999
+   ],
+   "worst": 0.999,
+   "pass": false
+  },
+  "ordinary wind": {
+   "fuelCells": 54063,
+   "lit": 28,
+   "shares": [
+    0.999
+   ],
+   "worst": 0.999,
+   "pass": false
+  }
+ },
+ "bands_2_40": {
+  "calm": {
+   "fuelCells": 48209,
+   "lit": 28,
+   "shares": [
+    0.036
+   ],
+   "worst": 0.036,
+   "pass": true
+  },
+  "ordinary wind": {
+   "fuelCells": 48209,
+   "lit": 28,
+   "shares": [
+    0.036
+   ],
+   "worst": 0.036,
+   "pass": true
+  }
+ },
+ "bands_2_100": {
+  "calm": {
+   "fuelCells": 51420,
+   "lit": 28,
+   "shares": [
+    0.168
+   ],
+   "worst": 0.168,
+   "pass": true
+  },
+  "ordinary wind": {
+   "fuelCells": 51420,
+   "lit": 28,
+   "shares": [
+    0.168
+   ],
+   "worst": 0.168,
+   "pass": true
+  }
+ },
+ "bands_1_100": {
+  "calm": {
+   "fuelCells": 52735,
+   "lit": 28,
+   "shares": [
+    0.168
+   ],
+   "worst": 0.168,
+   "pass": true
+  },
+  "ordinary wind": {
+   "fuelCells": 52735,
+   "lit": 28,
+   "shares": [
+    0.168
+   ],
+   "worst": 0.168,
+   "pass": true
+  }
+ },
+ "bands_3_100": {
+  "calm": {
+   "fuelCells": 50113,
+   "lit": 28,
+   "shares": [
+    0.167
+   ],
+   "worst": 0.167,
+   "pass": true
+  },
+  "ordinary wind": {
+   "fuelCells": 50113,
+   "lit": 28,
+   "shares": [
+    0.167
+   ],
+   "worst": 0.167,
+   "pass": true
+  }
+ }
+}

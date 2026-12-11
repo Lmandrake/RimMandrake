@@ -809,6 +809,9 @@ def main(argv=None):
     ap.add_argument("--map-id", type=int, help="--reload-only: the site's map id (found by tile when omitted)")
     ap.add_argument("--tag", help="fixture name suffix for a rebuild whose Pyrelands def fingerprint is unchanged "
                                   "(e.g. 'anima0' after the MandrakePatches anima block); --reload-only needs it too")
+    ap.add_argument("--ignore-mods", action="store_true",
+                    help="--reload-only: load past the save.missing_mods pre-check (a check whose tier lacks some of the "
+                         "fixture's mods, as reload_fixture's ignore_mods does for a registered site)")
     a = ap.parse_args(argv)
     if a.plan or a.site is None:
         print(STEPS)
@@ -824,7 +827,7 @@ def main(argv=None):
             ap.error("--reload-only needs --tile")
         name = fixture_name(a.site, a.fingerprint, a.temp, a.tag)
         with s:
-            mi = reload_fixture(s, name, a.tile, map_id=a.map_id)
+            mi = reload_fixture(s, name, a.tile, map_id=a.map_id, ignore_mods=a.ignore_mods)
         print("reloaded %s: map %s tile %s %s outdoor %s -- now run gate B" % (
             name, mi.get("mapId"), mi.get("tile"), mi.get("mapBiome"), mi.get("outdoorTempNow")))
         return 0

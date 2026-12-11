@@ -903,6 +903,33 @@ def test_burn_line_shelter_sealed_2026_12_10():
     body = src[src.index("def _r6_burn_line("):src.index("PLANT_FRONT_OUT_ENV = ")]
     check("burn_line shelters the colony before the front is re-armed",
           body.index("_r6_shelter(t)") < body.index("method=\"RearmOpeningFront\""))
+    share = src[src.index('with _comp(t, "burn_line_burned_share")'):src.index("    _burn_line_off_control(t)\n\n\nPLANT_FRONT_OUT_ENV")]
+    check("burn_line: the wind-on arm's days run on the biome's own weather, unless the planted state holds Clear",
+          share.index("_r6_natural_weather(t)") < share.index('_r6_share_days(t, ground, "on"')
+          and share.index("if planted:") < share.index("_r6_natural_weather(t)"))
+    check("burn_line: the wind-off control reloads the start save (made under the site's held Clear) before its days",
+          share.index("_load_site_save(t, R6_SHARE_SAVE)") < share.index('_r6_share_days(t, ground, "off"'))
+    calls = []
+
+    class _T(object):
+        session = object()
+        upstream_failed = False
+
+        def bridge_call(self, tool, **kw):
+            calls.append(tool)
+            if tool == "jawa/storyteller_swap":
+                return {"after": {"storytellerDef": kw["storytellerDef"]}}
+            if tool == "jawa/weather_roll_next":
+                return {"after": {"weather": "RM_FE_Weather_AshDrift"}, "lockedTo": None}
+            return {"success": True}
+    keep = v._live, v._note
+    v._live, v._note = (lambda t: True), (lambda t, a, b: None)
+    try:
+        got = v._r6_natural_weather(_T())
+    finally:
+        v._live, v._note = keep
+    check("handback: storyteller swapped, lock removed, the decider rolls, in that order",
+          calls == ["jawa/storyteller_swap", "jawa/weather_set", "jawa/weather_roll_next"] and got["roll"]["weather"], calls)
 
 
 def test_r6_shelter_walk_fits_client_timeout_2026_12_10():

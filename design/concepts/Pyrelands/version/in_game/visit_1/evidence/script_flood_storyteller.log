@@ -1,0 +1,17 @@
+{"at": "extinguished", "tick": 681501, "fires": 0, "burned": "0", "weather": "Clear", "share": 0.0}
+{"at": "start", "tick": 681861, "fires": 78, "burned": "622", "weather": "RM_FE_Weather_AshDrift", "share": 0.0146}
+{"at": "+5000", "tick": 686861, "fires": 849, "burned": "1580", "weather": "RM_FE_Weather_AshDrift", "share": 0.0371}
+{"at": "+10000", "tick": 691861, "fires": 1069, "burned": "3510", "weather": "RM_FE_Weather_AshDrift", "share": 0.0825}
+{"at": "+15000", "tick": 696861, "fires": 2, "burned": "5403", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+20000", "tick": 701861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+25000", "tick": 706861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+30000", "tick": 711861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+35000", "tick": 716861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+40000", "tick": 721861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshFall", "share": 0.127}
+{"at": "+45000", "tick": 726861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshDrift", "share": 0.127}
+{"at": "+50000", "tick": 731861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshDrift", "share": 0.127}
+{"at": "+55000", "tick": 736861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshDrift", "share": 0.127}
+{"at": "+60000", "tick": 741861, "fires": 0, "burned": "5404", "weather": "RM_FE_Weather_AshDrift", "share": 0.127}
+RESULT storyteller: share 0.127 at +60000, fires 0
+[bridge split] 192.1 s wall: load 0.0 / ticks 186.7 / reads 0.3 / other 2.6 / outside calls 2.5 s
+[bridge split] WARN 76 calls of jawa/read_paths (0.6 s): batch them

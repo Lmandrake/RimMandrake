@@ -6250,7 +6250,33 @@ R6_SHELTER_MEALS = 60            # MealSurvivalPack: two colonists for two arms 
 R6_SHELTER_WALK_CALL_S = 20      # HARNESS_REPAIR_CAUSE_DE655A6A: one order_pawn wait, under rimbridge_client's 30 s read limit
 R6_SHELTER_WALK_TICKS = 1000     # ~16.7 s at Normal speed (60 TPS): returns inside R6_SHELTER_WALK_CALL_S instead of cutting the socket
 R6_SHELTER_WALK_TRIES = 8        # bounded short walks (~8,000 ticks / 160 s) before an absent pawn makes the row UNMEASURED
-PLANT_SHARE_FLOOD_ENV = "PYRE_PLANT_SHARE_FLOOD"   # planted state: the wind-on arm also runs with movingFireEnabled off
+PLANT_SHARE_FLOOD_ENV = "PYRE_PLANT_SHARE_FLOOD"   # planted state: the wind-on arm keeps the site's held Clear
+# SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchSmall): the site's quiet profile sets the storyteller Tutor, and
+# WeatherDecider.ChooseNextWeather returns Clear whenever TutorSystem.TutorialMode is on, so a staged site's weather is
+# Clear forever (Clear is weight 0 in the Pyrelands table, duration up to 160,000 ticks). The biome ends a big fire with
+# its own weather (black rain x15 while a large fire burns, re-rolled 4x faster): burn_line_c2's wind-on arm burned 0.81
+# by day 1 with that held off; one-day probe with the storyteller Cassandra/Peaceful and the decider's own roll
+# (evidence/flood_storyteller.json): ash drift -> ash fall, 1,069 fires to 2 by +15,000 ticks, 0.127 burned at the day.
+R6_WEATHER_STORYTELLER = ("Cassandra", "Peaceful")   # not a tutorial storyteller; Peaceful: no raid (walk_save.py's pair)
+
+
+def _r6_natural_weather(t):
+    """Hand the map's weather back to the biome: a non-tutorial quiet storyteller, any weather lock removed, and the
+    decider's own roll now (jawa/weather_roll_next = WeatherDecider.StartNextWeather). Read back: the storyteller, and a
+    weather that is not the staged Clear or a lock; else UNMEASURED (the burn's own end is this bar's mechanic)."""
+    st = t.bridge_call("jawa/storyteller_swap", storytellerDef=R6_WEATHER_STORYTELLER[0],
+                       difficultyDef=R6_WEATHER_STORYTELLER[1])
+    un = t.bridge_call("jawa/weather_set", unlock=True)
+    roll = t.bridge_call("jawa/weather_roll_next")
+    if not _live(t):
+        return None
+    rec = {"storyteller": (st or {}).get("after"), "unlock": (un or {}).get("notes"), "roll": (roll or {}).get("after"),
+           "lockedTo": (roll or {}).get("lockedTo")}
+    _note(t, "weather handed back to the biome's decider for the share's days (SITE: Tutor holds Clear)", rec)
+    after = ((roll or {}).get("after") or {}).get("weather")
+    if ((st or {}).get("after") or {}).get("storytellerDef") != R6_WEATHER_STORYTELLER[0] or rec["lockedTo"] or not after:
+        _unmeasured(t, "SITE: the weather could not be handed back to the biome (%r)" % rec)
+    return rec
 
 
 def shelter_walls(rect):
@@ -6634,14 +6660,12 @@ def _r6_burn_line(t, share=True):
                             % (R6_SHARE_SAVE, st.get("start")))
         # day 1 is the hourly watch above; the day ends are counted from the start save's clock
         planted = os.environ.get(PLANT_SHARE_FLOOD_ENV) == "1"
-        if planted:   # the state known bad: wind off on the arm that must stay a line, so it floods and must FAIL
-            _note(t, "PLANTED FAULT", "%s=1: the wind-on arm runs with movingFireEnabled off" % PLANT_SHARE_FLOOD_ENV)
-            _set_ignition(t, {"movingFireEnabled": False})
-        try:
-            on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
-        finally:
-            if planted:
-                _set_ignition(t, {"movingFireEnabled": True})
+        if planted:   # the state known bad (burn_line_c2): the site's Clear held, nothing ends the burn, it floods: FAIL
+            _note(t, "PLANTED FAULT", "%s=1: the wind-on arm keeps the site's held Clear (no weather handed back)"
+                  % PLANT_SHARE_FLOOD_ENV)
+        else:
+            _r6_natural_weather(t)
+        on_rest, on_shots = _r6_share_days(t, ground, "on", st.get("tick0"))
         on = [st.get("share0")] + on_rest
         _load_site_save(t, R6_SHARE_SAVE)
         _on_site(t)

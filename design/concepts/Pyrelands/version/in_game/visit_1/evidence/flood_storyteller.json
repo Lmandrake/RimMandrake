@@ -1,0 +1,212 @@
+{
+ "case": "storyteller",
+ "pyrelands": {},
+ "ignition": {},
+ "reads": [
+  {
+   "at": "extinguished",
+   "tick": 681501,
+   "fires": 0,
+   "burned": "0",
+   "weather": "Clear",
+   "share": 0.0
+  },
+  {
+   "at": "start",
+   "tick": 681861,
+   "fires": 78,
+   "burned": "622",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.0146
+  },
+  {
+   "at": "+5000",
+   "tick": 686861,
+   "fires": 849,
+   "burned": "1580",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.0371
+  },
+  {
+   "at": "+10000",
+   "tick": 691861,
+   "fires": 1069,
+   "burned": "3510",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.0825
+  },
+  {
+   "at": "+15000",
+   "tick": 696861,
+   "fires": 2,
+   "burned": "5403",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+20000",
+   "tick": 701861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+25000",
+   "tick": 706861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+30000",
+   "tick": 711861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+35000",
+   "tick": 716861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+40000",
+   "tick": 721861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshFall",
+   "share": 0.127
+  },
+  {
+   "at": "+45000",
+   "tick": 726861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.127
+  },
+  {
+   "at": "+50000",
+   "tick": 731861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.127
+  },
+  {
+   "at": "+55000",
+   "tick": 736861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.127
+  },
+  {
+   "at": "+60000",
+   "tick": 741861,
+   "fires": 0,
+   "burned": "5404",
+   "weather": "RM_FE_Weather_AshDrift",
+   "share": 0.127
+  }
+ ],
+ "ignitionPrior": {
+  "windEnabled": "True",
+  "firePace": "1",
+  "movingFireEnabled": "True"
+ },
+ "set": {
+  "burnLineEnabled": "True",
+  "fireClockEnabled": "True",
+  "movingFireEnabled": "True"
+ },
+ "rearm": "1",
+ "opening": "done=True;lit=29;litTick=681539;origin=120,28;mapAge=1861;now=681861;scarLaid=True;scarCentre=122,0;scarSide=south;scarRadius=27.0;scarCells=1094;bare=1065;sprouts=22;pods=7;ash=571;arcCandidates=13;arcLit=True",
+ "storyteller": {
+  "success": true,
+  "before": {
+   "storytellerDef": "Tutor",
+   "difficultyDef": "Rough",
+   "threatScale": 0.0
+  },
+  "after": {
+   "storytellerDef": "Cassandra",
+   "difficultyDef": "Peaceful",
+   "threatScale": 0.1
+  },
+  "notifyDefChangedCalled": true,
+  "difficultyValuesCopied": true,
+  "note": "Notify_DefChanged() re-initialized storytellerComps for the new def. Storyteller.difficulty.CopyFrom(def) applied the new difficulty's VALUES - the def field alone is only a label.",
+  "ticksGame": 681861,
+  "operation": {
+   "OperationId": "op_22f6b3b173e640adae1582b8ca42edac",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 6
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 681861
+  }
+ },
+ "unlock": {
+  "success": true,
+  "before": "Clear",
+  "after": "Clear",
+  "lockInForce": false,
+  "gamePaused": true,
+  "notes": [
+   "no weather lock was active"
+  ],
+  "ticksGame": 681861,
+  "operation": {
+   "OperationId": "op_6623f499243a4dc49d6545cceffa0de8",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 4
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 681861
+  }
+ },
+ "roll": {
+  "success": true,
+  "before": {
+   "weather": "Clear",
+   "curWeatherAge": 2899
+  },
+  "after": {
+   "weather": "RM_FE_Weather_AshDrift",
+   "curWeatherAge": 0
+  },
+  "note": "No weather lock active - the roll used the map's normal commonality weights.",
+  "ticksGame": 681861,
+  "operation": {
+   "OperationId": "op_7afb2b552aa940f1a55c05bdfc8b6b1d",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 4
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 681861
+  }
+ },
+ "secs": 189.3
+}

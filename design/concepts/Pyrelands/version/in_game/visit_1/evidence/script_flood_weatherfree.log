@@ -1,0 +1,17 @@
+{"at": "extinguished", "tick": 681501, "fires": 0, "burned": "0", "weather": "Clear", "share": 0.0}
+{"at": "start", "tick": 681861, "fires": 77, "burned": "1621", "weather": "Clear", "share": 0.0381}
+{"at": "+5000", "tick": 686861, "fires": 1414, "burned": "3130", "weather": "Clear", "share": 0.0736}
+{"at": "+10000", "tick": 691861, "fires": 2042, "burned": "6310", "weather": "Clear", "share": 0.1483}
+{"at": "+15000", "tick": 696861, "fires": 2261, "burned": "10608", "weather": "Clear", "share": 0.2493}
+{"at": "+20000", "tick": 701861, "fires": 2631, "burned": "14948", "weather": "Clear", "share": 0.3513}
+{"at": "+26860", "tick": 708721, "fires": 2353, "burned": "19328", "weather": "Clear", "share": 0.4542}
+{"at": "+30920", "tick": 712781, "fires": 2622, "burned": "21965", "weather": "Clear", "share": 0.5162}
+{"at": "+36400", "tick": 718261, "fires": 3615, "burned": "28060", "weather": "Clear", "share": 0.6594}
+{"at": "+40360", "tick": 722221, "fires": 3288, "burned": "32464", "weather": "Clear", "share": 0.7629}
+{"at": "+46500", "tick": 728361, "fires": 1955, "burned": "37127", "weather": "Clear", "share": 0.8725}
+{"at": "+51500", "tick": 733361, "fires": 775, "burned": "39235", "weather": "Clear", "share": 0.922}
+{"at": "+56500", "tick": 738361, "fires": 655, "burned": "40752", "weather": "Clear", "share": 0.9577}
+{"at": "+62040", "tick": 743901, "fires": 27, "burned": "41338", "weather": "Clear", "share": 0.9715}
+RESULT weatherfree: share 0.9715 at +62040, fires 27
+[bridge split] 845.0 s wall: load 0.0 / ticks 836.4 / reads 0.3 / other 5.4 / outside calls 2.9 s
+[bridge split] WARN 98 calls of jawa/read_paths (0.7 s): batch them
