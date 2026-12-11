@@ -970,6 +970,32 @@ def fauna_digest_checks():
               [line for line in txt.splitlines() if "saw `" in line])
 
 
+def canvas_size_checks():
+    """One body drawn on a 256 canvas and on 512 canvases is one size in game (all facings fill one drawSize quad),
+    so the judge's facing panel and measured heights must show it as one size."""
+    import cards as C
+    from PIL import Image, ImageDraw
+
+    with tempfile.TemporaryDirectory() as tmp:
+        td = Path(tmp)
+        files = {}
+        for face, side in (("south", 512), ("east", 256), ("north", 512)):
+            im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            ImageDraw.Draw(im).rectangle([side // 4, side // 4, side * 3 // 4 - 1, side * 3 // 4 - 1], fill=(200, 0, 0, 255))
+            files[face] = td / f"{face}.png"
+            im.save(files[face])
+        h = C.gates(files)["visible_height_px"]
+        check("canvas: a 256 view and 512 views of one body measure one height", len(set(h.values())) == 1, h)
+        panel = C.strip([files[f] for f in files], list(files), same_quad=True)
+        heights = []
+        for n in range(3):
+            tile = panel.crop((n * 512, 0, (n + 1) * 512, 512))
+            red = tile.point(lambda v: v).convert("RGB")
+            ys = [y for y in range(512) for x in range(250, 262) if red.getpixel((x, y)) == (200, 0, 0)]
+            heights.append(max(ys) - min(ys) + 1 if ys else 0)
+        check("canvas: the facing panel draws them at one size", len(set(heights)) == 1, heights)
+
+
 def main():
     from unittest.mock import patch
     import round_series as RS
@@ -1779,6 +1805,7 @@ def run_checks():
     except (ImportError, NameError, AttributeError) as e:
         check("review 2026-10-24 checks", False, repr(e))
 
+    canvas_size_checks()
     tuning_checks()
     cap_checks()
     race_replay_checks()

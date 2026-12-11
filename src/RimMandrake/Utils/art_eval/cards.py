@@ -86,8 +86,10 @@ def shrink(im: Image.Image, maxpx=MAXPX) -> Image.Image:
     return im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BOX)
 
 
-def strip(images: list, labels: list, tile=512, title="") -> Image.Image:
-    """Images side by side, each scaled by ONE factor (the largest canvas fits the tile), on a checkerboard."""
+def strip(images: list, labels: list, tile=512, title="", same_quad=False) -> Image.Image:
+    """Images side by side, each scaled by ONE factor (the largest canvas fits the tile), on a checkerboard.
+    same_quad: the images are the facings of one graphic, which the game draws on one drawSize quad whatever their
+    canvas size, so each canvas fills the tile."""
     ims = [Image.open(p).convert("RGBA") for p in images]
     k = tile / max(max(i.size) for i in ims)
     head = 34 if title else 0
@@ -96,7 +98,8 @@ def strip(images: list, labels: list, tile=512, title="") -> Image.Image:
     if title:
         d.text((8, 6), title, fill=(240, 230, 210), font=_font(20))
     for n, (im, lab) in enumerate(zip(ims, labels)):
-        r = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.BOX)
+        f = tile / max(im.size) if same_quad else k
+        r = im.resize((max(1, int(im.width * f)), max(1, int(im.height * f))), Image.BOX)
         bg = checker(tile, tile)
         bg.paste(r, ((tile - r.width) // 2, tile - r.height), r)
         out.paste(bg, (n * tile, head))
@@ -120,11 +123,13 @@ def gates(facing_files: dict) -> dict:
     """Numbers code measures (models are told not to re-estimate them)."""
     g = {"alpha": {}, "visible_height_px": {}, "duplicates": []}
     seen = {}
+    # facings of one graphic fill one quad in game: heights are read as if every canvas were the largest one
+    ref = max((max(Image.open(p).size) for p in facing_files.values()), default=0)
     for f, p in facing_files.items():
         im = Image.open(p)
         g["alpha"][f] = im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 255
         bb = visible_bbox(im.convert("RGBA"))
-        g["visible_height_px"][f] = (bb[3] - bb[1]) if bb else 0
+        g["visible_height_px"][f] = round((bb[3] - bb[1]) * ref / max(im.size)) if bb else 0
         h = pixel_hash(im)
         if h in seen:
             g["duplicates"].append([seen[h], f])
@@ -236,7 +241,7 @@ def build_card(spec: dict, out: Path) -> dict:
             shas[f"{comp}.png"] = sha256_file(out / f"{comp}.png")
     if facing_src:
         im = strip([out / f"{f}.png" for f in facing_src], list(facing_src),
-                   title=f"{spec['subject']} candidate {spec.get('candidate', '')} — one shared scale")
+                   title=f"{spec['subject']} candidate {spec.get('candidate', '')} — one shared scale", same_quad=True)
         im.save(out / "facings.png")
         panels["facings"] = "facings.png"
         shas["facings.png"] = sha256_file(out / "facings.png")
