@@ -67,3 +67,10 @@ His pick decides each picture (his act 2 for a kept picture). Install with `art 
   kept east.
 - The art daemon's diagonal stamp covers only the swimmer module. Serpents and long low walkers get the method through
   `diagonal_front_back.py` and the `facing_regen.py` LONG BODY hint, not through the daemon.
+
+## His picks (2026-12-11, about 9:48 AM PST)
+
+- RM_Iliss. His pick: not taken. "For the Iliss please rotate the south and north diagonal tries to be a bit more rotated south and north, they are mostly horizontal now." A redraw of the two views is owed.
+- RM_CrimsonOpee, north. His pick: the diagonal try. "CrimsonOpee approved (new view diagonal try)". Installed.
+- RSW_Blarth swimming, south and north. His pick: the diagonal tries. "Blarth Swimming: Approved." Installed.
+- RSW_Klorslug_j, south and north. His pick: the diagonal tries. "Klorslug approved." Installed.
