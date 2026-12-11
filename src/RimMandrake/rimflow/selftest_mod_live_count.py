@@ -260,6 +260,14 @@ def t_supply_counts_the_whole_claude_pool():
     assert "lukas" in s["why"] and "not counted" in s["why"], s["why"]
 
 
+def t_supply_counts_points_expiring_in_fifteen_seconds():
+    plan = _make_plan()
+    frame = _make_frame(steven_left=60.0, steven_reset=NOW + 15, system_reset=NOW + 24 * 3600)
+    supply = MLC.supply_capacity(plan, frame, {"do": "normal"}, {"accounts": {}}, now=NOW, ceiling=4)
+
+    assert supply["cap"] == 4 and supply["avail_rate_pct_h"] == 1920.0, supply
+
+
 def t_codex_gemini_agy_are_not_in_the_count():
     """Promise: codex_gemini_agy_are_not_in_the_count (the frame holds codex at 50% and agy at 80%; the plan has a codex
     step; none of the three enters the pool, and the pool is the same with them absent)."""
@@ -517,6 +525,7 @@ def main():
     tests = [
         t_supply_cap_follows_account_runway_and_gate,
         t_supply_counts_the_whole_claude_pool,
+        t_supply_counts_points_expiring_in_fifteen_seconds,
         t_codex_gemini_agy_are_not_in_the_count,
         t_load_cap_bounds_slots_by_machine_headroom,
         t_demand_counts_live_plus_waiting_claude_mod_work,

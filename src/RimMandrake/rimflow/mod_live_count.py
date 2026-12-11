@@ -215,15 +215,17 @@ def pool_points(plan: dict, frame: dict, live: str | None, live_line: float | No
         above = max(0.0, level - float(line))
         parts.append({"account": a, "pts": round(above * share, 1), "level": round(level, 1), "line": float(line),
                       "above_line": round(above, 1), "share_pct": round(share * 100.0, 1), "basis": basis,
-                      "by_h": round((float(reset) - now) / 3600.0, 2)})
+                      "by_h": (float(reset) - now) / 3600.0})
     parts.sort(key=lambda x: x["by_h"])
     cum, rate, dl, dl_acct = 0.0, None, None, None
     for x in parts:
         cum += x["pts"]
         if x["by_h"] > 0 and (rate is None or cum / x["by_h"] > rate):
             rate, dl, dl_acct = cum / x["by_h"], x["by_h"], x["account"]
+        x["by_h"] = round(x["by_h"], 2)
     return {"parts": parts, "left_out": left_out, "total": round(cum, 1),
-            "rate_pct_h": None if rate is None else round(rate, 3), "deadline_h": dl, "deadline_account": dl_acct}
+            "rate_pct_h": None if rate is None else round(rate, 3),
+            "deadline_h": None if dl is None else round(dl, 2), "deadline_account": dl_acct}
 
 
 def _pool_text(pool: dict) -> str:
