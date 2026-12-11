@@ -328,8 +328,9 @@ def _scene_trace_row(line):
             row = json.loads(line.decode("utf-8", errors="replace"))
         except ValueError:
             return None
-        if (isinstance(row, dict) and row.get("kind") == "scene"
-                and isinstance(row.get("run"), str) and type(row.get("seq")) is int):
+        # Some scene payloads (such as a breach) supply a second kind key.
+        # The raw envelope identifies the row, and the decoded payload keeps its kind.
+        if isinstance(row, dict) and isinstance(row.get("run"), str) and type(row.get("seq")) is int:
             return row
     return None
 

@@ -1420,6 +1420,21 @@ def t_trace_append_does_not_read_completed_history_again():
         must(len(world.read_trace(folder, "writer", "old")) == 100, "old trace could not be replayed")
 
 
+def t_trace_scene_breach_keeps_its_payload_kind():
+    from pathlib import Path
+
+    # The writer envelopes scene rows with kind=scene, then a breach carries
+    # its own kind field. The breach is part of the contiguous scene trace.
+    breach = '{"kind":"scene","run":"run","seq":2,"rec":"breach","kind":"mental_held"}\n'
+    with tempfile.TemporaryDirectory() as folder:
+        p = Path(folder) / "tps_stamp_writer_1.jsonl"
+        p.write_text(trace_line("run", 1) + breach + trace_line("run", 3), encoding="utf-8")
+        world = scene_world.RealWorld()
+        rows = world.read_trace(folder, "writer", "run")
+        must([row["seq"] for row in rows] == [1, 2, 3], "the breach left a gap in the trace")
+        must(rows[1]["kind"] == "mental_held", "the breach lost its payload kind")
+
+
 def t_trace_poll_keeps_partial_rows_and_follows_rotation():
     from pathlib import Path
 
@@ -1483,7 +1498,8 @@ def main():
             t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas,
             t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out,
             t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported,
-            t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation]
+            t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation,
+            t_trace_scene_breach_keeps_its_payload_kind]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)
