@@ -51,6 +51,18 @@ check("its own target path does not count", not H.findings("Bash", {"command": f
 check("a quoted target with a space", H.findings("Bash", {"command": 'cat > "/mnt/d/ClaudeWork/My Project/Transient/o.md" <<E\n/home/m/x\nE'}))
 check("the same path as payload still counts", H.findings("Bash", {"command": f"echo {DOC} >> {DOC}"}))
 check("heredoc elsewhere passes", not H.findings("Bash", {"command": "cat > /tmp/a.md <<E\n/home/m/x\nE"}))
+# Only the text written into the doc is judged: a cd into a WSL clone before the write, or a command after it, is not
+# written into the doc (lesson 20261210T220159Z-BENCH: every detached helper's RESULT.md heredoc was refused for its cd).
+RES = "Transient/RESULT.md"
+check("a cd before the heredoc does not count", not H.findings("Bash", {"command": f"cd /home/m/clone; cat > {RES} <<EOF\nfine\nEOF"}))
+check("a cd before the heredoc, a bad body still refused", H.findings("Bash", {"command": f"cd /home/m/clone && cat > {RES} <<'EOF'\nsee /home/m/x\nEOF"}))
+check("a command after the heredoc does not count", not H.findings("Bash", {"command": f"cat > {RES} <<EOF\nfine\nEOF\npython3 /home/m/x.py {RES}"}))
+check("a cd before an echo does not count", not H.findings("Bash", {"command": f"cd /home/m/clone && echo fine > {RES}"}))
+check("an echo after a cd, a bad payload still refused", H.findings("Bash", {"command": f"cd /home/m/clone; echo /mnt/d/x >> {RES}"}))
+check("a quoted ; in the payload keeps the payload whole", H.findings("Bash", {"command": f'echo "a; /home/m/x" > {RES}'}))
+check("a piped echo still counts", H.findings("Bash", {"command": f"echo /home/m/x | cat > {RES}"}))
+check("a second heredoc's body is not the doc's", not H.findings("Bash", {"command": f"cat > /tmp/a.sh <<A\n/home/m/x\nA\ncat > {RES} <<B\nfine\nB"}))
+check("a here-string into the doc still counts", H.findings("Bash", {"command": f'cat <<< "/home/m/x" > {RES}'}))
 check("MultiEdit refused", H.findings("MultiEdit", {"file_path": PILE, "edits": [{"new_string": "fine"}, {"new_string": "/mnt/d/x"}]}))
 check("a non-owner file passes", not H.findings("Write", {"file_path": "/x/src/a.md", "content": "/mnt/d/x"}))
 card = {"questions": [{"question": "open \\\\wsl.localhost\\Ubuntu\\x?", "options": [{"label": "ok"}]}]}

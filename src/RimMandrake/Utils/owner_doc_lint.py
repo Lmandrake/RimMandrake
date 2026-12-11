@@ -33,19 +33,58 @@ def problems(text: str) -> list[str]:
     return [f"line {n}: {line.strip()}" for n, line in enumerate(str(text).splitlines(), 1) if BAD.search(line)]
 
 
+HEREDOC = re.compile(r"(?<!<)<<(?!<)-?\s*(['\"]?)(\w+)\1")
+
+
+def _segments(line: str) -> list[str]:
+    """The commands of one shell line, split at ;, && and || outside quotes. A pipeline stays whole, so a piped echo counts."""
+    out, cur, q, i = [], "", "", 0
+    while i < len(line):
+        c = line[i]
+        if q:
+            q = "" if c == q else q
+        elif c in "'\"":
+            q = c
+        elif c == ";" or line[i:i + 2] in ("&&", "||"):
+            out.append(cur)
+            cur = ""
+            i += 1 if c == ";" else 2
+            continue
+        cur += c
+        i += 1
+    return out + [cur]
+
+
 def bash_doc_text(cmd: str) -> str:
     """What a heredoc or echo into an owner doc would write, or "". Generated output cannot be judged here; a pile still meets
-    pre-commit. The target path itself is dropped, because an owner doc on D: is written through /mnt/d from WSL."""
-    cmd = str(cmd)
-    hit = []
+    pre-commit. The target path itself is dropped, because an owner doc on D: is written through /mnt/d from WSL. Only the
+    command that writes the doc is judged, with its heredoc body: a `cd /home/...` before it or a command after it is not
+    written into the doc (every detached helper's RESULT.md heredoc was refused for its cd, lesson 20261210T220159Z-BENCH)."""
+    lines, written, i = str(cmd).split("\n"), [], 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        bodies = []
+        for m in HEREDOC.finditer(line):
+            body = []
+            while i < len(lines) and lines[i].strip() != m.group(2):
+                body.append(lines[i])
+                i += 1
+            i += 1
+            bodies.append("\n".join(body))
+        for seg in _segments(line):
+            mine = [bodies.pop(0) for _ in HEREDOC.finditer(seg) if bodies]
+            hit = []
 
-    def drop(m):
-        if not is_owner_doc(m.group(1) or m.group(2) or m.group(3)):
-            return m.group(0)
-        hit.append(m)
-        return ""
-    rest = BASH_TARGET.sub(drop, cmd)
-    return rest if hit and re.search(r"<<|\b(echo|printf)\b", cmd) else ""
+            def drop(m):
+                if not is_owner_doc(m.group(1) or m.group(2) or m.group(3)):
+                    return m.group(0)
+                hit.append(m)
+                return ""
+            rest = BASH_TARGET.sub(drop, HEREDOC.sub("", seg))
+            if hit and (mine or re.search(r"\b(echo|printf)\b|<<<", seg)):
+                written += [rest] + mine
+    return "\n".join(written)
 
 
 def staged() -> list[str]:
