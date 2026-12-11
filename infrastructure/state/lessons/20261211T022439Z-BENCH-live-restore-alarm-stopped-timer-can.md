@@ -1,0 +1,3 @@
+A LIVE_RESTORE alarm on a stopped timer can be another live run's own act: before restarting, read the journal's Stopped line and grep the running runs' transcripts (Codex: ~/.codex/sessions/<date>/*.jsonl) for 'systemctl --user stop <unit>'; when one holds it, wait on that run's unit (a transient systemd-run restorer that starts the timer when the unit ends removes the dependence on your own run), and leave its runtime drop-ins (/run/user/1000/systemd/user/<unit>.d/) to its item. The true-reading close needs the sweep's 'kept' in YOUR clone: sync (git pull --rebase) before the close, or it refuses 'no clear reading'.
+item: LIVE_RESTORE_RM_TIP_CHECK
+home: skills/using-rimflow/SKILL.md
