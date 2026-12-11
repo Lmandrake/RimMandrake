@@ -47,6 +47,16 @@ def outer(argv):
         print(__doc__)
         return 2
     game = a[1]
+    # --despite-hold WHY goes to the driver lock (game_lock.py run), not to the inner part: a make for a walk that the
+    # user holds the game for was refused with no way past (seen 2026-12-11, Ignition's walk save rebuild on ArchBig).
+    lock_extra = []
+    if "--despite-hold" in a:
+        i = a.index("--despite-hold")
+        if i + 1 >= len(a):
+            print("stage_map: --despite-hold needs its reason")
+            return 2
+        lock_extra = a[i:i + 2]
+        del a[i:i + 2]
     # A wsl.exe child of a Windows python gets each name in WSLENV that the parent did not set as "" (measured 2026-11-24):
     # RIMFLOW_DRIVER_LOCK="" then reads as "no lock path", and ArchBig's make could not take its lock. Drop such empty names.
     for k in [w.split("/")[0] for w in os.environ.get("WSLENV", "").split(":") if w]:
@@ -69,7 +79,7 @@ def outer(argv):
     # budget: danger=a hung wslpath holds the make; evidence=none seen, a hang guard; longest=1s (one measured run, 2026-11-24)
     win = lambda p: subprocess.run(["wslpath", "-w", p], capture_output=True, text=True, timeout=60).stdout.strip()  # noqa: E731
     cmd = [sys.executable, os.path.join(REPO, "src", "RimMandrake", "rimflow", "game_lock.py"), "run", game,
-           "--for", "%s: stage_map %s" % (ITEM, " ".join(a)), "--", "python.exe", win(os.path.abspath(__file__)), "--inner"] + a
+           "--for", "%s: stage_map %s" % (ITEM, " ".join(a))] + lock_extra + ["--", "python.exe", win(os.path.abspath(__file__)), "--inner"] + a
     try:
         # budget: danger=a make whose game never answers holds the driver lock; evidence=none seen, a hang guard; longest=53s (prove_stage_map.py make pocket, 2026-11-24)
         return subprocess.run(cmd, env=e, stdin=subprocess.DEVNULL, timeout=1800).returncode

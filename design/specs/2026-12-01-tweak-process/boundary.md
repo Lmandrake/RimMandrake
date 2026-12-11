@@ -10,6 +10,7 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 ## Promises
 
 - **live_delta_does_not_reopen_walk.** Related or unreadable live rows cause a refusal. Unrelated rows keep their proof.
+- **owner_walk_look_does_not_refuse_a_tweak.** The row of the user's own walk (command `owner walk`) declares nothing by design and refuses no Tweak. Each other live or look row that declares nothing refuses.
 - **offline_delta_keeps_certificate.** Only applicable offline commands run. An exact green fingerprint is available to the certificate without replacing old rows.
 - **version_and_exam_bytes_stand.** A Tweak is rejected if it edits pins, bars, tests, rounds, scope answers or version state. A pass tag stays where it is.
 - **polish_entries_leave_with_tweak.** An eligible Tweak can remove list entries from its mod's `version/polish.md` in the same landing. Additions, other text changes and polish-list-only changes are refused.

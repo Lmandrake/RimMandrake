@@ -91,6 +91,30 @@ def t_live_delta_does_not_reopen_walk():
         assert plan.paths == [DEF]
 
 
+OWNER_WALK = {"kind": "look", "stage": "8", "file": None, "reads": [], "support_only": True, "command": "owner walk"}
+
+
+def t_owner_walk_look_does_not_refuse_a_tweak():
+    """The row of the user's own walk (LOOK_STAGE8) declares nothing by design. It refused each Tweak of each mod that
+    has the row (seen 2026-12-11: UtilityCreatures, a change of two listPriority values). Another live or look row that
+    declares nothing still refuses."""
+    with fixture() as (root, base):
+        table = json.loads((root / TABLE).read_text())
+        table["tests"]["LOOK_STAGE8"] = dict(OWNER_WALK)
+        put(root, TABLE, table)
+        base = commit(root, "the walk row", TABLE)
+        new = tune(root)
+        plan = T.plan(root, MOD, base, new)
+        assert set(plan.checks) == {"RATE"}, plan.checks
+    with fixture() as (root, base):
+        table = json.loads((root / TABLE).read_text())
+        table["tests"]["LOOK_OTHER"] = dict(OWNER_WALK, command="python3 look.py")
+        put(root, TABLE, table)
+        base = commit(root, "a look row that declares nothing", TABLE)
+        new = tune(root)
+        refuses(lambda: T.plan(root, MOD, base, new), "LOOK_OTHER")
+
+
 def t_offline_delta_keeps_certificate():
     with fixture() as (root, base):
         new = tune(root)
@@ -717,6 +741,7 @@ def mutants():
 def main():
     tests = (
         t_live_delta_does_not_reopen_walk,
+        t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,
         t_version_and_exam_bytes_stand,
         t_polish_entries_leave_with_tweak,

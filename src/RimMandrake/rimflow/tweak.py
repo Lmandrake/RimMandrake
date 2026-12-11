@@ -44,6 +44,9 @@ class Refused(Exception):
     """The candidate has no passing Tweak receipt."""
 
 
+OWNER_WALK = "owner walk"     # the command text of a mod's LOOK_STAGE8 row (the user's walk at Stage 8)
+
+
 def full(why):
     raise Refused(f"{why}. Use the full pipeline.")
 
@@ -297,6 +300,10 @@ def plan(root, mod, base, candidate):
         touched = row["state"] != "untouched"
         offline = spec.get("kind") == "offline" or tid in deciders
         if not offline:
+            # The row of the user's own walk declares nothing by design: no program runs it, and the user's next look
+            # decides it. Read as a live row it refused each Tweak of each mod that has it (seen 2026-12-11).
+            if spec.get("command") == OWNER_WALK:
+                continue
             if str(spec.get("kind", "")).startswith(("live", "look")) and touched:
                 full(f"{tid} needs live or visual evidence: {row['why']}")
             continue
