@@ -1,0 +1,2 @@
+The runner clone /home/mandrake/rm/dispatch has HEAD at main but its files at the tip check's verified pointer, so dozens of 'modified' files there are normal and a landed fix runs only after the pointer passes it: check the file in that clone before calling a unit fix live. fresh_reader.py read needs the published sha (./publish first), else it says only 'git merge-base exited 1'.
+home: skills/clone-landing-commits/SKILL.md
