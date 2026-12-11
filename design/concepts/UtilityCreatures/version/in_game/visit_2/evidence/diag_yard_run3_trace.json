@@ -1,0 +1,685 @@
+{
+ "verdict": "PASS",
+ "changed": {
+  "verdict": "PASS",
+  "evidence": "maxDigDepth 6: drag {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '1', 'targetDepth': '6', 'msg': 'none'}; depth 6"
+ },
+ "trace": [
+  {
+   "drag": [
+    169,
+    125,
+    170,
+    125
+   ],
+   "tick": null
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "168,125",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 1
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "168,125",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 2
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "168,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 3
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 4
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 5
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 6
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 7
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 8
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "None",
+   "pos": "169,126",
+   "inspect": "none",
+   "n": 9
+  },
+  {
+   "drag": [
+    173,
+    125,
+    173,
+    125
+   ],
+   "tick": null
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "168,128",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 11
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "169,127",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 12
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "170,126",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 13
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "172,125",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 14
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "172,125",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 15
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "None",
+   "pos": "172,125",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 16
+  },
+  {
+   "job": "GotoWander",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "None",
+   "pos": "172,125",
+   "inspect": "none",
+   "n": 17
+  },
+  {
+   "drag": [
+    171,
+    127,
+    172,
+    127
+   ],
+   "tick": null
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "152,125",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 19
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "153,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 20
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "153,128",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 21
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "155,128",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 22
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "156,128",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 23
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "158,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 24
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "160,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 25
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "161,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 26
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "163,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 27
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "165,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 28
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "166,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 29
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "168,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 30
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "pos": "170,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 31
+  },
+  {
+   "job": "Ingest",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "Hunger",
+   "pos": "170,127",
+   "inspect": "Last command: Gave up digging: hungry",
+   "n": 32
+  },
+  {
+   "drag": [
+    171,
+    127,
+    172,
+    127
+   ],
+   "tick": null
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "Hunger",
+   "pos": "169,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 34
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "Hunger",
+   "pos": "168,126",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 35
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "Hunger",
+   "pos": "170,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 36
+  },
+  {
+   "job": "Wait_MaintainPosture",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "Hunger",
+   "pos": "170,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 37
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "Hunger",
+   "pos": "170,127",
+   "inspect": "Command: Digging pit (2 cells left)",
+   "n": 38
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "Hunger",
+   "pos": "170,127",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 39
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "Hunger",
+   "pos": "170,128",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 40
+  },
+  {
+   "job": "RM_DigPitAnimal",
+   "activeCmd": "True",
+   "remCells": "1",
+   "giveUp": "Hunger",
+   "pos": "171,128",
+   "inspect": "Command: Digging pit (1 cell left)",
+   "n": 41
+  },
+  {
+   "job": "Wait_Wander",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "Hunger",
+   "pos": "171,128",
+   "inspect": "Last command: Gave up digging: hungry",
+   "n": 42
+  }
+ ],
+ "ends": [
+  {
+   "success": true,
+   "count": 1,
+   "pawns": [
+    {
+     "thingId": "RM_UtilityDigger13196",
+     "thingIdNumber": 13196,
+     "name": "Burrow digger 1",
+     "nameShort": "Burrow digger 1",
+     "kindDef": "RM_UtilityDigger",
+     "faction": "PlayerColony",
+     "factionName": "New Arrivals",
+     "gender": "Male",
+     "ageBiologicalYears": 2,
+     "ageChronologicalYears": 2,
+     "developmentalStage": "Adult",
+     "position": {
+      "x": 169,
+      "z": 126
+     },
+     "traits": [],
+     "skills": [],
+     "apparel": [],
+     "equipment": [],
+     "hediffs": [],
+     "needs": [
+      {
+       "need": "Food",
+       "level": 1.7844002,
+       "pct": 0.9913335
+      },
+      {
+       "need": "Rest",
+       "level": 0.98574996,
+       "pct": 0.98574996
+      },
+      {
+       "need": "RM_Thirst",
+       "level": 0.98800015,
+       "pct": 0.98800015
+      }
+     ]
+    }
+   ],
+   "ticksGame": 19012,
+   "operation": {
+    "OperationId": "op_e1d9c26aeadb40cea877da2ddf237793",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 15
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 19012
+   }
+  },
+  {
+   "success": true,
+   "count": 1,
+   "pawns": [
+    {
+     "thingId": "RM_UtilityDigger13196",
+     "thingIdNumber": 13196,
+     "name": "Burrow digger 1",
+     "nameShort": "Burrow digger 1",
+     "kindDef": "RM_UtilityDigger",
+     "faction": "PlayerColony",
+     "factionName": "New Arrivals",
+     "gender": "Male",
+     "ageBiologicalYears": 2,
+     "ageChronologicalYears": 2,
+     "developmentalStage": "Adult",
+     "position": {
+      "x": 172,
+      "z": 125
+     },
+     "traits": [],
+     "skills": [],
+     "apparel": [],
+     "equipment": [],
+     "hediffs": [],
+     "needs": [
+      {
+       "need": "Food",
+       "level": 1.7974,
+       "pct": 0.9985556
+      },
+      {
+       "need": "Rest",
+       "level": 0.997625,
+       "pct": 0.997625
+      },
+      {
+       "need": "RM_Thirst",
+       "level": 0.998,
+       "pct": 0.998
+      }
+     ]
+    }
+   ],
+   "ticksGame": 39237,
+   "operation": {
+    "OperationId": "op_c1a86f65c58e49fbb26374e952a1f5f3",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 15
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 39237
+   }
+  },
+  {
+   "success": true,
+   "count": 1,
+   "pawns": [
+    {
+     "thingId": "RM_UtilityDigger13196",
+     "thingIdNumber": 13196,
+     "name": "Burrow digger 1",
+     "nameShort": "Burrow digger 1",
+     "kindDef": "RM_UtilityDigger",
+     "faction": "PlayerColony",
+     "factionName": "New Arrivals",
+     "gender": "Male",
+     "ageBiologicalYears": 2,
+     "ageChronologicalYears": 2,
+     "developmentalStage": "Adult",
+     "position": {
+      "x": 170,
+      "z": 127
+     },
+     "traits": [],
+     "skills": [],
+     "apparel": [],
+     "equipment": [],
+     "hediffs": [
+      {
+       "def": "Malnutrition",
+       "severity": 0.0009082077
+      }
+     ],
+     "needs": [
+      {
+       "need": "Food",
+       "level": 0.0,
+       "pct": 0.0
+      },
+      {
+       "need": "Rest",
+       "level": 0.992875,
+       "pct": 0.992875
+      },
+      {
+       "need": "RM_Thirst",
+       "level": 0.9940001,
+       "pct": 0.9940001
+      }
+     ]
+    }
+   ],
+   "ticksGame": 40563,
+   "operation": {
+    "OperationId": "op_4bb290af7d24423486fabf7e2a5a58db",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 5
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 40563
+   }
+  },
+  {
+   "success": true,
+   "count": 1,
+   "pawns": [
+    {
+     "thingId": "RM_UtilityDigger13196",
+     "thingIdNumber": 13196,
+     "name": "Burrow digger 1",
+     "nameShort": "Burrow digger 1",
+     "kindDef": "RM_UtilityDigger",
+     "faction": "PlayerColony",
+     "factionName": "New Arrivals",
+     "gender": "Male",
+     "ageBiologicalYears": 2,
+     "ageChronologicalYears": 2,
+     "developmentalStage": "Adult",
+     "position": {
+      "x": 171,
+      "z": 128
+     },
+     "traits": [],
+     "skills": [],
+     "apparel": [],
+     "equipment": [],
+     "hediffs": [],
+     "needs": [
+      {
+       "need": "Food",
+       "level": 1.7974,
+       "pct": 0.9985556
+      },
+      {
+       "need": "Rest",
+       "level": 0.997625,
+       "pct": 0.997625
+      },
+      {
+       "need": "RM_Thirst",
+       "level": 0.998,
+       "pct": 0.998
+      }
+     ]
+    }
+   ],
+   "ticksGame": 61513,
+   "operation": {
+    "OperationId": "op_0e123bd612f147fd9db3b29dc0c9da88",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 15
+   },
+   "state": {
+    "programState": "Playing",
+    "hasCurrentGame": true,
+    "paused": true,
+    "timeSpeed": "Paused",
+    "tick": 61513
+   }
+  }
+ ],
+ "aborted": null,
+ "notes": {
+  "hungry_digger": {
+   "id": "13196",
+   "def": "RM_UtilityDigger",
+   "pos": "169,128",
+   "fac": "player",
+   "pen": "none",
+   "job": "Ingest",
+   "gizmo": "True",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "Hunger",
+   "natureActs": "0",
+   "natureTicks": "0",
+   "felledMem": "",
+   "inspect": "Last command: Gave up digging: hungry"
+  },
+  "changed_depth_end": {
+   "activeCmd": "False",
+   "giveUp": "None",
+   "remCells": "0"
+  },
+  "fresh_map": {
+   "biome": "AridShrubland",
+   "tile": 48198,
+   "drawn": [
+    [
+     "Desert",
+     []
+    ],
+    [
+     "AridShrubland",
+     []
+    ]
+   ]
+  },
+  "map": {
+   "centre": [
+    165,
+    125
+   ],
+   "biome": "AridShrubland"
+  }
+ },
+ "nonpass": {}
+}

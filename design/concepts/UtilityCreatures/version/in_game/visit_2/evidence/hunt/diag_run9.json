@@ -1,0 +1,94 @@
+{
+ "verdict": "PASS",
+ "changed": {
+  "verdict": "PASS",
+  "evidence": "maxDigDepth 6: drag {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '1', 'targetDepth': '6', 'msg': 'none'}; depth 6"
+ },
+ "trace": [
+  {
+   "drag": [
+    169,
+    125,
+    170,
+    125
+   ],
+   "tick": null
+  },
+  {
+   "drag": [
+    173,
+    125,
+    173,
+    125
+   ],
+   "tick": null
+  },
+  {
+   "drag": [
+    171,
+    127,
+    172,
+    127
+   ],
+   "tick": null
+  },
+  {
+   "drag": [
+    171,
+    127,
+    172,
+    127
+   ],
+   "tick": null
+  }
+ ],
+ "ends": null,
+ "joblog": true,
+ "dig_nid": 20079,
+ "aborted": null,
+ "notes": {
+  "hungry_digger": {
+   "id": "20079",
+   "def": "RM_UtilityDigger",
+   "pos": "169,128",
+   "fac": "player",
+   "pen": "none",
+   "job": "Ingest",
+   "gizmo": "True",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "Hunger",
+   "natureActs": "0",
+   "natureTicks": "0",
+   "felledMem": "",
+   "inspect": "Last command: Gave up digging: hungry"
+  },
+  "changed_depth_end": {
+   "activeCmd": "False",
+   "giveUp": "None",
+   "remCells": "0"
+  },
+  "fresh_map": {
+   "biome": "AridShrubland",
+   "tile": 89361,
+   "drawn": [
+    [
+     "Scarlands",
+     []
+    ],
+    [
+     "AridShrubland",
+     []
+    ]
+   ]
+  },
+  "map": {
+   "centre": [
+    165,
+    125
+   ],
+   "biome": "AridShrubland"
+  }
+ },
+ "nonpass": {}
+}
