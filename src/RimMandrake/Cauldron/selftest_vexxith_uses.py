@@ -81,14 +81,26 @@ def containers():
         check(name in recs and recipe_ok(recs[name], prod), "%s makes %s of vexxith" % (name, prod))
     flow = defs(root(FW, "Defs/LiquidTypes/RecipeDefs/RM_ContainerRecipes.xml"), "RecipeDef")
     patch = root(HERE, "Patches/RM_Cauldron_VexxithContainers.xml")
-    xpaths = [o.findtext("xpath") for o in patch.findall("Operation")]
+    operations = patch.findall("Operation")
     for r in ("RM_Make_Bottle_Metal", "RM_Make_Bucket_Metal", "RM_Make_Barrel_Metal"):
-        check(r in flow, "control: %s exists" % r)
-        hit = [x for x in xpaths if '"%s"' % r in x]
-        check(len(hit) == 2, "%s bars vexxith in both filters" % r)
-        for x in hit:
-            sub = x.split("]/", 1)[1]
-            check(flow[r].find(sub) is not None, "%s: patch target exists (%s)" % (r, sub))
+        recipe = flow.get(r)
+        check(recipe is not None, "control: %s exists" % r)
+        if recipe is None:
+            continue
+        for sub in ("ingredients/li/filter", "fixedIngredientFilter"):
+            found = recipe.find(sub)
+            check(found is not None, "%s: filter exists (%s)" % (r, sub))
+            if found is None:
+                continue
+            xpath = 'Defs/RecipeDef[defName="%s"]/%s' % (r, sub)
+            payload = "value/disallowedThingDefs/li"
+            if found.find("disallowedThingDefs") is not None:
+                xpath += "/disallowedThingDefs"
+                payload = "value/li"
+            hits = [op for op in operations if op.findtext("xpath") == xpath]
+            check(len(hits) == 1 and hits[0].get("Class") == "PatchOperationAdd"
+                  and any(li.text == "RM_Vexxith" for li in hits[0].findall(payload)),
+                  "%s bars vexxith in %s" % (r, sub))
 
 
 def gates():
