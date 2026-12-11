@@ -255,9 +255,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "bb37fd3225aab4491203b548a7032b5e58027285",
-      "at": "2026-12-10T03:23:37Z",
-      "why": "every exit test passes, read beside the live builder run rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949, which goes on",
+      "commit": "1538d730d9270174bde2257c8adbbaec16300b4e",
+      "at": "2026-12-11T07:07:31Z",
+      "why": "its exit reads met on the mod now",
       "version": "0.2.0"
     },
     "blind_challenge": {
