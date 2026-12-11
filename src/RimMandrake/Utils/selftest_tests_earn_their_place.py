@@ -13,6 +13,7 @@ reads fixtures and planted faults and stays green with the fault in the tree.
 Offline: a shared sparse clone of this repo's HEAD, with this working tree's style door and lints laid over it, stands in
 for a candidate. Exit 0 = every case passes, 1 = a case failed.
 """
+import atexit
 import contextlib
 import io
 import os
@@ -26,7 +27,10 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
-os.environ.setdefault("PUBLISH_RM_ROOT", tempfile.mkdtemp(prefix="tests-earn-root-"))
+if "PUBLISH_RM_ROOT" not in os.environ:
+    _OWN_RM_ROOT = tempfile.mkdtemp(prefix="tests-earn-root-")
+    os.environ["PUBLISH_RM_ROOT"] = _OWN_RM_ROOT
+    atexit.register(shutil.rmtree, _OWN_RM_ROOT, True)
 import publish as P  # noqa: E402
 import style_door as SD  # noqa: E402
 
@@ -328,9 +332,10 @@ def t_the_could_not_look_lint_reports_and_does_not_block():
     src = open(os.path.join(HERE, "tip_check.py"), encoding="utf-8").read()
     check('if c["test"] in always and not c.get("nightly_only")' in src,
           "the-could-not-look-lint-reports-and-does-not-block: an alarm on it does not make the tip check run it")
-    r = subprocess.run([sys.executable, os.path.join(HERE, "could_not_look_lint.py"), "--files",
-                        os.path.join(HERE, "could_not_look_lint.py"), "--report", os.path.join(tempfile.mkdtemp(), "r.json")],
-                       capture_output=True, text=True, timeout=600)
+    with tempfile.TemporaryDirectory(prefix="tests-earn-report-") as rdir:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "could_not_look_lint.py"), "--files",
+                            os.path.join(HERE, "could_not_look_lint.py"), "--report", os.path.join(rdir, "r.json")],
+                           capture_output=True, text=True, timeout=600)
     check(r.returncode == 0 and "REPORT:" in r.stdout, "the-could-not-look-lint-reports-and-does-not-block: --report "
           "exits 0 and says where it wrote", r.stdout[-300:])
 
@@ -392,14 +397,15 @@ def t_record_holds_every_red():
             return path
         rec = TB.Record()
         TB.read_tip(lines("tip", [{"checks": [{"test": "tip_red.py", "s": 9, "rc": 1}, {"test": "tip_green.py", "s": 9,
-                                                                                         "rc": 0}], "new_reds": []}]), rec)
+                                                                                         "rc": 0}],
+                                   "new_reds": ["tip_new_red.py"]}]), rec)
         TB.read_door(lines("door", [{"result": "REFUSED: x", "checks": [{"test": "door_red.py", "s": 9, "rc": 1}]},
                                     {"result": "PUBLISHED abc", "checks": [{"test": "landed_red.py", "s": 9, "rc": 1}]}]),
                      rec)
         TB.read_nightly(lines("night", [{"tests": {"night_fail.py": ["FAIL", 9], "night_pass.py": ["PASS", 9]}}]), rec)
-        check(rec.reds == {"tip_red.py", "door_red.py", "night_fail.py"},
-              "record-holds-every-red: tip rc red, refused door red and nightly FAIL are reds; a landed red and greens "
-              "are not", sorted(rec.reds))
+        check(rec.reds == {"tip_red.py", "tip_new_red.py", "door_red.py", "night_fail.py"},
+              "record-holds-every-red: tip rc red, new_reds entry, refused door red and nightly FAIL are reds; a landed "
+              "red and greens are not", sorted(rec.reds))
     finally:
         shutil.rmtree(d, ignore_errors=True)
 
@@ -439,7 +445,7 @@ def t_the_door_runs_the_same_rule():
     TB = P._test_budget()
     rec = _rec({"red.py": 60.0, "slow.py": 60.0, "cheap.py": 1.0, "edited.py": 60.0}, reds={"red.py"})
     prows = [{"test": t} for t in ("red.py", "slow.py", "cheap.py", "edited.py")]
-    ran, fitted = {}, {}
+    ran, fitted, notes = {}, {}, {}
     budget = {"deadline": __import__("time").monotonic() + 1000, "rec": rec, "red": set()}
 
     def fit(tests, rec, left_s, first=(), workers=1, by=None):
@@ -449,6 +455,7 @@ def t_the_door_runs_the_same_rule():
             patch.object(P, "_tree_selected", return_value=[]), \
             patch.object(P, "_run_selected_tree", side_effect=lambda *a, **k: None), \
             patch.object(P, "run_selected_pipeline", side_effect=lambda t, sel, *a, **k: ran.update(pipe=sel)), \
+            patch.object(P, "_door_timing", lambda: type("D", (), {"note": staticmethod(lambda **k: notes.update(k))})), \
             patch.object(TB, "fit", side_effect=fit), \
             contextlib.redirect_stdout(io.StringIO()) as out:
         P._budgeted_checks(REPO, ["edited.py"], (None, None), prows, {}, budget, committed=True)
@@ -458,6 +465,9 @@ def t_the_door_runs_the_same_rule():
           (names, fitted))
     check("1 go to the nightly: slow.py" in out.getvalue(), "the-door-runs-the-same-rule: the door says what goes to "
           "the nightly", out.getvalue())
+    check(notes.get("to_nightly") == ["slow.py"] and "slow.py" not in (notes.get("deferred") or ()),
+          "the-door-runs-the-same-rule: the door notes left tests `to_nightly` (not `deferred`) in its timing record",
+          notes)
 
 
 def t_the_tip_check_leaves_the_rest_to_the_nightly():
