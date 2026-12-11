@@ -414,6 +414,15 @@ def t_a_station_holds_what_its_scene_staged():
           and "sky" in str(moved.get("why")), str(moved))
     check("a_station_with_what_it_holds_goes_on", there.get("reached") == "hostiles", str(there))
     check("an_unread_holds_count_decides_nothing", unread.get("reached") == "hostiles", str(unread))
+
+    second_missing = _run_stage(
+        dict(job, stations=[st[0], dict(st[1], holds=["RM_Canopy", "Wall"])]),
+        game({("65,55,30,20", "RM_Canopy"): 1}),
+    )
+    why = str(second_missing.get("why"))
+    check("a_station_checks_every_def_it_holds",
+          second_missing.get("ok") is False and second_missing.get("step") == "stations"
+          and "sky" in why and "Wall" in why and str(st[1]["rect"]) in why, str(second_missing))
     bad = dict(json.load(open(W.config_path("Ignition"))) if os.path.exists(W.config_path("Ignition")) else {})
     if bad:
         bad["stations"] = [dict(bad["stations"][0], holds="RM_Canopy")]
