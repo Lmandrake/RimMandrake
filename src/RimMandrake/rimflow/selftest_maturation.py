@@ -262,6 +262,7 @@ def isolation_check():
 def main():
     before = git_status()
     isolation_check()
+    check_every_mode()
 
     # ---- the committed records agree with the real journals ------------------------------------------------------
     names = MN.designer_names()
@@ -2650,22 +2651,63 @@ def submit_main():
     return 1 if FAILS else 0
 
 
-MODES = ("--ingame", "--blind", "--launch", "--submit")
+MODES = ("--default", "--ingame", "--blind", "--launch", "--submit")
 
 
 def every_mode():
     """The door runs a test file with no arguments (its row in Utils/pipeline_tests.d/), so the bare run is EVERY mode, each in its own
     process: a fault in one reader alone must turn the door red (RIMMANDRAKE_RUN_SELFTEST_MODES_AT_THE_DOOR).
     -> 0 only if the default run and every mode passed; a mode that did not run to a verdict is a failure, never silence."""
-    rc = main()
+    rc = 0
     for m in MODES:
-        r = subprocess.run([sys.executable, os.path.abspath(__file__), m], capture_output=True, text=True, timeout=600)
+        try:
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), m],
+                               capture_output=True, text=True, timeout=600)
+        except subprocess.TimeoutExpired as e:
+            print("mode %s: timed out after %s s" % (m, e.timeout))
+            rc = 1
+            continue
         tail = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
         print("mode %s: exit %d, %s" % (m, r.returncode, tail))
         if r.returncode != 0:
             print(r.stdout[-1500:] + r.stderr[-500:])
             rc = 1
     return rc
+
+
+def check_every_mode():
+    """A crashed default or timed-out named mode leaves the remaining mode verdicts available."""
+    import contextlib
+    import io
+    from unittest.mock import patch
+
+    expected = ("--default", "--ingame", "--blind", "--launch", "--submit")
+    for broken in ("--default", "--ingame"):
+        seen = []
+
+        def run(argv, **kw):
+            mode = argv[-1]
+            seen.append(mode)
+            if mode == broken == "--ingame":
+                raise subprocess.TimeoutExpired(argv, kw["timeout"])
+            return subprocess.CompletedProcess(argv, int(mode == broken), "", "")
+
+        output = io.StringIO()
+        def direct_main():
+            if broken == "--default":
+                raise FileNotFoundError("archive")
+            return 0
+
+        with (patch.dict(every_mode.__globals__, {"main": direct_main}),
+              patch.object(subprocess, "run", side_effect=run),
+              contextlib.redirect_stdout(output)):
+            try:
+                rc = every_mode()
+            except (FileNotFoundError, subprocess.TimeoutExpired):
+                rc = None
+        ok(rc == 1 and tuple(seen) == expected and
+           (broken != "--ingame" or "mode --ingame: timed out" in output.getvalue()),
+           "a failed %s still runs all modes and returns failure (exit %s, ran %s)" % (broken, rc, seen))
 
 
 if __name__ == "__main__":
