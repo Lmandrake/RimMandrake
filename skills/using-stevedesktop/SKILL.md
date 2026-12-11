@@ -31,9 +31,9 @@ SteveDesktop has one fast disk and one slow disk.
 - The owner's order of 2026-12-11 opens the hard disk to the job kinds that a measurement showed tolerant: a helper's
   slim clone and a worker's scratch trees go to `/home/mandrake/rmbig` when `RM_BIG_KINDS` in `testcentre_env.sh` names
   them (`work_disk.py`, the one decider). A mod run's full clone, `store.git`, the seat clones and the runners stay on
-  the NVMe. Readings: `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change placement there, never
-  by hand.
-- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. It is room only for the kinds above.
+  the NVMe. Readings: `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change placement only in
+  `RM_BIG_KINDS` in `testcentre_env.sh`, never by moving a tree by hand.
+- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. The hard disk is room only for the kinds above.
 - Check where a path is: `findmnt -T <path>` names the `rmssd` disk for everything under `~/rm`.
 
 ## A shortage of room is solved on the work disk
