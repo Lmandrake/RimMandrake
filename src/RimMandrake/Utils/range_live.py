@@ -498,7 +498,7 @@ def main(argv=None):
     ap.add_argument('mod')
     ap.add_argument('--game')
     ap.add_argument('--why')
-    ap.add_argument('--scene', help='visit only this scenario of the saved range')
+    ap.add_argument('--scene', help='visit this scenario, or rehearse it in a separate diagnostic save')
     ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default='Normal',
                     help='rehearsal clock only; alternate speeds measure readability and never a mod acceptance verdict')
     args = ap.parse_args(argv)
@@ -506,16 +506,22 @@ def main(argv=None):
     command = 'python3 src/RimMandrake/Utils/range_live.py %s %s --game %s' % (verb, args.mod, args.game or '<free-game>')
     if args.speed != 'Normal':
         command += ' --speed ' + args.speed
-    if args.verb == 'visit' and args.scene:
+    selected = args.scene if args.verb == 'rehearse' else None
+    if args.verb in ('visit', 'rehearse') and args.scene is not None:
         command += ' --scene ' + args.scene
+    path = record_path(args.mod)
+    read_path = path.with_name('diagnostic.json') if selected is not None else path
+    write_path = path.with_name('visit.json') if args.verb == 'visit' else read_path
     try:
         if args.verb == 'check':
             out = read_gate(ROOT, args.mod)
             print(json.dumps(out, indent=2))
             return 0 if out['state'] == 'OK' else 1
         spec = config(ROOT, args.mod)
+        if selected is not None and selected not in {row['name'] for row in spec['scenes']}:
+            print(json.dumps(dict(state='UNRUN', command=command, why='unknown range scene: ' + selected), indent=2))
+            return 2
         current = input_hash(ROOT, args.mod, spec)
-        path = record_path(args.mod)
         if args.verb == 'unrun':
             out = dict(state='UNRUN', command=command, why=args.why or 'no rehearsal was run', fingerprint=current,
                        scenes={s['name']: dict(state='UNRUN', command=command, bars=s['bars']) for s in spec['scenes']})
@@ -532,7 +538,7 @@ def main(argv=None):
             if gate['state'] != report_cards.GATE_OPEN:
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
         import scene
-        previous = json.loads(path.read_text()) if path.exists() else None
+        previous = json.loads(read_path.read_text()) if read_path.exists() else None
         loaded = runtime_mod_list(args.game)
         fresh = needs_rebuild(previous, current, loaded) or previous.get('game') != args.game
         empty_save = 'RM_Range_' + args.mod + '_EMPTY'
@@ -562,7 +568,10 @@ def main(argv=None):
             driver = LibraryDriver(session, spec, rehearsal_speed=args.speed)
             # Invalidate the old complete record before any live action.
             if args.verb != 'visit':
-                R.atomic_record(path, dict(state='INCOMPLETE', command=command, fingerprint=current))
+                starting = dict(state='INCOMPLETE', command=command, fingerprint=current)
+                if selected is not None:
+                    starting['selected_scene'] = selected
+                R.atomic_record(write_path, starting)
             try:
                 if args.verb == 'visit':
                     driver.loaded_defs = previous['saved'].get('defs')
@@ -572,6 +581,8 @@ def main(argv=None):
                     bay = R.layout(spec['scenes'])[0]['rect']
                     driver.call('jawa/map_fire', action='start', rect='%d,%d,1,1' % (bay[0]+2, bay[1]+2), fireSize=1.0)
                     out = R.null_run(driver, spec['null_ticks'])
+                elif selected is not None:
+                    out = R.rehearse(driver, spec, current, previous, scene_name=selected)
                 else:
                     out = R.rehearse(driver, spec, current, previous)
                 out.update(game=args.game, command=command, loaded_mods=loaded)
@@ -579,9 +590,10 @@ def main(argv=None):
                     out['rehearsal_speed'] = args.speed
                     if isinstance(driver.control_renewals, int):
                         out['control_renewals'] = driver.control_renewals
-                R.atomic_record(path.with_name('visit.json') if args.verb == 'visit' else path, out)
+                R.atomic_record(write_path, out)
                 print(json.dumps(out, indent=2))
-                return 0 if out['state'] in ('COMPLETE', 'SITE') and (args.verb == 'plant-fire' or out['state'] == 'COMPLETE') else 1
+                success = 'PARTIAL' if selected is not None else 'COMPLETE'
+                return 0 if out['state'] == success or (args.verb == 'plant-fire' and out['state'] == 'SITE') else 1
             finally:
                 driver.close()
     except Exception as exc:
@@ -589,7 +601,10 @@ def main(argv=None):
         out = dict(state='UNRUN', command=command, why=type(exc).__name__ + ': ' + str(exc),
                    scenes={row['name']: dict(state='UNRUN', command=command, bars=row['bars'])
                            for row in (locals().get('spec') or {}).get('scenes', [])})
-        R.atomic_record(record_path(args.mod).with_name('visit.json') if args.verb == 'visit' else record_path(args.mod), out)
+        if selected is not None:
+            out['selected_scene'] = selected
+            out['scenes'] = {name: row for name, row in out['scenes'].items() if name == selected}
+        R.atomic_record(write_path, out)
         print(json.dumps(out, indent=2))
         return 2
 

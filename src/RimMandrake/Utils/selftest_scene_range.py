@@ -252,6 +252,51 @@ class RangeTests(unittest.TestCase):
                 driver.read(spec()['scenes'][0], staged)
             self.assertEqual(bind.call_count, 1)
 
+    def test_selected_rehearsal_stages_every_bay_and_isolates_the_production_record(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        import json
+        import range_live
+        import scene
+
+        game = Game()
+        game.control_renewals = 0
+        game.close = lambda: None
+        with tempfile.TemporaryDirectory() as tmp:
+            production = Path(tmp) / 'rehearsal.json'
+            production.write_text('{"production": true}', encoding='utf-8')
+            with patch.object(range_live, 'config', return_value=spec()), \
+                 patch.object(range_live, 'input_hash', return_value='current'), \
+                 patch.object(range_live, 'record_path', return_value=production), \
+                 patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}) as loaded, \
+                 patch.object(range_live, 'empty_stage_reusable', return_value=True), \
+                 patch.object(scene, 'open') as opened, \
+                 patch.object(range_live, 'LibraryDriver', return_value=game), \
+                 redirect_stdout(StringIO()):
+                cmd = ['rehearse', 'Example', '--game', 'Steve1', '--scene']
+                self.assertNotEqual(range_live.main(cmd + ['absent']), 0)
+                loaded.assert_not_called()
+                opened.assert_not_called()
+                self.assertEqual(range_live.main(cmd + ['burn']), 0)
+            self.assertEqual(json.loads(production.read_text()), {'production': True})
+            diagnostic = json.loads(production.with_name('diagnostic.json').read_text())
+        self.assertEqual(diagnostic['state'], 'PARTIAL')
+        self.assertEqual(diagnostic['selected_scene'], 'burn')
+        self.assertEqual(diagnostic['fingerprint'], 'current')
+        self.assertEqual(diagnostic['loaded_mods'], {'hash': 'list'})
+        self.assertEqual(diagnostic['saved']['save'], 'RM_Range_Example_DIAGNOSTIC')
+        self.assertEqual(set(diagnostic['staged']), {'quiet', 'burn'})
+        self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'burn')])
+        self.assertEqual(diagnostic['scenes']['burn']['readings']['c']['value'], 'FAIL')
+        self.assertGreaterEqual(diagnostic['scenes']['burn']['wall_seconds'], 0)
+        self.assertEqual(diagnostic['scenes']['burn']['null_after_load']['state'], 'PASS')
+        self.assertEqual(diagnostic['null_before_save']['state'], 'PASS')
+        self.assertEqual(diagnostic['null_after_final_load']['state'], 'PASS')
+        self.assertEqual(R.record_reading(diagnostic, spec(), 'current')['state'], 'REFUSED')
+        self.assertEqual({name for action, name in game.calls if action in ('save', 'load')},
+                         {'RM_Range_Example_DIAGNOSTIC'})
+
     def test_changed_loaded_defs_refuse_before_old_load(self):
         from types import SimpleNamespace
         from unittest.mock import Mock

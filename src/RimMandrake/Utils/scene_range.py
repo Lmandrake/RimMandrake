@@ -154,11 +154,17 @@ def prepare(driver, spec, previous, current):
     return reading
 
 
-def rehearse(driver, spec, current, previous=None, *, save=None):
+def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None):
     """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here."""
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={},
                   save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
+    if scene_name is not None:
+        if scene_name not in {row['name'] for row in spec['scenes']}:
+            raise RangeFault('unknown range scene: ' + scene_name)
+        record['selected_scene'] = scene_name
+        if save is None:
+            record['save'] += '_DIAGNOSTIC'
     try:
         record['null'] = prepare(driver, spec, previous, current)
         bays = {b['name']: b for b in layout(spec['scenes'])}
@@ -176,6 +182,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None):
             raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
         record['saved'] = confirmed_save(driver, record['save'])
         for scene in spec['scenes']:
+            if scene_name is not None and scene['name'] != scene_name:
+                continue
             started = time.monotonic()
             row = record['scenes'][scene['name']] = {}
             try:
@@ -193,7 +201,10 @@ def rehearse(driver, spec, current, previous=None, *, save=None):
         record['rehearsal_fixture'] = record['saved']
         record['saved'] = confirmed_save(driver, record['save'])
         record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'])
-        record['state'] = 'COMPLETE'
+        if scene_name is None:
+            record['state'] = 'COMPLETE'
+        else:
+            record.update(state='PARTIAL', why='single-scene instrument diagnostic')
     except RangeFault as exc:
         record['why'] = str(exc)
         if str(exc).startswith('SITE:'):
