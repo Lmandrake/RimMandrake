@@ -3295,14 +3295,17 @@ def game_pause_reading(items):
                         if str((d or {}).get("off") or "").startswith(GAME_PAUSE_PREFIX))}
 
 
-def _off(iid, mod, work=None):
+def _off(iid, mod, work=None, families=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
-    pause reads (every route of the lane passes them)."""
+    pause reads (every route of the lane passes them). families: the switch families asked (default: the ticket lane's
+    and "detached"). A build or repair that the Maturation tick sends for a mod passes ("detached",): the mod's own
+    switch decides mod work, and the ticket lane's family switch does not (ExplosiveKnockback, 2026-12-11: `pipe off
+    family:list_dispatch` refused its Codex repair for 58 minutes while the mod read ON)."""
     import control as C
     from list_home import is_art_work
     art = {"work": "art"} if is_art_work(work or {}) else {}     # art passes the one-mod rule (control.game_mods)
     try:
-        for fam in (FAMILY, "detached"):
+        for fam in (families or (FAMILY, "detached")):
             why = C.blocked(dict({"family": fam, "item": iid, "mod": mod}, **art))
             if why:
                 return why, None

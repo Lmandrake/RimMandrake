@@ -2337,8 +2337,8 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
                             + ("; %s" % _one(gemini.get("why"), 160) if gemini is not None else "")})
 
 
-def hand_facts(iid, now):
-    """The hand door needs one item, even if it has no automatic lane check."""
+def hand_facts(iid, now, families=None):
+    """The hand door needs one item, even if it has no automatic lane check. families: see list_dispatch._off."""
     import detached_helper as DH
     import list_dispatch as LD
     import model
@@ -2354,7 +2354,7 @@ def hand_facts(iid, now):
     mw = MW.reading(it, known, model.ITEMS)
     mod = mw.get("mod")
     work = LD.work_of(it, mw)
-    off, unreadable = LD._off(iid, mod, work)
+    off, unreadable = LD._off(iid, mod, work, families=families)
     held = LD.held_work(it, known, model.ITEMS)
     def unit_live(unit):
         rec = DH.read_record(unit)
@@ -2430,6 +2430,11 @@ def send(iid, brief="", sandbox=None, *, provider="codex", model=None, effort=No
             return refuse("the lane already holds this item (%s)" % rec["state"])
         facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
         item = (facts.get("items") or {}).get(iid)
+        if (build_mod and "facts" not in fx and item
+                and ("family:%s" % LD.FAMILY) in str(item.get("off") or "")):
+            # mod work that the Maturation tick sends: the ticket lane's family switch does not decide it
+            facts = hand_facts(iid, now, families=("detached",))
+            item = (facts.get("items") or {}).get(iid)
         if not item:
             return refuse("no open ledger item")
         order = item.get("provider")
