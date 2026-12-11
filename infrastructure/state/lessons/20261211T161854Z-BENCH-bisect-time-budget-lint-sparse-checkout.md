@@ -1,0 +1,1 @@
+A bisect of time_budget_lint on a sparse checkout reads a green tip as red unless the sparse patterns include the systemd unit files (.conf, .slice, .path, .service, .timer) that pipeline_files names: the lint reads a missing listed file as a fault. Check out every pipeline_files suffix before trusting a sparse-tree reading.
