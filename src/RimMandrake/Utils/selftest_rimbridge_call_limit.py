@@ -8,6 +8,7 @@ fixed limit is at least FACTOR (10) times the longest measured run. A short limi
 bridge quickly; now a read that gets no byte for LIVENESS_SLICE_S asks the process list whether the game still runs.
 Real sockets (a socketpair), a scaled slice; nothing waits for 15 s.
 """
+import ast
 import atexit
 import json
 import os
@@ -176,9 +177,7 @@ SHORT_ON_PURPOSE = ("belt_watchdog.py", "bridge_latency_bench.py")
 
 def short_bridge_callers(root):
     """-> ["path:line"] of every RimBridge( call under root's Utils and rimflow that passes a literal timeout under the floor."""
-    import re
     floor = time_budget.FACTOR * time_budget.CLASSES["bridge_call"]["longest_s"]
-    pat = re.compile(r"RimBridge\([^\n]*\btimeout=(\d+(?:\.\d+)?)\b")
     out = []
     for top in ("src/RimMandrake/Utils", "src/RimMandrake/rimflow"):
         for dp, _dn, fns in os.walk(os.path.join(root, top)):
@@ -187,10 +186,20 @@ def short_bridge_callers(root):
                         or fn in SHORT_ON_PURPOSE or fn == "rimbridge_client.py"):
                     continue
                 path = os.path.join(dp, fn)
-                for i, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
-                    m = pat.search(line)
-                    if m and float(m.group(1)) < floor:
-                        out.append("%s:%d" % (os.path.relpath(path, root), i))
+                with open(path, encoding="utf-8") as fh:
+                    tree = ast.parse(fh.read(), filename=path)
+                for node in ast.walk(tree):
+                    if not isinstance(node, ast.Call):
+                        continue
+                    func = node.func
+                    name = func.attr if isinstance(func, ast.Attribute) else getattr(func, "id", None)
+                    if name != "RimBridge":
+                        continue
+                    for keyword in node.keywords:
+                        value = keyword.value
+                        if (keyword.arg == "timeout" and isinstance(value, ast.Constant)
+                                and type(value.value) in (int, float) and value.value < floor):
+                            out.append("%s:%d" % (os.path.relpath(path, root), node.lineno))
     return sorted(out)
 
 
@@ -199,9 +208,16 @@ def t_no_pipeline_caller_keeps_a_limit_under_the_floor():
     bad = short_bridge_callers(root)
     check(not bad, "no RimBridge( caller of Utils or rimflow passes a literal timeout under the %.0f s floor: %s"
           % (time_budget.FACTOR * time_budget.CLASSES["bridge_call"]["longest_s"], bad[:6]))
-    # the correct case: a long explicit limit and the default stay allowed
-    check(short_bridge_callers.__doc__ and "RimBridge(" in short_bridge_callers.__doc__,
-          "the scan names the calls it reads")
+    with tempfile.TemporaryDirectory() as fixture:
+        utils = os.path.join(fixture, "src", "RimMandrake", "Utils")
+        os.makedirs(utils)
+        with open(os.path.join(utils, "caller.py"), "w", encoding="utf-8") as fh:
+            fh.write("client = C.RimBridge(\n    timeout=30,\n)\n"
+                     "long = RimBridge(timeout=900)\n"
+                     "default = RimBridge()\n")
+        bad = short_bridge_callers(fixture)
+        check(bad == ["src/RimMandrake/Utils/caller.py:1"],
+              "the scan flags a multiline short limit and allows long and default limits: %s" % bad)
 
 
 def main():
