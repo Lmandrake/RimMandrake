@@ -67,8 +67,15 @@ of the live runs, which is the clock moving between the two reads.
 
 ## LIMITS
 
-- No new time limit, retry count or spend cap. The instrument runs its two passes with no time limit: a hung dry tick
-  is seen by the person who runs it and stopped by hand.
+- `tick_reads.CHILD_LIMIT_S` (3600 s) ends one pass of the instrument. Danger: a dry tick that never returns holds
+  the instrument and any test that calls it, with no reading. Evidence: the longest pass measured was 155.3 s (the cold
+  untraced pass, Archmagi, 2026-12-11), so the limit is over 10 times longer. A pass that meets the limit reads
+  UNMEASURED, and the reading names the limit as its cause. No other new time limit, retry count or spend cap.
+- `rm-maturation-dispatch.service` `MemoryMax` moves from 1G to 3G. Danger: one runaway tick fills the 28 GB WSL VM,
+  and the kernel then kills seats and the bridge (an OOM kill of a 27 GB process is recorded in Archmagi's
+  `.wslconfig`). Evidence for the change: 1G guarded nothing and broke ticks. In 14 days to 2026-12-11, 1,214 of
+  16,891 ticks reached 1G (the cgroup counts page cache, and a tick read 2 GB of files), and 15 ticks failed with
+  ENOMEM. A dry tick now reads 278 MB RSS, so 3G is over 10 times that.
 
 ## PROMISES (each one is owed a test of the same name)
 

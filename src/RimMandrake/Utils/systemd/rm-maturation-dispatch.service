@@ -15,6 +15,11 @@ Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/maturation_dispatch.py tick --apply
 Nice=10
-MemoryMax=1G
+# MemoryMax guards one runaway tick filling the 28 GB WSL VM, where the kernel then kills seats and the bridge (an OOM
+# kill of a 27 GB process is recorded in Archmagi's .wslconfig). Measured: a dry tick reads 204 MB traced, 278 MB RSS
+# (design/specs/2026-12-11-dispatch-tick-reads/boundary.md). 1G was no guard but a fault: 1,214 of 16,891 ticks
+# (user journal, 14 days to 2026-12-11) reached 1G, much of it page cache from reading 2 GB of files a tick, and 15
+# ticks failed with ENOMEM. 3G is over 10 times the measured RSS.
+MemoryMax=3G
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=997.7s (user journal, 14 days to 2026-11-24; one tick ran a biomes deploy)
 TimeoutStartSec=10800
