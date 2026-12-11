@@ -39,7 +39,10 @@ MODFIX = {("sc_smoke_weather_chokes", "swc_w"): {"commit": "57744f672020", "unit
               "green": {"cmd": CV + " oneash_w one_ash_one_smoke_harm", "rc": 0, "on": "baa256ee4ae2"}}}
 # a written row's fields set again once (its spec entry carries the same): fcr_c8's repair readings name their evidence for
 # the repaired_check look's room, and repair_commit is the one sha the look's commit starts with
-AMEND = {("sc_fire_catches_and_runs", "fcr_c8"): {"repair_commit": "969a5bbb06", "repair.red.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c6_plant.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c6_plant.json',
+HAWK = "the toggle-off half's staged wild fire-hawk took RM_FireHawkCarryEmber, then Flee and never carried: vanilla JobGiver_AnimalFlee -> FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) with the chain's earlier pads burning 66+ fires (experiments letter_exp_east, letter_exp_on, letter_exp_diag, letter_exp_job, 2026-12-10); a mod fault against bar firehawk_lights_ahead, fixed in b12c073d0d (Patch_FireHawkHoldsTheBlaze), sc_firehawk_amid_blaze red then green"
+_HAWK_CL = {"outcome": "UNRESOLVED", "class": "MOD", "classed": {"outcome": "MOD FAILURE", "why": HAWK, "by": BY3}}
+AMEND = {("sc_firehawk_rewards", "letter_c3"): _HAWK_CL, ("sc_firehawk_rewards", "letter_c3b"): _HAWK_CL,
+("sc_fire_catches_and_runs", "fcr_c8"): {"repair_commit": "969a5bbb06", "repair.red.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c6_plant.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c6_plant.json',
                                                   "repair.green.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c8.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/judges/fcr_c8.txt'}}
 rows = [json.loads(l) for l in open(rp) if l.strip()]
 n = m = 0

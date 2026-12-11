@@ -247,3 +247,60 @@ END fcr_c6r 2026-12-10 19:50:11
 START fcr_c8 2026-12-10 19:54:47
 DONE fire_catches_and_runs@fcr_c8 reload_rc=0 rc=1 403s 20:01:30
 END fcr_c8 2026-12-10 20:01:30
+START rerun_c3 2026-12-10 20:08:47
+DONE ash_fertility_watered@afw_c3 reload_rc=0 rc=1 64s 20:09:51
+DONE fresh_burn_bonus@fbb_c3 reload_rc=0 rc=1 641s 20:20:32
+DONE grass_cover,embergrass_regrow@regrow_c3 reload_rc=0 rc=1 411s 20:27:23
+DONE ruins@ruins_c3 reload_rc=0 rc=1 20s 20:27:43
+DONE firehawk@firehawk_c3 reload_rc=0 rc=1 197s 20:31:00
+DONE furnace_warmth@fw_c3 reload_rc=0 rc=1 20s 20:31:20
+DONE burrowers@burrow_c3 reload_rc=0 rc=1 21s 20:31:41
+DONE ullai_and_giant@ullai_c3 reload_rc=0 rc=1 29s 20:32:10
+DONE cinderfall@cinder_c3 reload_rc=0 rc=1 387s 20:38:37
+DONE no_ordinary_rain@nor_c3 reload_rc=0 rc=1 26s 20:39:03
+DONE reload_keeps_the_burn@reload_c3 reload_rc=0 rc=1 62s 20:40:05
+DONE fire_sense@sense_c3 reload_rc=0 rc=1 59s 20:41:04
+DONE sand_shovel@shovel_c3 reload_rc=0 rc=1 17s 20:41:21
+DONE rite_hook_alone@rite_c3 reload_rc=0 rc=1 17s 20:41:38
+DONE heat_dome@dome_c3 reload_rc=0 rc=1 25s 20:42:03
+DONE foreign_arrivals@foreign_c3 reload_rc=0 rc=1 22s 20:42:25
+DONE firehawk_first_sighting_letter@letter_c3 reload_rc=0 rc=1 77s 20:43:42
+DONE startup_and_def_wiring@sdw_c3 reload_rc=0 rc=1 19s 20:44:01
+DONE grass_cover@grass_cover_c3 reload_rc=0 rc=1 20s 20:44:21
+DONE animal_census@animal_c3 reload_rc=0 rc=1 17s 20:44:38
+DONE ambient_ash_drift@drift_c3 reload_rc=0 rc=1 22s 20:45:00
+DONE scorchfruit_produces@sfp_c3 reload_rc=0 rc=1 29s 20:45:29
+DONE scorchfruit_spoils@spoils_c3 reload_rc=0 rc=1 253s 20:49:42
+DONE furnace_room@froom_c3 reload_rc=0 rc=1 33s 20:50:15
+DONE ashfall_weather_accumulation@awa_c3 reload_rc=0 rc=1 23s 20:50:38
+DONE ashfall_drifts@afd_c3 reload_rc=0 rc=1 44s 20:51:22
+DONE blackrain@blackrain_c3 reload_rc=0 rc=1 100s 20:53:02
+END rerun_c3 2026-12-10 20:53:02
+START fcr_c9 2026-12-10 20:53:10
+DONE fire_catches_and_runs@fcr_c9 reload_rc=0 rc=1 420s 21:00:10
+END fcr_c9 2026-12-10 21:00:10
+START rerun2_c3 2026-12-10 21:00:16
+DONE cinderfall@cinder_c3b reload_rc=0 rc=1 982s 21:16:38
+DONE firehawk_first_sighting_letter@letter_c3b reload_rc=0 rc=1 75s 21:17:53
+END rerun2_c3 2026-12-10 21:17:53
+START rerun3_c3 2026-12-10 21:18:26
+DONE firehawk_first_sighting_letter@letter_c3c reload_rc=0 rc=1 67s 21:19:33
+END rerun3_c3 2026-12-10 21:19:33
+START exp_hawk 2026-12-10 21:20:46
+DONE PYRE_EXP_HAWK_EAST=1:firehawk_first_sighting_letter@letter_exp_east reload_rc=0 rc=1 75s 21:22:01
+END exp_hawk 2026-12-10 21:22:01
+START exp_hawk2 2026-12-10 21:22:11
+DONE PYRE_EXP_LETTER_ON=1:firehawk_first_sighting_letter@letter_exp_on reload_rc=0 rc=1 73s 21:23:24
+END exp_hawk2 2026-12-10 21:23:24
+START exp_hawk3 2026-12-10 21:23:44
+DONE firehawk_first_sighting_letter@letter_exp_diag reload_rc=0 rc=1 74s 21:24:58
+END exp_hawk3 2026-12-10 21:24:58
+START exp_hawk4 2026-12-10 21:25:28
+DONE firehawk_first_sighting_letter@letter_exp_job reload_rc=0 rc=1 77s 21:26:45
+END exp_hawk4 2026-12-10 21:26:45
+START blaze_red 2026-12-10 21:31:18
+DONE firehawk_amid_blaze@blaze_red reload_rc=0 rc=1 37s 21:31:55
+END blaze_red 2026-12-10 21:31:55
+START blaze_green 2026-12-10 21:45:46
+DONE firehawk_amid_blaze@blaze_green reload_rc=0 rc=1 25s 21:46:11
+END blaze_green 2026-12-10 21:46:11

@@ -1045,5 +1045,261 @@
   "builder_repaired": true,
   "repair_commit": "969a5bbb06",
   "note": "Check rebuilt on Ignition's edge kernel and 0.3.0's restated bar (b15e667749): the retired carry's 'fire on a cell no carry reached' and the pace-0.25 head comparison replaced by the downwind reading (head >= 2 x upwind backing), the scorched trail and Ignition's burn record; captures at PPC_FLOOR 10; wild animals cleared to the east edge. ArchBig, continuation 3, same sitting and build as the planted reading fcr_c6_plant (FAIL: downwind head 11 vs backing 10 at hour 4, vanilla's windless spread). Every state component PASS (spark 395 fires at hour 1; front from hour 1; downwind head 55 vs backing 9 at hour 2, about 6 as Ignition's TravelTicks gives at strength 4; head at the corridor's end at hour 10; 22,175 black cells; 0 fires without an Ignition record; 0 new error lines). Captures at hours 1, 2, 4, 6, 8 and 10 (969a5bbb06); a fresh judge (judge_fcr.py, gpt_consult --lockdown): VERDICT YES, TOOK HOLD YES, RUNS ONE WAY YES, BURNED TRAIL YES, confidence high. Kind B, x_of_y [2, 3] needed: SUCCESS 1."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "site": "registered",
+  "identity": "identity_big_c3.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "label": "fcr_c9",
+  "judges": [
+   {
+    "file": "judges/fcr_c9.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "note": "ArchBig, continuation 3, the third valid run on the rebuilt check (b15e667749, captures 969a5bbb06, judge prompt 5e9ccb629c: chronological, blind to the end frame). Every state component PASS (spark 397 fires at hour 1; downwind head 55 vs backing 9 at hour 2; head at the corridor's end at hour 10; 22,135 black cells; 0 unrecorded fires). Fresh judge YES, high. Kind B x_of_y [2, 3] needed: SUCCESS 2 (fcr_c8, fcr_c9) of 2 valid runs."
+ },
+ {
+  "test": "sc_ash_watered",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "afw_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_burn_compounds",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "fbb_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_grass_regreens",
+  "identity": "identity_big_c3.json",
+  "label": "regrow_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row",
+  "judges": [
+   {
+    "file": "judges/regrow_c3.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "z"
+   }
+  ]
+ },
+ {
+  "test": "sc_ruins",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "ruins_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_firehawk",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "firehawk_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_furnace",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "fw_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_ashwallow",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "burrow_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_ullai",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "ullai_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_three_skies",
+  "identity": "identity_big_c3.json",
+  "label": "cinder_c3",
+  "outcome": "APPARATUS FAULT",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row. one jawa/safe_advance call on the black-rain pad passed the bridge's 60,000 ms call limit (GOVERNOR_STOP, evidence/run_cinder_c3.log line 21); the other three components PASS; rerun as cinder_c3b"
+ },
+ {
+  "test": "sc_three_skies",
+  "identity": "identity_big_c3.json",
+  "label": "cinder_c3b",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row (second run of this sitting)",
+  "judges": [
+   {
+    "file": "judges/cinder_c3b.txt",
+    "want": "DISTINCT:\\s*YES",
+    "replaces": "w"
+   }
+  ]
+ },
+ {
+  "test": "sc_no_rain",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "nor_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "reload_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_fire_sense",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "sense_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "shovel_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "rite_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_heat_dome",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "dome_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row",
+  "judges": [
+   {
+    "file": "judges/dome_c3.txt",
+    "want": "DOMED:\\s*A",
+    "replaces": "dome_body_graphic_pair_judge"
+   }
+  ]
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "foreign_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "identity": "identity_big_c3.json",
+  "label": "letter_c3",
+  "outcome": "UNRESOLVED",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row. the toggle-off row had no opportunity: the staged hawk never carried an ember with the letter off (as letter_r2); the once and words rows PASS; rerun as letter_c3b",
+  "class": "MOD",
+  "classed": {
+   "outcome": "MOD FAILURE",
+   "why": "the toggle-off half's staged wild fire-hawk took RM_FireHawkCarryEmber, then Flee and never carried: vanilla JobGiver_AnimalFlee -> FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) with the chain's earlier pads burning 66+ fires (experiments letter_exp_east, letter_exp_on, letter_exp_diag, letter_exp_job, 2026-12-10); a mod fault against bar firehawk_lights_ahead, fixed in b12c073d0d (Patch_FireHawkHoldsTheBlaze), sc_firehawk_amid_blaze red then green",
+   "by": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337"
+  }
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "identity": "identity_big_c3.json",
+  "label": "letter_c3b",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row (second run of this sitting)",
+  "outcome": "UNRESOLVED",
+  "class": "MOD",
+  "classed": {
+   "outcome": "MOD FAILURE",
+   "why": "the toggle-off half's staged wild fire-hawk took RM_FireHawkCarryEmber, then Flee and never carried: vanilla JobGiver_AnimalFlee -> FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) with the chain's earlier pads burning 66+ fires (experiments letter_exp_east, letter_exp_on, letter_exp_diag, letter_exp_job, 2026-12-10); a mod fault against bar firehawk_lights_ahead, fixed in b12c073d0d (Patch_FireHawkHoldsTheBlaze), sc_firehawk_amid_blaze red then green",
+   "by": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337"
+  }
+ },
+ {
+  "test": "P_startup_and_def_wiring",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "sdw_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_grass_cover",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "grass_cover_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_animal_census",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "animal_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "drift_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "sfp_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_scorchfruit_spoils",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "spoils_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_furnace_room",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "froom_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "awa_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "afd_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_blackrain",
+  "site": "fixture",
+  "identity": "identity_big_c3.json",
+  "label": "blackrain_c3",
+  "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
  }
 ]

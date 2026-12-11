@@ -1,0 +1,9 @@
+DISTINCT: YES
+ALIKE: none
+NOTES:
+A: Warm amber cast, reddish-orange vegetation, and brown exposed ground.
+B: Dim, muted olive-gray vegetation with subdued rusty patches and dense coverage.
+C: Dark vegetation broken by larger, more numerous patches of exposed charcoal ground.
+D: Bright golden-olive vegetation with vivid orange patches and clear detail.
+CONFIDENCE: high
+WHY: Each image has a visibly different combination of brightness, color, and ground exposure. B and C are both dark, but C shows substantially more bare ground.

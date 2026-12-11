@@ -54,6 +54,26 @@ ArchSmall; ArchBig was held by another run):
 - 17:00 PST: sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm on their own 17-mod tier (fixture v030t17 built on that
   list, gate B CLEAN; the 20-mod fixture refuses that list): both PASS.
 
+Continuation 3 (rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337, ArchBig; ArchSmall was taken by
+FlowWorks' visit 3):
+
+- 19:10-19:25 PST: sc_fire_catches_and_runs rebuilt on Ignition's edge kernel and 0.3.0's restated bar (record.json: no
+  0.1.0 comparison, no never-a-flood clause), b15e667749: one pass at Ignition's shipped pace; rows: the spark at hour 1, a
+  front by hour 24, the burn runs downwind (head >= 2 x the upwind backing, read at the last hour whose backing is short of
+  the upwind edge; Ignition's TravelTicks gives about 6 at the scene's strength 4, a windless fire about 1), a scorched
+  trail, every fire one Ignition lit; the share kept as a manifest reading. Captures at PPC_FLOOR 10 (the game stops zooming
+  out near 8.3 px per cell, fcr_c4); wild animals cleared from the spark to the east edge (fcr_c5). Selftest 118 checks,
+  red on the parent.
+- 19:28: ArchBig on tier pyrelands (20 mods, all five DLC; it sat on a 312-mod list), deploy verdict ok. The load logs 52
+  UtinniPatches 'Patch operation ... failed' errors (filed RIMMANDRAKE_GUARD_UTINNI_XENOTYPE_PATCHES_WHEN_RACES_ABSENT).
+- 19:34-20:01: planted PYRE_PLANT_FCR_VANILLA_FIRE fcr_c6_plant FAIL (head 11 vs backing 10 at hour 4); real fcr_c6, fcr_c7,
+  fcr_c8 every state component PASS (head 55 vs backing 9 at hour 2; the head at the corridor's end at hour 10). Fresh judges
+  split on c6 (YES) and c7 (NO) over three frames (the last taken after the head left the map): capture set repaired
+  (969a5bbb06, every 2 hours); c8's fresh judge YES (high). c6 and c7 classed APPARATUS FAULT (HARNESS); fcr_c5 classed
+  APPARATUS FAULT (SITE). Kind B x_of_y [2, 3] needed: 1 SUCCESS (fcr_c8); fcr_c9 owed.
+- 20:08: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's module setup, so
+  build_match names 27 checks to run again; all 27 rerun on ArchBig's fixture (runner tag rerun_c3).
+
 ## Result [measured]
 
 40 of 41 stage-6 checks stand PASS in their newest row (ArchBig and ArchSmall, tier pyrelands 20 mods, and the 17-mod tier
