@@ -13,6 +13,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -49,7 +50,6 @@ def main():
                 row(2, 2, [cand("b")], [{"name": "B", "kind": "widen", "facing": "north"}, {"name": "B2", "kind": "redraw", "facing": "north"}]),
                 row(3, 3, [], [{"name": "C", "kind": "redraw", "facing": "north"}]),
                 row(4, 1, [cand("c", base=b"older")], [{"name": "D", "kind": "widen", "facing": "south"}])]
-        calls = []
         plan = NV.plan(rows, {}, root)
         check([a["row"] for a in plan["install"]] == ["RM_T1", "RM_T2"], f"defaults: group A and B rows install their widened file ({[a['row'] for a in plan['install']]})")
         check([r["row"] for r in plan["redraw"]] == ["RM_T2", "RM_T3"] and plan["redraw"][0]["textures"] == ["B2"],
@@ -58,6 +58,8 @@ def main():
         p2 = NV.plan(rows, {1: "K", 2: "R", 3: "K"}, root)
         check(p2["install"] == [] and [r["row"] for r in p2["redraw"]] == ["RM_T2"] and p2["keep"] == ["RM_T1", "RM_T3"],
               f"K installs nothing and is kept; R lists the whole row ({p2})")
+        check([r["textures"] for r in p2["redraw"]] == [["B", "B2"]],
+              f"explicit R redraws both textures in the mixed row ({p2['redraw']})")
         for bad, why in (({3: "W"}, "W with no widened view"), ({9: "K"}, "an unknown number")):
             try:
                 NV.plan(rows, bad, root)
@@ -65,9 +67,29 @@ def main():
             except NV.AnswerError:
                 check(True, f"{why} is refused")
         ran = []
-        NV.apply_plan(plan, "his words", lambda argv: ran.append(argv) or 0, dry_run=True)
+        NV.apply_plan(plan, "his words", lambda argv: ran.append(argv) or 0, dry_run=True, root=root)
         check(len(ran) == 2 and all("--dry-run" in a for a in ran) and all("--owner-said" in a for a in ran),
               f"a dry run passes --dry-run and his words to art.py install ({ran})")
+        pick_map = root / "pick_map.json"
+        pick_map.write_text(json.dumps(rows))
+        installed = []
+
+        def install(argv):
+            rel = argv[4]
+            installed.append(rel)
+            (tgt["a"].parent.parent / rel).write_bytes(b"widened")
+            if rel == "Textures/a.png":
+                tgt["b"].write_bytes(b"newer art")
+            return 0
+
+        with patch.object(NV, "REPO", root), patch.object(NV, "_run", install):
+            rc = NV.main(["--map", str(pick_map), "--owner-said", "his words", "--apply"])
+        result = json.loads(pick_map.with_name("redraw_list.json").read_text())
+        check(rc == 0 and installed == ["Textures/a.png"] and tgt["b"].read_bytes() == b"newer art",
+              f"an edit during an earlier install survives ({installed})")
+        check({"row": "RM_T2", "why": "changed after the look: Textures/b.png"} in result["skipped"]
+              and [r["row"] for r in result["redraw"]] == ["RM_T3"],
+              f"the newly stale row is named and its redraw omitted ({result})")
     print("PASS" if not FAILS else f"FAIL: {len(FAILS)}")
     return 1 if FAILS else 0
 

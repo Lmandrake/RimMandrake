@@ -22,6 +22,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from itertools import groupby
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,11 @@ class AnswerError(Exception):
 
 def _sha(p: Path):
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+
+def _stale_reason(candidates, root):
+    stale = [c["rel"] for c in candidates if _sha(Path(root) / "src" / c["mod"] / c["rel"]) != c["base"]]
+    return "changed after the look: " + ", ".join(stale) if stale else None
 
 
 def plan(rows: list, answers: dict, root: Path) -> dict:
@@ -53,11 +59,10 @@ def plan(rows: list, answers: dict, root: Path) -> dict:
             out["keep"].append(r["row"])
             continue
         if a == "W":
-            stale = [c for c in r["candidates"] if _sha(Path(root) / "src" / c["mod"] / c["rel"]) != c["base"]]
-            if stale:
-                out["skipped"].append({"row": r["row"], "why": "changed after the look: " + ", ".join(c["rel"] for c in stale)})
+            if why := _stale_reason(r["candidates"], root):
+                out["skipped"].append({"row": r["row"], "why": why})
                 continue
-            out["install"] += [{"row": r["row"], "mod": c["mod"], "rel": c["rel"], "sha": c["sha"]} for c in r["candidates"]]
+            out["install"].extend({**c, "row": r["row"]} for c in r["candidates"])
             red = [t["name"] for t in r["textures"] if t["kind"] == "redraw"]
         else:
             red = [t["name"] for t in r["textures"]]
@@ -67,13 +72,22 @@ def plan(rows: list, answers: dict, root: Path) -> dict:
     return out
 
 
-def apply_plan(p: dict, owner_said: str, run, dry_run: bool) -> int:
+def apply_plan(p: dict, owner_said: str, run, dry_run: bool, *, root: Path) -> int:
     rc = 0
-    for a in p["install"]:
-        argv = [sys.executable, str(HERE / "art.py"), "install", a["mod"], a["rel"], a["sha"], "--owner-said", owner_said]
-        if dry_run:
-            argv.append("--dry-run")
-        rc |= int(bool(run(argv)))
+    skipped = set()
+    for row, candidates in groupby(p["install"], key=lambda a: a["row"]):
+        candidates = list(candidates)
+        if why := _stale_reason(candidates, root):
+            p["skipped"].append({"row": row, "why": why})
+            skipped.add(row)
+            continue
+        for a in candidates:
+            argv = [sys.executable, str(HERE / "art.py"), "install", a["mod"], a["rel"], a["sha"], "--owner-said", owner_said]
+            if dry_run:
+                argv.append("--dry-run")
+            rc |= int(bool(run(argv)))
+    p["install"] = [a for a in p["install"] if a["row"] not in skipped]
+    p["redraw"] = [r for r in p["redraw"] if r["row"] not in skipped]
     return rc
 
 
@@ -109,11 +123,11 @@ def main(argv=None):
         print(f"REFUSED: {e}")
         return 2
     redraw = Path(a.map).with_name("redraw_list.json")
+    rc = apply_plan(p, a.owner_said, _run, dry_run=not a.apply, root=REPO)
     print(f"install {len(p['install'])} file(s) in {len({x['row'] for x in p['install']})} row(s); redraw {len(p['redraw'])} row(s); "
           f"keep {len(p['keep'])}; skipped {len(p['skipped'])}")
     for s in p["skipped"]:
         print(f"SKIPPED {s['row']}: {s['why']}")
-    rc = apply_plan(p, a.owner_said, _run, dry_run=not a.apply)
     if a.apply:
         redraw.write_text(json.dumps({"redraw": p["redraw"], "keep": p["keep"], "skipped": p["skipped"]}, indent=1))
         print(f"wrote {redraw}")
