@@ -472,6 +472,39 @@ def t_kept_files_across_ticks():
         check(c == "two!" and len(made) == 2, "a save whose size or time moved is read again")
         TS.across("saves", save, make)
         check(len(made) == 3, "outside a scope nothing is kept")
+        # walk_twins._read_save uses tick_scope.across across ticks
+        import walk_twins as WT
+        rws = os.path.join(root, "walk.rws")
+        rws_v1 = ("<savegame><game><jawaBenchTuned>False</jawaBenchTuned></game>"
+                  "<thing Class=\"ThingWithComps\"><title>SIGN 1 Demo START</title>"
+                  "<pos>(1, 0, 2)</pos></thing></savegame>")
+        rws_v2 = ("<savegame><game><jawaBenchTuned>True</jawaBenchTuned></game>"
+                  "<thing Class=\"ThingWithComps\"><title>SIGN 1 Demo START</title>"
+                  "<pos>(1, 0, 2)</pos></thing></savegame>")
+        with open(rws, "w", encoding="utf-8") as f:
+            f.write(rws_v1)
+        WT._of_save.cache_clear()
+        with TS.scope(kept_dir=kd):
+            w1 = WT._read_save(rws)
+        m1 = WT._of_save.cache_info().misses
+        WT._of_save.cache_clear()
+        with TS.scope(kept_dir=kd):
+            w2 = WT._read_save(rws)
+        m2 = WT._of_save.cache_info().misses
+        check(w1 == w2 and w1[1] == () and m1 == 1 and m2 == 0,
+              "walk_twins._read_save reuses its kept reading across ticks (%d then %d misses)" % (m1, m2))
+        with open(rws, "w", encoding="utf-8") as f:
+            f.write(rws_v2)
+        WT._of_save.cache_clear()
+        with TS.scope(kept_dir=kd):
+            w3 = WT._read_save(rws)
+        m3 = WT._of_save.cache_info().misses
+        check(w3[1] == ("jawaBenchTuned",) and m3 == 1,
+              "walk_twins._read_save parses again when the save changed (%d misses)" % m3)
+        WT._of_save.cache_clear()
+        w4 = WT._read_save(rws)
+        m4 = WT._of_save.cache_info().misses
+        check(w4 == w3 and m4 == 1, "walk_twins._read_save keeps nothing outside a scope (%d misses)" % m4)
         # About.xml
         mods = os.path.join(root, "Mods")
         os.makedirs(os.path.join(mods, "One", "About"))
@@ -549,19 +582,38 @@ def t_owner_lines_decoded_line_by_line():
     body = (b'{"tsn": "1", "text": "plain"}\r\n{"tsn": "2", "text": "\xf0\x9f\x98\x80 wide"}\n\n'
             b'{"tsn": "3", "text": "x\xe2\x80\xa8y"}\n{"tsn": "4", "bad": "\xff"}\n')
     real = CT.origin_shard_bytes
+    real_lines = CT._text_lines
     with tempfile.TemporaryDirectory() as repo:
         os.makedirs(os.path.dirname(os.path.join(repo, CT.OWNER_SHARD)))
         with open(os.path.join(repo, CT.OWNER_SHARD), "wb") as f:
             f.write(body + b'{"tsn": "5", "text": "last, no newline"}')
         try:
-            for origin in (None, body, body[:20], b'{"tsn": "9", "text": "only on origin"}\n', b""):
+            cases = [
+                (None, 1),
+                (body, 1),
+                (body[:20], 2),
+                (b'{"tsn": "9", "text": "only on origin"}\n', 2),
+                (b"", 1),
+            ]
+            for origin, want_decodes in cases:
+                decodes = [0]
+
+                def counting_lines(data, _d=decodes):
+                    _d[0] += 1
+                    return real_lines(data)
+
                 CT.origin_shard_bytes = lambda r, _o=origin: _o
+                CT._text_lines = counting_lines
                 got, want = CT.owner_lines(repo), before(repo)
                 check(got == want, "owner_lines as before with origin %r (%d lines)" % (
                     origin if origin is None else origin[:12], len(want or [])))
+                check(decodes[0] == want_decodes, "owner_lines decodes %d copy/copies for origin %r (got %d)" % (
+                    want_decodes, origin if origin is None else origin[:12], decodes[0]))
+            CT._text_lines = real_lines
             CT.origin_shard_bytes = lambda r: None
             check(CT.owner_lines(os.path.join(repo, "none")) is None, "no copy readable at all: None, as before")
         finally:
+            CT._text_lines = real_lines
             CT.origin_shard_bytes = real
 
 
