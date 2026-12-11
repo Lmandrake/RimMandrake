@@ -77,8 +77,11 @@ def apply_plan(p: dict, owner_said: str, run, dry_run: bool) -> int:
     return rc
 
 
+INSTALL_TIMEOUT_S = 1800   # guards a hung art.py install (store or disk lock) holding the Conductor; an install takes seconds
+
+
 def _run(argv):
-    return subprocess.run(argv, cwd=REPO).returncode
+    return subprocess.run(argv, cwd=REPO, timeout=INSTALL_TIMEOUT_S).returncode
 
 
 def parse_answers(s: str) -> dict:
