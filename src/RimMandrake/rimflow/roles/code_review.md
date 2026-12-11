@@ -87,8 +87,8 @@ evidence it is polish.
 
 - **You fix it when the fix stays in the file.** Write the test first. For `wasteful`, the test shows two things: the output is the same before and after on a real or recorded input, and the count that you measured went down (calls, reads, seconds on a fixed input). For the other four, the tests that already exist stay green and the search shows no reference left.
 - **You return it when the fix does not stay in the file.** A fix that changes how several programs read a shared store, or that needs a new index or cache, is not yours to build in a review. Return it as a Problem with `fix: null`, the measurement, the caller, and the smallest change that you see. The run that launched you starts one worker for it; no ticket follows.
-- A fix for reason 4 flags the file only when it changed what the code returns. A fix that only removed dead code or a stale requirement marks the file clean.
-- Do not add a cache, a limit or a new store where a deletion or one shared read does the job (remove before you add).
+- A fix for a waste or rot finding flags the file only when it changed what the code returns. A fix that only removed dead code or a stale requirement marks the file clean.
+- Remove before you add. Add no cache, limit or new store where a deletion or one shared read does the job.
 
 ## Everything else is one line, beside the page
 
