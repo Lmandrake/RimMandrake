@@ -1,0 +1,251 @@
+{
+  "mod": "FlowWorks",
+  "version": "0.2.0",
+  "why": "Committed scene contract for judge_beside.live_look of the staged FlowWorks 0.2.0 walk (walk_stage.json: the save FLOWWORKS_0.2.0_WALK_LABELLED, paused). One capture per listed station, rects from walk_stage.json; bars are the locked bars those stations show. Written 2026-12-11 by the direct line RIMMANDRAKE_WRITE_AND_STAGE_FLOWWORKS_WALK_STAGE_JSON_THE.",
+  "scenes": {
+    "sc_walk_stations": {
+      "bars": [
+        "pit_reads_as_hole",
+        "canal_reads_as_dug",
+        "one_still_surface",
+        "fill_level_legible",
+        "inv_looks",
+        "pit_depth_reads_beside_pawn",
+        "inv_dig_depth",
+        "pawn_height_follows_depth",
+        "dig_fill_repair_in_one_place",
+        "sluice_drains_on_command",
+        "inv_doors",
+        "water_reaches_shut_sluice_face",
+        "moat_drains_and_burns",
+        "inv_bridges",
+        "inv_swim",
+        "drawbridge_clean_shores_and_looks",
+        "steel_bridge_pawn_planted",
+        "hung_bridge_spans",
+        "hose_reads_as_hose",
+        "inv_hoses",
+        "deployed_reel_hides_feed",
+        "tank_side_shows_fill_and_liquid",
+        "monitor_opens_network_panel",
+        "set_liquid_per_tank_and_outlet",
+        "pour_spreads_inspect_tells",
+        "hidden_body_shows_still_sign",
+        "pipe_follows_pit_floor_and_wall",
+        "buried_pipe_shows_and_exposes",
+        "fountain_runs_and_returns",
+        "fountain_liquid_reads_by_motion",
+        "works_on_approved_footprints"
+      ],
+      "captures": {
+        "station_01_Very_large_pit_many_shapes": [
+          14,
+          15,
+          35,
+          35
+        ],
+        "station_02_Dry_0_5_m_hole": [
+          56,
+          18,
+          3,
+          3
+        ],
+        "station_03_Dry_1_m_hole": [
+          61,
+          18,
+          3,
+          3
+        ],
+        "station_04_Dry_1_5_m_hole": [
+          66,
+          18,
+          3,
+          3
+        ],
+        "station_05_Dry_2_m_hole": [
+          71,
+          18,
+          3,
+          3
+        ],
+        "station_06_Dry_4_m_hole": [
+          76,
+          18,
+          3,
+          3
+        ],
+        "station_07_Dry_8_m_hole": [
+          81,
+          18,
+          3,
+          3
+        ],
+        "station_08_Dig_a_hole_yourself": [
+          56,
+          26,
+          5,
+          3
+        ],
+        "station_26_Sluice_shut_E_W": [
+          14,
+          58,
+          5,
+          5
+        ],
+        "station_27_Sluice_shut_N_S": [
+          21,
+          58,
+          5,
+          5
+        ],
+        "station_28_Sluice_open": [
+          28,
+          58,
+          5,
+          5
+        ],
+        "station_31_The_moat": [
+          56,
+          52,
+          12,
+          26
+        ],
+        "station_60_Steel_Scrapper": [
+          14,
+          159,
+          6,
+          3
+        ],
+        "station_61_Steel_Industrial": [
+          22,
+          159,
+          6,
+          3
+        ],
+        "station_62_Steel_Modern": [
+          30,
+          159,
+          6,
+          3
+        ],
+        "station_63_Steel_Futuristic": [
+          38,
+          159,
+          6,
+          3
+        ],
+        "station_64_N_S_Scrapper": [
+          52,
+          164,
+          3,
+          6
+        ],
+        "station_65_N_S_Industrial": [
+          57,
+          164,
+          3,
+          6
+        ],
+        "station_66_N_S_Modern": [
+          62,
+          164,
+          3,
+          6
+        ],
+        "station_67_N_S_Futuristic": [
+          67,
+          164,
+          3,
+          6
+        ],
+        "station_78_Walk_under_and_over_a_bridge": [
+          85,
+          140,
+          8,
+          9
+        ],
+        "station_83_A_hose_beside_a_pipe": [
+          100,
+          150,
+          21,
+          11
+        ],
+        "station_86_Fill_a_hole_yourself": [
+          56,
+          34,
+          5,
+          4
+        ],
+        "station_87_Tank_gauges": [
+          140,
+          60,
+          14,
+          3
+        ],
+        "station_88_Network_panel": [
+          140,
+          70,
+          14,
+          4
+        ],
+        "station_89_Two_pours": [
+          140,
+          80,
+          20,
+          11
+        ],
+        "station_90_Bodies_under_tar": [
+          140,
+          108,
+          16,
+          6
+        ],
+        "station_91_Pipe_across_a_pit": [
+          175,
+          61,
+          17,
+          6
+        ],
+        "station_92_Buried_pipe_in_a_cut": [
+          175,
+          69,
+          17,
+          6
+        ],
+        "station_93_Three_fountains": [
+          175,
+          100,
+          16,
+          9
+        ],
+        "station_94_Four_fountain_liquids": [
+          175,
+          112,
+          19,
+          9
+        ],
+        "station_95_Works_three_grades": [
+          200,
+          100,
+          20,
+          12
+        ],
+        "station_96_Works_turned_four_ways": [
+          200,
+          116,
+          29,
+          15
+        ],
+        "station_97_Five_drawbridges": [
+          215,
+          140,
+          12,
+          26
+        ]
+      },
+      "state_reads": [
+        "map"
+      ]
+    }
+  }
+}
