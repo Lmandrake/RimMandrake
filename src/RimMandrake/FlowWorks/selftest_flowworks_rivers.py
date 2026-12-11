@@ -134,7 +134,7 @@ def main():
         check("TerminalBiomes no longer declares %s" % cls, cls not in tb_src)
 
     # P10 (GPT G4.3): the breach wash's drop-failed path is proven BEHAVIOURALLY in the FlowWorks SelfTest
-    # (Source/SelfTest/RiverWashChecks.cs, run by src/RimMandrake/Utils/selftest_flowworks_stock.py) against
+    # (Source/SelfTest/RiverWashChecks.cs, run by src/RimMandrake/FlowWorks/selftest_flowworks_stock.py) against
     # RM_RiverMath.WashHeld with fake things. Here: only that the case is compiled and run, so it cannot drop out.
     st = os.path.join(HERE, "Source", "SelfTest")
     check("P10 RiverWashChecks.cs is in the SelfTest compile list",

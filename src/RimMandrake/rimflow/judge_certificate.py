@@ -307,6 +307,10 @@ def _head_view(root):
 
 
 APPEND_ONLY = ("infrastructure/state/ledger/",)
+# the pipeline's shared folders: a mod check's stamp covers a helper here only when the row's `reads_decide` names it with
+# the result it decides (tests earn their place, part 4: a harness or build helper decides no result, and a repair of
+# its form staled every mod check that named it)
+SHARED_HELPERS = ("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")
 # the records a `certificate --run` writes itself (each stamp in the test table, a replayed red proof): a test that
 # declares a folder holding them would be staled by the run that stamped it, so the next tick reads "left its own build
 # stale" and never reruns (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_TWO: WreckedMachines'
@@ -424,6 +428,22 @@ def _mod_dir(root, paths):
     return None
 
 
+def reads_decide(t):
+    """-> {path: the result it decides} from a row's `reads_decide`; anything else reads as {}."""
+    v = t.get("reads_decide")
+    return {str(k).rstrip("/"): str(w) for k, w in v.items() if k and isinstance(w, str) and w.strip()} \
+        if isinstance(v, dict) else {}
+
+
+def unstated_helper(t, p):
+    """True when a read p is a shared helper the row states no result for: under SHARED_HELPERS (or one of those folders
+    whole), not the row's own file,
+    not a test script (a mod with no folder keeps its tests in Utils: DirectSun), and not named in `reads_decide`."""
+    p = str(p).rstrip("/")
+    return ((p + "/").startswith(SHARED_HELPERS) and p != str(t.get("file") or "").rstrip("/") and not _is_test_path(p)
+            and p not in reads_decide(t))
+
+
 def test_paths(root, t):
     """-> the repo-relative paths a test's build is the content of:
     - its declared `reads` and its own `file`; a read of the ledger is left out: it is append-only (an event once
@@ -431,11 +451,14 @@ def test_paths(root, t):
       (Pyrelands' RECORD_ART_SHEET names infrastructure/state/ledger/events/ as its file and a read);
     - for a declared .cs of a C# test program, every file that program compiles: the production C# it tests
       (RIMMANDRAKE_STAMP_CERTIFICATE_WITH_PRODUCTION_CODE_NOT_ONLY_READS: 38 FlowWorks rows declared only SelfTest .cs);
+    - a shared helper (unstated_helper) is left out: its stamp covers the mod's own files and what the row names in
+      `reads_decide` with the result it decides;
     - when nothing above is production (only test files: a Python check that globs the mod's Defs and Source), the
       mod's whole folder but media: what it reads cannot be read, so any change of the mod stales it (root CLAUDE.md
       §After a change: a check whose relation cannot be read runs again). Declaring its reads narrows it."""
     paths = [str(p).rstrip("/") for p in list(t.get("reads") or []) + ([t["file"]] if t.get("file") else []) if p]
     paths = [p for p in paths if not p.startswith(APPEND_ONLY)]
+    paths = [p for p in paths if not unstated_helper(t, p)]
     extra = [x for p in paths for x in _test_program(root, p)]
     if paths and all(_is_test_path(p) for p in paths + extra):
         mod = _mod_dir(root, paths)
@@ -937,14 +960,81 @@ def _entry_at_path(root, test):
         return probe_result.could_not_look("cannot read the test source: %s" % e)
 
 
+TEST_MOVES = "src/RimMandrake/rimflow/test_moves.json"
+
+
+def test_moves(root):
+    """-> {"moves": [(from, to)], "shim": line} from TEST_MOVES, the tests moved out of src/RimMandrake/Utils (tests earn
+    their place, part 4); {"moves": [], "shim": None} when the file is absent or cannot be read: nothing then carries."""
+    def read():
+        try:
+            with open(os.path.join(root, TEST_MOVES), encoding="utf-8") as f:
+                d = json.load(f)
+            mv = [(str(m["from"]), str(m["to"])) for m in d.get("moves") or [] if m.get("from") and m.get("to")]
+            return {"moves": mv, "shim": d.get("shim") if isinstance(d.get("shim"), str) and d["shim"] else None}
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            return {"moves": [], "shim": None}
+    return _scoped(("moves", os.path.normpath(root)), read)
+
+
+def _short(p):
+    return p[len("src/RimMandrake/"):] if p.startswith("src/RimMandrake/") else p
+
+
+def moved_text(mv, text, back=False):
+    """-> text with each moved path written at its new place (back: at its old place), in both of the spellings a test
+    uses (src/RimMandrake/Utils/x.py and Utils/x.py); a path inside a longer one (Foo/Utils/x.py) is left alone."""
+    for a, b in mv["moves"]:
+        a, b = (_short(b), _short(a)) if back else (_short(a), _short(b))
+        text = re.sub(r"(?<![\w/])(src/RimMandrake/)?" + re.escape(a), lambda m: (m.group(1) or "") + b, text)
+    return text
+
+
+def moved_only(root, old_blob, path):
+    """True when the file at `path` is the git blob `old_blob` changed by the move alone: its text with the moved paths
+    written back and the shim line dropped is the old text byte for byte. A red proof or a grandfather of that blob
+    then stands for the file now (a repair of form stales no mod check); anything more, an unreadable file or an old
+    blob git no longer holds reads False, and the proof is owed again."""
+    mv = test_moves(root)
+    if not (mv["moves"] and isinstance(old_blob, str) and re.fullmatch(r"[0-9a-f]{40}", old_blob) and path):
+        return False
+    try:
+        with open(os.path.join(root, path), encoding="utf-8", newline="") as f:
+            now = f.read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    old = RR.Git(root)._git("cat-file", "blob", old_blob)
+    if old is None:
+        return False
+    try:
+        old = old.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    if mv["shim"]:
+        now = "".join(ln for ln in now.splitlines(True) if ln.rstrip("\r\n") != mv["shim"])
+    return moved_text(mv, now, back=True) == old
+
+
+def grandfather_stands(root, gf_blob, blob, f):
+    """True when a test's grandfather (the blob of its file when the grandfather list was written) stands for the file now:
+    the same bytes, or bytes the move alone changed (moved_only)."""
+    return gf_blob is not None and (gf_blob == blob or moved_only(root, gf_blob, f))
+
+
 def _red_proof_matches(root, test, seen, blob):
-    if seen.get("rc") in (0, None) or seen.get("command") != test.get("command") or blob == "missing":
+    mv = test_moves(root)
+    cmd, f = test.get("command"), test.get("file")
+    cmd_moved = bool(mv["moves"]) and isinstance(seen.get("command"), str) and moved_text(mv, seen["command"]) == cmd
+    if seen.get("rc") in (0, None) or (seen.get("command") != cmd and not cmd_moved) or blob == "missing":
         return False
     old_blob = seen.get("test_blob")
     before = seen.get("test_entry")
-    if seen.get("file") and seen["file"] != test.get("file"):
+    file_moved = bool(seen.get("file")) and bool(mv["moves"]) and moved_text(mv, str(seen["file"])) == f
+    if seen.get("file") and seen["file"] != f and not file_moved:
         return False
     if old_blob == blob and before is None:
+        return True
+    if before is None and (cmd_moved or file_moved) and moved_only(root, old_blob, f):
         return True
     if seen.get("file") != test.get("file"):
         return False
@@ -1419,11 +1509,12 @@ def _certify(root, mod, to):
                 row(bid, d, "red_seen", "WARN", "did not run: %s cannot be read" % " and ".join(blind),
                     "a readable %s" % " and ".join(blind), "repair or restore %s from git" % " and ".join(blind))
             elif red_matches[d]:
-                scope = f if seen.get("test_blob") == blob else "%s in %s (entry and helpers unchanged)" % (t["entry"], f)
+                scope = f if seen.get("test_blob") == blob else "%s, changed since only by the move in %s" % (f, TEST_MOVES) \
+                    if moved_only(root, seen.get("test_blob"), f) else "%s in %s (entry and helpers unchanged)" % (t.get("entry"), f)
                 row(bid, d, "red_seen", "PASS", "seen red (rc %s) under a planted fault at %s, against %s"
                     % (seen.get("rc"), seen.get("at") or "no time", scope), "a recorded red run of %s as it is now" % d,
                     None)
-            elif (gf or {}).get(d) is not None and gf.get(d) == blob:
+            elif grandfather_stands(root, (gf or {}).get(d), blob, f):
                 row(bid, d, "red_seen", "WARN", "grandfathered: %s is unchanged since %s was written (no red proof "
                     "owed for a test that existed then)" % (f, GRANDFATHER),
                     "a recorded red run of %s's file as it is now" % d, None)

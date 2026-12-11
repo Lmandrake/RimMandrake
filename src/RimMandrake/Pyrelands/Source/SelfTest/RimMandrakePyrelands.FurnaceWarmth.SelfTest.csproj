@@ -4,7 +4,7 @@
     Offline, no-game selftest for PYRELANDS_FURNACE_WARMTH_AMBIENT_1: compiles the REAL production
     FurnaceWarmthMath.cs (System.Math only) straight in. NOT the mod build (FireEcologyHook.csproj one
     directory up lists its files explicitly and never mentions this folder).
-    Run via src/RimMandrake/Utils/selftest_furnace_warmth.py.
+    Run via src/RimMandrake/Pyrelands/selftest_furnace_warmth.py.
   -->
 
   <PropertyGroup>

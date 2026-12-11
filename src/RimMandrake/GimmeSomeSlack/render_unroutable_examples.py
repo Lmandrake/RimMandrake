@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the A7 unroutable census (SelfTest/UnroutableCensus.cs) as small top-down diagrams.
 
-    python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --unroutable-census OUT/census.json 200
+    python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --unroutable-census OUT/census.json 200
     python3 src/RimMandrake/GimmeSomeSlack/render_unroutable_examples.py OUT/census.json OUT/
 
 One PNG per constructed scene plus the first vanilla-base example of each class. Legend: brown wall, grey rock, blue water,

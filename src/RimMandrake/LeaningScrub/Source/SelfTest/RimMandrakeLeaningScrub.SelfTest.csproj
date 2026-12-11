@@ -5,7 +5,7 @@
     references: ../Kernel/*.cs are the PRODUCTION files the mod compiles, pulled in directly. A `using Verse;` landing
     in one of them breaks this build - that is the guard rail working.
     Run (builds on Windows via winbuild staging, then runs the exe):
-      python3 src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py [fuzz knobs]
+      python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py [fuzz knobs]
   -->
 
   <PropertyGroup>

@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
 sys.path.insert(0, UTILS)
+sys.path.insert(0, os.path.dirname(HERE))   # selftest_flowworks_stock.py sits in the mod folder
 
 import selftest_flowworks_stock as stock_wrapper  # noqa: E402
 from selftest_winstage import windows_project_path, stage_name_for  # noqa: E402

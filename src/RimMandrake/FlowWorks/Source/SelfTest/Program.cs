@@ -37,7 +37,7 @@
 //   purpose — this file covers the arithmetic they carry, not the grid walking.
 //
 // Run:
-//   python3 src/RimMandrake/Utils/selftest_flowworks_stock.py
+//   python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py
 
 using System;
 using System.Collections.Generic;

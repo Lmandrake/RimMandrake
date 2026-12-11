@@ -70,4 +70,4 @@ MUTATIONS = [
 
 if __name__ == "__main__":
     sys.exit(run_mutations("src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
-                           "selftest_graffiti_fuzz.py", MUTATIONS, sys.argv[1] if len(sys.argv) > 1 else None))
+                           os.path.join(os.path.dirname(HERE), "Graffiti", "selftest_graffiti_fuzz.py"), MUTATIONS, sys.argv[1] if len(sys.argv) > 1 else None))

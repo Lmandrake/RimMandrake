@@ -100,7 +100,7 @@ def gates():
     check("index.AddFluid(f.defName, f.floodTerrain" in ident and "f.fillTerrainSuperdeep" in ident, "the in-game index reads every canal fill terrain")
     # The production index on the shipped defs (FlowWorks SelfTest, GateAcidChecks.cs): red slime, acid water, reaction liquor
     # canal fills burn steel not plasteel, every other fluid is the control.
-    stock = os.path.join(SRC, "Utils", "selftest_flowworks_stock.py")
+    stock = os.path.join(SRC, "FlowWorks", "selftest_flowworks_stock.py")
     for _ in range(2):  # a drvfs stage can fail with rsync ENOMEM: "env/build failure, not a selftest verdict"
         p = run_child([sys.executable, stock, "--only", "GateAcid_*,ContainerMat_*"], 450, "gate touch detection on the shipped defs")
         if p is None or "env/build failure" not in p.stdout + p.stderr:

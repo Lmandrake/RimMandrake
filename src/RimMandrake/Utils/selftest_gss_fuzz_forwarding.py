@@ -2,8 +2,11 @@
 """Check that the Gimme Some Slack wrapper preserves the fuzz-only selector."""
 from contextlib import nullcontext
 from unittest.mock import patch
+import os
+import sys
 
-import selftest_gimmesomeslack as runner
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "GimmeSomeSlack"))   # the runner sits in the mod folder (tests earn their place, part 4)
+import selftest_gimmesomeslack as runner  # noqa: E402
 
 
 def main():

@@ -10,7 +10,7 @@ pre-pulse snapshot remains.
 Each check reads the production source; planted copies of the old code must fail (can-fail). The kernel-level
 behaviour (fuel soaking into a square it spread onto that pulse is reported as fuel) is the C# case
 Sheet_soak_reports_its_liquid_so_fuel_spreading_onto_dry_ground_never_irrigates in SelfTest/SheetWaterChecks.cs,
-run by src/RimMandrake/Utils/selftest_flowworks_sheet.py (needs dotnet.exe).
+run by src/RimMandrake/FlowWorks/selftest_flowworks_sheet.py (needs dotnet.exe).
 """
 import os
 import re

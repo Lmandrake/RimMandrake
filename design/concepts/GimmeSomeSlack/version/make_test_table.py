@@ -39,13 +39,13 @@ AERIAL = sorted(glob.glob(G + "Source/Aerial/*.cs"))
 
 # ---- offline tests: built ones are run; specified ones are Stage 3's to build, failing first ----
 OFF = {
-    "T_CORE": dict(stage="4-5", file="src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+    "T_CORE": dict(stage="4-5", file="src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
                    observes="the C# SelfTest on the production core and aerial halves against the Python oracle: graph reduction, "
                             "planner, slack laying, shape no-two-alike, junction strips, dead/live end poses, style per run, theft "
                             "and tap window maths, aerial switch flips, determinism, rebuild slice budgets, seeded fuzz",
-                   reads=CORE + AERIAL + SELFTEST + [G + "selftest_gimmesomeslack.py" if os.path.exists(G + "selftest_gimmesomeslack.py") else "src/RimMandrake/Utils/selftest_gimmesomeslack.py"]),
+                   reads=CORE + AERIAL + SELFTEST + [G + "selftest_gimmesomeslack.py" if os.path.exists(G + "selftest_gimmesomeslack.py") else "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"]),
     # RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK (2026-11-16): the position-and-slope rule at every stubbed piece
-    "T_STUB_JOINS": dict(stage="4-5", file="src/RimMandrake/Utils/selftest_gimmesomeslack.py", args=["--no-export", "--joins-only"],
+    "T_STUB_JOINS": dict(stage="4-5", file="src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", args=["--no-export", "--joins-only"],
                          observes="Core/StubJoinAudit over 524 generated scenes (four looks x boxes, switches with 1-4 cords, wall/rock faces "
                                   "through and dead-ending, his stations 12 and 25): each cord on a stub passes its tip on its line and heading, "
                                   "no bare stub, the live end continues its cord over 90 frames, no loose end on a wall or rock dead end; "
@@ -73,9 +73,9 @@ OFF = {
                              reads=AERIAL),
     "T_SHOCK_OUTLIVES_BINDING": dict(stage="4-5", file=G + "selftest_gss_shock_outlives_wire_binding.py",
                                      observes="the live binding of the shock-outlives fix, compiled offline", reads=AERIAL),
-    "T_SHOCK_BITES_BINDING": dict(stage="4-5", file="src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py",
+    "T_SHOCK_BITES_BINDING": dict(stage="4-5", file="src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py",
                                   observes="a live fallen wire still shocks after the outlives fix (binding, offline)", reads=AERIAL),
-    "T_END_HEAP": dict(stage="4-5", file="src/RimMandrake/Utils/selftest_gss_end_heap_budget.py",
+    "T_END_HEAP": dict(stage="4-5", file="src/RimMandrake/GimmeSomeSlack/selftest_gss_end_heap_budget.py",
                        observes="long-run end heaps stay inside the loop budget", reads=CORE),
     "T_JUNCTION_ART": dict(stage="4-5", file=G + "selftest_gss_junction_necks.py",
                            observes="the Modern and Futuristic T/X junction PNGs: body wider than the cord, necks meet the cord",
@@ -211,7 +211,7 @@ NEW = {  # specified at this lock; Stage 3 builds each and shows it red first
         observes="every look entry of the build menu's look choice and of the Restyle button takes its icon from the shared look-icon path "
                  "(UI/Looks/<Look>), the four pictures exist and differ; planted: a menu entry back on its strand art goes red (bar look_menu_icons)",
         reads=[G + "Source/Aerial/ConduitStylePicker.cs", G + "Source/Aerial/ConduitStyles.cs", G + "Textures/RimMandrake/GimmeSomeSlack/UI/Looks",
-               G + "Source/SelfTest/Program.cs", "src/RimMandrake/Utils/selftest_gimmesomeslack.py"]),
+               G + "Source/SelfTest/Program.cs", "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"]),
     "T_WALL_LAMP_LOOKS_OFFLINE": dict(
         stage="4-5", file=G + "Source/SelfTest/WallLampLookChecks.cs",
         observes="WallLamp is a lamp def of the picker with one style def per look, each look's texture exists for every facing it draws, "
@@ -222,7 +222,7 @@ NEW = {  # specified at this lock; Stage 3 builds each and shows it red first
         reads=[G + "Source/Aerial/ConduitStyles.cs", G + "Source/Aerial/ConduitStylePicker.cs", G + "Source/Aerial/RM_MapComponent_ConduitRuns.cs",
                G + "Defs/Aerial/RM_ConduitStyles.xml", G + "Patches/RM_ConduitStyleable.xml"]
               + sorted(glob.glob(G + "Textures/RimMandrake/GimmeSomeSlack/Styles/*/WallLamp_*.png"))
-              + [G + "Source/SelfTest/Program.cs", "src/RimMandrake/Utils/selftest_gimmesomeslack.py"]),
+              + [G + "Source/SelfTest/Program.cs", "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"]),
     "T_MAST_BEHIND_TALL_SOUTH_PICTURE_OFFLINE": dict(
         stage="4-5", file=G + "selftest_gss_mast_behind_tall_south_picture.py",
         observes="the reverse case of the south rule: a building whose picture reaches north into a mast just north of it draws in front of "
@@ -381,18 +381,18 @@ for k, t in OFF.items():
     tests[k] = row
     print(k, row["runs_today"]["result"], row["runs_today"]["seconds"], flush=True)
 # Stage 3 (2026-11-14) built all four: a .py runs on its own; a SelfTest .cs is run by T_CORE (or, known red, under --geometry)
-NEW_CMD = {"T_CORD_GEOMETRY_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--geometry"],
-           "T_SWITCH_OFF_NODE_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py"],
-           "T_SWITCH_LIGHT_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--switchlight-only"],
-           "T_NO_KINK_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--kinks-only"],
-           "T_WALL_PLUG_STRAIGHT_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--wallplugs-only"],
-           "T_CORD_ENTERS_HOLE_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--holes-only"],
-           "T_SHOCK_RULE_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py"],
+NEW_CMD = {"T_CORD_GEOMETRY_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--geometry"],
+           "T_SWITCH_OFF_NODE_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"],
+           "T_SWITCH_LIGHT_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--switchlight-only"],
+           "T_NO_KINK_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--kinks-only"],
+           "T_WALL_PLUG_STRAIGHT_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--wallplugs-only"],
+           "T_CORD_ENTERS_HOLE_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--holes-only"],
+           "T_SHOCK_RULE_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"],
            # 0.2.0: a SelfTest .cs is run by T_CORE once Stage 3 writes it
-           "T_LINE_RESTYLE_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py"],
+           "T_LINE_RESTYLE_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"],
            # built 2026-11-23 (RIMMANDRAKE_FINISH_SLACK_ICON_LAMP_CHECKS_CAPPED_AT_HALF): both run alone under --looks-only
-           "T_LOOK_ICONS_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--looks-only"],
-           "T_WALL_LAMP_LOOKS_OFFLINE": ["src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--looks-only"]}
+           "T_LOOK_ICONS_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--looks-only"],
+           "T_WALL_LAMP_LOOKS_OFFLINE": ["src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--looks-only"]}
 for k, t in NEW.items():
     argv = NEW_CMD.get(k) or [t["file"]]
     row = dict(id=k, kind="offline", stage=t["stage"], file=t["file"], observes=t["observes"], reads=t["reads"], new=True,
@@ -581,9 +581,9 @@ for k in CARRIED:
         _has_sec = bool(_meth and re.search(r"\bclass %s\b" % re.escape(_cls), _src) and re.search(r"\bvoid %s\(" % re.escape(_meth), _src))
         if _has_sec and "T_CORE" in tests and _t.get("command") == tests["T_CORE"].get("command") and tests["T_CORE"]["runs_today"].get("ran"):
             _t["runs_today"] = dict(tests["T_CORE"]["runs_today"], via="T_CORE", section=_t["section"])
-        elif _has_sec and _t.get("command") == "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only":
+        elif _has_sec and _t.get("command") == "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only":
             if "_AERIAL_ONLY_RUN" not in globals():
-                globals()["_AERIAL_ONLY_RUN"] = run([sys.executable, "src/RimMandrake/Utils/selftest_gimmesomeslack.py", "--no-export", "--aerial-only"])
+                globals()["_AERIAL_ONLY_RUN"] = run([sys.executable, "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py", "--no-export", "--aerial-only"])
             _t["runs_today"] = dict(globals()["_AERIAL_ONLY_RUN"], via="aerial-only", section=_t["section"])
 for _b in _committed["bars"]:
     for _s in _b["supports"]:

@@ -6,7 +6,7 @@
     A `using Verse;` landing in one of them breaks this build - that is the guard rail working. The tuning numbers are NOT copied:
     the fuzz reads ../../PyrelandsTuning.cs itself (a tuning-path argument passed by the wrapper), so it cannot drift from what ships.
     Run (builds on Windows via winbuild staging, then runs the exe):
-      python3 src/RimMandrake/Utils/selftest_pyrelands_fuzz.py [fuzz knobs]
+      python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py [fuzz knobs]
   -->
 
   <PropertyGroup>

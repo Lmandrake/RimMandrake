@@ -67,4 +67,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations(KERNEL, "selftest_wreckedmachines_fuzz.py", MUTATIONS, sys.argv[1] if len(sys.argv) > 1 else None))
+    sys.exit(run_mutations(KERNEL, os.path.join(os.path.dirname(HERE), "WreckedMachines", "selftest_wreckedmachines_fuzz.py"), MUTATIONS, sys.argv[1] if len(sys.argv) > 1 else None))

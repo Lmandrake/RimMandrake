@@ -9,7 +9,9 @@ read pipeline code at all?". The measured record of the week: `replay.md` beside
 Code: `src/RimMandrake/Utils/style_door.py` (the style door), `src/RimMandrake/rimflow/bare_cuts_lint.py`, the landing
 rule of `src/RimMandrake/Utils/test_budget.py` (`landing_selection`, `earns_a_place`, `Record.reds`, the day's list) and
 its calls in `tip_check._pass`, `publish._budgeted_checks`, `publish.landing_left_alarms` and `run_selftests.nightly_plan`, the `nightly_only` rows (`publish.tree_selection`,
-`tip_check._pass`, the could-not-look row of `publish_tree_checks.json`), the style parts of `src/RimMandrake/Utils/publish.py`
+`tip_check._pass`, the could-not-look row of `publish_tree_checks.json`), part 4's stamp and move rules of
+`src/RimMandrake/rimflow/judge_certificate.py` (`unstated_helper`, `reads_decide`, `test_moves`, `moved_only`) with its list
+`src/RimMandrake/rimflow/test_moves.json`, the style parts of `src/RimMandrake/Utils/publish.py`
 (`style_tree`, `style_gate`, `style_judged_out`, `_STYLE`, and their calls in `door_checks`, `_tree_selected`,
 `selected_pipeline`, `lane_deadline`, `_budgeted_checks`).
 Tests: `src/RimMandrake/Utils/selftest_tests_earn_their_place.py`.
@@ -129,9 +131,89 @@ record and runs at every landing that selects it.
   day's range and offering the revert of the range's commits that touch the check, beside the nightly's own alarm. The
   runner hands the list up to `nightly_scope` (test processes write nothing live).
 
+### Part 4: a repair of form stales no mod check, and a shared helper is no input of a mod check
+
+The user's question of 2026-12-11: "Why do mod checks read pipeline code at all?" Before part 4, 33 of the mod checks'
+own scripts lay in `src/RimMandrake/Utils` beside the pipeline's helpers. WreckedMachines' rows named 20 harness and
+build helpers in their reads (`winbuild.py`, `rmpaths.py`, `close_evidence.py`, `game_paths.py`, `modset_builder.py`,
+`modcheck/*`), so a repair of form to any of them staled passed checks that it decides nothing in.
+
+What part 4 did:
+- The moves. 33 scripts moved by `git mv` into their mods' folders: ExplosiveKnockback 3, FlowWorks 4,
+  GimmeSomeSlack 3, Graffiti 9, LeaningScrub 2, Pyrelands 8 and WreckedMachines 4. The list is
+  `src/RimMandrake/rimflow/test_moves.json`. Each moved script gets one import line (the `shim`) that puts `Utils`
+  back on its path, and its own path text is updated. The test tables' `file`, `reads`, `command` and `observes`
+  fields, and every caller, follow the move (`modpack_lint_harness.run`, which finds a mod's own lint in the mod's
+  folder; the `mutate_*_fuzz.py` wrappers; FlowWorks' and GimmeSomeSlack's `validation.py`; the selftests that import
+  the runners). The stamps (`runs_today`) and the records (`in_game/unrun.jsonl`, `preflight.json`, the blind cycles)
+  keep the path they ran on.
+- DirectSun's tests stay in Utils. Its 5 test scripts stay there because DirectSun has no mod folder: its code
+  spans several mods. They are test scripts (`selftest_*`), so the stamp keeps them as inputs.
+- The helper reads. The WreckedMachines rows no longer read the 20 helpers. Four rows that read only their own
+  file would have widened to the whole mod folder after the move, because only test files were left in their reads.
+  Each now declares what it builds or reads: FlowWorks `T_POND_FILM_OFFLINE`, `T_SHEET_KERNEL_OFFLINE` and
+  `T_TRENCH_COVER_CSHARP_OFFLINE`, and LeaningScrub `T_FUZZ`.
+- Helpers that decide a result keep their read, with the reason in `reads_decide`. ExplosiveKnockback `T_LINT`
+  keeps `lint_mod_defs.py` (its rules) and `lint_scarlands_defs.py` (the readers the rules use). Pyrelands
+  `T_VENOM_STAGING` keeps `northstar_driver/tool_schemas.json`: the check FAILs on an undeclared tool or parameter.
+
+The two in-game checks that named a pipeline file:
+- ExplosiveKnockback `sc_save_in_air` keeps `Utils/validation_core.py`. `saveload_triplet` makes the save and the
+  two loads and gives the IDENTICAL or SAVE_DROPS_STATE verdict that the check reports, so the helper decides the
+  result. Its reads are unchanged, so its build is unchanged; the row now states the reason in `reads_decide`.
+- WreckedMachines `sc_old_save` drops `Utils/modset_builder.py`. The builder only names the old-save maker's mod
+  list. `make_old_save` itself refuses when the mod is loaded, and `scene_old_save` checks after the load that the mod
+  is loaded, so the check's own steps verify the list and the builder decides nothing. The row is UNRUN, so no passed
+  check moved.
+
+Evidence: every passed check that was fresh before this part is fresh after it, but one (the exception below, whose
+cause lies outside the part). Measured on a full clone (with media) of
+`f8a882e465` (origin/main) plus this change. Every row's build was compared with its stamp, and every deciding test's red proof with
+`judge_certificate`:
+
+| mod | passed | fresh before | fresh after | red proofs + grandfathers before | after |
+|---|---|---|---|---|---|
+| DirectSun | 12 | 12 | 12 | 12 | 12 |
+| ExplosiveKnockback | 38 | 38 | 38 | 23 | 23 |
+| FlowWorks | 145 | 145 | 145 | 107 | 107 |
+| GimmeSomeSlack | 71 | 11 | 11 | 20 | 20 |
+| Graffiti | 19 | 18 | 17 | 4 | 4 |
+| Ignition | 23 | 20 | 20 | 11 | 11 |
+| LeaningScrub | 10 | 0 | 0 | 0 | 0 |
+| Pyrelands | 37 | 11 | 11 | 19 | 19 |
+| UtilityCreatures | 12 | 12 | 12 | 11 | 11 |
+| WreckedMachines | 17 | 17 | 17 | 8 | 8 |
+
+- The reruns. The rows the move staled were rerun with `judge_certificate.run_offline`, which writes its own
+  honest stamps: 185 distinct rows over four passes, all green in the end but the one exception below. A rerun found 2 faults that the text
+  rewrite had missed (the planted-lint harness and `selftest_salvage_rule.py` still named the Utils path). Both were
+  fixed before the final pass.
+- The red proofs. The move changed the command or the bytes of 75 red proofs and grandfathers. 72 carry by the
+  move rule below. 3 proofs did not carry, because their files' import fixes are more than path text: FlowWorks
+  `PY_FLOWWORKS_KERNEL_ORACLE` and `PY_SWIM_SHORE_REACH`, and WreckedMachines `T_SALVAGE_RULE`. All 3 were proven
+  again by replaying their stored planted faults (`maturation.py red-seen <Mod> <test> --replay`).
+- The one exception. Graffiti `T_RAID_TAG_BUILT_WALL_ONLY` keeps its last stamp, which now reads stale. Its run
+  reads the game's def dump, and SteveDesktop has none, so it exits UNMEASURED there. Its next run on a machine with a
+  def dump restamps it.
+
+- **a-shared-helper-is-no-input-of-a-mod-check.** `judge_certificate.test_paths`, which gives the content a mod
+  check's stamp covers, leaves out every read under `src/RimMandrake/Utils/` or `src/RimMandrake/rimflow/` that is not
+  one of these:
+  - the row's own file;
+  - a test script (`selftest_*` or `test_*`);
+  - a read named in the row's `reads_decide`, together with the result it decides (an empty reason states nothing).
+
+  A change to an unstated helper leaves the check's build unchanged; a change to a stated helper stales the check.
+- **a-move-alone-keeps-a-red-proof.** `judge_certificate.moved_only(root, old_blob, path)` is True when the file at
+  `path` equals the proven git blob after two steps: the moved paths of `rimflow/test_moves.json` are written back to
+  their old places, and the one `shim` line is dropped. When it is True, a red proof recorded on the old path and
+  command still stands for the moved test (`_red_proof_matches`), and so does a grandfather (`certify`). An edit
+  beyond the move, or a command that differs by more than the move, owes the proof again. With no move recorded,
+  nothing carries.
+
 ## Not yet promised
 
-- Part 4 (a repair of form stales no mod check) adds its promises here when it lands.
+- None. A test moved later carries its proof only when its move is added to `rimflow/test_moves.json`.
 
 ## Limits
 

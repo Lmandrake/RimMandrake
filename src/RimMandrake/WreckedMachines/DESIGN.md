@@ -201,7 +201,7 @@ Built 2026-12-05 (item RIMMANDRAKE_BUILD_WRECKEDMACHINES_PLACEMENT_ROWS_RUIN_AND
   Ancient Component, any Kludged or Refurbished level, and an Original whose line is on (a minified one by what it holds).
   While a line is on, its Original also carries no `thingSetMakerTags` and no `tradeTags`, so no quest or trader picks it;
   a line switched off gets them back as loaded.
-- **Offline**: the families `found` and `handout` of `python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py` read
+- **Offline**: the families `found` and `handout` of `python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py` read
   the shipped kernel. Not read offline: whether a wreck fits a room or a cell, and which layouts count as a ruin; the scenes
   `sc_ruin_holds_wrecks`, `sc_rare_wreck_ordinary_map`, `sc_no_handouts` and `sc_switch_machine_off` read those in the game.
 

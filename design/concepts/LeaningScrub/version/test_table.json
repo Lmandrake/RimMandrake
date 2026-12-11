@@ -267,13 +267,14 @@
    "id": "T_FUZZ",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py",
+   "file": "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
    "entry": null,
    "observes": "kernel rules by fuzz and mutation",
    "reads": [
-    "src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py"
+    "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
+    "src/RimMandrake/LeaningScrub/Source/SelfTest/LeaningScrubFuzz.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py",
+   "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
    "new": false,
    "item": null,
    "defs": [],
@@ -293,13 +294,13 @@
    "id": "T_LINT_DEFS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/lint_leaningscrub_defs.py",
+   "file": "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py",
    "entry": null,
    "observes": "static clauses over the mod's defs",
    "reads": [
-    "src/RimMandrake/Utils/lint_leaningscrub_defs.py"
+    "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/lint_leaningscrub_defs.py",
+   "command": "python3 src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py",
    "new": false,
    "item": null,
    "defs": [],

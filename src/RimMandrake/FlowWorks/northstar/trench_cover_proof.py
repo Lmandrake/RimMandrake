@@ -11,7 +11,7 @@ Owner rulings this proves (2026-10-18, design §11): Q1 "This updates/replaces t
 shooting." · Q2 any dug hole with a wall, wet or dry · Q3 waist-deep a bit under sandbags, chest-deep a bit over ·
 Q5 raiders use canals, never one they could not climb out of · Q7 no blast cover.
 
-L1 (offline, not here): python3 src/RimMandrake/Utils/selftest_flowworks_trench_cover.py (the §4 table, enfilade, lip,
+L1 (offline, not here): python3 src/RimMandrake/FlowWorks/selftest_flowworks_trench_cover.py (the §4 table, enfilade, lip,
 pit cover, natural water, stacking, the HitReportFor fold).
 
 Scene (plot coords from --origin, default 120,120; 30 x 16, cleared + read back by validation_core.prepare_site):

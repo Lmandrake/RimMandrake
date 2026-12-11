@@ -36,7 +36,7 @@ _GSS_PY = dict(trees=[
     ("src/RimMandrake/Utils", (".py",), True),                  # validation_core, modcheck, winbuild: shared libs
 ])
 DECLS: dict[str, dict] = {
-    "src/RimMandrake/Utils/selftest_flowworks_stock.py": dict(
+    "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py": dict(
         csproj="src/RimMandrake/FlowWorks/Source/SelfTest/RimMandrakeFlowWorks.SelfTest.csproj",
         # the SelfTest reads these at RUN time from the stage (extra_dirs=[src]), not only what it compiles:
         # FlowWorks Defs/Patches/Languages/art_source json, GSS Source + Defs + Textures, HugeThings/MovingDunes/
@@ -52,7 +52,7 @@ DECLS: dict[str, dict] = {
                ("src/RimMandrake/BlueDesert/Defs", (".xml",), True),
                ("src/RimUtinni/UtinniPatches", (".xml",), True)],
         files=["src/RimMandrake/Utils/selftest_winstage.py", "src/RimMandrake/Utils/winbuild.py"], dotnet=True),
-    "src/RimMandrake/Utils/selftest_gimmesomeslack.py": dict(
+    "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py": dict(
         csproj="src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj",
         trees=[("src/RimMandrake/GimmeSomeSlack/Source", None, True),
                ("src/RimMandrake/Utils/mockups/messy_conduit", None, True)],

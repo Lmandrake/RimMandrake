@@ -1035,9 +1035,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.47,
+    "seconds": 6.13,
     "last": "HANDOFF_CENSUS: PASS (8 of 8 rows hold; 7 effects, 1 declarations)",
-    "at": "2026-12-11T14:59:32Z",
+    "at": "2026-12-11T18:03:59Z",
     "result": "PASS",
     "build": "7514b2d9d38dc61f00f4",
     "command": "python3 src/RimMandrake/Ignition/selftest_handoff_census.py",

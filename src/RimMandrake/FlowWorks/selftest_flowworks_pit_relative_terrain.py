@@ -18,7 +18,7 @@ The rebuild solved the geometry offline first (model/pitdraw.py, his standing pr
 Source/RM_PitReliefMath.cs. This selftest now judges each case through BOTH: the model (which the sweep below reads over the
 whole range of situations) and the shipped C# (its call sites, and the golden table SelfTest/PitReliefParityChecks.cs checks
 RM_PitReliefMath against; `--write` regenerates that table from the model). The C# parity cases themselves run in the
-FlowWorks C# SelfTest: `python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitRelief_*`.
+FlowWorks C# SelfTest: `python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only PitRelief_*`.
 
     python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_relative_terrain.py [--write]   exit 0 all PASS, 1 any FAIL, 2 could not read
 """

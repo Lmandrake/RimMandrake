@@ -21,6 +21,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "FlowWorks"))   # selftest_flowworks_stock.py
 import hose_replay  # noqa: E402
 from selftest_flowworks_stock import _to_windows_path  # noqa: E402
 

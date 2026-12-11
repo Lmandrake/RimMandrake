@@ -26,7 +26,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 PLANNER = os.path.join(HERE, "CordPlanner.cs")
 CHECKS = os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "Source", "SelfTest", "AStarHeapChecks.cs")
 LOG = "/mnt/d/ClaudeWork/rimmandrake/evidence/CORDPLANNER_ASTAR_SHRINK_TO_ZERO_ALLOC/gss_selftest.log"
-GSS_SELFTEST = os.path.join(REPO, "src", "RimMandrake", "Utils", "selftest_gimmesomeslack.py")
+GSS_SELFTEST = os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "selftest_gimmesomeslack.py")
 TIE = "return k != 0 ? k < 0 : CellOf(a).CompareTo(CellOf(b)) < 0;"
 
 

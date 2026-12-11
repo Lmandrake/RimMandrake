@@ -2,7 +2,7 @@
 // GSS's suites assert through Program.Check(bool, string) and count ASSERTIONS; FlowWorks' own suite counts Case()s. This shim
 // gives the moved files the same Program.Check they called, records every assertion under the suite running it, prints one
 // "<suite>: n/n" line each, and the total "hose: n/n assertions passed (moved from Gimme Some Slack)". The step-2 gate compares
-// that total with what GSS lost (python3 src/RimMandrake/Utils/selftest_flowworks_stock.py prints it).
+// that total with what GSS lost (python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py prints it).
 using System;
 using System.Collections.Generic;
 using System.Linq;

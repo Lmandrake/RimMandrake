@@ -39,12 +39,12 @@ def off(tid, f, observes, reads, cmd=None, new=False, item=None, mod_rows=None,
 
 
 # ---- built offline tests (all exist today; each is run below) ----
-off("T_FUZZ", "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+off("T_FUZZ", "src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py",
     "kernel rules by fuzz: weighted pick, meme/skill/hostility gates, reaction priority, "
     "scrub-protection predicates, wall-cell candidates, breach lure (NOT weather)",
     [GRF + "/Source/Kernel/RM_GraffitiKernel.cs", GRF + "/Source/SelfTest/RimMandrakeGraffiti.SelfTest.csproj"],
     symbols=["RM_GraffitiKernel"])
-off("T_LINT", "src/RimMandrake/Utils/selftest_graffiti_lint.py",
+off("T_LINT", "src/RimMandrake/Graffiti/selftest_graffiti_lint.py",
     "14 static clauses over defs, textures, keys and settings",
     [GRF + "/Defs/ThingDefs_Graffiti.xml", GRF + "/Defs/ThingDefs_GraffitiMemeGlyphs.xml"],
     defs=["RM_Graffiti_ThrowUp_A", "RM_Graffiti_IdeoSigil"])
@@ -71,25 +71,25 @@ off("T_V1_LIVE_VERDICTS", GRF + "/selftest_graffiti_v1_live.py",
     "offline check of graffiti_v1_live_proof.py's clause verdict logic", [GRF + "/graffiti_v1_live_proof.py"])
 
 # ---- new offline tests (Stage 3 builds them; item names namechecked, NOT filed) ----
-off("T_WEATHER_OFFLINE", "src/RimMandrake/Utils/selftest_graffiti_weather.py",
+off("T_WEATHER_OFFLINE", "src/RimMandrake/Graffiti/selftest_graffiti_weather.py",
     "fade curve: WeatherDays roofed > unroofed for every form and craft; WeatherFade alpha 1 "
     "before 60% of life, 0 at its end, monotone; a permanent mark never fades; mutants go red",
     [GRF + "/Source/Kernel/RM_GraffitiKernel.cs", GRF + "/Source/Filth_Mark.cs"],
     new=True, item="RIMMANDRAKE_PIN_GRAFFITI_WEATHER_FADE_CURVE_OFFLINE",
     symbols=["RM_GraffitiKernel", "GraffitiForm"])
-off("T_RAID_TAG_BUILT_WALL_ONLY", "src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+off("T_RAID_TAG_BUILT_WALL_ONLY", "src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py",
     "the exit-tag wall predicate rejects natural rock (MineableGold, granite) and accepts a built wall "
     "(held walk defect #2; GraffitiJobUtility.IsPaintableWall accepts isNaturalRock today)",
     [GRF + "/Source/GraffitiJobUtility.cs", GRF + "/Source/RaidExitTagger.cs"],
     new=True, item="RIMMANDRAKE_KEEP_GRAFFITI_RAID_TAGS_OFF_NATURAL_ROCK",
     symbols=["GraffitiJobUtility", "RaidExitTaggerMod"])
-off("T_MSG_COUNTERS_RESET", "src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
+off("T_MSG_COUNTERS_RESET", "src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py",
     "GraffitiSocial.messagesSent and messagesKept read 0 at a new game's start (held walk defect #6)",
     [GRF + "/Source/GraffitiSocial.cs", GRF + "/Source/RM_GraffitiSocialProof.cs"],
     new=True, item="RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME",
     symbols=["GraffitiSocial"])
 
-off("T_UGLINESS_OFFLINE", "src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+off("T_UGLINESS_OFFLINE", "src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py",
     "a same-hand scrawl inspects uglier than a tally at every craft, fresh and crossed out (MarkBeauty); craft counts in "
     "every form; the Beauty stat and both inspect lines read NetBeauty; mutants go red (owner by card 2026-11-16)",
     [GRF + "/Source/Kernel/RM_GraffitiKernel.cs", GRF + "/Source/Filth_Mark.cs", GRF + "/Source/StatPart_GraffitiCraft.cs",

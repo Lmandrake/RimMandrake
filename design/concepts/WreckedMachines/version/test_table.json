@@ -76,30 +76,27 @@
    "id": "T_KERNEL_FUZZ",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+   "file": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
    "check": "C_kernel_fuzz",
-   "observes": "The seeded fuzz of the shipped Verse-free kernel (src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py): for every settings value the ratios stay ordered Wrecked, Kludged, Refurbished and below the Original; the autofarmer's head moves at its level's ratio of the Original's speed (family autofarmer, row plan_autofarmer_kludged_speed: a run takes the ideal time / ratio within 3 head steps and 0.5% drift, every row worked once); who may lift a wreck follows the def's data (family lift, row plan_lift_as_data, rule R_lift: any pawn as shipped, exactly the named pawns when narrowed, a narrowing that names nobody narrows nothing).",
+   "observes": "The seeded fuzz of the shipped Verse-free kernel (src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py): for every settings value the ratios stay ordered Wrecked, Kludged, Refurbished and below the Original; the autofarmer's head moves at its level's ratio of the Original's speed (family autofarmer, row plan_autofarmer_kludged_speed: a run takes the ideal time / ratio within 3 head steps and 0.5% drift, every row worked once); who may lift a wreck follows the def's data (family lift, row plan_lift_as_data, rule R_lift: any pawn as shipped, exactly the named pawns when narrowed, a narrowing that names nobody narrows nothing).",
    "reads": [
-    "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+    "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
     "src/RimMandrake/WreckedMachines/Source/Kernel/RM_WreckedMachinesKernel.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/AutofarmerLiftFuzz.cs",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/WreckedFuzz.cs",
-    "src/RimMandrake/Utils/winbuild.py",
-    "src/RimMandrake/Utils/rmpaths.py",
-    "src/RimMandrake/Utils/close_evidence.py",
     "src/RimMandrake/contracts/jsonl.py",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/RimMandrakeWreckedMachines.SelfTest.csproj"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.12,
-    "last": "wreckedmachines fuzz: 29500 cases, 31059704 steps, 5.32s total -> OK",
-    "at": "2026-12-11T10:28:09Z",
+    "seconds": 14.11,
+    "last": "wreckedmachines fuzz: 29500 cases, 31059704 steps, 10.48s total -> OK",
+    "at": "2026-12-11T18:04:07Z",
     "result": "PASS",
-    "build": "4333fb66a09c56a76910",
-    "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+    "build": "aea646165a22074fb6a9",
+    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
     "margins": []
    }
   },
@@ -112,11 +109,7 @@
    "observes": "src/RimMandrake/WreckedMachines/selftest_salvage_rule.py stays green (the shipped salvage source against its fake engine, 41 variants) after the smelter's levels change.",
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
-    "src/RimMandrake/Utils/game_paths.py",
     "src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py",
-    "src/RimMandrake/Utils/winbuild.py",
-    "src/RimMandrake/Utils/rmpaths.py",
-    "src/RimMandrake/Utils/close_evidence.py",
     "src/RimMandrake/contracts/jsonl.py",
     "src/RimMandrake/_Shared/SalvageRule/RM_SalvageRule.cs",
     "src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs",
@@ -145,7 +138,7 @@
     "src/RimMandrake/WreckedMachines/Source/tests/salvage_exec/Oracle.cs",
     "src/RimMandrake/WreckedMachines/Source/tests/salvage_exec/SalvageExec.csproj.template",
     "src/RimUtinni/BeskarArmorer/Source/ArmorerProbe.cs",
-    "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+    "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
     "src/Directory.Build.targets",
     "src/Directory.Build.props",
     "src/RimMandrake/WreckedMachines/Source/SelfTest/RimMandrakeWreckedMachines.SelfTest.csproj",
@@ -159,11 +152,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.66,
-    "last": "salvage rule: OK (fuzz salvage: 3000 cases, 8003 steps, 0.04s, 0 failures; 41 variants executed, 40 red)",
-    "at": "2026-12-11T10:28:16Z",
+    "seconds": 6.62,
+    "last": "salvage rule: OK (fuzz salvage: 3000 cases, 8003 steps, 0.05s, 0 failures; 41 variants executed, 40 red)",
+    "at": "2026-12-11T18:04:14Z",
     "result": "PASS",
-    "build": "119b10948477f1aaf4d0",
+    "build": "a1f35075bf78c9037983",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
     "margins": []
    }
@@ -178,18 +171,17 @@
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_wm_onboarded_set.py",
     "src/RimMandrake/WreckedMachines/Defs",
-    "src/RimMandrake/Utils/game_paths.py",
     "src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarded_set.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.7,
+    "seconds": 5.07,
     "last": "T_ONBOARDED_SET: PASS (4 rows, 0 not PASS)",
-    "at": "2026-12-06T12:02:50Z",
+    "at": "2026-12-11T17:14:41Z",
     "result": "PASS",
-    "build": "2cc2cec93b4f95147ecb",
+    "build": "e9ff237fae8e91c3588a",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarded_set.py",
     "margins": []
    }
@@ -208,18 +200,17 @@
     "src/RimMandrake/WreckedMachines/Textures",
     "src/RimMandrake/WreckedMachines/Source/WreckedMachinesMod.cs",
     "design/concepts/WreckedMachines/version/evidence",
-    "src/RimMandrake/Utils/game_paths.py",
     "src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.94,
+    "seconds": 4.09,
     "last": "T_ONBOARDING_COMPLETE: PASS (7 rows, 0 not PASS, 20 lines)",
-    "at": "2026-12-10T19:18:34Z",
+    "at": "2026-12-11T17:14:45Z",
     "result": "PASS",
-    "build": "00947d43aa11517a7049",
+    "build": "21565bd68821472791b5",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py",
     "margins": []
    }
@@ -234,18 +225,17 @@
    "reads": [
     "src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py",
     "src/RimMandrake/WreckedMachines/Defs",
-    "src/RimStarWars/Armoury/Patches",
-    "src/RimMandrake/Utils/game_paths.py"
+    "src/RimStarWars/Armoury/Patches"
    ],
    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.14,
+    "seconds": 1.13,
     "last": "T_ONBOARDING_TABLE_OFFLINE: PASS (17 lines read)",
-    "at": "2026-12-06T12:02:53Z",
+    "at": "2026-12-11T17:14:46Z",
     "result": "PASS",
-    "build": "879d5b5111287869208d",
+    "build": "e8e34796eb408d0b37d0",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py",
     "margins": []
    }
@@ -271,9 +261,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.05,
     "last": "T_LEVEL_NUMBERS: PASS",
-    "at": "2026-12-10T19:10:32Z",
+    "at": "2026-12-11T18:04:14Z",
     "result": "PASS",
     "build": "3cc775361bc8636485f3",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_level_numbers.py",
@@ -284,31 +274,28 @@
    "id": "T_REPAIR_STATE_WALK",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
+   "file": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
    "check": "C_repair_state_walk",
    "observes": "The offline walk of the repair state machine in the shipped kernel against a fake game (plan.md, offline simulation): every state and event, with the rows 'a cancel never loses the machine', 'the level changes only on complete work' and 'the signal fires once for each change'.",
    "reads": [
-    "src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
+    "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
     "src/RimMandrake/WreckedMachines/Source/Kernel",
     "src/RimMandrake/WreckedMachines/Source/SelfTest",
-    "src/RimMandrake/Utils/winbuild.py",
-    "src/RimMandrake/Utils/rmpaths.py",
-    "src/RimMandrake/Utils/close_evidence.py",
     "src/RimMandrake/contracts/jsonl.py",
     "src/Directory.Build.targets",
     "src/Directory.Build.props",
     "src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
+   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.61,
+    "seconds": 3.71,
     "last": "T_REPAIR_STATE_WALK: PASS",
-    "at": "2026-12-11T10:28:19Z",
+    "at": "2026-12-11T18:04:17Z",
     "result": "PASS",
-    "build": "9ff0c246aade4153e26d",
-    "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
+    "build": "20f5978a464325528105",
+    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
     "margins": []
    }
   },
@@ -335,11 +322,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.57,
+    "seconds": 3.86,
     "last": "T_NEIGHBOUR_NAMES: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-11T07:28:36Z",
+    "at": "2026-12-11T18:04:21Z",
     "result": "PASS",
-    "build": "84efd92fc85e54f19206",
+    "build": "f7a589adf823cd63e27d",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
     "margins": []
    }
@@ -363,11 +350,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.05,
+    "seconds": 0.06,
     "last": "T_FORGE_GATES_GONE: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-10T19:10:38Z",
+    "at": "2026-12-11T18:04:21Z",
     "result": "PASS",
-    "build": "05243078102894ed388a",
+    "build": "7dd97b86516755db781e",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_forge_gates_gone.py",
     "margins": []
    }
@@ -391,11 +378,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.55,
+    "seconds": 2.25,
     "last": "T_DISTILLATION_LOADS: PASS (7 rows, 0 not PASS)",
-    "at": "2026-12-11T15:35:28Z",
+    "at": "2026-12-11T18:51:41Z",
     "result": "PASS",
-    "build": "a4990396d46ef45bb3b1",
+    "build": "95585bbaa2720f0a6f0c",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -409,8 +396,7 @@
    "observes": "A save made on the factory mod without this mod, holding working factory machines, loads with this mod added: the machines stand and work as before, and the log is clean (floor line save_compat).",
    "reads": [
     "src/RimMandrake/WreckedMachines/validation.py",
-    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs",
-    "src/RimMandrake/Utils/modset_builder.py"
+    "src/RimMandrake/WreckedMachines/Source/RM_WreckedMachinesProof.cs"
    ],
    "command": "python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines --chains scene_old_save",
    "floor_line": "save_compat (floor.json names this check for it)",
@@ -440,23 +426,23 @@
    "id": "T_LINT_DEFS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/lint_wreckedmachines_defs.py",
+   "file": "src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py",
    "observes": "static clauses over the mod's defs as built (graded defs, lines, thought stages, sliders)",
    "reads": [
-    "src/RimMandrake/Utils/lint_wreckedmachines_defs.py"
+    "src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/lint_wreckedmachines_defs.py",
+   "command": "python3 src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py",
    "support_only": true,
    "note": "reads the build before 0.1.0 (the ladder by replaceTags); the build of 0.1.0 changes its clauses with the ladder",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.09,
+    "seconds": 4.6,
     "last": "wreckedmachines lint (data): 60 graded defs, 20 lines, 2 thought stages, 3 sliders, 0 ERROR, 0 WARN",
-    "at": "2026-11-27T23:05:25Z",
+    "at": "2026-12-11T17:18:48Z",
     "result": "PASS",
-    "build": "4ffc4bb4c6e047cc35b8",
-    "command": "python3 src/RimMandrake/Utils/lint_wreckedmachines_defs.py",
+    "build": "680f4a51e6d275cbe0d1",
+    "command": "python3 src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py",
     "margins": []
    }
   },
@@ -464,22 +450,22 @@
    "id": "T_LINT_PLANTS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_wreckedmachines_lint.py",
+   "file": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
    "observes": "the lint's own planted-defect selftest: each clause goes red on its planted defect",
    "reads": [
-    "src/RimMandrake/Utils/selftest_wreckedmachines_lint.py"
+    "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_lint.py",
+   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
    "support_only": true,
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 41.09,
+    "seconds": 75.79,
     "last": "WreckedMachines lint planted-defect selftest: 19/19 ok",
-    "at": "2026-11-27T23:06:06Z",
+    "at": "2026-12-11T18:05:37Z",
     "result": "PASS",
-    "build": "f46d819e513c5fbc2201",
-    "command": "python3 src/RimMandrake/Utils/selftest_wreckedmachines_lint.py",
+    "build": "aa4372c3ff7b46343943",
+    "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
   },
@@ -491,9 +477,6 @@
    "observes": "validation.py static_checks(): the tier shapes of the build before 0.1.0 (process counts, canOverclock, shared replaceTags, research gate, every setting read)",
    "reads": [
     "src/RimMandrake/WreckedMachines/validation.py",
-    "src/RimMandrake/Utils/modcheck/__init__.py",
-    "src/RimMandrake/Utils/modcheck/preconditions.py",
-    "src/RimMandrake/Utils/modcheck/suite.py",
     "src/RimMandrake/WreckedMachines/Source/RM_Lift.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_MachineLineDef.cs",
     "src/RimMandrake/WreckedMachines/Source/RM_MachineRepair.cs",
@@ -512,11 +495,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.08,
+    "seconds": 0.1,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-10T19:10:39Z",
+    "at": "2026-12-11T17:18:48Z",
     "result": "PASS",
-    "build": "590e3d58f54d77e76772",
+    "build": "33a79cee75b46a522152",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1116,10 +1099,7 @@
    "observes": "no hit; no level is called Repaired in a text that a player reads; no description stops in the middle of a sentence (a fresh reader reads the changed texts once)",
    "reads": [
     "src/RimMandrake/WreckedMachines/validation.py",
-    "src/RimMandrake/WreckedMachines",
-    "src/RimMandrake/Utils/modcheck/__init__.py",
-    "src/RimMandrake/Utils/modcheck/preconditions.py",
-    "src/RimMandrake/Utils/modcheck/suite.py"
+    "src/RimMandrake/WreckedMachines"
    ],
    "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
    "item": "RIMMANDRAKE_SCRIPT_WRECKED_MACHINES_SCENES_EVERY_REPAIR_A_FOIL",
@@ -1129,11 +1109,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.39,
+    "seconds": 0.7,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-11T10:28:19Z",
+    "at": "2026-12-11T18:05:38Z",
     "result": "PASS",
-    "build": "45e06d63c020e34733d2",
+    "build": "e1db2b91bc4e5d4f8767",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1162,11 +1142,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.06,
+    "seconds": 1.61,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-11T10:28:20Z",
+    "at": "2026-12-11T18:05:39Z",
     "result": "PASS",
-    "build": "0ae9ca4168d6cb7ca7b6",
+    "build": "a3d74a3bd17da06b1b58",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
@@ -1521,11 +1501,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.08,
     "last": "T_LATER_STAYS_OUT: PASS",
-    "at": "2026-12-11T10:28:21Z",
+    "at": "2026-12-11T18:05:39Z",
     "result": "PASS",
-    "build": "2d389ee319c8a00f0993",
+    "build": "54c838c8796ed935e8ab",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_later_stays_out.py",
     "margins": []
    }

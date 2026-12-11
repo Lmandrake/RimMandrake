@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""sc_message_counts (stories_not_tax, offline; split from sc_lived_in_soak): Graffiti's messages stay few because every message site
+is gated to one message per event or per day, and the counters start at zero in each game.
+
+Every call of GraffitiSocial.Tell (the one door of the mod's messages; it counts each one in messagesSent) is found in the mod's source.
+Each site must carry its own gate in the lines before the call, as listed in SITES: the per-day logs (LoggedToday, MournedAloudToday),
+the raid letter's spacing (RaidMessageDue), one summary per spree (spreeOver.Remove), one line per fit (fitState.told), and so on. A
+Tell site that SITES does not list is red: a new message with no gate read. The day windows are read from the source too: each per-day
+gate compares against GenDate.TicksPerDay and RaidMessageDue against its spacing, so a gate that lost its clock is red. The counters'
+reset at each new or loaded game is T_MSG_COUNTERS_RESET (selftest_graffiti_message_counters.py), run here as its last part.
+
+--plant runs the read on planted copies (a gate removed, a window shortened, a new ungated site) and requires each to go red.
+
+    python3 src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py [--plant]
+
+Exit 0 = every check green; 1 = a check red; 2 = a source file could not be read (UNMEASURED).
+"""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Utils"))  # the shared helpers stay in src/RimMandrake/Utils
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+SOURCE = os.path.join(REPO, "src", "RimMandrake", "Graffiti", "Source")
+WINDOW = 9          # lines before a Tell call that must hold its gate
+
+# (file, a unique piece of the message text on the call's line or the line after, the gate that must stand before the call)
+SITES = [
+    ("GraffitiSocial.cs", "string.Format(log, v.LabelShort, makerName)", r"MournedAloudToday\(|LoggedToday\("),
+    ("GraffitiSocial.cs", "read the insult on your wall", r"if \(delta == 0\) return false"),
+    ("GraffitiSocial.cs", "Tell(painter.LabelShort + what", r"painter\.Faction == Faction\.OfPlayer"),
+    ("GraffitiSocial.cs", "left their mark on your walls on the way out", r"RaidMessageDue\(\)"),
+    ("GraffitiSocial.cs", "'s spree painted over ", r"spreeOver\.Remove\("),
+    ("GraffitiSocial.cs", " painted over \" + maker.LabelShort + \"'s work.\"", r"toldToday = by != null && LoggedToday\(.*\n(?:.*\n)*.*&& !toldToday\)"),
+    ("GraffitiSocial.cs", "Tell(text, WallTarget(mark)", r"fitState\.told = true"),
+    ("GraffitiSocial.cs", "Tell(blows", r"TryStartMentalState\(MentalStateDefOf\.SocialFighting"),
+    ("GraffitiSocial.cs", " confronted \" + painter.LabelShort + \" about\" + where + \".\", about", r"Log\(by, painter, by\.LabelShort \+ \" confronted"),
+    ("GraffitiCompulsiveClean.cs", "has calmed down after scrubbing", r"public override void PostEnd\(\)"),
+]
+# the clocks of the periodic gates: (file, method, the comparison its body must hold)
+CLOCKS = [
+    ("GraffitiSocial.cs", "LoggedToday", r"now - at < GenDate\.TicksPerDay"),
+    ("GraffitiSocial.cs", "MournedAloudToday", r"now - at < GenDate\.TicksPerDay"),
+    ("GraffitiSocial.cs", "RaidMessageDue", r"now - lastRaidMessage < (\d+)"),
+]
+TELL = re.compile(r"(?<![\w.])(?:GraffitiSocial\.)?Tell\(")
+
+
+def read_sources():
+    out = {}
+    for f in sorted({s[0] for s in SITES} | {c[0] for c in CLOCKS}):
+        p = os.path.join(SOURCE, f)
+        try:
+            with open(p, encoding="utf-8-sig") as fh:
+                out[f] = fh.read()
+        except OSError as e:
+            raise SystemExit("UNMEASURED: %s: %s" % (p, e))
+    return out
+
+
+def tell_calls(text):
+    """[(line index, line)] of each call of Tell in this file (its declaration excluded)."""
+    lines = text.splitlines()
+    return [(i, ln) for i, ln in enumerate(lines) if TELL.search(ln) and "static void Tell(" not in ln]
+
+
+def check(sources):
+    """-> list of failures (empty = every message site holds its gate and every clock its window)."""
+    fails, claimed = [], set()
+    for f, piece, gate in SITES:
+        lines = sources[f].splitlines()
+        hits = [i for i, _ in tell_calls(sources[f]) if piece in lines[i] or (i + 1 < len(lines) and piece in lines[i + 1])]
+        if len(hits) != 1:
+            fails.append("%s: %d Tell call(s) carry %r, want exactly 1" % (f, len(hits), piece))
+            continue
+        i = hits[0]
+        claimed.add((f, i))
+        before = "\n".join(lines[max(0, i - WINDOW):i + 1])
+        if not re.search(gate, before):
+            fails.append("%s:%d: the message %r has lost its gate /%s/" % (f, i + 1, piece, gate))
+    for f in sorted(sources):
+        for i, ln in tell_calls(sources[f]):
+            if (f, i) not in claimed:
+                fails.append("%s:%d: a Tell call with no gate listed: %s" % (f, i + 1, ln.strip()[:120]))
+    for f, method, clock in CLOCKS:
+        m = re.search(r"\b%s\s*\([^)]*\)\s*\{(.*?)\n        \}" % re.escape(method), sources[f], re.S)
+        if not m:
+            fails.append("%s: no body of %s to read" % (f, method))
+            continue
+        c = re.search(clock, m.group(1))
+        if not c:
+            fails.append("%s: %s has lost its clock /%s/" % (f, method, clock))
+        elif c.groups() and int(c.group(1)) < 2500:
+            fails.append("%s: %s spaces its message %s ticks apart, under an in-game hour" % (f, method, c.group(1)))
+    return fails
+
+
+def plants(sources):
+    """Planted copies, each of which the read must call red."""
+    out = []
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("&& MapComponent_GraffitiSocial.For(mark.Map)?.RaidMessageDue() == true", "", 1)
+    out.append(("raid letter gate removed", s))
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("now - lastRaidMessage < 5000", "now - lastRaidMessage < 50", 1)
+    out.append(("raid spacing cut to 50 ticks", s))
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("now - at < GenDate.TicksPerDay", "now - at < 0", 1)
+    out.append(("per-day log window gone", s))
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("            if (spree) NoteSpreeOver(by, maker);",
+                                                            "            if (spree) NoteSpreeOver(by, maker);\n            Tell(\"spam\", null, null);", 1)
+    out.append(("a new ungated message site", s))
+    s = dict(sources)
+    s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("bool toldToday = by != null && LoggedToday(maker, by, RM_Reaction.WorkDestroyed);",
+                                                            "bool toldToday = false;", 1).replace("&& !spree && !toldToday)", "&& !spree)", 1)
+    out.append(("painted-over day gate removed", s))
+    return out
+
+
+def main(argv):
+    try:
+        sources = read_sources()
+    except SystemExit as e:
+        print(e)
+        return 2
+    fails = check(sources)
+    for f in fails:
+        print("FAIL %s" % f)
+    if "--plant" in argv:
+        for name, s in plants(sources):
+            if s == sources:
+                print("FAIL plant %r did not apply: the source it plants into moved" % name)
+                fails.append(name)
+            elif not check(s):
+                print("FAIL plant %r stayed green: the read cannot see it" % name)
+                fails.append(name)
+            else:
+                print("ok   plant %r is red" % name)
+    counters = os.path.join(HERE, "selftest_graffiti_message_counters.py")
+    r = subprocess.run([sys.executable, counters], capture_output=True, text=True)
+    print("counters (T_MSG_COUNTERS_RESET): rc %d %s" % (r.returncode, (r.stdout.strip().splitlines() or [""])[-1]))
+    if r.returncode == 2:
+        return 2
+    if r.returncode != 0:
+        fails.append("counters")
+    print("PASS sc_message_counts: %d message sites gated, %d clocks read" % (len(SITES), len(CLOCKS)) if not fails
+          else "FAIL sc_message_counts: %d" % len(fails))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

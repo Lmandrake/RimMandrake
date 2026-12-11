@@ -63,20 +63,20 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-27T15:04:46-0800. A bar pa
 
 | test | kind | stage | file::entry | today |
 |---|---|---|---|---|
-| T_KERNEL_FUZZ | offline | 4-5 | src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py | PASS |
+| T_KERNEL_FUZZ | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py | PASS |
 | T_TAKE_APART_NO_COMPONENT | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_take_apart.py | PASS |
 | T_SALVAGE_RULE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_salvage_rule.py | PASS |
 | T_ONBOARDED_SET | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_onboarded_set.py | PASS |
 | T_ONBOARDING_COMPLETE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_onboarding_complete.py | PASS |
 | T_ONBOARDING_TABLE_OFFLINE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py | PASS |
 | T_LEVEL_NUMBERS | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_level_numbers.py | PASS |
-| T_REPAIR_STATE_WALK | offline | 4-5 | src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py | PASS |
+| T_REPAIR_STATE_WALK | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py | PASS |
 | T_NEIGHBOUR_NAMES | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py | PASS |
 | T_FORGE_GATES_GONE | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_forge_gates_gone.py | PASS |
 | T_DISTILLATION_LOADS | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py | PASS |
 | sc_old_save | live_minimal | 6 | src/RimMandrake/WreckedMachines/validation.py::scene_old_save | entry written 2026-12-05, not run (maker make_old_save on wreckedmachines_old_save_maker first) |
-| T_LINT_DEFS | offline | 4-5 | src/RimMandrake/Utils/lint_wreckedmachines_defs.py | PASS |
-| T_LINT_PLANTS | offline | 4-5 | src/RimMandrake/Utils/selftest_wreckedmachines_lint.py | PASS |
+| T_LINT_DEFS | offline | 4-5 | src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py | PASS |
+| T_LINT_PLANTS | offline | 4-5 | src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py | PASS |
 | T_STATIC | offline | 4-5 | src/RimMandrake/WreckedMachines/validation.py | PASS |
 | sc_menu_and_research | live_minimal | 6 | src/RimMandrake/WreckedMachines/validation.py::scene_menu_and_research | entry written |
 | sc_no_handouts | live_minimal | 6 | src/RimMandrake/WreckedMachines/validation.py::scene_no_handouts | entry written |

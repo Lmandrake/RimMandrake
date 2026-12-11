@@ -5152,7 +5152,7 @@ def t_launchers_wait_for_the_report_card_switch():
     item = "SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ"
     mod = "FlowWorks"
     scope = "mod:" + mod
-    test = "src/RimMandrake/Utils/selftest_flowworks_stock.py"
+    test = "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py"
     name = "launchers wait for the report card switch"
     with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
         "RM_CONTROL_DB": os.path.join(tmp, "control.db"), "RM_DISPATCHER_STATE": tmp,

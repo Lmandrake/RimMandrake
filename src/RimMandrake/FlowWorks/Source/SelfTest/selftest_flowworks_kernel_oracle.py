@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(MOD, "northstar"))
 sys.path.insert(0, os.path.join(os.path.dirname(MOD), "Utils"))
+sys.path.insert(0, MOD)   # selftest_flowworks_stock.py sits in the mod folder
 
 import validation_v2 as v  # noqa: E402
 import level_water as lw  # noqa: E402

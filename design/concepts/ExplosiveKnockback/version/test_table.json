@@ -122,7 +122,7 @@
   },
   "T_FUZZ": {
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py",
    "observes": "42001 seeded random cases of the kernel against independent oracles (distance, line, grid walk, cap, lookup, guards)",
    "reads": [
     "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs",
@@ -131,22 +131,22 @@
    ],
    "id": "T_FUZZ",
    "kind": "offline",
-   "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.88,
-    "last": "explosiveknockback fuzz: 42001 cases, 922486 steps, 1.37s total -> OK",
-    "at": "2026-12-11T17:26:28Z",
+    "seconds": 5.66,
+    "last": "explosiveknockback fuzz: 42001 cases, 922486 steps, 1.93s total -> OK",
+    "at": "2026-12-11T18:27:19Z",
     "result": "PASS",
-    "build": "60f5596d340c9de6a712",
-    "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
+    "build": "4833f3d36885d2c72fe2",
+    "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py",
     "margins": []
    }
   },
   "T_LINT": {
    "stage": "2",
-   "file": "src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
+   "file": "src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
    "observes": "defs and patches against the C#: every RM_KnockbackExtension field and range, the damage-def patches with their shipped forces pinned (Bomb 1.0, Flame 0.5, the harmless kinds 0) and the other-mods default pinned at 100 percent, the flyer def, reset-to-defaults inside sliders, kernel Verse-free",
    "reads": [
     "src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml",
@@ -176,40 +176,44 @@
     "green": "PASS (rc 0) on the real mod (Bomb 1.0, unpatchedHarmfulPercent 100f) and with Bomb written <force>1</force>"
    },
    "kind": "offline",
-   "command": "python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.84,
+    "seconds": 4.85,
     "last": "explosiveknockback data: 15 RM_KnockbackExtension li checked (6 here, 9 in KineticArms)",
-    "at": "2026-12-07T06:35:46Z",
+    "at": "2026-12-11T17:14:29Z",
     "result": "PASS",
-    "build": "fb65d745a4108f439bbd",
-    "command": "python3 src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
+    "build": "7a93a45991542ddb22a6",
+    "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
     "margins": []
+   },
+   "reads_decide": {
+    "src/RimMandrake/Utils/lint_mod_defs.py": "the def-versus-C# rules: every FAIL line of the T_LINT run comes from a rule in this file",
+    "src/RimMandrake/Utils/lint_scarlands_defs.py": "the XML and C# class readers that lint_mod_defs.py imports: what the rules see is read here"
    }
   },
   "T_LINT_PLANTED": {
    "stage": "2",
-   "file": "src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
+   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_lint.py",
    "observes": "the lint goes red on 22 planted defects (Bomb below full strength and the other-mods default below 100 percent among them) and stays clean on the real mod",
    "reads": [
     "src/RimMandrake/ExplosiveKnockback/Patches/RM_Knockback_DamageDefs.xml",
     "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs",
-    "src/RimMandrake/Utils/lint_explosiveknockback_defs.py"
+    "src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py"
    ],
    "id": "T_LINT_PLANTED",
    "kind": "offline",
-   "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
+   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_lint.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 51.04,
+    "seconds": 102.6,
     "last": "ExplosiveKnockback lint planted-defect selftest: 22/22 ok",
-    "at": "2026-12-07T06:36:37Z",
+    "at": "2026-12-11T17:51:18Z",
     "result": "PASS",
-    "build": "bf831158a0991d33bcee",
-    "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
+    "build": "cf193471110ad7030274",
+    "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_lint.py",
     "margins": []
    }
   },
@@ -397,11 +401,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.96,
+    "seconds": 2.31,
     "last": "explosive knockback gas census: PASS (14 sources, tagged grid:RimMandrake.Cauldron.RM_MapComponent_VentGas; 0 faults; 5/5 planted faults caught)",
-    "at": "2026-12-07T00:31:16Z",
+    "at": "2026-12-11T17:51:20Z",
     "result": "PASS",
-    "build": "a926a5880815bf50c8e1",
+    "build": "65e8c12b0c825517dd9e",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py",
     "margins": []
    },
@@ -2412,11 +2416,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.03,
     "last": "PASS 0 failed",
-    "at": "2026-12-11T17:26:34Z",
+    "at": "2026-12-11T18:27:19Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_into_pit.py",
     "margins": []
    }
@@ -2433,11 +2437,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.03,
     "last": "PASS: 0 failed",
-    "at": "2026-12-11T17:26:34Z",
+    "at": "2026-12-11T18:27:20Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_goods_obstacles.py",
     "margins": []
    }
@@ -2454,11 +2458,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.45,
+    "seconds": 0.4,
     "last": "explosive knockback journal and jolt: PASS (0 faults, 23/23 planted breaks caught)",
-    "at": "2026-12-11T17:26:35Z",
+    "at": "2026-12-11T18:27:20Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_journal_jolt.py",
     "margins": []
    }
@@ -2526,9 +2530,9 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "explosive knockback pit fetch geometry: PASS (0 faults; visit-2 layout caught: True)",
-    "at": "2026-12-11T17:31:38Z",
+    "at": "2026-12-11T18:27:20Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_pit_fetch.py",
     "margins": []
    }
@@ -2545,11 +2549,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.05,
     "last": "PASS: 0 failed",
-    "at": "2026-12-11T17:31:39Z",
+    "at": "2026-12-11T18:27:20Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_storeroom_bomb_pit.py",
     "margins": []
    }
@@ -2566,11 +2570,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.7,
+    "seconds": 0.98,
     "last": "PASS walk_storeroom_raid leaf: 0 failed",
-    "at": "2026-12-11T17:31:39Z",
+    "at": "2026-12-11T18:27:21Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_walk_raid.py",
     "margins": []
    }
@@ -2587,11 +2591,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.11,
+    "seconds": 3.42,
     "last": "explosive knockback blind cycle 1: PASS",
-    "at": "2026-12-11T17:31:41Z",
+    "at": "2026-12-11T18:27:24Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blind_cycle1.py",
     "margins": []
    }
@@ -2608,11 +2612,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "PASS stage6 visit1 scenes: 0 failed",
-    "at": "2026-12-11T17:31:41Z",
+    "at": "2026-12-11T18:27:24Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_stage6_visit1.py",
     "margins": []
    }
@@ -3120,7 +3124,10 @@
     "at": "2026-11-25T03:41:27-08:00",
     "why": "live ArchBig on a regenerated quicktest map: 5 of 5 rows PASS; plant lose_heavy FAIL on SA_EACH_ONCE and SA_LANDED in the same sitting (early_rows.jsonl); offline oracle selftest_explosiveknockback_save_in_air.py 14 cases"
    },
-   "changed_in_0_3_0": "Stage 3: adds zero-impact throw saved mid-flight, reloaded with a pawn walked into the landing cell (red today: bruises at factor 1) for bar landing_impact_survives_reload."
+   "changed_in_0_3_0": "Stage 3: adds zero-impact throw saved mid-flight, reloaded with a pawn walked into the landing cell (red today: bruises at factor 1) for bar landing_impact_survives_reload.",
+   "reads_decide": {
+    "src/RimMandrake/Utils/validation_core.py": "saveload_triplet makes the save and the two loads and gives the IDENTICAL or SAVE_DROPS_STATE verdict this check reports"
+   }
   },
   "T_SAVE_IN_AIR_OFFLINE": {
    "stage": "4-5",
@@ -3136,9 +3143,9 @@
     "rc": 0,
     "seconds": 0.04,
     "last": "explosive knockback save in air judgment: PASS (0 of 14 cases wrong)",
-    "at": "2026-12-11T17:31:54Z",
+    "at": "2026-12-11T18:27:25Z",
     "result": "PASS",
-    "build": "46369e8025137ba4f1ad",
+    "build": "da799813a5ef437c8764",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_save_in_air.py",
     "margins": []
    }

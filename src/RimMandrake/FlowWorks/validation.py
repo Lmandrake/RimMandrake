@@ -467,7 +467,7 @@ def _selftest_cases(names=None):
     if _SELFTEST_STATE["full"] or (names is not None and all(n in _SELFTEST_CASES for n in names)):
         return dict(_SELFTEST_CASES)
     import subprocess
-    runner = os.path.join(os.path.dirname(os.path.dirname(HERE)), "RimMandrake", "Utils", "selftest_flowworks_stock.py")
+    runner = os.path.join(HERE, "selftest_flowworks_stock.py")
     args = [runner] + (["--no-build"] if _SELFTEST_STATE["built"] else [])
     if names is not None:
         args += ["--only", ",".join(n for n in names if n not in _SELFTEST_CASES)]
@@ -798,7 +798,7 @@ def deep_water_swims(t):
 def _trench_cover_selftest():
     """The trench-cover C# SelfTest (SelfTestTrench, net8.0); raise UNMEASURED when it could not run, FAIL when it failed."""
     import subprocess
-    runner = os.path.join(os.path.dirname(os.path.dirname(HERE)), "RimMandrake", "Utils", "selftest_flowworks_trench_cover.py")
+    runner = os.path.join(HERE, "selftest_flowworks_trench_cover.py")
     r = subprocess.run(_posix_python([runner]), capture_output=True, text=True, timeout=1200)
     out = (r.stderr or "") + (r.stdout or "")
     if "UNMEASURED" in out and r.returncode != 0:

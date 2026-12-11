@@ -88,7 +88,7 @@
    "id": "T_FUZZ",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_pyrelands_fuzz.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py",
    "observes": "seeded fuzz of the production kernels: burn-line component and fire-front clock, furnace thermal charge and bed-ignition clock, biome score, ash fall and fire-ecology gates, ash-on-sand rates, AshFertility (dry, watered, burn bonus), tuning relationships",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs",
@@ -98,7 +98,7 @@
     "src/RimMandrake/Pyrelands/Source/PyrelandsTuning.cs",
     "src/RimMandrake/Pyrelands/Source/SelfTest/Fuzz/PyrelandsFuzz.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_fuzz.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -166,14 +166,14 @@
    "id": "T_LINT",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_pyrelands_lint.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
    "observes": "lint_pyrelands_defs.py clean on the real mod and 30 planted defects caught: XML against C#, tuning order, deep ash stays the ground (pyre_ground_deep_ash), the BiomeDef resolves and can win a tile, plant density equals the enforcer, every wildPlants row is on the allowlist, kernels in both csprojs",
    "reads": [
-    "src/RimMandrake/Utils/lint_pyrelands_defs.py",
+    "src/RimMandrake/Pyrelands/lint_pyrelands_defs.py",
     "src/RimMandrake/Pyrelands/Defs/",
     "src/RimMandrake/Pyrelands/Source/"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_lint.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -191,13 +191,13 @@
    "id": "T_ALLOWLIST",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py",
    "observes": "the real wild-plant allowlist Postfix compiled against stubs over every gate, setting, biome, cave and candidate combination; 15 mutants red",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/WildPlantAllowlist.cs",
     "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -214,22 +214,22 @@
    "id": "T_BURN_COST",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_burn_cost.py",
    "observes": "the two big-burn hot paths: the fire-tick postfix allocates no closure (scorch-fruit roll scan), the burrow scan is throttled and disc-bounded",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs",
     "src/RimMandrake/Pyrelands/Source/RM_JobGiver_BurrowOnFire.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_cost.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.54,
+    "seconds": 0.1,
     "last": "selftest_pyrelands_burn_cost: PASS (fire postfix closure-free, burrow scan throttled x30 and disc-bounded)",
-    "at": "2026-12-06T17:20:18Z",
+    "at": "2026-12-11T17:14:17Z",
     "result": "PASS",
-    "build": "e20b3baafb4624a76f0b",
-    "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py",
+    "build": "885cd8a41fd23bdc5e79",
+    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_cost.py",
     "margins": []
    }
   },
@@ -237,23 +237,23 @@
    "id": "T_TRACKS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_track_contrast.py",
    "observes": "footprints in the ash cover are visible against it and the hover says ash",
    "reads": [
     "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml",
     "src/RimMandrake/Pyrelands/Defs/WeatherDefs/AshFall.xml",
     "src/RimMandrake/Pyrelands/Languages/English/Keyed/Pyrelands.xml"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_track_contrast.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.38,
+    "seconds": 0.49,
     "last": "PASS",
-    "at": "2026-12-06T17:20:18Z",
+    "at": "2026-12-11T18:03:53Z",
     "result": "PASS",
-    "build": "cdf8a347a3943b9e26b2",
-    "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py",
+    "build": "556af8f2a755a88b6774",
+    "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_track_contrast.py",
     "margins": []
    }
   },
@@ -261,22 +261,22 @@
    "id": "T_FURNACE_WARMTH",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_furnace_warmth.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_furnace_warmth.py",
    "observes": "C# selftest of the furnace-beast warmth maths (felt-temperature aura, strength, falloff)",
    "reads": [
     "src/RimMandrake/Pyrelands/Source/FurnaceWarmthMath.cs",
     "src/RimMandrake/Pyrelands/Source/SelfTest/Program.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_furnace_warmth.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_furnace_warmth.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.94,
+    "seconds": 4.71,
     "last": "8/8 passed",
-    "at": "2026-12-06T17:20:21Z",
+    "at": "2026-12-11T17:14:22Z",
     "result": "PASS",
-    "build": "87e7f12098c10081236e",
-    "command": "python3 src/RimMandrake/Utils/selftest_furnace_warmth.py",
+    "build": "2b19b2e3e3714da6aa13",
+    "command": "python3 src/RimMandrake/Pyrelands/selftest_furnace_warmth.py",
     "margins": []
    }
   },
@@ -353,7 +353,7 @@
    "id": "T_BARBSLINGER",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_barbslinger_two_tails.py",
+   "file": "src/RimMandrake/Pyrelands/selftest_barbslinger_two_tails.py",
    "observes": "the barbslinger art shows two tails",
    "reads": [
     "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/RM_PyrelandsPortedFauna.xml",
@@ -364,16 +364,16 @@
     "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Barbslinger/Dessicated_Barbslinger_east.png",
     "src/RimMandrake/Pyrelands/Textures/Things/Pawn/Animal/Pyrelands/Barbslinger/Dessicated_Barbslinger_north.png"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_barbslinger_two_tails.py",
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_barbslinger_two_tails.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.06,
     "last": "PASS barbslinger two tails",
-    "at": "2026-12-06T17:20:27Z",
+    "at": "2026-12-11T17:14:22Z",
     "result": "PASS",
-    "build": "fd2703accea6354762eb",
-    "command": "python3 src/RimMandrake/Utils/selftest_barbslinger_two_tails.py",
+    "build": "4c69add0c5f536d35be1",
+    "command": "python3 src/RimMandrake/Pyrelands/selftest_barbslinger_two_tails.py",
     "margins": []
    }
   },
@@ -1652,7 +1652,10 @@
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
     "margins": []
    },
-   "whole_why": "venom_dose.py walks Defs/**/*.xml and Patches/**/*.xml to compute the shipped RM_Flamefang venom dose fed into the staged scene simulation"
+   "whole_why": "venom_dose.py walks Defs/**/*.xml and Patches/**/*.xml to compute the shipped RM_Flamefang venom dose fed into the staged scene simulation",
+   "reads_decide": {
+    "src/RimMandrake/Utils/northstar_driver/tool_schemas.json": "the bridge tool schemas: the check FAILs when a staging call sends a tool or a parameter this file does not declare"
+   }
   },
   "T_VENOM_DOSE": {
    "id": "T_VENOM_DOSE",
@@ -2119,9 +2122,9 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.33,
+    "seconds": 3.32,
     "last": "PYRELANDS_IGNITION_HANDOFF: PASS (mode=upwind, 0 faults)",
-    "at": "2026-12-09T21:06:46Z",
+    "at": "2026-12-11T18:03:57Z",
     "result": "PASS",
     "build": "9037f5d35890ab196be3",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ignition_handoff.py --only upwind",

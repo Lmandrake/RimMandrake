@@ -99,9 +99,13 @@ def make_runner(d, pointer):
                                                  UT + "/helper2.py": {"p": None}}}, f)
 
 
+# the helper decides the fixture's result, and each row says so: an unstated Utils read is no input of a mod check's stamp
+# (judge_certificate.unstated_helper; tests earn their place, part 4)
 FILE_ROW = {"file": MOD + "/selftest_fix.py", "reads": [UT + "/helper.py", MOD + "/Defs"],
+            "reads_decide": {UT + "/helper.py": "ROOT, the value the check compares"},
             "command": "python3 %s/selftest_fix.py" % MOD, "kind": "offline"}
 DIR_ROW = {"file": MOD + "/selftest_fix.py", "reads": [UT, MOD + "/Defs"],
+           "reads_decide": {UT: "every helper the check imports"},
            "command": "python3 %s/selftest_fix.py --dir" % MOD, "kind": "offline"}
 
 

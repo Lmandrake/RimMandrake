@@ -152,8 +152,8 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | T_WILDLIFE_ZERO_PATHS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py | FAIL | - |
 | T_WIND | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_wind.py | PASS | - |
 | T_SHED_PROBE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py | PASS | - |
-| T_FUZZ | offline | 4-5 | src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py | PASS | - |
-| T_LINT_DEFS | offline | 4-5 | src/RimMandrake/Utils/lint_leaningscrub_defs.py | PASS | - |
+| T_FUZZ | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py | PASS | - |
+| T_LINT_DEFS | offline | 4-5 | src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py | PASS | - |
 | look_existing_home | live_minimal | 6 | src/RimMandrake/LeaningScrub/northstar/venomvine_islands_live.py::stage | entry present | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
 | sc_wind_plain | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_wind_plain | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_gale_drawing | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_gale_drawing | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |

@@ -4,7 +4,7 @@
 Owner, 2026-11-08: "I don't see any footprints, alas." The CreatureBehaviors track sprites (Textures/Things/Tracks) were made
 for pale sand (mean luma 99 human, 58 the rest, alpha 170 at most) and vanish on the ash cover (RM_FE_AshCover x tint 0.48 dry,
 0.30 wet). Each is copied with its shape and inner structure kept: RGB x RGB_SCALE, alpha x ALPHA_SCALE (clamped). The
-BiomeDef's RM_TrackSurfaceExtension names them; Utils/selftest_pyrelands_track_contrast.py is the check that they read.
+BiomeDef's RM_TrackSurfaceExtension names them; Pyrelands/selftest_pyrelands_track_contrast.py is the check that they read.
 
 Derived art, not through the art pipeline's judging: a placeholder until the owner sees it in game.
 

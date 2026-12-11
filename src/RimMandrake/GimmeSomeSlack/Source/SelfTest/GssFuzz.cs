@@ -670,7 +670,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         public static void Run(string[] args)
         {
-            // Regression: python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py
+            // Regression: python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py
             string only = Arg(args, "--fuzz-only");
             if (Array.IndexOf(args, "--fuzz-only") >= 0 && only != "cords" && only != "aerial")
             {

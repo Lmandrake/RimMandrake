@@ -67,8 +67,8 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-17T04:52:00Z. A bar passes
 
 | test | kind | stage | file::entry | today | new item |
 |---|---|---|---|---|---|
-| T_FUZZ | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_fuzz.py | PASS | - |
-| T_LINT | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_lint.py | PASS | - |
+| T_FUZZ | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py | PASS | - |
+| T_LINT | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_lint.py | PASS | - |
 | T_SIGIL_COVERAGE | offline | 4-5 | src/RimMandrake/Graffiti/sigil_coverage.py | PASS | - |
 | T_SETTINGS_SCREENS | offline | 4-5 | src/RimMandrake/Utils/selftest_settings_screens.py | PASS | - |
 | T_SHIP_CHECK | offline | 4-5 | src/RimMandrake/Graffiti/ship_check.py | FAIL | - |
@@ -77,10 +77,10 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-17T04:52:00Z. A bar passes
 | T_PLAY_ZOOM | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py | PASS | - |
 | T_SPREE_SURPRISE | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_spree_surprise.py | PASS | - |
 | T_V1_LIVE_VERDICTS | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_v1_live.py | PASS | - |
-| T_WEATHER_OFFLINE | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_weather.py | PASS | - |
-| T_RAID_TAG_BUILT_WALL_ONLY | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py | PASS | - |
-| T_MSG_COUNTERS_RESET | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_message_counters.py | not written yet: Stage 3 work (RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME) | RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME |
-| T_UGLINESS_OFFLINE | offline | 4-5 | src/RimMandrake/Utils/selftest_graffiti_ugliness.py | PASS | - |
+| T_WEATHER_OFFLINE | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_weather.py | PASS | - |
+| T_RAID_TAG_BUILT_WALL_ONLY | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py | PASS | - |
+| T_MSG_COUNTERS_RESET | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py | not written yet: Stage 3 work (RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME) | RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME |
+| T_UGLINESS_OFFLINE | offline | 4-5 | src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py | PASS | - |
 | sc_spree_corridor | live_minimal | 6 | src/RimMandrake/Graffiti/validation.py::scene_spree_corridor | entry absent | - |
 | sc_spree_wall | live_minimal | 6 | src/RimMandrake/Graffiti/validation.py::spree_wall | entry present | - |
 | sc_spree_variety | live_minimal | 6 | src/RimMandrake/Graffiti/validation.py::spree_variety | entry present | - |

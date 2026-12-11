@@ -45,8 +45,8 @@ OFFLINE = [
     ("T_WILDLIFE_ZERO_PATHS", LS + "/selftest_scrub_wildlife_zero_paths.py", "wildlife spawn paths never zero"),
     ("T_WIND", LS + "/selftest_scrub_wind.py", "wind states, lean heading and gale rules"),
     ("T_SHED_PROBE", LS + "/selftest_sweetline_shed_probe.py", "the sweetline shed probe's verdict logic"),
-    ("T_FUZZ", "src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py", "kernel rules by fuzz and mutation"),
-    ("T_LINT_DEFS", "src/RimMandrake/Utils/lint_leaningscrub_defs.py", "static clauses over the mod's defs"),
+    ("T_FUZZ", "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py", "kernel rules by fuzz and mutation"),
+    ("T_LINT_DEFS", "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py", "static clauses over the mod's defs"),
 ]
 # Not a test here: LS/preflight_leaningscrub.py is the retired biomes_sprint round's readiness check. Its red rows on
 # 2026-11-16 were O-DEPLOY (the deployed composite differs from src: deploy state, not the build spec) and O-MANIFEST

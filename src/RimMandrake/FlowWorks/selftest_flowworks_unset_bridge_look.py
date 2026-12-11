@@ -5,7 +5,7 @@ Seen 2026-11-25 on the walk map (stations 52, 53, 70, 78 and 84 came out Futuris
 remembered one pick per ThingDef for the whole process, so a pick on one button (a proof's, or the player's in an earlier
 save) reached every later build of that def. The fix: StylePickMemory keys a pick to the button that made it and to the
 game it was made in. The behaviour is the C# cases StylePick_* (SelfTest/StylePickMemoryChecks.cs, run by
-src/RimMandrake/Utils/selftest_flowworks_stock.py, seen red on the planted parent behaviour 2026-11-26); this checks that
+src/RimMandrake/FlowWorks/selftest_flowworks_stock.py, seen red on the planted parent behaviour 2026-11-26); this checks that
 the core reads that memory, that every assembly compiles it, and the live script's verdict (northstar/unset_bridge_look_live.py).
 
 CAN IT FAIL: each wire taken out of a copy of the source must go red (run at the end).

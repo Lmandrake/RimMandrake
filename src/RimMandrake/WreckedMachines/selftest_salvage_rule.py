@@ -497,7 +497,7 @@ def main():
     executed = check_execution(bad, texts[0], texts[2])
     check_shipped(bad)
     check_engine(bad)
-    fuzz = subprocess.run([sys.executable, os.path.join(RM, "Utils", "selftest_wreckedmachines_fuzz.py"), "--fuzz-only", "salvage"],
+    fuzz = subprocess.run([sys.executable, os.path.join(HERE, "selftest_wreckedmachines_fuzz.py"), "--fuzz-only", "salvage"],
                           capture_output=True, text=True, timeout=300)
     line = [l for l in fuzz.stdout.splitlines() if l.startswith("fuzz salvage")]
     if fuzz.returncode != 0 or not line or " 0 cases" in line[0]:

@@ -48,6 +48,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "FlowWorks"))   # selftest_flowworks_stock.py
 from selftest_flowworks_stock import _find_dotnet, _to_windows_path, DOTNET_CANDIDATES  # noqa: E402
 
 CSPROJ = os.path.join(REPO, "src", "RimMandrake", "FlowWorks", "Source", "Replay", "RimMandrakeFlowWorks.Replay.csproj")

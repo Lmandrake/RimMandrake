@@ -72,18 +72,18 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 
 | test | kind | stage | file | runs today |
 |---|---|---|---|---|
-| `T_FUZZ` | offline | 4-5 | `src/RimMandrake/Utils/selftest_pyrelands_fuzz.py` | PASS 18.4s |
+| `T_FUZZ` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py` | PASS 18.4s |
 | `T_BURN_ECOLOGY` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py` | PASS 125.1s |
 | `T_BURN_LANES` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_burn_front_lanes.py` | PASS 340.9s |
-| `T_LINT` | offline | 4-5 | `src/RimMandrake/Utils/selftest_pyrelands_lint.py` | PASS 79.4s |
-| `T_ALLOWLIST` | offline | 4-5 | `src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py` | PASS 1.4s |
-| `T_BURN_COST` | offline | 4-5 | `src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py` | PASS 0.1s |
-| `T_TRACKS` | offline | 4-5 | `src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py` | PASS 0.3s |
-| `T_FURNACE_WARMTH` | offline | 4-5 | `src/RimMandrake/Utils/selftest_furnace_warmth.py` | PASS 2.6s |
+| `T_LINT` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py` | PASS 79.4s |
+| `T_ALLOWLIST` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py` | PASS 1.4s |
+| `T_BURN_COST` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_burn_cost.py` | PASS 0.1s |
+| `T_TRACKS` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_track_contrast.py` | PASS 0.3s |
+| `T_FURNACE_WARMTH` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_furnace_warmth.py` | PASS 2.6s |
 | `T_SITE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_site.py` | PASS 4.8s |
 | `T_FRUIT_CLEAR` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_fruit_clear.py` | PASS 0.0s |
 | `T_SETTINGS_SCREENS` | offline | 4-5 | `src/RimMandrake/Utils/selftest_settings_screens.py` | PASS 0.2s |
-| `T_BARBSLINGER` | offline | 4-5 | `src/RimMandrake/Utils/selftest_barbslinger_two_tails.py` | PASS 0.1s |
+| `T_BARBSLINGER` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_barbslinger_two_tails.py` | PASS 0.1s |
 | `T_REVIEW_MAP` | offline | 4-5 | `src/RimMandrake/Pyrelands/review/selftest_pyre_review_map.py` | PASS 0.3s |
 | `T_FH_LETTER` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_firehawk_letter.py` | PASS 0.0s |
 | `T_FH_CRESTFEATHER` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_firehawk_crestfeather.py` | PASS 0.0s |

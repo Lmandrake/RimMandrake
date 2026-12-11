@@ -234,7 +234,7 @@ def dotnet_mutant(mid):
         orig = f.read()
     try:
         apply_mutant(REPO, m)
-        r = subprocess.run([sys.executable, os.path.join(REPO, "src/RimMandrake/Utils/selftest_flowworks_stock.py"),
+        r = subprocess.run([sys.executable, os.path.join(REPO, "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py"),
                             "--only", "MapControl_thermostat_energy,MapControl_thermostat_subnotch_liquid"],
                            capture_output=True, text=True)  # no own deadline: the runner's hang guard
     finally:

@@ -1196,7 +1196,7 @@ def offline_gate():
             ("style_hose_R0", [sys.executable, os.path.join(MOD, "validation_style_hose.py"), "--offline"]),
             ("hose_port_gates", [sys.executable, os.path.join(MOD, "selftest_hose_port.py")]),
             ("selftest_proof_hose", [sys.executable, os.path.join(OUT_DIR, "selftest_proof_hose.py")]),
-            ("csharp_selftest", [sys.executable, os.path.join(UTILS, "selftest_flowworks_stock.py"), "--only", CS_HOSE_ONLY])]
+            ("csharp_selftest", [sys.executable, os.path.join(MOD, "selftest_flowworks_stock.py"), "--only", CS_HOSE_ONLY])]
     if os.path.isdir(GSS_MATRIX):     # the hose matrix catalog for the live (python.exe) side, see SPEC_WIN
         os.makedirs(os.path.dirname(SPEC_POSIX), exist_ok=True)
         jobs.append(("design_spec", [sys.executable, os.path.join(GSS_MATRIX, "design_spec.py"), "--out", SPEC_POSIX]))

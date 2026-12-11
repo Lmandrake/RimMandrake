@@ -117,17 +117,17 @@
   "test_blob": "a20d682aedc61973a29cb90221983125b4b5911e"
  },
  "T_SALVAGE_RULE": {
-  "at": "2026-12-05T23:49:54Z",
+  "at": "2026-12-11T18:11:30Z",
   "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
   "file": "src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
-  "last": "salvage rule: FAILED (fuzz salvage: 3000 cases, 8003 steps, 0.06s, 2500 FAILURES; 41 variants executed, 41 red)",
+  "last": "salvage rule: FAILED (fuzz salvage: 3000 cases, 8003 steps, 0.07s, 2500 FAILURES; 41 variants executed, 41 red)",
   "patch": "--- a/src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs\n+++ b/src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs\n@@ -21,7 +21,7 @@\n         /// nothing yet: PipeSystem retries it, and paying the rest now would pay it again on the retry.</summary>\n         public static int ExtrasOwed(int planned, int placedByProcess)\n         {\n-            return placedByProcess > 0 ? Math.Max(0, planned - 1) : 0;\n+            return placedByProcess > 0 ? Math.Max(0, planned) : 0;\n         }\n \n         /// <summary>The plan may be forgotten: everything is paid, or the item yielded nothing and the process has reset.</summary>\n",
   "patch_files": [
    "src/RimMandrake/_Shared/SalvageRule/RM_SalvageRuleKernel.cs"
   ],
   "patch_sha": "c864ae460fe8bbc1",
   "rc": 1,
-  "test_blob": "ca039bc06553bd0645099a01dcbbb6b51eb00c37"
+  "test_blob": "f7d5c59a5e29ee287d96ad11139571f614858c00"
  },
  "T_STATIC": {
   "at": "2026-12-06T04:22:41Z",

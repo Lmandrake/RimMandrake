@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STOCK = HERE.parents[0] / "Utils" / "selftest_flowworks_stock.py"
+STOCK = HERE / "selftest_flowworks_stock.py"
 SWIM = HERE / "Source" / "Swimming" / "RM_Swim.cs"
 PIT = HERE / "Source" / "RM_PitFillEffects.cs"
 CASES = ("Swim_shore_search_skips_unclimbable_ledge",

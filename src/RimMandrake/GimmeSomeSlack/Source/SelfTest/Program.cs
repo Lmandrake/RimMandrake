@@ -3,7 +3,7 @@
 // src/RimMandrake/Utils/mockups/messy_conduit/export_oracle.py) and compares the graph-level
 // answers, then asserts the geometric properties phase 1a promises.
 //
-//   python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py           (builds on Windows, runs this)
+//   python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py           (builds on Windows, runs this)
 //   ... --probe   flips one expected value per scene first: every scene must then FAIL (sanity probe)
 using System;
 using System.Collections.Generic;

@@ -9,7 +9,7 @@
     Oracle: oracle_scenes.json, written by
       python3 src/RimMandrake/Utils/mockups/messy_conduit/export_oracle.py
     Run (builds on Windows via winbuild staging, then runs the exe):
-      python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py [ [dash][dash]probe ]
+      python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py [ [dash][dash]probe ]
   -->
 
   <PropertyGroup>

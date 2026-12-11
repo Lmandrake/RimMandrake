@@ -8,7 +8,7 @@ validation.py's O3 row: widths, the state machine + hysteresis + a no-hysteresis
 bend radius incl. round a wall, install validity, the pump rule, tints). State is read through
 RimMandrake.FlowWorks.Hose.HoseProbe (jawa/mod_settings_field), never from screenshots. The bridge plumbing is the
 mod-neutral src/RimMandrake/Utils/validation_core.py (no Gimme Some Slack import); the C# SelfTest is FlowWorks'
-(python3 src/RimMandrake/Utils/selftest_flowworks_stock.py, the "hose:" suites).
+(python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py, the "hose:" suites).
 
     python.exe validation_hose.py --live                   # on the current map (after validation.py --live)
     python.exe validation_hose.py --save-load NAME         # H10: hose, its end and its state survive save/load

@@ -186,6 +186,6 @@ if __name__ == "__main__":
     run_driver_checks()
     # Also compile/run the actual Verse-free production logic, only these three cases.
     root = HERE.parents[3]
-    subprocess.run([sys.executable, str(root/'src/RimMandrake/Utils/selftest_flowworks_stock.py'),
+    subprocess.run([sys.executable, str(root/'src/RimMandrake/FlowWorks/selftest_flowworks_stock.py'),
                     '--only', 'PitRoom_*'], check=True)
     print('PASS: fault controls, abort cleanup and selected C# pit-room cases')

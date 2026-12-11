@@ -237,7 +237,7 @@ def part3_guards(root=HERE):
 
 
 def part3_csharp():
-    cmd = [sys.executable, str(UTILS / "selftest_flowworks_stock.py"), "--only", ",".join(c + "*" for c in CSHARP_CASES)]
+    cmd = [sys.executable, str(HERE / "selftest_flowworks_stock.py"), "--only", ",".join(c + "*" for c in CSHARP_CASES)]
     r = subprocess.run(cmd, capture_output=True, text=True, cwd=str(REPO))
     out = r.stdout + r.stderr
     ok = {ln.split()[1] for ln in r.stdout.splitlines() if ln.startswith("ok    ")}

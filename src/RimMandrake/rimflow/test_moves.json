@@ -1,0 +1,138 @@
+{
+ "why": "tests earn their place, part 4 (design/specs/2026-12-11-tests-earn-their-place/boundary.md): each mod's own test scripts moved from src/RimMandrake/Utils into the mod's folder. judge_certificate reads this list so a red proof or a grandfather of a moved test carries when the only change is the move: the path text below, reversed, and the one import line `shim`, dropped, give back the proven bytes exactly.",
+ "shim": "import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), \"Utils\"))  # the shared helpers stay in src/RimMandrake/Utils",
+ "moves": [
+  {
+   "from": "src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
+   "to": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/lint_explosiveknockback_defs.py",
+   "to": "src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_explosiveknockback_lint.py",
+   "to": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_lint.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "to": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_flowworks_pond_film.py",
+   "to": "src/RimMandrake/FlowWorks/selftest_flowworks_pond_film.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_flowworks_sheet.py",
+   "to": "src/RimMandrake/FlowWorks/selftest_flowworks_sheet.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_flowworks_trench_cover.py",
+   "to": "src/RimMandrake/FlowWorks/selftest_flowworks_trench_cover.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "to": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py",
+   "to": "src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_gss_end_heap_budget.py",
+   "to": "src/RimMandrake/GimmeSomeSlack/selftest_gss_end_heap_budget.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_lint.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_lint.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_weather.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_weather.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_message_gates.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_sigil_mats_thread.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+   "to": "src/RimMandrake/Graffiti/selftest_graffiti_site_settings.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_leaningscrub_fuzz.py",
+   "to": "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/lint_leaningscrub_defs.py",
+   "to": "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_pyrelands_fuzz.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_pyrelands_fuzz.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_pyrelands_lint.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/lint_pyrelands_defs.py",
+   "to": "src/RimMandrake/Pyrelands/lint_pyrelands_defs.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_pyrelands_allowlist_postfix.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_pyrelands_burn_cost.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_pyrelands_burn_cost.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_pyrelands_track_contrast.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_pyrelands_track_contrast.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_furnace_warmth.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_furnace_warmth.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_barbslinger_two_tails.py",
+   "to": "src/RimMandrake/Pyrelands/selftest_barbslinger_two_tails.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_wreckedmachines_fuzz.py",
+   "to": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_wreckedmachines_repair_walk.py",
+   "to": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/lint_wreckedmachines_defs.py",
+   "to": "src/RimMandrake/WreckedMachines/lint_wreckedmachines_defs.py"
+  },
+  {
+   "from": "src/RimMandrake/Utils/selftest_wreckedmachines_lint.py",
+   "to": "src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py"
+  }
+ ]
+}

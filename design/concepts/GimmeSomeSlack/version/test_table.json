@@ -295,7 +295,7 @@
    "id": "T_CORE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "observes": "the C# SelfTest on the production core and aerial halves against the Python oracle: graph reduction, planner, slack laying, shape no-two-alike, junction strips, dead/live end poses, style per run, theft and tap window maths, aerial switch flips, determinism, rebuild slice budgets, seeded fuzz",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/Core/ConduitPlacementGate.cs",
@@ -418,9 +418,9 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WallLampLookChecks.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WallPlugChecks.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/WaterStubChecks.cs",
-    "src/RimMandrake/Utils/selftest_gimmesomeslack.py"
+    "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -437,14 +437,14 @@
    "id": "T_STUB_JOINS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "observes": "Core/StubJoinAudit over 524 generated scenes (four looks x boxes, switches with 1-4 cords, wall/rock faces through and dead-ending, his stations 12 and 25): each cord on a stub passes its tip on its line and heading, no bare stub, the live end continues its cord over 90 frames, no loose end on a wall or rock dead end; planted kink, bare arm and pinched tail go red",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/Core/StubJoinAudit.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/StubJoinChecks.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --joins-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --joins-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -671,7 +671,7 @@
    "id": "T_SHOCK_BITES_BINDING",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py",
    "observes": "a live fallen wire still shocks after the outlives fix (binding, offline)",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialDefOf.cs",
@@ -706,16 +706,16 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/TapLedger.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/TapWindow.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.41,
+    "seconds": 0.61,
     "last": "ALL PASS",
-    "at": "2026-12-06T23:00:13Z",
+    "at": "2026-12-11T17:14:18Z",
     "result": "PASS",
-    "build": "64a5b323a19205515e70",
-    "command": "python3 src/RimMandrake/Utils/selftest_gss_shock_still_bites_binding.py",
+    "build": "c578b60da15e904bcb12",
+    "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py",
     "margins": []
    }
   },
@@ -723,7 +723,7 @@
    "id": "T_END_HEAP",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gss_end_heap_budget.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_end_heap_budget.py",
    "observes": "long-run end heaps stay inside the loop budget",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/Core/ConduitPlacementGate.cs",
@@ -755,7 +755,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Core/TexPath.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/WallMount.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gss_end_heap_budget.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_end_heap_budget.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1348,7 +1348,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1401,7 +1401,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --geometry",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --geometry",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1770,7 +1770,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1822,7 +1822,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchlight-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --switchlight-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1873,7 +1873,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --kinks-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --kinks-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1924,7 +1924,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --wallplugs-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --wallplugs-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -1978,7 +1978,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --holes-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --holes-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -2045,7 +2045,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -2072,11 +2072,11 @@
     "src/RimMandrake/GimmeSomeSlack/Defs/Aerial/RM_AerialStyles.xml",
     "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/UI/Looks",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/Program.cs",
-    "src/RimMandrake/Utils/selftest_gimmesomeslack.py"
+    "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py"
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --looks-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --looks-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -2115,7 +2115,7 @@
     "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Styles/Scrapper/WallLamp_north.png",
     "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/Styles/Scrapper/WallLamp_south.png",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/Program.cs",
-    "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+    "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/Graphic_WallLampLook.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/WallLampFacing.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/WallMount.cs",
@@ -2123,7 +2123,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --looks-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --looks-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -8970,7 +8970,7 @@
    "id": "T_CONDUCTIVE_LIQUID_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest ConductiveLiquid",
    "observes": "the shipped conductivity contract (RM_ConductivityExtension: None/Weak/Water/Strong; default IsWater && extinguishesFire -> Water, else None; malformed extension logged and skipped) and reach flood fill over fake terrain grids: connected water cells become live out to class reach (Strong > Water > Weak > None = 0); disconnected pools stay safe; burnable non-extinguishing terrain defaults None; every source kind (fallen wire, sparking floor end, dropped cord, submerged shock floor) electrifies; cutting power clears live cells and crackle set at once. Red first on 0.3.0 (no liquid conductivity or reach fill). Planted: a fill that crosses dry cells, ignores conductivity class, or defaults burnable terrain to Water goes red (bars live_wire_electrifies_liquid, electrified_liquid_shown_and_cut, liquid_conducts_by_its_nature)",
    "reads": [
@@ -8980,7 +8980,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_LiveWirePathCost.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9100,7 +9100,7 @@
    "id": "T_FALLEN_CURVE_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest FallenTouchdown",
    "observes": "the shipped fallen-wire shape on open and blocked ground, swept over wire lengths, directions, strand counts and shape seeds: on open ground no turn sharper than the check's limit at or after the touchdown; beside a wall a tight turn is allowed only where a blocked cell forces it; the shock cells equal the cells under the drawn shape, live and dead ends both, and the colonist re-stringing that wire is still exempt. Red first on 0.2.0 (lays that turn sharply where the ground path doubles back, polish.md 2026-11-24). Planted: the 0.2.0 touchdown put back goes red (bar fallen_wire_curves_onto_ground)",
    "reads": [
@@ -9109,7 +9109,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9215,7 +9215,7 @@
    "id": "T_IGNITION_SPARK_ROUTE_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest IgnitionSparkRoute",
    "observes": "Ignition conversion (work that adds no bar, supports live_wire_lights_fuel): against a fixture of Ignition's SubmitFireAttempt entry point, live-wire ignition routes both vanilla fuel and FlowWorks liquid fire through Ignition with cause 'live wire' when Ignition is present, and falls back to the 0.3.0 route when Ignition is absent. Red first on 0.3.0 (no Ignition SubmitFireAttempt lookup). Planted: bypassing Ignition when present goes red",
    "reads": [
@@ -9225,7 +9225,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9244,7 +9244,7 @@
    "id": "T_IGNITION_WIND_SWAY_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest IgnitionWindSway",
    "observes": "the shipped wire lean against fake Ignition wind vectors: wires lean in the cross-span component of Ignition's wind direction, reverse when bearing rotates 180 degrees, hang still in calm (zero vector), and fall back to existing Gust sway when Ignition is absent. Red first on 0.3.0 (fixed one-sided lean, no Ignition wind lookup). Planted: a sway that ignores Ignition wind bearing goes red (bar wires_lean_with_ignition_wind)",
    "reads": [
@@ -9255,7 +9255,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9274,7 +9274,7 @@
    "id": "T_KEEP_WIRES_OFF_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest GravshipLaunch",
    "observes": "the keep-wires switch on the value that the one flight does not fly: with it off the aboard span is removed at take-off and the landing skips auto-link; the test also proves the game passes the switch's value into PlanRemoval (the call site reads AerialSettings.keepWiresOnGravship). Planted: a PlanRemoval that ignores the switch goes red, the real code green. Work that adds no bar: once it is green both ways, the gravship checks fly one ship once, keep wires on (study design/specs/2026-11-23-costly-test-acts/one_page.md)",
    "reads": [
@@ -9282,7 +9282,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9301,7 +9301,7 @@
    "id": "T_LAUNCH_WARNING_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest LaunchWarning",
    "observes": "the shipped launch rule (the one AerialMath.PlanRemoval that the take-off uses) against a fake map: anchors aboard and on the ground, spans up and cut, both keep-wires values; the warning names exactly the ground anchors whose up span to an anchor aboard will snap, with their cells; a cut span and an aboard-to-aboard span are not named; after an unlink the next read names it no more; with the warning switch off it names none, and the take-off still snaps the same spans. Red first on 0.2.0 (no warning). Planted: a warning that reads its own rule in place of PlanRemoval and names a cut span goes red (bars launch_names_wires_that_snap, launch_warning_forgets_unlinked_wire, launch_warning_switch_off)",
    "reads": [
@@ -9310,7 +9310,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9350,7 +9350,7 @@
    "id": "T_LONE_POLE_BROKEN_WIRES_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest.LonePoleBrokenWires",
    "observes": "The rules find fallen cords without a linked partner, keep the Unlink gizmos, and select the cord by dead cell or all such cords by self-click. Unlink all and hand-link coil them; auto-link keeps its same-cell replacement rule. The Verse bindings remove the ground cords and their shock contacts.",
    "reads": [
@@ -9358,7 +9358,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "built_in_stage": "3",
    "runs_today": {
     "ran": true,
@@ -9413,14 +9413,14 @@
    "id": "T_PUMP_ARM_GAP_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "CordSlideUnderChecks: corners, inside",
    "observes": "A cord stays between the pipe arms inside a corner-entry device. The cases lay the cord over and beside conduit from all four sides, on a through run, and on branches one to three cells long.",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/CordSlideUnderChecks.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --slideunder-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --slideunder-only",
    "built_in_stage": "3",
    "runs_today": {
     "ran": true,
@@ -9449,7 +9449,7 @@
    "id": "T_REJOIN_CLEARS_CUT_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest RejoinClearsCut",
    "observes": "the shipped rule AerialMath.CutSpansRejoined, run as CompAerialAnchor.TryLink runs it (add the link, take down each span the rule returns): three anchors A, B, C in a row, A-C cut; after A-B only A-C stays cut; after B-C no A-C link is left (so no fallen half and no shock); the order of the links and the side they are made from do not matter; a cut span whose far end no up span reaches stays, a path through another cut span joins nothing, a cut span of another line stays; the switch off clears nothing; a range sweep of 5832 cases against union-find; the Verse bindings (TryLink -> ClearRejoinedCuts -> Unlink, which takes both fallen halves; every span is made in TryLink alone; the Mod Settings switch). Red on a stub of today's behaviour (no span cleared): 11 checks FAIL, 244/255",
    "reads": [
@@ -9460,7 +9460,7 @@
    ],
    "new": true,
    "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "built_in_stage": "3",
    "for_bar": "rejoined_cut_wire_leaves_ground",
    "runs_today": {
@@ -9479,7 +9479,7 @@
    "id": "T_RETRACT_JOB_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest RetractJob",
    "observes": "the shipped retract rule against a fake map: broken wires on a pole whose far pole is standing in range, standing out of range, destroyed, or flown to another map; retract takes every broken wire of that pole, leaves none on the ground, keeps live up spans untouched, clears the Wire down alert when no broken spans remain, and exempts only the colonist retracting that pole from those wires while other live wires still shock him. Red first on 0.3.0 (no retract job or exemption). Planted: a retract that skips out-of-range or flown-away partners goes red (bar retract_broken_wires_job)",
    "reads": [
@@ -9492,7 +9492,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9517,7 +9517,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Core/UvRun.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/UvRunChecks.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --uvrun-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --uvrun-only",
    "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN",
    "runs_today": {
     "ran": true,
@@ -9535,7 +9535,7 @@
    "id": "T_SETTINGS_ZERO_FOUR_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest ZeroFourSwitches",
    "observes": "the three new plain on/off switches in AerialSettings (wire work as colonist job, shock floors, live wires electrify liquid): all default true, save/load roundtrip, each switch off disables only its feature on the current map (wire jobs -> instant, shock floors -> dead conduit / off build menu, liquid -> no reach or crackle), and Live wires can shock off still stops all zaps including shock floors and liquid; no switch names a biome. Red first on 0.3.0 (switches absent). Planted: a switch defaulting false or ignored by its feature goes red (bar new_switches_plain_default_on)",
    "reads": [
@@ -9545,7 +9545,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9564,7 +9564,7 @@
    "id": "T_SEVERED_POLE_CLICKS_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest.SeveredPoleClicks",
    "observes": "LinkClick accepts the cut partner from either end, keeps ordinary link refusals and takes the restore branch. The Verse binding uses Restring to set the span up and take both fallen halves, then applies the rejoin rule. Unlink wire targets the selected partner and Unlink all takes every span.",
    "reads": [
@@ -9572,7 +9572,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "built_in_stage": "3",
    "runs_today": {
     "ran": true,
@@ -9599,7 +9599,7 @@
    "id": "T_SHOCK_FLOOR_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest ShockFloor",
    "observes": "the shipped shock-floor rules on a fake net: cell-by-cell buildable def unlocked by Electricity, carries power like conduit, adopts its run's look across all four looks, emits contacts and sparks only when its grid has power, draws power on each zap and goes dead when the grid drains or a switch opens, exempts the builder/repairer of that cell and already-downed pawns. Red first on 0.3.0 (no shock floor). Planted: a shock floor that zaps with its switch open goes red (bars shock_floor_laid_like_floor, shock_floor_zaps_crossers)",
    "reads": [
@@ -9613,7 +9613,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9644,7 +9644,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/RM_MapComponent_CordGraph.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9737,7 +9737,7 @@
    ],
    "new": true,
    "built_in_stage": "3",
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --switchexit-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --switchexit-only",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9784,7 +9784,7 @@
     "src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/FaceAltitudeChecks.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --faceheight-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --faceheight-only",
    "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN",
    "runs_today": {
     "ran": true,
@@ -9802,7 +9802,7 @@
    "id": "T_WIRE_JOBS_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest WireJobs",
    "observes": "the shipped wire-order state machine (planned link, pending unlink, working, done, cancelled, save/load roundtrip): a planned link carries no power until finished, cancelling removes it cleanly; a pending unlink keeps power until finished, cancelling restores normal state; build-time auto-link strings without a second job; with the wire-jobs switch off, link, unlink and retract act at once. Red first on 0.3.0 (instant link and unlink). Planted: a planned link that conducts power before completion goes red (bars link_is_colonist_job, unlink_is_colonist_job)",
    "reads": [
@@ -9813,7 +9813,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
     "rc": 0,
@@ -9832,7 +9832,7 @@
    "id": "T_ZAP_RULE_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "section": "AerialSelfTest ZapRule",
    "observes": "the shipped shared zap outcome table over body class (humanoid, person-sized animal, very large animal, mechanoid/mechanical), body size, weak vs healthy heart, already-knocked-out, corpse, and every faction/map: human and person-sized animal get knockback + knockout + small burn (weak heart dies as heart attack); very large animal gets stagger + small burn without knockout; mechanoid gets EMP stun without knockout or heart attack; faction and map never change the outcome; message formatter names victim, source and outcome for each class. Red first on 0.3.0 (flesh-only knockout, mechanoids ignored). Planted: a rule that ignores mechanoids or varies by faction goes red (bars zap_reads_the_body, zap_tells_the_player)",
    "reads": [
@@ -9843,7 +9843,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
    ],
    "new": true,
-   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
    "runs_today": {
     "ran": true,
     "rc": 0,

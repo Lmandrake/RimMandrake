@@ -660,13 +660,107 @@ def t_a_nightly_red_files_the_tip_check_alarm():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def _jc():
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+    import judge_certificate as J
+    return J
+
+
+def _put(root, rel, text):
+    full = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+def t_a_shared_helper_is_no_input_of_a_mod_check():
+    """Part 4: a mod check's stamp covers the mod's own files and the shared helpers its row names in `reads_decide` with
+    the result each decides; a helper named only in `reads` is no input, so a repair of its form stales no mod check."""
+    J = _jc()
+    root = tempfile.mkdtemp(prefix="tests-earn-helper-")
+    try:
+        U, R, M = "src/RimMandrake/Utils/", "src/RimMandrake/rimflow/", "src/RimMandrake/Mod/"
+        for rel, text in ((M + "About/About.xml", "<ModMetaData/>"), (M + "Source/K.cs", "class K {}"),
+                          (M + "selftest_m.py", "print(1)"), (U + "helper.py", "x = 1"), (R + "harness.py", "y = 1"),
+                          (U + "selftest_ds.py", "print(2)"), (U + "lint_rules.py", "RULES = 1")):
+            _put(root, rel, text)
+        row = {"file": M + "selftest_m.py", "reads": [M + "Source/K.cs", U + "helper.py", R + "harness.py",
+                                                      U + "selftest_ds.py", U + "lint_rules.py"]}
+        paths = J.test_paths(root, row)
+        check(U + "helper.py" not in paths and R + "harness.py" not in paths,
+              "part 4: a Utils or rimflow helper named only in reads is no input of the stamp", paths)
+        check(M + "Source/K.cs" in paths and M + "selftest_m.py" in paths and U + "selftest_ds.py" in paths,
+              "part 4: the mod's own files and a test script kept in Utils stay inputs", paths)
+        b0 = J.test_build(root, row)
+        _put(root, U + "helper.py", "x = 1  # a repair of form, longer")
+        _put(root, R + "harness.py", "y = 1  # a repair of form, longer")
+        check(J.test_build(root, row) == b0, "part 4: a change to an unstated helper leaves the mod check's build")
+        stated = dict(row, reads_decide={U + "lint_rules.py": "every FAIL line comes from a rule here"})
+        b1 = J.test_build(root, stated)
+        check(U + "lint_rules.py" in J.test_paths(root, stated) and b1 != b0,
+              "part 4: a helper named in reads_decide with the result it decides is an input", J.test_paths(root, stated))
+        _put(root, U + "lint_rules.py", "RULES = 2  # a rule changed")
+        check(J.test_build(root, stated) != b1, "part 4: a change to a stated helper stales the check")
+        check(U + "lint_rules.py" not in J.test_paths(root, dict(row, reads_decide={U + "lint_rules.py": " "})),
+              "part 4: a reads_decide entry with no stated result states nothing")
+        check("src/RimMandrake/Utils" not in J.test_paths(root, dict(row, reads=row["reads"] + ["src/RimMandrake/Utils/"])),
+              "part 4: a read of the whole Utils folder is a helper too")
+        own = {"file": U + "helper.py", "reads": []}
+        check(U + "helper.py" in J.test_paths(root, own), "part 4: a row's own file is an input wherever it lies")
+    finally:
+        shutil.rmtree(root, True)
+
+
+def t_a_move_alone_keeps_a_red_proof():
+    """Part 4: a red proof or a grandfather of a test moved out of Utils stands for the moved file when the move alone
+    changed it (its paths written back and the one shim line dropped give the proven bytes); any other edit owes it again."""
+    J = _jc()
+    root = tempfile.mkdtemp(prefix="tests-earn-move-")
+    try:
+        git(root, "init", "-q")
+        old_rel, new_rel = "src/RimMandrake/Utils/selftest_m_fuzz.py", "src/RimMandrake/Mod/selftest_m_fuzz.py"
+        body = ('"""run: python3 src/RimMandrake/Utils/selftest_m_fuzz.py"""\nimport sys\nimport winbuild\n'
+                'sys.exit(winbuild.run("Utils/selftest_m_fuzz.py"))\n')
+        _put(root, old_rel, body)
+        _put(root, "src/RimMandrake/Mod/About/About.xml", "<ModMetaData/>")
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "base")
+        old_blob = git(root, "rev-parse", "HEAD:" + old_rel)
+        shim = "import os as _os, sys as _sys; _sys.path.insert(0, 'Utils')  # shim"
+        _put(root, J.TEST_MOVES, '{"shim": %s, "moves": [{"from": "%s", "to": "%s"}]}' % (
+            __import__("json").dumps(shim), old_rel, new_rel))
+        os.remove(os.path.join(root, old_rel))
+        moved = body.replace("Utils/selftest_m_fuzz.py", "Mod/selftest_m_fuzz.py").replace("import sys\n", shim + "\nimport sys\n", 1)
+        _put(root, new_rel, moved)
+        old_cmd = "python3 " + old_rel + " --fuzz-only a"
+        seen = {"rc": 1, "command": old_cmd, "test_blob": old_blob, "file": old_rel}
+        row = {"file": new_rel, "command": "python3 " + new_rel + " --fuzz-only a"}
+        blob = J.test_blob(root, row)
+        check(J.moved_only(root, old_blob, new_rel), "part 4: the moved file differs from the proven bytes by the move alone")
+        check(J._red_proof_matches(root, row, seen, blob), "part 4: the red proof of the old path and command stands for the move")
+        check(not J._red_proof_matches(root, dict(row, command=row["command"] + " --more"), seen, blob),
+              "part 4: a command that differs by more than the move owes the proof again")
+        check(J.grandfather_stands(root, old_blob, blob, new_rel), "part 4: a grandfather of the old bytes stands for the move")
+        _put(root, new_rel, moved.replace("sys.exit(", "sys.exit(0 and "))
+        check(not J.moved_only(root, old_blob, new_rel) and not J._red_proof_matches(root, row, seen, J.test_blob(root, row)),
+              "part 4: an edit beyond the move owes the proof again")
+        check(not J.grandfather_stands(root, old_blob, J.test_blob(root, row), new_rel),
+              "part 4: an edit beyond the move ends the grandfather")
+        _put(root, new_rel, moved)
+        os.remove(os.path.join(root, J.TEST_MOVES))
+        check(not J._red_proof_matches(root, row, seen, blob), "part 4: with no move recorded nothing carries")
+    finally:
+        shutil.rmtree(root, True)
+
+
 def main():
     for t in (t_one_fault_one_red, t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
               t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
               t_the_could_not_look_lint_reports_and_does_not_block, t_record_holds_every_red,
               t_a_landing_runs_the_tests_that_earn_their_place, t_the_door_runs_the_same_rule,
               t_the_nightly_runs_what_the_landings_left_first, t_a_nightly_red_files_the_tip_check_alarm,
-              t_the_tip_check_leaves_the_rest_to_the_nightly):
+              t_the_tip_check_leaves_the_rest_to_the_nightly, t_a_shared_helper_is_no_input_of_a_mod_check,
+              t_a_move_alone_keeps_a_red_proof):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

@@ -35,7 +35,7 @@ for line in open("/tmp/fw_pilot/selftests.tsv"):
     if len(p) >= 3:
         py_res[p[0]] = {"rc": int(p[1]), "seconds": float(p[2]), "tail": p[3] if len(p) > 3 else ""}
 
-STOCK = "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only %s"
+STOCK = "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only %s"
 
 # id: (observes, case-name regex, extra python selftests)
 CS = {
@@ -100,7 +100,7 @@ def cs_group(tid, obs, rx, extra):
     else:
         rt["why"] = "C# suite not run yet"
     prefixes = sorted({re.match(r"([A-Za-z0-9]+)", n).group(1) for n in names})
-    tests[tid] = {"id": tid, "kind": "offline", "stage": "4-5", "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+    tests[tid] = {"id": tid, "kind": "offline", "stage": "4-5", "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
                   "observes": obs + " (%d C# cases)" % len(names), "reads": files,
                   "command": STOCK % ",".join(p + "*" for p in prefixes), "runs_today": rt}
     py_ids = []

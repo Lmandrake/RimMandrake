@@ -26,8 +26,11 @@ def run(mod, script, plants, keep=()):
     tmp = tempfile.mkdtemp(prefix="lintplant_")
     copy = os.path.join(tmp, mod)
 
+    own = os.path.join(SRC, mod, script)       # a mod's own lint sits in its folder (tests earn their place, part 4)
+    script_path = own if os.path.isfile(own) else os.path.join(HERE, script)
+
     def lint(mod_dir=copy):
-        p = subprocess.run([sys.executable, os.path.join(HERE, script), "--mod-dir", mod_dir, "--quiet"],
+        p = subprocess.run([sys.executable, script_path, "--mod-dir", mod_dir, "--quiet"],
                            capture_output=True, text=True, timeout=LINT_TIMEOUT_S)
         return p.returncode, p.stdout + p.stderr
 

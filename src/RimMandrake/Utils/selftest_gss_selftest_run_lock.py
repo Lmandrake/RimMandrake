@@ -8,7 +8,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-src = open(os.path.join(HERE, "selftest_gimmesomeslack.py"), encoding="utf-8").read()
+src = open(os.path.join(os.path.dirname(HERE), "GimmeSomeSlack", "selftest_gimmesomeslack.py"), encoding="utf-8").read()
 tree = ast.parse(src)
 
 

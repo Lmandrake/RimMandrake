@@ -709,7 +709,7 @@
     "stories_not_tax"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Utils/selftest_graffiti_message_gates.py::check",
+   "entry_point": "src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py::check",
    "start": [
     "the mod's source (no game)"
    ],

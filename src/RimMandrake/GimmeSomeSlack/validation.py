@@ -261,11 +261,11 @@ def o2_defaults(rows):
 
 
 def o3_csharp_selftest(rows):
-    r = subprocess.run([sys.executable, os.path.join(UTILS, "selftest_gimmesomeslack.py")], capture_output=True, text=True,
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_gimmesomeslack.py")], capture_output=True, text=True,
                        timeout=OFFLINE_CALL_S)
     tail = [ln for ln in r.stdout.splitlines() if "checks passed" in ln or ln.startswith("FAIL")]
     row(rows, "O3_core_selftest", "PASS" if r.returncode == 0 else "FAIL", "MOD", tail[-6:] or r.stderr[-300:])
-    r2 = subprocess.run([sys.executable, os.path.join(UTILS, "selftest_gimmesomeslack.py"), "--probe", "--no-export"],
+    r2 = subprocess.run([sys.executable, os.path.join(HERE, "selftest_gimmesomeslack.py"), "--probe", "--no-export"],
                         capture_output=True, text=True, timeout=OFFLINE_CALL_S)
     pl = [ln for ln in r2.stdout.splitlines() if ln.startswith("PROBE")]
     row(rows, "O3n_selftest_can_fail", "PASS" if r2.returncode == 0 and pl else "FAIL", "HARNESS", pl or r2.stdout[-300:])

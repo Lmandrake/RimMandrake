@@ -107,7 +107,7 @@
    "id": "T_FUZZ",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py",
    "observes": "kernel rules by fuzz: weighted pick, meme/skill/hostility gates, reaction priority, scrub-protection predicates, wall-cell candidates, breach lure, kernel6: the six rules only blind lane 1 caught (0755474953) (NOT weather)",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
@@ -117,7 +117,7 @@
     "src/RimMandrake/Graffiti/Source/SelfTest/GraffitiFuzz.cs",
     "src/RimMandrake/Graffiti/Source/SelfTest/Program.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py",
    "new": false,
    "item": null,
    "mod_rows": null,
@@ -129,12 +129,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.2,
-    "last": "graffiti fuzz: 163014 cases, 163285 steps, 1.71s total -> OK",
-    "at": "2026-12-08T22:15:40Z",
+    "seconds": 5.87,
+    "last": "graffiti fuzz: 163014 cases, 163285 steps, 3.00s total -> OK",
+    "at": "2026-12-11T17:14:22Z",
     "result": "PASS",
-    "build": "6c1068ee75581e0a4275",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+    "build": "12dc488df65d57e7df45",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py",
     "margins": []
    }
   },
@@ -142,13 +142,13 @@
    "id": "T_LINT",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_lint.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_lint.py",
    "observes": "14 static clauses over defs, textures, keys and settings",
    "reads": [
     "src/RimMandrake/Graffiti/Defs/ThingDefs_Graffiti.xml",
     "src/RimMandrake/Graffiti/Defs/ThingDefs_GraffitiMemeGlyphs.xml"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_lint.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_lint.py",
    "new": false,
    "item": null,
    "mod_rows": null,
@@ -161,12 +161,13 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 28.06,
+    "seconds": 63.79,
     "last": "Graffiti lint planted-defect selftest: 14/14 ok",
-    "at": "2026-11-18T17:59:40Z",
+    "at": "2026-12-11T17:15:26Z",
     "result": "PASS",
-    "build": "e2365b647bf61785364e",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_lint.py"
+    "build": "1ef07f54db7b359bea5a",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_lint.py",
+    "margins": []
    }
   },
   "T_SIGIL_COVERAGE": {
@@ -384,13 +385,13 @@
    "id": "T_WEATHER_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_weather.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_weather.py",
    "observes": "fade curve: WeatherDays roofed > unroofed for every form and craft; WeatherFade alpha 1 before 60% of life, 0 at its end, monotone; a permanent mark never fades; mutants go red",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
     "src/RimMandrake/Graffiti/Source/Filth_Mark.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_weather.py",
    "new": false,
    "item": "RIMMANDRAKE_PIN_GRAFFITI_WEATHER_FADE_CURVE_OFFLINE",
    "mod_rows": null,
@@ -403,12 +404,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.56,
+    "seconds": 190.19,
     "last": "T_WEATHER_OFFLINE: PASS (kernel weather family green; permanent rule green)",
-    "at": "2026-12-08T22:15:49Z",
+    "at": "2026-12-11T17:18:36Z",
     "result": "PASS",
-    "build": "850693e36c47ea6a5097",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_weather.py",
+    "build": "6b52c8520fab5fa8247a",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_weather.py",
     "margins": []
    }
   },
@@ -416,13 +417,13 @@
    "id": "T_RAID_TAG_BUILT_WALL_ONLY",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py",
    "observes": "the exit-tag wall predicate rejects natural rock (MineableGold, granite) and accepts a built wall (held walk defect #2; GraffitiJobUtility.IsPaintableWall accepts isNaturalRock today)",
    "reads": [
     "src/RimMandrake/Graffiti/Source/GraffitiJobUtility.cs",
     "src/RimMandrake/Graffiti/Source/RaidExitTagger.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_raid_tag_wall.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py",
    "new": false,
    "item": "RIMMANDRAKE_KEEP_GRAFFITI_RAID_TAGS_OFF_NATURAL_ROCK",
    "mod_rows": null,
@@ -448,13 +449,13 @@
    "id": "T_MSG_COUNTERS_RESET",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py",
    "observes": "GraffitiSocial.messagesSent and messagesKept read 0 at a new game's start (held walk defect #6)",
    "reads": [
     "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs",
     "src/RimMandrake/Graffiti/Source/RM_GraffitiSocialProof.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py",
    "new": true,
    "item": "RIMMANDRAKE_RESET_GRAFFITI_MESSAGE_COUNTERS_EACH_GAME",
    "mod_rows": null,
@@ -466,12 +467,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "T_MSG_COUNTERS_RESET: PASS (the message counters are reset at a new game and at a load)",
-    "at": "2026-12-08T22:15:49Z",
+    "at": "2026-12-11T17:18:37Z",
     "result": "PASS",
-    "build": "24df29e3278590f2cb92",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_counters.py",
+    "build": "96af0dc31bfd5c96d285",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py",
     "margins": []
    }
   },
@@ -479,7 +480,7 @@
    "id": "T_UGLINESS_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py",
    "observes": "a same-hand scrawl inspects uglier than a tally at every craft, fresh and crossed out (MarkBeauty); craft counts in every form; the Beauty stat and both inspect lines read NetBeauty; mutants go red (owner by card 2026-11-16)",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs",
@@ -487,7 +488,7 @@
     "src/RimMandrake/Graffiti/Source/StatPart_GraffitiCraft.cs",
     "src/RimMandrake/Graffiti/Source/WallInspectPatch.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py",
    "new": false,
    "item": "RIMMANDRAKE_REPIN_GRAFFITI_UGLINESS_BAR_STAT_NOBODY_INSPECTS",
    "mod_rows": null,
@@ -500,12 +501,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.56,
+    "seconds": 2.99,
     "last": "T_UGLINESS_OFFLINE: PASS (kernel beauty family green; inspected beauty green)",
-    "at": "2026-12-08T22:15:52Z",
+    "at": "2026-12-11T17:18:40Z",
     "result": "PASS",
-    "build": "e6df6dd07e91692f0bbc",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_ugliness.py",
+    "build": "a1dbdfe69cdb5f20097c",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_ugliness.py",
     "margins": []
    }
   },
@@ -2144,15 +2145,15 @@
    "id": "sc_message_counts",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_message_gates.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py",
    "observes": "every GraffitiSocial.Tell site keeps its once-per-event or once-per-day gate, the day windows and the raid letter's spacing are read from the source, and the counters reset each game (T_MSG_COUNTERS_RESET); planted gate removals read red",
    "reads": [
     "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::GraffitiSocial,Tell,LoggedToday,MournedAloudToday,NoteSpreeOver,messagesSent,messagesKept",
     "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,RaidMessageDue",
     "src/RimMandrake/Graffiti/Source/GraffitiCompulsiveClean.cs::MentalState_GraffitiCompulsiveClean,PostEnd,told",
-    "src/RimMandrake/Utils/selftest_graffiti_message_counters.py"
+    "src/RimMandrake/Graffiti/selftest_graffiti_message_counters.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_gates.py --plant",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py --plant",
    "new": true,
    "item": "RIMMANDRAKE_LIFT_GRAFFITI_HOLD_AND_START_ITS_BUNDLE_WHEN_PREP_LANDS",
    "split_from": "sc_lived_in_soak",
@@ -2167,10 +2168,10 @@
     "rc": 0,
     "seconds": 0.28,
     "last": "PASS sc_message_counts: 10 message sites gated, 3 clocks read",
-    "at": "2026-12-06T02:30:12Z",
+    "at": "2026-12-11T17:18:40Z",
     "result": "PASS",
-    "build": "038e45b8d4238e04e095",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_message_gates.py --plant",
+    "build": "401b26db4fc90480416a",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_message_gates.py --plant",
     "margins": []
    }
   },
@@ -2178,13 +2179,13 @@
    "id": "T_SIGIL_MATS_THREAD",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_sigil_mats_thread.py",
    "observes": "a sigil's materials are never built off the main thread: RebuildSigilMats queues the mark, and MapComponentUpdate builds the owed marks",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Filth_Mark.cs::Filth_Mark,RebuildSigilMats,BuildSigilMats,BuildOwedSigils,sigilsOwed",
     "src/RimMandrake/Graffiti/Source/GraffitiSocial.cs::MapComponent_GraffitiSocial,MapComponentUpdate"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_sigil_mats_thread.py",
    "new": true,
    "item": "GRAFFITI_SIGILMATS_FIX_OFF_THREAD_FIRST_GAME",
    "defs": [],
@@ -2198,10 +2199,10 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "T_SIGIL_MATS_THREAD: PASS (built on the main thread, marked built after the build)",
-    "at": "2026-12-06T02:30:12Z",
+    "at": "2026-12-11T17:18:40Z",
     "result": "PASS",
-    "build": "d2ffb15dd167c36e42fc",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_sigil_mats_thread.py",
+    "build": "c65dccc51d34cf4cdc34",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_sigil_mats_thread.py",
     "margins": []
    }
   },
@@ -2209,13 +2210,13 @@
    "id": "T_SITE_SETTINGS",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_site_settings.py",
    "observes": "northstar_site's DEFAULTS name every scribed Graffiti setting at its shipped value",
    "reads": [
     "src/RimMandrake/Graffiti/Source/RM_GraffitiMod.cs::RM_GraffitiSettings,ExposeData",
     "src/RimMandrake/Graffiti/northstar_site.py"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_site_settings.py",
    "new": true,
    "item": "RIMMANDRAKE_CHECK_GRAFFITI_SITE_SETTINGS_SIX_OF_EIGHT",
    "defs": [],
@@ -2229,10 +2230,10 @@
     "rc": 0,
     "seconds": 0.03,
     "last": "PASS",
-    "at": "2026-12-06T04:18:45Z",
+    "at": "2026-12-11T17:18:40Z",
     "result": "PASS",
-    "build": "3bcbdca0a338c2cdc40e",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_site_settings.py",
+    "build": "3162711e7a83d03fcb2b",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_site_settings.py",
     "margins": []
    }
   },
@@ -2296,7 +2297,7 @@
    "id": "T_STING_OFFLINE",
    "kind": "offline",
    "stage": "4-5",
-   "file": "src/RimMandrake/Utils/selftest_graffiti_fuzz.py",
+   "file": "src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py",
    "observes": "the look rule (RM_GraffitiKernel.LookOf): a due reading is read; a colonist who read a mark that hurts them (Humiliated, FriendDefends, Offended, Jealous, RivalTag) and sees it again within the day shows its sting, drafted or not (no drafted input), at most once per StingTicks; no pleasant reaction stings. Red on the parent rule (a look within the day gives Nothing): his walk of 2026-12-06, 'I did not see any offense'",
    "reads": [
     "src/RimMandrake/Graffiti/Source/Kernel/RM_GraffitiKernel.cs::RM_GraffitiKernel,LookOf,Stings,StingDue,StingTicks,ReadAgainTicks,RM_Look,RM_Reaction",
@@ -2304,7 +2305,7 @@
     "src/RimMandrake/Graffiti/Source/SelfTest/Program.cs",
     "src/RimMandrake/Graffiti/Source/SelfTest/RimMandrakeGraffiti.SelfTest.csproj"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py --fuzz-only sting",
+   "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py --fuzz-only sting",
    "new": true,
    "item": "RIMMANDRAKE_FIX_GRAFFITI_INSULT_SHOWS_NO_OFFENSE_AT_HIS_WALK",
    "mod_rows": null,
@@ -2317,12 +2318,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.75,
-    "last": "graffiti fuzz: 20001 cases, 20001 steps, 0.04s total -> OK",
-    "at": "2026-12-08T22:15:54Z",
+    "seconds": 2.55,
+    "last": "graffiti fuzz: 20001 cases, 20001 steps, 0.06s total -> OK",
+    "at": "2026-12-11T17:18:42Z",
     "result": "PASS",
-    "build": "7e32d2b8e20326c994f5",
-    "command": "python3 src/RimMandrake/Utils/selftest_graffiti_fuzz.py --fuzz-only sting",
+    "build": "79587095f4055d32d9d2",
+    "command": "python3 src/RimMandrake/Graffiti/selftest_graffiti_fuzz.py --fuzz-only sting",
     "margins": []
    }
   }

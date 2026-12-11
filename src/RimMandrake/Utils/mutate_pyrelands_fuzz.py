@@ -14,7 +14,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 K = os.path.join(os.path.dirname(HERE), "Pyrelands", "Source", "Kernel")
-FUZZ = os.path.join(HERE, "selftest_pyrelands_fuzz.py")
+FUZZ = os.path.join(os.path.dirname(HERE), "Pyrelands", "selftest_pyrelands_fuzz.py")
 
 MUTATIONS = [
     ('RM_BurnKernel.cs', 'return (now + mapId) % intervalTicks == 0;', 'return now % intervalTicks == 0;', 'maps measure on the same tick'),
