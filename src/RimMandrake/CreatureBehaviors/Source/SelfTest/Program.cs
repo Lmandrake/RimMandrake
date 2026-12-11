@@ -1312,12 +1312,57 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(grown > Covered(alone), "growth did not widen the shade: " + Covered(alone) + " -> " + grown);
             });
 
-            Case("tree crowns: a 275x275 raster at Greentide density takes at most 15 ms", () =>
+            Case("tree crowns: a 275x275 raster at Greentide density stays within the cell work of the 15 ms bar", () =>
             {
+                // T5 (design/RimMandrake/tree_shade_model_2026-10-19.md: Recompute on a 275x275 map at full Greentide
+                // density takes at most 15 ms). Danger: a raster whose work grows (a lost cap, a disc or lee too big, a
+                // tree cast twice) makes every shade-grid Recompute a hitch. This case once gated on a Stopwatch: 7.2 ms
+                // here at 706b847a97e, then 15.12..23.13 ms in 7 of 13 runs on SteveDesktop (bundle_0_1_0.md) and 17.1..19.8
+                // ms on a host at load 12 (blind look LOOK-DirectSun-blind_round-1-ef6539), so every selftest_sun_heat.py
+                // row read red whatever the mod did. It now counts the raster's work, which no host's load changes: the
+                // cells that each tree's lee (CastInto) and crown disc (CastCrown) write, each tree cast alone by the shipped
+                // kernels on a scratch grid. Budget: this forest's work at the 7.2 ms reading, scaled to the bar's 15 ms
+                // (WorkAtSevenPointTwoMs x 15 / 7.2). The per-cell cost (a slower inner loop) is not counted here; the live
+                // check C_tick_cost (jawa/map_comp_timing) times the real Recompute in game.
                 // RM_Greentide stand-in: 0.79 caster cells, 3% greatbole 12-16 (factors 0.97 / 0.79), 10% veluthar and
-                // kaddrath 8-11.5, the rest 1.5-3.8. Best of 3; the raster only (the live Recompute adds its thing scan).
+                // kaddrath 8-11.5, the rest 1.5-3.8.
+                // This forest's work at fe348b3ba24: lee 158941 + crown 851947. The kernels are those of the 7.2 ms reading
+                // (706b847a97e) but for CastInto's rounding (76258dc84e6), which moves at most one lee cell a tree.
+                const long WorkAtSevenPointTwoMs = 1010888;
+                long budget = (long)Math.Floor(WorkAtSevenPointTwoMs * 15.0 / 7.2);
                 var forest = SyntheticForest(275, 275, 0.79, new[] { new Spec(0.03f, 12f, 16f, 0.97f, 0.79f), new Spec(0.10f, 8f, 11.5f), new Spec(0.87f, 1.5f, 3.8f) }, 3);
-                ForestRaster(275, 275, forest, 45f, 0f, -1f, true, 1f);   // JIT warm-up
+                const int S = 97, C = 48;   // a lee and a crown reach at most 16 + 16 + r < 26 cells from the trunk
+                var scratch = new float[S * S];
+                float cot = RM_SunHeatMath.ShadowLengthPerHeight(45f);
+                long lee = 0, crown = 0;
+                int edge = 0;
+                Func<long> sweep = () =>
+                {
+                    long n = 0;
+                    for (int i = 0; i < scratch.Length; i++)
+                    {
+                        if (scratch[i] == 0f) continue;
+                        n++;
+                        int x = i % S, z = i / S;
+                        if (x == 0 || z == 0 || x == S - 1 || z == S - 1) edge++;
+                        scratch[i] = 0f;
+                    }
+                    return n;
+                };
+                for (int k = 0; k < forest.Count; k++)
+                {
+                    Tree t = forest[k];
+                    float sz = RM_SunHeatMath.DrawnSize(1f, t.vmin, t.vmax, t.growth);
+                    float hc = RM_TreeCrown.Height(sz, t.hf);
+                    RM_SunHeatMath.CastInto(scratch, S, S, C, C, 0f, -1f, RM_SunHeatMath.ShadowLength(hc, cot, 16f), 0.6f);
+                    lee += sweep();
+                    float o = RM_SunHeatMath.CrownOpacity(t.opacity, t.leafless, RM_TreeCrown.LeaflessFactor, 1f);
+                    RM_SunHeatMath.CastCrown(scratch, S, S, C, C, RM_TreeCrown.Radius(sz, t.rf), hc, 0f, -1f, cot, 16f, o, null, k);
+                    crown += sweep();
+                }
+                long work = lee + crown;
+                // Information only, never a gate: the wall time of the whole raster (best of 3 after a warm-up).
+                ForestRaster(275, 275, forest, 45f, 0f, -1f, true, 1f);
                 double best = double.MaxValue;
                 for (int k = 0; k < 3; k++)
                 {
@@ -1326,8 +1371,10 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     sw.Stop();
                     best = Math.Min(best, sw.Elapsed.TotalMilliseconds);
                 }
-                Console.WriteLine("  T5 MEASURED: " + forest.Count + " trees on 275x275, raster " + best.ToString("0.00") + " ms (bar 15 ms)");
-                Assert(best <= 15.0, "the raster took " + best.ToString("0.00") + " ms");
+                Console.WriteLine("  T5 WORK: " + forest.Count + " trees on 275x275, lee " + lee + " + crown " + crown + " = " + work
+                                  + " cells (budget " + budget + "); wall time " + best.ToString("0.00") + " ms on this host (read, not judged)");
+                Assert(edge == 0, edge + " cell(s) of a single tree's lee or crown reached " + C + " cells from its trunk (the cap is 16)");
+                Assert(work <= budget, "the raster writes " + work + " cells, over the " + budget + " that the 15 ms bar allows");
             });
 
             Case("tree crowns: a rebuilt grid from the same trees is bit-identical, in any order", () =>

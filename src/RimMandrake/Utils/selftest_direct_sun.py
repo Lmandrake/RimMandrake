@@ -21,6 +21,13 @@ is the C# half: src/RimMandrake/Utils/selftest_sun_heat.py. This file is the hal
                 naming a GameConditionDef of class GameCondition_TemperatureOffset with a non-zero temperatureOffset, in
                 their own mod, and carry no Direct Sun number. A held mod prints HELD.
   weather       the vanilla overcast weathers get a sun factor below 1 (DS6).
+  decoy         the decoy shade tarp reads as shade to shade seekers and cools no one: each ThingDef with RM_CompDecoyShade
+                carries RM_FalseShadeExtension and casts nothing (fillPercent under the grid's casting threshold, no
+                staticSunShadowHeight, no shade-gear or shadow-caster comp, no roof); PerceivedShadeAt is the max of the
+                grid's shade and FalseShadeAt, falling back to the grid alone only with the decoy row off; FalseShadeAt
+                reads every registered decoy; the comp registers and unregisters; RM_FalseShade.cs only reads the grid;
+                the shade-seeking wander reads PerceivedShadeAt; and no C# outside the seekers' choosing code reads the
+                false shade.
   settings      Creature Behaviors' settings: no kindFromElevationEnabled, a zenith setting defaulting to 55 and a
                 weather switch defaulting on, each saved with the same default; the master reads "Direct Sun". Each
                 air-heat biome mod (not held) has an on/off and a degrees slider that write its condition's offset.
@@ -385,6 +392,229 @@ def check_settings(root, rows, fails):
         rows.append("PASS settings: Direct Sun rows (zenith 55, weather on, no kind toggle) and each air-heat mod's switch")
 
 
+# ---- decoy: the decoy shade tarp reads as shade to shade seekers and cools no one (inv_decoy_tarp) ------------------
+# Blind look LOOK-DirectSun-blind_round-1-ef6539: no check decided either half (C_settings_defaults reads only that the
+# row ships off). The tarp's whole design (RM_FalseShade.cs, DECOY_SHADE_TARP_1): it registers with
+# RM_MapComponent_FalseShade, never with the shade grid; RM_ShadePerception.PerceivedShadeAt (what a SEEKER sees) is the
+# max of the grid's shade and the false shade; anything that computes heat reads the grid alone.
+
+DECOY_COMP = "RM_CompDecoyShade"
+DECOY_TOKENS = ["PerceivedShadeAt", "FalseShadeAt", "RM_MapComponent_FalseShade", "DecoyShadeOf", DECOY_COMP,
+                "RegisterDecoy", "RM_ShadePerception"]
+# The files that may name the false shade: its home, and the two shade SEEKERS that choose where to go by it. In the
+# shade-hop only its choosing methods may (the rest of that file computes heat and costs from the real grid).
+DECOY_HOME = "RM_FalseShade.cs"
+DECOY_SEEKERS = {"RM_JobGiver_WanderInShadeGrid.cs": None,
+                 "RM_ShadeHop.cs": ("Lures", "InPerceivedShade", "AddLureCandidates")}
+CASTER_COMPS = ["RM_CompProperties_ShadeGear", "RM_CompProperties_ShadowCaster"]
+
+
+def _mask_cs(src):
+    """C# with comments and the inside of string and char literals blanked (same length): code only."""
+    out, k, n = list(src), 0, len(src)
+
+    def blank(a, b):
+        for j in range(a, b):
+            if out[j] != "\n":
+                out[j] = " "
+    while k < n:
+        c = src[k]
+        if src.startswith("//", k):
+            e = src.find("\n", k)
+            e = n if e < 0 else e
+            blank(k, e)
+            k = e
+        elif src.startswith("/*", k):
+            e = src.find("*/", k + 2)
+            e = n if e < 0 else e + 2
+            blank(k, e)
+            k = e
+        elif c in "\"'":
+            verbatim = c == '"' and k > 0 and src[k - 1] == "@"
+            j = k + 1
+            while j < n:
+                if verbatim and src.startswith('""', j):
+                    j += 2
+                elif not verbatim and src[j] == "\\":
+                    j += 2
+                elif src[j] == c:
+                    break
+                else:
+                    j += 1
+            blank(k + 1, j)
+            k = j + 1
+        else:
+            k += 1
+    return "".join(out)
+
+
+def _body(code, start):
+    """code[start] is '{': -> (start, end) of that block, end just past its '}'."""
+    depth = 0
+    for k in range(start, len(code)):
+        if code[k] == "{":
+            depth += 1
+        elif code[k] == "}":
+            depth -= 1
+            if depth == 0:
+                return start, k + 1
+    return start, len(code)
+
+
+def _method(code, name, whole=False):
+    """-> (start, end) of the body of the method `name` (declaration, not a call), or None. whole: from the start of
+    its declaration (its return type and parameters included)."""
+    m = re.search(r"\b(?:public|private|internal|protected)\b[^;{}=]*\b%s\s*\([^;{}]*\)\s*\{" % re.escape(name), code)
+    if not m:
+        return None
+    a, b = _body(code, m.end() - 1)
+    return (m.start(), b) if whole else (a, b)
+
+
+def _top_split(expr, op):
+    parts, depth, last, k = [], 0, 0, 0
+    while k < len(expr):
+        c = expr[k]
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif depth == 0 and expr.startswith(op, k):
+            parts.append(expr[last:k])
+            last = k + len(op)
+            k += len(op)
+            continue
+        k += 1
+    parts.append(expr[last:])
+    return [p.strip() for p in parts]
+
+
+def _read_cs(root, *rel):
+    p = _p(root, *rel)
+    if not os.path.isfile(p):
+        raise CouldNotLook("decoy: %s is missing" % os.path.relpath(p, root))
+    with open(p, encoding="utf-8", errors="replace") as f:
+        return _mask_cs(f.read())
+
+
+def check_decoy(root, rows, fails):
+    src_cb = ("src", "RimMandrake", "CreatureBehaviors", "Source")
+    why = []
+    # -- defs: every thing that carries the decoy comp reads as shade and casts none --------------------------------
+    grid = _read_cs(root, *src_cb, "RM_MapComponent_ShadeGrid.cs")
+    m = re.search(r"ShadeCastingFillPercentThreshold\s*=\s*([0-9.]+)f?\s*;", grid)
+    if not m:
+        raise CouldNotLook("decoy: no ShadeCastingFillPercentThreshold in RM_MapComponent_ShadeGrid.cs (renamed? read it)")
+    cast_fill = float(m.group(1))
+    decoys = []
+    for path in xml_files(root):
+        r = parse(path)
+        if r is None:
+            continue
+        for td in r.iter("ThingDef"):
+            if not any((li.findtext("compClass") or "").strip().endswith("." + DECOY_COMP)
+                       or (li.findtext("compClass") or "").strip() == DECOY_COMP for li in td.iter("li")):
+                continue
+            name = td.findtext("defName") or td.get("Name") or "?"
+            decoys.append(name)
+            ext = [li for li in td.iter("li") if cls_is(li, "RM_FalseShadeExtension")]
+            try:
+                seen = ext and float(ext[0].findtext("perceivedShade") or "0.9") > 0 and float(ext[0].findtext("radius") or "1.5") > 0
+            except ValueError:
+                seen = False
+            if not seen:
+                why.append("%s carries no RM_FalseShadeExtension with perceivedShade > 0 and radius > 0: seekers never see it" % name)
+            try:
+                fill = float(td.findtext("fillPercent") or "0")
+                height = float(td.findtext("staticSunShadowHeight") or "0")
+            except ValueError:
+                fill, height = 1.0, 1.0
+            if fill >= cast_fill:
+                why.append("%s has fillPercent %s, at or over the grid's casting threshold %s: it casts a lee and cools" % (name, fill, cast_fill))
+            if height > 0:
+                why.append("%s has staticSunShadowHeight %s: it casts a lee and cools" % (name, height))
+            casters = [c for li in td.iter("li") for c in CASTER_COMPS if cls_is(li, c)]
+            if casters:
+                why.append("%s carries %s: the grid writes its shade, so it cools" % (name, ",".join(casters)))
+            if (td.findtext("building/holdsRoof") or "").strip().lower() == "true":
+                why.append("%s holds a roof: the cells under a roof read shade" % name)
+    if not decoys:
+        why.append("no ThingDef under src/ carries %s" % DECOY_COMP)
+    # -- the home: a seeker sees the decoy while the row is on; the grid is only read -----------------------------
+    home = _read_cs(root, *src_cb, DECOY_HOME)
+    span = _method(home, "PerceivedShadeAt")
+    if span is None:
+        why.append("no RM_ShadePerception.PerceivedShadeAt in %s" % DECOY_HOME)
+    else:
+        body = home[span[0]:span[1]]
+        for g in re.finditer(r"\bif\s*\(", body):
+            o = body.index("(", g.start())
+            depth, k = 0, o
+            while k < len(body):
+                depth += {"(": 1, ")": -1}.get(body[k], 0)
+                if depth == 0:
+                    break
+                k += 1
+            cond = body[o + 1:k]
+            after = body[k + 1:k + 60]
+            if not re.match(r"\s*\{?\s*return\s+real\s*;", after):
+                continue
+            terms = _top_split(cond, "&&")
+            if len(_top_split(cond, "||")) > 1 or "!RM_CreatureBehaviorsSettings.decoyShadeEnabled" not in terms:
+                why.append("PerceivedShadeAt returns the grid's shade alone under (%s), not only when decoyShadeEnabled is off: "
+                           "a seeker never sees an enabled decoy" % " ".join(cond.split()))
+        lie = re.search(r"\b(\w+)\s*=\s*[^;]*\bFalseShadeAt\s*\(\s*cell\s*\)", body)
+        if not lie or not re.search(r"\breturn\s+Mathf\.Max\(\s*real\s*,\s*%s\s*\)\s*;" % lie.group(1), body):
+            why.append("PerceivedShadeAt does not return the max of the grid's shade and FalseShadeAt(cell)")
+    span = _method(home, "FalseShadeAt")
+    body = home[span[0]:span[1]] if span else ""
+    if not re.search(r"for\s*\(\s*int\s+(\w+)\s*=\s*0\s*;\s*\1\s*<\s*decoys\.Count\s*;", body) or "DecoyShadeOf(" not in body:
+        why.append("FalseShadeAt does not read every registered decoy (a loop over decoys.Count with DecoyShadeOf)")
+    span = _method(home, "PostSpawnSetup")
+    if not span or not re.search(r"\bRegisterDecoy\s*\(\s*parent\s*\)", home[span[0]:span[1]]):
+        why.append("RM_CompDecoyShade.PostSpawnSetup does not RegisterDecoy(parent): a built tarp is never seen")
+    span = _method(home, "PostDeSpawn")
+    if not span or not re.search(r"\bUnregisterDecoy\s*\(\s*parent\s*\)", home[span[0]:span[1]]):
+        why.append("RM_CompDecoyShade.PostDeSpawn does not UnregisterDecoy(parent): a removed tarp still lures")
+    for g in re.finditer(r"\bRM_MapComponent_ShadeGrid\b", home):
+        if not re.match(r"\s*>\s*\(\s*\)\s*\?\.\s*ShadeAt\s*\(", home[g.end():g.end() + 40]):
+            why.append("%s uses the shade grid other than to read ShadeAt: a decoy must never write it" % DECOY_HOME)
+            break
+    # -- seekers read it; nothing that computes heat does ---------------------------------------------------------
+    seekers = _read_cs(root, *src_cb, "RM_JobGiver_WanderInShadeGrid.cs")
+    if not re.search(r"\bRM_ShadePerception\.PerceivedShadeAt\s*\(", seekers):
+        why.append("the shade-seeking wander does not read RM_ShadePerception.PerceivedShadeAt")
+    tok = re.compile(r"\b(%s)\b|\.Decoys\b" % "|".join(DECOY_TOKENS))
+    hits = []
+    for f in sorted(glob.glob(_p(root, "src", "**", "*.cs"), recursive=True)):
+        if os.sep + "SelfTest" + os.sep in f:
+            continue
+        base = os.path.basename(f)
+        if base == DECOY_HOME or (base in DECOY_SEEKERS and DECOY_SEEKERS[base] is None):
+            continue
+        with open(f, encoding="utf-8", errors="replace") as h:
+            code = _mask_cs(h.read())
+        allowed = []
+        for meth in (DECOY_SEEKERS.get(base) or ()):
+            sp = _method(code, meth, whole=True)
+            if sp is None:
+                why.append("%s has no method %s (the seeker reads of the false shade moved: read it)" % (base, meth))
+            else:
+                allowed.append(sp)
+        for t in tok.finditer(code):
+            if any(a <= t.start() < b for a, b in allowed):
+                continue
+            hits.append("%s:%d %s" % (os.path.relpath(f, root), code.count("\n", 0, t.start()) + 1, t.group(0)))
+    if hits:
+        why.append("%d place(s) outside the seekers read the false shade (a decoy would cool or cost there): %s"
+                   % (len(hits), "; ".join(hits[:6])))
+    if why:
+        fails.append("decoy: " + "; ".join(why))
+    else:
+        rows.append("PASS decoy: %d decoy def(s) (%s) read as shade to seekers and cast none; only the seekers read the "
+                    "false shade" % (len(decoys), ", ".join(decoys)))
+
+
 # The promises of design/specs/2026-11-26-direct-sun/boundary.md, one test each (boundary_check.py).
 t_every_biome_carries_no_sun_field = check_every_biome
 t_no_code_names_a_heat_kind = check_code
@@ -397,7 +627,7 @@ t_settings_rows_match_the_ruling = check_settings
 
 CHECKS = [("every_biome", check_every_biome), ("code", check_code), ("extension", check_extension),
           ("strip", check_strip), ("gear", check_gear), ("air_heat", check_air_heat), ("weather", check_weather),
-          ("settings", check_settings)]
+          ("settings", check_settings), ("decoy", check_decoy)]
 
 
 def run(root, only):
@@ -442,6 +672,9 @@ def mutate(root, only):
         ("weather", "src/RimMandrake/CreatureBehaviors/Patches/RM_DirectSun_WeatherSun.xml", 'defName="Overcast"', 'defName="OvercastX"'),
         ("settings", "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
          "public static bool directSunWeatherDims = true;", "public static bool directSunWeatherDims = false;"),
+        ("decoy", "src/RimMandrake/CreatureBehaviors/Source/RM_FalseShade.cs",
+         "if (!RM_CreatureBehaviorsSettings.falseShadeAmbushEnabled && !RM_CreatureBehaviorsSettings.decoyShadeEnabled)",
+         "if (true)"),
     ]
     out = []
     for name, rel, old, new in plants:

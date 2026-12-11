@@ -87,8 +87,13 @@ for tid, f, observes, extra in [
       S + "RM_TidalSunGlowMath.cs", S + "RM_GlareBlind.cs", S + "RM_ShadeGear.cs"]),
     ("T_DIRECT_SUN", U + "selftest_direct_sun.py",
      "the defs half: every biome carries no sun field, no code names a heat kind, removed fields are stripped at load, "
-     "hot air is a vanilla condition, the settings rows match the ruling",
-     [CB + "/Patches/RM_DirectSun_LegacyFields.xml", CB + "/Patches/RM_DirectSun_WeatherSun.xml"]),
+     "hot air is a vanilla condition, the settings rows match the ruling, the decoy tarp reads as shade to shade "
+     "seekers and cools no one",
+     [CB + "/Patches/RM_DirectSun_LegacyFields.xml", CB + "/Patches/RM_DirectSun_WeatherSun.xml",
+      # decoy (blind look LOOK-DirectSun-blind_round-1-ef6539): the false shade's home, its two seekers, the grid's
+      # casting threshold and the tarp's def
+      S + "RM_FalseShade.cs", S + "RM_JobGiver_WanderInShadeGrid.cs", S + "RM_ShadeHop.cs",
+      "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_DecoyShadeTarp.xml"]),
     ("T_PLANET_FIXED_SUN", U + "selftest_planet_fixed_sun.py",
      "the shipped geometry on fixed tiles: the sun's elevation and bearing held still, the sky glow a function of E alone",
      [S + "RM_PlanetSunGeometry.cs", S + "RM_TidalSunGlowMath.cs", S + "RM_MapComponent_PinnedSun.cs"]),
@@ -196,7 +201,7 @@ BARS = [
     ("inv_mirage", ["sc_settings_each_off"], ["T_SUN_HEAT"]),
     ("inv_shade_haze", ["sc_settings_each_off", "C_no_condition_lengthens"], []),
     ("inv_sun_pathing", ["sc_colonist_shade_path"], ["T_SUN_HEAT"]),
-    ("inv_decoy_tarp", ["sc_settings_each_off", "C_settings_defaults"], []),
+    ("inv_decoy_tarp", ["sc_settings_each_off", "C_settings_defaults", "T_DIRECT_SUN"], []),
     ("inv_shade_lessons", ["T_SHADE_LESSONS"], ["sc_cover_at_two_heights"]),
     ("inv_sky_light", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
     ("inv_settings", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),

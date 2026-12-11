@@ -72,7 +72,8 @@ These are named cases of `src/RimMandrake/CreatureBehaviors/Source/SelfTest/Prog
 - "tree crowns: a synthetic dense Greentide forest is mostly shade, at least 60%" (T2, offline)
 - "tree crowns: a 7x7 clearing is sunlit at its centre once hc x cot E + r falls short of its edge" (T2, offline)
 - "tree crowns: removing a tree and recomputing clears its footprint; growing it widens it" (T4)
-- "tree crowns: a 275x275 raster at Greentide density takes at most 15 ms" (T5; it prints the measured time)
+- "tree crowns: a 275x275 raster at Greentide density stays within the cell work of the 15 ms bar" (T5: the lee and crown
+  cells the kernels write, at most the work of the 7.2 ms reading x 15 / 7.2; the wall time is printed, never judged)
 - "tree crowns: a rebuilt grid from the same trees is bit-identical, in any order" (T6)
 - "drawn crown shadow: the greatbole's soft disc sits on the cells its crown shades, down-sun, and only with a sun
   vector" (every shaded cell under the full-dark core, drawn 12 and 16, E 14, 40 and 89, four bearings; two
