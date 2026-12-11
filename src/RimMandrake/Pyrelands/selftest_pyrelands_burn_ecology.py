@@ -172,8 +172,8 @@ def main(argv):
     miss = BR.check_travel_against_cs(cs)
     planted = BR.check_travel_against_cs(cs.replace("0.048 * Math.Pow", "0.096 * Math.Pow"))
     row("model fire travel equals RM_FireEdgeKernel.TravelTicks", not miss and bool(planted),
-        "%d constants differ; planted 0.096: %d" % (len(miss), len(planted)), "0 (and the planted change caught)",
-        "slow, calm-side, fast and cap constants of TravelTicks against design/specs/...ignition-engine-proof/sim/kernel.py")
+        "%d mismatches; planted C# 0.096: %d" % (len(miss), len(planted)), "0 (and the planted change caught)",
+        "Python travel ticks against the C# formula on calm, upwind, downwind and capped links")
     eco = open(os.path.join(HERE, "Source", "Kernel", "RM_FireEcoKernel.cs"), encoding="utf-8").read()
     rain_cs = open(os.path.join(HERE, "Source", "PyrelandsBurnRain.cs"), encoding="utf-8").read()
     rain_xml = open(os.path.join(HERE, "Defs", "WeatherDefs", "BlackRain.xml"), encoding="utf-8").read()

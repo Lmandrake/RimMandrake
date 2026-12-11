@@ -306,10 +306,8 @@ class BurnRain:
 
 
 def check_travel_against_cs(cs_text):
-    """The C# TravelTicks's constants, as the kernel source spells them -> the Python kernel's? (list of mismatches)."""
+    """Compare Python travel ticks with the formula using coefficients from C# TravelTicks."""
     import re
-    want = {"slow_a": "0.065", "slow_b": "0.13", "calm_a": "0.025", "calm_b": "0.16", "fast_a": "0.048", "fast_p": "1.67",
-            "cap": "6.0"}
     pats = {"slow_a": r"dryness \* \(([\d.]+) \+ ([\d.]+) \* dryness \* dryness\)",
             "calm": r"1(?:\.0)? \+ wind\.Strength \* \(([\d.]+) \+ ([\d.]+) \* Math\.Max\(0(?:\.0)?, -dot\)\)",
             "fast": r"([\d.]+) \* Math\.Pow\(wind\.Strength, ([\d.]+)\)",
@@ -327,7 +325,31 @@ def check_travel_against_cs(cs_text):
     m = re.search(pats["cap"], cs_text)
     if m:
         got["cap"] = m.group(1)
-    return [(k, v, got.get(k)) for k, v in want.items() if got.get(k) is None or float(got[k]) != float(v)]
+    missing = {"slow_a", "slow_b", "calm_a", "calm_b", "fast_a", "fast_p", "cap"} - got.keys()
+    if missing:
+        return [("missing C# coefficient", key) for key in sorted(missing)]
+
+    c = {key: float(value) for key, value in got.items()}
+    cases = (
+        ("calm", IM.Wind(0, 0), 0.5, 1.6, 1, 1, 1.0),
+        ("upwind", IM.Wind(4, 180), 1.0, 1.6, 1, 0, 1.0),
+        ("downwind", IM.Wind(4, 0), 0.8, 1.6, 1, 0, 0.75),
+        ("capped", IM.Wind(12, 0), 1.0, 1.6, 1, 0, 2.0),
+    )
+    mismatches = []
+    for label, wind, dryness, flammability, dx, dy, pace in cases:
+        wx, wy = wind.vector
+        length = math.hypot(dx, dy)
+        dot = (dx * wx + dy * wy) / length
+        slow = dryness * (c["slow_a"] + c["slow_b"] * dryness * dryness)
+        slow /= 1 + wind.strength * (c["calm_a"] + c["calm_b"] * max(0, -dot))
+        fast = c["fast_a"] * wind.strength ** c["fast_p"] * dryness * dryness * max(0, dot) ** 3
+        speed = min(c["cap"], (slow + fast) * pace * flammability)
+        expected = IM.TICKS_PER_SECOND * length / speed
+        actual = travel(wind, dryness, flammability, dx, dy, pace)
+        if not math.isclose(actual, expected, rel_tol=1e-12):
+            mismatches.append((label, expected, actual))
+    return mismatches
 
 
 if __name__ == "__main__":
