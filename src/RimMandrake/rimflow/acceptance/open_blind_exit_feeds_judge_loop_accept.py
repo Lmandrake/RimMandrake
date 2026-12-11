@@ -507,6 +507,21 @@ def t_scope_never_skips_refused_unsettled_or_open_exit_rows():
         _, owed_flaw, _ = JB.look_inputs(clone, MOD, "blind_round", c1)
         check("5b: bar_flawed clears earlier PASS so BAR_BAD stays owed",
               owed_flaw == ["BAR_BAD"], owed_flaw)
+
+        seal_row({
+            "look_id": "LOOK-PASS-5", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_BAD"], "verdict": "PASS", "passed": [{"clause": "BAR_BAD"}], "refusals": [],
+        })
+        _, owed_pass, _ = JB.look_inputs(clone, MOD, "blind_round", c1)
+        check("5c: fresh PASS settles BAR_BAD before the open exit", owed_pass == [], owed_pass)
+        seal_row({
+            "look_id": "LOOK-EXIT-6", "mod": MOD, "version": "0.1.0", "kind": "blind_round", "commit": c1,
+            "scope": ["BAR_BAD"], "verdict": "REFUSE", "passed": [], "refusals": [],
+            "open_exit": True, "open_exit_items": ["BAR_BAD"],
+        })
+        _, owed_exit, _ = JB.look_inputs(clone, MOD, "blind_round", c1)
+        check("5d: open_exit_items clears earlier PASS so BAR_BAD stays owed",
+              owed_exit == ["BAR_BAD"], owed_exit)
     finally:
         shutil.rmtree(top, ignore_errors=True)
 

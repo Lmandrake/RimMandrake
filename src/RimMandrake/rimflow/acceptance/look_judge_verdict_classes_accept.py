@@ -364,7 +364,6 @@ def main():
         # ------------------------------------------------------------------
         # 3. BAR FLAWED -> criteria repair route (neutral_fixer_fn), no mod fixer, no refusal count
         # ------------------------------------------------------------------
-        room_3 = os.path.join(tmp, "room_3")
         crit_flawed = {"inv_donor_smelter_hidden": "inv_donor_smelter_hidden"}
 
         def runner_flawed(packet, launch, attempt, retry_errors):
@@ -379,40 +378,58 @@ def main():
             }
             return {"verdict_obj": v, "usage": _usage(), "session_id": "sess-3"}
 
-        sealed_3 = None
-        try:
-            sealed_3 = JB.run_look(
-                root, {"mod": MOD, "kind": "blind_round", "sha": sha}, room_3, ["inv_donor_smelter_hidden"],
-                "judge.md", crit_flawed, runner_flawed, test_table=tt,
-            )
-            check("3a: BAR FLAWED seals with verdict='BAR FLAWED' and starts_fix=False",
-                  sealed_3.get("verdict") == "BAR FLAWED" and sealed_3.get("starts_fix") is False
-                  and any(e.get("clause") == "inv_donor_smelter_hidden" for e in (sealed_3.get("bar_flawed") or [])),
-                  (sealed_3.get("verdict"), sealed_3.get("starts_fix"), sealed_3.get("bar_flawed")))
-        except Exception as exc:  # noqa: BLE001
-            check("3a: BAR FLAWED seals with verdict='BAR FLAWED' and starts_fix=False", False, str(exc))
+        def runner_flawed_legacy(packet, launch, attempt, retry_errors):
+            v = {
+                "verdict": "REFUSE", "item": packet["look_id"], "family": "blind_round", "sha": sha,
+                "passed": [],
+                "refusals": [_refusal_rec(
+                    sha, "inv_donor_smelter_hidden", crit_flawed["inv_donor_smelter_hidden"],
+                    [f for f in packet["files"] if f != "scope_bars.json"],
+                    "The criterion gives only its id, with no observable sentence.",
+                    "The owner supplies an observable criterion.",
+                    "Replace the id-only criterion with an observable sentence.",
+                    cost="owner", cver="flawed", target="T_SALVAGE", fclass="criterion flaw",
+                )],
+            }
+            v["refusals"][0]["criterion_why"] = "The id alone gives no observable requirement."
+            return {"verdict_obj": v, "usage": _usage(), "session_id": "sess-3-legacy"}
 
-        neutral_calls_3, fixer_calls_3, check_calls_3 = [], [], []
-        if sealed_3 is not None:
+        for variant, runner in (("explicit", runner_flawed), ("legacy REFUSE", runner_flawed_legacy)):
+            room_3 = os.path.join(tmp, "room_3_" + variant)
+            sealed_3 = None
             try:
-                loop_3 = JB.run_judge_loop(
-                    root, MOD, "blind_round", sha, ["inv_donor_smelter_hidden"], room_3, "judge.md", crit_flawed,
-                    look_fn=lambda **kw: sealed_3,
-                    mod_fixer_fn=lambda **kw: fixer_calls_3.append(kw) or {},
-                    check_repair_fn=lambda **kw: check_calls_3.append(kw) or {},
-                    neutral_fixer_fn=lambda li, ref, looks: neutral_calls_3.append(li) or {"criterion_verdict": "flawed"},
-                    fixer_clone=os.path.join(tmp, "clone_3"),
+                sealed_3 = JB.run_look(
+                    root, {"mod": MOD, "kind": "blind_round", "sha": sha}, room_3, ["inv_donor_smelter_hidden"],
+                    "judge.md", crit_flawed, runner, test_table=tt,
                 )
-                check("3b: BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
-                      neutral_calls_3 == ["inv_donor_smelter_hidden"] and not fixer_calls_3 and not check_calls_3
-                      and not loop_3.get("bar_refusals"),
-                      (neutral_calls_3, len(fixer_calls_3), len(check_calls_3), loop_3.get("bar_refusals")))
+                check(f"3a ({variant}): BAR FLAWED seals with verdict='BAR FLAWED' and starts_fix=False",
+                      sealed_3.get("verdict") == "BAR FLAWED" and sealed_3.get("starts_fix") is False
+                      and any(e.get("clause") == "inv_donor_smelter_hidden" for e in (sealed_3.get("bar_flawed") or [])),
+                      (sealed_3.get("verdict"), sealed_3.get("starts_fix"), sealed_3.get("bar_flawed")))
             except Exception as exc:  # noqa: BLE001
-                check("3b: BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
-                      False, str(exc))
-        else:
-            check("3b: BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
-                  False, "no sealed_3")
+                check(f"3a ({variant}): BAR FLAWED seals with verdict='BAR FLAWED' and starts_fix=False", False, str(exc))
+
+            neutral_calls_3, fixer_calls_3, check_calls_3 = [], [], []
+            if sealed_3 is not None:
+                try:
+                    loop_3 = JB.run_judge_loop(
+                        root, MOD, "blind_round", sha, ["inv_donor_smelter_hidden"], room_3, "judge.md", crit_flawed,
+                        look_fn=lambda **kw: sealed_3,
+                        mod_fixer_fn=lambda **kw: fixer_calls_3.append(kw) or {},
+                        check_repair_fn=lambda **kw: check_calls_3.append(kw) or {},
+                        neutral_fixer_fn=lambda li, ref, looks: neutral_calls_3.append(li) or {"criterion_verdict": "flawed"},
+                        fixer_clone=os.path.join(tmp, "clone_3"),
+                    )
+                    check(f"3b ({variant}): BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
+                          neutral_calls_3 == ["inv_donor_smelter_hidden"] and not fixer_calls_3 and not check_calls_3
+                          and not loop_3.get("bar_refusals"),
+                          (neutral_calls_3, len(fixer_calls_3), len(check_calls_3), loop_3.get("bar_refusals")))
+                except Exception as exc:  # noqa: BLE001
+                    check(f"3b ({variant}): BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
+                          False, str(exc))
+            else:
+                check(f"3b ({variant}): BAR FLAWED routes to criteria repair (neutral_fixer_fn), starts 0 mod/check fixers, 0 bar_refusals",
+                      False, "no sealed_3")
 
         # ------------------------------------------------------------------
         # 4. POLISH -> one line on design/concepts/<Mod>/version/polish.md, never holds up a bar

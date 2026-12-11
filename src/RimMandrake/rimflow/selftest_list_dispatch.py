@@ -1521,6 +1521,10 @@ def t_only_narrows_the_items_never_the_gates():
     fx2 = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (False, "drain")}
     rd2 = LD().tick(dict(CFG), apply=False, fx=fx2, now=NOW, only=["B"])
     chk(lambda: rd2["items"]["B"]["decision"] == "account_hold", "--only still passes every gate")
+    ordered = LD().tick(dict(CFG, max_live=1), apply=False, fx=fx, now=NOW, only=["B", "A"])
+    chk(lambda: ordered["items"]["B"]["decision"] == "would_launch"
+        and ordered["items"]["A"]["decision"] == "slots_full",
+        "--only B A gives B the first slot (%s)" % ordered["items"])
 
 
 def t_a_run_now_tick_keeps_the_whole_lane_reading():

@@ -178,10 +178,12 @@ def t_another_providers_run_counts_no_claude_tokens():
     book = [{"unit": "whole-job:RIMMANDRAKE_X_Y_Z", "at": 4e9, "cap_tokens": 30_000_000, "provider": "gemini",
              "whole_job": True},
             {"unit": "rm-codex-job-abc", "at": 4e9, "cap_tokens": 20_000_000},
+            {"unit": "rm-gemini-job-legacy", "at": 4e9, "cap_tokens": 20_000_000},
             {"unit": "rm-detached-bench-claude-1", "at": 4e9, "cap_tokens": 5_000_000}]
     got = MD.stage_spent(f, "blind_challenge", book, {}, units=True)
     check(got.get("whole-job:RIMMANDRAKE_X_Y_Z") == 0 and got.get("rm-codex-job-abc") == 0
-          and got.get("rm-gemini-job-22b48844fc5d4a49bb73245515f0036f") == 0,
+          and got.get("rm-gemini-job-22b48844fc5d4a49bb73245515f0036f") == 0
+          and got.get("rm-gemini-job-legacy") == 0,
           "another-providers-run-counts-no-claude-tokens: a Gemini or Codex job counts 0 weighted Claude tokens, never "
           "its cap (read %s)" % got)
     check(got.get("rm-detached-bench-claude-1") == 5_000_000,

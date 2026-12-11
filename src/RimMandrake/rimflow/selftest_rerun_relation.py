@@ -2600,6 +2600,41 @@ def t_the_kept_answer_equals_the_fresh_answer():
         tr.close()
 
 
+def t_a_kept_answer_checks_ancestry_when_the_tree_is_unchanged():
+    tr = Tree()
+    try:
+        tests = table()
+        path = "src/RimMandrake/Planted/Source/A.cs"
+        tr.edit(path, "v = 0", "v = 1")
+        row_commit = tr.commit("row's build")
+        tr.edit(path, "v = 1", "v = 2")
+        descendant = tr.commit("descendant")
+        tr.git("checkout", "-q", "-b", "diverged", tr.base)
+        tr.edit(path, "v = 0", "v = 2")
+        diverged = tr.commit("same tree, different ancestry")
+        assert tr.git("rev-parse", descendant + "^{tree}") == tr.git("rev-parse", diverged + "^{tree}")
+        rows = all_rows(row_commit, tests)
+        compute = RR._relate
+
+        def with_ancestry_read(rel, tests, rows):
+            # Register the cache input through Git.is_ancestor, as a relation that uses ancestry would.
+            rel.git.is_ancestor([(row_commit, rel.new)])
+            return compute(rel, tests, rows)
+
+        with _disk(), patch.object(RR, "_relate", with_ancestry_read):
+            tr.git("checkout", "-q", "main")
+            _, first = _kept_answer(tr, rows, tests)
+            _, same = _kept_answer(tr, rows, tests)
+            tr.git("checkout", "-q", "diverged")
+            got, computed = _kept_answer(tr, rows, tests)
+            ok("the-kept-answer-equals-the-fresh-answer: same tree with changed ancestry computes again",
+               first and not same and computed and got == _fresh_answer(tr, rows, tests),
+               (first, same, computed))
+    finally:
+        RR.forget()
+        tr.close()
+
+
 def t_a_kept_answer_stands_only_for_the_same_question():
     """The key names every input: the table, the rows' commits, the declarations, the code homes and the commit the row
     stands on. Another value of any of them is another question."""
@@ -3032,6 +3067,7 @@ def main():
     t_declared_paths_are_exercises_reads_and_file()
     t_code_home_reads_the_named_folders()
     t_the_kept_answer_equals_the_fresh_answer()
+    t_a_kept_answer_checks_ancestry_when_the_tree_is_unchanged()
     t_a_kept_answer_stands_only_for_the_same_question()
     t_blob_parses_are_kept_across_processes()
     t_python_blob_is_parsed_once_for_imports_and_symbols()

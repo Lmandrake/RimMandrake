@@ -106,8 +106,12 @@ def t_the_account_reader_refuses_under_the_door():
 def t_the_game_reader_refuses_under_the_door():
     import rimbridge_client as RB
     with door():
-        why = refused(lambda: RB.RimBridge(port=RB.DEFAULT_PORT).connect())
-        check(why is not None, "a bridge connect to the live game's port under the door's flag raises")
+        for port in (RB.DEFAULT_PORT, RB.DEFAULT_PORT + 1):
+            with patch.object(RB.socket, "create_connection") as connect:
+                connect.return_value.settimeout.side_effect = TP.TestReadLiveState("socket already open")
+                why = refused(lambda: RB.RimBridge(port=port).connect())
+                check(why is not None and not connect.called,
+                      "the door refuses live bridge port %d before opening a socket" % port)
         b = RB.RimBridge(port=1, connect_timeout=0.2)     # budget: fixture
         try:
             b.connect()

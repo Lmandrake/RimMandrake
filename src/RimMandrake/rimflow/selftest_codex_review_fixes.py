@@ -266,7 +266,16 @@ def spendland():  # RIMMANDRAKE_CATCH_SPEND_LANDING_TIMEOUT_TICK_LOST_LAUNCHES
     finally:
         MD.subprocess.run = orig
     check(isinstance(got, str) and not got.startswith("raised") and "Timeout" in got,
-          "spendland: a timeout is a reading line (%s)" % got)
+          "spendland: a git timeout is a reading line (%s)" % got)
+
+    with patch.object(MD.subprocess, "run", return_value=R(out=TMP + "\n")), \
+            patch.object(MD.own_cgroup, "run", side_effect=subprocess.TimeoutExpired("land.sh", 300)) as land:
+        try:
+            got = MD.land_spend(TMP, ["x"])
+        except subprocess.TimeoutExpired:
+            got = None
+    check(land.call_count == 1 and isinstance(got, str) and "TimeoutExpired" in got,
+          "spendland: a land.sh timeout is a reading line (%s)" % got)
 
 
 @case

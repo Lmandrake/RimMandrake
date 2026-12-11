@@ -74,7 +74,12 @@ def t_the_judge_runs_on_the_other_machine_in_its_carried_room():
           "the judge starts in the carried room with the look's own variables and session id")
     kw = [k for c, k in fx.calls if c is judge][0]
     check(kw.get("input") == b"Judge packet {}", "the prompt goes in on stdin, not in the command line")
-    check(any(k.get("input") == b"TARSTREAM" for _, k in fx.calls), "the room's tar stream goes in on stdin")
+    packed = [c for c in cmds if c[0] == "tar"]
+    check(packed == [["tar", "-C", room, "-cf", "-", "."]],
+          "tar archives the carried room and its contents (%r)" % packed)
+    extracts = [(c, k) for c, k in fx.calls if c[0] == "ssh" and "tar -x" in c[-1]]
+    check(len(extracts) == 1 and extracts[0][1].get("input") == b"TARSTREAM",
+          "the remote extraction receives the room archive on stdin")
     dest = os.path.join(DH.project_dir(room, projects), SID + ".jsonl")
     check(os.path.isfile(dest) and open(dest, "rb").read() == b'{"type":"assistant"}\n',
           "the transcript is copied to the local project folder of the room")
