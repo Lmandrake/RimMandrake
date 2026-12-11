@@ -2,6 +2,7 @@
 // flights and randomness). Each record is one invariant-culture string line, so a save stays readable and compact.
 using System.Collections.Generic;
 using System.Globalization;
+using HarmonyLib;
 using Verse;
 
 namespace RimMandrake.Ignition
@@ -150,5 +151,37 @@ namespace RimMandrake.Ignition
         private static string Un(string s) => string.IsNullOrEmpty(s) ? "unknown" : s;
         internal static string EscPublic(string s) => Esc(s);
         internal static string UnPublic(string s) => Un(s);
+    }
+    /// <summary>Saves made before an Ignition handoff carry classes that the handoff removed from another mod. Each retired
+    /// class name loads as an inert component that leaves the map once loading ends, so an older save (the dev-start world
+    /// saves, the stage maps) loads with no "Can't load abstract class" error. Ignition visit 1, 2026-12-11: every load of a
+    /// save made before dbb3ca19ed5 (Environmental Hazards' smoke column removed for Ignition 0.2.0) logged that error.</summary>
+    [HarmonyPatch(typeof(BackCompatibility), nameof(BackCompatibility.GetBackCompatibleType))]
+    internal static class RM_RetiredClasses
+    {
+        internal static readonly Dictionary<string, System.Type> Retired = new Dictionary<string, System.Type>
+        {
+            { "RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn", typeof(RM_RetiredMapComponent) },
+        };
+
+        public static void Postfix(System.Type baseType, string providedClassName, ref System.Type __result)
+        {
+            if (__result != null || providedClassName == null) return;
+            if (Retired.TryGetValue(providedClassName, out System.Type t) && baseType.IsAssignableFrom(t)) __result = t;
+        }
+    }
+
+    /// <summary>The stand-in for a retired map component: saves nothing, does nothing, and removes itself from the map once
+    /// the load has finished (never inside MapComponentUtility's index loop).</summary>
+    public class RM_RetiredMapComponent : MapComponent
+    {
+        public RM_RetiredMapComponent(Map map) : base(map) { }
+
+        public override void FinalizeInit()
+        {
+            Map m = map;
+            MapComponent me = this;
+            LongEventHandler.ExecuteWhenFinished(() => m.components.Remove(me));
+        }
     }
 }
