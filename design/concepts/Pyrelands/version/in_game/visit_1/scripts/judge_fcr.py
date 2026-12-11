@@ -8,9 +8,8 @@ import json, os, shutil, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); VD = os.path.dirname(H); J = os.path.join(VD, "evidence", "judges")
 ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
 TMP = os.path.join(ROOT, "Transient", "pyre_v1", "judge_imgs")
-Q = ("These captures come from one RimWorld map, in time order, each labelled by its file order only: the first one game "
-     "hour after a single spark was lit in standing grass, then every two game hours; the last is taken when the fire's "
-     "leading edge reaches the far side of the map. Judge only what you see. Does it show that the spark took hold and became a fire front that runs "
+Q = ("These captures come from one RimWorld map, in chronological order. "
+     "Judge only what you see. Does it show that the spark took hold and became a fire front that runs "
      "mostly one way across the grass (as a wind-driven grass fire does), with a burned trail behind it, rather than (a) a "
      "spark that guttered out, or (b) a fire that only spreads evenly in a ring around where it started? Reply exactly: "
      "VERDICT: YES or NO / TOOK HOLD: YES or NO / RUNS ONE WAY: YES or NO / BURNED TRAIL: YES or NO / "
