@@ -78,8 +78,8 @@ class RangeTests(unittest.TestCase):
     def test_mech_cast_wait_is_measured_when_pen_pin_skips_it(self):
         from unittest.mock import Mock, call
 
-        for started in (True, False):
-            with self.subTest(started=started):
+        for started, x in ((True, 10), (False, 10), (True, 11)):
+            with self.subTest(started=started, x=x):
                 session = Mock()
                 session._aliases = {"mech": "Mech1"}
                 responses = {
@@ -87,16 +87,19 @@ class RangeTests(unittest.TestCase):
                                      "skipped": [{"pawn": "Mech1", "reason": "not an animal"}]},
                     "jawa/ordered_job": {"success": True, "afterJobDef": "Wait",
                                          "nowRunningRequested": started},
-                    "jawa/list_pawns": {"success": True, "pawns": [{"id": "Mech1", "x": 10, "z": 20}]},
+                    "jawa/list_pawns": {"success": True, "pawns": [{"id": "Mech1", "x": x, "z": 20}]},
                 }
                 session._look.side_effect = lambda tool, **args: responses[tool]
                 cast = [{"alias": "mech", "cell": [10, 20]}]
 
-                if started:
-                    adapter._pin(session, cast)
-                else:
+                if not started:
                     with self.assertRaisesRegex(RangeFault, "did not take Wait: Mech1"):
                         adapter._pin(session, cast)
+                elif x != 10:
+                    with self.assertRaisesRegex(RangeFault, "did not wait at the saved stations"):
+                        adapter._pin(session, cast)
+                else:
+                    adapter._pin(session, cast)
                 orders = [request for request in session._look.call_args_list
                           if request.args[0] == "jawa/ordered_job"]
                 self.assertEqual(orders, [call("jawa/ordered_job", pawnId="Mech1", jobDef="Wait", waitTicks=0)])

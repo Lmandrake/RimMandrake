@@ -29,7 +29,8 @@ namespace Verse
 {
     internal sealed class Pawn_EquipmentTracker
     {
-        private readonly string[] equipped = { "RM_IgnitionFirefoamSprayer" };
+        private readonly string[] equipped;
+        public Pawn_EquipmentTracker(params string[] equipped) { this.equipped = equipped; }
         public string Primary => equipped.FirstOrDefault();
     }
 
@@ -80,7 +81,7 @@ namespace JawaBench.BridgeTools
         public virtual int Virt { get { return hp; } }
         public int Compute() { Touched++; return 1; }
         public Creature Rider;
-        public Verse.Pawn_EquipmentTracker Equipment = new Verse.Pawn_EquipmentTracker();
+        public Verse.Pawn_EquipmentTracker Equipment = new Verse.Pawn_EquipmentTracker("RM_IgnitionFirefoamSprayer");
         public Verse.SummaryHealthHandler Summary = new Verse.SummaryHealthHandler();
         public RimWorld.Need Food = new RimWorld.Need();
         public List<int> Wounds = new List<int> { 3, 4 };
@@ -420,6 +421,10 @@ namespace JawaBench.BridgeTools
                 Eq(D(v["static:ModStatics.secretCount"])["reads"], 42.0, "reads of a track: 40 ticks, the first and the last");
                 Eq(w.Track("static:ModStatics.secretCount").Count, 3, "rows of the static: first, change, last");
                 Eq(P.Read(w, "p", "Equipment.Primary").V, "RM_IgnitionFirefoamSprayer", "primary equipment getter");
+                w.Things["P"].Equipment = new Verse.Pawn_EquipmentTracker();
+                var emptyPrimary = P.Read(w, "p", "Equipment.Primary");
+                Eq(emptyPrimary.State, "ok", "empty primary equipment is readable");
+                Eq(emptyPrimary.V, null, "empty primary equipment");
                 Eq(P.Read(w, "p", "Summary.SummaryHealthPercent").V, 0.96875, "unrounded summary health getter");
                 Eq(P.Read(w, "p", "Food.CurLevelPercentage").V, 0.125, "food fraction getter");
                 var all = P.Read(w, "p", "Wounds");
