@@ -3847,6 +3847,15 @@ def t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop():
         "reading-settled open alarm with stale-guard refusal waits in alarm_clear_wait (%s)" % r_open[0])
 
 
+def t_the_pacific_time_the_lane_prints_follows_the_clock_change():
+    import datetime as _dt
+    ld = LD()
+    summer = _dt.datetime(2027, 7, 1, 19, 0, tzinfo=_dt.timezone.utc).timestamp()    # after 2027-03-14: 12:00 PM PDT
+    winter = _dt.datetime(2027, 1, 15, 20, 0, tzinfo=_dt.timezone.utc).timestamp()   # 12:00 PM PST
+    chk(lambda: ld.pac(summer) == "2027-07-01 12:00 PM PDT", "pac prints a summer date in Pacific daylight time (%s)" % ld.pac(summer))
+    chk(lambda: ld.pac(winter) == "2027-01-15 12:00 PM PST", "pac prints a winter date in Pacific standard time (%s)" % ld.pac(winter))
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
@@ -3938,7 +3947,8 @@ def main():
               t_a_launch_refused_for_disk_room_is_a_wait,
               t_a_host_reads_its_clone_room_fresh_at_the_tick,
               t_a_host_row_carries_its_load_and_machine_line,
-              t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop):
+              t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop,
+              t_the_pacific_time_the_lane_prints_follows_the_clock_change):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash

@@ -103,6 +103,7 @@ import shlex
 import subprocess
 import sys
 import time
+from zoneinfo import ZoneInfo
 if __package__:
     from .settings_source import settings_path
 else:
@@ -134,7 +135,7 @@ CLOSED = ("done", "dropped", "superseded")
 # budget: danger=a launch is sent again every tick into the same refusal (the night of 2026-11-20); ends no work: a wait before
 # budget: the next try
 SYSTEM_WAIT_S = 3600
-PAC = dt.timezone(dt.timedelta(hours=-8), "PST")
+PAC = ZoneInfo("America/Los_Angeles")      # PST or PDT by the date: a fixed UTC-8 printed each time one hour early from the clock change
 ACCEPT_RX = re.compile(r"python3\s+((?:design|src)/[^\s'\"`]+?_accept\.py)\b")
 WRITTEN_NOT_LANDED = 4      # a rimflow write's --publish exit: the event stands, its landing failed (ledger_landing.py)
 # Hang guard (the class of call_deadline_lint.py) for one `detached_helper.py launch` (a clone sync, a fetch).
@@ -6244,9 +6245,7 @@ def main(argv=None):
             if o.why:
                 changes["%s.reason" % prefix] = o.why
             if want_on and not was_on:
-                from zoneinfo import ZoneInfo
-                changes["%s.since" % prefix] = dt.datetime.fromtimestamp(
-                    time.time(), ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
+                changes["%s.since" % prefix] = dt.datetime.fromtimestamp(time.time(), PAC).isoformat(timespec="seconds")
             elif not want_on:
                 changes["%s.since" % prefix] = ""
             act = S.set_values(changes, o.why)
