@@ -168,6 +168,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 			var endpoints = new List<RM_LiquidPickerMath.PanelEndpoint>();
 			var seen = new HashSet<int>();
+			var pumps = new List<Building_LiquidPump>();
 			foreach (RM_NetComponent c in RM_LiquidNet.Components(map).ComponentsOf(origin))
 			{
 				if (c.Refused) continue;
@@ -206,12 +207,12 @@ namespace RimMandrake.FlowWorks.Machinery
 					}
 					else if (m is Building_LiquidPump pump)
 					{
+						pumps.Add(pump);
 						endpoints.Add(new RM_LiquidPickerMath.PanelEndpoint
 						{
 							Id = m.thingIDNumber,
 							Label = m.LabelShortCap,
 							Kind = "Pump",
-							InFlowPerDay = pump.Working ? 240000 : 0,
 						});
 					}
 					else if (m is Building_RM_CentralMonitor)
@@ -235,7 +236,18 @@ namespace RimMandrake.FlowWorks.Machinery
 					endpoints.Add(RM_LiquidPickerMath.HoseEndpoint(reel.parent.thingIDNumber, reel.parent.LabelShortCap, reel.chosenLiquid?.defName));
 				}
 			}
-			return RM_LiquidPickerMath.BuildPanelModel(RM_MachinerySettings.networkMonitorEnabled, true, endpoints);
+			var model = RM_LiquidPickerMath.BuildPanelModel(RM_MachinerySettings.networkMonitorEnabled, true, endpoints);
+			foreach (Building_LiquidPump pump in pumps)
+			{
+				var totals = pump.pourMode ? model.OutFlowByLiquid : model.InFlowByLiquid;
+				foreach (var flow in pump.RecentFlowByLiquid())
+				{
+					totals.TryGetValue(flow.Key, out int current);
+					long daily = (long)flow.Value * (GenDate.TicksPerDay / RM_PumpMath.CycleTicks);
+					totals[flow.Key] = (int)Math.Min(int.MaxValue, current + daily);
+				}
+			}
+			return model;
 		}
 
 		public static void OpenPanel(Map map, Thing origin)

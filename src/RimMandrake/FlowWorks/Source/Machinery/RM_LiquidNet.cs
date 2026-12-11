@@ -547,6 +547,13 @@ namespace RimMandrake.FlowWorks.Machinery
 			return tanks;
 		}
 
+		private static List<Building_LiquidTank> FillCandidates(Thing origin, LiquidDef liquid, Building_LiquidTank except)
+		{
+			List<Building_LiquidTank> tanks = Candidates(origin, except, true);
+			tanks.RemoveAll(t => !t.CanAccept(liquid, 1));
+			return tanks;
+		}
+
 		private static List<(Building_LiquidTank tank, int units)> Parts(List<Building_LiquidTank> tanks, List<KeyValuePair<int, int>> plan)
 		{
 			return plan?.Select(p => (tanks[p.Key], p.Value)).ToList();
@@ -561,7 +568,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				return null;
 			}
-			List<Building_LiquidTank> tanks = Candidates(origin, except, true);
+			List<Building_LiquidTank> tanks = FillCandidates(origin, liquid, except);
 			return Parts(tanks, RM_LiquidNetKernel.FillPlan(Views(tanks, liquid), units));
 		}
 
@@ -580,7 +587,7 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>All the room <paramref name="origin"/>'s store has for <paramref name="liquid"/>.</summary>
 		public static int Room(Thing origin, LiquidDef liquid, Building_LiquidTank except = null)
 		{
-			return liquid == null ? 0 : RM_LiquidNetKernel.FillRoom(Views(Candidates(origin, except, true), liquid));
+			return liquid == null ? 0 : RM_LiquidNetKernel.FillRoom(Views(FillCandidates(origin, liquid, except), liquid));
 		}
 
 		/// <summary>All the <paramref name="liquid"/> <paramref name="origin"/>'s store holds.</summary>

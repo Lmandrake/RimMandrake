@@ -305,7 +305,13 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 				{
 					continue;
 				}
-				foreach (IntVec3 c in new[] { end }.Concat(GenAdj.CellsAdjacent8Way(new TargetInfo(end, Map))))
+				// A fixed intake stops when its own square is exposed.
+				IEnumerable<IntVec3> cells = new[] { end };
+				if (p.Reel != null)
+				{
+					cells = cells.Concat(GenAdj.CellsAdjacent8Way(new TargetInfo(end, Map)));
+				}
+				foreach (IntVec3 c in cells)
 				{
 					if (Drawable(ex, c, out Source s))
 					{
@@ -452,7 +458,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						Machinery.RM_LiquidNet.CreditTo(this, s.port, l, amt, RM_PumpMath.CycleTicks);   // credit site: pump intake (to outflow)
 						usedOutflows.Add(oi);
 						circle |= !fillHoses && RM_LiquidSpill.WholeLevels(kind) && ex.Stock.BodyAt(Map, dest, ex) is RM_LiquidBody bd && bd == ex.Stock.BodyAt(Map, cell, ex);   // A19, by body
-						Stamp(amt);
+						Stamp(amt, l);
 						Moved++;
 						return "RMFlow_PumpToOutflow".Translate(lastLiquidLabel);
 					}
@@ -479,7 +485,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						foreach ((Building_LiquidTank tank, int units) p in plan) Machinery.RM_LiquidNet.Credit(this, p.tank, l, p.units, RM_PumpMath.CycleTicks);   // credit site: pump draw (channel)
 						Machinery.RM_LiquidNet.CreditTo(this, s.port, l, take, RM_PumpMath.CycleTicks, Machinery.RM_LiquidNet.FillFrom(plan[0].tank, l));   // credit site: pump intake (channel)
 						filledPastOutflow |= outflows.Count > 0;
-						Stamp(take);
+						Stamp(take, l);
 						Moved++;
 						return "RMFlow_PumpDrew".Translate(l.label);
 					}
@@ -496,7 +502,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						foreach ((Building_LiquidTank tank, int units) p in plan) Machinery.RM_LiquidNet.Credit(this, p.tank, l, p.units, RM_PumpMath.CycleTicks);   // credit site: pump draw (source)
 						Machinery.RM_LiquidNet.CreditTo(this, s.port, l, take, RM_PumpMath.CycleTicks, Machinery.RM_LiquidNet.FillFrom(plan[0].tank, l));   // credit site: pump intake (source)
 						filledPastOutflow |= outflows.Count > 0;
-						Stamp(take);
+						Stamp(take, l);
 						Moved++;
 						return "RMFlow_PumpDrew".Translate(l.label);
 					}
@@ -567,10 +573,31 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 		/// <summary>State read (inspect, probes): the units of the last successful transfer and its tick (hose port step 6).</summary>
 		public int lastMovedUnits, lastMovedTick = -1;
 
-		private void Stamp(int units)
+		private readonly Dictionary<string, int> flowByLiquid = new Dictionary<string, int>();
+		private bool lastFlowWasPour;
+
+		/// <summary>Committed volume in the last pump cycle, grouped by the liquid that moved.</summary>
+		internal IEnumerable<KeyValuePair<string, int>> RecentFlowByLiquid()
 		{
+			return Working && lastFlowWasPour == pourMode && Find.TickManager.TicksGame - lastMovedTick < RM_PumpMath.CycleTicks
+				? flowByLiquid : Enumerable.Empty<KeyValuePair<string, int>>();
+		}
+
+		private void Stamp(int units, LiquidDef liquid)
+		{
+			int now = Find.TickManager.TicksGame;
+			if (lastMovedTick != now || lastFlowWasPour != pourMode)
+			{
+				flowByLiquid.Clear();
+			}
 			lastMovedUnits = units;
-			lastMovedTick = Find.TickManager.TicksGame;
+			lastMovedTick = now;
+			lastFlowWasPour = pourMode;
+			if (liquid != null)
+			{
+				flowByLiquid.TryGetValue(liquid.defName, out int moved);
+				flowByLiquid[liquid.defName] = moved + units;
+			}
 		}
 
 		private string TryPour()
@@ -649,7 +676,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						if (RM_LiquidTransfer.Move(units, RM_TransferLeg.Store(k => st.CanProvide(k), k => st.TryRemoveLiquid(k), k => st.TryAddLiquid(sp, k)), Sheet.RM_MapComponent_Sheet.SpillLeg(Map, spillAt, spf, RM_SheetMath.Source.Pump), out _) == units)
 						{
 							Machinery.RM_LiquidNet.Credit(this, st, sp, units, RM_PumpMath.CycleTicks);   // credit site: pump overflow spill
-							Stamp(units);
+							Stamp(units, sp);
 							Moved++;
 							return "RMFlow_PumpPouredOverflow".Translate(sp.label);
 						}
@@ -682,7 +709,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 				return mv.DestRefused ? "RMFlow_PumpForeign".Translate() : "RMFlow_PumpTankEmpty".Translate();
 			}
 			Machinery.RM_LiquidNet.Credit(this, tank, poured, units, RM_PumpMath.CycleTicks);   // credit site: pump pour
-			Stamp(units);
+			Stamp(units, poured);
 			Moved++;
 			return "RMFlow_PumpPoured".Translate(fluid.label);
 		}
@@ -711,7 +738,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						RM_LiquidSpill.OutletLeg(Map, ex, RM_OutletKind.Body, cell, poured, fluid), out _) == units)
 					{
 						Machinery.RM_LiquidNet.Credit(this, tank, poured, units, RM_PumpMath.CycleTicks);   // credit site: pond return (pump)
-						Stamp(units);
+						Stamp(units, poured);
 						Moved++;
 						return "RMFlow_PumpPoured".Translate(fluid.label);
 					}
@@ -754,7 +781,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 						Machinery.RM_LiquidNet.CreditTo(this, tank, poured, units, RM_PumpMath.CycleTicks, Machinery.RM_LiquidNet.FillFrom(tank, poured));   // credit site: outflow pour (tank)
 						Machinery.RM_LiquidNet.CreditTo(this, port, poured, units, RM_PumpMath.CycleTicks, Machinery.RM_LiquidNet.FillFrom(tank, poured));   // credit site: outflow pour (end)
 						usedOutflows.Add(oi);
-						Stamp(units);
+						Stamp(units, poured);
 						Moved++;
 						return "RMFlow_PumpPouredOutflow".Translate(poured.label);
 					}

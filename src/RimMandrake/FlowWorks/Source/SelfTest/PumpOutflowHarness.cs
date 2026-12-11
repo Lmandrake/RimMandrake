@@ -173,13 +173,15 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
     internal record TargetInfo(IntVec3 cell, Map map);
     internal static class GenAdj
     {
-        public static IEnumerable<IntVec3> CellsAdjacent8Way(TargetInfo target) => Array.Empty<IntVec3>();
+        public static IntVec3[] IntakeNeighbors = Array.Empty<IntVec3>();
+        public static IEnumerable<IntVec3> CellsAdjacent8Way(TargetInfo target) => IntakeNeighbors;
     }
     internal enum RM_FreeEndRole { Intake, Outflow }
     internal enum RM_OutletKind { Blocked, Channel, Body }
     internal enum RM_TankMode { Store, Dump }
     internal class RM_NetPort
     {
+        public object Reel = new object();
         public IntVec3? Cell;
         public long room = 10000, received;
         public bool refuse;
@@ -299,7 +301,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         public string Status => lastStatus;
         private IEnumerable<IntVec3> ReachCells() => reach;
         private List<Building_LiquidTank> NetTanks() => new[] { tank }.Concat(connectedTanks).ToList();
-        private void Stamp(int amount) => lastMovedUnits = amount;
+        private void Stamp(int amount, LiquidDef liquid) => lastMovedUnits = amount;
         private void NoteNeighbours() { }
         private string PourToPond(RM_MapComponent_Excavation ex, List<Building_LiquidTank> tanks, int units) => null;
         private string PourToOutflow(RM_MapComponent_Excavation ex, List<Building_LiquidTank> tanks, int units) => null;
@@ -371,6 +373,24 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         }
         public static void Run(Action<string, Action> Case)
         {
+            Case("PumpOutflow_exposed_fixed_intake_stops", () =>
+            {
+                var p = Site(0, 20000);
+                p.reach.Clear();
+                p.intakes.Add(new RM_NetPort { Cell = new IntVec3(0), Reel = null });
+                GenAdj.IntakeNeighbors = new[] { new IntVec3(1) };
+                try
+                {
+                    p.Pulse();
+                    Assert(p.Moved == 0 && p.Map.engine.WaterDlAt(new(1)) == 20000,
+                        "an exposed fixed intake drew from a wet neighbor");
+                    p.intakes[0].Reel = new object();
+                    p.Pulse(1);
+                    Assert(p.Moved == 1 && p.Map.engine.WaterDlAt(new(1)) == 10000,
+                        "a hose intake must still reach its wet neighbor");
+                }
+                finally { GenAdj.IntakeNeighbors = Array.Empty<IntVec3>(); }
+            });
             Case("Pump_pour_moves_one_tar_barrel", () =>
             {
                 var p = Site(0, 0);

@@ -430,6 +430,23 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
                 Assert(bad == 0, bad + " of " + n + " wrong; first: " + first);
             });
 
+            Case("PumpLift_other_pump_reservation_is_protected", () =>
+            {
+                var home = new RM_PumpLedger();
+                var other = new RM_PumpLedger();
+                home.Open(9, U);
+                other.Open(9, U);
+                other.Reserve(8000);
+                other.TakeFlow(2000);
+                var pair = new[] { home, other };
+                Assert(!RM_PumpRate.CanPay(pair, 12000) && !RM_PumpRate.PayPulse(pair, 12000),
+                    "the earlier head used capacity reserved for a different pump's head");
+                Assert(home.Spent == 0 && other.Spent == 2000 && other.Reserved == 8000,
+                    "a refused pulse changed the ledgers");
+                Assert(RM_PumpRate.PayPulse(new[] { other }, 8000) && other.Spent == U,
+                    "the later head could not spend its own reservation");
+            });
+
             // R9: pumpRateEnabled off is 0.1.0: no lift, no reservation, levels x one notch a cycle
             Case("PumpLift_switch_off_is_010", () =>
             {

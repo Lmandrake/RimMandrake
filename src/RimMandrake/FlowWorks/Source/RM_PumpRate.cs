@@ -77,13 +77,12 @@ namespace RimMandrake.FlowWorks
             }
         }
 
-        /// <summary>True when the pumps' rates left this cycle (reservations count as room: they were made for due heads)
-        /// cover a whole pulse of <paramref name="need"/> dL.</summary>
+        /// <summary>True when the home pump's remaining rate and the other pumps' unreserved room cover a whole pulse.</summary>
         public static bool CanPay(IList<RM_PumpLedger> ledgers, int need)
         {
             if (ledgers == null || ledgers.Count == 0) return false;
-            long room = 0;
-            foreach (RM_PumpLedger l in ledgers) room += l.PulseRoom;
+            long room = ledgers[0].PulseRoom;
+            for (int i = 1; i < ledgers.Count; i++) room += ledgers[i].FlowRoom;
             return room >= need;
         }
 
@@ -94,9 +93,10 @@ namespace RimMandrake.FlowWorks
             if (!CanPay(ledgers, need)) return false;
             ledgers[0].Reserved -= Math.Min(ledgers[0].Reserved, Math.Max(0, need));
             int left = Math.Max(0, need);
-            foreach (RM_PumpLedger l in ledgers)
+            for (int i = 0; i < ledgers.Count; i++)
             {
-                int take = Math.Min(l.PulseRoom, left);
+                RM_PumpLedger l = ledgers[i];
+                int take = Math.Min(i == 0 ? l.PulseRoom : l.FlowRoom, left);
                 l.Spent += take;
                 left -= take;
                 if (left == 0) break;
