@@ -3148,6 +3148,113 @@ def uncalibrated_refusal_is_tried_again():
     return 1 if FAILS else 0
 
 
+def cert_rerun_prewalk_main():
+    """RIMMANDRAKE_START_CERTIFICATE_RERUN_AT_PRE_WALK_WHEN_A_CARD_IS_OPEN (measured 2026-12-11 2:50 PM PST): FlowWorks
+    0.2.0 stood at pre_human with its Offline build card open ('the certificate reads red'): 58 of 78 bars refused only
+    ran_on_this_build after two repairs of the in-game visit, no decider red. The tick starts the zero-token rerun at
+    the offline build, the blind cycle and the in-game visit, but at pre_human it put not_offline, so the card read
+    cards_open for good and nobody ran the certificate (Ignition the same morning). At pre_human, with the card open
+    and the certificate refusing only stale stamps and nothing live on the mod, the tick owes ONE rerun on the same
+    book, key and tries as at the earlier gates. Written before the change and watched failing on the base."""
+    FAILS.clear()
+    now = CLOCK
+    mod = "FlowWorks"
+    cfg = dict(load_cfg(), advancing=[mod], max_live=0, launch_tries=3)
+
+    def stale(tests, build="b1"):
+        return [{"bar": "bar_" + t.lower(), "test": t, "clause": "ran_on_this_build", "status": "REFUSED",
+                 "observed": "the recorded run was on build old; ... hash to %s-%s now" % (t, build),
+                 "would_pass": "runs_today.build == %s-%s" % (t, build),
+                 "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate %s --run" % mod}
+                for t in tests]
+
+    def facts(rows, result=None, live=(), card_open=True):
+        f = {"mod": mod, "stage": "pre_human", "version": "0.2.0", "live_units": list(live), "stage_runs": {},
+             "run_tokens": {}, "killed": {}, "ingame_live": [], "ingame_games": {}, "cert_rerun_result": result}
+        if card_open is not None:
+            f["offline_card_open"] = card_open
+            f["certificate"] = {"ok": not any(r["status"] == "REFUSED" for r in rows), "rows": rows,
+                                "to": "blind_challenge", "mod": mod}
+        return {mod: f}
+
+    def tick(st, f, at=now):
+        return MD.decide(cfg, st, f, at, (True, "ok"), releases=[], bridge=FREE_BRIDGE)
+    rows58 = stale(["T_A", "T_B", "T_C", "T_D"])
+    calls, other = [], []
+
+    def fake_rerun(m, key):
+        calls.append((m, key))
+        return 0, "STARTED rm-cert-rerun-%d" % len(calls), "rm-cert-rerun-%d" % len(calls)
+    fx = {"cert_rerun": fake_rerun, "file": lambda *a, **k: other.append(("file", a)) or (True, "filed"),
+          "launch_brief": lambda *a, **k: other.append(("brief", a)) or (0, "DETACHED x", "x"),
+          "known": lambda: set(), "launch": lambda *a, **k: other.append(("launch", a)) or (0, "DETACHED y", "y")}
+    st = {"mods": {}}
+    # the new case: card open, stale stamps only, nothing live -> ONE zero-token rerun, no slot, no game
+    rows, la = tick(st, facts(rows58))
+    r = rows[0]
+    ok(la == [mod] and r.get("decision") == "launch" and r.get("cert_rerun_key") and not r.get("cert_reds")
+       and not MD.takes_slot(r) and not r.get("game"),
+       "pre-walk rerun: card open, stale stamps alone, nothing live: one zero-token rerun is owed, no slot, no game "
+       "(%s: %s)" % (r.get("decision"), r.get("why")))
+    key = r.get("cert_rerun_key")
+    try:
+        MD.execute(".", cfg, st, rows, la, now, fx)
+    except Exception as e:      # noqa: BLE001  the base never reaches a rerun row
+        r["decision"] = "crashed: %s: %s" % (type(e).__name__, e)
+    ok(calls == [(mod, key)] and not other and r.get("decision") == "launched",
+       "pre-walk rerun: execute starts exactly one rerun unit and nothing else (%s; %s; %s)" % (
+           calls, other, r.get("decision")))
+    book = (st["mods"].get(mod) or {}).get("cert_rerun") or {}
+    ok(book.get("key") == key and book.get("unit") == "rm-cert-rerun-1",
+       "pre-walk rerun: the run is booked on the same book against its build key (%s)" % book)
+    # kept: a rerun that is live is waited for, never started twice (the unit may sit in live_units)
+    for live in ((), ("rm-cert-rerun-1",)):
+        rows, la = tick(st, facts(rows58, live=live), now + 60)
+        ok(not la and rows[0].get("decision") == "live" and "rm-cert-rerun-1" in str(rows[0].get("why")),
+           "pre-walk rerun (kept): the unit still running (live_units %s): no second launch (%s: %s)" % (
+               list(live), rows[0].get("decision"), rows[0].get("why")))
+    # kept: a rerun that ended and did not clear the refusal does not loop
+    done = {"unit": "rm-cert-rerun-1", "key": key, "key_after": key, "ok": False, "published": None,
+            "error": "publish refused: hook", "end": now + 600}
+    for at in (now + 900, now + 7200):
+        rows, la = tick(st, facts(rows58, result=done), at)
+        ok(not la and not rows[0].get("cert_rerun_key"), "pre-walk rerun (kept): it ended and the build is still "
+           "stale: no second rerun at +%d s (%s)" % (at - now, rows[0].get("decision")))
+    # kept: a card open for another reason still reads not_offline here (the autonomy layer says cards_open)
+    rows, la = tick({"mods": {}}, facts(rows58, card_open=False))
+    ok(not la and rows[0].get("decision") == "not_offline" and not rows[0].get("cert_rerun_key"),
+       "pre-walk rerun (kept): the card is not open on a stale certificate (mod not built, a later card): no rerun (%s)"
+       % rows[0].get("decision"))
+    rows, la = tick({"mods": {}}, facts(rows58, card_open=None))
+    ok(not la and rows[0].get("decision") == "not_offline", "pre-walk rerun (kept): no card reading: no rerun (%s)"
+       % rows[0].get("decision"))
+    red = rows58 + [{"bar": "bar_t", "test": "T_RED", "clause": "green", "status": "REFUSED", "observed": "rc 1",
+                     "smallest_fix": "fix"}]
+    rows, la = tick({"mods": {}}, facts(red))
+    ok(not la and rows[0].get("decision") == "not_offline" and not rows[0].get("cert_rerun_key"),
+       "pre-walk rerun (kept): a red decider beside the stale stamps is no rerun and spends no tokens here (%s)"
+       % rows[0].get("decision"))
+    rows, la = tick({"mods": {}}, facts([]))
+    ok(not la and rows[0].get("decision") == "not_offline",
+       "pre-walk rerun (kept): the certificate is green (the card is completed by the program, not rerun) (%s)"
+       % rows[0].get("decision"))
+    rows, la = tick({"mods": {}}, facts(rows58, live=["rm-builder-x"]))
+    ok(not la and rows[0].get("decision") == "not_offline" and not rows[0].get("cert_rerun_key"),
+       "pre-walk rerun (kept): another run is live on the mod: no rerun (%s)" % rows[0].get("decision"))
+    # the autonomy layer leaves the rerun the tick's own launch, and still reads cards_open when nothing is rerun
+    aut_fx = {"open_items": lambda ids: [], "designer_state": lambda m: None, "version_locked": lambda m: True,
+              "version_evidence": lambda m: None}
+    st3 = {"mods": {}}
+    f3 = facts(rows58)
+    rows, la = tick(st3, f3)
+    rows, la = MD.AUT.resolve(".", cfg, st3, f3, rows, la, now, aut_fx)
+    ok(la == [mod] and rows[0].get("cert_rerun_key") and not rows[0].get("aut"),
+       "pre-walk rerun: the autonomy layer leaves the rerun the tick's own launch (%s: %s)" % (
+           rows[0].get("decision"), rows[0].get("why")))
+    print("pre-walk rerun: %d checks failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
 def off_cert_rerun_main():
     """RIMMANDRAKE_RESTAMP_PARKED_MOD_CERTIFICATES_AFTER_PIPELINE_EDITS: (a) an advancing mod held OFF whose
     certificate refuses only ran_on_this_build gets exactly one zero-token cert_rerun launch, and a second tick on the
@@ -3497,6 +3604,8 @@ if __name__ == "__main__":
             sys.exit(superseded_item_lifts_whole_job_stop())
         if "--cert-rerun-gates" in sys.argv[1:]:
             sys.exit(cert_rerun_gates_main())
+        if "--cert-rerun-prewalk" in sys.argv[1:]:
+            sys.exit(cert_rerun_prewalk_main())
         if "--cert-red-gates" in sys.argv[1:]:
             sys.exit(cert_red_gates_main())
         if "--cert-blind-exit" in sys.argv[1:]:
@@ -3526,6 +3635,7 @@ if __name__ == "__main__":
         rc = off_cert_rerun_main() or rc
         rc = superseded_item_lifts_whole_job_stop() or rc
         rc = cert_rerun_gates_main() or rc
+        rc = cert_rerun_prewalk_main() or rc
         rc = cert_red_gates_main() or rc
         rc = cert_blind_exit_main() or rc
         rc = kill_clear_main() or rc

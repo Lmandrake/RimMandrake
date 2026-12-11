@@ -1088,6 +1088,12 @@ def gather(root, cfg, live=True):
             f["live_units"] = UNM
         out[mod] = add_ingame(root, mod, add_blind(root, mod, f, runs if isinstance(runs, list) else []),
                               runs if isinstance(runs, list) else [])
+        if f.get("stage") == "pre_human" and os.path.isfile(JC.tpath(root, mod)):
+            # the walk brief waits on an open Offline build card: its certificate is read only then, for the one
+            # zero-token rerun (decide's pre_human branch; RIMMANDRAKE_START_CERTIFICATE_RERUN_AT_PRE_WALK_WHEN_A_CARD_IS_OPEN)
+            f["offline_card_open"] = offline_card_open(root, mod)
+            if f["offline_card_open"] and "certificate" not in f:
+                add_cert(root, mod, f)
         if "certificate" not in f and (
                 (f.get("stage") == "offline_build" and f.get("owed") == "certificate")
                 or (f.get("stage") in ("offline_build", "his_walk", "passed")
@@ -1571,6 +1577,21 @@ def known_red(root, mod):
     tt, _ = JC.read_table(root, mod)
     return {tid: t["known_red"] for tid, t in ((tt or {}).get("tests") or {}).items()
             if isinstance(t, dict) and isinstance(t.get("known_red"), str)}
+
+
+def offline_card_open(root, mod):
+    """-> True when the Offline build card reads OPEN on a mod the mod-built reading calls BUILT (so the open card is
+    the certificate's wait, no unbuilt mod), False when it does not, None when it could not be read (COULD NOT LOOK:
+    no rerun is decided on it)."""
+    try:
+        import mod_built as MB
+        built = RC.mod_built(root, mod)
+        if built.get("state") != MB.BUILT:
+            return False if built.get("state") == MB.NOT_BUILT else None
+        st = RC.read_states(root, mod, built=built)["offline_build"][0]
+        return None if st == RC.CNL else st == RC.OPEN
+    except Exception:       # noqa: BLE001  could not look is neither open nor closed
+        return None
 
 
 def add_cert(root, mod, f):
@@ -2636,6 +2657,20 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
         if f.get("stage") != "offline_build":
             bench(st, [mod], now)
             s.pop("watch", None)
+            if f.get("stage") == "pre_human" and f.get("offline_card_open") is True:
+                # the walk brief waits on the open Offline build card; a certificate that refuses only stale stamps
+                # gets the one zero-token rerun of the earlier gates (same book, key and tries), nothing live but that
+                # rerun itself. Anything else stays not_offline, and the autonomy layer reads cards_open.
+                live = f.get("live_units")
+                mine = (s.get("cert_rerun") or {}).get("unit") if isinstance(s.get("cert_rerun"), dict) else None
+                if isinstance(live, list) and all(u == mine for u in live) and isinstance(f.get("certificate"), dict) \
+                        and not f["certificate"].get("ok", True) \
+                        and cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge",
+                                              what="the walk brief (the Offline build card)",
+                                              why=None, fix=None) in ("launch", "decided"):
+                    if row.get("cert_rerun_key"):
+                        launches.append(mod)    # zero tokens: no run slot, no game
+                    continue
             put("not_offline", "stands at %s; only the offline build, the blind challenge and in-game acceptance "
                 "launch from here%s" % (
                 f.get("stage"), " (the Designer stays his)" if f.get("stage") in (UNM, "designer", "intake") else ""))
