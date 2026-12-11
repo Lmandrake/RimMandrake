@@ -4,7 +4,7 @@
   "version": "0.3.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-06T17:32:55-08:00",
+  "since": "2026-12-11T13:52:39-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -97,6 +97,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-11T13:52:39-08:00",
+      "by": "BENCH",
+      "why": "steward of visit 1: every line left needs the live game. sc_burn_line_walks: the mod was fixed in the sitting (the Burn's rain, b60237c605) and its offline decider rebuilt to the Conductor's call 2 of 2026-12-11 (T_BURN_ECOLOGY on pyre_burn_rain_sim.py 18/18, red seen 14/18); the live part is RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL. sc_fire_catches_and_runs (judge noise, unrepaired, check stands) reruns on the final DLL: RIMMANDRAKE_RUN_PYRE_FIRE_CATCHES_THIRD_ON_RAIN_BUILD. Plus the build_match reruns after b60237c605 and the walk save restage.",
+      "unit": "rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1797022036",
+      "item": "RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_ONE_FAILURES_BACK_RUN_THREE",
+      "confirmed": {
+        "steward_confirms": "fix reads of 57744f672020, 3173039dc25c, baa256ee4ae2, b12c073d0d sound (fix_reviews.jsonl, before/after reruns reproduced); visit_fix_reads enqueue repaired (--seat BENCH, selftest red then green); T_BURN_ECOLOGY decides burn_line_walks offline (1576da78ba, a71fadcc57); two game-up items filed"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],

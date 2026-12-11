@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 5:32 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 1:52 PM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:32 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 1:52 PM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -757,4 +757,13 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Steward confirms: read SUMMARY.md, faults.json, fixes.jsonl, tests_edited.json and the edited-test diffs (only additions, nothing weakened); read fix ad3a7ae21a3 once: T_FRONT_ACROSS_WIND_OFFLINE, T_CONDITIONS_NOT_BIOME_OFFLINE, T_SETTINGS_SWEEP_OFFLINE rc 1 at parent ac223e9024, rc 0 at the fix; verdict sound for both; no open Problem; 8 not_kernel rows owed to Stage 6
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 11:10 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 11:10 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 1:52 PM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: steward of visit 1: every line left needs the live game. sc_burn_line_walks: the mod was fixed in the sitting (the Burn's rain, b60237c605) and its offline decider rebuilt to the Conductor's call 2 of 2026-12-11 (T_BURN_ECOLOGY on pyre_burn_rain_sim.py 18/18, red seen 14/18); the live part is RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL. sc_fire_catches_and_runs (judge noise, unrepaired, check stands) reruns on the final DLL: RIMMANDRAKE_RUN_PYRE_FIRE_CATCHES_THIRD_ON_RAIN_BUILD. Plus the build_match reruns after b60237c605 and the walk save restage.
+- Checks passed: order, by, version, hold.
+- Steward confirms: fix reads of 57744f672020, 3173039dc25c, baa256ee4ae2, b12c073d0d sound (fix_reviews.jsonl, before/after reruns reproduced); visit_fix_reads enqueue repaired (--seat BENCH, selftest red then green); T_BURN_ECOLOGY decides burn_line_walks offline (1576da78ba, a71fadcc57); two game-up items filed
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-06 5:32 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:32 PM PST).
 - Record: `version/stage_record.json`.
