@@ -44,6 +44,29 @@ def main():
     with patch.object(C, "blocked", blocked_mod):
         why, _ = LD._off("X_ITEM", "SomeMod", {}, families=("detached",))
         check(bool(why) and "mod:SomeMod" in why, "a mod's own switch still refuses its build (%r)" % why)
+    # the queue's pickup and run read the same switch (whole_jobs.mod_facts): a taken send must not sit queued on it
+    import whole_jobs as WJ
+    calls = []
+
+    def facts(iid, now, families=None):
+        calls.append(families)
+        off = None if families == ("detached",) else "OFF (family:%s, act ct_1 at now): test" % LD.FAMILY
+        return {"items": {iid: {"off": off}}}
+
+    with patch.object(WJ.CL, "hand_facts", facts):
+        f = WJ.CL.mod_facts("X_ITEM", 0, "SomeMod")
+        check(f["items"]["X_ITEM"]["off"] is None and calls == [None, ("detached",)],
+              "a queued mod build is read past the lane's family switch (%r, %r)" % (f, calls))
+        del calls[:]
+        f = WJ.CL.mod_facts("X_ITEM", 0, None)
+        check("family:" in str(f["items"]["X_ITEM"]["off"]) and calls == [None],
+              "a queued ticket with no build_mod still reads off (%r)" % calls)
+    import inspect
+    for fn in (WJ.pickup, WJ.run):
+        src = inspect.getsource(fn)
+        check("mod_facts(" in src and "CL.hand_facts(" not in src, "%s reads the facts through mod_facts" % fn.__name__)
+    drain = inspect.getsource(WJ.CL).split("dispatch_queued(cfg, cst, iid, hand")[0][-400:]
+    check("mod_facts(" in drain and "build_mod" in drain, "the lane's queue loop reads a queued mod build through mod_facts")
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

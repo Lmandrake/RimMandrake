@@ -1812,7 +1812,8 @@ def step(cfg, st, facts, now, fx, apply, account):
                         continue
                     reconcile_routed(cst, iid, now, fx, alive)
                     if cst["items"][iid].get("state") == "queued":
-                        hand = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
+                        hand = fx["facts"](st) if "facts" in fx else mod_facts(
+                            iid, now, ((cst["items"][iid].get("request") or {}).get("build_mod")))
                         dispatch_queued(cfg, cst, iid, hand, now, dict(fx, persist_lane=persist))
                 except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
                     cst["items"][iid]["why"] = f"COULD NOT LOOK: routed job reconciliation: {exc}"
@@ -2335,6 +2336,21 @@ def offer_gemini(cfg, cst, out, facts, now, available, gemini=None):
         out["kinds"][iid] = "gemini-read"
         out["rows"].append({"item": iid, "decision": "gemini_send", "why": "Archmagi has room for a fresh Gemini read"
                             + ("; %s" % _one(gemini.get("why"), 160) if gemini is not None else "")})
+
+
+def mod_facts(iid, now, build_mod):
+    """-> hand_facts of `iid` for a queued job's dispatch, pickup or run. Mod work that the Maturation tick sent
+    (build_mod) is not a ticket launch: the ticket lane's family switch does not decide it, as at send (a50812467b93).
+    Without this the send was taken and the job then sat `queued for room (OFF (family:list_dispatch ...))`
+    (ExplosiveKnockback and WreckedMachines, 11:39 AM PST 2026-12-11). The mod's own switch, the detached family and
+    the pauses still decide."""
+    import list_dispatch as LD
+
+    facts = hand_facts(iid, now)
+    item = (facts.get("items") or {}).get(iid)
+    if build_mod and item and ("family:%s" % LD.FAMILY) in str(item.get("off") or ""):
+        facts = hand_facts(iid, now, families=("detached",))
+    return facts
 
 
 def hand_facts(iid, now, families=None):

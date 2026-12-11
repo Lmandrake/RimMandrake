@@ -246,7 +246,8 @@ def pickup(packet):
         return {"why": "the coordinator did not confirm this claim"}
     now = time.time()
     model = packet.get("model") or (rec.get("request") or {}).get("model")
-    why = refusal(CL.hand_facts(iid, now), iid, provider, now, model=model, host=packet.get("host"))
+    build_mod = packet.get("build_mod") or (rec.get("request") or {}).get("build_mod")
+    why = refusal(CL.mod_facts(iid, now, build_mod), iid, provider, now, model=model, host=packet.get("host"))
     if not why and provider == "codex":
         allowed, reason = CL.share(CL.read_advice())
         why = None if allowed else reason
@@ -664,7 +665,7 @@ def run(packet):
     iid, provider = packet["item"], packet["provider"]
     host = local_host()
     now = time.time()
-    facts = CL.hand_facts(iid, now)
+    facts = CL.mod_facts(iid, now, packet.get("build_mod"))
     model = packet.get("model")
     why = refusal(facts, iid, provider, now, model=model, host=host)
     if not why and host == STEVE:
