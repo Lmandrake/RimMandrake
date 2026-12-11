@@ -1,42 +1,43 @@
-"""sc_fire_catches_and_runs (bar fire_catches_and_runs, vision.md 0.2.0 line 11): one chain of the Pyrelands suite
-(validation.py registers it through register()). Claim: "A spark in standing grass takes; on the day it is lit it is a
-front the player must answer; the head walks downwind faster than 0.1.0's, and it is still the walking line of line 3,
-never a flood." Owner: "The fire barely catches... I had expected faster spread."
+"""sc_fire_catches_and_runs (bar fire_catches_and_runs, restated for 0.3.0 in design/concepts/Pyrelands/record.json:
+"A spark that lands in standing grass ... takes hold and grows instead of guttering out, and on the same day it was lit a
+single burning spot becomes a downwind front that the player must answer, with a scorched trail behind it"; vision.md
+0.3.0 line 20: the bar "drops the 0.1.0 comparison and the retired never-a-flood clause"). One chain of the Pyrelands
+suite (validation.py registers it through register()). Owner: "The fire barely catches... I had expected faster spread."
 
-  fire_catches_and_runs  Two passes in one chain run, one game session, no stop and no deploy between (Conductor's
-                         ruling 2026-11-27 5:28 AM PST; restated in 0.3.0 onto Ignition's RM_IgnitionSettings.firePace,
-                         movingFireEnabled/windEnabled, and PyrelandsFireFront.SetFrontWindForTest). The baseline pass
-                         (fire_catches_baseline): Ignition Fire pace at MinFirePace (PACE_MIN, read from
-                         RM_MovingFireKernel.cs), read back from the game, one spark burned a day, its head kept. Then
-                         the shipped pass: the site loaded fresh again, Fire pace at DefaultFirePace (PACE_DEFAULT),
-                         the spark on the baseline's row. Each pass: a fresh load of the registered Pyrelands site (the
-                         suite's fresh map), weather forced clear, Ignition wind pointed east
-                         (PyrelandsFireFront.SetFrontWindForTest(0), renewed hourly), moving fire on. The spark: one cell lit by jawa/map_fire start (FireUtility.TryStartFireIn) at
-                         fire size 0.1 on the row whose downwind corridor holds the most standing ember grass among the
-                         rows whose plants (jawa/list_things group=Plant) carry a line a day's reach (fuel_walk). When
-                         no such row reaches COVER_MIN, or none walks, the stage grows ember grass over the best clean
-                         corridor (set_plants, plantable cells only) and reads it again; the manifest names what it
-                         planted. A firebreak still there (bare ground nothing grows on) is UNMEASURED, no spark lit.
+  fire_catches_and_runs  One pass on Ignition's fire (0.3.0: Ignition's moving edge, RM_FireEdgeKernel, spreads every
+                         ground fire; Pyrelands' own carry is retired). A fresh load of the registered Pyrelands site
+                         (the suite's fresh map), weather forced clear, Ignition wind pointed east
+                         (PyrelandsFireFront.SetFrontWindForTest(0), strength 4, renewed hourly), moving fire on at
+                         Ignition's shipped Fire pace (DefaultFirePace, read back from the game). The spark: one cell lit by
+                         jawa/map_fire start (FireUtility.TryStartFireIn) at fire size 0.1 on the row whose downwind
+                         corridor holds the most standing ember grass among the rows whose plants carry a line a day's
+                         reach (fuel_walk). When no such row reaches COVER_MIN, or none walks, the stage grows ember grass
+                         over the best clean corridor (set_plants, plantable cells only) and reads it again; the manifest
+                         names what it planted. A firebreak still there (bare ground nothing grows on) is UNMEASURED.
     valid opportunity    the spark cell holds ember grass, the corridor downwind of it to the edge is at least COVER_MIN
-                         ember grass, its plants let a carried line walk a day's reach from the spark (fuel_walk: no
-                         firebreak; live 2026-11-27 a bare patch 4 cells downwind stopped both builds at head 5), the
-                         weather stayed clear, no pawn and no building lies in the corridor a day's front
-                         can reach (DAY_REACH x 2 HALF_W). Otherwise UNMEASURED, never a verdict on the mod.
-    success              the spark burns at hour 1; a front FLANK_WIDTH wide by FRONT_HOURS; the day-end head beats the
-                         same session's pace-PACE_MIN head from the same spark (a baseline pass that is not valid, not at
-                         PACE_MIN, or off the spark leaves the row owed, never a verdict). READING_010 (take 6 on the
-                         mod/Pyrelands/v0.1.0 tag) is only the cross-check of pace PACE_MIN against the 0.1.0 build: the
-                         manifest's cross_check records both heads and their difference; it decides nothing;
-                         a blind judge reads a walking line on the captures (the manifest lists them).
-    forbidden            the burning or black share of open ground over SHARE_MAX at the day end; a fire on a cell that no
-                         carry reached (no chain of carry steps from the spark: unreached()); a fire the wind does not carry
-                         (burning uncarried at two hourly reads: ungoverned()); a new Player.log error line in either pass.
-    end                  one game day, or the head at the map edge. Reads every hour, captures at CAPTURE_HOURS.
+                         ember grass, its plants let a line walk a day's reach from the spark (fuel_walk: no firebreak),
+                         the weather stayed clear, no pawn and no building lies in the corridor (DAY_REACH x 2 HALF_W).
+                         Wild animals east of the spark are taken off the map first (fcr_c5, 2026-12-10: a wild fire-hawk
+                         downed by the burn beyond the old band stopped the advance), the site's colonists wait in
+                         validation's sealed shelter. Otherwise UNMEASURED, never a verdict on the mod.
+    success              the spark burns at hour 1 (it takes hold); a front FLANK_WIDTH wide by FRONT_HOURS (a single spot
+                         becomes a front the same day); the burn runs downwind: the head's travel downwind is at least
+                         DOWNWIND_RATIO times the burn's backing upwind, read at the last hour whose backing has not met
+                         the upwind map edge (downwind()); a scorched trail of black cells stands behind the front at the
+                         end; a blind judge reads a grass fire that has become a downwind front (read beside the run on
+                         the manifest's captures, its answer a row component of its own).
+    forbidden            a fire Ignition's edge did not light (no Ignition burn record at two successive hourly reads:
+                         ungoverned()); a new Player.log error line. The burning or black share of open ground is
+                         recorded in the manifest only: 0.3.0 dropped the never-a-flood clause from this bar
+                         (sc_burn_line_walks decides the burned share).
+    end                  one game day, or the head at the corridor's east end. Reads every hour, captures at CAPTURE_HOURS
+                         and at the end.
+    planted              PYRE_PLANT_FCR_VANILLA_FIRE=1: the same pass with Ignition's moving fire off, so vanilla's own
+                         spread (no wind, no edge) burns the spark: a state known bad for a bar that says the fire runs
+                         downwind on Ignition's fire. The verdict must read FAIL.
 
 Run (the pyrelands tier, a free game, python.exe, the bridge env of that game):
     python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_catches_and_runs
-The 0.1.0 reading (taken: take 6, 2026-11-27; no further take is made, Conductor's ruling): on the mod/Pyrelands/v0.1.0
-build the same chain with PYRE_FCR_TAKE_010=1 runs one pass, no Fire pace set, writes READING_010 and judges nothing.
 Offline: python3 src/RimMandrake/Pyrelands/selftest_pyrelands_fire_catches.py
 """
 import datetime
@@ -57,7 +58,11 @@ HEAL_REACH = 5                          # RM_BurnKernel.HealReach: the front's g
 CARRY_REACH = 2                         # RM_BurnKernel.WindCarryReach: a carry lights at most 2 cells on (the selftest
                                         # reads it); a heal or a flank lights one cell beside the carry's target
 FRONT_HOURS = 24                        # bar: "on the day it is lit it is a front" (selftest_pyrelands_fire_pace.FRONT_HOURS)
-SHARE_MAX = 0.5                         # bar "never a flood": the decider's "burned share of open ground at or under half"
+DOWNWIND_RATIO = 2.0                    # bar "a downwind front": the head goes at least twice as far downwind as the burn
+                                        # backs upwind. Ignition's travel (RM_FireEdgeKernel.TravelTicks) at the scene's
+                                        # forced wind (strength 4, PyrelandsFireFront.SetFrontWindForTest) is about 6 times
+                                        # faster straight downwind than straight upwind at any dryness (the selftest
+                                        # recomputes it); vanilla's own spread has no wind, about 1 (the planted reading)
 COVER_MIN = 0.70                        # the lowest cover T_FIRE_PACE_MODEL_OFFLINE reads: the live corridor stays inside it
 DAY_REACH = 150                         # MEASURED: the model's worst day-one head at the slider's high end (250) is 134
                                         # cells (blobbed maps; 113 at the default 200); the selftest re-measures it
@@ -68,14 +73,15 @@ ROW_STEP = 10                           # candidate spark rows, every 10 cells, 
 FUEL_ROWS = 50                          # map rows per jawa/list_things read of the plants (live 2026-11-27: 5 reads, 2.8 s)
 FUEL_LIMIT = (DAY_REACH + 1) * FUEL_ROWS      # one plant a cell at most: a read never truncates (isCompleteList is checked too)
 CAPTURE_HOURS = (1, 6, 12, 24)          # one capture of the burn per quarter day, and the hour-1 spark
-SHOT_PX = 1500                          # a capture's long side at most (the agents' image limit)
+SHOT_PX = 1500                          # a capture's long side at most (the agents' image limit), above PPC_FLOOR
+PPC_FLOOR = 10                          # MEASURED: the game will not zoom out past about 8.3 px per cell (fcr_c4, 2026-12-10:
+                                        # a 6 px/cell ask of the whole corridor read 8.3 twice and stopped the burn at hour
+                                        # 10); a wider burn is shot at this floor in bands and stitched (play_zoom.shoot)
 PLAY_PPC = 64                           # validation.R6_PLAY_PPC, the cap
 HOLD_OFF = {"burnLineEnabled": True, "fireClockEnabled": False, "fireHawkSpreadEnabled": False,   # RM_PyrelandsSettings
             "scorchFruitEnabled": False}                    # fields, in 0.1.0 and now; the stage's isolation (register())
-TAKE_ENV = "PYRE_FCR_TAKE_010"
-PLANT_SLOW_ENV = "PYRE_PLANT_FCR_SHIPPED_AT_MIN"   # planted fault: the shipped pass burns at PACE_MIN, as 0.1.0 did (verdict FAIL)
+PLANT_VANILLA_ENV = "PYRE_PLANT_FCR_VANILLA_FIRE"   # planted: Ignition's moving fire off, vanilla's spread burns (FAIL)
 OUT_ENV = "RM_FCR_DIR"
-READING_010 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fire_catches_010_reading.json")
 KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "Kernel", "RM_BurnKernel.cs")
 IGN_KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Ignition", "Source", "Kernel", "RM_MovingFireKernel.cs")
 
@@ -100,10 +106,8 @@ def ignition_const(name, path=IGN_KERNEL):
     return float(m.group(1)) if m else None
 
 
-# Ignition 0.2.0 Fire pace bounds (RM_MovingFireKernel.cs): MinFirePace (0.25) is the slow baseline,
-# DefaultFirePace (1.0) is the shipped default.
+# Ignition's shipped Fire pace (RM_MovingFireKernel.cs DefaultFirePace): the pace the pass runs at, read back from the game
 PACE_DEFAULT = ignition_const("DefaultFirePace")
-PACE_MIN = ignition_const("MinFirePace")
 
 
 def _pace_eq(got, want):
@@ -208,18 +212,30 @@ def flood(cells, start, bearing, keep=None, alone=False):
     return seen
 
 
-def unreached(read, spark, bearing):
-    """Pure. Burning or black cells that no chain of carry steps reaches from the spark: a fire no carry lit (vanilla's own
-    spread, a stray). MapComponent_BurnLine.CarriedAt stamps the SOURCE of a carry (WindCarriedFire.Carry -> MarkCarried
-    of the fire that carries), so a cell's carriedAt cannot say what lit it; where it lies can."""
-    cells = set(read["burned"]) | set((f[0], f[1]) for f in read["fires"])
-    return sorted(cells - flood(cells, spark, bearing))
+def back(cells, spark, bearing):
+    """Pure. How far upwind of the spark the burn has backed: the furthest upwind along-wind distance (0 for none)."""
+    return max([0.0] + [-along_across(c, spark, bearing)[0] for c in cells])
+
+
+def downwind(hourly, spark, bearing, room):
+    """Pure. -> (hour, head, back) at the last hourly read whose upwind backing is still short of the upwind map edge
+    (back < room - 1: room is the cells between the spark and that edge), so the map edge never caps the backing that the
+    head is compared with; None when no read holds a burning or black cell short of the edge."""
+    out = None
+    for h, r in hourly:
+        cells = set(r["burned"]) | set((f[0], f[1]) for f in r["fires"])
+        if not cells:
+            continue
+        bk = back(cells, spark, bearing)
+        if bk < room - 1:
+            out = (h, round(head(cells, spark, bearing), 1), round(bk, 1))
+    return out
 
 
 def ungoverned(hourly):
-    """Pure. hourly: [(hour, parse_burn read)]. Cells burning with carriedAt -1 at two successive reads: a fire the wind does
-    not carry (every governed fire carries once, at most CarryTicks + CarryExtraTicks after it is lit, under an hour at
-    the slider's low end; the selftest reads it), so it spreads by vanilla's rule."""
+    """Pure. hourly: [(hour, parse_burn read)]. Cells burning with no Ignition burn record (the probe's third field,
+    PyrelandsIgnitionBridge.BurnTickFromIgnition, -1) at two successive reads: a fire Ignition's edge did not light, so it
+    burns by another rule than Ignition's fire (a fire Ignition lights is recorded at once)."""
     out, prev = set(), set()
     for _, r in hourly:
         now = set((f[0], f[1]) for f in r["fires"] if f[2] < 0)
@@ -296,10 +312,10 @@ def opportunity(corr, weathers, walk=None, need=DAY_REACH):
     return True, "%d of %d opportunity checks hold" % (len(rows), len(rows)), rows
 
 
-def verdict(hourly, spark, bearing, baseline, judge=None):
-    """Pure. hourly: [(hour, parse_burn read)] in hour order, the last at the end (day or edge); baseline: the same
-    session's pace-PACE_MIN pass {"head", "pace" (the setting read back from the game), "spark"}. -> rows, each with its
-    worst value, its limit and its case count; "ok" None is UNMEASURED (a reading the run could not have)."""
+def verdict(hourly, spark, bearing, room):
+    """Pure. hourly: [(hour, parse_burn read)] in hour order, the last at the end (day or edge); room: cells from the spark
+    to the upwind map edge. -> rows, each with its worst value, its limit and its case count; "ok" None is UNMEASURED (a
+    reading the run could not have). The blind judge's reading is a row component of its own, read beside the run."""
     rows = []
 
     def row(name, ok, worst, limit, cases):
@@ -315,43 +331,18 @@ def verdict(hourly, spark, bearing, baseline, judge=None):
             break
     row("a front FlankWidth wide by hour %d" % FRONT_HOURS, front_h is not None and front_h <= FRONT_HOURS,
         front_h, "<= %d h, width >= %d" % (FRONT_HOURS, FLANK_WIDTH), len(hourly))
+    dw = downwind(hourly, spark, bearing, room)
+    row("the burn runs downwind (head over upwind backing)", None if dw is None else dw[1] >= DOWNWIND_RATIO * max(dw[2], 1.0),
+        None if dw is None else {"hour": dw[0], "head": dw[1], "back": dw[2]},
+        ">= %g x max(back, 1), at the last read whose backing is short of the upwind edge (%d cells)%s" % (
+            DOWNWIND_RATIO, room, "" if dw else "; owed: no read short of the edge"), len(hourly))
     last = hourly[-1][1] if hourly else None
-    hd = round(head(set(last["burned"]) | set((f[0], f[1]) for f in last["fires"]), spark, bearing), 1) if last else None
-    b = baseline or {}
-    old = b.get("head")
-    # the head is compared only with a baseline the game ran at PACE_MIN from this very spark; any other is no reading
-    off = ("no pace-%s pass" % PACE_MIN if not baseline else "the pace-%s pass read no head" % PACE_MIN if old is None
-           else "the pace-%s pass ran at pace %r" % (PACE_MIN, b.get("pace")) if not _pace_eq(b.get("pace"), PACE_MIN)
-           else "the pace-%s pass lit %r, not %r" % (PACE_MIN, b.get("spark"), spark)
-           if tuple(b.get("spark") or ()) != tuple(spark or ()) else None)
-    row("the day-end head beats the same-session pace-%s head" % PACE_MIN, None if off or hd is None else hd > old, hd,
-        "owed: %s" % off if off else "> %s (pace %s, same session, same site, same spark)" % (old, PACE_MIN), 1)
-    worst_share = max([share(r) for _, r in hourly] or [0.0])
-    row("burning or black share of open ground", bool(hourly) and worst_share <= SHARE_MAX, round(worst_share, 4),
-        "<= %.2f" % SHARE_MAX, len(hourly))
-    stray = sorted(set(c for _, r in hourly for c in unreached(r, spark, bearing)))
-    row("fire on a cell no carry reached", not stray and bool(hourly), len(stray), "== 0 (first %r)" % stray[:3], len(hourly))
+    black = sorted(set(last["burned"]) - set((f[0], f[1]) for f in last["fires"])) if last else []
+    row("a scorched trail behind the front at the end", bool(black), len(black), "> 0 black cells", 1)
     free = ungoverned(hourly)
-    row("a fire the wind does not carry", not free and bool(hourly), len(free), "== 0 (first %r)" % free[:3], len(hourly))
-    row("a blind judge reads a walking line", judge, judge, "True (judge on the manifest's captures)", 1)
+    row("a fire Ignition's edge did not light", not free and bool(hourly), len(free), "== 0 (first %r)" % free[:3],
+        len(hourly))
     return rows
-
-
-def cross_check(baseline, reading_010):
-    """Pure. The ruling's one cross-check: the current build's pace-PACE_MIN head against the 0.1.0 build's head (take 6,
-    READING_010). A record only, never a verdict row."""
-    b, r = baseline or {}, reading_010 or {}
-    pm, old = b.get("head"), r.get("head")
-    if pm is None or old is None:
-        return {"measured": False, "pace_min_head": pm, "head_010": old, "diff": None,
-                "why": "cross-check not measured: %s" % ("no pace-%s head" % PACE_MIN if pm is None else
-                                                         "no 0.1.0 reading (%s)" % READING_010)}
-    same = tuple(b.get("spark") or ()) == tuple(r.get("spark") or ())
-    return {"measured": True, "pace_min_head": pm, "head_010": old, "diff": round(pm - old, 1), "same_spark": same,
-            "spark": b.get("spark"), "spark_010": r.get("spark"),
-            "why": "pace-%s head %s on the current build, 0.1.0 head %s, difference %+.1f (%s)" % (
-                PACE_MIN, pm, old, pm - old, "same spark" if same else "spark %r against 0.1.0's %r" % (
-                    b.get("spark"), r.get("spark")))}
 
 
 def end_reached(hour, read, spark, bearing, edge):
@@ -373,8 +364,9 @@ def shot_rect(cells, size, pad=5):
 
 
 def shot_ppc(rect):
-    """Pure. Pixels per cell so the capture's long side stays at or under SHOT_PX, at most play zoom, at least 4."""
-    return max(4, min(PLAY_PPC, SHOT_PX // max(rect[2], rect[3])))
+    """Pure. Pixels per cell so the capture's long side stays at or under SHOT_PX, at most play zoom, at least PPC_FLOOR
+    (a wider burn is shot in bands at the floor and stitched by play_zoom.shoot)."""
+    return max(PPC_FLOOR, min(PLAY_PPC, SHOT_PX // max(rect[2], rect[3])))
 
 
 def error_lines(lines):
@@ -397,14 +389,6 @@ def write_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, default=str)
     return path
-
-
-def load_reading(path=None):
-    try:
-        with open(path or READING_010, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return None
 
 
 def register(suite, V):
@@ -457,9 +441,9 @@ def register(suite, V):
             V._unmeasured(t, "could not stage Ignition wind %d (compass %d): %r" % (IGN_BEARING, BEARING, wind))
         return wind
 
-    def stage(t, p, pace=None, row=None):
-        """One pass's stage into p: a fresh load of the registered site, the spark row picked (row: forced to the row the
-        baseline lit, the same site's same cell), the corridor grown if thin. pace None: leave firePace untouched."""
+    def stage(t, p, pace, moving=True, row=None):
+        """The pass's stage into p: a fresh load of the registered site, the spark row picked (row: forced to that row), the
+        corridor grown if thin, Ignition at `pace` with moving fire `moving` (False only for the planted reading)."""
         if V._live(t):
             mid, why = V._load_registered_site(t)   # the contract: a fresh map
             if mid is None:
@@ -470,7 +454,7 @@ def register(suite, V):
         # one spark: the biome's other fire sources held off for the run (the fire clock's fronts and scar arc, the
         # fire hawks' twigs, scorch fruit), while Ignition's wind and moving fire stay on at the asked firePace
         V._set(t, HOLD_OFF)
-        V._set_ignition(t, dict(windEnabled=True, movingFireEnabled=True, **({} if pace is None else {"firePace": pace})))
+        V._set_ignition(t, dict(windEnabled=True, movingFireEnabled=bool(moving), firePace=pace))
         wind = hold_wind(t)
         size = V._map_size(t) if V._live(t) else (250, 250)
         if V._live(t) and callable(getattr(t, "_clear_pawns", None)):
@@ -479,7 +463,10 @@ def register(suite, V):
             # baseline's row taken, each UNMEASURED. In both passes the wild
             # animals in the corridors' band are taken off the map first (suite._clear_pawns: never the site's colonists); the
             # fire's spread over plants is the claim, not the animals.
-            p["clearedPawns"] = t._clear_pawns(V._rs((SPARK_X, 0, min(DAY_REACH + 1, size[0] - SPARK_X), size[1])))
+            # SITE (Pyrelands 0.3.0 visit 1, fcr_c5, 2026-12-10): Ignition's shipped pace runs the head to the corridor's
+            # east end in about 10 hours, past DAY_REACH, and a wild fire-hawk downed beyond the old band stopped the
+            # advance at hour 9 (safe_advance: downed). Every wild animal east of the spark is taken off the map.
+            p["clearedPawns"] = t._clear_pawns(V._rs((SPARK_X, 0, size[0] - SPARK_X, size[1])))
         if V._live(t):
             # SITE (Pyrelands 0.3.0 visit 1, 2026-12-10, ArchBig, the rebuilt registered site v030): 19 spark rows, 0
             # clean (fire_catches_2..4): the site's own colonists, whom _clear_pawns never takes, stood in the corridors'
@@ -596,15 +583,14 @@ def register(suite, V):
             r["burned"] -= pre["burned"]
             hourly.append((hour, r))
             weathers.append(weather(t))
-            print("[fcr-check] hour %d: fires %d, burned %d, head %.1f, width %d, share %.4f, unreached %d" % (
-                hour, len(r["fires"]), len(r["burned"]), head(r["burned"] | set((f[0], f[1]) for f in r["fires"]), spark,
-                                                               BEARING),
-                front_width([(f[0], f[1]) for f in r["fires"]], BEARING), share(r), len(unreached(r, spark, BEARING))),
-                flush=True)
             cells = r["burned"] | set((f[0], f[1]) for f in r["fires"])
-            print("[fcr-check] hour %d: the head cell %s, unreached %s, tick %d" % (
+            print("[fcr-check] hour %d: fires %d, burned %d, head %.1f, back %.1f, width %d, share %.4f, unrecorded %d" % (
+                hour, len(r["fires"]), len(r["burned"]), head(cells, spark, BEARING), back(cells, spark, BEARING),
+                front_width([(f[0], f[1]) for f in r["fires"]], BEARING), share(r),
+                sum(1 for f in r["fires"] if f[2] < 0)), flush=True)
+            print("[fcr-check] hour %d: the head cell %s, the back cell %s, tick %d" % (
                 hour, max(cells, key=lambda c: along_across(c, spark, BEARING)[0]) if cells else None,
-                unreached(r, spark, BEARING)[:4], r["tick"]), flush=True)
+                min(cells, key=lambda c: along_across(c, spark, BEARING)[0]) if cells else None, r["tick"]), flush=True)
             done = end_reached(hour, r, spark, BEARING, p["edge"])
             if shoot and (hour in CAPTURE_HOURS or done):
                 rect = shot_rect(r["burned"] | set((f[0], f[1]) for f in r["fires"]), p["size"])
@@ -625,63 +611,20 @@ def register(suite, V):
     def fire_catches_and_runs(t):
         state.clear()
         state["dir"] = out_dir()
-        take = bool(os.environ.get(TAKE_ENV))
-        base = None
+        vanilla = os.environ.get(PLANT_VANILLA_ENV) == "1"
         try:
-            if not take:
-                # the baseline (Conductor's ruling 2026-11-27 5:28 AM PST; restated onto Ignition's MinFirePace):
-                # read on this build at RM_MovingFireKernel.MinFirePace in this game session on this site, before the
-                # shipped pass; the reload between the passes puts the map back, the settings stay the game's
-                base = state["baseline"] = {"head": None, "pace": None, "spark": None, "hours": 0, "ended": None,
-                                            "valid": None, "why": "the pace-%s pass did not run" % PACE_MIN}
-                bp = state["base_pass"] = {}
-                with V._comp(t, "fire_catches_baseline"):
-                    if PACE_MIN is None:
-                        V._unmeasured(t, "MinFirePace unreadable in %s" % IGN_KERNEL)
-                    stage(t, bp, pace=PACE_MIN)
-                    base["spark"] = bp["spark"]
-                    base["pace"] = pace_read(t) if V._live(t) else PACE_MIN
-                    print("[fcr-check] baseline: firePace read back %r (asked %s)" % (base["pace"], PACE_MIN), flush=True)
-                    if not _pace_eq(base["pace"], PACE_MIN):
-                        V._unmeasured(t, "the game reads firePace %r, not the pace-%s asked: no baseline"
-                                      % (base["pace"], PACE_MIN))
-                    burn(t, bp, shoot=False)
-                    base["hours"], base["ended"] = len(bp.get("hourly", ())), bp.get("ended")
-                    if V._live(t):
-                        if not bp.get("ended"):
-                            V._unmeasured(t, "the pace-%s burn stopped at hour %d, before its end: no baseline"
-                                          % (PACE_MIN, len(bp["hourly"])))
-                        ok, why, _ = opportunity(bp["corr"], bp["weathers"], bp.get("walk"), bp.get("need", DAY_REACH))
-                        base["valid"], base["why"] = ok, why
-                        if not ok:
-                            V._unmeasured(t, "the pace-%s pass: %s" % (PACE_MIN, why))
-                        h1 = dict(bp["hourly"]).get(1)
-                        if not (h1 and h1["fires"]):
-                            base["why"] = "the pace-%s spark did not burn at hour 1" % PACE_MIN
-                            V._unmeasured(t, base["why"])
-                        last = bp["hourly"][-1][1]
-                        base["head"] = round(head(last["burned"] | set((f[0], f[1]) for f in last["fires"]), bp["spark"],
-                                                  BEARING), 1)
-                        print("[fcr-check] baseline: pace %s head %.1f at %r, %d hours (cases 1)" % (
-                            PACE_MIN, base["head"], bp["spark"], base["hours"]), flush=True)
-                V._independent(t)
-                with V._comp(t, "fire_catches_baseline_log"):
-                    if V._live(t):
-                        lines = V._log_since(t, bp.get("mark"))
-                        errs = error_lines(lines)
-                        print("[fcr-check] baseline error lines: %d (limit 0) of %d lines read"
-                              % (len(errs), len(lines)), flush=True)
-                        if errs:
-                            V._fail("%d new baseline error line(s) in the log: %r" % (len(errs), errs[:2]))
-                V._independent(t)
             with V._comp(t, "fire_catches_stage"):
-                slow = os.environ.get(PLANT_SLOW_ENV) == "1"
-                if slow:
-                    if PACE_MIN is None:
-                        V._unmeasured(t, "MinFirePace unreadable in %s" % IGN_KERNEL)
-                    V._note(t, "PLANTED FAULT", "%s=1: the shipped pass burns at pace %s, the slow baseline" % (PLANT_SLOW_ENV, PACE_MIN))
-                stage(t, state, pace=None if take else (PACE_MIN if slow else PACE_DEFAULT),
-                      row=(base or {}).get("spark", [None, None])[1] if (base or {}).get("spark") else None)
+                if PACE_DEFAULT is None:
+                    V._unmeasured(t, "DefaultFirePace unreadable in %s" % IGN_KERNEL)
+                if vanilla:
+                    V._note(t, "PLANTED FAULT", "%s=1: Ignition's moving fire off for the pass, vanilla's own spread burns "
+                                                "the spark" % PLANT_VANILLA_ENV)
+                stage(t, state, PACE_DEFAULT, moving=not vanilla)
+                state["pace"] = pace_read(t) if V._live(t) else PACE_DEFAULT
+                print("[fcr-check] firePace read back %r (asked %s), moving fire %s" % (state["pace"], PACE_DEFAULT,
+                                                                                      not vanilla), flush=True)
+                if not _pace_eq(state["pace"], PACE_DEFAULT):
+                    V._unmeasured(t, "the game reads firePace %r, not the shipped %s" % (state["pace"], PACE_DEFAULT))
             V._independent(t)
             with V._comp(t, "fire_catches_burn"):
                 burn(t, state)
@@ -692,54 +635,46 @@ def register(suite, V):
                         V._unmeasured(t, "no burn to judge: the stage set no spark row")
                     spark = state["spark"]
                     if not state.get("ended"):   # a burn cut short (an UNMEASURED read or capture) is no reading and no verdict
-                        V._unmeasured(t, "the burn stopped at hour %d, before its end (a day or the edge): no %s" % (
-                            len(state["hourly"]), "0.1.0 reading" if take else "verdict"))
-                    ok, why, orows = opportunity(state["corr"], state["weathers"], state.get("walk"), state.get("need", DAY_REACH))
-                    last = state["hourly"][-1][1] if state["hourly"] else None
-                    hd = head(last["burned"] | set((f[0], f[1]) for f in last["fires"]), spark, BEARING) if last else None
-                    man = {"scene": "sc_fire_catches_and_runs", "spark": spark, "corridor": state["corr"], "valid": ok, "why": why,
-                           "opportunity": orows, "planted": state.get("planted"), "walk": state.get("walk"), "shots": state["shots"], "head": hd,
-                           "hours": len(state["hourly"]), "taken010": take}
-                    if take:
-                        if ok and hd is not None:
-                            write_json(READING_010, {"head": round(hd, 1), "hours": len(state["hourly"]), "spark": spark,
-                                                     "tag": "mod/Pyrelands/v0.1.0", "taken": datetime.datetime.now().isoformat()})
-                        write_json(os.path.join(state["dir"], "manifest.json"), man)
-                        V._note(t, "0.1.0 reading taken (no verdict)", {"head": hd, "valid": ok, "why": why})
-                        if not ok:
-                            V._unmeasured(t, "0.1.0 reading not taken: " + why)
-                    else:   # no return here: the error-line row runs in take mode too
-                        rows = verdict(state["hourly"], spark, BEARING, base)
-                        cc = cross_check(base, load_reading())
-                        man.update(rows=rows, baseline=base, cross_check=cc)
-                        state["manifest"] = write_json(os.path.join(state["dir"], "manifest.json"), man)
-                        for r in orows + rows:
-                            print("[fcr-check] %s: %s worst=%r limit=%s cases=%d" % (
-                                r["check"], {True: "ok", False: "NOT", None: "UNMEASURED"}[r["ok"]], r["worst"], r["limit"], r["cases"]),
-                                flush=True)
-                        print("[fcr-check] cross-check (a record, no verdict): %s" % cc["why"], flush=True)
-                        if hd is not None and base.get("head") is not None:
-                            print("[fcr-check] shipped head %.1f against the pace-%s head %.1f: margin %+.1f (limit > 0, cases 1)" % (
-                                hd, PACE_MIN, base["head"], hd - base["head"]), flush=True)
-                        V._note(t, "the burn's reads, the captures, the manifest", {"manifest": state["manifest"], "why": why})
-                        if not ok:
-                            V._unmeasured(t, why)
-                        bad = [r for r in rows if r["ok"] is False]
-                        if bad:
-                            V._fail("; ".join("%s %r (limit %s)" % (r["check"], r["worst"], r["limit"]) for r in bad))
-                        if any(r["ok"] is None for r in rows):
-                            V._unmeasured(t, "owed: %s" % ", ".join(r["check"] for r in rows if r["ok"] is None))
+                        V._unmeasured(t, "the burn stopped at hour %d, before its end (a day or the edge): no verdict"
+                                      % len(state["hourly"]))
+                    ok, why, orows = opportunity(state["corr"], state["weathers"], state.get("walk"),
+                                                 state.get("need", DAY_REACH))
+                    room = spark[0]   # the east wind's upwind map edge is x = 0
+                    rows = verdict(state["hourly"], spark, BEARING, room)
+                    hb = [(h, round(head(r["burned"] | set((f[0], f[1]) for f in r["fires"]), spark, BEARING), 1),
+                           round(back(r["burned"] | set((f[0], f[1]) for f in r["fires"]), spark, BEARING), 1))
+                          for h, r in state["hourly"]]
+                    man = {"scene": "sc_fire_catches_and_runs", "spark": spark, "corridor": state["corr"], "valid": ok,
+                           "why": why, "opportunity": orows, "planted": state.get("planted"), "walk": state.get("walk"),
+                           "shots": state["shots"], "head": hb[-1][1] if hb else None, "hours": len(state["hourly"]),
+                           "pace": state.get("pace"), "planted_fault": PLANT_VANILLA_ENV if vanilla else None,
+                           "rows": rows, "share_by_hour": [(h, round(share(r), 4)) for h, r in state["hourly"]],
+                           "head_back_by_hour": hb}
+                    state["manifest"] = write_json(os.path.join(state["dir"], "manifest.json"), man)
+                    for r in orows + rows:
+                        print("[fcr-check] %s: %s worst=%r limit=%s cases=%d" % (
+                            r["check"], {True: "ok", False: "NOT", None: "UNMEASURED"}[r["ok"]], r["worst"], r["limit"],
+                            r["cases"]), flush=True)
+                    V._note(t, "the burn's reads, the captures, the manifest", {"manifest": state["manifest"], "why": why})
+                    if not ok:
+                        V._unmeasured(t, why)
+                    bad = [r for r in rows if r["ok"] is False]
+                    if bad:
+                        V._fail("; ".join("%s %r (limit %s)" % (r["check"], r["worst"], r["limit"]) for r in bad))
+                    if any(r["ok"] is None for r in rows):
+                        V._unmeasured(t, "owed: %s" % ", ".join(r["check"] for r in rows if r["ok"] is None))
             V._independent(t)
             with V._comp(t, "fire_catches_no_error_line"):
                 lines = V._log_since(t, state.get("mark"))
                 if V._live(t):
                     errs = error_lines(lines)
-                    print("[fcr-check] shipped error lines: %d (limit 0) of %d lines read"
-                          % (len(errs), len(lines)), flush=True)
+                    print("[fcr-check] error lines: %d (limit 0) of %d lines read" % (len(errs), len(lines)), flush=True)
                     if errs:
                         V._fail("%d new error line(s) in the log: %r" % (len(errs), errs[:2]))
         finally:
             if V._live(t):
+                if vanilla:   # the planted reading turned Ignition's moving fire off: the next chain gets the shipped switch
+                    V._set_ignition(t, {"movingFireEnabled": True})
                 sc = getattr(V, "_session_call", None)
                 try:
                     if callable(sc):
