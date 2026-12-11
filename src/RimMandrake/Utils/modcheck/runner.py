@@ -35,6 +35,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _UTILS = os.path.dirname(_HERE)
 if _UTILS not in sys.path:
     sys.path.insert(0, _UTILS)
+import time_budget  # noqa: E402  (the one home of the bridge call limit)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(_UTILS)))
 RIMFLOW_CLI = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "cli.py")
@@ -111,7 +112,7 @@ def ensure_playing_map(dry_run=False, _client=None, _starter=None, _gate=None, _
             if _client is None:
                 import rimbridge_client as rb
                 host, port, token = rb.resolve_endpoint()
-                c = rb.RimBridge(host=host, port=port, token=token, timeout=30.0)
+                c = rb.RimBridge(host=host, port=port, token=token)
                 c.connect()
                 # kept only once connected: a client kept after a failed connect() answered every retry "never connected",
                 # hiding the first, real error (live 2026-11-13: "cannot reach the bridge from WSL" became 240 s of that)
@@ -213,7 +214,7 @@ def verify_loaded_list(package_ids, keep, _client=None, _config_path=None, _root
         if _client is None:
             import rimbridge_client as rb
             host, port, token = rb.resolve_endpoint()
-            _client = rb.RimBridge(host=host, port=port, token=token, timeout=60.0)
+            _client = rb.RimBridge(host=host, port=port, token=token)
             _client.connect()
         running = live_def_check.running_ids(_rb_call(_client, "jawa/running_mods", {"details": False, "assembly": ""}))
         alias = live_def_check.aliases()
@@ -388,7 +389,7 @@ def ensure_live_colony(rec, _client=None, _patience_s=RESTORE_PATIENCE_S, _sleep
     if _client is None:
         import rimbridge_client as rb
         host, port, token = rb.resolve_endpoint()
-        _client = rb.RimBridge(host=host, port=port, token=token, timeout=320.0)
+        _client = rb.RimBridge(host=host, port=port, token=token)
         _client.connect()
     n, dead = _colonists(_client)
     rec["colony"] = {"live": n}
@@ -434,7 +435,7 @@ def ensure_test_profile(_client=None):
         if _client is None:
             import rimbridge_client as rb
             host, port, token = rb.resolve_endpoint()
-            _client = rb.RimBridge(host=host, port=port, token=token, timeout=30.0)
+            _client = rb.RimBridge(host=host, port=port, token=token)
             _client.connect()
         r = _client.call("jawa/companion_handshake", {}) or {}
         if isinstance(r, dict) and r.get("content"):
@@ -984,7 +985,7 @@ def _hold_site(session, tx, expected_ids):
 
 
 DEAD_PROBLEM = "dead colonists:"      # helpers.assert_bland's own words
-START_MAP_TIMEOUT_S = 320.0           # one start_debug_game_ready call (timeoutMs 280000); ensure_live_colony's own value
+START_MAP_TIMEOUT_S = 280.0 + time_budget.BRIDGE_CALL_S   # start_debug_game_ready (timeoutMs 280000): its own wait, then one call limit
 
 
 def reload_spoiled_site(hold, dead_before, reload):

@@ -47,7 +47,7 @@ def main(argv):
     # System.InvalidCastException "Object must implement IConvertible" and comes
     # back success:False).
     try:
-        with RimBridge(host=host, port=port, token=token, timeout=45.0) as br:
+        with RimBridge(host=host, port=port, token=token) as br:
             res = br.call("jawa/get_defs", {"defs": "BiomeDef/%s" % defname})
     except Exception as ex:                                   # noqa: BLE001
         _err("bridge call failed: %s" % ex)

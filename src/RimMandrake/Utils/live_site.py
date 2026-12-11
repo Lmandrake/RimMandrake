@@ -154,7 +154,7 @@ def check_load(a):
     if not a.needs and not a.without:
         return None
     import live_def_check
-    with connect(60) as rb:
+    with connect() as rb:
         running = live_def_check.running_ids(reply(rb.call("jawa/running_mods", {"details": False, "assembly": ""})))
     lines = load_gap(a.needs, a.without, running, live_def_check.aliases())
     if lines is None:
@@ -165,19 +165,20 @@ def check_load(a):
     return NOT_READY
 
 
-def connect(timeout):
+def connect(timeout=None):
+    """A client with the bridge's default call limit (time_budget.BRIDGE_CALL_S); `timeout` is only for a caller that must differ."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import rimbridge_client as rc
     host, port, token = rc.resolve_endpoint(None, None, None, None)
     if not token:
         raise RuntimeError("no bridge token")
-    return rc.RimBridge(host, port, token, timeout=timeout)
+    return rc.RimBridge(host, port, token) if timeout is None else rc.RimBridge(host, port, token, timeout=timeout)
 
 
 def biome_site(a):
     # 300 s: a timed-out mutation leaves an UNKNOWN-outcome marker that refuses every later write (the client's
     # guard), and Regenerate Current Map is the one call here slow enough to hit a short timeout.
-    with connect(300) as rb:
+    with connect() as rb:
         info = rb.call("jawa/map_info", {})
         if not isinstance(info, dict) or info.get("success") is False or info.get("tile") is None:
             print("NOT READY: no current map to make a site on (%s)" % str(info))
@@ -207,7 +208,7 @@ def biome_site(a):
             rb.call("rimworld/execute_debug_action", {"path": REGEN})
         except Exception as e:      # noqa: BLE001  the connection may drop while the map rebuilds
             print("regen call ended: %s" % str(e))
-    with connect(60) as rb:
+    with connect() as rb:
         if not wait_ready(rb, a.budget):
             print("NOT READY: no map %ds after %s" % (a.budget, REGEN))
             return NOT_READY
@@ -266,7 +267,7 @@ def load_save(a):
     params = {"saveName": a.save}
     if a.ignore_missing_mods:
         params["ignoreModCompatibility"] = True
-    with connect(120) as rb:
+    with connect() as rb:
         return rb.call("rimworld/load_game", params)
 
 
@@ -309,7 +310,7 @@ def load_past_retired(a, r):
     if not isinstance(r, dict) or r.get("code") != "save.missing_mods" or a.ignore_missing_mods:
         return r
     import live_def_check
-    with connect(60) as rb:
+    with connect() as rb:
         running = live_def_check.running_ids(reply(rb.call("jawa/running_mods", {"details": False, "assembly": ""})))
     retired, short = retired_gap(save_mod_ids(a.save), running, full_list_ids())
     if short is None:
@@ -321,7 +322,7 @@ def load_past_retired(a, r):
         return r
     print("site: %s records %d retired mod(s), on no list now; loading past them: %s"
           % (a.save, len(retired), ", ".join(retired)))
-    with connect(120) as rb:
+    with connect() as rb:
         return rb.call("rimworld/load_game", {"saveName": a.save, "ignoreModCompatibility": True})
 
 
@@ -399,7 +400,7 @@ def on_a_map(rb):
 
 
 def save_site(a):
-    with connect(60) as rb:
+    with connect() as rb:
         was_up = on_a_map(rb)
     offset = log_size()
     r = load_save(a)
@@ -413,7 +414,7 @@ def save_site(a):
         if rc != 0:
             print("NOT READY: the %s stager could not re-make %s (exit %s)" % (a.restage_with, a.save, rc))
             return NOT_READY
-        with connect(60) as rb:
+        with connect() as rb:
             was_up = on_a_map(rb)
         offset = log_size()
         r = load_save(a)
@@ -422,7 +423,7 @@ def save_site(a):
     if not isinstance(r, dict) or r.get("success") is False:
         print("NOT READY: load_game %s refused: %s" % (a.save, str(r)))
         return NOT_READY
-    with connect(60) as rb:
+    with connect() as rb:
         if was_up:
             from await_lifecycle import await_leaving
             if not await_leaving(_lc_call(rb), "playing", deadline_s=MENU_DEAD_S, poll_s=1.0,
@@ -448,7 +449,7 @@ def wait_state(rb, want, budget_s, step_s=2):
 
 
 def menu_site(a):
-    with connect(120) as rb:
+    with connect() as rb:
         try:        # first jawa/ contact: the companion arms its probes here, whatever this call answers
             info = rb.call("jawa/map_info", {})
         except Exception as e:      # noqa: BLE001  at the menu already there is no map to describe
@@ -467,12 +468,12 @@ def menu_site(a):
             return NOT_READY
         print("site: main menu reached; dwelling %ds" % a.menu_dwell)
         time.sleep(a.menu_dwell)
-    with connect(900) as rb:
+    with connect() as rb:
         try:
             rb.call("rimworld/start_debug_game_ready", {"timeoutMs": 900000, "readiness": "mapData", "pauseIfNeeded": True})
         except Exception as e:      # noqa: BLE001  the connection may drop while the map generates
             print("quicktest call ended: %s" % str(e))
-    with connect(60) as rb:
+    with connect() as rb:
         if not wait_ready(rb, a.budget):
             print("NOT READY: the quicktest after the menu dwell did not reach Playing with a map in %ds" % a.budget)
             return NOT_READY
@@ -484,7 +485,7 @@ def menu_site(a):
 def game_site(a):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from await_lifecycle import phase_of
-    with connect(120) as rb:
+    with connect() as rb:
         phase, ui = phase_of(_lc_call(rb))
         if phase == "loading":          # a load in flight finishes before it is judged: never start a game over it
             ok = wait_ready(rb, a.budget)
@@ -496,12 +497,12 @@ def game_site(a):
             print("NOT READY: the game reads %s (%s); no quicktest started" % (phase, str(ui)))
             return NOT_READY
         print("site: no map (%s); starting a quicktest" % phase)
-    with connect(900) as rb:
+    with connect() as rb:
         try:
             rb.call("rimworld/start_debug_game_ready", {"timeoutMs": 900000, "readiness": "mapData", "pauseIfNeeded": True})
         except Exception as e:      # noqa: BLE001  the connection may drop while the map generates
             print("quicktest call ended: %s" % str(e))
-    with connect(60) as rb:
+    with connect() as rb:
         if not wait_ready(rb, a.budget):
             print("NOT READY: the quicktest did not reach Playing with a map in %ds" % a.budget)
             return NOT_READY
@@ -597,7 +598,7 @@ def main(argv=None):
         else:
             rc = save_site(a) if a.save else biome_site(a)
         if rc == READY and a.powered:
-            with connect(60) as rb:
+            with connect() as rb:
                 rc = ensure_powered(rb)
         if rc == READY and a.stage_with:
             rc, line = run_scene_stager(stager_path(a.stage_with), a.max_ticks, a.max_seconds)

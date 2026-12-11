@@ -205,7 +205,7 @@ def main(argv=None):
     if a.live:
         import rimbridge_client as R
         h, p, t = R.resolve_endpoint()
-        rb = R.RimBridge(host=h, port=p, token=t, timeout=120.0)
+        rb = R.RimBridge(host=h, port=p, token=t)
         rb.connect()
     print("IKEE SWAP -- %s (save %s -> %s)\n" % ("LIVE" if a.live else "DRY RUN: nothing is called", a.save,
                                                  a.save_as or a.save))

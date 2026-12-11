@@ -145,7 +145,7 @@ def main(argv=None):
     log, code = [], 0
     host, port, token = resolve_endpoint()
     try:
-        with RimBridge(host, port, token, timeout=600.0) as rb:
+        with RimBridge(host, port, token) as rb:
             print(run(rb, a.apply, paths, log, a.source))
     except Stop as e:
         print("STOPPED, nothing saved: %s" % e)

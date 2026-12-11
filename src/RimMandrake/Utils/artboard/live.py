@@ -72,7 +72,7 @@ def _bridge():
     sys.path.insert(0, UTILS)
     import rimbridge_client as rb
     host, port, token = rb.resolve_endpoint()
-    s = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
+    s = rb.RimBridge(host=host, port=port, token=token)
     s.connect()
 
     def call(tool, **p):

@@ -143,7 +143,7 @@ def main():
         return 2
     gaps = 0
     try:
-        with RimBridge(host, port, token, timeout=120) as rb:
+        with RimBridge(host, port, token) as rb:
             print("\n%-16s %8s %8s %6s %6s  %s" % ("entry", "expected", "found", "held", "MayReq", "missing"))
             for e in entries:
                 pairs, sh, smr = expected(e, holds, active)

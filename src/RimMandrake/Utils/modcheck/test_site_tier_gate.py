@@ -78,7 +78,7 @@ def main(argv=None):
         from rimbridge_client import RimBridge, resolve_endpoint
         from biome_site import running_retired
         h, p, t = resolve_endpoint()
-        with RimBridge(h, p, t, timeout=60.0) as rb:
+        with RimBridge(h, p, t) as rb:
             running, _ = running_retired(lambda tool, **kw: rb.call(tool, kw))
         P = tier_gaps(running, a.site)          # an unresolvable tier raises here: BLIND too, never a traceback's exit 1
     except Exception as ex:  # noqa: BLE001 - a blind read is UNMEASURED, never a verdict

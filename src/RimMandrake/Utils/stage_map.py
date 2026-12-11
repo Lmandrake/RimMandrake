@@ -84,7 +84,7 @@ def connect():
     import rimbridge_client as rb
     h, p, tok = rb.resolve_endpoint()
     # budget: danger=a bridge call that never answers holds the make and its game; evidence=none seen, a hang guard; longest=8s (a save load, bridge split of prove_stage_map.py, 2026-11-24)
-    c = rb.RimBridge(host=h, port=p, token=tok, timeout=600)
+    c = rb.RimBridge(host=h, port=p, token=tok)
     c.connect()
     return c
 

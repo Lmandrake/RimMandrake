@@ -119,7 +119,7 @@ def main(argv=None):
         print(json.dumps({"status": "UNMEASURED", "evidence": "no bridge token -- is RimWorld up?"}))
         return 2
     calls = [(t, {}) for _ in range(a.reps) for t in (a.tool or DEFAULT_TOOLS)]
-    rb = RimBridge(host, port, token, timeout=60.0)
+    rb = RimBridge(host, port, token)
     with TimedTransport(rb, pipeline=False) as serial:
         pipe = TimedTransport(rb, pipeline=True)      # same socket: pipelining is per call_many
         res = check(serial, pipe, calls)

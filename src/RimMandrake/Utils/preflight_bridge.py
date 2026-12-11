@@ -624,7 +624,7 @@ def running_mods_snapshot():
     if not before or len(before) != 1 or not before[0][1]:
         raise RuntimeError('cannot identify exactly one running game and its start time')
     host, port, token = resolve_endpoint()
-    with RimBridge(host, port, token, timeout=60) as rb:
+    with RimBridge(host, port, token) as rb:
         result = rb.call('jawa/running_mods', {'assembly': '', 'details': False})
     after = win_processes()
     if before != after:

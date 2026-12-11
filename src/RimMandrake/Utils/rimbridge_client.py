@@ -106,6 +106,7 @@ import time
 import uuid
 
 import load_policy  # noqa: E402  (Utils/ is on sys.path above: the ONE deadline policy)
+import time_budget  # noqa: E402  (the one home of the call limit: BRIDGE_CALL_S)
 
 __all__ = ["RimBridge", "RimBridgeError", "discover_from_log", "DEFAULT_PLAYER_LOG"]
 
@@ -113,6 +114,11 @@ DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5174
 LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1)     # ArchBig and ArchSmall (game_instance.port: BASE_PORT + letter)
 DEFAULT_TOKEN = ""
+# A call waits for its answer up to time_budget.BRIDGE_CALL_S (a frozen game with an open socket). A game that is GONE is
+# found sooner by a reading, not by that limit: after this many seconds with no byte the client asks the process list
+# whether the game that owns its port still runs (RimBridge._peer_alive); a socket the game closed already ends the read.
+# budget: danger=a probe of the process list on every read; ends no work: a slice with no byte asks "is the game there?"
+LIVENESS_SLICE_S = 15.0
 
 # RM_GAME_LOGDIR names this machine's Player.log folder (game_paths, GAME_PATHS_REWIRE_ONE_ENV_PER_MACHINE); when it
 # is set it is the ONLY place looked, so a stale log of another Windows user never hands out a dead token
@@ -1171,10 +1177,10 @@ class RimBridge:
     interleaved frames.
     """
 
-    def __init__(self, host=DEFAULT_HOST, port=DEFAULT_PORT, token="",
-                 # budget: danger=a dead bridge holds its caller; never reached in the 14 days to 2026-11-24; no record of its
-                 # budget: run
-                 timeout=30.0, connect_timeout=5.0, client_name="rimbridge_client.py"):
+    def __init__(self, host=DEFAULT_HOST, port=DEFAULT_PORT, token="", timeout=time_budget.BRIDGE_CALL_S,
+                 # budget: danger=a port that never answers holds the connect; never reached in the 14 days to 2026-11-24; no
+                 # budget: record of its run
+                 connect_timeout=5.0, client_name="rimbridge_client.py"):
         self.host = host
         self.port = int(port)
         self.token = token or ""
@@ -1344,25 +1350,58 @@ class RimBridge:
 
     def _fill(self):
         dl = getattr(self, "_deadline", None)
-        left = dl.remaining() if dl is not None else self.timeout
-        if dl is not None and left <= 0:
-            self._timed_out(dl)
-        try:
-            self.sock.settimeout(left)
-            chunk = self.sock.recv(65536)
-        except socket.timeout as ex:
-            if dl is not None:
-                self._timed_out(dl, ex)
-            raise RimBridgeError(
-                "timed out after %ss waiting for the bridge; RimWorld may be in a "
-                "long event or the call may be frame-bound" % self.timeout) from ex
-        except OSError as ex:
-            self.close()
-            raise RimBridgeTransportError("bridge receive failed (%s); connection closed" % ex) from ex
+        while True:
+            left = dl.remaining() if dl is not None else self.timeout
+            if dl is not None and left <= 0:
+                self._timed_out(dl)
+            # Inside a request the read waits in slices: a slice that brings no byte asks whether the game process is
+            # still there, so a dead game is found in LIVENESS_SLICE_S and not at the call limit (BRIDGE_CALL_S).
+            sliced = dl is not None and left > LIVENESS_SLICE_S
+            try:
+                self.sock.settimeout(LIVENESS_SLICE_S if sliced else left)
+                chunk = self.sock.recv(65536)
+            except socket.timeout as ex:
+                if sliced:
+                    self._peer_gone_check()
+                    continue
+                if dl is not None:
+                    self._timed_out(dl, ex)
+                raise RimBridgeError(
+                    "timed out after %ss waiting for the bridge; RimWorld may be in a "
+                    "long event or the call may be frame-bound" % self.timeout) from ex
+            except OSError as ex:
+                self.close()
+                raise RimBridgeTransportError("bridge receive failed (%s); connection closed" % ex) from ex
+            break
         if not chunk:
             self.close()
             raise RimBridgeTransportError("bridge closed the connection")
         self.buf += chunk
+
+    def _peer_alive(self):
+        """The liveness reading: True/False when the process list says whether the game that owns this client's port is
+        running, None (UNKNOWN: keep waiting) when it cannot say (a remote host, a port of no instance, the list did not
+        answer, RIMBRIDGE_ALIVE_PROBE=off). Read-only."""
+        if os.environ.get("RIMBRIDGE_ALIVE_PROBE") == "off":
+            return None
+        try:
+            if self.host not in ("127.0.0.1", "localhost", "::1"):
+                return None
+            idx = self.port - DEFAULT_PORT
+            if not 0 <= idx < 26:
+                return None
+            import game_instance
+            return game_instance.running(chr(ord("a") + idx))
+        except Exception:  # noqa: BLE001 - Blind, InstanceError, a missing powershell: all read UNKNOWN, never DEAD
+            return None
+
+    def _peer_gone_check(self):
+        """No byte came for a slice: close and raise when the game for this port is measured gone."""
+        if self._peer_alive() is False:
+            self.close()
+            raise RimBridgeTransportError("bridge game process gone: no game is running for %s:%s and no byte came for "
+                                          "%.1f s; connection closed, any call in flight is INDETERMINATE"
+                                          % (self.host, self.port, LIVENESS_SLICE_S))
 
     def _timed_out(self, dl, cause=None, *, before_send=False):
         """The absolute call deadline passed. The message starts 'timed out' (call() and _request key on it) and
@@ -1584,12 +1623,18 @@ class RimBridge:
         crossed = None
         call_timeout = self.timeout
         server_ms = (params or {}).get("timeoutMs")
-        if (tool == "jawa/safe_advance" and (params or {}).get("action", "start") == "start"
-                and type(server_ms) is int and server_ms > 0 and call_timeout is not None):
-            call_timeout = max(call_timeout, server_ms / 1000 + self.connect_timeout)
+        # a tool that is not in SERVER_WAITS but is given timeoutMs (jawa/safe_advance start, rimworld/start_debug_game_ready)
+        # waits that long on its own wall budget: the call covers it and then one more call limit
+        waits_ms = (tool not in SERVER_WAITS and type(server_ms) is int and server_ms > 0
+                    and (tool != "jawa/safe_advance" or (params or {}).get("action", "start") == "start"))
+        if waits_ms and call_timeout is not None and server_ms / 1000 + self.connect_timeout > call_timeout:
+            call_timeout = server_ms / 1000 + max(self.timeout, self.connect_timeout)
         wait = server_wait_s(tool, params)
         if wait is not None and call_timeout is not None:
-            call_timeout = max(call_timeout, wait + self.connect_timeout)
+            # a limit that would cut the tool's own wait is raised to that wait plus one more call limit for the work after it
+            # (a read-back that waits on slow frames); a limit that already covers the wait and a connect is left as it was
+            if wait + self.connect_timeout > call_timeout:
+                call_timeout = wait + max(self.timeout, self.connect_timeout)
         if mutating:
             crossed = _driver_crossing(self.host)
             if crossed and not os.environ.get(CROSS_ENV):
@@ -1612,7 +1657,7 @@ class RimBridge:
                                         % (tool, max(left, 0), DEADLINE_ENV, os.environ.get(DEADLINE_ENV),
                                            DEADLINE_MIN_CALL_S, self.connect_timeout, DEADLINE_MARGIN_S))
                 call_timeout = room
-                if tool == "jawa/safe_advance" and type(server_ms) is int and server_ms > 0:
+                if waits_ms:
                     params = dict(params, timeoutMs=min(server_ms, max(1, int((room - self.connect_timeout) * 1000))))
                 if wait is not None and wait > room - self.connect_timeout:
                     # the game must give up before the clamped call does, or the cut leaves the UNKNOWN marker
@@ -1917,8 +1962,7 @@ def _main(argv=None):
     ap.add_argument("--port", type=int)
     ap.add_argument("--token")
     ap.add_argument("--log", dest="log_path", help="Player.log to scrape for port/token")
-    # budget: danger=a dead bridge holds its caller; never reached in the 14 days to 2026-11-24; no record of its run
-    ap.add_argument("--timeout", type=float, default=30.0)
+    ap.add_argument("--timeout", type=float, default=time_budget.BRIDGE_CALL_S)
     ap.add_argument("--list-tools", action="store_true")
     ap.add_argument("--call", metavar="TOOL")
     ap.add_argument("--json", dest="params", default="{}",

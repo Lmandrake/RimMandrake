@@ -71,7 +71,7 @@ def _read_ids(path):
 def _live_ids():
     from rimbridge_client import RimBridge, resolve_endpoint
     h, p, t = resolve_endpoint()
-    with RimBridge(h, p, t, timeout=120.0) as B:
+    with RimBridge(h, p, t) as B:
         r = B.call("jawa/running_mods", {"assembly": "", "details": False}, check=False) or {}
         if isinstance(r, dict) and r.get("content"):
             try:

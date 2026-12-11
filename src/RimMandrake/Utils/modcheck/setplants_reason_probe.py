@@ -56,7 +56,7 @@ def judge(res):
 
 def main():
     h, p, tok = rb.resolve_endpoint()
-    c = rb.RimBridge(host=h, port=p, token=tok, timeout=60.0)
+    c = rb.RimBridge(host=h, port=p, token=tok)
     try:
         c.connect()
     except Exception as e:                                      # noqa: BLE001

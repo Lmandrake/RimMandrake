@@ -41,6 +41,15 @@ CLASSES = {
         "evidence": "none measured of a hang; 10 to 28 s for one note at load 20 to 45 (2026-11-24)",
         "record": "the longest of 489 note steps of the Dispatcher's tick (tick_steps.jsonl, 2026-11-16 to 2026-11-24); one "
                   "step wrote 1 note; a note writes its event and lands nothing, and a replay reads the same ledger"},
+    "bridge_call": {
+        "s": 900, "longest_s": 60.001,
+        "danger": "a bridge call that never answers (a frozen game with its socket still open) holds its caller with no end",
+        "evidence": "a 30 s default cut a 50 s jawa/order_pawn and lost a whole test sheet (HARNESS_REPAIR_CAUSE_DE655A6A, "
+                    "2026-12-10); a dead game process or a closed socket is found by the liveness reading of the client, "
+                    "not by this number (rimbridge_client.LIVENESS_SLICE_S)",
+        "record": "the longest of 16607 answered calls of the bridge evidence log on Archmagi (bridge_calls.jsonl, "
+                  "2026-12-10 23:29Z to 2026-12-11 03:35Z): 60.001 s, a jawa/safe_advance on its own 60 s wait; no call "
+                  "of that window was cut"},
     "judge": {
         "s": 5400, "longest_s": 462,
         "danger": "a judge (LLM) call that never returns holds its caller with no end",
@@ -54,3 +63,4 @@ DEPLOY_S = CLASSES["deploy"]["s"]
 LAUNCH_S = CLASSES["launch"]["s"]
 RIMFLOW_S = CLASSES["rimflow"]["s"]
 JUDGE_S = CLASSES["judge"]["s"]
+BRIDGE_CALL_S = CLASSES["bridge_call"]["s"]

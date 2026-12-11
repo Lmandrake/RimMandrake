@@ -242,7 +242,7 @@ class LiveBridge(object):
             sys.path.insert(0, here)
         import rimbridge_client as rb  # noqa: E402
         host, port, token = rb.resolve_endpoint()
-        self.S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
+        self.S = rb.RimBridge(host=host, port=port, token=token)
         self.S.connect()
 
     def call(self, tool, **kw):

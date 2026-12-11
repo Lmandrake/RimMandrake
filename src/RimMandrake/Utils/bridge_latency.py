@@ -71,6 +71,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import time_budget  # noqa: E402
 from rimbridge_client import RimBridge, RimBridgeError, _reply_dict, resolve_endpoint  # noqa: E402
 
 
@@ -335,7 +336,7 @@ def main(argv=None):
     ap.add_argument("--real", action="store_true",
                     help="ALSO time real (committing) mutations - marks the map")
     ap.add_argument("--out", help="write the JSON report here")
-    ap.add_argument("--timeout", type=float, default=120.0)
+    ap.add_argument("--timeout", type=float, default=time_budget.BRIDGE_CALL_S)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
     if args.samples < 1:

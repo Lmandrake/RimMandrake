@@ -813,7 +813,7 @@ def main(argv=None):
     os.makedirs(work, exist_ok=True)
     from rimbridge_client import RimBridge, resolve_endpoint
     h, p, t = resolve_endpoint()
-    with RimBridge(h, p, t, timeout=300.0) as rb:
+    with RimBridge(h, p, t) as rb:
         call = lambda tool, **kw: rb.call(tool, kw)   # noqa: E731
         if a.verb == "check":
             res = check_map(call, a.site)

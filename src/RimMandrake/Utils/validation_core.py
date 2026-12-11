@@ -315,7 +315,7 @@ class Bridge(_BridgeBase):
             sys.path.insert(0, UTILS)
         import rimbridge_client as rb  # noqa: E402
         host, port, token = rb.resolve_endpoint()
-        self.S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
+        self.S = rb.RimBridge(host=host, port=port, token=token)
         self.S.connect()
 
     def _raw(self, tool, kw):

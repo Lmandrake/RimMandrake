@@ -64,7 +64,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     from rimbridge_client import RimBridge, resolve_endpoint
     h, p, t = resolve_endpoint()
-    with RimBridge(h, p, t, timeout=120.0) as rb:
+    with RimBridge(h, p, t) as rb:
         P, rd = river_edge_problems(lambda tool, **kw: rb.call(tool, kw), a.site)
     print("river edges %s: %s %s" % (a.site, "HOLDS" if not P else "FAILS", json.dumps({"problems": P, **rd}, default=str)))
     return 0 if not P else 1

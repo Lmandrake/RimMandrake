@@ -142,7 +142,7 @@ def _ask_bridge():
         if not token:
             return None, "no bridge token in Player.log"
         # budget: danger=a dead bridge holds the Archmagi lane; never reached in the 14 days to 2026-11-24; no record of its run
-        with RimBridge(host, port, token, timeout=60.0, client_name="archmagi_phases.py") as b:
+        with RimBridge(host, port, token, client_name="archmagi_phases.py") as b:
             r = b.call("jawa/running_mods", {"assembly": "", "details": False})
     except Exception as e:      # noqa: BLE001 - any failure to ask is "cannot show", never a match
         return None, "jawa/running_mods failed (%s: %s)" % (type(e).__name__, e)

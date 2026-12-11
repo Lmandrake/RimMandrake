@@ -1160,7 +1160,7 @@ def _bridge_call():
     host, port, token = RC.resolve_endpoint()
     if not token:
         raise RuntimeError("no bridge token found (env GABP_TOKEN or Player.log)")
-    rb = RC.RimBridge(host, port, token, timeout=60)
+    rb = RC.RimBridge(host, port, token)
     rb.connect()
     return rb
 

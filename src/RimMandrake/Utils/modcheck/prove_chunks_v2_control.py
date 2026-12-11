@@ -121,7 +121,7 @@ def cmd_live(a):
             return 2
         lost = U.parse_expect(a.lost)
         host, port, token = rc.resolve_endpoint(None, None, None, None)
-        with rc.RimBridge(host, port, token, timeout=120) as rb:
+        with rc.RimBridge(host, port, token) as rb:
             running = live_def_check.running_ids(rb.call("jawa/running_mods", {"details": False, "assembly": ""}))
             r = rb.call("jawa/list_things", {"defName": ",".join(sorted(lost)), "limit": 5000})
             # the control's own warnings can fill Verse.Log's cap: a proof riding this game after it must keep its log

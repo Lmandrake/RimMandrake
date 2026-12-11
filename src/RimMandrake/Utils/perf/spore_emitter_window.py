@@ -223,7 +223,7 @@ def main(argv=None):
     from rimbridge_client import RimBridge, resolve_endpoint
     h, p, t = resolve_endpoint()
     recs = []
-    with RimBridge(h, p, t, timeout=600.0) as B:
+    with RimBridge(h, p, t) as B:
         def call(tool, **kw):
             return B.call(tool, kw, check=False) or {}
 

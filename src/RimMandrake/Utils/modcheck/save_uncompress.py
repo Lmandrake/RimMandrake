@@ -287,7 +287,7 @@ def cmd_live(a):
             return 2
         expect = parse_expect(a.expect)
         host, port, token = rc.resolve_endpoint(None, None, None, None)
-        with rc.RimBridge(host, port, token, timeout=120) as rb:
+        with rc.RimBridge(host, port, token) as rb:
             r = rb.call("jawa/list_things", {"defName": ",".join(sorted(expect)), "limit": 5000})
     except Exception as e:  # noqa: BLE001  no bridge or no log is no measurement, never a FAIL
         print("UNMEASURED: bridge or log not readable: %s" % str(e)[:160])

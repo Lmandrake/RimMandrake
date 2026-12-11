@@ -174,7 +174,7 @@ def _live(a):
         out.append(line)
 
     h, p, t = resolve_endpoint()
-    with RimBridge(h, p, t, timeout=600.0) as B:
+    with RimBridge(h, p, t) as B:
         def c(tool, args=None):
             return B.call(tool, args or {}) or {}
 

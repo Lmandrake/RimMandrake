@@ -20,7 +20,7 @@ def rbc():
     global _c
     if _c is None:
         h, p, t = rb.resolve_endpoint()
-        _c = rb.RimBridge(host=h, port=p, token=t, timeout=600.0); _c.connect()   # 600 s: a 2500-tick advance chunk may ask timeoutMs 250 s (validation_core.Bridge uses the same)
+        _c = rb.RimBridge(host=h, port=p, token=t); _c.connect()   # the default call limit (900 s): a 2500-tick advance chunk may ask timeoutMs 250 s (validation_core.Bridge uses the same)
     return _c
 
 def call(tool, **params):

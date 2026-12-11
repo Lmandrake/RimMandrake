@@ -264,7 +264,7 @@ def _git_head():
 def real_call():
     import rimbridge_client as rb
     h, p, t = rb.resolve_endpoint()
-    S = rb.RimBridge(host=h, port=p, token=t, timeout=600.0)
+    S = rb.RimBridge(host=h, port=p, token=t)
     S.connect()
     counter = {"n": 0}
 

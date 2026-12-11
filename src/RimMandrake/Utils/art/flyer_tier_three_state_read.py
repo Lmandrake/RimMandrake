@@ -85,7 +85,7 @@ def main(argv=None):
         if not token:
             raise RuntimeError("no bridge token")
         rows = {}
-        with rc.RimBridge(host, port, token, timeout=60) as rb:
+        with rc.RimBridge(host, port, token) as rb:
             s0, t0 = _still(rb)
             why = paused_read_guard(s0, t0, s0, t0)
             if why:

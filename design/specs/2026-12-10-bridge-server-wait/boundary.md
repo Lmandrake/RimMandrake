@@ -19,14 +19,15 @@ timeout. The cut call kept an UNKNOWN outcome, so the client refused every later
 
 - **a-new-waiting-tool-elsewhere.** A C# tool that waits on a parameter with another name than `timeoutSeconds` or
   `timeoutMs`, or on a wait that its signature does not show. The table test does not see such a tool.
-- **slow-work-after-the-wait.** The stretch covers the wait plus the connect timeout (5 s by default). Work after the
-  wait that is slower than that, such as a read-back that waits on slow frames, can still be cut.
+- **slow-work-after-the-wait.** A limit that would cut the wait is raised to the wait plus one more call limit, not plus the
+  connect timeout (`selftest_rimbridge_call_limit.py`). The default limit (`time_budget.BRIDGE_CALL_S`, 900 s) already covers
+  every table wait (the longest is 300 s) with 600 s or more after it.
 - **jawa-safe-advance.** Its start wait keeps its own rule (stretched only when `timeoutMs` is given).
 
 ## PROMISES (each one is owed a test of the same name)
 
 - **the-call-covers-the-servers-own-wait.** For a tool in `SERVER_WAITS`, the call's socket timeout is at least the
-  server's wait (given, or the C# default, capped at the server's own cap) plus the connect timeout. The client's
+  server's wait (given, or the C# default, capped at the server's own cap) plus the connect timeout, and a raised call has the client's own call limit after the wait. The client's
   timeout comes back after the call.
 - **a-short-server-wait-never-shrinks-the-call.** A shorter server wait, or a tool not in the table, leaves the
   client's timeout as it was.
