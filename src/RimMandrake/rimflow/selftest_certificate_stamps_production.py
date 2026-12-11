@@ -391,10 +391,22 @@ def t_reads_suffix_two_ticks_unchanged():
         shutil.rmtree(d)
 
 
+def t_runner_reads_head_bytes():
+    """In a runner clone the tick's test_build equals the stamp of a plain clone at HEAD, and as_run hashes the bytes on
+    disk. The cases build a real runner clone with verified_pointer.py; they are in
+    selftest_certificate_reads_head_in_runner.py, which this case runs whole."""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_certificate_reads_head_in_runner.py")],
+                       capture_output=True, text=True)
+    ok(r.returncode == 0, "selftest_certificate_reads_head_in_runner.py passes (rc %d): %s"
+       % (r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1:] or "no output"))
+
+
 def main():
     for t in (t_test_build_counts_the_test_program, t_test_build_counts_source_without_project,
               t_test_build_keeps_a_production_declaration, t_test_build_stamps_the_mod_for_test_files,
               t_test_build_skips_media_in_declared_dirs, t_test_build_skips_the_certificates_own_records, t_reads_suffix_two_ticks_unchanged,
+              t_runner_reads_head_bytes,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists, t_run_offline_batch_stamps_the_build_at_start,
               t_run_offline_batch_red_runs_each_alone):
