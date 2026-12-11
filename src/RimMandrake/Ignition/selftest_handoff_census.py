@@ -21,6 +21,9 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
   - a producer counts by what it does, not only by its API: smoke drawn from code with a smoke texture, a thing tinted
     with SetColor, a hediff added on a lung or where code reads smoke gas, and a fire started by flame damage or
     TryAttachFire (selftest_handoff_census_drawn_tinted_lung_flame.py plants these);
+  - a producer behind a C# alias or static import ('using static Verse.FleckMaker;' and a bare ThrowSmoke) counts as the
+    same producer; Ignition's code asks nowhere whether a tenant is loaded (a stand-down leaves the player no effect), and
+    its lung condition is given by its code, not only defined (selftest_handoff_census_stand_down_and_alias.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -139,6 +142,13 @@ EFFECTS = [
 # lung condition (LUNG_GIVEN), and SetColor or the DrawColor setter is paint (PAINT). Ignition's own smoke textures sit in
 # named sites too (IGN_SITES). selftest_handoff_census_drawn_tinted_lung_flame.py plants these, and a Bomb gizmo, sparks
 # over fires, a numbing hediff on a leg and a dye gizmo, which stay green.
+# Judge look LOOK-Ignition-blind_round-1-2c08e1 (sealed refusal each_effect_once on 17799c4d0a): Explosive Knockback throwing
+# smoke by a bare ThrowSmoke under 'using static Verse.FleckMaker;', Ignition's light order and lung condition turned off
+# when Pyrelands is loaded, all read PASS, because a pattern read only the qualified spelling and Ignition's producer counted
+# as there when its marker text was. So aliases and static imports are written as their types before any pattern reads
+# (_unalias), Ignition asking whether a tenant is loaded is STANDS DOWN (_stand_downs), and the lung condition must be given
+# by Ignition's code (IGN_GIVEN, NOT GIVEN). selftest_handoff_census_stand_down_and_alias.py plants these, and a using static
+# of System.Math, a DLC check in Breathing.cs and a dust puff through a FleckMaker alias, which stay green.
 # effect -> [(tenant mod, kind, pattern(s))]: the game APIs that make that effect, looked for in the tenant's code with the
 # comments removed. kind "cs": a regex in a .cs file; "cs_all": every regex of the tuple in the same .cs file (a smoke throw
 # that reads fires is a column over a fire, a smoke throw alone is not); "def": a regex in one <HediffDef>/<FleckDef>/
@@ -450,10 +460,64 @@ CS_TOKEN = re.compile(
 )
 
 
+# A producer behind a C# import (judge look LOOK-Ignition-blind_round-1-2c08e1): 'using static Verse.FleckMaker;' with a bare
+# 'ThrowSmoke(...)', or 'using FM = Verse.FleckMaker;' with 'FM.ThrowSmoke(...)', is the same smoke throw. So before any
+# pattern reads a .cs file, an alias is written as its type (namespaces dropped, 'Verse.DefDatabase<Verse.FleckDef>' reads
+# 'DefDatabase<FleckDef>'), and a bare member of a statically imported type that a pattern of this census names is written
+# with its type (STATIC_MEMBERS). Only the members named here are rewritten: a bare 'Max' under 'using static System.Math'
+# stays as it is.
+USING_ALIAS = re.compile(r"^[ \t]*using[ \t]+(\w+)\s*=\s*(?:global::)?([\w.]+(?:\s*<[^;]*>)?)\s*;", re.M)
+USING_STATIC = re.compile(r"^[ \t]*using[ \t]+static[ \t]+(?:global::)?([\w.]+(?:\s*<[^;]*>)?)\s*;", re.M)
+STATIC_MEMBERS = {
+    "FleckMaker": ("ThrowSmoke",),
+    "FleckDefOf": ("Smoke", "SmokeGlow"),
+    "ThingDefOf": ("Mote_Smoke", "Gas_Smoke", "Fire", "Filth_Ash"),
+    "HediffDefOf": ("ToxGasExposure", "LungRotExposure", "LungRot"),
+    "JobDefOf": ("Ignite",),
+    "DamageDefOf": ("Flame", "Bomb"),
+    "BodyPartDefOf": ("Lung",),
+    "BodyPartTagDefOf": ("BreathingSource",),
+    "GasType": ("BlindSmoke", "ToxGas"),
+    "DefDatabase": ("GetNamed", "GetNamedSilentFail"),
+    "ThingDef": ("Named",), "FleckDef": ("Named",), "HediffDef": ("Named",), "DamageDef": ("Named",), "JobDef": ("Named",),
+    "GenSpawn": ("Spawn",), "ThingMaker": ("MakeThing",), "HediffMaker": ("MakeHediff",),
+    "HealthUtility": ("AdjustSeverity",), "GenExplosion": ("DoExplosion",),
+}
+
+
+def _short_type(target: str) -> str:
+    """'Verse.DefDatabase<Verse.FleckDef>' -> 'DefDatabase<FleckDef>'."""
+    return re.sub(r"\s+", "", re.sub(r"\b(?:\w+\.)+(?=\w)", "", target))
+
+
+def _unalias(code: str) -> str:
+    """Write the aliases and static imports of one .cs file's code (comments removed) as the types they stand for. String
+    literals are left as they are ('Named("Fire")' stays a fetch by name)."""
+    subs = [(r"(?<![\w.])%s(?=\s*[.<])" % re.escape(alias), _short_type(target))
+            for alias, target in USING_ALIAS.findall(code)]
+    for target in USING_STATIC.findall(code):
+        short = _short_type(target)
+        subs += [(r"(?<![\w.])(%s)\b(?!\s*=[^=>])" % re.escape(member), short + r".\1")
+                 for member in STATIC_MEMBERS.get(short.split("<")[0], ())]
+    if not subs:
+        return code
+    out, last = [], 0
+    for m in CS_STRING.finditer(code):
+        seg = code[last:m.start()]
+        for pat, rep in subs:
+            seg = re.sub(pat, rep, seg)
+        out += [seg, m.group(0)]
+        last = m.end()
+    seg = code[last:]
+    for pat, rep in subs:
+        seg = re.sub(pat, rep, seg)
+    return "".join(out + [seg])
+
+
 def _code(text: str, suffix: str) -> str:
-    """Remove comments so that a commented producer does not count."""
+    """Remove comments so that a commented producer does not count; write C# aliases and static imports as their types."""
     if suffix == ".cs":
-        return CS_TOKEN.sub(lambda match: " " if match[0].startswith("/") else match[0], text)
+        return _unalias(CS_TOKEN.sub(lambda match: " " if match[0].startswith("/") else match[0], text))
     return re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
 
 
@@ -714,6 +778,94 @@ def _own_count(ign: Path, marker: str) -> int:
     return n
 
 
+# Ignition standing down beside a tenant (judge look LOOK-Ignition-blind_round-1-2c08e1, sealed refusal each_effect_once on
+# 17799c4d0a): 'if (ModsConfig.IsActive("mandrake.rm.pyrelands")) yield break;' in Ignition's light order, and the same gate
+# at the top of Breathing.SetHediff, read "ONE", because Ignition's producer counted as there when its marker text was there.
+# The player then sees no order and no lung condition beside Pyrelands (scenes.json sc_each_effect_once rules_out "Ignition
+# standing down instead of the tenant"). So Ignition's code may not ask whether a tenant is loaded:
+#   - a string literal anywhere in Ignition's code that names a tenant (its packageId, its About name, or a type or
+#     namespace RimMandrake.<tenant folder>) is a stand-down; and
+#   - a mod query (MOD_QUERY) in a file where an effect of the bar is made (IGN_PRODUCER_FILES) is a stand-down unless its
+#     line names only a DLC ("ludeon.") or a mod that is not a tenant (a query whose id is held elsewhere counts).
+# A file of IGN_PRODUCER_FILES names each effect a gate in it can turn off; a tenant literal in any other Ignition file is a
+# stand-down of no one effect, and reads red as well.
+MOD_QUERY = (r"\bModsConfig\s*\.\s*(?:IsActive|ActiveModsInLoadOrder)\b|\bModLister\s*\.\s*\w+"
+             r"|\bLoadedModManager\s*\.\s*(?:RunningMods\w*|GetMod\b)|\bGenTypes\s*\.\s*GetTypeInAnyAssembly\b"
+             r"|\bAccessTools\s*\.\s*TypeByName\b|\bType\s*\.\s*GetType\s*\(")
+IGN_PRODUCER_FILES = {
+    "Source/Game/Blast.cs": ("blast smoke", "blast soot on walls, doors, furniture and floors", "blast soot on pawns",
+                             "ash on burned ground"),
+    "Source/Game/Soot.cs": ("blast soot on walls, doors, furniture and floors", "blast soot on pawns"),
+    "Source/Game/HeatAshSky.cs": ("ash on burned ground",),
+    "Source/Game/Fire.cs": ("ash on burned ground",),
+    "Source/Game/Breathing.cs": ("lung condition from smoke",),
+    "Source/Game/FireOrders.cs": ("order to light a fire",),
+    "Source/Game/Jobs.cs": ("order to light a fire",),
+    "Source/Game/FireWeather.cs": ("smoke column over a large fire",),
+    "Source/Game/Comps.cs": ("smoke column over a large fire",),
+}
+# The tenants: every mod that held an effect of the bar before, and the two the bar names
+STAND_DOWN_TENANTS = ("ExplosiveKnockback", "Pyrelands", "MandrakePatches", "EnvironmentalHazards")
+# A def marker is a producer only when Ignition's code gives it (judge look LOOK-Ignition-blind_round-1-2c08e1: a lung
+# condition defined and never given read "ONE"): a call that names the def and does not set it to 0 (a removal).
+IGN_GIVEN = {
+    "lung condition from smoke":
+        ("RM_SmokeInhalation",
+         r"\b(?:\w*Hediff\w*|Named|GetNamed\w*)\s*\([^;]*?\"RM_SmokeInhalation\"(?!\s*,\s*0(?:\.0*)?[fFdD]?\s*\))"),
+}
+
+
+def _tenant_names(mods: Path, ign: Path) -> list[str]:
+    """Lower-case words that name a tenant: its packageId, its About name, 'rimmandrake.<folder>.', and each namespace its
+    code declares (with the dot a type name follows it by) that Ignition's code does not declare too."""
+    own_ns = {n.lower() for c in _mod_code(ign, ".cs").values() for n in re.findall(r"\bnamespace\s+([\w.]+)", c)}
+    out = []
+    for m in STAND_DOWN_TENANTS:
+        out.append("rimmandrake.%s." % m.lower())
+        if (mods / m).is_dir():
+            for c in _mod_code(mods / m, ".cs").values():
+                for n in re.findall(r"\bnamespace\s+([\w.]+)", c):
+                    if "." in n and n.lower() not in own_ns and n.lower() + "." not in out:
+                        out.append(n.lower() + ".")
+        about = mods / m / "About" / "About.xml"
+        try:
+            text = about.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for tag in ("packageId", "name"):
+            v = re.search(r"<%s>\s*([^<]+?)\s*</%s>" % (tag, tag), text)
+            if v:
+                out.append(v.group(1).replace("&amp;", "&").lower())
+    return out
+
+
+def _stand_downs(mods: Path, ign: Path) -> dict:
+    """-> {effect or None: [what]}: Ignition code that asks whether a tenant is loaded (effect None: not in a producer file)."""
+    names = _tenant_names(mods, ign)
+
+    def names_tenant(lit: str) -> bool:
+        low = lit.lower()
+        return any(n in low for n in names)
+
+    found: dict = {}
+    for rel, code in sorted(_mod_code(ign, ".cs").items()):
+        effects = IGN_PRODUCER_FILES.get(rel, (None,))
+        hits = ["%s names a tenant: %s" % (rel, lit.group(0)) for lit in CS_STRING.finditer(code)
+                if names_tenant(lit.group(0)[1:-1])]
+        if rel in IGN_PRODUCER_FILES:
+            for q in re.finditer(MOD_QUERY, code):
+                line = code[code.rfind("\n", 0, q.start()) + 1:(code.find("\n", q.end()) + 1 or len(code))]
+                lits = [s.group(0)[1:-1].lower() for s in CS_STRING.finditer(line)]
+                if lits and not any(names_tenant(s) for s in lits):
+                    continue   # a DLC ("ludeon.") or a mod that is no tenant
+                hits.append("%s asks whether a mod is loaded: %s" % (rel, line.strip()[:120]))
+        for e in effects:
+            for h in hits:
+                if h not in found.get(e, []):
+                    found.setdefault(e, []).append(h)
+    return found
+
+
 def census(mods: Path = MODS) -> tuple[int, list[str]]:
     lines: list[str] = []
     bad = 0
@@ -723,9 +875,14 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
     if missing:
         return 2, ["COULD NOT LOOK: mod folder(s) missing under %s: %s" % (mods, ", ".join(missing))]
     extra = _ignition_extra(ign)
+    stands = _stand_downs(mods, ign)
+    ign_cs = _mod_code(ign, ".cs")
     for effect, (rel, marker), others in EFFECTS:
         f = ign / rel
         own = f.is_file() and marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
+        gone = stands.get(effect, [])
+        given = IGN_GIVEN.get(effect)
+        not_given = bool(own and given and not any(re.search(given[1], c) for c in ign_cs.values()))
         seconds = [(m, closes, _holders(mods / m, mk)) for m, mk, closes in others]
         doubled = [(m, closes, h) for m, closes, h in seconds if h]
         closes_of = {m: closes for m, _, closes in others}
@@ -736,7 +893,7 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
             doubled.append(("Ignition", "this Ignition version", ["%s holds %r %d times" % (rel, marker, n_own)]))
         if extra.get(effect):
             doubled.append(("Ignition", "this Ignition version", extra[effect]))
-        if own and not doubled:
+        if own and not doubled and not gone and not not_given:
             lines.append("ONE      %s: Ignition (%s)" % (effect, rel))
             continue
         bad += 1
@@ -744,6 +901,14 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
             lines.append("MISSING  %s: Ignition's producer is not in %s (marker %r)" % (effect, rel, marker))
         for m, closes, h in doubled:
             lines.append("DOUBLED  %s: a second producer in %s (%s); closes in %s" % (effect, m, ", ".join(h[:3]), closes))
+        if gone:
+            lines.append("STANDS DOWN %s: Ignition's code asks whether a tenant is loaded (%s)" % (effect, "; ".join(gone[:3])))
+        if not_given:
+            lines.append("NOT GIVEN %s: no Ignition code gives %s (a call naming it with a severity other than 0)"
+                         % (effect, given[0]))
+    if stands.get(None):
+        bad += 1
+        lines.append("STANDS DOWN Ignition's code names a tenant outside its producer files: %s" % "; ".join(stands[None][:3]))
     if extra.get("smoke at an unnamed site"):
         bad += 1
         lines.append("DOUBLED  smoke at an unnamed Ignition site (name it in IGN_SITES, or remove it): %s"
@@ -777,6 +942,11 @@ def _selftest() -> int:
                          if srel == rel and eff == effect and re.search(IGN_APIS[api], marker)), None)
             text = ("public partial class %s { void %s() { %s } }" % (site[0], site[1], marker)) if site else marker
             p.write_text(text if rel != drop_own else "")
+            if effect in IGN_GIVEN:
+                # the def is given in Ignition's code, as in the shipped Breathing.cs
+                g = root / "Ignition" / "Source" / "Game" / "Breathing.cs"
+                g.parent.mkdir(parents=True, exist_ok=True)
+                g.write_text("class B { void G(object p) { SetHediff(p, \"%s\", 1f); } }" % IGN_GIVEN[effect][0])
             for m, mk, _ in others:
                 (root / m / "Source").mkdir(parents=True, exist_ok=True)
                 (root / m / "Source" / "Other.cs").write_text("// %s gone\nclass Kept {}\n" % mk)
