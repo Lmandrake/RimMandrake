@@ -603,6 +603,32 @@ def receivers():
     check(nobody is None, "the real alarm conf (ops_watch_rules.json) files for a receiver, the Conductor seat: %s" % nobody)
 
 
+def waits_out_a_long_publish():
+    """rm-deadman exited 1 twice on 2026-12-10 (20:49 and 21:05 PST) with "ingest.lock busy for 90 s": a Dispatcher
+    publish holds that lock for minutes (261 s measured). The sweep waits it out with its own wait, longer than the
+    conf's, and the wait still ends."""
+    import fcntl
+    import threading
+    stub = TMP / "stubclone/src/RimMandrake/Utils/testq"
+    stub.mkdir(parents=True, exist_ok=True)
+    (stub / "ingest.py").write_text("def rimflow(*a):\n    return 0, ''\ndef publish(n, message=''):\n    return 'ok'\n")
+    conf = {"clone": str(TMP / "stubclone"), "parent": "P", "for": "BENCH", "needs": "offline", "lock_wait_s": 1}
+    todo = [{"item": "LIVE_RESTORE_Y", "result": "kept", "detail": "back"}]
+    OW.qhome().mkdir(parents=True, exist_ok=True)
+    with open(OW.qhome() / "ingest.lock", "w") as peer:
+        fcntl.flock(peer, fcntl.LOCK_EX)
+        release = threading.Timer(3.0, fcntl.flock, (peer, fcntl.LOCK_UN))
+        release.start()
+        res = DM.live_filer(todo, conf)
+        release.join()
+        check(res.get("LIVE_RESTORE_Y") is None,
+              "a reading is filed once a peer's publish that outlasts the conf wait ends: %s" % res)
+        fcntl.flock(peer, fcntl.LOCK_EX)
+        with patch.object(DM, "SWEEP_LOCK_WAIT_S", 1, create=True):
+            res = DM.live_filer(todo, conf)
+        check(res == {"LIVE_RESTORE_Y": "ingest.lock busy for 1 s"}, "a lock that stays busy ends the wait: %s" % res)
+
+
 def exit_names_its_cause():
     """rm-deadman exited 1 on 2026-11-25 12:18 and 2026-11-26 10:48 PST with only the sweep line and the broken list in
     its journal: the filing errors that made the exit were never printed. Every cause of a non-zero exit is a line."""
@@ -851,6 +877,10 @@ def main():
     phones()
     no_todoist()
     receivers()
+    try:
+        waits_out_a_long_publish()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "waits_out_a_long_publish raised %s: %s" % (type(e).__name__, e))
     try:
         exit_names_its_cause()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest

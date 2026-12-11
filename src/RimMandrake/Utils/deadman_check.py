@@ -63,6 +63,10 @@ SETTLED = ("done", "built", "validated")
 RETIRED = ("dropped", "superseded")
 MAX_PER_PASS = 10
 FOLD_AT = 2                 # a second outage means the first fix did not fold
+# The sweep's own wait for testq's ingest.lock (not the conf's lock_wait_s, which a deadlined ops_watch pass reads).
+# budget: danger=a sweep still waiting at its next 15 min firing skips that firing; a Dispatcher publish holds the lock
+# for 261 s at the most measured (400 ticks to 2026-12-11T05:06Z, 24 of 315 publishes over 90 s)
+SWEEP_LOCK_WAIT_S = 600
 # ops_watch runs as the metronome's sense phase since 2026-11-05 (OPS_METRONOME_MIGRATE_CLOCKS_FENCED): its clock is
 # rm-metronome.timer, whose pause excuses a stale stamp exactly as the old timer's did.
 # The Dispatcher ticks as the dispatch phase since 2026-11-06 (same item): its clock is rm-metronome.timer too.
@@ -743,6 +747,7 @@ def live_filer(todo, conf):
     ing = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ing)
     res = {}
+    wait = SWEEP_LOCK_WAIT_S
     with open(OW.qhome() / "ingest.lock", "w") as lk:
         t0 = time.time()
         while True:
@@ -750,9 +755,9 @@ def live_filer(todo, conf):
                 fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 break
             except BlockingIOError:
-                if time.time() - t0 > conf["lock_wait_s"]:
-                    return {t["item"]: "ingest.lock busy for %d s" % conf["lock_wait_s"] for t in todo}
-                time.sleep(2)
+                if time.time() - t0 > wait:
+                    return {t["item"]: "ingest.lock busy for %d s" % wait for t in todo}
+                time.sleep(0.2)     # peers poll at 2 s; a shorter poll takes the gap between two holds
         n = 0
         nobody = OW.alarm_receiver_problem(conf)     # T2: no item is filed for a receiver nobody wakes
         for t in todo:
