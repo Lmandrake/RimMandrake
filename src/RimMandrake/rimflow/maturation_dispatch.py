@@ -6921,7 +6921,8 @@ def item_live_run(item):
     own clone gate, detached_helper.hold_until_returned, still refuses a held clone, as a wait)."""
     import probe_result as PR
     try:
-        return (DH.live_holders(os.path.join(DH.pool_root(), "clones", item + ".det")) or [None])[0]
+        return (DH.live_holders(DH.find_clone(item + ".det") or os.path.join(DH.pool_root(), "clones", item + ".det"))
+                or [None])[0]
     except Exception as e:  # noqa: BLE001
         return PR.could_not_look("run records of %s.det: %s: %s" % (item, type(e).__name__, e))
 

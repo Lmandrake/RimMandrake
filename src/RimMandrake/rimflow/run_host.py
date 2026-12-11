@@ -46,7 +46,9 @@ def door(host):
 
 
 def clone_of(item):
-    """The clone the host's launcher makes for a run of `item` (detached_helper's pool clone)."""
+    """The clone the host's launcher makes for a run of `item` (detached_helper's pool clone), as its fast-pool path. On a
+    host with two disks a helper's clone stands under the large volume's pool instead (work_disk); this path then names
+    the item's clone and its lock, not its disk."""
     return "~/rm/runs/clones/%s.det" % item
 
 

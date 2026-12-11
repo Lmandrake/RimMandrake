@@ -38,7 +38,9 @@ sys.path.insert(0, os.path.expanduser("~/rm/bench/src/RimMandrake/rimflow"))
 import detached_helper as h
 since = float(sys.argv[1])
 dev = lambda p: os.stat(p).st_dev
-out = {"pool_dev": dev(os.path.join(h.pool_root(), "clones")), "rm_dev": dev(os.path.expanduser("~/rm")), "runs": []}
+roots = [os.path.join(r, "clones") for r in getattr(h, "pool_roots", lambda: [h.pool_root()])()]
+out = {"pool_dev": dev(roots[0]), "rm_dev": dev(os.path.expanduser("~/rm")), "runs": [],
+       "pool_devs": [dev(r) for r in roots if os.path.isdir(r)]}
 for f in glob.glob(os.path.join(h.runs_dir(), "*.json")):
     if f.endswith(".out.json"):
         continue
@@ -56,7 +58,7 @@ for f in glob.glob(os.path.join(h.runs_dir(), "*.json")):
         cdev = None
     out["runs"].append({"unit": r.get("unit"), "item": r.get("item"), "at": at, "result": r.get("result"), "clone": c,
                         "clone_dev": cdev, "in_pool": os.path.dirname(os.path.realpath(c) if cdev is not None else c)
-                        == os.path.realpath(os.path.join(h.pool_root(), "clones"))})
+                        in [os.path.realpath(r) for r in roots]})
 print(json.dumps(out))
 """
 
@@ -131,9 +133,12 @@ def run_after(since_iso):
         return 1, ("FAILS the pool's clones folder is on device %s, not on the NVMe ~/rm disk (device %s): a clone is on "
                    "the hard disk" % (d["pool_dev"], d["rm_dev"]))
     # a finished run's clone goes back to the pool and is parked under another name (warm-*) or removed, so it is often
-    # gone when this looks: a gone clone that sat in the pool's folder sat on the pool's disk, which is ~/rm's (above)
+    # gone when this looks: a gone clone that sat in the pool's folder sat on the pool's disk, which is ~/rm's (above).
+    # A helper's clone may sit in the large volume's pool (work_disk.py; design/specs/2026-12-11-stevedesktop-two-disks/):
+    # that pool's disk is a pool's disk too.
+    devs = d.get("pool_devs") or [d["pool_dev"]]
     good = [r for r in d["runs"] if str(r.get("result") or "").startswith("success")
-            and (r["clone_dev"] == d["pool_dev"] or (r["clone_dev"] is None and r.get("in_pool")))]
+            and (r["clone_dev"] in devs or (r["clone_dev"] is None and r.get("in_pool")))]
     if good:
         return 0, "HOLDS %d run(s) since %s ended success in a clone on the pool's disk, first %s (%s)" % (
             len(good), since_iso, good[0]["unit"], good[0]["item"])

@@ -3103,6 +3103,12 @@ ENOMEM_RX = re.compile(r"^OSError: \[Errno 12\]|^MemoryError\b")
 CHECK_CAP_S = 6000
 
 
+# The temp folder of every check the door runs, on a machine whose seat temp (~/.seat-tmp, claude_bounded.sh) is on a slow
+# disk. SteveDesktop: its seat temp is on the 14 TB hard disk; selftest_pipeline_pause took 129-198 s with TMPDIR there
+# and 30-33 s with TMPDIR on ~/rm (design/specs/2026-12-11-stevedesktop-two-disks/measurements.md).
+CHECK_TMPDIR_ENV = "RM_CHECK_TMPDIR"
+
+
 def door_env():
     """The environment of each check the door runs: the publisher's, less its ledger identity, game choice, control store
     and the account its launcher picked (a detached run exports it, and a check's launch then read the live account), plus the
@@ -3111,6 +3117,14 @@ def door_env():
     env = {k: v for k, v in os.environ.items()
            if k not in LEDGER_IDENTITY + GAME_CHOICE + LIVE_STORE + ("RM_PICKED_ACCOUNT",)}
     env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
+    tmp = os.environ.get(CHECK_TMPDIR_ENV, "").strip()
+    if tmp:     # a-check-writes-its-temp-files-on-the-fast-disk
+        try:
+            os.makedirs(tmp, exist_ok=True)
+            env["TMPDIR"] = tmp
+        except OSError as e:     # the check still runs, in the seat's temp; the line says why
+            print("publish: %s=%s cannot be made (%s); the checks write their temp files in TMPDIR=%s"
+                  % (CHECK_TMPDIR_ENV, tmp, e, env.get("TMPDIR")), file=sys.stderr, flush=True)
     return env
 
 

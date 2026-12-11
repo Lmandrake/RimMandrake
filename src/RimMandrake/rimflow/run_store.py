@@ -462,6 +462,10 @@ class Effects(object):
         self.store = store
         self.owner_pause_rule = owner_pause_rule()     # his pipeline-only switch, read once a tick (owner_pause)
         self.base = store.root
+        # the pool clones folder this Effects removes and parks in: the store's own, or a second pool root's on another
+        # disk (detached_helper.evict_clone; design/specs/2026-12-11-stevedesktop-two-disks/boundary.md). The journal,
+        # the bundles and the books stay in the one store.
+        self.clones_dir = os.path.join(self.base, "clones")
         self.books = os.path.join(self.base, "books")
         self._ledger = None
         self._budget = self._helpers = NOT_READ
@@ -729,9 +733,9 @@ class Effects(object):
         # Real paths on both sides (RIMMANDRAKE_RETURN_CLONE_UNDER_OLD_POOL_NAME_KEPT_SILENT): a record that names the pool
         # through a symlink (the old /home/mandrake/rm/relentless) is still a pool clone. A refusal is never silent.
         real = os.path.realpath(c)
-        if not real.startswith(os.path.join(os.path.realpath(self.base), "clones") + os.sep):
+        if not real.startswith(os.path.realpath(self.clones_dir) + os.sep):
             self.store.journal({"at": iso(time.time()), "do": "alarm", "kind": "clone_outside_pool", "clone": c,
-                                "why": "not under %s: the clone is neither bundled nor removed" % os.path.join(self.base, "clones")})
+                                "why": "not under %s: the clone is neither bundled nor removed" % self.clones_dir})
             return None
         c = real
         out = None
@@ -751,7 +755,7 @@ class Effects(object):
                                     "kept": kept})
         if before and out:
             before(out)         # the record learns of the bundle while the clone still stands
-        warm = clone_park.park(c, os.path.join(self.base, "clones"), self.r.get("warm_clones", 0),
+        warm = clone_park.park(c, self.clones_dir, self.r.get("warm_clones", 0),
                                     clone_integrity.clone_damage) if os.path.isdir(os.path.join(c, ".git")) else None
         if warm:                # reused by the next clone instead of a fresh 3.6 GB checkout (DISK_CHURN_MEASURE_CLONES_EAT_THE_VHDX)
             self.store.journal({"at": iso(time.time()), "do": "clone_parked", "clone": os.path.basename(c),

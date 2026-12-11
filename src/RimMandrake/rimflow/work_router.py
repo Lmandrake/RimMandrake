@@ -483,8 +483,12 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
         live, limit = row.get("live"), row.get("max_live")
         free = max(0, limit - live) if number(live) and number(limit) else None
+        slot_free = free
         if number(row.get("pool_more")) and free is not None:
             free = min(free, row["pool_more"])
+        # the-refusal-names-the-disk: slots stand free but the disk floor holds no clone; the wait says the disk
+        pool_wait = (row.get("pool_why") or "disk floor: no room for another clone") \
+            if (number(slot_free) and slot_free > 0 and free == 0) else None
         notice_source = "Account plan facts" if host == ARCH else f"{STEVE} account notice"
         notice_gap = errors.get(notice_source)
         account = notice.get("account") if notice is not None else None
@@ -540,7 +544,8 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
                               gate=gate, gate_why=gate_why, codex=row.get("codex"),
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None,
-                              claude_pause=claude_pause_of(cfg))
+                              claude_pause=claude_pause_of(cfg), pool_wait=pool_wait,
+                              pool_more_mod=row.get("pool_more_mod"), pool_why_mod=row.get("pool_why_mod"))
     room = desktop_room(LD.REPO, now)
     wait = room_refusal(cfg or {}, room)
     # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
@@ -1167,7 +1172,11 @@ def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
         return f"{name}: Claude slot reading is unreadable"
     if builder_units and (host.get("account_stale") or quota.get("stale")):
         return f"{name}: {acct_label} reading is stale"
+    if offer.get("mod") and host.get("pool_more_mod") == 0:     # a mod run's clone goes to the fast disk
+        return f"{name}: {host.get('pool_why_mod') or 'disk floor: no room for a mod run clone'}"
     if not builder_units and (host.get("free_slots") or 0) <= 0:
+        if host.get("pool_wait"):
+            return f"{name}: {host['pool_wait']}"
         return f"{name}: no free Claude slots"
     if not (number(quota.get("left")) and number(quota.get("line"))):
         return f"{name}: {acct_label} allowance or line is unreadable"

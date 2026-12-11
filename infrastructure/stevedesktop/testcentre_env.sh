@@ -57,3 +57,16 @@ export RM_POOL_FLOOR_GB=12
 export RM_TREECHECK_SLOTS=2
 export PUBLISH_TEXT_IN_SLOT=1
 export RM_TREECHECK_KEPT_ROOT=/home/mandrake/rm-trees/treecheck-kept
+# RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE (the owner, 2026-12-11: "large Linux disk, test it, then enable
+# only the job types on it that tolerate non-SSD placement"). work_disk.py is the one decider: a job kind named in
+# RM_BIG_KINDS puts its trees under RM_BIG_ROOT, on the 1 TB volume at / (the 14 TB hard disk); every other kind stays on
+# ~/rm. The readings that decided each kind: design/specs/2026-12-11-stevedesktop-two-disks/measurements.md. `mod` (a
+# full clone: a build, a deploy, an in-game visit) stays off: a cold read of one mod folder took 53-66 s there against
+# 3.1-3.7 s on ~/rm. Switch a kind on or off here only; a clone already made on the volume stays seen either way.
+# Undo: delete these two lines.
+export RM_BIG_ROOT=/home/mandrake/rmbig
+export RM_BIG_KINDS=scratch
+# The door's checks write their temp files on ~/rm, not in the seat temp on the hard disk (publish.door_env): one sqlite-heavy
+# check took 129-198 s with TMPDIR on the hard disk and 30-33 s on ~/rm (measurements.md above). Under ~/rm/scratch, so
+# rm-scratch-reap ages out what a killed check leaves. Undo: delete this line.
+export RM_CHECK_TMPDIR=/home/mandrake/rm/scratch/check-tmp

@@ -17,8 +17,9 @@ SteveDesktop has one fast disk and one slow disk.
 | `C:` | the only NVMe (931 GB) | nearly full, with Steve's own files | `C:\WSL\rmssd\rm.vhdx`: an 80 GiB fixed disk, mounted in WSL at `~/rm` |
 | `D:` | a 14 TB SATA hard disk | thousands of GB free | the WSL root volume (`D:\WSL\Ubuntu\ext4.vhdx`), the games' instance folders, backups |
 
-- **Nothing that work reads or writes all the time goes to `D:`, to `/` or to `Z:`.** This includes every clone, the
-  run-clone pool (`~/rm/runs/clones`), `store.git`, `mirror.git` and `rm.vhdx` itself. The free room on `D:` is not an
+- **Nothing that work reads or writes all the time goes to `D:`, to `/` or to `Z:`, unless `work_disk.py` places its
+  job kind there (below).** This includes the run-clone pool (`~/rm/runs/clones`), `store.git`, `mirror.git`, the seat
+  clones and `rm.vhdx` itself. The free room on `D:` is not an
   answer to a shortage of room.
 - The reason is speed. Git on the hard disk is many times slower. Every pool clone reads `store.git` through its
   alternates, so one slow tree slows every run on the machine. A 4.7 GB tree write measured 121 s on the hard disk and
@@ -27,7 +28,12 @@ SteveDesktop has one fast disk and one slow disk.
   and a later move of the pool off the NVMe had to be undone. Items:
   `RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK`,
   `RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE`.
-- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. It is not room for work.
+- The owner's order of 2026-12-11 opens the hard disk to the job kinds that a measurement showed tolerant: a helper's
+  slim clone and a worker's scratch trees go to `/home/mandrake/rmbig` when `RM_BIG_KINDS` in `testcentre_env.sh` names
+  them (`work_disk.py`, the one decider). A mod run's full clone, `store.git`, the seat clones and the runners stay on
+  the NVMe. Readings: `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Change placement there, never
+  by hand.
+- `df -h /` inside WSL shows about 900 GB free. That is the hard disk. It is room only for the kinds above.
 - Check where a path is: `findmnt -T <path>` names the `rmssd` disk for everything under `~/rm`.
 
 ## A shortage of room is solved on the work disk

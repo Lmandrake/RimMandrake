@@ -334,6 +334,58 @@ def pool_root():
     return os.environ.get("RM_DETACHED_POOL") or os.path.expanduser("~/rm/runs")
 
 
+def big_pool_root():
+    """-> the large volume's pool root (<RM_BIG_ROOT>/runs, work_disk.big_pool) or None. None while RM_DETACHED_POOL names
+    a fixture pool: a test's launch never reaches the machine's large volume. Tests of two roots patch this."""
+    if os.environ.get("RM_DETACHED_POOL"):
+        return None
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import work_disk
+    big = work_disk.big_pool()
+    return str(big) if big is not None else None
+
+
+def pool_roots():
+    """Every pool root of the machine, the fast one first (design/specs/2026-12-11-stevedesktop-two-disks/boundary.md)."""
+    big = big_pool_root()
+    return [pool_root()] + ([big] if big and os.path.realpath(big) != os.path.realpath(pool_root()) else [])
+
+
+def pool_root_for(full):
+    """-> the pool root a new clone of this run goes in: work_disk decides by the job's kind, `mod` for a full clone (a mod
+    run) and `helper` for a slim one (a-kind-on-the-big-list-goes-to-the-big-root)."""
+    big = big_pool_root()
+    if not big:
+        return pool_root()
+    import work_disk
+    on_big = os.path.realpath(str(work_disk.root_for("mod" if full else "helper"))) != os.path.realpath(str(work_disk.FAST_ROOT))
+    return big if on_big else pool_root()
+
+
+def find_clone(name):
+    """-> the path of the pool clone `name` (<ITEM>.det) in whichever root holds it, or None (a-clone-is-found-in-either-root)."""
+    for r in pool_roots():
+        p = os.path.join(r, "clones", name)
+        if os.path.isdir(p):
+            return p
+    return None
+
+
+def clone_dest(name, full):
+    """-> where the pool clone `name` stands: its path when a root holds it already, else its place in the root that
+    pool_root_for(full) names."""
+    return find_clone(name) or os.path.join(pool_root_for(full), "clones", name)
+
+
+def pool_root_of(path):
+    """-> the pool root whose clones folder holds `path`, or None."""
+    d = os.path.dirname(os.path.realpath(path or ""))
+    for r in pool_roots():
+        if d == os.path.realpath(os.path.join(r, "clones")):
+            return r
+    return None
+
+
 def filed_ids(lines):
     """The ids the ledger's own reader (helper_checkpoint.known_items) takes from event lines: a `file` event's `id` and a
     `spawn` event's `name`. A line that merely mentions an id (a note, a spawn's `from`, a longer id) files nothing."""
@@ -697,7 +749,7 @@ def resume_fresh_clone(item, dest, runner=subprocess.run, now=None, root=None):
     held = clone_holders(dest, runner, now, root)
     if not held or not all(not wait and why.startswith("run %s finished" % u) for u, wait, why in held):
         return None
-    return os.path.join(pool_root(), "clones", resume_clone_name(item, now or time.time()))
+    return os.path.join(pool_root_of(dest) or pool_root(), "clones", resume_clone_name(item, now or time.time()))
 
 
 def session_bundle(session, root=None):
@@ -778,7 +830,7 @@ def move_half_made_aside(dest, name, runner=subprocess.run, now=None):
             # A move across filesystems is a file-by-file copy: 2026-12-09, a cut-off launch's half-made clone went to
             # /mnt/d and the copy outlasted every retry. The work is kept whole on the pool's own disk instead, also when
             # the disks could not be read (a rename that may cross is never risked): the line says so.
-            target = os.path.join(pool_root(), "retired-trees", "%s.halfcheckout-%s" % (name, stamp))
+            target = os.path.join(pool_root_of(dest) or pool_root(), "retired-trees", "%s.halfcheckout-%s" % (name, stamp))
             if same.kind != "value":
                 unread = " (COULD NOT LOOK at the disks, so kept on the pool's own: %s)" % same.cause
     else:
@@ -833,7 +885,8 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
     name = name or item + ".det"
     if runner is subprocess.run:    # a checkout is gigabytes of file cache: never in a timed unit's own memory limit
         runner = own_cgroup.run
-    dest = os.path.join(pool_root(), "clones", name)
+    dest = clone_dest(name, full)
+    root = os.path.dirname(os.path.dirname(dest))
     replaced = ""
     if os.path.isdir(dest) and not (os.path.isdir(os.path.join(dest, ".git")) and os.path.isfile(os.path.join(dest, "sync"))):
         say("%s is a half-made clone: checking it for work, then setting it aside by a rename" % dest)
@@ -853,7 +906,7 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
             if s.returncode:    # a slim clone given to a mod run builds without its textures: refused, as a failed sync is
                 raise RuntimeError("reused %s but its shape failed (exit %d): %s" % (dest, s.returncode, shaped))
         return dest, "reused %s (sync exit 0: %s; %s; %s)" % (dest, said, shaped, seat_identity(dest))
-    env = dict(os.environ, RM_SCRATCH_ROOT=pool_root(), RM_SEAT="clones")
+    env = dict(os.environ, RM_SCRATCH_ROOT=root, RM_SEAT="clones")
     say("making the clone %s (a checkout: minutes; a cut-off launch leaves it half-made and the next launch sets it aside)"
         % dest)
     r = runner(["python3", SCRATCH_CLONE, "clone",
@@ -865,6 +918,10 @@ def take_clone(item, runner=subprocess.run, name=None, full=True):
 
 
 def clone_lock_path(dest):
+    """<clone>.lock. A pool clone's lock is on the fast pool whichever root holds the clone, so one name has one lock
+    (a local launch on the large volume and a --host launch of the same item wait for each other)."""
+    if pool_root_of(dest):
+        return os.path.join(pool_root(), "clones", os.path.basename(os.path.abspath(dest).rstrip("/"))) + ".lock"
     return os.path.abspath(dest).rstrip("/") + ".lock"
 
 
@@ -1003,8 +1060,11 @@ def stop_candidates(rec, name, run_clone_last=False):
 # brief built there owed 21 Gimme Some Slack checks a rerun (RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN,
 # measured 2026-12-01). WSLENV carries the /p forms of those paths into a python.exe child.
 # RM_TREECHECK_KEPT_ROOT: the folder of the machine's check trees (SteveDesktop: its 1 TB disk, 2026-12-03).
+# RM_BIG_ROOT, RM_BIG_KINDS: the machine's large volume and the job kinds placed there (work_disk.py), so a run's return
+# step finds a clone there and its scratch trees go where the machine puts them. RM_CHECK_TMPDIR: the temp folder of the
+# door's checks (publish.door_env), on the fast disk.
 MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS",
-               "RM_TREECHECK_KEPT_ROOT",
+               "RM_TREECHECK_KEPT_ROOT", "RM_BIG_ROOT", "RM_BIG_KINDS", "RM_CHECK_TMPDIR",
                "RM_STEAMAPPS", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "RM_DATA_ROOT", "RM_INSTANCES_ROOT", "WSLENV")
 
 
@@ -1037,8 +1097,7 @@ def owns_clone(rec):
     item = rec.get("item", "")
     base = os.path.basename(os.path.abspath(rec.get("clone") or ""))
     mine = base == item + ".det" or bool(re.fullmatch(re.escape(item) + r"\.r[0-9]+\.det", base))    # a resume's own
-    return how.startswith(("made ", "reused ")) and mine and \
-        os.path.dirname(os.path.realpath(rec.get("clone") or "")) == os.path.realpath(os.path.join(pool_root(), "clones"))
+    return how.startswith(("made ", "reused ")) and mine and pool_root_of(rec.get("clone")) is not None
 
 
 def other_users(rec, root=None, runner=subprocess.run):
@@ -1216,8 +1275,9 @@ def evict_clone(item, clone, before=None):
     dirty file goes to the store's bundles first, then the clone is parked as a warm spare or removed. A bundle that
     cannot be made keeps the clone (and alarms on the relentless journal)."""
     import run_store as R
-    store = R.Store(pool_root())
+    store = R.Store(pool_root())        # one store: its journal and bundles stay on the fast pool
     fx = R.Effects(R.rules(), store)
+    fx.clones_dir = os.path.join(pool_root_of(clone) or pool_root(), "clones")     # its warm spare stays on its own disk
     out = fx.remove_clone({"clone": clone, "item": item}, before)
     if os.path.isdir(clone):
         return out, "the clone stayed: its bundle or its removal failed (alarm on the run store journal)"
@@ -2483,7 +2543,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         notes.append("NOTE (form, repaired): --clone %s is missing or has no claude_bounded.sh (the pool took it back); "
                      "this launch took a pool clone for %s instead, as a launch without --clone does." % (clone, item))
         clone = None
-    dest = clone or os.path.join(pool_root(), "clones", item + ".det")
+    dest = clone or clone_dest(item + ".det", clone_full(item, env))
     if resume[0]:
         fresh = resume_fresh_clone(item, dest, runner, now)
         if fresh:       # the clone a finished run still holds may vanish under a resume: the resume takes its own

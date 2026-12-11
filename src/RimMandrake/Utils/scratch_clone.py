@@ -134,7 +134,11 @@ def seed_path() -> Path:
 
 
 def scratch_root() -> Path:
-    return Path(os.environ.get("RM_SCRATCH_ROOT", RM / "scratch"))
+    """RM_SCRATCH_ROOT, else <root>/scratch on the disk work_disk names for the kind `scratch` (RM on a one-disk machine)."""
+    if os.environ.get("RM_SCRATCH_ROOT"):
+        return Path(os.environ["RM_SCRATCH_ROOT"])
+    import work_disk
+    return Path(work_disk.root_for("scratch", RM)) / "scratch"
 
 
 def state_dir() -> Path:
@@ -402,7 +406,7 @@ def clone(purpose: str, name: str | None, checkout: bool, sparse: list[str], fet
         if dest.exists():
             raise RuntimeError(f"{dest} already exists")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.parent == pool_root():
+        if dest.parent in pool_roots():
             reused = pool_reuse(dest, fetch=fetch)
             if reused:
                 if mode in ("slim", "checkout"):    # the last run's shape is not this one's
@@ -508,6 +512,39 @@ def pool_root() -> Path:
     return Path(os.environ.get("RM_POOL_ROOT", RM / "runs" / "clones"))
 
 
+def pool_roots() -> list:
+    """Every pool root of the machine, the fast one (pool_root) first, then the large volume's (work_disk.big_pool), when
+    the machine names one (design/specs/2026-12-11-stevedesktop-two-disks/boundary.md)."""
+    import work_disk
+    roots = [pool_root()]
+    if os.environ.get("RM_POOL_ROOT"):      # a fixture pool: the machine's large volume is not part of it
+        return roots
+    big = work_disk.big_pool()
+    if big is not None and big / "clones" not in roots:
+        roots.append(big / "clones")
+    return roots
+
+
+def pool_root_for(kind: str) -> Path:
+    """-> the pool root a new clone of job kind `kind` goes in (work_disk.KINDS: helper, mod): the large volume's when
+    work_disk puts the kind there, else pool_root(). A fixture pool (RM_POOL_ROOT) is never left for the machine's disk."""
+    import work_disk
+    roots = pool_roots()
+    if len(roots) < 2 or os.environ.get("RM_POOL_ROOT"):
+        return roots[0]
+    on_big = Path(work_disk.root_for(kind)).resolve() != Path(work_disk.FAST_ROOT).resolve()
+    return roots[1] if on_big else roots[0]
+
+
+def pool_count_all() -> int:
+    """The clones of every pool root: the count cap counts both disks (the-count-cap-counts-both-roots)."""
+    n = 0
+    for r in pool_roots():
+        if r.is_dir():
+            n += sum(1 for c in r.iterdir() if (c / ".git").exists())
+    return n
+
+
 class FloorUnreadable(Exception):
     """The disk floor could not be read: a new clone is refused, naming the cause. There is no fallback number."""
 
@@ -548,9 +585,10 @@ def root_free_bytes(path: Path | None = None) -> int:
     return shutil.disk_usage(p).free
 
 
-def floor_reading(largest: int) -> dict:
-    """Free, floor and margin in GB for display, plus the exact byte margin for decisions."""
-    free = root_free_bytes()
+def floor_reading(largest: int, root: Path | None = None) -> dict:
+    """Free, floor and margin in GB for display, plus the exact byte margin for decisions. `root`: the pool root whose
+    disk is read (default pool_root()): the floor reads the disk the new clone goes to."""
+    free = root_free_bytes(root)
     d = {"root_free_gb": round(free / 1e9, 2), "largest_clone_gb": round(largest / 1e9, 2)}
     try:
         floor = pool_floor_bytes()
@@ -912,7 +950,7 @@ class PoolUnreadable(OSError):
     """The pool root exists and this process may not look (a walled unit). ops_watch turns it into its 9999 alarm."""
 
 
-def pool_reading(risk: bool = True, cached_sizes: bool = False) -> dict:
+def pool_reading(risk: bool = True, cached_sizes: bool = False, root: Path | None = None) -> dict:
     """Live: count, bytes, oldest clone, and every idle clone with unpushed work. Written to pool.json for RimPulse.
     A clone someone is using (touched within the idle hour, a process's cwd, or named by a live item) can never be stranded,
     so its git reading is skipped and it is listed as busy: reading every clone's unpushed commits cost the ops_watch disk
@@ -920,8 +958,10 @@ def pool_reading(risk: bool = True, cached_sizes: bool = False) -> dict:
     (DISK_COLLECTOR_SHRINK_THOUSAND_FORKS_A_BEAT). `risk=False` (count and bytes only: the reaper's sanity) reads no git
     at all and writes no pool.json, as its unpushed and stranded lists are not a reading. `cached_sizes=True` (ops_watch's
     disk sense only) takes a clone's bytes from its last walk when that is under SIZE_MAX_AGE_S old and walks the rest
-    (_sizes_to_walk); the count, free space and git readings stay live. Every other caller walks every clone."""
-    root, cmax = pool_root(), pool_cap()
+    (_sizes_to_walk); the count, free space and git readings stay live. Every other caller walks every clone. `root`: one
+    of pool_roots() (default pool_root()); its disk and its clones are read, and pool.json is written for the default only."""
+    own = root is None or Path(root) == pool_root()
+    root, cmax = (pool_root() if root is None else Path(root)), pool_cap()
     try:
         os.listdir(root)     # is_dir() is False on a denied parent too: a blind look is not an empty pool, and writes no reading
     except FileNotFoundError:
@@ -966,10 +1006,10 @@ def pool_reading(risk: bool = True, cached_sizes: bool = False) -> dict:
          "oldest_h": max([r["age_h"] for r in rows], default=0.0), "unpushed": [r["name"] for r in rows if r["unpushed"]],
          "busy": [r["name"] for r in rows if r["busy"]], "stranded": held, "clones": rows,
          "sizes_oldest_s": round(max([now - r["size_epoch"] for r in rows], default=0.0), 1)}
-    d.update(floor_reading(max((r["bytes"] for r in rows), default=0)))
+    d.update(floor_reading(max((r["bytes"] for r in rows), default=0), root))
     # under the floor, or a floor nobody can read: both refuse every new clone, so both are a breach
     d["breach"] = int(len(rows) > cmax) + int(d["margin_bytes"] is None or d["margin_bytes"] < 0) + len(held)
-    if not risk:
+    if not risk or not own:
         return d
     try:
         (state_dir() / "pool.json").write_text(json.dumps(d))
@@ -1426,13 +1466,15 @@ def scratch_stranded() -> dict:
 
 
 def pool_admit(dest: Path, reading: dict | None = None) -> str | None:
-    """None = may create; else the refusal. Called before any pool clone is made."""
-    if dest.parent != pool_root():
+    """None = may create; else the refusal. Called before any pool clone is made. The floor reads the disk of the root
+    that `dest` goes in (the-floor-reads-the-disk-the-clone-goes-to); the count cap counts every root."""
+    if dest.parent not in pool_roots():
         return None
-    r = reading or pool_reading(risk=False)     # count, sizes and free space are all it asks
+    r = reading or pool_reading(risk=False, root=dest.parent)     # count, sizes and free space are all it asks
     cmax = pool_cap()
-    if r["count"] >= cmax:
-        return f"pool full: {r['count']} clones, cap {cmax} (no idle clone to reuse); finish or push one, then retry"
+    count = max(r["count"], pool_count_all()) if len(pool_roots()) > 1 else r["count"]
+    if count >= cmax:
+        return f"pool full: {count} clones, cap {cmax} (no idle clone to reuse); finish or push one, then retry"
     if r.get("floor_error"):
         return r["floor_error"]
     if r.get("margin_bytes", r["margin_gb"]) < 0:
@@ -1451,8 +1493,8 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
     `fetch` asks origin itself, as `clone --fetch` does: the store is seeded from the mirror, which lags origin, and a
     reuse that skipped it left a just-published sha absent ("unable to read tree"), opened the belt's breaker and held
     it under target (OPS_RELENTLESS_UNSTICK_XARX, 2026-11-02)."""
-    root = pool_root()
-    if dest.parent != root:
+    root = dest.parent
+    if root not in pool_roots():      # a clone is reused only within its own disk: a rename across disks is a copy
         return None
     named = ""
     named_real = set()
@@ -1555,8 +1597,9 @@ def dedupe_targets() -> list[Path]:
     itself borrows nothing, so it is never one."""
     seen, out = set(), []
     cands = [Path(b["repo"]) for b in find_borrowers()]
-    if pool_root().is_dir():
-        cands += sorted(p for p in pool_root().iterdir() if (p / ".git").is_dir())
+    for root in pool_roots():
+        if root.is_dir():
+            cands += sorted(p for p in root.iterdir() if (p / ".git").is_dir())
     for p in cands:
         if os.path.realpath(p) not in seen:
             seen.add(os.path.realpath(p))

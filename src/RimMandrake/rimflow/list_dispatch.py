@@ -541,13 +541,24 @@ def host_refusals(cfg, it):
 # The host's own clone admission, read fresh (scratch_clone.pool_admit on a pool_reading with no git: about 0.4 s on
 # SteveDesktop, 2026-12-02), and rm-pool-room.timer's hourly reading for the size of a new clone. Sent on stdin to a
 # python3 in the host's seat clone; the ssh login shell carries the host's floor (RM_POOL_FLOOR_GB, testcentre_env.sh).
+# A host with two disks (work_disk: SteveDesktop) is read twice: the disk a helper's clone goes to (refusal, margin_bytes)
+# and the disk a mod run's clone goes to (refusal_mod, margin_bytes_mod); design/specs/2026-12-11-stevedesktop-two-disks/.
+# A host whose seat clone has no pool_root_for yet is read once, as before.
 ROOM_PROBE = """import json, os, sys
 out = {}
 try:
     import scratch_clone as S
-    r = S.pool_reading(risk=False)
-    out["refusal"] = S.pool_admit(S.pool_root() / "list-dispatch-probe.det", r)
-    out["margin_bytes"] = r.get("margin_bytes")
+    pick = getattr(S, "pool_root_for", None)
+    for key, kind in (("", "helper"), ("_mod", "mod")):
+        root = pick(kind) if pick else S.pool_root()
+        try:
+            r = S.pool_reading(risk=False, root=root)
+        except TypeError:
+            r = S.pool_reading(risk=False)
+        out["refusal" + key] = S.pool_admit(root / "list-dispatch-probe.det", r)
+        out["margin_bytes" + key] = r.get("margin_bytes")
+        if not pick:
+            break
 except Exception as e:
     out["fresh_error"] = "%s: %s" % (type(e).__name__, e)
 try:
@@ -581,11 +592,19 @@ def pool_room(host, runner=subprocess.run):
         return PR.could_not_look("the clone room on %s: %s: %s" % (host, type(e).__name__, e))
     timer = rec.get("timer") if isinstance(rec.get("timer"), dict) else {}
     if "refusal" in rec:
-        if rec["refusal"]:
-            return PR.value({"more": 0, "why": "%s, read now: %s" % (host, rec["refusal"])})
-        size, margin = timer.get("new_clone_gb"), rec.get("margin_bytes")
-        ok = isinstance(size, (int, float)) and size > 0 and isinstance(margin, (int, float)) and margin >= 0
-        return PR.value({"more": 1 + int(margin // (size * 1e9)) if ok else 1, "why": None})
+        size = timer.get("new_clone_gb")
+
+        def room(key):
+            if rec.get("refusal" + key):
+                return 0, "%s, read now: %s" % (host, rec["refusal" + key])
+            margin = rec.get("margin_bytes" + key)
+            ok = isinstance(size, (int, float)) and size > 0 and isinstance(margin, (int, float)) and margin >= 0
+            return (1 + int(margin // (size * 1e9)) if ok else 1), None
+        more, why = room("")
+        out = {"more": more, "why": why}
+        if "refusal_mod" in rec:        # a mod run's clone goes to another disk: its room is read apart
+            out["more_mod"], out["why_mod"] = room("_mod")
+        return PR.value(out)
     more = timer.get("more_clones")
     if timer.get("verdict") in ("ROOM", "SHORT") and isinstance(more, int):
         return PR.value({"more": more, "why": "rm-pool-room.timer's count (the fresh reading failed: %s)"
@@ -637,6 +656,8 @@ def host_facts(cfg, live, runner=None):
             d["live"] = None if there is None else max(there, d["live"])
             pr = pool_room(name, **({"runner": runner} if runner else {}))
             d["pool_more"], d["pool_why"] = (pr.value["more"], pr.value["why"]) if pr.ok else (None, pr.cause)
+            if pr.ok and "more_mod" in pr.value:
+                d["pool_more_mod"], d["pool_why_mod"] = pr.value["more_mod"], pr.value["why_mod"]
             import account_usage as AU
             acct = run_host.read_facts(name, "-", **({"runner": runner} if runner else {})).get("account")
             d["account"] = acct
@@ -3318,14 +3339,14 @@ def _off(iid, mod, work=None, families=None):
 def _pool():
     try:
         import scratch_clone as SC
-        return SC.pool_admit(SC.pool_root() / "list-dispatch-probe.det")
+        return SC.pool_admit(SC.pool_root_for("helper") / "list-dispatch-probe.det")
     except Exception as e:  # noqa: BLE001 - a pool that cannot be read admits no new clone
         return "the clone pool could not be read (%s: %s)" % (type(e).__name__, e)
 
 
 def _clone_exists(iid):
     import detached_helper as DH
-    return os.path.isdir(os.path.join(DH.pool_root(), "clones", iid + ".det"))
+    return DH.find_clone(iid + ".det") is not None
 
 
 def _could_be_recent(path, now, lag):

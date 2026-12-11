@@ -519,6 +519,14 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   disk (`/` or `D:`), and nothing mounts or binds a folder of the hard disk under `~/rm`. Check:
   `findmnt -T ~/rm/runs/clones` names the `rmssd` disk (UUID above), the same source as `findmnt -T ~/rm`. Item
   RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE.
+- **Except the job kinds the owner opened to the large volume (2026-12-11).** "Large Linux disk, test it, then enable
+  only the job types on it that tolerate non-SSD placement." `work_disk.py` decides by job kind; `RM_BIG_ROOT`
+  (`/home/mandrake/rmbig`, on `/`) and `RM_BIG_KINDS` in `testcentre_env.sh` name the volume and the kinds. A helper's
+  slim clone (`helper`) and a worker's scratch trees (`scratch`) tolerate it; a mod run's full clone (`mod`), `store.git`,
+  the seat clones and the test lane's runners do not, and stay here. The door's check trees are on `/` since 2026-12-03
+  (`RM_TREECHECK_KEPT_ROOT`), and the door's checks write their temp files here (`RM_CHECK_TMPDIR`). Readings:
+  `design/specs/2026-12-11-stevedesktop-two-disks/measurements.md`. Line
+  RIMMANDRAKE_STEVEDESKTOP_TWO_DISKS_MEASURE_THEN_PLACE.
 
 - **Attach (Windows, needs administrator):** task `\RM SSD Attach` (sjlewis, highest, at logon and every 2 min) runs
   `rm_ssd_attach.ps1` through a `.vbs` with no window. It runs `wsl --mount --vhd C:\WSL\rmssd\rm.vhdx --bare` only

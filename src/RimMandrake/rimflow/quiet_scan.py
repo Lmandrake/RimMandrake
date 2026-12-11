@@ -421,8 +421,8 @@ def gather(cfg, st, now, root=REPO):
     try:
         import detached_helper as DH
         import scratch_clone as SC
-        dest = SC.pool_root() / (RUN_ITEM + ".det")
-        f["pool"] = None if os.path.isdir(os.path.join(DH.pool_root(), "clones", RUN_ITEM + ".det")) else SC.pool_admit(dest)
+        dest = SC.pool_root_for("helper") / (RUN_ITEM + ".det")
+        f["pool"] = None if DH.find_clone(RUN_ITEM + ".det") else SC.pool_admit(dest)
     except Exception as e:  # noqa: BLE001
         blind.append("the clone pool: %s: %s" % (type(e).__name__, e))
     try:
