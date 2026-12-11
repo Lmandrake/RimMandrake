@@ -229,8 +229,6 @@ def test_found_closed_route(aid="NIGHTLY_RED:testing.red_hnpuya", filed_at="2026
         ok(st is not None and not reopened(b, item) and not cur.get("reopen"),
            "%s, found closed at 14:49:55Z on the 11:00Z night: not re-armed (the %s instance)" % (label, nth))
         ok(cur.get("state") == "OPEN" and cur.get("item") == item, "the stale found_closed alarm stays OPEN on its item")
-        held = OW.file_held(b.filer, RULES, b.t + 60) or {}
-        ok(not reopened(b, item) and not (held.get(AID) or {}).get("reopen"), "a light beat files nothing for it")
         st = b.read(point("2026-11-06T11:00:00Z"), set(), closed_at=closed)
         ok(st is not None and reopened(b, item), "the next night, still red after the close: reopened")
     finally:
@@ -274,8 +272,6 @@ def test_znpqoq_instance():
         cur = (st or {}).get(AID) or {}
         ok(not reopened(b, item) and not cur.get("reopen"),
            "red_znpqoq closed 13:34:26Z, found closed at 14:49:55Z with no reading this pass: not re-armed (the ninth instance)")
-        held = OW.file_held(b.filer, RULES, b.t + 60) or {}
-        ok(not reopened(b, item) and not (held.get(AID) or {}).get("reopen"), "a light beat files nothing for it")
         st = b.read(point("2026-11-06T11:00:00Z"), set(), closed_at=closed)
         ok(st is not None and reopened(b, item), "the next night, still red after the close: reopened")
     finally:

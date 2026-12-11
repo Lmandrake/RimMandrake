@@ -116,7 +116,6 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
     "testq": "testq/steward.py wake unit",
-    "ops_held_filer": "ops_watch.start_held_filer (rm-ops-held-filer): files the alarms a sense pass held, outside the beat",
     "probe": "selftest probes (rm-probe-*)",
     "list_effect": "list_effect.py tick (rm-list-effect): runs list items' outcome checks, closes what holds; launches nothing",
     "list_dispatch": "list_dispatch.py tick (rm-list-dispatch): one detached helper per list item whose outcome check fails",

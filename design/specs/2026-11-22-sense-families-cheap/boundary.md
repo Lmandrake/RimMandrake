@@ -29,15 +29,11 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   2026-11-22: of 1497 rollouts on both sides, none was written more than 1 day after its folder's date.
 - **`TPS_RECENT_SLACK_S` (600 s).** A segment last written before the verdict window, less this slack, holds no row of
   the window. The slack guards a clock step between Windows and WSL.
-- **Why even a cheap family was killed (measured live 2026-11-22, the kill stamp).** 2 of 2 kills at 8:40 and 8:42 PM
-  PST were in the stage `alarms`: a light pass filed what the alarm pass had deferred (two reopens, deferred 24 and 12
-  times), through `rimflow live`, `raise` and a publish. That did not fit the beat, the kill came mid-filing, and the
-  next light pass began it again. Before the stamp, maturation and pager (0.05 s collectors) were killed alone the same way.
-- **Why the alarm pass was killed too (measured live 2026-11-22).** At 9:01 PM PST the pass of timers and flow was
-  killed in the stage `alarms`: a new crossing was spawned in the beat. The detached filer then took 17.7 s of wall
-  time for one held filing, more than the whole sense limit, so no filing fits a beat.
-- **`HELD_FILER_MAX_S` (600 s, the detached filer's `RuntimeMaxSec`).** A hang guard. Each rimflow call in
-  `real_filer` is bounded at 120 s, and a real held filing takes about 10 to 40 s.
+- **Why alarms file in the pass (2026-12-11).** On 2026-11-22 a filing took 17.7 s of wall time for one held alarm, more
+  than the 15 s beat's sense limit, so the alarm pass moved its filings to a second unit (`rm-ops-held-filer`). Sense has
+  run apart from the beat since 2026-11-23 under a 1,300 s hang guard, and the longest of 380 held filings in the 7 days
+  to 2026-12-11 took 272 s (median 42 s). The second unit, its `file-held` command and its queue are gone; the alarm pass
+  files its own alarms, notes and queued blocks, and `real_filer` still starts none that would not fit the pass's deadline.
 - **The blind bound.** A family is blind when its newest series record is older than `compose_max_age_s` (the same
   bound past which its carried points read UNMEASURED). It guards the round robin's worst healthy round, so a family
   that is merely waiting for its turn never alarms.
@@ -91,13 +87,11 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than
   the lookback by more than `CODEX_LATE_WRITE_DAYS`, and reads every rollout in a newer folder.
-- **a-light-pass-files-nothing-inside-the-beat.** A compose pass that does not measure the alarm family files no alarm
-  itself. When alarms are held, it starts `ops_watch.py file-held` as its own user unit (outside the beat's cgroup), one
-  at a time; a filer that cannot start is said in the flags. `file-held` files the held alarms with no beat deadline.
-- **an-alarm-pass-in-a-beat-files-nothing-inside-it.** In a beat, the alarm pass decides each crossing and clearing
-  as before, but files nothing: a spawn or a reopen goes PENDING for the detached filer, and a note is queued for it
-  (the newest wording of each note). `file-held` files the held alarms, says the queued notes and makes the book's
-  queued blocks, then empties the note queue; a note it could not say is queued again by the next alarm pass.
+- **the-alarm-pass-files-in-its-own-pass.** The compose pass that measures the alarm family files each crossing, note
+  and queued block through the pass's filer, inside the pass's deadline, and the alarm is OPEN on its item when the pass
+  ends. A filing the deadline leaves out stays PENDING (counted in `deferred_n`, no try) and the next alarm pass files it.
+  Every other compose pass decides and files nothing, and no pass starts a second unit: there is no `file-held` command.
+  Guard: `selftest_ops_sense_blind.py` (the production argv through `main`) and `selftest_ops_watch_deferred_filing.py`.
 - **the-ledger-and-the-stamps-are-read-once.** `World.doing_claims` reads and replays the ledger once for a whole
   `standing()`, and `role_use.epoch` parses each stamp once, with the same answers as before.
 

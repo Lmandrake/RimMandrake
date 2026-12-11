@@ -311,53 +311,11 @@ def t_the_ledger_and_the_stamps_are_read_once():
           (reads, a1, a2))
 
 
-def t_a_light_pass_files_nothing_inside_the_beat():
-    import fcntl
-    os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops_held")
-    od = _TMP / "ops_held"
-    OW.COLLECTORS = {f: stub(f) for f in OW.ORDER}
-    now = time.time()
-    OW.run(now=now - 120, rules=rules)
-    held = {"MATURATION_PAUSED:maturation.paused": {"state": "PENDING", "name": "OPS_SELFTEST_HELD_ITEM_ABCD",
-                                                     "title": "held a", "deferred_at": OW.iso(now - 100), "deferred_n": 9,
-                                                     "reopen": True, "tries": 0}}
-    (od / "alarms.json").write_text(json.dumps(held))
-    filer_calls, spawned = [], []
-    _spawn = OW.spawn_held_filer
-    OW.spawn_held_filer = lambda argv: (spawned.append(argv), "started")[1]
-    os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 15)
-    OW.run(now=now, rules=rules, families=["companion"], compose=True, held_detach=True,
-           filer=lambda todo, conf: (filer_calls.append(todo), {a["name"]: None for a in todo})[1])
-    check("a-light-pass-files-nothing-inside-the-beat: the light pass starts the detached filer and files nothing",
-          filer_calls == [] and len(spawned) == 1 and spawned[0][-1] == "file-held", (filer_calls, spawned))
-    with open(od / OW.HELD_FILER_LOCK, "a") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)
-        r = OW.start_held_filer()
-    check("a-light-pass-files-nothing-inside-the-beat: a second filer is not started while one runs",
-          r == "running" and len(spawned) == 1, (r, spawned))
-    OW.spawn_held_filer = lambda argv: "not started: Unit rm-ops-held-filer.service already exists"
-    OW.run(now=now + 60, rules=rules, families=["companion"], compose=True, held_detach=True,
-           filer=lambda todo, conf: (filer_calls.append(todo), {})[1])
-    fl = json.loads((od / "flags.json").read_text())["flags"]
-    check("a-light-pass-files-nothing-inside-the-beat: a filer that cannot start is said in the flags",
-          any(f.get("key") == "alarms.held_filer" for f in fl) and filer_calls == [], [f.get("key") for f in fl])
-    OW.spawn_held_filer = _spawn
-    seen = []
-    _rf = OW.real_filer
-    OW.real_filer = lambda todo, conf: (seen.append((OW.beat_deadline(), [a["name"] for a in todo])),
-                                        dict({a["name"]: None for a in todo}, _publish="published"))[1]
-    out = OW.file_held_detached(now=now + 120)
-    OW.real_filer = _rf
-    st = json.loads((od / "alarms.json").read_text())["MATURATION_PAUSED:maturation.paused"]
-    check("a-light-pass-files-nothing-inside-the-beat: file-held files the held alarms with no beat deadline",
-          seen == [(None, ["OPS_SELFTEST_HELD_ITEM_ABCD"])] and st.get("state") == "OPEN" and "0 still held" in out,
-          (seen, st, out))
-    check("a-light-pass-files-nothing-inside-the-beat: nothing held starts nothing", OW.start_held_filer() == "nothing held")
-    os.environ.pop("METRONOME_DEADLINE", None)
-    os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
-
-
-def t_an_alarm_pass_in_a_beat_files_nothing_inside_it():
+def t_the_alarm_pass_files_in_its_own_pass():
+    """The sense phase runs apart from the beat under a 1,300 s hang guard (design/specs/2026-11-23-sense-apart-from-beat),
+    so its alarm pass files in the pass: no second unit holds an alarm for a 15 s beat that is gone. The production argv
+    runs through main()."""
+    import metronome
     os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops_alarm_pass")
     od = _TMP / "ops_alarm_pass"
     OW.COLLECTORS = {f: stub(f) for f in OW.ORDER}
@@ -366,39 +324,44 @@ def t_an_alarm_pass_in_a_beat_files_nothing_inside_it():
     for i, f in enumerate(OW.ORDER):            # all read again but pager: pager is blind, and the target crosses
         if f not in ("pager", "flow"):
             OW.run(now=now - 200 + i, rules=rules, families=[f], compose=True)
-    filer_calls, spawned = [], []
-    _spawn = OW.spawn_held_filer
-    OW.spawn_held_filer = lambda argv: (spawned.append(argv), "started")[1]
-    os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 15)
-    OW.run(now=now, rules=rules, families=["flow"], compose=True, held_detach=True,
-           filer=lambda todo, conf: (filer_calls.append(todo), {a["name"]: None for a in todo})[1])
-    st = json.loads((od / "alarms.json").read_text())
-    cur = [v for k, v in st.items() if k.endswith(":sense.families_blind")]
-    check("an-alarm-pass-in-a-beat-files-nothing-inside-it: the crossing is held for the detached filer, not filed",
-          filer_calls == [] and cur and cur[0].get("state") == "PENDING" and cur[0].get("deferred_at")
-          and len(spawned) == 1, (filer_calls, cur, spawned))
-    OW.spawn_held_filer = _spawn
-    note = {"note_only": True, "item": "OPS_SELFTEST_OPEN_ITEM_WXYZ", "name": "note:X:y.z", "aid": "X:y.z", "text": "hi"}
-    st["X:y.z"] = {"state": "OPEN", "item": "OPS_SELFTEST_OPEN_ITEM_WXYZ", "name": "OPS_SELFTEST_OPEN_ITEM_WXYZ"}
-    (od / "alarms.json").write_text(json.dumps(st))
-    r = OW.queue_filer([note, dict(note, text="newer")], {})
-    check("an-alarm-pass-in-a-beat-files-nothing-inside-it: a note is queued once, newest wording, and deferred",
-          r == {"note:X:y.z": OW.FILING_DEFERRED} and [a["text"] for a in OW.queued_notes(st)] == ["newer"],
-          (r, OW.queued_notes(st)))
-    seen = []
-    _rf = OW.real_filer
-    OW.real_filer = lambda todo, conf: (seen.append((OW.beat_deadline(), sorted(a["name"] for a in todo))),
+    filed, spawned = [], []
+    _rf, _ma, _sp = OW.real_filer, metronome.may_act, getattr(OW, "spawn_held_filer", None)
+    OW.real_filer = lambda todo, conf: (filed.append((OW.beat_deadline(), sorted(a["name"] for a in todo))),
                                         dict({a["name"]: None for a in todo}, _publish="published"))[1]
-    out = OW.file_held_detached(now=now + 60)
-    OW.real_filer = _rf
-    st = json.loads((od / "alarms.json").read_text())
-    cur = [v for k, v in st.items() if k.endswith(":sense.families_blind")]
-    check("an-alarm-pass-in-a-beat-files-nothing-inside-it: file-held files the held crossing and says the queued note",
-          len(seen) == 1 and seen[0][0] is None and "note:X:y.z" in seen[0][1]
-          and any(n.startswith("OPS_SENSE_FAMILY_READING_RESTORE_") for n in seen[0][1])
-          and cur and cur[0].get("state") == "OPEN" and OW.queued_notes(st) == [], (seen, cur, out))
-    os.environ.pop("METRONOME_DEADLINE", None)
-    os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
+    metronome.may_act = lambda *a, **k: (True, "")
+    if _sp is not None:
+        OW.spawn_held_filer = lambda argv: (spawned.append(argv), "started")[1]
+    os.environ["METRONOME_DEADLINE"] = "%.3f" % (time.time() + 1300)
+    argv = ["run", "--compose", "--file-alarms", "--metronome-gen", "1"]
+    try:
+        rc = OW.main(argv + ["--family", "flow"])
+        st = json.loads((od / "alarms.json").read_text())
+        cur = [v for k, v in st.items() if k.endswith(":sense.families_blind")]
+        check("the-alarm-pass-files-in-its-own-pass: the crossing is filed by the pass, inside its deadline, and OPEN",
+              rc == 0 and len(filed) == 1 and filed[0][0] is not None
+              and any(n.startswith("OPS_SENSE_FAMILY_READING_RESTORE_") for n in filed[0][1])
+              and cur and cur[0].get("state") == "OPEN" and cur[0].get("item") and not spawned, (rc, filed, cur, spawned))
+        held = {"MATURATION_PAUSED:maturation.paused": {"state": "PENDING", "name": "OPS_SELFTEST_HELD_ITEM_ABCD",
+                                                         "title": "held a", "tries": 0}}
+        st.update(held)
+        (od / "alarms.json").write_text(json.dumps(st))
+        del filed[:]
+        rc = OW.main(argv + ["--family", "companion"])
+        check("the-alarm-pass-files-in-its-own-pass: a pass that does not measure the alarm family files and starts nothing",
+              rc == 0 and filed == [] and not spawned
+              and json.loads((od / "alarms.json").read_text())["MATURATION_PAUSED:maturation.paused"]["state"] == "PENDING",
+              (rc, filed, spawned))
+        try:
+            OW.main(["file-held"])
+            gone = False
+        except SystemExit:
+            gone = True
+        check("the-alarm-pass-files-in-its-own-pass: there is no file-held command and no held-filer unit",
+              gone and not hasattr(OW, "start_held_filer") and not hasattr(OW, "file_held"), (gone,))
+    finally:
+        OW.real_filer, metronome.may_act = _rf, _ma
+        os.environ.pop("METRONOME_DEADLINE", None)
+        os.environ["RM_OPS_WATCH_DIR"] = str(_TMP / "ops")
 
 
 def t_an_unreadable_series_is_not_blind():
@@ -474,8 +437,7 @@ def main():
               t_few_old_progress_names_are_restatted,
               t_codex_skips_day_folders_past_the_lookback,
               t_the_ledger_and_the_stamps_are_read_once,
-              t_a_light_pass_files_nothing_inside_the_beat,
-              t_an_alarm_pass_in_a_beat_files_nothing_inside_it,
+              t_the_alarm_pass_files_in_its_own_pass,
               t_an_unreadable_series_is_not_blind,
               t_a_failed_series_read_is_retried_never_an_alarm):
         try:

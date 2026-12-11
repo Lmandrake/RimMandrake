@@ -170,10 +170,16 @@ def test_a_ops_watch_holds_the_lock():
     import ops_watch
     done = threading.Event()
     with CB.locked(BOOK):
-        th = threading.Thread(target=lambda: (ops_watch.file_held(None, {}, T), done.set()))
+        def alarm_pass():
+            try:
+                ops_watch.run_alarms({}, {}, T, set(), None)
+            except Exception:       # noqa: BLE001  only that it waited for the lock is looked at, not what it said
+                pass
+            done.set()
+        th = threading.Thread(target=alarm_pass)
         th.start()
         time.sleep(0.3)
-        check(not done.is_set(), "A7 ops_watch's held-filing pass waits for the book lock")
+        check(not done.is_set(), "A7 ops_watch's alarm pass waits for the book lock")
     th.join(10)
     check(done.is_set(), "A8 and runs once the lock is free")
 

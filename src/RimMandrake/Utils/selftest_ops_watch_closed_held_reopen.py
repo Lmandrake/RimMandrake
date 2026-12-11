@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """selftest_ops_watch_closed_held_reopen.py -- SELFTEST_FIX_EXTRA_ART_COMMISSION_UBZM: a PENDING alarm whose item has
 closed is never re-armed as a reopen on a pass with no crossed reading (a compose pass drops a carried reading:
-crossed None), so a light beat (file_held) cannot file it on the pre-close night.
+crossed None), so no pass can file it on the pre-close night.
 
 The fixture lives in selftest_alarm_stale_night_reopen.py (test_znpqoq_instance, the ninth instance, beside the other
 eight of the same class). This runs that file and requires its ninth-instance lines to PASS and the file to be green,

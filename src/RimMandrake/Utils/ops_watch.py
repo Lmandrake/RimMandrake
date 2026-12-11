@@ -5273,10 +5273,9 @@ def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=No
                     points.get(aid.split(":", 1)[1]), (closed_at or {}).get(cur["name"]))):
                 # SELFTEST_FIX_LIVE_QUEUE_QBHV: closed since, but the only reading's night ran before that close, so it
                 # is no evidence the fix died. SELFTEST_FIX_EXTRA_ART_COMMISSION_UBZM: nor is no crossed reading this
-                # pass (a compose pass drops a carried reading: crossed None), which marked it a reopen that file_held
-                # then filed on the pre-close night. Acknowledged on its item; the OPEN route's checks judge the next one
+                # pass (a compose pass drops a carried reading: crossed None), which marked it a reopen that a later
+                # filing then filed on the pre-close night. Acknowledged on its item; the OPEN route's checks judge the next one
                 cur.update(state="OPEN", item=cur["name"], error=None)
-                cur.pop("deferred_at", None)
                 log.append({"ts": iso(now), "event": "found_closed_stale_night" if crossed else "found_closed_not_crossed",
                             "aid": aid, "item": cur["name"]})
             elif open_ids is not None and cur["name"] not in open_ids:
@@ -5478,7 +5477,7 @@ def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=No
 
 def settle_filing(state, todo, res, filer, now, log, said_causes, book=None):
     """Each todo alarm's filing result into its alarms.json entry and the alarm log: OPEN on its item, the error kept,
-    or a deferral counted (no try). Shared by the alarm pass (run_alarms) and a light beat's held filing (file_held)."""
+    or a deferral counted (no try: the alarm pass files it again)."""
     cb = cause_mods()[0] if book is not None else None
     for a in todo:
         if a.get("block_only"):     # a duplicate's item blocked on its cause's repair; a failure stays queued, retried
@@ -5505,12 +5504,10 @@ def settle_filing(state, todo, res, filer, now, log, said_causes, book=None):
             err = res.get(a["name"])
             if filer and err == FILING_DEFERRED:     # not a try: last_try and the last real error stand
                 cur["deferred_n"] = int(cur.get("deferred_n") or 0) + 1
-                cur["deferred_at"] = iso(now)       # file_held takes it on the next light beat
                 log.append({"ts": iso(now), "event": "file_deferred", "aid": a["aid"], "n": cur["deferred_n"]})
                 continue
             cur["tries"] = _tries(cur) + (1 if filer else 0)
             cur["last_try"] = iso(now)
-            cur.pop("deferred_at", None)        # a real try: from here the alarm pass retries it, as before
             if err is None:
                 cur.update(state="OPEN", item=a["name"], name=a["name"], error=None, filed=iso(now))   # name: a successor stays the alarm's item
                 if cb and a.get("cause"):
@@ -5535,159 +5532,6 @@ def settle_filing(state, todo, res, filer, now, log, said_causes, book=None):
                     log.append({"ts": iso(now), "event": "file_failed", "aid": a["aid"], "error": err})
         except Exception as e:  # noqa: BLE001  a corrupt counter costs this alarm's bookkeeping; found_filed recovers it
             log.append({"ts": iso(now), "event": "step_failed", "aid": a["aid"], "error": str(e)})
-
-
-def held_todo(state):
-    """The PENDING alarms the alarm pass deferred (deferred_at), oldest try first, as filer todo entries."""
-    todo = []
-    for aid, cur in sorted(state.items(), key=lambda kv: str((kv[1] or {}).get("last_try") or "")
-                           if isinstance(kv[1], dict) else ""):
-        if not (isinstance(cur, dict) and cur.get("state") == "PENDING" and cur.get("deferred_at")
-                and isinstance(cur.get("name"), str) and cur.get("name") and isinstance(cur.get("title"), str)):
-            continue
-        todo.append({"aid": aid, "name": cur["name"], "title": cur["title"], "conductor_log": cur.get("conductor_log"),
-                     "key": aid.split(":", 1)[-1], "reopen": bool(cur.get("reopen")),
-                     "cause": cur.get("cause")})
-    return todo
-
-
-FILING_QUEUE = "filing_queue.json"
-
-
-def queue_filer(todo, conf):
-    """The alarm pass's filer inside a beat (run(held_detach=True)): it files nothing. A spawn or reopen is deferred, so
-    it goes PENDING and the detached filer (start_held_filer) files it; a note is queued for that filer. A real filing
-    (rimflow spawn or live, raise, publish) took 17.7 s wall for one held alarm on 2026-11-22, more than the whole
-    sense limit, so an alarm pass that filed in the beat was killed mid-filing (21:01 PST, stage alarms)."""
-    notes = [a for a in todo if a.get("note_only") and a.get("name")]
-    if notes:
-        p = ops_dir() / FILING_QUEUE
-        q = {a["name"]: a for a in _obj(read_json(p)).get("notes") or [] if isinstance(a, dict) and a.get("name")}
-        q.update((a["name"], a) for a in notes)     # the newest wording of each note wins
-        atomic_json(p, {"notes": list(q.values())})
-    return {a["name"]: FILING_DEFERRED for a in todo}
-
-
-def queued_notes(state):
-    """The notes queue_filer left, for alarms still in the state (a note on an alarm since removed is dropped)."""
-    q = _obj(read_json(ops_dir() / FILING_QUEUE)).get("notes") or []
-    return [a for a in q if isinstance(a, dict) and a.get("note_only") and a.get("name") and a.get("item")
-            and (not a.get("aid") or a["aid"] in state)]
-
-
-HELD_FILER_UNIT = "rm-ops-held-filer"
-HELD_FILER_LOCK = "held_filer.lock"
-# A hang guard on the detached filer's unit: each rimflow call in real_filer is bounded at 120 s and a real held
-# filing (a spawn or reopen, a raise, a publish) takes about 10-40 s, so 600 s is far above a real run.
-HELD_FILER_MAX_S = 600
-
-
-def spawn_held_filer(argv):
-    """Start `argv` as its own transient user unit (outside the beat's cgroup, which systemd kills when the beat ends).
-    -> "started" | the refusal (one unit name at a time: a filer already running refuses the second)."""
-    rf = str(HERE.parent / "rimflow")
-    if rf not in sys.path:
-        sys.path.insert(0, rf)
-    import control as C     # the one admission point: a pipe switch, a duplicate and the end receipt are its
-    try:
-        r = C.launch_unit(["--user", "--collect", "--quiet", "-p", "RuntimeMaxSec=%d" % HELD_FILER_MAX_S,
-                           "-p", "WorkingDirectory=%s" % HERE, "--"] + list(argv),
-                          {"family": "ops_held_filer", "unit": HELD_FILER_UNIT, "reuse_name": True},
-                          capture_output=True, text=True, timeout=30)
-    except (OSError, subprocess.SubprocessError) as e:
-        return "not started: %s: %s" % (type(e).__name__, e)
-    if r.returncode == 0 and not getattr(r, "refused", False):
-        return "started"
-    why = ((getattr(r, "stderr", None) or "") + (getattr(r, "stdout", None) or "")).strip()
-    if "DUPLICATE" in why or "already loaded" in why or "already exists" in why:
-        return "running"        # the unit is still up: a filer runs (it takes its lock a moment after it starts)
-    return "not started: %s" % why
-
-
-def start_held_filer(spawn=None):
-    """A light compose pass's filing, moved out of the beat (RIMMANDRAKE_WATCH_OPS_SENSE_OVERRUN_MOST_FAMILIES_BLIND):
-    inside the 15 s sense limit a held reopen (rimflow live, raise, publish) did not fit, the kill came mid-filing, and
-    the next light pass began it again (2 of 2 kill stamps on 2026-11-22 20:40-20:42 PST were in this stage). Now the
-    pass only starts `ops_watch.py file-held`, which files without the beat's deadline under its own lock.
-    -> "nothing held" | "running" | "started" | "not started: <why>"."""
-    import fcntl
-    state = _obj(read_json(ops_dir() / "alarms.json"))
-    blocks = False
-    try:
-        blocks = bool(cause_mods()[0].queued_blocks(cause_mods()[0].load(ops_dir() / "causes.json")))
-    except (ValueError, OSError):
-        pass
-    if not (held_todo(state) or queued_notes(state) or blocks):
-        return "nothing held"
-    with open(ops_dir() / HELD_FILER_LOCK, "a") as lk:
-        try:
-            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return "running"
-        fcntl.flock(lk, fcntl.LOCK_UN)
-    return (spawn or spawn_held_filer)([sys.executable, str(Path(__file__).resolve()), "file-held"])
-
-
-def file_held_detached(now=None):
-    """`ops_watch.py file-held`: file what the alarm pass deferred, with no beat deadline, one filer at a time."""
-    import fcntl
-    for k in [k for k in os.environ if k.startswith("METRONOME_")]:
-        os.environ.pop(k)       # no beat bounds this run: real_filer files without deferring
-    with open(ops_dir() / HELD_FILER_LOCK, "a") as lk:
-        try:
-            fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            return "skipped: another held filer runs"
-        before = len(held_todo(_obj(read_json(ops_dir() / "alarms.json"))))
-        st = _obj(file_held(real_filer, load_rules(), now or time.time(), with_queue=True))
-        return "held filings: %d before, %d still held" % (before, len(held_todo(st)))
-
-
-@_book_locked
-def file_held(filer, rules, now, with_queue=False):
-    """A light beat's filing (ALARM_FILING_FIX_NO_ROOM_AT_INN). Alarms are composed on the beat that measures
-    COMPOSE_ALARM_FAMILY, the heaviest sense pair (8-15 s of 15), so its filer, which starts a filing only when one and
-    the publish still fit, deferred nearly every alarm: 8 nightly reds sat PENDING 12-17 passes and reached nobody.
-    Every other compose pass (most take 0.4-3 s) files here what that pass DEFERRED (deferred_at), in its saved name
-    and title, through the same filer and bookkeeping. A PENDING alarm whose last result was a real failure is not
-    taken: the alarm pass retries it at its old cadence. Nothing is decided here: crossing, clearing and naming stay
-    the alarm pass's, which has the readings and the ledger. -> the alarms.json state (unchanged when nothing is held)."""
-    p = ops_dir() / "alarms.json"
-    state = read_json(p) if p.exists() else {}
-    if not isinstance(state, dict):
-        return {}
-    todo = held_todo(state)
-    cb = cause_mods()[0]
-    bp = ops_dir() / "causes.json"
-    try:
-        book = cb.load(bp)
-    except (ValueError, OSError):
-        book = None     # the alarm pass says it aloud; a held filing still lands on its own id
-    if with_queue:      # the detached filer also says what a beat's alarm pass queued (queue_filer) and the book's blocks
-        todo += queued_notes(state)
-        if book is not None:
-            todo += [cause_block_todo(k, d, r) for k, d, r in cb.queued_blocks(book)]
-    if not todo:
-        return state
-    log = []
-    try:
-        res = filer(todo, alarm_conf(rules))
-    except Fenced:
-        raise
-    except Exception as e:  # noqa: BLE001  a filing that raises stays PENDING; the pass still reports
-        res = {a["name"]: "filer raised %s: %s" % (type(e).__name__, str(e)) for a in todo}
-    settle_filing(state, todo, res, filer, now, log, set(), book)
-    for r in log:
-        r["held"] = True        # which beat filed it: the light one
-    atomic_json(p, state)
-    if book is not None:
-        cb.save(bp, book)
-    if with_queue:      # said or failed: a note left unsaid is queued again by the next alarm pass
-        atomic_json(ops_dir() / FILING_QUEUE, {"notes": []})
-    with open(ops_dir() / "alarms_log.jsonl", "a", encoding="utf-8") as f:
-        for r in log:
-            f.write(json.dumps(r, sort_keys=True) + "\n")
-    return state
 
 
 def cause_mods():
@@ -6248,11 +6092,11 @@ def blind_point(blind, max_age, unreadable=None):
 
 
 @_locked
-def run(now=None, rules=None, filer=None, families=None, compose=False, still_owner=None, held_detach=False):
+def run(now=None, rules=None, filer=None, families=None, compose=False, still_owner=None):
     """One pass. `families` limits it to those collectors. With `compose` (the metronome's sense phase, a family or two
     a beat, round robin) every other family's last series record is carried in (carry_family), so the status, health
     verdict, digest and flags are a whole pass's; the alarms run, over that composite, only on the pass that measures
-    COMPOSE_ALARM_FAMILY, about once a round; every other compose pass files what that pass deferred (file_held).
+    COMPOSE_ALARM_FAMILY, about once a round, and files them in that pass; every other compose pass decides and files nothing.
     `still_owner(what)` (the metronome's ownership fence) is asked before the
     series are written, before the alarms and before the status: False raises Fenced."""
     def fence(what):
@@ -6406,22 +6250,8 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
     sense_stage("alarms")
     try:
         if compose and COMPOSE_ALARM_FAMILY not in families:
-            # this beat's pass is not the alarm pass: it composes nothing, but files what the alarm pass had to defer
-            if filer and held_detach:      # outside the beat (start_held_filer): a filing here was killed mid-way
-                fence("starting the held filer")
-                why = start_held_filer()
-                if why.startswith("not started"):
-                    flags.append({"rule": "held_filer", "key": "alarms.held_filer", "value": None, "window": "now",
-                                 "detail": "the deferred alarms were not filed this pass: %s" % why})
-                alarms = _obj(read_json(ops_dir() / "alarms.json"))
-            elif filer:
-                fence("filing held alarms")
-                def hfiler(todo, conf, _f=filer):
-                    fence("filing")
-                    return _f(todo, conf)
-                alarms = _obj(file_held(hfiler, rules, now))
-            else:
-                alarms = _obj(read_json(ops_dir() / "alarms.json"))
+            # this pass is not the alarm pass: it reads the alarms the last one left, and files nothing
+            alarms = _obj(read_json(ops_dir() / "alarms.json"))
         else:
             fence("the alarms")
             apts, afiler = points, filer
@@ -6433,7 +6263,7 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
                 apts = {k: p for k, p in points.items() if not observed_at(p) or last_t is None
                         or observed_at(p) > last_t}
                 if filer:
-                    def afiler(todo, conf, _f=queue_filer if held_detach else filer):
+                    def afiler(todo, conf, _f=filer):
                         fence("filing")
                         return _f(todo, conf)
             alarms = run_alarms(apts, rules, now, ctx.get("known_ids") or set(), afiler, ctx.get("open_ids"),
@@ -6441,12 +6271,6 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
                                 fix_deployed=fix_deployed_from(ctx.get("closed_fixes")))
             if compose:
                 atomic_json(ap, {"t": now, "at": iso(now)})
-            if compose and filer and held_detach:
-                fence("starting the held filer")
-                why = start_held_filer()
-                if why.startswith("not started"):
-                    flags.append({"rule": "held_filer", "key": "alarms.held_filer", "value": None, "window": "now",
-                                  "detail": "this pass's alarms were not filed: %s" % why})
     except Fenced:
         raise
     except Exception as e:  # noqa: BLE001  the digest still goes out, and says the alarms did not run
@@ -6545,7 +6369,6 @@ def main(argv=None):
     d = sub.add_parser("digest")
     d.add_argument("--blind", action="store_true", help="print digest_blind.md (the token-blind roles' digest)")
     sub.add_parser("backfill", help="seed an empty production series from rm-streams-collect' history")
-    sub.add_parser("file-held", help="file the alarms the alarm pass deferred, outside the beat (start_held_filer)")
     sub.add_parser("rerun-reds", help="rerun new nightly-red groups and verify closed fixes at origin/main")
     wq = sub.add_parser("whea-quiet", help="exit 0 when no drive WHEA event in --hours, 1 when one, 2 when blind")
     wq.add_argument("--hours", type=int, default=WHEA_QUIET_HOURS)
@@ -6577,7 +6400,7 @@ def main(argv=None):
         old_term = signal.signal(signal.SIGTERM, on_sense_term) if a.compose else None
         try:
             dg = run(filer=real_filer if a.file_alarms else None, families=a.family, compose=a.compose,
-                     still_owner=still_owner, held_detach=a.compose)
+                     still_owner=still_owner)
         except Busy as e:
             print("skipped: %s" % e)
             return 0
@@ -6600,9 +6423,6 @@ def main(argv=None):
         problems = ranges_problems(json.loads(Path(a.rules or rules_path()).read_text(encoding="utf-8")))
         print("\n".join("REFUSED: " + p for p in problems) or "ranges clean")
         return 1 if problems else 0
-    if a.cmd == "file-held":
-        print(file_held_detached())
-        return 0
     if a.cmd == "rerun-reds":
         try:
             print(rerun_reds())
