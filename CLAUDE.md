@@ -399,6 +399,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 - Code is CLEAN only when a boundary page (or a mod's locked bars) names it and every stated promise has a passing test (`code_review_status.py check`); write new pipeline pages before code, and keep Gemini scanning unread pipeline files.
 - Before a run that fixes code ends, one fresh reader who did not make the fix reads the fixed files once: `python3 src/RimMandrake/rimflow/fresh_reader.py read --fix <sha> <path>...` (start it with a limit longer than 10 minutes). A reader that also fixes runs `code_review_status.py flag <path> --why "…"`, and nobody reviews a FLAGGED file again; there is no third read.
 - Code with no page reads NO PAGE, not DIRTY, and pipeline code gets its page only when someone next extends it. A one-line fix owes no page.
+- A code review also reads for waste and rot (wasteful work, growth with no bound, dead code, two deciders of one fact, a requirement that is gone), each finding with a count or a measurement (`src/RimMandrake/rimflow/roles/code_review.md` §Waste and rot).
 - Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code (Codex and GPT reviews use `src/RimMandrake/rimflow/roles/code_review.md`).
 
 ### Wrap-up is a script, never a request

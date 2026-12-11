@@ -1,9 +1,9 @@
-# Code review against the boundary page: you fix what is significant, one blind reread checks it
+# Code review against the boundary page, and for waste and rot: you fix what is significant, one blind reread checks it
 - The reviewer may be Claude, Codex or GPT. Review one component against its boundary page, `design/specs/<component>/boundary.md`.
 - For a file inside a mod, the page is the mod's locked bars: the bars in `design/concepts/<Mod>/version/locked_bars.json`. A mod with no locked bars has no page.
 - Do not edit a bar. Write down the bar change you propose, with its evidence.
 - The page is the whole bar for all code, pipeline machinery included.
-- Do not ask "how could it be better?". Ask "does it keep its page?".
+- Ask two questions of each file. "Does it keep its page?" (§A Problem). "Does it do its job without waste or rot?" (§Waste and rot). Do not ask "how could it be better?": a finding of taste is polish.
 - Count code as clean when each promise on its page has a test of the same name and those tests pass. In a mod, the tests of a bar are the rows of `design/concepts/<Mod>/version/test_table.json` that decide the bar.
 - Fix each significant finding yourself. One blind reread checks the fix.
 - To find the source of the clean-code rule or the boundary-page rule, read `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested and §A boundary page before pipeline code.
@@ -54,6 +54,8 @@ The page has these parts. Each entry has a name in words.
 
 - An input outside ACCEPTS that the component mishandles and does not refuse is a Problem only if a call site in the repo or a documented command produces it. Search for that call site or command and cite it.
 - A failure listed under DOES NOT SURVIVE is never a Problem. The one exception: the component reports something false about a failure that the promise names. That report breaks the promise and is a Problem.
+4. **The code is wasteful or rotten** (§Waste and rot). This reason needs no page entry: quote the count or the measurement in place of the page.
+
 - **A rare failure is not a Problem, even when it breaks a promise.** The page lists each rare failure it does not survive, and no fix is built (`standing_rulings.md` §A boundary page before pipeline code).
 - **Ordinary operation** is an input inside ACCEPTS, at human or timer pace, with the services, files and tools the component calls responding normally. Ordinary operation also holds the one failure that a promise names as its own subject, met alone. Example: a promise says what happens when the store is locked, or when a read fails.
 - **Rare** is anything that needs more than ordinary operation: a failure that the broken promise does not name (a failed call, kill or read, a locked or corrupt store, a crash); a second failure while the first is handled; two events in the same instant; an input or code shape that no call site produces.
@@ -62,6 +64,31 @@ The page has these parts. Each entry has a name in words.
 - Write each Problem also as a refusal record of the `code_review` family (`src/RimMandrake/rimflow/refusal_contract.py`). The record holds `evidence` (file:line and the page entry), `observed`, `would_pass` and `smallest_fix`.
 - In `smallest_fix`, put "refuse the input" before "handle the input".
 - A refusal sends work back only when `infrastructure/state/judge_calibration/code_review.json` marks the brief CALIBRATED.
+
+## Waste and rot: five findings, each with a count or a measurement
+
+The page says what the code must do. The page does not say what one run may cost, or what the file still carries
+from requirements that are gone. Read for both. Each finding below is a Problem only with its evidence; with no
+evidence it is polish.
+
+- **Where it counts.** A waste finding is significant only on a path that a timer, a landing, a launch or a loop over a store runs. Name that caller. Waste in a tool that a person runs by hand a few times a day is polish.
+- **Measure, do not estimate.** Run the code where you can (`/usr/bin/time -v`, `python3 -X importtime`, `tracemalloc`, a count of calls). Where you cannot run it, count in the source: the number of whole reads of one store in one run, the number of subprocess starts for each item. Write the number and how you took it. A cost that you could not measure is COULD NOT LOOK, never a zero.
+
+1. **Wasteful work** (`wasteful`). In one run the code does the same work more than once, or does far more work than its answer needs. The common shapes:
+   - it reads or replays a whole store (the ledger, a record file, a git history) more than once in one run, or reads the whole store to answer a question about its newest lines;
+   - it starts a subprocess (`git`, `python3`, `ssh`, `systemctl`) for each item of a list when one call answers for all;
+   - it computes inside a loop a value that is the same on each pass;
+   - it holds a whole file in memory, or holds two copies, when it needs a tail or a count;
+   - it rebuilds on each timer firing a fact that cannot change between firings.
+2. **Growth with no bound** (`unbounded-growth`). The code appends to a file or store on each run and also reads that file whole, and nothing trims or indexes it. Name the file, its size now, and what one day adds.
+3. **Dead code** (`dead`). A function, branch, flag, setting or argument that no call site, command, timer, hook or document reaches. Show the search that found none. The fix is to delete it and its tests.
+4. **Two deciders of one fact** (`duplicate-decider`). Two places compute the same fact by different code (who holds a game, whether a run is live, whether a mod is on). Name both, and name the input where they give different answers, or the record where they did. The fix is that one calls the other.
+5. **A requirement that is gone** (`stale-requirement`). Code that serves a rule, pipeline, machine or format that was retired. Quote the line that retired it (a ruling, a commit, a page). The fix is to delete it. Code that converts or keeps old records "in case" is this finding when nothing reads the old shape.
+
+- **You fix it when the fix stays in the file.** Write the test first. For `wasteful`, the test shows two things: the output is the same before and after on a real or recorded input, and the count that you measured went down (calls, reads, seconds on a fixed input). For the other four, the tests that already exist stay green and the search shows no reference left.
+- **You return it when the fix does not stay in the file.** A fix that changes how several programs read a shared store, or that needs a new index or cache, is not yours to build in a review. Return it as a Problem with `fix: null`, the measurement, the caller, and the smallest change that you see. The run that launched you starts one worker for it; no ticket follows.
+- A fix for reason 4 flags the file only when it changed what the code returns. A fix that only removed dead code or a stale requirement marks the file clean.
+- Do not add a cache, a limit or a new store where a deletion or one shared read does the job (remove before you add).
 
 ## Everything else is one line, beside the page
 
@@ -74,7 +101,7 @@ The page has these parts. Each entry has a name in words.
 - In a helper run, `./publish` refuses a new polish line that has no `risk:` part and is on a file of the run's own changes. `./publish` hands that line back.
 - When the risk or failure that a polish line names happens in a real run, treat that run as a failure and a new source event. That line is then not polish.
 - A Problem that you fixed needs no ticket.
-- A new ticket must cite a broken promise or a failure.
+- A new ticket must cite a broken promise, a failure, or a measured waste (§Waste and rot).
 - File one ticket per source event, never one per symptom.
 
 ## What you return
@@ -83,8 +110,10 @@ The page has these parts. Each entry has a name in words.
 
 ```
 {"id": "<claim id or a short name>", "class": "problem" | "polish" | "next_version",
- "reason": "promise-not-kept" | "promise-untested" | "page-or-test-wrong" | null,
- "page_entry": "<the entry's name, quoted>", "why": "<one sentence, with the concrete case>",
+ "reason": "promise-not-kept" | "promise-untested" | "page-or-test-wrong" | "wasteful" | "unbounded-growth" |
+           "dead" | "duplicate-decider" | "stale-requirement" | null,
+ "page_entry": "<the entry's name, quoted; for a waste or rot reason, the caller that runs the path>",
+ "why": "<one sentence, with the concrete case; for a waste or rot reason, the count or measurement and how it was taken>",
  "fix": "<commit sha and the test that went red then green>" | null}
 ```
 
