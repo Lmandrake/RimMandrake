@@ -356,8 +356,9 @@ def t_standing_conductor_log_watcher():
     os.makedirs(many_root, exist_ok=True)
     RW.advance_log_cursor(many, 0, inode=os.stat(many).st_ino, root=many_root)
     lines3d, _off3d, _ino3d, err3d = RW._read_new_log_lines(many, many_root)
-    check(err3d is None and len(lines3d) == RW.LOG_LINES_MAX + 1 and "25 older line(s) not shown" in lines3d[0]
-          and "LINE_%03d" % (RW.LOG_LINES_MAX + 24) in lines3d[-1],
+    expected_ids = ["LINE_%03d" % i for i in range(25, RW.LOG_LINES_MAX + 25)]
+    check(err3d is None and lines3d and "25 older line(s) not shown" in lines3d[0]
+          and [line.split()[-1] for line in lines3d[1:]] == expected_ids,
           "standing-conductor-log-watcher: a lost cursor shows the newest lines only and counts the rest")
 
     # 4. Dedup against simultaneous pending run-end wake for the same unit
