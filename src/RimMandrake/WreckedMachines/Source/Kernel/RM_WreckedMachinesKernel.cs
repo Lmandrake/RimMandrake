@@ -16,6 +16,9 @@ namespace RimMandrake.WreckedMachines
         public const int Wrecked = 0, Kludged = 1, Refurbished = 2, Original = 3;
         /// <summary>The settings sliders stop here; nothing the player (or a hand-edited config) sets may reach the original's 1.0.</summary>
         public const float WreckedMax = 0.05f, KludgedMax = 0.6f, RefurbishedMax = 0.95f;
+        /// <summary>The floors of the Kludged and Refurbished sliders. A Kludged machine always does a small part of the work: a ratio of 0
+        /// would make it do none, and the autofarmer's step reads 0 as the donor's full speed.</summary>
+        public const float KludgedMin = 0.05f, RefurbishedMin = 0.3f;
 
         private const float RepairRatioGap = 0.01f;
 
@@ -25,8 +28,8 @@ namespace RimMandrake.WreckedMachines
         /// so a stale or hand-edited config can never invert the ladder or reach the original.</summary>
         public static Ladder Normalize(float wrecked, float kludged, float refurbished)
         {
-            float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RepairRatioGap, RefurbishedMax);
-            float k = Clamp(float.IsNaN(kludged) ? 0.2f : kludged, 0f, KludgedMax);
+            float r = Clamp(float.IsNaN(refurbished) ? 0.75f : refurbished, RefurbishedMin, RefurbishedMax);
+            float k = Clamp(float.IsNaN(kludged) ? 0.2f : kludged, KludgedMin, KludgedMax);
             if (k >= r) k = r - RepairRatioGap;
             float w = Math.Min(Clamp(float.IsNaN(wrecked) ? 0.001f : wrecked, 0f, WreckedMax), k);
             return new Ladder { wrecked = w, kludged = k, refurbished = r };

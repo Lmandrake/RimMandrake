@@ -80,6 +80,9 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         Check(l.wrecked >= 0f && l.wrecked <= l.kludged && l.kludged < l.refurbished, $"ladder not ordered: {l.wrecked} {l.kludged} {l.refurbished} from {w} {k} {rf}");
                         Check(l.refurbished < 1f && l.refurbished <= 0.95f, $"refurbished {l.refurbished} reaches the original");
                         Check(l.kludged <= 0.6f && l.wrecked <= 0.05f, "a ratio left its slider range");
+                        // the floors of the Kludged and Refurbished sliders hold too: a Kludged ratio of 0 is no work at all, and the
+                        // autofarmer's step reads a ratio of 0 as the donor's full speed (blind round refusal, levels_of_function)
+                        Check(l.kludged >= 0.05f && l.refurbished >= 0.3f, $"a ratio fell below its slider's floor: kludged {l.kludged}, refurbished {l.refurbished} from {w} {k} {rf}");
                         Check(RM_WreckedMachinesKernel.RatioFor(3, l) == 1f, "the original is not exactly 1");
                         for (int g = 0; g < 3; g++) Check(RM_WreckedMachinesKernel.RatioFor(g, l) <= RM_WreckedMachinesKernel.RatioFor(g + 1, l), $"grade {g} is above grade {g + 1}");
                         Check(RM_WreckedMachinesKernel.RatioFor(2, l) < RM_WreckedMachinesKernel.RatioFor(3, l), "refurbished reaches the original");
@@ -93,6 +96,17 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         var normalized = RM_WreckedMachinesKernel.Normalize(input.Item1, input.Item2, input.Item3);
                         Check(normalized.wrecked == 0.001f && normalized.kludged == 0.2f && normalized.refurbished == 0.75f,
                             $"NaN input {input} did not restore the shipped default");
+                    }
+                    // a hand-edited config at or below the floors: a Kludged machine still does a small part of the work, never none and
+                    // never the Original's (the autofarmer's step and a power producer's output, as the mod applies them)
+                    foreach (var input in new[] { (0.001f, 0f, 0.75f), (0.001f, -1f, 0.75f), (0f, 0f, 0f), (0.001f, 0.2f, 0f), (0.001f, 0.01f, -1f) })
+                    {
+                        var hl = RM_WreckedMachinesKernel.Normalize(input.Item1, input.Item2, input.Item3);
+                        float kr = RM_WreckedMachinesKernel.RatioFor(RM_WreckedMachinesKernel.Kludged, hl), rr = RM_WreckedMachinesKernel.RatioFor(RM_WreckedMachinesKernel.Refurbished, hl);
+                        float ks = RM_WreckedMachinesKernel.AutofarmerStep(1f, kr), rs = RM_WreckedMachinesKernel.AutofarmerStep(1f, rr);
+                        Check(ks > 0f && ks < rs && rs < 1f, $"hand-edited {input}: a Kludged autofarmer steps {ks}, a Refurbished one {rs}, the Original 1");
+                        float? kp = RM_WreckedMachinesKernel.ScaledPowerOutput(-1000f, RM_WreckedMachinesKernel.Kludged, kr);
+                        Check(kp.HasValue && kp.Value < 0f && kp.Value > -1000f, $"hand-edited {input}: a Kludged power cell gives {kp} of the Original's 1000");
                     }
                     var overlap = RM_WreckedMachinesKernel.Normalize(0.001f, 0.6f, 0.3f);
                     Check(overlap.kludged < overlap.refurbished, "overlapping sliders made Kludged as capable as Refurbished");

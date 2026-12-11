@@ -6,9 +6,8 @@
 //               a row (n = 60, 180, 240 or 420 by the harvest and sow toggles going forward; 60 going back), a row is worked when the head
 //               first passes it, the run turns at the zone's far end and ends at 0. Range: zone 3..30 (the gizmo's limits), the four
 //               toggle states, the ratios of the sliders (Kludged 0.05..0.6, Refurbished 0.5..0.95) and the hand-edited edges 0, NaN, 1
-//               and below 0 (through Normalize), and the Original (ratio 1). Left out: a hand-edited Kludged ratio strictly between 0 and
-//               0.05 (below the slider: a cycle there takes over 20 times the Original's and float steps of 1e-6 near a 30-row zone's
-//               end lose precision; the head still moves and turns);  power cuts and obstruction (they stop the head; a tick that does not move it is left alone) and the offload phase (no movement).
+//               and below 0 (through Normalize, which holds them at the slider's floor 0.05), and the Original (ratio 1). A raw ratio of 0 or
+//               NaN handed to AutofarmerStep directly is still read as the donor's step; Normalize never gives one. Left out: power cuts and obstruction (they stop the head; a tick that does not move it is left alone) and the offload phase (no movement).
 //               Bars: a run at ratio r takes the ideal travel time / r, within 3 head steps of rounding and 0.5% of float drift;
 //               every row is worked once per run; the head never leaves [0, zone + one step]; ratio 1, 0 or NaN changes nothing.
 //   lift        row plan_lift_as_data (rule R_lift): who may lift a wreck is data on the def (RM_WreckedMachinesKernel.LiftAllows). As
