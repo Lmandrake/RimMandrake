@@ -8892,3 +8892,13 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/walk_brief.json` whole alongside `design/specs/2026-12-05-art-walk-look-calibration/boundary.md`, `polish.md`, `design/specs/2026-12-07-keep-judge-authority/boundary.md`, and `design/specs/2026-11-30-judge-calibration-folder/boundary.md`. The `model_check` row keeps its narrowed `brief` list, both-ways `cases`/`planted` set (`walk_build_caller_reads_roof_inverted` and `walk_build_caller_reads_roof_right`), `timeout_s=10800`, and earned `CALIBRATED` status and hash while recording the no-verdict attempt in `last_attempt` (`a-run-with-no-verdict-removes-nothing`). Verified `selftest_art_walk_look_calibration.py` (`PASS`, RC=0), `selftest_judge_calibration.py` (`PASS`, RC=0), and `refusal_contract.py calibrate --no-run` (`walk_brief CALIBRATED`, RC=0). Its stale-`note` nit is already recorded in `design/specs/2026-12-05-art-walk-look-calibration/polish.md`. Marked `infrastructure/state/judge_calibration/walk_brief.json` clean at `35df7009b30` (`RESULT: 1 left of 2452 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Thu Dec 10 20:58:09 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED b40e9af64 -> 94e6d68e3`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 11 left of 2455 matched`: 3 `.py`, 2 `.md`, 6 `.json` including `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
