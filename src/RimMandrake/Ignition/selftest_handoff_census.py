@@ -27,6 +27,10 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
   - Ignition's blast smoke, blast soot and column are each called from one site, whatever the call passes, and a tenant
     filth that wears an ash texture, or that code reading fires lays, is ash on burned ground whatever it is named
     (selftest_handoff_census_call_sites_and_ash_filth.py plants these);
+  - smoke thrown through an EffecterDef of the tenant's own counts as smoke; a blast that lights what it hits
+    (chanceToStartFire) and vanilla's Spark start a fire; and a tenant's code is what its Source/*.csproj compiles (a
+    source linked from _Shared, a compiled file in a folder named Scenario) as well as its folder
+    (selftest_handoff_census_effecter_spark_compile_set.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -42,6 +46,7 @@ effect is doubled, missing or undeclared; 2 could not look (a mod folder this ce
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import sys
@@ -188,7 +193,16 @@ IGNITE_JOB = (r"JobDefOf\.Ignite\b"
 # and attaching fire to a thing (judge look LOOK-Ignition-blind_round-1-04c1b6)
 FLAME_START = (r"\bTryAttachFire\s*\(|\bDamageDefOf\s*\.\s*Flame\b"
                r"|(?:DefDatabase\s*<\s*DamageDef\s*>\s*\.\s*GetNamed\w*|\bDamageDef\s*\.\s*Named\w*)\s*\(\s*\"Flame\"\s*[,)]")
+# a blast told to light what it hits (chanceToStartFire set to anything but 0) and vanilla's Spark (a projectile that
+# starts a fire where it lands), however it is fetched (judge look LOOK-Ignition-blind_round-1-b1fce9: a 'Light pyre' gizmo
+# setting off a Bomb with chanceToStartFire: 1f, and one launching ThingDefOf.Spark, read PASS). A Bomb blast with no
+# chanceToStartFire, or with 0, lights nothing and stays no fire start. (The positional form, the 20th argument of
+# GenExplosion.DoExplosion, is not read.)
+CHANCE_FIRE = r"\bchanceToStartFire\s*[:=](?!=)(?!\s*0*(?:\.0*)?[fFdDmM]?\s*[,)};\n])\s*[^,)};\s][^,)};\n]*"
+SPARK = (r"\bThingDefOf\s*\.\s*Spark\b|\btypeof\s*\(\s*Spark\s*\)|\bnew\s+Spark\b"
+         r"|(?:DefDatabase\s*<\s*ThingDef\s*>\s*\.\s*GetNamed\w*|\bThingDef\s*\.\s*Named\w*)\s*\(\s*\"Spark\"\s*[,)]")
 FIRE_START = (r"\bTryStartFireIn\(|" + IGNITE_JOB + r"|\bTryIgnite\(|\bSubmitFireAttempt\(|" + FLAME_START +
+              "|" + CHANCE_FIRE + "|" + SPARK +
               r"|\b(?:GenSpawn\.Spawn|ThingMaker\.MakeThing)\s*\(\s*(?:ThingMaker\.MakeThing\s*\(\s*)?(?:" + FIRE_DEF + ")")
 # a job of the tenant's own that vanilla's Ignite driver runs starts a fire (JobDef driverClass)
 IGNITE_DRIVER = r"^(?:RimWorld\.)?JobDriver_Ignite$"
@@ -268,7 +282,10 @@ EXPLOSION_SMOKE_XML = (r"<explosion(?:Cell|Interior|Center)(?:Fleck|Mote)>\s*(?:
                        # the smoke a blast leaves (judge look LOOK-Ignition-blind_round-1-cfc007): smoke gas, or a smoke
                        # thing spawned before or after it, set in a projectile, an explosive comp, a DamageDef or a patch
                        r"|<(?:post|pre)ExplosionGasType>\s*BlindSmoke\s*</"
-                       r"|<(?:post|pre)ExplosionSpawnThingDef>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</")
+                       r"|<(?:post|pre)ExplosionSpawnThingDef>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</"
+                       # an effecter of the mod's own that throws smoke, set on a blast (judge look
+                       # LOOK-Ignition-blind_round-1-b1fce9); (?!) matches nothing when the mod has none
+                       r"|<explosion(?:Cell|Interior|Center)Effecter>\s*(?:(?!)%s)\s*</")
 OVERLAY_HEDIFF = r"<HediffDef\b[\s\S]*<renderNodeProperties>"
 SOOT_HEDIFF = r"(?i)<HediffDef\b[\s\S]*<(defName|label)>[^<]*(soot|blacken|smudge|charred)"
 
@@ -454,12 +471,61 @@ DECLARATIONS = [
 ]
 
 
+# What ships is what the mod's own project compiles (judge look LOOK-Ignition-blind_round-1-b1fce9, sealed refusal
+# each_effect_once on dd5629f28e): an Explosive Knockback csproj line compiling '..\..\_Shared\BlastHaze\BlastHaze.cs', or
+# 'Scenario\RM_KnockbackHaze.cs', threw smoke at every blast and read PASS, because the census read only the mod folder and
+# skipped every folder named Scenario or SelfTest by its name. So each shipping project (a .csproj directly in the mod's
+# Source/) adds its compile set: every <Compile Include> (wildcards expanded, a link outside the mod folder included), or,
+# with default compile items on, every .cs under the project folder (less bin, obj and <Compile Remove>). A file in a
+# skipped folder is read when a shipping project compiles it; a test project's own sources (another .csproj) stay unread.
+COMPILE_ITEM = re.compile(r"<Compile\s+(Include|Remove)\s*=\s*\"([^\"]+)\"")
+
+
+def _compiled(mod_dir: Path) -> list[Path]:
+    """-> the .cs files that the mod's shipping projects (Source/*.csproj) compile, resolved."""
+    out: list[Path] = []
+    for proj in sorted((mod_dir / "Source").glob("*.csproj")):
+        try:
+            text = re.sub(r"<!--.*?-->", " ", proj.read_text(encoding="utf-8", errors="replace"), flags=re.DOTALL)
+        except OSError:
+            continue
+        base = proj.parent
+        items = [(kind, pat.replace("\\", "/")) for kind, pat in COMPILE_ITEM.findall(text)]
+        files: list[Path] = []
+        if not re.search(r"<EnableDefaultCompileItems>\s*false\s*</EnableDefaultCompileItems>", text, re.I):
+            files += [f for f in base.rglob("*.cs") if not {"bin", "obj"} & set(f.relative_to(base).parts)]
+        for kind, pat in items:
+            if kind == "Include":
+                files += [Path(g) for g in sorted(glob.glob(str(base / pat), recursive=True))]
+        removed = set()
+        for kind, pat in items:
+            if kind == "Remove":
+                removed |= {Path(g).resolve() for g in glob.glob(str(base / pat), recursive=True)}
+        for f in files:
+            r = Path(os.path.normpath(f))
+            if r.suffix == ".cs" and r.is_file() and r.resolve() not in removed and r not in out:
+                out.append(r)
+    return out
+
+
+def _rel(f: Path, mod_dir: Path) -> str:
+    """The name of a scanned file under its mod folder ('../_Shared/...' for a source linked from outside it)."""
+    return os.path.relpath(f, mod_dir).replace(os.sep, "/")
+
+
 def _files(mod_dir: Path):
+    seen = set()
     for root, dirs, files in os.walk(mod_dir):
         dirs[:] = [d for d in dirs if d not in SKIP_PARTS]
         for f in files:
             if f.endswith(SCAN_SUFFIXES):
-                yield Path(root) / f
+                p = Path(os.path.normpath(Path(root) / f))
+                seen.add(p)
+                yield p
+    for p in _compiled(mod_dir):
+        if p not in seen:
+            seen.add(p)
+            yield p
 
 
 # Match quoted literals first so comment delimiters in C# strings are preserved.
@@ -480,7 +546,7 @@ USING_STATIC = re.compile(r"^[ \t]*using[ \t]+static[ \t]+(?:global::)?([\w.]+(?
 STATIC_MEMBERS = {
     "FleckMaker": ("ThrowSmoke",),
     "FleckDefOf": ("Smoke", "SmokeGlow"),
-    "ThingDefOf": ("Mote_Smoke", "Gas_Smoke", "Fire", "Filth_Ash"),
+    "ThingDefOf": ("Mote_Smoke", "Gas_Smoke", "Fire", "Filth_Ash", "Spark"),
     "HediffDefOf": ("ToxGasExposure", "LungRotExposure", "LungRot"),
     "JobDefOf": ("Ignite",),
     "DamageDefOf": ("Flame", "Bomb"),
@@ -538,14 +604,19 @@ def _holders(mod_dir: Path, marker: str) -> list[str]:
     for f in _files(mod_dir):
         try:
             if marker in _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix):
-                hits.append(str(f.relative_to(mod_dir)))
+                hits.append(_rel(f, mod_dir))
         except OSError:
             continue
     return hits
 
 
 CLASS_DECL = re.compile(r"\b(?:class|struct)\s+(\w+)")
-SMOKE_DEF_BLOCK = re.compile(r"<(FleckDef|ThingDef)\b([^>]*)>([\s\S]*?)</\1>")
+SMOKE_DEF_BLOCK = re.compile(r"<(FleckDef|ThingDef|EffecterDef)\b([^>]*)>([\s\S]*?)</\1>")
+# An EffecterDef throws smoke when a sub-effecter of it throws a smoke fleck or mote, vanilla's or a smoke def of the mod's
+# own (judge look LOOK-Ignition-blind_round-1-b1fce9: Explosive Knockback spawning its own RM_KnockbackBlastHaze, whose
+# sub-effecter throws vanilla Smoke, at every blast, and a Pyrelands effecter throwing Smoke over every fire, read PASS,
+# because smoke defs were read only in FleckDefs and ThingDefs). '%s' is the mod's own smoke FleckDefs and ThingDefs.
+EFFECTER_SMOKE = r"<(?:fleckDef|moteDef)>\s*(?:Smoke|SmokeGlow|Mote_Smoke|Gas_Smoke%s)\s*</(?:fleckDef|moteDef)>"
 
 
 def _class_slices(code: str) -> list[tuple[str, str]]:
@@ -560,24 +631,30 @@ def _mod_code(mod_dir: Path, suffix: str) -> dict[str, str]:
         if f.suffix != suffix:
             continue
         try:
-            out[str(f.relative_to(mod_dir)).replace(os.sep, "/")] = _code(f.read_text(encoding="utf-8", errors="replace"), suffix)
+            out[_rel(f, mod_dir)] = _code(f.read_text(encoding="utf-8", errors="replace"), suffix)
         except OSError:
             continue
     return out
 
 
 def _own_smoke_defs(mod_dir: Path) -> set[str]:
-    """The defNames of the mod's own FleckDefs and ThingDefs that wear a smoke texture or are named smoke, and of the defs
-    that inherit from one (ParentName)."""
-    blocks = []
+    """The defNames of the mod's own FleckDefs, ThingDefs and EffecterDefs that wear a smoke texture or are named smoke,
+    of its own EffecterDefs that throw a smoke fleck or mote (EFFECTER_SMOKE), and of the defs that inherit from one
+    (ParentName)."""
+    raw = []
     for code in _mod_code(mod_dir, ".xml").values():
         for b in SMOKE_DEF_BLOCK.finditer(code):
-            attrs, body = b.group(2), b.group(3)
+            kind, attrs, body = b.group(1), b.group(2), b.group(3)
             name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", body)
             abstract = re.search(r'\bName\s*=\s*"([^"]+)"', attrs)
             parent = re.search(r'\bParentName\s*=\s*"([^"]+)"', attrs)
-            blocks.append((name.group(1) if name else None, abstract.group(1) if abstract else None,
-                           parent.group(1) if parent else None, bool(re.search(OWN_SMOKE_DEF, body))))
+            raw.append((kind, body, name.group(1) if name else None, abstract.group(1) if abstract else None,
+                        parent.group(1) if parent else None))
+    smoke_things = {n for kind, body, n, _, _ in raw if n and kind != "EffecterDef" and re.search(OWN_SMOKE_DEF, body)}
+    effecter = EFFECTER_SMOKE % "".join("|" + re.escape(n) for n in sorted(smoke_things))
+    blocks = [(n, a, parent, bool(re.search(OWN_SMOKE_DEF, body))
+               or (kind == "EffecterDef" and bool(re.search(effecter, body))))
+              for kind, body, n, a, parent in raw]
     smoky_parents = {a for _, a, _, smoky in blocks if a and smoky}
     grew = True
     while grew:
@@ -776,12 +853,12 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             continue
         if kind == "explosion_smoke_xml":
             own = "".join("|" + re.escape(n) for n in sorted(_own_smoke_defs(mod_dir)))
-            kind, pattern = "xml", EXPLOSION_SMOKE_XML % (own, own)
+            kind, pattern = "xml", EXPLOSION_SMOKE_XML % (own, own, own)
         smoke_defs = _own_smoke_defs(mod_dir) if kind == "own_smoke" else set()
         if kind == "own_smoke" and not smoke_defs:
             continue
         for f in _files(mod_dir):
-            rel = str(f.relative_to(mod_dir)).replace(os.sep, "/")
+            rel = _rel(f, mod_dir)
             leave = PRODUCER_API_ALLOWED.get((mod, rel, effect))
             if leave is not None and leave[1] == pattern:
                 continue
@@ -861,7 +938,7 @@ def _own_call_sites(ign: Path, effect: str) -> list[str]:
                         r"\b(?:void|bool|int|float|double|string|[A-Z]\w*(?:<[^<>]*>)?)\s+%s\s*$" % re.escape(name),
                         blank[max(0, m.start() - 200):m.end()]):
                     continue   # the method's own declaration
-            sites.append("%s:%d" % (str(f.relative_to(ign)).replace(os.sep, "/"), blank.count("\n", 0, m.start()) + 1))
+            sites.append("%s:%d" % (_rel(f, ign), blank.count("\n", 0, m.start()) + 1))
     return sites
 
 
