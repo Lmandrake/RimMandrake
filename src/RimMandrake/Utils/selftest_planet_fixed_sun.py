@@ -21,17 +21,24 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      GenCelestial.CelestialSunGlow(PlanetTile,int) and, while the tidal lock's patch sits there and the setting is on,
      writes exactly GlowAt(lat, lon, band) over the borrowed lopsided value, with no clock read. The sun flare is
      blacked out while the ray from the world camera toward the sun hits the planet. Both settings default on.
+     The glow CURVE follows the sun: GlowFromElevation's C# body is read and evaluated from E -90 to 90 (step 0.01). The
+     glow stays in [0, 1], rises with E without jumps, reads day (> DayNightThreshold 0.6f, vanilla IsDaytime) at every
+     E >= 0.01, never reads day at E <= 0, is 0 at and below the owner's 12-degree twilight band, and is 1 from
+     FullDayElevationDegrees up to the zenith. A body the evaluator cannot read is a failure (fail closed).
   8. Pinned-sun biomes clamp their drawn sky (inv_fixed_sun): the pinned E is Mathf.Clamp(rawElev, min, max) of the
      extension, the rendered shadow length is clamped to the extension's render range, and RM_PinnedSunPatches writes
      the pinned vector with the extension's clamped strength after SkyManagerUpdate whenever the pin is active.
 Then each check is shown to fire on a planted defect in a temp copy. selftest_planet_fixed_sun_sky.py replays the six
-defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file.
+defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file, and
+selftest_planet_fixed_sun_glow_curve.py replays the glow-curve defects of blind look LOOK-DirectSun-blind_round-1-6e3ce0.
 
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
 import glob
+import math
 import os
 import re
+import struct
 import sys
 import xml.etree.ElementTree as ET
 
@@ -209,6 +216,168 @@ def ws(pat):
     return r"\s*".join(x for x in out if x != r"\s*")
 
 
+def f32(x):
+    """x rounded to a C# float (IEEE single)."""
+    return struct.unpack("f", struct.pack("f", float(x)))[0]
+
+
+CS_TOKEN = re.compile(r"\s*(?:(\d+\.\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?|\d+(?:[eE][-+]?\d+)?)([fFdD]?)"
+                      r"|([A-Za-z_][\w.]*)|(<=|>=|==|!=|&&|\|\||[-+*/<>!(){};=,?:]))")
+CS_FUNCS = {"Math.Sin": "math.sin", "Math.Cos": "math.cos", "Math.Tan": "math.tan", "Math.Sqrt": "math.sqrt",
+            "Math.Abs": "abs", "Math.Min": "min", "Math.Max": "max", "Math.PI": "math.pi"}
+CS_TYPES = ("double", "float", "var")
+
+
+def cs_function(body, params, consts):
+    """A Python callable for a C# method body of plain float maths: blocks, if/else, typed or bare assignments and
+    returns, over params, locals, the class's consts and Math.*. Anything else raises ValueError, so a body this
+    reader cannot follow fails the check instead of passing it."""
+    toks, i = [], 0
+    while i < len(body):
+        m = CS_TOKEN.match(body, i)
+        if not m or m.end() == i:
+            if body[i:].strip() == "":
+                break
+            raise ValueError("unreadable text at " + repr(body[i:i + 20]))
+        num, suf, name, op = m.groups()
+        toks.append(("num", num, suf.lower()) if num else ("id", name) if name else ("op", op))
+        i = m.end()
+    names = {p: t for p, t in params}
+    pos = [0]
+
+    def peek(k=0):
+        return toks[pos[0] + k] if pos[0] + k < len(toks) else ("eof", "")
+
+    def take(want=None):
+        t = peek()
+        if want is not None and t[1] != want:
+            raise ValueError("expected %r, got %r" % (want, t[1]))
+        pos[0] += 1
+        return t
+
+    def expr(stop):
+        out, depth = [], 0
+        while True:
+            t = peek()
+            if t[0] == "eof":
+                raise ValueError("unterminated expression")
+            if t[0] == "op" and depth == 0 and t[1] in stop:
+                return " ".join(out)
+            take()
+            if t[0] == "num":
+                out.append("_f32(%s)" % t[1] if t[2] == "f" else t[1])
+            elif t[0] == "id":
+                if t[1] in CS_FUNCS:
+                    out.append(CS_FUNCS[t[1]])
+                elif t[1] in names:
+                    out.append(t[1])
+                elif t[1] in consts:
+                    out.append(repr(consts[t[1]]))
+                else:
+                    raise ValueError("unknown name " + t[1])
+            else:
+                o = t[1]
+                if o == "(" and peek()[1] in ("float", "double") and peek(1)[1] == ")":
+                    cast = take()[1]
+                    take(")")
+                    out.append("_f32" if cast == "float" else "float")
+                    continue
+                if o in ("?", ":", "=", ";", "{", "}"):
+                    raise ValueError("unsupported operator " + o)
+                depth += {"(": 1, ")": -1}.get(o, 0)
+                out.append({"&&": "and", "||": "or", "!": "not"}.get(o, o))
+
+    def stmt(ind):
+        t = peek()
+        pad = "    " * ind
+        if t[1] == "{":
+            take("{")
+            lines = []
+            while peek()[1] != "}":
+                lines += stmt(ind)
+            take("}")
+            return lines or [pad + "pass"]
+        if t == ("id", "if"):
+            take()
+            take("(")
+            cond = expr((")",))
+            take(")")
+            lines = [pad + "if %s:" % cond] + stmt(ind + 1)
+            if peek() == ("id", "else"):
+                take()
+                lines += [pad + "else:"] + stmt(ind + 1)
+            return lines
+        if t == ("id", "return"):
+            take()
+            e = expr((";",))
+            take(";")
+            return [pad + "return " + e]
+        typ = None
+        if t[0] == "id" and t[1] in CS_TYPES and peek(1)[0] == "id":
+            typ = take()[1]
+        n = take()
+        if n[0] != "id" or (typ is None and n[1] not in names):
+            raise ValueError("unsupported statement at " + repr(n[1]))
+        if typ is not None:
+            names[n[1]] = typ
+        take("=")
+        e = expr((";",))
+        take(";")
+        return [pad + "%s = %s" % (n[1], "_f32(%s)" % e if names[n[1]] == "float" else e)]
+
+    lines = stmt(1)
+    if pos[0] != len(toks):
+        raise ValueError("text after the body")
+    src = "def _fn(%s):\n" % ", ".join(p for p, _ in params) + "\n".join(lines) + "\n"
+    env = {"_f32": f32, "math": math, "__builtins__": {"abs": abs, "min": min, "max": max, "float": float}}
+    exec(src, env)
+    return env["_fn"]
+
+
+def glow_curve_fails(gm, body):
+    """Clause 7, the glow CURVE: the sky light follows the sun (day side day, night side night, brighter as it climbs)."""
+    consts = {n: f32(v) if t == "float" else float(v) for t, n, v in
+              re.findall(r"public\s+const\s+(float|double)\s+(\w+)\s*=\s*([-\d.]+)[fFdD]?\s*;", gm)}
+    thr, band, full = (consts.get(k) for k in ("DayNightThreshold", "DefaultTwilightBandDegrees", "FullDayElevationDegrees"))
+    fails = []
+    if thr != f32(0.6):
+        fails.append("7 glow curve: DayNightThreshold is %r, not 0.6f (vanilla GenCelestial.IsDaytime is glow > 0.6)" % thr)
+    if band != 12.0:
+        fails.append("7 glow curve: DefaultTwilightBandDegrees is %r, not the owner's 12 (card 2026-10-20)" % band)
+    if full is None or not 0.0 < full <= 90.0:
+        fails.append("7 glow curve: FullDayElevationDegrees is %r, not in (0, 90]" % full)
+    if fails:
+        return fails
+    try:
+        glow = cs_function(body, [("elevationDeg", "double"), ("twilightBandDegrees", "float")], consts)
+        es = [k / 100.0 for k in range(-9000, 9001)]
+        gs = [float(glow(e, f32(band))) for e in es]
+    except Exception as e:  # an unreadable body fails closed
+        return ["7 glow curve: cannot evaluate GlowFromElevation's body (%s), so the curve is unchecked" % e]
+    bad = [(e, g) for e, g in zip(es, gs) if not 0.0 <= g <= 1.0]
+    if bad:
+        fails.append("7 glow curve: glow leaves [0, 1] (E=%g glow=%r)" % bad[0])
+    drops = [(es[k + 1], gs[k], gs[k + 1]) for k in range(len(gs) - 1) if gs[k + 1] < gs[k] - 1e-7]
+    if drops:
+        fails.append("7 glow curve: glow falls as the sun climbs (E=%g: %r -> %r), so the light does not follow the sun" % drops[0])
+    jumps = [(es[k + 1], gs[k + 1] - gs[k]) for k in range(len(gs) - 1) if abs(gs[k + 1] - gs[k]) > 0.01]
+    if jumps:
+        fails.append("7 glow curve: glow jumps by %r at E=%g (the curve breaks)" % (jumps[0][1], jumps[0][0]))
+    dark_day = [(e, g) for e, g in zip(es, gs) if e >= 0.01 and not g > thr]
+    if dark_day:
+        fails.append("7 glow curve: the day side reads night (E=%g glow=%r is not > DayNightThreshold)" % dark_day[0])
+    lit_night = [(e, g) for e, g in zip(es, gs) if e <= 0.0 and g > thr]
+    if lit_night:
+        fails.append("7 glow curve: the night side reads day (E=%g glow=%r > DayNightThreshold)" % lit_night[0])
+    not_dark = [(e, g) for e, g in zip(es, gs) if e <= -band and g != 0.0]
+    if not_dark:
+        fails.append("7 glow curve: deep night is not dark (E=%g glow=%r at or below the twilight band)" % not_dark[0])
+    not_full = [(e, g) for e, g in zip(es, gs) if e >= full and g != 1.0]
+    if not_full:
+        fails.append("7 glow curve: the sun high in the sky is not full glow (E=%g glow=%r)" % not_full[0])
+    return fails
+
+
 def sky_light_fails(files):
     """Clause 7: the sky light is the fixed sun's (glow kernel, glow postfix, flare, settings)."""
     fails = []
@@ -230,6 +399,8 @@ def sky_light_fails(files):
         fails.append("7 glow: GlowFromElevation(double elevationDeg, float twilightBandDegrees) not found")
     elif re.search(r"\b(?:latDeg|lonDeg|longLat|tile)\b", body):
         fails.append("7 glow: GlowFromElevation reads a position, not the sun's height alone")
+    if gfe and body is not None:
+        fails += glow_curve_fails(gm, body)
     if re.search(CLOCK, gm):
         fails.append("7 glow: RM_TidalSunGlowMath reads a clock or a random source, so the sky light could move during play")
     # Postfix: installed on CelestialSunGlow(PlanetTile,int); writes GlowAt over the borrowed value.
@@ -531,6 +702,21 @@ PLANTS = [
      "7 glow patch: TidalLockActive"),
     ("glow setting defaults off", "settings", "public static bool tidalSunGlowByGeometry = true;", "public static bool tidalSunGlowByGeometry = false;",
      "7 settings: tidalSunGlowByGeometry"),
+    # Blind look LOOK-DirectSun-blind_round-1-6e3ce0 (inv_sky_light): GlowFromElevation's values were never checked, so
+    # a curve that darkened the day side stayed green. selftest_planet_fixed_sun_glow_curve.py replays these.
+    ("glow day side dark", "glow_math", "return (float)(DayNightThreshold + (1.0 - DayNightThreshold) * f);",
+     "return (float)(DayNightThreshold * (1.0 - f));", "7 glow curve: the day side reads night"),
+    ("glow dusk band lit as day", "glow_math", "return (float)(DayNightThreshold * t * t * (3.0 - 2.0 * t));",
+     "return (float)(DayNightThreshold + 0.1 * t);", "7 glow curve: the night side reads day"),
+    ("glow deep night lit", "glow_math", "elevationDeg <= -twilightBandDegrees) return 0f;",
+     "elevationDeg <= -twilightBandDegrees) return 0.3f;", "7 glow curve: deep night is not dark"),
+    ("glow falls as the sun climbs", "glow_math", "return (float)(DayNightThreshold + (1.0 - DayNightThreshold) * f);",
+     "return (float)(1.0 - (1.0 - DayNightThreshold) * f);", "7 glow curve: glow falls"),
+    ("glow never full", "glow_math", "if (f > 1.0) f = 1.0;", "if (f > 0.5) f = 0.5;", "7 glow curve: the sun high in the sky"),
+    ("glow threshold moved", "glow_math", "DayNightThreshold = 0.6f;", "DayNightThreshold = 0.5f;", "7 glow curve: DayNightThreshold"),
+    ("glow band not the owner's", "glow_math", "DefaultTwilightBandDegrees = 12f;", "DefaultTwilightBandDegrees = 18f;",
+     "7 glow curve: DefaultTwilightBandDegrees"),
+    ("glow body unreadable", "glow_math", "if (f > 1.0) f = 1.0;", "f = f > 1.0 ? 1.0 : f;", "7 glow curve: cannot evaluate"),
     ("flare never hidden", "flare", "if (RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)",
      "if (false && RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)", "7 flare: Postfix_Update is not gated"),
     ("flare shown when hidden", "flare", "Texture want = hide ? (Texture)Texture2D.blackTexture : own;", "Texture want = own;",
