@@ -238,6 +238,16 @@ def t_a_distinct_cause_gets_its_own_close_fix_run():
         assert fx.inbox() == []
         assert not fx.needs, "distinct cause must get its own repair run, not ring Conductor"
 
+        # A return to the first cause must use its spent run even after another cause was tried.
+        facts["runs"][ITEM]["ended"].append(fx.launched[1]["unit"])
+        assert fx.close()[0] != 0
+        assert len(fx.inbox()) == 1
+        rd3 = fx.tick(facts, now=NOW + 120)
+        assert rd3["items"][ITEM]["decision"] == "stopped", rd3["items"][ITEM]
+        assert len(fx.launched) == 2 and fx.inbox() == []
+        escalations = [r for r in fx.records() if r["to"] == "Conductor" and r["route_row"] == "close-fix-failed"]
+        assert [r["evidence"] for r in escalations] == ["run:" + unit1], escalations
+
     # Two distinct causes hit before the lane ticks: newest refusal wins and older cause is superseded cleanly.
     with scratch_dispatch() as fx:
         assert fx.close()[0] != 0
