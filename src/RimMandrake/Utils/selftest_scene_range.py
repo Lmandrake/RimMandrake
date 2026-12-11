@@ -674,7 +674,7 @@ class RangeTests(unittest.TestCase):
             def _call(self,tool,**args):
                 if tool=='jawa/range_environment':
                     active=now[0]<self.expiry
-                    if args['action']=='arm':self.expiry=now[0]+600;self.arms+=1
+                    if args['action']=='renew':self.expiry=now[0]+600;self.arms+=1
                     return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
                         expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
                 if tool=='jawa/calm_profile':
@@ -703,6 +703,62 @@ class RangeTests(unittest.TestCase):
                     self.assertGreaterEqual(session.arms,2)
                     self.assertEqual(session.calm_renewals,session.arms)
             self.assertEqual(session._call,original)
+
+    def test_one_long_game_run_renews_during_the_hand_status_polls(self):
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import range_live
+
+        now = [0.0]
+        events = []
+
+        class Session:
+            id = 'driver'
+            _aliases = {}
+            expiry = 600
+
+            def __init__(self):
+                self.hand = SimpleNamespace(call=self._call)  # RunUntil captures a bound transport.
+
+            def _call(self, tool, **args):
+                if tool == 'jawa/run_until':
+                    return dict(stage='running')
+                events.append((tool, args['action']))
+                if tool == 'jawa/calm_profile':
+                    return dict(success=True, armed=True)
+                if args['action'] == 'renew':
+                    self.assert_owner(args['driver'])
+                    self.expiry = now[0] + 600
+                active = now[0] < self.expiry
+                return dict(success=True, timePinned=active, temperaturePinned=active, absoluteTick=100,
+                            outdoorTemperature=21, expiresUtc=datetime.fromtimestamp(self.expiry, timezone.utc).isoformat())
+
+            def assert_owner(self, driver):
+                if driver != self.id:
+                    raise AssertionError('renewal lost its owner')
+
+            def _look(self, tool, **args):
+                return self._call(tool, **args)
+
+            def run(self, **args):
+                for time in (250, 301, 601, 602, 903, 1200):
+                    now[0] = time
+                    self.hand.call('jawa/run_until', action='status')
+                return 'hit'
+
+        session = Session()
+        driver = range_live.LibraryDriver(session, {}, rehearsal_speed='Ultrafast')
+        driver.expected_pins = (True, True)
+        driver._renew_before = 300
+        driver.module = lambda _: SimpleNamespace(read=lambda s, _: s.run(until=5400))
+        call = session.hand.call
+        with patch.object(range_live.time, 'monotonic', side_effect=lambda: now[0]),              patch.object(range_live.time, 'time', side_effect=lambda: now[0]):
+            self.assertEqual(driver.read({}, dict(aliases={}, data={})), 'hit')
+        self.assertEqual(driver.control_renewals, 3)
+        self.assertEqual(events.count(('jawa/range_environment', 'renew')), 3)
+        self.assertEqual(events.count(('jawa/calm_profile', 'renew')), 3)
+        self.assertEqual(session.hand.call, call)
 
     def test_fast_rehearsal_clock_is_explicit_and_cannot_drive_a_visit(self):
         import json

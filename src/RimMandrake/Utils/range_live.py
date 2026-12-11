@@ -288,7 +288,7 @@ class LibraryDriver:
     def quiet(self, scene=None):
         self.active_scene = scene
         disturbances = set((scene or {}).get('disturbs', []))
-        out = self.call('jawa/range_environment', action='arm', time='time' not in disturbances,
+        out = self.call('jawa/range_environment', action='arm', driver=self.s.id, time='time' not in disturbances,
                         temperature='temperature' not in disturbances)
         self.expected_pins = ('time' not in disturbances, 'temperature' not in disturbances)
         self._pin_renewal_deadline(out)
@@ -334,10 +334,10 @@ class LibraryDriver:
         calm = self.call('jawa/calm_profile', action='read')
         if calm.get('armed') is not True:
             raise R.RangeFault('SITE: quiet profile expired during the scene')
-        after = self.call('jawa/range_environment', action='arm', time=self.expected_pins[0],
-                          temperature=self.expected_pins[1])
+        after = self.call('jawa/range_environment', action='renew', driver=self.s.id)
         if ((after.get('timePinned'), after.get('temperaturePinned')) != self.expected_pins
-                or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')):
+                or self.expected_pins[0] and after.get('absoluteTick') != before.get('absoluteTick')
+                or self.expected_pins[1] and after.get('outdoorTemperature') != before.get('outdoorTemperature')):
             raise R.RangeFault('SITE: range environment renewal changed its pins')
         renewed = self.call('jawa/calm_profile', action='renew', driver=self.s.id)
         if renewed.get('armed') is not True:
@@ -464,25 +464,42 @@ class LibraryDriver:
         self.bind_saved_aliases(staged)
         original = self.s.run
         original_call = getattr(self.s, '_call', None)
+        hand = getattr(self.s, 'hand', None)
+        hand_call = getattr(hand, 'call', None)
+
         def rehearsal_run(*args, **kwargs):
             kwargs['speed'] = self.rehearsal_speed
             return original(*args, **kwargs)
-        def observed_call(tool, **args):
-            if tool not in ('jawa/range_environment', 'jawa/calm_profile'):
-                self.refresh_environment()
-            return original_call(tool, **args)
+
+        def watch(call):
+            def observed_call(tool, **args):
+                if tool not in ('jawa/range_environment', 'jawa/calm_profile'):
+                    self.refresh_environment()
+                return call(tool, **args)
+            return observed_call
+
         if self.rehearsal_speed != 'Normal':
             self.s.run = rehearsal_run
-        if original_call is not None:
-            self.s._call = observed_call
+        session_call = watch(original_call) if original_call is not None else None
+        if session_call is not None:
+            self.s._call = session_call
+        # RunUntil captures its call at arm time. Its own status polls are the
+        # only driver calls during one long uninterrupted clock interval.
+        if hand_call is not None:
+            hand.call = watch(hand_call)
         try:
             result = self.module(scene).read(self.s, staged['data'])
             self.refresh_environment()
             return result
         finally:
             self.s.run = original
-            if original_call is not None:
+            if session_call is not None:
                 self.s._call = original_call
+            if hand_call is not None:
+                hand.call = hand_call
+            current_hand = getattr(self.s, 'hand', None)
+            if session_call is not None and getattr(current_hand, 'call', None) is session_call:
+                current_hand.call = original_call  # An overlay rearmed the hand during this read.
 
     def close(self):
         try: self.call('jawa/range_environment', action='release')

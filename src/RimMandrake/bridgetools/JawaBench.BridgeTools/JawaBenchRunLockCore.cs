@@ -49,8 +49,10 @@ namespace JawaBench.BridgeTools
             { "jawa/mod_hooks", new[] { "list", "admit", "digest", "prove" } },
             // state reads the gates' summary; arm and release change what the game lets through
             { "jawa/scene_gate", new[] { "state" } },
-            // read reports the calm profile; arm, renew, except and leave change what the game lets through
-            { "jawa/calm_profile", new[] { "read" } },
+            // Lease renewal by the owning driver only extends protections already in force.
+            // Arm, release, except and leave change the protections themselves.
+            { "jawa/calm_profile", new[] { "read", "renew" } },
+            { "jawa/range_environment", new[] { "read", "renew" } },
             // its "action" is type.method: the process text that the scene library reads to know whose session is open
             { "jawa/static_call", new[] { "system.environment.getenvironmentvariable" } },
         };

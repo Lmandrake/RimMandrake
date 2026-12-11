@@ -2643,6 +2643,7 @@
    "parameters": [
     "action",
     "degrees",
+    "driver",
     "temperature",
     "time"
    ],

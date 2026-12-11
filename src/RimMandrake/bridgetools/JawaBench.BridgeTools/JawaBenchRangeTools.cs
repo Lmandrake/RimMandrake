@@ -12,13 +12,15 @@ namespace JawaBench.BridgeTools
     public sealed partial class JawaBenchTerrainTools
     {
         private static readonly object RangeGate = new object();
+        // Fault guard: a killed driver cannot leave pins forever.
+        private static readonly TimeSpan RangeLease = TimeSpan.FromMinutes(10);
         private static Game rangeGame;
         private static MapTemperature rangeTemperature;
         private static bool rangeTimeOn, rangeTemperatureOn, rangePatched;
         private static int rangeAbsolute;
         private static float rangeDegrees;
         private static DateTime rangeUntil;
-        private static string rangeFault;
+        private static string rangeFault, rangeDriver;
         private static bool RangeActive => ReferenceEquals(rangeGame, Current.Game) && DateTime.UtcNow < rangeUntil;
 
         private static bool RangeAbsolutePrefix(ref int __result)
@@ -45,14 +47,15 @@ namespace JawaBench.BridgeTools
 
         [Tool("jawa/range_environment",
             Description = "Test range only. Pin absolute date/time (simulation ticks still run) and outdoor temperature on the current map. " +
-            "action=arm|read|release. Release in finally; pins expire after 10 minutes or a different Game. Re-arm after every load. " +
+            "action=arm|read|renew|release. Release in finally; pins expire after 10 minutes or a different Game. Re-arm after every load. " +
             "Declaring a time or temperature disturbance takes that pin off. Never use on a campaign.",
             ResultDescription = "success, timePinned, temperaturePinned, absoluteTick, outdoorTemperature, expiresUtc.")]
         public static async Task<object> RangeEnvironment(IRimBridgeContext ctx, CancellationToken cancellationToken,
-            [ToolParameter(Description = "arm | read | release", DefaultValue = "read")] string action = "read",
+            [ToolParameter(Description = "arm | read | renew | release", DefaultValue = "read")] string action = "read",
             [ToolParameter(Description = "arm: hold absolute date/time", DefaultValue = true)] bool time = true,
             [ToolParameter(Description = "arm: hold outdoor temperature", DefaultValue = true)] bool temperature = true,
-            [ToolParameter(Description = "arm: outdoor temperature Celsius", DefaultValue = 21f)] float degrees = 21f)
+            [ToolParameter(Description = "arm: outdoor temperature Celsius", DefaultValue = 21f)] float degrees = 21f,
+            [ToolParameter(Description = "Driver that owns the lease for arm or renew.", DefaultValue = null)] string driver = null)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
@@ -62,6 +65,7 @@ namespace JawaBench.BridgeTools
                     if (action == "release")
                     {
                         rangeGame = null;
+                        rangeDriver = null;
                         rangeTimeOn = rangeTemperatureOn = false;
                     }
                     else if (action == "arm")
@@ -84,13 +88,22 @@ namespace JawaBench.BridgeTools
                         rangeAbsolute = absolute;
                         rangeFault = null;
                         rangeGame = Current.Game;
+                        rangeDriver = driver;
                         rangeTemperature = Find.CurrentMap.mapTemperature;
                         rangeDegrees = degrees;
-                        rangeUntil = DateTime.UtcNow.AddMinutes(10); // fault guard: a killed driver cannot leave pins forever
+                        rangeUntil = DateTime.UtcNow + RangeLease;
                         rangeTimeOn = time;
                         rangeTemperatureOn = temperature;
                     }
-                    else if (action != "read") return Fail("action must be arm, read or release");
+                    else if (action == "renew")
+                    {
+                        if (!RangeActive || rangeFault != null) return Fail("No live range pin lease to renew.");
+                        if (string.IsNullOrEmpty(driver) || !string.Equals(driver, rangeDriver, StringComparison.Ordinal))
+                            return Fail("Only the driver that armed the range pins can renew them.");
+                        // Renewal only extends the deadline. Changing pin values needs an arm, which is locked during a run.
+                        rangeUntil = DateTime.UtcNow + RangeLease;
+                    }
+                    else if (action != "read") return Fail("action must be arm, read, renew or release");
                     return new { success = rangeFault == null, fault = rangeFault, timePinned = RangeActive && rangeTimeOn,
                         temperaturePinned = RangeActive && rangeTemperatureOn, absoluteTick = rangeAbsolute,
                         outdoorTemperature = rangeDegrees, expiresUtc = rangeUntil.ToString("O") };

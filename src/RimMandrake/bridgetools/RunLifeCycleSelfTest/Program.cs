@@ -302,8 +302,15 @@ namespace JawaBench.BridgeTools
                 Eq(L.Refuse("jawa/scene_slice", false, "cancel", r.Id, false, r.Lock), null, "a cancel");
                 Eq(L.Refuse("jawa/render_state", false, null, r.Id, false, r.Lock), null, "render state defaults to read");
                 Eq(L.Refuse("jawa/run_until", false, "status", r.Id, false, r.Lock), null, "the driver's poll");
+                Eq(L.Refuse("jawa/range_environment", false, "read", r.Id, false, r.Lock), null, "the range pin state");
+                Eq(L.Refuse("jawa/range_environment", false, "renew", r.Id, false, r.Lock), null, "the existing range pin lease");
+                Eq(L.Refuse("jawa/calm_profile", false, "renew", r.Id, false, r.Lock), null, "the existing calm lease");
+                foreach (var action in new[] { "arm", "release" })
+                    Eq(L.Passes("jawa/range_environment", false, action), false, "changing range pins is locked");
+                foreach (var action in new[] { "arm", "except", "leave" })
+                    Eq(L.Passes("jawa/calm_profile", false, action), false, "changing calm controls is locked");
                 w.Play(10);
-                Eq(w.One("close").GetProperty("lockReads").GetInt64(), (long)L.Reads.Count + 4, "reads on the close (a poll of the run is not a read)");
+                Eq(w.One("close").GetProperty("lockReads").GetInt64(), (long)L.Reads.Count + 7, "reads on the close (a poll of the run is not a read)");
                 Eq(w.One("close").GetProperty("breaches").EnumerateObject().Count(), 0, "breaches");
             });
             Check("a_cancelled_run_leaves_the_game_paused", () =>
