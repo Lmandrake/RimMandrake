@@ -20,3 +20,4 @@ One line per claim, beside `boundary.md`. Nothing here is owed for Ignition 0.1.
 
 - `infrastructure/state/judge_calibration/live_game.json` (`note`) still says `brief` includes the calibration program and resets on case edits, predating the 2026-12-07 narrowing.
 - `infrastructure/state/judge_calibration/repaired_check.json` (`note`) still says `brief` includes the calibration program and resets on case edits, predating the 2026-12-07 narrowing.
+- `infrastructure/state/judge_calibration/blind_round.json` (`note`) still says `brief` includes the calibration program and resets on case edits, predating the 2026-12-07 narrowing.
