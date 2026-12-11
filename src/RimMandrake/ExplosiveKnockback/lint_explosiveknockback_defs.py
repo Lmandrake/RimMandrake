@@ -110,9 +110,10 @@ def main(argv):
     pins = ET.parse(os.path.join(mod, "Patches", "RM_Knockback_DamageDefs.xml")).getroot()
     for op in pins.iter("Operation"):
         m = re.search(r'DamageDef\[defName="([^"]+)"\]', op.findtext("xpath") or "")
-        li = next((x for x in op.iter("li") if x.get("Class") == EXT), None)
-        if m and li is not None:
-            got.setdefault(m.group(1), []).append(li.findtext("force"))
+        if m:
+            for li in op.iter("li"):
+                if li.get("Class") == EXT:
+                    got.setdefault(m.group(1), []).append(li.findtext("force"))
     for dd, want in PINNED_FORCE.items():
         vals = got.get(dd, [])
         if len(vals) != 1:

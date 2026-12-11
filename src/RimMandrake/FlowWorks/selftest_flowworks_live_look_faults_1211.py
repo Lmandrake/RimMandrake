@@ -231,7 +231,10 @@ def part3_guards(root=HERE):
     bad = []
     for rel, needle, what in SOURCE_GUARDS:
         p = root / rel
-        if not p.is_file() or needle not in p.read_text(encoding="utf-8", errors="replace"):
+        text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+        if p.suffix == ".cs":
+            text = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', text, flags=re.S)
+        if needle not in text:
             bad.append("%s: %s (%s not found)" % (rel, what, needle))
     return bad
 
@@ -274,11 +277,19 @@ def probes():
         f.write_text(f.read_text().replace("Fountain/RM_Fountain_B_dry", "Pipe/Scrapper/UniversalPipe_MenuIcon"))
         if not part2(d, TEXTURES):
             bad.append("probe 2: a fountain set to the pipe icon did not go red")
-        src = Path(tmp) / "Source" / "Machinery"
-        src.mkdir(parents=True)
-        (src / "Building_RM_Fountain.cs").write_text("// the jet as one flat quad\n")
-        if not part3_guards(Path(tmp)):
-            bad.append("probe 3: a fountain without the jet math did not go red")
+        rel, needle, _ = SOURCE_GUARDS[0]
+        for guard_path, _, _ in SOURCE_GUARDS:
+            dest = Path(tmp) / guard_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(HERE / guard_path, dest)
+        if part3_guards(Path(tmp)):
+            bad.append("probe 3: the unmodified source guards failed")
+        fountain = Path(tmp) / rel
+        fountain.write_text(fountain.read_text(encoding="utf-8").replace(needle, "FlatQuad(")
+                            + "\n// " + needle + " was replaced by a flat quad\n", encoding="utf-8")
+        failures = part3_guards(Path(tmp))
+        if len(failures) != 1 or not failures[0].startswith(rel + ":"):
+            bad.append("probe 3: the commented-out jet math did not produce the fountain-only failure")
     return bad
 
 

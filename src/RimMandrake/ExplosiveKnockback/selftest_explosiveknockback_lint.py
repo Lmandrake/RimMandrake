@@ -21,6 +21,12 @@ PLANTS = [
     # bar every_harmful_blast_throws: bombs throw at full strength, and another mod's damaging explosion throws by default
     # (the first <force>1.0</force> in the patch is Bomb's)
     ("Bomb force below full strength", P, "<force>1.0</force>", "<force>0.5</force>", "ek-pins: DamageDef Bomb"),
+    ("Flame force above half strength", P, "<force>0.5</force>", "<force>1.0</force>", "ek-pins: DamageDef Flame"),
+    ("duplicate Bomb extension in one operation", P,
+     '<li Class="RimMandrake.ExplosiveKnockback.RM_KnockbackExtension"><force>1.0</force></li>',
+     '<li Class="RimMandrake.ExplosiveKnockback.RM_KnockbackExtension"><force>1.0</force></li>\n'
+     '      <li Class="RimMandrake.ExplosiveKnockback.RM_KnockbackExtension"><force>0.5</force></li>',
+     "ek-pins: DamageDef Bomb has 2"),
     # the pin reads the declaration; settings-scribed and ek-reset hold the Scribe default and Reset() to it, so a default
     # moved in all three places is caught here too
     ("other mods' explosions default below 100 percent", M, "public static float unpatchedHarmfulPercent = 100f;",

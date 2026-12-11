@@ -85,7 +85,8 @@ def render(lake, path):
     step = 0.5 if deepest <= 4 else (1 if deepest <= 8 else (2 if deepest <= 20 else 5))
     levels = np.arange(step, deepest + step, step)
     if len(levels) > 1:
-        cs = ax.contour(np.nan_to_num(d, nan=0), levels=levels, colors=ink, linewidths=0.5, origin="lower")
+        cs = ax.contour(np.arange(d.shape[1]), np.arange(d.shape[0]), np.nan_to_num(d, nan=0),
+                        levels=levels, colors=ink, linewidths=0.5)
         ax.clabel(cs, levels[::max(1, len(levels) // 5)], fmt="%g m", fontsize=6, colors=ink)
     ax.axhline(iz, color="#b5432a", lw=1, ls="--")
     ax.plot([ix], [iz], marker="x", color="#b5432a")

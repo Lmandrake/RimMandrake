@@ -219,6 +219,7 @@ def run(B, V, a, out, stamp=None):
         res["pawns"] = {"target": target, "shooters": shooters}
 
         kv, txt = read(target, shooters["on"])
+        dry_block = num(kv, "trench")
         # the bar follows the target's own body size (the proof's size= field); a DLL without it is judged as an adult and says so
         bar = trench_bar(kv.get("size")) if kv else None
         bar_note = "bar from size=%s" % kv.get("size") if bar is not None else "size unread (older DLL): adult bar 0.441"
@@ -239,8 +240,8 @@ def run(B, V, a, out, stamp=None):
         badw = [x for x in range(2, 13) if not filled_to(dig(P(x, 5), 0, fill=1), 1)]
         B.ticks(SETTLE)
         kv, txt = read(target, shooters["on"])
-        row("TRENCH_wet_same_as_dry", near_verdict(kv, "trench", bar, 0.02) if kv and not badw else "UNMEASURED",
-            "MOD" if not badw else "SITE", {"kv": kv, "txt": txt, "fillRefusedAt": badw})
+        row("TRENCH_wet_same_as_dry", near_verdict(kv, "trench", dry_block, 0.02) if dry_block is not None and not badw else "UNMEASURED",
+            "MOD" if not badw else "SITE", {"kv": kv, "txt": txt, "dryBlock": dry_block, "fillRefusedAt": badw})
         for rid, why in OWED.items():
             row(rid, "UNMEASURED", "OWED", {"why": why})
     finally:

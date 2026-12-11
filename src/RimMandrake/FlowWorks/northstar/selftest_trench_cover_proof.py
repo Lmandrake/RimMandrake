@@ -46,6 +46,7 @@ class FakeB(object):
         self.pawns = {"Human1": {"id": "Human1", "isPlayer": True, "intelligence": "Humanlike"},
                       "Human2": {"id": "Human2", "isPlayer": True, "intelligence": "Humanlike"}}
         self.n = 0
+        self.wet = False
         self.settings = {"trenchCoverEnabled": "False", "trenchCoverStrength": "0.5", "trenchCoverCap": "0.5"}
 
     def ticks(self, n):
@@ -73,9 +74,16 @@ class FakeB(object):
                 raise RuntimeError("bridge dropped mid-dig")
             if self.fail == "dig":
                 return {"success": True, "depth": 0}
+            self.wet |= kw["setBodyWaterM"] > 0
             return {"success": True, "depth": 2, "waterSet": True, "waterDl": 10000}
         if name == "jawa/static_call":
-            return {"success": True, "result": "TRENCH trench=0.441 vanilla=0 combined=0.441 hit=0.35 hitNoTrench=0.626 size=1.0"}
+            block = 0.441
+            if kw["args"] == "Spawn1;Spawn2":
+                if self.fail == "dry_refused" and not self.wet:
+                    return {"success": False, "result": "REFUSED"}
+                if self.fail == "water_changes_cover":
+                    block = 0.460 if self.wet else 0.422
+            return {"success": True, "result": "TRENCH trench=%.3f vanilla=0 combined=%.3f hit=0.35 hitNoTrench=0.626 size=1.0" % (block, block)}
         return {"success": True}
 
 
@@ -123,6 +131,11 @@ for fail in (None, "site", "settings", "dig", "raise", "raise_all"):
 rc, live, res, B = run_fake(None)
 check(len([r for r in res["rows"] if r["class"] == "MOD"]) == 6, "the full fake run reaches all six MOD rows (rc %s)" % rc)
 check((res.get("colony_left") or {}).get("spawned") is None, "a colony that survived (target + shooters) gets no extra spawn")
+
+for fault, want in ((None, "PASS"), ("water_changes_cover", "FAIL"), ("dry_refused", "UNMEASURED")):
+    _, _, res, _ = run_fake(fault)
+    wet = next(r for r in res["rows"] if r["id"] == "TRENCH_wet_same_as_dry")
+    check(wet["status"] == want, "wet vs dry: %s is %s, expected %s" % (fault, wet["status"], want))
 
 # can-fail: the pre-fix driver had no leave_a_colonist, so an early exit after prepare_site wiped the colony left none
 real = T.leave_a_colonist

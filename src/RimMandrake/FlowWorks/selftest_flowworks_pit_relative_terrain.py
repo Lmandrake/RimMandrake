@@ -100,6 +100,27 @@ def planner_faces_every_step():
         len(_differing_edges(h)), len(missing), len(inner), inner[0]["size"] if inner else 0.0, src_ok)
 
 
+def redraw_covers_shadow_sections(body):
+    """Check the dirty footprint for the low sun's two-cell reach plus the plan's adjacent cells."""
+    offsets = {}
+    for axis in ("dx", "dz"):
+        loop = re.search(r"for \(int " + axis + r" = (-?\d+); " + axis + r" <= (-?\d+); " + axis + r"\+\+\)", body)
+        if loop is None:
+            return False
+        first, last = map(int, loop.groups())
+        offsets[axis] = range(first, last + 1)
+    if "q = c + new IntVec3(dx, 0, dz)" not in body or not re.search(
+        r"MapMeshDirty\(q,[^;]*regenAdjacentCells: true", body
+    ):
+        return False
+
+    # A depth edit two cells from a section edge needs to dirty as far as the next section.
+    # Cover both ends on both axes, including the diagonal at a section corner.
+    dirty = {(x + nx, z + nz) for x in offsets["dx"] for z in offsets["dz"]
+             for nx in (-1, 0, 1) for nz in (-1, 0, 1)}
+    return all((x, z) in dirty for x in range(-3, 4) for z in range(-3, 4))
+
+
 def deepening_redraws_walls():
     """A square cut deeper (or filled), past 2 m too, redraws its walls and its neighbours': in the model (locality) and in the
     shipped cut and fill paths (RedrawStep on every depth write), and a deck laid or lifted redraws too."""
@@ -114,14 +135,8 @@ def deepening_redraws_walls():
     despawn = _method(deck, "base.DeSpawn(mode);")
     walls = _read(WALLS)
     helper = re.search(r"public static void RedrawStep\(Map map, IntVec3 c\)\s*\{(.*?)\n\t\t\}", walls, re.S)
-    # the 4-argument form: the 2-argument MapMeshDirty dirties the neighbours' sections only for FogOfWar|Buildings|Roofs (1.6)
-    # RIMMANDRAKE_REDRAW_STEPPED_PIT_INNER_CLIFF_STOPS_SHORT_OF_THE_RIM: the cast shadow reads two squares toward the sun, so the
-    # helper may dirty each of the 3x3 (GenAdj.AdjacentCellsAndInside) with its adjacent cells: the 5x5; a low sun reaches 2
-    # squares (step 3, 2026-11-22), so the helper dirties each of the 5x5 (dx, dz in -2..2) with its adjacent cells: the 7x7
     body = helper.group(1) if helper else ""
-    helper_ok = bool(helper and ("MapMeshDirty(c," in body or ("MapMeshDirty(q," in body and (
-        "AdjacentCellsAndInside" in body or re.search(r"dx = -2; dx <= 2.*dz = -2; dz <= 2|dz = -2; dz <= 2.*dx = -2; dx <= 2", body, re.S))))
-                     and "regenAdjacentCells: true" in body)
+    helper_ok = redraw_covers_shadow_sections(body)
     calls = {name: "SectionLayer_RMExcavationWalls.RedrawStep(map, " in body
              for name, body in (("deepen", deepen), ("fill_in", fill), ("deck_spawn", spawn), ("deck_despawn", despawn))}
     ok = model_ok and helper_ok and all(calls.values())
