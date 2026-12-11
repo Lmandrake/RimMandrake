@@ -11,6 +11,13 @@
   ]
  },
  "hash": "d171e5d89115427b",
+ "last_attempt": {
+  "at": "2026-12-11T02:11:22Z",
+  "cases": "did not run: drake_north_is_its_own_south, drake_north_shows_its_back",
+  "exit": 0,
+  "out": "drake_north_shows_its_back                     expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: class C start line: load 17.4766 >= 0.88 x machine line 17.5",
+  "results": []
+ },
  "last_run": {
   "at": "2026-12-08T11:53:43Z",
   "cases": "2 planted case(s) ran and came out as planted",
