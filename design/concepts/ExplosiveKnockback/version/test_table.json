@@ -401,11 +401,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.31,
+    "seconds": 2.05,
     "last": "explosive knockback gas census: PASS (14 sources, tagged grid:RimMandrake.Cauldron.RM_MapComponent_VentGas; 0 faults; 5/5 planted faults caught)",
-    "at": "2026-12-11T17:51:20Z",
+    "at": "2026-12-11T21:15:09Z",
     "result": "PASS",
-    "build": "65e8c12b0c825517dd9e",
+    "build": "9683cb6880d752b4e9a0",
     "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_gas_census.py",
     "margins": []
    },
