@@ -25,7 +25,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix="rf_gate_")
     try:
         os.makedirs(os.path.join(tmp, "items"))
-        base = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID")}
+        # RM_GAME_INSTANCE/RM_HOST of the caller (a run launched to drive a game) would aim these takes at its real game
+        base = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
+                                                                  "RM_GAME_INSTANCE", "RIMFLOW_DRIVER_LOCK")}
         base.update(RIMFLOW_LEDGER=os.path.join(tmp, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(tmp, "items"),
                     RIMFLOW_PROBE="no-reading")
 

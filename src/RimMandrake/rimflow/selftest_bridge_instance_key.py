@@ -56,7 +56,14 @@ def main():
             check(M.split_bridge_host("stevedesktop.b") == ("stevedesktop", "b") and M.split_bridge_host("stevedesktop") == ("stevedesktop", None), "split")
             check(M.ambient_bridge_host() is None and H.local_host() == "stevedesktop", "nothing set: today's key")
             os.environ["RM_GAME_INSTANCE"] = "a"
-            check(M.ambient_bridge_host() is None and H.local_host() == "stevedesktop", "instance a is today's key too")
+            # RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_VISIT_THREE (2026-12-11): a run launched to drive Steve1 carries
+            # RM_GAME_INSTANCE=a; its host-less take went to Archmagi's bridge, wrote the ledger only, and the test lane's
+            # filler took Steve1 from under it. A NAMED game a on a machine that is not the default host is that machine's.
+            check(M.ambient_bridge_host() == "stevedesktop" and H.local_host() == "stevedesktop",
+                  "RM_GAME_INSTANCE=a on SteveDesktop names SteveDesktop's game a: %r" % M.ambient_bridge_host())
+            os.environ["RM_HOST"] = "archmagi"
+            check(M.ambient_bridge_host() is None, "RM_GAME_INSTANCE=a on Archmagi is the default bridge: None")
+            os.environ["RM_HOST"] = "stevedesktop"
             os.environ["RM_GAME_INSTANCE"] = "b"
             check(M.ambient_bridge_host() == "stevedesktop.b" and H.local_host() == "stevedesktop.b" and H.local_machine() == "stevedesktop", "RM_GAME_INSTANCE=b: this machine's b")
             del os.environ["RM_GAME_INSTANCE"]
@@ -147,6 +154,12 @@ def main():
         check(r.returncode == 0 and os.path.exists(b_lock), "a host-less take under b takes b, never Archmagi's: %s" % (r.stdout + r.stderr)[-160:])
         check("Steve2" in r.stdout and rf("BENCH", "bridge", "release", "--mine", env=env_b2).returncode == 0, "and says so")
         rf("FOUNDRY", "bridge", "release", "--host", "stevedesktop")
+        env_a = dict(base, RM_GAME_INSTANCE="a")      # as the launcher sets it for a run that drives Steve1
+        r = rf("BENCH", "bridge", "take", "--for", "a by name", env=env_a)
+        check(r.returncode == 0 and os.path.exists(a_lock), "a host-less take under a on SteveDesktop takes Steve1's own "
+              "lock, never only the ledger: %s" % (r.stdout + r.stderr)[-200:])
+        r = rf("BENCH", "bridge", "release", "--mine", env=env_a)
+        check(r.returncode == 0 and not os.path.exists(a_lock), "and release --mine frees it: %s" % (r.stdout + r.stderr)[-160:])
         r = rf("BENCH", "bridge", "take", "--for", "x", env=dict(env_b2, RM_HOST="nosuchbox"))
         check(r.returncode != 0 and "nosuchbox.b" in (r.stdout + r.stderr), "RM_GAME_INSTANCE=b on an unknown machine refuses by name, never Archmagi's lock")
     finally:

@@ -1377,9 +1377,15 @@ def ambient_bridge_host():
     """The bridge key RM_GAME_INSTANCE names on this machine, or None with today's game: a process told which game it
     drives must not take Archmagi's bridge by leaving out --host. Never read during replay, which must not vary."""
     inst = (os.environ.get("RM_GAME_INSTANCE") or "").strip().lower()
-    if inst in ("", "a"):
+    if not inst:
         return None
-    return "%s.%s" % ((os.environ.get("RM_HOST") or socket.gethostname()).strip().lower(), inst)
+    machine = (os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
+    if inst == "a":
+        # A NAMED game a is this machine's game a: on SteveDesktop that is Steve1, whose lock the test lane honours. Read
+        # as Archmagi's, the take wrote the ledger only and the lane's filler took Steve1 from under a live visit driver
+        # (2026-12-11, RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_VISIT_THREE). Unset still means the default bridge.
+        return machine if machine in BRIDGE_HOSTS and machine != DEFAULT_BRIDGE_HOST else None
+    return "%s.%s" % (machine, inst)
 
 # How long a holder may be silent before another window may simply take the bridge.
 # 🔑 The number exists to prevent MUTUAL LOCKOUT, which is the failure mode the owner
