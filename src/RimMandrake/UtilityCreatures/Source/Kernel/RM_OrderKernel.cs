@@ -226,6 +226,52 @@ namespace RimMandrake.UtilityCreatures
 		}
 	}
 
+	/// <summary>One square beside the square an animal is to dig.</summary>
+	public struct RM_StandCandidate
+	{
+		/// <summary>The animal can stand on the square and reach it.</summary>
+		public bool Usable;
+		/// <summary>The square's pit depth (0 = ground level).</summary>
+		public int Depth;
+		/// <summary>The square is one that the animal's command still has to dig.</summary>
+		public bool InCommand;
+	}
+
+	/// <summary>
+	/// Where an animal that stands ON the square it is to dig stands instead. The walk to a dig ends at PathEndMode.Touch,
+	/// which is met on the square, and the command picks the nearest square first, which is the animal's own. An animal
+	/// that digs under its feet to the colonist depth stands in a pit deeper than it climbs (found live, sitting of
+	/// 2026-12-10: trapped at depth 6, every later command AreaUnreachable).
+	/// </summary>
+	public static class RM_StandBesideRule
+	{
+		/// <summary>The index of the square to stand on, or -1 for none. Never a square deeper than the animal's own
+		/// (ownDepth): the animal does not step down into a pit to dig. The highest ground comes first, then a square
+		/// outside the command, then the order given.</summary>
+		public static int Pick(int ownDepth, IList<RM_StandCandidate> beside)
+		{
+			int best = -1;
+			if (beside == null)
+			{
+				return best;
+			}
+			for (int i = 0; i < beside.Count; i++)
+			{
+				RM_StandCandidate c = beside[i];
+				if (!c.Usable || c.Depth > ownDepth)
+				{
+					continue;
+				}
+				if (best < 0 || c.Depth < beside[best].Depth
+					|| (c.Depth == beside[best].Depth && !c.InCommand && beside[best].InCommand))
+				{
+					best = i;
+				}
+			}
+			return best;
+		}
+	}
+
 	/// <summary>
 	/// Single active command record state machine per animal (bars given_up, inv_interrupted_dropped, inv_standing_area_or_queue).
 	/// Holds AT MOST ONE command (never a queue, never a standing area). A new drag replaces any active command.
@@ -267,6 +313,13 @@ namespace RimMandrake.UtilityCreatures
 				lastGiveUpReason = RM_GiveUpReason.ReplacedByNewCommand;
 				lastGiveUpTick = nowTick;
 				lastGiveUpText = FormatGiveUpText(kind, RM_GiveUpReason.ReplacedByNewCommand);
+			}
+			else
+			{
+				// The give-up line is about the animal's last command: this command is now the last one.
+				lastGiveUpReason = RM_GiveUpReason.None;
+				lastGiveUpTick = -1;
+				lastGiveUpText = "";
 			}
 			kind = newKind;
 			targetDepth = newKind == RM_CommandKind.DigPit ? (newTargetDepth > 0 ? newTargetDepth : 4) : 0;
@@ -383,6 +436,17 @@ namespace RimMandrake.UtilityCreatures
 		/// </summary>
 		public static RM_GiveUpReason ClassifyInterruption(string newJobDefName, bool isDowned, bool inMentalState, bool isOurCommandJob)
 		{
+			return ClassifyInterruption(newJobDefName, isDowned, inMentalState, isOurCommandJob, false);
+		}
+
+		/// <summary>
+		/// As above, with what vanilla does with the job in hand. vanillaResumes is true when the new job starts with
+		/// resumeCurJobAfterwards (PawnUtility.ForceWait of a handler's rope, training or tending: the job in hand is
+		/// suspended into the job queue) or is itself taken back from the job queue. A Wait that vanilla resumes is a
+		/// pause in the command, not a job that takes the animal: the suspended command job starts again when it ends.
+		/// </summary>
+		public static RM_GiveUpReason ClassifyInterruption(string newJobDefName, bool isDowned, bool inMentalState, bool isOurCommandJob, bool vanillaResumes)
+		{
 			if (isOurCommandJob)
 			{
 				return RM_GiveUpReason.None;
@@ -400,6 +464,10 @@ namespace RimMandrake.UtilityCreatures
 				// Vanilla Pawn_JobTracker.EndCurrentJob starts a 1-tick Wait_MaintainPosture after every Succeeded job of
 				// a pawn that is not moving: the pause between two steps of the command, not a job that takes the animal.
 				if (newJobDefName == "Wait_MaintainPosture")
+				{
+					return RM_GiveUpReason.None;
+				}
+				if (vanillaResumes && newJobDefName == "Wait")
 				{
 					return RM_GiveUpReason.None;
 				}

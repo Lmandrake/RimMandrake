@@ -29,6 +29,40 @@ Harness repair, visit 1 of Stage 6 (RIMMANDRAKE_DRIVE_UTILITYCREATURES_IN_GAME_A
 built never ran against the live tool surface (ImportError of RimBridgeClient; 16 of 20 tools called with parameter
 names the tools do not declare; drain_log read with keys it never returns, so the log check was blind; string pawn
 ids passed where the proof methods parse numbers). Every call below was read against the live schemas.
+
+## anti-guessing notes
+
+Test Pilot sitting of 2026-12-10 on RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG (ArchSmall, tier
+utilitycreatures_list, sc_command_yard). Report: a dig order ends with give-up OtherJob at depth 1 in 2 of 10 runs.
+- CAUSE (MOD, fixed in the same commit as these notes): a handler's forced Wait. Vanilla's PawnUtility.ForceWait starts
+  Wait with resumeCurJobAfterwards, which suspends the animal's current job into its job queue.
+  (a) A roper stops the loose digger: FollowRoper is suspended. A command accepted in that window left the queue
+  alone, and at the command's first job boundary Verse.AI.ThinkNode_QueuedJob started the stale FollowRoper (first
+  given by RimWorld.JobGiver_FollowRoper); the mod read that start as OtherJob. On demand: 3 of 3 drops.
+  (b) A trainer's interaction in the middle of a command: the Wait itself was read as OtherJob. On demand: 1 of 1.
+  TryIssueCommand now clears the animal's queued jobs, and a Wait that vanilla resumes is a pause. Checks that go red
+  for this reason: the live claims given_up.rope_wait_keeps_command and given_up.training_pause_keeps_command (both
+  read "giveUp OtherJob depth 1" on build 43ca46b63eb), and offline T_COMMAND_OVER_FORCED_WAIT and T_ORDER_KERNEL.
+- CAUSE (MOD, fixed in the same commit; a second fault, met in run 11 of the series on the first fix): the digger digs
+  the square under its feet. The dig job walks with PathEndMode.Touch, which is met ON the square, and the command
+  picks the nearest square first, which is the animal's own. The digger stood in a pit of depth 6, deeper than it
+  climbs (FlowWorks RM_PitTrapMath.ClimbLimit); every later drag read AreaUnreachable, the handler read "No path", and
+  its food job ended ErroredPather. The scene then read given_up.hunger_drops and given_up.second_drag_finishes FAIL.
+  The dig job now steps beside the square first. Checks that go red for this reason: the live claim
+  dig_pit.stands_beside_its_pit, and offline T_DIG_STANDS_BESIDE and T_ORDER_KERNEL (RM_StandBesideRule).
+- RULED OUT: FlowWorks JobGiver_RM_AnimalDrink takes the digger. No job log of any run names that giver.
+- RULED OUT: a temperature injury sends the digger to shelter. The maps read 54F and 61F in spring, and no job log
+  names SeekSafeTemperature.
+- RULED OUT: the floor reservation is refused and the animal wanders. The job that ends the command comes from
+  ThinkNode_QueuedJob, never from a wander giver.
+- RULED OUT: vanilla's Wait after an errored job. The Wait carries the handler as target A and the end condition
+  InterruptForced, never Errored.
+- RULED OUT (in-game visit 2): the nature urge, a path error, no food, the step size of the advance, and the first run
+  after a launch.
+- INSTRUMENT: vanilla's per-pawn job log (debug action "T: Toggle Job Logging") is not saved. A scene that saves and
+  loads loses the log; turn it on again after the load, or the second half of the scene is untraced.
+- INSTRUMENT: FlowWorks keeps maxDigDepth at 4 or more. A scene that sets 3 still digs to 4; read the cap, never set
+  a smaller one to shorten a run.
 """
 import argparse
 import json
@@ -911,9 +945,132 @@ def _read_command_yard(S, staged, mark):
     S.claim("dig_pit.spoil", spoil > 0, "RM_Gravel beside the animal's pits after every cut: %d (depths %s; colonist "
             "pit's %s)" % (spoil, S.notes["animal_cuts_depths"], S.notes.get("spoil_colonist_pit")))
 
+    # Last, so that every reading above keeps the timing it was measured at (run 21 of the sitting of 2026-12-10: with
+    # these sections before the colonist's pit, the colonist started a night later and missed the 120,000-tick guard).
+    _handler_pauses(S, staged)
+    _own_square_pit(S, staged)
+
     bad = _log_new(b, mark)
     S.claim("T_LOG_CLEAN.command_yard", not bad, "new errors: %s" % bad[:5])
     S.shot("end", cx - 16, cz - 8, cx + 14, cz + 14)
+
+
+def _handler_pauses(S, staged):
+    """given_up, the handler's pauses (in-game visit 2: 2 of 10 runs gave a dig up as OtherJob; caught by the job log in
+    the sitting of 2026-12-10). Vanilla's ForceWait (a handler's rope, training or tending) starts Wait on the animal and
+    suspends its job in hand into the job queue. A pause is not another job that takes the animal: neither claim holds a
+    hunger, a sleep or a danger, and each command must reach the colonist depth with no give-up.
+
+    Force used: the training is ordered through the game's own Train giver (jawa/order level=giver), and the rope is the
+    handler's own; the drag is timed by reading the animal's job every 5 ticks. The scene waits for the rope: a staged
+    rope would step past the handler's choice, which is what collides with the command."""
+    b, cx, cz, dig, handler = S.bridge, staged["cx"], staged["cz"], staged["dig"], staged["handler"]
+    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")))
+    READY[:] = [staged["fel"], dig, staged["mv"], staged["mu"]]
+    # The handler has worked through the whole scene with no bed and no meal: fed and rested, it ropes and trains.
+    for need in ("Food", "Rest"):
+        try:
+            _call(b, "jawa/pawn_need", pawn=handler["sid"], action="need", need=need, level=1.0)
+        except CouldNotAsk:
+            pass
+
+    def finish(step_ticks):
+        """Advance until the digger's command ends: at most 120,000 ticks, the scene's hang guard (measured: one cell to
+        depth 4 in 9,600 ticks). -> the last state, and whether a Wait was read while the command was active."""
+        sd, paused, done = {}, False, 0
+        while done < 120000:
+            # 20-tick reads until the pause is over (a forced Wait lasts about 45 to 270 ticks), then the scene's 250.
+            step = step_ticks if (done < 4000 and step_ticks < 250) or sd.get("job") == "Wait" else 250
+            _advance(b, step)
+            done += step
+            sd = _state(b, dig["nid"])
+            if sd.get("job") == "Wait" and sd.get("activeCmd") == "True":
+                paused = True
+            if sd.get("activeCmd") == "False":
+                break
+        return sd, paused
+
+    # The pause BEFORE the command: the handler ropes the loose digger, the roper's forced Wait suspends its FollowRoper
+    # into the queue, and the command is dragged during that Wait. No training is wanted yet, so the only forced Wait on
+    # the digger is the roper's. A digger that stands in the pen is not roped: one pit outside brings it out first.
+    if _state(b, dig["nid"]).get("pen") != "none":
+        _ready(b, dig)
+        _drag(b, dig["nid"], cx + 13, cz - 6, cx + 13, cz - 6)
+        finish(250)
+    cell = (cx + 11, cz - 6)
+    _ready(b, dig)
+    waited, sd = None, {}
+    for _ in range(1200):  # 6,000 ticks (measured: the handler ropes a loose digger 270 to 2,300 ticks after its job)
+        sd = _state(b, dig["nid"])
+        if sd.get("job") == "Wait" and sd.get("activeCmd") == "False":
+            waited = sd
+            break
+        _advance(b, 5)
+    if waited is None:
+        S.unmeasured("given_up.rope_wait_keeps_command", "no forced Wait on the loose digger in 6,000 ticks: job %s pen %s"
+                     % (sd.get("job"), sd.get("pen")))
+    else:
+        rdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
+        sd, _ = finish(250)
+        evidence = "dragged during the roper's forced Wait (pen %s): drag %s; end activeCmd %s giveUp %s depth %d of %d" % (
+            waited.get("pen"), rdrag.get("accepted"), sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap)
+        S.notes["rope_wait"] = evidence
+        S.claim("given_up.rope_wait_keeps_command", rdrag.get("accepted") == "True" and sd.get("activeCmd") == "False"
+                and sd.get("giveUp") == "None" and _depth(b, *cell) == cap, evidence)
+
+    # The pause DURING the command: a training interaction forces a Wait on the digging animal.
+    cell = (cx + 9, cz - 6)
+    _ready(b, dig)
+    tdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
+    _advance(b, 100)
+    _call(b, "jawa/animal_train_wanted", pawn=dig["sid"], trainable="Release", wanted=True)
+    hx, hz = [int(v) for v in _state(b, handler["nid"])["pos"].split(",")]
+    _call(b, "jawa/spawn_batch", ops="Kibble:%d,%d,75" % (hx + 1, hz))
+    order = _call(b, "jawa/order", actor=handler["sid"], level="giver", giver="Train", target=dig["sid"])
+    sd, paused = finish(20)
+    _call(b, "jawa/animal_train_wanted", pawn=dig["sid"], trainable="Release", wanted=False)
+    evidence = "drag %s; Train order given %s (%s); a Wait read on the digger mid-command: %s; end activeCmd %s giveUp %s " \
+               "depth %d of %d" % (tdrag.get("accepted"), order.get("given"), order.get("reason"), paused,
+                                   sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap)
+    S.notes["training_pause"] = evidence
+    # A command that the pause dropped ends inside the Wait: its drop is the FAIL reading, read before "no pause seen".
+    dropped = sd.get("activeCmd") == "False" and sd.get("giveUp") != "None"
+    if tdrag.get("accepted") != "True" or str(order.get("given")).lower() != "true" or not (paused or dropped):
+        S.unmeasured("given_up.training_pause_keeps_command", "no training pause fell in the command: " + evidence)
+    else:
+        S.claim("given_up.training_pause_keeps_command", sd.get("activeCmd") == "False" and sd.get("giveUp") == "None"
+                and _depth(b, *cell) == cap, evidence)
+
+
+def _own_square_pit(S, staged):
+    """dig_pit, the square under the animal (caught in the sitting of 2026-12-10, run 11: the digger stood on the square
+    of a one-square order, dug it to depth 6 and stayed in a pit deeper than it climbs; every later command read
+    AreaUnreachable). The order is dragged over the square the digger stands on, read on the same paused tick. The
+    working reading: the pit reaches the colonist depth and the digger stands beside it on ground it can leave. The
+    failing reading: the digger's square is the pit's square."""
+    b, dig = S.bridge, staged["dig"]
+    cap = int(float(_call(b, "jawa/mod_settings_field", typeName=FW_SETTINGS, action="get", field="maxDigDepth").get("value")))
+    READY[:] = [staged["fel"], dig, staged["mv"], staged["mu"]]
+    _ready(b, dig)
+    cell = tuple(int(v) for v in _state(b, dig["nid"])["pos"].split(","))
+    odrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
+    if odrag.get("accepted") != "True":
+        S.unmeasured("dig_pit.stands_beside_its_pit", "the order over the digger's own square %s was refused: %s"
+                     % (cell, odrag.get("reason")))
+        return
+    sd = {}
+    for _ in range(480):  # 120,000 ticks: the scene's hang guard (measured: one square to depth 4 in 9,600 ticks)
+        _advance(b, 250)
+        sd = _state(b, dig["nid"])
+        if sd.get("activeCmd") == "False":
+            break
+    pos = tuple(int(v) for v in sd["pos"].split(","))
+    under = _depth(b, *pos)
+    evidence = "order over the digger's own square %s: end activeCmd %s giveUp %s; pit depth %d of %d; the digger stands " \
+               "on %s at depth %d" % (cell, sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap, pos, under)
+    S.notes["own_square_pit"] = evidence
+    S.claim("dig_pit.stands_beside_its_pit", sd.get("activeCmd") == "False" and sd.get("giveUp") == "None"
+            and _depth(b, *cell) == cap and pos != cell and under < cap, evidence)
 
 
 # --------------------------------------------------------------------------------------------------- sc_left_to_nature

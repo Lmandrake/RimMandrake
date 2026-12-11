@@ -264,6 +264,9 @@ namespace RimMandrake.UtilityCreatures
 	/// (hunger, sleep, fleeing danger, downed, mental state, etc.), the command is dropped and
 	/// the animal shows why via floating text and its inspect line. Reloading a save does not
 	/// call StartJob, so reloads never interrupt an active command (d_reload_not_interruption).
+	/// A Wait that vanilla resumes is a pause, not another job: PawnUtility.ForceWait (a handler's training or tending)
+	/// starts Wait with resumeCurJobAfterwards, the command job is suspended into the job queue, and it starts again
+	/// from the queue when the wait ends (in-game visit 2 sitting: a training interaction dropped a dig as OtherJob).
 	/// </summary>
 	[HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
 	[PatchFeature("Interrupted command drops with sign", typeof(UtilityCreaturesSettings), nameof(UtilityCreaturesSettings.commandsEnabled))]
@@ -273,7 +276,7 @@ namespace RimMandrake.UtilityCreatures
 			AccessTools.FieldRefAccess<Pawn_JobTracker, Pawn>("pawn");
 
 		[HarmonyPrefix]
-		public static void Prefix(Pawn_JobTracker __instance, Job newJob)
+		public static void Prefix(Pawn_JobTracker __instance, Job newJob, bool resumeCurJobAfterwards, bool fromQueue)
 		{
 			if (__instance == null || newJob?.def == null)
 			{
@@ -298,7 +301,8 @@ namespace RimMandrake.UtilityCreatures
 				newJob.def.defName,
 				pawn.Downed,
 				pawn.InMentalState,
-				false);
+				false,
+				resumeCurJobAfterwards || fromQueue);
 			comp.NotifyInterrupted(reason);
 		}
 	}

@@ -12,6 +12,19 @@
   "rc": 1,
   "test_blob": "12e0c904d9cb882a8ba65799d311e5bf9a6a27ea"
  },
+ "T_COMMAND_OVER_FORCED_WAIT": {
+  "at": "2026-12-11T06:45:02Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+  "last": "METRICS[command_over_forced_wait]: cases_read=2 worst_faults=1 limit=0",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs\n@@ -264,7 +264,6 @@\n \t\t\t// The player's command replaces what the animal was going to resume, as an ordered job does for a colonist.\n \t\t\t// A job that vanilla suspended into the queue before the command (FollowRoper under a roper's forced Wait)\n \t\t\t// would start at the command's first job boundary and drop it (in-game visit 2, 2 of 10 runs: OtherJob).\n-\t\t\tp.jobs?.ClearQueuedJobs();\n \t\t\tp.jobs?.CheckForJobOverride();\n \t\t\treturn result;\n \t\t}\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs"
+  ],
+  "patch_sha": "e362940da6e25bbc",
+  "rc": 1,
+  "test_blob": "b26a4892362c9d730b542a4d636f7fe3bc7baa5b"
+ },
  "T_COMMAND_THINK_ORDER": {
   "at": "2026-12-10T23:55:56Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_think_order.py",
@@ -24,6 +37,19 @@
   "patch_sha": "425e38ddf37151bc",
   "rc": 1,
   "test_blob": "480afc6c44502cee6cc674d83671f99189467dca"
+ },
+ "T_DIG_STANDS_BESIDE": {
+  "at": "2026-12-11T06:58:13Z",
+  "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+  "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+  "last": "METRICS[dig_stands_beside]: cases_read=2 worst_faults=1 limit=0",
+  "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs\n@@ -215,23 +215,6 @@\n \t\t{\n \t\t\tyield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);\n \n-\t\t\t// Stand beside the square, never on it: Touch is met ON the square, and an animal that digs under its feet\n-\t\t\t// to the colonist depth stands in a pit deeper than it climbs (sitting of 2026-12-10: trapped at depth 6).\n-\t\t\t// With no square beside it to stand on, it digs from where it stands, as it did before this toil.\n-\t\t\tToil stepOff = ToilMaker.MakeToil(\"RM_DigPitAnimal_StepOff\");\n-\t\t\tstepOff.initAction = delegate\n-\t\t\t{\n-\t\t\t\tIntVec3 spot = pawn.Position;\n-\t\t\t\tif (pawn.Position == TargetLocA)\n-\t\t\t\t{\n-\t\t\t\t\tRM_UtilityJobHelper.TryFindStandBeside(pawn, TargetLocA, out spot);\n-\t\t\t\t}\n-\t\t\t\t// A walk to the animal's own square arrives at once (vanilla's GotoCell does the same).\n-\t\t\t\tpawn.pather.StartPath(spot.IsValid ? spot : pawn.Position, PathEndMode.OnCell);\n-\t\t\t};\n-\t\t\tstepOff.defaultCompleteMode = ToilCompleteMode.PatherArrival;\n-\t\t\tyield return stepOff;\n-\n \t\t\tToil dig = ToilMaker.MakeToil(\"RM_DigPitAnimal_Dig\");\n \t\t\tdig.initAction = delegate\n \t\t\t{\n",
+  "patch_files": [
+   "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs"
+  ],
+  "patch_sha": "506dca69ed2cf106",
+  "rc": 1,
+  "test_blob": "f1d6b547d770942f0c2166e16ba49b9813002f22"
  },
  "T_GIZMO_RULE": {
   "at": "2026-12-06T22:14:00Z",

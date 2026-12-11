@@ -261,6 +261,10 @@ namespace RimMandrake.UtilityCreatures
 			hasPendingNatureAct = false;
 			commandRecord.Accept(result.Kind, result.AcceptedCells, result.TargetDepth, nowTick);
 			ReleaseFromHandlers(p);
+			// The player's command replaces what the animal was going to resume, as an ordered job does for a colonist.
+			// A job that vanilla suspended into the queue before the command (FollowRoper under a roper's forced Wait)
+			// would start at the command's first job boundary and drop it (in-game visit 2, 2 of 10 runs: OtherJob).
+			p.jobs?.ClearQueuedJobs();
 			p.jobs?.CheckForJobOverride();
 			return result;
 		}

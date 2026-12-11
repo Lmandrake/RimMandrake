@@ -39,6 +39,50 @@ namespace RimMandrake.UtilityCreatures
 			}
 			return false;
 		}
+
+		/// <summary>
+		/// The square beside `cell` (north, east, south, west) where an animal that stands on `cell` stands to dig it:
+		/// one it can stand on and reach, never deeper than its own (RM_StandBesideRule). False: no such square.
+		/// </summary>
+		public static bool TryFindStandBeside(Pawn pawn, IntVec3 cell, out IntVec3 spot)
+		{
+			spot = IntVec3.Invalid;
+			Map map = pawn?.Map;
+			if (map == null)
+			{
+				return false;
+			}
+			RM_MapComponent_Excavation ex = map.GetComponent<RM_MapComponent_Excavation>();
+			RM_CommandRecord rec = pawn.TryGetComp<CompUtilityCreature>()?.CommandRecord;
+			var beside = new List<RM_StandCandidate>(4);
+			for (int i = 0; i < 4; i++)
+			{
+				IntVec3 c = cell + GenAdj.CardinalDirections[i];
+				bool usable = c.InBounds(map) && c.Standable(map) && pawn.CanReach(c, PathEndMode.OnCell, Danger.Deadly);
+				bool inCommand = false;
+				if (rec != null && rec.Active)
+				{
+					RM_CellPos pos = new RM_CellPos(c.x, c.z);
+					for (int j = 0; j < rec.RemainingCells.Count && !inCommand; j++)
+					{
+						inCommand = rec.RemainingCells[j].Equals(pos);
+					}
+				}
+				beside.Add(new RM_StandCandidate
+				{
+					Usable = usable,
+					Depth = usable && ex != null ? ex.ExcavatedDepthAt(c) : 0,
+					InCommand = inCommand,
+				});
+			}
+			int pick = RM_StandBesideRule.Pick(ex != null ? ex.ExcavatedDepthAt(cell) : 0, beside);
+			if (pick < 0)
+			{
+				return false;
+			}
+			spot = cell + GenAdj.CardinalDirections[pick];
+			return true;
+		}
 	}
 
 	/// <summary>
@@ -170,6 +214,23 @@ namespace RimMandrake.UtilityCreatures
 		protected override IEnumerable<Toil> MakeNewToils()
 		{
 			yield return Toils_Goto.GotoCell(TargetIndex.A, PathEndMode.Touch);
+
+			// Stand beside the square, never on it: Touch is met ON the square, and an animal that digs under its feet
+			// to the colonist depth stands in a pit deeper than it climbs (sitting of 2026-12-10: trapped at depth 6).
+			// With no square beside it to stand on, it digs from where it stands, as it did before this toil.
+			Toil stepOff = ToilMaker.MakeToil("RM_DigPitAnimal_StepOff");
+			stepOff.initAction = delegate
+			{
+				IntVec3 spot = pawn.Position;
+				if (pawn.Position == TargetLocA)
+				{
+					RM_UtilityJobHelper.TryFindStandBeside(pawn, TargetLocA, out spot);
+				}
+				// A walk to the animal's own square arrives at once (vanilla's GotoCell does the same).
+				pawn.pather.StartPath(spot.IsValid ? spot : pawn.Position, PathEndMode.OnCell);
+			};
+			stepOff.defaultCompleteMode = ToilCompleteMode.PatherArrival;
+			yield return stepOff;
 
 			Toil dig = ToilMaker.MakeToil("RM_DigPitAnimal_Dig");
 			dig.initAction = delegate

@@ -26,7 +26,9 @@
   "C_STUMPS_NOT_TREES": "T_STUMPS_NOT_TREES",
   "C_COMMAND_LEAVES_PEN": "T_COMMAND_LEAVES_PEN",
   "C_COMMAND_THINK_ORDER": "T_COMMAND_THINK_ORDER",
-  "C_NATURE_URGE_WAITS": "T_NATURE_URGE_WAITS"
+  "C_NATURE_URGE_WAITS": "T_NATURE_URGE_WAITS",
+  "C_COMMAND_OVER_FORCED_WAIT": "T_COMMAND_OVER_FORCED_WAIT",
+  "C_DIG_STANDS_BESIDE": "T_DIG_STANDS_BESIDE"
  },
  "checks_with_no_bar": {},
  "stage3_build_list": [
@@ -227,7 +229,7 @@
    "stage": "6",
    "file": "src/RimMandrake/UtilityCreatures/validation.py",
    "entry": "sc_command_yard",
-   "observes": "Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every footprint cell, the home-area cells included, a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. At the changed dig-depth setting the digger's cell reaches the colonist depth of that setting, no deeper and no shallower. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit.",
+   "observes": "Each species is a wildAnimals element of exactly one BiomeDef, its home biome, and of no other; each wild animal is tamed by ordinary taming. Both species read as animals of their own look: the art judge, a second agent, judges the captures against the species sitting's record and the megavole and muffalo beside them. The new trainable's column is on the Animals tab after Obedience for both species and not offered for the megavole or the muffalo; the handler teaches it to the Obedience-only animals. Each untrained animal and the megavole show no command button; each trained one shows it, and the newly taught ones show it after their training and not before. The penned feller leaves its pen for the command, fells every tree of the stand one after another, leaves every bush, grass, crop, chunk, boulder and wall of the area as it was, stands free, and is then taken back to its pen by vanilla's handlers; the wood matches a colonist's cut. The digger leaves every footprint cell, the home-area cells included, a FlowWorks pit cell at the colonist dig depth with its spoil, and stands free. At the changed dig-depth setting the digger's cell reaches the colonist depth of that setting, no deeper and no shallower. Both finish well before the colonist on the matched job. Each invalid drag shows its reason at once, the animal does not move, and no cell of the mixed soil-and-rock footprint is dug. The loaded game continues the same clearing: with no new drag the feller fells every remaining tree of the second stand and stands free. The hungry digger leaves the pit, shows that it gave the command up and why, does not return by itself, and the second drag finishes the pit. A dig command dragged while the digger stands in its roper's forced wait, and a dig command that a handler's training interaction pauses, each reach the colonist depth with no give-up. Also: an order dragged over the square the digger stands on ends with the pit at the colonist depth and the digger beside it, never in it (dig_pit.stands_beside_its_pit).",
    "reads": [
     "src/RimMandrake/UtilityCreatures/validation.py"
    ],
@@ -490,6 +492,39 @@
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
     "margins": []
    }
+  },
+  "T_COMMAND_OVER_FORCED_WAIT": {
+   "id": "T_COMMAND_OVER_FORCED_WAIT",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+   "observes": "Offline, accepting a command clears the animal's queued jobs before the animal is started (TryIssueCommand), and the StartJob prefix passes StartJob's resumeCurJobAfterwards and fromQueue to the kernel, whose rule (T_ORDER_KERNEL) reads a Wait that vanilla resumes as a pause: a command is not dropped by a handler's forced Wait (rope, training, tending), before or during it (found live in Stage 6 visit 2 and its sitting: a dig given up as OtherJob in 2 of 10 sc_command_yard runs, the job FollowRoper started from the job queue).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+    "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs::CompUtilityCreature,TryIssueCommand",
+    "src/RimMandrake/UtilityCreatures/Source/UtilityCreaturesMod.cs::RM_Patch_InterruptDropsCommand,Prefix"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+   "new": true,
+   "item": "RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG",
+   "check": "C_COMMAND_OVER_FORCED_WAIT"
+  },
+  "T_DIG_STANDS_BESIDE": {
+   "id": "T_DIG_STANDS_BESIDE",
+   "kind": "offline",
+   "stage": "6",
+   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+   "observes": "Offline, the dig job has a step-off toil between its walk and its dig, and that toil takes the square to stand on from RM_UtilityJobHelper.TryFindStandBeside, which decides with the kernel rule RM_StandBesideRule (its cases are in T_ORDER_KERNEL): an animal that stands on the square it is to dig stands beside it first and never digs under its feet (found live in the Test Pilot sitting of 2026-12-10: the digger dug its own square to depth 6 and stayed in a pit deeper than it climbs; every later command read AreaUnreachable).",
+   "reads": [
+    "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs::JobDriver_RM_DigPitAnimal,MakeNewToils",
+    "src/RimMandrake/UtilityCreatures/Source/RM_JobDrivers.cs::RM_UtilityJobHelper,TryFindStandBeside",
+    "src/RimMandrake/UtilityCreatures/Source/Kernel/RM_OrderKernel.cs::RM_StandBesideRule,Pick"
+   ],
+   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+   "new": true,
+   "item": "RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG",
+   "check": "C_DIG_STANDS_BESIDE"
   }
  },
  "bars": [
@@ -541,7 +576,8 @@
    "decides": [
     "sc_command_yard",
     "T_ORDER_KERNEL",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "supports": [
     "sc_whole_season"
@@ -549,7 +585,8 @@
    "scope": "approved",
    "offline_decides": [
     "T_ORDER_KERNEL",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -584,7 +621,9 @@
    "decides": [
     "sc_command_yard",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "supports": [
     "sc_whole_season"
@@ -592,7 +631,9 @@
    "scope": "approved",
    "offline_decides": [
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -632,7 +673,8 @@
     "sc_command_yard",
     "T_STUMPS_NOT_TREES",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "supports": [
     "sc_whole_season"
@@ -641,7 +683,8 @@
    "offline_decides": [
     "T_STUMPS_NOT_TREES",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -922,7 +965,8 @@
     "sc_command_yard",
     "T_STUMPS_NOT_TREES",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "supports": [
     "T_SPEED_READING",
@@ -932,7 +976,8 @@
    "offline_decides": [
     "T_STUMPS_NOT_TREES",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -948,7 +993,9 @@
    "decides": [
     "sc_command_yard",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "supports": [
     "T_SPEED_READING",
@@ -957,7 +1004,9 @@
    ],
    "offline_decides": [
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
@@ -992,14 +1041,16 @@
    "decides": [
     "sc_command_yard",
     "T_ORDER_KERNEL",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "supports": [
     "sc_whole_season"
    ],
    "offline_decides": [
     "T_ORDER_KERNEL",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -1110,7 +1161,9 @@
    "decides": [
     "sc_whole_season",
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "supports": [
     "T_LOG_CLEAN",
@@ -1118,7 +1171,9 @@
    ],
    "offline_decides": [
     "T_COMMAND_LEAVES_PEN",
-    "T_COMMAND_THINK_ORDER"
+    "T_COMMAND_THINK_ORDER",
+    "T_COMMAND_OVER_FORCED_WAIT",
+    "T_DIG_STANDS_BESIDE"
    ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,

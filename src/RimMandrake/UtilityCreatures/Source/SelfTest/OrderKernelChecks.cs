@@ -256,6 +256,67 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 					&& afterReload.LastGiveUpText == mote, "reload after give-up altered state for " + classified);
 			}
 
+			// A pause that vanilla resumes is not a job that takes the animal. PawnUtility.ForceWait (a handler's rope,
+			// training or tending) starts Wait with resumeCurJobAfterwards: the job in hand is suspended into the job
+			// queue and comes back when the wait ends (found live, sitting of 2026-12-10: a trainer's interaction in the
+			// middle of a dig dropped the command, end reason OtherJob). A Wait that nothing resumes (vanilla's Wait after
+			// an errored job) and every other job stay interruptions; downed and a mental state keep their own reason.
+			casesRead++;
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait", false, false, false, true) == RM_GiveUpReason.None,
+				"a forced Wait that vanilla resumes afterwards must not drop a command");
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait_MaintainPosture", false, false, false, true) == RM_GiveUpReason.None,
+				"a forced Wait_MaintainPosture that vanilla resumes afterwards must not drop a command");
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait", false, false, false, false) == RM_GiveUpReason.OtherJob,
+				"a Wait that nothing resumes is a job that took the animal");
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("FollowRoper", false, false, false, true) == RM_GiveUpReason.OtherJob,
+				"only a wait is a pause: a resumed FollowRoper takes the animal");
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait", true, false, false, true) == RM_GiveUpReason.Downed,
+				"a downed animal gives the command up as downed, pause or not");
+			Program.Assert(RM_CommandRecord.ClassifyInterruption("Wait", false, true, false, true) == RM_GiveUpReason.MentalState,
+				"an animal in a mental state gives the command up for it, pause or not");
+
+			// The give-up line is about the animal's last command: a newer command that was accepted clears the older
+			// give-up, so a pit that the animal finished never reads "Last command: Gave up digging" (found live, sitting
+			// of 2026-12-10: the digger finished its second pit and its inspect line still showed the first pit's give-up).
+			var later = new RM_CommandRecord();
+			later.Accept(RM_CommandKind.DigPit, area1, 4, 5000);
+			later.Interrupt(RM_GiveUpReason.Hunger, 5100, out _, out _);
+			Program.Assert(later.InspectSummary(5200) == "Last command: Gave up digging: hungry", "the give-up line after the give-up");
+			later.Accept(RM_CommandKind.DigPit, area2, 4, 5300);
+			casesRead++;
+			Program.Assert(later.LastGiveUpReason == RM_GiveUpReason.None && later.LastGiveUpTick < 0 && string.IsNullOrEmpty(later.LastGiveUpText),
+				"a newer accepted command must clear the older command's give-up");
+			later.MarkCellDone(new RM_CellPos(9, 9));
+			later.MarkCellDone(new RM_CellPos(10, 9));
+			Program.Assert(!later.Active && later.InspectSummary(5400) == null,
+				"a finished command must not show an older command's give-up line");
+			RM_CommandRecord laterReload = RM_CommandRecord.DeserializeState(later.SerializeState());
+			Program.Assert(laterReload.LastGiveUpReason == RM_GiveUpReason.None && laterReload.InspectSummary(5400) == null,
+				"a load must not bring the cleared give-up back");
+
+			// An animal that stands ON the square it is to dig steps beside it first (found live, sitting of 2026-12-10:
+			// the digger dug the square under its feet to depth 6, stood in a pit deeper than it climbs, and every later
+			// command read AreaUnreachable). The four squares beside it, in a fixed order.
+			var beside = new List<RM_StandCandidate>
+			{
+				new RM_StandCandidate { Usable = true, Depth = 0, InCommand = true },
+				new RM_StandCandidate { Usable = true, Depth = 0, InCommand = false },
+				new RM_StandCandidate { Usable = false, Depth = 0, InCommand = false },
+				new RM_StandCandidate { Usable = true, Depth = 4, InCommand = false },
+			};
+			casesRead++;
+			Program.Assert(RM_StandBesideRule.Pick(0, beside) == 1, "ground outside the command comes first");
+			beside[1] = new RM_StandCandidate { Usable = false, Depth = 0, InCommand = false };
+			Program.Assert(RM_StandBesideRule.Pick(0, beside) == 0, "a square of the command at ground level comes before a pit");
+			beside[0] = new RM_StandCandidate { Usable = false, Depth = 0, InCommand = true };
+			Program.Assert(RM_StandBesideRule.Pick(0, beside) == -1, "the animal never steps down into a deeper pit to dig");
+			Program.Assert(RM_StandBesideRule.Pick(4, beside) == 3, "a square as deep as its own is a place to stand");
+			beside[0] = new RM_StandCandidate { Usable = true, Depth = 2, InCommand = false };
+			beside[1] = new RM_StandCandidate { Usable = true, Depth = 1, InCommand = true };
+			Program.Assert(RM_StandBesideRule.Pick(2, beside) == 1, "higher ground comes before a square outside the command");
+			Program.Assert(RM_StandBesideRule.Pick(0, null) == -1 && RM_StandBesideRule.Pick(0, new List<RM_StandCandidate>()) == -1,
+				"no square beside it: no place to stand");
+
 			// Commands switch off refuses drag immediately.
 			RM_OrderValidationResult offRes = RM_OrderValidator.ValidateDrag(digger, RM_UtilitySettingsSnapshot.AllOff(),
 				new List<RM_OrderCellInfo> { new RM_OrderCellInfo { Pos = new RM_CellPos(1, 1), InBounds = true, CanDigGround = true, ReachableByAnimal = true, ColonistCap = 4 } });
