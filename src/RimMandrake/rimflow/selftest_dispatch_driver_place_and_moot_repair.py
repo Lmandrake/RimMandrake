@@ -14,12 +14,15 @@ Exit 0 when every check passes; 1 otherwise.
 """
 import os
 import sys
+import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 
 import maturation_dispatch as MD  # noqa: E402
+import control as C  # noqa: E402
 
 FAILS = []
 NOW = 1796950000.0
@@ -133,6 +136,27 @@ def t_a_certificate_that_reads_ok_withdraws_the_owed_repair():
           and la == ["WreckedMachines"] and rows[0]["decision"] == "launch" and "repairing" not in rows[0],
           "certificate-ok-withdraws-the-owed-repair: state %s, launches %s, decision %s" % (
               r0["state"], la, rows[0]["decision"]))
+
+
+def t_tick_withdraws_the_repair_before_gating_the_cycle():
+    """The tick must reconsider the saved refusal before it gates the still-owed blind cycle."""
+    mod = "WreckedMachines"
+    repair = cert_repair()
+    st = {"mods": {mod: {"form_repairs": [repair]}}}
+    facts = {mod: {"mod": mod, "stage": "blind_challenge", "owed": "cycle", "cycle": 1,
+                   "version": "0.1.0", "visit_first": 1, "live_units": [],
+                   "certificate": {"ok": True, "rows": []}}}
+    cfg = dict(MD.load_cfg(), advancing=[mod], enabled=True, blind_enabled=True, max_live=5)
+    fx = {"autonomy": False, "facts": lambda: facts, "account": lambda: (True, "test account KEEP"),
+          "releases": lambda: {}, "pins": lambda: {}}
+    with tempfile.TemporaryDirectory(prefix="dispatch_moot_") as root, patch.dict(
+            os.environ, RM_MATURATION_DISPATCH_DIR=root, RM_CONTROL_DB=os.path.join(root, "control.db")):
+        C.init(seed_settings=True)
+        with patch.object(MD, "read_state", return_value=st):
+            row = MD.tick(root, cfg, False, fx=fx, now=NOW)["mods"][mod]
+    check(repair["state"] == "moot" and row["decision"] == "would_launch",
+          "tick-withdraws-the-repair-before-gating-the-cycle: %s, %s (%s)" %
+          (repair["state"], row["decision"], row.get("why")))
 
 
 def t_a_refusal_that_stands_keeps_its_repair():

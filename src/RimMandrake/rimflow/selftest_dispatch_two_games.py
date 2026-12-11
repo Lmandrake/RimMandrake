@@ -18,6 +18,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,6 +27,7 @@ import selftest_maturation_dispatch as SD  # noqa: E402
 import selftest_maturation as SM  # noqa: E402
 import maturation as M  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
+import game_lock as GL  # noqa: E402
 import game_names as _GN  # noqa: E402  (a game reads by its name on this machine: ArchBig, ArchSmall)
 
 FAILS = []
@@ -198,6 +200,28 @@ def main():
             return dec(rd[0]) == "launched" and len(ls) == 1 and "RM_GAME_INSTANCE=a" in env_of(ls[0]) and "b" not in asked
         chk(t_hand_driver_record_says_a_lock_says_b, "a hand-launched driver's record says game a, the lock of b names it: "
                                                      "the visit launches on a (free), b is not asked")
+
+        def t_default_lock_reader_places_hand_driver():
+            """Use the normal reader on a private driver lock, then decide which game can take the visit."""
+            reset()
+            unit = "rm-detached-x"
+            world["runs"]["PyrelandsTwin"] = other_live
+            world["live"]["PyrelandsTwin"] = [unit]
+            world["records"][unit] = {"env": {"RM_GAME_INSTANCE": "a"}}
+            world["held"]["b"] = "held by " + unit
+            paths = {g: os.path.join(root, "driver-" + g + ".json") for g in ("a", "b")}
+            with open(paths["b"], "w", encoding="utf-8") as f:
+                json.dump({"seat": "BENCH", "identity": GL.driver_lock.my_identity(), "role_unit": unit,
+                           "purpose": "test hand driver", "acquired": T0, "heartbeat": T0}, f)
+            # A tick with stand-ins suppresses live lock reads. Exercise its decision with only the root
+            # context, redirecting lock paths so the normal reader cannot reach either real game.
+            with patch.object(GL, "lock_path", side_effect=paths.get):
+                rows, pending = MD.decide(two, {}, facts_for(two), T0, bridge=bridge, fx={"_root": root})
+            row = next(r for r in rows if r["mod"] == "Pyrelands")
+            return pending == ["Pyrelands"] and row.get("game") == "a" and "b" not in asked
+
+        chk(t_default_lock_reader_places_hand_driver, "the default lock reader places the hand driver on b; "
+                                                      "the visit is assigned to a without probing b")
 
         def t_driver_no_lock_names_is_unplaced():
             """no lock names the live driver (its record says a, a's lock reads FREE): it holds no game, and the tick
