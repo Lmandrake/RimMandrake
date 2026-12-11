@@ -35,6 +35,17 @@ PICK_C = {  # art ledger installs of the 2026-10-31 sheet pick C (and the 2026-1
 TWO = re.compile(r"\b(two|twin|both)\b[^.]{0,40}\btails\b", re.I)
 
 
+ONE = re.compile(r"\b(?:the barbed tail|one tail|a single tail)\b", re.I)
+
+
+def description_failures(desc):
+    if not TWO.search(desc):
+        return ["description does not name two tails"]
+    if ONE.search(desc):
+        return ["description also describes one tail"]
+    return []
+
+
 def checks():
     fails = []
     desc = None
@@ -44,10 +55,7 @@ def checks():
     if desc is None:
         fails.append("RM_Barbslinger ThingDef not found (sanity: the instrument cannot see the def)")
     else:
-        if not TWO.search(desc):
-            fails.append("description does not name two tails")
-        if re.search(r"\bthe barbed tail\b", desc, re.I):
-            fails.append("description still says 'the barbed tail' (one tail)")
+        fails.extend(description_failures(desc))
     b = json.loads(BRIEF.read_text())
     if not any(TWO.search(d.get("feature", "") + " " + d.get("quote", "")) for d in b.get("departures", [])):
         fails.append("brief has no two-tail departure")
@@ -64,6 +72,8 @@ def checks():
 
 def main():
     fails = checks()
+    if not description_failures("It once had two tails. Now it has only one tail."):
+        fails.append("the contradictory one-tail description plant was not caught")
     for f in fails:
         print("FAIL", f)
     print("PASS barbslinger two tails" if not fails else f"{len(fails)} failure(s)")

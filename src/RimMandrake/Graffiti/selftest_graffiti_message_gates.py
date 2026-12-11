@@ -20,6 +20,9 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+
+from graffiti_src_read import strip_comments
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -49,15 +52,18 @@ TELL = re.compile(r"(?<![\w.])(?:GraffitiSocial\.)?Tell\(")
 
 
 def read_sources():
-    out = {}
-    for f in sorted({s[0] for s in SITES} | {c[0] for c in CLOCKS}):
-        p = os.path.join(SOURCE, f)
-        try:
-            with open(p, encoding="utf-8-sig") as fh:
-                out[f] = fh.read()
-        except OSError as e:
-            raise SystemExit("UNMEASURED: %s: %s" % (p, e))
-    return out
+    project = os.path.join(SOURCE, "Graffiti.csproj")
+    try:
+        includes = [entry.attrib["Include"].replace("\\", "/") for entry in ET.parse(project).iterfind(".//Compile")]
+        if not includes:
+            raise ValueError("no Compile entries in " + project)
+        out = {}
+        for name in includes:
+            with open(os.path.join(SOURCE, name), encoding="utf-8-sig") as fh:
+                out[name] = strip_comments(fh.read())
+        return out
+    except (OSError, ValueError, ET.ParseError) as e:
+        raise SystemExit("UNMEASURED: %s" % e) from e
 
 
 def tell_calls(text):
@@ -117,6 +123,13 @@ def plants(sources):
     s["GraffitiSocial.cs"] = s["GraffitiSocial.cs"].replace("bool toldToday = by != null && LoggedToday(maker, by, RM_Reaction.WorkDestroyed);",
                                                             "bool toldToday = false;", 1).replace("&& !spree && !toldToday)", "&& !spree)", 1)
     out.append(("painted-over day gate removed", s))
+    s = dict(sources)
+    f = "RaidExitTagger.cs"
+    if f in s:
+        m = re.search(r"\bTryTagNear\([^;{}]*\)\s*\{", s[f])
+        if m:
+            s[f] = s[f][:m.end()] + '\n            GraffitiSocial.Tell("spam", null, null);' + s[f][m.end():]
+    out.append(("an ungated message in another compiled file", s))
     return out
 
 

@@ -71,11 +71,14 @@ def permanent_rule(sources):
         for m in re.finditer(r"\bweatherStep\s*=(?!=)\s*([^;]+);", text):
             writes += 1
             rhs = m.group(1).strip()
-            if "WeatherStepNow(" in rhs:
+            weather_call = r"(?:\w+\.)?WeatherStepNow\s*\(\s*out\s+(?:float\s+)?\w+\s*\)"
+            if re.fullmatch(weather_call, rhs):
                 continue
-            local = re.fullmatch(r"\w+", rhs)
-            if local and re.search(r"\b(?:int|var)\s+%s\s*=\s*[\w.]*WeatherStepNow\s*\(" % re.escape(rhs), text[max(0, m.start() - 1500):m.start()]):
-                continue
+            if re.fullmatch(r"\w+", rhs):
+                preceding = text[max(0, m.start() - 1500):m.start()]
+                assignments = re.findall(r"\b%s\s*=(?!=)\s*([^;]+);" % re.escape(rhs), preceding)
+                if assignments and re.fullmatch(weather_call, assignments[-1].strip()):
+                    continue
             fails.append("%s writes weatherStep = %s, not WeatherStepNow's step: a permanent mark could be drawn faded" % (f, rhs))
     if writes == 0:
         fails.append("UNREAD: no write of weatherStep found anywhere")
@@ -108,6 +111,7 @@ def permanent_rule(sources):
 
 
 SOURCE_MUTANTS = [
+    ("the computed step is overwritten", "GraffitiSocial.cs", "m.weatherStep = step;", "step = 1; m.weatherStep = step;"),
     ("the guard forgets permanent", "Filth_Mark.cs", "if (permanent || placedTick == -1", "if (placedTick == -1"),
     ("the guard inverted", "Filth_Mark.cs", "if (permanent || placedTick == -1", "if (!permanent && placedTick == -1"),
     ("a step written from age, not WeatherStepNow", "GraffitiSocial.cs", "m.weatherStep = step;", "m.weatherStep = 4;"),

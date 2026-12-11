@@ -46,6 +46,8 @@ def read(name):
 # Each mutant breaks one clause of the item; the call-site checks must go red on every one (the blind check at 2a9561dae3
 # found the first two stayed green). (file, original text, mutated text, clause broken).
 MUTANTS = [
+    ("FireEcologyHook.cs", "for (int i = 0; i < RM_FireEcoKernel.FruitSpotDx.Length; i++)",
+     "var offsets = new int[9];\n            for (int i = 0; i < offsets.Length; i++)", "fruit scan allocates a fresh array"),
     ("RM_JobDriver_Burrow.cs", "bool checkDue = map == null", "bool checkDue = true || map == null",
      "every-tick scan back via a constant disjunct"),
     ("RM_JobGiver_BurrowOnFire.cs", "if (RM_FireEcoKernel.FireScanByCells(fires.Count, discCells))",
@@ -156,7 +158,10 @@ def call_sites():
         check(block is not None and pflat.count("FirstLegalFruitSpot(") == 1 and "FirstLegalFruitSpot(" in block,
               "FirstLegalFruitSpot (the 9 probes) runs outside the not-yet-rolled block")
     scan = method_body(hook, "private static int FirstLegalFruitSpot(IntVec3 pos, Map map)")
-    check(scan is not None and "=>" not in strip_comments(scan), "FirstLegalFruitSpot missing or allocating")
+    scan = strip_comments(scan or "")
+    array_allocation = re.search(r"\bnew\s+(?:[\w.<>]+\s*)?\[", scan)
+    check(bool(scan) and "=>" not in scan and not array_allocation,
+          "FirstLegalFruitSpot missing or allocating a closure or array per scan")
 
     driver = read("RM_JobDriver_Burrow.cs")
     toil = driver[driver.find("hide.tickAction"):driver.find("hide.AddFinishAction")]

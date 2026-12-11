@@ -8,13 +8,16 @@ parser sanity checks in the lint rather than by planting.)
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Utils"))  # the shared helpers stay in src/RimMandrake/Utils
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modpack_lint_harness as H  # noqa: E402
+import lint_pyrelands_defs as lint  # noqa: E402
 
 B = "Defs/BiomeDefs/Pyrelands.xml"
 U = "Source/PyrelandsTuning.cs"
 PLANTS = [
+    ("malformed rainfall range", B, "<rainfall>550~1000</rainfall>", "<rainfall>550~</rainfall>", "pyrelands-biome"),
     ("raid threshold above the arson-debt cap", U, "ArsonDebtRaidThreshold = 400f", "ArsonDebtRaidThreshold = 4000f", "pyrelands-tuning"),
     ("fire-front days reversed", U, "FireFrontMinDays = 2f", "FireFrontMinDays = 9f", "pyrelands-tuning"),
     ("charge hysteresis crossed", U, "FurnaceChargeSeekBelow = 0.75f", "FurnaceChargeSeekBelow = 0.99f", "pyrelands-tuning"),
@@ -44,5 +47,20 @@ PLANTS = [
     ("burn-history constant changed under the fuzz", "Source/MapComponent_BurnLine.cs", "BurnHistoryIntervalTicks = 2500", "BurnHistoryIntervalTicks = 3000", "pyrelands-kernel"),
 ]
 
+def companion_slider_plant():
+    source = Path(lint.UTINNI, "Source", "PyrelandsMechanicsMod.cs").read_text(encoding="utf-8-sig")
+    old = "Mathf.RoundToInt(list.Slider(flameHarvestMinFires, 1f, 50f))"
+    new = "(int)list.Slider(flameHarvestMinFires, 0f, 50f)"
+    clean, planted = [], []
+    lint.check_flame_harvest_slider(source, lambda code, msg: clean.append((code, msg)))
+    lint.check_flame_harvest_slider(source.replace(old, new, 1), lambda code, msg: planted.append((code, msg)))
+    caught = old in source and not clean and any(
+        code == "pyrelands-slider" and "can reach 0" in msg for code, msg in planted
+    )
+    print(("ok   " if caught else "FAIL ") + "companion cast slider allows zero fires")
+    return caught
+
+
 if __name__ == "__main__":
-    sys.exit(H.run("Pyrelands", "lint_pyrelands_defs.py", PLANTS))
+    companion_ok = companion_slider_plant()
+    sys.exit(H.run("Pyrelands", "lint_pyrelands_defs.py", PLANTS) or int(not companion_ok))

@@ -12,6 +12,8 @@ import os
 import re
 import sys
 
+import northstar_site
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 G = os.path.join(ROOT, "src", "RimMandrake", "Graffiti")
 
@@ -39,6 +41,38 @@ def defaults(py):
     return None
 
 
+class SiteFixture:
+    def __init__(self, settings):
+        self.settings = settings
+
+    def call(self, tool, **args):
+        if tool == "jawa/mod_settings_field":
+            assert args["typeName"] == northstar_site.SETTINGS and args["action"] == "get", args
+            return {"value": self.settings[args["field"]]}
+        if tool == "jawa/map_info":
+            return {"sizeX": 150, "sizeZ": 150}
+        if tool == "jawa/dlc_status":
+            return {dlc + "Active": True for dlc in ("royalty", "ideology", "biotech", "anomaly", "odyssey")}
+        if tool == "jawa/weather_set":
+            return {"success": True}
+        if tool == "jawa/weather_get":
+            return {"weather": "Clear"}
+        raise AssertionError(tool)
+
+
+def preflight_failures(preflight, shipped):
+    errors = preflight(SiteFixture(shipped))
+    if errors:
+        return ["default fixture rejected: %s" % errors]
+    failures = []
+    for key, default in shipped.items():
+        changed = not default if isinstance(default, bool) else default + 1
+        errors = preflight(SiteFixture({**shipped, key: changed}))
+        if len(errors) != 1 or not errors[0].startswith("settings_defaults:") or repr(key) not in errors[0]:
+            failures.append("%s mismatch was not reported: %s" % (key, errors))
+    return failures
+
+
 def main():
     try:
         cs = open(os.path.join(G, "Source", "RM_GraffitiMod.cs"), encoding="utf-8").read()
@@ -58,7 +92,21 @@ def main():
     if miss or wrong or extra:
         print("FAIL")
         return 1
-    print("PASS")
+    failures = preflight_failures(northstar_site.preflight, want)
+    anchor = "site.read_settings(s, SETTINGS, DEFAULTS)"
+    mutant = site.replace(anchor, 'site.read_settings(s, SETTINGS, {k: v for k, v in DEFAULTS.items() if k != "breachBiasEnabled"})', 1)
+    if mutant == site:
+        failures.append("the skipped breach-bias plant did not apply")
+    else:
+        namespace = {}
+        exec(compile(mutant, "northstar_site.py (plant)", "exec"), namespace)
+        if not any(f.startswith("breachBiasEnabled mismatch") for f in preflight_failures(namespace["preflight"], want)):
+            failures.append("the skipped breach-bias plant was not caught")
+    for failure in failures:
+        print("FAIL " + failure)
+    if failures:
+        return 1
+    print("PASS (real preflight rejects every mismatched setting and the skipped-setting plant is caught)")
     return 0
 
 

@@ -12,6 +12,8 @@ import os
 import re
 import sys
 
+from graffiti_src_read import strip_comments
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SRC = os.path.join(ROOT, "src", "RimMandrake", "Graffiti", "Source")
 
@@ -32,6 +34,8 @@ def body(text, header_re):
 
 
 def judge(social, comps):
+    social = strip_comments(social)
+    comps = [strip_comments(c) for c in comps]
     why = []
     reset = None
     for name in re.findall(r"internal static void (\w*Reset\w*)\s*\(", social):
@@ -48,6 +52,7 @@ def judge(social, comps):
 
 
 PLANTS = {
+    "reset_keeps_messages": lambda s, c: (re.sub(r"(messagesKept\s*\.\s*Clear\s*\(\s*\)\s*;)", r"/* \1 */", s, count=1), c),
     "reset_keeps_count": lambda s, c: (re.sub(r"messagesSent\s*=\s*0\s*;", "", s, count=1), c),
     "not_at_load": lambda s, c: (s, [re.sub(r"(override void LoadedGame\s*\(\)\s*\{[^}]*?)GraffitiSocial\.\w*Reset\w*\(\);", r"\1", x, flags=re.S) for x in c]),
     "not_at_new_game": lambda s, c: (s, [re.sub(r"(override void StartedNewGame\s*\(\)\s*\{[^}]*?)GraffitiSocial\.\w*Reset\w*\(\);", r"\1", x, flags=re.S) for x in c]),

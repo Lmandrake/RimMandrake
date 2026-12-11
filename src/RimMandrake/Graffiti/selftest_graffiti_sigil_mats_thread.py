@@ -13,6 +13,8 @@ import os
 import re
 import sys
 
+import graffiti_src_read as S
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SRC = os.path.join(ROOT, "src", "RimMandrake", "Graffiti", "Source")
 
@@ -32,14 +34,17 @@ def body(text, header_re):
 
 def judge(filth, social):
     why = []
-    rb = body(filth, r"private void RebuildSigilMats\s*\(\s*\)")
+    rb = body(S.strip_comments(filth), r"private void RebuildSigilMats\s*\(\s*\)")
     if rb is None:
         return ["no RebuildSigilMats"]
     guard = re.search(r"if\s*\(\s*!\s*UnityData\.IsInMainThread\s*\)", rb)
     built = [m.start() for m in re.finditer(r"sigilMatsBuilt\s*=\s*true", rb)]
     work = re.search(r"BuildSigilMats\s*\(\s*\)\s*;|cached\w+Mat\s*=|MaterialPool\.MatFrom", rb)
-    if not guard or (work and guard.start() > work.start()):
-        why.append("RebuildSigilMats builds before (or without) a main-thread check")
+    branch = re.match(r"\s*\{", rb[guard.end():]) if guard else None
+    start = guard.end() + branch.end() - 1 if branch else -1
+    end = S._match(rb, start, "{", "}") if branch else -1
+    if end < 0 or (work and end > work.start()) or not re.search(r"(?:^|[;{}])\s*return\s*;\s*$", rb[start + 1:end]):
+        why.append("RebuildSigilMats must return from its off-thread branch before building materials")
     if not built or not work or min(built) < work.start():
         why.append("sigilMatsBuilt is set true before the materials are built")
     owed = body(filth, r"internal static void BuildOwedSigils\s*\(\s*\)") or ""
@@ -60,6 +65,10 @@ def main(argv):
     except OSError as e:
         print("UNMEASURED: %s" % e)
         return 2
+    planted, count = re.subn(r"(if\s*\(\s*!UnityData\.IsInMainThread\s*\)[\s\S]*?)\breturn\s*;", r"\1", filth, count=1)
+    if not count or not judge(planted, social):
+        print("T_SIGIL_MATS_THREAD: FAIL (off-thread fallthrough plant was not caught)")
+        return 1
     why = judge(filth, social)
     if why:
         print("T_SIGIL_MATS_THREAD: FAIL (%s)" % "; ".join(why))

@@ -60,7 +60,11 @@ def inspected_rule(sources):
     if not sep:
         return ["UNREAD: NetBeauty has no `if (!hasCraft)` branch for an uncrafted mark"]
     crafted = crafted.split(";", 1)[1] if ";" in crafted else ""
-    call = re.search(r"\bRM_GraffitiKernel\.MarkBeauty\s*\(\s*(\w+)\s*\??\.\s*form\s*,\s*craft\s*\)", crafted)
+    call = re.search(
+        r"\bfloat\s+made\s*=\s*(\w+)\s*!=\s*null\s*\?\s*"
+        r"RM_GraffitiKernel\.MarkBeauty\s*\(\s*\1\.form\s*,\s*craft\s*\)\s*:\s*"
+        r"RM_GraffitiKernel\.CraftBeauty\s*\(\s*craft\s*\)\s*;", crafted
+    )
     if not call:
         fails.append("NetBeauty's crafted branch does not take RM_GraffitiKernel.MarkBeauty(<the mark's form>, craft)")
     elif not re.search(r"\b%s\s*=\s*def\s*\.\s*GetModExtension\s*<\s*ModExtension_Graffiti\s*>\s*\(\s*\)" % re.escape(call.group(1)), crafted):
@@ -78,6 +82,8 @@ def inspected_rule(sources):
 
 
 SOURCE_MUTANTS = [
+    ("the crafted beauty is zeroed", "Filth_Mark.cs",
+     re.compile(r"RM_GraffitiKernel\.MarkBeauty\(ext\.form, craft\)"), "0f * RM_GraffitiKernel.MarkBeauty(ext.form, craft)"),
     ("craft alone (the source before this item)", "Filth_Mark.cs",
      re.compile(r"RM_GraffitiKernel\.MarkBeauty\s*\([^;]*?,\s*craft\s*\)"), "RM_GraffitiKernel.CraftBeauty(craft)"),
     ("the stat line reads the def", "StatPart_GraffitiCraft.cs", re.compile(r"val\s*=\s*m\.NetBeauty"), "val = val"),

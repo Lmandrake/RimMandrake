@@ -9,14 +9,13 @@ What it evaluates, and how:
      RAID_WALL_PREDICATE at it: the chain check then proves the raid route really calls it.
   2. the predicate's body, copied verbatim out of the source, compiled (net8, dotnet.exe) against Verse stubs whose members carry the
      game's own semantics (decompiled Assembly-CSharp: Fillage Full iff fillPercent > 0.99, GraphicData.Linked iff linkType != None,
-     IsSmoothed iff building.unsmoothedThing != null), and run on def facts read from the offline def dump (refresh.D_DUMP
-     defs/ThingDef.json): MineableGold and Granite must be rejected, and so must every other raw natural rock in the dump
+     IsSmoothed iff building.unsmoothedThing != null). The production FacesBuiltWall body calls it on def facts from the
+     offline def dump (refresh.D_DUMP defs/ThingDef.json). MineableGold, Granite and all other raw natural rock must be rejected
      (building.isNaturalRock, not a smoothed wall); the vanilla Wall must be accepted.
   Smoothed stone walls (natural rock the player smoothed) are listed, not judged: whether they count as built is a design call.
 
-Every run also watches itself: a staged fixed copy of the source in /tmp (IsPaintableWall narrowed to linked, full, not natural rock)
-must read GREEN, and two planted mutants (accepts any full edifice; rejects the built wall) must read RED. If the watch fails the
-instrument is blind and the verdict is UNMEASURED.
+A fixed control must read GREEN, and the planted call-chain, predicate and face-helper mutants must read RED.
+If a control fails, the verdict is UNMEASURED.
 
     python3 src/RimMandrake/Graffiti/selftest_graffiti_raid_tag_wall.py
 
@@ -40,6 +39,15 @@ SOURCE = os.path.join(REPO, "src", "RimMandrake", "Graffiti", "Source")
 RAID_START = "TryTagNear"                      # RaidExitTagger.cs, the per-raider tag
 RAID_FINDER = "TryFindWallMarkCellNear"        # GraffitiJobUtility.cs, the raid's wall-cell search
 RAID_WALL_PREDICATE = "IsBuiltWall"            # the def-level wall test the raid route reaches (FacesBuiltWall, raid-only; IsPaintableWall still takes rock for colonists)
+FACE_HELPER = "FacesBuiltWall"
+FIXED_FACE_BODY = """
+    int side = Filth_Mark.ReadWallSide(c, map);
+    if (side < 0 || side > 3) return false;
+    IntVec3 n = c + new Rot4(side).FacingCell;
+    return n.InBounds(map) && n.GetEdifice(map) is Building building && %s;
+"""
+FACE_GATE = "IsBuiltWall(building.def)"
+FACE_BYPASS = "(IsBuiltWall(building.def) || building.def.building?.isNaturalRock == true)"
 MUST_REJECT = ["MineableGold", "Granite"]
 MUST_ACCEPT = ["Wall"]
 FIXED_BODY = "return def.Fillage == FillCategory.Full && def.building?.isNaturalRock != true && def.graphicData?.Linked == true;"
@@ -57,6 +65,25 @@ namespace Verse
     public class BuildingProperties { public bool isNaturalRock, isResourceRock; public ThingDef unsmoothedThing, smoothedThing; }
     public class GraphicData { public LinkDrawerType linkType; public bool Linked => linkType != LinkDrawerType.None; }
     public class DesignationCategoryDef { public string defName; }
+    public class Map { public Building Edifice; }
+    public class Building { public ThingDef def; }
+    public struct IntVec3
+    {
+        private int x;
+        public IntVec3(int x) { this.x = x; }
+        public static IntVec3 operator +(IntVec3 a, IntVec3 b) => new IntVec3(a.x + b.x);
+        public bool InBounds(Map map) => x == 1;
+        public Building GetEdifice(Map map) => x == 1 ? map.Edifice : null;
+    }
+    public struct Rot4
+    {
+        public Rot4(int side) { }
+        public IntVec3 FacingCell => new IntVec3(1);
+    }
+    public static class Filth_Mark
+    {
+        public static int ReadWallSide(IntVec3 cell, Map map) => 0;
+    }
     public class ThingDef
     {
         public string defName; public float fillPercent; public bool mineable;
@@ -183,8 +210,14 @@ def evaluate(variants, defs):
     os.makedirs(stage)
     try:
         cls = []
-        for k, (name, body) in enumerate(variants):
-            cls.append("    internal static class V%d { internal static bool P(ThingDef def) {\n%s\n    } }" % (k, body))
+        for k, (_, body, face_body) in enumerate(variants):
+            cls.append(
+                "    internal static class V%d { internal static bool IsBuiltWall(ThingDef def) {\n%s\n"
+                "    } internal static bool FacesBuiltWall(IntVec3 c, Map map) {\n%s\n    }"
+                " internal static bool P(ThingDef def) => FacesBuiltWall(new IntVec3(0),"
+                " new Map { Edifice = new Building { def = def } }); }"
+                % (k, body, face_body)
+            )
         rows = ",\n            ".join(cs_def(d) for d in defs.values())
         main = ("using System;\nusing Verse;\n%s\nnamespace Probe\n{\n%s\n    internal static class Program\n    {\n"
                 "        private static int Main()\n        {\n            var defs = new ThingDef[] {\n            %s };\n"
@@ -200,7 +233,7 @@ def evaluate(variants, defs):
             return None, "probe build failed (%d): %s (the predicate uses a member the stubs do not model? add it with its game semantics)" % (b.returncode, " | ".join(errs))
         r = winbuild.run_interop_captured([winbuild.dotnet_exe(), winbuild.win(os.path.join(stage, "bin", "Release", "net8.0", "RaidWallProbe.dll"))],
                                           cwd=stage, capture_output=True, text=True, errors="replace", timeout=120)
-        out = {name: {} for name, _ in variants}
+        out = {name: {} for name, _, _ in variants}
         for line in (r.stdout or "").splitlines():
             p = line.split()
             if len(p) == 4 and p[0] == "R":
@@ -241,6 +274,12 @@ def main(argv):
     if b_today is None:
         print("T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - " + chain_today)
         return 2
+    faces = S.find_method(S.read_source(SOURCE), FACE_HELPER)
+    if len(faces) != 1:
+        print("T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - cannot read the built-wall face gate")
+        return 2
+    face_body = faces[0][2]
+    fixed_face = FIXED_FACE_BODY % FACE_GATE
     fixed = staged_copy(FIXED_BODY)
     unchained = staged_copy(FIXED_BODY, edit=("RaidExitTagger.cs", "GraffitiJobUtility.%s(" % RAID_FINDER, "RaidCellFinder.AnyStandableNear("))
     ungated = staged_copy(FIXED_BODY, edit=("GraffitiJobUtility.cs", " && FacesBuiltWall(c, map);", ";"))
@@ -251,7 +290,10 @@ def main(argv):
     finally:
         for d in (fixed, unchained, ungated):
             shutil.rmtree(d, ignore_errors=True)
-    variants = [("today", b_today), ("fixed copy", b_fixed)] + [("mutant: " + n, b) for n, b in MUTANTS]
+    bypass = "mutant: the face helper accepts natural rock"
+    variants = [("today", b_today, face_body), ("fixed copy", b_fixed, fixed_face),
+                (bypass, b_fixed, FIXED_FACE_BODY % FACE_BYPASS)]
+    variants += [("mutant: " + n, b, fixed_face) for n, b in MUTANTS]
     ans, why = evaluate(variants, defs)
     if ans is None:
         print("T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - " + why)
@@ -259,6 +301,7 @@ def main(argv):
     verdicts = {"today": judge(ans["today"], defs, chain_today), "fixed copy": judge(ans["fixed copy"], defs, chain_fixed),
                 "mutant: the raid stops using the walled finder": [chain_unchained] if chain_unchained else [],
                 "mutant: the finder drops its built-wall gate": [chain_ungated] if chain_ungated else []}
+    verdicts[bypass] = judge(ans[bypass], defs, None)
     for n, _ in MUTANTS:
         verdicts["mutant: " + n] = judge(ans["mutant: " + n], defs, None)
     for k, v in verdicts.items():
@@ -271,9 +314,9 @@ def main(argv):
         print("T_RAID_TAG_BUILT_WALL_ONLY: UNMEASURED - the watch failed (%s): this instrument is blind" % "; ".join(blind))
         return 2
     if verdicts["today"]:
-        print("T_RAID_TAG_BUILT_WALL_ONLY: FAIL - %s (watch: fixed copy green, %d mutants red)" % ("; ".join(verdicts["today"]), len(MUTANTS) + 2))
+        print("T_RAID_TAG_BUILT_WALL_ONLY: FAIL - %s (watch: fixed copy green, %d mutants red)" % ("; ".join(verdicts["today"]), len(MUTANTS) + 3))
         return 1
-    print("T_RAID_TAG_BUILT_WALL_ONLY: PASS - raid tags reach built walls only (watch: fixed copy green, %d mutants red)" % (len(MUTANTS) + 2))
+    print("T_RAID_TAG_BUILT_WALL_ONLY: PASS - raid tags reach built walls only (watch: fixed copy green, %d mutants red)" % (len(MUTANTS) + 3))
     return 0
 
 

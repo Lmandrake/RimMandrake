@@ -27,6 +27,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import winbuild  # noqa: E402
+from graffiti_src_read import strip_comments
 
 PYR = os.path.join(os.path.dirname(HERE), "Pyrelands")
 SOURCE = os.path.join(PYR, "Source", "WildPlantAllowlist.cs")
@@ -247,6 +248,8 @@ def cut_class(text):
 
 def static_checks(text, cls):
     """-> failures in what the stubs cannot run."""
+    text = strip_comments(text)
+    cls = strip_comments(cls)
     bad = []
     if SIGNATURE not in cls:
         bad.append("the Postfix signature moved; Harmony injects these names: " + SIGNATURE)
@@ -291,6 +294,10 @@ def main():
     text = open(SOURCE, encoding="utf-8").read().replace("\r\n", "\n")
     cls = cut_class(text)
     failures = static_checks(text, cls)
+    patch = 'h.Patch(target, postfix: new HarmonyMethod(typeof(Patch_EnforcePyrelandsWildPlantAllowlist), "Postfix"));'
+    planted = text.replace(patch, "// " + patch, 1)
+    if planted == text or not any("Postfix is not patched" in err for err in static_checks(planted, cls)):
+        failures.append("the commented-out patch registration plant was not caught")
     source, names, bad = build_source(text, cls)
     failures += bad
     os.makedirs(winbuild.BUILD_ROOT, exist_ok=True)

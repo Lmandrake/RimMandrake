@@ -50,8 +50,26 @@ def tuning(mod):
 
 
 def _rng(text):
-    m = re.match(r"^\s*(-?[\d.]+)\s*~\s*(-?[\d.]+)\s*$", text or "")
+    m = re.match(r"^\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*~\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*$", text or "")
     return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def check_flame_harvest_slider(source, error):
+    match = re.search(
+        r"\bflameHarvestMinFires\s*=\s*(?:Mathf\.RoundToInt\(\s*|\(int\)\s*)?"
+        r"list\.Slider\(\s*flameHarvestMinFires\s*,\s*([^,]+),\s*([^)]+)\)", source
+    )
+    if not match:
+        error("pyrelands-slider", "the flame-harvest minimum-fires slider could not be read")
+        return 0
+    try:
+        minimum = float(match.group(1).strip().rstrip("fF"))
+    except ValueError:
+        error("pyrelands-slider", f"cannot evaluate the flame-harvest slider minimum {match.group(1)!r}")
+    else:
+        if minimum < 1:
+            error("pyrelands-slider", "the flame-harvest minimum-fires slider can reach 0 (a visit with no burn)")
+    return 1
 
 
 def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
@@ -110,11 +128,7 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
                 E("pyrelands-slider", f"cannot evaluate the arson-debt slider maximum {hi!r}")
             elif cap is not None and hv > cap:
                 E("pyrelands-slider", f"the arson-debt threshold slider offers up to {hv:g} but the debt is capped at {cap:g}: values above the cap can never raid")
-        m = re.search(r"flameHarvestMinFires\s*=\s*Mathf\.RoundToInt\(list\.Slider\(\s*flameHarvestMinFires\s*,\s*([^,]+),\s*([^)]+)\)\)", mt)
-        if m:
-            n["sliders"] += 1
-            if float(m.group(1).rstrip("f")) < 1:
-                E("pyrelands-slider", "the flame-harvest minimum-fires slider can reach 0 (a visit with no burn)")
+        n["sliders"] += check_flame_harvest_slider(mt, E)
     else:
         E("pyrelands-slider", f"{mp} not found")
 
@@ -133,31 +147,38 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
             for el in d.iter():
                 if (el.get("Class") or "").endswith("PyrelandsBiomeRanges"):
                     ext = el
-            tmin, tmax = (_rng(ext.findtext("temperature")) if ext is not None and ext.findtext("temperature") else (25.0, 60.0))
-            rmin, rmax = (_rng(ext.findtext("rainfall")) if ext is not None and ext.findtext("rainfall") else (550.0, 1000.0))
-            emin, emax = (_rng(ext.findtext("elevation")) if ext is not None and ext.findtext("elevation") else (0.0, 2200.0))
-            base = float(ext.findtext("baseScore")) if ext is not None and ext.findtext("baseScore") else 30.0
-            dw = float(ext.findtext("degreeWeight")) if ext is not None and ext.findtext("degreeWeight") else 2.6
-            div = float(ext.findtext("rainfallDivisor")) if ext is not None and ext.findtext("rainfallDivisor") else 120.0
-            if not (tmin < tmax and rmin < rmax and emin < emax):
-                E("pyrelands-biome", f"a PyrelandsBiomeRanges band is empty or reversed: T {tmin}~{tmax}, R {rmin}~{rmax}, E {emin}~{emax}")
-            else:
-                wins, lo_t, hi_t = 0, None, None
-                r = rmin
-                while r < rmax:
-                    t = tmin
-                    while t <= tmax:
-                        if base + (t - tmin) * dw + (r - rmin) / (div if div > 0.0001 else 1.0) > arid(t, r):
-                            wins += 1
-                            lo_t = t if lo_t is None else min(lo_t, t)
-                            hi_t = t if hi_t is None else max(hi_t, t)
-                            break
-                        t += 0.1
-                    r += 10.0
-                if wins == 0:
-                    E("pyrelands-biome", "the Pyrelands score never beats vanilla arid shrubland anywhere in its own band: the biome can never be placed")
+            ranges = []
+            for name, fallback in (("temperature", (25.0, 60.0)), ("rainfall", (550.0, 1000.0)),
+                                   ("elevation", (0.0, 2200.0))):
+                value = ext.findtext(name) if ext is not None else None
+                bounds = fallback if value is None else _rng(value)
+                if bounds is None:
+                    E("pyrelands-biome", f"invalid PyrelandsBiomeRanges {name}: {value!r}, expected min~max")
+                ranges.append(bounds)
+            if all(bounds is not None for bounds in ranges):
+                (tmin, tmax), (rmin, rmax), (emin, emax) = ranges
+                base = float(ext.findtext("baseScore")) if ext is not None and ext.findtext("baseScore") else 30.0
+                dw = float(ext.findtext("degreeWeight")) if ext is not None and ext.findtext("degreeWeight") else 2.6
+                div = float(ext.findtext("rainfallDivisor")) if ext is not None and ext.findtext("rainfallDivisor") else 120.0
+                if not (tmin < tmax and rmin < rmax and emin < emax):
+                    E("pyrelands-biome", f"a PyrelandsBiomeRanges band is empty or reversed: T {tmin}~{tmax}, R {rmin}~{rmax}, E {emin}~{emax}")
                 else:
-                    print(f"pyrelands biome: out-bids arid shrubland from {lo_t:.1f} C (at the lowest rainfall row) in a band {tmin:g}~{tmax:g} C / {rmin:g}~{rmax:g} mm")
+                    wins, lo_t, hi_t = 0, None, None
+                    r = rmin
+                    while r < rmax:
+                        t = tmin
+                        while t <= tmax:
+                            if base + (t - tmin) * dw + (r - rmin) / (div if div > 0.0001 else 1.0) > arid(t, r):
+                                wins += 1
+                                lo_t = t if lo_t is None else min(lo_t, t)
+                                hi_t = t if hi_t is None else max(hi_t, t)
+                                break
+                            t += 0.1
+                        r += 10.0
+                    if wins == 0:
+                        E("pyrelands-biome", "the Pyrelands score never beats vanilla arid shrubland anywhere in its own band: the biome can never be placed")
+                    else:
+                        print(f"pyrelands biome: out-bids arid shrubland from {lo_t:.1f} C (at the lowest rainfall row) in a band {tmin:g}~{tmax:g} C / {rmin:g}~{rmax:g} mm")
             pd, rg = d.findtext("plantDensity"), d.findtext("wildPlantRegrowDays")
             enf = open(os.path.join(mod, "Source", "RM_PyrelandsDensityEnforcer.cs"), encoding="utf-8-sig").read()
             ed = re.search(r"PlantDensity\s*=\s*([\d.]+)f", enf)
