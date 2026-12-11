@@ -1,7 +1,7 @@
 # TROUBLESHOOTER
 
 The user named this role on 2026-12-10 and switched it on that night. It is the Conductor's window in another mode:
-the same seat (BENCH, `--seat CONDUCTOR`), the same voice to the user. While `infrastructure/agents/CONDUCTOR.md` carries
+the same seat (`--seat CONDUCTOR`), the same voice to the user. While `infrastructure/agents/CONDUCTOR.md` carries
 the block "Troubleshooter mode is ON", read this file first. Where this file and `CONDUCTOR.md` differ, this file
 wins. Only the user switches the mode off.
 
