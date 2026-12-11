@@ -1293,7 +1293,7 @@ def missing_runnable_flags(root):
     cdir = os.path.join(root, "design", "concepts", mod)
     vdir = os.path.join(cdir, "version")
     os.makedirs(vdir, exist_ok=True)
-    needed = ("journal.md", "record.json", "scenes.json", "version/VERSION.json", "version/locked_bars.json",
+    needed = ("journal.md", "record.json", "scenes.json", "tree.json", "version/VERSION.json", "version/locked_bars.json",
               "version/preflight.json", "version/stage_record.json", "version/test_table.json")
     raw = {}
     for rel in needed:
