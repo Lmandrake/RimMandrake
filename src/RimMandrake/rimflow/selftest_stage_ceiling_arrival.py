@@ -224,7 +224,7 @@ def _gather_with_verdicts(mod, verdict_rows, *, look_store_dir=None, arrived=Non
                 fh.write(json.dumps(row, sort_keys=True) + "\n")
     try:
         with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": store}), \
-             patch.object(MD.MN, "gather", lambda root, live=True: {"mods": [{"name": mod, "runs": [], "boxes": {}}]}), \
+             patch.object(MD.MN, "gather", lambda root, live=True, tick=False: {"mods": [{"name": mod, "runs": [], "boxes": {}}]}), \
              patch.object(MD.M, "build_facts", lambda root, m: {"mod": m, "stage": "blind_challenge"}), \
              patch.object(MD.M, "load", lambda root, m: {"stage": "blind_challenge", "moves": []}), \
              patch.object(MD, "add_blind", lambda root, m, f, runs: f), \

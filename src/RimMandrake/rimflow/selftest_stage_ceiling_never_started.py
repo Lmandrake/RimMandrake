@@ -78,7 +78,7 @@ RECORDS = [
 
 def stand_in(records):
     views = [MN.run_view(r, NOW) for r in records]
-    MN.gather = lambda root, live=True: {"mods": [{"name": MOD, "runs": views, "boxes": {M.COL["in_game"]: {"runs": views}}}]}
+    MN.gather = lambda root, live=True, tick=False: {"mods": [{"name": MOD, "runs": views, "boxes": {M.COL["in_game"]: {"runs": views}}}]}
     M.build_facts = lambda root, mod: {"mod": mod, "stage": "in_game"}
     M.load = lambda root, mod: {"stage": "in_game", "moves": []}
     MD.killed_runs = lambda runs, *a, **k: {}

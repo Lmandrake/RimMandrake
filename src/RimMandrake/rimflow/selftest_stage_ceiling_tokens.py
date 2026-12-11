@@ -74,7 +74,7 @@ WANT = FABLE_TOKENS + 1_000_000 + 3_750_000
 
 def stand_in():
     views = [MN.run_view(r, NOW) for r in RECORDS]
-    MN.gather = lambda root, live=True: {"mods": [{"name": MOD, "runs": views, "boxes": {"3": {"runs": views}}}]}
+    MN.gather = lambda root, live=True, tick=False: {"mods": [{"name": MOD, "runs": views, "boxes": {"3": {"runs": views}}}]}
     M.build_facts = lambda root, mod: {"mod": mod, "stage": "offline_build"}
     M.load = lambda root, mod: {"stage": "offline_build", "moves": []}
     MD.killed_runs = lambda runs, *a, **k: {}

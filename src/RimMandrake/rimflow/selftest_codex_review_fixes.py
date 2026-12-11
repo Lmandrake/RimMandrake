@@ -235,7 +235,7 @@ def spendland():  # RIMMANDRAKE_CATCH_SPEND_LANDING_TIMEOUT_TICK_LOST_LAUNCHES
 @case
 def drivers():  # RIMMANDRAKE_COUNT_EVERY_MOD_INGAME_DRIVER_NOT_ADVANCING_ONLY
     orig_g, orig_b = MD.MN.gather, MD.M.build_facts
-    MD.MN.gather = lambda root, live=True: {"mods": [
+    MD.MN.gather = lambda root, live=True, tick=False: {"mods": [
         {"name": "A", "runs": []},
         {"name": "B", "runs": [{"unit": "rm-detached-b-1", "live": True, "item": "RIMMANDRAKE_B_IN_GAME_VISIT_ONE"}]}]}
     MD.M.build_facts = lambda root, mod: {"stage": "offline_build"}

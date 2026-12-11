@@ -1222,7 +1222,7 @@ def t_a_lane_run_on_a_mod_takes_no_mod_slot():
     chk(lambda: MD.occupancy({"A": {"live_units": MD.UNM, "lane_units": ["u"]}}) is None,
         "an unreadable mod is still an unknown occupancy")
     keep = MD.MN.gather, MD.M.build_facts, MD.M.load
-    MD.MN.gather = lambda root, live=True: {"mods": [{"name": "FlowWorks", "boxes": {}, "runs": [
+    MD.MN.gather = lambda root, live=True, tick=False: {"mods": [{"name": "FlowWorks", "boxes": {}, "runs": [
         dict(v, unit="u-lane", live=True, end=None), dict(v, unit="u-drive", lane=None, live=True, end=None),
         dict(v, unit="u-old", live=False, end=NOW)]}]}
     MD.M.build_facts = lambda root, mod: {"mod": mod, "stage": "designer"}
@@ -1804,7 +1804,7 @@ def t_a_lane_run_holds_its_mod_only_on_its_files():
     import maturation_now as MN
     v = MN.run_view({"unit": "u-lane", "item": "X", "status": "running", "at": NOW, "next_act_owner": "list_dispatch"}, NOW)
     keep = MD.MN.gather, MD.M.build_facts, MD.M.load, MD.lane_on_mod_files
-    MD.MN.gather = lambda root, live=True: {"mods": [{"name": "FlowWorks", "boxes": {}, "runs": [
+    MD.MN.gather = lambda root, live=True, tick=False: {"mods": [{"name": "FlowWorks", "boxes": {}, "runs": [
         dict(v, unit="u-beside", live=True, end=None), dict(v, unit="u-on", live=True, end=None),
         dict(v, unit="u-blind", live=True, end=None), dict(v, unit="u-drive", lane=None, live=True, end=None)]}]}
     MD.M.build_facts = lambda root, mod: {"mod": mod, "stage": "designer"}

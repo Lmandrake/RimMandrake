@@ -2144,7 +2144,7 @@ def t_tick_frees_the_shared_store_after_each_mod():
         RR._SHARED[("planted", mod)] = "reads of %s" % mod
         return f
     RR._SHARED.clear()
-    with patch.object(MD.MN, "gather", lambda root, live=True: {"mods": []}), \
+    with patch.object(MD.MN, "gather", lambda root, live=True, tick=False: {"mods": []}), \
             patch.object(MD.M, "build_facts", lambda root, mod: {"stage": "offline_build"}), \
             patch.object(MD.M, "load", lambda root, mod: {}), \
             patch.object(MD, "add_blind", blind), patch.object(MD, "add_ingame", ingame):

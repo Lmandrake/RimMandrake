@@ -137,7 +137,7 @@ def t_the_mods_own_work_still_holds_its_next_run():
         shutil.rmtree(root, ignore_errors=True)
     old = MD.MN.gather
     try:
-        MD.MN.gather = lambda r, live=True: {"mods": [{"name": MOD, "runs": [
+        MD.MN.gather = lambda r, live=True, tick=False: {"mods": [{"name": MOD, "runs": [
             {"unit": "rm-holder-flowworks", "live": True}, {"unit": "rm-ended", "live": False}]}]}
         got = MD.live_units_on(TMP, MOD)
         check(got == ["rm-holder-flowworks"],
@@ -156,7 +156,7 @@ def t_could_not_look_launches_nothing():
         got = MD.live_units_on(TMP, MOD)
         check(isinstance(got, str) and got.startswith(MD.UNM),
               "could-not-look-launches-nothing: unreadable run records read UNMEASURED, never []", got)
-        MD.MN.gather = lambda r, live=True: {"mods": [{"name": MOD, "runs": MD.UNM}]}
+        MD.MN.gather = lambda r, live=True, tick=False: {"mods": [{"name": MOD, "runs": MD.UNM}]}
         got = MD.live_units_on(TMP, MOD)
         check(got == MD.UNM, "could-not-look-launches-nothing: a mod whose runs read UNMEASURED is UNMEASURED", got)
     finally:
