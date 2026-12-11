@@ -520,6 +520,7 @@ def read_mod(root, folder, names, live=True):
     m["_journal"] = j
     m["fast_adds"] = fast_add_lines(root, folder)
     m["tweaks"] = tweak_lines(root, folder)
+    m["asserted"] = asserted_lines(root, folder)
     m["early_look_faults"] = early_look_fault_lines(root, folder)
     m["files"] = [os.path.join("design", "concepts", folder, p) for p in
                   ("journal.md", "version/VERSION.json", "stage.json", "version/test_table.md")
@@ -559,9 +560,22 @@ def early_look_fault_lines(root, folder):
         return ["Early-look faults: UNMEASURED (early_look.py: %s: %s)" % (e.__class__.__name__, e)]
 
 
+def asserted_lines(root, folder):
+    """-> one line with how many of the mod's checks the Conductor asserted stand (not run again) and how many lapsed
+    (conductor_assert.count_line; the user's ruling of 2026-12-10), or [] when it has none. Unreadable: one line, named."""
+    try:
+        import conductor_assert as CA
+        line = CA.count_line(root, folder)
+        return [line] if line else []
+    except Exception as e:      # noqa: BLE001  the page names what it could not read and goes on
+        return ["Conductor assertions: UNMEASURED (conductor_assert.py: %s: %s)" % (e.__class__.__name__, e)]
+
+
 def sub_lines(m):
-    """-> the lines drawn under a mod's one line: its open early-look faults, its fast adds and its Tweaks."""
-    return (m.get("early_look_faults") or []) + (m.get("fast_adds") or []) + (m.get("tweaks") or [])
+    """-> the lines drawn under a mod's one line: its open early-look faults, its fast adds, its Tweaks and the
+    Conductor's assertions."""
+    return (m.get("early_look_faults") or []) + (m.get("fast_adds") or []) + (m.get("tweaks") or []) + (
+        m.get("asserted") or [])
 
 
 def disagreements(m, v, s, tt, j):

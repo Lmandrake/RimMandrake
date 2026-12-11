@@ -466,6 +466,12 @@ def open_lines(station, tt, carried):
             if LK.outcome(standing)[0] == LK.TO_HIS_EYE:
                 out.extend(E.walk_lines(tid, standing["to_his_eye"]))
                 continue
+            import conductor_assert as CA
+            if CA.is_asserted(standing):        # he knows which stations rest on an earlier pass (2026-12-10)
+                out.append("%s ASSERTED: asserted by the Conductor, not run again (passed on %s at %s)" % (
+                    tid, str(((standing["asserted"].get("carried_from") or {}).get("build")) or "?")[:12],
+                    CA.pac((standing["asserted"].get("carried_from") or {}).get("at"))))
+                continue
             if st != "PASS":
                 obs = _one_line(row.get("observes"))
                 if len(obs) > OPEN_ROW_CHARS:

@@ -296,6 +296,10 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ## When you run, judge or test a mod in the pipeline
 
+### The Conductor may assert that a passed check passes again
+
+- With a recorded PASS of a check in this mod version, the Conductor may assert that the check passes again on the build of now, overruling the judge and the tests (`conductor_assert.py pass <Mod> --checks|--all-owed|--card blind_challenge --why "…"`). The assertion stands until a change touches what the check reads. Full text: `design/RimMandrake/standing_rulings.md` §The Conductor may assert that a passed check passes again.
+
 ### No mod runs forward on a broken pipeline
 
 - Never advance, release a ceiling for, or launch pipeline work on a mod while an open BLOCKS pipeline ticket lies on its readiness path. Full text: `design/RimMandrake/standing_rulings.md` §No mod runs forward on a broken pipeline.

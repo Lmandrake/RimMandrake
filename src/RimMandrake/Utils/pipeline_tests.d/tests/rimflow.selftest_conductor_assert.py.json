@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_assert.py",
+  "seconds": 8,
+  "inputs": [
+    "design/specs/2026-12-10-conductor-asserts-passed-checks/boundary.md",
+    "src/RimMandrake/rimflow/conductor_assert.py",
+    "src/RimMandrake/rimflow/build_match.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/Utils/walk_stage.py"
+  ]
+}

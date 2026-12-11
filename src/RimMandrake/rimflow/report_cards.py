@@ -832,6 +832,14 @@ def read_states(root, mod, rec=None, tt=None, red=None, built=None):
                 out[c] = (CNL, "test_table.json unreadable (%s): cannot check delta since %s" % (tt_err, comp["commit"][:12]))
                 continue
         out[c] = card_state(rec, c, head, git_touched(root, exit_reads(tt, c, mod)), reds.get(c, ()))
+        if out[c][0] != COMPLETE and tt is not None and isinstance(head, str) and head:
+            import conductor_assert as CA       # the Conductor asserted the card's exit (the user, 2026-12-10)
+            try:
+                a = CA.standing(root, mod, c, head, tt=tt)
+            except Exception:   # noqa: BLE001  an assertion that cannot be read stands for nothing
+                a = None
+            if a:
+                out[c] = (COMPLETE, "%s; the reading it overrules: %s" % (CA.words(a), out[c][1]))
     st, why = out["offline_build"]
     out["offline_build"] = built_on_card(st, why, built if built is not None else mod_built(root, mod), mod)
     return out

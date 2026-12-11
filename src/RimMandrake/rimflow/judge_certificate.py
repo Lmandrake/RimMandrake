@@ -49,6 +49,7 @@ import tempfile
 import time
 
 import check_margin as CM
+import conductor_assert as CA   # the Conductor's assertion that a passed check passes again (2026-12-10)
 import plant_record as PR       # the record a red-seen writes before it plants (a SIGKILL skips every finally)
 import probe_result
 import rerun_relation as RR
@@ -529,6 +530,9 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
         if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
             continue
         build = test_build(root, t)      # the content the run reads, taken before it runs
+        if resume and CA.standing(root, mod, tid, {"build": build, "command": t["command"]}):
+            skipped += 1                 # the Conductor asserted it on this build: no rerun, no new stamp
+            continue
         old = effective_stamp(root, mod, tid, t, build) if resume else {}
         if resume and old.get("ran") and old.get("rc") == 0 and old.get("result", "PASS") == "PASS" \
                 and old.get("build") == build \
@@ -1241,6 +1245,14 @@ def _certify(root, mod, to):
             if d not in builds:
                 builds[d] = test_build(root, t)
             now = builds[d]
+            a = CA.standing(root, mod, d, {"build": now, "command": cmd})
+            if a:   # the Conductor asserted it passes again on this build (conductor_assert.py; the user, 2026-12-10)
+                w = CA.words(a)
+                for clause, want in (("ran_on_this_build", "runs_today.build == %s" % now), ("green", "rc 0, result PASS"),
+                                     ("red_seen", "a recorded red run of %s as it is now" % d)):
+                    row(bid, d, clause, "PASS", w, want, None)
+                    rows[-1]["asserted"] = True
+                continue
             r = effective_stamp(root, mod, d, t, now)
             if not r.get("ran"):
                 obs = "no recorded run (runs_today %s)" % json.dumps(t.get("runs_today"))[:80]

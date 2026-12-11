@@ -739,6 +739,35 @@ For every pipeline agent and program — the tick `maturation_dispatch`, `matura
 - Checked by: `src/RimMandrake/rimflow/rerun_relation.py`, `src/RimMandrake/rimflow/declaration_check.py`, `src/RimMandrake/rimflow/tests_name_their_part.py`, and `src/RimMandrake/rimflow/build_match.py`.
 - Root line: `CLAUDE.md` §After a change, only the checks that the change touches run again.
 
+## The Conductor may assert that a passed check passes again
+
+The user, 2026-12-10 about 11:45 PM PST, word for word: "Ruling: If you saw evidence that it had already passed some
+number of checks, you should have the authority to ASSERT right now that it passes those checks agian, period, overruling
+the judge and the testing scenarios. This is a vital new functionality. Make it happen."
+
+- **The rule:** when the Conductor sees a recorded PASS of a check in the current mod version, the Conductor may assert
+  that the check passes again on the build of now. The assertion overrules the judge, the change relation, the scene
+  verdicts and any newer FAIL. No reader then sends the mod back a stage, opens a visit, reruns the check or holds the
+  walk brief for that check on that build.
+- **The command:** `python3 src/RimMandrake/rimflow/conductor_assert.py pass <Mod> (--checks <id>,... | --all-owed
+  [--kind in_game|offline] | --card blind_challenge) --why "<reason>" [--except <id>,...] [--dry-run]`. It finds the
+  evidence itself and refuses only a check with no recorded PASS in this version. It shows a newer FAIL that it
+  overrules. `show <Mod>` lists the assertions that stand and those that lapsed.
+- **The record:** `design/concepts/<Mod>/version/conductor_asserted.jsonl`; each assertion is also one ledger event
+  (`--per-ruling RIMMANDRAKE_BUILD_CONDUCTOR_ASSERTS_PASSED_CHECKS_PASS_AGAIN`, `why` starting `delegated:`), so the
+  daily digest lists it.
+- **How long it stands:** on the build it names. A later change that touches what the check reads makes the check owed
+  again by the ordinary rules (§After a change, only the checks that the change touches run again); the Conductor may
+  then assert again.
+- **Who:** the Conductor window and the owner. A launched run asserts only with the Conductor's order in its launch
+  (`detached_helper.py launch --ordered-fix "<why>"`). The assertion is the Conductor's act and never asks for the
+  owner's words.
+- **He sees it:** the walk brief and the walk map's station text name each asserted check as "asserted by the
+  Conductor, not run again"; `./pipe why <Mod>` and the Maturation page give the count.
+- Page: `design/specs/2026-12-10-conductor-asserts-passed-checks/boundary.md`. Checked by:
+  `src/RimMandrake/rimflow/selftest_conductor_assert.py`.
+- Root line: `CLAUDE.md` §The Conductor may assert that a passed check passes again.
+
 ## No mod runs forward on a broken pipeline
 
 - While any open Maturation Pipeline ticket classed `BLOCKS` lies on a mod's path, no agent or program advances that mod. Never switch a stage on, release a ceiling, or launch a pipeline build, fix, or in-game visit for it. Direct-line work by the user or Conductor obeys the six acts, holds, account lines, and brakes and likewise does not switch a blocked mod's pipeline stage on or release its ceiling. Never ask the user whether to run a mod before its readiness list reads `READY`.

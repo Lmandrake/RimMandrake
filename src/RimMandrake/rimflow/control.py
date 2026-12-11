@@ -4172,7 +4172,22 @@ def why(mod, p=None, now=None):
     games += " | drivers now: %s" % "; ".join(drivers) if drivers else ""
     # the whole why, never cut: a cut hid which game a wait was for (RIMMANDRAKE_DEFINE_BOTH_GAMES_EVERYWHERE_WAITING_SAID_AGAIN)
     return "%s: %s | %s%s%s%s%s" % (m, head, r["tick"]["line"], build_provider_text(m, p=p),
-                                    steward_provider_text(m, p=p), games, to_run_text(mod))
+                                    steward_provider_text(m, p=p), games, to_run_text(mod) + asserted_text(mod))
+
+
+def asserted_text(mod, root=None):
+    """-> ' | Conductor assertions: N stand (not run again), K lapsed since' when the mod has any
+    (conductor_assert.count_line), else ''. A record that cannot be read says so, never nothing."""
+    try:
+        sys.path.insert(0, HERE) if HERE not in sys.path else None
+        import conductor_assert as CA
+        import maturation as M
+        root = root or M.REPO
+        name = next((d for d in os.listdir(os.path.join(root, "design", "concepts")) if key(d) == key(mod)), mod)
+        line = CA.count_line(root, name)
+        return " | " + line if line else ""
+    except Exception as e:      # noqa: BLE001  a reading that cannot run is UNMEASURED, never nothing
+        return " | Conductor assertions UNMEASURED (%s: %s)" % (type(e).__name__, e)
 
 
 def to_run_text(mod, root=None):

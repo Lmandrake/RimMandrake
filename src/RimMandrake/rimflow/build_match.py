@@ -1320,8 +1320,28 @@ def _split_early(root, mod, strict):
         if strict:
             raise
         rows = []
+    rows = with_asserted(rows, root, mod)
     opened, was = version_opened(root, mod)
     return [r for r in rows if not _before_open(r, opened)], [r for r in rows if _before_open(r, opened)], was
+
+
+def with_asserted(rows, root, mod):
+    """-> the early rows with the Conductor's in-game assertions merged in (conductor_assert.feed_rows: each is the
+    asserted pass row on the commit it stands on, item RIMMANDRAKE_BUILD_CONDUCTOR_ASSERTS_PASSED_CHECKS_PASS_AGAIN), each
+    after the last early row written no later than it, so a real run made after an assertion decides in its place."""
+    import conductor_assert as CA
+    import maturation as M
+    fed = CA.feed_rows(root, mod)
+    if not fed:
+        return rows
+    out = list(rows)
+    for a in fed:
+        ta = M._ts(a.get("at"))
+        i = len(out)
+        while i > 0 and ta is not None and (M._ts(out[i - 1].get("at")) or 0) > ta and not CA.is_asserted(out[i - 1]):
+            i -= 1
+        out.insert(i, a)
+    return out
 
 
 def early_rows(root, mod):
@@ -1387,12 +1407,16 @@ def _visit_rows(root, mod, n, *, strict):
     have = M.visit_numbers(root, mod)
     early = early_rows(root, mod) if strict else _early_or_none(root, mod)
     top = n if n is not None else max(have + [r["before_visit"] for r in early] + [0])
-    if n is not None and n >= max(have + [0]) and M.visit_open(root, mod, n):
+    newest = n is not None and n >= max(have + [0])
+    if newest and M.visit_open(root, mod, n):
         # n is the newest visit and still open: an early row stamped for a later visit was made after visit n's driver wrote, so it is
         # the newest run of its check and counts here, read after visit n's own rows (rows count across visits and
         # games; owner, 2026-12-05: Ignition's 17 of 17 on RimWorld 1.7, before_visit 3, count while visit 2 is open)
         top = max([top] + [r["before_visit"] for r in early])
-    ks = sorted({v for v in have if v <= top} | {r["before_visit"] for r in early if r["before_visit"] <= top})
+    # the Conductor's assertion speaks for the mod now: it counts at the newest visit, open or closed (no reader may hold
+    # the walk for an asserted check on the build it names; conductor_assert.py)
+    early = [r for r in early if r["before_visit"] <= top or (newest and r.get("asserted"))]
+    ks = sorted({v for v in have if v <= top} | {r["before_visit"] for r in early})
     out = [(0, r) for r in earlier_version_rows(root, mod, strict=strict)]
     for k in ks:
         out += [(k, dict(r, _early=True)) for r in early if r["before_visit"] == k]

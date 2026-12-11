@@ -85,6 +85,7 @@ import fixer_rule                # noqa: E402  the one fixer statement and test-
 import judge_certificate as JC   # noqa: E402  the pre-judgement certificate (PRE_JUDGEMENT_CERTIFICATE)
 import own_cgroup               # noqa: E402  a history read is file cache outside the tick's memory limit
 import build_match as BM         # noqa: E402  the Stage 6 exit's build match (owner, 2026-11-17)
+import conductor_assert as CA     # noqa: E402  the Conductor's assertion that a passed check passes again (2026-12-10)
 import look_notes as LN          # noqa: E402  his pinned passes that a fix moved (rule 2e, his card 2026-11-12)
 
 UNM = "UNMEASURED"
@@ -4665,6 +4666,26 @@ def check_repair(root, x, fx, edited):
 
 
 def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict_root=None):
+    """-> {cycle, state, why[], claimed, checks}: the program's reading of cycle n's exit (_read_exit). When the
+    Conductor asserted the Blind challenge card and the assertion stands on the commit now (conductor_assert.standing),
+    a reading that is not met reads met with the assertion's words, and the reading it overrules is kept as `overruled`
+    (the user, 2026-12-10: "overruling the judge and the testing scenarios")."""
+    out = _read_exit(root, mod, n, tt, game_only_bars, scope, verdict_root=verdict_root)
+    if out.get("state") == "met":
+        return out
+    try:
+        a = CA.standing(root, mod, "blind_challenge", CA.commit_now(root), tt=tt)
+    except Exception:   # noqa: BLE001  an assertion that cannot be read stands for nothing: the reading stays
+        a = None
+    if a:
+        out["overruled"] = {"state": out.get("state"), "why": list(out.get("why") or [])}
+        out.update(state="met", asserted=CA.words(a), why=["the Blind challenge card is %s; the reading it overrules: "
+                                                         "%s: %s" % (CA.words(a), out["overruled"]["state"],
+                                                                     "; ".join(out["overruled"]["why"][:3]) or "none")])
+    return out
+
+
+def _read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None, *, verdict_root=None):
     """-> {cycle, state, why[], claimed, checks}: the program's reading of cycle n's exit.
 
     state: absent (no cycle_n folder) | no_exit_block (no Exit block with the three keys yet: a cycle in progress, or
@@ -6543,6 +6564,9 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         # check here (rows count across visits and games; owner, 2026-12-05; build_match._visit_rows)
         if n >= max(visit_numbers(root, mod) + [0]) and visit_open(root, mod, n):
             early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n]
+        elif n >= max(visit_numbers(root, mod) + [0]):
+            # the Conductor's assertion speaks for the mod now: it counts at the newest visit, open or closed
+            early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n and CA.is_asserted(r)]
     except ValueError as e:
         early_problem = str(e)
     visit_exists = os.path.isdir(d)
@@ -6606,6 +6630,13 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         runs = {}
         why.append("the rows of every visit could not be read (%s): no run's outcome is known to be clear" % e)
     kinds = {t: LK.reading(x, runs.get(t)) for t, x in checks}
+    # a check whose deciding row is the Conductor's assertion counts as a pass: no kind reading, earlier FAIL or scene
+    # verdict ledger holds it (conductor_assert.py; the user, 2026-12-10: "overruling the judge and the testing scenarios")
+    asserted = {t for t, _ in checks if CA.is_asserted(last.get(t))}
+    for t in asserted:
+        kinds[t] = None
+        earlier.pop(t, None)
+    out["asserted"] = {t: CA.words(last[t]) for t in sorted(asserted)}
     out["paused_raids"] = RP.read_scenes(root, mod, n, tt)
     lines_ = out["lines"] = {}
     hw_cands = [str(last[t].get("item") or last[t].get("owner") or "").strip()
@@ -6635,6 +6666,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         rp = r.get("repair") if r is not None and isinstance(r.get("repair"), dict) else {}
         cls = str(r.get("class") or rp.get("class") or "").upper() if r is not None else ""
         lines_[t] = {"count": cnt, "class": cls or None, "bars": _bars_of(tt, t)}
+        if t in asserted:
+            lines_[t]["asserted"] = out["asserted"][t]
         if cnt == "to_his_eye":
             lines_[t]["to_his_eye"] = r["to_his_eye"]
         if hw_item:
@@ -6665,6 +6698,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                                       builds={t: ledger_build(last.get(t)) for t, _ in checks},
                                       relation=_ledger_relation(root, mod, dict(checks)))
     for t, (c, w) in veto.items():
+        if t in asserted:
+            continue
         lines_[t]["count"] = c
         why.append("in-game check %s: %s" % (t, w))
     # a wrong check or scene that no bar needs (every bar it decides has another decider that reads a counted PASS or a
@@ -6727,7 +6762,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                          if ln["count"] == "to_his_eye"]
     out["carried"] = sorted(carried)
     for t, _ in checks:
-        claim = "pass" if builder_rows else blk["ingame_rows"].get(t)
+        claim = "pass" if builder_rows or t in asserted else blk["ingame_rows"].get(t)
         r = last.get(t)
         if claim is None and t in carried and str((r or {}).get("verdict", "")).upper() == "PASS":
             claim = "pass"          # carried from visit r["_visit"]: this visit's block need not list it
@@ -6916,6 +6951,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         out["state"] = "not_met" if why else "met"
         if not why:
             why.append("recorded in-game rows cover %d checks on the current build" % len(checks))
+            why.extend(_asserted_said(out))
         return out
     # the BUILD MATCH (owner, 2026-11-17, RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): a check's last row counts
     # only when its game build matches, and any changes to the mod or its reference list leave the check untouched.
@@ -6987,7 +7023,15 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
                       "; deferred to his walk, owed there: %s" % ", ".join(
                           "%s (item %s)" % (t, lines_[t].get("item")) for t in hw) if hw else "", sv,
                    "; " + RP.said(out["paused_raids"]) if RP.said(out["paused_raids"]) else ""))
+        why.extend(_asserted_said(out))
     return out
+
+
+def _asserted_said(ex):
+    """-> the met exit's line naming the checks the Conductor asserted, or [] (conductor_assert.py)."""
+    a = ex.get("asserted") or {}
+    return ["%d of them asserted by the Conductor, not run again: %s" % (len(a), "; ".join(
+        "%s (%s)" % kv for kv in sorted(a.items())[:8]) + (" and %d more" % (len(a) - 8) if len(a) > 8 else ""))] if a else []
 
 
 # ---- the walk brief (Stage 7) ----------------------------------------------------------------------------------------
@@ -7285,6 +7329,14 @@ def render_walk_brief(root, mod, *, spec=None, save=None):
                 check, grant["runs"], grant["hours"], ", ".join(grant["pictures"])))
     except (OSError, ValueError) as e:
         gaps.append("- TO HIS EYE records could not be read (%s)." % e)
+    try:
+        stand = CA.standing_all(root, mod)
+        if stand["why"]:
+            gaps.append("- The Conductor's assertions could not be read (%s)." % stand["why"])
+        gaps += ["- `%s` is asserted by the Conductor, not run again: %s." % (r.get("check") or r.get("card"), CA.words(r))
+                 for r in stand["standing"]]
+    except Exception as e:      # noqa: BLE001  the brief names what it could not read
+        gaps.append("- The Conductor's assertions could not be read (%s: %s)." % (type(e).__name__, e))
     if table_read:
         try:
             left, _ = ingame_to_run(root, mod, n + (1 if n in visit_numbers(root, mod) else 0), tt)
@@ -8052,11 +8104,15 @@ def walk_owed(root, mod, rec=None):
             out["owed"].setdefault(t, why)
         if not (rel_["touched"] or rel_["unreadable"]):
             return out
+        # an asserted check whose row the change since its commit leaves untouched is owed by no reading below
+        # (conductor_assert.py: no reader holds the walk for an asserted check on the build it names)
+        stands = {t for t, r in last.items() if t and CA.is_asserted(r)
+                  and ((rel_.get("rows") or {}).get(t) or {}).get("state") == "untouched"}
         n = max(1, len(ingame_openings(rec)))
         ex = read_ingame_exit(root, mod, n, tt)
         bm = ex.get("build_match")
         if ex.get("builder_rows"):
-            out["owed"].update(ex.get("builder_owed") or {})
+            out["owed"].update({t: w for t, w in (ex.get("builder_owed") or {}).items() if t not in stands})
             if ex["state"] != "met" and not out["owed"]:
                 out["why"].extend(ex["why"])
         elif not bm:
@@ -8066,7 +8122,7 @@ def walk_owed(root, mod, rec=None):
         else:
             for t in bm["rerun"]:
                 x = bm["rows"][t]
-                if x.get("relation") in ("touched", "unreadable"):
+                if x.get("relation") in ("touched", "unreadable") and t not in stands:
                     out["owed"].setdefault(t, x["why"])
     except Exception as e:      # noqa: BLE001  a reading that cannot be made is named, never read as clean
         out["why"].append("the in-game checks owed could not be read (%s: %s)" % (type(e).__name__, e))
@@ -8409,7 +8465,7 @@ def ingame_to_run(root, mod, n, tt, list_why=None, reasons=None):
     for k, spec in checks:
         r = last.get(k)
         st = (rel["rows"].get(k) or {}).get("state")
-        x = LK.reading(spec, runs.get(k)) if r else None
+        x = LK.reading(spec, runs.get(k)) if r and not CA.is_asserted(r) else None
         if x is not None:       # the kind and the outcomes say whether the scene passes on its runs
             r = dict(x["use"], verdict="PASS" if x["passes"] else "FAIL")
         if r and str(r.get("verdict", "")).upper() == "PASS" and r.get("site_checked") is True and st == "untouched" \
