@@ -5,7 +5,7 @@ own .py/.json legal there; this test proves the supersession holds, and that eac
 
   1. 612416958f is an ancestor of HEAD (the ruling that legalised the wrappers is on this tree);
   2. t_proofs_file, run over a mirror of the real live_proofs, is green on the mirror and RED on each mutant:
-     a stray non-proof extension, an orphan wrapper whose stem names no ledger item, an unparseable .txt line;
+     a stray non-proof extension, an orphan wrapper, a directory in place of a reading, an unparseable .txt line;
   3. every live-proof line of PLANET_ATMOSPHERE_CLOUD_COST_1.txt runs a wrapper that exists in live_proofs/, and the
      wrapper's own _selftest.py passes (the wrapper is a proof's working script, not a stray);
   4. no lesson or skill still tells an agent that live_proofs may hold only .txt/.criteria (the stale remedy is deleted);
@@ -15,6 +15,7 @@ import contextlib
 import io
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 from rule_prose import is_rule_prose, warning  # noqa: E402
 sys.path.insert(0, HERE)
+from proof_lines import PROOF_LINE  # noqa: E402
 import selftest_live_proofs_dir as S         # noqa: E402  (t_proofs_file, carried out of the retired live round)
 
 ITEM = "LIVEPROOFS_WRAPPERS_EXCISE_OUT_OF_DIR"
@@ -74,6 +76,7 @@ def t_rule_bites():
     mutants = {
         "stray extension": ("%s_notes.md" % PROOF, "live-proof A1: echo x\n"),
         "orphan wrapper": ("NO_SUCH_ITEM_EVER_FILED_live.py", "print(1)\n"),
+        "directory in place of a reading": ("%s.reading" % PROOF, None),
         "orphan reading": ("NO_SUCH_ITEM_EVER_FILED.reading", "PASS all 1 report x\n"),
         "unparseable proof line": ("%s.txt" % PROOF, "this is not a proof line\n"),
     }
@@ -84,23 +87,29 @@ def t_rule_bites():
     for what, (name, body) in mutants.items():
         with tempfile.TemporaryDirectory() as d:
             lp = mirror(d)
-            with open(os.path.join(lp, name), "a", encoding="utf-8") as f:
-                f.write(body)
+            path = os.path.join(lp, name)
+            if body is None:
+                if os.path.isfile(path):
+                    os.unlink(path)
+                os.mkdir(path)
+            else:
+                with open(path, "a", encoding="utf-8") as f:
+                    f.write(body)
             check("t_proofs_file RED on mutant: %s" % what, run_proofs_file(d) != [])
 
 
 def t_wrappers_are_the_proofs_own():
     with open(os.path.join(PROOFS, PROOF + ".txt"), encoding="utf-8") as f:
-        lines = [l.rstrip("\n") for l in f if l.startswith("live-proof ")]
-    named = set()
-    for l in lines:
-        named.update(re.findall(r"infrastructure/state/live_proofs/(\S+\.py)", l))
+        matches = [m for line in f if (m := PROOF_LINE.match(line.rstrip("\n")))]
+    commands = [m.group("cmd1") or m.group("cmd2") for m in matches]
+    wrapper = PROOF + "_live.py"
+    invocation = ["python3", "infrastructure/state/live_proofs/" + wrapper]
     check("%s.txt has live-proof lines and each runs a wrapper in live_proofs/" % PROOF,
-          len(lines) >= 3 and len(named) == 1 and all(PROOF in l and ".py" in l for l in lines), str(lines[:3]))
-    check("every named wrapper exists in live_proofs/", named and all(os.path.isfile(os.path.join(PROOFS, n)) for n in named),
-          str(named))
+          len(commands) >= 3 and all(shlex.split(cmd)[:2] == invocation for cmd in commands),
+          str(commands[:3]))
+    check("every named wrapper exists in live_proofs/", os.path.isfile(os.path.join(PROOFS, wrapper)), wrapper)
     st = os.path.join(PROOFS, PROOF + "_selftest.py")
-    ok = os.path.isfile(st) and any("import %s" % n[:-3] in open(st, encoding="utf-8").read() for n in named)
+    ok = os.path.isfile(st) and "import " + wrapper[:-3] in open(st, encoding="utf-8").read()
     check("the _selftest.py tests the named wrapper", ok)
     p = subprocess.run([sys.executable, "-B", st], capture_output=True, timeout=300, cwd=ROOT,
                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1")) if ok else None

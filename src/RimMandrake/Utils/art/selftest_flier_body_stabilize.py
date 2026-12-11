@@ -257,6 +257,16 @@ def t_a_body_edit_in_transparent_wing_source_is_changed(B=None):
           eq["verdict"] == "CHANGED 1 px" and eq["changed_px"] == 1, str(eq)[:200])
 
 
+def t_a_body_edit_covered_only_in_another_pose_is_changed(B):
+    import tempfile
+    # At (75, 55) both zero-degree poses leave the body clear, including the envelope dilation.
+    # The -20 degree pose paints this pixel, so a cycle-wide exemption would hide the edit.
+    with tempfile.TemporaryDirectory() as td:
+        eq = _wing_src_bake(B, Path(td), edit=np.s_[55, 75, :3])
+    check("EXPORTED body: a wing in a different pose cannot excuse a one-pixel edit",
+          eq["verdict"] == "CHANGED 1 px" and eq["changed_px"] == 1, str(eq)[:200])
+
+
 def t_a_body_notch_outside_the_near_wing_is_changed():
     import tempfile
     from PIL import Image
@@ -494,6 +504,7 @@ def main() -> int:
     t_a_near_wing_source_is_excused(B)
     t_a_body_edit_beside_a_near_wing_is_changed(B)
     t_a_body_edit_in_transparent_wing_source_is_changed(B)
+    t_a_body_edit_covered_only_in_another_pose_is_changed(B)
     t_a_body_notch_outside_the_near_wing_is_changed()
     t_wing_art_past_its_polygon_is_not_body()
     t_alpha_wobble_in_the_body_is_not_erasure()

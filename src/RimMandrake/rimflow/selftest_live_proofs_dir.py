@@ -40,9 +40,13 @@ def t_proofs_file():
     bad = []
     crit_line = re.compile(r"^[A-Z]+\d+ [A-Z0-9-]+: \S")     # <ID>.criteria: `A2 L1: what is observed` (worker brief)
     for n in names:
+        path = os.path.join(real, n)
+        if not os.path.isfile(path):
+            bad.append("%s: not a file" % n)
+            continue
         if n.endswith(DATA_EXT) or n.count(".") > 1 and n.endswith(".txt"):   # <ID>.<kind>.txt is data
             continue        # a proof's own script/fixture (`live-proof A1: python3 <ID>_live.py`), not a proof file
-        with open(os.path.join(real, n), encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             for line in f:
                 ok = crit_line.match(line) if n.endswith(".criteria") else (R.PROOF_LINE.match(line.rstrip("\n"))
                                                                              or R.LIVE_MODS.match(line.rstrip("\n"))

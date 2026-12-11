@@ -34,7 +34,8 @@ def ids_of(p):
 
 ABOUT = {"Biomes": ("mandrake.rm.biomes", ["ludeon.rimworld", "mandrake.rm.ignition"]),
          "Orphan": ("mandrake.rm.orphan", ["nobody.has.this"])}
-INSTALLED = {"mandrake.rm.ignition": ["brrainz.harmony", "mandrake.rm.ignition"]}
+IGNITION_DEP = "fixture.ignition.support"
+INSTALLED = {"mandrake.rm.ignition": ["brrainz.harmony", IGNITION_DEP, "mandrake.rm.ignition"]}
 
 
 def closure(pkgs):
@@ -74,6 +75,9 @@ with tempfile.TemporaryDirectory() as d:
         check("the dependency comes before the mod that needs it: %r" % got,
               "mandrake.rm.ignition" in got and "mandrake.rm.biomes" in got
               and got.index("mandrake.rm.ignition") < got.index("mandrake.rm.biomes"))
+        check("Ignition's installed dependency off both lists comes before Ignition: %r" % got,
+              IGNITION_DEP in got and "mandrake.rm.ignition" in got
+              and got.index(IGNITION_DEP) < got.index("mandrake.rm.ignition"))
         check("no id twice: %r" % got, len(got) == len(set(got)))
         # the case of 2026-12-10: the mod is on FULL.LATEST (placed by its rank), its dependency is not (placed last)
         open(full, "w").write(cfg(BASE + ["mandrake.rm.biomes"]))
