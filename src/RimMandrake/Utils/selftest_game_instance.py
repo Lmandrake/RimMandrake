@@ -605,8 +605,9 @@ def data_root_crosses():
     """The agent shell's WSLENV (.claude/settings.json env) replaces the machine's: SteveDesktop's testcentre_env.sh forwards
     RM_DATA_ROOT/p, and without it every python.exe tool that takes the driver lock (scene.py open, the lock in
     scene_world) died RmDataRootUnset on Steve1 (2026-12-11, RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_VISIT_FOUR_RUN_TWO):
-    Windows python cannot run Lodestar's helper, so it must be handed the data root. An unset name is harmless:
-    rmpaths reads an empty value as unset."""
+    Windows python cannot run Lodestar's helper, so it must be handed the data root. A name the WSL shell does not set
+    is NOT harmless: it removes python.exe's inherited Windows value (Archmagi, 2026-12-11: python.exe read None and every
+    northstar reload died), so rmpaths also reads the user's Windows environment (selftest_rmpaths.py, "windows:")."""
     import json
     top = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
     try:

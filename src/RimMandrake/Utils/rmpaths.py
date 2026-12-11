@@ -13,7 +13,8 @@ Resolution (no default path, on purpose — a default is how a scratch dir insid
   2. POSIX: Lodestar's machine-wide agent storage root —
      `python3 ~/dev/Lodestar/bin/lib/agent_storage.py rimmandrake`
      (archmagi: `/mnt/d/ClaudeWork/rimmandrake` = `D:\ClaudeWork\rimmandrake`).
-     Windows: `$AGENT_STORAGE_ROOT\rimmandrake`.
+     Windows: `$AGENT_STORAGE_ROOT\rimmandrake`; with both names empty in the process (a WSLENV entry for an unset
+     WSL name removes the inherited value), the same two names read from the user's Windows environment (HKCU).
   3. Otherwise raise `RmDataRootUnset`, naming both variables.
 
 Layout (old -> new, moved 2026-10-20): `_artpipe`->`artpipe`, `_artstore`->`artstore`,
@@ -77,6 +78,18 @@ def _check(p: str) -> str:
     return p
 
 
+def _win_user_env(name: str):
+    """The user's Windows environment value of `name` (HKCU\\Environment), or None. Windows python only."""
+    try:
+        import winreg  # noqa: PLC0415 - Windows only
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+            v, _ = winreg.QueryValueEx(k, name)
+        v = str(v or "").strip()
+        return v or None
+    except (ImportError, OSError):
+        return None
+
+
 @functools.lru_cache(maxsize=None)
 def _resolve(env_value: str, lodestar_value: str) -> str:
     if env_value:
@@ -84,6 +97,13 @@ def _resolve(env_value: str, lodestar_value: str) -> str:
     if IS_WIN:
         if lodestar_value:
             return _check(os.path.join(_to_win(lodestar_value), PROJECT))
+        # Both names empty in this process: a WSL shell whose WSLENV names RM_DATA_ROOT/p without setting it removes the
+        # inherited Windows value (live 2026-12-11, Archmagi). Read the same names from the user's Windows environment.
+        user_root, user_storage = _win_user_env(ENV_VAR), _win_user_env(LODESTAR_ENV)
+        if user_root:
+            return _check(_to_win(user_root))
+        if user_storage:
+            return _check(os.path.join(_to_win(user_storage), PROJECT))
         raise RmDataRootUnset(f"set {ENV_VAR} (e.g. D:\\ClaudeWork\\rimmandrake) or {LODESTAR_ENV} "
                               "in the user environment; Windows python cannot run Lodestar's helper")
     if not os.path.isfile(AGENT_STORAGE):

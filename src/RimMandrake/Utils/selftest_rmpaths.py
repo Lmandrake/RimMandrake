@@ -82,6 +82,39 @@ if not rmpaths.IS_WIN:
               got == "/mnt/d/ClaudeWork/rimmandrake", got)
 rmpaths._resolve.cache_clear()
 
+# Windows python with both names emptied by the shell (live 2026-12-11, Archmagi: .claude/settings.json's WSLENV names
+# RM_DATA_ROOT/p, the WSL shell does not set it, and an unset name in WSLENV removes python.exe's inherited Windows value:
+# python.exe read None and every northstar reload died RmDataRootUnset). The same names are read from the user's Windows
+# environment (HKCU\Environment), where the machine sets them; with none there either it still refuses by name.
+_keep_win, _keep_reader = rmpaths.IS_WIN, getattr(rmpaths, "_win_user_env", None)
+try:
+    rmpaths.IS_WIN = True
+    rmpaths._win_user_env = lambda name: {"RM_DATA_ROOT": "D:\\ClaudeWork\\rimmandrake"}.get(name)
+    try:
+        got = resolve("", "")
+    except rmpaths.RmDataRootUnset as e:
+        got = "refused: %s" % e
+    check("windows: an emptied RM_DATA_ROOT is read from the user's Windows environment",
+          got == "D:\\ClaudeWork\\rimmandrake", got)
+    rmpaths._win_user_env = lambda name: {"AGENT_STORAGE_ROOT": "D:\\ClaudeWork"}.get(name)
+    try:
+        got = resolve("", "")
+    except rmpaths.RmDataRootUnset as e:
+        got = "refused: %s" % e
+    check("windows: an emptied AGENT_STORAGE_ROOT is read from the user's Windows environment",
+          got.replace("/", "\\") == "D:\\ClaudeWork\\rimmandrake", got)
+    rmpaths._win_user_env = lambda name: None
+    try:
+        resolve("", "")
+        check("windows: no name anywhere is still refused by name", False, "accepted")
+    except rmpaths.RmDataRootUnset as e:
+        check("windows: no name anywhere is still refused by name", "RM_DATA_ROOT" in str(e), str(e))
+finally:
+    rmpaths.IS_WIN = _keep_win
+    if _keep_reader is not None:
+        rmpaths._win_user_env = _keep_reader
+rmpaths._resolve.cache_clear()
+
 DEV = "/mnt/d/Luke/dev"
 if os.path.isdir(DEV):
     left = sorted(n for n in os.listdir(DEV) if n.startswith("_"))
