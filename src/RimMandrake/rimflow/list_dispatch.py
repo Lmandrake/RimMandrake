@@ -729,6 +729,9 @@ def once(fn):
     return run
 
 
+ROOM_NOT_READ = "launch room is not read"    # the words of a host row that the tick did not read because the lane is off
+
+
 def host_facts_unread(cfg, live, why):
     """-> host_facts' shape with no host read: the live lane runs this machine recorded, and `why` on every field that a
     launch would read (a launch is not made while the lane is off)."""
@@ -4668,7 +4671,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods))
     # a lane that a family-wide switch holds off launches nothing, so its launch room is not read: no ssh to a host, no
     # clone pool walk (measured 2026-12-11: about 12 s of a 46 s tick)
-    skipped = ("the ticket lane is switched off (%s): launch room is not read" % _one(lane_off, 120)) if lane_off else None
+    skipped = ("the ticket lane is switched off (%s): %s" % (_one(lane_off, 120), ROOM_NOT_READ)) if lane_off else None
     hosts = host_facts_unread(cfg, on_hosts, skipped) if lane_off else host_facts(cfg, on_hosts)
     if not lane_off and (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
             cfg, load.value if load.ok else None, os.cpu_count())[0]:

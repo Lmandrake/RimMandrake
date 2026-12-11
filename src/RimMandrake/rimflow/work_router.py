@@ -480,6 +480,16 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     gemini = read_source(errors, f"{ARCH} Gemini sign-in", gemini_account)
     for host, notice in ((ARCH, local), (STEVE, remote)):
         row = published.get(host) or {}
+        # With the ticket lane switched off the tick reads no host's launch room (list_dispatch.host_facts_unread) and
+        # publishes it unread. A route still needs the room: a hand launch pinned to the host was refused "gate not
+        # read" and the host stood idle (2026-12-11). Such a row is read from the host here; a row that is unread for
+        # another cause stays unread.
+        if host != ARCH and row.get("gate") is None and LD.ROOM_NOT_READ in str(row.get("gate_why") or ""):
+            fresh = read_value(errors, f"{host} launch room (the ticket lane is off)", LD.host_facts,
+                               dict(cfg or {}, hosts={host: ((cfg or {}).get("hosts") or {}).get(host) or {}}),
+                               {host: row.get("live") or 0})
+            if isinstance((fresh or {}).get(host), dict):
+                row = dict(row, **fresh[host])
         recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
         live, limit = row.get("live"), row.get("max_live")
         free = max(0, limit - live) if number(live) and number(limit) else None

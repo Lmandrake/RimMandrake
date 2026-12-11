@@ -1319,6 +1319,54 @@ def t_long_work_prefers_gemini_or_codex_near_claude_switch():
     check.assertEqual(collected.get("planned_claude_switch"), sw)
 
 
+def t_lane_off_does_not_close_a_host_to_a_hand_launch():
+    """2026-12-11: with the ticket lane switched off, the tick stopped reading each host's launch room
+    (list_dispatch.host_facts_unread, a waste fix of that day) and published gate None with "launch room is not read".
+    The router read that row for a hand launch and refused every launch pinned to SteveDesktop ("account system gate
+    not read"), so the machine stood idle. A row that is unread only because the lane is off is read from the host for
+    the route; a row that is unread for another cause stays unread."""
+    import gemini_lane
+
+    cfg = dict(machine_load_per_core=1.25, hosts={R.STEVE: dict(max_live=6, min_left_pct=5)})
+    why = "the ticket lane is switched off (OFF (family:list_dispatch)): %s" % R.LD.ROOM_NOT_READ
+    facts = dict(items={}, runs={}, load=4.0, cores=14, hosts=R.LD.host_facts_unread(cfg, {}, why))
+    dispatch = dict(at=NOW, machines=R.LD.machine_reading(cfg, facts))
+    fresh = {R.STEVE: dict(live=1, left=80.0, left_why=None, pool_more=484, pool_why=None, account="steven", gate=True,
+                           gate_why="yes", load=5.5, cores=18, load_why=None)}
+
+    def run(dispatch, reads):
+        errors = {}
+        with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
+                patch.object(R.LD, "host_facts", side_effect=lambda c, live: (reads.append(dict(live)) or fresh)), \
+                patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+                patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+                patch.object(R.CL, "desktop_landed", return_value={}), \
+                patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")):
+            return R.machines_of(dispatch, cfg, {"live": "steven"}, None, NOW, errors), errors
+
+    reads = []
+    machines, errors = run(dispatch, reads)
+    check.assertEqual(len(reads), 1, reads)
+    check.assertIs(machines[R.STEVE]["gate"], True, machines[R.STEVE])
+    check.assertEqual(machines[R.STEVE]["free_slots"], 5, machines[R.STEVE])
+    check.assertNotIn(f"{R.STEVE} account gate", errors, errors)
+    s = snapshot()
+    s["machines"] = machines
+    offer = dict(item="HAND_STEVE", kind="hand_launch", needs="offline", provider_order="claude",
+                 model="sonnet", pins=dict(machine=R.STEVE))
+    routed = R._route_offer(offer, s)
+    check.assertEqual((routed["provider"], routed["machine"]), ("Claude", R.STEVE), routed)
+
+    # unread for another cause (the host could not be reached): no second read, the gate stays unread
+    other = dict(at=NOW, machines=R.LD.machine_reading(cfg, dict(items={}, runs={}, load=4.0, cores=14, hosts={
+        R.STEVE: dict(live=None, left=None, pool_more=None, gate=None, gate_why="TimeoutExpired: ssh")})))
+    reads = []
+    machines, errors = run(other, reads)
+    check.assertEqual(reads, [], reads)
+    check.assertIsNone(machines[R.STEVE]["gate"], machines[R.STEVE])
+
+
 def t_reachable_machine_carries_load_and_line():
     """RIMMANDRAKE_FIND_WHY_ROUTER_READS_NO_LOAD_ON_STEVEDESKTOP: SteveDesktop's machine row carries numeric load and
     load_line (from live host_load when not under test, or from dispatch machine_reading / codex fallback), so a pinned
@@ -1469,6 +1517,7 @@ def main():
         t_read_only_read_waits_when_gemini_slots_are_full,
         t_claude_start_pause_is_a_plan_wait,
         t_long_work_prefers_gemini_or_codex_near_claude_switch,
+        t_lane_off_does_not_close_a_host_to_a_hand_launch,
         t_reachable_machine_carries_load_and_line,
         t_reachable_machine_without_load_fails_check,
     )
