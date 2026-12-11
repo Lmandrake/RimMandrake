@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-stevedesktop-two-disks/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_work_disk.py"
+}

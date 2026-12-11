@@ -25,6 +25,14 @@ UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
 SCRATCH_CLONE = os.path.join(UTILS, "scratch_clone.py")
 
 
+# budget: danger=a hung clone holds the trial, and its unit, for good; ends only this trial run, whose reading is then
+# budget: UNMEASURED; evidence=a full clone on the hard-disk volume, 2026-12-11; longest=86.1s (measurements.md)
+CLONE_S = 900
+# budget: danger=a hung git status or read holds the trial for good; ends only this reading (UNMEASURED);
+# budget: evidence=a cold read of 0.67 GB on the hard-disk volume, 2026-12-11; longest=66.3s (measurements.md)
+READ_S = 700
+
+
 def _du(path):
     r = subprocess.run(["du", "-sb", path], capture_output=True, text=True)
     return round(int(r.stdout.split()[0]) / 1e9, 2) if r.returncode == 0 and r.stdout else None
@@ -41,14 +49,15 @@ def clone(root, shape, name):
     env = dict(os.environ, RM_SCRATCH_ROOT=root, RM_SEAT="clones")
     dest = os.path.join(root, "clones", name)
     s, r = _timed(["python3", SCRATCH_CLONE, "clone", "disk trial", "--name", name,
-                   "--checkout" if shape == "full" else "--slim", "--fetch"], env=env, timeout=10800)
+                   "--checkout" if shape == "full" else "--slim", "--fetch"], env=env,
+                  timeout=CLONE_S)
     out = {"what": "clone", "shape": shape, "root": root, "dest": dest, "rc": r.returncode, "clone_s": s,
            "gb": _du(dest) if r.returncode == 0 else None}
     if r.returncode:
         out["error"] = ((r.stdout or "") + (r.stderr or ""))[-600:]
         return out
-    out["git_status_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=3600)
-    out["git_status_again_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=3600)
+    out["git_status_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=READ_S)
+    out["git_status_again_s"], _ = _timed(["git", "-C", dest, "status", "--porcelain"], timeout=READ_S)
     if shape == "full":
         import glob
         # an in-game visit's file work: the deploy reads every file of its mod (src/<tier>/<Mod>), textures included
@@ -57,7 +66,8 @@ def clone(root, shape, name):
         if biggest:
             out["mod"] = biggest
             out["mod_gb"] = _du(biggest)
-            out["mod_read_s"], _ = _timed(["tar", "cf", "/dev/null", "-C", biggest, "."], timeout=3600)
+            # a pipe, never tar's own /dev/null: GNU tar reads nothing when its archive is /dev/null (0.02 s for 0.67 GB)
+            out["mod_read_s"], _ = _timed(["bash", "-c", 'tar cf - -C "$1" . | wc -c', "-", biggest], timeout=READ_S)
     return out
 
 
