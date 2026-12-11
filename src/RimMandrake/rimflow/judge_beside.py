@@ -4863,10 +4863,19 @@ class LiveEvidence:
 
     def call(self, tool, **args):
         from scene_core import CallFailed, Fault, ReplyLost
-        try:
-            answer = self.bridge.call(tool, args)
-        except (CallFailed, Fault, ReplyLost) as exc:
-            raise CouldNotLook("%s: %s" % (tool, exc)) from exc
+        # One lost reply is answered by one more call on a new connection: the loop's fixer redeploys and restarts this
+        # game (its prompt says so), which closes the socket the look opened; three FlowWorks loops stopped as real_stop
+        # there on 2026-12-11 (selftest_live_evidence_reconnect.py). The calls here read, pause or capture: a repeat
+        # changes nothing. A second lost reply is could-not-look.
+        for attempt in (1, 2):
+            try:
+                answer = self.bridge.call(tool, args)
+                break
+            except ReplyLost as exc:
+                if attempt == 2:
+                    raise CouldNotLook("%s: %s" % (tool, exc)) from exc
+            except (CallFailed, Fault) as exc:
+                raise CouldNotLook("%s: %s" % (tool, exc)) from exc
         if not isinstance(answer, dict) or answer.get("success") is False:
             raise CouldNotLook("%s gave no usable evidence" % tool)
         return answer

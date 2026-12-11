@@ -63,14 +63,21 @@ class RealBridge(object):
             for k in ("RM_GAME_INSTANCE", "RIMFLOW_DRIVER_LOCK", "GABP_SERVER_PORT", "GABP_TOKEN", "RM_GAME_USERDATA", "RM_GAME_LOGDIR"):
                 os.environ.pop(k, None)
         self.rb = _import("rimbridge_client", HERE)
-        if letter == gi.DEFAULT:
-            self.where = self.rb.resolve_endpoint()
-        else:
-            self.where = ("127.0.0.1", gi.port(letter), gi.read_token(letter))
+        self.letter, self.gi = letter, gi
         self.S = None
         self._open()
 
+    def _endpoint(self):
+        """(host, port, token) of the named game as it runs NOW: each launch writes a new token, so a socket reopened after
+        the game restarted (a judge loop's fixer redeploys and restarts the game it holds) must read it again
+        (selftest_live_evidence_reconnect.py TOKEN)."""
+        if self.letter == self.gi.DEFAULT:
+            return self.rb.resolve_endpoint()
+        return ("127.0.0.1", self.gi.port(self.letter), self.gi.read_token(self.letter))
+
     def _open(self):
+        if getattr(self, "letter", None) is not None:      # a bridge made with a fixed endpoint (a test's stub) keeps it
+            self.where = self._endpoint()
         host, port, token = self.where
         if not token:
             raise Fault("NO_GAME", detail="no bridge token for that game: it is not up")
