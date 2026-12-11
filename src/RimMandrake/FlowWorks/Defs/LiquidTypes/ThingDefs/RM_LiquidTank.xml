@@ -31,6 +31,9 @@
     <label>liquid tank</label>
     <description>A squat liquid tank on a skid frame, its valve cluster on top; pick its look on the build button. Holds a real quantity of one liquid at a time: pour a filled bottle, bucket or barrel in to top it up, or fill an empty one from its stock. It does not care which liquid, as long as it is not already holding a different one. Its Job button decides what it does on its pipes and hoses: Store, Fill (pull from the other tanks), Empty (send to them) or Dump.</description>
     <thingClass>RimMandrake.FlowWorks.LiquidTypes.Building_LiquidTank</thingClass>
+    <!-- tank_side_shows_fill_and_liquid (live look 2026-12-11): the sight glass is drawn in DrawAt, which the engine calls only
+         for a def that is not MapMeshOnly (BuildingBase is); printed tank, realtime gauge. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -79,6 +82,9 @@
     <label>tall liquid tank</label>
     <description>The liquid tank stood upright and built tall: the same footprint, twice the drink. Holds a real quantity of one liquid at a time: pour a filled bottle, bucket or barrel in to top it up, or fill an empty one from its stock. It does not care which liquid, as long as it is not already holding a different one. Its Job button decides what it does on its pipes and hoses: Store, Fill (pull from the other tanks), Empty (send to them) or Dump.</description>
     <thingClass>RimMandrake.FlowWorks.LiquidTypes.Building_LiquidTank</thingClass>
+    <!-- tank_side_shows_fill_and_liquid (live look 2026-12-11): the sight glass is drawn in DrawAt, which the engine calls only
+         for a def that is not MapMeshOnly (BuildingBase is); printed tank, realtime gauge. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTankTall</texPath>
       <graphicClass>Graphic_Single</graphicClass>

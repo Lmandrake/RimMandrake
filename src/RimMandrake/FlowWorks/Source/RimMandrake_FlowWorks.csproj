@@ -173,6 +173,7 @@
     <Compile Include="Sheet\RM_SheetSettings.cs" />
     <Compile Include="Sheet\RM_RainCollectMath.cs" />
     <Compile Include="Sheet\SectionLayer_RMSheetWater.cs" />
+    <Compile Include="Sheet\RM_SheetTintMath.cs" />
     <Compile Include="Sheet\RM_SheetPatches.cs" />
     <Compile Include="Sheet\RM_SheetProofs.cs" />
     <Compile Include="Sheet\RM_SheetFire.cs" />
@@ -411,6 +412,7 @@
     <Compile Include="Machinery\RM_NetworkMonitor.cs" />
     <Compile Include="Machinery\RM_FountainLoopMath.cs" />
     <Compile Include="Machinery\RM_FountainLookMath.cs" />
+    <Compile Include="Machinery\RM_FountainJetMath.cs" />
     <Compile Include="Machinery\Building_RM_Fountain.cs" />
     <Compile Include="RM_PumpMath.cs" />
     <Compile Include="RM_PumpRate.cs" />

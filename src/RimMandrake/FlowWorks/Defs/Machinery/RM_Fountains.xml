@@ -31,10 +31,16 @@
       <Steel>40</Steel>
       <BlocksGranite>35</BlocksGranite>
     </costList>
+    <!-- fountain_runs_and_returns (live look 2026-12-11: every fountain drew this base's pipe menu icon): each design names
+         its own DRY picture below (art_fountain_three_aligned_2026-11-29.md: 256 x 384, basins aligned, drawSize 1 x 1.5,
+         drawOffset 0.25 north). The picture is printed; the liquid (basin surface, jet, spill) is drawn per frame in DrawAt,
+         which the engine calls only for a def that is not MapMeshOnly (BuildingBase is). -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
-      <texPath>RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_MenuIcon</texPath>
+      <texPath>RimMandrake/FlowWorks/Fountain/RM_Fountain_A_dry</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1.5)</drawSize>
+      <drawOffset>(0,0,0.25)</drawOffset>
     </graphicData>
   </ThingDef>
 
@@ -42,6 +48,9 @@
     <defName>RM_Fountain_TieredBowl</defName>
     <label>tiered bowl fountain</label>
     <description>A carved stone tiered-bowl fountain connected to a universal pipe network. Jet height follows pump supply up to your chosen head cap; water spills over the front V-notch into any surrounding ditch for pumped return.</description>
+    <graphicData>
+      <texPath>RimMandrake/FlowWorks/Fountain/RM_Fountain_A_dry</texPath>
+    </graphicData>
     <modExtensions>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
         <design>TieredBowl</design>
@@ -54,6 +63,9 @@
     <defName>RM_Fountain_SpoutPillar</defName>
     <label>spout pillar fountain</label>
     <description>A carved stone spout-pillar fountain with twin side arcs and a central jet. Jet height follows pump supply up to your chosen head cap, and every FlowWorks liquid moves by its own viscosity and freezing point.</description>
+    <graphicData>
+      <texPath>RimMandrake/FlowWorks/Fountain/RM_Fountain_B_dry</texPath>
+    </graphicData>
     <modExtensions>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
         <design>SpoutPillar</design>
@@ -66,6 +78,9 @@
     <defName>RM_Fountain_CairnSpring</defName>
     <label>cairn spring fountain</label>
     <description>A stacked-stone cairn spring that wells and cascades at normal supply and opens a vertical relief jet at strong pump flow, capped by your chosen maximum head.</description>
+    <graphicData>
+      <texPath>RimMandrake/FlowWorks/Fountain/RM_Fountain_C_dry</texPath>
+    </graphicData>
     <modExtensions>
       <li Class="RimMandrake.FlowWorks.Machinery.RM_FountainExtension">
         <design>CairnSpring</design>

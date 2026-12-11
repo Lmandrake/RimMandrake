@@ -211,29 +211,147 @@ namespace RimMandrake.FlowWorks.Machinery
 				lastSupplyRatio, ambientC, DrawnProfile.FreezePointC);
 		}
 
+		// ---------------------------------------------------------------------------------------------- the picture
+		// fountain_runs_and_returns + fountain_liquid_reads_by_motion (live look 2026-12-11: every fountain drew the pipe icon
+		// and no jet). The def prints the design's DRY picture (Textures/RimMandrake/FlowWorks/Fountain). Fed, this draws per
+		// frame: the basin pools as the liquid's own surface (the design's pool mask tinted), then the moving liquid as the pure
+		// function RM_FountainJetMath.Frame (ribbons that break into pieces by the liquid's thickness, strands, gobs, rings,
+		// the V-notch spill). Motion off: the painted wet picture and its three water frames. Frozen: the pools glazed with ice.
+		private const string FountainTex = "RimMandrake/FlowWorks/Fountain/RM_Fountain_";
+		private static Texture2D discTex, bandTex, ringTex;
+		private static Material discMat, bandMat, ringMat;
+		private static MaterialPropertyBlock jetBlock;
+		private static readonly Dictionary<string, Material> pictureMats = new Dictionary<string, Material>();
+		private readonly List<RM_FountainJetMath.Quad> jetQuads = new List<RM_FountainJetMath.Quad>();
+
+		private char DesignLetter => Design == FountainDesign.SpoutPillar ? 'B' : Design == FountainDesign.CairnSpring ? 'C' : 'A';
+
+		private static Material Picture(char design, string part)
+		{
+			string key = design + part;
+			if (!pictureMats.TryGetValue(key, out Material m))
+			{
+				m = MaterialPool.MatFrom(FountainTex + design + "_" + part, ShaderDatabase.Transparent);
+				pictureMats[key] = m;
+			}
+			return m;
+		}
+
+		/// <summary>The soft textures of the moving liquid, made once on the main thread: a round piece, a ribbon's
+		/// cross-section (opaque core, feathered edges), and a ring.</summary>
+		private static void EnsureJetTextures()
+		{
+			if (discMat != null) return;
+			discTex = SoftTexture(32, 32, (u, v) =>
+			{
+				float d = Mathf.Sqrt((u - 0.5f) * (u - 0.5f) + (v - 0.5f) * (v - 0.5f)) * 2f;
+				return 1f - Mathf.SmoothStep(0.55f, 1f, d);
+			});
+			bandTex = SoftTexture(4, 32, (u, v) => 1f - Mathf.SmoothStep(0.6f, 1f, Mathf.Abs(v - 0.5f) * 2f));
+			ringTex = SoftTexture(64, 64, (u, v) =>
+			{
+				float d = Mathf.Sqrt((u - 0.5f) * (u - 0.5f) + (v - 0.5f) * (v - 0.5f)) * 2f;
+				return Mathf.Clamp01(1f - Mathf.Abs(d - 0.85f) / 0.15f);
+			});
+			discMat = MaterialPool.MatFrom(new MaterialRequest(discTex, ShaderDatabase.Transparent, Color.white));
+			bandMat = MaterialPool.MatFrom(new MaterialRequest(bandTex, ShaderDatabase.Transparent, Color.white));
+			ringMat = MaterialPool.MatFrom(new MaterialRequest(ringTex, ShaderDatabase.Transparent, Color.white));
+			jetBlock = new MaterialPropertyBlock();
+		}
+
+		private static Texture2D SoftTexture(int w, int h, Func<float, float, float> alpha)
+		{
+			var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+			for (int x = 0; x < w; x++)
+				for (int z = 0; z < h; z++)
+					t.SetPixel(x, z, new Color(1f, 1f, 1f, Mathf.Clamp01(alpha((x + 0.5f) / w, (z + 0.5f) / h))));
+			t.Apply();
+			return t;
+		}
+
+		/// <summary>A canvas pixel (256 x 384, y down) to the world: the picture is 1 x 1.5 cells, drawn 0.25 north.</summary>
+		private static Vector3 World(Vector3 c, float px, float py, float y) =>
+			new Vector3(c.x + (px - 128f) / 256f, y, c.z + 0.25f + (192f - py) / 256f);
+
+		private static void DrawPicture(Vector3 c, float y, Material m, Color tint)
+		{
+			jetBlock.SetColor(ShaderPropertyIDs.Color, tint);
+			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(c.x, y, c.z + 0.25f), Quaternion.identity, new Vector3(1f, 1f, 1.5f)), m, 0, null, 0, jetBlock);
+		}
+
+		private static Color Rgb(byte[] c, float a) => new Color(c[0] / 255f, c[1] / 255f, c[2] / 255f, a);
+
 		protected override void DrawAt(Vector3 drawLoc, bool flip = false)
 		{
 			base.DrawAt(drawLoc, flip);
-			var profile = DrawnProfile;
 			var mode = DrawnMode(out float ambientC);
 			if (mode == FountainRenderMode.Dry) return;
+			EnsureJetTextures();
+			char letter = DesignLetter;
+			var look = RM_FountainJetMath.LookFor(DrawnProfile.Kind);
+			Vector3 c = drawLoc;
+			float y0 = drawLoc.y + Altitudes.AltInc * 0.4f;
 
-			float y = drawLoc.y + Altitudes.AltInc * 2f;
 			if (mode == FountainRenderMode.FrozenIce)
 			{
-				Material iceMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.84f, 0.92f, 0.98f, 0.85f));
-				Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(drawLoc.x, y, drawLoc.z + 0.15f), Quaternion.identity, new Vector3(0.45f, 1f, 0.55f)), iceMat, 0);
+				// "glazed water": the pools under ice, still; no jet
+				DrawPicture(c, y0, Picture(letter, "pool"), new Color(0.84f, 0.92f, 0.98f, 0.95f));
 				return;
 			}
-			Color col = activeLiquid != null ? activeLiquid.color : new Color(0.25f, 0.65f, 0.95f, 0.85f);
 			int tick = Find.TickManager?.TicksGame ?? 0;
-			float phase = mode == FountainRenderMode.PaintedFallback
-				? RM_FountainLookMath.PaintedFrameIndex(tick) / 3f
-				: RM_FountainLookMath.FramePhase(tick) / 60f;
-			float jetH = Math.Max(0.12f, loopState.JetHeightCells * (0.90f + 0.10f * Mathf.Sin(phase * Mathf.PI * 2f)));
-			float jetW = 0.14f * profile.RibbonWidthScale;
-			Material jetMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(col.r, col.g, col.b, 0.85f));
-			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(drawLoc.x, y, drawLoc.z + 0.25f + jetH * 0.5f), Quaternion.identity, new Vector3(jetW, 1f, jetH)), jetMat, 0);
+			if (mode == FountainRenderMode.PaintedFallback)
+			{
+				// motion off: the painted picture and its three water frames, cycled
+				if (look.Name == "water") DrawPicture(c, y0, Picture(letter, "wet"), Color.white);
+				else DrawPicture(c, y0, Picture(letter, "pool"), Rgb(look.SurfLight, 0.95f));
+				int frame = RM_FountainLookMath.PaintedFrameIndex(tick);
+				Color frameTint = look.Name == "water" ? Color.white : Rgb(look.Core, 1f);
+				DrawPicture(c, y0 + Altitudes.AltInc * 0.1f, Picture(letter, "water_f" + frame), frameTint);
+				return;
+			}
+
+			// the basin pools as the liquid's own surface
+			DrawPicture(c, y0, Picture(letter, "pool"), Rgb(look.SurfLight, 0.94f));
+			// the moving liquid
+			RM_FountainJetMath.Frame(jetQuads, Design, DrawnProfile.Kind, lastSupplyRatio, maxHeadCells, tick);
+			float yRing = y0 + Altitudes.AltInc * 0.1f, yBody = y0 + Altitudes.AltInc * 0.2f, yCore = y0 + Altitudes.AltInc * 0.3f,
+				yPiece = y0 + Altitudes.AltInc * 0.4f;
+			foreach (RM_FountainJetMath.Quad q in jetQuads)
+			{
+				jetBlock.SetColor(ShaderPropertyIDs.Color, new Color(q.R / 255f, q.G / 255f, q.B / 255f, q.A / 255f));
+				switch (q.Kind)
+				{
+					case RM_FountainJetMath.QuadKind.Ribbon:
+					case RM_FountainJetMath.QuadKind.Strand:
+					{
+						float y = q.Kind == RM_FountainJetMath.QuadKind.Ribbon && q.Core ? yCore : yBody;
+						Vector3 a = World(c, q.X0, q.Y0, y), b = World(c, q.X1, q.Y1, y);
+						Vector3 d = b - a;
+						float len = Mathf.Sqrt(d.x * d.x + d.z * d.z);
+						if (len < 1e-4f) break;
+						float w = Mathf.Max(0.5f * (q.W0 + q.W1), 0.6f) / 256f;
+						float ang = -Mathf.Atan2(d.z, d.x) * Mathf.Rad2Deg;
+						// a little longer than the segment, so consecutive segments overlap without a seam
+						Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS((a + b) * 0.5f, Quaternion.AngleAxis(ang, Vector3.up),
+							new Vector3(len + w * 0.5f, 1f, w)), bandMat, 0, null, 0, jetBlock);
+						break;
+					}
+					case RM_FountainJetMath.QuadKind.Blob:
+					{
+						// a piece: long half-axis (X1,Y1) along its motion, short half-axis W0
+						float lx = q.X1, ly = q.Y1;
+						float along = Mathf.Max(Mathf.Sqrt(lx * lx + ly * ly), q.W0);
+						float ang = along > q.W0 + 1e-3f ? -Mathf.Atan2(-ly, lx) * Mathf.Rad2Deg : 0f;
+						Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(World(c, q.X0, q.Y0, yPiece), Quaternion.AngleAxis(ang, Vector3.up),
+							new Vector3(2f * along / 256f, 1f, 2f * Mathf.Max(q.W0, 0.5f) / 256f)), discMat, 0, null, 0, jetBlock);
+						break;
+					}
+					case RM_FountainJetMath.QuadKind.Ring:
+						Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(World(c, q.X0, q.Y0, yRing), Quaternion.identity,
+							new Vector3(2f * q.W0 / 256f, 1f, 2f * q.W1 / 256f)), ringMat, 0, null, 0, jetBlock);
+						break;
+				}
+			}
 		}
 
 		public override IEnumerable<Gizmo> GetGizmos()

@@ -704,6 +704,7 @@ def row_ladder_weight(s, o):
 # _pour_spreads, _hidden_body_sign, _works_rebuild_turn, _drawbridge_shores), less the readings.
 FRESH, CHEMFUEL, TARLIQ, SLIMELIQ = "RM_Liquid_FreshWater", "RM_Liquid_Chemfuel", "RM_Liquid_Tar", "RM_Liquid_SlimeGreen"
 PSP = "RimMandrake.FlowWorks.Sheet.RM_SheetProofs"
+FNT = "RimMandrake.FlowWorks.Machinery.Building_RM_Fountain"
 WORKS_SCATTER = "RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter"
 PUMP_WAIT = 550                   # two pump cycles and a margin (concept_scenes.PWP_WAIT_TICKS)
 FOUNTAIN_LIQUIDS = (("water", FRESH), ("chemfuel", CHEMFUEL), ("green slime", SLIMELIQ), ("tar", TARLIQ))
@@ -801,6 +802,9 @@ def row_fountains(s, o):
                 "the %s fountain" % name)
         s.charge((rx + 3, rz + 1))
         s.tank((rx + 1, rz), liquid, 60000)
+        # the player picks each fountain's liquid: "a fountain is never fed a fuel that the player did not choose", so an
+        # unset fountain on a chemfuel or tar tank stays dry (live look 2026-12-11: those two drew no jet)
+        s.proof(FNT, "ProofFountainLiquids", "%d,%d;choose=%s" % (rx + 6, rz, liquid))
     s.ticks(300)
     s.station("fountain_liquids", (ox, lz, 19, 9), "Four fountains, each fed by its own tank: water, chemfuel (north-west to south-east: "
               "water, chemfuel, green slime, tar).", short="four fountain liquids", shows="fountain_liquids",

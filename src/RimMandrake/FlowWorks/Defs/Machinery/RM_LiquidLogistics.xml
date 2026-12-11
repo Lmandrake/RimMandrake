@@ -153,6 +153,9 @@
     <label>universal cargo tank</label>
     <description>A sealed cargo tank on skids, made to be lifted, carried and set down again with its liquid still inside. Holds a large quantity of one liquid at a time, any liquid at all. Fill it by hand with bottles, buckets and barrels, or from a pump, still or works on its hose line; uninstall it and it travels in a caravan, a shuttle or a ship's hold with its stock intact.</description>
     <thingClass>RimMandrake.FlowWorks.LiquidTypes.Building_LiquidTank</thingClass>
+    <!-- tank_side_shows_fill_and_liquid (live look 2026-12-11): the sight glass is drawn in DrawAt, which the engine calls only
+         for a def that is not MapMeshOnly (BuildingBase is); printed tank, realtime gauge. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>RimMandrake/FlowWorks/Tank/Scrapper/RM_UniversalCargoTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -203,6 +206,9 @@
     <label>extra-tall cargo tank</label>
     <description>A sealed cargo tank on skids, stood upright, twice the height, on its braced skid frame, made to be lifted, carried and set down again with its liquid still inside. Holds twice what the universal cargo tank does, a very large quantity of one liquid at a time, any liquid at all. Fill it by hand with bottles, buckets and barrels, or from a pump, still or works on its hose line; uninstall it and it travels in a caravan, a shuttle or a ship's hold with its stock intact.</description>
     <thingClass>RimMandrake.FlowWorks.LiquidTypes.Building_LiquidTank</thingClass>
+    <!-- tank_side_shows_fill_and_liquid (live look 2026-12-11): the sight glass is drawn in DrawAt, which the engine calls only
+         for a def that is not MapMeshOnly (BuildingBase is); printed tank, realtime gauge. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
       <texPath>RimMandrake/FlowWorks/Tank/Scrapper/RM_UniversalCargoTankXTall</texPath>
       <graphicClass>Graphic_Single</graphicClass>

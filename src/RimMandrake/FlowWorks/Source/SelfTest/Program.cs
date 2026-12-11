@@ -2331,6 +2331,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             LiquidPickerChecks.Run(Case);      // FlowWorks 0.2.0 set_liquid_per_tank_and_outlet + monitor_opens_network_panel: per-end liquid choice & monitor panel (LiquidPickerChecks.cs)
             FountainLoopChecks.Run(Case);      // FlowWorks 0.2.0 fountain_runs_and_returns: supply/head cap, V-notch spill, ditch return, conservation (FountainLoopChecks.cs)
             FountainLookChecks.Run(Case);      // FlowWorks 0.2.0 fountain_liquid_reads_by_motion: per-liquid motion profiles, freezing point, painted fallback (FountainLookChecks.cs)
+            FountainJetChecks.Run(Case);       // live look 2026-12-11: the jet as a pure function, each liquid moving its own way (FountainJetChecks.cs)
+            SheetTintChecks.Run(Case);         // live look 2026-12-11: a poured sheet takes its liquid's own colour; tar reads dark (SheetTintChecks.cs)
             ConversionChecks.Run(Case);        // FlowWorks 0.2.0 feature_switches_plain_by_conditions: plain switches, VFE water rule without biome gate, new-map labels, all-off safety (ConversionChecks.cs)
             RaidChoicesChecks.Run(Case);       // FlowWorks 0.2.0 raiders_find_their_own_way: moat swim, cover cage guard, short ladder try, chop stump, jump gear/gene dressing, island winch break (RaidChoicesChecks.cs)
             FloodReleaseChecks.Run(Case);      // CANAL_OVERFLOW step 1: Flood_FlowWorks' four accounting faults fixed (FloodReleaseChecks.cs)

@@ -55,8 +55,10 @@ namespace RimMandrake.FlowWorks.Sheet
 		private static readonly System.Collections.Generic.Dictionary<(FluidDef, Tier), Material> byFluid =
 			new System.Collections.Generic.Dictionary<(FluidDef, Tier), Material>();
 
-		/// <summary>All liquids (owner 2026-10-22): a spill of another liquid takes that liquid's own colour (its brim fill
-		/// terrain's), deeper tiers more opaque; water keeps the water materials.</summary>
+		/// <summary>All liquids (owner 2026-10-22): a spill of another liquid takes that liquid's own colour, deeper tiers
+		/// more opaque; water keeps the water materials. pour_spreads_inspect_tells (live look 2026-12-11): the colour is the
+		/// LiquidDef's own (tar near black), and its cover follows the liquid's clarity (RM_SheetTintMath); the fill
+		/// terrain's colour is only the fallback for a fluid no LiquidDef names (it is a texture tint: tar's read pale grey).</summary>
 		private static Material MatFor(FluidDef f, Tier t)
 		{
 			TerrainDef look = f == null || f == RimMandrakeFlowWorks_DefOf.RM_Fluid_Water ? null : (f.fillTerrainBrim ?? f.floodTerrain);
@@ -66,12 +68,27 @@ namespace RimMandrake.FlowWorks.Sheet
 			}
 			if (!byFluid.TryGetValue((f, t), out Material m))
 			{
-				Color col = look.color;
-				col.a = t == Tier.Film ? 0.30f : t == Tier.Sheet ? 0.55f : 0.72f;
-				m = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, col);
+				LiquidTypes.LiquidDef liquid = LiquidOf(f);
+				Color own = liquid != null ? liquid.color : look.color;
+				float clarity = RM_LiquidLooks.LookOfFluid(f)?.seeThrough ?? 0f;
+				RM_SheetTintMath.Tint(own.r, own.g, own.b, clarity, (int)t, out float r, out float g, out float b, out float a);
+				m = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, new Color(r, g, b, a));
 				byFluid[(f, t)] = m;
 			}
 			return m;
+		}
+
+		/// <summary>The liquid whose canal fluid this is (the first row naming it; a boiling or icy variant shares it).</summary>
+		private static LiquidTypes.LiquidDef LiquidOf(FluidDef f)
+		{
+			foreach (LiquidTypes.LiquidDef l in DefDatabase<LiquidTypes.LiquidDef>.AllDefsListForReading)
+			{
+				if (l.canalFluid == f)
+				{
+					return l;
+				}
+			}
+			return null;
 		}
 
 		public override void Regenerate()

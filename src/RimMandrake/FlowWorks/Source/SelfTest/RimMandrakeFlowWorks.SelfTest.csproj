@@ -363,6 +363,10 @@
     <Compile Include="LiquidPickerChecks.cs" />
     <Compile Include="FountainLoopChecks.cs" />
     <Compile Include="FountainLookChecks.cs" />
+    <Compile Include="..\Machinery\RM_FountainJetMath.cs" />
+    <Compile Include="FountainJetChecks.cs" />
+    <Compile Include="..\Sheet\RM_SheetTintMath.cs" />
+    <Compile Include="SheetTintChecks.cs" />
     <Compile Include="..\RM_SwitchConversionMath.cs" />
     <Compile Include="ConversionChecks.cs" />
     <Compile Include="..\Superdeep\RM_RaidChoicesMath.cs" />

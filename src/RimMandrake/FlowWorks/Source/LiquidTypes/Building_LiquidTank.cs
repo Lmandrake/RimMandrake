@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimMandrake.FlowWorks.Machinery;
 using UnityEngine;
 using Verse;
@@ -251,6 +252,9 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             gaugeFrameMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.08f, 0.09f, 0.10f, 0.78f));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
+            // the bezel in the look's metal (art_source/NextArt_2026-11-29/g6_tank_gauge.py METAL), so the window reads as fitted
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - 0.0005f, framePos.z), Quaternion.identity,
+                new Vector3(q.FrameWidth + 0.05f, 1f, q.FrameHeight + 0.05f)), BezelMat(look), 0);
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(framePos, Quaternion.identity, new Vector3(q.FrameWidth, 1f, q.FrameHeight)), gaugeFrameMat, 0);
             if (q.FillHeight > 0.002f)
             {
@@ -258,7 +262,31 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 Vector3 fillPos = new Vector3(framePos.x, y + 0.001f, fillZ);
                 Material fillMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(q.R, q.G, q.B, q.A));
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillPos, Quaternion.identity, new Vector3(q.FrameWidth * 0.72f, 1f, q.FillHeight)), fillMat, 0);
+                // the lit surface line at the level (g6 design: "the liquid below its level with a lit surface line"): a dark
+                // liquid (tar) in the dark glass still shows how full it is
+                float topZ = framePos.z - q.FrameHeight * 0.5f + q.FillHeight;
+                Color lit = Color.Lerp(new Color(q.R, q.G, q.B), Color.white, 0.55f);
+                lit.a = 0.95f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.002f, topZ - 0.015f), Quaternion.identity,
+                    new Vector3(q.FrameWidth * 0.72f, 1f, 0.03f)), SolidColorMaterials.SimpleSolidColorMaterial(lit), 0);
             }
+        }
+
+        private static readonly Dictionary<string, Material> bezelMats = new Dictionary<string, Material>();
+
+        private static Material BezelMat(string look)
+        {
+            string key = look ?? "";
+            if (!bezelMats.TryGetValue(key, out Material m))
+            {
+                Color c = key == "Industrial" ? new Color32(86, 90, 96, 255)
+                    : key == "Modern" ? new Color32(196, 200, 204, 255)
+                    : key == "Futuristic" ? new Color32(236, 240, 244, 255)
+                    : new Color32(122, 82, 52, 255);
+                m = SolidColorMaterials.SimpleSolidColorMaterial(c);
+                bezelMats[key] = m;
+            }
+            return m;
         }
 
         /// <summary>Live proof readout for scene_tank_gauges: checks gauge visibility, fill parity, and colour parity across spawned tanks.</summary>
