@@ -1,0 +1,2 @@
+PawnUtility.ForceWait (a roper stopping an animal, a trainer's or tender's interaction) starts Wait with resumeCurJobAfterwards: the animal's current job is SUSPENDED into its job queue and Verse.AI.ThinkNode_QueuedJob restarts it at the next job boundary. A mod that starts its own job on an animal (CheckForJobOverride) must clear the queue first, and a StartJob prefix that classifies interruptions must read resumeCurJobAfterwards and fromQueue, or a handler's pause reads as another job.
+item: RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG

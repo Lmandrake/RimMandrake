@@ -1,0 +1,2 @@
+A run on SteveDesktop can drive a game on Archmagi: the game lock is keyed to a process on the game's machine, so start a holder process there (a systemd user unit that lives while a heartbeat file is fresh), keep a scratch clone there, call bridge scripts with python.exe (the bridge binds Windows loopback; add WindowsApps and System32 to PATH in an ssh session), export RM_DRIVER_PID of the holder and RM_HOST_GUARD_GEN from 'rimflow bridge take', and renew the take within 45 minutes.
+item: RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG

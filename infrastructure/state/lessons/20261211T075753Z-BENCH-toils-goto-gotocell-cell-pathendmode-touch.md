@@ -1,0 +1,2 @@
+Toils_Goto.GotoCell(cell, PathEndMode.Touch) is met ON the cell. A job that deepens a FlowWorks pit under PathEndMode.Touch digs under the worker's feet when the worker already stands there, and a pit deeper than RM_PitTrapMath.ClimbLimit (3 levels for body size 1.65 to 3.0) traps it: every later reach reads AreaUnreachable or 'No path'. Step the worker beside the cell first.
+item: RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG

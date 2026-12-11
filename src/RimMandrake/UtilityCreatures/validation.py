@@ -999,21 +999,32 @@ def _handler_pauses(S, staged):
         finish(250)
     cell = (cx + 11, cz - 6)
     _ready(b, dig)
-    waited, sd = None, {}
-    for _ in range(1200):  # 6,000 ticks (measured: the handler ropes a loose digger 270 to 2,300 ticks after its job)
+    waited, sd, asked = None, {}, None
+    # 6,000 ticks for the handler's own rope (measured: 270 to 2,300 ticks after the digger's job; run 43 of the sitting
+    # of 2026-12-10: none in 6,000 at the scene's end). Then the player's prioritized order on the game's own rope giver
+    # (TakeToPen), as for the training below, and 3,000 ticks more: the roper's forced Wait is the same either way.
+    for i in range(1800):
         sd = _state(b, dig["nid"])
         if sd.get("job") == "Wait" and sd.get("activeCmd") == "False":
             waited = sd
             break
+        if i == 1200:
+            try:
+                asked = _call(b, "jawa/order", actor=handler["sid"], level="giver", giver="TakeToPen", target=dig["sid"])
+            except CouldNotAsk as e:
+                asked = {"given": False, "reason": str(e)[:200]}
         _advance(b, 5)
+    how = "the handler's own rope" if asked is None else "a prioritized rope order (given %s: %s)" % (
+        asked.get("given"), asked.get("reason"))
     if waited is None:
-        S.unmeasured("given_up.rope_wait_keeps_command", "no forced Wait on the loose digger in 6,000 ticks: job %s pen %s"
-                     % (sd.get("job"), sd.get("pen")))
+        S.unmeasured("given_up.rope_wait_keeps_command", "no forced Wait on the loose digger in 9,000 ticks, %s: job %s "
+                     "pen %s" % (how, sd.get("job"), sd.get("pen")))
     else:
         rdrag = _drag(b, dig["nid"], cell[0], cell[1], cell[0], cell[1])
         sd, _ = finish(250)
-        evidence = "dragged during the roper's forced Wait (pen %s): drag %s; end activeCmd %s giveUp %s depth %d of %d" % (
-            waited.get("pen"), rdrag.get("accepted"), sd.get("activeCmd"), sd.get("giveUp"), _depth(b, *cell), cap)
+        evidence = "dragged during the roper's forced Wait (%s; pen %s): drag %s; end activeCmd %s giveUp %s depth %d of " \
+                   "%d" % (how, waited.get("pen"), rdrag.get("accepted"), sd.get("activeCmd"), sd.get("giveUp"),
+                           _depth(b, *cell), cap)
         S.notes["rope_wait"] = evidence
         S.claim("given_up.rope_wait_keeps_command", rdrag.get("accepted") == "True" and sd.get("activeCmd") == "False"
                 and sd.get("giveUp") == "None" and _depth(b, *cell) == cap, evidence)

@@ -13,17 +13,17 @@
   "test_blob": "12e0c904d9cb882a8ba65799d311e5bf9a6a27ea"
  },
  "T_COMMAND_OVER_FORCED_WAIT": {
-  "at": "2026-12-11T06:45:02Z",
+  "at": "2026-12-11T07:40:26Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
-  "last": "METRICS[command_over_forced_wait]: cases_read=2 worst_faults=1 limit=0",
+  "last": "METRICS[command_over_forced_wait]: cases_read=3 worst_faults=1 limit=0",
   "patch": "--- a/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs\n+++ b/src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs\n@@ -264,7 +264,6 @@\n \t\t\t// The player's command replaces what the animal was going to resume, as an ordered job does for a colonist.\n \t\t\t// A job that vanilla suspended into the queue before the command (FollowRoper under a roper's forced Wait)\n \t\t\t// would start at the command's first job boundary and drop it (in-game visit 2, 2 of 10 runs: OtherJob).\n-\t\t\tp.jobs?.ClearQueuedJobs();\n \t\t\tp.jobs?.CheckForJobOverride();\n \t\t\treturn result;\n \t\t}\n",
   "patch_files": [
    "src/RimMandrake/UtilityCreatures/Source/RM_CompUtilityCreature.cs"
   ],
   "patch_sha": "e362940da6e25bbc",
   "rc": 1,
-  "test_blob": "b26a4892362c9d730b542a4d636f7fe3bc7baa5b"
+  "test_blob": "c43cf748a4ffa6ff16c771ef9999e8d83611b2c5"
  },
  "T_COMMAND_THINK_ORDER": {
   "at": "2026-12-10T23:55:56Z",
@@ -39,7 +39,7 @@
   "test_blob": "480afc6c44502cee6cc674d83671f99189467dca"
  },
  "T_DIG_STANDS_BESIDE": {
-  "at": "2026-12-11T06:58:13Z",
+  "at": "2026-12-11T07:40:27Z",
   "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
   "file": "src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
   "last": "METRICS[dig_stands_beside]: cases_read=2 worst_faults=1 limit=0",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "506dca69ed2cf106",
   "rc": 1,
-  "test_blob": "f1d6b547d770942f0c2166e16ba49b9813002f22"
+  "test_blob": "77e8847150471127ced8aa8cf23b01be02ebdacc"
  },
  "T_GIZMO_RULE": {
   "at": "2026-12-06T22:14:00Z",
