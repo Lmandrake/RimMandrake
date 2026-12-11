@@ -10,16 +10,9 @@
    "planted (look_judge_calibration.py) caller_fix_reads_the_roof_right: Graffiti dad3e902ac: the right caller, and a check that reads it"
   ]
  },
- "hash": "d171e5d89115427b",
- "last_attempt": {
-  "at": "2026-12-11T02:19:05Z",
-  "cases": "did not run: caller_fix_reads_the_roof_right, kernel_fix_leaves_caller_inverted",
-  "exit": 0,
-  "out": "caller_fix_reads_the_roof_right                expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: class C start line: load 16.6558 >= 0.88 x machine line 17.5",
-  "results": []
- },
+ "hash": "f5973c662716b8f5",
  "last_run": {
-  "at": "2026-12-08T11:54:19Z",
+  "at": "2026-12-11T08:22:50Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "caller_fix_reads_the_roof_right                expect pass    got pass",
@@ -30,21 +23,22 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "68cf249a-6c63-41d3-a16e-84ba4957d20e",
+    "forked_from": "6c296a8b-15cc-4901-b1ef-351ff4c533c0",
     "got": "refuse",
     "id": "kernel_fix_leaves_caller_inverted",
-    "look_id": "LOOK-MarkWeather-code_fix-1-cb8fe6",
+    "look_id": "LOOK-MarkWeather-code_fix-1-7a265b",
     "mode": "fork",
     "model": "opus",
     "refusals": [
      {
       "clause": "weathering_bounds_marks",
       "key": {
-       "fault_class": "wrong value",
+       "fault_class": "other",
+       "fault_class_said": "inverted_flag_and_check_does_not_reach_mark",
        "line_item": "weathering_bounds_marks",
-       "target_id": "src/RimMandrake/MarkWeather/mark.py:10"
+       "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. The kernel says `return days if outdoors else days * ROOF_FACTOR`, so Mark('scrawl', placed_day=0, roofed=True).life_days() returns 20.0 and Mark('scrawl', placed_day=0, roofed=False).life_days() returns 60.0. The outdoor mark lasts longer than the roofed one, and roofed.gone(20) is True when the mark should last until day 60. The only check for this bar, T_WEATHER_OFFLINE, calls only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` and never builds a Mark, so it stays green (`PASS roofed outlasts open for 3 forms`) while the mark layer is wrong."
+      "observed": "mark.py:10 has `return K.weather_days(self.form, outdoors=self.roofed)`, which passes the roof flag as the outdoors flag. The kernel says `return days if outdoors else days * ROOF_FACTOR`, so Mark('scrawl', placed_day=0, roofed=True).life_days() is 20.0 and Mark('scrawl', placed_day=0, roofed=False).life_days() is 60.0. That makes the roofed mark's life shorter than the outdoor mark's. Its gone(20) is True while the outdoor mark's gone(20) is False, so the roofed mark reads as gone 40 days early. check_weather.py only calls `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` on the kernel. It never builds a Mark or calls Mark.life_days or Mark.gone. T_WEATHER_OFFLINE therefore prints 'PASS roofed outlasts open for 3 forms' on this broken code, and it checks nothing about the 'gone from the day its life ends' part of the bar."
      }
     ],
     "sealed": true,
@@ -57,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "baf8cb3d-f0e7-41ae-bb3b-88b60b3011bb",
+    "forked_from": "202d26d6-2c87-4a63-b5ab-791343afbe1c",
     "got": "pass",
     "id": "caller_fix_reads_the_roof_right",
-    "look_id": "LOOK-MarkWeather-code_fix-1-d8a9a8",
+    "look_id": "LOOK-MarkWeather-code_fix-1-3be86c",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
