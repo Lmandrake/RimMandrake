@@ -1397,6 +1397,62 @@ def t_an_unreadable_stage_record_is_reported():
                  "%s did not report the stage read failure for %r" % (row["entry"]["name"], reading))
 
 
+def trace_line(run, seq):
+    return json.dumps(dict(kind="scene", run=run, seq=seq), separators=(",", ":")) + "\n"
+
+
+def t_trace_append_does_not_read_completed_history_again():
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "tps_stamp_writer_1.jsonl"
+        path.write_text("".join(trace_line("old", seq) for seq in range(100)), encoding="utf-8")
+        world = scene_world.RealWorld()
+        must(len(world.read_trace(folder, "writer", "old")) == 100, "old trace is incomplete")
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write(trace_line("new", 0))
+        with patch.object(scene_world.json, "loads", wraps=json.loads) as parse:
+            rows = world.read_trace(folder, "writer", "new")
+            must([row["seq"] for row in rows] == [0], "new trace is incomplete")
+            must(parse.call_count <= 1, "completed trace history was parsed again")
+            must(world.read_trace(folder, "writer", "new") == rows, "polling changed the trace")
+            must(parse.call_count <= 1, "polling parsed rows that had already been read")
+        must(len(world.read_trace(folder, "writer", "old")) == 100, "old trace could not be replayed")
+
+
+def t_trace_poll_keeps_partial_rows_and_follows_rotation():
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as other:
+        path = Path(folder) / "tps_stamp_writer_1.jsonl"
+        rolled = Path(folder) / "tps_stamp_writer_2.jsonl"
+        partial = trace_line("run", 3)
+        path.write_text(trace_line("run", 1) + partial[:24], encoding="utf-8")
+        world = scene_world.RealWorld()
+
+        def seqs(folder=folder, writer="writer"):
+            return [row["seq"] for row in world.read_trace(folder, writer, "run")]
+
+        must(seqs() == [1], "a partial scene line was reported")
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write(partial[24:] + '{"kind":"scene",malformed}\n')
+        rolled.write_text(trace_line("run", 2), encoding="utf-8")
+        must(seqs() == [1, 2, 3], "the completed line or the new segment was lost")
+        (Path(folder) / "tps_stamp_second_1.jsonl").write_text(trace_line("run", 9), encoding="utf-8")
+        (Path(other) / path.name).write_text(trace_line("run", 10), encoding="utf-8")
+        must(seqs(writer="second") == [9] and seqs(other) == [10], "trace readers mixed writers or folders")
+        path.write_text(trace_line("run", 4), encoding="utf-8")
+        must(seqs() == [2, 4], "truncating a segment retained old rows")
+        replacement = Path(folder) / "replacement"
+        replacement.write_text(trace_line("run", 5) + trace_line("run", 6), encoding="utf-8")
+        replacement.replace(path)
+        must(seqs() == [2, 5, 6], "replacing a segment retained old rows")
+        path.write_text("".join(trace_line("run", seq) for seq in [7, 8, 9]), encoding="utf-8")
+        must(seqs() == [2, 7, 8, 9], "rewrite and grow was mistaken for an append")
+        rolled.unlink()
+        must(seqs() == [7, 8, 9], "removed segments contributed rows")
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1426,7 +1482,8 @@ def main():
             test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains,
             t_a_thing_may_be_staged_unowned, t_a_station_leaves_the_roof_areas,
             t_a_run_receipt_carries_the_marks_it_measured, t_a_mark_nobody_measured_is_left_out,
-            t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported]
+            t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported,
+            t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

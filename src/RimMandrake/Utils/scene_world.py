@@ -322,9 +322,96 @@ def main(argv=None):
     return 2
 
 
+def _scene_trace_row(line):
+    if b'"kind":"scene"' in line:
+        try:
+            row = json.loads(line.decode("utf-8", errors="replace"))
+        except ValueError:
+            return None
+        if (isinstance(row, dict) and row.get("kind") == "scene"
+                and isinstance(row.get("run"), str) and type(row.get("seq")) is int):
+            return row
+    return None
+
+
+class _TraceSegment:
+    """Index complete lines by run, keeping decoded rows for only the current reader."""
+
+    def __init__(self):
+        self.stamp = None
+        self.offset = 0
+        self.anchor = b""
+        self.spans = {}
+        self.run = None
+        self.rows = []
+        self.tail = None
+
+    def read(self, path, run):
+        stat = os.stat(path)
+        stamp = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        changed = self.stamp != stamp
+        if changed or (run != self.run and run in self.spans):
+            with open(path, "rb") as stream:
+                if changed:
+                    self.update(stream, stamp, run)
+                else:
+                    self.select(stream, run)
+        elif run != self.run:
+            self.run = run
+            self.rows = []
+        if self.tail is not None and self.tail["run"] == run:
+            return [*self.rows, self.tail]
+        return self.rows
+
+    def select(self, stream, run):
+        if run == self.run:
+            return
+        self.run = run
+        self.rows = []
+        if run in self.spans:
+            start, end = self.spans[run]
+            stream.seek(start)
+            for line in stream.read(end - start).splitlines():
+                row = _scene_trace_row(line)
+                if row is not None and row["run"] == run:
+                    self.rows.append(row)
+
+    def update(self, stream, stamp, run):
+        if self.stamp is not None:
+            rewritten = stamp[:2] != self.stamp[:2] or stamp[2] <= self.stamp[2]
+            # The writer appends. A replaced tail also detects a truncate-and-grow
+            # between polls, which size by itself would mistake for an append.
+            if not rewritten and self.anchor:
+                stream.seek(self.offset - len(self.anchor))
+                rewritten = stream.read(len(self.anchor)) != self.anchor
+            if rewritten:
+                self.__init__()
+        self.select(stream, run)
+        self.tail = None
+        stream.seek(self.offset)
+        for line in stream:
+            row = _scene_trace_row(line)
+            if not line.endswith(b"\n"):
+                self.tail = row
+                break
+            end = self.offset + len(line)
+            if row is not None:
+                row_run = row["run"]
+                start, _ = self.spans.get(row_run, (self.offset, end))
+                self.spans[row_run] = start, end
+                if row_run == run:
+                    self.rows.append(row)
+            self.offset = end
+            self.anchor = line
+        self.stamp = stamp
+
+
 class RealWorld(object):
     sleep = staticmethod(time.sleep)
     clock = staticmethod(time.time)
+
+    def __init__(self):
+        self._trace_readers = {}
 
     # ---- the driver lock
     def lock_take(self, letter, purpose, with_owner=None):
@@ -562,17 +649,19 @@ class RealWorld(object):
             folder = game_paths.win_to_wsl(folder)
         if not folder or not os.path.isdir(folder):
             raise Fault("COULD_NOT_LOOK", detail="the game's record folder could not be read: %r" % folder)
-        for p in sorted(glob.glob(os.path.join(folder, "tps_*_%s_*.jsonl" % writer))):
-            with open(p, encoding="utf-8", errors="replace") as f:
-                for ln in f:
-                    if '"kind":"scene"' not in ln:
-                        continue
-                    try:
-                        r = json.loads(ln)
-                    except ValueError:
-                        continue                    # a line being written; a lost one shows as a gap in n
-                    if r.get("run") == run:
-                        out.append(r)
+        readers = self._trace_readers.setdefault((folder, writer), {})
+        paths = sorted(glob.glob(os.path.join(folder, "tps_*_%s_*.jsonl" % writer)))
+        for path in readers.keys() - set(paths):
+            del readers[path]
+        for path in paths:
+            segment = readers.get(path)
+            if segment is None:
+                segment = readers[path] = _TraceSegment()
+            try:
+                out.extend(segment.read(path, run))
+            except FileNotFoundError:
+                # Retention can unlink a segment between listing it and opening it.
+                del readers[path]
         return sorted(out, key=lambda r: r["seq"])
 
 
