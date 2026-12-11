@@ -491,8 +491,10 @@ def t_status_and_live_count_read_no_slow_source():
                     rc_s = AP.main(["status"])
                 assert rc_s == 0, buf_s.getvalue()
                 out_s = buf_s.getvalue()
-                lc_line = next((ln for ln in out_s.splitlines() if ln.startswith("MOD LIVE COUNT:")), "")
-                assert lc_line and "2" in lc_line, out_s
+                prefix = "MOD LIVE COUNT:"
+                lc_lines = [line for line in out_s.splitlines() if line.startswith(prefix)]
+                assert len(lc_lines) == 1, out_s
+                assert lc_lines[0][len(prefix):].split(maxsplit=1)[:1] == ["2"], out_s
 
                 buf_lc = io.StringIO()
                 with contextlib.redirect_stdout(buf_lc):
