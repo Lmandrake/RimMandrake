@@ -441,6 +441,27 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   nothing (1,297 of 2,532 held nothing); every reader of an entry reads `.get(iid) or {}`.
   `work_bundle.overlay` does not ask whether the units of an ended, replaced or never-started bundle live (509 such
   units, none live, on both machines, 2026-12-11); test in `selftest_work_bundle.py`.
+- **a-ticket-is-ready-by-one-gate.** `ready_bundles` (the tickets offered to the router) and `decide` (each ticket's row)
+  ask each question of a ticket once, through the same functions: `void_by_system`, `conductor_take`, `lane_offer`,
+  `intake_word`, `route_word`, `check_gate`, `park_gate` (the park, the passed wait, a hold, a run that did not count, an
+  unseen run, a bundle's refusal, the Work-run count, launches that never started) and `chain_gate`. A ticket that a gate
+  parks is in no bundle (test `t_a_ticket_that_decide_parks_is_in_no_bundle`, 120 generated facts of 30 tickets). Where
+  the two old copies gave different answers on one row, `decide`'s answer stands for both: (1) a ticket whose newest run
+  the run records show ended by a cause outside the work: `decide` marks that run void at once and reads `system_wait`,
+  so `ready_bundles` no longer offers it in that tick (it did, and the router planned it for nothing; test
+  `t_a_run_that_ended_by_a_system_cause_is_not_offered_in_the_tick_that_marks_it`); (2) a ticket whose last two launches
+  were refused for the same input (and ran no work): `ready_bundles` left it out, so `decide` read `router_waits` ("the
+  plan has no row for it") for ever; it is now offered, and `decide` stops it at the model with the repeat-refusal rule or
+  launches it when the candidate route differs (test `t_a_ticket_refused_twice_for_one_input_is_offered_and_decide_says_the_rest`).
+  Left as they were, on purpose: a Claude pause (`ready_bundles` offers the ticket because the plan may route it to
+  another provider; `decide` reads `off` only for a Claude start) and a climb conflict (offered with its tried routes;
+  `decide` reads `climb_tried`).
+- **one-function-reads-archmagis-room.** `archmagi_room` is the one reading of a launch's room on Archmagi: the account
+  gate, the machine's load line (an advancing mod's path ticket keeps its own slots under the alarm line), the lane's
+  slots and the clone pool, in that order. A ticket's row, `room` (kind and onboarding bundles) and `free_room` all ask it.
+  `free_room` now reads the account gate too: with Archmagi's account refused the lane no longer tells a free Archmagi slot
+  to `idle_room` (test `t_free_room_reads_the_account_gate`; test `t_archmagi_room_is_one_answer`). Which host takes a
+  launch stays three questions (`workshop_host`, `host_first`, `host_room`), each its own caller's.
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.

@@ -1154,6 +1154,247 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=Non
     return out
 
 
+# ---- the one gate: is a ticket ready (ready_bundles) and what does a row say (_decide) -------------------------------
+# ready_bundles offers the ready tickets to the router and _decide gives each ticket its row; both asked the same
+# questions in two copies. Each question below is asked once, by both (item RIMMANDRAKE_LAUNCH_THE_LIST_DISPATCH_PY_WASTE_
+# FIXES_WHEN, fix 10; boundary design/specs/2026-11-23-list-dispatch/boundary.md, a-ticket-is-ready-by-one-gate).
+
+def void_by_system(att, run, now, *, copy=False):
+    """-> the attempts, with each one whose run the run records say ended by a cause outside the work marked void at
+    `now` (that mark is what makes it not count). copy False marks the stored attempt (the tick's own step), True
+    marks a copy (a reading that must not write the state)."""
+    system = run.get("system") or {}
+    out = []
+    for a in att or []:
+        if not a.get("failed") and not a.get("void") and a.get("unit") in system:
+            a = dict(a) if copy else a
+            a.update(void=system[a["unit"]], void_at=now)
+        out.append(a)
+    return out
+
+
+def conductor_take(it, done, claimed, now):
+    """-> (take, date): a passed wait whose reason names the Conductor gets one take run, unless a WINDOW ACT: note keeps
+    it for the window or a lane run launched since the date was that take (boundary
+    2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run)."""
+    cwu = SC.passed_wait(it, now)       # the date of a passed wait: the shared check owns the reading
+    take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None
+            and not claimed and (it.get("route") or {}).get("who") != "judge"
+            and not any((a.get("at") or 0) >= cwu for a in done))
+    return take, cwu
+
+
+def lane_offer(it, done, claimed):
+    """-> (word, why) of the steward's lane-cause offer on a ticket the steward holds blocked (lane_ticket.py), or
+    (None, None) when it has none or a lease holds it: "offer" (two incidents ended: one Work run between incidents,
+    past the steward's block), "could_not_look", or "blocked"."""
+    lc = it.get("lane_cause")
+    if lc is None or claimed:
+        return None, None
+    return _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
+
+
+def busy_word(run, claimed):
+    """-> "in_bundle", "live" or "claimed" when a run or a lease already works the ticket, else None."""
+    if run.get("bundle"):
+        return "in_bundle"
+    if run.get("live"):
+        return "live"
+    if claimed:
+        return "claimed"
+    return None
+
+
+def intake_word(it, s, run, claimed, *, solo, kind_intake):
+    """-> the word that reads a ticket with no outcome check (and no take, offer or close handoff): "in_bundle", "live",
+    "claimed", "routed", "adopt_refused", "adopt_too_heavy", "adopt", "no_effect" (each holds it), or "judge" or
+    "shape" (each goes on through the gates)."""
+    busy = busy_word(run, claimed)
+    if busy:
+        return busy
+    acc = it.get("accept")
+    ref = s.get("adopt_refused") or {}
+    refused = bool(acc) and ref.get("fp") == [acc, it.get("events")]
+    heavy = bool(acc) and "accept_s" in it and it["accept_s"] is None
+    route = it.get("route")
+    if route and route.get("who") == "judge":
+        return "judge"        # the lane starts the judge (part 2)
+    if route:
+        return "routed"       # routed first: no script is adopted (or said refused) past an open route
+    if (refused or heavy) and it.get("shape_due"):
+        return "shape"        # its script cannot be its check, so a due item gets one from Shape
+    if refused:
+        return "adopt_refused"
+    if heavy:
+        return "adopt_too_heavy"
+    if acc:
+        return "adopt"
+    if it.get("shape_due") or kind_intake or solo:
+        return "shape"
+    return "no_effect"
+
+
+def route_word(it, take, close_handoff):
+    """-> "judge" when an open route asks a judge, "routed" when another open routed part holds the ticket (its answer
+    re-shapes it, list_shape.py), else None."""
+    r = it.get("route")
+    if not r or close_handoff:
+        return None
+    if r.get("who") == "judge":
+        return "judge"
+    return None if take else "routed"
+
+
+def check_gate(cfg, it, s, run):
+    """-> None, or (word, n) for a ticket whose check cannot say fails: "in_bundle" or "live" (a run works it), "pointer"
+    (the runner clone lacks the file the check names), "blind" (the first ticks that the check cannot look), "repair"
+    (n ticks in a row: a Work run repairs the check) or "live_game" (no game runs what the live check reads). Each holds
+    the ticket back from a bundle."""
+    busy = busy_word(run, None)
+    if busy:
+        return busy, None
+    if it.get("pointer_held"):
+        return "pointer", None
+    if waits_for_game(it):
+        return "live_game", None
+    # one item's check that cannot look: blind for its first ticks (a file or an event that lands minutes later clears
+    # it), then a Work run that repairs the check (RELAPSE_MATURATION_FIX_DIED_TWICE)
+    rp = cfg.get("blind_repair_passes", _shipped().get("blind_repair_passes"))
+    n = int(s.get("blind_n") or 0) + 1      # this tick is the n-th in a row
+    if not (isinstance(rp, int) and not isinstance(rp, bool) and rp > 0) or n < rp:
+        return "blind", n
+    return "repair", n
+
+
+def _gate_refusal(decision, why, **kw):
+    return dict(decision=decision, why=why, **kw)
+
+
+def park_gate(cfg, iid, it, s, att, run, done, now, *, bound, shape, judge, offer, take, solo, close_fix):
+    """-> (refusal, look, work, tail): the gates between a ticket's check and its launch, in the order that the lane applies
+    them. refusal: None, or {"decision", "why"} with "stop" ({"smallest", "reason", "unit"}: the row needs the
+    Conductor) or "never" (a launch that never started waits; the row tells it once). look: a passed wait gets its second
+    look. work: the Work runs that count against max_runs_per_item. tail: the launches in a row that never started. `bound`: the router's plan binds the lane
+    (an order to another provider parks only for a Claude starter that the plan did not route). Pure."""
+    max_runs = int(cfg.get("max_runs_per_item", 2))
+    max_never = int(cfg.get("max_never_started", 2))
+    # the park: start_check, the one answer of every launcher (design/specs/2026-11-30-one-start-check). Two passes stay
+    # the tick's own: an aged block with no end goes to Shape (block_stale), and the steward's lane-cause offer (offer)
+    # works a ticket past the steward's block; a dated wait ahead still parks either
+    pk = SC.check_facts(it, now)
+    if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
+        pk = SC.check_facts(dict(it, blocked=False), now)
+    if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
+        if not bound:
+            return _gate_refusal("ordered", pk.why), False, [], 0
+        # router.binds: re-check non-provider parks for its ordered provider; if ready, it groups into its bundle and
+        # asks the router once for that bundle
+        pk = SC.check_facts(it, now, starter=it.get("provider"))
+        if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
+            pk = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
+    if pk is not None and pk.kind == "waits_on":
+        return _gate_refusal("waits_on", "it waits on the open item(s) %s" % ", ".join(pk.on)), False, [], 0
+    if pk is not None and pk.kind == "blocked":
+        return _gate_refusal("blocked", "the item is blocked: %s" % (pk.reason or "no reason given")), False, [], 0
+    if pk is not None and pk.kind == "waiting":
+        return _gate_refusal("waiting", ("it waits until %s: %s" % (pac(pk.until), pk.reason or "no reason given"))
+                             if pk.until else pk.why), False, [], 0
+    wu = SC.passed_wait(it, now)        # pk above parks a wait still ahead or unreadable: this one has passed
+    # a wait that passed on a lane item: one second look, unless a lane run launched since the date was that look
+    since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
+    look = bool(wu) and not shape and bool(it.get("second_look")) and not since
+    if wu and not look and not take and not since and not shape:
+        # a due item with no check goes on to Shape: that is the second look (a wait ahead parked above)
+        return _gate_refusal(
+            "reshape", "its wait to %s passed and the check still fails; it is an old item that nobody named, and a "
+                       "date never launches old work: name it (`rimflow shape %s --enter`) for a second look"
+                       % (pac(wu), iid)), look, [], 0
+    if it.get("held"):
+        return _gate_refusal("held", it["held"]), look, [], 0
+    if att and att[-1].get("void") and now < (att[-1].get("void_at") or 0) + SYSTEM_WAIT_S:
+        return _gate_refusal("system_wait", "run %s did not count: %s; the next launch from %s" % (
+            att[-1].get("unit"), _one(att[-1]["void"], 200), pac(att[-1]["void_at"] + SYSTEM_WAIT_S))), look, [], 0
+    # A split written by a party that is no run of this item (an answered route, a hand shape) starts the count again
+    # (boundary a-reshape-by-another-party-starts-the-run-count-again); the item's own run never does.
+    sat = it.get("shape_at")
+    own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
+    fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
+    # Historical large Shape attempts ended before Work and did not spend a Work attempt.
+    # a chain take run judged the chain; it is no Work run (boundary a-ticket-at-the-chain-stop-gets-one-take-run)
+    work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
+            and a.get("kind") != "chain_take"]
+    if judge:   # a judge counts only judge runs: the Work run that routed the part to a judge did its act by routing
+        work = [a for a in fresh if a.get("kind") == "judge"]
+    if done and done[-1].get("unit") not in (run.get("ended") or []):
+        return _gate_refusal("unseen", "run %s is neither live nor seen ended in the run records; no second launch"
+                             % done[-1].get("unit")), look, work, 0
+    refused = run.get("bundle_refused")
+    if refused and work and not solo and not close_fix:     # the old path while the work bundle shadows its refusals
+        if refused.get("classified"):
+            return _gate_refusal("stopped", "work bundle %s recorded its refusal: %s" % (
+                refused["id"], _one(refused["why"], 300))), look, work, 0
+        return _gate_refusal(
+            "stopped", "work bundle %s refused it: %s" % (refused.get("id"), _one(refused.get("why"), 300)),
+            stop=dict(smallest="read the refusal on %s, then act on its reason: drop it, re-home it, or "
+                               "`list_dispatch.py clear %s --why ...` for one more run" % (iid, iid),
+                      reason=None, unit=None)), look, work, 0
+    if work and not offer and not close_fix and not take and not solo:
+        # An offer's new incident is its own reason to run; close_fix is set ONLY when the closing run has already
+        # ended and counts only close-fix runs
+        last = work[-1]
+        if len(work) >= max_runs:
+            return _gate_refusal(
+                "stopped", "%d Work runs (%s) ended and the check still fails; %d is the most" % (
+                    len(work), ", ".join(str(a.get("unit")) for a in work), max_runs),
+                stop=dict(smallest="read the runs' notes on %s, then do the rest by hand, put a wait on it, drop it, or "
+                                   "`list_dispatch.py clear %s --why ...` for one more run" % (iid, iid),
+                          reason="fix-unknown", unit=last.get("unit"))), look, work, 0
+        if last is done[-1] and not last.get("next") and not look and not run.get("bundle_resume"):
+            return _gate_refusal(
+                "stopped", "run %s ended with no LEFT OPEN: note (no next act of its own) and no wait, and the check "
+                           "still fails or is missing" % last.get("unit"),
+                stop=dict(smallest="read run %s's note on %s, then do the rest by hand, put a wait on it, drop it, or "
+                                   "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid),
+                          reason="fix-unknown", unit=last.get("unit"))), look, work, 0
+    tail = 0
+    for a in reversed(att):
+        if not a.get("failed"):
+            break
+        tail += 1
+    never = FC.of_launch(att[-1].get("failed")) if tail else None
+    form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
+    rep_early = _repeat_refusal(att) if tail >= max_never else None
+    if rep_early and att[-1].get("input_fp") is not None and att[-1]["input_fp"][3] != it.get("events"):
+        rep_early = None
+    if tail >= max_never and not form and not rep_early and not never.counts:     # it ran no work: it waits and says so, once
+        due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
+        if now < due:
+            return _gate_refusal(
+                "system_wait", "%d launches in a row never started (%s: %s); the next from %s" % (
+                    tail, never.word, _one(never.why, 200), pac(due)),
+                never=dict(unit=att[-1].get("unit"))), look, work, 0
+    elif tail >= max_never and (form or never.counts):
+        return _gate_refusal(
+            "stopped", "%d launches in a row never started; the last: %s" % (tail, _one(att[-1].get("failed"), 200)),
+            stop=dict(smallest="clear the cause the launch names, then `list_dispatch.py clear %s --why ...`" % iid,
+                      reason="launch-failed", unit=att[-1].get("unit"))), look, work, 0
+    return None, look, work, tail
+
+
+def chain_gate(cfg, it, s, done, claimed):
+    """-> (word, grant, took): a ticket at the chain limit: "under" (below it), "grant" (a hand's clear grants one run
+    past it), "take" (one chain take run judges the chain) or "stop" (it waits for a hand)."""
+    if int(it.get("depth") or 0) < int(cfg.get("max_chain_depth", 2)):
+        return "under", None, None
+    grant = chain_grant(s, done)
+    took = chain_taken(s)
+    if grant:
+        return "grant", grant, took
+    if cfg.get("chain_take") and not took and not it.get("chain_taken_above") and not claimed:
+        return "take", None, took      # boundary a-ticket-at-the-chain-stop-gets-one-take-run
+    return "stop", None, took
+
+
 def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
     """Group the tick's ready routable tickets into work bundles FIRST, before asking the router.
     -> (bundles, held_map, member_to_bundle, bundle_keys).
@@ -1181,8 +1422,6 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
     runs = facts_u.get("runs") or {}
     paused = facts_u.get("paused")
     sti = (st or {}).get("items") or {}
-    max_runs = int(cfg.get("max_runs_per_item", 2))
-    max_never = int(cfg.get("max_never_started", 2))
     codex_held = set(codex_held or ())
 
     held_map = {}
@@ -1197,10 +1436,9 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         if it.get("state") in CLOSED:
             continue
         s = sti.get(iid) or {}
-        att = s.get("attempts") or []
         run = runs.get(iid) or {}
-        done = [a for a in att if not a.get("failed") and not a.get("void")
-                and a.get("unit") not in (run.get("system") or {})]
+        att = void_by_system(s.get("attempts") or [], run, now, copy=True)   # the row's own reading of a run that did not count
+        done = spent(att)
         handoff = (facts_u.get("bundle_handoffs") or {}).get(iid)
         recovery = bundle_recovery(handoff, att, run, it)
         solo = recovery is not None
@@ -1222,113 +1460,43 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         claimed = it.get("claimed") if not att else None
         kind = it.get("kind_bundle")
         kind_intake = bool(kind and not it.get("effect"))
-        shape = judge = live_game = repair = offer = False
-        cwu = SC.passed_wait(it, now)       # the date of a passed wait: the shared check owns the reading
-        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None
-                and not claimed and (it.get("route") or {}).get("who") != "judge"
-                and not any((a.get("at") or 0) >= cwu for a in done))
+        shape = judge = offer = False
+        take, _cwu = conductor_take(it, done, claimed, now)
         take = take or dline
-        lc = it.get("lane_cause")
-        if lc is not None and not claimed:
-            word, _ = _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
-            if word == "offer":
-                offer = True
-            else:
-                continue
+        lword, _lwhy = lane_offer(it, done, claimed)
+        if lword == "offer":
+            offer = True
+        elif lword is not None:
+            continue
         if not it.get("effect") and not offer and not take and not close_handoff:
-            if run.get("bundle") or run.get("live") or claimed:
-                continue
-            acc = it.get("accept")
-            ref = s.get("adopt_refused") or {}
-            refused = bool(acc) and ref.get("fp") == [acc, it.get("events")]
-            heavy = bool(acc) and "accept_s" in it and it["accept_s"] is None
-            if it.get("route") and it["route"].get("who") == "judge":
+            iw = intake_word(it, s, run, claimed, solo=solo, kind_intake=kind_intake)
+            if iw == "judge":
                 judge = True
-            elif it.get("route"):
-                continue
-            elif (refused or heavy) and it.get("shape_due"):
-                shape = True
-            elif refused or heavy or acc:
-                continue
-            elif it.get("shape_due") or kind_intake or solo:
+            elif iw == "shape":
                 shape = True
             else:
                 continue
-        if it.get("route") and it["route"].get("who") == "judge" and not close_handoff:
+        rw = route_word(it, take, close_handoff)
+        if rw == "judge":
             judge = True
-        elif it.get("route") and not take and not close_handoff:
+        elif rw == "routed":
             continue
         verdict = it.get("verdict")
         if not shape and not judge and (verdict == "holds" or (close_handoff and not it.get("effect"))):
             continue
-        if not shape and not judge and not offer and not take and verdict != "fails":
-            if run.get("bundle") or run.get("live"):
-                continue
-            if not waits_for_game(it):
-                rp = cfg.get("blind_repair_passes", _shipped().get("blind_repair_passes"))
-                n = int(s.get("blind_n") or 0) + 1
-                if not (isinstance(rp, int) and not isinstance(rp, bool) and rp > 0) or n < rp:
-                    continue
-                repair = n
-            else:
-                live_game = True
-        if run.get("bundle") or run.get("live") or claimed:
+        if not shape and not judge and not offer and not take and verdict != "fails" and check_gate(cfg, it, s, run):
             continue
-        pk = SC.check_facts(it, now)
-        if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
-            pk = SC.check_facts(dict(it, blocked=False), now)
-        if pk is not None and pk.kind == "ordered":
-            pk = SC.check_facts(it, now, starter=it.get("provider"))
-            if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
-                pk = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
-        if pk is not None:
+        if busy_word(run, claimed):
             continue
-        wu = SC.passed_wait(it, now)        # pk above parks a wait still ahead or unreadable: this one has passed
-        since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
-        look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
-        if wu and not look and not take and not (since and wu <= now):
-            if not shape:
-                continue
-        if it.get("held"):
+        refusal, look, _work, _tail = park_gate(cfg, iid, it, s, att, run, done, now, bound=True, shape=shape, judge=judge,
+                                         offer=offer, take=take, solo=solo, close_fix=None)
+        if refusal:
             continue
-        if att and att[-1].get("void") and now < (att[-1].get("void_at") or 0) + SYSTEM_WAIT_S:
+        if judge and (it.get("judge") or {}).get("live"):
             continue
-        sat = it.get("shape_at")
-        own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
-        fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
-        work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
-                and a.get("kind") != "chain_take"]
-        if done and done[-1].get("unit") not in (run.get("ended") or []):
+        if chain_gate(cfg, it, s, done, claimed)[0] not in ("under", "grant"):
             continue
-        if run.get("bundle_refused") and work and not solo:
-            continue
-        if work and not offer and not take and not solo:
-            if len(work) >= max_runs:
-                continue
-            if work[-1] is done[-1] and not work[-1].get("next") and not look and not run.get("bundle_resume"):
-                continue
-        tail = 0
-        for a in reversed(att):
-            if not a.get("failed"):
-                break
-            tail += 1
-        never = FC.of_launch(att[-1].get("failed")) if tail else None
-        form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
-        rep_ref = _repeat_refusal(att) if tail >= max_never else None
-        if rep_ref and att[-1].get("input_fp") is not None and att[-1]["input_fp"][3] != it.get("events"):
-            rep_ref = None
-        if tail >= max_never and not form and not rep_ref and not never.counts:
-            due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
-            if now < due:
-                continue
-        elif tail >= max_never:
-            continue
-        if (judge and (it.get("judge") or {}).get("live")) or live_game:
-            continue
-        if int(it.get("depth") or 0) >= int(cfg.get("max_chain_depth", 2)):
-            if not chain_grant(s, done):
-                continue
-        if judge or repair or take or solo or offer or dline:
+        if judge or take or solo or offer or dline:
             continue
         only_home = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))
         gated = dict(it, needs="archmagi (%s)" % only_home) if only_home else it
@@ -1991,9 +2159,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         s = sti.get(iid) or {}
         att = s.get("attempts") or []
         run = runs.get(iid) or {}
-        for a in att:
-            if not a.get("failed") and not a.get("void") and a.get("unit") in (run.get("system") or {}):
-                a.update(void=run["system"][a["unit"]], void_at=now)
+        void_by_system(att, run, now)
         done = spent(att)
         handoff = (facts.get("bundle_handoffs") or {}).get(iid)
         recovery = bundle_recovery(handoff, att, run, it)
@@ -2092,64 +2258,58 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         # a passed wait whose reason names the Conductor: one take run under the Evidence-for-Ask rule, unless a WINDOW
         # ACT: note keeps it for the window or a lane run launched since the date (boundary
         # 2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run)
-        cwu = it.get("wait_until")
-        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None and cwu <= now
-                and not claimed and (it.get("route") or {}).get("who") != "judge"
-                and not any((a.get("at") or 0) >= cwu for a in done))
+        take, cwu = conductor_take(it, done, claimed, now)
         take = take or dline     # like a take run, an open direct line launches with no check, past every gate below
         lc = it.get("lane_cause")       # a lane-cause ticket the steward holds blocked (lane_ticket.py): it has no check
-        if lc is not None and not claimed:
-            word, lwhy = _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
-            if word == "offer":
-                offer = True        # two incidents ended: one Work run between incidents, past the steward's block
-            elif word == "could_not_look":
-                put("blind", "the incident record of its lane cause could not be read (%s); nothing launches it" % lwhy)
-                continue
-            else:
-                put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
-                continue
+        word, lwhy = lane_offer(it, done, claimed)
+        if word == "offer":
+            offer = True        # two incidents ended: one Work run between incidents, past the steward's block
+        elif word == "could_not_look":
+            put("blind", "the incident record of its lane cause could not be read (%s); nothing launches it" % lwhy)
+            continue
+        elif word is not None:
+            put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
+            continue
         if not it.get("effect") and not offer and not take and not close_handoff:
             acc = it.get("accept")
-            if run.get("bundle"):
+            ref = s.get("adopt_refused") or {}
+            iw = intake_word(it, s, run, claimed, solo=solo, kind_intake=kind_intake)
+            if iw == "in_bundle":
                 put("in_bundle", "its live work bundle %s owns intake" % run["bundle"])
                 continue
-            if run.get("live"):
+            if iw == "live":
                 put("live", "%s is live on it and owns intake" % ", ".join(run["live"]))
                 continue
-            if claimed:
+            if iw == "claimed":
                 put("claimed", "%s; the holder works it, so its check is not attached" % claimed)
                 continue
-            ref = s.get("adopt_refused") or {}
-            refused = bool(acc) and ref.get("fp") == [acc, it.get("events")]
-            heavy = bool(acc) and "accept_s" in it and it["accept_s"] is None
-            if it.get("route") and it["route"].get("who") == "judge":
+            if iw == "judge":
                 judge = True        # the lane starts the judge (part 2): it goes on through the gates below
-            elif it.get("route"):     # routed first: no script is adopted (or said refused) past an open route
+            elif iw == "routed":     # routed first: no script is adopted (or said refused) past an open route
                 r = it["route"]
                 put("routed", "routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
-            elif (refused or heavy) and it.get("shape_due"):
+            elif iw == "shape":
                 shape = True        # its script cannot be its check, so a due item gets one from Shape
-            elif refused:
+            elif iw == "adopt_refused":
                 put("adopt_refused", "attaching %s was refused: %s" % (acc, _one(ref.get("why"), 200)))
-            elif heavy:
+            elif iw == "adopt_too_heavy":
                 put("adopt_too_heavy", "its ## verify runs %s: %s; a check runs on every beat of two timers, so it is "
                                        "not attached (a Work run can give it a lighter check after `rimflow "
                                        "shape %s --enter`)"
                     % (acc, it.get("accept_why") or "it did not end inside %ss" % cfg.get(
                         "max_adopt_check_s", _shipped().get("max_adopt_check_s")), iid))
-            elif acc:
+            elif iw == "adopt":
                 put("adopt", "no outcome check; its ## verify runs %s, attached as its check this tick" % acc)
                 row["accept"] = acc
-            elif it.get("shape_due") or kind_intake or solo:
-                shape = True
             else:
                 put("no_effect", "the item carries no outcome check and is not due for intake: %s"
                     % (it.get("shape_why") or "not named"))
             if not shape and not judge:
                 continue
-        if it.get("route") and it["route"].get("who") == "judge" and not close_handoff:
+        rw = route_word(it, take, close_handoff)
+        if rw == "judge":
             judge = True
-        elif it.get("route") and not take and not close_handoff:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
+        elif rw == "routed":     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
             r = it["route"]
             put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
             continue
@@ -2271,29 +2431,26 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 close_fix = ref.get("why")
                 close_cause = cause
         if not shape and not judge and not offer and not take and verdict != "fails" and not close_fix:
-            if run.get("bundle") or run.get("live"):    # a live run on it holds nothing back: say so, not blind
-                put("in_bundle" if run.get("bundle") else "live", "its check is unmeasured (%s), but %s works it"
+            cw, cn = check_gate(cfg, it, s, run)
+            if cw in ("in_bundle", "live"):    # a live run on it holds nothing back: say so, not blind
+                put(cw, "its check is unmeasured (%s), but %s works it"
                     % (_one(it.get("out") or verdict, 120), "the live work bundle %s" % run["bundle"]
                        if run.get("bundle") else ", ".join(run["live"])))
                 continue
-            ph = it.get("pointer_held")
-            if ph:      # the check is sound; the runner clone runs the pointer's code, which lacks the file it names
+            if cw == "pointer":      # the check is sound; the runner clone runs the pointer's code, which lacks the file it names
+                ph = it["pointer_held"]
                 put("system_wait", "its check names %s, which this runner clone holds absent at the last-verified "
                     "pointer %s (code the tip check has not passed yet): it reads again when the pointer passes it, "
                     "not a fault of the check" % (ph.get("path"), str(ph.get("pointer") or "unknown")[:10]))
                 continue
-            if not waits_for_game(it):
-                # one item's check that cannot look: blind for its first ticks (a file or an event that lands minutes
-                # later clears it), then a Work run that repairs the check (RELAPSE_MATURATION_FIX_DIED_TWICE)
+            if cw == "live_game":
+                live_game = True    # its live check cannot look: no game runs what it reads. A free game takes the work
+            else:
                 row["check_blind"] = True       # tick() counts the item's streak of these rows (blind_n)
-                rp = cfg.get("blind_repair_passes", _shipped().get("blind_repair_passes"))
-                n = int(s.get("blind_n") or 0) + 1      # this tick is the n-th in a row
-                if not (isinstance(rp, int) and not isinstance(rp, bool) and rp > 0) or n < rp:
+                if cw == "blind":
                     put("blind", "the check is unmeasured: %s" % _one(it.get("out") or verdict, 200))
                     continue
-                repair = n
-            else:
-                live_game = True    # its live check cannot look: no game runs what it reads. A free game takes the work
+                repair = cn
         jf = (it.get("judge") or {}) if judge else {}
         if judge:
             row["judge"] = True     # work_bundle.group never folds a judge row into a bundle: a judge is its own run
@@ -2329,129 +2486,24 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             hwhy = router_held[iid]
             put("gemini_waits" if hwhy == CL.DESKTOP_TAKE_WHY else "router_waits", hwhy)
             continue
-        # the park: start_check, the one answer of every launcher (design/specs/2026-11-30-one-start-check). Two
-        # passes stay the tick's own: an aged block with no end goes to Shape (block_stale), and the steward's
-        # lane-cause offer (offer) works a ticket past the steward's block; a dated wait ahead still parks either
-        pk = SC.check_facts(it, now)
-        if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
-            pk = SC.check_facts(dict(it, blocked=False), now)
-        if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
-            routes = facts.get("router_routes")
-            if routes is not None and CL.dispatch_owned(iid, it):
-                # a Stage 3 build is the mod pipeline's (maturation_dispatch sends it past the mod's gates): the lane
-                # never starts one, bound or not; bound, its wait is the plan's text (lane_hold)
-                put("ordered", lane_hold(iid, it))
-                continue
-            if routes is not None:
-                # router.binds: re-check non-provider parks for its ordered provider; if ready, it groups into its
-                # bundle and asks the router once for that bundle below.
-                pk2 = SC.check_facts(it, now, starter=it.get("provider"))
-                if pk2 is not None and pk2.kind == "blocked" and (it.get("block_stale") or offer):
-                    pk2 = SC.check_facts(dict(it, blocked=False), now, starter=it.get("provider"))
-                pk = pk2
+        routes = facts.get("router_routes")
+        refusal, look, work, tail = park_gate(cfg, iid, it, s, att, run, done, now, bound=routes is not None, shape=shape,
+                                        judge=judge, offer=offer, take=take, solo=solo, close_fix=close_fix)
+        if refusal:
+            if refusal.get("stop"):
+                stop(refusal["why"], refusal["stop"]["smallest"], reason=refusal["stop"]["reason"],
+                     unit=refusal["stop"]["unit"])
             else:
-                put("ordered", pk.why)
-                continue
-        if pk is not None and pk.kind == "waits_on":
-            put("waits_on", "it waits on the open item(s) %s" % ", ".join(pk.on))
+                put(refusal["decision"], refusal["why"])
+                if refusal.get("never"):
+                    fp = ["never", it.get("events")]
+                    if s.get("told_never") != fp:
+                        row["need"] = _need(iid, it, refusal["why"], "clear the cause the launch names")
+                        row["told_key"], row["told_fp"] = "told_never", fp
+                        if shape:
+                            row["shape_failure"] = ("launch-failed", refusal["never"]["unit"])
             continue
-        if pk is not None and pk.kind == "blocked":
-            put("blocked", "the item is blocked: %s" % (pk.reason or "no reason given"))
-            continue
-        if pk is not None and pk.kind == "waiting":
-            put("waiting", ("it waits until %s: %s" % (pac(pk.until), pk.reason or "no reason given")) if pk.until
-                else pk.why)
-            continue
-        wu = it.get("wait_until")
-        # a wait that passed on a lane item: one second look, unless a lane run launched since the date was that look
-        since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
-        look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
-        if wu and not look and not take and not (since and wu <= now):
-            if not shape:     # a due item with no check goes on to Shape: that is the second look (a wait ahead parked above)
-                put("reshape", "its wait to %s passed and the check still fails; it is an old item that nobody named, and a "
-                               "date never launches old work: name it (`rimflow shape %s --enter`) for a second look"
-                    % (pac(wu), iid))
-            if not shape:
-                continue
-        if it.get("held"):
-            put("held", it["held"])
-            continue
-        if att and att[-1].get("void") and now < (att[-1].get("void_at") or 0) + SYSTEM_WAIT_S:
-            put("system_wait", "run %s did not count: %s; the next launch from %s" % (
-                att[-1].get("unit"), _one(att[-1]["void"], 200), pac(att[-1]["void_at"] + SYSTEM_WAIT_S)))
-            continue
-        # A split written by a party that is no run of this item (an answered route, a hand shape) starts the count again
-        # (boundary a-reshape-by-another-party-starts-the-run-count-again); the item's own run never does.
-        sat = it.get("shape_at")
-        own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
-        fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
-        # Historical large Shape attempts ended before Work and did not spend a Work attempt.
-        # a chain take run judged the chain; it is no Work run (boundary a-ticket-at-the-chain-stop-gets-one-take-run)
-        work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
-                and a.get("kind") != "chain_take"]
-        if judge:   # a judge counts only judge runs: the Work run that routed the part to a judge did its act by routing
-            work = [a for a in fresh if a.get("kind") == "judge"]
-        if done:
-            last = done[-1]
-            if last.get("unit") not in (run.get("ended") or []):
-                put("unseen", "run %s is neither live nor seen ended in the run records; no second launch" % last.get("unit"))
-                continue
-        refused = run.get("bundle_refused")
-        if refused and work and not solo and not close_fix:     # the old path while the work bundle shadows its refusals
-            if refused.get("classified"):
-                put("stopped", "work bundle %s recorded its refusal: %s" % (
-                    refused["id"], _one(refused["why"], 300)))
-                continue
-            stop("work bundle %s refused it: %s" % (refused.get("id"), _one(refused.get("why"), 300)),
-                 "read the refusal on %s, then act on its reason: drop it, re-home it, or `list_dispatch.py clear %s --why "
-                 "...` for one more run" % (iid, iid))
-            continue
-        if work and not offer and not close_fix and not take and not solo:
-            # An offer's new incident is its own reason to run; close_fix is set ONLY when the closing run has already
-            # ended and counts only close-fix runs (above)
-            last = work[-1]
-            if len(work) >= max_runs:
-                stop("%d Work runs (%s) ended and the check still fails; %d is the most" % (
-                    len(work), ", ".join(str(a.get("unit")) for a in work), max_runs),
-                    "read the runs' notes on %s, then do the rest by hand, put a wait on it, drop it, or "
-                    "`list_dispatch.py clear %s --why ...` for one more run" % (iid, iid),
-                    reason="fix-unknown", unit=last.get("unit"))
-                continue
-            if last is done[-1] and not last.get("next") and not look and not run.get("bundle_resume"):
-                stop("run %s ended with no LEFT OPEN: note (no next act of its own) and no wait, and the check still "
-                     "fails or is missing" % last.get("unit"),
-                     "read run %s's note on %s, then do the rest by hand, put a wait on it, drop it, or "
-                     "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid),
-                     reason="fix-unknown", unit=last.get("unit"))
-                continue
-        tail = 0
-        for a in reversed(att):
-            if not a.get("failed"):
-                break
-            tail += 1
-        never = FC.of_launch(att[-1].get("failed")) if tail else None
-        form = bool(tail) and FORM_HEAD in str(att[-1].get("failed"))
-        rep_early = _repeat_refusal(att) if tail >= max_never else None
-        if rep_early and att[-1].get("input_fp") is not None and att[-1]["input_fp"][3] != it.get("events"):
-            rep_early = None
-        if tail >= max_never and not form and not rep_early and not never.counts:     # it ran no work: it waits and says so, once
-            due = (att[-1].get("at") or 0) + SYSTEM_WAIT_S
-            if now < due:
-                why = "%d launches in a row never started (%s: %s); the next from %s" % (
-                    tail, never.word, _one(never.why, 200), pac(due))
-                put("system_wait", why)
-                fp = ["never", it.get("events")]
-                if s.get("told_never") != fp:
-                    row["need"] = _need(iid, it, why, "clear the cause the launch names")
-                    row["told_key"], row["told_fp"] = "told_never", fp
-                    if shape:
-                        row["shape_failure"] = ("launch-failed", att[-1].get("unit"))
-                continue
-        elif tail >= max_never and (form or never.counts):
-            stop("%d launches in a row never started; the last: %s" % (tail, _one(att[-1].get("failed"), 200)),
-                 "clear the cause the launch names, then `list_dispatch.py clear %s --why ...`" % iid,
-                 reason="launch-failed", unit=att[-1].get("unit"))
-            continue
+        wu = SC.passed_wait(it, now)
         game = None
         # a judge on captures, or a live check that no game could feed, takes a free game (CLAUDE.md, The bridge is
         # passed through one file: a stage that reads "needs the live game" while a game is free is a pipeline defect)
@@ -2470,14 +2522,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                                     else str(g.get("line") or g.get("game")) for g in games) or "no game on this machine"))
                 continue
             game = free[0]["game"]
-        grant = None
         ctake = False   # a chain take run: one Opus run judges a ticket at the chain limit (chain_take_brief_text)
-        if int(it.get("depth") or 0) >= int(cfg.get("max_chain_depth", 2)):
-            grant = chain_grant(s, done)
-            took = chain_taken(s)
-            if not grant and cfg.get("chain_take") and not took and not it.get("chain_taken_above") and not claimed:
+        cword, grant, took = chain_gate(cfg, it, s, done, claimed)
+        if cword != "under":
+            if cword == "take":
                 ctake, game = True, None    # boundary a-ticket-at-the-chain-stop-gets-one-take-run
-            elif not grant:
+            elif cword == "stop":
                 spent_by = (s.get("cleared") or [{}])[-1].get("at")
                 put("chain_stop", "its chain of causes already holds %s lane runs; %s is the most%s%s" % (
                     it.get("depth"), cfg.get("max_chain_depth", 2),
@@ -2603,42 +2653,21 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("launch", "joins the bundle of %s" % hs)
             launches.append(iid)
             continue
-        over, owhy, ocnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
+        # a host with room first (boundary a-ready-ticket-goes-to-a-host-with-room-first); Archmagi takes the rest
+        arch = archmagi_room(cfg, facts, account=account, live_total=live_total, new=live_total - live0,
+                             clone_exists=bool(it.get("clone_exists")), mod_path=it.get("mod_path"), host=host)
+        ocnl, path_pass = arch["load_cnl"], arch["path_pass"]
         if ocnl:
             row["load_could_not_look"] = ocnl
-        path_pass = None    # an-advancing-mod-path-ticket-starts-at-the-load-line: its own slots, under the alarm line
-        if over and not host and it.get("mod_path"):
-            pok, pwhy = path_room(cfg, facts.get("load"), facts.get("cores"), live_total)
-            if pok:
-                over, path_pass = False, "%s (%s)" % (pwhy, _one(it["mod_path"], 160))
-            else:
-                owhy = "%s; on the path of an advancing mod (%s), but %s" % (owhy, _one(it["mod_path"], 160), pwhy)
-        # a host with room first (boundary a-ready-ticket-goes-to-a-host-with-room-first); Archmagi takes the rest
-        if host:
-            free, full = True, None
-        elif path_pass:
-            free, full = True, None
-        elif over:
-            free, full = False, owhy
-        else:
-            free, full = slot_free(cfg, live_total, live_total - live0, facts.get("load"),
-                                   recent=0 if recent is None else recent.value if recent.ok else None)
-            if not free and recent is not None and not recent.ok:
-                full += " (%s)" % recent
-        if not free:
-            if not host and over:
-                put("machine_load", climb_prefix + owhy + "; nothing launches on this machine" + (
-                    "; no host has room: " + hwhy if cfg.get("hosts") else ""))
-                continue
-            if not host:
-                put("slots_full", climb_prefix + full + ("; no host has room: " + hwhy if cfg.get("hosts") else ""))
-                if cfg.get("load_line") and (facts.get("load") is None or (recent is not None and not recent.ok)):
-                    # no spare room was counted only because a reading could not be made, not because the room is used
-                    row["could_not_look"] = ("the load average could not be read" if facts.get("load") is None
-                                             else recent.cause)
-                continue
-        if not it.get("clone_exists") and not host and pool_of(facts):     # Archmagi's pool: a host run makes its clone there
-            put("pool_full", climb_prefix + pool_of(facts))
+        if arch["gate"] in ("machine_load", "slots_full"):
+            put(arch["gate"], climb_prefix + arch["why"]
+                + ("; nothing launches on this machine" if arch["gate"] == "machine_load" else "")
+                + ("; no host has room: " + hwhy if cfg.get("hosts") else ""))
+            if arch["cnl"]:
+                row["could_not_look"] = arch["cnl"]
+            continue
+        if arch["gate"] == "pool_full":
+            put("pool_full", climb_prefix + arch["why"])
             continue
         climb_effort = None
         if cs["pending"] and cs["pending"]["provider"] == "claude" and not (judge or ctake or dline or solo or close_fix):
@@ -2848,18 +2877,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if host:
                 placed[host] = placed.get(host, 0) + 1
                 return host, None
-            if not account[0]:
-                return None, account[1] or "the account gate holds launches"
-            over, owhy, _cnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
-            no_host = ("; no host has room: " + hwhy) if hwhy else ""
-            if over:
-                return None, owhy + no_host
-            free, full = slot_free(cfg, room_st["live_total"], room_st["live_total"] - live0, facts.get("load"),
-                                   recent=0 if recent is None else recent.value if recent.ok else None)
-            if not free:
-                return None, full + no_host
-            if not clone_exists and pool_of(facts):
-                return None, pool_of(facts)
+            arch = archmagi_room(cfg, facts, account=account, live_total=room_st["live_total"],
+                                 new=room_st["live_total"] - live0, clone_exists=clone_exists)
+            if arch["gate"] in ("machine_load", "slots_full"):
+                return None, arch["why"] + (("; no host has room: " + hwhy) if hwhy else "")
+            if arch["gate"]:
+                return None, arch["why"]
             room_st["live_total"] += 1
             return "", None
         if kind_ready:
@@ -5905,7 +5928,8 @@ def _tick(cfg, apply, fx=None, now=None, only=None):
         ir = st.get("idle_room")
         if apply and not only:
             ir, tell = idle_room(st.get("idle_room"), rows, launches, cfg, facts,
-                                 {i: (v or {}).get("ready_at", now) for i, v in (st.get("items") or {}).items()}, now)
+                                 {i: (v or {}).get("ready_at", now) for i, v in (st.get("items") or {}).items()}, now,
+                                 account=account)
             st["idle_room"] = ir
             if tell:
                 try:
@@ -5998,7 +6022,49 @@ IDLE_GATES = ("slots_full", "bundle_hold", "machine_load", "pool_full")
 IDLE_ALARM_S = 1800
 
 
-def free_room(cfg, facts, rows, launches):
+def archmagi_room(cfg, facts, *, account=(True, ""), live_total, new, clone_exists=True, mod_path=None, host=None):
+    """-> {"gate", "why", ...}: the room a launch takes on Archmagi, through the gates in the order that every start
+    asks them: the account gate, the machine's own load line (an advancing mod's path ticket keeps its own slots under
+    the alarm line: `mod_path`), the lane's slots (slot_free) and the clone pool (a run whose clone is not there yet).
+    gate: None when there is room, else "account_hold", "machine_load", "slots_full" or "pool_full", with `why`.
+    Also: load_cnl (the load line could not be read), path_pass (the text when the path's slots passed it) and cnl
+    (a slot count made on a reading that could not be taken). `host`: a host already took the launch, so Archmagi's
+    room is not asked. The one answer of the tick's rows, of `room` (kind and onboard bundles) and of `free_room`.
+    Pure but for the pool walk (pool_of, once a tick)."""
+    over, owhy, ocnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
+    out = {"gate": None, "why": None, "load_cnl": ocnl, "path_pass": None, "cnl": None}
+    if host:
+        return out
+    if not account[0]:
+        out.update(gate="account_hold", why=account[1] or "the account gate holds launches")
+        return out
+    if over and mod_path:      # an-advancing-mod-path-ticket-starts-at-the-load-line: its own slots, under the alarm line
+        pok, pwhy = path_room(cfg, facts.get("load"), facts.get("cores"), live_total)
+        if pok:
+            over, out["path_pass"] = False, "%s (%s)" % (pwhy, _one(mod_path, 160))
+        else:
+            owhy = "%s; on the path of an advancing mod (%s), but %s" % (owhy, _one(mod_path, 160), pwhy)
+    if over:
+        out.update(gate="machine_load", why=owhy)
+        return out
+    if not out["path_pass"]:
+        recent = facts.get("recent")
+        free, full = slot_free(cfg, live_total, new, facts.get("load"),
+                               recent=0 if recent is None else recent.value if recent.ok else None)
+        if not free and recent is not None and not recent.ok:
+            full += " (%s)" % recent
+        if not free:
+            if cfg.get("load_line") and (facts.get("load") is None or (recent is not None and not recent.ok)):
+                # no spare room was counted only because a reading could not be made, not because the room is used
+                out["cnl"] = ("the load average could not be read" if facts.get("load") is None else recent.cause)
+            out.update(gate="slots_full", why=full)
+            return out
+    if not clone_exists and pool_of(facts):     # Archmagi's pool: a host run makes its clone there
+        out.update(gate="pool_full", why=pool_of(facts))
+    return out
+
+
+def free_room(cfg, facts, rows, launches, account=(True, "")):
     """-> {"Archmagi": True?, host: True?}: the lane rooms left free after this tick's launches. Archmagi: not at its
     machine line, no pool refusal, and its own slots or spare load free (slot_free, counting the tick's Archmagi
     launches); a host of cfg["hosts"]: host_room with the tick's launches placed there. A reading that cannot be made is
@@ -6016,17 +6082,13 @@ def free_room(cfg, facts, rows, launches):
         host, _w = host_room(cfg, facts.get("hosts"), placed)
         if host:
             out[host] = True
-    over, _w, _c = machine_load(cfg, facts.get("load"), facts.get("cores"))
-    recent = facts.get("recent")
-    if not over and not pool_of(facts):
-        ok, _w = slot_free(cfg, own_live(facts) + arch, arch, facts.get("load"),
-                           recent=0 if recent is None else recent.value if recent.ok else None)
-        if ok:
-            out["Archmagi"] = True
+    if archmagi_room(cfg, facts, account=account, live_total=own_live(facts) + arch, new=arch,
+                     clone_exists=False)["gate"] is None:
+        out["Archmagi"] = True
     return out
 
 
-def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM_S):
+def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM_S, account=(True, "")):
     """-> (block, tell): the tick's reading of startable work beside free room, and the Needs Conductor text to write now
     or None. A ticket counts when its row reads a room gate (IDLE_GATES), it has been ready over line_s (ready_at), and
     a free room fits it: Archmagi free fits any ticket; a host free fits one that the host does not refuse (`host_no`
@@ -6034,7 +6096,7 @@ def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM
     One line per cause: the cause is the free rooms and the gates; the same cause on the next tick tells nothing, a
     new cause or the cause back after a clear tells again. block: {"n", "minutes", "free", "tickets", "key", "since",
     "told", "at"}; ops_watch reads n (OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM). Pure."""
-    free = free_room(cfg, facts, rows, launches)
+    free = free_room(cfg, facts, rows, launches, account)
     old = []
     for r in rows:
         if r.get("decision") not in IDLE_GATES or str(r["item"]).startswith("-"):
