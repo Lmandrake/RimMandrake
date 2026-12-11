@@ -67,11 +67,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.27,
-    "last": "SUMMARY suite=order checks=257 failures=0",
-    "at": "2026-12-10T23:56:17Z",
+    "seconds": 8.49,
+    "last": "SUMMARY suite=order checks=275 failures=0",
+    "at": "2026-12-11T15:16:03Z",
     "result": "PASS",
-    "build": "c23346a05666872b0e1f",
+    "build": "55ae75833c2833ce2641",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_order_kernel.py",
     "margins": []
    }
@@ -95,11 +95,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.87,
+    "seconds": 2.71,
     "last": "SUMMARY suite=gizmo checks=2 failures=0",
-    "at": "2026-12-10T23:56:19Z",
+    "at": "2026-12-11T15:16:06Z",
     "result": "PASS",
-    "build": "d62a11d4690807320086",
+    "build": "33fa0b758d0cd907b3ba",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_gizmo_rule.py",
     "margins": []
    }
@@ -125,11 +125,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.81,
+    "seconds": 2.75,
     "last": "SUMMARY suite=nature checks=46 failures=0",
-    "at": "2026-12-10T23:56:22Z",
+    "at": "2026-12-11T15:16:09Z",
     "result": "PASS",
-    "build": "da84a43eb22c7f4b3850",
+    "build": "4818cfacf3824f56b092",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_nature_kernel.py",
     "margins": []
    }
@@ -155,11 +155,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.7,
+    "seconds": 2.76,
     "last": "SUMMARY suite=settings checks=27 failures=0",
-    "at": "2026-12-10T23:56:25Z",
+    "at": "2026-12-11T15:16:12Z",
     "result": "PASS",
-    "build": "f8a23df19d77dd50a33a",
+    "build": "d66d75b3a3b29bd29502",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_settings.py",
     "margins": []
    }
@@ -216,9 +216,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "METRICS[out_stays_out]: cases_read=18 worst_faults=0 limit=0",
-    "at": "2026-12-10T23:56:25Z",
+    "at": "2026-12-11T15:16:12Z",
     "result": "PASS",
-    "build": "2697ec03f0dce21b9c77",
+    "build": "d09b2b823c4405c93cc1",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_out_stays_out.py",
     "margins": []
    }
@@ -403,9 +403,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "METRICS[stumps_not_trees]: cases_read=2 worst_faults=0 limit=0",
-    "at": "2026-12-10T23:56:25Z",
+    "at": "2026-12-11T15:16:12Z",
     "result": "PASS",
-    "build": "8580d6b87161abdb16a8",
+    "build": "5195f30d4ab25f3e4428",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_stumps_not_trees.py",
     "margins": []
    }
@@ -429,9 +429,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "METRICS[command_leaves_pen]: cases_read=4 worst_faults=0 limit=0",
-    "at": "2026-12-10T23:56:25Z",
+    "at": "2026-12-11T15:16:12Z",
     "result": "PASS",
-    "build": "48cf3e0a3eb85b92b180",
+    "build": "d203ab8cd6c9dc471cb3",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_leaves_pen.py",
     "margins": []
    }
@@ -484,11 +484,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.66,
+    "seconds": 2.67,
     "last": "SUMMARY suite=urge checks=10 failures=0",
-    "at": "2026-12-10T23:56:28Z",
+    "at": "2026-12-11T15:16:14Z",
     "result": "PASS",
-    "build": "b5fab9104c4c8b5ecafc",
+    "build": "58287b3523f9cdb82ca6",
     "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_urge_waits.py",
     "margins": []
    }
@@ -507,7 +507,18 @@
    "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
    "new": true,
    "item": "RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG",
-   "check": "C_COMMAND_OVER_FORCED_WAIT"
+   "check": "C_COMMAND_OVER_FORCED_WAIT",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.02,
+    "last": "METRICS[command_over_forced_wait]: cases_read=3 worst_faults=0 limit=0",
+    "at": "2026-12-11T15:16:14Z",
+    "result": "PASS",
+    "build": "2de2463fd31d740b8171",
+    "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_command_over_forced_wait.py",
+    "margins": []
+   }
   },
   "T_DIG_STANDS_BESIDE": {
    "id": "T_DIG_STANDS_BESIDE",
@@ -524,7 +535,18 @@
    "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
    "new": true,
    "item": "RIMMANDRAKE_CATCH_UTILITYCREATURES_COMMAND_DROP_BY_JOB_LOG",
-   "check": "C_DIG_STANDS_BESIDE"
+   "check": "C_DIG_STANDS_BESIDE",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.02,
+    "last": "METRICS[dig_stands_beside]: cases_read=2 worst_faults=0 limit=0",
+    "at": "2026-12-11T15:16:14Z",
+    "result": "PASS",
+    "build": "0578945ee019603678e9",
+    "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_dig_stands_beside.py",
+    "margins": []
+   }
   }
  },
  "bars": [
