@@ -1,0 +1,33 @@
+plan {"origin": [8, 8], "things": 66, "stuffed_defs": 21, "geysers_on_map": 13}
+elapsed_s 2.9
+TOTALS Counter({'PASS': 1})
+[bridge split] 2.5 s wall: load 0.0 / ticks 0.0 / reads 0.5 / other 0.6 / outside calls 1.4 s
+reset "RESET cells=1792 levels=14218 rolled=0 released=81 bodies=2 swim=180 left=0"
+open_sky_before_stage {"ok": true, "rect": [2, 2, 89, 55], "roofCells": [], "rockCells": [], "why": [], "cleared": {"roofOp": {"success": true, "cellsChanged": 0, "cellsFailedVerify": 0}}}
+cleared {"success": true, "destroyed": 440}
+open_sky_after_clear {"ok": true, "rect": [2, 2, 89, 55], "roofCells": [], "rockCells": [], "why": [], "cleared": null}
+dig_failed_calls 0
+routes {"SculptureGrand": ["spawn_batch ok"], "DoubleBed": ["spawn_batch ok"], "RM_GlowTank": ["spawn_batch ok"], "RM_HoseReel": ["spawn_batch ok"], "Table2x2c": ["spawn_batch ok"], "TableButcher": ["spawn_batch ok"], "HandTailoringBench": ["spawn_batch ok"], "SculptureLarge": ["spawn_batch ok"], "Bed": ["
+labels {"success": false, "added": 7}
+elapsed_s[bridge split] 60.8 s wall: load 0.0 / ticks 0.6 / reads 0.9 / other 17.3 / outside calls 42.1 s 61.2
+
+[bridge split] WARN 1828 calls of jawa/flowworks_excavation_drive (13.7 s): batch them
+[bridge split] WARN 448 calls of jawa/spawn_batch (2.4 s): batch them
+TOTALS Counter({'PASS': 2})
+fill_BP1_0.5m "FILL applied=256 refused=0 notOwned=0 fluid=default"
+fill_BP2_1m "FILL applied=256 refused=0 notOwned=0 fluid=default"
+fill_BP3_2m "FILL applied=256 refused=0 notOwned=0 fluid=default"
+fill_BP4_3m "FILL applied=256 refused=0 notOwned=0 fluid=default"
+fill_BP5_brim "FILL applied=256 refused=0 notOwned=0 fluid=default"
+fill_BP6_tar1.5m "FILL applied=256 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+elapsed_s 3.9
+TOTALS Counter()
+[bridge split] 3.5 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.0 / outside calls 3.5 s
+open_sky_before_verify {"ok": true, "rect": [2, 2, 89, 55], "roofCells": [], "rockCells": [], "why": [], "cleared": null}
+FAIL {"row": "BP1_0.5m_depth_fill", "verdict": "FAIL", "got": [[5, 8, 10, 1], [6, 8, 10, 1], [3, 9, 10, 1], [4, 9, 10, 1], [5, 9, 10, 1], [6, 9, 10, 1], [7, 9, 10, 1], [1, 10, 10, 1], [2, 10, 10, 1], [3, 10, 10, 1]]}
+UNMEASURED {"row": "label_onscreen_text", "verdict": "UNMEASURED", "got": "no bridge reader for RM_MapComponent_Excavation.PitLabelAt (instance method; mouseover only): expected text recorded, actual text owed (item RIMMANDRAKE_ADD_PIT_LABEL_STATE_READER_MOUSEOVER_HAS_NONE)"}
+elapsed_s 0.8
+TOTALS Counter({'PASS': 252, 'FAIL': 1, 'UNMEASURED': 1})[bridge split] 0.5 s wall: load 0.0 / ticks 0.0 / reads 0.3 / other 0.0 / outside calls 0.2 s
+
+elapsed_s 0.0
+TOTALS Counter()
