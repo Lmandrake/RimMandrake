@@ -24,6 +24,9 @@ doubled_effects.md (and the two removals of the 0.2.0 scope) it checks:
   - a producer behind a C# alias or static import ('using static Verse.FleckMaker;' and a bare ThrowSmoke) counts as the
     same producer; Ignition's code asks nowhere whether a tenant is loaded (a stand-down leaves the player no effect), and
     its lung condition is given by its code, not only defined (selftest_handoff_census_stand_down_and_alias.py plants these);
+  - Ignition's blast smoke, blast soot and column are each called from one site, whatever the call passes, and a tenant
+    filth that wears an ash texture, or that code reading fires lays, is ash on burned ground whatever it is named
+    (selftest_handoff_census_call_sites_and_ash_filth.py plants these);
   - each tenant's declaration to Ignition is there (the contract a tenant declares against, CLAUDE.md "A need that crosses
     two mods has one contract and one home").
 Every open row names the version that closes it (contracts.md, the 0.2.0 scope card): Explosive Knockback 0.3.0,
@@ -201,8 +204,14 @@ VANILLA_ASH = r"ThingDefOf\.Filth_Ash\b|\"Filth_Ash\""
 SAND_WRITE = (r"\bsandGrid\s*\??\.\s*(?:AddDepth\s*\(|SetDepth\s*\(\s*[^,()]+,(?!\s*0(?:\.0*)?[fFdD]?\s*\)))"
               r"|\bAddFallenSandAt\s*\(")
 SAND_RATE = r"<sandRate>\s*(?!0*(?:\.0*)?\s*<)[0-9.]+\s*</sandRate>"
-# a filth of the tenant's own whose name reads ash
-ASH_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label)>[^<]*(?<![a-z])ash)"
+# a filth of the tenant's own whose name or texture reads ash (judge look LOOK-Ignition-blind_round-1-55c785: a filth named
+# 'cinders' that wears Pyrelands' own ash texture is ash; 'Splash' is no ash)
+ASH_FILTH = r"(?is)^(?=.*(?:<filth>|\"BaseFilth\"))(?=.*<(?:defName|label|texPath)>[^<]*(?<![a-z])ash)"
+# Filth that fires leave is ash on burned ground whatever it is named or wears (judge look LOOK-Ignition-blind_round-1-55c785):
+# a filth def of the tenant's own (FILTH_DEF, or a def that inherits from one) that code reading fires lays, in the same
+# file or one class away ("fire_filth"). A filth laid by code that reads no fire (tar, mud) stays its own.
+FILTH_DEF = r"<filth>|\"BaseFilth\""
+FILTH_MAKE = r"\bFilthMaker\s*\.\s*TryMakeFilth\w*\s*\(|\bGenSpawn\s*\.\s*Spawn\w*\s*\(|\bThingMaker\s*\.\s*MakeThing\s*\("
 # Lung: a vanilla lung hediff, or toxic gas, given in code (by DefOf or by name) or in XML (a hediffGiver, a patch)
 VANILLA_LUNG = r"ToxGasExposure|LungRotExposure|LungRot"
 LUNG_CODE = (r"\bHediffDefOf\s*\.\s*(?:%s)\b|\b(?:GetNamed|Named)\w*\s*\(\s*\"(?:%s)\"|\bGasType\s*\.\s*ToxGas\b"
@@ -294,7 +303,7 @@ PRODUCER_APIS = {
         for kind, pattern in (("cs", VANILLA_ASH), ("cs", SAND_WRITE), ("xml", SAND_RATE), ("def", ASH_FILTH),
                               ("class_all", (SET_TERRAIN, FIRE_READ, ASH_WORD)),
                               ("reach", (FIRE_READ, (SET_TERRAIN, ASH_WORD), False)),
-                              ("burned_ash", ()))
+                              ("burned_ash", ()), ("fire_filth", ()))
     ],
     "lung condition from smoke": [
         (m, kind, pattern) for m in TENANTS
@@ -482,6 +491,9 @@ STATIC_MEMBERS = {
     "ThingDef": ("Named",), "FleckDef": ("Named",), "HediffDef": ("Named",), "DamageDef": ("Named",), "JobDef": ("Named",),
     "GenSpawn": ("Spawn",), "ThingMaker": ("MakeThing",), "HediffMaker": ("MakeHediff",),
     "HealthUtility": ("AdjustSeverity",), "GenExplosion": ("DoExplosion",),
+    # Ignition's own column draw (judge look LOOK-Ignition-blind_round-1-55c785: a bare Column(...) under
+    # 'using static RimMandrake.Ignition.RM_IgnitionDraw;' drew one fire's column a second time)
+    "RM_IgnitionDraw": ("Column",),
 }
 
 
@@ -577,18 +589,59 @@ def _own_smoke_defs(mod_dir: Path) -> set[str]:
     return {n for n, _, parent, smoky in blocks if n and (smoky or parent in smoky_parents)}
 
 
+def _own_filth_defs(mod_dir: Path) -> set[str]:
+    """The defNames of the mod's own filth ThingDefs (FILTH_DEF), and of the defs that inherit from an abstract one."""
+    blocks = []
+    for code in _mod_code(mod_dir, ".xml").values():
+        for b in re.finditer(r"<ThingDef\b([^>]*)>([\s\S]*?)</ThingDef>", code):
+            attrs, body = b.group(1), b.group(2)
+            name = re.search(r"<defName>\s*([^<\s]+)\s*</defName>", body)
+            abstract = re.search(r'\bName\s*=\s*"([^"]+)"', attrs)
+            parent = re.search(r'\bParentName\s*=\s*"([^"]+)"', attrs)
+            blocks.append((name.group(1) if name else None, abstract.group(1) if abstract else None,
+                           parent.group(1) if parent else None, bool(re.search(FILTH_DEF, b.group(0)))))
+    filth_parents = {a for _, a, _, filth in blocks if a and filth}
+    grew = True
+    while grew:
+        grew = False
+        for _, a, parent, _ in blocks:
+            if a and parent in filth_parents and a not in filth_parents:
+                filth_parents.add(a)
+                grew = True
+    return {n for n, _, parent, filth in blocks if n and (filth or parent in filth_parents)}
+
+
+def _fire_filth(mod_dir: Path) -> list[tuple[str, str]]:
+    """-> [(file, what)]: a filth def of the mod's own laid by code that reads fires, in the same file or one class away."""
+    filth = _own_filth_defs(mod_dir)
+    if not filth:
+        return []
+    names = r"\b(?:%s)\b" % "|".join(re.escape(n) for n in sorted(filth))
+    hits = []
+    for rel, code in sorted(_mod_code(mod_dir, ".cs").items()):
+        ms = [re.search(p, code) for p in (FIRE_READ, FILTH_MAKE, names)]
+        if all(ms):
+            hits.append((rel, "lays filth %s where it reads %s" % (ms[2].group(0), ms[0].group(0))))
+    seen = {rel for rel, _ in hits}
+    for rel, hit in _reach(mod_dir, FIRE_READ, (FILTH_MAKE, "OWN_FILTH"), False):
+        if rel not in seen:
+            hits.append((rel, hit + " (lays filth)"))
+    return hits
+
+
 def _reach(mod_dir: Path, hook: str, body_all: tuple, jobs: bool) -> list[tuple[str, str]]:
     """-> [(file, hook -> name)]: code of the mod that holds `hook` and names a class of the mod (declared anywhere else,
     the same file included) whose body holds every regex of `body_all`, or (jobs) a JobDef of the mod whose driverClass is
     such a class. The word OWN_SMOKE in `body_all` stands for a use of a smoke def of the mod's own."""
     cs = _mod_code(mod_dir, ".cs")
-    smoke = _own_smoke_defs(mod_dir) if "OWN_SMOKE" in body_all else set()
+    own = {"OWN_SMOKE": _own_smoke_defs(mod_dir) if "OWN_SMOKE" in body_all else set(),
+           "OWN_FILTH": _own_filth_defs(mod_dir) if "OWN_FILTH" in body_all else set()}
     pats = []
     for p in body_all:
-        if p != "OWN_SMOKE":
+        if p not in own:
             pats.append(p)
-        elif smoke:
-            pats.append(r"\b(?:%s)\b" % "|".join(re.escape(n) for n in sorted(smoke)))
+        elif own[p]:
+            pats.append(r"\b(?:%s)\b" % "|".join(re.escape(n) for n in sorted(own[p])))
         else:
             return []
     homes = {}
@@ -705,6 +758,10 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             for rel, hit in _burned_ash(mod, mod_dir):
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
             continue
+        if kind == "fire_filth":
+            for rel, hit in _fire_filth(mod_dir):
+                found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
+            continue
         if kind == "reach":
             for rel, hit in _reach(mod_dir, *pattern):
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
@@ -763,6 +820,49 @@ def _api_holders(mods: Path, effect: str) -> dict[str, list[str]]:
             if hit:
                 found.setdefault(mod, []).append("%s (%s)" % (rel, hit))
     return found
+
+
+# Ignition's own producer is shown from one call site (judge look LOOK-Ignition-blind_round-1-55c785: TickBlast calling
+# 'ShowBlastSmoke(lastHotBlast);' showed one blast's smoke again on every air step and read PASS, because OWN_ONCE counted
+# the marker text with its argument). effect -> (the producer method's name, a regex of a reference to it): every reference
+# in Ignition's code (comments and strings removed, its own tests skipped) outside the method's own declaration counts, a
+# call or a method group alike, whatever it passes; more than one is a doubled effect.
+OWN_CALLS = {
+    "blast smoke": ("ShowBlastSmoke", r"\bShowBlastSmoke\b"),
+    "blast soot on walls, doors, furniture and floors": ("LaySoot", r"\bLaySoot\b"),
+    "smoke column over a large fire": ("Column", r"\bRM_IgnitionDraw\s*\.\s*Column\b"),
+}
+
+
+def _own_call_sites(ign: Path, effect: str) -> list[str]:
+    """-> ['file:line'] of each reference to the effect's producer method (OWN_CALLS) outside its declaration."""
+    name, pattern = OWN_CALLS[effect]
+    sites = []
+    for f in _files(ign):
+        if f.name.startswith("selftest_") or f.suffix != ".cs":
+            continue
+        try:
+            code = _code(f.read_text(encoding="utf-8", errors="replace"), f.suffix)
+        except OSError:
+            continue
+        blank = CS_STRING.sub(lambda m: '"' + " " * (len(m.group(0)) - 2) + '"', code)
+        for m in re.finditer(pattern, blank):
+            rest = blank[m.end():]
+            depth, j = 0, 0
+            if re.match(r"\s*\(", rest):
+                for j, ch in enumerate(rest):
+                    if ch == "(":
+                        depth += 1
+                    elif ch == ")":
+                        depth -= 1
+                        if depth == 0:
+                            break
+                if re.match(r"\s*(?:\{|=>|where\b)", rest[j + 1:]) and re.search(
+                        r"\b(?:void|bool|int|float|double|string|[A-Z]\w*(?:<[^<>]*>)?)\s+%s\s*$" % re.escape(name),
+                        blank[max(0, m.start() - 200):m.end()]):
+                    continue   # the method's own declaration
+            sites.append("%s:%d" % (str(f.relative_to(ign)).replace(os.sep, "/"), blank.count("\n", 0, m.start()) + 1))
+    return sites
 
 
 def _own_count(ign: Path, marker: str) -> int:
@@ -891,6 +991,11 @@ def census(mods: Path = MODS) -> tuple[int, list[str]]:
         n_own = _own_count(ign, marker) if (own and effect in OWN_ONCE) else 1
         if n_own > 1:
             doubled.append(("Ignition", "this Ignition version", ["%s holds %r %d times" % (rel, marker, n_own)]))
+        if own and effect in OWN_CALLS:
+            sites = _own_call_sites(ign, effect)
+            if len(sites) > 1:
+                doubled.append(("Ignition", "this Ignition version",
+                                ["%s is called from %d sites: %s" % (OWN_CALLS[effect][0], len(sites), ", ".join(sites))]))
         if extra.get(effect):
             doubled.append(("Ignition", "this Ignition version", extra[effect]))
         if own and not doubled and not gone and not not_given:
