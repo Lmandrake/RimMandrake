@@ -26,17 +26,17 @@
   "test_blob": "d52844ec53adeed2f7bfe4ed2967fdaffceb8c82"
  },
  "T_FUZZ": {
-  "at": "2026-12-06T12:31:54Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
-  "file": "src/RimMandrake/Utils/selftest_explosiveknockback_fuzz.py",
-  "last": "explosiveknockback fuzz: 27758 cases, 850791 steps, 1.17s total -> FAILED",
+  "at": "2026-12-11T20:59:15Z",
+  "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py",
+  "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_fuzz.py",
+  "last": "explosiveknockback fuzz: 27758 cases, 850791 steps, 1.24s total -> FAILED",
   "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs\n@@ -561,7 +561,6 @@\n                     // bar no_impact_without_contact: the sandbag stopped it before it reached the pawn beyond, so it hit\n                     // nobody (0.1.0 reported the hit, a bruise on a pawn it never touched, lane 4 | sandbag 5 | pawn 6)\n                     stop = KbStop.PawnBeyondCover;\n-                    r.hitOther = false;\n                     r.otherX = 0;\n                     r.otherZ = 0;\n                 }\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMath.cs"
   ],
   "patch_sha": "f321685500fd8ead",
   "rc": 1,
-  "test_blob": "dbb6d32f674d44644b8a6ff1229a21abbd280952"
+  "test_blob": "441216dc0f2a5567c7d99d7983465e07820e0e6a"
  },
  "T_HEAVY_KNOCK_RULE": {
   "at": "2026-12-06T12:31:58Z",
@@ -143,7 +143,7 @@
   "test_blob": "b76195ebacf7ad6d6ee8eb3ffe3e879cb89a44eb"
  },
  "T_LINT": {
-  "at": "2026-12-11T20:58:57Z",
+  "at": "2026-12-11T20:59:07Z",
   "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
   "file": "src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py",
   "last": "ERROR ek-pins: DamageDef Bomb force is 0.5; the shipped force is pinned at 1.0",
@@ -173,7 +173,7 @@
   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py",
   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py",
   "last": "FAIL blast show: 3 of 37 line(s) failing",
-  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n@@ -89,6 +89,7 @@\n         public float rippleDiameter;     // the ring's final width\n         public float rippleSeconds;      // how long the ring runs out (its life at the ripple fleck's fixed growth rate)\n         public float rippleAlpha;        // its strength\n+        public int smokePuffs;           // PLANT: a smoke part put back (the blast's rising column)\n \n         // crater scar (\u00a73.11)\n         public KbScarKind scarKind;\n",
+  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n@@ -89,6 +89,7 @@\n         public float rippleDiameter;     // the ring's final width\n         public float rippleSeconds;      // how long the ring runs out (its life at the ripple fleck's fixed growth rate)\n         public float rippleAlpha;        // its strength\n+        public int smokePuffs;           // PLANT: a smoke part put back (the blast's rising column)\n \n         // crater scar (§3.11)\n         public KbScarKind scarKind;\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs"
   ],
