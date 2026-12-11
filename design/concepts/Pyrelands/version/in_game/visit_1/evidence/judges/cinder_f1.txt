@@ -1,0 +1,9 @@
+DISTINCT: YES
+ALIKE: none
+NOTES:
+A: Dark gray ground with sparse rust-colored grass and scattered olive tufts.
+B: Warm orange lighting, airborne specks, and bright billowing haze at upper right.
+C: Dense olive and orange grass, brightly lit with clear detail.
+D: Dense grass under dim lighting, with muted olive and brown tones.
+CONFIDENCE: high
+WHY: Each capture has a visibly different combination of brightness, color, vegetation coverage, and atmospheric effects. C and D share similar vegetation patterns but differ clearly in illumination.

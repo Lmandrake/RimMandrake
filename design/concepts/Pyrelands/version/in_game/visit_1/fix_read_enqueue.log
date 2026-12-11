@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/rimflow/visit_fix_reads.py", line 315, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/rimflow/visit_fix_reads.py", line 292, in main
+    drain(root, a.mod, a.visit)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/rimflow/visit_fix_reads.py", line 164, in drain
+    queued.extend(enqueue(root, mod, visit))
+                  ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/mandrake/rm/runs/clones/RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO.det/src/RimMandrake/rimflow/visit_fix_reads.py", line 97, in enqueue
+    raise OSError('visit fix read filing: ' + (result.stdout + result.stderr).strip())
+OSError: visit fix read filing: nothing to publish: this command wrote no ledger or prose path
+REFUSED: I cannot tell which seat I am, and I will not guess.
+  `seat` is on every event, every permission check reads it, and the ledger is append-only —
+  a wrong seat is a permanent lie in a file with no delete.
+  Fix it with ONE of:
+    rimflow <verb> --seat BUILD
+    export RIMFLOW_SEAT=BUILD
+    ./src/RimMandrake/Utils/set_agent_window.sh BUILD   (then reopen the tab)

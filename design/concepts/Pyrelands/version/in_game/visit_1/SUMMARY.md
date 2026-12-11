@@ -72,20 +72,49 @@ FlowWorks' visit 3):
   (969a5bbb06, every 2 hours); c8's fresh judge YES (high). c6 and c7 classed APPARATUS FAULT (HARNESS); fcr_c5 classed
   APPARATUS FAULT (SITE). Kind B x_of_y [2, 3] needed: 1 SUCCESS (fcr_c8); fcr_c9 owed.
 - 20:08: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's module setup, so
-  build_match names 27 checks to run again; all 27 rerun on ArchBig's fixture (runner tag rerun_c3).
+  build_match names 27 checks to run again; all 27 rerun on ArchBig's fixture (runner tag rerun_c3): 25 PASS at once,
+  sc_three_skies PASS on cinder_c3b (cinder_c3 met the 60 s advance limit), fresh blind judges on dome_c3, regrow_c3,
+  cinder_c3b all right (high). fcr_c9 SUCCESS with a fresh judge YES on the reader-repaired, end-blind prompt (5e9ccb629c):
+  sc_fire_catches_and_runs 2 of 2 valid runs. Fresh reads of 541fd6ea69 (finding withdrawn), 4b41da3c82 (reader repair
+  dd3c8ecedb), 969a5bbb06 (reader repair 5e9ccb629c) done.
+- 21:00-21:46: MOD fault found and fixed. sc_firehawk_rewards' toggle-off half had no carry in 4 of 5 runs. Experiments, one
+  change each: hawk east of its fire (no carry), letter left on (no carry), state reads (sortie charged, fuel pick found),
+  job sequence (RM_FireHawkCarryEmber at +60, Flee by +420). Cause: vanilla JobGiver_AnimalFlee ->
+  FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24): a wild animal flees 60 fires within 20 cells; on 0.3.0's Ignition fire any
+  real Burn holds hundreds, so a wild fire-hawk fled the blaze it should carry ahead of (bar firehawk_lights_ahead). New check
+  sc_firehawk_amid_blaze (400 lit fires, one wild hawk 6 cells off): blaze_red FAIL on the unfixed build (Flee at +60 beside
+  188 fires). Fix b12c073d0d: RM_FireHawkKernel.SkipsLargeFireFlee + Patch_FireHawkHoldsTheBlaze (a fire-hawk with its spread
+  on skips only the large-fire flee); fuzz green on the fix, red on the parent kernel. Deployed to ArchBig: blaze_green PASS
+  (carried at +180, no Flee). letter_c3 and letter_c3b classed MOD FAILURE (fixed). Fresh read of b12c073d0d running.
+- 21:52: the fixed DLL moves every check: full pass of 42 on b12c073d0d (runner tag pass_f1), then the 17-mod tier pair
+  (fixture v030t17 copied to ArchBig's Saves), the visual judges, and the walk savegame staged again on the fixed build.
 
 ## Result [measured]
 
-40 of 41 stage-6 checks stand PASS in their newest row (ArchBig and ArchSmall, tier pyrelands 20 mods, and the 17-mod tier
-for sc_burn_comes_from_upwind and sc_one_ash_one_smoke_harm; all five DLC). One does not: sc_fire_catches_and_runs
-(UNMEASURED; its check is wrong for Ignition's edge kernel and is owed by this item).
+On the fixed build b12c073d0d (ArchBig; tier pyrelands 20 mods, and the 17-mod tier for sc_burn_comes_from_upwind and
+sc_one_ash_one_smoke_harm; all five DLC): 40 of 42 stage-6 checks stand PASS in their newest row, and build_match counts all
+42 rows on this build. Open: sc_burn_line_walks FAIL (burn_line_f1, class MOD: a dry sky at the share's hand-back, the Burn
+burned 0.80 of the open ground by day 3; start 0.22, wind-off flood 0.90). sc_fire_catches_and_runs UNMEASURED: every state
+row of fcr_f1 and fcr_f2 PASS, but the blind judge split (fcr_f1 YES, fcr_f2 NO; over the visit 4 YES, 2 NO on near-identical
+state), fcr_f2 UNRESOLVED. New check sc_firehawk_amid_blaze (bar firehawk_lights_ahead) PASS, red on the unfixed build. MOD
+fix in the sitting: b12c073d0d (a fire-hawk skips vanilla's large-fire flee), fresh read with reader repair ec8c87a7c1. The
+walk save is refused as tuned (a rule of 2026-12-10 21:13: staged by a process whose scenes had set settings).
 
 ## Open, for the continuation (LEFT OPEN)
 
-- sc_fire_catches_and_runs: rebuild the check on Ignition's kernel: 'fire on a cell no carry reached' must allow the edge's
-  slow upwind backing; the head clause must tell a slow build from the shipped one before the corridor's end (a shorter
-  window, or the head at a fixed hour); the edge capture zoom (fcr_c4). Then a planted reading (PYRE_PLANT_FCR_SHIPPED_AT_MIN)
-  and real runs (kind B, 2 of 3).
+- sc_burn_line_walks (MOD, owner this item): on 0.3.0's Ignition pace a Burn floods the map when the sky stays dry.
+  Vanilla's WeatherDecider only cuts the current weather to a quarter of its duration while LargeFireDangerPresent and
+  weights rain x15 at the next roll; burn_line_c3 passed on a black-rain roll at once, burn_line_f1 failed on a cinderfall
+  roll, burn_line_c3_plant (held Clear) flooded to 0.96 on the build before the hawk fix. Fix: end a Burn before it floods
+  under a dry sky (a Pyrelands weather response to LargeFireDangerPresent), test first (the share with the hand-back roll
+  forced dry reads FAIL now), redeploy, rerun what build_match names, a fresh read. burn_line_present and
+  burn_line_walks_hourly also read UNMEASURED on a flooded map: list_things(Fire) truncates at 2,000 fires (HARNESS).
+- sc_fire_catches_and_runs: class fcr_f2 (UNRESOLVED: judge NO on a state PASS). Tell judge noise from a visual flaw: give
+  fresh judges the same frames again (a judge's repeat agreement on the same captures), or judge the hour-6 frame alone; the
+  bar's words are "a single burning spot becomes a downwind front". Then one more run on the build (kind B, 2 of 3).
+- The walk save: restart the game (a fresh process), stage the walk before any scene sets a setting (northstar_site's
+  reload settle sets fireClockEnabled: load the fixture without it, or settle by another route), save under a new name, and
+  name it in the Exit block; after the burn fix, since its burn stations show the Burn.
 - After the visit is decided: land polish.md's two held harness fixes (_offsite by mapIndex and living rows; play_zoom clamp).
 
 ## Owed cases
@@ -107,7 +136,7 @@ ArchBig's Saves backed up first: D:\ClaudeWork\backups\rimmandrake\archbig_saves
 
 ## Exit
 ```
-ingame_rows: {sc_burn_line_walks: pass, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: pass, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass}
+ingame_rows: {sc_burn_line_walks: fail, sc_ash_watered: pass, sc_burn_compounds: pass, sc_grass_regreens: pass, sc_scorchfruit: pass, sc_populations: pass, sc_ruins: pass, sc_firehawk: pass, sc_furnace: pass, sc_ashwallow: pass, sc_ullai: pass, sc_three_skies: pass, sc_no_rain: pass, sc_reload_keeps_the_burn: pass, sc_fire_sense: pass, sc_sand_shovel: pass, sc_rite_hook_alone: pass, sc_heat_dome: pass, sc_fire_dusts_ash: pass, sc_flamefang_venom: pass, sc_foreign_arrivals: pass, sc_firehawk_rewards: pass, P_startup_and_def_wiring: pass, P_mapgen_log: pass, P_grass_cover: pass, P_animal_census: pass, P_ambient_ash_drift: pass, P_scorchfruit_produces: pass, P_scorchfruit_spoils: pass, P_furnace_room: pass, P_ashfall_weather_accumulation: pass, P_ashfall_drifts: pass, P_blackrain: pass, firehawk_first_sighting_letter: pass, firehawk_crestfeather_yield: pass, sc_fire_catches_and_runs: unmeasured, sc_roofed_grass_declines: pass, sc_smoke_weather_chokes: pass, sc_grass_seen_under_ash: pass, sc_burn_comes_from_upwind: pass, sc_one_ash_one_smoke_harm: pass, sc_firehawk_amid_blaze: pass}
 strange_open: 0
 savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_VISIT1_WALK_SIGNED.rws
 exit_met: false

@@ -1,0 +1,231 @@
+[fcr-check] stage (pace 1.0): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] firePace read back 1.0 (asked 1.0), moving fire True
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] Ignition's wind fixture not cleared: 'NoneType' object has no attribute 'call'
+[fcr-check] stage (pace 1.0): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] firePace read back 1.0 (asked 1.0), moving fire True
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[modcheck] chain smoke_weather_chokes START 06:13:23Z
+[swc-check] pad (130, 225) (PAD (130, 215)): 6 stuck thing(s) on the map, 1 in PAD's scene
+[pyre-note] open ground 83,217,68,17 (margin 6): {"left": [], "terrain": {"RM_FE_Ground_Soil": 2320}, "roofed": 0}
+[pyre-note] colony vitals after smoke_weather_stage: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:13:41 smoke_weather_stage PASS 
+[swc-check] reads: 16 (limit 16); O released at tick 2500
+[pyre-note] colony vitals after smoke_weather_reads: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:02 smoke_weather_reads PASS 
+[swc-check] outdoor: the smoke is the weather at every read: ok worst='RM_FE_Weather_Smoke' limit=== RM_FE_Weather_Smoke cases=16
+[swc-check] outdoor: O stays on its cell: ok worst=[146, 225] limit=== (146, 225) cases=4
+[swc-check] outdoor: O alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] outdoor: O gains no hediff but the smoke's: ok worst=[] limit=== [] (start 2) cases=4
+[swc-check] outdoor: M stays on its cell: ok worst=[146, 227] limit=== (146, 227) cases=4
+[swc-check] outdoor: M alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] outdoor: M gains no hediff but the smoke's: ok worst=[] limit=== [] (start 0) cases=4
+[swc-check] outdoor: R stays on its cell: ok worst=[136, 225] limit=== (136, 225) cases=16
+[swc-check] outdoor: R alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=16
+[swc-check] outdoor: R gains no hediff but the smoke's: ok worst=[] limit=== [] (start 1) cases=16
+[swc-check] outdoor: O's ToxicEnvironmentResistance: ok worst=0.0 limit=< 0.50 cases=1
+[swc-check] outdoor: O carries RM_SmokeInhalation: ok worst=0.05024466 limit=> 0 at tick 2500 cases=4
+[swc-check] outdoor: O's sign reads its label: ok worst='smoke inhalation (cough)' limit=starts 'smoke inhalation' cases=1
+[swc-check] outdoor: O's stage lowers Breathing: ok worst='cough' limit=a stage of 'smoke inhalation' with a Breathing offset cases=1
+[swc-check] outdoor: O's Breathing lowered: ok worst=0.1 limit=>= 0.050 (half the cough stage's offset) cases=1
+[swc-check] outdoor: O never carries the retired RM_FE_SmokeChoke: ok worst=0 limit=== 0 reads with it cases=4
+[pyre-note] outdoor: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": []}
+[pyre-note] colony vitals after smoke_chokes_outdoors: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:03 smoke_chokes_outdoors PASS 
+[swc-check] mask: the smoke is the weather at every read: ok worst='RM_FE_Weather_Smoke' limit=== RM_FE_Weather_Smoke cases=16
+[swc-check] mask: O stays on its cell: ok worst=[146, 225] limit=== (146, 225) cases=4
+[swc-check] mask: O alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] mask: O gains no hediff but the smoke's: ok worst=[] limit=== [] (start 2) cases=4
+[swc-check] mask: M stays on its cell: ok worst=[146, 227] limit=== (146, 227) cases=4
+[swc-check] mask: M alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] mask: M gains no hediff but the smoke's: ok worst=[] limit=== [] (start 0) cases=4
+[swc-check] mask: R stays on its cell: ok worst=[136, 225] limit=== (136, 225) cases=16
+[swc-check] mask: R alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=16
+[swc-check] mask: R gains no hediff but the smoke's: ok worst=[] limit=== [] (start 1) cases=16
+[swc-check] mask: M wears the sealed mask: ok worst=True limit=pawn_gear wear Apparel_VacsuitHelmet took cases=1
+[swc-check] mask: O's ToxicEnvironmentResistance: ok worst=0.0 limit=< 0.50 cases=1
+[swc-check] mask: M's lung dose at most 50% of O's: ok worst=0.0 limit=<= 0.0251 (O 0.0502 at tick 2500) cases=1
+[pyre-note] mask: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": []}
+[pyre-note] colony vitals after smoke_mask_helps: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:03 smoke_mask_helps PASS 
+[swc-check] roofed: the smoke is the weather at every read: ok worst='RM_FE_Weather_Smoke' limit=== RM_FE_Weather_Smoke cases=16
+[swc-check] roofed: O stays on its cell: ok worst=[146, 225] limit=== (146, 225) cases=4
+[swc-check] roofed: O alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] roofed: O gains no hediff but the smoke's: ok worst=[] limit=== [] (start 2) cases=4
+[swc-check] roofed: M stays on its cell: ok worst=[146, 227] limit=== (146, 227) cases=4
+[swc-check] roofed: M alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] roofed: M gains no hediff but the smoke's: ok worst=[] limit=== [] (start 0) cases=4
+[swc-check] roofed: R stays on its cell: ok worst=[136, 225] limit=== (136, 225) cases=16
+[swc-check] roofed: R alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=16
+[swc-check] roofed: R gains no hediff but the smoke's: ok worst=[] limit=== [] (start 1) cases=16
+[swc-check] roofed: O's ToxicEnvironmentResistance: ok worst=0.0 limit=< 0.50 cases=1
+[swc-check] roofed: R never carries RM_SmokeInhalation: ok worst=0 limit=== 0 reads with it cases=16
+[swc-check] roofed: R never carries RM_EyeSting: ok worst=0 limit=== 0 reads with it cases=16
+[swc-check] roofed: R never carries RM_FE_SmokeChoke: ok worst=0 limit=== 0 reads with it cases=16
+[swc-check] roofed: R's Breathing kept: ok worst=0.0 limit=<= 0.001 below the start cases=16
+[swc-check] roofed: R's Sight kept: ok worst=0.0 limit=<= 0.001 below the start cases=16
+[pyre-note] roofed: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": []}
+[pyre-note] colony vitals after smoke_spares_roofed: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:03 smoke_spares_roofed PASS 
+[swc-check] fire: the smoke is the weather at every read: ok worst='RM_FE_Weather_Smoke' limit=== RM_FE_Weather_Smoke cases=16
+[swc-check] fire: O stays on its cell: ok worst=[146, 225] limit=== (146, 225) cases=4
+[swc-check] fire: O alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] fire: O gains no hediff but the smoke's: ok worst=[] limit=== [] (start 2) cases=4
+[swc-check] fire: M stays on its cell: ok worst=[146, 227] limit=== (146, 227) cases=4
+[swc-check] fire: M alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=4
+[swc-check] fire: M gains no hediff but the smoke's: ok worst=[] limit=== [] (start 0) cases=4
+[swc-check] fire: R stays on its cell: ok worst=[136, 225] limit=== (136, 225) cases=16
+[swc-check] fire: R alive, up and calm: ok worst='ok' limit=no death, downing, mental state or missing row cases=16
+[swc-check] fire: R gains no hediff but the smoke's: ok worst=[] limit=== [] (start 1) cases=16
+[swc-check] fire: O's ToxicEnvironmentResistance: ok worst=0.0 limit=< 0.50 cases=1
+[swc-check] fire: the fire took before the smoke: ok worst=36 limit=>= 1 fire on the strip cases=1
+[swc-check] fire: the strip still holds grass at the first full-smoke read: ok worst=95 limit=> 0 plants (else the fire burned out before the smoke was whole) cases=1
+[swc-check] fire: rainRate under the smoke: ok worst=0.0 limit=<= 0.01 (Fire.cs:312) cases=16
+[swc-check] fire: a fire burns at the first full-smoke read: ok worst=157 limit=>= 1 at tick 4375 cases=1
+[swc-check] fire: the strip's grass keeps falling under full smoke: ok worst=91 limit=> 0 plants from tick 4375 to 6875 cases=2
+[pyre-note] fire: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": []}
+[pyre-note] colony vitals after smoke_puts_out_no_fire: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:03 smoke_puts_out_no_fire PASS 
+[swc-check] sky: captures taken: ok worst=3 limit=== 3 cases=3
+[swc-check] sky: a blind judge reads smoke, not ash fall or rain: OWED worst=None limit='smoke' (judge on the manifest's captures) cases=1
+[pyre-note] sky: the checks: {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": ["a blind judge reads smoke, not ash fall or rain"]}
+[pyre-note] colony vitals after smoke_sky_reads_as_smoke: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:04 smoke_sky_reads_as_smoke UNMEASURED UNMEASURED: sky: owed: a blind judge reads smoke, not ash fall or rain (manifest D:\ClaudeWork\rimmandrake\smoke_weather\20261210_221323\manifest.json)
+[swc-check] error lines since the mark: 0 (limit 0) of 0 lines read
+[pyre-note] error lines since the scene's mark: {"errors": [], "lines": 0}
+[pyre-note] colony vitals after smoke_weather_no_error_line: {"colonists": 6, "offsite": 0, "damage": []}
+[pyre] 22:15:04 smoke_weather_no_error_line PASS 
+[modcheck] chain smoke_weather_chokes END 103s PASS=7 FAIL=0 UNMEASURED=1 NOT_RUN=0 hold=0.1s body=102.8s teardown=0.1s
+component smoke_weather_chokes/smoke_sky_reads_as_smoke: {"toggle": null, "beyond_toggle": false, "verdict": "UNMEASURED", "execution": "ran", "detail": "UNMEASURED: sky: owed: a blind judge reads smoke, not ash fall or rain (manifest D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json)", "evidence": [{"call": "sky: the checks", "result": {"manifest": "D:\\ClaudeWork\\rimmandrake\\smoke_weather\\20261210_221323\\manifest.json", "not": [], "owed": ["a blind judge reads smoke, not ash fall or rain"]}}, {"call": "UNMEASURED", "result": "sky: owed: a blind judge reads smoke, not ash fall or rain (manifest D:\\ClaudeWork\\rimmandra
+component mapgen_log/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_mapgen_log_clean"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component plant_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_plant_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component plant_census/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component plant_census/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component animal_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_animal_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component grass_cover/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_grass_chokes_ground"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ruins/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ruins_scorched"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ruins/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component opening_front/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component opening_front/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component startup_and_def_wiring/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "biomeGenerationEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ground_deep_ash/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ground_deep_ash"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ash_fertility_watered/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ash_fertile_when_watered"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ash_fertility_watered/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ash_fertility_watered/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fresh_burn_bonus/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_fresh_burn_feeds_the_field"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fresh_burn_bonus/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ambient_ash_drift/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ambientAshEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_tick_effects/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashDustingEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_tick_effects/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "scorchFruitEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ashfall_weather_accumulation/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashfallAccumulationEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ashfall_drifts/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ashfall_darkens_drifts"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component cinderfall/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cinderfall_distinct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component cinderfall/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component cinderfall/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component cinderfall/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component blackrain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_blackrain_reads"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component blackrain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component blackrain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": "blackRainDousingEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component soaked_map_stays_smooth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component no_ordinary_rain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cannot_ordinary_rain"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component no_ordinary_rain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component no_ordinary_rain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component scorchfruit_fire_born/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_fire_born"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component scorchfruit_fire_born/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component scorchfruit_produces/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_produces"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component scorchfruit_spoils/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_spoils_fast"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_firehawk_carries_ember"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component furnace_warmth/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_warmth"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component furnace_room/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_heats_room"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component furnace_sleep/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burrowers/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burrowers_dive"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component heat_dome/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component heat_dome/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component heat_dome/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component embergrass_regrow/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_embergrass_regrows"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component embergrass_regrow/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component embergrass_regrow/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component embergrass_regrow/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ullai_and_giant/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ullaiEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ullai_and_giant/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "furnaceBeastGiant", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component ullai_and_giant/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component gpt_hunt_plausible/skipped#8: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component sand_shovel/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component flamefang_venom/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component flamefang_venom/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component flamefang_venom/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component flamefang_venom/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component flamefang_venom/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component rite_hook_alone/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component rite_hook_alone/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firefoam_sprayer/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firefoam_sprayer/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component walk_season/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component foreign_arrivals/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component foreign_arrivals/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component foreign_arrivals/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_sense/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_sense/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_sense/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_sense/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_sense/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component regrow_growth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line_walk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line_walk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_line_off_control/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component furnace_hide_bank/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roof_withers/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roof_withers/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roof_withers/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component herd_thirst/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_first_sighting_letter/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_first_sighting_letter/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireHawkSightingLetterEnabled", "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_first_sighting_letter/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_crestfeather_yield/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_amid_blaze/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component firehawk_mapwide_carry/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component reload_keeps_the_burn/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component full_list_smoke/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component grass_seen_under_ash/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component grass_seen_under_ash/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component grass_seen_under_ash/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component grass_seen_under_ash/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_catches_and_runs/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_catches_and_runs/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_catches_and_runs/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component fire_catches_and_runs/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component roofed_grass_declines/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component burn_comes_from_upwind/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+component one_ash_one_smoke_harm/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains smoke_weather_chokes)"}
+Pyrelands: NOT GREEN  PASS=7 FAIL=0 UNMEASURED=127  calls=742 mean=135.350ms  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_swc_f1.json
+[bridge split] 111.7 s wall: load 0.1 / ticks 78.4 / reads 7.6 / other 10.1 / outside calls 15.6 s
+[bridge split] WARN 213 calls of jawa/pawn_need (3.3 s): batch them
+[bridge split] WARN 87 calls of jawa/list_pawns (1.5 s): batch them
+[bridge split] WARN 53 calls of jawa/set_draft (0.6 s): batch them

@@ -45,6 +45,12 @@ AMEND = {("sc_firehawk_rewards", "letter_c3"): _HAWK_CL, ("sc_firehawk_rewards",
 ("sc_fire_catches_and_runs", "fcr_c8"): {"repair_commit": "969a5bbb06", "repair.red.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c6_plant.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c6_plant.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c6_plant.json',
                                                   "repair.green.evidence": 'design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_fcr_c8.log;design/concepts/Pyrelands/version/in_game/visit_1/evidence/fcr_manifests/fcr_c8.json;design/concepts/Pyrelands/version/in_game/visit_1/evidence/judges/fcr_c8.txt'}}
 rows = [json.loads(l) for l in open(rp) if l.strip()]
+# an in-sitting mod fix stands behind a check's newest PASS row too: the fixed build's pass (continuation 3) carries the
+# fix record of the row it follows, as oneash_c17 carried oneash_w's
+_CARRY = {("sc_smoke_weather_chokes", "swc_f1"): "swc_w", ("sc_one_ash_one_smoke_harm", "oneash_f1"): "oneash_c17",
+          ("sc_ashwallow", "burrow_f1"): "burrow_green2", ("sc_scorchfruit", "scorch_f1"): "scorch_green2"}
+_src = {r.get("run"): r.get("mod_fix") for r in rows if r.get("mod_fix")}
+MODFIX.update({k: _src[v] for k, v in _CARRY.items() if v in _src})
 n = m = 0
 for r in rows:
     k = (r.get("test"), r.get("run"))

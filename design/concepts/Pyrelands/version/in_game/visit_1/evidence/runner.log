@@ -304,3 +304,54 @@ END blaze_red 2026-12-10 21:31:55
 START blaze_green 2026-12-10 21:45:46
 DONE firehawk_amid_blaze@blaze_green reload_rc=0 rc=1 25s 21:46:11
 END blaze_green 2026-12-10 21:46:11
+START pass_f1 2026-12-10 21:52:44
+DONE startup_and_def_wiring@sdw_f1 reload_rc=0 rc=1 15s 21:52:59
+DONE mapgen_log@mapgen_f1 reload_rc=0 rc=1 18s 21:53:17
+DONE plant_census,scorchfruit_fire_born@scorch_f1 reload_rc=0 rc=1 124s 21:55:21
+DONE ash_fertility_watered@afw_f1 reload_rc=0 rc=1 63s 21:56:24
+DONE ruins@ruins_f1 reload_rc=0 rc=1 17s 21:56:41
+DONE firehawk@firehawk_f1 reload_rc=0 rc=1 159s 21:59:20
+DONE furnace_warmth@fw_f1 reload_rc=0 rc=1 18s 21:59:38
+DONE burrowers@burrow_f1 reload_rc=0 rc=1 20s 21:59:59
+DONE ullai_and_giant@ullai_f1 reload_rc=0 rc=1 26s 22:00:25
+DONE no_ordinary_rain@nor_f1 reload_rc=0 rc=1 27s 22:00:52
+DONE reload_keeps_the_burn@reload_f1 reload_rc=0 rc=1 55s 22:01:47
+DONE fire_sense@sense_f1 reload_rc=0 rc=1 49s 22:02:36
+DONE sand_shovel@shovel_f1 reload_rc=0 rc=1 14s 22:02:50
+DONE rite_hook_alone@rite_f1 reload_rc=0 rc=1 16s 22:03:07
+DONE heat_dome@dome_f1 reload_rc=0 rc=1 21s 22:03:28
+DONE fire_tick_effects@fte_f1 reload_rc=0 rc=1 86s 22:04:54
+DONE flamefang_venom@venom_f1 reload_rc=0 rc=1 182s 22:07:56
+DONE foreign_arrivals@foreign_f1 reload_rc=0 rc=1 19s 22:08:15
+DONE firehawk_first_sighting_letter@letter_f1 reload_rc=0 rc=1 25s 22:08:40
+DONE firehawk_crestfeather_yield@crest_f1 reload_rc=0 rc=1 15s 22:08:55
+DONE grass_cover@grass_cover_f1 reload_rc=0 rc=1 19s 22:09:14
+DONE animal_census@animal_f1 reload_rc=0 rc=1 15s 22:09:29
+DONE ambient_ash_drift@drift_f1 reload_rc=0 rc=1 19s 22:09:48
+DONE scorchfruit_produces@sfp_f1 reload_rc=0 rc=1 24s 22:10:12
+DONE furnace_room@froom_f1 reload_rc=0 rc=1 29s 22:10:41
+DONE ashfall_weather_accumulation@awa_f1 reload_rc=0 rc=1 20s 22:11:01
+DONE ashfall_drifts@afd_f1 reload_rc=0 rc=1 38s 22:11:39
+DONE blackrain@blackrain_f1 reload_rc=0 rc=1 85s 22:13:04
+DONE smoke_weather_chokes@swc_f1 reload_rc=0 rc=1 122s 22:15:06
+DONE grass_seen_under_ash@gsua_f1 reload_rc=0 rc=1 159s 22:17:45
+DONE roofed_grass_declines@rgd_f1 reload_rc=0 rc=1 261s 22:22:06
+DONE fire_catches_and_runs@fcr_f1 reload_rc=0 rc=1 346s 22:27:52
+DONE grass_cover,embergrass_regrow@regrow_f1 reload_rc=0 rc=1 373s 22:34:05
+DONE scorchfruit_spoils@spoils_f1 reload_rc=0 rc=1 217s 22:37:42
+DONE fresh_burn_bonus@fbb_f1 reload_rc=0 rc=1 538s 22:46:40
+DONE cinderfall@cinder_f1 reload_rc=0 rc=1 350s 22:52:30
+DONE burn_line@burn_line_f1 reload_rc=0 rc=1 1697s 23:20:47
+END pass_f1 2026-12-10 23:20:47
+START hawk_f2 2026-12-10 23:20:55
+DONE firehawk_amid_blaze@blaze_f2 reload_rc=0 rc=1 21s 23:21:16
+DONE firehawk_first_sighting_letter@letter_f2 reload_rc=0 rc=1 24s 23:21:40
+DONE firehawk_crestfeather_yield@crest_f2 reload_rc=0 rc=1 15s 23:21:55
+END hawk_f2 2026-12-10 23:21:55
+START t17_f1 2026-12-10 23:27:27
+DONE burn_comes_from_upwind@upwind_f1 reload_rc=0 rc=1 39s 23:28:06
+DONE one_ash_one_smoke_harm@oneash_f1 reload_rc=0 rc=1 88s 23:29:34
+END t17_f1 2026-12-10 23:29:34
+START fcr_f2 2026-12-10 23:39:46
+DONE fire_catches_and_runs@fcr_f2 reload_rc=0 rc=1 375s 23:46:01
+END fcr_f2 2026-12-10 23:46:01

@@ -1,0 +1,2 @@
+FRESH: B / WILTING: A / DEAD: C / CONFIDENCE: high
+WHY: B has dense, upright, brightly colored grass; A retains that shape but has widespread dull, gray-brown patches. C is uniformly drab and appears flattened and sparse.

@@ -1301,5 +1301,523 @@
   "identity": "identity_big_c3.json",
   "label": "blackrain_c3",
   "note": "rerun on ArchBig, continuation 3: 7b06bfa920 (RIMMANDRAKE_FIX_CHECKS_DECIDE_ON_BARE_NUMBER_HAIRLINE_PASSES) changed validation.py's shared module setup (an import of Utils/two_readings.py), so build_match named this check to run again; the mod is unchanged since its last row"
+ },
+ {
+  "test": "P_startup_and_def_wiring",
+  "label": "sdw_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)",
+  "mod_fix": {
+   "commit": "baa256ee4ae2",
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py scorch_green2 plant_census,scorchfruit_fire_born",
+    "on": "baa256ee4ae2",
+    "rc": 0
+   },
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py scorch_r3 plant_census,scorchfruit_fire_born",
+    "on": "3173039dc25c",
+    "rc": 1
+   },
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080"
+  }
+ },
+ {
+  "test": "sc_populations",
+  "label": "scorch_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_ash_watered",
+  "label": "afw_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "fw_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrow_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)",
+  "mod_fix": {
+   "commit": "3173039dc25c",
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py burrow_green2 burrowers",
+    "on": "3173039dc25c",
+    "rc": 0
+   },
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py burrow_r3 burrowers",
+    "on": "57744f672020",
+    "rc": 1
+   },
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080"
+  }
+ },
+ {
+  "test": "sc_ullai",
+  "label": "ullai_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "nor_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "label": "reload_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "sense_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "label": "shovel_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "label": "rite_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "dome_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "judges": [
+   {
+    "file": "judges/dome_f1.txt",
+    "want": "DOMED:\\s*A",
+    "replaces": "dome_body_graphic_pair_judge"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_fire_dusts_ash",
+  "label": "fte_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them the venom's (8494cfe127)"
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "label": "foreign_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match); superseded by its _f2 run: the fresh reader of b12c073d0d added a control to firehawk_rewards_live.py (ec8c87a7c1) after this run"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match); superseded by its _f2 run: the fresh reader of b12c073d0d added a control to firehawk_rewards_live.py (ec8c87a7c1) after this run"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "crest_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match); superseded by its _f2 run: the fresh reader of b12c073d0d added a control to firehawk_rewards_live.py (ec8c87a7c1) after this run"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "label": "drift_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "sfp_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "froom_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "label": "awa_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "label": "afd_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_blackrain",
+  "label": "blackrain_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_f1",
+  "site": "registered",
+  "identity": "identity_big_fix.json",
+  "judges": [
+   {
+    "file": "judges/swc_f1_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)",
+  "mod_fix": {
+   "commit": "57744f672020",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py swc_r3 smoke_weather_chokes --skip smoke_sky_reads_as_smoke smoke_mask_helps",
+    "rc": 1,
+    "on": "03f6cb6577b"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py swc_w smoke_weather_chokes --skip smoke_sky_reads_as_smoke",
+    "rc": 0,
+    "on": "baa256ee4ae2"
+   }
+  }
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_f1",
+  "site": "registered",
+  "identity": "identity_big_fix.json",
+  "judges": [
+   {
+    "file": "judges/gsua_f1_light.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "x"
+   },
+   {
+    "file": "judges/gsua_f1_deep.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "y"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_f1",
+  "site": "registered",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them this bar's mechanic (8494cfe127)"
+  ],
+  "judges": [
+   {
+    "file": "judges/rgd_f1.txt",
+    "want": "FRESH:\\s*B\\s*/\\s*WILTING:\\s*A\\s*/\\s*DEAD:\\s*C",
+    "replaces": "__judge__"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_f1",
+  "site": "registered",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "judges": [
+   {
+    "file": "judges/fcr_f1.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_grass_regreens",
+  "label": "regrow_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "judges": [
+   {
+    "file": "judges/regrow_f1.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "z"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "P_scorchfruit_spoils",
+  "label": "spoils_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_burn_compounds",
+  "label": "fbb_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinder_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "judges": [
+   {
+    "file": "judges/cinder_f1.txt",
+    "want": "DISTINCT:\\s*YES",
+    "replaces": "w"
+   }
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_f1",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start; for the share's wind-on days handed back to the biome (storyteller Cassandra/Peaceful, the decider's own roll: black rain at once), the wind-off control on the start save's held Clear (4b41da3c82)",
+   "storyteller quiet (Tutor) until the share's days, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the site's colonists walled into R6_SHELTER on PAD_SLEEP for the burn (34dcb78552)"
+  ],
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match). the share's wind-on arm burned 0.770 of the open plantable ground by day 1 and 0.804 by day 3 (start 0.223, the wind-off flood 0.899): 86%% of the way to the flood. The weather was handed back to the biome's decider and it rolled RM_FE_Weather_Cinderfall, a dry sky; burn_line_c3 (PASS, 0.473) rolled black rain at once, and burn_line_c3_plant (held Clear, the build before the hawk fix) flooded to 0.96, so a dry sky alone floods the map on 0.3.0's Ignition pace: vanilla's WeatherDecider only cuts the current weather to a quarter of its duration while LargeFireDangerPresent and weights rain x15 at the next roll, and the Burn crosses most of the map first. burn_line_present and burn_line_walks_hourly read UNMEASURED: list_things(Fire) truncated at 2,000 (2,760 and 2,060 fires). Fix owed by RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO's continuation: end a Burn on a Pyrelands map before it floods when the sky is dry",
+  "outcome": "MOD FAILURE",
+  "class": "MOD",
+  "forbidden": [
+   "the burned share most of the map at a day end (0.804)"
+  ],
+  "owner": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO"
+ },
+ {
+  "test": "sc_firehawk_amid_blaze",
+  "label": "blaze_f2",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match); a check added in the sitting (a behaviour no check saw): red on the unfixed build (blaze_red: Flee at +60 beside 188 fires), green on the fix (blaze_green, then blaze_f2 with the fresh reader's master-off control ec8c87a7c1: the hawk flees with Mod enabled off)",
+  "mod_fix": {
+   "commit": "b12c073d0d",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337",
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py blaze_red firehawk_amid_blaze",
+    "rc": 1,
+    "on": "b15e667749"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py blaze_f2 firehawk_amid_blaze",
+    "rc": 0,
+    "on": "b12c073d0d"
+   }
+  }
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_f2",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)",
+  "mod_fix": {
+   "commit": "b12c073d0d",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337",
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py letter_c3b firehawk_first_sighting_letter",
+    "rc": 2,
+    "on": "b15e667749"
+   },
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py letter_f2 firehawk_first_sighting_letter",
+    "rc": 0,
+    "on": "b12c073d0d"
+   }
+  }
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_f2",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "crest_f2",
+  "site": "fixture",
+  "identity": "identity_big_fix.json",
+  "note": "pass on the fixed build b12c073d0d (the fire-hawk holds the blaze), ArchBig, tier pyrelands 20 mods, continuation 3: the fixed DLL moves every check (build_match)"
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_f1",
+  "site": "t17",
+  "identity": "identity_big17_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "note": "pass on the fixed build b12c073d0d, ArchBig on the check's own 17-mod tier (all five DLC), fixture v030t17 (tile 190) copied from ArchSmall's Saves; continuation 3"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_f1",
+  "site": "t17",
+  "identity": "identity_big17_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)"
+  ],
+  "note": "pass on the fixed build b12c073d0d, ArchBig on the check's own 17-mod tier (all five DLC), fixture v030t17 (tile 190) copied from ArchSmall's Saves; continuation 3",
+  "mod_fix": {
+   "commit": "57744f672020",
+   "green": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py oneash_w one_ash_one_smoke_harm",
+    "on": "baa256ee4ae2",
+    "rc": 0
+   },
+   "red": {
+    "cmd": "python3 design/concepts/Pyrelands/version/in_game/visit_1/scripts/check_verdict.py oneash_r2 one_ash_one_smoke_harm",
+    "on": "03f6cb6577b",
+    "rc": 1
+   },
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958"
+  }
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "site": "registered",
+  "identity": "identity_big_fix.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "label": "fcr_f2",
+  "judges": [
+   {
+    "file": "judges/fcr_f2.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ],
+  "outcome": "UNRESOLVED",
+  "note": "fixed build b12c073d0d, ArchBig, continuation 3. Every state component PASS (the same readings as fcr_c8, c9, f1 within a cell: downwind head 55 vs backing 9 at hour 2, head at the corridor's end at hour 10). The fresh judge read NO (medium): 'Flames spread around several sides of that area, forming an uneven expanding ring rather than a clearly one-way' front. Six judges of this scene on this visit: c6 YES, c7 NO (three frames, apparatus), c8 YES, c9 YES, f1 YES, f2 NO. Unresolved: whether the split is the judge's noise on a borderline look (Ignition's flanks run about a quarter of the head's speed, so by hour 8-10 the burn is a long blob with fire on its sides) or a visual flaw of the bar 'a single burning spot becomes a downwind front'. It holds the scene until classed."
  }
 ]
