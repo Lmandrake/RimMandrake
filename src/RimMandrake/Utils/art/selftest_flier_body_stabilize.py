@@ -328,6 +328,53 @@ def t_alpha_wobble_in_the_body_is_not_erasure():
           str(eq)[:200])
 
 
+def _under_wing_frames(band_alpha, deg):
+    """Frames by flyer_cutout.compose_facing (the shipped recipe): a body square whose left strip has alpha
+    `band_alpha`, a far ("under") wing below-left of it turning `deg` about a hinge below, then back to 0."""
+    import flyer_cutout as FC
+    static = np.zeros((N, N, 4), np.uint8)
+    static[60:80, 60:80] = (150, 100, 50, 255)
+    static[60:80, 60:65, 3] = band_alpha
+    static[60:100, 40:60] = (230, 200, 40, 255)
+    fc = {"protect": [[[60, 60], [79, 60], [79, 79], [60, 79]]], "falloff": 0, "order": "under",
+          "wings": [{"poly": [[38, 58], [59, 58], [59, 102], [38, 102]], "hinge": [50, 101], "sign": 1,
+                     "poses": [[deg, 1.0], [0, 1.0]]}]}
+    frames, _, _ = FC.compose_facing(static, fc, 2)
+    return frames, fc
+
+
+def _equality_of(frames, fc):
+    import tempfile
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as td:
+        paths = [Path(td) / f"F_{i + 1}_east.png" for i in range(len(frames))]
+        for path, frame in zip(paths, frames):
+            Image.fromarray(frame, "RGBA").save(path)
+        return S.exported_body_equality(paths, fc, 0)
+
+
+def t_under_wing_behind_a_soft_body_rim_is_not_erasure():
+    """Zellik east, 2026-12-10: the owner's static has alpha 0-208 on a band of the body's edge over the far ("under")
+    wing. In frame 1 the turned wing fills the band from behind, so the master reads it solid; when the wing turns
+    back, the band shows its own soft alpha. An under wing only adds alpha beneath the plate: no erasure. A notch in
+    the same band with the wing turned away stays a change."""
+    hits = []
+    for deg in (12, -12):
+        frames, fc = _under_wing_frames(60, deg)
+        if (frames[0][60:80, 60:65, 3] == 255).any():     # this turn put the wing behind the band
+            hits.append(deg)
+            eq = _equality_of(frames, fc)
+            check("EXPORTED body: an under wing behind the body's soft rim in the master is no erasure (turn %d)" % deg,
+                  eq["verdict"] == "IDENTICAL", str(eq)[:200])
+    check("the fixture puts the under wing behind the band in some turn", bool(hits))
+    frames, fc = _under_wing_frames(255, 0)                    # a solid body, the wing never behind it
+    frames[1] = frames[1].copy()
+    frames[1][62:78, 62, 3] = 0                                # a notch in frame 2
+    eq = _equality_of(frames, fc)
+    check("EXPORTED body: a notch where no under wing lay in the master is a change", eq["verdict"].startswith("CHANGED"),
+          str(eq)[:200])
+
+
 def t_a_near_wing_with_falloff_exclude_is_excused(B=None):
     """When a facing excludes lower body parts from the falloff distance map (`falloff_exclude`), a near ("over") wing
     swings further over those excluded body parts. `_wing_envelopes` must apply the same `falloff_exclude` so the body
@@ -450,6 +497,7 @@ def main() -> int:
     t_a_body_notch_outside_the_near_wing_is_changed()
     t_wing_art_past_its_polygon_is_not_body()
     t_alpha_wobble_in_the_body_is_not_erasure()
+    t_under_wing_behind_a_soft_body_rim_is_not_erasure()
     t_a_near_wing_with_falloff_exclude_is_excused(B)
     near_wing_cases(B)
     # Owner's line test: eye line and shoulder line must stay put on a static body and must SEE a bob and a turn.

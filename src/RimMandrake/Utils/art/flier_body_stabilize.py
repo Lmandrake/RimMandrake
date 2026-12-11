@@ -418,8 +418,8 @@ def measure_facing(frames: list[np.ndarray], mask: np.ndarray, named_parts: dict
 
 # ---------------------------------------------------------------------------------------------------------------
 # Gates independent of the localiser (GPT review 2026-10-21): exported-PNG body equality and wing motion.
-def _wing_envelopes(fc: dict, shape, n: int, ref: np.ndarray | None = None) -> list[np.ndarray]:
-    """Per frame, every pixel a NEAR ("over") wing may paint: its whole polygon (minus protect; with `wing_src`, the
+def _wing_envelopes(fc: dict, shape, n: int, ref: np.ndarray | None = None, order: str = "over") -> list[np.ndarray]:
+    """Per frame, every pixel a NEAR ("over") wing (or, with order="under", a FAR wing) may paint: its whole polygon (minus protect; with `wing_src`, the
     source layer's opaque pixels in the polygon, protect included) bent through that
     frame's configured pose the way flyer_cutout.compose_facing bends the wing, dilated 2 px for resampling. An
     over-approximation, so excusing these pixels can only hide a change, never invent one; the count is reported."""
@@ -433,8 +433,10 @@ def _wing_envelopes(fc: dict, shape, n: int, ref: np.ndarray | None = None) -> l
     default = fc.get("order", "under")
     out = [np.zeros(shape, bool) for _ in range(n)]
     for wg in fc.get("wings", []):
-        if wg.get("order", default) != "over":
+        if wg.get("order", default) != order:
             continue
+        if order == "under" and "poses" not in wg and "cycle" not in wg:
+            continue      # a far wing with no turn to bend (Uvak south): no envelope, so it excuses nothing
         layer = np.zeros((*shape, 4), np.uint8)
         spec = wg.get("wing_src") or fc.get("wing_src")
         if spec:      # recipe 2: the wing is its own layer and may lie over protect (flyer_cutout.split, wing_src)
@@ -485,6 +487,10 @@ def exported_body_equality(paths: list[Path], fc: dict, ref_idx: int) -> dict:
     holes = interior & body & (amin < lost)
     try:
         env = _wing_envelopes(fc, ref.shape[:2], len(frames), ref)
+        # A far ("under") wing lying behind the body's soft rim in the master frame makes that rim read solid there;
+        # when it turns away the rim shows its own alpha (Zellik east, 2026-12-10: the owner's static holds 0-208 on
+        # every such pixel). An under wing only adds alpha beneath the plate, so loss where it lay is no erasure.
+        holes &= ~_wing_envelopes(fc, ref.shape[:2], len(frames), ref, order="under")[ref_idx]
     except SystemExit as exc:                               # pose count does not match the frame count
         return {"verdict": "UNMEASURED", "why": str(exc)}
     changed, excused, per = 0, 0, []
