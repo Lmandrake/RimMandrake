@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -100,6 +101,14 @@ try:
           "a stand-in reading is not written as the machine's, and the cache keeps why Windows was not read")
 finally:
     M._wsl_wait_pct = real_wait
+
+# The first local reading includes CPUs waiting on the WSL side.
+with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object(M.os, "cpu_count", return_value=14):
+    with tempfile.TemporaryDirectory() as pressure_dir:
+        pressured = M.machine_loadavg(now=1000.0, read_windows=win_ok,
+                                      path=os.path.join(pressure_dir, "machine_load.json"))
+check(len(pressured) == 3 and all(near(v, 9.4) for v in pressured),
+      f"10% WSL CPU pressure lifts the first local averages from 8.0 to 9.4 (got {pressured!r})")
 
 # a test's own load still passes straight through loadavg()
 real_get = os.getloadavg
