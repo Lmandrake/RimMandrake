@@ -82,6 +82,7 @@ FILES = {
     "Source/SelfTest/Dependencies/Leaf/Leaf.cs": "class Leaf {}",
     "Defs/Things.xml": "<Defs/>",
     "Textures/a.png": "png",
+    "Sounds/a.wav": "wav",
     "selftest_fix_defs.py": "print('ok')",
 }
 CS_ROW = {"file": MOD + "/selftest_fix_cs.py", "reads": [MOD + "/Source/SelfTest/StockChecks.cs"]}
@@ -176,12 +177,17 @@ def t_test_build_skips_media_in_declared_dirs():
         tex_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Textures"]}
         ok(moves(d, dir_row, "Defs/Things.xml"), "a declared mod folder is staled by a def change")
         ok(not moves(d, dir_row, "Textures/a.png"), "a media edit inside a declared mod folder changes nothing")
+        sounds_row = {"file": MOD + "/selftest_fix_defs.py", "reads": [MOD + "/Sounds"]}
+        mod_stamp = JC.test_build(d, dir_row)
+        ok(moves(d, sounds_row, "Sounds/a.wav"), "an explicit Sounds/ read still hashes media changes")
+        ok(JC.test_build(d, dir_row) == mod_stamp, "a sound edit inside a declared mod folder changes nothing")
         full_id = JC.test_build(d, dir_row)
         full_blob = JC.test_blob(d, {"file": MOD})
         ok(moves(d, tex_row, "Textures/a.png"), "an explicit Textures/ read still hashes media changes")
         ok(JC.test_build(d, defs_row) == JC.build_id(d, [MOD + "/Defs", MOD + "/selftest_fix_defs.py"]),
            "a declared folder without media keeps the same build_id format")
         os.remove(os.path.join(d, MOD, "Textures/a.png"))
+        os.remove(os.path.join(d, MOD, "Sounds/a.wav"))
         ok(full_id == JC.test_build(d, dir_row),
            "a slim clone (media absent) gives the same test_build as a full clone for a declared mod folder")
         ok(full_blob == JC.test_blob(d, {"file": MOD}),
