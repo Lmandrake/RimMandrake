@@ -138,8 +138,8 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "d20c2bbeb16f69b9ac5bf5e7732b9edb7d78b225",
-      "at": "2026-12-11T20:13:51Z",
+      "commit": "92afb78b396481a322b39dfb7a236b933502a2eb",
+      "at": "2026-12-11T20:52:41Z",
       "why": "its exit reads met on the mod now",
       "version": "0.2.0"
     }
