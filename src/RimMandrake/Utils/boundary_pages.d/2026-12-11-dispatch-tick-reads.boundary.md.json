@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-dispatch-tick-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_tick_reads.py"
+}

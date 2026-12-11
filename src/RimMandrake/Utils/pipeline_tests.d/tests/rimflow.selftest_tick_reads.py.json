@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_reads.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/tick_reads.py",
+    "src/RimMandrake/rimflow/selftest_tick_reads.py"
+  ],
+  "_why": "the tick-reads instrument and its shared reads (design/specs/2026-12-11-dispatch-tick-reads/boundary.md)"
+}
