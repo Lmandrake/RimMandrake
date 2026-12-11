@@ -43,14 +43,14 @@ def names(w):
     check(w.gi("env").stdout == "" and w.gi("env", "a").stdout == "", "game a's environment is nothing at all")
     r = w.gi("pid", instance="bb")
     check(r.returncode == G.EX_REFUSED and "bad game instance" in r.stderr, "a typo'd RM_GAME_INSTANCE refuses by name, never game a")
-    e = dict(re.findall(r"export (\w+)='?([^'\n]*)'?", w.gi("env", "b").stdout))
+    e = dict(re.findall(r"export (\w+)='?([^'\n]*)'?", w.gi("env", "b", WSLENV="X/p").stdout))
     token = open(os.path.join(w.b_dir, "bridge_token.txt")).read()
     check(e.get("RM_GAME_INSTANCE") == "b" and e.get("RM_GAME_USERDATA") == w.b_dir and e.get("RM_GAME_LOGDIR") == w.b_dir
           and e.get("GABP_SERVER_PORT") == "5175" and e.get("GABP_TOKEN") == token and token
           and e.get("RIMFLOW_DRIVER_LOCK") == os.path.join(w.b_dir, "DRIVER_LOCK.json"), "game b's environment: %s" % sorted(e))
-    for v in ("RM_GAME_INSTANCE", "GABP_TOKEN", "GABP_SERVER_PORT", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "RIMFLOW_DRIVER_LOCK/p"):
+    for v in ("RM_GAME_INSTANCE", "GABP_TOKEN", "GABP_SERVER_PORT", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "RIMFLOW_DRIVER_LOCK/p", "RM_DATA_ROOT/p"):
         check(v in e.get("WSLENV", "").split(":"), "%s crosses to Windows python" % v)
-    check(w.gi("env", "b", WSLENV="X/p").stdout.count("X/p") == 1, "an existing WSLENV is kept")
+    check(e.get("WSLENV", "").split(":").count("X/p") == 1, "an existing WSLENV is kept")
     e2 = dict(re.findall(r"export (\w+)='?([^'\n]*)'?", w.gi("env", "b").stdout))
     check(e2.get("GABP_TOKEN") == token, "the token is kept, so a loop's environment survives a game restart")
 
