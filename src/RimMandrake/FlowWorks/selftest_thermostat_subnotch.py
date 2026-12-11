@@ -232,21 +232,29 @@ def dotnet_mutant(mid):
     p = os.path.join(REPO, m[1])
     with open(p, "rb") as f:
         orig = f.read()
+    cases = ("MapControl_thermostat_energy", "MapControl_thermostat_subnotch_liquid")
     try:
         apply_mutant(REPO, m)
         r = subprocess.run([sys.executable, os.path.join(REPO, "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py"),
-                            "--only", "MapControl_thermostat_energy,MapControl_thermostat_subnotch_liquid"],
+                            "--only", ",".join(cases)],
                            capture_output=True, text=True)  # no own deadline: the runner's hang guard
     finally:
         with open(p, "wb") as f:
             f.write(orig)
     with open(p, "rb") as f:
         assert hashlib.sha1(f.read()).digest() == hashlib.sha1(orig).digest(), "restore failed: " + p
-    fails = [ln.strip() for ln in r.stdout.splitlines() if ln.startswith("FAIL") or "error CS" in ln][:4]
-    built = "error CS" not in r.stdout + r.stderr and "build of" not in r.stderr
-    print("%s %s dotnet rc=%d %s %s" % ("KILLED" if r.returncode else "SURVIVED", mid, r.returncode,
-                                       "built" if built else "BUILD-FAILED", " | ".join(fails)[:400]))
-    return 0 if r.returncode else 1
+    verdicts = {name.strip(): status for status, name in
+                re.findall(r"^(ok|FAIL) +([^\n]+)$", r.stdout, re.M)}
+    failed = [name for name in cases if verdicts.get(name) == "FAIL"]
+    if not all(name in verdicts for name in cases) or "error CS" in r.stdout + r.stderr:
+        print("UNMEASURED %s: thermostat cases did not run (rc=%d): %s" %
+              (mid, r.returncode, (r.stderr or r.stdout)[-400:]))
+        return 2
+    if failed and r.returncode:
+        print("KILLED %s: %s" % (mid, ", ".join(failed)))
+        return 0
+    print("SURVIVED %s dotnet rc=%d" % (mid, r.returncode))
+    return 1
 
 
 def main(argv=None):

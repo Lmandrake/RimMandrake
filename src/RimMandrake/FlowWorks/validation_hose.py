@@ -519,6 +519,17 @@ def names_hose_class(err_text):
     return any(ns in err_text for ns in HOSE_NAMESPACES)
 
 
+def saved_with_laid_hose(path):
+    import xml.etree.ElementTree as ET
+
+    with open(path, "rb") as save:
+        for _, node in ET.iterparse(save, events=("end",)):
+            if node.tag == "rmHoseLaid" and (node.text or "").strip().lower() == "true":
+                return True
+            node.clear()
+    return False
+
+
 def run_removal_check(args):
     """H11: a save holding a laid hose, loaded on a tier WITHOUT the mod: vanilla's missing-def errors may name
     RM_HoseReel; nothing may name one of our C# classes."""
@@ -532,6 +543,16 @@ def run_removal_check(args):
         return res
     lg0 = B.call("rimbridge/list_logs", limit=500, minimumLevel="warning")
     base = max([x.get("Sequence", 0) for x in lg0.get("logs") or []] or [0])
+    import xml.etree.ElementTree as ET
+
+    try:
+        laid = saved_with_laid_hose(os.path.join(V.SAVES, args.removal_check + ".rws"))
+    except (OSError, ET.ParseError) as ex:
+        V.row(rows, "H11_remove_mod_with_hose", "UNMEASURED", "HARNESS", str(ex))
+        return res
+    if not laid:
+        V.row(rows, "H11_remove_mod_with_hose", "UNMEASURED", "SITE", "named save contains no laid hose")
+        return res
     B.call("rimworld/load_game", saveName=args.removal_check, ignoreModCompatibility=True)
     ok, waited = V._wait_playing(B)
     if not ok:

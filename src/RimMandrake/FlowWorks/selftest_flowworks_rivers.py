@@ -27,6 +27,11 @@ def check(name, ok, detail=""):
         FAILS.append(name)
 
 
+def scribed_fields(settings):
+    code = re.sub(r"/\*.*?\*/|//[^\n]*", "", settings, flags=re.S)
+    return set(re.findall(r'\bScribe_Values\.Look\(\s*ref\s+(\w+)\s*,', code))
+
+
 def main():
     src = os.path.join(HERE, "Source")
     csproj = open(os.path.join(src, "RimMandrake_FlowWorks.csproj"), encoding="utf-8").read()
@@ -48,14 +53,21 @@ def main():
     check("FlowWorks settings window draws the Rivers section", "RM_RiversSettingsWindow.DoSettingsSection" in fw)
     bools = set(re.findall(r"public static bool (\w+)\s*=(?!>)", settings))
     check("sanity: settings regex sees surfaceCurrentEnabled", "surfaceCurrentEnabled" in bools, sorted(bools))
+    scribed = scribed_fields(settings)
     for b in sorted(bools):
-        check("setting %s is scribed" % b, ('"%s"' % b) in settings)
+        check("setting %s is scribed" % b, b in scribed)
+    # Leave the key in CurrentFields and in a commented-out Look call.
+    planted, count = re.subn(r'(Scribe_Values\.Look\(ref surfaceCurrentEnabled,[^;]*;)',
+                             r'// \1', settings, count=1)
+    check("commenting out surfaceCurrentEnabled's scribe call fails",
+          count == 1 and '"surfaceCurrentEnabled"' in planted and "surfaceCurrentEnabled" not in scribed_fields(planted))
     # FLOWWORKS_QUARRY_DIGGING_1: the sluice/panning section's bools are claimed by the same suite
     quarry = open(os.path.join(src, "Quarry", "RM_QuarrySettings.cs"), encoding="utf-8").read()
     qbools = set(re.findall(r"public static bool (\w+)\s*=(?!>)", quarry))
     check("sanity: quarry settings regex sees sluiceBoxEnabled", "sluiceBoxEnabled" in qbools, sorted(qbools))
+    qscribed = scribed_fields(quarry)
     for b in sorted(qbools):
-        check("quarry setting %s is scribed" % b, ('"%s"' % b) in quarry)
+        check("quarry setting %s is scribed" % b, b in qscribed)
     check("quarry scribe keys unique within FlowWorks' settings file",
           not (set(key.findall(quarry)) & (set(k_fw) | set(k_riv))), sorted(set(key.findall(quarry)) & (set(k_fw) | set(k_riv))))
     bools |= qbools

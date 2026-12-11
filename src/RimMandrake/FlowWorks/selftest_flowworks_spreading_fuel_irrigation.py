@@ -58,10 +58,13 @@ def engine_problems(sheet_src):
     if re.search(r"\bnonWater\b|\bNoteNonWater\b", code):
         p.append("a pre-pulse nonWater snapshot is still in the engine (it cannot see a liquid that spreads this pulse)")
     eff = strip_comments(body_of(sheet_src, "private void Effects()"))
-    loop = re.search(r"foreach\s*\(\s*var\s*\(\s*k\s*,\s*_\s*,\s*(\w+)\s*\)\s*in\s+rep\.Soaked\s*\)\s*\{\s*if\s*\(\s*\1\s*==\s*(\w+)\s*\)", eff)
+    loop = re.search(r"foreach\s*\(\s*var\s*\(\s*k\s*,\s*_\s*,\s*(\w+)\s*\)\s*in\s+rep\.Soaked\s*\)\s*\{\s*if\s*\(\s*\1\s*==\s*(\w+)\s*\)\s*\{", eff)
     if not loop:
         p.append("Effects does not filter irrigation on the liquid each soak reports")
     else:
+        water_branch = body_of(eff[loop.end() - 1:], "{")
+        if not re.search(r"soakCells\.Add\(map\.cellIndices\.IndexToCell\(k\)\);", water_branch):
+            p.append("Effects does not add the soaked cell inside the water-only branch")
         wvar = loop.group(2)
         if not re.search(r"int\s+" + wvar + r"\s*=\s*fluids\.IndexOf\(Water\)\s*\+\s*1\s*;", eff):
             p.append("the water index Effects compares against is not fluids.IndexOf(Water) + 1")
@@ -102,10 +105,15 @@ def main():
     wrong_index = sheet_src.replace("int water = fluids.IndexOf(Water) + 1;", "int water = fluids.IndexOf(Water);", 1)
     check("PLANT_OFF_BY_ONE_WATER_INDEX_FAILS", engine_problems(wrong_index), want_ok=False)
 
+    outside_guard, moved = re.subn(
+        r"(if \(f == water\)\s*\{)\s*(soakCells\.Add\(map\.cellIndices\.IndexToCell\(k\)\);)\s*(\})",
+        r"\1 \3 \2", sheet_src, count=1)
+    check("PLANT_UNGUARDED_CROP_WETTING_FAILS", engine_problems(outside_guard) if moved else [], want_ok=False)
+
     if FAILS:
         print("FAIL %d: %s" % (len(FAILS), ", ".join(FAILS)))
         sys.exit(1)
-    print("PASS spreading fuel/poison soak never irrigates (6 checks)")
+    print("PASS spreading fuel/poison soak never irrigates (7 checks)")
 
 
 if __name__ == "__main__":

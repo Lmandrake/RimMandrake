@@ -2466,6 +2466,44 @@ def ST6_shock_switch(B, V, rows):
     return _own_scene("sc_shock_reach", "shock_reach", B, V, rows)
 
 
+def _st6_shock_floor(B, V, rows, site):
+    import validation_aerial as VA
+
+    battery = (site[0] + 2, site[1] + 12)
+    cells = [(battery[0] + dx, battery[1]) for dx in range(1, 5)]
+    B.call("jawa/build_batch", ops=V.ops("Battery", [battery], rot=0), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", cells), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    bats = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % battery, limit=1).get("things") or []
+    bid = (bats[0].get("id") or bats[0].get("thingId")) if bats else None
+    charged = B.call("jawa/battery_set", thing=bid, mode="setPct", value=1.0) if bid else {}
+    detail = {"battery": bid, "stored": charged.get("storedEnergyAfter")}
+
+    def set_floor(enabled):
+        reply = B.ap("set:shockFloorsEnabled=" + str(enabled).lower())
+        return reply.get("value") if reply.get("success") else None
+
+    try:
+        for enabled, cell in ((True, cells[0]), (False, cells[-1])):
+            readback = set_floor(enabled)
+            B.ticks(20)
+            before = VA._floor_zaps(B)
+            spawn = VA._spawn_one(B, "Muffalo", cell, "none") if readback == str(enabled) and (detail["stored"] or 0) > 0 else {}
+            B.ticks(16)
+            after = VA._floor_zaps(B)
+            detail["on" if enabled else "off"] = {"readback": readback, "before": before, "after": after,
+                                                 "spawn": spawn}
+    finally:
+        detail["restored"] = set_floor(True)
+    on, off = detail["on"], detail["off"]
+    measured = detail["restored"] == "True" and all(
+        ((arm["spawn"].get("pawns") or [{}])[0]).get("id")
+        and isinstance(arm["before"], int) and isinstance(arm["after"], int) for arm in (on, off))
+    status = ("PASS" if on["after"] > on["before"] and off["after"] == off["before"] else "FAIL") if measured else "UNMEASURED"
+    V.row(rows, "ST6_040_shock_floors_switch", status, "MOD" if measured else "HARNESS", detail)
+    return status
+
+
 def ST6_zero_four_switches_live(B, V, rows):
     """0.4.0 sc_zero_four_switches_live (bar new_switches_plain_default_on): flip each of the three new switches
     (wireWorkIsJob, shockFloorsEnabled, electrifiedLiquidEnabled) and shockOn off and back on without reloading on a
@@ -2510,14 +2548,12 @@ def ST6_zero_four_switches_live(B, V, rows):
               liq_on.get("enabled") is True and liq_shock_off.get("enabled") is False)
     V.row(rows, "ST6_040_liquid_and_shock_switches", "PASS" if liq_ok else "FAIL", "MOD",
           {"off": liq_off, "on": liq_on, "shock_off": liq_shock_off})
-    # 3. shockFloorsEnabled toggles cleanly and restores to default true
-    B.ap("set:shockFloorsEnabled=false")
-    B.ap("set:shockFloorsEnabled=true")
+    floor_status = _st6_shock_floor(B, V, rows, site)
     B.ap("defaults")
     lg1 = B.call("rimbridge/list_logs", limit=50, minimumLevel="error").get("logs") or []
     errs = [e for e in lg1 if (e.get("Sequence") or 0) > base]
     V.row(rows, "ST6_040_no_log_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": len(errs)})
-    return "PASS" if (wire_ok and liq_ok and not errs) else "FAIL"
+    return floor_status if wire_ok and liq_ok and not errs else "FAIL"
 
 
 ONE_SCENES = ("ST5_every_switch_off_vanilla_power", "ST6_shock_switch", "ST6_zero_four_switches_live", "scene_switch_off_ends", "scene_pole_icons_loaded", "scene_pole_south_of_tree", "scene_no_roof_over_pole", "scene_switch_light",

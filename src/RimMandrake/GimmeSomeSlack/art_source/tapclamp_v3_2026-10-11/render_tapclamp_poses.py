@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parents[5]
 TEX = REPO / "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack"
 CLAMP = {"Scrapper": "Aerial/TapClamp.png", "Industrial": "Aerial/Styles/Industrial/TapClamp.png",
          "Modern": "Aerial/Styles/Modern/TapClamp.png", "Futuristic": "Aerial/Styles/Futuristic/TapClamp.png"}
-STRAND = {"Scrapper": "Strand_Jawa.png", "Industrial": "Styles/StarWars/Strand_BlackRubber.png",
+STRAND = {"Scrapper": "Strand_ScrapTaped.png", "Industrial": "Styles/StarWars/Strand_BlackRubber.png",
           "Modern": "Styles/ExtCord/Strand_Orange.png", "Futuristic": "Styles/Cybertek/Strand.png"}
 TAP_SIZE, STRAND_W, SHADOW_W, SHADOW_OFF = 1.5, 0.08, 0.13, (0.03, -0.045)
 PPC, HALF = 96, 2.0        # px per cell; each tile shows the tap +-2 cells

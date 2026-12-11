@@ -1861,7 +1861,7 @@ TOGGLES_NOT_ON_FLOOR = ["rainPocketApproxEnabled", "blastsBreakPitCovers", "pitS
 # EVERYTHING the chain reads (it replaces the gate's read scan). The C# SelfTest: the sources it compiles and the runner
 # script. A driver_rows_at reader: the mod hash those results are keyed on, the result files, and the drivers' code
 # (driver_rows_reusable compares driver manifests).
-GATE_SELFTEST_INPUTS = ["Source/**/*.cs", "Source/**/*.csproj", "@closure:../Utils/selftest_flowworks_stock.py"]
+GATE_SELFTEST_INPUTS = ["Source/**/*.cs", "Source/**/*.csproj", "@closure:selftest_flowworks_stock.py"]
 GATE_READER_INPUTS = ["@mod_hash", "?northstar/*.py"] + ["?northstar/" + _g for _g in DRIVER_RESULTS]
 for _name in ("rivers_switch_flips", "flow_door_facing", "ladder_hung_on_wall", "flow_map_controls",
               "flow_map_controls_six", "hose_switch_flips", "pipe_looks", "container_styles"):
@@ -1873,7 +1873,7 @@ for _name in ("limitless_endless", "ladder_rails_raise_lower", "pit_travel_fly_j
               "droid_dig", "pit_exposure", "pit_floor_ladder", "pit_floor_ground"):
     suite.chain_inputs[_name] = GATE_SELFTEST_INPUTS + GATE_READER_INPUTS
 suite.chain_inputs["trench_cover_and_raiders"] = (["Source/**/*.cs", "Source/**/*.csproj",
-                                                   "@closure:../Utils/selftest_flowworks_trench_cover.py"]
+                                                   "@closure:selftest_flowworks_trench_cover.py"]
                                                   + GATE_READER_INPUTS)
 suite.chain_inputs["hose_offline"] = []      # validation_hose_offline: its code and data literals are in the slice
 
