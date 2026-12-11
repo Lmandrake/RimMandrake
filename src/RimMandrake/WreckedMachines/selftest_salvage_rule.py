@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from lxml import etree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RM = os.path.dirname(HERE)
@@ -72,18 +73,25 @@ def check_patch(bad):
         bad.append("smelt patch names %r" % replace.findtext("value/workerClass"))
     if add.findtext("value/workerClass") != OUR_RECIPE_WORKER:
         bad.append("cremation patch names %r" % add.findtext("value/workerClass"))
-    named = re.findall(r'defName="(\w+)"', replace.findtext("xpath"))
-    if tuple(named) != RULED:
-        bad.append("smelt patch targets %s, expected %s" % (named, RULED))
-    if not replace.findtext("xpath").endswith("/results/li/workerClass"):
-        bad.append("smelt patch xpath no longer ends at the result's workerClass")
     if 'defName="CremateCorpse"' not in add.findtext("xpath"):
         bad.append("cremation patch does not target CremateCorpse")
 
     # The xpaths meet the real defs: a patch that matches nothing logs nothing.
-    workers = {}
-    for proc in ET.parse(PROCESS_XML).getroot().findall("PipeSystem.ProcessDef"):
+    donor = etree.parse(PROCESS_XML)
+    workers, expected = {}, []
+    for proc in donor.getroot().findall("PipeSystem.ProcessDef"):
         workers[proc.findtext("defName")] = [li.findtext("workerClass") for li in proc.findall("results/li")]
+        if proc.findtext("defName") in RULED:
+            expected.extend(proc.findall("results/li/workerClass"))
+    xpath = replace.findtext("xpath") or ""
+    try:
+        # RimWorld evaluates from the document node, including for paths written without a leading slash.
+        selected = donor.xpath(xpath if xpath.startswith("/") else "/" + xpath)
+    except etree.XPathError as e:
+        bad.append("invalid smelt patch xpath %r: %s" % (xpath, e))
+    else:
+        if not isinstance(selected, list) or len(expected) != len(RULED) or selected != expected:
+            bad.append("smelt patch xpath must select the two donor workerClass nodes: %r" % xpath)
     if len(workers) < 3:
         bad.append("sanity: only %d ProcessDefs read from the donor file" % len(workers))
     for name in RULED:

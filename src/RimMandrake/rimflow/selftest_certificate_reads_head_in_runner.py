@@ -117,15 +117,19 @@ def main():
         hand_edit = "ROOT = 'hand'\n"
         put(d, helper, hand_edit)
         plain_hand = JC.test_build(d, FILE_ROW)
+        put(d, helper, OLD)
+        os.remove(os.path.join(d, UT, "helper2.py"))
+        disk_file, disk_dir = JC.test_build(d, FILE_ROW), JC.test_build(d, DIR_ROW)
+        put(d, UT + "/helper2.py", "Y = 2\n")
         make_runner(d, pointer)
         JC._RUNNER.clear()      # the same folder became a runner inside this process (a real clone is one or the other)
         ok(JC.test_build(d, FILE_ROW) == plain_file,
            "runner-reads-head-bytes-of-a-laid-file: a laid pipeline file reads as HEAD holds it")
         ok(JC.test_build(d, DIR_ROW) == plain_dir,
            "runner-reads-head-in-a-declared-folder: a declared folder reads HEAD's laid and pointer-absent files")
-        ok(JC.test_build(d, FILE_ROW, as_run=True) != plain_file,
+        ok(JC.test_build(d, FILE_ROW, as_run=True) == disk_file != plain_file,
            "as-run-hashes-the-bytes-on-disk: the run's stamp hashes the pointer's bytes it runs on")
-        ok(JC.test_build(d, DIR_ROW, as_run=True) != plain_dir,
+        ok(JC.test_build(d, DIR_ROW, as_run=True) == disk_dir != plain_dir,
            "as-run-hashes-the-bytes-on-disk: a declared folder as run hashes the bytes on disk")
 
         # the certificate's own reading in the runner passes a stamp made at HEAD

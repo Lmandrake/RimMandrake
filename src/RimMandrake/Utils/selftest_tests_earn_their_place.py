@@ -332,11 +332,20 @@ def t_the_could_not_look_lint_reports_and_does_not_block():
     check('if c["test"] in always and not c.get("nightly_only")' in src,
           "the-could-not-look-lint-reports-and-does-not-block: an alarm on it does not make the tip check run it")
     with tempfile.TemporaryDirectory(prefix="tests-earn-report-") as rdir:
+        plant = os.path.join(rdir, "planted.py")
+        _put(rdir, "planted.py", "def probe():\n    return read_file() or []\n")
         r = subprocess.run([sys.executable, os.path.join(HERE, "could_not_look_lint.py"), "--files",
-                            os.path.join(HERE, "could_not_look_lint.py"), "--report", os.path.join(rdir, "r.json")],
+                            plant, "--report"], env=dict(os.environ, PUBLISH_RM_ROOT=rdir),
                            capture_output=True, text=True, timeout=600)
-    check(r.returncode == 0 and "REPORT:" in r.stdout, "the-could-not-look-lint-reports-and-does-not-block: --report "
-          "exits 0 and says where it wrote", r.stdout[-300:])
+        report = os.path.join(rdir, "could-not-look", "new_places.json")
+        try:
+            with open(report, encoding="utf-8") as f:
+                new = json.load(f)["new"]
+        except (OSError, ValueError, KeyError) as e:
+            new = str(e)
+        check(r.returncode == 0 and "REPORT:" in r.stdout and new == ["NEW %s:2 or-empty in probe" % plant],
+              "the-could-not-look-lint-reports-and-does-not-block: --report exits 0 and writes the planted finding "
+              "to the default report", (new, r.stdout[-300:]))
 
 
 def _py(fx, rel, *args):

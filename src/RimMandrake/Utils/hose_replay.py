@@ -227,11 +227,12 @@ def mono_lane(write=False, timeout=520):
     text = "\n".join(lines + rows + time_rows) + "\n"
     with open(os.path.join(out_dir, "mono_timing.txt"), "w") as f:
         f.write(text)
-    if write:
+    rc, _ = mono_check_text(text)
+    if write and rc == 0:
         shutil.copyfile(os.path.join(out_dir, "mono_timing.txt"), MONO_REPORT)
     if p.returncode not in (0, 1):
         text += "mono host stderr:\n" + p.stderr
-    return mono_check_text(text)[0], text, out_dir
+    return rc, text, out_dir
 
 
 def mono_check_text(text):
@@ -293,7 +294,7 @@ def main(argv=None):
     if argv and argv[0] == "mono":
         rc, text, d = mono_lane(write="--write" in argv)
         print(text, end="")
-        print("reports: %s%s" % (_to_windows_path(d), "; copied to %s" % MONO_REPORT if "--write" in argv else ""))
+        print("reports: %s%s" % (_to_windows_path(d), "; copied to %s" % MONO_REPORT if "--write" in argv and rc == 0 else ""))
         sys.exit(rc)
     if not argv or argv[0] not in ("run", "gen"):
         sys.exit(__doc__)
