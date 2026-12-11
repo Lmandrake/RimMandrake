@@ -37,6 +37,66 @@ namespace RimMandrake.FlowWorks.SelfTest
 
         public static void Run(Action<string, Action> Case)
         {
+            // set_liquid_per_tank_and_outlet, the outflow hose (blind cycle 2, RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE):
+            // "an Outflow hose end set to water lets no chemfuel out; unset keeps 0.1.0 behaviour".
+            Case("LiquidPicker_outflow_hose_end_choice", () =>
+            {
+                const string Water = "RM_Liquid_FreshWater", Fuel = "RM_Liquid_Chemfuel";
+                int bad = 0, n = 0;
+                string first = null;
+                void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
+                foreach (bool pickerOn in new[] { true, false })
+                foreach (string chosen in new string[] { null, "", Water, Fuel })
+                foreach (string liquid in new string[] { null, Water, Fuel })
+                {
+                    bool expect = !pickerOn || string.IsNullOrEmpty(chosen) || chosen == liquid;
+                    Need(RM_LiquidPickerMath.OutflowAllows(pickerOn, chosen, liquid) == expect,
+                        $"picker {pickerOn} chosen '{chosen}' liquid '{liquid}': expected {expect}");
+                }
+                // the three outflow paths ask: the pump's draw and pour (its Outlet) and the Dump tank's drain
+                string pump = RiverSwitchFlipChecks.Src(Path.Combine("LiquidTypes", "Building_LiquidPump.cs"));
+                Need(System.Text.RegularExpressions.Regex.IsMatch(pump, @"private RM_OutletKind Outlet\([^{]*\{[^}]*RM_LiquidNet\.OutflowAllows\("), "the pump's Outlet does not ask the end's liquid choice");
+                string net = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "RM_LiquidNet.cs"));
+                int drain = net.IndexOf("private static void DumpDrain(", StringComparison.Ordinal);
+                Need(drain >= 0 && net.IndexOf("OutflowAllows(", drain, StringComparison.Ordinal) > drain, "DumpDrain does not ask the end's liquid choice");
+                Need(net.Contains("public static bool OutflowAllows(RM_NetPort"), "RM_LiquidNet has no OutflowAllows for a port");
+                string reel = RiverSwitchFlipChecks.Src(Path.Combine("Hose", "CompHoseReel.cs"));
+                Need(reel.Contains("public LiquidDef chosenLiquid") && reel.Contains("\"rmOutflowLiquid\""), "CompHoseReel does not keep a saved liquid choice");
+                Need(reel.Contains("RM_NetworkMonitor.OpenLiquidPickerMenu"), "CompHoseReel has no liquid picker on its Outflow end");
+                Report("outflow hose end liquid choice", bad, 0, n, first);
+            });
+
+            // monitor_opens_network_panel, fountain and hose ends (RIMMANDRAKE_LIST_FOUNTAIN_ENDS_ON_NETWORK_PANEL):
+            // "reads in one panel ... every end's chosen liquid, and can change an end's choice there".
+            Case("LiquidPicker_panel_lists_fountain_and_hose_ends", () =>
+            {
+                const string Water = "RM_Liquid_FreshWater", Fuel = "RM_Liquid_Chemfuel";
+                int bad = 0, n = 0;
+                string first = null;
+                void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
+                var eps = new List<RM_LiquidPickerMath.PanelEndpoint>
+                {
+                    RM_LiquidPickerMath.FountainEndpoint(11, "Fountain", Water),
+                    RM_LiquidPickerMath.HoseEndpoint(12, "Hose reel", null),
+                    new RM_LiquidPickerMath.PanelEndpoint { Id = 13, Label = "Tank", Kind = "Tank", StoredLiquid = Fuel, StoredUnits = 500 },
+                };
+                var model = RM_LiquidPickerMath.BuildPanelModel(true, true, eps);
+                Need(model != null && model.Endpoints.Any(e => e.Kind == "Fountain" && e.ChosenLiquid == Water), "the panel lists no fountain with its choice");
+                Need(model != null && model.Endpoints.Any(e => e.Kind == "Hose" && e.ChosenLiquid == null), "the panel lists no hose end");
+                Need(RM_LiquidPickerMath.PanelKindEditable("Fountain") && RM_LiquidPickerMath.PanelKindEditable("Hose")
+                    && RM_LiquidPickerMath.PanelKindEditable("Sprinkler") && RM_LiquidPickerMath.PanelKindEditable("Tank")
+                    && !RM_LiquidPickerMath.PanelKindEditable("Pump") && !RM_LiquidPickerMath.PanelKindEditable("Monitor"), "which kinds the panel edits");
+                Need(RM_LiquidPickerMath.TrySetEndpointChoice(eps, 11, Fuel) && eps[0].ChosenLiquid == Fuel, "a fountain's choice was not changed in the panel model");
+                Need(RM_LiquidPickerMath.TrySetEndpointChoice(eps, 12, Water) && eps[1].ChosenLiquid == Water, "a hose end's choice was not changed in the panel model");
+                Need(!RM_LiquidPickerMath.TrySetEndpointChoice(eps, 13, Water), "a stocked tank's choice changed");
+                string mon = RiverSwitchFlipChecks.Src(Path.Combine("Machinery", "RM_NetworkMonitor.cs"));
+                Need(mon.Contains("RM_LiquidPickerMath.FountainEndpoint(") && mon.Contains("RM_LiquidPickerMath.HoseEndpoint("), "BuildModelFor does not list fountain and hose ends");
+                int apply = mon.IndexOf("public static bool ApplyChoiceById(", StringComparison.Ordinal);
+                Need(apply >= 0 && mon.IndexOf("Building_RM_Fountain", apply, StringComparison.Ordinal) > apply && mon.IndexOf("CompHoseReel", apply, StringComparison.Ordinal) > apply, "ApplyChoiceById does not set a fountain's or a hose end's choice");
+                Need(mon.Contains("RM_LiquidPickerMath.PanelKindEditable(ep.Kind)"), "the panel's Set liquid button is not offered on fountain and hose rows");
+                Report("network panel fountain and hose ends", bad, 0, n, first);
+            });
+
             Case("LiquidPicker_routing_reserve_split_join_and_panel_sweep", () =>
             {
                 int bad = 0, n = 0;

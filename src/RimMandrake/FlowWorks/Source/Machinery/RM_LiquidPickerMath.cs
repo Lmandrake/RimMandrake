@@ -91,6 +91,25 @@ namespace RimMandrake.FlowWorks.Machinery
 			return best;
 		}
 
+		/// <summary>set_liquid_per_tank_and_outlet, an outflow hose end: whether an Outflow end set to <paramref name="chosenLiquid"/> lets
+		/// <paramref name="liquid"/> out. Unset (or the picker switched off) lets any liquid out, as in 0.1.0; a set end lets only its own.</summary>
+		public static bool OutflowAllows(bool pickerEnabled, string chosenLiquid, string liquid)
+		{
+			if (!pickerEnabled || string.IsNullOrEmpty(chosenLiquid)) return true;
+			return string.Equals(chosenLiquid, liquid, StringComparison.Ordinal);
+		}
+
+		/// <summary>monitor_opens_network_panel: the panel's row for a fountain on the network (its liquid choice; unset = null).</summary>
+		public static PanelEndpoint FountainEndpoint(int id, string label, string chosenLiquid) =>
+			new PanelEndpoint { Id = id, Label = label, Kind = "Fountain", ChosenLiquid = chosenLiquid };
+
+		/// <summary>monitor_opens_network_panel: the panel's row for a hose's Outflow end (its liquid choice; unset = null).</summary>
+		public static PanelEndpoint HoseEndpoint(int id, string label, string chosenLiquid) =>
+			new PanelEndpoint { Id = id, Label = label, Kind = "Hose", ChosenLiquid = chosenLiquid };
+
+		/// <summary>The panel kinds whose liquid choice the player changes in the panel (a pump or a monitor has none).</summary>
+		public static bool PanelKindEditable(string kind) => kind == "Tank" || kind == "Sprinkler" || kind == "Fountain" || kind == "Hose";
+
 		public struct PanelEndpoint
 		{
 			public int Id;

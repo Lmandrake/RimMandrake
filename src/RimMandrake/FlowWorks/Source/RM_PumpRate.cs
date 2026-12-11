@@ -47,6 +47,36 @@ namespace RimMandrake.FlowWorks
         /// and spray nothing).</summary>
         public static int Reservable(int need, long ratesOfItsPumps) => need > 0 && need <= ratesOfItsPumps ? need : 0;
 
+        /// <summary>What one working pump offers a fountain in a cycle with the rate switch off (0.1.0): 1000 dL.</summary>
+        public const int FountainDrawPerPumpDl = 1000;
+
+        /// <summary>bigger_pump_serves_more, a fountain as an outlet: what the fountain may draw this cycle, one offer for each
+        /// working pump on its network. Rate on: a pump offers at most <see cref="FountainDrawPerPumpDl"/>, less what its ends have
+        /// spent and its due heads hold (so one small pump feeds only as many fountains as its rate holds). Rate off: 1000 dL for each pump.</summary>
+        public static long FountainOfferDl(IList<RM_PumpLedger> workingPumps, bool rateOn)
+        {
+            if (workingPumps == null) return 0;
+            long offer = 0;
+            foreach (RM_PumpLedger l in workingPumps)
+                offer += rateOn ? Math.Min(FountainDrawPerPumpDl, l.FlowRoom) : FountainDrawPerPumpDl;
+            return offer;
+        }
+
+        /// <summary>Charge what a fountain drew to the pumps' rate, in the order of its offer, each pump up to what it offered
+        /// (the pumps are charged what the fountain actually drew, not the offer). Rate off: nothing is charged.</summary>
+        public static void ChargeFountainDl(IList<RM_PumpLedger> workingPumps, bool rateOn, long drawnDl)
+        {
+            if (!rateOn || workingPumps == null) return;
+            long left = Math.Max(0L, drawnDl);
+            foreach (RM_PumpLedger l in workingPumps)
+            {
+                if (left <= 0) break;
+                int take = (int)Math.Min(left, Math.Min(FountainDrawPerPumpDl, l.FlowRoom));
+                l.TakeFlow(take);
+                left -= take;
+            }
+        }
+
         /// <summary>True when the pumps' rates left this cycle (reservations count as room: they were made for due heads)
         /// cover a whole pulse of <paramref name="need"/> dL.</summary>
         public static bool CanPay(IList<RM_PumpLedger> ledgers, int need)

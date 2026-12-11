@@ -112,7 +112,7 @@ namespace RimMandrake.FlowWorks.Machinery
 					: (DefDatabase<LiquidDef>.GetNamedSilentFail(ep.ChosenLiquid)?.LabelCap.ToString() ?? ep.ChosenLiquid);
 				Widgets.Label(new Rect(row.x, row.y, row.width - 150f, row.height),
 					$"{ep.Kind}: {ep.Label}  [{choiceLabel}]");
-				if (RM_MachinerySettings.liquidPickerEnabled && (ep.Kind == "Tank" || ep.Kind == "Sprinkler"))
+				if (RM_MachinerySettings.liquidPickerEnabled && RM_LiquidPickerMath.PanelKindEditable(ep.Kind))
 				{
 					bool canEdit = ep.Kind != "Tank" || RM_LiquidPickerMath.CanChangeTankChoice(ep.StoredUnits);
 					if (Widgets.ButtonText(new Rect(row.xMax - 140f, row.y, 136f, 24f), canEdit ? "Set liquid..." : "Drain first"))
@@ -200,6 +200,10 @@ namespace RimMandrake.FlowWorks.Machinery
 							OutFlowPerDay = sp.lastNeed * 24,
 						});
 					}
+					else if (m is Building_RM_Fountain fountain)
+					{
+						endpoints.Add(RM_LiquidPickerMath.FountainEndpoint(m.thingIDNumber, m.LabelShortCap, fountain.chosenLiquid?.defName));
+					}
 					else if (m is Building_LiquidPump pump)
 					{
 						endpoints.Add(new RM_LiquidPickerMath.PanelEndpoint
@@ -219,6 +223,16 @@ namespace RimMandrake.FlowWorks.Machinery
 							Kind = "Monitor",
 						});
 					}
+				}
+			}
+			foreach (RM_NetComponent c in RM_LiquidNet.Components(map).ComponentsOf(origin))
+			{
+				if (c.Refused) continue;
+				foreach (RM_NetPort port in c.Ports)
+				{
+					// a hose's Outflow end: its reel is the thing the panel names and changes
+					if (port.Role != RM_FreeEndRole.Outflow || !(port.Reel is Hose.CompHoseReel reel) || reel.parent == null || !reel.parent.Spawned || !seen.Add(reel.parent.thingIDNumber)) continue;
+					endpoints.Add(RM_LiquidPickerMath.HoseEndpoint(reel.parent.thingIDNumber, reel.parent.LabelShortCap, reel.chosenLiquid?.defName));
 				}
 			}
 			return RM_LiquidPickerMath.BuildPanelModel(RM_MachinerySettings.networkMonitorEnabled, true, endpoints);
@@ -268,6 +282,17 @@ namespace RimMandrake.FlowWorks.Machinery
 					if (!RM_LiquidPickerMath.CanChangeTankChoice(t.storedUnits)) return false;
 					t.chosenLiquid = picked;
 					RM_LiquidNet.Bump(map);
+					return true;
+				}
+				if (b is Building_RM_Fountain fountain)
+				{
+					fountain.chosenLiquid = picked;
+					return true;
+				}
+				var reel = (b as ThingWithComps)?.GetComp<Hose.CompHoseReel>();
+				if (reel != null)
+				{
+					reel.chosenLiquid = picked;
 					return true;
 				}
 				var sp = (b as ThingWithComps)?.GetComp<Sprinklers.CompRM_SprinklerBase>();

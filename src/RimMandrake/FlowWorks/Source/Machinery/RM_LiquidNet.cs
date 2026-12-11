@@ -371,6 +371,12 @@ namespace RimMandrake.FlowWorks.Machinery
 
 		/// <summary>The topology changed on <paramref name="map"/> (a pipe, tank or machine spawned or despawned; a hose link
 		/// appeared, went or changed an end): the next query builds new components. Cheap; never builds anything itself.</summary>
+		/// <summary>set_liquid_per_tank_and_outlet: whether an Outflow end (a port of a hose reel) lets <paramref name="liquid"/> out; read from the
+		/// reel each time, so a changed choice needs no rebuild of the net. A port with no reel, or with the picker off, lets any liquid out.</summary>
+		public static bool OutflowAllows(RM_NetPort port, LiquidDef liquid) =>
+			!(port?.Reel is CompHoseReel reel)
+			|| RM_LiquidPickerMath.OutflowAllows(RM_MachinerySettings.liquidPickerEnabled, reel.chosenLiquid?.defName, liquid?.defName);
+
 		public static void Bump(Map map)
 		{
 			if (map == null)
@@ -984,6 +990,10 @@ namespace RimMandrake.FlowWorks.Machinery
 							continue;
 						}
 						LiquidDef liquid = tank.storedLiquid;
+						if (!OutflowAllows(port, liquid))
+						{
+							continue;   // this end is set to another liquid: it lets only its own out
+						}
 						FluidDef fluid = liquid.canalFluid;
 						RM_OutletKind kind = RM_LiquidSpill.Outlet(map, ex, end, liquid, fluid, out IntVec3 cell);
 						// CANAL_OVERFLOW D2 gravity feed (owner card 2026-10-22): a Dump tank stands above the ground, so against a FULL

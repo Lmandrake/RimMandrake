@@ -455,6 +455,39 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
             });
 
             // the Verse-bound call sites that put the kernel in play (the decisions themselves are run above)
+            // set_liquid_per_tank_and_outlet, the outflow hose (RIMMANDRAKE_ADD_OUTFLOW_HOSE_LIQUID_CHOICE): an Outflow end set to a liquid
+            // lets no other liquid out; unset, or the picker switched off, is 0.1.0. The pump's complete shipped TryDraw runs.
+            Case("PumpLift_outflow_end_liquid_choice", () =>
+            {
+                int n = 0, bad = 0;
+                string first = null;
+                foreach (bool pickerOn in new[] { true, false })
+                foreach (string chosen in new string[] { null, "water", "chemfuel" })
+                foreach (bool tankRoom in new[] { false, true })
+                {
+                    var p = Fresh();
+                    RimMandrakeFlowWorksSettings.liquidPickerEnabled = pickerOn;
+                    AddSource(p, Via.PondReach, RM_DigDepthMath.MaxDigCeiling, (long)RM_DigDepthMath.MaxDigCeiling * U, 25);
+                    AddOutflows(p, 1, 1000L * U);
+                    p.outflows[0].chosen = chosen;
+                    p.tank.room = tankRoom ? 100 * U : 0;
+                    p.Pulse(0, 1);
+                    RimMandrakeFlowWorksSettings.liquidPickerEnabled = true;
+                    bool allowed = !pickerOn || chosen == null || chosen == "water";
+                    n++;
+                    if ((p.outflows[0].received > 0) != allowed)
+                    {
+                        bad++;
+                        first ??= $"picker {pickerOn} end '{chosen}' (water drawn): the end received {p.outflows[0].received} dL, expected " + (allowed ? "some" : "none");
+                    }
+                    // a refused end leaves the level to the tank when the tank has room; the pump never moves the wrong liquid out
+                    if (!allowed && tankRoom && p.tank.stored <= 0) { bad++; first ??= $"end '{chosen}' refused water and the tank got nothing"; }
+                    if (!allowed && !tankRoom && Delivered(p) != 0) { bad++; first ??= $"end '{chosen}' refused water yet {Delivered(p)} dL moved"; }
+                }
+                Console.WriteLine("    outflow-end readings " + n + "; wrong " + bad);
+                Assert(bad == 0, bad + " of " + n + " wrong; first: " + first);
+            });
+
             Case("PumpLift_sprinkler_wired", () =>
             {
                 string sprinkle = RiverSwitchFlipChecks.Src("Sprinklers/RM_Sprinkle.cs");

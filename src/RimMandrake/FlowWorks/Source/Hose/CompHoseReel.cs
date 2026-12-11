@@ -42,6 +42,9 @@ namespace RimMandrake.FlowWorks.Hose
         /// on this hose's network draws from the water under or beside it; Outflow: liquid leaves the network there. Inert while
         /// the end is coupled to something (then it is a plain connection). On a relay chain it is the reel whose hose ends free.</summary>
         public Machinery.RM_FreeEndRole freeEndRole = Machinery.RM_FreeEndRole.Capped;
+        /// <summary>set_liquid_per_tank_and_outlet (FlowWorks 0.2.0): the liquid an Outflow end lets out, saved as rmOutflowLiquid. Null = unset:
+        /// any liquid leaves, as in 0.1.0. A set end waits for its liquid (RM_LiquidPickerMath.OutflowAllows, RM_LiquidNet.OutflowAllows).</summary>
+        public LiquidDef chosenLiquid;
         /// <summary>Liquid networks L8 (rev 2 §3.7): what the hose holds, saved as rmHoseHeldLiquid / rmHoseHeldUnits. Filled only
         /// out of committed moves that cross it; emptied out of its open end when it stops carrying (RM_LiquidSpill.DrainHeld).</summary>
         public RimMandrake.FlowWorks.LiquidTypes.LiquidDef heldLiquid;
@@ -258,6 +261,7 @@ namespace RimMandrake.FlowWorks.Hose
             Scribe_Values.Look(ref far, "rmHoseFar", IntVec3.Invalid);
             Scribe_Values.Look(ref end, "rmHoseEnd", HoseEnd.Open);
             Scribe_Values.Look(ref freeEndRole, "rmFreeEndRole", Machinery.RM_FreeEndRole.Capped);
+            Scribe_Defs.Look(ref chosenLiquid, "rmOutflowLiquid");
             Scribe_Defs.Look(ref heldLiquid, "rmHoseHeldLiquid");
             Scribe_Values.Look(ref heldUnits, "rmHoseHeldUnits", 0);
             Scribe_Values.Look(ref flowUntil, "rmHoseFlowUntil", RimMandrake.FlowWorks.Machinery.RM_LiquidNetKernel.NoLease);
@@ -892,6 +896,14 @@ namespace RimMandrake.FlowWorks.Hose
                         freeEndRole = (Machinery.RM_FreeEndRole)(((int)freeEndRole + 1) % 3);
                         Machinery.RM_LiquidNet.Bump(parent.Map);
                     }
+                };
+            if (RM_HoseSettings.freeEndRolesEnabled && freeEndRole == Machinery.RM_FreeEndRole.Outflow && Machinery.RM_MachinerySettings.liquidPickerEnabled)
+                yield return new Command_Action
+                {
+                    defaultLabel = chosenLiquid == null ? "Set liquid: any" : "Liquid: " + chosenLiquid.LabelCap,
+                    defaultDesc = "Choose which liquid this Outflow end lets out. An end set to one liquid lets no other out; unset lets any out.",
+                    icon = ContentFinder<UnityEngine.Texture2D>.Get("UI/Commands/SetTargetFuelLevel", false) ?? BaseContent.BadTex,
+                    action = () => Machinery.RM_NetworkMonitor.OpenLiquidPickerMenu(chosenLiquid?.defName, true, picked => chosenLiquid = picked),
                 };
             if (!Prefs.DevMode) yield break;
             if (HoseCarryTable.Next(carry, HoseCarryEvent.DevLay) != null)

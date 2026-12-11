@@ -63,6 +63,8 @@ namespace RimMandrake.FlowWorks.Machinery
 
 			// Measure pump capacity and spendable tanks on this pipe network
 			long pumpOfferDl = 0;
+			bool rateOn = RimMandrake.FlowWorks.RimMandrakeFlowWorksSettings.pumpRateEnabled;
+			var workingPumps = new List<RimMandrake.FlowWorks.RM_PumpLedger>();   // bigger_pump_serves_more: a fountain draws on each pump's rate
 			var stockByName = new Dictionary<string, int>();
 			var byName = new Dictionary<string, LiquidDef>();
 			Building_LiquidTank bestTank = null;
@@ -73,7 +75,7 @@ namespace RimMandrake.FlowWorks.Machinery
 				{
 					if (m is Building_LiquidPump p && p.Spawned && p.Working)
 					{
-						pumpOfferDl += 1000;
+						workingPumps.Add(rateOn ? p.LedgerNow() : p.ledger);
 					}
 				}
 				foreach (object tObj in c.Tanks)
@@ -84,6 +86,7 @@ namespace RimMandrake.FlowWorks.Machinery
 					byName[t.storedLiquid.defName] = t.storedLiquid;
 				}
 			}
+			pumpOfferDl = RimMandrake.FlowWorks.RM_PumpRate.FountainOfferDl(workingPumps, rateOn);
 			// "A fountain is never fed a fuel that the player did not choose": unset or with the picker off, it falls back to the
 			// largest stock that is not a fuel (a flammable liquid, or one whose canal fluid burns), or to its own chosen liquid.
 			string fallback = RM_LiquidPickerMath.FountainFallback(stockByName, chosenLiquid?.defName,
@@ -138,6 +141,7 @@ namespace RimMandrake.FlowWorks.Machinery
 				ambientC, profile.FreezePointC, true);
 
 			int drawn = (int)Math.Max(0L, prevSource - loopState.SourceTankDl);
+			RimMandrake.FlowWorks.RM_PumpRate.ChargeFountainDl(workingPumps, rateOn, drawn);   // the draw is spent from the pumps' rate (rate off: nothing)
 			// a frozen cycle draws nothing, but the fountain is fed: its look reads the feed and shows ice, not a dry bowl
 			lastSupplyRatio = RM_FountainLoopMath.LookSupplyRatio(loopState.Frozen, drawn, Math.Min(pumpOfferDl, prevSource));
 			if (drawn > 0)

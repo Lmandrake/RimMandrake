@@ -45,6 +45,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
     {
         public FluidDef canalFluid;
         public string label = "water";
+        public string defName = "water";
     }
     internal static class DefDatabase<T>
     {
@@ -80,6 +81,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
     {
         public static bool liquidPumpEnabled = true;
         public static bool pumpRateEnabled = true;   // bigger_pump_serves_more (PumpLiftChecks)
+        public static bool liquidPickerEnabled = true;   // set_liquid_per_tank_and_outlet: the production switch is RM_MachinerySettings.liquidPickerEnabled
     }
     internal static class Hose
     {
@@ -181,6 +183,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
         public IntVec3? Cell;
         public long room = 10000, received;
         public bool refuse;
+        public string chosen;   // the hose end's liquid choice (CompHoseReel.chosenLiquid's defName); null = unset
     }
     internal class Building_LiquidTank
     {
@@ -257,6 +260,9 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
     {
         public static List<RM_NetPort> PortsOf(Building_LiquidPump pump, RM_FreeEndRole role) => Machinery.RM_LiquidNet.PortsOf(pump, role);
         public static bool TooLarge(Building_LiquidPump pump) => false;
+        /// <summary>The double of RM_LiquidNet.OutflowAllows: the end's choice, the real kernel's rule.</summary>
+        public static bool OutflowAllows(RM_NetPort port, LiquidDef liquid) =>
+            RM_LiquidPickerMath.OutflowAllows(RimMandrakeFlowWorksSettings.liquidPickerEnabled, port?.chosen, liquid?.defName);
         public static int HoseNeed(Building_LiquidPump pump, IEnumerable<object> ports, LiquidDef liquid) => pump.hoseNeed;
         public static bool FillRoutes(Building_LiquidPump pump, object[] ports, LiquidDef liquid, int amount)
         {

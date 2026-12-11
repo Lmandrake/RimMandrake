@@ -265,7 +265,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "sources: the pump's own reach first, then its Intake ends");
                 RiverSwitchFlipChecks.Has(pump, @"if \(ex\.IsExcavated\(c\) && ex\.WaterDlAt\(c\) > 0\) // a thin sheet \(no whole notch\) is drawable too \{[^}]*\} if \(ex\.IsSourceCell\(c\) && SourceTake\(ex, c\) > 0\)",
                     "a source is a channel cell with fill or a body's source cell (never a dry nozzle cell, A13)");
-                RiverSwitchFlipChecks.Has(pump, @"return p\?\.Cell is IntVec3 end \? RM_LiquidSpill\.Outlet\(Map, ex, end, liquid \?\? LiquidFor\(fluid\), fluid, out cell\) : RM_OutletKind\.Blocked;",
+                RiverSwitchFlipChecks.Has(pump, @"return p\?\.Cell is IntVec3 end && RM_LiquidNet\.OutflowAllows\(p, liquid\) \? RM_LiquidSpill\.Outlet\(Map, ex, end, liquid, fluid, out cell\) : RM_OutletKind\.Blocked;",
                     "an outflow's cell comes from RM_LiquidSpill.Outlet (CanPourLevel + PickPour within 1.5; OutflowChecks pins it)");
                 RiverSwitchFlipChecks.Has(pump, @": RM_LiquidSpill\.OutletLeg\(Map, ex, kind, dest, l, f\);", "world to world: the destination leg is the one outlet leg (checked first)");
                 RiverSwitchFlipChecks.Has(pump, @"\? RM_TransferLeg\.World\(k => ex\.IsExcavated\(cell\) && ex\.WaterDlAt\(cell\) >= k, k => ex\.TryTakeDl\(cell, k, out _\) == k, k => ex\.TryPourDl\(cell, f, k\)\)",

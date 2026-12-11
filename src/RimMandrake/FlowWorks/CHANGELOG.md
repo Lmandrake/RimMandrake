@@ -4,6 +4,10 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-12-10: a fountain's draw is charged to the rate of the pumps that feed it (one small pump no longer feeds any number of
+  fountains; switch "Pump rate and lift" off keeps 1000 dL for each pump); an Outflow hose end can be set to one liquid
+  (button on the end, or in the network panel) and lets no other liquid out; the network panel lists fountains and
+  hose Outflow ends and changes their liquid.
 - 2026-11-29: the liquid pump, the pumping stations and the three liquid works declare Gimme Some Slack's corner cord entry
   (guarded by MayRequire): a power cord comes in at a corner on a diagonal, never through a pipe port.
 - 2026-11-23: melee across a pit's edge needs reach: a creature strikes up or down only where its own body could climb that

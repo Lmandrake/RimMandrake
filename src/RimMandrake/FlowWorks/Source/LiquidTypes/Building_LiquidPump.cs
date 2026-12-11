@@ -323,7 +323,9 @@ namespace RimMandrake.FlowWorks.LiquidTypes
 		private RM_OutletKind Outlet(RM_MapComponent_Excavation ex, RM_NetPort p, LiquidDef liquid, FluidDef fluid, out IntVec3 cell)
 		{
 			cell = IntVec3.Invalid;
-			return p?.Cell is IntVec3 end ? RM_LiquidSpill.Outlet(Map, ex, end, liquid ?? LiquidFor(fluid), fluid, out cell) : RM_OutletKind.Blocked;
+			liquid ??= LiquidFor(fluid);
+			// set_liquid_per_tank_and_outlet: an end set to another liquid is blocked for this one (draw, pour and the candidates check all ask here)
+			return p?.Cell is IntVec3 end && RM_LiquidNet.OutflowAllows(p, liquid) ? RM_LiquidSpill.Outlet(Map, ex, end, liquid, fluid, out cell) : RM_OutletKind.Blocked;
 		}
 
 		/// <summary>The inspect warnings of rev 2 §3.3/§3.6/A20, set once per cycle.</summary>
