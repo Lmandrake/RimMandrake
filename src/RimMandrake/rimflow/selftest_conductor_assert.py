@@ -352,13 +352,26 @@ def t_an_asserted_offline_check_certifies():
     tr.assert_(checks=["T_off"])
     after = _cert(tr, "T_off")
     two = _cert(tr, "T_two")
-    tr.put("%s/Source/B.cs" % SRC, "class B { int v = 2; }\n")
+    reads_path = "%s/Source/B.cs" % SRC
+    tr.put(reads_path, "class B { int v = 2; }\n")
     later = _cert(tr, "T_off")
+    tr.put(reads_path, tr.git("show", "%s:%s" % (tr.c1, reads_path)) + "\n")
+    new_version = "0.2.0"
+    tr.put(tr.c("version/stage_record.json"), json.dumps(dict(M.load(tr.root, MOD), version=new_version)))
+    tr.put(tr.c("version/VERSION.json"), json.dumps({"version": new_version}))
+    tt = tr.tt()
+    tt["version"] = new_version
+    tt["tests"]["T_off"].pop("runs_today")
+    tr.put(tr.c("version/test_table.json"), json.dumps(tt))
+    tr.commit("open the next version without running T_off")
+    next_version = _cert(tr, "T_off")["ran_on_this_build"]
+    same_build = JC.test_build(tr.root, tt["tests"]["T_off"]) == tr.record()[0]["identity"]["build"]
     ok = before["ran_on_this_build"]["status"] == "REFUSED" and \
         all(after[c]["status"] == "PASS" and "asserted by the Conductor" in after[c]["observed"]
             for c in ("ran_on_this_build", "green", "red_seen")) and \
         two["ran_on_this_build"]["status"] == "REFUSED" and later["ran_on_this_build"]["status"] == "REFUSED"
-    return ok, (before, after, later)
+    ok = ok and same_build and next_version["status"] == "REFUSED"
+    return ok, (next_version, same_build, before, after, later)
 
 
 def t_the_certificate_rerun_leaves_an_asserted_check_alone():

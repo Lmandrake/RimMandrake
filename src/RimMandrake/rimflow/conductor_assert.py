@@ -144,8 +144,8 @@ def _card_paths(tt, card):
 
 # ---- standing --------------------------------------------------------------------------------------------------------
 
-def _newest(root, mod, key, name, kind=None):
-    rows = [r for r in _rows(root, mod) if r.get(key) == name and (kind is None or r.get("kind") == kind)]
+def _newest(rows, key, name, kind=None):
+    rows = [r for r in rows if r.get(key) == name and (kind is None or r.get("kind") == kind)]
     return rows[-1] if rows else None
 
 
@@ -157,9 +157,18 @@ def standing(root, mod, check_or_card, identity_now, *, tt=None, touched=None, r
     in_game: identity_now is the commit now; it stands when equal to its commit, or when the change relation reads the
           check untouched since it (relate; rerun_relation.relate). The in-game readers read the row feed instead,
           which comes to the same answer; `show` and the walk brief use this.
-    A row that cannot be read stands for nothing."""
-    r = _newest(root, mod, "card", check_or_card, CARD) or _newest(root, mod, "check", check_or_card)
-    if not r or not identity_now:
+    Only assertions for the current stage record version can stand."""
+    rows = _rows(root, mod)
+    if not rows or not identity_now:
+        return None
+    import maturation as M
+    rec, _ = M.read_json(root, mod, M.RECORD)
+    version = rec.get("version") if isinstance(rec, dict) else None
+    if version is None:
+        return None
+    rows = [r for r in rows if str(r.get("version")) == str(version)]
+    r = _newest(rows, "card", check_or_card, CARD) or _newest(rows, "check", check_or_card)
+    if not r:
         return None
     ident = r.get("identity") or {}
     kind = r.get("kind")
@@ -172,7 +181,6 @@ def standing(root, mod, check_or_card, identity_now, *, tt=None, touched=None, r
     if not a:
         return None
     if kind == CARD:
-        import maturation as M
         tt = tt if tt is not None else M.read_json(root, mod, "version/test_table.json")[0]
         if tt is None or ident.get("tests") != card_tests_hash(tt, check_or_card):
             return None
@@ -184,7 +192,6 @@ def standing(root, mod, check_or_card, identity_now, *, tt=None, touched=None, r
     if kind == IN_GAME:
         if a == identity_now:
             return r
-        import maturation as M
         import rerun_relation as RR
         tt = tt if tt is not None else M.read_json(root, mod, "version/test_table.json")[0]
         spec = dict(M.ingame_tests(tt or {})).get(check_or_card)
