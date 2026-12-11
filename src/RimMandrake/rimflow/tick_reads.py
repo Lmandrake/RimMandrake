@@ -97,6 +97,17 @@ class Reads:
                 "ledger_scans_max": max(n) if n else None}
 
 
+def _load1():
+    """The 1-minute load at the end of the tick, through the one load reader (machine_line.loadavg). Under the door's
+    flag the live load is not read: the result is nan, which text() prints as "nan" (no reading), never as a load."""
+    import machine_line
+    import test_process
+    try:
+        return machine_line.loadavg()[0]
+    except test_process.TestReadLiveState:
+        return float("nan")
+
+
 def one(root, trace, profile=0):
     """-> the reading of one dry tick in this process (a dict). profile: also the top `profile` functions by
     cumulative seconds (cProfile), in "profile"."""
@@ -152,7 +163,7 @@ def one(root, trace, profile=0):
     decisions = {m: (r or {}).get("decision") for m, r in sorted((rd.get("mods") or {}).items())
                  if isinstance(r, dict)}
     return {"root": root, "trace": trace, "wall_s": round(wall, 2), "import_s": round(t_import, 2),
-            "cpu_s": round(cpu, 2), "cpu_children_s": round(cpu_children, 2), "load": os.getloadavg()[0],
+            "cpu_s": round(cpu, 2), "cpu_children_s": round(cpu_children, 2), "load": _load1(),
             "peak_traced_mb": round(peak, 1) if peak is not None else None,
             "maxrss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1),
             "paths": len(opens), "opens": sum(opens.values()), "mb_opened": round(sum(mb.values()), 1),
