@@ -100,26 +100,43 @@ namespace RimMandrake.Ignition
             }
             else
             {
-                var merged = new Dictionary<int, int>();
+                var merged = new Dictionary<long, int>();
                 var next = new List<AshParcel>(parcels.Count);
                 for (int k = 0; k < parcels.Count; k++)
                 {
                     AshParcel p = parcels[k];
                     WindSample w = windAt(p.X, p.Y);
+                    double outsideBefore = OutsideDistance(p.X, p.Y);
                     p.X += DriftPerStrength * w.Vx;
                     p.Y += DriftPerStrength * w.Vy;
                     p.Age += 1.0;
                     int x = (int)Math.Round(p.X), y = (int)Math.Round(p.Y);
+                    double settle = p.Mass < LandWholeMass ? p.Mass : p.Mass * SettleShare;
                     if (x < 0 || y < 0 || x >= width || y >= height)
                     {
-                        LostMass += p.Mass;
-                        continue;
+                        // Off the map. Each step's share settles as on the map: lost beyond the edge, except the part of
+                        // its spread that reaches the map's edge cells. Ash that leaves, or drifts along beyond the edge,
+                        // is then gone. Ash a map-wide fall lofted beyond the upwind edge (RM_AshStormKernel.EmitFall) blows
+                        // in and lands like the ash lofted over the map, so the upwind edge strip is not left bare.
+                        double outsideAfter = OutsideDistance(p.X, p.Y);
+                        p.Mass -= settle;
+                        if (outsideAfter <= 2.0 * Math.Sqrt(SpreadPerStep * p.Age) + 1.0)
+                            Settle(depth, p.X, p.Y, p.Age, settle, exposed, crossed);
+                        else
+                            LostMass += settle;
+                        if (outsideAfter >= outsideBefore)
+                        {
+                            LostMass += p.Mass;
+                            continue;
+                        }
                     }
-                    double settle = p.Mass < LandWholeMass ? p.Mass : p.Mass * SettleShare;
-                    p.Mass -= settle;
-                    Settle(depth, p.X, p.Y, p.Age, settle, exposed, crossed);
+                    else
+                    {
+                        p.Mass -= settle;
+                        Settle(depth, p.X, p.Y, p.Age, settle, exposed, crossed);
+                    }
                     if (p.Mass <= 0) continue;
-                    int i = y * width + x;
+                    long i = ((long)y << 32) | (uint)x;
                     if (merged.TryGetValue(i, out int at))
                     {
                         AshParcel q = next[at];
@@ -152,6 +169,14 @@ namespace RimMandrake.Ignition
             return crossed;
         }
 
+        /// <summary>How far (cells) the point (x, y) lies outside the map's cells (0 on the map).</summary>
+        private double OutsideDistance(double x, double y)
+        {
+            double dx = Math.Max(0.0, Math.Max(-0.5 - x, x - (width - 0.5)));
+            double dy = Math.Max(0.0, Math.Max(-0.5 - y, y - (height - 0.5)));
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+
         /// <summary>Lay `amount` around (x, y) over a Gaussian of variance SpreadPerStep * age: each share lands on its cell
         /// when that cell is on the map and exposed, else it is lost (a roof, a wall top, off the map).</summary>
         private void Settle(float[] depth, double x, double y, double age, double amount, Func<int, int, bool> exposed, List<int> crossed)
@@ -166,23 +191,32 @@ namespace RimMandrake.Ignition
                 return;
             }
             int r = (int)Math.Ceiling(2.0 * Math.Sqrt(v));
-            double sum = 0;
-            for (int dy = -r; dy <= r; dy++)
-                for (int dx = -r; dx <= r; dx++)
+            // The Gaussian is separable: exp(-(ex^2 + ey^2) / 2v) = exp(-ex^2 / 2v) * exp(-ey^2 / 2v). A weight per column
+            // and per row costs 2(2r + 1) exponentials, not 2(2r + 1)^2. A map-wide fall's full parcel load (the upwind
+            // edge strip fed from beyond the map) settles in about the time the bare edge strip's lighter load took.
+            int n = 2 * r + 1;
+            if (weightX == null || weightX.Length < n) { weightX = new double[n]; weightY = new double[n]; }
+            double sumX = 0, sumY = 0;
+            for (int k = 0; k < n; k++)
+            {
+                double ex = cx + k - r - x, ey = cy + k - r - y;
+                weightX[k] = Math.Exp(-(ex * ex) / (2.0 * v));
+                weightY[k] = Math.Exp(-(ey * ey) / (2.0 * v));
+                sumX += weightX[k];
+                sumY += weightY[k];
+            }
+            double sum = sumX * sumY;
+            for (int ky = 0; ky < n; ky++)
+                for (int kx = 0; kx < n; kx++)
                 {
-                    double ex = cx + dx - x, ey = cy + dy - y;
-                    sum += Math.Exp(-(ex * ex + ey * ey) / (2.0 * v));
-                }
-            for (int dy = -r; dy <= r; dy++)
-                for (int dx = -r; dx <= r; dx++)
-                {
-                    double ex = cx + dx - x, ey = cy + dy - y;
-                    double share = amount * Math.Exp(-(ex * ex + ey * ey) / (2.0 * v)) / sum;
-                    int tx = cx + dx, ty = cy + dy;
+                    double share = amount * weightX[kx] * weightY[ky] / sum;
+                    int tx = cx + kx - r, ty = cy + ky - r;
                     if (tx >= 0 && ty >= 0 && tx < width && ty < height && exposed(tx, ty)) Lay(depth, ty * width + tx, share, crossed);
                     else LostMass += share;
                 }
         }
+
+        private double[] weightX, weightY;
 
         private void Lay(float[] depth, int i, double amount, List<int> crossed)
         {
@@ -290,13 +324,36 @@ namespace RimMandrake.Ignition
         {
             if (ash == null || amount <= 0 || (s != null && !s.AshEnabled)) return;
             double m = PerStep * amount * (IsStorm(true, windStrength, s) ? StormLoft : 1.0);
-            for (int z0 = 0; z0 < height; z0 += Spacing)
-                for (int x0 = 0; x0 < width; x0 += Spacing)
+            // The fall is map-wide and the sky beyond the map falls too: it lofts over a margin round the map, and the wind
+            // blows the ash lofted beyond the upwind edge in (RM_AshKernel.Step keeps a parcel off the map only while it
+            // nears the map). Without it the cells along the upwind edge took no ash at all (judge look
+            // LOOK-Ignition-blind_round-1-1851c3: x 0..4 bare at a gale). Margin rounded out to whole blocks, so the blocks
+            // over the map are the same as before.
+            int blocks = (InflowMargin(windStrength) + Spacing - 1) / Spacing;
+            for (int z0 = -blocks * Spacing; z0 < height + blocks * Spacing; z0 += Spacing)
+                for (int x0 = -blocks * Spacing; x0 < width + blocks * Spacing; x0 += Spacing)
                 {
                     uint h = Mix((uint)step * 0x9E3779B1u ^ (uint)(x0 * 73856093) ^ (uint)(z0 * 19349663));
-                    int x = Math.Min(width - 1, x0 + (int)(h % Spacing)), z = Math.Min(height - 1, z0 + (int)((h / Spacing) % Spacing));
+                    int x = x0 + (int)(h % Spacing), z = z0 + (int)((h / Spacing) % Spacing);
+                    if (x0 < width) x = Math.Min(width - 1, x);
+                    if (z0 < height) z = Math.Min(height - 1, z);
                     ash.Emit(x, z, m);
                 }
+        }
+
+        /// <summary>Share of a parcel's ash that is down by the time it has drifted InflowMargin: ash from beyond the margin
+        /// would add under a twentieth to the upwind edge strip.</summary>
+        public const double InflowShare = 0.95;
+
+        /// <summary>How far beyond the map (cells) a map-wide fall lofts in wind `windStrength`: as far as the wind carries
+        /// a parcel while it lays InflowShare of its ash (RM_AshKernel.SettleShare per step), plus its spread. 0 in calm
+        /// air, about 75 cells in a gale.</summary>
+        public static int InflowMargin(double windStrength)
+        {
+            double drift = RM_AshKernel.DriftPerStrength * Math.Max(0.0, windStrength);
+            if (drift <= 0.0) return 0;
+            double steps = Math.Ceiling(Math.Log(1.0 - InflowShare) / Math.Log(1.0 - RM_AshKernel.SettleShare));
+            return (int)Math.Ceiling(steps * drift) + 3;
         }
 
         private static uint Mix(uint h)

@@ -41,6 +41,33 @@ namespace RimMandrake.Ignition.SelfTest
 
         private static WindSample Wind(double strength, double bearing) => new WindSample(strength, bearing);
 
+        /// <summary>The same storm on a `w` x `h` map with every cell open: the cells Step reported crossing burial depth
+        /// (the game buries each one's loose stacks: HeatAshSky.TickAsh BuryAt), with the step each first crossed.</summary>
+        private static Dictionary<int, int> OpenStorm(int w, int h, float[] d, double amount, WindSample wind, int steps,
+                                                      RM_IgnitionSettingsData s)
+        {
+            var k = new RM_AshKernel(w, h);
+            var buriedAt = new Dictionary<int, int>();
+            for (int i = 0; i < steps; i++)
+            {
+                RM_AshStormKernel.EmitFall(k, w, h, amount, wind.Strength, s, i);
+                foreach (int c in k.Step(d, (x, z) => true, (x, z) => wind, s.AshEnabled, 0))
+                    if (!buriedAt.ContainsKey(c)) buriedAt[c] = i + 1;
+            }
+            return buriedAt;
+        }
+
+        /// <summary>The cells within `strip` cells of the upwind edge (or edges, in a diagonal wind) of a `w` x `h` map for
+        /// a wind toward `bearing` degrees.</summary>
+        private static IEnumerable<int> UpwindStrip(int w, int h, double bearing, int strip)
+        {
+            double vx = Math.Cos(bearing * Math.PI / 180.0), vz = Math.Sin(bearing * Math.PI / 180.0);
+            for (int z = 0; z < h; z++)
+                for (int x = 0; x < w; x++)
+                    if ((vx > 0.1 && x < strip) || (vx < -0.1 && x >= w - strip) || (vz > 0.1 && z < strip) || (vz < -0.1 && z >= h - strip))
+                        yield return z * w + x;
+        }
+
         public static void Run(TestRunner t)
         {
             var on = new RM_IgnitionSettingsData();
@@ -109,12 +136,23 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 TestRunner.AssertTrue(RM_AshStormKernel.Sheets(true, RM_WindLevels.Gale, 1.0).Count > RM_AshStormKernel.Sheets(true, RM_AshStormKernel.HardWind, 1.0).Count,
                     "a harder wind draws more sheets");
-                // and the ash itself is carried downwind: the upwind edge of the map takes less than the downwind edge
-                var ka = new RM_AshKernel(W, H); var da = new float[W * H];
-                Storm(ka, da, 1.0, Wind(RM_WindLevels.Gale, 0), 60, on);     // toward +x
-                double west = 0, east = 0;
-                for (int z = 5; z < 95; z++) { west += da[z * W + 1]; east += da[z * W + 96]; }
-                TestRunner.AssertTrue(east > 2 * west, $"the storm carries ash downwind: downwind edge {east:F2} vs upwind edge {west:F2}");
+                // and the ash itself is carried downwind: storm ash lofted at the middle of the map lands well downwind of
+                // where it rose, in every direction. (This read the upwind edge taking less ash than the downwind edge, which
+                // held only while the upwind edge strip was left bare: judge look LOOK-Ignition-blind_round-1-1851c3.)
+                double stormLoft = RM_AshStormKernel.PerStep * RM_AshStormKernel.StormLoft;
+                for (int k = 0; k < 8; k++)
+                {
+                    double bearing = k * 45.0;
+                    double ux = Math.Cos(bearing * Math.PI / 180.0), uz = Math.Sin(bearing * Math.PI / 180.0);
+                    WindSample gale = Wind(RM_WindLevels.Gale, bearing);
+                    var ka = new RM_AshKernel(W, H); var da = new float[W * H];
+                    ka.Emit(50, 50, stormLoft);
+                    for (int i = 0; i < 40; i++) ka.Step(da, (x, z) => true, (x, z) => gale, true, 0);
+                    double sum = 0, cx = 0, cz = 0;
+                    for (int i = 0; i < da.Length; i++) { sum += da[i]; cx += da[i] * (i % W); cz += da[i] * (i / W); }
+                    double along = (cx / sum - 50) * ux + (cz / sum - 50) * uz;
+                    TestRunner.AssertTrue(along > 10.0, $"toward {bearing} deg: the storm carries its ash downwind ({along:F1} cells from where it rose)");
+                }
             });
             t.RunCase("ash_storm/light_fall_still_draws_downwind_sheets", () =>
             {
@@ -201,6 +239,35 @@ namespace RimMandrake.Ignition.SelfTest
                 Storm(kOff, dOff, 1.0, Wind(RM_WindLevels.Gale, 0), 30, new RM_IgnitionSettingsData { AshEnabled = false });
                 double sOff = 0; foreach (float v in dOff) sOff += v;
                 TestRunner.AssertEqual(0.0, sOff, "Ash off: no fall at all");
+            });
+            // Judge look LOOK-Ignition-blind_round-1-1851c3 (sealed refusal ash_storm): a map-wide fall lofted only over the
+            // map, and a parcel drifts DriftPerStrength * wind cells before it settles, with nothing blowing in from beyond the
+            // edge. So the cells along the upwind edge never took ash: on 250 x 250 after 600 air steps, columns x 0..1 (gust)
+            // and x 0..4 (gale) stayed at depth 0 while the middle lay 3.5 deep, and a stack there was never buried. The bar
+            // excepts only roofed ground. Danger guarded: a supply or path on the upwind edge strip that the storm never
+            // buries. Limit: the same two game hours in which the storm buries the open path in the map's middle
+            // (buries_open_paths_where_calm_only_dusts).
+            t.RunCase("ash_storm/buries_the_upwind_edge_strip", () =>
+            {
+                int hour = 3600 / IgnitionMath.AirStepTicks, limit = 2 * hour, strip = 6, worst = 0, cells = 0;
+                foreach ((int w, int h, double[] bearings) in new[] { (W, H, new[] { 0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0 }),
+                                                                     (250, 250, new[] { 0.0 }) })
+                    foreach (double strength in new[] { RM_AshStormKernel.HardWind, RM_WindLevels.Gale })
+                        foreach (double bearing in bearings)
+                        {
+                            var d = new float[w * h];
+                            Dictionary<int, int> buried = OpenStorm(w, h, d, 1.0, Wind(strength, bearing), limit, on);
+                            int late = 0, first = -1;
+                            foreach (int i in UpwindStrip(w, h, bearing, strip))
+                            {
+                                cells++;
+                                if (!buried.TryGetValue(i, out int at)) { late++; if (first < 0) first = i; continue; }
+                                worst = Math.Max(worst, at);
+                            }
+                            TestRunner.AssertTrue(late == 0,
+                                $"{w}x{h} wind {strength} toward {bearing} deg: every open cell within {strip} of the upwind edge is buried within two hours of storm ({late} not; first ({(first < 0 ? 0 : first % w)},{(first < 0 ? 0 : first / w)}) depth {(first < 0 ? 0 : d[first]):F3}, burial {RM_AshKernel.BuryDepth})");
+                        }
+                Console.WriteLine($"  ash_storm/buries_the_upwind_edge_strip: {cells} upwind edge cells buried, slowest {worst} air steps (limit {limit})");
             });
         }
     }
