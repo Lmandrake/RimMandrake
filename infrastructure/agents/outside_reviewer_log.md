@@ -8960,3 +8960,13 @@ Outcome: CLEAN
 - what: Read both newly updated files whole alongside `design/specs/2026-11-23-wake-carries-result/boundary.md` and `src/RimMandrake/Utils/selftest_ingame_visit_owed.py`. Verified `selftest_run_end_wake_result.py` (`boundary_check.py` `10 of 10` promises covered, `PASS 69/69`, RC=0; 3d checks the exact `LOG_LINES_MAX` tail list `LINE_025..LINE_064`). Verified `design/specs/2026-11-24-ingame-visit-owed/boundary.md` (`boundary_check.py` `9 of 9` promises covered plus all 3 `visit-stuck-*` checks, `selftest_ingame_visit_owed: PASS`, RC=0, all `Code:` paths exist, `t_remote_driver_is_busy` covers `remote-driver-is-busy` without SSH and enforces temp-dir isolation). Marked both clean at `6fb6d5a8b8b` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE walk-twins-steve2-and-testq-filler (4 files)   Thu Dec 10 21:22:06 PST 2026
+- files: src/RimMandrake/rimflow/selftest_walk_twins.py, design/specs/2026-11-24-walk-save-start-twin/boundary.md, design/specs/2026-11-23-steve-two-games-lane/boundary.md, design/specs/2026-11-30-testq-filler/boundary.md
+- result: CLEAN
+- what: Read all four newly updated files whole alongside `src/RimMandrake/Utils/walk_twins.py` and verified all referenced `Code:` paths exist (`ALL PATHS EXIST`). Verified `2026-11-24-walk-save-start-twin/boundary.md` and `selftest_walk_twins.py` (`boundary_check.py` `12 of 12` promises covered, `ok walk_twins: 42 of 42`, RC=0, covering tuned/dirty marks, meta-element isolation, truncated XML, and all three repair steps). Verified `2026-11-23-steve-two-games-lane/boundary.md` (`boundary_check.py` `18 of 18`, `selftest_testq_steve2.py` RC=0) and `2026-11-30-testq-filler/boundary.md` (`boundary_check.py` `6 of 6`, `selftest_fill_game_work_pause.py` `0 failure(s)`, RC=0, including `steward-reads-worker-held-games-as-no-stall`). Marked all four clean at `dc3bae88730` (`RESULT: 1 left of 2455 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker).
+- landed: main (4 clean records and this log entry)
+- machine: nothing
