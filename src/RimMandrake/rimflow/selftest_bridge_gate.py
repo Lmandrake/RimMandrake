@@ -35,9 +35,9 @@ def main():
             e = dict(base)
             if seat:
                 e["RIMFLOW_SEAT"] = seat
-            code = ("import sys; sys.path.insert(0, %r); from rimflow import model as m; "
+            code = ("import sys; sys.path[:0] = %r; from rimflow import model as m; "
                     "r = m.bridge_gate(m.ambient_window_seat()); print('PASS' if r is None else 'REFUSE ' + r)"
-                    % os.path.dirname(HERE))
+                    % [os.path.dirname(HERE), HERE])
             return subprocess.run([sys.executable, "-c", code], env=e, capture_output=True, text=True).stdout.strip()
 
         def rf(seat, *args):
@@ -92,9 +92,9 @@ def archsmall_by_its_lock(tmp, base):
     root = os.path.dirname(HERE)
 
     def gate(seat):
-        code = ("import sys; sys.path.insert(0, %r); from rimflow import model as m; "
+        code = ("import sys; sys.path[:0] = %r; from rimflow import model as m; "
                 "r = m.bridge_gate(%r, m.ambient_bridge_host()); print('PASS' if r is None else 'REFUSE ' + r)"
-                % (root, seat))
+                % ([root, HERE], seat))
         p = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
         return (p.stdout.strip() or p.stderr.strip()[-300:])
 
@@ -120,12 +120,27 @@ def archsmall_by_its_lock(tmp, base):
     g = gate("BENCH")
     check(g.startswith("REFUSE") and "could not look" in g, "ArchSmall: an unreadable lock refuses (never free): " + g)
     os.remove(lock)
-    # another machine's game: still judged by its ledger entry
-    code = ("import sys; sys.path.insert(0, %r); from rimflow import model as m; r = m.bridge_gate('BENCH', 'stevedesktop.b'); "
-            "print('PASS' if r is None else 'REFUSE ' + r)" % root)
-    g = subprocess.run([sys.executable, "-c", code], env=dict(base, RM_HOST="archmagi"), capture_output=True,
-                       text=True).stdout.strip()
-    check(g.startswith("REFUSE") and "stevedesktop.b" in g, "Steve2 is still judged by its ledger entry: " + g)
+    remote = dict(base, RM_HOST="archmagi")
+
+    def remote_gate(seat):
+        code = ("import sys; sys.path[:0] = %r; from rimflow import model as m; "
+                "r = m.bridge_gate(%r, 'stevedesktop.b'); print('PASS' if r is None else 'REFUSE ' + r)"
+                % ([root, HERE], seat))
+        return subprocess.run([sys.executable, "-c", code], env=remote, check=True, capture_output=True,
+                              text=True).stdout.strip()
+
+    g = remote_gate("BENCH")
+    check(g.startswith("REFUSE") and "stevedesktop.b" in g, "Steve2 with no ledger holder refuses: " + g)
+    # Seed a remote take directly in the throwaway ledger, without contacting SteveDesktop.
+    code = ("import sys; sys.path[:0] = %r; from rimflow import model as m; "
+            "m.append({'event': 'bridge', 'state': 'taken', 'host': 'stevedesktop.b', 'seat': 'BENCH'}, %r)"
+            % ([root, HERE], remote["RIMFLOW_LEDGER"]))
+    subprocess.run([sys.executable, "-c", code], env=remote, check=True, capture_output=True, text=True)
+    g = remote_gate("BENCH")
+    check(g == "PASS", "Steve2 ledger holder passes: " + g)
+    g = remote_gate("FOUNDRY")
+    check(g.startswith("REFUSE") and "BENCH" in g and "stevedesktop.b" in g,
+          "Steve2 refuses another seat, naming the ledger holder: " + g)
 
 
 if __name__ == "__main__":

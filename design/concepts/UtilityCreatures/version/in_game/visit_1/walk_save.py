@@ -133,11 +133,11 @@ def main(argv):
         V._hold_home_colonists(S)
         cx, cz, _ = V._map_centre(b)                 # nature AFTER at the centre + 40; its START twin 70 south
         after = nature_yard(b, cx, cz, animals=True)
-        nature_yard(b, cx, cz - 70, animals=False)
         sids = [a["sid"] for a in after]
         for _ in range(24):                          # two game days, every cast animal fed (not about needs)
             V._protect_colony(b, sids)
             V._advance(b, 5000)
+        nature_yard(b, cx, cz - 70, animals=False)  # stage START on the final paused tick
         wx, wz = cx - 80, cz                         # the command stations, west of the centre
         cast = command_stations(b, wx, wz)
         for p in S.notes.get("home_colonists_drafted", []):

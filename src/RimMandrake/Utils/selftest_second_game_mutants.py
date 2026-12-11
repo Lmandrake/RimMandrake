@@ -169,6 +169,10 @@ def run_selftest(tree, test, only):
 def main():
     table = MUTANTS
     only = [s for s in os.environ.get("GM_ONLY", "").split(",") if s]
+    unknown = sorted(set(only) - {m[0] for m in table})
+    if unknown:
+        print("Unknown GM_ONLY mutant names: " + ", ".join(unknown), file=sys.stderr)
+        return 1
     tree = tempfile.mkdtemp(prefix="second_game_mutants_")
     bad = []
     try:

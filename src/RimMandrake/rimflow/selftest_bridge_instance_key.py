@@ -158,6 +158,11 @@ def main():
         r = rf("BENCH", "bridge", "take", "--for", "a by name", env=env_a)
         check(r.returncode == 0 and os.path.exists(a_lock), "a host-less take under a on SteveDesktop takes Steve1's own "
               "lock, never only the ledger: %s" % (r.stdout + r.stderr)[-200:])
+        bench_shard = M.shard_path("BENCH", base["RIMFLOW_LEDGER"])
+        with open(bench_shard) as f:
+            take = [json.loads(line) for line in f][-1]
+        check(take.get("event") == "bridge" and take.get("state") == "taken" and take.get("host") == "stevedesktop"
+              and take.get("purpose") == "a by name", "the named-a take records Steve1 in the ledger: %r" % take)
         r = rf("BENCH", "bridge", "release", "--mine", env=env_a)
         check(r.returncode == 0 and not os.path.exists(a_lock), "and release --mine frees it: %s" % (r.stdout + r.stderr)[-160:])
         r = rf("BENCH", "bridge", "take", "--for", "x", env=dict(env_b2, RM_HOST="nosuchbox"))
