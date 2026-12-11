@@ -1,6 +1,7 @@
 # SteveDesktop Codex clone room, 2026-12-10
 
 Ticket: `RIMMANDRAKE_TRIM_CODEX_JOB_CLONES_FILL_STEVEDESKTOP_DISK`.
+Final acceptance: six real jobs with more than 20 GB free, observed on December 10 at 16:54:12 PST.
 Code landed: `1c2d2d10513a1c4d150c6e1bc21c85578a447d37`.
 The independent reader also landed `eb172e245e34370a9159042ff4266481b629bdb4`: literal prompt-path
 substitution and a test of a live user arriving during preservation.
@@ -89,3 +90,13 @@ The existing `family_clean.py --family transient --apply` removed 3,566 expired 
 At 2026-12-10T16:28:18.792564-08:00, the live check counted 7 real running job units against the control store's 6 lane slots and read 15,459,864,576 bytes available. Two active mod-repair clones had full media checkouts. The full-slot condition passed, but the disk-space condition remained red. The repeat command is `python3 /home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/check-live.py`; samples are written to `/home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/live-readings.jsonl`.
 
 The finished-job artifact archive subsequently completed. Three targets from two ended jobs contain 690,136,332 regular-file bytes: a saved evidence directory, its packaged tar, and a test virtual environment. Each archive copy matched SHA-256 hashes of the source; the source was read again before replacement. Original paths now resolve through symlinks. The archive is `/mnt/d/ClaudeWork/backups/leftovers/2026-12-10/codex-finished-artifacts-9d5ad35574d0449ab035cf7ff4fc29a8`; every copied file and hash is recorded in `/home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/archive-manifest.json`. Live clones remain in place.
+
+## Completed live acceptance at 2026-12-10T16:54:12.747392-08:00
+
+Three parked warm spares from finished helper jobs held additional disk room. Before each return, the job checked processes, job assignments, Git operations and the reaper's borrower map. The job atomically renamed each spare out of the reusable pool, then checked the original name for borrowers again. `job_clone_return.return_clone` bundled remaining work and removed each claimed clone. All three commit bundles passed `git bundle verify`. The source, claimed paths, receipts and verification output are in `/home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/evidence.json`. Active clones stayed in place.
+
+The normal router's dry run admitted the already-ready `RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM` ticket. The job sent that existing ticket through `work_router.py send --provider codex --host SteveDesktop`; pickup checked machine and account room. Its independent job folder is `/home/mandrake/rm/runs/conductor_jobs/cf7323f4101a4d54bd9bb6c8cb7ee4c7`. The live check waited for the new clone's Git index and recorded its allocated size in the evidence before accepting occupancy. The observer excludes return and finish services from work-slot counts.
+
+At 2026-12-10T16:54:12.747392-08:00, `df -B1 /home/mandrake/rm` read **24,202,911,744 bytes available** (24.203 GB), with **6 actual work units against 6 configured slots**, and every whole-job clone present. Both conditions passed together. The deciding snapshot is `/home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/live-pool-reading.json`; earlier red readings remain in `/home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/live-readings.jsonl`. The repeat command is `python3 /home/mandrake/rm/runs/conductor_jobs/9d5ad35574d0449ab035cf7ff4fc29a8/check-live.py`.
+
+The code promises and requested live outcome are complete. The current job changed only this observation page in the repository. The job-end, borrower-protection and deploy-slimming code retains the earlier red-first tests and independent reads. Concurrent media work can change free space later; the recorded acceptance names its time and workload.
