@@ -5378,7 +5378,7 @@
    "section": "PumpLift",
    "observes": "the shipped pump rate, lift depth and intake against a fake map and clock: dry, immersed and exposed intake, weak and strong lift, small and large demand, lost power, full tanks, a due sprinkler pulse; the pool's stock falls by what the tank gains, the draw stops past the lift or when exposed, a station feeds a set of ends that a small pump cannot. Red first on 0.1.0 (a pressure flag, no rate). Planted: an intake that draws with no pump goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs",
     "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
    ],
    "new": true,
@@ -5386,12 +5386,13 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 134.25,
-    "last": "--only PumpLift*: 9 case(s) and 0 hose suite(s) ran, 1573 filtered out",
-    "at": "2026-12-06T10:47:02Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "355f14737bb2003cfc07",
+    "build": "7bda1faf5e728f59b433",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PumpLift*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5405,19 +5406,20 @@
    "section": "LiquidPicker",
    "observes": "the shipped routing against a fake network: empty and set tanks, competing outlets, the drinking reserve, network split and join, saves from before kinds; each end gets only its chosen liquid or waits; the panel's model lists stock, in and out flows and each end's choice, and exists only with a monitor on the network. Red first on 0.1.0 (largest stock wins). Planted: an outlet that falls back to the largest stock goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 104.22,
-    "last": "--only LiquidPicker*: 2 case(s) and 0 hose suite(s) ran, 1617 filtered out",
-    "at": "2026-12-06T16:47:56Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "2837b4d8cd1f144c9dd3",
+    "build": "bd44870885df3162f46d",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5431,19 +5433,20 @@
    "section": "TankGauge",
    "observes": "the shipped gauge layer for each tank look at empty, partial and full, and for each liquid colour: the drawn fill follows the stock and the colour follows the liquid. Red first on 0.1.0 (no gauge). Planted: a gauge frozen at full goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankGauge*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 117.03,
-    "last": "--only TankGauge*: 2 case(s) and 0 hose suite(s) ran, 1617 filtered out",
-    "at": "2026-12-06T16:49:53Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "2837b4d8cd1f144c9dd3",
+    "build": "bd44870885df3162f46d",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankGauge*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5511,20 +5514,20 @@
    "observes": "the shipped film against a fake map and clock: dry, damp and flooded ground; soak by ground properties, crop draw, runoff, drought, rain, roofs, partial fill, freeze and thaw, a pour per liquid; one stock read gives the look and the plant draw; the canal is debited what the ground takes; standing water only past the flood depth; the inspect text names wetness, source and plant draw. Red first on 0.1.0 (no film wetting). Planted: a film that wets without debiting its canal goes red",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/Sheet",
-    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+    "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidSpill.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Film*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 412.15,
-    "last": "--only DeepDig*,DigCanal*,DigProgress*,ExcavationTick*,Fillin*,LineDigBreak*,Plan*,Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*,WallFace_*,SouthLining_*,Scorch_*,LipOcclusion_*,Exact*,Fuzz*,LEVELLING*,LEVELPOUR*,LEVELPREJIT*,LEVELRUN*,Level*,LevelPour*,Settle*,Volume*,Body*,ContainerMat*,CreditableLevels*,Lake*,Limitless*,Placer*,PlacerStock*,Pond*,PondDepth*,Refill*,ReviewFix*,Scenario*,Season*,Theft*,WaterMend*,Wetness*,Depth*,FloodRelease*,Outflow*,Overflow*,Sheet*,FluidDef*,FluidsCompatible*,GateAcid*,ImmersionDamage*,NaturalTar*,P7*,FuelFire*,GateFirebreak*,Slime*,PitDrawHold*,PitFloorGround*,PitLip*,PitStuck*,PitRain*,Relative*,PitLabel*,Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*,Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*,PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*,FLOWWORKS*,FlowDoor*,FlowDoorFacing*,Grate*,Ruling18*,Sluice*,Drawbridge*,SpanBase*,Suspension*,SuspensionBridges*,Underpass*,Waters*,RaiderTrench*,Trench*,TrenchStride*,DugSwim*,P14*,SHALLOW*,SWIM*,Swim*,SwimPose*,WATERED*,WetCost*,HOSE*,HOSEBANDS*,HOSECACHE*,HOSEPATCH*,HOSEPORTRULE*,HOSEPORTS*,HOSEREELRECT*,HOSES*,HS*,HoseBand*,HoseClothoid*,HoseDraw*,HoseHold*,HoseLayout*,HoseNan*,HoseReplan*,HoseShadow*,HoseSwitchFlip*,HoseTankFeed*,HoseText*,HoseWall*,Hoses*,ReelBodyInlet*,ReelFacing*,Adapter*,LiquidJoin*,Net*,PipeArm*,PipePole*,PipeSpan*,PipeStub*,Pump*,PumpOutflow*,PumpPorts*,Rewire*,TankDebug*,TankFlange*,TankSearch*,TankTheft*,Transfer*,Converter*,Gpt1016*,GptA*,P2*,BottleLoop*,ContainerStyle*,Thirst*,CoverFloor*,DrillSurvey*,DrillWhyNot*,Sprinkler*,Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*,GodLiquid*,MapControl*,DigFind*,IceDig*,IceMelt*,DeepBed*,Submerge*,UnderLiquid*,WaterLook*,BuildMenu*,DefaultLook*,PipeStraightVariants*,PipeStyles*,PipeTankRiser*,TankStyles*,GeyserTub*,MachinerySettings*,Settings*,SettingsReset*,PitLook1114*,LadderWeight_*,TankDrawnPort_*,PipeAtPit*,Film*,RainCollect*,SluiceFace*: 1230 case(s) and 0 hose suite(s) ran, 396 filtered out",
-    "at": "2026-12-07T01:42:37Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "8db2f63f9e75a7028a53",
+    "build": "afc40f92738053408935",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Film*",
-    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'DeepDig*,DigCanal*,DigProgress*,ExcavationTick*,Fillin*,LineDigBreak*,Plan*,Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*,WallFace_*,SouthLining_*,Scorch_*,LipOcclusion_*,Exact*,Fuzz*,LEVELLING*,LEVELPOUR*,LEVELPREJIT*,LEVELRUN*,Level*,LevelPour*,Settle*,Volume*,Body*,ContainerMat*,CreditableLevels*,Lake*,Limitless*,Placer*,PlacerStock*,Pond*,PondDepth*,Refill*,ReviewFix*,Scenario*,Season*,Theft*,WaterMend*,Wetness*,Depth*,FloodRelease*,Outflow*,Overflow*,Sheet*,FluidDef*,FluidsCompatible*,GateAcid*,ImmersionDamage*,NaturalTar*,P7*,FuelFire*,GateFirebreak*,Slime*,PitDrawHold*,PitFloorGround*,PitLip*,PitStuck*,PitRain*,Relative*,PitLabel*,Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*,Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*,PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*,FLOWWORKS*,FlowDoor*,FlowDoorFacing*,Grate*,Ruling18*,Sluice*,Drawbridge*,SpanBase*,Suspension*,SuspensionBridges*,Underpass*,Waters*,RaiderTrench*,Trench*,TrenchStride*,DugSwim*,P14*,SHALLOW*,SWIM*,Swim*,SwimPose*,WATERED*,WetCost*,HOSE*,HOSEBANDS*,HOSECACHE*,HOSEPATCH*,HOSEPORTRULE*,HOSEPORTS*,HOSEREELRECT*,HOSES*,HS*,HoseBand*,HoseClothoid*,HoseDraw*,HoseHold*,HoseLayout*,HoseNan*,HoseReplan*,HoseShadow*,HoseSwitchFlip*,HoseTankFeed*,HoseText*,HoseWall*,Hoses*,ReelBodyInlet*,ReelFacing*,Adapter*,LiquidJoin*,Net*,PipeArm*,PipePole*,PipeSpan*,PipeStub*,Pump*,PumpOutflow*,PumpPorts*,Rewire*,TankDebug*,TankFlange*,TankSearch*,TankTheft*,Transfer*,Converter*,Gpt1016*,GptA*,P2*,BottleLoop*,ContainerStyle*,Thirst*,CoverFloor*,DrillSurvey*,DrillWhyNot*,Sprinkler*,Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*,GodLiquid*,MapControl*,DigFind*,IceDig*,IceMelt*,DeepBed*,Submerge*,UnderLiquid*,WaterLook*,BuildMenu*,DefaultLook*,PipeStraightVariants*,PipeStyles*,PipeTankRiser*,TankStyles*,GeyserTub*,MachinerySettings*,Settings*,SettingsReset*,PitLook1114*,LadderWeight_*,TankDrawnPort_*,PipeAtPit*,Film*,RainCollect*,SluiceFace*'",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5676,19 +5679,20 @@
    "section": "UnderLiquidSign",
    "observes": "the shipped under-liquid sign choice: a corpse of a person and of an animal under an opaque liquid gets the still sign, a living pawn its own sign, a clear liquid none. Red first on 0.1.0 (no corpse call). Planted: a corpse given the living sign goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_UnderLiquid.cs"
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquid.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only UnderLiquidSign*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 127.28,
-    "last": "--only UnderLiquidSign*: 2 case(s) and 0 hose suite(s) ran, 1617 filtered out",
-    "at": "2026-12-06T17:04:46Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "e1a9c3819c1034a46c24",
+    "build": "8b7261364e5bd034b5c3",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only UnderLiquidSign*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5702,19 +5706,20 @@
    "section": "DrawbridgeLook",
    "observes": "the shipped style resolver and shore layers: a chosen steel style beats the material picture, timber offers no chooser, no footing, pad or leaf layer is drawn on a shore floor, each gate reads its own leaf. Red first on 0.1.0 (material wins). Planted: the material winning again goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeArt.cs"
+    "src/RimMandrake/FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeArt.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DrawbridgeLook*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 91.83,
-    "last": "--only DrawbridgeLook*: 4 case(s) and 0 hose suite(s) ran, 1578 filtered out",
-    "at": "2026-12-06T11:06:59Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "b348f23983fb29b36817",
+    "build": "e2a98931945c6f8ada53",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DrawbridgeLook*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5728,19 +5733,20 @@
    "section": "RailingLayer",
    "observes": "the shipped near and far railing layers and the pawn offset on a steel deck: the near layer draws over a crossing pawn, the railing foot sits on the deck edge, the pawn's feet on the deck at each cell of the span. Red first on 0.1.0. Planted: one railing layer again goes red",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_SuspensionPatches.cs"
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_SuspensionPatches.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 156.52,
-    "last": "--only RailingLayer*: 2 case(s) and 0 hose suite(s) ran, 1617 filtered out",
-    "at": "2026-12-06T17:07:22Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "ac3e08148c8548c4dee4",
+    "build": "160f68e7874b874e3413",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5861,20 +5867,21 @@
    "section": "RaidChoices",
    "observes": "the shipped raider choices against a fake map: a moat assault picks swim, cover only where a way out exists, a ladder for a fallen comrade (a short one fails without harm), a chop that leaves a stump, jump by gear or gene, a winch broken to leave an island. Red first where unbuilt (the short ladder, dressing by capability). Planted: cover chosen in a pit with no way out goes red. Raid bar, last",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_RaiderTrench.cs",
-    "src/RimMandrake/FlowWorks/Source/RM_RaiderFetchFallen.cs"
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs"
    ],
    "new": true,
    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RaidChoices*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 108.14,
-    "last": "--only RaidChoices*: 2 case(s) and 0 hose suite(s) ran, 1617 filtered out",
-    "at": "2026-12-06T17:15:05Z",
+    "seconds": 228.63,
+    "last": "--only PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*: 51 case(s) and 0 hose suite(s) ran, 1583 filtered out",
+    "at": "2026-12-11T02:04:03Z",
     "result": "PASS",
-    "build": "cf83b9c23eb0f445dca2",
+    "build": "6673310b8b564e8c5266",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RaidChoices*",
+    "batch": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only 'PumpLift*,LiquidPicker*,TankGauge*,Film*,UnderLiquidSign*,DrawbridgeLook*,RailingLayer*,RaidChoices*'",
     "margins": []
    },
    "built_in_stage": "3",
@@ -5932,7 +5939,7 @@
    "new": true,
    "observes": "an intake in a deep pool with a pump and a tank; the pool's stock and the tank's are read each chunk until the draw stops; a second intake with no pump as the control: the pool falls as the tank fills, the draw stops past the lift or when exposed with its reason on inspect, the control draws nothing",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs",
     "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
    ],
    "why_game": "the pool's real stock and the job of building in deep liquid exist only in the running game",
@@ -5973,7 +5980,7 @@
    "new": true,
    "observes": "a small pump and a Refurbished pumping station each feeding the same set of outlets from a deep pool: the station keeps every outlet fed and draws from the deep pool; the small pump does not; a due sprinkler sprays under load",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidPump.cs",
     "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
    ],
    "why_game": "the shared rate among live ends and the station's footprint are a running network's answer",
@@ -6014,7 +6021,7 @@
    "new": true,
    "observes": "one network with a water tank and a chemfuel tank; a fountain set to water, a hose set to chemfuel, a sprinkler set to water with the water tank empty: each end gives its own liquid, the sprinkler waits, no fuel reaches the fountain",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs"
    ],
    "why_game": "routing on a live network with real jobs and saved choices",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_two_liquids_one_network --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6054,7 +6061,7 @@
    "new": true,
    "observes": "a network with no monitor, then with a monitor: no panel before; after, the panel opens at the monitor and at a tank, and its read of stock, flows and choices equals the network's state; one choice changed in the panel",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs"
    ],
    "why_game": "the panel is UI on a live network",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_network_panel --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6094,7 +6101,7 @@
    "new": true,
    "observes": "one tank of each look at empty, partial and full, water and tar: a capture of each beside the state read",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs"
    ],
    "why_game": "the drawn gauge is judged at play zoom",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_tank_gauges --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6216,7 +6223,7 @@
    "observes": "a crop field beside a filled canal and a twin beside a dry canal, then a shallow flood over part: the film's wetness by cell, the canal's debit, the crops' water, damp look before standing water, a flood-intolerant plant drowned",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/Sheet",
-    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+    "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidSpill.cs"
    ],
    "why_game": "the film, the crops and the look are a running map's state",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_canal_film_crops --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6257,7 +6264,7 @@
    "observes": "a water pour and a tar pour side by side: captures over time show each spreading at its own pace and look; the inspect pane on a wet cell names wetness, source and plant draw",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/Sheet",
-    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+    "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidSpill.cs"
    ],
    "why_game": "the spread is judged on screen",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pour_spreads --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6502,7 +6509,7 @@
    "new": true,
    "observes": "a human corpse and an animal corpse under tar, a living pawn under tar, a corpse under clear water: captures show the still sign on the corpses, the living sign, and none under clear water",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_UnderLiquid.cs"
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquid.cs"
    ],
    "why_game": "drawing under liquid",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_hidden_body_sign --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6542,7 +6549,7 @@
    "new": true,
    "observes": "a timber and a steel drawbridge on a player floor, each steel look chosen in turn, lowered and raised: captures show the shore floor clean and the chosen look; a pawn refused while raised",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeArt.cs"
+    "src/RimMandrake/FlowWorks/Source/Pits/Drawbridge/RM_DrawbridgeArt.cs"
    ],
    "why_game": "drawing and the lowering motion",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_drawbridge_shores --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6582,7 +6589,7 @@
    "new": true,
    "observes": "a pawn walking each steel look's east-west span: captures at each cell show feet on the deck and the near railing over the legs",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_SuspensionPatches.cs"
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_SuspensionPatches.cs"
    ],
    "why_game": "pawn and railing layering",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_steel_span_pawn --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
@@ -6743,8 +6750,8 @@
    "new": true,
    "observes": "raids of the game's own storyteller kind against a moat, a pit with a fallen raider, a covered trench and an island with a winch, on the walk map: the raiders' own jobs are traced (swim, ladder, chop, jump, winch break, cover choice); no scripted order",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/RM_RaiderTrench.cs",
-    "src/RimMandrake/FlowWorks/Source/RM_RaiderFetchFallen.cs"
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs"
    ],
    "why_game": "raider AI choices exist only in a played raid",
    "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_raid_finds_its_way --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
