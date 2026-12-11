@@ -1,16 +1,7 @@
 {
  "_doc": "Test declarations that named a whole unit when the guard came (tests_name_their_part.py; page design/specs/2026-12-04-tests-name-their-part/boundary.md). The list may only get shorter: the guard refuses a new entry. A check leaves the list when it names its parts (then run `tests_name_their_part.py prune`). A held mod narrows its entries when it next advances.",
- "made": "census of 2026-11-27",
+ "made": "pruned",
  "entries": {
-  "design/concepts/ExplosiveKnockback/version/test_table.json": {
-   "T_CENSUS": [
-    "src/RimMandrake (every storage ThingDef)"
-   ],
-   "T_GAS_TAG_CENSUS": [
-    "src/RimMandrake (Gas ThingDefs and gas grids)",
-    "src/RimMandrake/Cauldron"
-   ]
-  },
   "design/concepts/FlowWorks/version/exercises.json": {
    "chain:liquid_pump": [
     "src/RimMandrake/FlowWorks/Defs/Canals/",
@@ -147,113 +138,14 @@
     "src/RimMandrake/FlowWorks/Defs"
    ]
   },
-  "design/concepts/GimmeSomeSlack/version/test_table.json": {
-   "T_CORD_ENTRY_CENSUS": [
-    "src/RimMandrake/FlowWorks/Defs"
-   ],
-   "T_LOOK_ICONS_OFFLINE": [
-    "src/RimMandrake/GimmeSomeSlack/Textures/RimMandrake/GimmeSomeSlack/UI/Looks"
-   ],
-   "T_NO_HOSE": [
-    "src/RimMandrake/GimmeSomeSlack/Defs",
-    "src/RimMandrake/GimmeSomeSlack/Source",
-    "src/RimMandrake/GimmeSomeSlack/Textures"
-   ],
-   "T_STUB_ART_CENSUS": [
-    "src/RimMandrake/GimmeSomeSlack/Textures"
-   ]
-  },
   "design/concepts/Ignition/version/exercises.json": {
    "sc_settings": [
-    "src/RimMandrake/Ignition/Source/Game/",
     "src/RimMandrake/Ignition/Source/Kernel/"
    ]
   },
   "design/concepts/Ignition/version/test_table.json": {
-   "T_CONTINUOUS_PHYSICS": [
-    "command:python3 -m unittest discover -s design/specs/2026-12-01-ignition-engine-proof/sim -q"
-   ],
-   "T_KERNEL_AND_CENSUS": [
-    "src/RimMandrake/Ignition/Source/"
-   ],
    "T_SCENE_DECISIONS": [
     "src/RimMandrake/Ignition/scenes/"
-   ]
-  },
-  "design/concepts/Pyrelands/version/test_table.json": {
-   "RECORD_ART_SHEET": [
-    "infrastructure/state/ledger/events/"
-   ],
-   "T_BARBSLINGER": [
-    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/",
-    "src/RimMandrake/Pyrelands/Textures/"
-   ],
-   "T_CONDITIONS_NOT_BIOME_OFFLINE": [
-    "src/RimMandrake/Pyrelands/Source"
-   ],
-   "T_CRESTFEATHER_OWN_ART_OFFLINE": [
-    "infrastructure/artpipe",
-    "src/RimMandrake/Pyrelands/Textures/Things/Item/Special/RM_PristineFirehawkCrestfeather"
-   ],
-   "T_CUT_STAYS_CUT": [
-    "src/RimMandrake/Pyrelands/About/",
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Languages/",
-    "src/RimMandrake/Pyrelands/Patches/"
-   ],
-   "T_DEFS_OFFLINE": [
-    "src/RimMandrake/Pyrelands/Defs/"
-   ],
-   "T_FH_CRESTFEATHER": [
-    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Races/"
-   ],
-   "T_FH_LETTER": [
-    "src/RimMandrake/Pyrelands/Languages/"
-   ],
-   "T_LINT": [
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Source/"
-   ],
-   "T_PREINIT_ENDJOB_OFFLINE": [
-    "src/RimMandrake/Pyrelands/Source/"
-   ],
-   "T_REVIEW_MAP": [
-    "src/RimMandrake/Pyrelands/review/"
-   ],
-   "T_ROUND6_GAPS": [
-    "infrastructure/state/items/",
-    "infrastructure/state/ledger/",
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Textures/"
-   ],
-   "T_SELF_CONTAINED_OFFLINE": [
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Languages/",
-    "src/RimMandrake/Pyrelands/Patches/"
-   ],
-   "T_SETTINGS_SWEEP_OFFLINE": [
-    "src/RimMandrake/Pyrelands/Source/"
-   ],
-   "T_SMOKE_WEATHER_ACCEPT": [
-    "src/RimMandrake/Pyrelands/Defs",
-    "src/RimMandrake/Pyrelands/Source"
-   ],
-   "T_TRACKS": [
-    "src/RimMandrake/Pyrelands/Defs/",
-    "src/RimMandrake/Pyrelands/Textures/"
-   ],
-   "T_ULLAI_HERD_MIGRATES": [
-    "src/RimMandrake/Pyrelands/Patches/"
-   ],
-   "T_VENOM_DOSE": [
-    "src/RimMandrake/Pyrelands/Defs/"
-   ],
-   "T_VENOM_STAGING": [
-    "src/RimMandrake/Pyrelands/Defs/"
-   ],
-   "sc_smoke_weather_chokes": [
-    "src/RimMandrake/Pyrelands/Defs",
-    "src/RimMandrake/Pyrelands/Source"
    ]
   },
   "design/concepts/WreckedMachines/version/test_table.json": {
@@ -278,16 +170,6 @@
     "src/RimMandrake/WreckedMachines/Defs",
     "src/RimMandrake/WreckedMachines/Patches",
     "src/RimMandrake/WreckedMachines/Source/Kernel"
-   ],
-   "T_NEIGHBOUR_NAMES": [
-    "src/RimMandrake/ColdStorage",
-    "src/RimMandrake/WreckedMachines/About",
-    "src/RimMandrake/WreckedMachines/Defs",
-    "src/RimMandrake/WreckedMachines/Patches",
-    "src/RimMandrake/WreckedMachines/Source",
-    "src/RimStarWars/Armoury",
-    "src/RimStarWars/Cuisine",
-    "src/RimUtinni/ResearchRetag"
    ],
    "T_ONBOARDED_SET": [
     "src/RimMandrake/WreckedMachines/Defs"
@@ -343,9 +225,6 @@
     "src/RimMandrake/WreckedMachines"
    ],
    "sc_no_handouts": [
-    "src/RimMandrake/WreckedMachines"
-   ],
-   "sc_old_save": [
     "src/RimMandrake/WreckedMachines"
    ],
    "sc_rare_wreck_ordinary_map": [
