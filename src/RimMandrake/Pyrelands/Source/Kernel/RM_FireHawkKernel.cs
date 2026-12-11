@@ -8,6 +8,21 @@ namespace RimMandrake.Pyrelands
 
     public static class RM_FireHawkKernel
     {
+        /// <summary>The fewest fires that make vanilla's flee a large-fire flee. JobGiver_AnimalFlee asks
+        /// FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) of a wild animal; the close-danger flees (JobGiver_FleeDanger,
+        /// JobGiver_FleeFire, JobGiver_FleeImmediateThreat) ask with 1.</summary>
+        public const int LargeFireFleeMinFires = 2;
+
+        /// <summary>A fire-hawk lives by the blaze it steals from: it skips vanilla's large-fire flee while its spread is on, so
+        /// on 0.3.0's Ignition-paced fire (a real Burn holds hundreds of fires) it still carries ahead of the blaze (bar
+        /// firehawk_lights_ahead; visit 1, 2026-12-10: a wild hawk beside 188 fires fled at +60 ticks and never carried). A
+        /// close-danger flee (minFiresNearbyToFlee below LargeFireFleeMinFires) stands, and so does every flee of every other
+        /// pawn, and of a hawk with its spread off.</summary>
+        public static bool SkipsLargeFireFlee(bool isFireHawk, bool spreadOn, int minFiresNearbyToFlee)
+        {
+            return isFireHawk && spreadOn && minFiresNearbyToFlee >= LargeFireFleeMinFires;
+        }
+
         /// <summary>The spread-only gate's distance half: a fire dx, dz cells from the hawk is one it may steal from only inside
         /// scanRadius. Beyond it there is no fire, so there is no behaviour.</summary>
         public static bool FireInScan(int dx, int dz, float scanRadius)

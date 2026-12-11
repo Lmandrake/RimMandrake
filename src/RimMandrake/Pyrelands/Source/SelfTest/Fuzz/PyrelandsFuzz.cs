@@ -1533,6 +1533,12 @@ namespace RimMandrake.Pyrelands.Fuzz
                 Check(bucket >= 4 && bucket <= 16, "FireHawkFuelBucket is " + bucket + " cells, outside the 4..16 a coarse fuel map means");
                 Check(T.I("FireHawkFuelRefreshTicks") > 0 && T.I("FireHawkFuelRefreshTicks") <= T.I("FireHawkCooldownTicks"),
                       "the cached fuel map must refresh at least once per sortie cooldown");
+                // The blaze: a fire-hawk skips vanilla's large-fire flee (JobGiver_AnimalFlee: 60 fires) while its spread is on,
+                // never a close-danger flee (minFires 1), never another pawn's, never with its spread off.
+                Check(RM_FireHawkKernel.SkipsLargeFireFlee(true, true, 60), "a fire-hawk with its spread on must skip the large-fire flee (60 fires)");
+                Check(!RM_FireHawkKernel.SkipsLargeFireFlee(true, true, 1), "a fire-hawk keeps the close-danger flee (1 fire)");
+                Check(!RM_FireHawkKernel.SkipsLargeFireFlee(false, true, 60), "any other pawn keeps the large-fire flee");
+                Check(!RM_FireHawkKernel.SkipsLargeFireFlee(true, false, 60), "a fire-hawk with its spread off keeps vanilla's flee");
                 // Spread-only: a fire outside the scan circle is no fire at all.
                 Check(RM_FireHawkKernel.FireInScan(54, 0, scan) && RM_FireHawkKernel.FireInScan(38, 38, scan) && RM_FireHawkKernel.FireInScan(0, 0, scan),
                       "a fire inside 54 cells must be seen");

@@ -99,6 +99,7 @@
     <Compile Include="CompPawnHeatPusher.cs" />
     <Compile Include="JobGiver_RUT_FurnaceThermalCycle.cs" />
     <Compile Include="Patch_FurnaceBeastHeatImmunity.cs" />
+    <Compile Include="Patch_FireHawkHoldsTheBlaze.cs" />
     <!-- PYRELANDS_DEDICATED_GRAZER_1 — burrow-on-fire, generic and opt-in. -->
     <Compile Include="RM_BurrowOnFireExtension.cs" />
     <Compile Include="RM_JobGiver_BurrowOnFire.cs" />

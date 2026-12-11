@@ -32,6 +32,11 @@ PICK = "RimMandrake.Pyrelands.JobGiver_RUT_FireHawkCarryEmber"
 TROPHY_PATCH = "RimMandrake.Pyrelands.ButcherTrophyPatch"
 TROPHY = "RM_PristineFirehawkCrestfeather"
 YIELD_N, YIELD_SEED = 400, 20261113
+BLAZE_SIDE = 20        # sc_firehawk_amid_blaze: the lit pad's side, 400 cells (vanilla's large-fire flee needs 60 fires)
+HAWK_GAP = 6           # cells from the pad's east edge to the hawk: the nearest fire 6-7 cells away, inside the flee's 10
+FLEE_FIRES = 60        # FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) from JobGiver_AnimalFlee (RimWorld 1.6/1.7 source)
+FLEE_RADIUS = 20       # FleeUtility.MinFiresNearbyRadius: the fires counted are within 20 cells
+BLAZE_SAMPLES = 50     # reads every 60 ticks: 3,000 ticks, five times the measured +420 flee (letter_exp_job)
 LOOK_WAIT = 300        # one sighting look is every 250 ticks (RM_FireHawkRewardsKernel.SightingLookIntervalTicks)
 
 
@@ -300,6 +305,71 @@ def register(suite, V):
                 V._fail(why)
         V._independent(t)
         _r6_trophy_worth(t)
+
+    @suite.chain("firehawk_amid_blaze")
+    @V._teardown(fire=True)
+    def firehawk_amid_blaze(t):
+        """sc_firehawk_amid_blaze (bar firehawk_lights_ahead: a fire-hawk carries a burning twig ahead of the blaze). Visit 1,
+        2026-12-10: a wild fire-hawk beside a burn of 60+ fires took RM_FireHawkCarryEmber, then Flee by +420 ticks and never
+        carried (letter_exp_job): vanilla's JobGiver_AnimalFlee calls FleeUtility.FleeLargeFireJob(pawn, 60, 10, 24) for a
+        wild animal, and on 0.3.0's Ignition-paced fire a real Burn holds hundreds of fires. The scene: a BLAZE_SIDE pad of
+        ember grass ringed by a firebreak, lit whole; one wild fire-hawk HAWK_GAP cells east of its edge, native hawks
+        removed. Valid opportunity: at the spawn, at least FLEE_FIRES fires stand within FLEE_RADIUS cells of the hawk (the
+        large-fire flee's own trigger), else UNMEASURED. Success: the hawk carries an ember (CompFireHawkSpread.CarryingEmber).
+        Forbidden: a Flee job before the carry while the blaze stands. A hawk that neither carries nor flees in the window is
+        UNMEASURED (its cooldown or fuel pick, not the flee)."""
+        V._pad(t, V.PAD_HAWK)
+        t.clear_area(size=V.TEST_SIZE)
+        x, z = t.anchor
+        half = BLAZE_SIDE // 2
+        pad = (x - half, z - half, BLAZE_SIDE, BLAZE_SIDE)
+        hx, hz = x + half + HAWK_GAP, z
+
+        def fires_near(cx, cz):
+            r = t.bridge_call("jawa/list_things", defName="Fire", limit=20000) or {}
+            fl = r.get("things") or []
+            return sum(1 for f in fl if (int(f["x"]) - cx) ** 2 + (int(f["z"]) - cz) ** 2 <= FLEE_RADIUS ** 2)
+
+        with V._comp(t, "firehawk_carries_amid_a_blaze"):
+            V._set(t, {"fireHawkSpreadEnabled": True})
+            t.bridge_call("jawa/set_fog", action="unfog", rect=V._whole(t))
+            natives = [q.get("id") for q in (t.bridge_call("jawa/list_pawns", limit=500) or {}).get("pawns") or []
+                       if q.get("kindDef") == "RM_FireHawk" and not q.get("dead")]
+            for nid in natives:
+                t.bridge_call("jawa/damage", thingId=nid, damageDef="Bomb", amount=9999)
+            V._note(t, "native fire-hawks removed before staging", natives)
+            V._firebreak(t, pad)
+            V._soil(t, pad)
+            V._plants(t, "RM_FE_Plant_EmberGrass", pad)
+            V._fire(t, pad, size=0.5)
+            hawk = V._spawn_wild(t, "RM_FireHawk", hx, hz)
+            if not V._live(t):
+                return
+            near0 = fires_near(hx, hz)
+            V._note(t, "the blaze at the hawk's spawn", {"hawk": hawk, "at": [hx, hz], "pad": list(pad), "firesWithin20": near0})
+            if near0 < FLEE_FIRES:
+                V._unmeasured(t, "no opportunity: %d fires within %d cells of the hawk at its spawn (the large-fire flee needs %d)"
+                              % (near0, FLEE_RADIUS, FLEE_FIRES))
+            seq, carried, fled = [], None, None
+            for i in range(BLAZE_SAMPLES):
+                V._wait(t, 60)
+                tick = (i + 1) * 60
+                job, cr = V._job_of(t, hawk), carrying(t, hawk)
+                if not seq or seq[-1][1] != job or cr:
+                    seq.append((tick, job, cr, fires_near(hx, hz)))
+                if cr:
+                    carried = tick
+                    break
+                if job == "Flee" and fled is None:
+                    fled = (tick, seq[-1][3])
+            V._note(t, "the hawk's jobs (tick, job, carrying, fires within 20 of its spawn)", seq)
+            print("[blaze-check] hawk %s: carried at %r, fled at %r, fires within %d at spawn %d (limit >= %d), cases 1"
+                  % (hawk, carried, fled, FLEE_RADIUS, near0, FLEE_FIRES), flush=True)
+            if fled is not None and (carried is None or fled[0] < carried):
+                V._fail("the fire-hawk fled the blaze (Flee at +%d ticks, %d fires within %d cells of its spawn) instead of "
+                        "carrying an ember ahead of it" % (fled[0], fled[1], FLEE_RADIUS))
+            if carried is None:
+                V._unmeasured(t, "the hawk neither carried nor fled in %d ticks: no reading of the flee" % (BLAZE_SAMPLES * 60))
 
     @suite.chain("firehawk_mapwide_carry")
     @V._teardown(fire=True)

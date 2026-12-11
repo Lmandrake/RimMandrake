@@ -2240,6 +2240,43 @@
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_front_across_wind.py",
     "margins": []
    }
+  },
+  "sc_firehawk_amid_blaze": {
+   "id": "sc_firehawk_amid_blaze",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "pyrelands",
+   "file": "src/RimMandrake/Pyrelands/firehawk_rewards_live.py",
+   "entry": "firehawk_amid_blaze",
+   "observes": "a lit pad of 400 ember-grass fires ringed by a firebreak and one wild fire-hawk 6 cells from its edge, native hawks removed, with at least 60 fires within 20 cells of the hawk (vanilla's large-fire flee trigger): the hawk carries an ember (CompFireHawkSpread.CarryingEmber) and takes no Flee job before the carry",
+   "reads": [
+    "src/RimMandrake/Pyrelands/firehawk_rewards_live.py",
+    "src/RimMandrake/Pyrelands/Source/Patch_FireHawkHoldsTheBlaze.cs",
+    "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireHawkKernel.cs",
+    "src/RimMandrake/Pyrelands/Source/JobGiver_RUT_FireHawkCarryEmber.cs",
+    "src/RimMandrake/Pyrelands/Source/CompFireHawkSpread.cs"
+   ],
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk_amid_blaze",
+   "why_game": "vanilla's JobGiver_AnimalFlee and the hawk's carry job-giver meet only in a running think tree; the kernel rule (RM_FireHawkKernel.SkipsLargeFireFlee) is fuzzed offline (T_FUZZ family hawk), the patch's effect on a wild hawk is not",
+   "why_full_list": null,
+   "for_bar": "firehawk_lights_ahead",
+   "entry_exists": true,
+   "contract": {
+    "claim": "a wild fire-hawk beside a large blaze carries an ember from it rather than fleeing it",
+    "entry_point": "firehawk_rewards_live.py chain firehawk_amid_blaze: the pad lit whole by jawa/map_fire at size 0.5, the hawk spawned wild by jawa/spawn_pawn; the hawk's think tree decides",
+    "valid_opportunity": "at the hawk's spawn at least 60 fires stand within 20 cells of it (FleeUtility.FleeLargeFireJob's trigger)",
+    "success": "CompFireHawkSpread.CarryingEmber reads true within 3,000 ticks",
+    "forbidden_effects": "a Flee job before the carry",
+    "end": "the carry, or 3,000 ticks"
+   },
+   "cheaper_why": "the offline fuzz decides the rule; whether vanilla's flee still pre-empts the carry is a think-tree order only a running game shows: one staged pad and one hawk, about 30 s of the tier list",
+   "added_in_visit": "Pyrelands 0.3.0 visit 1 (RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO): a behaviour no check saw. Red on the unfixed build (blaze_red: Flee at +60 ticks beside 188 fires, no carry)",
+   "testq": {
+    "chains": [
+     "firehawk_amid_blaze"
+    ],
+    "by": "visit 1 continuation 3"
+   }
   }
  },
  "bars": [
@@ -2421,7 +2458,8 @@
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_firehawk"
+    "sc_firehawk",
+    "sc_firehawk_amid_blaze"
    ],
    "supports": [
     "T_FUZZ"
