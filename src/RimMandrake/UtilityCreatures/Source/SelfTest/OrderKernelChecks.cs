@@ -119,7 +119,7 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 							casesRead++;
 							if (badIdx < 0)
 							{
-								Program.Assert(res.Accepted && res.AcceptedCells.Count == size && res.TargetDepth == 1,
+								Program.Assert(res.Accepted && res.Kind == RM_CommandKind.DigPit && res.AcceptedCells.Count == size && res.TargetDepth == 1,
 									"flat ground footprint size=" + size + " cap=" + cap + " must lower one level (target 1), got " + res.TargetDepth);
 							}
 							else
@@ -152,28 +152,45 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 				RM_OrderValidationResult mixed = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 0, cap), sq(1, 2, cap), sq(2, 3, cap), sq(3, 3, cap) });
 				casesRead++;
-				Program.Assert(mixed.Accepted && mixed.TargetDepth == 3, "mixed area must flatten to the deepest square (3), got accepted=" + mixed.Accepted + " target=" + mixed.TargetDepth);
+				Program.Assert(mixed.Accepted && mixed.Kind == RM_CommandKind.DigPit && mixed.TargetDepth == 3,
+					"mixed area must flatten to the deepest square (3), got accepted=" + mixed.Accepted + " target=" + mixed.TargetDepth);
 				Program.Assert(mixed.AcceptedCells.Count == 2 && mixed.AcceptedCells.Contains(new RM_CellPos(0, 30)) && mixed.AcceptedCells.Contains(new RM_CellPos(1, 30)),
 					"mixed area: only the squares shallower than the target are work, got " + mixed.AcceptedCells.Count);
+				// Mixed area with the deepest square first still flattens to the deepest square (3), not the last cell's depth.
+				RM_OrderValidationResult mixedDesc = RM_OrderValidator.ValidateDrag(digger, settings,
+					new List<RM_OrderCellInfo> { sq(0, 3, cap), sq(1, 0, cap) });
+				casesRead++;
+				Program.Assert(mixedDesc.Accepted && mixedDesc.Kind == RM_CommandKind.DigPit && mixedDesc.TargetDepth == 3
+					&& mixedDesc.AcceptedCells.Count == 1 && mixedDesc.AcceptedCells.Contains(new RM_CellPos(1, 30)),
+					"descending-depth mixed area must still flatten to the deepest square (3), got accepted=" + mixedDesc.Accepted + " target=" + mixedDesc.TargetDepth);
 				// A square at the target that no animal can reach needs no work, so it does not refuse the drag.
 				RM_OrderCellInfo deepUnreachable = sq(2, 3, cap);
 				deepUnreachable.ReachableByAnimal = false;
 				RM_OrderValidationResult mixedUnreach = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 1, cap), deepUnreachable });
 				casesRead++;
-				Program.Assert(mixedUnreach.Accepted && mixedUnreach.TargetDepth == 3 && mixedUnreach.AcceptedCells.Count == 1,
+				Program.Assert(mixedUnreach.Accepted && mixedUnreach.Kind == RM_CommandKind.DigPit && mixedUnreach.TargetDepth == 3 && mixedUnreach.AcceptedCells.Count == 1,
 					"a square at the target that needs no work must not refuse the drag for reach");
+				// A shallow square that needs work and cannot be reached still refuses the mixed drag whole.
+				RM_OrderCellInfo shallowUnreachable = sq(0, 1, cap);
+				shallowUnreachable.ReachableByAnimal = false;
+				RM_OrderValidationResult mixedShallowUnreach = RM_OrderValidator.ValidateDrag(digger, settings,
+					new List<RM_OrderCellInfo> { shallowUnreachable, sq(2, 3, cap) });
+				casesRead++;
+				Program.Assert(!mixedShallowUnreach.Accepted && mixedShallowUnreach.AcceptedCells.Count == 0
+					&& mixedShallowUnreach.Reason == RM_RefusalReason.AreaUnreachable && !string.IsNullOrWhiteSpace(mixedShallowUnreach.Message),
+					"a mixed drag with an unreachable shallow square must refuse whole");
 				// Flat area at ground: target 1.
 				RM_OrderValidationResult flatGround = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 0, cap), sq(1, 0, cap), sq(2, 0, cap) });
 				casesRead++;
-				Program.Assert(flatGround.Accepted && flatGround.TargetDepth == 1 && flatGround.AcceptedCells.Count == 3,
+				Program.Assert(flatGround.Accepted && flatGround.Kind == RM_CommandKind.DigPit && flatGround.TargetDepth == 1 && flatGround.AcceptedCells.Count == 3,
 					"flat area at ground must go to 1, got target=" + flatGround.TargetDepth);
 				// Flat area in a pit: depth + 1.
 				RM_OrderValidationResult flatPit = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 2, cap), sq(1, 2, cap) });
 				casesRead++;
-				Program.Assert(flatPit.Accepted && flatPit.TargetDepth == 3 && flatPit.AcceptedCells.Count == 2,
+				Program.Assert(flatPit.Accepted && flatPit.Kind == RM_CommandKind.DigPit && flatPit.TargetDepth == 3 && flatPit.AcceptedCells.Count == 2,
 					"flat area at depth 2 must go to 3, got target=" + flatPit.TargetDepth);
 				// Flat area at the cap: refused whole, with the present message.
 				RM_OrderValidationResult flatCap = RM_OrderValidator.ValidateDrag(digger, settings,
@@ -182,17 +199,31 @@ namespace RimMandrake.UtilityCreatures.SelfTest
 				Program.Assert(!flatCap.Accepted && flatCap.AcceptedCells.Count == 0 && flatCap.Reason == RM_RefusalReason.CellCannotBeDug
 					&& flatCap.Message == "Cannot dig pit: cell is already at colonist dig depth.",
 					"flat area at the cap must refuse whole with the present message");
+				// Flat area where a non-first square stands at its own lower cap: refused whole.
+				RM_OrderValidationResult flatCapNonFirst = RM_OrderValidator.ValidateDrag(digger, settings,
+					new List<RM_OrderCellInfo> { sq(0, 2, 4), sq(1, 2, 2) });
+				casesRead++;
+				Program.Assert(!flatCapNonFirst.Accepted && flatCapNonFirst.AcceptedCells.Count == 0
+					&& flatCapNonFirst.Reason == RM_RefusalReason.CellCannotBeDug && !string.IsNullOrWhiteSpace(flatCapNonFirst.Message),
+					"a flat drag whose target exceeds a non-first square's cap must refuse whole");
 				// Mixed area whose deepest square is over another square's cap: refused whole.
 				RM_OrderValidationResult overCap = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 1, 2), sq(1, 3, 4) });
 				casesRead++;
 				Program.Assert(!overCap.Accepted && overCap.AcceptedCells.Count == 0 && !string.IsNullOrWhiteSpace(overCap.Message),
 					"a target over one square's cap must refuse the drag whole");
+				// Mixed area whose lower-cap square is not first: still refused whole.
+				RM_OrderValidationResult overCapNonFirst = RM_OrderValidator.ValidateDrag(digger, settings,
+					new List<RM_OrderCellInfo> { sq(0, 3, 4), sq(1, 1, 2) });
+				casesRead++;
+				Program.Assert(!overCapNonFirst.Accepted && overCapNonFirst.AcceptedCells.Count == 0
+					&& overCapNonFirst.Reason == RM_RefusalReason.CellCannotBeDug && !string.IsNullOrWhiteSpace(overCapNonFirst.Message),
+					"a target over a non-first square's cap must refuse the drag whole");
 				// Mixed area whose deepest square is exactly at its cap and under every other cap: accepted (a target under the cap never refuses).
 				RM_OrderValidationResult atCapMixed = RM_OrderValidator.ValidateDrag(digger, settings,
 					new List<RM_OrderCellInfo> { sq(0, 0, cap), sq(1, cap, cap) });
 				casesRead++;
-				Program.Assert(atCapMixed.Accepted && atCapMixed.TargetDepth == cap && atCapMixed.AcceptedCells.Count == 1,
+				Program.Assert(atCapMixed.Accepted && atCapMixed.Kind == RM_CommandKind.DigPit && atCapMixed.TargetDepth == cap && atCapMixed.AcceptedCells.Count == 1,
 					"a mixed area whose deepest square is at the cap flattens to the cap");
 			}
 
