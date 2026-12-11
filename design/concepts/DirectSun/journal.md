@@ -104,3 +104,11 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-12-05 9:19 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-05 9:19 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-11, two blind-round bar texts repaired on the Conductor's act
+
+- Authority: `CONDUCTOR:1797021683346636513`, per-ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, on `RIMMANDRAKE_REPAIR_TWO_DIRECTSUN_BARS_THE_JUDGE_CLASSED_FLAWED`; the Conductor's decision, not the user's word. No bar is loosened.
+- Evidence: the last rows of `version/judge_looks/verdicts.jsonl` (2026-12-11T20:29:51Z), `LOOK-DirectSun-blind_round-1-9c9562`, BAR FLAWED on `inv_settings` and `inv_shade_haze`, CALIBRATED.
+- `inv_settings` now names the rows that ship in Mod Settings, each default, and that each switch turns off and on; it has a mountain-shade row and the decoy and smoke-haze rows ship off. `inv_shade_haze` now says smoke and haze do not make a cast shadow longer, as `one_rule_every_map` says. The haze row stays off; the haze code stays until the user rules on removing it (`RM_ShadeHaze.cs`, `RM_MapComponent_ShadeGrid.cs`).
+- `tree.json` is not touched: its `one_rule_every_map` intent still calls the haze "recommended for retirement", a sentence that is no bar, and a change to `tree.json` would void the Stage 4 exam frozen against the tree.
+- Lost: nothing in the game. Undo: revert the repair commit and re-pin.

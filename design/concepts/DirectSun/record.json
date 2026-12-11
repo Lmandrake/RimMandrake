@@ -210,6 +210,18 @@
     "CONDUCTOR:1795885910202288514"
    ],
    "what": "The flagship, showcase 1 of the mod, is mountain_over_the_camp: a colony site beside a mountain under a low fixed sun; the mountain's band is drawn on the ground; colonists feel the sun in the open and are spared in the band; a wall's and an unroofed outcrop's short lee lie beside it; a field and solar panels half in the band give less than their halves in the sun; animals dash from the band to tree shade. A delegated pick under the Evidence-for-Ask rule, recorded on the ledger for his digest; not his words. Why nothing argues against it: the mountain's long shadow is the new part he asked for by name, and his two later cards made where it falls a planning concern and made shade take the light. He can change the pick; a word from him reopens stage 2."
+  },
+  {
+   "id": "d_blind_round_bar_text_repair_directsun",
+   "date": "2026-12-11",
+   "kind": "call",
+   "speaker": "conductor",
+   "source": [
+    "CONDUCTOR:1797021683346636513"
+   ],
+   "what": "Conductor act on RIMMANDRAKE_REPAIR_TWO_DIRECTSUN_BARS_THE_JUDGE_CLASSED_FLAWED after the blind-round look LOOK-DirectSun-blind_round-1-9c9562 classed two bars BAR FLAWED. inv_settings now lists the rows that ship in Mod Settings, each shipped default, and says each can be turned off and on; its old text said 'No row for mountain shade' and 'every default on', against switches_off_cleanly and the decoy and smoke-haze rows that ship off. inv_shade_haze now says smoke and haze do not make a cast shadow longer, as one_rule_every_map says (the standing ruling is CLAUDE.md section One Direct Sun, a pure function of geometry); the shipped haze row stays off and its code stays until the user rules on removing it. No bar is loosened; one_rule_every_map and switches_off_cleanly and the checks C_settings_defaults and C_no_condition_lengthens stand unchanged.",
+   "lost": "Nothing in the game: the old inv_shade_haze text promised a longer shadow under smoke that the shipped build never shows.",
+   "undo": "Revert the repair commit and re-pin the locked files."
   }
  ],
  "asks": [
@@ -666,7 +678,7 @@
   },
   {
    "id": "inv_shade_haze",
-   "what": "Shade haze: while the Long Shade's smoke condition runs on a map, every cast shadow is made longer by a factor (RM_ShadeHaze.ShadowLengthFactor) and the camera heat sound is muffled; gated by smokeHazeEffectsEnabled. Corrected at stage 3: the stage 0 line called it a visual haze at the shade's edge.",
+   "what": "Shade haze, shipped off: smoke and haze do not make a cast shadow longer. While the Long Shade's smoke condition runs on a map, every shadow keeps the length its caster and the sun's height give it, and the camera heat sound is not muffled; the haze factor (RM_ShadeHaze.ShadowLengthFactor) reads 1. The one remaining haze switch, the Mod Settings row 'Smoke-haze shade effects (off until it is ruled on)' (smokeHazeEffectsEnabled), ships off, so a new game never shows the old effect unless the player switches the row on.",
    "impl": "present",
    "impl_evidence": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
@@ -677,7 +689,7 @@
    "source": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs"
    ],
-   "scope_note": "stage 3 fate (rm-role-designer-1795885290): extra; recommend retiring: it fights the standing ruling that shade is a pure function of geometry (RM_MapComponent_ShadeGrid.cs multiplies every shadow length by RM_ShadeHaze.ShadowLengthFactor while the Long Shade smoke condition runs). Until his or the Conductor's act, a switch-off ticket sets smokeHazeEffectsEnabled off by default (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY)."
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): extra; recommend retiring: it fights the standing ruling that shade is a pure function of geometry (RM_MapComponent_ShadeGrid.cs multiplies every shadow length by RM_ShadeHaze.ShadowLengthFactor while the Long Shade smoke condition runs). The switch-off ticket (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY) set smokeHazeEffectsEnabled off by default. Conductor decision of 2026-12-11 (d_blind_round_bar_text_repair_directsun): the bar says the opposite of the stage 0 and stage 3 text, in line with one_rule_every_map; the haze code stays in the build until the user rules on removing it."
   },
   {
    "id": "inv_sun_pathing",
@@ -753,7 +765,7 @@
   },
   {
    "id": "inv_settings",
-   "what": "Mod Settings, group 'Direct Sun' and the shade-gear and shade-hop groups: a master, strength, zenith C, weather dims, directional shade, canopy shade and strength, overlay, ground tint, drawn crown shadows, sun pathing, sun-load bar, parasol, tent, decoy, standing casters, shade-hop and range, glare, mirage, fixed-sun rows, shade grid, moving shade; every default on, 1 or 55. No row for mountain shade.",
+   "what": "Mod Settings: the player sees one plain on/off row for each major part of Direct Sun, and each can be turned off and on again. In the group 'Direct Sun', all shipped on: 'Direct Sun' (the master, with sliders for its strength and for the sun's heat straight overhead under it), 'Trees cast shade from their crowns' (with the canopy shade strength slider, 'Darken the ground under tree shade' and 'Draw the greatbole's crown shadow (experiment)' under it), 'Shade overlay button', 'Weather dims Direct Sun', 'Shadows fall one way', 'Mountains cast long shadows' (with a slider for how steeply a mountain's flank rises and one for how tall a great massif stands under it), 'Shade takes light from plants and solar panels' (with its sky-light floor slider), 'Walk shade to shade' (with its sun-avoidance slider), 'Sun load bar', 'Animals hop shade to shade' (with its dash-range slider), 'Back-to-shade ring', 'Heat you can hear', 'Herd calls and giant footfalls', 'Sand glare', 'Glare-blind' and 'The mirage'. In the group 'Shade gear, vermin food and salvage winch': 'Parasols cast shade' and 'Shade tents cast shade' ship on, and 'Decoy shade tarps fool shade-seekers (next version)' ships off. In the group 'Shade grid and weather effects': 'Shade grid' ships on and 'Smoke-haze shade effects (off until it is ruled on)' ships off. In the group 'Shadow followers and moving shade': 'Giants cast moving shade' ships on. Every slider ships at the value the shipped behaviour uses. A row for mountain shade exists.",
    "impl": "present",
    "impl_evidence": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs"
