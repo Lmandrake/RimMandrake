@@ -224,6 +224,7 @@ namespace RimMandrake.WreckedMachines.SelfTest
                         Check(Math.Abs(sc2 - bc * (double)fac) <= 0.5 + 1e-4 || bc * fac < 1, $"count {bc} x {fac} = {bc * fac} became {sc2}");
                         Check(RM_WreckedMachinesKernel.ScaledCount(bc, 1f) == bc, "factor 1 changed a count");
                         Check(RM_WreckedMachinesKernel.ScaledResearch(2000f, 1f) == 2000f && RM_WreckedMachinesKernel.ScaledResearch(2000f, 0.25f) == 500f && RM_WreckedMachinesKernel.ScaledResearch(0.5f, 0.25f) == 1f, "research cost arithmetic");
+                        Check(RM_WreckedMachinesKernel.ScaledResearch(2000f, 3f) == 6000f, "research at 3x did not cost 6000");
                     }
                 }
                 catch (Exception e) { fails.Add($"scale seed {seed}: {e.Message}"); }

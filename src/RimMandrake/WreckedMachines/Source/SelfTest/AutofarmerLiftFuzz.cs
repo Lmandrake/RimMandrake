@@ -33,11 +33,8 @@ namespace RimMandrake.WreckedMachines.SelfTest
         /// <summary>One run of the head out and back, with our step applied as Patch_AutofarmerSpeed applies it. -> ticks, rows worked.</summary>
         private static (int ticks, int[] worked, float maxOff, float minOff) Cycle(int zone, float n, float ratio)
         {
-            return Cycle(zone, n, ratio, 0f, 0);
-        }
-
-        private static (int ticks, int[] worked, float maxOff, float minOff) Cycle(int zone, float n, float ratio, float off, int last)
-        {
+            float off = 0f;
+            int last = 0;
             St st = St.Fwd;
             int ticks = 0;
             var worked = new int[zone + 1];
@@ -71,11 +68,7 @@ namespace RimMandrake.WreckedMachines.SelfTest
             var fails = new List<string>();
             try
             {
-                var crossing = Cycle(3, 60f, 0.2f, 3f - 0.5f / 60f, 2);
-                Check(crossing.maxOff >= 3f && crossing.worked[3] == 1,
-                    "the head turned before reaching and working the final row");
-                Check(crossing.ticks > Cycle(3, 60f, 1f, 3f - 0.5f / 60f, 2).ticks,
-                    "the head did not slow down at the final row");
+                AutofarmerTickFixture.CheckFinalRow();
             }
             catch (Exception e) { fails.Add("final-row crossing: " + e.Message); }
             float[] ns = { 60f, 180f, 240f, 420f };

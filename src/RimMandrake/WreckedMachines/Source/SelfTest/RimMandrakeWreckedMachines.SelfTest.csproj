@@ -29,6 +29,8 @@
     <Compile Include="RepairWalk.cs" />
     <Compile Include="PlacementFuzz.cs" />
     <Compile Include="AutofarmerLiftFuzz.cs" />
+    <Compile Include="AutofarmerTickFixture.cs" />
+    <Compile Include="..\RM_ProcessLists.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 
