@@ -8912,3 +8912,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/time_budget.py` whole alongside `design/specs/2026-11-24-time-budgets/boundary.md`, `polish.md`, `src/RimMandrake/Utils/selftest_time_budget_lint.py`, and `rimbridge_client.py` (`BRIDGE_CALL_S` / `LIVENESS_SLICE_S`). Verified every class in `CLASSES` (`call`, `publish`, `deploy`, `launch`, `rimflow`, `bridge_call`, `judge`) carries `danger`, `evidence`, `record`, `s >= FACTOR * longest_s` (`bridge_call`: `900 >= 10 * 60.001`), and matching module constant (`BRIDGE_CALL_S = CLASSES["bridge_call"]["s"]`). Verified `code_review_status.py check src/RimMandrake/Utils/time_budget.py` CLEAN (16 of 16 promises covered) and `selftest_time_budget_lint.py` `RESULT: PASS` (926 budgets, 0 red, RC=0). Marked `src/RimMandrake/Utils/time_budget.py` clean at `a0d09d4a468`.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch-and-whole-jobs-selftests (2 files)   Thu Dec 10 21:04:12 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, src/RimMandrake/rimflow/selftest_whole_jobs.py
+- result: CLEAN
+- what: Read both selftest files whole alongside their boundary pages (`design/specs/2026-11-23-list-dispatch/boundary.md` + `polish.md`, `design/specs/2026-12-01-whole-job-routing/boundary.md`), `whole_jobs.py` (`record_end`), `run_end_class.py`, and `route_journal.py`. Verified `boundary_check.py` covers `77 of 77` promises on `2026-11-23-list-dispatch/boundary.md` (RC=0) and `26 of 26` promises on `2026-12-01-whole-job-routing/boundary.md` (RC=0). Verified `selftest_list_dispatch.py` passes (`PASS (0 fail)`, RC=0) and `selftest_whole_jobs.py` passes all 27 checks (RC=0), with live ledger/store/dispatcher/handoff/run-end-class/route-journal writes isolated or guarded under test. Marked both clean at `0a2f6f82954`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
