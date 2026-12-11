@@ -657,7 +657,8 @@ def tick_walk_checks(tmp):
     applying = []
 
     def compose_apply(change, apply=True):
-        # Run the CLI's orchestration with its writer and staging build replaced. No deployment runs.
+        # Run the CLI's orchestration with its writer and staging build replaced. The fixture's source is outside
+        # the caller clone, so the real compose media-widening branch cannot inspect or change that clone.
         staged = os.path.join(tmp, "staged", "RimMandrake.Biomes")
         os.makedirs(staged, exist_ok=True)
 
@@ -668,7 +669,8 @@ def tick_walk_checks(tmp):
             return 0
 
         argv = [D.__file__, "--compose", "biomes"] + (["--apply"] if apply else [])
-        with patch.object(sys, "argv", argv), patch.object(D, "_MODS", [mods]), patch.object(D, "_CONFIG", [config]), \
+        with patch.object(sys, "argv", argv), patch.object(D, "SRC_ROOT", os.path.join(root, "src")), \
+                patch.object(D, "_MODS", [mods]), patch.object(D, "_CONFIG", [config]), \
                 patch.object(D, "_is_real_game", return_value=False), patch.object(D, "mod_dirs", return_value=[]), \
                 patch.object(D, "load_holds", return_value=[]), patch.object(D, "folded_refusal"), \
                 patch.object(D, "widen_slim_clone", return_value=None), \
