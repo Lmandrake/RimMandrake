@@ -277,7 +277,9 @@ def route_holds(members, state=None):
             continue
         lead = members_of[m][0] if m in members_of else m
         rec = state.get(lead) or {}
-        prov = (rec.get("request") or {}).get("provider") or rec.get("kind") or "whole"
+        # the provider by list_dispatch._codex_bundle_holds' rule: an old lane record carries neither field
+        prov = str((rec.get("request") or {}).get("provider") or
+                   ("gemini" if str(rec.get("kind") or "").startswith("gemini") else "codex")).lower()
         out[m] = "the routed %s whole job %s holds it (%s on Archmagi%s)" % (
             prov, rec.get("unit") or rec.get("attempt") or lead, rec.get("state"),
             "" if lead == m else ", a member of %s's bundle" % lead)

@@ -51,6 +51,7 @@ LANE = {
     "BUILT_Z": {"state": "built", "kind": "codex"},
     "LANDING_Z": {"state": "landing", "kind": "codex"},
     "UNKNOWN_Z": {"state": "unknown", "kind": "codex"},
+    "BARE_LANE": {"state": "landing", "unit": "rm-codex-lane-bare-1795812694"},   # an old lane record: no kind, no request
     "DONE_Z": {"state": "whole_returned", "kind": "gemini", "request": {"provider": "gemini"}},
 }
 
@@ -58,13 +59,17 @@ LANE = {
 def t_a_routed_whole_job_holds_its_ticket():
     import whole_jobs as WJ
     held = WJ.route_holds([*LANE, "MEM_Y", "FREE"], state=LANE)
-    chk(sorted(held) == ["BUILT_Z", "HARNESS_REPAIR_CAUSE_DE655A6A", "LANDING_Z", "LEAD_X", "MEM_Y", "UNKNOWN_Z"],
+    chk(sorted(held) == ["BARE_LANE", "BUILT_Z", "HARNESS_REPAIR_CAUSE_DE655A6A", "LANDING_Z", "LEAD_X", "MEM_Y",
+                            "UNKNOWN_Z"],
         "all five holding states hold their tickets and bundle members; returned and free tickets are absent: %s"
         % sorted(held))
     why = held.get("HARNESS_REPAIR_CAUSE_DE655A6A", "")
     chk("rm-gemini-job-89ab8e4369914f25841c72bf58ae476d" in why and "gemini" in why and "sent" in why,
         "the reason names the unit, the provider and the state: %r" % why)
     chk("LEAD_X" in held.get("MEM_Y", ""), "a bundle member's reason names its lead: %r" % held.get("MEM_Y"))
+    bare = held.get("BARE_LANE", "")
+    chk("routed codex whole job rm-codex-lane-bare-1795812694" in bare and "whole whole" not in bare,
+        "a record with no provider or kind reads codex, the lane's own rule (live: 'routed whole whole job'): %r" % bare)
 
 
 def t_off_archmagi_the_read_asks_archmagi():
