@@ -585,7 +585,10 @@
    "observes": "burning ground whose centre moves, a growing scorched trail, and a relight in open grass after it dies; 8 hourly captures, each at its asserted hour, show grass fire moving across the map with the black trail behind it, and a judge shown them and the whole-map day-end captures confirms a natural grass fire that moves, not a flood over the whole map and not a fire that stands still; the burned share of open plantable ground grows over the four days, and its worst day end stands clearly nearer the start's share than the wind-off control's flood on the same seed (two_readings: within the third of the way nearest the start passes, within the third nearest the flood fails; a share between them reads UNDECIDED and the judge's look at the captures decides it)",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
-    "design/concepts/Pyrelands/scenes.json"
+    "design/concepts/Pyrelands/scenes.json",
+    "src/RimMandrake/Pyrelands/Source/PyrelandsBurnRain.cs",
+    "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+    "src/RimMandrake/Pyrelands/Patches/RM_Pyrelands_BiomeTraits.xml"
    ],
    "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
