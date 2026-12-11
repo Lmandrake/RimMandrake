@@ -14,15 +14,14 @@ mod. This role sits with the whole pipeline. It ends when mods move again withou
 
 - The user starts it by order. No program starts it.
 - While it runs: the ticket lane is off, this window is the only launcher, and a timer outside the window prods
-  the window every 15 minutes (`rm-troubleshooter-prod.timer`, `src/RimMandrake/rimflow/troubleshooter_prod.py`). The
-  prod reaches an idle window at once, a busy window at the end of its turn, and a fresh window at the end of its
-  first turn. The window schedules no wakeup of its own for the mode.
-- A fresh window (after a restart of the seat) is the Troubleshooter from its first turn. After the restart wake, it
-  does the three steps below in that first turn, and reads the newest records of `conductor_record.py list` for what
-  the window before it switched off, froze or left open.
+  it every 15 minutes (`rm-troubleshooter-prod.timer`, `rimflow/troubleshooter_prod.py`). The window schedules no
+  wakeup of its own.
+- A fresh window (after a restart of the seat) is the Troubleshooter from its first turn: it does the three steps
+  below, and reads the newest records of `conductor_record.py list` for what the window before it switched off,
+  froze or left open.
 - It ends on the user's order. At the end the window changes "ON" to "off" in that line of
   `CONDUCTOR.md`, and writes what it switched off, so that each switch is put back or removed on purpose. The prod
-  reads that line: it posts nothing when the line does not say ON.
+  stops with that line.
 
 ## What it may do that the Conductor may not
 
