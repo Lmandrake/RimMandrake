@@ -58,6 +58,7 @@ RIMFLOW = os.path.join(os.path.dirname(HERE), "rimflow")
 for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import time_budget  # noqa: E402
 
 EX_OK, EX_FAULT, EX_BLIND, EX_HELD = 0, 1, 2, 75
 HARNESS = ("brrainz.rimbridgeserver", "ray1203.simplecamerasetting", "brrainz.cameraplus", "void.charactereditor")
@@ -541,7 +542,7 @@ def label_ops(labels, sx, sz):
 
 def _git(root, *args):
     r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True,
-                       timeout=120)  # budget: danger=a hung git holds the game's lock; measured need under 1 s
+                       timeout=120)  # budget: danger=a hung git holds the game's lock; evidence=a hung robocopy held a seat 4 h (2026-11-02); longest=3.8s (the longest of 225 git calls, time_budget.py class call, 2026-11-24)
     return r.returncode, r.stdout
 
 
@@ -552,8 +553,8 @@ def test_now_stale(root, mod, path=None):
     try:
         with open(p, encoding="utf-8") as f:
             cfg = json.load(f)
-    except (OSError, ValueError):
-        return None
+    except (OSError, ValueError) as e:
+        return "%s TEST NOW staleness UNMEASURED: %s is unreadable: %s" % (mod, p, e)
     if not any(isinstance(s, dict) and s.get("test_now") for s in cfg.get("stations") or []):
         return None
     rel = os.path.relpath(os.path.abspath(p), root)
@@ -807,7 +808,7 @@ def _win(p):
     if p.startswith("/mnt/"):
         return GP.wsl_to_win(p)
     try:
-        r = subprocess.run(["wslpath", "-w", p], capture_output=True, text=True, timeout=60)  # budget: danger=a hung wslpath; measured need under 0.1 s
+        r = subprocess.run(["wslpath", "-w", p], capture_output=True, text=True, timeout=60)  # budget: danger=a hung wslpath holds the walk's path step; evidence=none of a hang; longest=0.1s (3 runs of wslpath -w, SteveDesktop, 2026-12-10: 0.00 s each)
     except subprocess.TimeoutExpired:
         raise Stop("path", "wslpath -w %s did not answer" % p, EX_BLIND)
     if r.returncode != 0 or not r.stdout.strip():
@@ -950,7 +951,7 @@ def bridge_phase(job_path):
     try:
         import rimbridge_client as rbc
         host, port, token = rbc.resolve_endpoint()
-        B = rbc.RimBridge(host=host, port=port, token=token, timeout=600.0).connect()
+        B = rbc.RimBridge(host=host, port=port, token=token, timeout=time_budget.CALL_S).connect()
         call = lambda tool, **kw: B.call(tool, kw, check=False) or {}  # noqa: E731
         if job["do"] == "probe":
             rm = call("jawa/running_mods", details=False)
@@ -1169,6 +1170,7 @@ def _children_claude(root_pid):
                 continue
             kids.setdefault(ppid, []).append((int(d), comm, cmd))
     else:
+        # budget: danger=a hung ps holds the walk's game-process check; evidence=none of a hang; longest=0.1s (3 runs of ps -axo, SteveDesktop, 2026-12-10: 0.01 s each)
         r = subprocess.run(["ps", "-axo", "pid=,ppid=,args="], capture_output=True, text=True, check=True, timeout=30)
         for line in (r.stdout or "").splitlines():
             parts = line.strip().split(None, 2)
@@ -1314,6 +1316,9 @@ def _read_phase(job, call, res):
     time.sleep(2)
     b = call("rimworld/get_game_info").get("ticksGame")
     ps = call("jawa/list_pawns", limit=2000).get("pawns")
+    if not hs:      # an empty answer is a game not read, never a game that is up with no save
+        res.update(ok=False, why="jawa/companion_handshake gave no game: the game state was not read")
+        return
     res.update(ok=True, save=hs.get("save"), programState=hs.get("programState"), paused=(a is not None and a == b),
                tick=b, hostiles=len([p for p in ps if p.get("hostile") and not p.get("dead")]) if isinstance(ps, list) else None)
 
@@ -1347,8 +1352,8 @@ def main(argv=None):
             res = {}
             try:
                 host, port, token = rbc.resolve_endpoint()
-                B = rbc.RimBridge(host=host, port=port, token=token, timeout=600.0).connect()
-                _read_phase(job, lambda tool, **kw: B.call(tool, kw, check=False) or {}, res)
+                B = rbc.RimBridge(host=host, port=port, token=token, timeout=time_budget.CALL_S).connect()
+                _read_phase(job, lambda tool, **kw: B.call(tool, kw, check=False), res)
             except Exception as e:  # noqa: BLE001
                 res.update(ok=False, why="%s: %s" % (type(e).__name__, e))
             json.dump(res, open(job["result"], "w"), default=str)

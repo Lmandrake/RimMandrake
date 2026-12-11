@@ -184,9 +184,9 @@ def pick_tile(c, home):
 
 
 def generate_settlement(c, tile, size, say):
-    # budget: danger=a generation that never returns holds the game; evidence=464-square generation took 150 s on Steve1, 2026-12-10; longest=150 s
     args = dict(tile=tile, suggestedMapParent='Settlement', sizeX=size, sizeZ=size, faction='Player',
-                _rimBridgeTimeoutMs=600000)
+                # budget: danger=a generation that never returns holds the game; evidence=464-square generation took 150 s on Steve1, 2026-12-10; longest=150s
+                _rimBridgeTimeoutMs=1800000)
     result = call(c, 'jawa/world_tile_map_generate', **args)
     detail = str(result.get('error') or result.get('message') or '')
     if result.get('success') is False and 'The operation did not finish within' in detail:

@@ -616,7 +616,9 @@ def _probe_remote_reachable(host, runner=subprocess.run):
         return PR.could_not_look(f"no ssh door for {host}")
     try:
         r = runner(run_host._ssh(target, "echo up"), stdin=subprocess.DEVNULL,
-                   capture_output=True, text=True, timeout=15)
+                   capture_output=True, text=True,
+                   # budget: danger=a hung ssh to the other machine holds the router's reachability probe; evidence=none of a hang; longest=0.4s (3 runs of ssh echo up, SteveDesktop to Archmagi, 2026-12-10: 0.31 to 0.33 s)
+                   timeout=15)
     except (OSError, subprocess.SubprocessError) as exc:
         return PR.could_not_look(f"ssh {host}: {type(exc).__name__}: {exc}")
     if r.returncode == 0 and (r.stdout or "").strip() == "up":

@@ -412,7 +412,18 @@
   "src/RimMandrake/rimflow/incident.py::parse_read_act::or-empty": 1,
   "src/RimMandrake/rimflow/judge_certificate.py::_only_split::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::game_build.read::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/report_cards.py::tick_waits_on_check._check::except-returns-empty": 2
+  "src/RimMandrake/rimflow/report_cards.py::tick_waits_on_check._check::except-returns-empty": 2,
+  "src/RimMandrake/Utils/scene_world.py::_scene_trace_row::except-returns-empty": 1,
+  "src/RimMandrake/Utils/walk_stage.py::Run.modsconfig::except-returns-empty": 1,
+  "src/RimMandrake/Utils/walk_stage.py::_stage.fail::or-empty": 1,
+  "src/RimMandrake/Utils/walk_stage.py::bridge_phase::or-empty": 1,
+  "src/RimMandrake/Utils/walk_stage.py::save_mods::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/game_names.py::elsewhere::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/judge_beside.py::eye_context::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_dispatch.py::_pin_game_letter::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/report_cards.py::mod_built::or-empty": 1,
+  "src/RimMandrake/rimflow/visit_fix_reads.py::defer_census::or-empty": 1,
+  "src/RimMandrake/rimflow/visit_fix_reads.py::main::or-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/gemini_worker.py::_module_rel_path::except-returns-empty": [
@@ -1716,6 +1727,39 @@
   ],
   "src/RimMandrake/rimflow/report_cards.py::tick_waits_on_check._check::except-returns-empty": [
    "NOT A COLLAPSE: an unreadable tick reading wakes nothing, and the 50-minute wake still comes; the check only decides whether to wake early."
+  ],
+  "src/RimMandrake/Utils/scene_world.py::_scene_trace_row::except-returns-empty": [
+   "NOT A COLLAPSE: a torn last line of a trace that is still being appended is a normal reading. _TraceSegment.update reads its lines, and a line with no trailing newline is held as `tail` and the offset does not move past it, so the same bytes are read again whole on the next poll; and the trace holds rows of other kinds that this reader skips by design (the function returns None for them too). A COMPLETE line that cannot be decoded is dropped like a row of another kind (the writer appends whole lines)."
+  ],
+  "src/RimMandrake/Utils/walk_stage.py::Run.modsconfig::except-returns-empty": [
+   "NOT A COLLAPSE: None means ModsConfig.xml was not read. Run.game_up compares it with the wanted list (None differs, so modset_builder --apply runs), reads it again, and raises Stop('game', ...) when the second read is still None."
+  ],
+  "src/RimMandrake/Utils/walk_stage.py::_stage.fail::or-empty": [
+   "NOT A COLLAPSE: `str(text) or None` only fills the `first_exception` courtesy field beside a result that already holds ok=False and its cause (the `fail` call has set them); None means the session recorded no first-exception text, and a failed read of it is passed over in the except beside it, with that comment."
+  ],
+  "src/RimMandrake/Utils/walk_stage.py::bridge_phase::or-empty": [
+   "NOT A COLLAPSE: an empty bridge answer becomes {} and every step of the bridge phase then reads a named key and fails the stage when the key is missing: the probe sets ok only when packageIds is a list; _stage fails 'blind' when companion_handshake does not read programState Playing, when list_pawns gives no list and when ticksGame is None; a station count not read decides nothing (countMatched)."
+  ],
+  "src/RimMandrake/Utils/walk_stage.py::save_mods::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'this save has no readable header'; save_decision skips that candidate save and, when neither <save>_SMALL nor <save> gives a header, returns the action `rebuild`, the safe one (it costs a rebuild, never a wrong load)."
+  ],
+  "src/RimMandrake/rimflow/game_names.py::elsewhere::except-returns-empty": [
+   "NOT A COLLAPSE: elsewhere answers 'is this a game of another machine'; a name that is no game is not one, and its own reader (game_id) raises GameNameError naming it, which the callers in maturation_dispatch reach on the same name (documented in the docstring: 'None for ... a name that is no game')."
+  ],
+  "src/RimMandrake/rimflow/judge_beside.py::eye_context::except-returns-empty": [
+   "NOT A COLLAPSE in the unsafe direction: an empty eye_checks only removes the judge's permission to answer TO HIS EYE. validate_eye_verdict refuses a to_his_eye check that is not in the packet's eye_checks ('has no program readings or maker identity'), and the judge prompt allows TO HIS EYE only when eye_checks names the check; so unread rows end in a refused verdict, never in a pass."
+  ],
+  "src/RimMandrake/rimflow/maturation_dispatch.py::_pin_game_letter::except-returns-empty": [
+   "NOT A COLLAPSE: None means 'unknown game' (documented in its docstring) and the caller says so: a pinned game that gives None is put as 'bridge_held: unknown pinned game ... (games: ...)' and the visit does not start; a router game that gives None leaves the pin's games unchanged."
+  ],
+  "src/RimMandrake/rimflow/report_cards.py::mod_built::or-empty": [
+   "NOT A COLLAPSE: M.load returns None for an absent or unreadable stage record, and the {} then reaches visit_fix_reads.defer_census, which returns the census `built` unchanged unless the record's stage is in_game or later, so every census fault still binds; an exception of the whole read is COULD NOT LOOK in the except below."
+  ],
+  "src/RimMandrake/rimflow/visit_fix_reads.py::defer_census::or-empty": [
+   "NOT A COLLAPSE: an absent or unreadable rows.jsonl gives no visit fixes, and `if not fixes: return built` then leaves every census fault binding, the safe direction (a deferral needs a recorded visit fix)."
+  ],
+  "src/RimMandrake/rimflow/visit_fix_reads.py::main::or-empty": [
+   "NOT A COLLAPSE: an absent or unreadable rows.jsonl gives no makers, and `ok = bool(makers) and ...` then prints OWED and exits 1, the safe direction (SOUND needs a maker with a sound review)."
   ]
  }
 }

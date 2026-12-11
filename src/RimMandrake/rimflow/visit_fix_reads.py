@@ -225,7 +225,10 @@ def paperwork(root, mod):
             for fix, maker in row_fixes(row):
                 fixes[fix['commit']] = maker
     visits = M.visit_numbers(root, mod)
-    walk_fixes = M.landed_at_walk(root, mod, M.load(root, mod) or {}, max(visits)) if visits else []
+    rec, rec_why = M.read_json(root, mod, M.RECORD)
+    if rec is None and rec_why != 'no file':
+        why.append('the stage record is %s' % rec_why)      # an unreadable record is owed paperwork, never "no walk fixes"
+    walk_fixes = M.landed_at_walk(root, mod, rec or {}, max(visits)) if visits else []
     for sha in walk_fixes:
         fixes.setdefault(sha, 'the run that landed %s' % sha)
     for sha, maker in fixes.items():
