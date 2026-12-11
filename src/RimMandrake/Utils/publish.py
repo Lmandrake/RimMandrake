@@ -1320,7 +1320,9 @@ TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.j
 
 def tree_selection(top, changed, cfg, *, missing=(), modes=None):
     """Select whole-tree checks from declared inputs and the local Python import graph."""
-    checks = cfg.get("checks", ())
+    # the_could_not_look_lint_reports_and_does_not_block: a `nightly_only` row runs in the nightly alone, never at the door
+    # or the tip check (tree_selection is their one selection of whole-tree rows)
+    checks = [c for c in cfg.get("checks", ()) if not c.get("nightly_only")]
     if changed is None or TREE_CHECKS in changed:
         return list(checks)
     if not changed:

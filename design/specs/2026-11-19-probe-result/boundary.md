@@ -42,9 +42,19 @@ the page has no LIFE CYCLES.
 - **lint-allowlist-is-counted.** A hit beyond its allowlist count (key: file, function, shape) is red, exit 1; a line
   moving inside its function changes nothing. A fixed hit leaves slack, which `--prune` removes, together with the
   `reasons` entry of a key no longer allowed (`reasons`: per key, one line per place, its class from reading it).
-- **lint-refuses-a-new-place-at-publish.** Without `--shadow` the lint exits 1 on a hit beyond the allowlist and 3 on
-  a file it cannot parse, naming each. `./publish` runs it so (a refusing check in `publish_tree_checks.json`, no
-  `shadow`; armed 2026-11-19 by RIMMANDRAKE_ARM_COULD_NOT_LOOK_LINT_299_PLACES_ALLOWED), so a new place refuses the
-  publish. `--shadow` (a hand look) prints the same and exits 0.
+- **lint-reports-new-places-in-the-nightly.** In a hand run the lint exits 1 on a hit beyond the allowlist and 3 on a
+  file it cannot parse, naming each; `--shadow` prints the same and exits 0. `--report [PATH]` prints the same, writes
+  the new places and unreadable files to PATH (default `<RM root>/could-not-look/new_places.json`) and exits 0. Its row
+  in `publish_tree_checks.json` is `nightly_only` with `--report`: the nightly runs it and reports; the door and the
+  tip check never select it, so it refuses no landing and holds no pointer. The allowlist stays as its record.
+  Danger it guards: a read that fails becomes the same empty answer as a read that found nothing, and work goes on as
+  if nothing were there. Evidence for reporting in place of refusing (2026-12-11,
+  `design/specs/2026-12-11-tests-earn-their-place/replay.md` and `boundary.md` part 3): its allowlist held 501 places,
+  310 classed NOT A COLLAPSE, 136 RARE and 51 unread; 28 commits touched it in a week; it went red on the tip check in
+  169 of 293 runs, in 10 breaks that each held the last-verified pointer; and no red of it in the week named a place
+  that a reader then classed a collapse. A refusal that is almost always a reclassing costs every landing, and the
+  user's words of 2026-12-11: "That could be catastrophic if a lint checker voids a whole run after passing just
+  because of a style violation". (Armed as a refusing check 2026-11-19 by RIMMANDRAKE_ARM_COULD_NOT_LOOK_LINT_299_PLACES_ALLOWED;
+  report-only 2026-12-11 by RIMMANDRAKE_DOOR_AND_TEST_SELECTION_STYLE_FAULTS_STOP_AT_THE.)
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

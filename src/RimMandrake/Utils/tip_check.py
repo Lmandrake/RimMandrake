@@ -993,7 +993,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         # and so does a check whose break was ejected, until it reads green on a tip that holds the revert
         always = set(alarmed) | set(state.get("ejected") or {})
         for c in (cfg or {}).get("checks", ()):
-            if c["test"] in always:
+            if c["test"] in always and not c.get("nightly_only"):     # a nightly-only row holds no pointer
                 rows.setdefault(c["test"], ("tree check", c))
         for c in (pcfg or {}).get("tests", ()):
             if c["test"] in always:

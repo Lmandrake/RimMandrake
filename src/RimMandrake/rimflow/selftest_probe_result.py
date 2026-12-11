@@ -195,8 +195,10 @@ def t_lint_allowlist_is_counted():
           "--prune drops a fixed place's reason with it and keeps the open one's", (rc, left))
 
 
-def t_lint_refuses_a_new_place_at_publish():
-    """A new hit exits 1 and an unparsable file 3; ./publish runs it as a refusing check; --shadow still exits 0."""
+def t_lint_reports_new_places_in_the_nightly():
+    """A new hit exits 1 and an unparsable file 3 in a hand run; --report writes the new places and exits 0; ./publish
+    runs it in the nightly alone (a nightly_only row; selftest_tests_earn_their_place.py shows the door and the tip
+    check never select such a row)."""
     rc, out = lint(SHAPES)
     check(rc == 1 and flagged(out) == [2, 4, 5, 11, 16, 26, 28] and "RED" in out, "a new hit is RED, exit 1",
           (rc, out[-300:]))
@@ -205,13 +207,17 @@ def t_lint_refuses_a_new_place_at_publish():
           (rc, out[-300:]))
     rc, out = lint("def f(:\n", name="broken.py")
     check(rc == 3 and "UNREADABLE" in out, "an unparsable file is UNREADABLE, exit 3", (rc, out))
-    rc, out = lint("def f(:\n", "--shadow", name="broken.py")
-    check(rc == 0 and "UNREADABLE" in out, "and under --shadow it is said and refuses nothing", (rc, out))
+    rep = os.path.join(TMP, "report", "new_places.json")
+    rc, out = lint(SHAPES, "--report", rep)
+    doc = json.load(open(rep, encoding="utf-8")) if os.path.isfile(rep) else {}
+    check(rc == 0 and len(doc.get("new") or ()) == 7 and all("fixture.py:" in x for x in doc["new"]),
+          "--report writes the 7 new places to its report and exits 0", (rc, doc, out[-300:]))
     cfg = os.path.join(HERE, "..", "Utils", "publish_tree_checks.json")
     with open(cfg, encoding="utf-8") as fh:
         rows = [c for c in json.load(fh)["checks"] if c["test"].endswith("could_not_look_lint.py")]
-    check(len(rows) == 1 and not rows[0].get("shadow") and "--shadow" not in rows[0].get("args", []),
-          "./publish runs the lint as a refusing check", rows)
+    check(len(rows) == 1 and rows[0].get("nightly_only") and "--report" in rows[0].get("args", []),
+          "./publish runs the lint in the nightly alone, with --report", rows)
+    # that the door and the tip check never select a nightly_only row: selftest_tests_earn_their_place.py
 
 
 def main(argv=None):
@@ -219,7 +225,7 @@ def main(argv=None):
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
     for t in (t_probe_never_lies, t_blind_answers_keep_their_cause, t_looked_answers_read_plainly,
               t_four_answers_never_blur, t_lint_sees_both_shapes, t_lint_allowlist_is_counted,
-              t_lint_refuses_a_new_place_at_publish):
+              t_lint_reports_new_places_in_the_nightly):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

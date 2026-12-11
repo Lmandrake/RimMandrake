@@ -6,7 +6,8 @@ more"; "Can we reduce the self testing further by removing any tests that haven'
 catastrophic if a lint checker voids a whole run after passing just because of a style violation"; "Why do mod checks
 read pipeline code at all?". The measured record of the week: `replay.md` beside this page.
 
-Code: `src/RimMandrake/Utils/style_door.py` (the style door), the style parts of `src/RimMandrake/Utils/publish.py`
+Code: `src/RimMandrake/Utils/style_door.py` (the style door), the `nightly_only` rows (`publish.tree_selection`,
+`tip_check._pass`, the could-not-look row of `publish_tree_checks.json`), the style parts of `src/RimMandrake/Utils/publish.py`
 (`style_tree`, `style_gate`, `style_judged_out`, `_STYLE`, and their calls in `door_checks`, `_tree_selected`,
 `selected_pipeline`, `lane_deadline`, `_budgeted_checks`).
 Tests: `src/RimMandrake/Utils/selftest_tests_earn_their_place.py`.
@@ -59,11 +60,18 @@ took 40 s; a usual change takes about 1 s, and its sparse checkout about 2 s.
   that door's selection (`style_judged_out`); the tip check and the nightly keep every row. A change that edits the
   row's own file keeps the row.
 
+- **the-could-not-look-lint-reports-and-does-not-block.** Part 3. The row of `could_not_look_lint.py` in
+  `publish_tree_checks.json` is `nightly_only` (the reason in the row) with `--report`. `publish.tree_selection`, the one
+  selection of whole-tree rows of the door and the tip check, never takes a `nightly_only` row, whatever the change;
+  the tip check's run of an alarmed check skips it too; the nightly's list (`nightly_door_list`) keeps it. The lint with
+  `--report` writes its new places to `<RM root>/could-not-look/new_places.json` and exits 0. The allowlist stays as its
+  record. Its danger and the evidence for the change: `design/specs/2026-11-19-probe-result/boundary.md`,
+  lint-reports-new-places-in-the-nightly.
+
 ## Not yet promised
 
-- Part 2 (one fault, one red), part 3 (the could-not-look lint reports and does not block), part 4 (a repair of form
-  stales no mod check) and part 5 (EVER RED OR CHEAP at the tip check and the door) add their promises here as each
-  lands.
+- Part 2 (one fault, one red), part 4 (a repair of form stales no mod check) and part 5 (EVER RED OR CHEAP at the tip
+  check and the door) add their promises here as each lands.
 
 ## Limits
 

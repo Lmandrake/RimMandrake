@@ -47,10 +47,10 @@ brk("lint-sees-both-shapes", "the except shape is never looked for", LINT,
     ("        if isinstance(n, ast.ExceptHandler):", "        if False:"))
 brk("lint-allowlist-is-counted", "any allowance, however small, covers every hit under its key", LINT,
     ("            if seen[k] > allowed.get(k, 0):", "            if not allowed.get(k, 0):"))
-brk("lint-refuses-a-new-place-at-publish", "./publish runs the lint as a shadow check again",
+brk("lint-reports-new-places-in-the-nightly", "./publish runs the lint at the door and the tip check again",
     "src/RimMandrake/Utils/publish_tree_checks.json",
-    ('{"test": "src/RimMandrake/Utils/could_not_look_lint.py", ',
-     '{"test": "src/RimMandrake/Utils/could_not_look_lint.py", "args": ["--shadow"], "shadow": true, '))
+    ('{"test": "src/RimMandrake/Utils/could_not_look_lint.py", "args": ["--report"], "nightly_only": ',
+     '{"test": "src/RimMandrake/Utils/could_not_look_lint.py", "args": ["--report"], "_was_nightly_only": '))
 
 
 def one(tree, promise):

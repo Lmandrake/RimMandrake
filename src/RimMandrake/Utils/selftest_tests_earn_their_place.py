@@ -281,9 +281,35 @@ def t_the_door_does_not_run_a_lint_row_twice():
               "the-door-does-not-run-a-lint-row-twice: a change that edits a lint row's own file keeps that row", got)
 
 
+def t_the_could_not_look_lint_reports_and_does_not_block():
+    """Part 3: the could-not-look lint's row is nightly-only with --report; the door's and the tip check's selection
+    never takes it (a change that edits it included, and an unknown change set); the nightly's list keeps it."""
+    import json
+    cfg = json.load(open(os.path.join(HERE, "publish_tree_checks.json"), encoding="utf-8"))
+    rows = [c for c in cfg["checks"] if c["test"].endswith("could_not_look_lint.py")]
+    check(len(rows) == 1 and str(rows[0].get("nightly_only") or "").strip() and "--report" in rows[0].get("args", ()),
+          "the-could-not-look-lint-reports-and-does-not-block: its row is nightly-only, with --report, and names why", rows)
+    lint = "src/RimMandrake/Utils/could_not_look_lint.py"
+    for changed in ([lint], None, [P.TREE_CHECKS], ["src/RimMandrake/rimflow/maturation.py"]):
+        got = [c["test"] for c in P.tree_selection(REPO, changed, cfg)]
+        check(lint not in got, "the-could-not-look-lint-reports-and-does-not-block: the door's and the tip check's "
+              "selection never takes it (changed=%s)" % (changed if changed is None else changed[0]), got[:5])
+    check(any(c["test"] == lint and "--report" in (c.get("args") or ()) for c in P.nightly_door_list(REPO).values()),
+          "the-could-not-look-lint-reports-and-does-not-block: the nightly runs it, as a report")
+    src = open(os.path.join(HERE, "tip_check.py"), encoding="utf-8").read()
+    check('if c["test"] in always and not c.get("nightly_only")' in src,
+          "the-could-not-look-lint-reports-and-does-not-block: an alarm on it does not make the tip check run it")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "could_not_look_lint.py"), "--files",
+                        os.path.join(HERE, "could_not_look_lint.py"), "--report", os.path.join(tempfile.mkdtemp(), "r.json")],
+                       capture_output=True, text=True, timeout=600)
+    check(r.returncode == 0 and "REPORT:" in r.stdout, "the-could-not-look-lint-reports-and-does-not-block: --report "
+          "exits 0 and says where it wrote", r.stdout[-300:])
+
+
 def main():
     for t in (t_style_lints_first_at_the_door, t_style_lints_judge_the_changes_own_files, t_style_lints_are_never_deferred,
-              t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice):
+              t_a_style_red_touches_no_mod_stage, t_the_door_does_not_run_a_lint_row_twice,
+              t_the_could_not_look_lint_reports_and_does_not_block):
         t()
     print("RESULT: %s" % ("FAIL %d" % len(BAD) if BAD else "PASS"))
     return 1 if BAD else 0

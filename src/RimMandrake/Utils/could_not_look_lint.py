@@ -15,8 +15,10 @@ shape, with a count, so a line moving inside its function is not a change. A hit
 a list of places to read, not a count of bugs: the shared answer type for a read is probe_result.py.
 
     python3 src/RimMandrake/Utils/could_not_look_lint.py              exit 0 green, 1 red, 3 UNREADABLE
-    ... --shadow     print the same, exit 0 always (a hand look; ./publish runs the lint refusing since
-                     RIMMANDRAKE_ARM_COULD_NOT_LOOK_LINT_299_PLACES_ALLOWED, 2026-11-19)
+    ... --shadow     print the same, exit 0 always (a hand look)
+    ... --report [PATH]  print the same, write the new places and unreadable files to PATH as JSON (default
+                     <RM root>/could-not-look/new_places.json), exit 0 always: the nightly runs it so. It refuses no
+                     landing and holds no pointer (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 3)
     ... --census     per-file counts of every place, allowlisted or not
     ... --prune      drop allowlist slack (places fixed since), and the `reasons` entry of a place no longer allowed
     ... --seed       write every current place onto the allowlist (once, at the lint's birth)
@@ -119,8 +121,32 @@ def load_allowlist(path):
         return {"places": {}}
 
 
+def report_path(argv):
+    """-> the path `--report` writes, or None when the flag is absent."""
+    if "--report" not in argv:
+        return None
+    nxt = argv[argv.index("--report") + 1:argv.index("--report") + 2]
+    if nxt and not nxt[0].startswith("--"):
+        return nxt[0]
+    root = os.environ.get("PUBLISH_RM_ROOT") or os.path.expanduser("~/rm")
+    return os.path.join(root, "could-not-look", "new_places.json")
+
+
+def write_report(path, new, unreadable, total, allowed):
+    """The nightly's report of new places: one JSON document, written whole (a temp file, then a rename)."""
+    import datetime
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    doc = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "new": new,
+           "unreadable": ["%s: %s" % (rel, e) for rel, e in unreadable], "places": total, "allowed": allowed}
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    os.replace(path + ".tmp", path)
+
+
 def main(argv):
-    shadow = "--shadow" in argv
+    report = report_path(argv)
+    shadow = "--shadow" in argv or report is not None
     al_path = argv[argv.index("--allowlist") + 1] if "--allowlist" in argv else ALLOWLIST
     if "--files" in argv:
         files = [_rel(f) for f in itertools.takewhile(lambda a: not a.startswith("--"),
@@ -172,6 +198,12 @@ def main(argv):
         print(r)
     total = sum(seen.values())
     rc = 3 if unreadable else (1 if reds else 0)
+    if report is not None:
+        try:
+            write_report(report, reds, unreadable, total, sum(allowed.values()))
+            print("REPORT: %d new place(s) written to %s" % (len(reds), report))
+        except OSError as e:
+            print("REPORT: COULD NOT WRITE %s (%s)" % (report, e))
     print("RESULT%s: %s; %d places in %d of %d files, %d beyond the allowlist (%d allowed)"
           % (" (SHADOW, refuses nothing)" if shadow else "", {0: "GREEN", 1: "RED", 3: "UNREADABLE"}[rc], total,
              sum(1 for ps in found.values() if ps), len(files), len(reds), sum(allowed.values())))
