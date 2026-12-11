@@ -37,6 +37,16 @@ at all (only the page read them), FlowWorks' `conductor_asserted.jsonl` opened o
 the machine's load (42.7 s and 74.0 s on two later runs at the same load); the instrument prints the tick's CPU
 seconds beside it.
 
+## What the live tick spends beyond a dry tick (Archmagi, 2026-12-11 9:50 AM PST, code db497e0e31)
+
+A dry tick in the live dispatch clone reads 31.3 s wall and 17.1 s CPU (profiled). Three live ticks of
+`rm-maturation-dispatch.service` read 124.0 s, 101.8 s and 80.6 s wall at 19.8 s, 19.6 s and 14.9 s CPU. The rest of
+the wall is in steps that only an applying tick runs. Each applying tick writes the seconds of its steps as `phase_s`
+in its `ticks.jsonl` row and as one `tick seconds:` journal line (`maturation_dispatch._Phases`), so that split is read
+from the unit, not estimated. A tick of an unstamped deployed mod folder took one drvfs stat per deployed file
+(5.6 s for 564 files); the tick now keeps that folder's hash as its walk build stamp once, and every deploy apply removes
+the stamp under its lock before it writes (`build_match.stamp_by_tick`, `deploy_invalidates`).
+
 ## What the tick reads of the status page's facts
 
 `maturation_dispatch.gather` reads, of `maturation_now.gather`, each mod's `name`, `runs` and `boxes` (and the run

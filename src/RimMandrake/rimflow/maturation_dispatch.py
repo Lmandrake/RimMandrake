@@ -8874,9 +8874,23 @@ def trigger_page(fx=None):
         return "page build NOT started (%s: %s)" % (type(e).__name__, e)
 
 
+class _Phases:
+    """Seconds of the tick's steps, each from the mark before it: the split of an applying tick's wall, written in its
+    ticks.jsonl row and journal (design/specs/2026-12-11-dispatch-tick-reads/boundary.md)."""
+
+    def __init__(self):
+        self.t, self.s = time.monotonic(), {}
+
+    def mark(self, name):
+        t = time.monotonic()
+        self.s[name] = round(self.s.get(name, 0) + t - self.t, 1)
+        self.t = t
+
+
 def _tick(root, cfg, apply, fx=None, now=None, page=False):
     fx = fx or {}
     now = now or time.time()
+    ph = _Phases()
     d = sdir()
     st = read_state(os.path.join(d, "state.json"))
     prev_rd = _read_prev_reading(os.path.join(d, "reading.json"))[0] if apply else None
@@ -8890,9 +8904,11 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                                     (None if fx else running_code(root)))
     landing = fx["repair_landed"] if "repair_landed" in fx else (
         repair_landing(root, code_at, code_why) if not fx or "running_code" in fx else None)
+    ph.mark("start_and_repair_landing")
     # the clone every timer runs from, moved level first, its unlanded DISPATCH lines landed (sync_clone); a caller
     # with fixtures (a selftest) syncs nothing unless it stands one in
     clone_sync = sync_clone(root, fx) if apply and (not fx or "sync_clone" in fx) else None
+    ph.mark("sync_clone")
     # Idle-skip gate (RIMMANDRAKE_CUT_IDLE_UPKEEP_CPU_TICKS_RECOMPUTE_UNCHANGED_FACTS, user cadence ruling 2026-12-07):
     # with no live mod run, no new commit, ledger line, control store revision, run end or pause expiry since the last
     # quiet pass, reuse the prior reading without running gather(), while keeping tick_read, reading.json and ticks.jsonl fresh.
@@ -8926,17 +8942,20 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     aut = fx.get("autonomy", True)      # False: the per-stage decision alone (selftest_maturation_dispatch's layer)
     shipped = cfg                       # the file's own values, before widen adds discovered mods (maturation_hands)
     cfg = AUT.widen(root, cfg, st, apply, fx) if aut else cfg   # Designer concepts seen and seeded; the game queue
+    ph.mark("widen")
     # the code this tick runs: the rimflow tree of the commit it loaded (a runner clone's pointer, not HEAD)
     cfg = dict(cfg, _code=(fx["code"]() if "code" in fx else pipeline_code(REPO, code_at or "HEAD")))
     # a caller that stands in for the launch stands in for its deploy too, unless it gives a stand-in unit
     cfg["_deploy_unit"] = "game_deploy" in fx or "launch" not in fx
     facts = place_drivers(cfg, st, own_live(st, fx["facts"]() if "facts" in fx else gather(root, cfg), record), fx)
+    ph.mark("gather")
     if "facts" not in fx or "machine_load" in fx:
         import machine_line as MLN
         ml = fx["machine_load"]() if "machine_load" in fx else MLN.read_local()
         facts = {m: dict(f, machine_load=ml) if isinstance(f, dict) and "machine_load" not in f else f
                  for m, f in facts.items()}
     game_deploy_sync(root, st, now, fx)
+    ph.mark("machine_load_and_game_deploy_sync")
     # each judge keeps the status its last calibration earned; the watch starts the run that renews it after the judge's
     # own words change, and rings the one alarm for a FAILED or a long-UNTESTED family (judge_calibration_watch.py;
     # design/specs/2026-12-07-keep-judge-authority/boundary.md). A caller with fixtures runs none.
@@ -8949,6 +8968,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                                                                       watched["rang"] or "none"), flush=True)
         except Exception as e:      # noqa: BLE001  one step's fault never costs the tick; the next tick reads again
             print("judge calibration watch: %s: %s" % (type(e).__name__, e), flush=True)
+    ph.mark("judge_calibration_watch")
     account = fx["account"]() if "account" in fx else account_gate()
     releases = fx["releases"]() if "releases" in fx else read_releases()
     # a `pipe off` whose end condition reads true is lifted first, as a program act (pipe_off_end.py, his card of
@@ -9248,12 +9268,14 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                 st.pop("_idle_skip", None)
         else:
             st.pop("_idle_skip", None)
+        ph.mark("decide_and_execute")
+        print("tick seconds: %s" % ", ".join("%s %.1f" % kv for kv in ph.s.items()), flush=True)
         _write(os.path.join(d, "state.json"), st)
         _write(os.path.join(d, "reading.json"), rd)
         with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": now, "decisions": {r["mod"]: [r.get("decision"), r.get("refused"), r.get("klass")]
                                                          for r in rows},
-                                "launched": rd["launched"],
+                                "launched": rd["launched"], "phase_s": ph.s,
                                 **({"running_code": code_at[:10]} if code_at else {})}) + "\n")
         if not page and (prev_rd is None or _reading_change_sig(rd) != _reading_change_sig(prev_rd)):
             trigger_page(fx)

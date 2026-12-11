@@ -655,6 +655,13 @@ def t_tick_decisions_unchanged():
         off, on = decided("off"), decided("on")
         check(off == on and off[0], "the fixture tick decides the same with the shared reads as without (%s)" % (
             off[0] if off == on else "off %s, on %s" % (off, on)))
+        MD.tick(root, cfg, True, fx=fx, now=SMD.CLOCK, page=False)
+        with open(os.path.join(root, "state", "ticks.jsonl"), encoding="utf-8") as f:
+            row = json.loads(f.read().splitlines()[-1])
+        steps = ("start_and_repair_landing", "sync_clone", "widen", "gather", "machine_load_and_game_deploy_sync",
+                 "judge_calibration_watch", "decide_and_execute")
+        check(all(isinstance((row.get("phase_s") or {}).get(k), float) for k in steps),
+              "an applying tick writes the seconds of each of its steps in its ticks.jsonl row (%s)" % row.get("phase_s"))
     finally:
         model.EVENTS = ev_was
         for k, v in env_was.items():
