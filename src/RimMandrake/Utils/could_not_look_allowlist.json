@@ -188,7 +188,8 @@
   "src/RimMandrake/rimflow/maturation.py::ingame_brief_text::or-empty": 3,
   "src/RimMandrake/rimflow/maturation.py::ingame_debts::or-empty": 3,
   "src/RimMandrake/rimflow/maturation.py::ledger_live_endings::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/maturation.py::read_exit::or-empty": 2,
+  "src/RimMandrake/rimflow/maturation.py::_read_exit::or-empty": 2,
+  "src/RimMandrake/rimflow/build_match.py::with_asserted::or-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::read_run_spend::or-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::read_text::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation.py::read_unrun::or-empty": 1,
@@ -1013,7 +1014,10 @@
   "src/RimMandrake/rimflow/maturation.py::ledger_live_endings::except-returns-empty": [
    "NOT A COLLAPSE: None is UNMEASURED, 'no partial count'; the Test Pilot step holds (promise unread-ledger-endings-is-none)"
   ],
-  "src/RimMandrake/rimflow/maturation.py::read_exit::or-empty": [
+  "src/RimMandrake/rimflow/build_match.py::with_asserted::or-empty": [
+   "NOT A COLLAPSE: a neighbouring early row with no readable time sorts as the oldest, so an assertion is placed after it; no reading is dropped or changed, only the order of one insert (item RIMMANDRAKE_BUILD_CONDUCTOR_ASSERTS_PASSED_CHECKS_PASS_AGAIN)"
+  ],
+  "src/RimMandrake/rimflow/maturation.py::_read_exit::or-empty": [
    "RARE (design/specs/2026-11-19-maturation-reads/boundary.md a-mod-file-unreadable-but-present): reruns after fix: absent is none (its absence of reruns.jsonl is refused one line above)",
    "RARE (design/specs/2026-11-19-maturation-reads/boundary.md a-mod-file-unreadable-but-present): fixes.jsonl: absent is no fixes, which leaves faults open, the refusing side"
   ],
