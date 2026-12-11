@@ -9787,3 +9787,12 @@ Outcome: CLEAN
 - what: Read `rm-list-dispatch.service`, `design/specs/2026-11-23-list-dispatch/boundary.md`, and `selftest_list_dispatch.py` whole alongside `rm-list-dispatch.timer`, `design/specs/2026-11-23-list-dispatch/polish.md`, `list_dispatch.py` (`_pause_setting`, `_game_pause_setting`, `_decide`, `_tick`, `main`), and `handoff_record.py` (`read_events`). Verified all 17 cited repo paths exist (`MISSING=[]`), `boundary_check.py` covers 85 of 85 promises, all 96 `t_` functions run in `main`, `code_review_status.py check list_dispatch.py` reads `CLEAN` across all 29 boundary pages, `selftest_list_dispatch.py` passes (`0 fail`), `selftest_art_passes_game_pause.py` passes (`9 tests OK`), and `selftest_list_dispatch_alarm_stop_clear.py` passes. Verified `t_a_state_file_holds_no_empty_ticket_entry` fails on a planted fault removing the `if v` filter in `_tick`'s `state.json` write (`['C', 'A', 'B']`). Verified `rm-list-dispatch.service` (`MemoryMax=2G`, `TimeoutStartSec=10800`, `RM_ROLE_UNIT=rm-list-dispatch.service`) passes `systemd-analyze verify`, `selftest_units_one_folder.py`, and `selftest_time_budget_lint.py`. No broken promise, test gap, or wrong test line found. Marked all 3 files clean at `87d22a33cf1` (`RESULT: 3 left of 2474 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE steering-retries-selftest (1 file)   Fri Dec 11 14:31:38 PST 2026
+- files: src/RimMandrake/rimflow/selftest_steering_retries.py
+- result: CLEAN
+- what: Read `selftest_steering_retries.py` whole beside `design/specs/2026-12-08-steering-numbers/boundary.md`, `inventory.md`, `list_dispatch.gemini_slots_full`, and `codex_lane.gemini_order_fit`. All 8 assigned retry and slot keys flip real decisions in both directions on a temp control store. `selftest_steering_retries.py` passed (8 tests OK), `selftest_steering_numbers.py` passed (59 tests OK), `boundary_check.py` covered 3 of 3, and `style_door.py` read GREEN. Noted unused local `cfg` dicts on lines 119 and 132 in `design/specs/2026-12-08-steering-numbers/polish.md`. Marked clean at `c3c7f0cc6b8` (`RESULT: 2 left of 2474 matched`).
+- landed: main (1 clean record, 1 polish file, and this log entry)
+- machine: nothing
