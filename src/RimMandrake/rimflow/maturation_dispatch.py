@@ -1483,8 +1483,8 @@ CAUSE_LINE_RX = re.compile(r"(?i)refused|failed|fatal|error|errno|no space left|
 
 def launch_said(out, rc, unit):
     """-> one line for the book from a launch's output: its first line when the launch started; when it did not, also
-    the line that decided it (after a REMOTE/LOCAL plan line) and its cause lines (the first three and the last), each
-    cut to 300 characters, joined by " | ". A remote launch prints its plan line first and the failure after it: booked
+    the line that decided it (after a REMOTE/LOCAL plan line) and its cause lines (the first three and the last), whole,
+    joined by " | ", with a pointer to the whole output when lines were left out. A remote launch prints its plan line first and the failure after it: booked
     as the first line only, FlowWorks's in-game visit 5 (2026-12-11 9:19 AM PST, SteveDesktop's disk full) became a form
     repair whose brief named no cause, and a host's POOL REFUSED never reached wait_refusal
     (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_TEN; selftest_remote_launch_cause.py)."""
@@ -1496,7 +1496,10 @@ def launch_said(out, rc, unit):
     keep = lines[:2] if PLAN_LINE_RX.match(lines[0]) and len(lines) > 1 else lines[:1]
     causes = [ln for ln in lines[len(keep):] if CAUSE_LINE_RX.search(ln)]
     keep += causes[:3] + ([causes[-1]] if len(causes) > 3 else [])
-    return " | ".join(ln if len(ln) <= 300 else ln[:299] + "…" for ln in keep)
+    if len(keep) < len(lines):      # the lines left out are kept whole in a side file (fulltext: no silent cut)
+        import fulltext as FT
+        keep.append("whole output (%d lines): %s" % (len(lines), FT.keep(str(out))))
+    return " | ".join(keep)
 
 
 def tried_unit(text):

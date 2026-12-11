@@ -13,9 +13,11 @@ Fixtures only: no ledger, no launch, no state.json.
 """
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ["RM_FULLTEXT_DIR"] = tempfile.mkdtemp(prefix="remote_launch_cause_")   # fulltext side files stay here
 import maturation_dispatch as MD    # noqa: E402
 
 FAILS = []
@@ -56,8 +58,9 @@ def main():
     failed = entry.get("failed") or ""
     check(not ok and "No space left on device" in failed and "LAUNCH_FAILED on stevedesktop" in failed,
           "a remote launch that failed on the host is booked with its deciding line and its cause (%s)" % failed[:400])
-    check("\n" not in failed and len(failed) <= 2000,
-          "the booked cause stays one bounded line (%d chars)" % len(failed))
+    side = failed.rpartition(" lines): ")[2]
+    check("\n" not in failed and os.path.isfile(side) and "launch: making the clone" in open(side).read(),
+          "the booked cause stays one line and points at the whole output (%s)" % side)
     ok, text, entry = book(2, POOL, None)
     check(not ok and entry.get("wait") is True,
           "a host's POOL REFUSED after the plan line reads as a wait, not a form refusal (%s)" % text[:300])
