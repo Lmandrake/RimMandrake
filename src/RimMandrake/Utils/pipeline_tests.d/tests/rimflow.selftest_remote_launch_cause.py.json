@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_remote_launch_cause.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py"
+  ],
+  "_why": "a failed remote launch is booked with its deciding line and cause, not the plan line alone (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_TEN)"
+}

@@ -1477,6 +1477,28 @@ def _is_blind_item(item):
 TRIED_RX = re.compile(r"LAUNCH (?:FAILED|UNCONFIRMED) (rm-[\w.@-]+?):")
 
 
+PLAN_LINE_RX = re.compile(r"^(?:REMOTE|LOCAL): ")     # detached_helper's run_host plan verdict, printed before the act
+CAUSE_LINE_RX = re.compile(r"(?i)refused|failed|fatal|error|errno|no space left|traceback|could not look|unconfirmed")
+
+
+def launch_said(out, rc, unit):
+    """-> one line for the book from a launch's output: its first line when the launch started; when it did not, also
+    the line that decided it (after a REMOTE/LOCAL plan line) and its cause lines (the first three and the last), each
+    cut to 300 characters, joined by " | ". A remote launch prints its plan line first and the failure after it: booked
+    as the first line only, FlowWorks's in-game visit 5 (2026-12-11 9:19 AM PST, SteveDesktop's disk full) became a form
+    repair whose brief named no cause, and a host's POOL REFUSED never reached wait_refusal
+    (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_TEN; selftest_remote_launch_cause.py)."""
+    lines = [ln.strip() for ln in str(out or "").splitlines() if ln.strip()]
+    if not lines:
+        return str(rc)
+    if rc == 0 and unit:
+        return lines[0]
+    keep = lines[:2] if PLAN_LINE_RX.match(lines[0]) and len(lines) > 1 else lines[:1]
+    causes = [ln for ln in lines[len(keep):] if CAUSE_LINE_RX.search(ln)]
+    keep += causes[:3] + ([causes[-1]] if len(causes) > 3 else [])
+    return " | ".join(ln if len(ln) <= 300 else ln[:299] + "…" for ln in keep)
+
+
 def tried_unit(text):
     """-> the unit a failed or unconfirmed launch tried, read from detached_helper's own failure line ("LAUNCH FAILED
     <unit>: ..." / "LAUNCH UNCONFIRMED <unit>: ..."), or None when the text names none. A tick launch that failed is
@@ -4597,7 +4619,7 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
                 rc, text, unit = do_brief(item, led["brief"], cfg.get("model", "opus"), cap, cfg.get("seat", "BENCH"),
                                           env=dict(led["env"], **control_env(mod, None)))
                 unit = unit if rc == 0 else None
-                text = "%s; %s" % ((text or "").splitlines()[0] if text else rc,
+                text = "%s; %s" % (launch_said(text, rc, unit),
                                    ledger_after(root, st, mod, led, unit, item, now, fx))
         else:
             rc, text, unit = do_brief(item, brief, cfg.get("model", "opus"), cap, cfg.get("seat", "BENCH"),
@@ -5921,7 +5943,7 @@ def launch_counted(cfg, s, row, now, book, where, new_item, do_file, do_publish,
     unit = None
     if ok:
         rc, text2, unit = launch(item)
-        text = "%s; %s" % (text, text2.splitlines()[0] if text2 else rc)
+        text = "%s; %s" % (text, launch_said(text2, rc, unit))
         ok = rc == 0 and bool(unit)
     wait = not ok and AUT.wait_refusal(text)
     if wait:        # a wait spends no try: the entry keeps the tries before it
@@ -6876,7 +6898,7 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
         WB.holder_launched(bundle["id"], unit, now, text)
     text = "%s%s%s; %s%s" % ("live holder on %s (bridge and game allowed): " % _GN.show(game) if live else "",
                              "%s; " % plan["why"] if rkw else "",
-                             (text or "").splitlines()[0] if text else rc,
+                             launch_said(text, rc, unit),
                              ledger_after(root, st, mod, led, unit, item, now, fx),
                              "; live run UNMEASURED on %s: worked as free, the launcher's clone gate decides" % (
                                  ", ".join(blind)) if blind else "") + ("; " + bcause if bcause else "")
@@ -7433,7 +7455,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             if "launch" not in fx:
                 kw["cards"] = True
             rc, text2, unit = booked_host(kw, do_launch(mod, hcap, item, **kw))
-            text = "%s; %s" % (text, text2.splitlines()[0] if text2 else rc)
+            text = "%s; %s" % (text, launch_said(text2, rc, unit))
             ok = rc == 0 and bool(unit)
         else:
             unit = None
@@ -8083,7 +8105,7 @@ def repair_launch(root, cfg, mod, records, kind="form", item=None, fx=None):
     cap = cfg.get("fix_cap_tokens") or 2_500_000
     do_brief = fx.get("launch_brief", AUT.launch_brief)
     rc, out, unit = do_brief(item, brief, "opus", cap)
-    return bool(rc == 0 and unit), "%s; %s" % (text, (out or "").splitlines()[0] if out else rc), unit
+    return bool(rc == 0 and unit), "%s; %s" % (text, launch_said(out, rc, unit)), unit
 
 
 def repair_launcher(fx):
