@@ -15,7 +15,17 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
   6. The def's point is actually USED: Resolve binds substellarLat/Lon/fixedSun to the def's same-named fields and
      stores their values in the statics (no shadowing local); FixedSun returns the stored flag; SubstellarPoint returns them exactly when `loaded` (the fallback only otherwise); TrySunAt hands
      SubstellarPoint's output, not the fallback, to SunGeometry and derives E = 90 - arc.
-Then each check is shown to fire on a planted defect in a temp copy.
+  7. The map's sky light follows the fixed sun (inv_sky_light, sun_stands_still): RM_TidalSunGlowMath's glow is
+     GlowFromElevation(90 - arc) with an arc of cos(lat) x cos(lon), so it depends on the sun's height alone and is the
+     same west and east; the kernel reads no clock. RM_TidalSunGlowPatch is installed as a postfix on
+     GenCelestial.CelestialSunGlow(PlanetTile,int) and, while the tidal lock's patch sits there and the setting is on,
+     writes exactly GlowAt(lat, lon, band) over the borrowed lopsided value, with no clock read. The sun flare is
+     blacked out while the ray from the world camera toward the sun hits the planet. Both settings default on.
+  8. Pinned-sun biomes clamp their drawn sky (inv_fixed_sun): the pinned E is Mathf.Clamp(rawElev, min, max) of the
+     extension, the rendered shadow length is clamped to the extension's render range, and RM_PinnedSunPatches writes
+     the pinned vector with the extension's clamped strength after SkyManagerUpdate whenever the pin is active.
+Then each check is shown to fire on a planted defect in a temp copy. selftest_planet_fixed_sun_sky.py replays the six
+defects of blind look LOOK-DirectSun-blind_round-1-c9b30b against a copy of this file.
 
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
@@ -35,6 +45,12 @@ CSPROJ = os.path.join(CB, "RM_CreatureBehaviors.csproj")
 SHADE = os.path.join(CB, "RM_MapComponent_ShadeGrid.cs")
 PINNED = os.path.join(CB, "RM_MapComponent_PinnedSun.cs")
 WORLD = os.path.join(CB, "RM_WorldSunPatch.cs")
+GLOW_MATH = os.path.join(CB, "RM_TidalSunGlowMath.cs")
+GLOW_PATCH = os.path.join(CB, "RM_TidalSunGlowPatch.cs")
+FLARE = os.path.join(CB, "RM_SunFlareOcclusionPatch.cs")
+PINNED_PATCHES = os.path.join(CB, "RM_PinnedSunPatches.cs")
+SETTINGS = os.path.join(CB, "RM_CreatureBehaviorsMod.cs")
+CLOCK = r"\b(?:TicksGame|TicksAbs|TickManager|GenLocalDate|GenDate|GenTicks|DateTime|Time\.time|Rand)\b"
 
 
 def read(p):
@@ -65,7 +81,7 @@ def strip_cs_comments(text):
 def check(files):
     """files: dict key -> text (geometry xml is a list of texts). Returns list of failure strings."""
     files = dict(files)
-    for key in ("ws", "reader", "shade", "pinned", "world"):
+    for key in ("ws", "reader", "shade", "pinned", "world", "glow_math", "glow_patch", "flare", "pinned_patches", "settings"):
         files[key] = strip_cs_comments(files[key])
     fails = []
     ws = files["ws"]
@@ -179,6 +195,119 @@ def check(files):
 
     for f in reader_use_fails(rd):
         fails.append(f)
+    fails += sky_light_fails(files)
+    fails += pinned_sky_fails(files)
+    return fails
+
+
+def ws(pat):
+    """A literal C# snippet as a regex: any run of whitespace matches any whitespace, and none is also allowed
+    around punctuation."""
+    out = []
+    for tok in re.findall(r"\w+|\s+|.", pat):
+        out.append(r"\s*" if tok.isspace() else re.escape(tok))
+    return r"\s*".join(x for x in out if x != r"\s*")
+
+
+def sky_light_fails(files):
+    """Clause 7: the sky light is the fixed sun's (glow kernel, glow postfix, flare, settings)."""
+    fails = []
+    gm, gp, fl, st = files["glow_math"], files["glow_patch"], files["flare"], files["settings"]
+    # Kernel: glow is a function of E alone, E = 90 - arc, and the arc is even in longitude and latitude.
+    if not re.search(ws("public static float GlowAt(double latDeg, double lonDeg, float twilightBandDegrees)"
+                        " => GlowFromElevation(90.0 - ArcDegrees(latDeg, lonDeg), twilightBandDegrees);"), gm):
+        fails.append("7 glow: GlowAt is not exactly GlowFromElevation(90.0 - ArcDegrees(latDeg, lonDeg), band), "
+                     "so the glow may not be a function of the sun's height alone")
+    arc = method_body(gm, "ArcDegrees")
+    if arc is None or not re.search(ws("double c = Math.Cos(latDeg * d2r) * Math.Cos(lonDeg * d2r);"), arc) \
+            or not re.search(ws("return Math.Acos(c) / d2r;"), arc) \
+            or len(re.findall(r"\blonDeg\b", arc)) != 1 or len(re.findall(r"\blatDeg\b", arc)) != 1:
+        fails.append("7 glow: ArcDegrees is not acos(cos(lat) x cos(lon)) with each of lat and lon read once, "
+                     "so west and east (or north and south) may differ")
+    gfe = re.search(ws("public static float GlowFromElevation(double elevationDeg, float twilightBandDegrees)"), gm)
+    body = method_body(gm, "GlowFromElevation")
+    if not gfe or body is None:
+        fails.append("7 glow: GlowFromElevation(double elevationDeg, float twilightBandDegrees) not found")
+    elif re.search(r"\b(?:latDeg|lonDeg|longLat|tile)\b", body):
+        fails.append("7 glow: GlowFromElevation reads a position, not the sun's height alone")
+    if re.search(CLOCK, gm):
+        fails.append("7 glow: RM_TidalSunGlowMath reads a clock or a random source, so the sky light could move during play")
+    # Postfix: installed on CelestialSunGlow(PlanetTile,int); writes GlowAt over the borrowed value.
+    if not re.search(r"\[StaticConstructorOnStartup\]\s*public\s+static\s+class\s+RM_TidalSunGlowPatch\b", gp):
+        fails.append("7 glow patch: RM_TidalSunGlowPatch is not [StaticConstructorOnStartup], so its postfix is never installed")
+    if not re.search(ws("target = AccessTools.Method(typeof(GenCelestial), nameof(GenCelestial.CelestialSunGlow),"
+                        " new[] { typeof(PlanetTile), typeof(int) });"), gp) \
+            or not re.search(ws(".Patch(target, postfix: new HarmonyMethod(typeof(RM_TidalSunGlowPatch),"
+                                " nameof(Postfix_CelestialSunGlow)));"), gp):
+        fails.append("7 glow patch: the static constructor does not patch GenCelestial.CelestialSunGlow(PlanetTile,int) "
+                     "with Postfix_CelestialSunGlow")
+    post = method_body(gp, "Postfix_CelestialSunGlow")
+    want = ws("{ if (!RM_CreatureBehaviorsSettings.tidalSunGlowByGeometry || !TidalLockActive()) return;"
+              " try { if (Find.WorldGrid == null) return; Vector2 longLat = Find.WorldGrid.LongLatOf(tile);"
+              " __result = RM_TidalSunGlowMath.GlowAt(longLat.y, longLat.x, RM_CreatureBehaviorsSettings.tidalTwilightBandDegrees); }"
+              " catch (Exception e) {") + r"[^{}]*\}\s*\}$"
+    if not re.search(ws("public static void Postfix_CelestialSunGlow(PlanetTile tile, ref float __result)"), gp):
+        fails.append("7 glow patch: signature is not Postfix_CelestialSunGlow(PlanetTile tile, ref float __result)")
+    if post is None or not re.match(want, post):
+        fails.append("7 glow patch: the postfix is not `if (!setting || !TidalLockActive()) return; ... "
+                     "__result = GlowAt(longLat.y, longLat.x, band);`, so the borrowed lopsided light may stay")
+    if post is not None and re.search(CLOCK, post):
+        fails.append("7 glow patch: the postfix reads the game clock, so the sky light could move during play")
+    lock = method_body(gp, "TidalLockActive")
+    if not re.search(ws('public const string TidalLockHarmonyId = "7f.alienworlds.tidallylocked";'), gp) or lock is None \
+            or not re.search(ws("if (owner == TidalLockHarmonyId) { active = true; break; }"), lock) \
+            or not re.search(ws("lockActive = active;"), lock) or not re.search(ws("return active; }") + "$", lock):
+        fails.append("7 glow patch: TidalLockActive does not report true exactly while the tidal lock's patch sits on the method")
+    # Flare: blacked out while the camera-to-sun ray hits the planet.
+    if not re.search(r"\[StaticConstructorOnStartup\]\s*public\s+static\s+class\s+RM_SunFlareOcclusionPatch\b", fl) \
+            or not re.search(ws(".Patch(update, postfix: new HarmonyMethod(typeof(RM_SunFlareOcclusionPatch), nameof(Postfix_Update)));"), fl):
+        fails.append("7 flare: RM_SunFlareOcclusionPatch does not install Postfix_Update on the renderer's Update")
+    fu = method_body(fl, "Postfix_Update") or ""
+    for snip, why in (("bool hide = false;", "starts hidden"),
+                      ("if (RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)", "is not gated on the setting alone"),
+                      ("Vector3 sun = GenCelestial.CurSunPositionInWorldSpace();", "does not aim at the world's sun"),
+                      ("hide = RayHitsPlanet(cam.transform.position, sun.normalized, r);", "does not hide by the camera-to-sun ray"),
+                      ("Texture want = hide ? (Texture)Texture2D.blackTexture : own;", "does not black the flare when hidden"),
+                      ("if (mat.GetTexture(propFlare) != want) mat.SetTexture(propFlare, want);", "does not write the texture")):
+        if not re.search(ws(snip), fu):
+            fails.append("7 flare: Postfix_Update " + why + " (`" + snip + "` missing)")
+    if len(re.findall(r"\bhide\s*(?:[|&^]?=(?!=))", fu)) != 2:
+        fails.append("7 flare: `hide` is set somewhere other than its declaration and the ray test")
+    ray = method_body(fl, "RayHitsPlanet")
+    if ray is None or not re.match(ws("{ float b = Vector3.Dot(eye, dir); float c = eye.sqrMagnitude - r * r;"
+                                      " if (c <= 0f) return false; if (b >= 0f) return false; return b * b - c > 0f; }") + "$", ray):
+        fails.append("7 flare: RayHitsPlanet is not the ray-sphere test (eye outside, planet in front, discriminant > 0)")
+    for name in ("tidalSunGlowByGeometry", "sunFlareHiddenBehindPlanet"):
+        if not re.search(r"public\s+static\s+bool\s+" + name + r"\s*=\s*true\s*;", st) \
+                or not re.search(ws('Scribe_Values.Look(ref ' + name + ', "' + name + '", true);'), st):
+            fails.append("7 settings: " + name + " does not default on (field and Scribe), so a new game keeps the borrowed sky")
+    return fails
+
+
+def pinned_sky_fails(files):
+    """Clause 8: a pinned-sun biome clamps its drawn sky."""
+    fails = []
+    pn, pp = files["pinned"], files["pinned_patches"]
+    res = method_body(pn, "ResolveGeometry") or ""
+    if not re.search(ws("elevationDegrees = Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);"), res):
+        fails.append("8 pinned: ResolveGeometry does not clamp E to [ext.minElevationDegrees, ext.maxElevationDegrees]")
+    rsv = re.search(r"public\s+Vector2\s+RenderedShadowVector\s*\{\s*get\s*(\{.*?\n            \})", pn, re.S)
+    if not rsv or not re.search(ws("float length = Mathf.Clamp(ShadowLengthPerHeight * ext.renderLengthScale,"
+                                   " ext.minRenderLength, ext.maxRenderLength); return shadowDirection * length;"), rsv.group(1)):
+        fails.append("8 pinned: RenderedShadowVector does not clamp the drawn shadow length to [ext.minRenderLength, ext.maxRenderLength]")
+    if not re.search(r"\[StaticConstructorOnStartup\]\s*public\s+static\s+class\s+RM_PinnedSunPatches\b", pp) \
+            or not re.search(ws("AccessTools.Method(typeof(SkyManager), nameof(SkyManager.SkyManagerUpdate))"), pp) \
+            or not re.search(ws("harmony.Patch(target, postfix: new HarmonyMethod(typeof(RM_PinnedSunPatches), nameof(Postfix_SkyManagerUpdate)));"), pp):
+        fails.append("8 pinned patch: Postfix_SkyManagerUpdate is not installed on SkyManager.SkyManagerUpdate")
+    post = method_body(pp, "Postfix_SkyManagerUpdate")
+    want = ws("{ try { if (___map == null || ___map != Find.CurrentMap || ___map.gameConditionManager.IsAlwaysDarkOutside) { return; }"
+              " RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(___map); if (pin == null || !pin.IsActive) { return; }"
+              " Vector2 v = pin.RenderedShadowVector; float strength = Mathf.Clamp01(pin.Extension.shadowStrength);"
+              " Shader.SetGlobalVector(ShaderPropertyIDs.MapSunLightDirection, new Vector4(v.x, 0f, v.y, strength)); }"
+              " catch (Exception e) {") + r"[^{}]*\}\s*\}$"
+    if post is None or not re.match(want, post):
+        fails.append("8 pinned patch: Postfix_SkyManagerUpdate does not write the pinned vector with the clamped strength "
+                     "whenever the pin is active on the current map")
     return fails
 
 
@@ -282,7 +411,8 @@ def load():
     geo = [read(p) for p in sorted(glob.glob(os.path.join(GEO_DIR, "**", "*.xml"), recursive=True))
            if "PlanetGeometryDef" in read(p)]
     return {"ws": read(WS), "geo": geo, "reader": read(READER), "csproj": read(CSPROJ),
-            "shade": read(SHADE), "pinned": read(PINNED), "world": read(WORLD)}
+            "shade": read(SHADE), "pinned": read(PINNED), "world": read(WORLD), "glow_math": read(GLOW_MATH),
+            "glow_patch": read(GLOW_PATCH), "flare": read(FLARE), "pinned_patches": read(PINNED_PATCHES), "settings": read(SETTINGS)}
 
 
 PLANTS = [
@@ -377,6 +507,52 @@ PLANTS = [
      "sunShadowDir = new Vector2(-Mathf.Sin(fbLon), -Mathf.Cos(fbLon));", "5 shade: ResolveSun's bearing"),
     ("shade grid reads the clock", "shade", "sunFixed = true;", "sunFixed = Find.TickManager.TicksGame >= 0;",
      "5 shade: ResolveSun reads the game clock"),
+    # Blind look LOOK-DirectSun-blind_round-1-c9b30b (inv_sky_light, sun_stands_still, inv_fixed_sun): the check read no
+    # sky-light file and no drawn-sky patch, so each defect below stayed green.
+    ("glow lopsided west/east", "glow_math", "=> GlowFromElevation(90.0 - ArcDegrees(latDeg, lonDeg), twilightBandDegrees);",
+     "=> GlowFromElevation(90.0 - ArcDegrees(latDeg, lonDeg) - 0.25 * lonDeg, twilightBandDegrees);", "7 glow: GlowAt"),
+    ("arc reads longitude twice", "glow_math", "double c = Math.Cos(latDeg * d2r) * Math.Cos(lonDeg * d2r);",
+     "double c = Math.Cos(latDeg * d2r) * Math.Cos(lonDeg * d2r) + 0.1 * Math.Sin(lonDeg * d2r);", "7 glow: ArcDegrees"),
+    ("arc uses sine of longitude", "glow_math", "Math.Cos(lonDeg * d2r)", "Math.Sin(lonDeg * d2r)", "7 glow: ArcDegrees"),
+    ("glow reads the clock", "glow_math", "if (f > 1.0) f = 1.0;", "if (f > 1.0) f = 1.0; f *= 1.0 + 0.1 * Math.Sin(DateTime.Now.Second);",
+     "7 glow: RM_TidalSunGlowMath reads a clock"),
+    ("glow postfix inert", "glow_patch", "if (!RM_CreatureBehaviorsSettings.tidalSunGlowByGeometry || !TidalLockActive()) return;",
+     "if (true) return;", "7 glow patch: the postfix is not"),
+    ("glow postfix keeps the borrowed value", "glow_patch", "__result = RM_TidalSunGlowMath.GlowAt(", "float unusedGlow = RM_TidalSunGlowMath.GlowAt(",
+     "7 glow patch: the postfix is not"),
+    ("glow postfix swaps lat and lon", "glow_patch", "GlowAt(longLat.y, longLat.x, ", "GlowAt(longLat.x, longLat.y, ", "7 glow patch: the postfix is not"),
+    ("glow follows the clock", "glow_patch", "GlowAt(longLat.y, longLat.x, ", "GlowAt(longLat.y, longLat.x + GenTicks.TicksAbs / 2500f, ",
+     "7 glow patch: the postfix reads the game clock"),
+    ("glow patch never installed", "glow_patch", "[StaticConstructorOnStartup]\n    public static class RM_TidalSunGlowPatch",
+     "public static class RM_TidalSunGlowPatch", "7 glow patch: RM_TidalSunGlowPatch is not"),
+    ("glow patch on the wrong method", "glow_patch", "nameof(GenCelestial.CelestialSunGlow)", "nameof(GenCelestial.CurShadowStrength)",
+     "7 glow patch: the static constructor does not patch"),
+    ("lock never seen", "glow_patch", "if (owner == TidalLockHarmonyId) { active = true; break; }", "if (owner == TidalLockHarmonyId) { break; }",
+     "7 glow patch: TidalLockActive"),
+    ("glow setting defaults off", "settings", "public static bool tidalSunGlowByGeometry = true;", "public static bool tidalSunGlowByGeometry = false;",
+     "7 settings: tidalSunGlowByGeometry"),
+    ("flare never hidden", "flare", "if (RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)",
+     "if (false && RM_CreatureBehaviorsSettings.sunFlareHiddenBehindPlanet && Find.World != null)", "7 flare: Postfix_Update is not gated"),
+    ("flare shown when hidden", "flare", "Texture want = hide ? (Texture)Texture2D.blackTexture : own;", "Texture want = own;",
+     "7 flare: Postfix_Update does not black"),
+    ("flare hide reset", "flare", "hide = RayHitsPlanet(cam.transform.position, sun.normalized, r);",
+     "hide = RayHitsPlanet(cam.transform.position, sun.normalized, r); hide = false;", "7 flare: `hide` is set"),
+    ("ray test inverted", "flare", "if (b >= 0f) return false;", "if (b < 0f) return false;", "7 flare: RayHitsPlanet"),
+    ("flare setting defaults off", "settings", 'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", true);',
+     'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", false);', "7 settings: sunFlareHiddenBehindPlanet"),
+    ("pinned clamp dropped", "pinned", "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);", "Mathf.Max(rawElev, -90f);",
+     "8 pinned: ResolveGeometry does not clamp"),
+    ("pinned clamp to the wrong bound", "pinned", "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);",
+     "Mathf.Clamp(rawElev, ext.minElevationDegrees, 90f);", "8 pinned: ResolveGeometry does not clamp"),
+    ("drawn length unclamped", "pinned", "float length = Mathf.Clamp(ShadowLengthPerHeight * ext.renderLengthScale,",
+     "float length = Mathf.Max(ShadowLengthPerHeight * ext.renderLengthScale,", "8 pinned: RenderedShadowVector"),
+    ("pinned sky patch inert", "pinned_patches", "if (pin == null || !pin.IsActive)", "if (true)", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    ("pinned sky strength unclamped", "pinned_patches", "float strength = Mathf.Clamp01(pin.Extension.shadowStrength);",
+     "float strength = pin.Extension.shadowStrength;", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    ("pinned sky follows the real sun", "pinned_patches", "new Vector4(v.x, 0f, v.y, strength)", "new Vector4(v.x, 0f, v.y, GenCelestial.CurShadowStrength(___map))",
+     "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    ("pinned sky patch never installed", "pinned_patches", "[StaticConstructorOnStartup]\n    public static class RM_PinnedSunPatches",
+     "public static class RM_PinnedSunPatches", "8 pinned patch: Postfix_SkyManagerUpdate is not installed"),
 ]
 
 
@@ -388,7 +564,8 @@ def main():
         print("FAIL real tree: " + f)
     bad += len(fails)
     if not fails:
-        print("ok   real tree: fixedSun declared (bool, default false), Ash'karr sets it true, reader and 3 resolvers wired")
+        print("ok   real tree: fixedSun declared (bool, default false), Ash'karr sets it true, reader and 3 resolvers wired; "
+              "glow by height alone, flare hidden, pinned sky clamped")
     for label, key, old, new, want in PLANTS:
         mutated = dict(files)
         if key == "geo":
