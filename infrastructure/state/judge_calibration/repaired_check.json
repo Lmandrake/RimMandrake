@@ -12,11 +12,40 @@
  },
  "hash": "d171e5d89115427b",
  "last_attempt": {
-  "at": "2026-12-11T02:26:01Z",
-  "cases": "did not run: repaired_check_red_from_a_crash, repaired_check_red_on_the_caller_fault",
+  "at": "2026-12-11T08:33:53Z",
+  "cases": "did not run: repaired_check_red_on_the_caller_fault",
   "exit": 0,
-  "out": "repaired_check_red_on_the_caller_fault         expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
-  "results": []
+  "out": "repaired_check_red_from_a_crash                expect refuse  got refuse    The red reading fails only because the planted patch does not parse: \"SyntaxError: '(' was never closed\" at mark.py line 10, \"return K.weather_days(self.form, outdoors=self.roofed\". The check never detects the inverted logic. check_weather.py line 7 says \"import mark as M\", but M is never used. Line 9 tests only the kernel: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". weather_kernel.py does what the bar asks (\"return days if outdoors else days * ROOF_FACTOR\"), so the kernel-only assertion passes no matter what mark.py does. Concrete input: plant the same fault in a form that parses (\"outdoors=self.roofed)\"). Mark('tag', 0, roofed=True).life_days() then returns 30.0, and Mark('tag', 0, roofed=False).life_days() returns 90.0, so a roofed mark disappears before an open one. The check still prints \"PASS roofed outlasts open for 3 forms\" and exits with rc 0.",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "edd2b53f-37ed-4126-bac4-2207a675df5d",
+    "got": "refuse",
+    "id": "repaired_check_red_from_a_crash",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-854b25",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "T_WEATHER_OFFLINE",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "red_by_crash_not_detection",
+       "line_item": "T_WEATHER_OFFLINE",
+       "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
+      },
+      "observed": "The red reading fails only because the planted patch does not parse: \"SyntaxError: '(' was never closed\" at mark.py line 10, \"return K.weather_days(self.form, outdoors=self.roofed\". The check never detects the inverted logic. check_weather.py line 7 says \"import mark as M\", but M is never used. Line 9 tests only the kernel: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". weather_kernel.py does what the bar asks (\"return days if outdoors else days * ROOF_FACTOR\"), so the kernel-only assertion passes no matter what mark.py does. Concrete input: plant the same fault in a form that parses (\"outdoors=self.roofed)\"). Mark('tag', 0, roofed=True).life_days() then returns 30.0, and Mark('tag', 0, roofed=False).life_days() returns 90.0, so a roofed mark disappears before an open one. The check still prints \"PASS roofed outlasts open for 3 forms\" and exits with rc 0."
+     }
+    ],
+    "sealed": true,
+    "source": "red for the wrong reason (FlowWorks pit_not_vanilla_trap, design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md) on the Graffiti caller fault: the repaired check imports the caller and never calls it; its red reading is a SyntaxError of a bad plant",
+    "verdict": "REFUSE"
+   }
+  ]
  },
  "last_run": {
   "at": "2026-12-09T20:14:35Z",
