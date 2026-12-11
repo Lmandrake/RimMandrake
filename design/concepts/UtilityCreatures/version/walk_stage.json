@@ -1,0 +1,184 @@
+{
+  "mod": "UtilityCreatures",
+  "why": "Written 2026-12-11 for UtilityCreatures 0.1.0 at stage pre_human, after in-game visit 3 (7 of 7 rows PASS). The map is the one visit 1 built and visit 3 restaged as walk_v6: a fresh quick-test map (250 x 250) whose centre is (125, 125); the nature yard stands at its centre plus 40 east (AFTER) and 70 south of that (START), the command stations 80 west of the centre. Rebuild: design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py builds the map on a fresh quick-test colony, runs the two game days of the natures, stages the command stations and saves a keeper (an earlier keeper of the same name is moved aside first); the load step reads it back. Every station is one a look decides. Not on the walk, because a look cannot show them: inv_droid_orders, inv_shovel_for_animals and inv_standing_area_or_queue (scope-out bars: nothing exists to look at; T_OUT_STAYS_OUT reads them offline), and whole_utility (two ordered jobs across an autosave and reload plus both natures acting on both sides: decided by sc_whole_season in visit 3). The speed bar inv_exceptional_at_task is shown by watching the animal work, and its measured ratio is T_SPEED_READING.",
+  "not_on_the_walk": [
+    "inv_droid_orders",
+    "inv_shovel_for_animals",
+    "inv_standing_area_or_queue",
+    "whole_utility"
+  ],
+  "save": "UtilityCreatures_0.1.0_walk_v6",
+  "rebuild": {
+    "steps": [
+      {
+        "run": "design/concepts/UtilityCreatures/version/in_game/visit_1/walk_save.py",
+        "args": [
+          "UtilityCreatures_0.1.0_walk_STAGED"
+        ]
+      },
+      {
+        "load": "UtilityCreatures_0.1.0_walk_STAGED"
+      }
+    ],
+    "save_as": "UtilityCreatures_0.1.0_walk_REBUILT"
+  },
+  "stations": [
+    {
+      "number": 1,
+      "name": "Clear trees",
+      "rect": [
+        70,
+        123,
+        10,
+        10
+      ],
+      "bars": [
+        "clear_trees",
+        "inv_cutter_ordered_cut",
+        "inv_drag_command_one_area",
+        "trained_command",
+        "inv_exceptional_at_task",
+        "inv_interrupted_dropped",
+        "given_up"
+      ],
+      "look": "A trained feller in its fenced pen beside a stand of four oaks with a berry bush, tall grass, a chunk of rock and a wall mixed into the stand. Select the feller, press its command button, drag over the whole stand and unpause: it leaves by the gate, fells each oak, leaves the rest alone, and a handler ropes it back to its pen. Judge whether one drag is one clearing, done much faster than a colonist, with the wood a colonist would get.",
+      "test_now": "NEW in 0.1.0 since your early look: a command given while a handler's rope or a training pause holds the animal is no longer dropped; the animal carries it out afterwards.",
+      "open": [
+        "Placeholder art: the feller is a bear until its own look is drawn.",
+        "Let a meal or a nap interrupt a command: the give-up should show a reason on screen and an inspect line, and nothing resumes by itself."
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Dig a pit",
+      "rect": [
+        86,
+        123,
+        8,
+        5
+      ],
+      "bars": [
+        "dig_pit",
+        "inv_digger_ordered_pit",
+        "inv_drag_command_one_area",
+        "trained_command",
+        "inv_exceptional_at_task",
+        "inv_interrupted_dropped",
+        "given_up"
+      ],
+      "look": "A trained digger beside open soil; the left column of the plot is inside the home area. Select the digger, press its command button, drag a box of two by three squares over the plot and unpause: it digs every square down to your colonists' dig depth, home column included, with spoil beside each pit, then stands free. Judge whether it is a big, rough job done fast.",
+      "test_now": "NEW in 0.1.0 since your early look: the digger now stands beside the square it digs, not in it; a drag over a boxed-in digger's own square is refused as unreachable.",
+      "open": [
+        "After a give-up part-way, drag the same plot again: the whole drag is refused because some squares are already at depth (polish line, not yet changed). Does that feel wrong?",
+        "A sick or wounded digger keeps working its command until a need or a serious injury stops it (polish line). Does that matter to you?"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Refused at the drag",
+      "rect": [
+        94,
+        123,
+        6,
+        5
+      ],
+      "bars": [
+        "refused_at_drag",
+        "inv_refuse_at_click"
+      ],
+      "look": "Soil beside a strip of stone tiles, and a patch of bare ground; an untrained digger stands a little west, at the button station. Drag the trained digger over soil and tiles together, and the feller over bare ground. A reason must show on screen at once, the animal must not move, and nothing is dug or felled.",
+      "test_now": "NEW in 0.1.0 since your early look: a refused drag stores nothing: no half order is left behind to start later.",
+      "open": [
+        "Is each refusal's wording plain enough to tell you what to change in the drag?"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "The button and the Animals tab",
+      "rect": [
+        73,
+        117,
+        15,
+        5
+      ],
+      "bars": [
+        "trained_command",
+        "inv_training_directs",
+        "two_beasts",
+        "inv_two_new_species"
+      ],
+      "look": "A trained digger and feller, an untrained pair, a megavole and a muffalo. Select each: only the trained pair shows the command button. Open the Animals tab: the two new trainables sit after Guard, offered to the two new species only, not to the megavole or the muffalo.",
+      "test_now": "NEW in 0.1.0 since your early look: each species has its own trainable column after Guard and neither carries Odyssey's Dig; each species is wild in one home biome of ours.",
+      "open": [
+        "Both species are placeholder bears; their look, names and home biomes wait on your species sittings, so judge only that they behave as two distinct working beasts.",
+        "Do the button and the column sit where you expect them?"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Left to nature AFTER",
+      "rect": [
+        146,
+        106,
+        39,
+        39
+      ],
+      "bars": [
+        "digger_nature",
+        "feller_nature",
+        "inv_digger_own_digging",
+        "inv_cutter_own_behaviour",
+        "inv_digger_backfills",
+        "inv_feller_replants",
+        "pen_holds",
+        "inv_pen_contains_habit"
+      ],
+      "look": "The walled yard after two game days with a loose digger and feller, nothing ordered, a tiled pen and a wild-ground pen. Look for pits dug outside the home area, rock mined to rubble and gravel, a pit by the gravel raised a level from its spoil, felled oaks and birches with saplings of those kinds only (none on the sand strip, none of the poplar). Mouse over each changed square and each animal: the line names the animal that did it. The tiled pen shows no change; the wild pen shows change only inside its fence.",
+      "test_now": "NEW in 0.1.0 since your early look: the urge to act is rolled on a fixed cadence, so a loose feller beside trees now fells some within two days; stumps are never felled or replanted.",
+      "open": [
+        "Does each nature feel like the animal's own habit, neither constant nor absent?",
+        "Compare with the START yard to the south (the same yard before any tick)."
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Left to nature START",
+      "rect": [
+        146,
+        36,
+        39,
+        39
+      ],
+      "bars": [
+        "digger_nature",
+        "feller_nature",
+        "pen_holds"
+      ],
+      "look": "The same yard as it stood before any tick, with no animal in it, so nothing has changed here. Compare it with the AFTER yard to the north: every difference is what the natures did.",
+      "test_now": "NEW in 0.1.0 since your early look: this twin is staged on the final paused tick, so it shows the true before state of the yard.",
+      "open": [
+        "Is the before and after difference what the natures did, and nothing else?"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Mod Settings",
+      "rect": [
+        81,
+        110,
+        9,
+        4
+      ],
+      "bars": [
+        "settings",
+        "inv_mod_settings"
+      ],
+      "look": "A note sign only: open Options, Mod Settings, Utility Creatures. See the commands switch, each nature's switch and frequency, and the command work speed, all at the shipped defaults. Switch things off and back on; with commands off the command button hides.",
+      "test_now": "NEW in 0.1.0 since your early look: with commands switched off, a command in progress is dropped and the settings survive a save and load.",
+      "open": [
+        "A command dropped by the commands switch reads 'Gave up digging: interrupted', not 'commands switched off' (polish line, not yet changed). Does that confuse you?",
+        "Is every switch plain, and are the defaults right?"
+      ]
+    }
+  ]
+}

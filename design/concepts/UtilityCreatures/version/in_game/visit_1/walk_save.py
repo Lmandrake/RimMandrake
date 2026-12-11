@@ -22,6 +22,7 @@ given, writes the same map again (the early-look keeper).
 import json
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", ".."))
@@ -192,6 +193,9 @@ def main(argv):
         placed = RM.place_signs(V_LiveWrap(b), ops)
         results = []
         for name in names:
+            parked = park_old(_saves_dir(), name, time.strftime("%Y%m%d_%H%M%S"))
+            if parked:
+                print("an earlier %s moved aside to %s" % (name, parked), flush=True)
             res = RM.save_keeper(V_LiveWrap(b), name, saves=_saves_dir(), signs=ops)
             results.append(res)
             if res.get("ok"):
@@ -211,6 +215,17 @@ class V_LiveWrap(object):
 
     def call(self, tool, **kw):
         return self.b.call(tool, kw)
+
+
+def park_old(saves, name, stamp):
+    """Move a keeper NAME.rws left by an earlier rebuild aside to NAME_before_<stamp>.rws: save_keeper refuses a name in
+    use, and walk_stage.json's rebuild runs this script under the same name each time. -> the new path, or None."""
+    old = os.path.join(saves, name + ".rws")
+    if not os.path.exists(old):
+        return None
+    new = os.path.join(saves, "%s_before_%s.rws" % (name, stamp))
+    os.rename(old, new)
+    return new
 
 
 def _saves_dir():
