@@ -1701,6 +1701,18 @@ def t_the_clone_pool_is_read_when_a_row_would_take_an_archmagi_slot():
         "_pool reads the pool with cached sizes and no git (%s)" % seen)
 
 
+def t_one_git_read_primes_every_readiness_time():
+    """promise one-git-read-primes-every-readiness-time: the test is selftest_pipe_off_end.py's (the git repo it builds is
+    that file's), run here by name so this page's promise has its test."""
+    import selftest_pipe_off_end as SP
+    try:
+        SP.t_one_git_read_primes_every_readiness_time()
+    except AssertionError as e:
+        chk(lambda: False, "one git read primes every readiness time: %s" % e)
+    else:
+        chk(lambda: True, "one git read primes every readiness time, each equal to the one asked alone")
+
+
 def t_the_tick_reads_the_ledger_once():
     """One tick parses each ledger file once and folds it once (a tick read the whole ledger 10 times: the World, the
     visit-first waits, the ended runs, the cited bundles, the onboarding facts, four maturation scans and the router
@@ -3852,6 +3864,7 @@ def main():
               t_a_switched_off_lane_reads_no_launch_room,
               t_the_tick_reads_the_ledger_once,
               t_a_host_row_asks_the_host_for_its_account_only,
+              t_one_git_read_primes_every_readiness_time,
               t_the_clone_pool_is_read_when_a_row_would_take_an_archmagi_slot,
               t_no_router_child_for_nothing_to_plan,
               t_only_narrows_the_items_never_the_gates,
