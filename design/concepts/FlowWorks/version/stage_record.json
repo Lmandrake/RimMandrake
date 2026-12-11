@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.2.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-12-11T01:37:11-08:00",
-  "since_from": "advance by RUNNER",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-11T05:25:16-08:00",
+  "since_from": "advance by DISPATCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-30T22:39:20-08:00",
@@ -290,6 +290,22 @@
         "exit_met",
         "build_match",
         "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "in_game",
+      "at": "2026-12-11T05:25:16-08:00",
+      "by": "DISPATCH",
+      "why": "in-game checks are owed before he walks (LCB_LIT_CHEMFUEL_BLAST_THROWS, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE, WATER_ONE_SURFACE_LIVE, sc_canal_film_crops, sc_dig_controls, sc_drawbridge_shores, sc_faucet_drink, sc_fountain_liquids, sc_fountain_loop, sc_hidden_body_sign, sc_hose_look, sc_islands_walker, sc_ladder_weight, sc_lake_endless, sc_moat_walkers, sc_network_panel, sc_one_network, sc_pipe_down_pit_wall, sc_pit_crowd, sc_pit_depth_look, sc_pool_intake_lift, sc_pour_spreads, sc_pump_station_gain, sc_rain_fills_moat, sc_source_draws, sc_source_refills, sc_sprinkler_pump, sc_steel_span_pawn, sc_swale_soaks, sc_tank_gauges, sc_tank_port_first_hose, sc_tar_sheet_fire, sc_trench_cover_pawns, sc_two_liquids_one_network, sc_walk_reload, sc_walk_second_order, sc_walk_switch, sc_wet_sluice_face, sc_works_rebuild_turn): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)",
+      "unit": null,
+      "item": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],

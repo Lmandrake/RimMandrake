@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "922c9b9e39c79ac9960a0039d04af8efbc9209cdbf03fc6d8e101c8ae9881aea",
+  "body_sha256": "abd8a69cfa1c12f0eb813a056601d046c2e62b83bbfec1f92faf3e4be5b5d2dc",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905362,
-   "DISPATCH": 126419,
+   "DISPATCH": 126758,
    "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT": 3224,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
@@ -1919,7 +1919,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2286,
+  "events": 2287,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8316,7 +8316,7 @@
   ],
   "spend_tokens": 45401435,
   "spend_usd": 78.9355,
-  "stage": "pre_human",
+  "stage": "in_game",
   "superseded": [],
   "tests": [
    {
