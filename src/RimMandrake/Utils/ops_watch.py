@@ -1686,7 +1686,8 @@ def nightly_news(now, ctx):
     # a compose pass (the metronome's sense beat, 15 s) never reruns: it reads the verdicts `rerun-reds` paid for, and
     # a group not rerun yet reads "later" (held, files nothing), as a pass out of budget does
     proven_green = set()
-    rg = red_groups(c, v["night"], budget=0 if ctx.get("no_reruns") else None, ctx=ctx, proven_green=proven_green)
+    rg = red_groups(c, v["night"], budget=0 if ctx.get("no_reruns") else None, ctx=ctx, proven_green=proven_green,
+                    rerun=ctx.get("rerun", "default"))
     overdue = [o for o in c["overdue"] if o.split(" ", 1)[0] not in proven_green]
     overdue_said = "; ".join(overdue[:3]) + (" and %d more" % (len(overdue) - 3) if len(overdue) > 3 else "")
     out = {keys[0]: M(len(lnews), "known-red list entries past their age, and bad entries", night=v["night"],
@@ -1700,12 +1701,39 @@ def nightly_news(now, ctx):
     return out
 
 
+class _RerunOwed(BaseException):
+    """Raised by quiet_night's stand-in for the rerunner: a group has no verdict yet. Not an Exception, so RerunGate does
+    not take it for a rerun that died."""
+
+
+def quiet_night(now):
+    """-> the readings of nightly_news when this pass would rerun nothing and has no held group to verify, read without
+    the ledger; None when a rerun is owed or the ledger decides. 124 of 141 runs a day reran nothing, and each read and
+    replayed the whole ledger (4 CPU s) for the open items it holds. The open items decide the groups only through a
+    known-red list entry (its item must be open to park a red), and a held nightly-red alarm is verified against its
+    closed fix: with neither, the groups and their verdicts are the night's alone."""
+    import known_reds
+    state = ops_dir() / "alarms.json"
+    held = [a for a in _obj(read_json(state) if state.exists() else {}) if a.startswith("NIGHTLY_RED:testing.red_")]
+    entries, bad = known_reds.read_list()
+    if held or entries or bad:
+        return None
+
+    def owed(tests, timeout, **kw):
+        raise _RerunOwed()
+    try:
+        return nightly_news(now, {"open_ids": set(), "verify_held": True, "rerun": owed})
+    except _RerunOwed:
+        return None
+
+
 def rerun_reds(now=None, rules=None):
     """`ops_watch.py rerun-reds` (rm-ops-reds.timer): the NIGHTLY_REDS_FIX_RERUN_BEFORE_PAYING reruns, out of the
     metronome's sense beat, which cannot fit one (a group's rerun takes ~17 s). It reads the night and its red groups
     as a pass does (the flow collector for the open ids) and reruns each group a pass would file, within
-    selftest.red_rerun_budget_s, then verifies one closed fix for a held group. Each verdict goes in nightly_rerun.json;
-    it files nothing and writes no status.
+    selftest.red_rerun_budget_s, then verifies one closed fix for a held group. A night with every group's verdict in
+    hand, no held group and no known-red list entry has nothing to do and reads no ledger (quiet_night). Each verdict
+    goes in nightly_rerun.json; it files nothing and writes no status.
     Its own lock, so a sense pass is never Busy behind a rerun."""
     import fcntl
     if nightly_held():
@@ -1718,9 +1746,11 @@ def rerun_reds(now=None, rules=None):
             fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise Busy("another rerun-reds holds %s" % (ops_dir() / "rerun.lock"))
-        ctx = {"verify_held": True}
-        c_flow(now, rules, ctx)
-        pts = nightly_news(now, ctx)
+        pts = quiet_night(now)
+        if pts is None:
+            ctx = {"verify_held": True}
+            c_flow(now, rules, ctx)
+            pts = nightly_news(now, ctx)
     g = _obj(read_json(rerun_path()))
     return "rerun-reds: night %s, %d group verdict(s) kept, %d green; %d group reading(s)" % (
         g.get("night"), len(g.get("groups") or {}), sum(1 for e in (g.get("groups") or {}).values()
