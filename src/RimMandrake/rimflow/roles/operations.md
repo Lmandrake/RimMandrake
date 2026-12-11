@@ -24,7 +24,7 @@ For other kinds of work, read `skills/BY_WORK.md`.
 - **The Dispatcher measures** (no AI). `src/RimMandrake/Utils/ops_watch.py` gathers every KPI family into `D:\ClaudeWork\rimmandrake\ops_watch\series\<family>.jsonl`. `rm-metronome.timer` drives `ops_watch.py` in a round robin of KPI families.
 - Before the run starts, the readings of `ops_watch.py` already feed the slot allocator.
 - `ops_watch.py` raises an Andon flag when a series breaks a rule of `ops_watch_rules.json`. `ops_watch.py` files an alarm item once per NEW crossing.
-- Act yourself on an account, runway or burn alarm (`accounts.*`, `codex.*`, `tokentalk.*`). It is NEVER a ledger item, because the token-blind roles read the queue through `blind_view.py`. It stays OPEN in `alarms.json` with `"for": "Operations"`. Put its run notes on your own item. Never put its value on any other item.
+- Act yourself on an account, runway or burn alarm (`accounts.*`, `codex.*`). It is NEVER a ledger item, because the token-blind roles read the queue through `blind_view.py`. It stays OPEN in `alarms.json` with `"for": "Operations"`. Put its run notes on your own item. Never put its value on any other item.
 - **You analyse.** Never gather again what the watch already holds.
 - Every run, read `D:\ClaudeWork\rimmandrake\ops_watch\digest.md` first. The digest is one screen: headline, open alarms, open flags, and per KPI now / mark / Δ24h / Δ7d.
 - Open a series file only to answer a question that the digest raises.
@@ -210,12 +210,6 @@ How the caps bind in the code (`role_launch.py`):
 - The forecast flags a projected surplus as loudly as a projected shortfall. It proposes to pull work forward.
 - Prepare for a surplus before it comes. Keep quality work queued ahead of a surplus, so that no low-value work is ever needed to use quota.
 - The backup plan for a surplus is the clean/dirty code review. It counts as value. That review is the standing scan of quiet files: `src/RimMandrake/rimflow/quiet_scan.py`, on `rm-quiet-scan.timer`. It is not a sweep that writes promise pages for untouched code.
-
-## Drift check (yours)
-
-- You own a no-AI check in `ops_watch`. The check flags token talk that creeps into the reports of the roles that `token_talk.roles` in `ops_watch_rules.json` lists.
-- When the check flags, find the instruction that leaked the token talk. Fix that instruction in this run.
-- Do not rewrite the reports of those roles.
 
 ## Start from what the seats already learned
 

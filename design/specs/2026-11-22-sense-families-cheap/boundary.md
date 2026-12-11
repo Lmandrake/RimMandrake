@@ -1,7 +1,7 @@
 # BOUNDARY: each sense family reads cheaply, and a family that stays unread raises an alarm, Design Version 0.1.0
 
 Code: the sense pass of `src/RimMandrake/Utils/ops_watch.py` (`run --compose`: the blind reading, the kill stamp, the
-alarm family's join, `git_window`, `c_process`, `tt_texts`, `c_tps`, `newest_progress_mtime`), the `--recent` read of
+alarm family's join, `git_window`, `c_process`, `c_tps`, `newest_progress_mtime`), the `--recent` read of
 `src/RimMandrake/Utils/tps_record.py`, the day-folder skip of `readings` in
 `src/RimMandrake/Utils/sim/csuite_codex_limits.py`, `epoch` in `src/RimMandrake/rimflow/role_use.py`, and
 `World.doing_claims` in `src/RimMandrake/rimflow/wrapup.py`. Item: `RIMMANDRAKE_WATCH_OPS_SENSE_OVERRUN_MOST_FAMILIES_BLIND`,
@@ -86,7 +86,7 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
   and its slack, and its summary of a fresh session equals the whole read's.
 - **the-week-of-commits-is-read-once.** `git_window` reads only the commits since its cached head, and its answer
   equals a whole `git log` read. A head that does not descend from the cached head, or a changed process regex, reads
-  whole. process and tokentalk both take their commits from it.
+  whole. process takes its commits from it.
 - **few-old-progress-names-are-restatted.** A pass stats every new name in a progress folder and at most
   `PROGRESS_RESTAT` old ones; a rewrite in place under an old name is still seen once the cursor reaches it.
 - **codex-skips-day-folders-past-the-lookback.** `readings(newer_than=…)` stats no rollout in a day folder older than

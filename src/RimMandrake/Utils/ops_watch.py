@@ -98,12 +98,13 @@ SCHEMA = "rm.ops_watch/1"
 HOUR = 3600.0
 DAY = 24 * HOUR
 # families whose collector was removed: their old keys never read as silent and their alarms leave (relentless: the retired
-# tick's belt, 2026-11-18; plan: the retired Producer's daily list, 2026-11-23)
-REMOVED_FAMILIES = ("relentless", "plan", "health")
+# tick's belt, 2026-11-18; plan: the retired Producer's daily list, 2026-11-23; tokentalk: no seat or role left to measure,
+# 2026-12-11)
+REMOVED_FAMILIES = ("relentless", "plan", "health", "tokentalk")
 # one key taken out of a collector that still runs: last_measured.json keeps it for good, so without this it reads
 # silent on every pass (companion.grant_hours_left: f933849106; selftest_ops_watch_removed_key.py)
 REMOVED_KEYS = ("companion.grant_hours_left",)
-FAMILIES = ("accounts", "codex", "steve", "testing", "disk", "timers", "flow", "process", "tps", "production", "v3", "tokentalk",
+FAMILIES = ("accounts", "codex", "steve", "testing", "disk", "timers", "flow", "process", "tps", "production", "v3",
             "evidence", "companion", "seats", "roles", "queues", "wrapup", "maturation", "pager")
 
 
@@ -3123,12 +3124,11 @@ def steve_incident_unclaimed(world, model, now, rules, fault_since=None):
              ages={n: round(a, 1) for a, n in old}, **({"could_not_look": unread} if unread else {}))
 
 
-GIT_LOG_FMT = "--format=%x1e%ct%x1f%B%x1f"
+GIT_LOG_FMT = "--format=%x1e%ct%x1f"
 
 
 def _git_log_commits(root, rx, *rev):
-    """-> [[ct, n_files, all_process, any_process, message or None]] for `git log <rev>`, oldest first. The message is
-    kept only when tokentalk reads it (not empty, not a 'ledger:' commit)."""
+    """-> [[ct, n_files, all_process]] for `git log <rev>`, oldest first."""
     r = subprocess.run(["git", "-C", str(root), "log", "--no-renames", "--name-only", GIT_LOG_FMT] + list(rev),
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
@@ -3136,24 +3136,22 @@ def _git_log_commits(root, rx, *rev):
     out = []
     for rec in r.stdout.split("\x1e")[1:]:
         parts = rec.split("\x1f")
-        if len(parts) < 3:
+        if len(parts) < 2:
             continue
         try:
             ct = int(parts[0].strip())
         except ValueError:
             continue
-        msg = parts[1].strip()
-        files = [f.strip() for f in parts[2].split("\n") if f.strip()]
-        out.append([ct, len(files), bool(files) and all(rx.match(f) for f in files), any(rx.match(f) for f in files),
-                    msg if msg and not msg.startswith("ledger:") else None])
+        files = [f.strip() for f in parts[1].split("\n") if f.strip()]
+        out.append([ct, len(files), bool(files) and all(rx.match(f) for f in files)])
     out.reverse()
     return out
 
 
 def git_window(since, rx_pattern, now=None):
-    """-> the commits of the data clone with commit time >= since, oldest first (as _git_log_commits). process and
-    tokentalk each ran a 7-day `git log` over ~8700 commits (3-5 s apiece of the 15 s sense limit, 2026-11-22). This
-    reads once, caches by head in the ops store, and after that reads only the commits since the cached head. A head
+    """-> the commits of the data clone with commit time >= since, oldest first (as _git_log_commits). A 7-day
+    `git log` over ~8700 commits took 3-5 s (2026-11-22), so this reads once, caches by head in the ops store, and after
+    that reads only the commits since the cached head. A head
     not descended from the cached one, a changed regex or root, or a window the cache does not cover reads whole."""
     root = str(data_clone())
     rx = re.compile(rx_pattern)
@@ -3163,7 +3161,7 @@ def git_window(since, rx_pattern, now=None):
         raise RuntimeError("git rev-parse: " + r.stderr.strip())
     head = r.stdout.strip()
     c = _load_json_dict(p)
-    ok = (c.get("v") == 1 and c.get("root") == root and c.get("rx") == rx_pattern and isinstance(c.get("head"), str)
+    ok = (c.get("v") == 2 and c.get("root") == root and c.get("rx") == rx_pattern and isinstance(c.get("head"), str)
           and is_num(c.get("from")) and c["from"] <= since and isinstance(c.get("commits"), list))
     if ok and c["head"] != head:
         anc = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", c["head"], head],
@@ -3172,11 +3170,11 @@ def git_window(since, rx_pattern, now=None):
         if ok:
             c["commits"] = c["commits"] + _git_log_commits(root, rx, "%s..%s" % (c["head"], head))
     if not ok:
-        c = {"v": 1, "root": root, "rx": rx_pattern, "from": since,
+        c = {"v": 2, "root": root, "rx": rx_pattern, "from": since,
              "commits": _git_log_commits(root, rx, "--since=@%d" % int(since), head)}
     if c.get("head") != head or not ok:
         c["head"] = head
-        c["commits"] = [x for x in c["commits"] if isinstance(x, list) and len(x) == 5 and x[0] >= since - DAY]
+        c["commits"] = [x for x in c["commits"] if isinstance(x, list) and len(x) == 3 and x[0] >= since - DAY]
         c["from"] = max(c["from"], since - DAY) if is_num(c.get("from")) else since
         _save_json(p, c)
     return [x for x in c["commits"] if x[0] >= since]
@@ -3329,132 +3327,13 @@ def c_v3(now, rules, ctx):
     return {"v3." + k: U(str(why)) for k, why in sorted(rules["v3_owed"].items())}
 
 
-# ============================================================ token-talk drift (OPS_WATCH_BUILD_TOKEN_TALK_DRIFT)
+# ================================================= the token word list (what the blind digest withholds a line for)
 def tt_regex(rules):
     """The rules' token_talk.terms as one case-insensitive whole-word regex (each term is a regex fragment)."""
     terms = (rules.get("token_talk") or {}).get("terms") or []
     if not terms:
-        raise RuntimeError("rules token_talk.terms is empty: no word list, nothing can be counted")
+        raise RuntimeError("rules token_talk.terms is empty: no word list, no line can be checked")
     return re.compile(r"(?<![A-Za-z0-9_])(?:" + "|".join(terms) + r")(?![A-Za-z0-9_])", re.I)
-
-
-def tt_roles_dir() -> Path:
-    return Path(os.environ.get("RM_ROLE_RUNS_DIR", "/mnt/d/ClaudeWork/rimmandrake/dispatcher/roles"))
-
-
-def tt_texts(now, rules, ctx):
-    """-> (texts {group: [str]}, bad {group: why}). Groups: a ledger seat (its note/close text; Operations' own OPS_* items
-    are left out), 'commits.<seat>' (commit messages; no commit names its seat, so the seat is the path owner: a commit
-    touching any process path is BENCH's, else RELENTLESS's (the content builder since FOUNDRY retired, owner by card
-    2026-11-02); 'ledger:' commits are skipped, the ledger is read directly),
-    'role.<name>' (a finished run's result text; Operations excluded). A group in `bad` could not be read."""
-    cfg = rules.get("token_talk") or {}
-    since = now - cfg.get("window_days", 7) * DAY
-    seats = cfg.get("seats") or []
-    texts, bad = {}, {}
-    try:
-        events = ctx.get("events")
-        if events is None:
-            import ops_ledger as pc
-            events = pc.read_ledger(origin=rerun_root())
-        if not events:
-            raise RuntimeError("ledger read gave no events")
-        for ev in events:
-            t = epoch(ev.get("ts"))
-            if t is None or t < since or ev.get("seat") not in seats or ev.get("event") not in ("note", "close"):
-                continue
-            if str(ev.get("id") or "").startswith("OPS_"):
-                continue
-            body = " ".join(str(ev.get(k) or "") for k in ("text", "reason", "why")).strip()
-            if body:
-                texts.setdefault(ev["seat"], []).append(body)
-    except Exception as e:  # noqa: BLE001
-        for sn in seats:
-            bad[sn] = "ledger unreadable: %s: %s" % (type(e).__name__, str(e))
-    try:
-        for _ct, _n, _all, anyp, msg in git_window(since, rules["process_regex"], now=now):
-            if not msg:
-                continue
-            seat = "BENCH" if anyp else "UNMARKED"
-            if seat in seats:
-                texts.setdefault("commits." + seat, []).append(msg)
-    except Exception as e:  # noqa: BLE001
-        for sn in seats:
-            bad["commits." + sn] = "git log unreadable: %s: %s" % (type(e).__name__, str(e))
-    rd = tt_roles_dir()
-    names = set(cfg.get("roles") or [])
-    try:
-        if not rd.is_dir():
-            raise RuntimeError("role run folder %s absent" % rd)
-        for f in sorted(rd.glob("rm-role-*.json")):
-            m = re.match(r"rm-role-(.+)-(\d+)\.json$", f.name)
-            if not m or m.group(1) not in names or float(m.group(2)) < since:
-                continue
-            role = m.group(1)
-            try:
-                raw = f.read_text(encoding="utf-8")
-                d = json.loads(raw)
-            except Exception as e:  # noqa: BLE001 - one unreadable file blinds only its own role
-                if now - f.stat().st_mtime < cfg.get("inflight_s", 7200):
-                    continue            # still running (systemd creates the file empty at launch): skip, not a failure
-                bad["role." + role] = "run %s unreadable: %s" % (f.name, type(e).__name__)
-                continue
-            res = d.get("result") if isinstance(d, dict) else None
-            if not isinstance(res, str) or not res.strip():
-                bad["role." + m.group(1)] = "run %s has no readable result text" % f.name
-                continue
-            texts.setdefault("role." + m.group(1), []).append(res)
-    except Exception as e:  # noqa: BLE001
-        bad["role._all"] = "role runs unreadable: %s: %s" % (type(e).__name__, str(e))
-    return texts, bad
-
-
-def tt_point(group, items, rx, cfg):
-    n = len(items)
-    if n < cfg.get("min_reports", 5):
-        return U("%d report(s) in the window, under min_reports %d: a share of so few would be noise, not a reading"
-                 % (n, cfg.get("min_reports", 5)), "% of reports")
-    hits = [len(rx.findall(t)) for t in items]
-    words = sum(len(t.split()) for t in items)
-    terms = {}
-    for t in items:
-        for w in rx.findall(t):
-            terms[w.lower()] = terms.get(w.lower(), 0) + 1
-    top = sorted(terms.items(), key=lambda kv: -kv[1])[:5]
-    return M(round(100.0 * sum(1 for h in hits if h) / n, 1), "% of reports with token talk", reports=n,
-             hit_reports=sum(1 for h in hits if h), hits=sum(hits), per_1k_words=round(1000.0 * sum(hits) / max(words, 1), 2),
-             top=top)
-
-
-def tt_groups(rules):
-    """-> the groups token_talk measures now: each seat, its commits, each role."""
-    cfg = rules.get("token_talk") or {}
-    seats = cfg.get("seats") or []
-    return list(seats) + ["commits." + s for s in seats] + ["role." + r for r in (cfg.get("roles") or [])]
-
-
-def tt_retired(k, rules):
-    """A tokentalk.<group>.share key whose group token_talk no longer measures (a seat or role that left on purpose,
-    or was deleted): its silence is the retirement, not an outage (TOKENTALK_SILENT_RETIRE_GHOST_SERIES)."""
-    m = re.fullmatch(r"tokentalk\.(.+)\.share", k)
-    return bool(m) and m.group(1) not in tt_groups(rules)
-
-
-def c_tokentalk(now, rules, ctx):
-    cfg = rules.get("token_talk") or {}
-    rx = tt_regex(rules)
-    texts, bad = tt_texts(now, rules, ctx)
-    out = {}
-    for g in tt_groups(rules):
-        why = bad.get(g) or bad.get("role._all") if g.startswith("role.") else bad.get(g)
-        if why:
-            out["tokentalk." + g + ".share"] = U(why, "% of reports")
-        elif g not in texts and g.startswith("role."):
-            out["tokentalk." + g + ".share"] = U("no finished %s run in the window (none launched yet, or the folder is empty)"
-                                                 % g[5:], "% of reports")
-        else:
-            out["tokentalk." + g + ".share"] = tt_point(g, texts.get(g, []), rx, cfg)
-    return out
 
 
 def c_evidence(now, rules, ctx):
@@ -4520,10 +4399,10 @@ def c_pager(now, rules, ctx):
 
 COLLECTORS = {"accounts": c_accounts, "codex": c_codex, "steve": c_steve_all, "flow": c_flow, "testing": c_testing,
               "disk": c_disk, "timers": c_timers, "process": c_process, "tps": c_tps, "production": c_production,
-              "v3": c_v3, "tokentalk": c_tokentalk, "evidence": c_evidence, "companion": c_companion,
+              "v3": c_v3, "evidence": c_evidence, "companion": c_companion,
               "seats": c_seats, "roles": c_roles,
               "queues": c_queues, "wrapup": c_wrapup, "maturation": c_maturation, "pager": c_pager}
-ORDER = ("accounts", "codex", "steve", "flow", "testing", "disk", "timers", "process", "tps", "production", "v3", "tokentalk",
+ORDER = ("accounts", "codex", "steve", "flow", "testing", "disk", "timers", "process", "tps", "production", "v3",
          "evidence", "companion", "seats", "roles", "queues", "wrapup", "maturation", "pager")
 
 
@@ -4766,7 +4645,7 @@ def andon(points, hist, last_measured, rules, now):
         def silent():
             # silence is "no MEASURED reading", the same test last_measured keeps: a MEASURED state string is not silent
             if (not counts_as_measured(p) and matches(k, sl["keys"]) and not matches(k, sl["skip"])
-                    and not tt_retired(k, rules) and not judged_elsewhere(p, points)):
+                    and not judged_elsewhere(p, points)):
                 lm = last_measured.get(k)
                 lim = next((h for pat, h in sl["per_key"].items() if fnmatch.fnmatchcase(k, pat)), sl["default_h"])
                 if lm is not None and now - lm > lim * HOUR:
@@ -5910,15 +5789,15 @@ def digest_md(dg):
 
 
 # The families whose every point is a token, runway, quota or burn reading: Operations' alone (owner 2026-10-27:
-# every role but it and the Conductor is token-blind; the Conductor reads anything, owner 2026-10-31). tokentalk is the drift measure OF token talk: Operations' too. Used for the alarm
-# routing (run_alarms); the blind digest does NOT rely on it: that is an allow-list (BLIND_KEYS).
-TOKEN_FAMILIES = ("accounts", "codex", "tokentalk")
+# every role but it and the Conductor is token-blind; the Conductor reads anything, owner 2026-10-31).
+# Used for the alarm routing (run_alarms); the blind digest does NOT rely on it: that is an allow-list (BLIND_KEYS).
+TOKEN_FAMILIES = ("accounts", "codex")
 
 # digest_blind.md is an ALLOW-LIST (review V, V1): a token-blind role sees exactly these series
 # and nothing else. Machine health (steve, timers, tps), disk, stalls, flow and production output counts. Every key
 # not named here is withheld by default, so a new collector, or a quota reading phrased without a token word
 # (production.B, "% of the week used"), can never reach them. Adding a key is a decision: name it here, with care.
-# Deliberately absent: every accounts.*, codex.*, tokentalk.* key, production.B (the week used), and anything new.
+# Deliberately absent: every accounts.*, codex.* key, production.B (the week used), and anything new.
 # companion.grant_test is machine health: a grant that reads campaign stalls every live seat, so the blind roles see it.
 BLIND_KEYS = frozenset("""
 companion.grant_test companion.grant_visible

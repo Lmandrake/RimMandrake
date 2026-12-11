@@ -241,11 +241,6 @@ def t_the_week_of_commits_is_read_once():
     pp = OW.c_process(now, rules, {})
     check("the-week-of-commits-is-read-once: process reads from it",
           pp["process.share_7d"].get("m") == "MEASURED" and pp["process.share_7d"]["x"].get("commits") == 3, pp["process.share_7d"])
-    texts, bad = OW.tt_texts(now, rules, {"events": [{"ts": OW.iso(now - 10), "seat": "BENCH", "event": "note", "id": "X",
-                                                       "text": "hi"}]})
-    check("the-week-of-commits-is-read-once: tokentalk reads from it (ledger commits skipped)",
-          not [k for k in bad if k.startswith("commits.")] and not any("ledger:" in m for k, v in texts.items()
-                                                                        for m in v if k.startswith("commits.")), (texts, bad))
 
 
 def t_few_old_progress_names_are_restatted():

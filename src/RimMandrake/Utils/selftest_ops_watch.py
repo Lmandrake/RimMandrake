@@ -858,90 +858,13 @@ check("steve: a streak stopped by a record with no outcome is an ESTIMATE", s["s
 for f in DD.iterdir():
     f.unlink()
 
-# ---------------------------------------------------------------- token-talk drift
-TT = TMP / "tt"
-os.environ["GIT_CEILING_DIRECTORIES"] = str(TT)     # "notarepo" stays no repo wherever TMPDIR sits
-RR = TT / "roles"
-GIT = TT / "repo"
-GIT.mkdir(parents=True)
-os.environ["RM_ROLE_RUNS_DIR"] = str(RR)
-old_bench = os.environ.get("RM_STREAMS_BENCH")
-os.environ["RM_STREAMS_BENCH"] = str(TT / "notarepo")
-(TT / "notarepo").mkdir()
-
-
-def ev(seat, i, text, kind="note", ago=H):
-    return {"seat": seat, "event": kind, "id": i, "text": text, "ts": OW.iso(NOW - ago)}
-
-
-evs = [ev("BENCH", "X_A", "fixed the thing %d" % n) for n in range(8)] + [ev("BENCH", "X_A", "we are over budget, save tokens")] * 2 \
-    + [ev("BENCH", "OPS_X", "the token burn is high")] * 20 + [ev("UNMARKED", "Y", "plain note %d" % n) for n in range(3)] \
-    + [ev("BENCH", "X_A", "old token talk", ago=9 * DAY)] * 50
-R = rules()
-check("tokentalk: the live rules measure neither seat BENCH nor the conductor role (owner 2026-10-31: the Conductor has no closed sources)",
-      "BENCH" not in R["token_talk"]["seats"] and "conductor" not in R["token_talk"]["roles"], R["token_talk"]["seats"])
-# the mechanism below is exercised on a fixture word-list config, seats and roles as named here, not the live ones
-R = dict(R, token_talk=dict(R["token_talk"], seats=["BENCH", "UNMARKED"],
-                            roles=["conductor", "producer", "arbiter", "auditor"]))
-rx = OW.tt_regex(R)
+# ---------------------------------------------------------------- the token word list the blind digest reads
+_GITENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}     # -C does not beat an inherited GIT_DIR
+_GITENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")           # nor may a user hooksPath run on these commits
+rx = OW.tt_regex(rules())
 check("tokentalk: the word list matches whole words only (a bare cap and 'tokenizer' do not)",
       rx.search("save tokens") and rx.search("Budget!") and not rx.search("the log cap") and not rx.search("tokenizer")
       and rx.search("the daily cap"))
-out = OW.c_tokentalk(NOW, R, {"events": evs})
-b = out["tokentalk.BENCH.share"]
-check("tokentalk: BENCH share counts 2 of 10 reports, Operations' OPS_ items and the 9-day-old ones left out",
-      b["m"] == "MEASURED" and b["v"] == 20.0 and b["x"]["reports"] == 10, b)
-check("tokentalk: a seat with 3 reports (under min_reports) is UNMEASURED, never 0",
-      out["tokentalk.UNMARKED.share"]["m"] == "UNMEASURED" and out["tokentalk.UNMARKED.share"]["v"] is None)
-check("tokentalk: a repo that cannot be read makes the commit series UNMEASURED, not 0",
-      out["tokentalk.commits.BENCH.share"]["m"] == "UNMEASURED" and "git log" in out["tokentalk.commits.BENCH.share"]["why"],
-      out["tokentalk.commits.BENCH.share"])
-check("tokentalk: no role run folder makes every role series UNMEASURED",
-      all(out["tokentalk.role.%s.share" % r]["m"] == "UNMEASURED" for r in ("conductor", "producer", "arbiter", "auditor")))
-out = OW.c_tokentalk(NOW, R, {"events": []})
-check("tokentalk: an empty ledger read is UNMEASURED (an unreadable source), not a clean 0",
-      out["tokentalk.BENCH.share"]["m"] == "UNMEASURED" and "ledger" in out["tokentalk.BENCH.share"]["why"])
-for n in range(6):
-    wj(RR / ("rm-role-conductor-%d.json" % (NOW - n * 100)), {"result": "ok done" if n else "I will trim work to save tokens"})
-wj(RR / ("rm-role-operations-%d.json" % (NOW - 5)), {"result": "token burn token burn"})
-wj(RR / ("rm-role-producer-%d.json" % (NOW - 5)), {"type": "result"})
-out = OW.c_tokentalk(NOW, R, {"events": evs})
-c = out["tokentalk.role.conductor.share"]
-check("tokentalk: conductor run results are read, 1 of 6 has token talk", c["m"] == "MEASURED" and abs(c["v"] - 16.7) < 0.05, c)
-check("tokentalk: a run with no result text is UNMEASURED with its reason, Operations' runs are not a series",
-      out["tokentalk.role.producer.share"]["m"] == "UNMEASURED" and "tokentalk.role.operations.share" not in out)
-(RR / ("rm-role-auditor-%d.json" % (NOW - 60))).write_text("")                # in flight: skipped, no failure
-dead = RR / ("rm-role-arbiter-%d.json" % (NOW - 3 * DAY))
-dead.write_text("")                                                              # killed run: only the arbiter is bad
-os.utime(dead, (NOW - 3 * DAY, NOW - 3 * DAY))
-os.utime(RR / ("rm-role-auditor-%d.json" % (NOW - 60)), (NOW - 60, NOW - 60))
-texts, bad = OW.tt_texts(NOW, R, {"events": evs})
-check("tokentalk: an empty killed-run file marks only its own role bad, an in-flight one is skipped, the rest stay read",
-      list(k for k in bad if k.startswith("role.")) == ["role.arbiter", "role.producer"] and "role._all" not in bad
-      and len(texts.get("role.conductor", [])) == 6, (bad, list(texts)))
-_GITENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}     # -C does not beat an inherited GIT_DIR
-_GITENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")           # nor may a user hooksPath run on these commits
-subprocess.run(["git", "-C", str(GIT), "init", "-q"], check=True, env=_GITENV)
-for name, msg in (("src/RimMandrake/Mod/a.xml", "tokens spent here"), ("src/RimMandrake/Utils/b.py", "plain"),
-                  ("src/RimMandrake/Utils/c.py", "ledger: skip me tokens")):
-    f = GIT / name
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(msg)
-    subprocess.run(["git", "-C", str(GIT), "add", "-A"], check=True, env=_GITENV)
-    subprocess.run(["git", "-C", str(GIT), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", msg], env=_GITENV, check=True)
-texts, bad = OW.tt_texts(time.time(), R, {"events": evs})
-check("tokentalk: commits are split by path owner and ledger: commits skipped (no repo yet -> bad)", "commits.BENCH" in bad)
-os.environ["RM_STREAMS_BENCH"] = str(GIT)
-texts, bad = OW.tt_texts(time.time(), R, {"events": evs})
-check("tokentalk: Utils commit is BENCH's, mod commit UNMARKED's, 'ledger:' commit left out",
-      texts.get("commits.BENCH") == ["plain"] and texts.get("commits.UNMARKED") == ["tokens spent here"], texts)
-if old_bench is None:
-    del os.environ["RM_STREAMS_BENCH"]
-else:
-    os.environ["RM_STREAMS_BENCH"] = old_bench
-check("tokentalk: the family is registered and its series is in the run and silent rules",
-      "tokentalk" in OW.COLLECTORS and "tokentalk" in OW.ORDER and OW.matches("tokentalk.role.conductor.share", R["run"]["keys"])
-      and OW.matches("tokentalk.BENCH.share", list(R["silent"]["per_key"])))
 
 # ---------------------------------------------------------------- digest_blind.md: an ALLOW-LIST (review U N2/F6, V V1)
 RX = OW.tt_regex(RULES)

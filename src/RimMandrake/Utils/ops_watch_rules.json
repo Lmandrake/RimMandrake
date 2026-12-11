@@ -241,12 +241,12 @@
  "run": {
   "_doc": "n consecutive same-direction changes (equal neighbours collapse) in the KPI series named here; a drift the band cannot see yet.",
   "n": 8,
-  "keys": ["accounts.*.runway", "codex.runway", "testing.nothing_h_7d", "process.share_7d", "flow.untriaged_findings", "flow.lapsed_leases", "production.P1", "production.P2", "production.P4", "production.V0", "production.D1", "production.A1", "production.G3", "production.G7", "production.O3", "tps.ratio_median", "disk.root_free_gb", "disk.scratch_total_gb", "tokentalk.*.share"]
+  "keys": ["accounts.*.runway", "codex.runway", "testing.nothing_h_7d", "process.share_7d", "flow.untriaged_findings", "flow.lapsed_leases", "production.P1", "production.P2", "production.P4", "production.V0", "production.D1", "production.A1", "production.G3", "production.G7", "production.O3", "tps.ratio_median", "disk.root_free_gb", "disk.scratch_total_gb"]
  },
  "silent": {
-  "_doc": "a series that was MEASURED within the baseline and has not been MEASURED for its hours: the instrument went blind. A tokentalk.<group>.share whose group token_talk no longer lists (seats, roles) is retired, never silent (ops_watch.tt_retired).",
+  "_doc": "a series that was MEASURED within the baseline and has not been MEASURED for its hours: the instrument went blind.",
   "default_h": 2,
-  "per_key": {"tps.*": 1000000, "codex.*": 1000000, "production.*": 3, "process.*": 6, "testing.*": 6, "accounts.*": 3, "tokentalk.*": 6, "seats.*": 1},
+  "per_key": {"tps.*": 1000000, "codex.*": 1000000, "production.*": 3, "process.*": 6, "testing.*": 6, "accounts.*": 3, "seats.*": 1},
   "keys": ["*"],
   "skip": ["*._collector", "roles.*"]
  },
@@ -535,8 +535,6 @@
    "why": "v3 section 6 target: process-commit share 70% -> under 61%"},
   {"key": "process.bridge_h_7d", "op": "<", "value": 56, "alarm": false, "tag": "BRIDGE_LANE_LOW",
    "why": "FOUNDRY_THROUGHPUT_MEASURE_V2_GAP: bridge held 14.6 h/day in the best v2 week, 2.5 in early v3; flag under 8 h/day while live checks are owed"},
-  {"key": "tokentalk.*.share", "op": ">=", "value": 10, "alarm": false, "tag": "TOKEN_TALK_DRIFT",
-   "why": "owner 2026-10-27: token-blind roles must not talk tokens; cold 7-day baseline BENCH/FOUNDRY ledger (BENCH left the measure 2026-10-31) and commits was 2-6%, so 10% is about double"},
   {"key": "testing.nightly_news", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_NEWS", "name": "OPS_NIGHTLY_RED_DIAGNOSE", "marks": ["MEASURED"], "title_field": "said", "note_field": "news",
    "why": "TE1: a known-red list entry past its age, or a bad entry. A red no entry parks is a build-cop group (NIGHTLY_RED), not this alarm. Drop a cured entry, renew a live one on the record, or let its red fall back to the build cop: python3 src/RimMandrake/Utils/known_reds.py report"},
   {"key": "testing.nightly_gave_up", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_GAVE_UP", "name": "OPS_NIGHTLY_SWEEP_DIAGNOSE", "marks": ["MEASURED"], "title_field": "said",
@@ -564,12 +562,7 @@
   "_clear_passes_doc": "an open alarm clears (and re-arms) only after 4 clear readings in a row (1 h at 15 min): a reading that wobbles across its line files one item, not one per wobble. UNMEASURED readings neither clear nor reset the count (a flaky instrument must not pin an alarm open forever)"
  },
  "token_talk": {
-  "_doc": "No-AI drift measure (owner 2026-10-27: only Operations analyses burn; every role but it and the Conductor is token-blind). Per seat and role: the % of its reports in window_days (ledger notes/closes by that seat, commit messages by path owner, finished role-run result text) holding at least one term. Terms are regex fragments, whole-word, case-insensitive; a bare cap is not a term (log caps, size caps), a token/daily/week/session/usage cap is. Operations is excluded (its OPS_* ledger items and its role runs). Under min_reports reports the point is UNMEASURED, never 0.",
-  "window_days": 7,
-  "min_reports": 5,
-  "seats": [],
-  "roles": [],
-  "_seats_why": "owner 2026-10-31: \"Conductor accesses everything.\" Seat BENCH (the Conductor and its helpers) and the conductor role are not measured. FOUNDRY, the one seat it measured, retired (owner by card 2026-11-02); every new BENCH line is written as CONDUCTOR and every ledger reader folds that to BENCH, so no seat is measured here until a reader keeps the written name.",
+  "_doc": "The word list the blind digest and the dispatcher withhold a line for (every role but Operations and the Conductor is token-blind). Terms are regex fragments, whole-word, case-insensitive; a bare cap is not a term (log caps, size caps), a token/daily/week/session/usage cap is.",
   "terms": ["tokens?", "burn(?:s|ed|ing)?", "budget(?:s|ed|ing)?", "quota", "runway", "throttl\\w*", "(?:token|daily|week(?:ly)?|session|usage) caps?", "spend(?:s|ing)?", "spent", "cheap(?:er|ly)?", "economi[sz]\\w*", "thrift\\w*"]
  },
  "accounts_fit": {"window_h": 6, "slope_min_points": 4, "slope_min_span_h": 2.0},

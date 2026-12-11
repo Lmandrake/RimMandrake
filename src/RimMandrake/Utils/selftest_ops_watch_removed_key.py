@@ -42,8 +42,8 @@ points = {"companion.grant_test": ow.M(1, "")}      # the family still reports; 
 silent = {f["key"] for f in ow.andon(points, {}, lm, R, NOW) if f["rule"] == "silent"}
 ok(GONE not in silent, "1: %s, taken out of its collector, raises no silent flag" % GONE, sorted(silent))
 ok(SIB in silent, "2: %s, gone from a family that still runs, is still silent" % SIB, sorted(silent))
-ok(om.retired_key(GONE, R), "3: ops_memory.retired_key(%s) is True" % GONE)
-ok(not om.retired_key(SIB, R), "3: ops_memory.retired_key(%s) is False" % SIB)
+ok(om.retired_key(GONE), "3: ops_memory.retired_key(%s) is True" % GONE)
+ok(not om.retired_key(SIB), "3: ops_memory.retired_key(%s) is False" % SIB)
 
 print("%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

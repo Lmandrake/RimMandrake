@@ -280,17 +280,16 @@ ok("## Episodes, 14 d" in md and "OPEN disk incident" in md and "OPEN t.x outsid
 ok("## Your notes, graded against assuming no change" in md and "pub#1" in md and "MISSED" in md,
    "publish: the graded note is on the page")
 ok(om.check(pd, NOW + 2 * H + 60)[0], "publish: still one generation by check")
-# publish drops the episodes of removed families and retired token-talk groups (the live page held 50 such, 2026-11-24)
+# publish drops the episodes of removed families (the live page held 50 such, 2026-11-24)
 ep = json.loads((pd / "episodes.json").read_text())
 for k in ("relentless.churn_item.X", "tokentalk.FOUNDRY.share", "tokentalk.commits.FOUNDRY.share",
           "tokentalk.BENCH.share"):
     ep["readings"][k + "|blind"] = {"subject": k, "kind": "blind", "first_t": NOW, "opened_t": NOW, "closed_t": None,
                                     "count": 1, "detail": "stale"}
 (pd / "episodes.json").write_text(json.dumps(ep))
-_g, md = om.publish(dict(mem, written_at=NOW + 2.5 * H), pd,
-                    rules={"token_talk": {"seats": ["BENCH"], "roles": []}})
-ok("relentless.churn_item.X" not in md and "FOUNDRY" not in md and "OPEN tokentalk.BENCH.share blind" in md,
-   "publish: removed-family and retired token-talk episodes leave the page; a live group's stays")
+_g, md = om.publish(dict(mem, written_at=NOW + 2.5 * H), pd)
+ok("relentless.churn_item.X" not in md and "tokentalk." not in md,
+   "publish: removed-family episodes leave the page")
 # a pending note's reading is always listed, even normal-and-flat
 oe.add_note("pub2", "disk.free_gb", ">", 10, "+9h", memory=dict(MEM, written_at=NOW + 2 * H), incidents=INC,
             now=NOW + 2 * H, d=pd)

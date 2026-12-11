@@ -1,20 +1,12 @@
 #!/usr/bin/env python3
-"""selftest_ops_watch_tokentalk_retired.py — a retired tokentalk series is not silent
-(TOKENTALK_SILENT_RETIRE_GHOST_SERIES).
+"""selftest_ops_watch_tokentalk_retired.py — the token-talk family is gone and its old series are not silent
+(TOKENTALK_SILENT_RETIRE_GHOST_SERIES; deleted 2026-12-11, design/specs/2026-12-11-waste-reads/ops_watch.md).
 
-BENCH and the conductor role left the token-talk measure on purpose (owner 2026-10-31) and the Arbiter role was
-deleted (2026-11-05); their tokentalk.<group>.share keys stop being reported, and the andon silent rule flagged each
-as "no longer reported by its collector" — noise, not an outage. A hand-kept silent.skip list held the first three
-and missed the Arbiter. ops_watch.tt_retired derives retirement from token_talk's own seats/roles, so a group that
-leaves the config retires its series with it.
-
-Checks: (1) on the LIVE rules, every gone series of an unconfigured group (BENCH, commits.BENCH, role.conductor,
-role.arbiter) raises no silent flag; (2) a configured group's series that goes UNMEASURED past its limit still does;
-(3) the live silent.skip list holds no hand-written tokentalk key (the derived rule replaced it).
+The family measured nobody (no seat and no role left). Its keys stay in last_measured.json and old episodes, so it is a
+REMOVED family: nothing reads them as silent or "no longer reported", and an alarm of it leaves.
 
     python3 src/RimMandrake/Utils/selftest_ops_watch_tokentalk_retired.py
 """
-import copy
 import os
 import shutil
 import sys
@@ -39,37 +31,16 @@ def ok(cond, what, got=None):
 
 def main():
     R = ow.load_rules()
-    shipped = ow.tt_groups(R)
-    ok("BENCH" not in shipped and "role.conductor" not in shipped and "role.arbiter" not in shipped,
-       "token_talk measures neither BENCH, the conductor role nor the deleted arbiter", shipped)
-
-    ghosts = ["tokentalk.BENCH.share", "tokentalk.commits.BENCH.share", "tokentalk.role.conductor.share",
-              "tokentalk.role.arbiter.share"]
-
-    # (1) on the unmutated live rules, the ghosts are gone from this pass (not reported) and raise no silent flag
-    lm_live = {k: NOW - 30 * HOUR for k in ghosts}    # last MEASURED 30 h ago, well past tokentalk's 6 h limit
-    silent = {f["key"] for f in ow.andon({}, {}, lm_live, R, NOW) if f["rule"] == "silent"}
-    for k in ghosts:
-        ok(k not in silent, "1: %s, retired with its group, raises no silent flag" % k, sorted(silent))
-
-    # (2) a configured group's series gone blind still raises one, reported UNMEASURED or not reported at all
-    R2 = copy.deepcopy(R)
-    R2["token_talk"]["roles"] = ["designer"]       # one measured group for the cases; the shipped list is empty today
-    live = ["tokentalk.%s.share" % g for g in ow.tt_groups(R2)]
-    lm = {k: NOW - 30 * HOUR for k in ghosts + live}
-    points = {k: ow.M(3.0, "% of reports") for k in live}
-    blind = live[0]
-    pts2 = dict(points, **{blind: ow.U("3 report(s) in the window, under min_reports 5", "% of reports")})
-    silent2 = {f["key"] for f in ow.andon(pts2, {}, lm, R2, NOW) if f["rule"] == "silent"}
-    ok(blind in silent2, "2: %s (configured) UNMEASURED past its limit is still silent" % blind, sorted(silent2))
-    pts3 = {k: p for k, p in points.items() if k != blind}
-    silent3 = {f["key"] for f in ow.andon(pts3, {}, lm, R2, NOW) if f["rule"] == "silent"}
-    ok(blind in silent3, "2: %s (configured) no longer reported is still silent" % blind, sorted(silent3))
-
-    # (3) no hand-kept per-key skip left to rot
-    skip = R["silent"]["skip"]
-    ok(not [s for s in skip if s.startswith("tokentalk.")], "3: silent.skip names no tokentalk key by hand", skip)
-
+    ok("tokentalk" not in ow.ORDER and "tokentalk" not in ow.COLLECTORS and "tokentalk" not in ow.FAMILIES,
+       "1: no pass measures a token-talk family")
+    ghosts = ["tokentalk.BENCH.share", "tokentalk.commits.BENCH.share", "tokentalk.role.arbiter.share"]
+    lm = {k: NOW - 30 * HOUR for k in ghosts}
+    flags = [f for f in ow.andon({}, {}, lm, R, NOW) if str(f.get("key")).startswith("tokentalk.")]
+    ok(not flags, "2: its old keys raise no silent or gone flag", flags)
+    ok(not [t for t in R["targets"] if t["key"].startswith("tokentalk.")]
+       and not [k for k in list(R["run"]["keys"]) + list(R["silent"]["per_key"]) if k.startswith("tokentalk.")],
+       "3: the rules name no tokentalk key")
+    ok(ow.tt_regex(R).search("save tokens") is not None, "4: the word list the blind digest reads is still there")
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
