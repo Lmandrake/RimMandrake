@@ -1,0 +1,3 @@
+A testq reader that a selftest drives through a file override (RM_GAME_PAUSE_FILE) never runs the control-store branch: pipeline_admit.game_pause_text_for read 'could not look ... No module named control_snapshot' on the live lane for days, refusing every caller, while its file-backed tests stayed green. Test a live reader once in a subprocess with the caller's own sys.path and no override. Also: Archmagi's ~/rm/dispatch runs only tip-check-verified code (verified_pointer.py show), so a testq fix reaches the lane one tip check after it lands.
+item: RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO
+home: skills/live-debugging-proof-harness
