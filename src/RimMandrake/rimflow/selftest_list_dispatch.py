@@ -1544,6 +1544,7 @@ def t_a_run_now_tick_keeps_the_whole_lane_reading():
                 LD().tick(dict(CFG), True, fx=fx, now=NOW - 100, only=["B"])
                 first = json.load(open(os.path.join(d, "reading.json")))
                 full = LD().tick(dict(CFG), True, fx=fx, now=NOW)
+                base["items"]["B"] = it(home="pipeline:lane", off="pipe off item:B")
                 LD().tick(dict(CFG), True, fx=fx, now=NOW + 60, only=["B", "GONE"])
         on_disk = json.load(open(os.path.join(d, "reading.json")))
     finally:
@@ -1553,8 +1554,11 @@ def t_a_run_now_tick_keeps_the_whole_lane_reading():
             os.environ["RM_LIST_DISPATCH_DIR"] = old_dir
     chk(lambda: first.get("partial") is True and set(first["items"]) == {"B"},
         "a run-now tick with no full reading before it writes a reading marked partial (%s)" % first.get("partial"))
-    chk(lambda: "P" in on_disk["items"] and on_disk["items"]["P"]["decision"] == full["items"]["P"]["decision"],
-        "after a run-now tick the reading still lists the whole lane's rows (%s)" % sorted(on_disk["items"]))
+    chk(lambda: on_disk["items"].get("P") == full["items"]["P"],
+        "after a run-now tick the full tick's unselected P row is preserved")
+    chk(lambda: full["items"]["B"]["decision"] != "off" and on_disk["items"]["B"]["decision"] == "off",
+        "the run-now tick replaces B's old row with its new off decision (%s -> %s)"
+        % (full["items"]["B"]["decision"], on_disk["items"]["B"]["decision"]))
     chk(lambda: on_disk["at"] == NOW and not on_disk.get("partial") and "GONE" not in on_disk["items"],
         "the merged reading keeps the full tick's time and takes no not_found row (at %s, partial %s)"
         % (on_disk.get("at"), on_disk.get("partial")))

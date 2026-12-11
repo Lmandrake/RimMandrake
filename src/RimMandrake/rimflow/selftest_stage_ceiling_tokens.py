@@ -111,6 +111,10 @@ def t_run_records_to_stage_spend():
     over, rid = MD.ceiling_gate(cfg, {}, MOD, "offline_build", got, 12_500_000, "Stage 3", (recs, bad))
     check(over is None and rid == "rel-legacy", "the legacy release lifts the ceiling once", (over, rid),
           (None, "rel-legacy"))
+    consumed = {"releases_used": {rid: {"at": NOW, "stage": "offline_build", "tokens": got, "unit": "rm-released"}}}
+    over, rid = MD.ceiling_gate(cfg, consumed, MOD, "offline_build", got, 12_500_000, "Stage 3", (recs, bad))
+    check(bool(over) and "its release is spent" in over and rid is None,
+          "a consumed legacy release cannot admit a second run past the ceiling", (over, rid), ("spent stop", None))
 
 
 def t_one_rate():

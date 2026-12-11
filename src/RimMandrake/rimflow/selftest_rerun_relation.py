@@ -2763,6 +2763,32 @@ def t_code_home_reads_the_named_folders():
         tr.close()
 
 
+def _blob_parse_process():
+    root, rows, tests = json.load(sys.stdin)
+    counts = dict.fromkeys(("syms", "imports", "cs"), 0)
+
+    def counted(kind, parse):
+        def run(text):
+            counts[kind] += 1
+            return parse(text)
+        return run
+
+    with _disk(), patch.object(RR, "py_symbols", counted("syms", RR.py_symbols)), \
+            patch.object(RR, "py_imports", counted("imports", RR.py_imports)), \
+            patch.object(RR, "cs_units", counted("cs", RR.cs_units)):
+        answer = RR.relate(root, MOD, tests, rows)
+    print(json.dumps({"answer": answer, "counts": counts}))
+
+
+def _blob_parse_in_child(tr, rows, tests):
+    proc = subprocess.run([sys.executable, "-c", "from selftest_rerun_relation import _blob_parse_process; "
+                           "_blob_parse_process()"], cwd=HERE, input=json.dumps([tr.root, rows, tests]),
+                          capture_output=True, text=True, timeout=time_budget.CALL_S)
+    if proc.returncode:
+        raise RuntimeError("blob parse subprocess failed (%d): %s" % (proc.returncode, proc.stderr.strip()))
+    return json.loads(proc.stdout)
+
+
 def t_blob_parses_are_kept_across_processes():
     """Each content-addressed parse (py_symbols, py_imports, cs_units) of a mod git blob is kept in
     .git/rm_relate_blobs/ across processes, so when a commit edits one file of the mod and the whole-answer cache misses,
@@ -2797,43 +2823,21 @@ def t_blob_parses_are_kept_across_processes():
                 "sc_b_0": {"mod_sha": c0}, "sc_b_1": {"mod_sha": c1}}
 
         with _disk():
-            # Process 1: cold populate of blob parses + whole-answer cache
-            first, computed1 = _kept_answer(tr, rows, tests)
+            first = _blob_parse_in_child(tr, rows, tests)
             ok(name + ": first process computes and matches fresh answer",
-               computed1 and first == _fresh_answer(tr, rows, tests))
+               all(first["counts"].values()) and first["answer"] == _fresh_answer(tr, rows, tests), first["counts"])
 
-            # Commit a new edit to validation.py so whole-answer cache MISSES, while all old blobs stay identical
+            # Change one blob so the fresh interpreter cannot answer from the whole-relation cache.
             tr.edit(P + "/validation.py", "return x * 3", "return x * 4")
             tr.commit("c3 validation edit")
-
-            counts = {"syms": 0, "imports": 0, "cs": 0}
-            real_ps, real_pi, real_cu = RR.py_symbols, RR.py_imports, RR.cs_units
-
-            def w_ps(t):
-                counts["syms"] += 1
-                return real_ps(t)
-
-            def w_pi(t):
-                counts["imports"] += 1
-                return real_pi(t)
-
-            def w_cu(t):
-                counts["cs"] += 1
-                return real_cu(t)
-
-            RR.py_symbols, RR.py_imports, RR.cs_units = w_ps, w_pi, w_cu
-            try:
-                second, computed2 = _kept_answer(tr, rows, tests)
-            finally:
-                RR.py_symbols, RR.py_imports, RR.cs_units = real_ps, real_pi, real_cu
-
+            second = _blob_parse_in_child(tr, rows, tests)
             fresh2 = _fresh_answer(tr, rows, tests)
-            ok(name + ": after a mod edit misses whole-answer cache, second process parses only the 1 new Python blob and 0 C# blobs",
-               computed2 and counts["syms"] == 1 and counts["imports"] == 1 and counts["cs"] == 0,
-               {"computed": computed2, "counts": counts})
+            ok(name + ": second process parses only the new Python blob and no C# blobs",
+               second["counts"] == {"syms": 1, "imports": 1, "cs": 0}, second["counts"])
             ok(name + ": answer from kept blob parses equals fresh uncached answer",
-               second == fresh2, (second["rows"], fresh2["rows"]))
+               second["answer"] == fresh2, (second["answer"]["rows"], fresh2["rows"]))
 
+            real_ps = RR.py_symbols
             # An unrelated commit outside the mod must still hit whole-answer cache (proves Git.reads was recorded on blob cache hits)
             tr.write("elsewhere/other.txt", "outside\n")
             head_out = tr.commit("unrelated after blob hit")

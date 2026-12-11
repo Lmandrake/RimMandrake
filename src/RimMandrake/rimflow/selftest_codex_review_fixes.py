@@ -31,7 +31,8 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_codex_review_fixes_")
@@ -174,24 +175,59 @@ def lock():  # RIMMANDRAKE_LOCK_DISPATCH_STATE_CLEAR_LOST_TICK_WRITES
     p = os.path.join(d, "state.json")
     with open(p, "w", encoding="utf-8") as f:
         json.dump({"mods": {"A": {"stopped": {"why": "run u ended"}}}}, f)
-    lk = getattr(MD, "STATE_LOCK", "state.lock")
-    fh = open(os.path.join(d, lk), "a+")
-    fcntl.flock(fh, fcntl.LOCK_EX)
-    out = {}
-    t = threading.Thread(target=lambda: out.setdefault("rc", MD.main(["clear", "A", "--why", "selftest"])))
-    t.start()
-    time.sleep(0.6)
-    with open(p, encoding="utf-8") as f:
-        during = json.load(f)
-    fcntl.flock(fh, fcntl.LOCK_UN)
-    fh.close()
-    t.join(10)
-    with open(p, encoding="utf-8") as f:
-        after = json.load(f)
-    check("stopped" in during["mods"]["A"] and "stopped" not in after["mods"]["A"] and out.get("rc") == 0,
-          "lock: clear waits for the held state lock, then clears (during %s, after %s)" % (
-              sorted(during["mods"]["A"]), sorted(after["mods"]["A"])))
+    after_read, resume = threading.Event(), threading.Event()
+    real_read = MD.read_state
 
+    def pause_tick_read(path):
+        st = real_read(path)
+        if threading.current_thread().name.startswith("lock_tick"):
+            st["ticked"] = True
+            after_read.set()
+            if not resume.wait(10):
+                raise RuntimeError("test did not release the tick")
+        return st
+
+    cfg = dict(CFG, enabled=False, advancing=[])
+    fx = {"autonomy": False, "facts": lambda: {}, "account": lambda: (True, "test"),
+          "clone": lambda: (0, 0), "clone_head": lambda: None, "game_locks": lambda: [],
+          "convergence": lambda *a: None, "page_trigger": lambda: None, "code": lambda: None}
+    with patch.dict(os.environ, RM_CONTROL_DB=os.path.join(TMP, "lock-control.db"),
+                    RM_OWNER_HOLD_FILE=os.path.join(TMP, "lock-holds.json")), \
+            patch.object(MD, "read_state", pause_tick_read), patch.object(MD, "load_cfg", return_value=cfg), \
+            ThreadPoolExecutor(max_workers=1, thread_name_prefix="lock_tick") as ticker, \
+            ThreadPoolExecutor(max_workers=1) as clearer:
+        tick = ticker.submit(MD.tick, TMP, cfg, True, fx=fx, now=1000.0)
+        try:
+            if not after_read.wait(10):
+                if tick.done():
+                    tick.result()
+                raise RuntimeError("tick did not reach its state read")
+            with open(os.path.join(d, MD.STATE_LOCK), "a+") as probe:
+                try:
+                    fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    held = False
+                except BlockingIOError:
+                    held = True
+            clear = clearer.submit(MD.main, ["clear", "A", "--why", "selftest"])
+            if not held:
+                # With the fault planted, finish clear first so the tick overwrites it.
+                clear.result(timeout=10)
+                cleared_early = True
+            else:
+                try:
+                    clear.result(timeout=0.6)
+                    cleared_early = True
+                except TimeoutError:
+                    cleared_early = False
+        finally:
+            resume.set()
+        tick.result(timeout=10)
+        rc = clear.result(timeout=10)
+    after = real_read(p)
+    a = after["mods"]["A"]
+    check(held and not cleared_early and rc == 0 and after.get("ticked") is True and "stopped" not in a
+          and (a.get("cleared") or [{}])[-1].get("why") == "selftest",
+          "lock: clear and the applied tick both keep their writes (%s)" % after)
 
 @case
 def unreadable():  # RIMMANDRAKE_REFUSE_UNREADABLE_DISPATCH_STATE_RESET_STOPS

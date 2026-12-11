@@ -457,8 +457,15 @@ def t_an_incomplete_card_look_stays_unmeasured():
                 lambda argv, **k: subprocess.CompletedProcess(argv, 143, stdout="", stderr="killed"))
             bounded_crash(["claude", "-p", "--model", "opus"])
             bounded_crash.finalize_spend()
+        u_running = "rm-card-look-ignition-1-aaaa22223333"
+        verdicts.append(dict(verdicts[-1], unit=u_running, look_id="LOOK-Ignition-blind_round-1-888888"))
+        with open(os.path.join(store, u_running + ".spend.json"), "w", encoding="utf-8") as fh:
+            json.dump({"unit": u_running, "mod": "Ignition", "kind": "blind_round", "token_unit": "weighted_v2",
+                       "tokens": 500_000, "processes": 1, "unmeasured": False, "complete": False}, fh)
         f = _gather_with_verdicts("Ignition", verdicts, look_store_dir=store, arrived={"blind_challenge": IGN_ARRIVED})
-        units_all = (u_repairs, u_failed_fix, u_empty, u_partial, u_crash)
+        check(u_running not in f["run_tokens"],
+              "an-incomplete-card-look-stays-unmeasured: a sealed PASS cannot replace an in-progress unit's spend")
+        units_all = (u_repairs, u_failed_fix, u_empty, u_partial, u_crash, u_running)
         book = [{"cycle": 1, "visit_id": "0.2.0#1", "at": IGN_ARRIVED + 100 + i, "program_look": True,
                  "unit": u, "cap_tokens": 50_000_000}
                 for i, u in enumerate(units_all)]

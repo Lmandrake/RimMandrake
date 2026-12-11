@@ -138,11 +138,15 @@ def t_a_stage_past_the_ceiling_still_stops():
           "that reservation stops the next run and names its release", over, "a stop with its release")
 
 
+TESTS = (t_a_run_that_never_started_spends_nothing, t_a_stage_past_the_ceiling_still_stops)
 ONLY = set(sys.argv[sys.argv.index("--only") + 1:]) if "--only" in sys.argv else None
-for name, fn in (("t_a_run_that_never_started_spends_nothing", t_a_run_that_never_started_spends_nothing),
-                 ("t_a_stage_past_the_ceiling_still_stops", t_a_stage_past_the_ceiling_still_stops)):
-    if ONLY is None or name in ONLY:
-        guarded(name, fn)
+if ONLY is not None:
+    unknown = ONLY - {fn.__name__ for fn in TESTS}
+    if not ONLY or unknown:
+        sys.exit("--only requires known test names%s" % (": " + ", ".join(sorted(unknown)) if unknown else ""))
+for fn in TESTS:
+    if ONLY is None or fn.__name__ in ONLY:
+        guarded(fn.__name__, fn)
 print("%d case(s) read, %d failed" % (CASES[0], len(FAILS)))
 if FAILS:
     print("FAILED: %d" % len(FAILS))

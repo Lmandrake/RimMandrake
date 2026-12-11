@@ -168,12 +168,21 @@ def t_could_not_look_launches_nothing():
 
 
 def main(argv):
+    tests = (t_a_ticket_homed_off_the_mod_holds_no_stage_of_it, t_the_mods_own_work_still_holds_its_next_run,
+             t_could_not_look_launches_nothing)
     only = argv[argv.index("--only") + 1:] if "--only" in argv else None
-    for t in (t_a_ticket_homed_off_the_mod_holds_no_stage_of_it, t_the_mods_own_work_still_holds_its_next_run,
-              t_could_not_look_launches_nothing):
-        if only is None or t.__name__ in only:
-            t()
-    shutil.rmtree(TMP, ignore_errors=True)
+    try:
+        if only is not None:
+            unknown = set(only) - {t.__name__ for t in tests}
+            if not only or unknown:
+                print("--only requires known test names%s" % (": " + ", ".join(sorted(unknown)) if unknown else ""),
+                      file=sys.stderr)
+                return 2
+        for t in tests:
+            if only is None or t.__name__ in only:
+                t()
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
     print("%s selftest_road_back_holds_own_work: %d failing check(s)" % ("PASS" if not FAILS else "FAILED", len(FAILS)))
     return 0 if not FAILS else 1
 
