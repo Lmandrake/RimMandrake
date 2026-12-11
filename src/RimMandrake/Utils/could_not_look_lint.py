@@ -85,9 +85,9 @@ def _walk(node, scope, out):
         where = ".".join(scope) or "<module>"
         if isinstance(n, ast.BoolOp) and isinstance(n.op, ast.Or) and _empty(n.values[-1]) \
                 and any(_read_call(v) for v in n.values[:-1]):
-            out.add((n.lineno, where, "or-empty"))
+            out[n] = (n.lineno, where, "or-empty")
         if isinstance(n, ast.ExceptHandler):
-            out.update((r.lineno, where, "except-returns-empty") for r in _returns(n.body)
+            out.update((r, (r.lineno, where, "except-returns-empty")) for r in _returns(n.body)
                        if r.value is not None and _empty(r.value))
         _walk(n, scope, out)
 
@@ -96,9 +96,9 @@ def places_in(path):
     """-> sorted [(line, scope, shape)] in one file. Raises SyntaxError/OSError/ValueError when it cannot be read."""
     with open(path, encoding="utf-8") as fh:
         tree = ast.parse(fh.read(), filename=path)
-    out = set()
+    out = {}  # AST nodes distinguish hits on one line and deduplicate returns under nested handlers.
     _walk(tree, [], out)
-    return sorted(out)
+    return sorted(out.values())
 
 
 def pipeline_py(repo=REPO):

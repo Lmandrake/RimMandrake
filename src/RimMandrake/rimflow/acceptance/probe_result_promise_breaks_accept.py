@@ -8,7 +8,7 @@ unbroken copy must pass every named test, else a test that always fails would re
   exit 0  PASS: every break rejected by its named test
   exit 1  FAIL: a break slipped past (its named test passed), each named
   exit 3  COULD NOT LOOK: a break no longer matches its file exactly once, or the unbroken copy fails a named test
-          (cause named); not a verdict about the tests
+          (cause named), or --only is empty or names an unknown promise
 
 `--only <promise> ...` runs those promises alone."""
 import os
@@ -72,7 +72,16 @@ def fresh_tree():
 
 def main(argv):
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
-    names = [p for p in B.promises(PAGE) if only is None or p in only]
+    promises = list(B.promises(PAGE))
+    if only is not None:
+        unknown = only.difference(promises)
+        if not only:
+            print("COULD NOT LOOK: --only requires at least one promise")
+            return 3
+        if unknown:
+            print("COULD NOT LOOK: unknown promise(s) %s" % ", ".join(sorted(unknown)))
+            return 3
+    names = [p for p in promises if only is None or p in only]
     missing = [p for p in names if p not in BREAKS]
     if missing:
         print("COULD NOT LOOK: no break written for promise(s) %s" % ", ".join(missing))

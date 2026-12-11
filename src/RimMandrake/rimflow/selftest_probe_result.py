@@ -178,6 +178,9 @@ def t_lint_allowlist_is_counted():
     allow(1)
     rc, out = lint(two, "--allowlist", al, name="count.py")
     check(rc == 1 and flagged(out, "count.py") == [3], "a hit beyond its count is red", (rc, out))
+    same_line = "def a(): return (f() or [], g() or [])\n"
+    rc, out = lint(same_line, "--allowlist", al, name="count.py")
+    check(rc == 1 and flagged(out, "count.py") == [1], "two hits on one line count separately", (rc, out))
     allow(2)
     rc, out = lint(two, "--allowlist", al, name="count.py")
     check(rc == 0, "within its count it is green", (rc, out))
