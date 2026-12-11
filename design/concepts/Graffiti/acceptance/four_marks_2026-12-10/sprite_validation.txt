@@ -1,0 +1,110 @@
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference design/concepts/Graffiti/acceptance/four_marks_2026-12-10/originals/warn_2.png --candidate src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_WarningGlyph/warn_2.png
+warn_2.png
+  canvas    307x256   aspect 1.199
+  alpha     yes
+  coverage  51.2%   solid px 40,235
+  subject   306x255 at (1,0)  aspect 1.200
+  centroid  (152,114)
+  alpha mix clear 45.42% | fringe 3.39% | mid 22.63% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: right, top
+  sha256    fbf255b441aafc82
+
+warn_2.png
+  canvas    307x256   aspect 1.199
+  alpha     yes
+  coverage  49.2%   solid px 38,658
+  subject   298x252 at (4,1)  aspect 1.183
+  centroid  (148,108)
+  alpha mix clear 46.10% | fringe 4.71% | mid 3.27% | solid 1.28%
+  corners   [0, 0, 0, 0]
+  sha256    eebb01a638bc1e4b
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+
+WARN   4.71% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+EXIT: 0
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference design/concepts/Graffiti/acceptance/four_marks_2026-12-10/originals/paste_flyer_0.png --candidate src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_0.png
+paste_flyer_0.png
+  canvas    281x256   aspect 1.098
+  alpha     yes
+  coverage  59.3%   solid px 42,646
+  subject   278x252 at (1,2)  aspect 1.103
+  centroid  (129,125)
+  alpha mix clear 37.94% | fringe 2.78% | mid 36.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    0cc7c810de64fb10
+
+paste_flyer_0.png
+  canvas    281x256   aspect 1.098
+  alpha     yes
+  coverage  76.1%   solid px 54,779
+  subject   277x254 at (2,1)  aspect 1.091
+  centroid  (136,128)
+  alpha mix clear 21.59% | fringe 2.26% | mid 1.55% | solid 1.09%
+  corners   [0, 0, 0, 0]
+  sha256    bac00e3774dddbc8
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+
+WARN   2.26% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 128% of the reference's area - the subject gained material.
+
+EXIT: 0
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference design/concepts/Graffiti/acceptance/four_marks_2026-12-10/originals/paste_flyer_1.png --candidate src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_1.png
+paste_flyer_1.png
+  canvas    281x256   aspect 1.098
+  alpha     yes
+  coverage  59.8%   solid px 43,049
+  subject   276x253 at (2,2)  aspect 1.091
+  centroid  (140,127)
+  alpha mix clear 38.77% | fringe 1.38% | mid 26.24% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    41876bd60340a674
+
+paste_flyer_1.png
+  canvas    281x256   aspect 1.098
+  alpha     yes
+  coverage  72.5%   solid px 52,176
+  subject   277x253 at (2,2)  aspect 1.095
+  centroid  (138,132)
+  alpha mix clear 25.10% | fringe 2.37% | mid 1.57% | solid 1.15%
+  corners   [0, 0, 0, 0]
+  sha256    43e3dceaf18218d9
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+
+WARN   2.37% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 121% of the reference's area - the subject gained material.
+
+EXIT: 0
+COMMAND: python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference design/concepts/Graffiti/acceptance/four_marks_2026-12-10/originals/guilty_0.png --candidate src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Glyph_Guilty/guilty_0.png
+guilty_0.png
+  canvas    320x256   aspect 1.250
+  alpha     yes
+  coverage  49.2%   solid px 40,292
+  subject   320x256 at (0,0)  aspect 1.250
+  centroid  (129,131)
+  alpha mix clear 47.03% | fringe 3.79% | mid 22.94% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    9f4c202d3ec606f8
+
+guilty_0.png
+  canvas    320x256   aspect 1.250
+  alpha     yes
+  coverage  57.8%   solid px 47,345
+  subject   306x256 at (7,0)  aspect 1.195
+  centroid  (145,131)
+  alpha mix clear 38.46% | fringe 3.75% | mid 2.90% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, top
+  sha256    b2fac0daf1cbea25
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+
+WARN   3.75% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 118% of the reference's area - the subject gained material.
+
+EXIT: 0

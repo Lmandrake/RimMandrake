@@ -1,0 +1,1 @@
+{"at": "2026-12-11T01:03:48Z", "decision_seal": "f7c4adf44c5caaf831fadf921b5578ba8e0440875d9e7d6e08797d47a72b57a9", "paths": ["src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py", "src/RimMandrake/Graffiti/stage_gallery_look.py"], "repair_commit": "cd01892e1026cfd084d01f291cce2be0cd81344d", "seal_sha256": "fe33f17120459816f25b11345c5663aeb7991fa5211c531a7256b2bba29aefd8"}

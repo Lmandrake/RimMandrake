@@ -1,0 +1,15 @@
+{
+  "name": "warn",
+  "prompt": "Use case: precise-object-edit. Edit target: the attached existing RimWorld graffiti skull texture. Preserve this exact tilted broad skull design, eye positions, rough chalk-white hand-painted surface, dangling paint drips, dark chipped areas, and wide horizontal composition. Redraw its main features as bold simple shapes which remain immediately recognizable as a skull at 64 pixels high: two large separate dark eye sockets, clear nose hole, readable jaw and teeth. Simplify mottled shading into broad light masses, keeping hand-drawn punk graffiti character. The ground is genuinely transparent, including the eye holes and space outside the paint. Image is only the painted mark, flat frontal wall decal, unlit and unshadowed. Keep the subject inside the original canvas with a thin transparent margin. All lettering absent.",
+  "raw": "/home/mandrake/.codex/generated_images/01a26297-bff1-7c92-bcf4-8348294b9b14/exec-a522c6db-d609-4d74-9d48-8e43817171d3.png",
+  "engine": "built-in image_gen",
+  "mode": "edit",
+  "transparent_background": true,
+  "original_sha256": "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780",
+  "candidate_sha256": "60e3e8cde366fc2fe369b0b02d9f6b020a95971b79d6f5fdc9e0c05b9655683f",
+  "canvas": [
+    307,
+    256
+  ],
+  "comparison": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+}

@@ -1,0 +1,197 @@
+{
+  "command": [
+    "python3",
+    "src/RimMandrake/Utils/art/art.py",
+    "correct-keep",
+    "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780",
+    "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017",
+    "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e",
+    "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a",
+    "--per-ruling",
+    "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+    "--why",
+    "The four Graffiti installs of 2026-11-08 incorrectly recorded a Conductor ruling alone as owner keeps. The owner commissioned RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM; correct the false provenance so independently judged redraws use mechanical art install without claiming any owner selection."
+  ],
+  "before": {
+    "warn_2.png": [
+      {
+        "by": "owner",
+        "id": "aaf61476af7efacf0bee",
+        "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "seat": "BENCH",
+        "subject_key": "",
+        "target": {
+          "sha": "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780"
+        },
+        "trust": "ruled",
+        "ts": "2026-11-08T06:12:35-0800",
+        "type": "ruling",
+        "verdict": "keep",
+        "via": "art install (per ruling)"
+      }
+    ],
+    "paste_flyer_1.png": [
+      {
+        "by": "owner",
+        "id": "cf349d121607fceea2ee",
+        "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "seat": "BENCH",
+        "subject_key": "",
+        "target": {
+          "sha": "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017"
+        },
+        "trust": "ruled",
+        "ts": "2026-11-08T06:11:26-0800",
+        "type": "ruling",
+        "verdict": "keep",
+        "via": "art install (per ruling)"
+      }
+    ],
+    "paste_flyer_0.png": [
+      {
+        "by": "owner",
+        "id": "87ef6d81f806834dce2f",
+        "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "seat": "BENCH",
+        "subject_key": "",
+        "target": {
+          "sha": "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e"
+        },
+        "trust": "ruled",
+        "ts": "2026-11-08T06:11:25-0800",
+        "type": "ruling",
+        "verdict": "keep",
+        "via": "art install (per ruling)"
+      }
+    ],
+    "guilty_0.png": [
+      {
+        "by": "owner",
+        "id": "35bbfb936c65a79591a4",
+        "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+        "seat": "BENCH",
+        "subject_key": "",
+        "target": {
+          "sha": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a"
+        },
+        "trust": "ruled",
+        "ts": "2026-11-08T06:10:53-0800",
+        "type": "ruling",
+        "verdict": "keep",
+        "via": "art install (per ruling)"
+      }
+    ]
+  },
+  "after": {
+    "warn_2.png": [],
+    "paste_flyer_1.png": [],
+    "paste_flyer_0.png": [],
+    "guilty_0.png": []
+  },
+  "records": [
+    {
+      "status": "recorded",
+      "sha": "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780",
+      "events": [
+        {
+          "type": "ruling",
+          "id": "f79012b2550e21efcf63",
+          "target": {
+            "sha": "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780"
+          },
+          "verdict": "release",
+          "releases": "aaf61476af7efacf0bee",
+          "by": "conductor",
+          "trust": "ruled",
+          "via": "art correct-keep",
+          "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+          "why": "The four Graffiti installs of 2026-11-08 incorrectly recorded a Conductor ruling alone as owner keeps. The owner commissioned RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM; correct the false provenance so independently judged redraws use mechanical art install without claiming any owner selection.",
+          "was": {
+            "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+          },
+          "subject_key": "",
+          "ts": "2026-12-10T17:01:49-0800",
+          "seat": "BENCH"
+        }
+      ]
+    },
+    {
+      "status": "recorded",
+      "sha": "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017",
+      "events": [
+        {
+          "type": "ruling",
+          "id": "7db3a224a56f66f470cb",
+          "target": {
+            "sha": "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017"
+          },
+          "verdict": "release",
+          "releases": "cf349d121607fceea2ee",
+          "by": "conductor",
+          "trust": "ruled",
+          "via": "art correct-keep",
+          "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+          "why": "The four Graffiti installs of 2026-11-08 incorrectly recorded a Conductor ruling alone as owner keeps. The owner commissioned RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM; correct the false provenance so independently judged redraws use mechanical art install without claiming any owner selection.",
+          "was": {
+            "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+          },
+          "subject_key": "",
+          "ts": "2026-12-10T17:01:49-0800",
+          "seat": "BENCH"
+        }
+      ]
+    },
+    {
+      "status": "recorded",
+      "sha": "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e",
+      "events": [
+        {
+          "type": "ruling",
+          "id": "8e6eae3ce8b07c0b1abd",
+          "target": {
+            "sha": "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e"
+          },
+          "verdict": "release",
+          "releases": "87ef6d81f806834dce2f",
+          "by": "conductor",
+          "trust": "ruled",
+          "via": "art correct-keep",
+          "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+          "why": "The four Graffiti installs of 2026-11-08 incorrectly recorded a Conductor ruling alone as owner keeps. The owner commissioned RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM; correct the false provenance so independently judged redraws use mechanical art install without claiming any owner selection.",
+          "was": {
+            "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+          },
+          "subject_key": "",
+          "ts": "2026-12-10T17:01:49-0800",
+          "seat": "BENCH"
+        }
+      ]
+    },
+    {
+      "status": "recorded",
+      "sha": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a",
+      "events": [
+        {
+          "type": "ruling",
+          "id": "a5d20fa8fe0e90cfc2d5",
+          "target": {
+            "sha": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a"
+          },
+          "verdict": "release",
+          "releases": "35bbfb936c65a79591a4",
+          "by": "conductor",
+          "trust": "ruled",
+          "via": "art correct-keep",
+          "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+          "why": "The four Graffiti installs of 2026-11-08 incorrectly recorded a Conductor ruling alone as owner keeps. The owner commissioned RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM; correct the false provenance so independently judged redraws use mechanical art install without claiming any owner selection.",
+          "was": {
+            "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM"
+          },
+          "subject_key": "",
+          "ts": "2026-12-10T17:01:49-0800",
+          "seat": "BENCH"
+        }
+      ]
+    }
+  ]
+}

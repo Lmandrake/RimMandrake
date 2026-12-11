@@ -1,0 +1,25 @@
+guilty_0.png
+  canvas    320x256   aspect 1.250
+  alpha     yes
+  coverage  49.2%   solid px 40,292
+  subject   320x256 at (0,0)  aspect 1.250
+  centroid  (129,131)
+  alpha mix clear 47.03% | fringe 3.79% | mid 22.94% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, left, right, top
+  sha256    9f4c202d3ec606f8
+
+guilty_0.png
+  canvas    320x256   aspect 1.250
+  alpha     yes
+  coverage  57.8%   solid px 47,345
+  subject   306x256 at (7,0)  aspect 1.195
+  centroid  (145,131)
+  alpha mix clear 38.46% | fringe 3.75% | mid 2.90% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  touches   canvas edge: bottom, top
+  sha256    b2fac0daf1cbea25
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   3.75% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   covers 118% of the reference's area - the subject gained material.

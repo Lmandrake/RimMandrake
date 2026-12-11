@@ -1,0 +1,144 @@
+RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM: sigil staging evidence
+RED FIRST on pre-change stage_gallery_look.py
+test_colony_believer_paints_every_sigil (staging_test.GallerySigilStaging.test_colony_believer_paints_every_sigil) ... FAIL
+test_no_colony_believer_refuses_the_look (staging_test.GallerySigilStaging.test_no_colony_believer_refuses_the_look) ... FAIL
+test_other_variants_dirt_and_page_layout_stay (staging_test.GallerySigilStaging.test_other_variants_dirt_and_page_layout_stay) ... ok
+test_readback_with_missing_ideo_refuses_the_look (staging_test.GallerySigilStaging.test_readback_with_missing_ideo_refuses_the_look) ... FAIL
+
+======================================================================
+FAIL: test_colony_believer_paints_every_sigil (staging_test.GallerySigilStaging.test_colony_believer_paints_every_sigil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py", line 78, in test_colony_believer_paints_every_sigil
+    self.assertTrue(all(t["values"]["maker"] == "Human900" and
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        t["values"]["makerIdeo"] == "Colony faith" for t in sigils), sigils)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [{'defName': 'RM_Graffiti_IdeoSigil', 'id': 'RM_Graffiti_IdeoSigil54', 'x': 117, 'z': 20, 'values': {'maker': None, 'makerIdeo': None}}, {'defName': 'RM_Graffiti_IdeoSigil_DripFrame', 'id': 'RM_Graffiti_IdeoSigil_DripFrame55', 'x': 121, 'z': 20, 'values': {'maker': None, 'makerIdeo': None}}, {'defName': 'RM_Graffiti_IdeoSigil_StencilBox', 'id': 'RM_Graffiti_IdeoSigil_StencilBox56', 'x': 125, 'z': 20, 'values': {'maker': None, 'makerIdeo': None}}]
+
+======================================================================
+FAIL: test_no_colony_believer_refuses_the_look (staging_test.GallerySigilStaging.test_no_colony_believer_refuses_the_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py", line 83, in test_no_colony_believer_refuses_the_look
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : STAGED 6 copies of 4 defs; pages [[104, 18, 41, 4]]
+
+
+======================================================================
+FAIL: test_readback_with_missing_ideo_refuses_the_look (staging_test.GallerySigilStaging.test_readback_with_missing_ideo_refuses_the_look)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py", line 88, in test_readback_with_missing_ideo_refuses_the_look
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : STAGED 6 copies of 4 defs; pages [[104, 18, 41, 4]]
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=3)
+
+COMMAND: python3 src/RimMandrake/Graffiti/selftest_gallery_sigil_staging.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+exit=0
+
+COMMAND: python3 src/RimMandrake/Graffiti/selftest_graffiti_play_zoom.py
+PASS  S1 every judged Graffiti shot passes ppc=PLAY_PPC (12 shots)
+PASS  S1 PLAY_PPC is 64 px per cell +/- 5% (got 64)
+PASS  S2 probe first (no rootSize), then the shot at rootSize K/64 = 7.39
+PASS  S2 the closeup PNG measures 64 px per cell (1410x192 for 22x3)
+PASS  S2 a calibrated context takes ONE call per shot (no second probe)
+PASS  S3 the gallery page is shot in >= 2 bands, each fully inside one screen (2 bands)
+PASS  S3 bands tile the padded rect exactly (z 89..114, no gap, no overlap)
+PASS  S3 ONE stitched image of 24x26 cells at 64 px (1538x1666)
+PASS  S3 the top of the stitched image is the highest-z band
+PASS  S4 mutant camera ignoring rootSize -> UNMEASURED, never a 20-px image
+PASS  S5 fullyVisible false -> UNMEASURED
+PASS  S5 a 44-cell rect is shot in >= 2 columns, each inside one screen, no gap and no overlap
+PASS  S5 ONE stitched image of 44x7 cells at 64 px (2814x448)
+PASS  S5 stitch lays a row left to right
+PASS  S6 Suite.screenshot(ppc=64) records the play-zoom path
+PASS  S6 without ppc no rootSize is sent (unchanged behaviour)
+PASS  S7 the live rootSize-24 reply calibrates (19.7 px per cell)
+PASS  S7 it predicts the live rootSize-7.35 shot: 64.5 vs measured 64.2 px per cell
+PASS  S7 a 22x26 gallery page needs >= 2 bands at the live screen (15.7 cells tall at 64 px)
+selftest graffiti play zoom: PASS (0 failure(s))
+exit=0
+
+COMMAND: python3 src/RimMandrake/Graffiti/selftest_graffiti_static_args.py
+PASS  A1 a probe called with no argument still binds its one string
+PASS  A2 a caller's argument reaches the probe unchanged
+PASS  A3 order completion with existing plain tag
+PASS  A3 order completion with existing mockery
+PASS  A3 order completion with new plain tag
+PASS  A3 order completion with new mockery beside the existing tag
+selftest graffiti static args: PASS (0 failure(s))
+exit=0
+
+BUILD: python3 src/RimMandrake/Utils/winbuild.py Graffiti
+Build succeeded: 45 warnings, 0 errors; BUILT src/RimMandrake/Graffiti/Assemblies/RimMandrakeGraffiti.dll
+# project: RimMandrake/Graffiti/Source/Graffiti.csproj
+# dll: 3675151a3485802c050fd8326941c1a81e575f5a95fe93718e3ad84be39bc83f
+084b169fbde97bb44143253bd2f112a11110585840dac960366d56a79fee370d GraffitiJobUtility.cs
+114090ebc36adc66f4cca84af2312d3a40d0678e26febdf076a3fc3b547db5d9 Kernel/RM_GraffitiKernel.cs
+116ed1b80ec1e4250ba043500d8378ce93317483c053b69d8299186a1bf77155 RMGraffitiDefOf.cs
+12032f904979bbbc43b20f8981e742639bbbc138c11f7cb93cd58fe09a4881f0 GraffitiPool.cs
+15211cecac208abb82650e52a464a13511de40190fe85deab34e5202aa51f601 Filth_Mark.cs
+2508d35c157b761249e4475a6009ee7d69ae72ab7343ea9c2aad7ef0dc67fff4 WallPlane.cs
+28477b7ceeeb7e1b65406a88160919447409e41d26891b1278de9f9e3dd5f37e ../../_Shared/SettingsKit/SettingsKitCore.cs
+2f6e58bc70bf36385615af418119a6a2b6dad74fc06c31e91d20621f058ce0d4 ThoughtDescriptionPatch.cs
+3b4c66549316b8a54b2ce4b44e1988dc3494f6f4d2f8afa92a9efa7791dc8809 WallLossPatch.cs
+3d757502150bf0ef9403bd5916c7642ceca08b144a217e905a486db40792572a MentalState_GraffitiSpree.cs
+47dac26c5155b14690fbcc71c69106d121dd87fb69e0052545ba10a8a9c45cbb WallInspectPatch.cs
+48ee85278f9629908e2f0cf010f8ead5aaaf3e05f3f45d803773f888e444b5ae JobDriver_PaintGraffiti.cs
+4dcf5d490142662166d6538fb3b074e39fb448b2d9ba99309852d19f94f7c034 Designator_ScrubGraffiti.cs
+52350988416eba7f241ddd95a7760eca33fc5bd7e14304aa8d7d5bc0afc9ddb9 GraffitiCompulsiveClean.cs
+5ead42782840dac6a6ad501d6e4cdeeb5d47b395e15f3c9d984cba944cee2e4e RaidExitTagger.cs
+5fb6e0ba1aaff19957997176424b202db09cf797f6f5b6f757ae7508d7a5a7ca RM_GraffitiSocialProof_Bundle.cs
+610a27b7f2b6eacf1c0308f8188cdea3b4cad38ed8c5336725509a288541844b JoyGiver_PaintGraffiti.cs
+6328af542d40a27359233537d5069e8d7b266c0916b461b49cb2be10b9a331b6 ThoughtWorker_ViewedGraffitiMark.cs
+6f00c4b898cf0e0aa1ba0480cbe2863412c5516cf195191c26bf7b8f40eef2c9 RM_GraffitiProof.cs
+7d635e3af318c4e1aed7a0cc36161746dc1aec2d6ec1c3b6b929c84969b75081 GraffitiCategory.cs
+81b92e2d4148f09392087af62a27939f0de3abc5d5096cbdc1825e4b5f50629d JobDrivers_AnswerMark.cs
+8cbb83e747c3a28acbd4beb6af4b65dd009a9cb7bcf222b36f3de971f82837ff RM_GraffitiProof_Bundle.cs
+95c2a56e0e2526bcf63028f6607b8dbd5a45a05bf870fc22592bcea6468dbd81 RM_GraffitiStage.cs
+9b55733435a96bd44e95590a192bb256ebba38d69a23a7ff106ef95898e8a7ee AutoCleanProtection.cs
+9f61d094f0858c72532d8a68198fe0aae0137e173ba30cb5f987119e9d4ded5e GraffitiTemperament.cs
+a484b49bd485f5f1b1c320b37f65f3d73f5290ed13c7dfc2a7dfba316db6af58 GraffitiSocial.cs
+ad72e93af65dd6e467af389a13b37b76f85b2470a8d5c8ca3d8110bdaa314eec WorkGiver_ScrubGraffitiDesignated.cs
+b256f2eecf8bba84cc6810e94727a00aaca9def14070c66ff0794b848c312c3c RM_GraffitiSocialProof.cs
+b274228c40702c22cf6f07b360ec8ca111c6512870ed57bf563dce57e5355e23 RM_GraffitiMod.cs
+b41857150791169650ee2f1eb3836ce3e7f6a224bd2915646d87020476f3d62e BreachBiasHook.cs
+b637fa7991fd501d325f99264f4f2683ac280bc95dbc89842b086cee5edc0bfb MapComponent_GraffitiOrders.cs
+cad2b5614cbe50d9b5a2fcfc41ff4693ac9be8cdeb59a4941892188f8b06ece5 StatPart_GraffitiCraft.cs
+d18808cbd5f1eb8f8698d480b459be6f6bce44d3c38d65d0aae9e24100dfc47d ModExtension_Graffiti.cs
+d1fcefe4c044fb6e93db3b093f712fa1754f6ef3d0b3caf04efcd968ed9462c7 RaiderPressure.cs
+d6ec4adcaa1ab98bad5a13ce3de55647b8dfa863cfb759407b099a4ad0c0f453 ../../_Shared/SettingsKit/SettingsKitDrawer.cs
+d794fe03b2d629710e3a4a789f43322ee25fd066c25bfb924e636b2ee63a9822 JobGiver_GraffitiPaintingSpree.cs
+dbd3a5c511f6d9c7256b07c8536e8de35506545871e815f40938e18aed46c646 WorkGiver_PaintGraffitiDesignated.cs
+dee5e090571f2b952f210147803d2062a7dd2b0b5dd779bb02bec455e42cc76f JobGiver_IdleTag.cs
+eb327885acce6b0a13598fe3db6b64fef4af7585e4a71d0026c344b26fad602f Designator_PaintGraffitiMark.cs
+ee7a77776338bf91750aefbe46551eaf0533b6e94f5e1d19c0885175cc74fa0a GraffitiForm.cs
+
+PUBLISHED 2622151d91e4e36d00d0ec0581c4d480913c209d
+
+Fresh reader repair cd01892e1026cfd084d01f291cce2be0cd81344d published and verified from git objects (shared working tree preserved).
+test_colony_believer_paints_every_sigil (staging_repair_test.GallerySigilStaging.test_colony_believer_paints_every_sigil) ... ok
+test_failed_filth_placement_refuses_the_look (staging_repair_test.GallerySigilStaging.test_failed_filth_placement_refuses_the_look) ... ok
+test_no_colony_believer_refuses_the_look (staging_repair_test.GallerySigilStaging.test_no_colony_believer_refuses_the_look) ... ok
+test_other_variants_dirt_and_page_layout_stay (staging_repair_test.GallerySigilStaging.test_other_variants_dirt_and_page_layout_stay) ... ok
+test_readback_with_missing_ideo_refuses_the_look (staging_repair_test.GallerySigilStaging.test_readback_with_missing_ideo_refuses_the_look) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+Sealed decision: /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/2622151d91e4e36d00d0ec0581c4d480913c209d/252cb17bde3848eda0052f77e95f21c9.json
+Repair seal: /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/2622151d91e4e36d00d0ec0581c4d480913c209d/252cb17bde3848eda0052f77e95f21c9.repair.json

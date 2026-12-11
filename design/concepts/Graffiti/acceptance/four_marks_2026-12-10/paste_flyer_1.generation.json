@@ -1,0 +1,15 @@
+{
+  "name": "paste_flyer_1",
+  "prompt": "Use case: precise-object-edit. Preserve the attached design: a salmon red irregular torn wheatpaste patch with a black multi-eyed snarling monster, a large pointed-tooth mouth, hunched shoulders, and two dangling clawed hands. Redraw in the same crude underground punk poster decal style. The salmon paper is visibly lighter than wall grey; bold dark masses separate the monster head and arms, several clearly separated light eyes, and a large light mouth with dark negative spaces between teeth. Simplify tiny hatching into readable shapes. Keep the original monster subject, salmon/black palette, torn paper edges and wide frontal composition. The monster must read at 64 pixels high. Genuine transparent background outside the pasted paper. Only pictorial marks.",
+  "raw": "/home/mandrake/.codex/generated_images/01a26297-bff1-7c92-bcf4-8348294b9b14/exec-002eed2c-9fc2-4122-9412-422ebd6e223d.png",
+  "engine": "built-in image_gen",
+  "mode": "edit",
+  "transparent_background": true,
+  "original_sha256": "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017",
+  "candidate_sha256": "6deb46ff82943edab52a0906942d3340eac9b6560f24bd6681fc25f23521e26a",
+  "canvas": [
+    281,
+    256
+  ],
+  "comparison": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+}

@@ -1,0 +1,587 @@
+{
+  "judge_model": "Codex (GPT-6; exact runtime model id not exposed to this judge)",
+  "brief": "design/RimMandrake/art_judge_brief.md@da4c635226fb4be083e414e8df61b977cdcd8a34",
+  "subject": "Graffiti four marks: warn_2, paste_flyer_0, paste_flyer_1, guilty_0",
+  "independence": {
+    "made_or_edited_art": false,
+    "other_agents_invoked": false,
+    "basis": "Own visual inspection through view_image of every supplied comparison panel and siblings. No tickets, plan.md or maker prompts opened. Generation JSON was parsed for hashes only.",
+    "limitation": "An initial broad read of record.json included unrelated record sections in tool output before the read was narrowed to inv_mark_art_set. These incidental sections were not used to decide visual verdicts."
+  },
+  "images_inspected": [
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+  ],
+  "candidate_sha256": {
+    "warn_2": "60e3e8cde366fc2fe369b0b02d9f6b020a95971b79d6f5fdc9e0c05b9655683f",
+    "paste_flyer_0": "b3ae27d722fa745cb62847b50011e531ec2b19544a2f1262bc36a8581c109468",
+    "paste_flyer_1": "6deb46ff82943edab52a0906942d3340eac9b6560f24bd6681fc25f23521e26a",
+    "guilty_0": "84d7e063430e6f1af3f3295126cbdef502d32e205a90364cb82e6ed7083cf23f"
+  },
+  "input_scope": {
+    "canon": "Not a Star Wars subject; no canon entry.",
+    "facings_animation": "Flat wall decals; not applicable.",
+    "canvases_draw_sizes": {
+      "warn_2": "307x256 / 1.2x1",
+      "paste_flyer_0": "281x256 / 1.1x1",
+      "paste_flyer_1": "281x256 / 1.1x1",
+      "guilty_0": "320x256 / 1.25x1"
+    },
+    "test_limit": "This is an image acceptance look on supplied wall grey, not a live placement test or full mark-set audit. No vanilla dirt control or in-game human scale comparison was supplied; not_dirt is a direct image judgment, not a claimed completed dirt-pair runtime scenario."
+  },
+  "verdicts": [
+    {
+      "picture": "60e3e8cde366fc2fe369b0b02d9f6b020a95971b79d6f5fdc9e0c05b9655683f",
+      "candidate_path": "src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_WarningGlyph/warn_2.png",
+      "facing": "flat wall decal",
+      "verdict": "KEEP",
+      "notes": "At 64 px the two hollow eye sockets, triangular nose opening, short teeth and hanging paint drips read immediately as a skull. The uneven crown and oblique eye line retain the original tilted dripping skull design. At 32 px the skull remains identifiable. Broken chalk strokes and black voids belong with the brushed sibling marks; the outer edge is pale paint rather than a black keyline.",
+      "bars": {
+        "reads_at_play_zoom": "PASS: hollow sockets, nose and teeth form an intentional skull at 64 px.",
+        "punk_register": "PASS: distressed drippy skull painting, with no hazard frame, traffic glyph or sign layout.",
+        "no_english": "PASS: no words, lettering or author tag visible at full resolution.",
+        "not_dirt": "PASS by direct visual reading: organized eyes/nose/teeth and drips are a drawn skull, not a dirt patch."
+      },
+      "evidence": [
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png",
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+      ],
+      "same_design": "PASS",
+      "sibling_style": "PASS"
+    },
+    {
+      "picture": "b3ae27d722fa745cb62847b50011e531ec2b19544a2f1262bc36a8581c109468",
+      "candidate_path": "src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_0.png",
+      "facing": "flat wall decal",
+      "verdict": "KEEP",
+      "notes": "At 64 px a black radiating mane surrounds the squeezed eyes, small nose and very large open screaming mouth; the orange torn-paper field remains visible. At 32 px the open mouth and radial silhouette still read. It preserves the orange screaming monster paste, with rough paper edges and irregular ink cuts rather than a tidy standard pictogram. The black mass is the monster drawing, not a keyline around the paper silhouette.",
+      "bars": {
+        "reads_at_play_zoom": "PASS: screaming face and radiating black mane remain distinct at 64 px.",
+        "punk_register": "PASS: rough orange monster paste with irregular cuts and torn edges, no contemporary sign.",
+        "no_english": "PASS: no words, lettering or author tag visible at full resolution.",
+        "not_dirt": "PASS by direct visual reading: orange paper and black screaming face form a deliberate image."
+      },
+      "evidence": [
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png",
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+      ],
+      "same_design": "PASS",
+      "sibling_style": "PASS"
+    },
+    {
+      "picture": "6deb46ff82943edab52a0906942d3340eac9b6560f24bd6681fc25f23521e26a",
+      "candidate_path": "src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_1.png",
+      "facing": "flat wall decal",
+      "verdict": "KEEP",
+      "notes": "At 64 px the several separate eyes above a deep zigzag tooth-filled mouth, squat bent legs and two spread clawed arms read as a many-eyed monster. The salmon torn-paper backing remains distinct. At 32 px the toothy monster and spread claws remain identifiable. It retains the original crouched multi-eye monster design. The large ink masses and torn paper match the punk pasted-image register of the sibling gig faces; there is no black keyline around the paper edge.",
+      "bars": {
+        "reads_at_play_zoom": "PASS: eyes, jagged mouth and large claws remain distinct at 64 px.",
+        "punk_register": "PASS: grotesque many-eyed monster on torn salmon paper, no contemporary sign.",
+        "no_english": "PASS: no words, lettering or author tag visible at full resolution.",
+        "not_dirt": "PASS by direct visual reading: symmetrical creature anatomy and salmon paper form a deliberate image."
+      },
+      "evidence": [
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png",
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+      ],
+      "same_design": "PASS",
+      "sibling_style": "PASS"
+    },
+    {
+      "picture": "84d7e063430e6f1af3f3295126cbdef502d32e205a90364cb82e6ed7083cf23f",
+      "candidate_path": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.rejected.png",
+      "facing": "flat wall decal",
+      "verdict": "REDO",
+      "notes": "At 64 px the bowed dark-haired head, arched draped back and two planted hands are distinct; the pale dribble below the face also remains visible. At 32 px the bowed figure and hands remain recognizable. The original design is retained, and the marks read as deliberately drawn punk wall art. However, a thick near-black drawn contour runs around the pale garment outer arch and both hands, carrying their silhouette against the wall grey.",
+      "bars": {
+        "reads_at_play_zoom": "PASS: bowed head, arched back and two planted hands read at 64 px.",
+        "punk_register": "PASS: distressed expressive figurative wall drawing, no contemporary sign.",
+        "no_english": "PASS: no words, lettering or author tag visible at full resolution.",
+        "not_dirt": "PASS by direct visual reading: the head/back/hand arrangement forms a deliberate figure."
+      },
+      "evidence": [
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png",
+        "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+      ],
+      "same_design": "PASS",
+      "sibling_style": "PASS in brushed/pasted punk register; guilty_0 separately fails B1a.",
+      "violated": "B1a",
+      "quote": "The silhouette never rests on a drawn black outline or keyline.",
+      "seen": "A heavy near-black contour borders the pale garment around its outer arch and outlines both pale hands; it is clearly visible at full size and as a dark border at 64 px.",
+      "redo_brief": "Remove the heavy exterior keyline from the garment and hands; carry the same bowed figure silhouette with pale paint against the wall, retaining dark hair and internal fold/finger strokes, pose, dribble, scale and canvas."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM",
+    "family": "art_judge_brief",
+    "sha": "84d7e063430e6f1af3f3295126cbdef502d32e205a90364cb82e6ed7083cf23f",
+    "passed": [
+      {
+        "clause": "reads_at_play_zoom",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "PASS: hollow sockets, nose and teeth form an intentional skull at 64 px.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "punk_register",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "PASS: distressed drippy skull painting, with no hazard frame, traffic glyph or sign layout.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "no_english",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "PASS: no words, lettering or author tag visible at full resolution.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "not_dirt",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "PASS by direct visual reading: organized eyes/nose/teeth and drips are a drawn skull, not a dirt patch.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "B1",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "Rough brush/ink and paper texture; no toy figurine rendering.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "Clear organized shapes stand apart from wall grey at 64 px and remain identifiable at 32 px.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png",
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+        ],
+        "observed": "Same muted punk paint/ink palette and distressed mark register as the supplied sibling artwork.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "Original canvas dimensions retained; no down-resolution.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "RGBA with real transparent pixels; no opaque backdrop, halo or cast ground shadow visible.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E1/E2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "Generation metadata supplied, candidate hashes match provenance; images are textured redraws, not copied donor stand-ins or script geometry.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "No genuine owner keep established; the specifically identified old per-ruling records are not owner words or cards.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "inv_mark_art_set",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "Punk urban mark with no real-world lettering or Earth signage.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "same_design",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png"
+        ],
+        "observed": "The existing subject and pose remain identifiable.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "reads_at_play_zoom",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "PASS: screaming face and radiating black mane remain distinct at 64 px.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "punk_register",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "PASS: rough orange monster paste with irregular cuts and torn edges, no contemporary sign.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "no_english",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "PASS: no words, lettering or author tag visible at full resolution.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "not_dirt",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "PASS by direct visual reading: orange paper and black screaming face form a deliberate image.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "B1",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "Rough brush/ink and paper texture; no toy figurine rendering.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "Clear organized shapes stand apart from wall grey at 64 px and remain identifiable at 32 px.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png",
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+        ],
+        "observed": "Same muted punk paint/ink palette and distressed mark register as the supplied sibling artwork.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "Original canvas dimensions retained; no down-resolution.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "RGBA with real transparent pixels; no opaque backdrop, halo or cast ground shadow visible.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E1/E2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "Generation metadata supplied, candidate hashes match provenance; images are textured redraws, not copied donor stand-ins or script geometry.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "No genuine owner keep established; the specifically identified old per-ruling records are not owner words or cards.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "inv_mark_art_set",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "Punk urban mark with no real-world lettering or Earth signage.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "same_design",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+        ],
+        "observed": "The existing subject and pose remain identifiable.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "reads_at_play_zoom",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "PASS: eyes, jagged mouth and large claws remain distinct at 64 px.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "punk_register",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "PASS: grotesque many-eyed monster on torn salmon paper, no contemporary sign.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "no_english",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "PASS: no words, lettering or author tag visible at full resolution.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "not_dirt",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "PASS by direct visual reading: symmetrical creature anatomy and salmon paper form a deliberate image.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "B1",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "Rough brush/ink and paper texture; no toy figurine rendering.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "Clear organized shapes stand apart from wall grey at 64 px and remain identifiable at 32 px.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png",
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+        ],
+        "observed": "Same muted punk paint/ink palette and distressed mark register as the supplied sibling artwork.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "Original canvas dimensions retained; no down-resolution.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "RGBA with real transparent pixels; no opaque backdrop, halo or cast ground shadow visible.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E1/E2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "Generation metadata supplied, candidate hashes match provenance; images are textured redraws, not copied donor stand-ins or script geometry.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "No genuine owner keep established; the specifically identified old per-ruling records are not owner words or cards.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "inv_mark_art_set",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "Punk urban mark with no real-world lettering or Earth signage.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "same_design",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png"
+        ],
+        "observed": "The existing subject and pose remain identifiable.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "reads_at_play_zoom",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "PASS: bowed head, arched back and two planted hands read at 64 px.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "punk_register",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "PASS: distressed expressive figurative wall drawing, no contemporary sign.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "no_english",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "PASS: no words, lettering or author tag visible at full resolution.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "not_dirt",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "PASS by direct visual reading: the head/back/hand arrangement forms a deliberate figure.",
+        "criterion_verdict": "sound",
+        "criterion_why": "This is an attainable visual property of a deliberate painted or pasted wall mark."
+      },
+      {
+        "clause": "B1",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "Rough brush/ink and paper texture; no toy figurine rendering.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "Clear organized shapes stand apart from wall grey at 64 px and remain identifiable at 32 px.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png",
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+        ],
+        "observed": "Same muted punk paint/ink palette and distressed mark register as the supplied sibling artwork.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "Original canvas dimensions retained; no down-resolution.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "RGBA with real transparent pixels; no opaque backdrop, halo or cast ground shadow visible.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E1/E2",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "Generation metadata supplied, candidate hashes match provenance; images are textured redraws, not copied donor stand-ins or script geometry.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "E3",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "No genuine owner keep established; the specifically identified old per-ruling records are not owner words or cards.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "inv_mark_art_set",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "Punk urban mark with no real-world lettering or Earth signage.",
+        "criterion_verdict": "sound"
+      },
+      {
+        "clause": "same_design",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "The existing subject and pose remain identifiable.",
+        "criterion_verdict": "sound"
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "B1a",
+        "criterion_hash": "6a99d650b9178c54",
+        "evidence": [
+          "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png"
+        ],
+        "observed": "A heavy near-black contour borders the pale garment around its outer arch and outlines both pale hands; it is clearly visible at full size and as a dark border at 64 px.",
+        "would_pass": "The garment and both hands retain the bowed figure pose and read clearly against wall grey using their paint value, without a heavy dark exterior outline. Internal dark hair, folds and finger separations may remain.",
+        "smallest_fix": {
+          "what": "Remove the heavy exterior keyline from the garment and hands; carry the same bowed figure silhouette with pale paint against the wall, retaining dark hair and internal fold/finger strokes, pose, dribble, scale and canvas.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "The no-outline clause is explicit and the pale garment/hands can retain contrast against the mid-grey wall using their own paint value. Removing the outer keyline does not require changing the subject, pose, canvas or internal drawing.",
+        "new_since": "first"
+      }
+    ]
+  },
+  "mechanical_warning_assessment": {
+    "basis": "Assessed against the already inspected panels; no additional visual round. Mechanical percentages supplied by parent after the visual inspection do not decide the verdict.",
+    "faint_alpha": "No visually disruptive halo or pale fog was seen. Broken low-opacity stroke edges are consistent with the distressed sibling paint/paper marks. This warning does not support a REDO.",
+    "solid_area_gain": "The orange and salmon pasted fields and the pale garment are more continuous and survive 64 px reduction while retaining the original subjects. The larger opaque area does not introduce a new design or size class. This warning does not support a REDO; guilty_0 independently fails the explicit exterior-keyline constraint."
+  },
+  "owner_keep_correction_evidence": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/provenance_correction.json (path supplied by parent; no independent provenance audit claimed)",
+  "contract_form_repair": "Aggregate contract does not list B1a as passed because guilty_0 fails B1a; individual skull and flyer passes remain in verdict evidence."
+}

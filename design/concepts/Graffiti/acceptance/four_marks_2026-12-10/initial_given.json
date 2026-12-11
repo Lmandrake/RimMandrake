@@ -1,0 +1,27 @@
+{
+  "root": ".",
+  "inputs": [
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/warn_2.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_1.comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_comparison.png",
+    "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/siblings.png"
+  ],
+  "criteria": {
+    "B1": "The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it.\n  Not toy-figurine flat cel. \u2014 the user 2026-09-14 (`infrastructure/state/items/closed/ART_PAINTERLY_RESTORATION_1.md`)",
+    "B1a": "**No outlines.** Value and colour contrast against the ground carry the silhouette. The silhouette never\n  rests on a drawn black outline or keyline. A sprite without an outline is correct. A heavy drawn keyline is STYLE_OFF. \u2014 the user's card\n  2026-10-04 (`ART_VERSION_WRANGLING_1`; the house register `HOUSE_ART_REGISTER` in\n  `src/RimMandrake/Utils/artpipe/common.py`). This card retired the outline clause that B1 carried from 2026-09-14.\n  Exception: the Pyrelands ullai carries a MEDIUM black outline (option B) by the user's pick of 2026-11-23, this creature only.",
+    "B2": "Legibility at play zoom: at 32 px/cell the subject reads as a few bold shapes, with a body value clearly\n  apart from the ground. Grey mud is a REDO reason. Grey mud is either of two faults, and one alone is a REDO. Fault\n  one: the body blends into the ground. Fault two: the body is dull, with no clear shapes. A plain body with clear\n  shapes, clearly apart from the ground, is not grey mud. Judge both faults by eye. This is an advisory measure\n  only: never refuse on a number. \u2014 Lesson 2026-09-12, softened by the user 2026-09-14; the two faults: the user's card\n  2026-11-23 (`RIMMANDRAKE_ANSWER_SEVEN_TERMS_NO_SOURCE_DEFINES_GREY_MUD`)",
+    "B3": "Matches its **sibling keeps**: the other sex, lifestages and variants that the user already approved set the style,\n  palette and scale. A candidate that reads as a different artist or size class is REDO. \u2014 the user 2026-10-21\n  (Varactyl; `ART_SHEET_FIX_SIBLING_KEEPS_UNSEEN`, `art_sheet.py sibling_keeps`)",
+    "D2": "The canvas errs generous (drawSize \u00d7 128 px per cell). Never down-resolve. \u2014 the user 2026-08-23, 2026-09-14,\n  2026-10-04",
+    "D4": "Real alpha: no backdrop, halo, ground shadow or scenery. Some ground matter is the subject, not scenery: matter\n  that the subject's own description says it makes where it stands (the fermatalis's mounds of mash). Any other prop\n  on the ground is scenery. \u2014 `generating-rimworld-sprites`; the house art prompt (`HOUSE_ART_REGISTER`, the\n  prompt text that B1's item made canonical); The user 2026-10-24 picked `RM_DecayDrake` r2 with its mash mounds\n  (criteria_ledger CL-035, on the review sheet `owner_escalations_cauldron_sheet_2026-10-24`)\n  - D4 exception: `RM_LadderPortable` west/east facings may carry a small soft floor shadow attached to the foot. \u2014 the user's card 2026-10-22 (\"How should we resolve the side walls? \u2192 Keep side walls, add a shadow\")",
+    "E3": "A delegated call (a call that an agent makes in the user's place) never displaces a picture that the user KEPT.\n  The one exception is the art-eval pipeline's regen verdict: the picture is redrawn, and the user sees it after on the\n  shadow sheet as *replaced your kept art*, with a one-click revert. If a kept picture looks wrong, say so in the\n  report. So on a picture that the user kept, your verdict is KEEP, whatever other line it breaks. Write the concern in\n  `notes`, with no refusal record. Only the art-eval pipeline's own judge, which does not use this brief, may write a\n  regen verdict on it. \u2014 the user 2026-10-19; the user's card 2026-10-23 06:42 (*\"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"*);\n  `delegation_policy.md` \u00a72.2",
+    "E1/E2": "Donor art (other mods, and vanilla Core/DLC) is never a final KEEP. A copied donor stand-in is temporary, and\n  the slot still owes our own art. \u2014 the user 2026-10-05, card 2026-10-05, 2026-10-18 (memory `no-donor-art-kept`)\nScript-drawn stand-ins and borrowed vanilla textures are no art (`placeholder_detect.py`). \u2014 The user\n  2026-10-05 (req 3)",
+    "same_design": "A redraw keeps each mark's design (canon and kept pictures) and makes its subject read at 64 px.",
+    "reads_at_play_zoom": "At normal play zoom (about 64 px per cell) the player reads every face-on mark as something a hand made on purpose, not a smudge, across every mark def and variant.",
+    "punk_register": "The player reads the mark set as urban punk graffiti, with no mark that reads as a contemporary real-world sign such as a hazard triangle, exit sign or traffic glyph.",
+    "no_english": "The player never sees legible real-world English words or a third-party author's tag in any mark.",
+    "not_dirt": "The player never mistakes a mark for vanilla filth at play zoom.",
+    "inv_mark_art_set": "The mark art: punk/urban default marks (Vandal, Scratches, TallyMarks, WarningGlyph, throw-ups and the loop's set), no real-world lettering or Earth signage"
+  },
+  "sha": "84d7e063430e6f1af3f3295126cbdef502d32e205a90364cb82e6ed7083cf23f"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "warn_2",
+    "result": {
+      "status": "installed",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_WarningGlyph/warn_2.png",
+      "old": "7ba6f112c04d5be11fe336b8009ad0aefd0d8660392c4037eacfc98659fad780",
+      "new": "60e3e8cde366fc2fe369b0b02d9f6b020a95971b79d6f5fdc9e0c05b9655683f",
+      "old_protected": false
+    },
+    "install_tool": "python3 src/RimMandrake/Utils/art/art.py install",
+    "replay_command": "python3 src/RimMandrake/Utils/art/art.py install Graffiti Things/Filth/Art/RM_Graffiti_WarningGlyph/warn_2.png 60e3e8cde366fc2fe369b0b02d9f6b020a95971b79d6f5fdc9e0c05b9655683f --why \"delegated: art infrastructure/state/delegated/2026-12-10/graffiti_four_marks.json\""
+  },
+  {
+    "name": "paste_flyer_0",
+    "result": {
+      "status": "installed",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_0.png",
+      "old": "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e",
+      "new": "b3ae27d722fa745cb62847b50011e531ec2b19544a2f1262bc36a8581c109468",
+      "old_protected": false
+    },
+    "install_tool": "python3 src/RimMandrake/Utils/art/art.py install",
+    "replay_command": "python3 src/RimMandrake/Utils/art/art.py install Graffiti Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_0.png b3ae27d722fa745cb62847b50011e531ec2b19544a2f1262bc36a8581c109468 --why \"delegated: art infrastructure/state/delegated/2026-12-10/graffiti_four_marks.json\""
+  },
+  {
+    "name": "paste_flyer_1",
+    "result": {
+      "status": "installed",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_1.png",
+      "old": "4b002308bf2525afcf70812a31e702d8acb9df72a0eb064daa2c1c9cdcb29017",
+      "new": "6deb46ff82943edab52a0906942d3340eac9b6560f24bd6681fc25f23521e26a",
+      "old_protected": false
+    },
+    "install_tool": "python3 src/RimMandrake/Utils/art/art.py install",
+    "replay_command": "python3 src/RimMandrake/Utils/art/art.py install Graffiti Things/Filth/Art/RM_Graffiti_Paste_Flyer/paste_flyer_1.png 6deb46ff82943edab52a0906942d3340eac9b6560f24bd6681fc25f23521e26a --why \"delegated: art infrastructure/state/delegated/2026-12-10/graffiti_four_marks.json\""
+  },
+  {
+    "name": "guilty_0",
+    "result": {
+      "status": "installed",
+      "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-graffiti-fo-4c22ce0b-1796950426/src/RimMandrake/Graffiti/Textures/Things/Filth/Art/RM_Graffiti_Glyph_Guilty/guilty_0.png",
+      "old": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a",
+      "new": "31ebdcce294198b3b4c766acf359b16597783b3ce911a25467cf05acdd2c6427",
+      "old_protected": false
+    },
+    "install_tool": "python3 src/RimMandrake/Utils/art/art.py install",
+    "replay_command": "python3 src/RimMandrake/Utils/art/art.py install Graffiti Things/Filth/Art/RM_Graffiti_Glyph_Guilty/guilty_0.png 31ebdcce294198b3b4c766acf359b16597783b3ce911a25467cf05acdd2c6427 --why \"delegated: art infrastructure/state/delegated/2026-12-10/graffiti_four_marks.json\""
+  }
+]

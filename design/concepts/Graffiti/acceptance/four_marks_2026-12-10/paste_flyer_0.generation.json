@@ -1,0 +1,15 @@
+{
+  "name": "paste_flyer_0",
+  "prompt": "Use case: precise-object-edit. Preserve the attached design: an orange ochre irregular torn wheatpaste patch with a dark screaming monster face, radiating ragged mane, two eyes and one broad open mouth. Redraw as a bold crude underground punk poster decal. The paper is visibly lighter than a wall-grey background; the dark face is sharply separated into eyes, nose and a large mouth with a light rim. Simplify fur and facial shading to large readable shapes. Keep the subject and orange/black palette, rough hand-painted texture and torn paper edges, the wide composition and two distinct eye shapes. The screaming face must read at 64 pixels high. Flat frontal pasted graffiti artwork on genuinely transparent background outside the torn paper. The patch carries only pictorial marks.",
+  "raw": "/home/mandrake/.codex/generated_images/01a26297-bff1-7c92-bcf4-8348294b9b14/exec-e149c00b-48cd-4e65-b4c3-82726e616e5d.png",
+  "engine": "built-in image_gen",
+  "mode": "edit",
+  "transparent_background": true,
+  "original_sha256": "c80412e49d7aceb770073dfe251dc7b0e67692a9677a6d98610c94c47042e03e",
+  "candidate_sha256": "b3ae27d722fa745cb62847b50011e531ec2b19544a2f1262bc36a8581c109468",
+  "canvas": [
+    281,
+    256
+  ],
+  "comparison": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/paste_flyer_0.comparison.png"
+}

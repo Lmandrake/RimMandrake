@@ -1,0 +1,18 @@
+{
+  "name": "guilty_0",
+  "prompt": "Use case: precise-object-edit. Edit this exact bowed guilty figure wall-graffiti decal. One change: the pale clothing and hands are painted shapes whose light paint meets transparent canvas directly along every outside edge. Replace the thick black exterior borders around the back, shoulders, arms and hands with the same light warm-grey chalk paint as the adjacent interior, with rough brushed edges. Preserve the existing dark bowed hair, internal garment folds, dark separations between fingers, pale dribble beneath face, original bent-low posture with hands planted to either side, composition, palette and exact silhouette. Carry the silhouette with pale paint contrasted against wall grey. Retain coarse handmade punk brush texture and legibility at 64 pixels high. Genuine transparency outside and in gaps. Flat wall decal artwork.",
+  "raw": "/home/mandrake/.codex/generated_images/01a26297-bff1-7c92-bcf4-8348294b9b14/exec-ac5a85ee-321f-4839-827c-4050abd445aa.png",
+  "engine": "built-in image_gen",
+  "mode": "targeted edit after B1a refusal",
+  "transparent_background": true,
+  "original_sha256": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a",
+  "candidate_sha256": "31ebdcce294198b3b4c766acf359b16597783b3ce911a25467cf05acdd2c6427",
+  "canvas": [
+    320,
+    256
+  ],
+  "comparison": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.comparison.png",
+  "previous_generation": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.initial_generation.json",
+  "refusal": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/initial_verdict.json",
+  "conform": "conform_sprite.py --no-register, fitted original footprint before acceptance look"
+}

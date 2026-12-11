@@ -1,0 +1,15 @@
+{
+  "name": "guilty_0",
+  "prompt": "Use case: precise-object-edit. Preserve the attached design: a guilty person bent low in shame, bowed dark-haired head at lower centre, huge grey chalk-painted hunched back and two hands planted on the ground to either side. Redraw this same bowed pose and wide silhouette in rough handmade punk wall graffiti, with clearer separation of head, shoulders and hands at 64 pixels high. Broad light warm grey paint masses, a simple dark head/hair shape and a few bold dark folds give the pose; keep original grey/off-white/charcoal palette and scuffed paint texture. Flat frontal wall decal on genuine transparent background, only painted strokes and figure with transparent gaps. Keep all painted shapes inside the canvas with a thin transparent margin. Only pictorial marks.",
+  "raw": "/home/mandrake/.codex/generated_images/01a26297-bff1-7c92-bcf4-8348294b9b14/exec-057d9953-c8a9-4a4a-8f7d-ff72802a72db.png",
+  "engine": "built-in image_gen",
+  "mode": "edit",
+  "transparent_background": true,
+  "original_sha256": "b43dead12ba2cd5460d8c2fa06aeb039d458060ffd251b7eef25401ed40de52a",
+  "candidate_sha256": "84d7e063430e6f1af3f3295126cbdef502d32e205a90364cb82e6ed7083cf23f",
+  "canvas": [
+    320,
+    256
+  ],
+  "comparison": "design/concepts/Graffiti/acceptance/four_marks_2026-12-10/guilty_0.comparison.png"
+}
