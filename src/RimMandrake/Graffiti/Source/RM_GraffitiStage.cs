@@ -270,6 +270,40 @@ namespace RimMandrake.Graffiti
             return "BUSY field " + field.Area + " | blueprints " + blueprints + " | hauls " + hauls + " | bills forever " + bills + " | trees to cut " + trees;
         }
 
+        /// <summary>"def:x,z;...": paint the gallery's tier-A sigils through a believer of the colony's primary ideoligion.
+        /// Direct spawn leaves makerIdeo null, so no icon renders. Refuse missing faith or maker instead of staging an empty frame.</summary>
+        public static string GallerySigils(string args)
+        {
+            Map map = Find.CurrentMap;
+            if (map == null) return "REFUSED no current map";
+            Ideo faith = Faction.OfPlayer?.ideos?.PrimaryIdeo;
+            if (faith == null) return "REFUSED no colony ideoligion";
+            Pawn hand = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => !p.Dead && p.Ideo == faith);
+            if (hand == null) return "REFUSED no colony believer";
+            var cells = new List<IntVec3>();
+            var defs = new List<ThingDef>();
+            foreach (string op in (args ?? "").Split(';'))
+            {
+                string[] parts = op.Split(':');
+                string[] xz = parts.Length == 2 ? parts[1].Split(',') : new string[0];
+                if (xz.Length != 2 || !int.TryParse(xz[0], out int x) || !int.TryParse(xz[1], out int z))
+                    return "REFUSED bad sigil cell " + op;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(parts[0]);
+                var cell = new IntVec3(x, 0, z);
+                if (def?.GetModExtension<ModExtension_Graffiti>()?.sigilTierA != true || !cell.InBounds(map))
+                    return "REFUSED not a tier-A sigil or cell out of bounds " + op;
+                defs.Add(def);
+                cells.Add(cell);
+            }
+            for (int i = 0; i < defs.Count; i++)
+            {
+                Filth_Mark mark = Filth_Mark.MakeMark(cells[i], map, defs[i], hand, staged: true);
+                if (mark == null || mark.maker != hand || mark.makerIdeo != faith)
+                    return "REFUSED sigil maker read back at " + cells[i];
+            }
+            return "SIGILS made " + defs.Count + " | maker " + hand.ThingID + " | ideo " + faith.name;
+        }
+
         /// <summary>Every mark def on rows of wall (steel then granite then wood), with vanilla filth on the floor below for comparison.
         /// args "page": 0.. -> GALLERY rects. Row spacing leaves the floor in front visible.</summary>
         public static string Gallery(string args)

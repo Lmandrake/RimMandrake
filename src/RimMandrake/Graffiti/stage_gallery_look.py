@@ -9,6 +9,8 @@ Variant cover without a new tool: a mark spawned by jawa/spawn_batch has no chos
 for its thingIDNumber modulo the count (Filth_Mark.ArtMat: `random.SubGraphicFor(this)`), and the copies of one def are spawned
 consecutively in one call, so their ids cover every residue. The read-back names each def's ids and refuses a def whose copies do
 not cover every residue.
+The three tier-A sigils instead go through GallerySigils and MakeMark with a colony believer, so their maker's faith supplies
+the painted icon. Their maker and ideoligion are read back before the look is accepted.
 
 Run under Windows Python on a fresh quicktest map (src/RimMandrake/bridgetools/prove_quicktest_world.py), from the repo root:
     python.exe src/RimMandrake/Graffiti/stage_gallery_look.py
@@ -30,6 +32,7 @@ PER_ROW, STEP, ROW_DZ = 10, 4, 4          # copies per wall row, cells between c
 STUFFS = ("Steel", "BlocksGranite", "WoodLog")
 FILTH = ("Filth_Dirt", "Filth_Trash", "Filth_Blood", "Filth_RubbleRock", "Filth_Vomit", "Filth_Slime")
 PAGE_ROWS = 2
+SIGIL_DEFS = ("RM_Graffiti_IdeoSigil", "RM_Graffiti_IdeoSigil_DripFrame", "RM_Graffiti_IdeoSigil_StencilBox")
 
 
 def texture_counts():
@@ -112,9 +115,24 @@ def main():
     for wz, stuff in walls:
         B.call("jawa/spawn_batch", ops=";".join("Wall:%d,%d" % (x0 + i, wz) for i in range(PER_ROW * STEP + 1)), stuff=stuff)
     B.call("jawa/map_commit")
-    r = B.call("jawa/spawn_batch", ops=";".join("%s:%d,%d" % (d, c[0], c[1]) for d, c in cells))
+    r = B.call("jawa/spawn_batch", ops=";".join("%s:%d,%d" % (d, c[0], c[1]) for d, c in cells if d not in SIGIL_DEFS))
     if not r.get("success") or r.get("failed"):
         print("REFUSED the marks did not all spawn: %r" % ({k: r.get(k) for k in ("success", "failed", "errors", "message")},))
+        return 1
+    sigils = [(d, c) for d, c in cells if d in SIGIL_DEFS]
+    r = B.call("jawa/static_call", type="RimMandrake.Graffiti.RM_GraffitiStage", method="GallerySigils",
+               args=";".join("%s:%d,%d" % (d, c[0], c[1]) for d, c in sigils))
+    if not r.get("success") or not str(r.get("result", "")).startswith("SIGILS made %d |" % len(sigils)):
+        print("REFUSED the sigils were not painted by a colony believer: %r" % (r,))
+        return 1
+    read = B.call("jawa/thing_read", defName=",".join(SIGIL_DEFS), rect=area,
+                  members="maker,makerIdeo", limit=len(sigils) + 1) or {}
+    rows = read.get("rows") or []
+    if (not read.get("success") or read.get("truncated") or len(rows) != len(sigils)
+            or sorted(str(t.get("defName") or "") for t in rows) != sorted(d for d, _ in sigils)
+            or any(str(t.get("values", {}).get(field) or "null") == "null"
+                   for t in rows for field in ("maker", "makerIdeo"))):
+        print("REFUSED sigil maker read back: %r" % (read,))
         return 1
     B.call("jawa/spawn_batch", ops=";".join("Filth_Dirt:%d,%d" % (c[0] + 2, c[1]) for _, c in cells))
     B.call("jawa/spawn_batch", ops=";".join("%s:%d,%d" % (f, x0 + 2 + 5 * i, z0 - 1) for i, f in enumerate(FILTH)))
