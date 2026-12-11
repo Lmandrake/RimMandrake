@@ -257,6 +257,11 @@ def main():
     except JB.Refused as e:
         assert "held by fixer fixer-1" in str(e), e
     fh.release("each_effect_once")
+    try:
+        other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
+        raise AssertionError("another fixer took a file still held by ash_storm")
+    except JB.Refused as e:
+        assert "held by fixer fixer-1 on ash_storm" in str(e), e
     fh.release("ash_storm")
     other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
     other.release("third")
