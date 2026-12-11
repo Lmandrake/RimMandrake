@@ -13,7 +13,7 @@
   "test_blob": "8d8ad7861117aa2aba185302c0fcd4f3c1639f2e"
  },
  "PY_FLOWWORKS_KERNEL_ORACLE": {
-  "at": "2026-12-11T18:10:34Z",
+  "at": "2026-12-11T23:16:45Z",
   "command": "python3 src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
   "file": "src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
   "last": "kernel 5:1.6426:-1.6426:0;4:1.48105:-1.48105:0;2:1.2615500000000002:-1.2615500000000002:0;2:0.6959000000000001:-0.6959000000000001:0;1:0.19065000000000001:-0.19065000000000001:0;1:0.029300000000000003:-0.029300000000000003:0;1:0.0095:-0.0095:0;3:0.0095:-0.0095:0;1:0:0:0;1:0:-0.0974:-0.0974;1:0:0:0;1:0:-0.0",
@@ -23,7 +23,7 @@
   ],
   "patch_sha": "c944229fecce6a17",
   "rc": 1,
-  "test_blob": "7d94fc62c7ba72deaffa9090db5c5ed59ebc556e"
+  "test_blob": "2be537f287923975f4fa6daf6167c58c55b81d9e"
  },
  "PY_FLOWWORKS_NORTHSTAR": {
   "at": "2026-12-10T10:41:17Z",
