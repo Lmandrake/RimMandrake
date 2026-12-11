@@ -1,0 +1,121 @@
+{
+ "map": {
+  "biome": null,
+  "sizeX": 250,
+  "sizeZ": 250
+ },
+ "E1_all_off_save_load": {
+  "set": {
+   "commandsEnabled": "False",
+   "diggerNatureEnabled": "False",
+   "fellerNatureEnabled": "False",
+   "diggerNatureFrequency": "1",
+   "fellerNatureFrequency": "1",
+   "commandWorkSpeedMultiplier": "1"
+  },
+  "after_load": {
+   "commandsEnabled": "False",
+   "diggerNatureEnabled": "False",
+   "fellerNatureEnabled": "False",
+   "diggerNatureFrequency": "1",
+   "fellerNatureFrequency": "1",
+   "commandWorkSpeedMultiplier": "1"
+  },
+  "new_errors": [],
+  "digger_state": {
+   "id": "36617",
+   "def": "RM_UtilityDigger",
+   "pos": "158,127",
+   "fac": "player",
+   "pen": "36616",
+   "job": "GotoWander",
+   "gizmo": "False",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "OtherJob",
+   "natureActs": "3",
+   "natureTicks": "2826",
+   "felledMem": "",
+   "inspect": "Last command: Gave up digging: interrupted/Last own act: Dug a pit"
+  },
+  "noise": []
+ },
+ "E2_digger_killed_mid_command": {
+  "candidates": 1,
+  "drag": {
+   "accepted": "True",
+   "kind": "DigPit",
+   "reason": "None",
+   "cells": "2",
+   "targetDepth": "4",
+   "msg": "none"
+  },
+  "at": [
+   155,
+   127
+  ],
+  "mid": {
+   "id": "36617",
+   "def": "RM_UtilityDigger",
+   "pos": "157,127",
+   "fac": "player",
+   "pen": "36616",
+   "job": "RM_DigPitAnimal",
+   "gizmo": "True",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "natureActs": "3",
+   "natureTicks": "2826",
+   "felledMem": "",
+   "inspect": "Command: Digging pit (2 cells left)/Last own act: Dug a pit"
+  },
+  "alive_after": false,
+  "new_errors": []
+ },
+ "E3_feller_downed_mid_command": {
+  "candidates": 1,
+  "trees_seen": 2,
+  "drag": {
+   "accepted": "True",
+   "kind": "ClearTrees",
+   "reason": "None",
+   "cells": "2",
+   "targetDepth": "0",
+   "msg": "none"
+  },
+  "mid": {
+   "id": "36618",
+   "def": "RM_UtilityFeller",
+   "pos": "162,128",
+   "fac": "player",
+   "pen": "none",
+   "job": "RM_FellTreeAnimal",
+   "gizmo": "True",
+   "activeCmd": "True",
+   "remCells": "2",
+   "giveUp": "None",
+   "natureActs": "6",
+   "natureTicks": "756",
+   "felledMem": "Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak",
+   "inspect": "Command: Clearing trees (2 cells left)/Last own act: Planted a sapling"
+  },
+  "after": {
+   "id": "36618",
+   "def": "RM_UtilityFeller",
+   "pos": "159,128",
+   "fac": "player",
+   "pen": "36616",
+   "job": "Wait_Wander",
+   "gizmo": "True",
+   "activeCmd": "False",
+   "remCells": "0",
+   "giveUp": "None",
+   "natureActs": "6",
+   "natureTicks": "756",
+   "felledMem": "Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak",
+   "inspect": "Last own act: Planted a sapling"
+  },
+  "new_errors": []
+ }
+}

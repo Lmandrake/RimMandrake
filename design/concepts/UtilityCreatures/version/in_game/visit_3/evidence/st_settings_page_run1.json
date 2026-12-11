@@ -1,0 +1,44 @@
+{
+  "scene": "st_settings_page",
+  "verdict": "PASS",
+  "aborted": null,
+  "claims": {
+    "settings.shipped_defaults": {
+      "verdict": "PASS",
+      "evidence": "read {'commandsEnabled': 'True', 'diggerNatureEnabled': 'True', 'fellerNatureEnabled': 'True', 'diggerNatureFrequency': '1', 'fellerNatureFrequency': '1', 'commandWorkSpeedMultiplier': '1'}, want {'commandsEnabled': 'True', 'diggerNatureEnabled': 'True', 'fellerNatureEnabled': 'True', 'diggerNatureFrequency': '1', 'fellerNatureFrequency': '1', 'commandWorkSpeedMultiplier': '1'}"
+    },
+    "settings.page_fields": {
+      "verdict": "PASS",
+      "evidence": "the live settings type lists ['commandsEnabled', 'diggerNatureEnabled', 'fellerNatureEnabled', 'diggerNatureFrequency', 'fellerNatureFrequency', 'commandWorkSpeedMultiplier']"
+    },
+    "settings.all_off_set": {
+      "verdict": "PASS",
+      "evidence": "{'commandsEnabled': 'False', 'diggerNatureEnabled': 'False', 'fellerNatureEnabled': 'False', 'diggerNatureFrequency': '1', 'fellerNatureFrequency': '1', 'commandWorkSpeedMultiplier': '1'}"
+    },
+    "settings.all_off_clean_log": {
+      "verdict": "PASS",
+      "evidence": "new errors with every switch off: []"
+    },
+    "settings.defaults_restored": {
+      "verdict": "PASS",
+      "evidence": "restored {'commandsEnabled': 'True', 'diggerNatureEnabled': 'True', 'fellerNatureEnabled': 'True', 'diggerNatureFrequency': '1', 'fellerNatureFrequency': '1', 'commandWorkSpeedMultiplier': '1'}, want {'commandsEnabled': 'True', 'diggerNatureEnabled': 'True', 'fellerNatureEnabled': 'True', 'diggerNatureFrequency': '1', 'fellerNatureFrequency': '1', 'commandWorkSpeedMultiplier': '1'}"
+    }
+  },
+  "notes": {
+    "plant": null,
+    "sites_redrawn": [],
+    "defaults": {
+      "commandsEnabled": "True",
+      "diggerNatureEnabled": "True",
+      "fellerNatureEnabled": "True",
+      "diggerNatureFrequency": "1",
+      "fellerNatureFrequency": "1",
+      "commandWorkSpeedMultiplier": "1"
+    },
+    "settings_type_fields": "{\"success\": true, \"action\": \"list\", \"typeName\": \"RimMandrake.UtilityCreatures.UtilityCreaturesSettings\", \"typeIdentity\": {\"resolvedVia\": \"GenTypes\", \"copiesInAppDomain\": 1, \"assembly\": \"RimMandrakeUtilityCreatures\"}, \"count\": 6, \"fields\": [{\"name\": \"commandsEnabled\", \"type\": \"Boolean\", \"kind\": \"static\", \"value\": \"True\"}, {\"name\": \"diggerNatureEnabled\", \"type\": \"Boolean\", \"kind\": \"static\", \"value\": \"True\"}, {\"name\": \"fellerNatureEnabled\", \"type\": \"Boolean\", \"kind\": \"static\", \"value\": \"True\"}, {\"name\": \"diggerNatureFrequency\", \"type\": \"Single\", \"kind\": \"static\", \"value\": \"1\"}, {\"name\": \"fellerNatureFrequency\", \"type\": \"Single\", \"kind\": \"static\", \"value\": \"1\"}, {\"name\": \"commandWorkSpeedMultiplier\", \"type\": \"Single\", \"kind\": \"static\", \"value\": \"1\"}], \"ticksGame\": 109263, \"operation\": {\"OperationId\": \"op_c1bb76c094b1497896261c62fbe2e779\", \"Status\": \"Completed\", \"Success\": true, \"DurationMs\": 3}, \"state\": {\"programState\": \"Playing\", \"hasCurrentGame\": true, \"paused\": true, \"timeSpeed\": \"Paused\", \"tick\": 109263}}",
+    "advance_stops_passed": [],
+    "log_noise_seen": []
+  },
+  "held": [],
+  "shots": []
+}

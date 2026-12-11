@@ -1,0 +1,350 @@
+{
+  "scene": "sc_command_yard",
+  "verdict": "PASS",
+  "aborted": null,
+  "claims": {
+    "two_beasts.defs_load": {
+      "verdict": "PASS",
+      "evidence": "7 of 7 defs resolved"
+    },
+    "two_beasts.one_home_biome": {
+      "verdict": "PASS",
+      "evidence": "wildAnimals homes read as XML: {'RM_UtilityDigger': ['Defs/BiomeDef[defName=\"RM_LeaningScrub\"]/wildAnimals'], 'RM_UtilityFeller': ['Defs/BiomeDef[defName=\"RM_FeverWood\"]/wildAnimals']}"
+    },
+    "trained_command.column_after_obedience": {
+      "verdict": "PASS",
+      "evidence": "listPriority (higher shows first on the Animals tab): {'RM_UtilityDigger': '(no such field)', 'RM_UtilityFeller': '(no such field)', 'Obedience': 1000.0, 'RM_Train_DigPit': 750.0, 'RM_Train_ClearTrees': 749.0}"
+    },
+    "two_beasts.tame": {
+      "verdict": "PASS",
+      "evidence": "vanilla taming success path (before, after, def, animal): {'RM_UtilityDigger': ('other', 'player', 'RM_UtilityDigger', True), 'RM_UtilityFeller': ('other', 'player', 'RM_UtilityFeller', True)}"
+    },
+    "trained_command.gizmo_rule": {
+      "verdict": "PASS",
+      "evidence": "gizmo (got, want): {'dig': ('True', 'True'), 'dig_untrained': ('False', 'False'), 'fel': ('True', 'True'), 'fel_untrained': ('False', 'False'), 'megavole': ('False', 'False'), 'muffalo': ('False', 'False')}"
+    },
+    "trained_command.species_columns": {
+      "verdict": "PASS",
+      "evidence": "Training tab visibility (got, want): {'RM_UtilityDigger16650': (['RM_Train_DigPit'], ['RM_Train_DigPit']), 'RM_UtilityFeller16652': (['RM_Train_ClearTrees'], ['RM_Train_ClearTrees']), 'Megavole16653': ([], []), 'Muffalo16654': ([], [])}"
+    },
+    "refused_at_drag.bare_ground": {
+      "verdict": "PASS",
+      "evidence": "feller over bare ground: {'accepted': 'False', 'kind': 'None', 'reason': 'NoTreesInArea', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.mixed_soil_tile": {
+      "verdict": "PASS",
+      "evidence": "digger over soil+tile: {'accepted': 'False', 'kind': 'None', 'reason': 'CellCannotBeDug', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.untrained": {
+      "verdict": "PASS",
+      "evidence": "untrained digger: {'accepted': 'False', 'kind': 'None', 'reason': 'NotTrained', 'cells': '0', 'targetDepth': '0', 'msg': 'Cannot'}"
+    },
+    "refused_at_drag.nothing_stored": {
+      "verdict": "PASS",
+      "evidence": "after the refusals: {'fel': ('False', '0'), 'dig': ('False', '0')}"
+    },
+    "trained_command.unlocked_after_training": {
+      "verdict": "PASS",
+      "evidence": "training and button readback (learned, gizmo): {'RM_Train_DigPit': (True, 'True'), 'RM_Train_ClearTrees': (True, 'True')}"
+    },
+    "clear_trees.drag_takes_trees_only": {
+      "verdict": "PASS",
+      "evidence": "feller over 4 oaks + bush, grass, chunk, wall: {'accepted': 'True', 'kind': 'ClearTrees', 'reason': 'None', 'cells': '4', 'targetDepth': '0', 'msg': 'none'}"
+    },
+    "dig_pit.drag_accepted": {
+      "verdict": "PASS",
+      "evidence": "digger over 2 soil cells, one in the home area: {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '2', 'targetDepth': '4', 'msg': 'none'}"
+    },
+    "clear_trees.fells_every_tree": {
+      "verdict": "PASS",
+      "evidence": "feller finished at 1000 ticks; oaks left in stand 1: 0"
+    },
+    "clear_trees.leaves_non_trees": {
+      "verdict": "PASS",
+      "evidence": "bush, grass, chunk, wall after the clearing: {'155,132': ['Plant_Berry'], '156,132': ['WoodLog', 'Plant_TallGrass'], '157,132': ['ChunkGranite'], '158,132': ['Wall']}"
+    },
+    "clear_trees.left_pen": {
+      "verdict": "PASS",
+      "evidence": "the feller's pen read 'none' during the command: True"
+    },
+    "clear_trees.wood_matches_colonist": {
+      "verdict": "PASS",
+      "evidence": "wood on the ground at the end of each cut: feller 184, skill-20 colonist 208"
+    },
+    "dig_pit.footprint_at_colonist_depth": {
+      "verdict": "PASS",
+      "evidence": "pit depths {'169,125': 4, '170,125': 4}, colonist depth 4 (home-area cell 169,125 included)"
+    },
+    "refused_at_drag.mixed_not_dug": {
+      "verdict": "PASS",
+      "evidence": "depths of the refused soil+tile footprint: {'176,125': 0, '177,125': 0}"
+    },
+    "dig_pit.stands_free": {
+      "verdict": "PASS",
+      "evidence": "digger after the pit: job GotoWander activeCmd False"
+    },
+    "inv_exceptional_at_task.fell_half": {
+      "verdict": "PASS",
+      "evidence": "fell ticks animal/colonist: {'animal': 1000, 'colonist': 3250, 'animal_end': 'None', 'ratio': 0.3076923076923077}"
+    },
+    "clear_trees.back_in_pen": {
+      "verdict": "PASS",
+      "evidence": "left the pen True; back in its pen: {'id': '16651', 'def': 'RM_UtilityFeller', 'pos': '152,126', 'fac': 'player', 'pen': '16648', 'job': 'Wait_Wander', 'gizmo': 'True', 'activeCmd': 'False', 'remCells': '0', 'giveUp': 'None', 'natureActs': '1', 'natureTicks': '89', 'felledMem': 'Plant_TreeOak;Plant_TreeOak;Plant_TreeOak;Plant_TreeOak', 'inspect': 'Last own act: Planted a sapling'}"
+    },
+    "dig_pit.changed_setting_depth": {
+      "verdict": "PASS",
+      "evidence": "maxDigDepth 6: drag {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '1', 'targetDepth': '6', 'msg': 'none'}; depth 6"
+    },
+    "given_up.load_keeps_command": {
+      "verdict": "PASS",
+      "evidence": "drag True; before load True/3, after load True/3"
+    },
+    "given_up.loaded_clearing_finishes": {
+      "verdict": "PASS",
+      "evidence": "after the load, no new drag: {'activeCmd': 'False', 'giveUp': 'None'}; oaks left 0"
+    },
+    "given_up.hunger_drops": {
+      "verdict": "PASS",
+      "evidence": "after hunger: activeCmd False giveUp Hunger inspect Last command: Gave up digging: hungry"
+    },
+    "given_up.no_return": {
+      "verdict": "PASS",
+      "evidence": "fed, no new drag, 1,500 ticks: activeCmd False, depths [0, 0]"
+    },
+    "given_up.second_drag_finishes": {
+      "verdict": "PASS",
+      "evidence": "second drag True; depths [4, 4]"
+    },
+    "inv_exceptional_at_task.dig_half": {
+      "verdict": "PASS",
+      "evidence": "dig ticks animal/colonist: {'animal': 19000, 'animal_end': 'None', 'colonist': 71750, 'colonist_depths': [4, 4], 'ratio': 0.26480836236933797}"
+    },
+    "dig_pit.spoil": {
+      "verdict": "PASS",
+      "evidence": "RM_Gravel beside the animal's pits after every cut: 5 (depths [4, 4, 6, 4, 4]; colonist pit's 0)"
+    },
+    "given_up.rope_wait_keeps_command": {
+      "verdict": "PASS",
+      "evidence": "dragged during the roper's forced Wait (the handler's own rope; pen none): drag True; end activeCmd False giveUp None depth 4 of 4"
+    },
+    "given_up.training_pause_keeps_command": {
+      "verdict": "PASS",
+      "evidence": "drag True; Train order given True (Prioritize training Burrow digger 1); a Wait read on the digger mid-command: True; end activeCmd False giveUp None depth 4 of 4"
+    },
+    "dig_pit.stands_beside_its_pit": {
+      "verdict": "PASS",
+      "evidence": "order over the digger's own square (176, 121): end activeCmd False giveUp None; pit depth 4 of 4; the digger stands on (176, 122) at depth 0"
+    },
+    "T_LOG_CLEAN.command_yard": {
+      "verdict": "PASS",
+      "evidence": "new errors: []"
+    }
+  },
+  "notes": {
+    "plant": null,
+    "sites_redrawn": [],
+    "fresh_map": {
+      "biome": "AridShrubland",
+      "tile": 50686,
+      "drawn": [
+        [
+          "AridShrubland",
+          []
+        ]
+      ]
+    },
+    "calm": "{\"action\": \"arm\", \"armed\": true, \"awaitingGame\": false, \"profile\": \"standard/1\", \"driver\": \"BENCH\", \"mapId\": 0, \"controls\": [{\"name\": \"storyteller\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_mental_states\", \"status\": \"ARMED UNPROVEN\", \"why\": \"no certificate line exists for this kind of control yet; the engine's switch is off (was on)\", \"class\": \"PUT BACK\", \"destructive\": false, \"counts\": \"scheduling\"}, {\"name\": \"random_dis",
+    "home_colonists_drafted": [
+      "Human123",
+      "Human126",
+      "Human129"
+    ],
+    "map": {
+      "centre": [
+        165,
+        125
+      ],
+      "biome": "AridShrubland"
+    },
+    "site": {
+      "rect": "147,107,37,37",
+      "clear": true
+    },
+    "cast": {
+      "dig": "RM_UtilityDigger16649",
+      "dig_u": "RM_UtilityDigger16650",
+      "fel": "RM_UtilityFeller16651",
+      "fel_u": "RM_UtilityFeller16652",
+      "megavole": "Megavole16653",
+      "muffalo": "Muffalo16654",
+      "colonist_cut": "Human16655",
+      "colonist_dig": "Human16658",
+      "handler": "Human16661"
+    },
+    "defs": [
+      [
+        "ThingDef/RM_UtilityDigger",
+        true,
+        "burrow digger",
+        {
+          "defName": "RM_UtilityDigger",
+          "label": "burrow digger",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "PawnKindDef/RM_UtilityDigger",
+        true,
+        "burrow digger",
+        {
+          "defName": "RM_UtilityDigger",
+          "label": "burrow digger",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "ThingDef/RM_UtilityFeller",
+        true,
+        "timber feller",
+        {
+          "defName": "RM_UtilityFeller",
+          "label": "timber feller",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "PawnKindDef/RM_UtilityFeller",
+        true,
+        "timber feller",
+        {
+          "defName": "RM_UtilityFeller",
+          "label": "timber feller",
+          "listPriority": "(no such field)",
+          "specialTrainable": "(no such field)"
+        }
+      ],
+      [
+        "TrainableDef/Obedience",
+        true,
+        "guard",
+        {
+          "listPriority": 1000.0,
+          "specialTrainable": false,
+          "defName": "Obedience",
+          "label": "guard"
+        }
+      ],
+      [
+        "TrainableDef/RM_Train_DigPit",
+        true,
+        "dig pit",
+        {
+          "listPriority": 750.0,
+          "specialTrainable": true,
+          "defName": "RM_Train_DigPit",
+          "label": "dig pit"
+        }
+      ],
+      [
+        "TrainableDef/RM_Train_ClearTrees",
+        true,
+        "clear trees",
+        {
+          "listPriority": 749.0,
+          "specialTrainable": true,
+          "defName": "RM_Train_ClearTrees",
+          "label": "clear trees"
+        }
+      ]
+    ],
+    "home_biomes": {
+      "RM_UtilityDigger": [
+        "Defs/BiomeDef[defName=\"RM_LeaningScrub\"]/wildAnimals"
+      ],
+      "RM_UtilityFeller": [
+        "Defs/BiomeDef[defName=\"RM_FeverWood\"]/wildAnimals"
+      ]
+    },
+    "feller_pen_marker": "16648",
+    "flowworks_maxDigDepth": 4,
+    "done_ticks": {
+      "fel": 1000,
+      "dig": 19000,
+      "col_cut": 3250,
+      "col_dig": null
+    },
+    "command_end_reason": {
+      "fel": "None",
+      "dig": "None"
+    },
+    "wood": {
+      "feller_stand1": 184,
+      "colonist_stand2": 208
+    },
+    "spoil_ordered_pit": 1,
+    "speed": {
+      "fell": {
+        "animal": 1000,
+        "colonist": 3250,
+        "animal_end": "None",
+        "ratio": 0.3076923076923077
+      },
+      "dig": {
+        "animal": 19000,
+        "animal_end": "None",
+        "colonist": 71750,
+        "colonist_depths": [
+          4,
+          4
+        ],
+        "ratio": 0.26480836236933797
+      }
+    },
+    "changed_depth_end": {
+      "activeCmd": "False",
+      "giveUp": "None",
+      "remCells": "0"
+    },
+    "hungry_digger": {
+      "id": "16649",
+      "def": "RM_UtilityDigger",
+      "pos": "168,129",
+      "fac": "player",
+      "pen": "none",
+      "job": "Ingest",
+      "gizmo": "True",
+      "activeCmd": "False",
+      "remCells": "0",
+      "giveUp": "Hunger",
+      "natureActs": "0",
+      "natureTicks": "0",
+      "felledMem": "",
+      "inspect": "Last command: Gave up digging: hungry"
+    },
+    "spoil_colonist_pit": 0,
+    "animal_cuts_depths": [
+      4,
+      4,
+      6,
+      4,
+      4
+    ],
+    "rope_wait": "dragged during the roper's forced Wait (the handler's own rope; pen none): drag True; end activeCmd False giveUp None depth 4 of 4",
+    "training_pause": "drag True; Train order given True (Prioritize training Burrow digger 1); a Wait read on the digger mid-command: True; end activeCmd False giveUp None depth 4 of 4",
+    "own_square_pit": "order over the digger's own square (176, 121): end activeCmd False giveUp None; pit depth 4 of 4; the digger stands on (176, 122) at depth 0",
+    "advance_stops_passed": [],
+    "log_noise_seen": []
+  },
+  "held": [
+    "calm profile standard/1 with clear (storyteller, incidents, predators); weather not forced",
+    "the quick-test colony's own colonists drafted at the map centre"
+  ],
+  "shots": [
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v3\\yard\\sc_command_yard_staged__cell_rect.png",
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v3\\yard\\sc_command_yard_commands_done__cell_rect.png",
+    "D:\\ClaudeWork\\rimmandrake\\scratch\\uc_v3\\yard\\sc_command_yard_end__cell_rect.png"
+  ]
+}
