@@ -9,7 +9,7 @@ looked at the published repair. Two faults made that stop:
   RETRY   LiveEvidence.call turned the first ReplyLost into CouldNotLook, with no second call on a new connection.
   TOKEN   scene_world.RealBridge kept the endpoint (the bridge token) it read when it was made, so a reopen after the
           restart would offer the dead launch's token (a new launch writes a new token).
-Cases: each fault planted fails its case; the fixed code passes both, and a second lost reply still reads CouldNotLook.
+Cases: the retry uses a fresh connection with the current token, and a second lost reply still reads CouldNotLook.
 Exit 0 all PASS, 1 a FAIL.
 """
 import os
@@ -73,13 +73,23 @@ class FakeRB(object):
         "Never", (Exception,), {})
     opened = []
 
+    @staticmethod
+    def _reply_dict(out):
+        return out, None
+
     class RimBridge(object):
         def __init__(self, host, port, token, timeout, client_name):
+            self.token = token
             FakeRB.opened.append(token)
             self.sock = object()
 
         def connect(self):
             pass
+
+        def call(self, tool, args, check):
+            if self.token == "tok-launch-1":
+                raise FakeRB.RimBridgeError("bridge send failed ([WinError 10054] connection forcibly closed)")
+            return {"success": True, "loaded": {"pid": 7}}
 
         def close(self):
             self.sock = None
@@ -102,7 +112,7 @@ class FakeGI(object):
         return FakeGI.tokens[-1]
 
 
-def token_cases():
+def reconnect_case():
     real_import = scene_world._import
 
     def fake_import(name, *dirs):
@@ -112,16 +122,24 @@ def token_cases():
     FakeGI.tokens[:] = ["tok-launch-1"]
     with patch.object(scene_world, "_import", fake_import), patch.dict(os.environ, {}, clear=False):
         rb = scene_world.RealBridge("b")
-        rb.close()                          # a lost reply closes the socket (RealBridge.call)
-        FakeGI.tokens.append("tok-launch-2")   # the fixer restarted the game: a new launch, a new token
-        rb._open()
-    case("TOKEN a reopen offers the token of the game now", FakeRB.opened == ["tok-launch-1", "tok-launch-2"],
-         "tokens opened %s" % FakeRB.opened)
+        live = JB.LiveEvidence("/repo", "Mod", "b", {}, "/tmp", rb, "abc")
+        FakeGI.tokens.append("tok-launch-2")   # the fixer restarted the game under the open socket
+        try:
+            answer = live.call("jawa/running_mods", loadedOf="ours")
+        except JB.CouldNotLook as exc:
+            case("TOKEN retry reconnects with the current token", False,
+                 "tokens opened %s, CouldNotLook: %s" % (FakeRB.opened, exc))
+        else:
+            case("TOKEN retry reconnects with the current token",
+                 FakeRB.opened == ["tok-launch-1", "tok-launch-2"] and answer.get("loaded") == {"pid": 7},
+                 "tokens opened %s, answer %s" % (FakeRB.opened, answer))
+        finally:
+            rb.close()
 
 
 def main():
     retry_cases()
-    token_cases()
+    reconnect_case()
     bad = [n for n, ok in RESULTS if not ok]
     print("%d PASS, %d FAIL" % (len(RESULTS) - len(bad), len(bad)))
     return 1 if bad else 0
