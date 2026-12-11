@@ -1731,8 +1731,15 @@ def _close_handoff_cause(rec, iid):
 
     kind = str(rec.get("kind") or "")
     evidence = str(rec.get("evidence") or "").strip()
+    if evidence in ("", str(rec.get("writer") or "").strip()):
+        # a Conductor need line's own record (_shadow_list_dispatch_line) names only its writer as evidence: the
+        # refusal is in its text, and a brief that quotes "list_dispatch" as the refusal names no repair
+        text = str(rec.get("text") or "").strip()
+        evidence = text.split(": ", 1)[1] if text.startswith("NEEDS CONDUCTOR (") and ": " in text else (text or evidence)
     next_act = str(rec.get("next_act") or "").strip()
     repair = next_act[len(CLOSE_HANDOFF_PREFIX):].strip() if next_act.startswith(CLOSE_HANDOFF_PREFIX) else next_act
+    if repair == CLOSE_HANDOFF_PREFIX.rstrip(":"):
+        repair = ""     # the route's bare default names no repair; the refusal's known cause supplies it below
     cause = None
     if kind.startswith("close refused (") and kind.endswith(")"):
         cause = kind[len("close refused ("):-1]

@@ -369,6 +369,29 @@ def t_a_closed_or_non_lane_ticket_settles_without_launch():
         assert fx.inbox() == [] and not fx.closes
 
 
+def t_a_conductor_need_close_refusal_briefs_the_refusal_itself():
+    # A close refusal reported as a Conductor need line (list_dispatch's own shadow record) carries the writer's name as
+    # its evidence. The close-fix brief must still quote the refusal and its repair, never "refused: list_dispatch"
+    # (LIVE_RESTORE_RM_POOL_ROOM, hand-off f410d7848f17, 2026-12-10: the run had to dig the guard out of the journal).
+    with scratch_dispatch() as fx:
+        text = ("%s: its outcome check cmd:true holds, but `rimflow close` refused it (the stop is the close, not the check)"
+                " | not recovered: the check holds but the alarm has not read clear in 69 min since `rimflow close` refused"
+                " (close: %s has not earned its close at abab8d258c: guard this fix died 1 time(s), so it closes only"
+                " with a class guard test shown failing on the instance: `rimflow guard %s --test <selftest*.py>`)"
+                " | smallest act: read ops_watch's reading" % (ITEM, ITEM, ITEM))
+        HR.set_writer("list_dispatch", "live", "as on Archmagi since its switch", "selftest",
+                      now=dt.datetime.fromtimestamp(NOW - 60, dt.timezone.utc), journal=fx.journal)
+        LD._shadow_list_dispatch_line(text, NOW)
+        assert [r.get("evidence") for r in fx.inbox(now=NOW + 5)] == ["list_dispatch"], fx.inbox(now=NOW + 5)
+        facts = {"items": {ITEM: _item_facts()}, "runs": {ITEM: {"live": [], "ended": []}}, "other_live": 0}
+        rd = fx.tick(facts, now=NOW + 10)
+        assert rd["items"][ITEM]["decision"] == "launched", rd["items"][ITEM]
+        brief = fx.launched[0]["brief"]
+        assert "this fix died 1 time(s)" in brief, brief
+        assert f"cli.py guard {ITEM}" in brief, brief
+        assert "refused:\n  list_dispatch\n" not in brief, brief
+
+
 def main():
     for check in (
         t_a_close_refusal_waits_while_closing_run_holds_ticket,
@@ -377,6 +400,7 @@ def main():
         t_a_repeated_cause_after_close_fix_reports_to_conductor,
         t_a_reopened_ticket_starts_a_fresh_close_fix_episode,
         t_a_closed_or_non_lane_ticket_settles_without_launch,
+        t_a_conductor_need_close_refusal_briefs_the_refusal_itself,
     ):
         check()
         print("PASS", check.__name__)
