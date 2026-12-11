@@ -11,8 +11,8 @@ Admission does not move it past intake.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 9:48 AM PST).
-- **Stage now:** Stage 7, the walk brief, since 2026-12-11 9:48 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 10:41 AM PST).
+- **Stage now:** Stage 8, his live walk, since 2026-12-11 10:41 AM PST (`version/stage_record.json`).
 - **Mod:** `src/RimMandrake/UtilityCreatures` (`mandrake.rm.utilitycreatures`, namespace `RimMandrake.UtilityCreatures`, prefix `RM_`; built, `mod_built.py check UtilityCreatures` BUILT: built 31, partial 2 for custom species art/names awaiting species design sittings).
 - **Design Version:** 0.1.0, locked on 2026-12-06 (`version/VERSION.json`, 28 locked bars in `version/locked_bars.json`).
 - **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
@@ -116,4 +116,16 @@ Admission does not move it past intake.
 - Card commit: 4572c8906988679886ca53a224a6bcff5cdcf103
 - Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 7:02 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 7:02 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-11 10:41 AM PST, stage change: Walk brief (Stage 7) to His live walk (Stage 8) (by RUNNER)
+
+- Why: Walk brief complete: the walk configuration and earlier cards can be read
+- Checks passed: order, by, version, hold, walk_checks_stand, walk_brief, walk_stage, walk_items_closed.
+- Steward confirms: the program's reading of the exit on a50812467b93: the walk configuration and earlier cards can be read
+- Card: pre_human
+- Card by: program
+- Card commit: a50812467b93bc40710bbeed095809ea1c8786b7
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-11 9:48 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 9:48 AM PST).
 - Record: `version/stage_record.json`.
