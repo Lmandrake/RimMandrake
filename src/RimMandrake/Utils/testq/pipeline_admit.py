@@ -322,14 +322,21 @@ ADVANCING_CRITERION = ("a test job of a mod that is not on the advancing list (m
                        "or started: his ruling of 9:28 AM PST 2026-12-02, only the mods on that list advance")
 
 
-def advancing_refusal(job, p=None):
+def advancing_refusal(job, p=None, pause_path=None):
     """-> a refusal record when JOB is a test job of a mod that is not on the advancing list, else None. The rule is
     read where every launch reads it, control.advancing_why (the one reader; P: a test's store). Ops jobs and --proofs jobs
-    (a pipeline item's live-proof lines) pass. A store that cannot be read refuses: could not look is never "it advances"."""
+    (a pipeline item's live-proof lines) pass. A store that cannot be read refuses: could not look is never "it advances".
+    A ticket's own test (`item`, testq submit --for-item) follows the ticket lane's answer for that ticket: while the game
+    work pause lets the lane queue the mod's work (game_pause_text_for None: the pause is off, or names the mod) the
+    ticket's game work runs, so its test passes too. RIMMANDRAKE_PROVE_DOONIUM_PHRIKITE_ON_THEIR_OWN_MAPS_FOREST_SAYS_ZERO:
+    the lane started that ticket under the owner's lift of 2026-12-10 05:05Z ("I lift mod restrictions and really any work
+    restrictions"; the pause off), and this door then refused its two test jobs. PAUSE_PATH: a test's list_dispatch.json."""
     job = job or {}
     if job.get("requested_by") in OPS_REQUESTERS or (job.get("selector") or {}).get("proofs"):
         return None
     mod = job.get("mod")
+    if job.get("item") and game_pause_text_for(mod, pause_path) is None:
+        return None
     try:
         why = _omr().advancing_why({"family": "testq", "mod": mod}, p=p)
     except Exception as e:      # noqa: BLE001 - could not look is never "it advances"

@@ -125,7 +125,9 @@ Offline simulation: yes. The tests run the real tick (`maturation_dispatch.tick`
   fault-window rerun) and `held_fill` (the filler) refuse a test job of a waiting mod, and admission re-reads every
   pending job (`pending_refusals`): one that its door would refuse now waits in pending, named in `ADMISSION_WAITS`.
   `pipeline_admit.live_mod` reads a mod that is not on the advancing list as not live (a discovered concept is not live
-  until it is listed). Ops jobs and `--proofs` jobs pass.
+  until it is listed). Ops jobs and `--proofs` jobs pass. A ticket's own test job (`--for-item`, the job's `item`) passes
+  while the game work pause lets the ticket lane run that mod's work (`pipeline_admit.game_pause_text_for` reads None:
+  the pause is off, or names the mod); a pause that is on or cannot be read leaves the job to this rule.
 - **the-gemini-worker-refuses-game-work-of-a-waiting-mod.** `gemini_worker.refusal_reason` (marked, unmarked and
   whole-job selection) refuses a ticket whose game work `list_dispatch.work_mods` reads as a waiting mod's: a
   `fix:<Mod>` home, the files of a waiting mod, a spaced CamelCase heading. Pipeline work and Ignition's work pass.

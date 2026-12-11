@@ -1990,7 +1990,8 @@ def advancing_refusal(job):
     if not advancing_applies():
         return None
     import pipeline_admit as PA
-    return PA.advancing_refusal(job, os.environ.get("RM_TESTQ_ADVANCING_DB") or None)
+    return PA.advancing_refusal(job, os.environ.get("RM_TESTQ_ADVANCING_DB") or None,
+                                os.environ.get("RM_GAME_PAUSE_FILE") or None)
 
 
 def pending_refusals(jobs):

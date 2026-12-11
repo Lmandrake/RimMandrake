@@ -650,6 +650,39 @@ def t_a_test_job_of_a_waiting_mod_is_not_queued_or_started():
             ok(T.hold_refusal(job("Ignition")) is None, "testq submit admits Ignition's job")
             ok(T.hold_refusal(job("LeaningScrub", by=PA.OPS_REQUESTERS[0])) is None, "an Ops job passes")
             ok(T.hold_refusal(job("LeaningScrub", sel={"proofs": ["p1"]})) is None, "a --proofs job passes")
+            # A ticket's own test (--for-item) follows the ticket lane's answer for that ticket: while the game work pause
+            # is off the lane admits the ticket's game work, so its test job is not held by the one-mod rule; while the
+            # pause is on (or cannot be read) the rule still refuses it. A job that carries no ticket stays bound.
+            pfile = os.path.join(root, "list_dispatch.json")
+            saved_pause = os.environ.get("RM_GAME_PAUSE_FILE")
+            os.environ["RM_GAME_PAUSE_FILE"] = pfile
+            try:
+                def ticket_job(mod):
+                    return dict(job(mod), item="RIMMANDRAKE_PROVE_SOMETHING_ON_ITS_OWN_MAP")
+                for on, want in ((False, None), (True, "refused")):
+                    with open(pfile, "w") as f:
+                        json.dump({"game_work_pause": {"on": on, "reason": "test", "advancing_mods": ["Ignition"]}}, f)
+                    r = T.hold_refusal(ticket_job("LeaningScrub"))
+                    ok((r is None) if want is None else bool(r and "pipe set mod_pipeline.advancing" in r.get("text", "")),
+                       "a ticket's test job of a waiting mod is %s while the game work pause is %s (read %r)"
+                       % ("admitted" if want is None else "refused", "on" if on else "off", r))
+                    ok(bool(T.pending_refusals([ticket_job("LeaningScrub")])) == bool(want),
+                       "admission of a pending ticket job agrees with its door (pause %s)" % ("on" if on else "off"))
+                with open(pfile, "w") as f:
+                    json.dump({"game_work_pause": {"on": False, "reason": "test", "advancing_mods": ["Ignition"]}}, f)
+                r = T.hold_refusal(job("LeaningScrub"))
+                ok(r and "pipe set mod_pipeline.advancing" in r.get("text", ""),
+                   "a job with no ticket is still refused while the pause is off (read %r)" % (r,))
+                with open(pfile, "w") as f:
+                    f.write("{not json")
+                r = T.hold_refusal(ticket_job("LeaningScrub"))
+                ok(r and "pipe set mod_pipeline.advancing" in r.get("text", ""),
+                   "an unreadable pause refuses a ticket's job: could not look is never 'the pause is off' (read %r)" % (r,))
+            finally:
+                if saved_pause is None:
+                    os.environ.pop("RM_GAME_PAUSE_FILE", None)
+                else:
+                    os.environ["RM_GAME_PAUSE_FILE"] = saved_pause
             # An idle filler must stop at its own one-mod gate before it can pick a job.
             with patch.multiple(T, QHOME=os.path.join(root, "testq"), switch_applies=lambda: False,
                                 pause_text_for=lambda mod: None, steve_running=lambda: [],
