@@ -2,6 +2,7 @@
   "test": "src/RimMandrake/rimflow/selftest_detached_end_record.py",
   "seconds": 120,
   "inputs": [
+    "design/specs/2026-12-06-pipeline-integration/measure.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "src/RimMandrake/rimflow/handoff_record.py",
     "src/RimMandrake/rimflow/handoff_routes.json",

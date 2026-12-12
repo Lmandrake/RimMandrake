@@ -169,6 +169,10 @@ last words are evidence only. Each promise has a test of its name in `selftest_d
 - **a-filing-refusal-left-unanswered-reaches-the-conductor-by-the-table.** Reason `filing-refused`, no program, so the
   Conductor; the old line stays for a record to the Conductor.
 - **a-direct-line-end-reaches-the-conductor.** Kind `direct line run ended`.
+- **each-run-end-log-line-matches-its-record-in-the-daily-assessment.** Every old line written by `finish` uses the
+  same text as its one hand-off record, including a killed direct run, an unanswered filing refusal and a failed run
+  in shadow. The structured facts stay in `evidence`; the census matches the line and assessment does not hold the
+  writer for a missing record. A line without a matching record still fails the census.
 - **a-ticket-that-could-not-be-read-is-could-not-look-and-still-routed.** Reason `no-result`, to `run_end_class`.
 - **a-record-the-form-would-refuse-is-repaired-and-written.** The end step checks the form first; a refused record is
   written as an end whose outcome is unknown, with the refusal named. A run end is never dropped.

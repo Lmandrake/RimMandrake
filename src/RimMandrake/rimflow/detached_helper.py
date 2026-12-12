@@ -4000,10 +4000,17 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
             if os.path.isfile(cand):
                 res_file = cand
                 break
-    end_rec, end_step = write_end_record(
-        end_raw(rec, st, got, refused, left_open, capped, restart,
+    # The census matches a kept log line by its record's text. Build that text once before the record is written;
+    # end_raw's structured exit facts stay in evidence and still decide the kind and receiver.
+    conductor_text = ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
+                      % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
+                         fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], item,
+                         (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
+    raw = end_raw(rec, st, got, refused, left_open, capped, restart,
                 unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",
-                said_last, now), now, result_path=res_file, result_text=rep_full)
+                said_last, now)
+    raw["text"] = "DETACHED RUN ENDED: " + conductor_text
+    end_rec, end_step = write_end_record(raw, now, result_path=res_file, result_text=rep_full)
     steps.append(end_step)
     import handoff_record as _HR
     line_owed = end_rec is None or _HR.old_line_owed(end_rec)    # the switch back: `handoff_record.py writer detached_helper shadow`
@@ -4018,10 +4025,7 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     _class_end(rec, st, got, owed, refused, left, restart, not hush)     # silent, beside the delivery (run_end_class.py)
     # the line is kept on the record: a host without this machine's Conductor log (SteveDesktop) has its line relayed
     # from there by Archmagi's run_alive beat (run_host.relay_ends; RIMMANDRAKE_LOG_STEVE_RUN_ENDS_FOR_CONDUCTOR_EIGHT_UNREAD)
-    rec["conductor_text"] = None if hush else ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
-                             % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
-                                fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], item,
-                                (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
+    rec["conductor_text"] = None if hush else conductor_text
     if not hush:
         try:
             path = conductor_line(rec["conductor_text"], now, log_path, record=end_rec)

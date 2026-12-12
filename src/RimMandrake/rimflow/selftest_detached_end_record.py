@@ -9,6 +9,7 @@ wrote and the receiver the table picked. Never touches the live journal, log or 
 import json
 import os
 import sys
+from unittest.mock import patch
 
 os.environ["RM_UNDER_SELFTEST"] = "1"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,6 +152,50 @@ def t_a_direct_line_end_reaches_the_conductor():
     r, log, wakes, *_ = end("direct", state="done", direct=True)
     check(r is not None and r["kind"] == "direct line run ended" and r["to"] == "Conductor" and "DETACHED RUN ENDED" in log,
           "direct: the end goes to the Conductor (%s)" % ((r or {}).get("to"), ))
+
+
+def t_each_run_end_log_line_matches_its_record_in_the_daily_assessment():
+    """The real finish used different text for its record and log; assess falsely put the writer back in shadow."""
+    cases = (
+        ("censusdirectkill", "live", dict(direct=True, state="open", report=None,
+            rec_over={"result": "killed: killed by pipe stop --kill (ct_test): duplicate",
+                      "finish_owed": True, "ended": T0 + 800})),
+        ("censusrefusal", "live", dict(state="done", refusals=["filing refused (exit 6): RIMMANDRAKE_X_Y_Z"])),
+        ("censusshadow", "shadow", dict(state="open", env={"SERVICE_RESULT": "exit-code",
+                                                            "EXIT_CODE": "exited", "EXIT_STATUS": "1"})),
+    )
+    measure = HR._measure()
+    now = HR.dt.datetime.fromtimestamp(T0 + 901, HR.dt.timezone.utc)
+    try:
+        for case, writer_state, kwargs in cases:
+            set_writer(writer_state)
+            r, log, wakes, unit, _ = end(case, **kwargs)
+            check(r and r["text"] == log.strip().split(" — ", 1)[1],
+                  "%s: the record text is the actual finish log line" % case)
+            with patch.dict(measure.SRC, conductor_log=os.environ["RM_CONDUCTOR_LOG"]):
+                lines = HR.conductor_lines(now - HR.dt.timedelta(hours=1), now, M=measure, tagged=True)
+            c = HR.census(now=now, lines=lines)["detached_helper"]
+            # measure.py assigns success lines to the run-end program, even when a filing refusal kept the line.
+            check(len(lines) == (0 if case == "censusrefusal" else 1)
+                  and c["old"] == c["matched"] == len(lines) and not c["unmatched"],
+                  "%s: census matches the actual finish log line (%s)" % (case, c))
+            verdict, why = HR.assess_one(dict(c, writer="detached_helper"), HR.load_routes()["switch_rule"], now,
+                                        lambda _: (True, "test"))
+            check(verdict not in ("back", "hold"), "%s: assessment does not invent a missing record (%s: %s)"
+                  % (case, verdict, why))
+            records = [e for e in HR.read_events() if e.get("ev") in ("record", "repeat")
+                       and e.get("about") == "run:" + unit]
+            check(len(records) == 1 and records[0]["ev"] == "record",
+                  "%s: exactly one run-end record, no second record to match the line" % case)
+            check(r and "ended by:" in r["evidence"] and "unlanded work:" in r["evidence"] and wakes,
+                  "%s: the structured facts and required wake survive" % case)
+            if lines:
+                changed = [dict(lines[0], first=lines[0]["first"] + " no matching record")]
+                missing = HR.census(now=now, lines=changed)["detached_helper"]
+                check(missing["matched"] == 0 and len(missing["unmatched"]) == 1,
+                      "%s: a line without its own record still fails census" % case)
+    finally:
+        set_writer("live")
 
 
 def t_a_ticket_that_could_not_be_read_is_could_not_look_and_still_routed():
