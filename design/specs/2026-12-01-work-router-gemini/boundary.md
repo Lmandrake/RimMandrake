@@ -152,6 +152,10 @@ and reset stay unmeasured. A provider refusal is a receipt (booked to that model
 unavailable Git publication remains unverified. Offline simulation uses a fake model runner
 and the same outcome-check interface as the live lane.
 
+A failed or timed-out `desktop_send` publication can leave the three request files in the local job folder.
+Retrying the same attempt then stops at exclusive file creation. Inspect origin/main and the local publication
+state before retrying; a timeout can occur after origin accepted the request.
+
 A Gemini week that resets early or late leaves a weekday line schedule out of step with the pool's week until the
 Conductor types the schedule again (`./acct status` prints each point that is outside the week).
 

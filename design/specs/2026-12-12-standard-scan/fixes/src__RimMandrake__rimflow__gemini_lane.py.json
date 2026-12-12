@@ -1,0 +1,46 @@
+{
+  "findings": {
+    "published-check-unpushed-is-could-not-look": {
+      "verdict": "fixed",
+      "sha": "53ce4816545aeb78f231c7233201c2bfa9105088",
+      "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py::t_unpublished_head_fails_while_unread_git_spends_no_try",
+      "evidence": "RED before change: merge-base exit 1 returned could_not_look; GREEN: exit 1 fails, Git errors remain could_not_look, dirty clone fails, clean published clone invokes outcome check. Real temporary bare-origin integration also verified published versus local-only commits. Full selftest and publish-required checks passed."
+    },
+    "desktop-read-per-attempt-git": {
+      "verdict": "not_worth_it",
+      "why": "needs src/RimMandrake/rimflow/codex_lane.py: sync_host_results must own a shared fetch/ref snapshot and batched attempt read. Replayed three absent receipts with a counted subprocess runner: 15 Git calls, including 3 fetches and 3 advertise-history scans. sync_host_results currently calls desktop_read(host, attempt) independently per attempt (codex_lane.py:936-948); gemini_lane.py alone has no sync-pass boundary. An implicit persistent cache would change freshness across calls. The fix brief prohibits changing another program. Live fetch latency, history depth and daily tick counts were not read."
+    },
+    "last-claim-reads-whole-file": {
+      "verdict": "fixed",
+      "sha": "96f0682048623bf90bac498cac82f7b56937f399",
+      "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py::t_last_claim_reads_only_the_tail_and_keeps_long_records",
+      "evidence": "RED: read 3200035 bytes to return one timestamp. GREEN: same timestamp with 4096 bytes read; long UTF-8 records, trailing blanks, malformed final record, empty and missing files pass. Synthetic 3200000-byte history: traced peak fell from 11201669 to 396550 bytes; measured wall 0.088872 to 0.002393 seconds (single Python call, not child memory). Clone claims file measured 142479 bytes; production daily growth was not read. Full selftest and publish-required checks passed."
+    },
+    "run-duplicate-agy-models": {
+      "verdict": "fixed",
+      "sha": "9dd2ea41ad7b5bcd327c50331e15b67e6a129470",
+      "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py::t_one_run_probes_an_unchanged_model_once",
+      "evidence": "RED: one successful unchanged claude model launch started two agy models subprocesses. GREEN: one probe for listed and unlisted Claude models, listed and unlisted Gemini models with effort outside the effort table, and a supported Gemini model with effort. Listed models launch once; removed models remain refused on the next launch. Full selftest and publish-required checks passed."
+    },
+    "read-augur-pools-rereads-history": {
+      "verdict": "fixed",
+      "sha": "828d0ff1b3468da2ee131c8d5d9c8a3d95a7f840",
+      "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py::t_augur_shares_history_rows_without_changing_readings_or_writes",
+      "evidence": "RED: missing snapshot read/parsed the history tail 3 times. Recorded baseline cases: missing=3, unknown=3, partial=2, stale complete=1, fresh complete=1. GREEN counts respectively 1,1,1,0,1 with identical weekly values, staleness and stored row counts (2,2,3,2,4). Repeated readings append nothing; empty _record does no read; retention performs one tail plus one full read and fallback uses post-trim rows. Full lane selftest, Gemini level-reading selftest and publish-required checks passed."
+    },
+    "run-unused-codex-lane-import": {
+      "verdict": "fixed",
+      "sha": "079e237225253fe9bc6830f36ebc61e2e60712c7",
+      "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py::t_run_loads_codex_lane_only_when_publication_needs_it",
+      "evidence": "RED: run attempted one codex_lane import even for a refused model. GREEN: no codex_lane import on refusal, successful no-check return, or successful injected check; states and check calls are preserved. Isolated Python -X importtime before removal loaded codex_lane (2648 self / 30125 cumulative microseconds); after removal a successful no-check run leaves codex_lane absent from sys.modules. Source search in gemini_lane.py retains only the functional published_check import and call, plus comments. Full selftest and publish-required checks passed."
+    },
+    "desktop-send-uncleaned-files-on-publish-error": {
+      "verdict": "not_worth_it",
+      "why": "Replayed desktop_send with publish exit 1 and TimeoutExpired in separate temporary repositories: each retained item.txt, prompt.md and request.json (3 files, 84 bytes for the fixture); retry raised FileExistsError. This is a rare failed call outside the ordinary-operation boundary. Documented the failure in design/specs/2026-12-01-work-router-gemini/boundary.md, Failures outside the boundary. No production failure rate was read. Cleanup after a timeout could remove a request already accepted by origin; publication recovery needs its own evidence before changing the sender."
+    },
+    "history-burn-whole-file-scan": {
+      "verdict": "not_worth_it",
+      "why": "Searched src for history_burn callers: demand_line.py:209 uses missing-burn fallback; account_plan.py:900 calls only when window_h is requested. One read/parse per burn query, bounded by existing HISTORY_MAX_BYTES=1000000 and HISTORY_KEEP_S=691200. Measured an eight-day, 3841-row synthetic history (322550 bytes), 24-hour window: burn=0.020000000000000167 points/hour, one _history_lines call, 0.052885 s wall with tracemalloc enabled, 2437803 traced peak bytes in one Python call. Current job-isolated live history was absent; production size, growth and call frequency were not read. Keep the bounded scan: a tail shortcut adds coverage/fallback logic for a small input and must preserve sparse windows, pool interleaving, timestamp sorting and reset handling. Existing selftest_gemini_level_reading.py::t_the_history_gives_a_burn_rate exercises those burn semantics."
+    }
+  }
+}
