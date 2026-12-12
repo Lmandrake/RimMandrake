@@ -2496,7 +2496,11 @@ def needs_md(d):
             out += view_block(d, "md")
             continue
         L = d["needs"].get(key) or []
-        out += ["## %s (%d)" % (title, len(L)), ""] + (["- " + md_cell(x) for x in L] or ["- nothing on disk asks"]) + [""]
+        blind = key == "mandrake" and his_blind(d)
+        lines = ["- " + md_cell(x) for x in L]
+        if blind:
+            lines.append("- Could not look: the ledger was not read.")
+        out += ["## %s (%s)" % (title, UNM if blind else len(L)), ""] + (lines or ["- nothing on disk asks"]) + [""]
     return out
 
 
@@ -2573,8 +2577,12 @@ def needs_html(d):
             out.append(view_block(d, "html"))
             continue
         L = d["needs"].get(key) or []
-        out.append('<h2 style="color:%s">%s (%d)</h2><ul>%s</ul>' % (col, title, len(L), "".join(
-            "<li>%s</li>" % esc(x) for x in L) or "<li>nothing on disk asks</li>"))
+        blind = key == "mandrake" and his_blind(d)
+        lines = "".join("<li>%s</li>" % esc(x) for x in L)
+        if blind:
+            lines += "<li>Could not look: the ledger was not read.</li>"
+        out.append('<h2 style="color:%s">%s (%s)</h2><ul>%s</ul>' % (
+            col, title, UNM if blind else len(L), lines or "<li>nothing on disk asks</li>"))
     return "".join(out)
 
 

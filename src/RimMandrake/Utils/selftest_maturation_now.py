@@ -1511,7 +1511,9 @@ def t_unread_owner_queue_stays_unmeasured():
             panel = M.needs_panel(d)
             phone = M.phone_overview(d, now)
             words = " ".join(str(op[3]) for op in phone.ops if op[0] == "t")
-            for kind, output in (("panel", panel), ("phone", words)):
+            for kind, output in (("panel", panel), ("phone", words),
+                                 ("detail Markdown", "\n".join(M.needs_md(d))),
+                                 ("detail HTML", M.needs_html(d))):
                 check("scan %s unread owner queue is UNMEASURED even with %d journal questions (%s)" %
                       (kind, len(questions), errors[0]),
                       "Needs Mandrake (UNMEASURED)" in output and "Could not look" in output
