@@ -564,6 +564,137 @@ class ReaderTests(unittest.TestCase):
         ])
         self.assertNotEqual(self.git("rev-parse", "HEAD"), mine)      # replayed on the repair, not left behind it
 
+    def test_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits(self):
+        # A caller's local commit can already be published under another sha. Trying to cherry-pick it again
+        # stops as empty; checking back out across a live ledger append then fails after the repair has landed.
+        ledger = "infrastructure/state/ledger/events/BENCH.jsonl"
+        shard = self.root / ledger
+        shard.parent.mkdir(parents=True)
+        shard.write_text('{"id":"base"}\n')
+        (self.root / ".gitattributes").write_text("infrastructure/state/ledger/events/*.jsonl merge=union\n")
+        self.git("add", ledger, ".gitattributes")
+        self.git("commit", "-qm", "Ledger baseline")
+        self.sha = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", self.sha)
+        branch = self.git("branch", "--show-current")
+        (self.root / "notes.txt").write_text("caller polish\n")
+        self.git("add", "notes.txt")
+        self.git("commit", "-qm", "Caller unpublished form of landed polish")
+        caller = self.git("rev-parse", "HEAD")
+        session = "independent-session"
+        code, test = self.paths
+        verdict = {code: {"decision": "TEST GAP", "case": "A wrong value passes",
+                          "repair": "Check the printed value"}, test: {"decision": "PASS"}}
+
+        def resume(_, prompt, *, resume, name=None):
+            self.git("checkout", "-q", "-b", "sealed-gap", self.sha)
+            (self.root / "notes.txt").write_text("caller polish\n")
+            self.git("add", "notes.txt")
+            self.git("commit", "-qm", "Published form of caller polish")
+            shard.write_text('{"id":"base"}\n{"id":"upstream"}\n')
+            self.git("add", ledger)
+            self.git("commit", "-qm", "A peer's ledger append")
+            (self.root / test).write_text("assert open('code.py').read() == \"print('fixed')\"\n")
+            self.git("add", test)
+            self.git("commit", "-qm", "Cover the gap", "-m", f"Made-in-session: {resume}")
+            landed = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", landed)
+            with shard.open("a") as stream:
+                stream.write('{"id":"caller-dirty"}\n')
+            (self.root / "untracked.txt").write_bytes(b"untracked caller bytes\x00")
+            return resume, landed
+
+        with patch.object(self.module, "check_stops"), patch.object(self.module, "codex_call", side_effect=resume):
+            self.read(lambda _: (session, verdict),
+                      repair=lambda records: self.module.repair_with_codex(self.root, self.store, records))
+        landed = self.git("rev-parse", "refs/remotes/origin/main")
+        self.assertTrue(self.module.completed(self.store, self.sha, self.paths))
+        self.assertEqual(self.git("branch", "--show-current"), branch)
+        self.assertEqual(self.git("rev-parse", "HEAD"), landed)
+        self.assertEqual((self.root / "notes.txt").read_text(), "caller polish\n")
+        self.assertEqual(shard.read_text(), '{"id":"base"}\n{"id":"upstream"}\n{"id":"caller-dirty"}\n')
+        self.assertEqual((self.root / "untracked.txt").read_bytes(), b"untracked caller bytes\x00")
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
+        self.assertEqual(self.git("rev-parse", branch), landed)
+        self.assertNotEqual(caller, landed)
+        for state in ("CHERRY_PICK_HEAD", "sequencer", "rebase-merge", "rebase-apply"):
+            self.assertFalse((self.root / self.git("rev-parse", "--git-path", state)).exists())
+
+    def test_a_repair_carries_dirty_ledger_past_unpublished_commits(self):
+        ledger = self.root / "infrastructure/state/ledger/events/BENCH.jsonl"
+        ledger.parent.mkdir(parents=True)
+        ledger.write_text('{"id":"base"}\n')
+        (self.root / ".gitattributes").write_text("infrastructure/state/ledger/events/*.jsonl merge=union\n")
+        self.git("add", ".gitattributes", "infrastructure")
+        self.git("commit", "-qm", "Ledger baseline")
+        base = self.git("rev-parse", "HEAD")
+        branch = self.git("branch", "--show-current")
+        with ledger.open("a") as stream:
+            stream.write('{"id":"caller-commit"}\n')
+        self.git("add", "infrastructure")
+        self.git("commit", "-qm", "Caller ledger commit")
+        caller = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "reader", base)
+        (self.root / "repair.txt").write_text("reader repair\n")
+        self.git("add", "repair.txt")
+        self.git("commit", "-qm", "Reader repair")
+        landed = self.git("rev-parse", "HEAD")
+        with ledger.open("a") as stream:
+            stream.write('{"id":"live-dirty"}\n')
+        (self.root / "code.py").write_bytes(b"caller dirty code\n")
+        self.module.keep_caller(self.root, branch, caller, landed)
+        self.assertEqual(self.git("branch", "--show-current"), branch)
+        self.assertEqual(self.git("rev-parse", "HEAD^"), landed)
+        self.assertEqual(self.git("log", "-1", "--format=%s"), "Caller ledger commit")
+        self.assertEqual(ledger.read_text(), '{"id":"base"}\n{"id":"caller-commit"}\n{"id":"live-dirty"}\n')
+        self.assertEqual((self.root / "code.py").read_bytes(), b"caller dirty code\n")
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
+
+    def test_a_repair_restores_detached_caller_without_touching_dirty_bytes(self):
+        self.git("checkout", "-q", "--detach", self.sha)
+        (self.root / "notes.txt").write_text("caller commit\n")
+        self.git("add", "notes.txt")
+        self.git("commit", "-qm", "Detached caller commit")
+        caller = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "reader", self.sha)
+        (self.root / "repair.txt").write_text("reader repair\n")
+        self.git("add", "repair.txt")
+        self.git("commit", "-qm", "Reader repair")
+        landed = self.git("rev-parse", "HEAD")
+        (self.root / "peer.txt").write_text("peer committed after the repair\n")
+        self.git("add", "peer.txt")
+        self.git("commit", "-qm", "Later peer commit")
+        peer = self.git("rev-parse", "HEAD")
+        (self.root / "code.py").write_bytes(b"caller dirty\x00")
+        self.module.keep_caller(self.root, "HEAD", caller, landed)
+        self.assertEqual(self.git("rev-parse", "--abbrev-ref", "HEAD"), "HEAD")
+        self.assertEqual(self.git("rev-parse", "HEAD^"), peer)
+        self.assertEqual((self.root / "peer.txt").read_text(), "peer committed after the repair\n")
+        self.assertEqual((self.root / "code.py").read_bytes(), b"caller dirty\x00")
+        self.assertEqual((self.root / "notes.txt").read_text(), "caller commit\n")
+
+    def test_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable(self):
+        branch = self.git("branch", "--show-current")
+        (self.root / "code.py").write_text("caller committed choice\n")
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "Caller choice")
+        caller = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-qb", "reader", self.sha)
+        (self.root / "code.py").write_text("reader committed repair\n")
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "Reader repair")
+        landed = self.git("rev-parse", "HEAD")
+        dirty = b"dirty third choice\n"
+        (self.root / "code.py").write_bytes(dirty)
+        with contextlib.redirect_stderr(io.StringIO()) as messages:
+            self.module.keep_caller(self.root, branch, caller, landed)
+        self.assertIn("clone stays where the repair left it", messages.getvalue())
+        self.assertEqual(self.git("rev-parse", branch), caller)
+        self.assertEqual(self.git("rev-parse", "HEAD"), landed)
+        self.assertEqual(self.git("branch", "--show-current"), "reader")
+        self.assertEqual((self.root / "code.py").read_bytes(), dirty)
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
+
     def test_a_conflicting_replay_restores_the_callers_old_head(self):
         branch = self.git("branch", "--show-current")
         path = self.paths[0]
@@ -1153,6 +1284,22 @@ def t_an_answer_without_the_stamp_takes_the_stamped_published_repair():
     return ReaderTests("test_an_answer_without_the_stamp_takes_the_stamped_published_repair")
 
 
+def t_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits():
+    return ReaderTests("test_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits")
+
+
+def t_a_repair_carries_dirty_ledger_past_unpublished_commits():
+    return ReaderTests("test_a_repair_carries_dirty_ledger_past_unpublished_commits")
+
+
+def t_a_repair_restores_detached_caller_without_touching_dirty_bytes():
+    return ReaderTests("test_a_repair_restores_detached_caller_without_touching_dirty_bytes")
+
+
+def t_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable():
+    return ReaderTests("test_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable")
+
+
 def t_a_repair_keeps_the_callers_branch_and_unpublished_commit():
     return ReaderTests("test_a_repair_keeps_the_callers_branch_and_unpublished_commit")
 
@@ -1252,6 +1399,10 @@ def main():
         t_a_failed_codex_call_names_its_cause(),
         ReaderTests("test_a_repair_that_has_not_published_says_so_and_how_to_finish"),
         t_an_answer_without_the_stamp_takes_the_stamped_published_repair(),
+        t_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits(),
+        t_a_repair_carries_dirty_ledger_past_unpublished_commits(),
+        t_a_repair_restores_detached_caller_without_touching_dirty_bytes(),
+        t_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable(),
         t_a_repair_keeps_the_callers_branch_and_unpublished_commit(),
         ReaderTests("test_a_conflicting_replay_restores_the_callers_old_head"),
         ReaderTests("test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished"),

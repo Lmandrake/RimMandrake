@@ -741,28 +741,47 @@ def finish_repair(root, branch, head, record, session, answer):
 
 
 def keep_caller(root, branch, head, landed):
-    """Return the caller's clone to its own branch with its own commits on top of the landed repair. The reader repairs
-    in this clone: it checks out a branch of its own and ./publish resets it, so a commit the caller made after its
-    last publish fell out of HEAD (2026-12-03). A replay that conflicts leaves the caller exactly at its old HEAD
-    (its next ./publish replays onto origin as always)."""
-    if git(root, "rev-parse", "--abbrev-ref", "HEAD") == branch and \
-            subprocess.run(["git", "merge-base", "--is-ancestor", head, "HEAD"], cwd=root,
-                           timeout=time_budget.CALL_S).returncode == 0:
-        return
-    mine = git(root, "rev-list", "--reverse", f"{landed}..{head}").split()
-    to = ["--detach"] if branch == "HEAD" else ["-B", branch]
-    try:
-        git(root, "checkout", "-q", *to, landed)
-    except CouldNotLook as e:      # e.g. a dirty tree: the repair stands; say where the caller's work is
-        print(f"fresh read: the clone stays where the repair left it ({e}); your branch {branch} was at {head}",
+    """Restore the caller using publish's replay and dirty-preserving move, never a live cherry-pick.
+
+    A caller commit may already be landed under a different sha. Replaying that as an empty cherry-pick used to
+    fall into a checkout of the old head; a live ledger append then refused the checkout after a sound repair.
+    Restoration is housekeeping: a real overlap keeps the original branch reachable and the repair still seals.
+    """
+    import publish
+    import seat_sync
+
+    def stayed(why):
+        print(f"fresh read: the clone stays where the repair left it ({why}); your branch {branch} was at {head}",
               file=sys.stderr)
-        return
-    for c in mine:
-        if subprocess.run(["git", "cherry-pick", "--allow-empty", c], cwd=root, capture_output=True,
-                          timeout=time_budget.CALL_S).returncode:
-            subprocess.run(["git", "cherry-pick", "--abort"], cwd=root, capture_output=True, timeout=time_budget.CALL_S)
-            git(root, "checkout", "-q", *to, head)
-            return
+
+    try:
+        with publish.clone_lock(root):
+            current_branch = git(root, "rev-parse", "--abbrev-ref", "HEAD")
+            current = git(root, "rev-parse", "HEAD")
+            if current_branch == branch and publish.is_ancestor(root, head, current):
+                return
+            # A peer advancing the caller's branch while the reader ran must never be overwritten.
+            caller_ref = None if branch == "HEAD" else "refs/heads/" + branch
+            if caller_ref and current_branch != branch and git(root, "rev-parse", caller_ref) != head:
+                stayed("the caller's branch moved during the repair")
+                return
+            # A peer may have committed after the reader's published repair. That descendant history stands too.
+            base = current if publish.is_ancestor(root, landed, current) else landed
+            try:
+                target, rebuilt = publish.replay(root, base, head, say=lambda line: print(line, file=sys.stderr))
+                if rebuilt:
+                    target = head       # a DLL replay requires a future build, not a half-built caller tree
+            except publish.ReplayConflict:
+                target = head           # restore the untouched caller history; publish can resolve it later
+            publish._move_branch(root, current, target)
+            if caller_ref:
+                if current_branch != branch:
+                    git(root, "update-ref", caller_ref, target, head)
+                    git(root, "symbolic-ref", "HEAD", caller_ref)
+            else:
+                git(root, "update-ref", "--no-deref", "HEAD", target, target)
+    except (CouldNotLook, publish.Refuse, seat_sync.Refused) as error:
+        stayed(error)
 
 
 def verify_published_flags(root, landed, repaired, gaps, base=None):

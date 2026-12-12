@@ -42,8 +42,14 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **an-answer-without-the-stamp-takes-the-stamped-published-repair.** When the sha that the reader answers lacks its maker stamp, the repair is the one commit after the read sha on origin/main that carries that stamp. No such commit, or more than one, stays COULD NOT LOOK. Found 2026-12-02: a cut ./publish printed another run's head on its rerun.
 - **a-repair-keeps-the-callers-branch-and-unpublished-commit.** The reader repairs in the caller's clone. After the
   repair lands, the caller's clone is on its own branch, with each commit that it made after its last publish replayed
-  on the landed repair. A replay that conflicts leaves the caller at its old HEAD; a checkout that git refuses (a dirty
-  tree) leaves the clone where the repair left it and prints where the caller's branch was. Found 2026-12-03: the
+  on the landed repair. The replay uses publish's plumbing and skips patch-equivalent commits already landed under
+  another sha. Commits made after the published repair remain in the restored history. Dirty tracked edits, ledger
+  appends and untracked files survive through the same dirty-preserving move
+  as publish. A replay that conflicts restores the caller's old HEAD when that move is safe; a true dirty overlap
+  leaves the clone where the repair left it and prints where the caller's original branch and commits remain. Clone
+  restoration never turns a verified published repair into an unfinished read. The real-git regression
+  `selftest_fresh_read_beside.py::test_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits` covers a duplicate
+  patch, upstream/live ledger appends and the sealed completion receipt. Found 2026-12-03: the
   reader checked out `sealed-*` from origin, ./publish reset it, and the caller's polish commit fell out of HEAD.
 - **a-withdrawn-finding-ends-the-read.** In its repair session the reader may answer `WITHDRAWN: <reason>` for a sealed
   finding it no longer holds after reading the rules (it reverses a promise a page states), when the read sealed only
