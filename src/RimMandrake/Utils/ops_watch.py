@@ -6455,7 +6455,18 @@ def backfill_production(now=None, rules=None):
     return n
 
 
+def share_ledger_state():
+    """Every read and fold of the ledger in this program (c_flow, c_roles, wrapup, incident_unowned) is answered from
+    the machine's kept current state of that ledger, equal to a whole read and fold (ledger_index.current;
+    design/specs/2026-12-12-ledger-current-state/boundary.md). RM_LEDGER_STATE=off reads as before."""
+    import ops_ledger as pc
+    pc._model()
+    import ledger_index
+    ledger_index.share()
+
+
 def main(argv=None):
+    share_ledger_state()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")

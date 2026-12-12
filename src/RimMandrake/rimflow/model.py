@@ -76,6 +76,7 @@ _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / 
 _rm_sys.path.append(str(_rm_pl.Path(__file__).resolve().parent))   # tick_scope, for a `from rimflow import model`
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
 import bridge_holder  # noqa: E402
+import ledger_index as _LI  # noqa: E402  (the kept current state of the ledger, for a program that opts in)
 try:                                    # the one record of the paths this process wrote (ledger_landing.py)
     from . import ledger_landing as _landing
 except ImportError:
@@ -1745,6 +1746,8 @@ def read_clone(head):
     import tick_scope as TS
 
     def make():
+        if _LI.sharing():       # the machine's kept current state (ledger_index.current), when this program opted in
+            return _LI.current(_LI.TreeSource(head, M=_rm_sys.modules[__name__]), events=True, world=False).events
         events = []
         for f in files:
             events.extend(_read_one(f))
@@ -3338,11 +3341,34 @@ def replay(events=None, strict=False, path=None, observe=None):
                 if got is not None and got[0] == st and observe is None:
                     return got[1]
                 # an observer needs its own fold; the World that fold makes is the one every later reader is given
-                world = _replay_fresh(events, strict, observe)
+                world = _replay_given(events, strict, observe)
                 TS.put(("world", key, len(events)), st, world)
                 TS.put(("world_of",) + key[1:], st, world)     # replay_clone's, kept after the events are let go
                 return world
+    return _replay_given(events, strict, observe)
+
+
+def _replay_given(events, strict, observe):
+    """The fold of events: the kept World when they are a kept answer's events (ledger_index.KeptEvents) that the kept
+    state still describes, and no observer or strict fold is asked; else a fold here."""
+    if observe is None and not strict and getattr(events, "source", None) is not None:
+        world = _LI.world_of(events)
+        if world is not None:
+            return world
     return _replay_fresh(events, strict, observe)
+
+
+def replay_observer(events, world, observe):
+    """Call observe(ev, world, ok) for every event as replay(events, observe=observe) calls it, with no fold: `world` is
+    the finished fold of exactly these events (a kept one serves), `ok` is False for the events its fold refused, and an
+    event folded without its unknown fields is given without them. Only for an observer that does not read `world`
+    (it is the finished World, never the World part way through the fold)."""
+    refused = {i for i, _v, _m in world.errors}
+    stripped = {i: set(f) for i, _v, f in world.tolerated}
+    for index, ev in enumerate(events):
+        if index in stripped:
+            ev = {k: v for k, v in ev.items() if k not in stripped[index]}
+        observe(ev, world, index not in refused)
 
 
 def replay_clone(head=None):
@@ -3351,6 +3377,9 @@ def replay_clone(head=None):
     reader that needs only the World does not hold the events (150 MB of a 330 MB tick, 2026-12-11)."""
     files = ledger_files(head)
     import tick_scope as TS
+    if _LI.sharing():
+        return TS.kept(("world_of",) + tuple(os.path.abspath(f) for f in files), files,
+                       lambda: _LI.current(_LI.TreeSource(head, M=_rm_sys.modules[__name__]), events=False, world=True).world)
     return TS.kept(("world_of",) + tuple(os.path.abspath(f) for f in files), files, lambda: replay(read_clone(head)))
 
 
@@ -3387,8 +3416,10 @@ def link_parent_homes(world):
         it.parent_home = found
 
 
-def _fold(events, world, strict, observe, before):
-    for index, ev in enumerate(events):
+def _fold(events, world, strict, observe, before, start=0):
+    """Fold events onto world; `start` is the place of the first one in the whole list (ledger_index folds the recent
+    events onto a kept base)."""
+    for index, ev in enumerate(events, start):
         if len(OVERRIDE_NOTICES) > before:
             del OVERRIDE_NOTICES[before:]
         try:

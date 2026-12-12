@@ -93,6 +93,17 @@ def read_ledger(clones: list[Path] = CLONES, *, origin: Path | None = None) -> l
     1.9 MB on 2026-10-10 and the old tail was 4 MB). A torn line is skipped here, not raised - a
     window mid-append must not blank the widget. With `origin`, read only that clone's local origin/main."""
     model = _model()
+    import ledger_index as LI       # on the path model put it on: the machine's kept current state of a ledger
+    if LI.sharing() and (origin is not None or len(clones) == 1):
+        src = (LI.GitSource(origin, M=model) if origin is not None else
+               LI.TreeSource(str(clones[0] / "infrastructure/state/ledger/events.jsonl"), mode="lenient", M=model))
+        return LI.current(src, events=True, world=False).events
+    return read_ledger_whole(clones, origin=origin)
+
+
+def read_ledger_whole(clones: list[Path] = CLONES, *, origin: Path | None = None) -> list[dict]:
+    """read_ledger's answer read whole, never from the kept state (the kept state's own fallback reads this)."""
+    model = _model()
     events = (_origin_jsonl(origin, model.SHARD_DIR) if origin is not None else
               (e for f in ledger_files(clones) for e in read_jsonl_tail(f, 1 << 40, strict=True, allow_missing=False)))
     return model.canonical_order(model.from_disk(e) for e in events)     # model.WRITE_NAMES folds CONDUCTOR/RELENTLESS to BENCH
