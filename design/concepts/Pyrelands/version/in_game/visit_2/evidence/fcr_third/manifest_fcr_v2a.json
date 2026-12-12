@@ -1,0 +1,270 @@
+{
+ "scene": "sc_fire_catches_and_runs",
+ "spark": [
+  12,
+  70
+ ],
+ "corridor": {
+  "cells": "9060",
+  "open": "8945",
+  "ember": "8629",
+  "emberAt": "1",
+  "pawns": "0",
+  "buildings": "0",
+  "edge": "237"
+ },
+ "valid": true,
+ "why": "6 of 6 opportunity checks hold",
+ "opportunity": [
+  {
+   "check": "spark cell holds ember grass",
+   "ok": true,
+   "worst": "1",
+   "limit": "1",
+   "cases": 1
+  },
+  {
+   "check": "corridor ember grass to the edge",
+   "ok": true,
+   "worst": 0.952,
+   "limit": ">= 0.70",
+   "cases": 9060
+  },
+  {
+   "check": "the plants carry a line a day's reach",
+   "ok": true,
+   "worst": 150,
+   "limit": ">= 150 cells on (fuel_walk)",
+   "cases": 1
+  },
+  {
+   "check": "pawns in a day's front",
+   "ok": true,
+   "worst": "0",
+   "limit": "== 0",
+   "cases": 9060
+  },
+  {
+   "check": "buildings in a day's front",
+   "ok": true,
+   "worst": "0",
+   "limit": "== 0",
+   "cases": 9060
+  },
+  {
+   "check": "weather clear at every read",
+   "ok": true,
+   "worst": "Clear",
+   "limit": "Clear",
+   "cases": 10
+  }
+ ],
+ "planted": [
+  12,
+  40,
+  151,
+  61
+ ],
+ "walk": 150,
+ "shots": [
+  {
+   "hour": 1,
+   "rect": [
+    3,
+    55,
+    42,
+    31
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h01_1797046207517_1__cell_rect.png"
+  },
+  {
+   "hour": 2,
+   "rect": [
+    0,
+    45,
+    73,
+    51
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h02_1797046218072_2__cell_rect.png"
+  },
+  {
+   "hour": 4,
+   "rect": [
+    0,
+    29,
+    118,
+    87
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h04_1797046265194_3__cell_rect.png"
+  },
+  {
+   "hour": 6,
+   "rect": [
+    0,
+    13,
+    173,
+    120
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h06_1797046329854_4__cell_rect.png"
+  },
+  {
+   "hour": 8,
+   "rect": [
+    0,
+    0,
+    219,
+    153
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h08_1797046404392_5__cell_rect.png"
+  },
+  {
+   "hour": 10,
+   "rect": [
+    0,
+    0,
+    250,
+    174
+   ],
+   "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fcr_h10_1797046484220_6__cell_rect.png"
+  }
+ ],
+ "head": 237.0,
+ "hours": 10,
+ "pace": 1.0,
+ "planted_fault": null,
+ "rows": [
+  {
+   "check": "the spark burns at hour 1",
+   "ok": true,
+   "worst": 397,
+   "limit": "> 0 fires",
+   "cases": 1
+  },
+  {
+   "check": "a front FlankWidth wide by hour 24",
+   "ok": true,
+   "worst": 1,
+   "limit": "<= 24 h, width >= 10",
+   "cases": 10
+  },
+  {
+   "check": "the burn runs downwind (head over upwind backing)",
+   "ok": true,
+   "worst": {
+    "hour": 2,
+    "head": 55.0,
+    "back": 9.0
+   },
+   "limit": ">= 2 x max(back, 1), at the last read whose backing is short of the upwind edge (12 cells)",
+   "cases": 10
+  },
+  {
+   "check": "a scorched trail behind the front at the end",
+   "ok": true,
+   "worst": 22126,
+   "limit": "> 0 black cells",
+   "cases": 1
+  },
+  {
+   "check": "a fire Ignition's edge did not light",
+   "ok": true,
+   "worst": 0,
+   "limit": "== 0 (first [])",
+   "cases": 10
+  }
+ ],
+ "share_by_hour": [
+  [
+   1,
+   0.0069
+  ],
+  [
+   2,
+   0.0271
+  ],
+  [
+   3,
+   0.0593
+  ],
+  [
+   4,
+   0.0966
+  ],
+  [
+   5,
+   0.1413
+  ],
+  [
+   6,
+   0.1945
+  ],
+  [
+   7,
+   0.2497
+  ],
+  [
+   8,
+   0.3112
+  ],
+  [
+   9,
+   0.3732
+  ],
+  [
+   10,
+   0.4364
+  ]
+ ],
+ "head_back_by_hour": [
+  [
+   1,
+   27.0,
+   4.0
+  ],
+  [
+   2,
+   55.0,
+   9.0
+  ],
+  [
+   3,
+   82.0,
+   12.0
+  ],
+  [
+   4,
+   100.0,
+   12.0
+  ],
+  [
+   5,
+   127.0,
+   12.0
+  ],
+  [
+   6,
+   155.0,
+   12.0
+  ],
+  [
+   7,
+   181.0,
+   12.0
+  ],
+  [
+   8,
+   201.0,
+   12.0
+  ],
+  [
+   9,
+   226.0,
+   12.0
+  ],
+  [
+   10,
+   237.0,
+   12.0
+  ]
+ ]
+}
