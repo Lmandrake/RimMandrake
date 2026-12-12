@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-publish-sparse-paths/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_publish_sparse_paths.py"
+}

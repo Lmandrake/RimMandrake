@@ -442,15 +442,18 @@ def rel_paths(top, paths, cwd):
 
 def commit(top, paths, msg):
     """Commit exactly these paths. Returns the new sha, or None when they carry no change."""
-    # a path whose deletion is already staged (git rm) is in neither the tree nor the index, so `git add -- <path>` refused
-    # it ("pathspec did not match"; lesson 20261118T063545Z, deleted in beaff2881a when this fix landed; seen again 2026-11-28). Its index entry is put back from HEAD,
-    # and the add below stages the deletion again: the same commit, no refusal.
+    # A staged deletion is absent from the index and worktree. Do not restore
+    # it merely to add it again: a restored sparse entry stays omitted and Git
+    # cannot stage its deletion. The full commit pathspec still names it.
+    add_paths = []
     for p in paths:
-        if not os.path.lexists(os.path.join(top, p)) \
-                and run(top, "ls-files", "--error-unmatch", "--", p, check=False).returncode \
-                and not run(top, "cat-file", "-e", "HEAD:" + p, check=False).returncode:
-            run(top, "reset", "-q", "HEAD", "--", p)
-    run(top, "add", "--all", "--", *paths)
+        staged_deletion = (not os.path.lexists(os.path.join(top, p))
+                           and run(top, "ls-files", "--error-unmatch", "--", p, check=False).returncode
+                           and not run(top, "cat-file", "-e", "HEAD:" + p, check=False).returncode)
+        if not staged_deletion:
+            add_paths.append(p)
+    if add_paths:
+        run(top, "add", "--sparse", "--all", "--", *add_paths)
     if not run(top, "diff", "--cached", "--quiet", "--", *paths, check=False).returncode:
         return None
     started, i = time.monotonic(), 0
