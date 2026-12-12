@@ -649,7 +649,7 @@ class _TickDone(Exception):
     """live_facts(tick=True) has read what the tick reads of the ledger."""
 
 
-def live_facts(mods, tick=False):
+def live_facts(mods, tick=False, *, readonly=False):
     """-> {"intake": int|UNM, "intake_why", "questions": [{item, q}], "records": [rec]|None, "notes": [ev]|None,
     "errors": [..]}. A record carries "live_state", its unit's state as detached_helper.live_status reads it.
     tick: only what the Dispatch tick's decisions read (the notes, titles and run records): no owner's queue, no owed
@@ -696,7 +696,7 @@ def live_facts(mods, tick=False):
         try:
             import no_home  # noqa: E402
             now = time_now()
-            home = no_home.reading(evs, world.items, out["records"], now)
+            home = no_home.reading(evs, world.items, out["records"], now, readonly=readonly)
             out["view"] = {"his": out["questions"], "ours": owner_queue.ours(n, world.items, now), "home": home,
                            "phase": n["phase"]}
         except Exception as e:      # noqa: BLE001  no view: the page falls back to its own lists, named
@@ -1601,7 +1601,7 @@ def gather(root, live=True, tick=False, readonly=False):
             return _gather_tick(root, live)
     if live:
         with nullcontext() if readonly else maturation_read_cache.reading():
-            data = _gather(root, live)
+            data = _gather(root, live, readonly=readonly)
         data["waiting_starts_line"] = waiting_starts.status_line()
     else:
         data = _gather(root, live)
@@ -1695,7 +1695,7 @@ def _gather_tick(root, live):
     return {"mods": mods, "errors": lf["errors"], "now": now, "records_raw": lf.get("records_raw")}
 
 
-def _gather(root, live):
+def _gather(root, live, *, readonly=False):
     names = designer_names()
     croot = os.path.join(root, "design", "concepts")
     try:
@@ -1709,7 +1709,7 @@ def _gather(root, live):
     others = [f for f in folders if f not in versioned]
     mods = [read_mod(root, f, names, live) for f in versioned]
     held = held_statements(root, versioned)
-    lf = live_facts(versioned) if live else {"intake": UNM, "questions": None, "records": None, "notes": None,
+    lf = live_facts(versioned, readonly=readonly) if live else {"intake": UNM, "questions": None, "records": None, "notes": None,
                                              "errors": ["live reads off (--no-live)"]}
     now = time_now()
     bp_raw, bp_word = _page_build_provider()

@@ -330,7 +330,7 @@ def p6_dispatch_clock():
     """RIMMANDRAKE_PIN_MATURATION_NOW_CLOCK_MINUTE_FLAKES: advance the source reading by a minute between runs."""
     M = MN()
     now = dt.datetime(2026, 11, 17, 14, 50, tzinfo=dt.timezone.utc).timestamp()
-    M.live_facts = lambda mods: {"intake": 0, "questions": [], "records": [], "notes": [], "errors": []}
+    M.live_facts = lambda mods, **kwargs: {"intake": 0, "questions": [], "records": [], "notes": [], "errors": []}
     M.convergence = lambda root, errors: None
     sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
     with tempfile.TemporaryDirectory(prefix="mn_clock_") as root:
@@ -914,7 +914,7 @@ def p17_owed_close():
     t = tempfile.mkdtemp(prefix="matnow_owed_")
     try:
         os.makedirs(os.path.join(t, "design", "concepts"))
-        mn.live_facts = lambda mods: {"intake": 0, "intake_why": "", "questions": [], "records": [], "notes": [],
+        mn.live_facts = lambda mods, **kwargs: {"intake": 0, "intake_why": "", "questions": [], "records": [], "notes": [],
                                       "errors": [], "owed": ["run U ended success; item X is still proposed: close it"]}
         d = mn.gather(t, live=True)
         check("17 a flagged run is a Needs Conductor line",
@@ -1455,28 +1455,35 @@ def t_stdout_modes_write_nothing():
     import owner_queue
     import detached_helper
     import waiting_starts
+    import no_home
     M = MN()
     with tempfile.TemporaryDirectory() as root, selftest_state():
         fixture = os.path.join(root, "fixture.json")
         with open(fixture, "w") as f:
             json.dump({"value": 1}, f)
-        view = {"his": [], "ours": [], "home": {}, "phase": []}
-        def gathered(*args):
-            M.read_json(fixture)
-            M.live_facts([])
-            return {"now": 1, "view": view, "errors": [], "mods": []}
+        cache_path = no_home.state_path(create=False)
         world = types.SimpleNamespace(items={})
         with patch.object(fleet_mods, "ledger", return_value=([], world)), \
              patch.object(fleet_mods, "run_store_states", return_value={}), \
-             patch.object(owner_queue, "needs_you", return_value={"awaiting_designer": [], "lines": [], "phase": []}), \
-             patch.object(owner_queue, "designer_turns", return_value=[]), \
-             patch.object(owner_queue, "ours", return_value=[]), \
-             patch.object(detached_helper, "all_records", return_value=[]), \
-             patch.object(detached_helper, "owed_lines", return_value=[]), \
-             patch("no_home.reading", return_value={}), \
-             patch.object(M, "_gather", side_effect=gathered), \
-             patch.object(M, "build", return_value=("summary", "html")), \
-             patch.object(M, "build_detail", return_value=("detail", "html")), \
+             patch.multiple(owner_queue, needs_you=lambda *a, **k: {"awaiting_designer": [], "lines": [], "phase": []},
+                            designer_turns=lambda: [], ours=lambda *a: []), \
+             patch.multiple(detached_helper, all_records=lambda: [], owed_lines=lambda *a: []), \
+             patch.object(no_home, "sources", return_value={"fixture": lambda: ["one"]}), \
+             patch.object(M, "read_dispatch", side_effect=lambda now, errors: (M.read_json(fixture)[0], [])), \
+             patch.object(M, "dispatch_pipeline", return_value=[]), \
+             patch.multiple(M.MR, default_ctx=lambda *a, **k: {}, read_all=lambda ctx: {},
+                            section=lambda *a: M.MR.off_section("fixture")), \
+             patch.multiple(M.MNM, read_stores=lambda *a: {"records": []},
+                            safe_section=lambda *a, **k: {"state": "unmeasured"}), \
+             patch.object(M, "trend", return_value={"state": "unmeasured", "whole_live": [], "whole_errors": {}}), \
+             patch("whole_jobs.fleet_runs", return_value=([], {})), \
+             patch.multiple(M, offs_page=lambda *a, **k: None, bundle_page=lambda now: None,
+                            monitor_page=lambda: None, door_time=lambda root: "fixture",
+                            convergence=lambda root, errors: None,
+                            _page_build_provider=lambda: (M.UNM, M.UNM),
+                            _page_steward_provider=lambda: (M.UNM, M.UNM),
+                            build=lambda *a: ("summary", "html"),
+                            build_detail=lambda *a: ("detail", "html")), \
              patch.object(waiting_starts, "status_line", return_value="waiting"), \
              patch.object(M.maturation_read_cache, "slow", return_value=True), \
              patch.object(owner_queue, "write_view", return_value=None) as writes, \
@@ -1488,10 +1495,18 @@ def t_stdout_modes_write_nothing():
                 check("scan %s writes no owner view or read cache" % mode,
                       rc == 0 and output.getvalue() and writes.call_count == saves.call_count == 0,
                       "view writes=%d cache writes=%d" % (writes.call_count, saves.call_count))
+                check("scan %s leaves the no-home cache absent" % mode, not os.path.exists(cache_path))
+                if os.path.exists(cache_path):
+                    os.remove(cache_path)
+                if mode == "--json":
+                    check("scan --json still reads the no-home count",
+                          json.loads(output.getvalue())["view"]["home"]["no_home"] == 1)
             writes.reset_mock()
             with contextlib.redirect_stdout(io.StringIO()):
                 M.main(["--root", root, "--out", os.path.join(root, "out"), "--no-phone"])
             check("scan a published page still writes its owner view", writes.call_count == 1)
+            cached = no_home.last(M.time_now(), no_home.TTL_S)
+            check("scan a published page caches the no-home count", cached is not None and cached["no_home"] == 1)
 
 
 def scan_data():
@@ -1703,7 +1718,7 @@ def t_gather_refreshes_mod_next_snapshot():
         return {"generation": generations[-1]}
     def next_for(root, folder, gate, src):
         return {"may_run": {"result": "waiting", "why": "generation %d" % src["generation"]}, "next": "fixture"}
-    def gathered(root, live):
+    def gathered(root, live, **kwargs):
         return {"waits": [M.mod_next_text(root, folder)[0] for folder in ("Foo", "Bar")]}
     with selftest_state(), patch.object(mod_next, "readers", side_effect=readers), \
          patch.object(mod_next, "next_for", side_effect=next_for), patch.object(M, "_gather", side_effect=gathered), \

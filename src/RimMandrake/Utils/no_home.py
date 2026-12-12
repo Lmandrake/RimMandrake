@@ -191,13 +191,13 @@ def fresh(r, now, max_age):
     return r
 
 
-def reading(evs, items, records, now=None, path=None, ttl=TTL_S, fresh=False):
+def reading(evs, items, records, now=None, path=None, ttl=TTL_S, fresh=False, *, readonly=False):
     """-> count() plus "at", from the shared file while it is younger than ttl, else counted now and written
-    (the-reading-is-shared-and-cached). A file that cannot be written leaves the count as it is, with "write_failed"."""
+    (the-reading-is-shared-and-cached). Read-only callers compute cache misses in memory. A failed write adds "write_failed"."""
     now = time.time() if now is None else now
     import owner_queue
-    refused = owner_queue.test_refusal(path)
-    path = path or state_path(create=not refused)
+    refused = None if readonly else owner_queue.test_refusal(path)
+    path = path or state_path(create=not readonly and not refused)
     if not fresh:
         try:
             with open(path, encoding="utf-8") as f:
@@ -209,6 +209,8 @@ def reading(evs, items, records, now=None, path=None, ttl=TTL_S, fresh=False):
     r = count(sources(evs, items, records, now))
     r["at"] = now
     r["window_s"] = WINDOW_S
+    if readonly:
+        return r
     if refused:
         r["write_failed"] = refused
         return r
