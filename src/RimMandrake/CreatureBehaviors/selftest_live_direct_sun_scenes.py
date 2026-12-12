@@ -546,11 +546,16 @@ def main():
         except AssertionError as e:
             bad.append("%s: %s" % (check.__name__, e))
     base = run(Fake)
-    cover = "scene_cover_at_two_heights"
-    required = {"start_small_list_and_fixed_sun", "cover_high_sun", "foil_parasol_row_off", "cover_low_sun"}
-    missing = required - {c for n, c, _, _ in base if n == cover}
-    if missing:
-        bad.append("toy world: %s skipped %s" % (cover, ", ".join(sorted(missing))))
+    required = {
+        "scene_cover_at_two_heights": {
+            "start_small_list_and_fixed_sun", "cover_high_sun", "foil_parasol_row_off", "cover_low_sun",
+        },
+        "check_tick_cost": {"tick_cost_all_on", "tick_cost_all_off"},
+    }
+    for chain, components in required.items():
+        missing = components - {c for n, c, _, _ in base if n == chain}
+        if missing:
+            bad.append("toy world: %s skipped %s" % (chain, ", ".join(sorted(missing))))
     for n, c, v, d in base:
         if v != "PASS" and (n, c) in KNOWN_OPEN:
             print("KNOWN OPEN toy world: %s/%s reads %s (%s)" % (n, c, v, KNOWN_OPEN[(n, c)]))
