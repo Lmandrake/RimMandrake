@@ -139,6 +139,7 @@ class Design:
     spring: tuple = ()                 # C's well: cx, cy, r
     relief: Stream | None = None
     occluders: tuple = ()              # stone in the basin, in front of its water: ("rect", x0, y0, x1, y1) | ("ell", cx, cy, a, b)
+    standing: tuple = ()               # painted water standing in a pool, kept out of its mask: (x0, far water edge y, x1, foot y)
 
     @property
     def K(self):
@@ -147,7 +148,7 @@ class Design:
 
 # measured on the aligned wet pictures (art_source/NextArt_2026-11-29/fountain_three_aligned, grid views 2026-11-30)
 DESIGNS = {
-    "A": Design("A", water=(128, 234, 105, 56), bowl=(128, 84, 44, 22), occluders=(("rect", 107, 92, 149, 244),
+    "A": Design("A", water=(128, 234, 105, 56), bowl=(128, 84, 44, 22), standing=((121, 66, 135, 86),), occluders=(("rect", 107, 92, 149, 244),
                                                                                 ("ell", 128, 240, 21, 7)), streams=(
         Stream("jet", (128, 83), (0, 0, 362), 0.0, 5.0, "bowl", sid=1),
         Stream("curtain", (86, 104), (-16, -6, 0), -111.0, 11.0, "water", sid=2),
@@ -1090,6 +1091,38 @@ def _ice(g, d):
 _BASE_CACHE: dict = {}
 
 
+def _ripple_fill(lum, hole, source):
+    """Fill the pool where a painted stream stood with the ripples beside it, never a flat value (which the game drew as
+    a standing blue panel, walk of 2026-12-12). Each hole pixel mirrors the water across the hole's left and right edge in
+    its row and blends the two by distance."""
+    out = lum.copy()
+    mean = lum[source].mean() if source.any() else 0.5
+    H, W = lum.shape
+    for y in np.flatnonzero(hole.any(axis=1)):
+        x = 0
+        while x < W:
+            if not hole[y, x]:
+                x += 1
+                continue
+            x1 = x
+            while x1 + 1 < W and hole[y, x1 + 1]:
+                x1 += 1
+            for px in range(x, x1 + 1):
+                vals, weights = [], []
+                for sx, dist in ((x - 1 - (px - x), px - x + 1), (x1 + 1 + (x1 - px), x1 - px + 1)):
+                    if 0 <= sx < W and source[y, sx]:
+                        vals.append(lum[y, sx])
+                        weights.append(1.0 / dist)
+                if not vals:                               # no water on either side: the nearest water below, else above
+                    col = np.flatnonzero(source[:, px])
+                    col = col[np.argsort(np.abs(col - y) + (col < y) * H)]
+                    out[y, px] = lum[min(2 * col[0] - y, col.max()), px] if col.size else mean
+                else:
+                    out[y, px] = float(np.average(vals, weights=weights))
+            x = x1 + 1
+    return out
+
+
 def _base(design_key):
     """The DRY picture on the ground at 2x, and the basin surface mask and its painted luminance (from the WET
     picture). A memo of immutable inputs (the two committed pictures), not state carried between frames."""
@@ -1133,8 +1166,11 @@ def _base(design_key):
     # behind a stream there is surface too, unless stone stands in front of it
     filled = pool & (surf | (st & ~occ))
     lum = (w[..., :3].mean(-1) / 255.0)
-    mean = lum[filled].mean() if filled.any() else 0.5
-    lum = np.where(surf, lum, mean)
+    hole = filled & ~surf
+    for x0, far_y, x1, foot_y in D.standing:             # painted water standing in the pool: not surface
+        filled[:far_y, x0:x1 + 1] = False                # above the far water edge there is no pool
+        hole[far_y:foot_y + 1, x0:x1 + 1] = filled[far_y:foot_y + 1, x0:x1 + 1]
+    lum = _ripple_fill(lum, hole & filled, surf & filled & ~hole)
     _BASE_CACHE[design_key] = (base, filled, lum)
     return _BASE_CACHE[design_key]
 

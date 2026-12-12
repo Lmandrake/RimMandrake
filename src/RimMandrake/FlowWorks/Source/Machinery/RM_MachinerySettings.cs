@@ -7,7 +7,7 @@ using Verse;
 namespace RimMandrake.FlowWorks.Machinery
 {
 	/// <summary>One Mod Settings switch per machine family. Put on every machine ThingDef (pump, converter,
-	/// adapter); tiers of one family share a key, so "Desal plant" is one switch over its wrecked, kludged
+	/// adapter); tiers of one family share a key, so "Desalination plant" is one switch over its wrecked, kludged
 	/// and repaired defs. The settings screen lists every key found in the DefDatabase — a new machine def
 	/// gets its switch by carrying this extension, with no settings code.</summary>
 	public class RM_MachineToggleExtension : DefModExtension
@@ -266,7 +266,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			list.Label("Converter throughput: " + converterRateMultiplier.ToString("0.00") + "x");
 			converterRateMultiplier = list.Slider(converterRateMultiplier, 0.1f, 5f);
 			list.CheckboxLabeled("Ruined liquid works appear on new maps (map generation)", ref liquidWorksRuinsEnabled,
-				"Desal plants by salt water and brine, detox works by toxic or acid water, tar refineries by tar, pumping stations by any liquid. Affects only maps generated after the change.");
+				"Desalination plants by salt water and brine, detox works by toxic or acid water, tar refineries by tar, pumping stations by any liquid. Affects only maps generated after the change.");
 			list.CheckboxLabeled("Ruins come with a damaged pump and a part-filled tank", ref liquidWorksRuinStockEnabled,
 				"On, a ruined works comes with a damaged pump and a tank part full of liquid, so there is something to salvage. Off: empty ruins. Applies to maps made from now on (map generation).");
 			list.CheckboxLabeled("Industrial works may be built anywhere (not only over a ruin)", ref industrialWorksBuildAnywhere,
