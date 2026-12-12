@@ -250,12 +250,34 @@ def t_an_aged_unmarked_check_tree_is_swept():
     ck(made["used"].is_dir(), "an-aged-unmarked-check-tree-is-swept: an aged one that a process uses is kept")
 
 
+FORKER = """
+import os, sys
+sys.path.insert(0, %r)
+import selftest_own_dirs as O
+d = O.own_dir_for_run("fork_owner", redirect_tmp=False)
+pid = os.fork()
+if pid == 0:
+    sys.exit(0)                 # a normal exit runs atexit in the child too
+os.waitpid(pid, 0)
+print(d, os.path.isdir(d), flush=True)
+""" % str(HERE)
+
+
+def t_a_forked_child_leaves_its_parents_tree():
+    p = subprocess.run([sys.executable, "-c", FORKER], env=ENV, capture_output=True, text=True, timeout=WAIT_S)
+    parts = p.stdout.split()
+    ck(len(parts) == 2 and parts[1] == "True", "a-forked-child-leaves-its-parents-tree: the tree stands after a forked "
+       "child of its owner exits normally (%r)" % (p.stdout.strip() or p.stderr.strip()[-200:]))
+    ck(len(parts) == 2 and not os.path.exists(parts[0]), "a-forked-child-leaves-its-parents-tree: the owner's own exit "
+       "still removes it")
+
+
 def main() -> int:
     try:
         for t in (t_a_terminated_publish_leaves_no_tree, t_a_hangup_publish_leaves_no_tree,
                   t_a_killed_publish_tree_goes_at_the_next_run, t_an_imported_wrong_check_tree_goes_at_exit,
                   t_a_killed_wrong_check_tree_goes_at_the_next_run, t_a_tree_whose_owner_lives_is_kept,
-                  t_an_aged_unmarked_check_tree_is_swept):
+                  t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree):
             try:
                 t()
             except Exception as e:                        # one broken case is a red, never a crash of the rest

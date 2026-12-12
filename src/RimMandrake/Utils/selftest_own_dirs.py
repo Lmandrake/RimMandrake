@@ -133,9 +133,10 @@ def own_dir(tag: str, dir: str | None = None, *, prefix: str | None = None, sign
     finally:
         for s, h in saved.items():
             signal.signal(s, h)
-        force_rm(d)
-        if not os.path.lexists(d):
-            entry.unlink(missing_ok=True)
+        if os.getpid() == ident["pid"]:              # a forked child's exit leaves the tree: its parent still uses it
+            force_rm(d)
+            if not os.path.lexists(d):
+                entry.unlink(missing_ok=True)
 
 
 _RUN_DIRS = []

@@ -73,5 +73,7 @@ folder, and it took 129 s of its 327 s there.
 - **a-tree-whose-owner-lives-is-kept.** A tree whose owner process lives is kept by the next publish, and kept by the
   scratch reap's sweep three days later, untouched and with no file handle open in it. Seen red on the planted fault
   "every owner reads gone" and on "the sweep ignores the marker".
+- **a-forked-child-leaves-its-parents-tree.** A child made by `os.fork` of an `own_dir` owner that exits normally
+  leaves the owner's tree; the owner's own exit removes it.
 - **an-aged-unmarked-check-tree-is-swept.** An unmarked `publish_check_` or `wrong_check_` tree is swept a day
   untouched, a git fixture inside it included. A young one is kept, and so is one that a process uses.
