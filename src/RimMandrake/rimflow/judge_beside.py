@@ -1960,6 +1960,7 @@ def run_look(
     on_sealed=None,
     on_exchange=None,
     pass_evidence=None,
+    later_stage_evidence=None,
     open_exit_refuses=False,
     now=None,
     card=None,
@@ -2266,6 +2267,14 @@ def run_look(
             elif deployed_build:
                 record["loaded_build"] = deployed_build
                 record["mod_list_hash"] = mod_list_hash
+            if (verdict_word == "LATER STAGE" and later_stage_evidence and not record["refusals"]
+                    and not record["could_not_look"] and not record["bar_flawed"] and not record["to_his_eye"]):
+                # every clause left was classed LATER STAGE (nothing refused, unseen or flawed): the cycle closes when its
+                # exit reads met, and the later-stage clauses stay owed at their stage (DirectSun 0.1.0, 2026-12-11)
+                try:
+                    record.update(later_stage_evidence(verdict_obj))
+                except (OpenBlindExit, CouldNotLook) as exc:
+                    record["cycle_close_open"] = str(exc)
             if verdict_word in ("PASS", "POLISH") and pass_evidence:
                 try:
                     record.update(pass_evidence(verdict_obj))
@@ -3861,6 +3870,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
         if not omitted or omitted <= _prior_later_stage_bars(root, mod, commit, table):
             options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
                                                                            result.get("blind_receipt"))
+            options["later_stage_evidence"] = lambda result: verify_cycle_evidence(
+                root, mod, cycle, commit, table, lane_one, _later_stage_receipt(result.get("blind_receipt")))
 
     def judge(packet, launch, retry_errors, **_):
         packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
@@ -4132,6 +4143,17 @@ def open_exit_refusals(mod, scope, bars, table, exc):
         if ref["clause"] not in unmet_items:
             unmet_items.append(ref["clause"])
     return refusals, unmet_items
+
+
+def _later_stage_receipt(raw):
+    """-> the judge's blind_receipt when it has the four lists, else an empty one. A LATER STAGE verdict need not carry a
+    receipt (LANE2_SUFFIX asks for it on a PASS), and an empty one is no claim: the exit reading counts a bar as green
+    only by this cycle's rerun rows or by a sealed blind PASS of the bar that nothing it reads has changed since
+    (maturation._read_exit, prior_blind_passed_bars)."""
+    keys = ("reruns", "faults", "tests_edited", "planted_results")
+    if isinstance(raw, dict) and all(isinstance(raw.get(k), list) for k in keys):
+        return raw
+    return {k: [] for k in keys}
 
 
 def verify_cycle_evidence(root, mod, cycle, commit, table, lane_one, receipt):

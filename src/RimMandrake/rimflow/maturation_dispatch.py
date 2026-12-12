@@ -5273,8 +5273,10 @@ def look_end(f, x):
         why = ("look %s REFUSED under a %s judge brief, and only a CALIBRATED brief's refusal starts a repair "
                "(refusal_contract.py)" % (r.get("look_id"), cal))
         return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
+    open_exit = (" (its cycle did not close: %s)" % r["cycle_close_open"]) if r.get("cycle_close_open") else ""
     return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
-            "why": "look %s ended %s (brief %s) and wrote no cycle record" % (r.get("look_id"), r.get("verdict"), cal)}
+            "why": "look %s ended %s (brief %s) and wrote no cycle record%s" % (
+                r.get("look_id"), r.get("verdict"), cal, open_exit)}
 
 
 def stopped_launch(end):

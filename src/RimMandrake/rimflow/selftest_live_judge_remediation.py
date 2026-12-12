@@ -19,6 +19,22 @@ import game_names
 import scene_world
 
 
+# DirectSun 0.1.0, look LOOK-DirectSun-blind_round-1-99b9e4 (2026-12-11), from design/concepts/DirectSun/version/
+# judge_looks/verdicts.jsonl: the clauses that earlier looks a45fa4 and ed13e9 passed (inv_shade_lessons and
+# inv_legacy_strip prove offline, the rest prove in game with an offline check) and the 14 clauses the card look on HEAD
+# owed, each decided only by a live scene or the walk, all classed LATER STAGE with no refusal.
+DS_PASSED = ["inv_direct_sun_heat", "inv_fixed_sun", "inv_wall_lee", "inv_tree_crowns", "inv_mountain_shade",
+             "inv_air_heat", "inv_sand_glare", "inv_decoy_tarp", "inv_shade_lessons", "inv_sky_light", "inv_legacy_strip",
+             "inv_shade_takes_light", "sun_felt_by_height", "sun_stands_still", "solid_things_cast_lee",
+             "crowns_shade_ground", "mountain_long_shadow", "shade_takes_light", "sand_glare", "one_rule_every_map",
+             "switches_off_cleanly", "inv_shade_haze", "inv_settings"]
+DS_LATER = ["inv_cover", "inv_standing_lee_casters", "inv_shade_readable", "inv_drawn_crown_shadow", "inv_moving_shade",
+            "inv_shade_hop", "inv_mirage", "inv_sun_pathing", "cover_takes_sun", "mountain_band_drawn", "shade_readable",
+            "animals_dash_shade", "colonists_keep_to_shade", "whole_camp_under_the_mountain"]
+DS_OFFLINE = ("inv_shade_lessons", "inv_legacy_strip")
+LATER_CASES = ("later_stage_close", "later_stage_open", "directsun_replay")
+
+
 def simulate(case, kind="live_game"):
     root, _, table = _make_mod_repo()
     base = "design/concepts/%s/version/" % MOD
@@ -30,6 +46,20 @@ def simulate(case, kind="live_game"):
         commit_file(root, base + "stage_record.json", json.dumps({"version": table["version"],
                                                                   "stage": "blind_challenge",
                                                                   "cycles": {"total": 2, "visit": 1}, "moves": []}))
+    passed_ids, later_ids = ["B1"], ["B2"]
+    if case == "directsun_replay":
+        passed_ids, later_ids = DS_PASSED, DS_LATER
+        table["bars"] = [{"id": b, "text": "bar " + b, "proves_at": "4-5" if b in DS_OFFLINE else "6", "decides": [b]}
+                         for b in DS_PASSED + DS_LATER]
+        table["tests"] = {b: {"id": b, "bar": b, "kind": "offline" if b in DS_OFFLINE else "scene",
+                              "stage": "4-5" if b in DS_OFFLINE else "6", "command": "check " + b,
+                              "file": source, "reads": ["src/RimMandrake/Utils/shared_helper.py"]}
+                          for b in DS_PASSED + DS_LATER}
+    elif case in LATER_CASES:
+        # DirectSun 0.1.0, 2026-12-11: its earlier looks passed every bar that has an offline check; the fresh card look on
+        # HEAD owed only bars whose one check is a live scene, and classed them all LATER STAGE
+        table["bars"].append({"id": "B2", "text": "shows in the game", "proves_at": "6", "decides": ["B2"]})
+        table["tests"]["B2"] = {"id": "B2", "bar": "B2", "kind": "scene", "stage": "6", "command": "scene B2"}
     if case == "scene_scope":
         table["bars"].append({"id": "B2", "text": "the scene includes another reading", "proves_at": "6",
                               "decides": ["B1"]})
@@ -46,6 +76,14 @@ def simulate(case, kind="live_game"):
     git(fixer_clone, "config", "user.name", "t")
     git(fixer_clone, "update-ref", "refs/remotes/origin/main", sha)
     prepared, judged, fixed, checks, captured, closed, publications = [], [], [], [], [], [], []
+    if case in LATER_CASES and case != "later_stage_open":      # "open": the offline bar holds no sealed blind PASS
+        JB.seal_verdict(root, MOD, {
+            "look_id": "LOOK-%s-blind_round-1-seed01" % MOD, "mod": MOD, "kind": "blind_round", "card": "blind_challenge",
+            "commit": sha, "version": table["version"], "scope": passed_ids, "verdict": "PASS",
+            "passed": [{"clause": b, "evidence": [source]} for b in passed_ids], "refusals": [], "later_stage": [],
+            "could_not_look": [], "bar_flawed": [], "to_his_eye": [], "polish": [], "void": False,
+            "starts_fix": False, "holds_card": False, "calibration_status": "CALIBRATED",
+            "spend_tokens": 1, "at": "2026-12-11T20:00:00Z"})
     repaired_by = []
     game_commit = sha
     game_generation = 23
@@ -136,7 +174,16 @@ def simulate(case, kind="live_game"):
                 capture, = packet["evidence"]["captures"]
                 assert (Path(cwd) / capture["path"]).read_bytes() == game_commit.encode()
             judged.append((sid, packet["commit"], bool(correction)))
-            if case in ("form", "corrected_refusal") and not correction and not fixed:
+            if case in LATER_CASES:
+                owed = later_ids if case != "later_stage_open" else passed_ids + later_ids
+                assert sorted(packet["scope"]) == sorted(owed), packet["scope"]
+                answer = {"verdict": "LATER STAGE",
+                          "passed": [{"clause": b, "evidence": [source]} for b in passed_ids]
+                          if case == "later_stage_open" else [],
+                          "later_stage": [{"clause": b, "stage": "in_game", "evidence": [],
+                                           "why": "round_checks names no check of this bar for this look; its only "
+                                                  "check is a live scene"} for b in later_ids]}
+            elif case in ("form", "corrected_refusal") and not correction and not fixed:
                 answer = {"verdict": "REFUSE", "refusals": [], "passed": [None]}
             elif case == "circle" or (case != "form" and not fixed):
                 answer = _valid_refusal(game_commit, crit_text="works cleanly")
@@ -192,6 +239,22 @@ def simulate(case, kind="live_game"):
     if case == "form":
         assert rc == 0 and not fixed and [corrected for _, _, corrected in judged] == [False, True]
         assert [row["verdict"] for row in seals] == ["PASS"]
+    elif case in LATER_CASES:
+        import maturation as M
+        row = seals[-1]
+        assert rc == 0 and not fixed and len(judged) == 1 and row["verdict"] == "LATER STAGE", (result, rc, seals)
+        assert not row["passed"] or case == "later_stage_open"
+        assert sorted(c["clause"] for c in row["later_stage"]) == sorted(later_ids), row["later_stage"]   # owed there
+        if case != "later_stage_open":
+            # the look ended LATER STAGE only and no offline bar is open: the cycle is written and its exit reads met
+            assert row.get("cycle") == 2 and row["cycle_evidence"].endswith("blind_challenge/cycle_2"), row
+            assert "cycle_close_open" not in row and result.get("cycle_evidence") == row["cycle_evidence"], result
+            read = M.read_exit(root, MOD, 2, tt=table, scope=M.round_scope(root, MOD, table), verdict_root=root)
+            assert read["state"] == "met", read
+        else:
+            # B1 has no sealed blind PASS and no rerun in this cycle: no cycle record, and the row says why
+            assert "cycle" not in row and "B1" in row["cycle_close_open"], row
+            assert not (Path(root) / base / "blind_challenge" / "cycle_2").exists()
     elif case == "lock_changed":
         assert checks == [(1, 0)] and len(fixed) == 1
         assert [row["verdict"] for row in seals] == ["REFUSE"], result
@@ -222,8 +285,12 @@ def simulate(case, kind="live_game"):
         assert closed and all(generation == game_generation for generation in closed)
         assert captured == ([sha] if case == "lock_changed" else [sha] + fixed)
     else:
-        assert base + "blind_challenge/cycle_2" in publications
-        assert JB.cycle_inputs_current(root, MOD, 2, fixed[0])
+        if case == "later_stage_open":
+            assert base + "blind_challenge/cycle_2" not in publications
+        else:
+            assert base + "blind_challenge/cycle_2" in publications
+        if case not in LATER_CASES:
+            assert JB.cycle_inputs_current(root, MOD, 2, fixed[0])
     if case == "scene_scope":
         assert seals[-1]["scope"] == ["B1", "B2"], seals[-1]["scope"]
     if case == "already_repaired":
@@ -266,13 +333,20 @@ def main():
     other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
     other.release("third")
     print("PASS one fixer holds two overlapping line items")
+    # a LATER STAGE end whose cycle could not close still stops the tick, and its stop line says why no cycle was written
+    end = MD.look_end({"look_rows": [{"look_id": "L1", "verdict": "LATER STAGE", "calibration_status": "CALIBRATED",
+                                      "at": "2026-12-11T00:00:00Z", "cycle_close_open": "offline bar B1 has no row"}]},
+                      {"program_look": True, "unit": "rm-card-look-x-1-abc", "at": 0})
+    assert end["cause"] == "look_later stage" and "cycle did not close: offline bar B1 has no row" in end["why"], end
+    print("PASS look_end names why a LATER STAGE end wrote no cycle")
     SM.stub_built()     # the look's fixture stands for a built mod; the mod-built door's cases: selftest_mod_built.py
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
                            ("corrected_refusal", "live_game"), ("scene_scope", "live_game"), ("advisory", "live_game"),
                            ("lock_changed", "live_game"), ("pass", "blind_round"),
                            ("stop", "live_game"), ("spend", "live_game"),
-                           ("already_repaired", "blind_round")]:
+                           ("already_repaired", "blind_round"), ("later_stage_close", "blind_round"),
+                           ("later_stage_open", "blind_round"), ("directsun_replay", "blind_round")]:
             simulate(case, kind)
             print("PASS", kind, case)
     finally:
