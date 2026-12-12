@@ -86,9 +86,15 @@ def t_directional_art_keeps_existing_building():
         old = '<Defs><ThingDef><defName>Example</defName><size>(2,4)</size><graphicData><texPath>Things/Example</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData><rate>2</rate></ThingDef></Defs>'
         old = old.replace('</graphicData>', '</graphicData>\n    ')
         put(root, DEF, old)
-        base = commit(root, "existing building", DEF)
+        scatter = SOURCE + '/Defs/Scatter.xml'
+        put(root, scatter, '<Defs><ThingDef><size>(2,4)</size></ThingDef></Defs>')
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['reads'].append(scatter)
+        put(root, TABLE, table)
+        base = commit(root, "existing building", DEF, scatter, TABLE)
         new = old.replace('(2,4)', '(4,2)').replace('Graphic_Single', 'Graphic_Multi').replace('(3,3)', '(5.3,5.3)').replace('</graphicData>', '<drawOffsetSouth>(0,0,1)</drawOffsetSouth></graphicData>')
         put(root, DEF, new)
+        put(root, scatter, '<Defs><ThingDef><size>(4,2)</size></ThingDef></Defs>')
         paths = []
         # A real PNG header, the same fixture that path_kind's existing art check reads.
         png = b'\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR' + (768).to_bytes(4, 'big') * 2 + bytes(9)
@@ -97,7 +103,7 @@ def t_directional_art_keeps_existing_building():
             (root / path).parent.mkdir(parents=True, exist_ok=True)
             (root / path).write_bytes(png)
             paths.append(path)
-        candidate = commit(root, "selected facings", DEF, *paths)
+        candidate = commit(root, "selected facings", DEF, scatter, *paths)
         assert T.path_kind(root, MOD, base, candidate, DEF) == 'visual'
         for path in paths:
             assert T.path_kind(root, MOD, base, candidate, path) == 'art'
@@ -226,6 +232,21 @@ def t_planned_support_check_keeps_its_owed_work():
         base = commit(root, 'a decider must run', TABLE, DEF)
         candidate = tune(root)
         refuses(lambda: T.plan(root, MOD, base, candidate), 'no runnable offline command')
+
+
+def t_candidate_reaches_isolated_checkout():
+    with fixture() as (root, base):
+        work = root / '.git' / 'independent'
+        work.mkdir()
+        git(work, 'init', '-q')
+        git(work, 'fetch', '-q', str(root), base)
+        git(work, 'checkout', '-q', '--detach', base)
+        put(root, DEF, '<Defs><ThingDef><rate>3</rate></ThingDef></Defs>')
+        candidate = T.candidate_commit(root, base, [DEF], root / '.git')
+        missing = subprocess.run(['git', '-C', str(work), 'cat-file', '-e', candidate], capture_output=True)
+        assert missing.returncode != 0
+        T.copy_candidate_objects(root, work, candidate)
+        assert T.blob(work, candidate, DEF) == (root / DEF).read_bytes()
 
 
 def t_live_delta_does_not_reopen_walk():
@@ -916,6 +937,7 @@ def main():
         t_native_compiled_checks_stay_offline,
         t_related_local_fixes_share_one_tweak,
         t_planned_support_check_keeps_its_owed_work,
+        t_candidate_reaches_isolated_checkout,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,

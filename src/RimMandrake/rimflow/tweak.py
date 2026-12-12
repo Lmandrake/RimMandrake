@@ -413,7 +413,7 @@ def plan(root, mod, base, candidate):
             if str(spec.get("kind", "")).startswith(("live", "look")) and touched:
                 # A four-view installation changes no bar or mechanic. Its caller gathers
                 # the visual evidence after landing; this receipt grants no live verdict.
-                if "visual" in kinds.values() and set(kinds.values()) <= {"art", "visual", "art_record", "test", "csharp", "derived"}:
+                if "visual" in kinds.values() and set(kinds.values()) <= {"art", "visual", "art_record", "test", "tune", "csharp", "derived"}:
                     continue
                 full(f"{tid} needs live or visual evidence: {row['why']}")
             continue
@@ -994,6 +994,10 @@ def scratch_checkout(mod):
     return Path(result.stdout.strip().splitlines()[-1])
 
 
+def copy_candidate_objects(root, work, candidate):
+    git(work, "fetch", "-q", str(root), candidate)
+
+
 def draft_repair(work, draft, verdict):
     allowed = lambda p: p in draft.paths or standalone(draft.mod, p)
     apply_patch(work, verdict["repair"], allowed)
@@ -1203,7 +1207,7 @@ def run(root, args):
         try:
             # The shared-store checkout does not have this clone's unreferenced
             # candidate object. Drift checks read that candidate before replay.
-            git(work, "fetch", "-q", str(root), draft.candidate)
+            copy_candidate_objects(root, work, draft.candidate)
             check_drift(work, draft, rev(work, "HEAD"))
             # The checkout can include new unrelated commits. Recreate the same
             # candidate on that exact parent and measure what will actually land.
