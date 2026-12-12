@@ -116,16 +116,29 @@ def t_directional_art_keeps_existing_building():
 def t_art_record_and_foreign_offline_check_travel_with_art():
     with fixture() as (root, base):
         record = 'infrastructure/state/art/events/ART_FIXTURE.jsonl'
-        put(root, record, '{"type":"live","mod":"src/RimMandrake/Example"}\n')
+        first = '{"type":"live","mod":"src/RimMandrake/Example"}\n'
+        put(root, record, first)
         foreign = 'design/concepts/Other/version/test_table.json'
         put(root, foreign, {'tests': {'CORD': {'kind': 'offline', 'reads': [DEF], 'file': TEST, 'command': 'python3 ' + TEST}}})
         candidate = commit(root, 'art record and census', record, foreign)
         assert T.path_kind(root, MOD, base, candidate, record) == 'art_record'
+        T.refuse_pipeline([record], {'pipeline_files': [], 'tests': [{'any_change': True, 'inputs': ['infrastructure/state/art/events/*.jsonl']}]})
         checks = T.matching_other_checks(root, MOD, candidate, [DEF])
         assert checks['Other::CORD']['file'] == TEST
-        put(root, record, '{"type":"purge","mod":"src/RimMandrake/Other"}\n')
-        bad = commit(root, 'foreign record', record)
-        refuses(lambda: T.path_kind(root, MOD, candidate, bad, record), 'art record')
+        put(root, record, first + '{"type":"variant","mod":"src/RimMandrake/Example"}\n')
+        appended = commit(root, 'append install record', record)
+        assert T.path_kind(root, MOD, candidate, appended, record) == 'art_record'
+        for body, needle in (
+            ('{"type":"variant","mod":"src/RimMandrake/Example"}\n', 'rewrites'),
+            (first + '{"type":"live","mod":"src/RimMandrake/Other"}\n', 'install art record'),
+            (first + '{"type":"purge","mod":"src/RimMandrake/Example"}\n', 'install art record'),
+        ):
+            put(root, record, body)
+            bad = commit(root, 'bad record', record)
+            refuses(lambda b=bad: T.path_kind(root, MOD, candidate, b, record), needle)
+        put(root, foreign, {'tests': {'CORD': {'kind': 'live_minimal', 'reads': [DEF], 'file': TEST, 'command': 'python3 ' + TEST}}})
+        bad_live = commit(root, 'foreign live check', foreign)
+        refuses(lambda: T.matching_other_checks(root, MOD, bad_live, [DEF]), 'CORD')
 
 
 def t_flowworks_source_guard_runs_at_tweak_door():
