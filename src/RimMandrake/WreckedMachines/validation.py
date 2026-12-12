@@ -453,10 +453,21 @@ OLD_FORGE_SETTINGS = ("alloyForgeProgressiveGate", "plasteelAlloyEnabled")
 # pass of GENERATOR_RUNS produces each, X = 1 of Y = CONTROL_PASSES passes (x_of_y_mark: guard). One pass missed the
 # VanometricPowerCell after two rehearsals where one pass held it (2026-12-12): the cell is a rare output.
 CONTROL_PASSES = 5
+# The generator whose output says the power cell's line is off: the ancient complex's security crate lists the base game's
+# cell in its "misc high value" option (Ideology ThingSetMakers_MapGen.xml, weight 0.5 of about 6, one def of 23: about
+# 1 run in 300). MapGen_AncientComplexRoomLoot_Default, read before, lists no cell at all, so sc_switch_machine_off read
+# "no generator produced the base game's cell" with the line off (rehearsal 2026-12-12). CELL_PASSES passes of
+# GENERATOR_RUNS make a miss about 1 in 1000 when the line is truly off.
+CELL_SET = "MapGen_AncientComplex_SecurityCrate"
+CELL_PASSES = 10
 GENERATOR_RUNS = 200                    # runs per generator, sc_no_handouts (the hang guard of jawa/thing_set_sample is 2000)
 RUIN_MAPS = 6                           # ruin maps, sc_ruin_holds_wrecks
 ORDINARY_MAPS, ORDINARY_WANT = 20, 1    # Y ordinary maps and X of them with a wreck, sc_rare_wreck_ordinary_map (kind B)
 FLOOD = 12                              # "no map is flooded": more of this mod's things than this on one ruin map
+# The bench half of a study scene waits while the project's progress rises, up to BENCH_DAYS_MAX days, and stops when it
+# stood still for BENCH_STILL days (nobody researches). Six days did not finish the first project (cost 1000) at a
+# researcher's pace in the rehearsal of 2026-12-12, and the fail could not say whether progress rose.
+BENCH_DAYS_MAX, BENCH_STILL = 20, 2
 STUDY_DAYS = 6                          # days of clock a study scene gives the researcher
 # Every word the player must not read (sc_text_names_no_setting); the Star Wars names come from the canon library (_star_wars_names).
 SETTING_WORDS = ("ship", "Kolyska", "Rakatan", "Utinni", "Jawa", "clan", "god", "favour", "the crash")
@@ -1289,6 +1300,17 @@ def _staged_wreck(t, key, x, z, rot="south", terrain=None, faction="player"):
     return _build(t, _line(t, ms, key)["wrecked"], x, z, rot=rot, faction=faction)
 
 
+def _factory_researched(t, sid):
+    """Staging: the factory mod's own research finished, as a save of play holds it. The build menu shows a factory
+    machine only when its research is done (Designator_Build.Visible), and each start resets research: every line off,
+    no factory machine read as in the menu (sc_switch_machine_off, sc_all_switches_off, rehearsal 2026-12-12)."""
+    for p in FACTORY_RESEARCH:
+        t.bridge_call("jawa/research_finish_project", project=p, doCompletionDialog=False, doCompletionLetter=False)
+    left = [p for p in FACTORY_RESEARCH if not _researched(t, p)]
+    if _live(t) and left:
+        raise ExpectationFailed("start of %s: the factory mod's research %s did not finish" % (sid, left))
+
+
 def _finish_first(t, key, step="1"):
     """Staging only (before START_MARK): finish the line's project of `step` as a save made by play would hold it."""
     for s, p in _projects(t, key):
@@ -1397,15 +1419,21 @@ def _study_flow(t, st, second_needs_no_study=True):
             if not r.get("analyzedThingsRequirementsMet"):
                 raise ExpectationFailed("study complete but the project is still locked: %s" % str(r)[:200])
             _choose_project(t, st["p"])
-            jobs = []
-            for _ in range(STUDY_DAYS * 4):
+            jobs, prog = [], []
+            for _ in range(BENCH_DAYS_MAX * 4):
                 _wait_past_research_letter(t, 15000, st["p"])
                 jobs.append(_job(t, st["r"])[:60])
-                if _researched(t, st["p"]):
+                row = (_research_row(t, st["p"]).get("result") or {})
+                if row.get("isFinished"):
                     break
+                prog.append(row.get("progress"))
+                if len(prog) > BENCH_STILL * 4 and prog[-1] == prog[-1 - BENCH_STILL * 4]:
+                    break                         # no research done at the bench for BENCH_STILL days
             if not _researched(t, st["p"]):
-                raise ExpectationFailed("the researcher did not finish the first project at the bench in %d days: project %s, "
-                                        "researcher's jobs %s" % (STUDY_DAYS, str(_research_row(t, st["p"]))[:200], jobs[-6:]))
+                raise ExpectationFailed("the researcher did not finish the first project at the bench: progress each quarter day "
+                                        "%s of cost %s; the researcher's last jobs %s" % (
+                                            prog[-12:], (_research_row(t, st["p"]).get("result") or {}).get("cost"),
+                                            sorted(set(jobs[-12:]))))
             if second_needs_no_study:
                 present, ok, reason, _ = _repair_order(t, st["w2"])
                 if any("study" in g[0].lower() and not g[1] for g in _gizmos(t, st["w2"])) and not ok:
@@ -2261,8 +2289,9 @@ def scene_marks_agree(t):
             pn = t.bridge_call("jawa/power_net", thing=st["s"]) or {}
             if not _net_feeds(pn):
                 raise ExpectationFailed("start: the Refurbished smelter is not on a net that its source feeds: %s" % str(pn)[:200])
-            if "broken" not in str(t.bridge_call("jawa/inspect_string", thingIds=st["k"])).lower():
-                raise ExpectationFailed("start: the Kludged smelter is not broken down")
+            seen = str(t.bridge_call("jawa/inspect_string", thingIds=st["k"]))
+            if "broken" not in seen.lower():
+                raise ExpectationFailed("start: the Kludged smelter is not broken down: inspect %s" % seen[:600])
             START_MARK(t, "sc_marks_agree")
 
     def text(tid):
@@ -2300,7 +2329,7 @@ def _reads(t, keys):
         m = _line(t, _machines(t), k)
         out[k] = {"on": m.get("on"), "menu": _menu_visible(t, m.get("original") or ORIGINAL.get(k)),
                   "projects": sorted(p["_word"] for p in visible if p["_verb"] == "PROJECT" and p.get("line") == k)}
-    out["_gen"] = sorted(d for d in _sample(t, "thingSetMaker", "MapGen_AncientComplexRoomLoot_Default", 50)
+    out["_gen"] = sorted(d for d in _sample(t, "thingSetMaker", CELL_SET, GENERATOR_RUNS)
                          if d in (ORIGINAL["powercell"],))
     out["_place"] = sorted(p["_word"] for p in _proof(t, "Placement") if p["_verb"] == "PLACE")
     return out
@@ -2318,6 +2347,7 @@ def scene_switch_machine_off(t):
     with t.component("start_switch_machine_off"):
         if _live(t):
             t._wm_ms = ms = _start(t, "sc_switch_machine_off")
+            _factory_researched(t, "sc_switch_machine_off")
             st["things"] = [_build(t, _line(t, ms, k)[lvl], x - 12 + 6 * i, z)
                             for i, (k, lvl) in enumerate((("autoloom", "wrecked"), ("autoloom", "kludged"),
                                                           ("powercell", "wrecked"), ("powercell", "kludged")))]
@@ -2339,6 +2369,11 @@ def scene_switch_machine_off(t):
                     bad.append("autoloom off: its wreck is still in the placement list")
                 _set_line(t, "powercell", False)
                 st["r"].append(_reads(t, keys))
+                for _ in range(CELL_PASSES - 1):      # a rare output: X = 1 of Y = CELL_PASSES passes
+                    if st["r"][-1]["_gen"]:
+                        break
+                    st["r"][-1]["_gen"] = sorted(d for d in _sample(t, "thingSetMaker", CELL_SET, GENERATOR_RUNS)
+                                                 if d in (ORIGINAL["powercell"],))
                 if not st["r"][-1]["_gen"]:
                     bad.append("power cell off: no generator produced the base game's cell")
                 if _line(t, t._wm_ms, "powercell")["wrecked"] in st["r"][-1]["_place"]:
@@ -2373,6 +2408,7 @@ def scene_all_switches_off(t):
     with t.component("start_all_switches_off"):
         if _live(t):
             ms = st["ms"] = _start(t, "sc_all_switches_off", lines_on=False)
+            _factory_researched(t, "sc_all_switches_off")
             on = sorted(k for k, m in ms.items() if m.get("on") == "true")
             if on:
                 raise ExpectationFailed("start: lines still on %s (the row starts from a load with every line off)" % on)

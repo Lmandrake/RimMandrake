@@ -219,7 +219,7 @@ def run_chain(validation, chain, bridge, anchor):
         validation.START_MARK = old
     if bridge.mode == "live":
         marked = True
-    return marked, [dict(name=c.name, verdict=c.verdict, detail=str(c.detail or "")[:400]) for c in t.components]  # cut-ok: a message that a person reads; the record keeps the call itself
+    return marked, [dict(name=c.name, verdict=c.verdict, detail=str(c.detail or "")[:1500]) for c in t.components]  # cut-ok: a message that a person reads; the record keeps the call itself
 
 
 def _unmeasured(validation, name, detail):
@@ -308,7 +308,7 @@ def bar_reading(runs):
     for run, components in sorted(runs.items()):
         value, by = run_reading(components)
         values.append(value)
-        evidence[run] = dict(value=value, components={c["name"]: "%s: %s" % (c["verdict"], c["detail"][:200])  # cut-ok: a message that a person reads; the record keeps the call itself
+        evidence[run] = dict(value=value, components={c["name"]: "%s: %s" % (c["verdict"], c["detail"][:1500])  # cut-ok: a message that a person reads; the record keeps the call itself
                                                       if c["verdict"] != "PASS" else "PASS" for c in components})
         if by:
             evidence[run]["spoiled_by"] = by

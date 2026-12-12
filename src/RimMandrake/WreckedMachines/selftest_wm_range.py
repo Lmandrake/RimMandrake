@@ -198,6 +198,25 @@ def test_research_letter_is_closed_only_when_the_project_finished():
     assert not [c for c in open_.calls if c[0] == "jawa/window_list_close"], "a window closed with nothing finished"
 
 
+def test_switch_scenes_see_the_factory_menu_and_its_cell():
+    """With every line off no factory machine read as in the build menu: each start resets research, and the menu shows
+    a factory machine only with its research done. The power cell's line off read no base-game cell: the sampled
+    generator (RoomLoot_Default) lists none (rehearsal 2026-12-12)."""
+    import inspect
+    for chain in (RS.V.scene_switch_machine_off, RS.V.scene_all_switches_off):
+        src = inspect.getsource(chain)
+        assert 0 <= src.find("_factory_researched(") < src.find("START_MARK("), chain.__name__
+    assert 'CELL_SET' in inspect.getsource(RS.V._reads) and RS.V.CELL_SET == "MapGen_AncientComplex_SecurityCrate"
+    game = Floor()
+    t = _context(game)
+    try:
+        RS.V._factory_researched(t, "sc_x")
+    except RS.V.ExpectationFailed:
+        pass
+    asked = [a.get("project") for tool, a in game.calls if tool == "jawa/research_finish_project"]
+    assert asked == list(RS.V.FACTORY_RESEARCH), asked
+
+
 def test_read_never_calls_stage_and_sends_no_staged_bay_write():
     session = FakeRange()
     staged = RS.stage(session, _bay("smelter_comes_home"))
