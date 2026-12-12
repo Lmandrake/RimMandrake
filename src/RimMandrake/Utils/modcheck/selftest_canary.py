@@ -3,7 +3,9 @@
 
 Page: design/specs/2026-11-27-canary-plant-only-cell/boundary.md; each promise there is a test of its name here.
 Red before the fix: plant_only_cell_when_no_bare_cell (STEVE_LANE_CANARY_RED_F99275, _8A39DE: every cell within 12 of
-the anchor held grass, the canary went red (HARNESS) on a healthy session and paused the SteveDesktop lane).
+the anchor held grass, the canary went red (HARNESS) on a healthy session and paused the SteveDesktop lane);
+soft_cell_when_ash_lies_on_the_grass and red_names_what_filled_the_cells (STEVE_LANE_CANARY_RED_DD1B7F, _6B6374: a game
+kept from an ash-fall job had Filth_Ash on the grass of every cell near the anchor, and the lane paused again).
 Offline, no game: a fake session holds the cells. The other canary cases stay in selftest_reuse.py (t_validity_module).
 """
 import os
@@ -25,12 +27,22 @@ def ok(cond, what, got=None):
         FAILS.append(what)
 
 
-class Sess(object):
-    """Cells (x, z) -> defNames; off-map cells raise like rimdrive's cell(). `plants` False refuses the plant read."""
+ASH = "Filth_Ash"
 
-    def __init__(self, cells, size=40, plants=True):
-        self.cells, self.size, self.plants = {k: list(v) for k, v in cells.items()}, size, plants
-        self.calls, self.destroyed, self.spawned, self.list_args = [], [], [], None
+
+def group_of(d):
+    """The ThingRequestGroup a defName of this fake answers to (jawa/list_things group=)."""
+    return "Plant" if d == GRASS else "Filth" if d.startswith("Filth") else "Other"
+
+
+class Sess(object):
+    """Cells (x, z) -> defNames; off-map cells raise like rimdrive's cell(). `refuse` names the list_things groups
+    whose read is refused; `plants` False refuses the plant read (the old flag)."""
+
+    def __init__(self, cells, size=40, plants=True, refuse=()):
+        self.cells, self.size = {k: list(v) for k, v in cells.items()}, size
+        self.refuse = set(refuse) | (set() if plants else {"Plant"})
+        self.calls, self.destroyed, self.spawned, self.list_args, self.groups = [], [], [], None, []
 
     @staticmethod
     def _xz(spec):
@@ -50,12 +62,13 @@ class Sess(object):
             return {"success": True, "pawns": [{"id": "c1", "isPlayer": True, "intelligence": "Humanlike"}]}
         if tool == "jawa/list_things":
             self.list_args = p
-            if not self.plants:
+            self.groups.append(p.get("group"))
+            if p.get("group") in self.refuse:
                 return {"success": False, "message": "No current map."}
             rx, rz, rw, rh = (int(v) for v in p["rect"].split(","))
             return {"success": True, "isCompleteList": True,
                     "things": [{"def": d, "x": x, "z": z} for (x, z), ds in self.cells.items() for d in ds
-                               if d == GRASS and rx <= x < rx + rw and rz <= z < rz + rh]}
+                               if group_of(d) == p.get("group") and rx <= x < rx + rw and rz <= z < rz + rh]}
         if tool == "jawa/spawn_batch":
             c = self._xz(p["ops"])
             self.spawned.append(c)
@@ -69,7 +82,7 @@ class Sess(object):
             c = self._xz(p["rects"])
             self.destroyed.append(c)
             self.cells[c] = [d for d in self.cells.get(c, [])
-                             if not (("Plant" if d == GRASS else "Filth" if d.startswith("Filth") else "Item") in cats)]
+                             if not ({"Other": "Item"}.get(group_of(d), group_of(d)) in cats)]
             return {"success": True}
         return {"success": True}
 
@@ -92,33 +105,59 @@ def t_plant_only_cell_when_no_bare_cell():
     r = validity.canary(s, (10, 10))
     c = s.spawned[0] if s.spawned else None
     ok(r["ok"] and c == (10, 10) and s.destroyed == [c] and s.cells[c] == [GRASS]
-       and (s.list_args or {}).get("group") == "Plant" and s.calls.count("jawa/list_things") == 1,
-       "plant-only-cell-when-no-bare-cell: every cell grassy -> green on the first plant-only cell, one plant read, "
-       "the grass stays", (r, s.spawned, s.list_args))
+       and sorted(s.groups) == ["Filth", "Plant"],
+       "plant-only-cell-when-no-bare-cell: every cell grassy -> green on the first plant-only cell, one plant read and "
+       "one filth read, the grass stays", (r, s.spawned, s.groups))
 
 
-def t_never_on_a_non_plant_thing():
+def t_soft_cell_when_ash_lies_on_the_grass():
+    s = Sess({k: [GRASS, ASH] for k in grass()})
+    r = validity.canary(s, (10, 10))
+    c = s.spawned[0] if s.spawned else None
+    ok(r["ok"] and c == (10, 10) and s.destroyed == [c] and sorted(s.cells[c]) == sorted([GRASS, ASH]),
+       "soft-cell-when-ash-lies-on-the-grass: grass and ash filth on every cell -> green on the first cell, the grass "
+       "and the ash stay (DD1B7F, 6B6374)", (r, s.spawned, s.cells.get(c)))
+    s = Sess({k: [ASH] for k in grass()}, refuse=("Plant",))
+    r = validity.canary(s, (10, 10))
+    ok(r["ok"] and s.spawned == [(10, 10)] and s.cells[(10, 10)] == [ASH],
+       "soft-cell-when-ash-lies-on-the-grass: a filth-only cell is taken though the plant read is refused", (r, s.spawned))
+
+
+def t_never_on_a_hard_thing():
     cells = grass()
     for x in range(-2, 23):
         for z in range(-2, 23):
             if (x, z) in cells:
-                cells[(x, z)] = [GRASS, "Steel"] if (x + z) % 2 else ["Filth_Dirt"]
-    cells[(22, 22)] = [GRASS]          # the one plant-only cell, at the ring edge
+                cells[(x, z)] = [GRASS, "Steel"] if (x + z) % 2 else ([ASH, "Marble"] if x % 2 else ["Wall"])
+    cells[(22, 22)] = [GRASS, ASH]     # the one soft cell, at the ring edge
     s = Sess(cells)
     r = validity.canary(s, (10, 10))
     ok(r["ok"] and s.spawned == [(22, 22)] and s.destroyed == [(22, 22)],
-       "never-on-a-non-plant-thing: a cell with an item or filth beside its plant is passed over", (r, s.spawned))
+       "never-on-a-hard-thing: a cell with an item, a building or rock beside its plant or filth is passed over",
+       (r, s.spawned))
 
 
 def t_no_usable_cell_is_red():
     s = Sess({k: [GRASS, "Steel"] for k in grass()})
     r = validity.canary(s, (10, 10))
-    ok(not r["ok"] and not s.spawned and not s.destroyed and any("plant-only" in p for p in r["problems"]),
+    ok(not r["ok"] and not s.spawned and not s.destroyed
+       and any("no empty, plant- or filth-only cell" in p for p in r["problems"]),
        "no-usable-cell-is-red: every cell holds an item -> red, nothing spawned or destroyed", r)
-    s = Sess(grass(), plants=False)
+    s = Sess({k: [GRASS, ASH] for k in grass()}, refuse=("Plant", "Filth"))
     r = validity.canary(s, (10, 10))
     ok(not r["ok"] and not s.spawned and not s.destroyed,
-       "no-usable-cell-is-red: a refused plant read takes no cell -> red, nothing spawned or destroyed", r)
+       "no-usable-cell-is-red: refused plant and filth reads take no cell -> red, nothing spawned or destroyed", r)
+
+
+def t_red_names_what_filled_the_cells():
+    cells = {k: [GRASS, "Steel"] for k in grass()}
+    cells[(20, 20)] = ["Wall"]
+    s = Sess(cells)
+    r = validity.canary(s, (20, 20))   # the whole 25x25 square in bounds: 625 occupied cells
+    p = " ".join(r["problems"])
+    ok(not r["ok"] and "Plant_Grass 624" in p and "Steel 624" in p and "Wall 1" in p
+       and p.index("Steel 624") < p.index("Wall 1"),
+       "red-names-what-filled-the-cells: the red line counts the commonest defNames on the occupied cells", p)
 
 
 def t_plant_read_never_negative():
@@ -134,8 +173,10 @@ def t_plant_read_never_negative():
 def main():
     t_bare_cell_first()
     t_plant_only_cell_when_no_bare_cell()
-    t_never_on_a_non_plant_thing()
+    t_soft_cell_when_ash_lies_on_the_grass()
+    t_never_on_a_hard_thing()
     t_no_usable_cell_is_red()
+    t_red_names_what_filled_the_cells()
     t_plant_read_never_negative()
     print("SELFTEST %s -- %d failed" % ("FAILED" if FAILS else "OK", len(FAILS)))
     return 1 if FAILS else 0
