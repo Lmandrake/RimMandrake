@@ -631,6 +631,51 @@ def t_imported_module_setup_calls_are_measured():
         refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
 
+def t_unmeasured_scoped_checks_read_the_new_candidate():
+    from unittest.mock import patch
+    peer = 'src/RimMandrake/Peer/Source/Kernel.cs'
+    with fixture() as (root, _), patch.object(T, 'check_names', return_value=['static_game_state']), \
+            patch.object(T.static_game_state, 'ROOTS', ('src/RimMandrake/Peer/Source',)):
+        put(root, peer, 'class Kernel {}')
+        base = commit(root, 'peer census input', peer)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, peer, 'class Kernel { int value; }')
+        moved = commit(root, 'peer input before measurements', DEF, peer)
+        T.check_drift(root, draft, moved, scoped_measured=False)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+        put(root, DEF, original.replace('>2<', '>4<'))
+        moved = commit(root, 'actual candidate input changed', DEF)
+        refuses(lambda: T.check_drift(root, draft, moved, scoped_measured=False), 'changed')
+
+
+def t_scoped_checks_refresh_after_offline_proof():
+    from unittest.mock import patch
+    peer = 'src/RimMandrake/Peer/Source/Kernel.cs'
+    with fixture() as (root, _), patch.object(T, 'check_names', return_value=['static_game_state']), \
+            patch.object(T.static_game_state, 'ROOTS', ('src/RimMandrake/Peer/Source',)):
+        put(root, peer, 'class Kernel {}')
+        base = commit(root, 'peer census input', peer)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, peer, 'class Kernel { int value; }')
+        moved = commit(root, 'peer edit during offline proof', DEF, peer)
+        T.write_candidate(root, root, draft)
+        fresh = T.refresh_scoped_candidate(root, draft, moved)
+        assert T.blob(root, fresh.candidate, peer) == (root / peer).read_bytes()
+        assert T.blob(root, fresh.candidate, DEF) == T.blob(root, candidate, DEF)
+        put(root, peer, 'class Kernel { int another; }')
+        moved_again = commit(root, 'peer edit after census measurement', peer)
+        refuses(lambda: T.check_drift(root, fresh, moved_again), 'changed')
+        put(root, DEF, original.replace('>2<', '>4<'))
+        moved_again = commit(root, 'changed actual proof input', DEF)
+        refuses(lambda: T.refresh_scoped_candidate(root, draft, moved_again), 'changed')
+
+
 def t_unread_utility_data_does_not_change_tweak_inputs():
     from unittest.mock import patch
     unrelated = 'src/RimMandrake/Utils/boundary_pages.d/peer.boundary.md.json'
@@ -1220,6 +1265,8 @@ def main():
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
         t_imported_module_setup_calls_are_measured,
+        t_unmeasured_scoped_checks_read_the_new_candidate,
+        t_scoped_checks_refresh_after_offline_proof,
         t_unread_utility_data_does_not_change_tweak_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,

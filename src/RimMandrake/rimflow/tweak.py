@@ -3,7 +3,7 @@
 import argparse
 import ast
 from contextlib import contextmanager, closing
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import fcntl
 from hashlib import sha256
@@ -541,9 +541,9 @@ def changed_python_inputs(root, draft, upstream, names, moved):
     return touched
 
 
-def check_drift(root, draft, upstream):
+def check_drift(root, draft, upstream, scoped_measured=True):
     moved = changes(root, draft.base, upstream)
-    scoped = check_names(root, draft.base, draft.candidate, draft.paths)
+    scoped = check_names(root, draft.base, draft.candidate, draft.paths) if scoped_measured else []
     python_moved = {p for p in moved if p.endswith(".py")}
     python_touched = changed_python_inputs(root, draft, upstream, scoped, python_moved) if python_moved else set()
     for path in moved:
@@ -1208,10 +1208,23 @@ def fence(root, work, draft, recpath, receipt, head, upstream, hand=None):
         yield
 
 
+def refresh_scoped_candidate(work, draft, upstream):
+    """Keep completed proof inputs fixed, then measure the census on the current tip."""
+    check_drift(work, draft, upstream, False)
+    if upstream == draft.base:
+        return draft
+    if any((work / p).read_bytes() != blob(work, draft.candidate, p) for p in draft.paths):
+        raise Refused("The candidate changed after offline proof. Restore it and rerun the Tweak")
+    candidate = candidate_commit(work, upstream, draft.paths, work / ".git")
+    return replace(draft, base=upstream, candidate=candidate)
+
+
 def land(root, work, draft, row, message, hand=None):
     recpath = receipt_path(draft.mod, row["id"])
     cfg = P.pipeline_cfg(str(work))
     refuse_pipeline([*draft.paths, recpath], cfg)
+    git(work, "fetch", "-q", "origin", "main")
+    draft = refresh_scoped_candidate(work, draft, rev(work, "refs/remotes/origin/main"))
     scoped_checks(work, draft)
     receipt = (json.dumps(row, indent=2, ensure_ascii=False) + "\n").encode()
     dest = work / recpath
@@ -1364,7 +1377,7 @@ def run(root, args):
         draft = plan(root, mod, base, cand)
         art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
         require_idle(root, mod, stage, art_only=art_only, hand=args.ordered)
-        check_drift(root, draft, upstream)
+        check_drift(root, draft, upstream, False)
         verify_art(root, draft)
         import code_review_status
         flagged = set(code_review_status.flags()).intersection(draft.paths)
@@ -1376,7 +1389,7 @@ def run(root, args):
             # The shared-store checkout does not have this clone's unreferenced
             # candidate object. Drift checks read that candidate before replay.
             copy_candidate_objects(root, work, draft.candidate)
-            check_drift(work, draft, rev(work, "HEAD"))
+            check_drift(work, draft, rev(work, "HEAD"), False)
             # The checkout can include new unrelated commits. Recreate the same
             # candidate on that exact parent and measure what will actually land.
             write_candidate(root, work, draft)
