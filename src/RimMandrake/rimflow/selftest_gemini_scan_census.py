@@ -4,34 +4,30 @@
 Each test builds a throwaway git tree (its pipeline_files rows, files, review records and flags) and runs the real
 gemini_scan_census.py on it as a subprocess, with CODE_REVIEW_STATUS_ROOT on that tree. Exit 0 when every check passes."""
 import atexit
+import contextlib
 import hashlib
 import json
 import os
-import shutil
 import subprocess
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(os.path.dirname(HERE), "Utils"))
+import selftest_own_dirs as own_dirs  # noqa: E402  (a cut run's temp folder names its owner)
 PROG = os.path.join(HERE, "gemini_scan_census.py")
 ROWS = "src/RimMandrake/Utils/pipeline_tests.d/pipeline_files"
 RECS = "infrastructure/state/code_review"
 FAILS = []
 CALL_S = 600  # budget: class=call (one census run of a tiny tree; a hung run is the danger)
-TMP = []
+_TMP = contextlib.ExitStack()
+atexit.register(_TMP.close)
 
 
 def tmpdir(prefix):
-    """-> a temp folder that this run removes at its end (a left folder with unmerged git work fails rm-scratch-reap)."""
-    root = tempfile.mkdtemp(prefix=prefix)
-    TMP.append(root)
-    return root
-
-
-@atexit.register
-def _remove_tmp():
-    for root in TMP:
-        shutil.rmtree(root, ignore_errors=True)
+    """-> a temp folder that this run removes at its end. A cut run leaves it with its owner marker (own_dir), and the
+    reaper's fixture sweep removes it once that process is gone: a gscensus_ folder with an unmerged repo, left by a cut
+    run, once failed rm-scratch-reap (2026-12-04)."""
+    return _TMP.enter_context(own_dirs.own_dir("gemini_scan_census", prefix=prefix))
 
 
 def check(ok, what, got=None):

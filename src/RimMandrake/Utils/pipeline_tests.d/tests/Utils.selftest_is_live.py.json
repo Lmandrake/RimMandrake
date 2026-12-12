@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_is_live.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/is_live.py",
+    "src/RimMandrake/Utils/selftest_is_live.py",
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "src/RimMandrake/Utils/selftest_own_dirs.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-12-11-one-live-test/boundary.md"
+  ],
+  "seconds": 2,
+  "_why": "one is-this-thing-live test for every reaper (boundary promises)"
+}

@@ -47,7 +47,8 @@ Verdicts:
              submodule; a nested repo; an assume-unchanged file; over the preserve caps (except a /tmp copy's dirty files,
              tmp_overcap); bundle or restore test failed;
            * a canonical save inside whose exact bytes the mirror does not hold;
-           * named by an open item or, within 7 days, by a ledger event, closed item, handoff; or by a systemd unit.
+           * named by an open item or, within 7 days, by a ledger event, closed item, handoff; or by a systemd unit. A
+             clone named only by a done item (is_live.item_state) is not held: its work is proved landed or bundled.
 
 Deletion is pinned: after the re-judgment and preservation the path is renamed aside, a fresh /proc scan and a fresh
 walk prove nothing arrived, and only then is it removed; any doubt renames it back. The rename is what closes the gap
@@ -67,7 +68,7 @@ an hourly job over hundreds of clones. A process that holds a workspace only thr
 (no cwd, no open file, no path in argv or environ) is not seen: /proc shows a watch by inode, and a watcher loses nothing
 it cannot rebuild. Also stated limits, from the full-file review: a C-quoted line in an alternates file ("\\303...") is read
 as written; staging alone (`git rm --cached`) changes only .git/index, which the age of a clone does not count; a ref
-that points straight at a blob or tree (`git replace` of a blob) is not a commit and is not preserved. Fixtures named selftest_* are disposable by design: a test's own scratch is removed
+that points straight at a blob or tree (`git replace` of a blob) is not a commit and is not preserved. Fixtures named selftest_*, and any dir that holds its own own_dir marker, are disposable by design: a test's own scratch is removed
 without a bundle, and a reader that starts inside one within the 20 s of a snapshot is not seen (a bind-mount alias of
 a scratch dir likewise). A tmpXXXXXXXX dir with no repo or save in it is Python tempfile residue and goes unpreserved.
 An exited thread leader's own cmdline/environ read empty; its workers' copies are not consulted. A clone whose
@@ -111,6 +112,7 @@ _SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
 if _SETTINGS_MODULE not in sys.path:
     sys.path.insert(0, _SETTINGS_MODULE)
 from settings_source import settings_path  # noqa: E402
+import is_live  # noqa: E402  (the one "is this thing live?" test: design/specs/2026-12-11-one-live-test)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import progress_guard  # noqa: E402
@@ -400,20 +402,16 @@ class Tree:
         n = 0
         top = len(str(d))
         stack = [str(d)]
-        # Reading a clone is not working in it: `git status` rewrites .git/index, and so .git's mtime. One look at sixteen
-        # clones on 2026-11-01 made 94 GB a day younger.
-        reads = {f"{d}/.git", f"{d}/.git/index"}
-        # Upkeep of the object store is not working in it either: `scratch_clone.py dedupe` runs `git repack -a -d -l`
-        # in every borrower each hour on SteveDesktop, and the repack rewrites the packs, objects/info/packs and
-        # info/refs. Six finished job clones of 9 GB read 0.5 h old for a day (2026-12-02). A commit, fetch or edit
-        # still writes refs, logs or the work tree, which count.
-        upkeep = (f"{d}/.git/objects", f"{d}/.git/info")
-        reads_under = tuple(u + os.sep for u in upkeep)
+        # Reading a clone and upkeep of its object store are not work in it (is_live.upkeep says which paths).
+        # One look at sixteen clones on 2026-11-01 made 94 GB a day younger (`git status` rewrites .git/index); the hourly
+        # `scratch_clone.py dedupe` repack on SteveDesktop kept six finished job clones of 9 GB at 0.5 h for a day
+        # (2026-12-02).
+        reads, reads_under = is_live.upkeep(d)
         while stack:
             cur = stack.pop()
             try:
                 st = os.lstat(cur)
-                if cur not in reads and cur not in upkeep and not cur.startswith(reads_under):
+                if cur not in reads and not cur.startswith(reads_under):
                     self.newest = max(self.newest, *touched(st))
                 if cur == str(d):                       # a rename leaves the top's mtime and mode alone, not its ctime
                     self.top_ctime = st.st_ctime_ns
@@ -440,7 +438,7 @@ class Tree:
                     except OSError as x:
                         self.errors.append(f"{e.path}: {x.strerror}")
                         continue
-                    if e.path not in reads and e.path not in upkeep and not e.path.startswith(reads_under):
+                    if e.path not in reads and not e.path.startswith(reads_under):
                         self.newest = max(self.newest, *touched(st))
                     self.sig += int.from_bytes(hashlib.sha256(os.fsencode(f"{e.path[top:]}\0{st.st_ino}\0{st.st_mode}\0{st.st_size}\0"
                                                f"{st.st_mtime_ns}\0{st.st_ctime_ns}")).digest(), "big")
@@ -1483,8 +1481,9 @@ def listed(d: Path, suffix: str, required: bool = False) -> list[str]:
 
 def corpus() -> list[tuple[str, str]]:
     """[(file, text)] of every ledger file, item (live + closed), handoff in each seat clone, and our systemd units."""
-    global _CORPUS, _CORPUS_AT
+    global _CORPUS, _CORPUS_AT, _ENDED, _LAST
     if _CORPUS is None:
+        _ENDED = _LAST = None           # built from the corpus: a new read drops them (an id() of a freed list is reused)
         # A file can go between its listing and its read: a probe unit's drop-in removed by its owner (2026-11-25T20:51Z
         # killed the run), an item moved to items/closed/ by its close. Its text may live on under a new name, so the
         # whole corpus is listed and read again, once; a second vanishing, or any other OSError, stops the run.
@@ -1542,51 +1541,61 @@ def needles(p: Path, kind: str) -> list[str]:
     return sorted(n)
 
 
+def _items_dir(f: str) -> Path | None:
+    """The items/ dir of the repo whose ledger shard `f` is; None when `f` is not a shard's path."""
+    parts = Path(f).parts
+    if parts[-5:-1] != ("infrastructure", "state", "ledger", "events"):
+        return None
+    return Path(*parts[:-5]) / "infrastructure" / "state" / "items"
+
+
+def item_of(f: str, ev: dict) -> str:
+    """is_live.item_state of the item that wrote ledger event `ev` (read from shard `f`): its prose beside the shard first,
+    then its last lifecycle event in the corpus. COULD_NOT_LOOK pins."""
+    item = str(ev.get("id") or "")
+    items = _items_dir(f)
+    if not item or "/" in item or items is None:
+        return is_live.COULD_NOT_LOOK
+    got = is_live.item_state(item, {}, items)
+    if got != is_live.COULD_NOT_LOOK:
+        return got
+    return is_live.NOT_LIVE if item in ended_items() else is_live.item_state(item, _last_events())
+
+
 def stamp_of_closed_item(f: str, ev: dict, needle: str | None) -> bool:
-    """The event names `needle` only in its own `session` stamp, and its item's prose sits in items/closed/: the stamp
-    says which session ran the item, not that anyone uses the dir. Every detached helper's claim/start carried one,
-    and each pinned its session for MENTION_DAYS (session_stale 203, 2026-11-16). Unknown either way: False (pins)."""
+    """The event names `needle` only in its own `session` stamp, and its item is done: the stamp says which session ran
+    the item, not that anyone uses the dir. Every detached helper's claim/start carried one, and each pinned its session
+    for MENTION_DAYS (session_stale 203, 2026-11-16). Unknown either way: False (pins)."""
     if not needle or ev.get("session") != needle or needle in json.dumps({k: v for k, v in ev.items() if k != "session"}):
         return False
-    item = str(ev.get("id") or "")
-    parts = Path(f).parts
-    if not item or "/" in item or parts[-5:-1] != ("infrastructure", "state", "ledger", "events"):
-        return False
-    items = Path(*parts[:-5]) / "infrastructure" / "state" / "items"
-    if (items / f"{item}.md").exists():
-        return False
-    return (items / "closed" / f"{item}.md").is_file() or item in ended_items()
+    return item_of(f, ev) == is_live.NOT_LIVE
 
 
-LIFECYCLE = re.compile(r'"event":\s*"(close|drop|supersede|claim|start|file|live|reclaim|reconcile|implemented|block|unblock)"')
-ENDS = ("close", "drop", "supersede")
+LIFECYCLE = is_live.LIFECYCLE
+ENDS = is_live.ENDS
 _ENDED: tuple[int, set[str]] | None = None
+_LAST: tuple[int, dict] | None = None
+
+
+def _last_events() -> dict:
+    """is_live.lifecycle of every ledger shard in the corpus: each item's last lifecycle event. Built once per corpus
+    load."""
+    global _LAST
+    c = corpus()
+    if _LAST is None or _LAST[0] != id(c):
+        _LAST = (id(c), is_live.lifecycle(line for f, text in c if f.endswith(".jsonl") for line in text.splitlines()))
+    return _LAST[1]
 
 
 def ended_items() -> set[str]:
     """Items whose last lifecycle event in the ledger corpus is a close, drop or supersede: an item with no prose file
     lives only there (125 of 145 still-pinned session stamps, 2026-11-18). A later live, claim or file reads open.
-    Built once per corpus load."""
+    Built once per corpus load, by is_live."""
     global _ENDED
     c = corpus()
     if _ENDED is not None and _ENDED[0] == id(c):
         return _ENDED[1]
-    last: dict[str, tuple[str, str]] = {}
-    for f, text in c:
-        if not f.endswith(".jsonl"):
-            continue
-        for line in text.splitlines():
-            m = LIFECYCLE.search(line)
-            if not m:
-                continue
-            try:
-                ev = json.loads(line)
-                item, ts = str(ev["id"]), str(ev["ts"])
-            except (ValueError, KeyError, TypeError):
-                continue
-            if item not in last or ts >= last[item][0]:
-                last[item] = (ts, m.group(1))
-    _ENDED = (id(c), {i for i, (_, e) in last.items() if e in ENDS})
+    _ENDED = (id(c), is_live.ended(_last_events()))
     return _ENDED[1]
 
 
@@ -1620,14 +1629,21 @@ def dispatcher_report_mentions(ev: dict, needle: str | None) -> bool:
     return False
 
 
-def mention_blocks(f: str, line: str, now: float, needle: str | None = None) -> bool:
+def mention_blocks(f: str, line: str, now: float, needle: str | None = None, kind: str | None = None) -> bool:
     """An old mention is history and a bundle keeps the work; an open item, a unit, or anything recent still holds.
-    A mention we cannot date holds."""
+    A mention we cannot date holds. A clone named by a done item (is_live.item_state NOT_LIVE: its ledger line, or its
+    closed prose) is not held: the item no longer uses it, and the clone's work is proved landed or bundled before any
+    delete (a done item's note kept a 1.4 GB clone three days, 2026-12-04). A session keeps the 7 days: the reaper reads
+    a session's loose files, not its commits."""
     limit = MENTION_DAYS * 86400
+    if kind == "clone" and "/items/closed/" in f:
+        return False
     if f.endswith(".jsonl"):
         try:
             ev = json.loads(line)
             if stamp_of_closed_item(f, ev, needle):
+                return False
+            if kind == "clone" and isinstance(ev, dict) and item_of(f, ev) == is_live.NOT_LIVE:
                 return False
             # a note on the cleaner's own items that lists what it refused is a report of the refusal, not a use of the
             # directory: letting it pin made every refusal write the note that renewed the next week's refusal
@@ -1661,7 +1677,7 @@ def ledger_mentions(p: Path, kind: str, now: float | None = None) -> list[str]:
             found = None
             for m in rx.finditer(text):
                 line = text[text.rfind("\n", 0, m.start()) + 1: (text.find("\n", m.end()) + 1 or len(text) + 1) - 1]
-                if mention_blocks(f, line, now, nd):
+                if mention_blocks(f, line, now, nd, kind):
                     found = line
                     break
             if found is not None:
@@ -2474,14 +2490,33 @@ RUNNER_TMP = re.compile(r"census_tmp_[a-z0-9_]{8}")
 
 
 def runner_named(p: Path) -> bool:
-    """A fixture dir whose name is a runner's or a selftest's own prefix (selftest_*, census_tmp_*, a check tree)."""
-    return p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name)) or bool(RUNNER_TMP.fullmatch(p.name))
+    """A fixture dir whose name is a runner's or a selftest's own prefix (selftest_*, census_tmp_*, a check tree), or
+    that holds the owner marker of selftest_own_dirs.own_dir for itself (owner_marked), whatever its name."""
+    return p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name)) or bool(RUNNER_TMP.fullmatch(p.name)) \
+        or owner_marked(p)
+
+
+def owner_marked(p: Path) -> bool:
+    """`p` holds an own_dir marker that names `p` itself: own_dir made it as a test's or a check's scratch, and the
+    marker's process (is_live.process_state) says whether it is still somebody's. A cut self-test's gscensus_* folder,
+    named by no rule, held an unmerged repo that failed the reaper's run (2026-12-04). A marker of another path (a copy)
+    or one that cannot be read proves nothing."""
+    try:
+        if not (p / own_dirs().MARK).is_file():
+            return False
+    except OSError:
+        return False
+    return own_dirs().owner_alive(p) is not None
 
 
 def in_runner_dir(root: Path, c: Path) -> bool:
     """A clone inside a runner-named dir at ~/.seat-tmp/<SEAT>/<name>: the fixture sweep removes that dir whole, a day
     untouched and unused, so its repos are not clone rows too. As clone rows each took a full re-judgment, a bundle and
-    two /proc scans: 135 such rows made the 10:02 AM PST 2026-11-28 run 5,534 s long (LIVE_RESTORE_RM_SCRATCH_REAP)."""
+    two /proc scans: 135 such rows made the 10:02 AM PST 2026-11-28 run 5,534 s long (LIVE_RESTORE_RM_SCRATCH_REAP).
+    In the /tmp backstop root only a dir with its own owner marker counts: there anyone can pick a name."""
+    tr = tmp_root()
+    if tr is not None and root == tr:
+        return any(d.parent == root and owner_marked(d) for d in c.parents if root in d.parents)
     if root.name != ".seat-tmp":
         return False
     return any(d.parent.parent == root and runner_named(d) for d in c.parents if root in d.parents)
@@ -2505,11 +2540,16 @@ def fixture_dirs() -> list[Path]:
               if CHECK_TREE.fullmatch(os.path.basename(s))]
     found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "census_tmp_*"))
               if RUNNER_TMP.fullmatch(os.path.basename(s))]
+    # Any name that holds its own owner marker: the marker's process decides, not the name (owner_marked).
+    marked = [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "*" / own_dirs().MARK))]
     tr = tmp_root()
     if tr is not None:                  # a selftest run without the runner's TMPDIR makes them straight in /tmp
         found += [Path(s) for s in glob.glob(str(tr / "selftest_*"))]
         found += [Path(s) for s in glob.glob(str(tr / "tmp*")) if re.fullmatch(r"tmp[a-z0-9_]{8}", os.path.basename(s))]
-    return [p for p in found if p.is_dir() and not p.is_symlink()]
+        marked += [Path(s) for s in glob.glob(str(tr / "*" / own_dirs().MARK))]
+    found += [m.parent for m in marked if owner_marked(m.parent)]
+    seen: set[Path] = set()
+    return [p for p in found if p.is_dir() and not p.is_symlink() and not (p in seen or seen.add(p))]
 
 
 _COMMITTED_SAVES: dict[int, set[str]] | None = None       # size -> blob shas of the .rws origin/main tracks
@@ -2568,6 +2608,8 @@ def handed_over(p: Path) -> bool:
     """A fixture dir sweep_fixtures leaves to the clone judgment: a git repo or a save inside a name that proves nothing.
     A selftest_ or census_tmp_ name under ~/.seat-tmp is a runner's own prefix, and a check tree's name is publish's or a
     selftest's own (CHECK_TREE); in /tmp anyone can pick it."""
+    if owner_marked(p):
+        return False                    # its own marker names its owner: no name of anyone else's
     tr = tmp_root()
     named = runner_named(p)
     return (not named or (tr is not None and p.parent == tr)) and keeps_work(p)

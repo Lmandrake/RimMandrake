@@ -194,6 +194,7 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
 import fixer_rule  # noqa: E402
+import is_live  # noqa: E402  the one "is this thing live?" test of every reaper (design/specs/2026-12-11-one-live-test)
 FOOTER = FOOTER.replace("{machinery_review}", fixer_rule.NEW_MACHINERY_RULE)
 FOOTER = FOOTER.replace("{fixer}", fixer_rule.text() + " " + fixer_rule.READER_RULE).replace(
     "BASH_MAX_MS", str(BASH_MAX_MS)) + RULE_HOMES + FF.BRIEF_LINE
@@ -1142,21 +1143,10 @@ def in_own_unit(pid, unit, cgroup_of=None):
     return any(ln.rstrip().endswith(want) for ln in (cgroup_of or _cgroup_of)(pid).splitlines())
 
 
-def _proc_state(pid):
-    """-> the pid's /proc state letter, "gone" when /proc has no such pid, or "unknown" when its stat cannot be read."""
-    try:
-        with open("/proc/%d/stat" % pid, "rb") as f:
-            return f.read().rsplit(b")", 1)[1].split()[0].decode("ascii", "replace")
-    except FileNotFoundError:
-        return "gone"
-    except (OSError, IndexError):
-        return "unknown"
-
-
 def _alive(pid):
     """True unless the pid is gone or a zombie (a zombie holds no cwd and no clone); a stat that cannot be read is alive:
-    could not look is never "gone"."""
-    return _proc_state(pid) not in ("gone", "Z")
+    could not look is never "gone". Decided by is_live, the one "is this thing live?" test of every reaper."""
+    return is_live.process_state(pid) != is_live.NOT_LIVE
 
 
 def _parent_of_another_uid(proc, n, uid):

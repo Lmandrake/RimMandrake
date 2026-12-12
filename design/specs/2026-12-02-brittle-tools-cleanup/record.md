@@ -436,6 +436,8 @@ Fixed: 0df1f0d9327
 - **Act then:** Removed by hand in `RIMMANDRAKE_RESTORE_STEVEDESKTOP_CLONE_ROOM_POOL_REFUSES_NEW_RUNS`.
 - **Tools:** `src/RimMandrake/Utils/scratch_reap.py` (the ledger-names-it refusal).
 
+Fixed: `RIMMANDRAKE_CLEAN_ONE_LIVE_TEST_FOR_EVERY_REAPER` (a clone named only by a done item is not held; test `a-done-items-note-keeps-no-clone` of `selftest_is_live.py`)
+
 ### The run peek counts the time of earlier scenes on a scene that has not started
 
 - **Form:** A monitor gives the time of a run to the check that it names as current. It names the check from text that lists the check as planned, so the time of other work is counted on a check that has not run.
@@ -451,6 +453,8 @@ Fixed: 0df1f0d9327
 - **Cost:** The alarm `OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ` reopened, with two escalations to the Conductor.
 - **Act then:** The Conductor deleted the folder and closed the alarm item (afc6e5a1cbc0).
 - **Tools:** `src/RimMandrake/rimflow/selftest_gemini_scan_census.py`, `src/RimMandrake/Utils/scratch_reap.py`.
+
+Fixed: `RIMMANDRAKE_CLEAN_ONE_LIVE_TEST_FOR_EVERY_REAPER` (a seat-tmp or /tmp dir with its own owner marker is a fixture, whatever its name, and the census test marks its temp folders; test `a-dead-tests-marked-dir-is-a-fixture` of `selftest_is_live.py`)
 
 ### A line for the Conductor says "its outcome check still fails" when the check passes
 
@@ -489,7 +493,7 @@ Fixed: 0df1f0d9327
 Counted from the `**Form:**` lines above (about 45 entries). Six classes recur; each is a clean-up of the class, not of a case.
 
 1. **A monitor or alarm rings from a stale, partial or false reading** (about 10 entries: one read error rings an outage, a lost git ref race fails a timer, an alarm recites an old refusal, the ticket lane rings for a done ticket, a wake line calls landed commits unlanded, a line states a false cause, the peek counts another scene's time, an end alarm counts a cut self-test's temp folder). Clean-up: one shared reading helper that retries once, separates "could not look" from "failed" (`distinguish-nothing-from-zero`), and rebuilds its reason from the live state, never from the oldest refusal.
-2. **A reaper or cleaner decides from the wrong signal** (age from rewritten stamps, a done item's note keeps a clone, an old folder after a disk move, an own-duty skipped behind a not-mine skip). Clean-up: one shared "is this thing live?" test (owner item open, process alive, last real work), used by every reaper.
+2. **A reaper or cleaner decides from the wrong signal** (age from rewritten stamps, a done item's note keeps a clone, an old folder after a disk move, an own-duty skipped behind a not-mine skip). Clean-up: one shared "is this thing live?" test (owner item open, process alive, last real work), used by every reaper. Built: `src/RimMandrake/rimflow/is_live.py` (page `design/specs/2026-12-11-one-live-test/boundary.md`), item `RIMMANDRAKE_CLEAN_ONE_LIVE_TEST_FOR_EVERY_REAPER`.
 3. **A ledger or note write leaves the writer's clone dirty or loses a run's identity** (about 5 entries). Clean-up: one write path that lands and commits the line together, and run identity read only over the files the run reads.
 4. **A reader or guard is exact about form where meaning is enough** (an answer parser, the brief prose gate twice, a wildcard read by text, a pid-only stop verb twice). Clean-up: parse by meaning with a fallback, and exempt quoted owner words in prose gates.
 5. **A tool does more than it was asked** (`--help` writes a tracked file, a look-up backfills 11,714 events, a tool writes into the read-only mirror, a keep-forever switch with no end). Clean-up: every tool gets an argument parser, a dry-run default for bulk writes, and a reason and end date on every keep-forever.

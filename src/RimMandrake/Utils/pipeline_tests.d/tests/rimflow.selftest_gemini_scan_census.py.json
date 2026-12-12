@@ -6,7 +6,8 @@
     "src/RimMandrake/rimflow/selftest_gemini_scan_census.py",
     "design/specs/2026-12-03-gemini-scan-census/boundary.md",
     "src/RimMandrake/Utils/code_review_status.py",
-    "src/RimMandrake/Utils/shared_lists.py"
+    "src/RimMandrake/Utils/shared_lists.py",
+    "src/RimMandrake/Utils/selftest_own_dirs.py"
   ],
   "_why": "census of pipeline files the outside reviewer has not read (boundary promises)"
 }

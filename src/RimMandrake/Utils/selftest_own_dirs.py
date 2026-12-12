@@ -26,6 +26,11 @@ import threading
 import time
 from pathlib import Path
 
+_RIMFLOW = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _RIMFLOW not in sys.path:
+    sys.path.append(_RIMFLOW)      # appended: a Utils module of the same name as a rimflow one keeps winning
+import is_live as L  # noqa: E402  (the one "is this thing live?" test)
+
 MARK = ".selftest_own_dir"
 
 
@@ -34,34 +39,23 @@ def registry() -> Path:
                 or Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "rm-selftest-own-dirs")
 
 
-GONE = "gone"
+GONE = L.GONE
 
 
 def proc_start(pid: int) -> str | None:
     """Field 22 of /proc/<pid>/stat: the start time that tells a reused pid from the one we recorded. GONE = no such
-    process; None = it could not be read, which proves nothing."""
-    try:
-        if not os.path.isdir("/proc"):
-            os.kill(pid, 0)
-            return None
-        with open(f"/proc/{pid}/stat", encoding="utf-8", errors="replace") as f:
-            return f.read().rpartition(")")[2].split()[19]
-    except (FileNotFoundError, ProcessLookupError):
-        return GONE
-    except (OSError, IndexError):
-        return None
+    process; None = it could not be read, which proves nothing. Read by is_live, the one reader of a process's life."""
+    return L.proc_start(pid)
 
 
 def alive(ident: dict) -> bool:
-    """False only when the recorded process is provably gone: no such pid, or that pid now has another start time."""
+    """False only when the recorded process is provably gone (is_live.process_state NOT_LIVE): no such pid, a zombie, or
+    that pid now has another start time."""
     try:
         pid, want = int(ident["pid"]), ident["start"]
-        start = proc_start(pid)
     except (KeyError, TypeError, ValueError, OverflowError):
         return True                                   # unreadable identity: keep, never guess
-    if start == GONE:
-        return False
-    return start is None or want is None or want == GONE or start == want
+    return L.process_state(pid, want) != L.NOT_LIVE
 
 
 def force_rm(p: Path) -> None:
