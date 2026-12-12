@@ -13,7 +13,7 @@ its calls in `tip_check._pass`, `publish._budgeted_checks`, `publish.landing_lef
 `src/RimMandrake/rimflow/judge_certificate.py` (`unstated_helper`, `reads_decide`, `test_moves`, `moved_only`) with its list
 `src/RimMandrake/rimflow/test_moves.json`, the style parts of `src/RimMandrake/Utils/publish.py`
 (`style_tree`, `style_gate`, `style_judged_out`, `_STYLE`, and their calls in `door_checks`, `_tree_selected`,
-`selected_pipeline`, `lane_deadline`, `_budgeted_checks`).
+`selected_pipeline`, `lane_deadline`, `_budgeted_checks`), and `src/RimMandrake/Utils/selftest_tests_earn_their_place.py` (the executable promise checks, including actual alarm selection rather than source spelling).
 Tests: `src/RimMandrake/Utils/selftest_tests_earn_their_place.py`.
 
 ## What it accepts

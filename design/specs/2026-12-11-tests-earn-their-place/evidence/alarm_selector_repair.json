@@ -1,0 +1,10 @@
+{
+  "initial_failure": "The old source-spelling assertion refused an equivalent refactoring although the current nightly-only guard still prevents report selection.",
+  "fault": "Run the actual alarm selector with only its nightly-only guard removed; the new test reports two failures, alarmed and ejected. Production files are never changed.",
+  "red": [
+    "the-could-not-look-lint-reports-and-does-not-block: alarmed does not select the nightly report",
+    "the-could-not-look-lint-reports-and-does-not-block: ejected does not select the nightly report"
+  ],
+  "green_command": "python3 src/RimMandrake/Utils/selftest_tests_earn_their_place.py",
+  "green_result": "RESULT: PASS"
+}

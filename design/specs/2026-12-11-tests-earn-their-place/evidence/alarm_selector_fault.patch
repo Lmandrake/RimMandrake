@@ -1,0 +1,11 @@
+--- actual _range_selected
++++ nightly-only alarm guard removed
+@@ -5,7 +5,7 @@
+     for what, listed in (("tree check", (cfg or {}).get("checks") or []),
+                          ("pipeline check", (pcfg or {}).get("tests") or [])):
+         for c in listed:
+-            if c["test"] in always and not (what == "tree check" and c.get("nightly_only")):
++            if c["test"] in always:
+                 rows.setdefault(c["test"], (what, c))
+     selected = len(rows)
+     to_nightly = []

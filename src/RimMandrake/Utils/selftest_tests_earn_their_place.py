@@ -330,9 +330,25 @@ def t_the_could_not_look_lint_reports_and_does_not_block():
               "selection never takes it (changed=%s)" % (changed if changed is None else changed[0]), got[:5])
     check(any(c["test"] == lint and "--report" in (c.get("args") or ()) for c in P.nightly_door_list(REPO).values()),
           "the-could-not-look-lint-reports-and-does-not-block: the nightly runs it, as a report")
-    src = open(os.path.join(HERE, "tip_check.py"), encoding="utf-8").read()
-    check('if c["test"] in always and not c.get("nightly_only")' in src,
-          "the-could-not-look-lint-reports-and-does-not-block: an alarm on it does not make the tip check run it")
+    import tip_check as TC
+    # Read the actual alarm selector. Its equivalent refactoring must not fail
+    # this check, while a real widening of nightly-only tree checks must fail.
+    with tempfile.TemporaryDirectory(prefix="tests-earn-alarm-") as alarm_root:
+        for state_field in ("alarmed", "ejected"):
+            with patch.object(TC, "_selected", return_value=({}, {"checks": rows}, None)), \
+                    patch.object(TC.TB, "setting", return_value=(False, "fixture")):
+                selected, _, _ = TC._range_selected(REPO, [], "base", "tip",
+                                                {state_field: {lint: "fixture alarm"}}, None, alarm_root)
+            check(lint not in selected,
+                  "the-could-not-look-lint-reports-and-does-not-block: %s does not select the nightly report" % state_field,
+                  selected)
+        ordinary = {"test": "fixture_pipeline.py"}
+        with patch.object(TC, "_selected", return_value=({}, None, {"tests": [ordinary]})), \
+                patch.object(TC.TB, "setting", return_value=(False, "fixture")):
+            selected, _, _ = TC._range_selected(REPO, [], "base", "tip",
+                                            {"alarmed": {ordinary["test"]: "fixture alarm"}}, None, alarm_root)
+        check(ordinary["test"] in selected,
+              "the-could-not-look-lint-reports-and-does-not-block: a real alarm still selects its pipeline check", selected)
     with tempfile.TemporaryDirectory(prefix="tests-earn-report-") as rdir:
         plant = os.path.join(rdir, "planted.py")
         _put(rdir, "planted.py", "def probe():\n    return read_file() or []\n")
