@@ -11144,3 +11144,13 @@ Outcome: CLEAN
 - what: Read updated `design/specs/2026-12-12-quiet-range-map-slots/boundary.md` whole beside `src/RimMandrake/Utils/range_map_driver.py` and `src/RimMandrake/Utils/selftest_range_maps.py`. Verified all 13 cited repo paths exist, `range_map_driver.build` and `_map_calls(staging=True)` both require `wasAlreadyGenerated is False` before selecting, emptying, writing fixtures, or recording ownership, and `test_preexisting_or_unread_maps_never_become_owned_range_slots` exercises both `wasAlreadyGenerated=True` and absent `wasAlreadyGenerated` across primary slots and auxiliary maps. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` (4 of 4 promises covered), `selftest_range_maps.py` (`worst=0`, `cases=4`, including 55 range tests, 171 static-state checks, and 2154 C# selector cases), `code_review_status.py check src/RimMandrake/Utils/range_map_driver.py` (`CLEAN`), and `style_door.py --files` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `f397fdb6501` (`RESULT: 1 left of 2550 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-tweak-related-local-fixes (1 file)   Sat Dec 12 09:10:50 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read updated `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. Verified `t_related_local_fixes_share_one_tweak` exercises two local C# edits (`Rail.cs`, `Feed.cs`) with rebuilt assembly and `.srchash` stamp covered by `RATE` in `T.plan`, confirming removal of the arbitrary implementation-file count cap while preserving per-file `path_kind`, offline-check coverage, and bar immutability checks. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` (RC=0), `code_review_status.py check` (`CLEAN`, 23 of 23 promises covered), and `style_door.py --files` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `23bff3e014d` (`RESULT: 1 left of 2550 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
