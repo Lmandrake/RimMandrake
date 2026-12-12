@@ -550,7 +550,8 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec
                 if not first_in_run:
                     fb["waits"] = True
                     break
-                kept, left = todo[:1], todo[1:]
+                ranked = TB.order(todo, rec)
+                kept, left = ranked[:1], ranked[1:]
                 alone = True
             first_in_run = False
             reds, um = {}, set()
@@ -1180,7 +1181,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                 kept, left = TB.fit(todo, rec, left_s, first=rem_first, workers=run_workers)
                 alone = not kept and not ran_alone
                 if alone:
-                    kept, left = todo[:1], todo[1:]
+                    ranked = TB.order(todo, rec, rem_first)
+                    kept, left = ranked[:1], ranked[1:]
                     run_workers = 1
                 if kept:
                     run_batch(kept, alone, run_workers)
