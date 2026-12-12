@@ -25,6 +25,50 @@ HOLD = {"N": 85.0, "S": 55.0, "E": 75.0, "W": 75.0}
 F = {"N": (0, 1), "S": (0, -1), "E": (1, 0), "W": (-1, 0)}
 
 
+# DrawbridgeWinchDrums in RM_DrawbridgeMath.cs. Coordinates are on a 12-unit grid from the top left.
+WINCH_DRUMS = {
+    ("Timber", "south"): (5.4, 5.05, 1.9),
+    ("Timber", "north"): (6.6, 5.05, 1.9),
+    ("Timber", "east"): (5.8, 5.0, 1.9),  # end-on
+    ("Timber_Scrapper", "south"): (5.0, 5.0, 1.6),
+    ("Timber_Scrapper", "north"): (7.0, 4.95, 1.65),
+    ("Timber_Scrapper", "east"): (6.0, 4.9, 2.1),  # end-on
+    ("Steel", "south"): (6.0, 6.0, 2.0),
+    ("Steel", "north"): (6.0, 4.2, 2.0),
+    ("Steel", "east"): (5.0, 6.2, 2.4),  # end-on
+    ("Steel_Futuristic", "south"): (5.9, 6.2, 2.3),
+    ("Steel_Futuristic", "north"): (6.0, 3.0, 1.2),
+    ("Steel_Futuristic", "east"): (6.4, 6.7, 2.9),  # end-on
+    ("Steel_Industrial", "south"): (5.7, 7.3, 1.9),
+    ("Steel_Industrial", "north"): (6.0, 2.4, 1.8),
+    ("Steel_Industrial", "east"): (6.5, 7.0, 2.4),  # end-on
+    ("Steel_Modern", "south"): (4.3, 4.8, 2.4),
+    ("Steel_Modern", "north"): (7.7, 4.8, 2.4),
+    ("Steel_Modern", "east"): (6.75, 6.15, 2.1),  # end-on
+}
+WINCH_FACING = {"N": "north", "S": "south", "E": "east", "W": "east"}
+
+
+def drum_anchor(picture, direction, centre, pulley):
+    """The upper tangent on the drawn drum's rim, or its top when viewed across the axis."""
+    facing = WINCH_FACING[direction]
+    drum = WINCH_DRUMS.get((picture, facing))
+    if drum is None:
+        return centre[0], centre[1] + DRUM_Z
+    x, y, radius = drum
+    scale = 1.5 / 12
+    cx = centre[0] + (-1 if direction == "W" else 1) * (x - 6) * scale
+    cz = centre[1] + (6 - y) * scale
+    r = radius * scale
+    dx, dz = pulley[0] - cx, pulley[1] - cz
+    dist = math.hypot(dx, dz)
+    if facing != "east" or dist <= r + 1e-9:
+        return cx, cz + r
+    angle, offset = math.atan2(dz, dx), math.acos(r / dist)
+    return max(((cx + r * math.cos(a), cz + r * math.sin(a)) for a in (angle + offset, angle - offset)),
+               key=lambda point: point[1])
+
+
 def side(d):           # a record running d: its side vector is d turned clockwise
     x, z = F[d]
     return (z, -x)
@@ -183,9 +227,7 @@ def sheet(out, mats=("Timber", "Steel")):
             cv.plane(mt, mb, c[0], c[1] + mh / 2, mw, mh)
         # winch beside the hinge anchor, lane = w
         wc = O(xy(d, -.5, w / 2 + .5))
-        wf = {"N": "south", "S": "north", "E": "east", "W": "east"}[d]
-        # in game PartRot = the leaf's direction: rot north draws _north
-        wf = {"N": "north", "S": "south", "E": "east", "W": "east"}[d]
+        wf = WINCH_FACING[d]
         wt = tex(D + f"RM_DrawbridgeWinch_{m}_{wf}")
         if d == "W":
             wt = wt.transpose(Image.FLIP_LEFT_RIGHT)
@@ -250,7 +292,7 @@ def sheet(out, mats=("Timber", "Steel")):
         # lines
         rope = tex("Things/Building/FlowWorks/Rivers/RM_FerryRope").crop((0, 26, 256, 38)) if m == "Timber" else tex("RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Galv")
         lw = .075 if m == "Timber" else .075
-        drum = (wc[0], wc[1] + DRUM_Z)
+        drum = drum_anchor(m, d, wc, O(sheave(d, w, 1)))
         for s in (-1, 1):
             h = hitch(d, w, L, s, deg)
             if h:

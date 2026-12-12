@@ -712,7 +712,7 @@ def steel_unpowered_freezes(ctx):
     """PROVE his power rule of 2026-12-12 on a steel leaf ("If ANY of the winches are powered, the bridge can open/close itself on
     command without a worker. If it has no power, then clicking it creates a worker job to do so."): raised under power
     (ProofDevSet), caught part-way, power cut (ProofWinchPower off): the leaf no longer moves by itself (self=False) and a
-    colonist on the winch bank is offered the winch job; power back: no job is offered (self=True) and it reaches full with
+    colonist on the winch bank is offered the winch job. With no hands at either work spot, progress holds for 120 ticks. Power back: no job is offered (self=True) and it reaches full with
     nobody at the winch. LIES: a leaf already at full when the power is cut asks for nobody: 0 < progress < full first."""
     P, xz, row, dproof, ticks, spawn = _c(ctx, "P", "xz", "row", "dproof", "ticks", "spawn")
     for i in range(1, 7):
@@ -725,14 +725,32 @@ def steel_unpowered_freezes(ctx):
     p1, full = num(k1, "progress"), num(k1, "full")
     V.require(p1 is not None and full is not None and 0 < p1 < full, "caught part-way up", t1)
     ctx["power"](P(3, 12), False)
-    k2, t2 = ctx["leaf"](P(3, 12))
+    B = ctx["B"]
+    drafted = []
+    try:
+        if not ctx["a"].mock:
+            workers = B.call("jawa/list_pawns", faction="player") or {}
+            V.require(isinstance(workers.get("pawns"), list) and not workers.get("truncated"),
+                      "all potential hand workers read", workers.get("truncated"), cls="HARNESS")
+            for pawn in workers.get("pawns") or []:
+                if pawn.get("intelligence") == "Humanlike" and pawn.get("spawned") and not pawn.get("downed") and not pawn.get("dead"):
+                    pid = pawn["id"]
+                    reply = B.call("jawa/set_draft", pawnId=pid, drafted=True) or {}
+                    if reply.get("changed") is True:
+                        drafted.append(pid)
+                    V.require(reply.get("drafted") is True, "potential worker held out of the drive sample", pid)
+        ticks(120)
+        k2, t2 = ctx["leaf"](P(3, 12))
+    finally:
+        for pid in drafted:
+            B.call("jawa/set_draft", pawnId=pid, drafted=False)
     hand = spawn(P(-2, 12))
     j2, tj2 = dproof("ProofWorkJob", "%s;%s" % (pid_num(hand), xz(P(3, 12))))
     ctx["power"](P(3, 12), True)
     j3, tj3 = dproof("ProofWorkJob", "%s;%s" % (pid_num(hand), xz(P(3, 12))))
     ticks(full or 120)
     k3, t3 = ctx["leaf"](P(3, 12))
-    good = (k2.get("self") == "False" and j2.get("job") == "True" and j3.get("job") == "False"
+    good = (k2.get("self") == "False" and num(k2, "progress") == p1 and j2.get("job") == "True" and j3.get("job") == "False"
             and num(k3, "progress") == full and k3.get("self") == "True")
     row("STEEL_UNPOWERED_FREEZES", "PASS" if good else "FAIL",
         {"partWay": t1, "unpowered": t2, "workerOffered": tj2, "poweredNoWorker": tj3, "repowered": t3})

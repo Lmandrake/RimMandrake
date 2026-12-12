@@ -8,16 +8,20 @@ lengths 1 to the material's longest, both winch sides:
     and runs straight on from the hauling line (pulley, tip, peg's ring in one line: his walk of 2026-12-12, no bend at the peg);
   - MATERIAL: timber and steel take one path (the geometry takes no material; the anchor print asks nothing of the tier first);
   - NO POP: the lowered deck of a drawbridge prints the raised leaf's own picture (same file, same slice, same columns).
-Can-fail: --canfail NAME plants one fault and must FAIL: near_slack, steel_far_taut, black_doorway, pop, post_in_lane, bent_hitch.
+Can-fail: --canfail NAME plants one fault and must FAIL: near_slack, steel_far_taut, black_doorway, pop, post_in_lane, bent_hitch, short_hitch.
 
     python3 src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py [--canfail NAME | --canfail all]
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import math
+import runpy
 import os
 import re
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "art_source", "Drawbridge"))
@@ -26,7 +30,7 @@ ART = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeArt.cs")
 DECK = os.path.join(HERE, "Source", "Pits", "Suspension", "Building_SuspensionDeck.cs")
 CTRL = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeControl.cs")
 MAXLEAF = {"Timber": 4, "Steel": 8}
-FAULTS = ["near_slack", "steel_far_taut", "black_doorway", "pop", "post_in_lane", "bent_hitch"]
+FAULTS = ["near_slack", "steel_far_taut", "black_doorway", "pop", "post_in_lane", "bent_hitch", "short_hitch"]
 # C# constant -> frame_geometry name
 CONSTS = {"Plane": "PLANE", "PostV": "POST_V", "PostW": "POST_W", "PostH": "POST_H", "OpenH": "OPEN_H", "SheaveZ": "SHEAVE_Z",
           "MoorU": "MOOR_U", "DrumZ": "DRUM_Z", "HitchDeg": "HITCH_DEG"}
@@ -131,11 +135,16 @@ def run(fault=None):
                         if fault == "bent_hitch" and low:
                             a = G.xy(d, L + G.MOOR_U, s * (w / 2 - 0.1))   # the peg point before his walk of 2026-12-12
                             low = [(a[0], a[1] + 0.12), low[1]]
+                        if fault == "short_hitch" and low:
+                            a, b = low
+                            low = [a, tuple((x + y) / 2 for x, y in zip(a, b))]
                         check(low is not None, "%s %s w%d L%d: lowered, no hitch" % (mat, d, w, L))
                         for q in low or []:
                             u = fx * q[0] + fz * q[1]
                             check(u >= L - 0.13, "%s %s w%d L%d: the lowered hitch leaves its anchor square" % (mat, d, w, L))
                         if low:
+                            check(math.dist(low[1], G.eye(d, w, L, s, 0)) < 1e-9,
+                                  "%s %s w%d L%d line%+d: the lowered hitch stops short of its eye" % (mat, d, w, L, s))
                             p0, e = G.sheave(d, w, s), low[1]
                             cross = (e[0] - p0[0]) * (low[0][1] - e[1]) - (e[1] - p0[1]) * (low[0][0] - e[0])
                             ahead = (e[0] - p0[0]) * (low[0][0] - e[0]) + (e[1] - p0[1]) * (low[0][1] - e[1])
@@ -174,6 +183,37 @@ def run(fault=None):
     gate = body(art, "public static bool DrawGate(")
     check("GatePanel" in gate, "the door squares still draw one framed door picture per lane")
     check("OpenPct)" in body(ctrl, "protected override void DrawAt(Vector3 drawLoc, bool flip = false)") or "OpenPct)" in ctrl, "the gate panel does not follow the door")
+    check("LineMat(r.tier, DrawbridgeWinchDrums.PictureOf(w?.Graphic?.path)," in dl
+          and '"Timber_Scrapper"' in body(art, "private static Material LineMat("),
+          "a steel Scrapper drawbridge hauls with rope from its selected winch")
+    for rel in ("Drawbridge/frame_geometry.py", "NextArt_2026-11-29/g2_drawbridge.py"):
+        painter = open(os.path.join(HERE, "art_source", rel), encoding="utf-8").read()
+        check("drum = " + ("FG." if rel.startswith("NextArt") else "") + "drum_anchor(" in painter,
+              rel + ": the rendered hauling line must end at the measured drum")
+    if hasattr(G, "drum_anchor"):
+        drums = body(src, "public static class DrawbridgeWinchDrums")
+        table = {(picture, facing): tuple(float(v) for v in coords.split(", "))
+                 for picture, facing, coords in re.findall(r'"(\w+)/(\w+)", new Drum\(([0-9., ]+), (?:true|false)\)', drums)}
+        check(len(table) == 18 and table == G.WINCH_DRUMS, "the art preview and game must use the same 18 measured drums")
+        centre = (0, 0)
+        for direction, sign in (("E", -1), ("W", 1)):
+            pulley = (1, 2)
+            anchor = G.drum_anchor("Timber", direction, centre, pulley)
+            rim_x, rim_z, radius = sign * 0.025, 0.125, 0.2375
+            dx, dz = anchor[0] - rim_x, anchor[1] - rim_z
+            check(abs(math.hypot(dx, dz) - radius) < 1e-9 and dz > 0
+                  and abs(dx * (pulley[0] - anchor[0]) + dz * (pulley[1] - anchor[1])) < 1e-9,
+                  direction + ": line must leave the mirrored Timber drum tangentially over the top")
+        check(G.drum_anchor("unknown", "E", centre, (1, 2)) == (0, G.DRUM_Z), "unknown drum fallback")
+    stage = os.path.join(HERE, "northstar", "drawbridge_look_stage.py")
+    stderr = io.StringIO()
+    with patch.object(sys, "argv", [stage]), patch.dict(sys.modules, {"water_scenes_walk": None}), contextlib.redirect_stderr(stderr):
+        try:
+            runpy.run_path(stage, run_name="__main__")
+        except SystemExit as exc:
+            check(exc.code == 2 and "--out" in stderr.getvalue(), "missing --out should be refused before staging")
+        except ImportError:
+            check(False, "missing --out reaches the game connection")
     return fails
 
 

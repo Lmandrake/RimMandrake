@@ -83,6 +83,22 @@ def main():
                 fails.append("clock never moved: %s reads %s/%s, want %s/%s" % ((rid, r["detail"].get("mock"), r["class"]) + want))
         if any(r["detail"].get("mock") == "FAIL" for r in got.values()):
             fails.append("clock never moved: a row scored a mod FAIL")
+        # Leave the readout and work giver alone. Only the drive ignores the power cut.
+        original_bridge = DP.FakeBridge
+        class DriveIgnoresPowerCut(original_bridge):
+            def _step(self, leaf, ticks):
+                if leaf["winch"] and not leaf["powered"]:
+                    leaf["hands"] = True
+                super()._step(leaf, ticks)
+
+        DP.FakeBridge = DriveIgnoresPowerCut
+        try:
+            _, got, _ = run(d, "unpowered_drive", "--only", "STEEL_UNPOWERED_FREEZES")
+        finally:
+            DP.FakeBridge = original_bridge
+        result = got["STEEL_UNPOWERED_FREEZES"]
+        if (result["detail"].get("mock"), result["class"]) != ("FAIL", "MOD"):
+            fails.append("the unpowered drive moved without changing its readout or worker offer")
     # validation.py's drawbridges chain names exactly these rows and every DrawbridgeChecks.cs case, and reads this driver
     import re
     fw = os.path.dirname(HERE)

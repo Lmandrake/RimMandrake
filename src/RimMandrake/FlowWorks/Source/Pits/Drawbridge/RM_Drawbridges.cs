@@ -43,8 +43,32 @@ namespace RimMandrake.FlowWorks.Pits
 		/// <summary>DRAWBRIDGE_BUILD_ONE_DRAG_DOES_IT_ALL: the square the one drag planned this leaf's winch house on (the explicit
 		/// link: a winch built there takes this leaf). Invalid on a leaf from before the one drag: the old adjacency link.</summary>
 		public IntVec3 plannedWinch = IntVec3.Invalid;
-		/// <summary>A colonist is at the hand winch until this tick (not saved: a reload resumes the job, which sets it again).</summary>
-		public int workedUntilTick = -1;
+		// A resumed job renews its work on the first tick at the spot.
+		private Pawn worker;
+		private Job workJob;
+		private int workedUntilTick;
+
+		public void NoteWork(Pawn pawn, Job job, int until)
+		{
+			worker = pawn;
+			workJob = job;
+			workedUntilTick = until;
+		}
+
+		public void EndWork(Job job)
+		{
+			if (workJob == job)
+			{
+				worker = null;
+				workJob = null;
+			}
+		}
+
+		public bool WorkedAt(int now)
+		{
+			return now <= workedUntilTick && worker?.CurJob == workJob && workJob != null
+				&& RM_DrawbridgeMath.MayWorkFrom(workJob.targetA.Thing is Building_DrawbridgeWinch, targetRaised);
+		}
 
 		public LeafSpan Span => new LeafSpan(first, last, hingeAtFirst);
 
@@ -317,7 +341,7 @@ namespace RimMandrake.FlowWorks.Pits
 						}
 						continue;
 					}
-					if (!RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, now <= l.workedUntilTick))
+					if (!RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, l.WorkedAt(now)))
 					{
 						continue;
 					}
@@ -729,7 +753,7 @@ namespace RimMandrake.FlowWorks.Pits
 				l.autoLowering = false;
 				return;
 			}
-			if (RM_DrawbridgeMath.ShouldAutoLower(locked, l.holdRaised, l.progress, l.targetRaised, l.autoLowering)
+			if (RM_DrawbridgeMath.ShouldAutoLower(locked, l.holdRaised, l.targetRaised, l.autoLowering)
 				&& FreeHostileCount(map, true) == 0)
 			{
 				l.targetRaised = false;

@@ -134,6 +134,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     && RM_DrawbridgeMath.Step(3, false, full, 5) == 0, "steps clamp");
                 Assert(RM_DrawbridgeMath.AtTarget(0, false, full) && !RM_DrawbridgeMath.AtTarget(0, true, full), "at target");
                 Assert(RM_DrawbridgeMath.StateLine(0, false, full, false) == "lowered" && RM_DrawbridgeMath.StateLine(full, true, full, false) == "raised"
+                    && RM_DrawbridgeMath.StateLine(720, false, 960, false) == "lowering 25%"
                     && RM_DrawbridgeMath.StateLine(full / 2, true, full, true) == "raising 50% (held)", "readout");
             });
 
@@ -206,6 +207,13 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_DrawbridgeMath.MayWorkFrom(true, false) && !RM_DrawbridgeMath.MayWorkFrom(false, false),
                     "can-fail: a lower works only from the winch bank (LOWER_ONLY_FROM_WINCH)");
                 string c = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
+                string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
+                string tick = Body(db, "public static void Tick(");
+                string workCredit = Body(db, "public bool WorkedAt(int now)");
+                Assert(tick.Contains("l.WorkedAt(now)") && workCredit.Contains("worker?.CurJob == workJob")
+                    && workCredit.Contains("RM_DrawbridgeMath.MayWorkFrom(workJob.targetA.Thing is Building_DrawbridgeWinch, targetRaised)")
+                    && c.Contains("work.AddFinishAction(() => workedLeaf?.EndWork(job))"),
+                    "a far-bank raise contributes no hand work after reversal or after its work toil ends");
                 string job = Body(c, "public override Job JobOnThing(Pawn pawn, Thing t, bool forced = false)");
                 Assert(job.Contains("RM_DrawbridgeMath.MayWorkFrom(t is Building_DrawbridgeWinch, raise)"), "the work giver offers a lower only at the winch");
                 string spots = Body(c, "private static IEnumerable<(SuspensionBridgeRecord r, DrawbridgeLeaf l, Thing spot)> Spots(Map map)");
@@ -254,7 +262,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(db.Contains("public const int TickInterval = 5;"), "the drive's step, as summed above");
                 Assert(tick.Contains("AnyWinchPowered(r)") && !tick.Contains("IsSteel") && !tick.Contains("r.tier"),
                     "can-fail: the drive reads any winch's power, never the material");
-                Assert(tick.Contains("RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, now <= l.workedUntilTick)"), "the hand winch moves only while worked");
+                Assert(tick.Contains("RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, l.WorkedAt(now))"), "the hand winch moves only while worked");
                 Assert(Body(db, "public static bool AnyWinchPowered(SuspensionBridgeRecord r)").Contains("any |= w.Powered;"), "any winch of the bridge");
                 string ctl = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
                 Assert(Body(ctl, "public static bool NeedsHands(").Contains("RM_DrawbridgeMath.NeedsWorker(l.held, RM_Drawbridges.HasWinch(l), RM_Drawbridges.AnyWinchPowered(r)"),
@@ -348,10 +356,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_DrawbridgeMath.IsFreeHostile(true, false, false), "a free hostile");
                 Assert(!RM_DrawbridgeMath.IsFreeHostile(true, true, false) && !RM_DrawbridgeMath.IsFreeHostile(true, false, true),
                     "can-fail: a hostile trapped in a pit or held prisoner does not lock (review answer 3)");
-                Assert(RM_DrawbridgeMath.ShouldAutoLower(false, false, 50, true, false), "peace: a raised leaf lowers itself");
-                Assert(!RM_DrawbridgeMath.ShouldAutoLower(true, false, 50, true, false), "can-fail: locked: it never lowers by itself");
-                Assert(!RM_DrawbridgeMath.ShouldAutoLower(false, true, 50, true, false), "hold raised keeps it up in peace");
-                Assert(!RM_DrawbridgeMath.ShouldAutoLower(false, false, 0, false, false), "already down: nothing to do");
+                Assert(RM_DrawbridgeMath.ShouldAutoLower(false, false, true, false), "peace: a raised leaf lowers itself");
+                Assert(!RM_DrawbridgeMath.ShouldAutoLower(true, false, true, false), "can-fail: locked: it never lowers by itself");
+                Assert(!RM_DrawbridgeMath.ShouldAutoLower(false, true, true, false), "hold raised keeps it up in peace");
+                bool explicitLowerBecomesAutomatic = RM_DrawbridgeMath.ShouldAutoLower(false, false, false, false);
+                Assert(!explicitLowerBecomesAutomatic && !RM_DrawbridgeMath.ShouldCancelAutoLower(true, explicitLowerBecomesAutomatic),
+                    "an explicit lower stays ordered in peace and continues when a new hostile locks the map");
                 Assert(RM_DrawbridgeMath.ShouldCancelAutoLower(true, true) && !RM_DrawbridgeMath.ShouldCancelAutoLower(true, false),
                     "locking cancels a pending automatic lower (HOSTILE_LOCKS)");
                 Assert(RM_DrawbridgeMath.HoldAfterOrder(true, false, false) && !RM_DrawbridgeMath.HoldAfterOrder(true, true, false)
@@ -1128,6 +1138,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(td.IndexOf("PlanDragAll(") >= 0 && td.IndexOf("PlanDragAll(") < td.IndexOf("Place(Map, r);") && td.IndexOf("Place(Map, r);") < td.IndexOf("PlaceExtras(Map, r);"),
                     "can-fail: plan everything, then deck (registers the record), then the parts (so a god-mode winch finds its leaf)");
                 string plan = Body(d, "public string PlanDragAll(List<IntVec3> cells, out List<SuspensionBridgeRecord> planned)");
+                Assert(plan.Contains("dz >= dx || Drawbridge") && plan.Contains("dx >= dz || Drawbridge"),
+                    "a 4-lane drawbridge over a 1-cell trench still tries the short axis in both orientations");
                 Assert(!plan.Contains("Place(") && plan.Contains("why = why ?? PlanExtras(map, p);"), "can-fail: planning (the preview) never places");
                 Assert(Body(des, "public override void SelectedUpdate()").Contains("GenDraw.DrawFieldEdges"), "the drag outlines the winch and gate squares");
 

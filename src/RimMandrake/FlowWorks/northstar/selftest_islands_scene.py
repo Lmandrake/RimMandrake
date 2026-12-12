@@ -36,7 +36,7 @@ XZ = r'-?\d+,-?\d+'
 THINGDEFS = {d.text.strip() for f in (HERE.parent / 'Defs').rglob('*.xml') for t in ET.parse(f).getroot().iter('ThingDef')
              for d in t.findall('defName') if d.text}
 HOSTILE = 'Pirate'
-MAX_LEAF_TIMBER = 4         # RM_DrawbridgeSettings.maxLeafTimber
+MAX_LEAF = {"timber": 4, "steel": 8}  # RM_DrawbridgeSettings defaults
 FULL = 100                  # a leaf's full progress (any positive number: the scene reads 0 / not 0)
 AIM = 2                     # polls of sapper work before the first grenades land (live: first hit at tick 300)
 WINCH_HP = 200              # RM_DrawbridgeWinch_Timber MaxHitPoints
@@ -208,20 +208,19 @@ class Fake:
             built = self.static(typ, 'ProofBuild', '%d,%d;%d,%d;%s;god' % (x1, z, x2, z, a[2]))
             if not built.startswith('BUILD ok=True'):
                 return 'DRAW ok=False leaves=0 tier=%s hinges=- winchAt=- firstAt=- reason=build:%s' % (a[2], built)
-            if x2 - x1 - 1 > 2 * MAX_LEAF_TIMBER:
+            if x2 - x1 - 1 > MAX_LEAF[a[2]]:
                 return 'DRAW ok=False leaves=0 tier=%s hinges=- winchAt=- firstAt=- reason=too_long' % a[2]
-            leaves = 1 if x2 - x1 - 1 <= MAX_LEAF_TIMBER else 2
             at = []
             if len(a) > 4 and a[4] == 'winch':
-                for c in ([(x1 - 1, z)] if a[3] == 'A' else [(x2 + 1, z)]) if leaves == 1 else [(x1 - 1, z), (x2 + 1, z)]:
-                    if not self.ground(c):
-                        return 'DRAW ok=False leaves=%d tier=%s hinges=- winchAt=- firstAt=- reason=winch_square_built_on' % (leaves, a[2])
-                    g['winches'][c] = {'hp': WINCH_HP, 'leaf': x1 + 2 - O[0]}
-                    g['built'].add(c)
-                    at.append('%d,%d' % c)
+                c = (x1 - 1, z) if a[3] == 'A' else (x2 + 1, z)
+                if not self.ground(c):
+                    return 'DRAW ok=False leaves=1 tier=%s hinges=- winchAt=- firstAt=- reason=winch_square_built_on' % a[2]
+                g['winches'][c] = {'hp': WINCH_HP, 'leaf': x1 + 2 - O[0]}
+                g['built'].add(c)
+                at.append('%d,%d' % c)
             g['leaves'][x1 + 2 - O[0]] = {'cells': range(x1 + 1, x2), 'z': z, 'progress': 0, 'target': 'lowered'}
-            return 'DRAW ok=True leaves=%d tier=%s hinges=%s winchAt=%s firstAt=%d,%d reason=-' % (
-                leaves, a[2], a[3], '|'.join(at) or '-', x1, z)
+            return 'DRAW ok=True leaves=1 tier=%s hinges=%s winchAt=%s firstAt=%d,%d reason=-' % (
+                a[2], a[3], '|'.join(at) or '-', x1, z)
         if method == 'ProofWinchHold':
             a = arg.split(';')
             if len(a) != 2 or not re.fullmatch(XZ, a[0]) or a[1] not in ('on', 'off'):
@@ -283,6 +282,10 @@ ROWS = ('ISL_trapped_while_winches_stand', 'ISL_raiders_destroy_a_winch', 'ISL_l
         'ISL_raiders_escape', 'ISL_control_unbreakable_winches_stay_trapped')
 check('the fake knows the real ThingDefs (RM_DrawbridgeGate in, RM_SuspensionBridge out)',
       'RM_DrawbridgeGate' in THINGDEFS and 'RM_SuspensionBridge' not in THINGDEFS, sorted(THINGDEFS)[:5])
+wide = Fake()
+wide.g["dug"].update({(x, 0): 8 for x in range(1, 6)})
+reply = wide.static("", "ProofMakeDrawbridge", "0,0;6,0;timber;A;winch")
+check("the fake refuses a five-square timber leaf", "ok=False" in reply and "too_long" in reply, reply)
 rows, out, F = run()
 check('every staging call keeps its tool contract (ThingDefs only; proof args; build rules)', not F.contract, F.contract)
 check('the scene leaves the governor as it found it', F.stop_on == 'default', F.stop_on)

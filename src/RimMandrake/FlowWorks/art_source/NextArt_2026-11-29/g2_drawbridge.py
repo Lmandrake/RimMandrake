@@ -178,7 +178,8 @@ def scene(look, shore, deg, w=1, L=4):
     # rope on timber (as the game: RM_DrawbridgeArt.LineMat), the galvanised steel cable on the steel looks
     rope = tex("Things/Building/FlowWorks/Rivers/RM_FerryRope").crop((0, 26, 256, 38)) if look in (None, "Scrapper") \
         else tex("RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Galv")
-    drum = (wc[0], wc[1] + FG.DRUM_Z)
+    winch_picture = P["winch"].rsplit("/", 1)[-1].removeprefix("RM_DrawbridgeWinch_").removesuffix("_east")
+    drum = FG.drum_anchor(winch_picture, d, wc, O(FG.sheave(d, w, 1)))
     for s in (-1, 1):
         h = FG.hitch(d, w, L, s, deg)
         if h:

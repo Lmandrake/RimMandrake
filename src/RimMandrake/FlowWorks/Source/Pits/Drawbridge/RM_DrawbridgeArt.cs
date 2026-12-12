@@ -325,11 +325,12 @@ namespace RimMandrake.FlowWorks.Pits
 		/// <summary>The hauling lines (his ruling of 2026-11-03: the friendly side stays taut, "it's part of what the Winch is pulling
 		/// on"): from the leaf's drawn tip edge over the lintel's pulley to the winch's drum, in every state; on the far bank only
 		/// the short mooring hitch of a lowered leaf, straight on from the hauling line to the peg's ring (his walk of
-		/// 2026-12-12). Rope on timber, cable on steel. Nothing crosses the open gap.</summary>
+		/// 2026-12-12). Rope on timber and the steel Scrapper look, cable on the other steel looks. Nothing crosses the open gap.</summary>
 		public static void DrawLines(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
 			int full = RM_Drawbridges.FullTicks(r, l);
-			Material mat = LineMat(r.tier, out Mesh mesh, out float tile);
+			Building_DrawbridgeWinch w = RM_Drawbridges.HasWinch(l) ? l.winch : null;
+			Material mat = LineMat(r.tier, DrawbridgeWinchDrums.PictureOf(w?.Graphic?.path), out Mesh mesh, out float tile);
 			if (mat == null || full <= 0 || RM_MapComponent_SuspensionBridges.BuiltAt<Building_SuspensionAnchor>(map, r.Cell(0, RM_Drawbridges.HingeIndex(l))) == null
 				|| RM_MapComponent_SuspensionBridges.StructuralDeckAt(map, r.Cell(0, l.hingeAtFirst ? l.last : l.first)) == null)
 			{
@@ -341,7 +342,6 @@ namespace RimMandrake.FlowWorks.Pits
 			int length = l.Span.Length;
 			double deg = DrawbridgeLeafPose.AngleDegrees(step.x, step.z, (double)l.progress / full);
 			float y = AltitudeLayer.PawnUnused.AltitudeFor() + Altitudes.AltInc;
-			Building_DrawbridgeWinch w = l.winch != null && l.winch.Spawned ? l.winch : null;
 			bool farBank = l.hingeAtFirst ? l.last == r.length - 2 : l.first == 1;   // a tip that meets another leaf moors to nothing
 			for (int sgn = -1; sgn <= 1; sgn += 2)
 			{
@@ -400,11 +400,11 @@ namespace RimMandrake.FlowWorks.Pits
 		public const float LineThick = 0.075f;
 		private static Mesh ropeMesh, cableMesh;
 
-		/// <summary>The line's material and unit mesh (the line along z): the ferry's rope on timber (its painted rows), galvanised
+		/// <summary>The line's material and unit mesh (the line along z): the ferry's rope for timber and the Scrapper winch (its painted rows), galvanised
 		/// cable on steel. tile: how long one picture runs at the drawn thickness.</summary>
-		private static Material LineMat(SuspensionTier t, out Mesh mesh, out float tile)
+		private static Material LineMat(SuspensionTier t, string winchPicture, out Mesh mesh, out float tile)
 		{
-			bool cable = RM_DrawbridgeMath.IsSteel(t);
+			bool cable = RM_DrawbridgeMath.IsSteel(t) && winchPicture != "Timber_Scrapper";
 			float v0 = cable ? 0f : 26f / 64f, v1 = cable ? 1f : 38f / 64f;
 			if (cable)
 			{

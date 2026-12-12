@@ -365,9 +365,9 @@ namespace RimMandrake.FlowWorks
 
 		/// <summary>Peace mode (no free hostile): a leaf that is up (or going up) and not held raised lowers itself for the
 		/// colony; locked mode never starts one.</summary>
-		public static bool ShouldAutoLower(bool locked, bool holdRaised, int progress, bool targetRaised, bool autoLowering)
+		public static bool ShouldAutoLower(bool locked, bool holdRaised, bool targetRaised, bool autoLowering)
 		{
-			return !locked && !holdRaised && !autoLowering && (progress > 0 || targetRaised);
+			return !locked && !holdRaised && !autoLowering && targetRaised;
 		}
 
 		/// <summary>Locking cancels a pending automatic lower (R4: the switch is atomic); the leaf goes back to raised.</summary>
@@ -610,8 +610,7 @@ namespace RimMandrake.FlowWorks
 			}
 			else
 			{
-				int pct = fullTicks < 1 ? 0 : (int)(100L * progress / fullTicks);
-				s = (targetRaised ? "raising " : "lowering ") + pct + "%";
+				s = (targetRaised ? "raising " : "lowering ") + Percent(targetRaised, progress, fullTicks) + "%";
 			}
 			return held ? s + " (held)" : s;
 		}

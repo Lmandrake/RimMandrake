@@ -327,6 +327,8 @@ namespace RimMandrake.FlowWorks.Pits
 			this.FailOnDespawnedOrNull(TargetIndex.A);
 			yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 			Toil work = ToilMaker.MakeToil("RM_WorkDrawbridge");
+			DrawbridgeLeaf workedLeaf = null;
+			work.AddFinishAction(() => workedLeaf?.EndWork(job));
 			work.initAction = () =>
 			{
 				if (!Resolve(out SuspensionBridgeRecord r, out DrawbridgeLeaf l) || !WorkGiver_Drawbridge.NeedsHands(r, l, out raise)
@@ -351,7 +353,8 @@ namespace RimMandrake.FlowWorks.Pits
 					}
 					raise = want;   // the order turned it back: the same hands turn the winch the other way
 				}
-				l.workedUntilTick = Find.TickManager.TicksGame + 2 * RM_Drawbridges.TickInterval;
+				workedLeaf = l;
+				l.NoteWork(pawn, job, Find.TickManager.TicksGame + 2 * RM_Drawbridges.TickInterval);
 			};
 			work.defaultCompleteMode = ToilCompleteMode.Never;
 			yield return work;

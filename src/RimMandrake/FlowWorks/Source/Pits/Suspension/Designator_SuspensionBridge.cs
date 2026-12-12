@@ -130,13 +130,13 @@ namespace RimMandrake.FlowWorks.Pits
 			int dx = maxX - minX + 1, dz = maxZ - minZ + 1;
 			HashSet<IntVec3> dragged = new HashSet<IntVec3>(cells);
 			List<Rot4> axes = new List<Rot4>();
-			if (dz >= dx)
+			if (dz >= dx || Drawbridge)
 			{
 				axes.Add(Rot4.North);
 			}
-			if (dx >= dz)
+			if (dx >= dz || Drawbridge)
 			{
-				axes.Add(Rot4.East);
+				axes.Insert(dx > dz ? 0 : axes.Count, Rot4.East);
 			}
 			string first = null;
 			foreach (Rot4 dir in axes)

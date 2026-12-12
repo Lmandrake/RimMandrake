@@ -103,6 +103,8 @@ def main():
     ap.add_argument("--save", default=None)
     ap.add_argument("--shots-only", action="store_true", help="the scene already stands: only shoot (and save)")
     a = ap.parse_args()
+    if not a.dry_run and not a.faults and not a.out:
+        ap.error("--out is required for screenshot runs")
     a.no_shots = False
     cells = grid()
     W, H = extent(cells)
