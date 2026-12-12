@@ -53,6 +53,7 @@ STEPS = {
     "router-binds": 2,
     "router-route-marks": 2,
     "router-reservations": 2,
+    "machine-closed": 2,
     "mod-auto-max-live": 2,
     "seat-window-models": 2,
     "role-models": 2,
@@ -276,6 +277,7 @@ def registry(entries, rules=None):
 
 # Step 1 (ticket-lane-steering) declarations: list_dispatch.json steering settings moved into control.db.
 _LANE = "src/RimMandrake/rimflow/list_dispatch.json"
+MACHINE_CLOSED = "machine_closed.machines"
 _LANE_STEP = "ticket-lane-steering"
 _NARROWED_ROW = ValueType(
     "map",
@@ -921,6 +923,27 @@ DECLARATIONS = registry((
                 "Measured 2026-12-07: 110 Gemini jobs were voided one by one over several days because agy was not found "
                 "(design/specs/2026-12-07-one-decider/tickets.md, RIMMANDRAKE_MARK_ROUTE_DOWN_ONCE_WITH_ONE_ALARM).",
                 "router-route-marks", _LANE, ("router_route_marks",)),
+    Declaration("machine_closed.machines",
+                ValueType("list", bounds=(0, 4), item=ValueType(
+                    "map",
+                    keys=("machine", "reason", "ends_when", "date", "said", "per_ruling", "why"),
+                    fields=(
+                        ("machine", ValueType("enum", choices=("SteveDesktop",))),
+                        ("reason", ValueType("str", bounds=(1, 4000))),
+                        ("ends_when", ValueType("str", bounds=(1, 4000))),
+                        ("date", ValueType("str", bounds=(1, 32))),
+                        ("said", ValueType("str", bounds=(1, 4000))),
+                        ("per_ruling", ValueType("str", bounds=(1, 128))),
+                        ("why", ValueType("str", bounds=(1, 4000))),
+                    ),
+                    required=("machine", "reason", "ends_when", "date"),
+                )), 2,
+                "A program or a hand starts new work on a machine whose disks the user ordered reconfigured, and the "
+                "reconfiguration meets a new clone, game load or build on the disk it is moving.",
+                "Owner order 2026-12-12: do NOT launch anything else on SteveDesktop until its disks are reconfigured "
+                "(design/specs/2026-12-12-machine-disk-layout/study.md); before this setting no switch carried it "
+                "(design/specs/2026-12-12-machine-closed/boundary.md).",
+                "machine-closed", _LANE, ("machines_closed",)),
     # Its own step, for the same reason as router-binds. Holds evidenced provider reservations (graphics->codex, audio->gemini).
     Declaration("router.reservations", ValueType("list", bounds=(0, 50), item=_RESERVATION_ROW), 2,
                 "A job reserved to one provider (graphics on Codex, audio listening on Gemini) gets routed to a provider "
@@ -2249,6 +2272,8 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     (_LANE, ("router_route_marks",)): True,
     # Evidenced provider reservations (RIMMANDRAKE_ROUTER_NAMES_MODEL_AND_EFFORT_STEP_TWO): graphics->codex, audio->gemini.
     (_LANE, ("router_reservations",)): [dict(r) for r in DEFAULT_ROUTER_RESERVATIONS],
+    # Closed machines (design/specs/2026-12-12-machine-closed/boundary.md): ships empty; machine_closed.py close/open writes it.
+    (_LANE, ("machines_closed",)): [],
     # Stage 3 build provider (RIMMANDRAKE_BUILD_TICK_SENDS_MOD_BUILDS_TO_GEMINI_BY_ONE_SETTING): ships unset (null =
     # today's Claude launch); the Conductor sets it with `./pipe set mod_pipeline.build_provider gemini --why "..."`.
     (_MOD_PIPE, ("build_provider",)): None,

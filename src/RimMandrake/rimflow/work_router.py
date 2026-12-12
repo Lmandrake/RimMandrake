@@ -674,7 +674,11 @@ def _probe_remote_reachable(host, runner=subprocess.run):
 
 
 def workshop_host(provider, cfg, facts, offer, placed=None, exclude=None):
-    """The applied tick's machine decision for a ready, unclaimed Workshop offer."""
+    """The applied tick's machine decision for a ready, unclaimed Workshop offer. A machine the user closed to new
+    launches (machine_closed.py) is left out of the hosts, so the offer places on Archmagi."""
+    closed = _closed_machines({})
+    if closed and cfg.get("hosts"):
+        cfg = dict(cfg, hosts={name: room for name, room in cfg["hosts"].items() if name not in closed})
     if provider == "claude":
         if exclude:
             cfg = dict(cfg, hosts={name: room for name, room in (cfg.get("hosts") or {}).items() if name != exclude})
@@ -1335,6 +1339,29 @@ def _pass_load_line(snapshot):
     return dict(snapshot, machines=machines), passed
 
 
+def _closed_machines(snapshot):
+    """-> {machine: wait text} for each machine the user closed to new launches (machine_closed.py). A snapshot that
+    carries `closed_machines` (a replay, a test) is read as it stands; otherwise the control store is read afresh, and
+    a store that cannot be read closes the machine (COULD NOT LOOK). Pure but for that read."""
+    if "closed_machines" in snapshot:
+        return dict(snapshot["closed_machines"] or {})
+    import machine_closed as MC
+    return MC.closed_texts()
+
+
+def _mark_closed(snapshot, closed):
+    """-> snapshot with each closed machine's row shut to every provider (Claude pause, load and Gemini room), after the
+    load-line pass so `--despite-load` cannot open it. Never changes the snapshot it was given."""
+    machines = {}
+    for name, host in snapshot["machines"].items():
+        h = dict(host)
+        if name in closed:
+            h.update(claude_pause=closed[name], load_open=False, load_why=closed[name], gemini_load_open=False,
+                     gemini_why=closed[name], closed=True)
+        machines[name] = h
+    return dict(snapshot, machines=machines)
+
+
 def _route_offer(offer, snapshot, marks=None, reservations=None):
     """Route one offer (single ticket, merged bundle, or step-3 start) against one observed snapshot."""
     import effort as EF
@@ -1358,6 +1385,9 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     passed_load = []
     if offer.get("despite_load"):
         snapshot, passed_load = _pass_load_line(snapshot)
+    closed = _closed_machines(snapshot)
+    if closed:
+        snapshot = _mark_closed(snapshot, closed)
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
     codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
@@ -1395,9 +1425,12 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     # A judge look prefers one machine (its evidence is there) and moves to the other only for a load line: the game's
     # host is then that preference, not a pin (selftest_step_three.py::t_a_judge_look_moves_off_a_loaded_machine).
     judge_prefer = MR.canonical_machine(offer["judge_prefer"]) if offer.get("judge_prefer") and not pin_machine else None
+    look_moved = judge_prefer in closed
+    if look_moved:
+        judge_prefer = None     # a look moves off a closed machine, as off one at its load line; it is no pin
     if judge_prefer:
         effective_machine_pin = judge_prefer
-    elif pin_game:
+    elif pin_game and not look_moved:
         gh = game_host(pin_game)
         if pin_machine and gh and pin_machine != gh:
             pin_conflict = f"pinned game {pin_game} runs on {gh}, not pinned machine {pin_machine}"
@@ -1431,6 +1464,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         why = f"blind boundary: session {pin_session} belongs to the maker run; a judge never receives the maker's session"
     elif pin_conflict:
         why = pin_conflict
+    elif effective_machine_pin in closed:
+        why = (f"pinned game {pin_game}: " if pin_game else "") + closed[effective_machine_pin]
     elif effective_machine_pin and effective_machine_pin not in machines:
         why = f"pinned machine {effective_machine_pin} is unavailable (absent from router snapshot)"
     elif offer.get("lane_hold"):
@@ -1772,8 +1807,14 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     if is_blind and route.get("session") in maker_sessions:
         route.update(machine=None, provider=None, account=None, model=None, effort=None, session=None)
         why = "blind boundary: judge route cannot reuse a maker session"
+    if route.get("provider") and route.get("machine") in closed:      # the hold stands whatever path placed it
+        why = closed[route["machine"]]
+        route.update(machine=None, provider=None, account=None, model=None, effort=None)
+        route.pop("climb_route", None)
     if route.get("provider") and route.get("machine") in passed_load:
         why = f"{why}; --despite-load passed {route['machine']}'s load line: {offer['despite_load']}"
+    if route.get("provider") is None and closed:      # a wait that skipped a closed machine says so
+        why = "; ".join([str(why)] + [t for t in closed.values() if t not in str(why)])
     return dict(route, why=why)
 
 

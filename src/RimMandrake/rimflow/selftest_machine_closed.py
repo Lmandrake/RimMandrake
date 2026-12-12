@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Unit tests deciding every promise of design/specs/2026-12-12-machine-closed/boundary.md
+(RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A): a closed machine takes no new launch.
+
+Runs the real work_router, machine_closed, control_settings and detached_helper code against fake snapshots and a
+throwaway control store (selftest_step_three builds both). Writes no live state and touches no machine.
+"""
+import copy
+import io
+import json
+import os
+import sqlite3
+import sys
+from contextlib import redirect_stdout
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import selftest_step_three as T3  # noqa: E402  (its import builds the throwaway store and sets the test environment)
+
+import control as C  # noqa: E402
+import control_settings as S  # noqa: E402
+import detached_helper as DH  # noqa: E402
+import judge_beside as JB  # noqa: E402
+import machine_closed as MC  # noqa: E402
+import maturation_autonomy as MA  # noqa: E402
+import work_router as R  # noqa: E402
+
+ARCH, STEVE, NOW = T3.ARCH, T3.STEVE, T3.NOW
+DB = Path(os.environ["RM_CONTROL_DB"])
+HIS = "do NOT launch anything else on SteveDesktop"
+REASON = "its disks are being reconfigured to Pick A"
+ENDS = "the reconfiguration is checked done and he lifts it"
+
+
+def _close():
+    return MC.close(STEVE, reason=REASON, ends_when=ENDS, said=HIS)
+
+
+def _open():
+    return MC.lift(STEVE, said="the disks are done")
+
+
+def _clean():
+    """Leave the store with SteveDesktop open, whatever a failed case left."""
+    try:
+        MC.lift(STEVE, said="test cleanup")
+    except KeyError:
+        pass
+
+
+def _route(snap, **req):
+    base = {"item": "RIMMANDRAKE_CLOSED_MACHINE_CASE", "kind": "hand_launch"}
+    base.update(req)
+    return R.route_start(base, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None,
+                         game_lock=lambda _g: None)
+
+
+def _claude_steve_only():
+    return T3._snapshot(claude_arch=False), dict(model="opus", keep_model=True), "Claude"
+
+
+def _codex_steve_only():
+    snap = T3._snapshot(arch_load_open=False)
+    snap["machines"][STEVE]["codex"] = {"pool": True, "tools": True}
+    return snap, dict(provider_order="codex"), "Codex"
+
+
+def _gemini_steve_only():
+    snap = T3._snapshot()
+    snap["machines"][ARCH].update(gemini_account=None, gemini_why="Archmagi Gemini slots are full")
+    snap["machines"][STEVE].update(gemini_account="agy", gemini_why=None, gemini_load_open=True)
+    return snap, dict(provider_order="gemini"), "Gemini"
+
+
+def t_a_closed_machine_takes_no_new_launch():
+    """With SteveDesktop closed a request with room there only is refused with the reason; room on Archmagi goes to
+    Archmagi; with the list empty the same requests place as today. Every provider."""
+    _clean()
+    try:
+        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+            snap, req, provider = make()
+            before = _route(copy.deepcopy(snap), **req)
+            assert (before["provider"], before["machine"]) == (provider, STEVE), (provider, "red before: no closure", before)
+        _close()
+        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+            snap, req, provider = make()
+            got = _route(snap, **req)
+            assert got["provider"] is None and got["machine"] is None, (provider, got)
+            for word in (STEVE, REASON, ENDS, MC.CLOSED_MARK):
+                assert word in got["why"], (provider, word, got["why"])
+        # room on Archmagi: an unpinned offline request goes there, though it prefers SteveDesktop when both are open
+        both = _route(T3._snapshot(), model="opus", keep_model=True)
+        assert (both["provider"], both["machine"]) == ("Claude", ARCH), both
+        _open()
+        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+            snap, req, provider = make()
+            got = _route(snap, **req)
+            assert (got["provider"], got["machine"]) == (provider, STEVE), (provider, "lifted", got)
+        reopened = _route(T3._snapshot(), model="opus", keep_model=True)
+        assert reopened["machine"] == STEVE, reopened
+    finally:
+        _clean()
+
+
+def t_a_pin_on_a_closed_machine_waits():
+    """A machine pin and a game pin on SteveDesktop wait; Archmagi's room is never used; a look that prefers SteveDesktop
+    moves to Archmagi as it does for a load line."""
+    _clean()
+    try:
+        _close()
+        snap = T3._snapshot()
+        pinned = _route(snap, model="opus", keep_model=True, pins={"machine": STEVE})
+        assert pinned["provider"] is None and pinned["machine"] is None, pinned
+        for word in (STEVE, REASON, ENDS):
+            assert word in pinned["why"], (word, pinned["why"])
+        game = _route(snap, kind="mod_stage", mod="Pyrelands", needs="bridge", pins={"game": "Steve1"})
+        assert game["provider"] is None and game["machine"] is None, game
+        assert STEVE in game["why"] and MC.CLOSED_MARK in game["why"], game
+        arch_game = _route(snap, kind="mod_stage", mod="Pyrelands", needs="bridge", pins={"game": "ArchSmall"})
+        assert arch_game["machine"] == ARCH and arch_game["provider"], arch_game
+        with patch.object(JB, "_local_machine", return_value=ARCH):
+            look = JB.route_judge_look("GimmeSomeSlack", "live_game", model="opus", game="Steve1", binds=True,
+                                       snapshot=T3._snapshot(), holds={}, stops="", game_lock={})
+        assert look["machine"] == ARCH and look["provider"] == "Claude", look
+    finally:
+        _clean()
+
+
+def t_the_refusal_reads_as_a_wait():
+    """The refusal text is one maturation_autonomy reads as a wait (no try spent, no repair filed)."""
+    _clean()
+    try:
+        _close()
+        snap = T3._snapshot()
+        why = _route(snap, model="opus", keep_model=True, pins={"machine": STEVE})["why"]
+        assert MA.wait_refusal(why), why
+        assert MA.wait_refusal("REFUSED: " + why), why
+        assert MA.WAIT_REFUSAL.search(MC.CLOSED_MARK), "WAIT_REFUSAL must carry the mark"
+        assert not MA.wait_refusal("pinned machine SteveDesktop is gone"), "an unrelated refusal stays a fault"
+    finally:
+        _clean()
+
+
+def t_his_pass_does_not_open_it():
+    """--despite-load and --despite-off pass neither a program's nor a hand's launch onto a closed machine."""
+    _clean()
+    try:
+        _close()
+        snap = T3._snapshot(steve_load_open=False)
+        snap["machines"][STEVE].update(load=30.0, load_line=24.0,
+                                       load_why="load 30 is at or over the machine's line of 24")
+        got = _route(snap, model="opus", keep_model=True, pins={"machine": STEVE},
+                     despite_load="the Conductor's troubleshooter", despite_off="the Conductor's pass")
+        assert got["provider"] is None and MC.CLOSED_MARK in got["why"], got
+        # red-first control: with the machine open the same load pass places it
+        _open()
+        snap = T3._snapshot(steve_load_open=False)
+        snap["machines"][STEVE].update(load=30.0, load_line=24.0,
+                                       load_why="load 30 is at or over the machine's line of 24")
+        passed = _route(snap, model="opus", keep_model=True, pins={"machine": STEVE},
+                        despite_load="the Conductor's troubleshooter")
+        assert passed["provider"] == "Claude" and passed["machine"] == STEVE, passed
+        _close()
+        args = SimpleNamespace(item="RIMMANDRAKE_HAND_CLOSED", model="opus", effort=None, host="stevedesktop",
+                               resume=None, despite_off="x", ordered_fix=None, by_program=None, despite_load="x")
+        snap = T3._snapshot(steve_load_open=False)
+        snap["machines"][STEVE].update(load=30.0, load_line=24.0, load_why="over its line")
+        hand = DH.route_hand_launch(args, {}, model_stated=True, router_fx={
+            "router_binds": lambda: True, "router_snapshot": snap, "holds": lambda _m: None, "stops": lambda _s: None,
+            "game_lock": lambda _g: None})
+        assert hand and hand["ok"] is False and MC.CLOSED_MARK in hand["why"], hand
+    finally:
+        _clean()
+
+
+def t_runs_already_live_are_not_touched():
+    """The router changes no snapshot row or run; closing writes only its own setting; a Workshop ticket placement
+    leaves the closed host out and places on Archmagi."""
+    _clean()
+    try:
+        snap = T3._snapshot()
+        snap["runs"] = R.run_rows([dict(unit="rm-live-on-steve", item="RIMMANDRAKE_LIVE_ON_STEVE", status="running",
+                                        observed="live", machine=STEVE, provider="Claude", at=NOW - 600, env={})],
+                                  {}, NOW, {})
+        db = sqlite3.connect(str(DB))
+        names = "SELECT name, value FROM settings WHERE name != ? ORDER BY name"
+        others = db.execute(names, (S.MACHINE_CLOSED,)).fetchall()
+        _close()
+        assert db.execute(names, (S.MACHINE_CLOSED,)).fetchall() == others, "closing wrote a setting beyond its own"
+        frozen = copy.deepcopy(snap)
+        _route(snap, model="opus", keep_model=True)
+        _route(snap, model="opus", keep_model=True, pins={"machine": STEVE})
+        assert snap == frozen, "the router changed the snapshot it read"
+        assert snap["runs"] and snap["runs"][0]["machine"] == STEVE
+        db.close()
+        cfg = {"hosts": {STEVE: {}}}
+        seen = []
+
+        def host_first(cfg_, facts, placed, offer):
+            seen.append(sorted(cfg_.get("hosts") or {}))
+            return (STEVE, None) if cfg_.get("hosts") else (None, None)
+        with patch.object(R.LD, "host_first", host_first):
+            host, _ = R.workshop_host("claude", cfg, {"hosts": {STEVE: {}}}, {"needs": "offline"})
+            assert host is None and seen[-1] == [], (host, seen)
+            _open()
+            host, _ = R.workshop_host("claude", cfg, {"hosts": {STEVE: {}}}, {"needs": "offline"})
+            assert host == STEVE and seen[-1] == [STEVE], (host, seen)
+    finally:
+        _clean()
+
+
+def t_closing_and_lifting_are_one_line_commands():
+    """The two commands: one authority each, a refusal that names its repair, the lifted row kept in the act record."""
+    _clean()
+    try:
+        def run(*argv):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc = MC.main(list(argv))
+            return rc, out.getvalue()
+
+        rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS)
+        assert rc == 1 and "REFUSED" in out and "--said" in out, (rc, out)
+        rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS, "--per-ruling", "x", "--why", "y")
+        assert rc == 1 and "REFUSED" in out, (rc, out)
+        rc, out = run("show")
+        assert rc == 0 and "no machine is closed" in out, (rc, out)
+        rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
+        assert rc == 0 and "CLOSED" in out and len(out.strip().splitlines()) <= 2, (rc, out)
+        rc, out = run("show")
+        assert rc == 0 and STEVE in out and REASON in out and ENDS in out and HIS in out and "open SteveDesktop" in out, out
+        rc, out = run("close", "Archmagi", "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
+        assert rc == 1 and "REFUSED" in out, "only SteveDesktop closes: " + out
+        rc, out = run("open", STEVE, "--said", "the disks are done")
+        assert rc == 0 and "OPENED" in out, (rc, out)
+        rc, out = run("open", STEVE, "--said", "again")
+        assert rc == 1 and "REFUSED" in out and "is not closed" in out, (rc, out)
+        db = sqlite3.connect(str(DB))
+        acts = db.execute("SELECT before, after FROM acts WHERE scope LIKE ? ORDER BY rev DESC LIMIT 2",
+                          ("%settings%",)).fetchall()
+        db.close()
+        assert REASON in acts[0][0] and REASON not in acts[0][1], "the lift keeps the closed row in the act record"
+        assert REASON in acts[1][1], "the close wrote its row"
+    finally:
+        _clean()
+
+
+def t_a_closed_machine_shows_in_pipe_show():
+    """`./pipe show` carries one line while SteveDesktop is closed and none otherwise."""
+    _clean()
+    try:
+        def lines():
+            return [x for x in C.show() if MC.CLOSED_MARK in x]
+        assert lines() == [], lines()
+        _close()
+        got = lines()
+        assert len(got) == 1, got
+        for word in (STEVE, REASON, ENDS, "open SteveDesktop"):
+            assert word in got[0], (word, got[0])
+        _open()
+        assert lines() == [], lines()
+    finally:
+        _clean()
+
+
+def t_a_store_that_cannot_be_read_closes_it():
+    """An unreadable store closes SteveDesktop with a COULD NOT LOOK wording; a store with no row yet closes nothing."""
+    _clean()
+    fresh = DB.with_name("fresh_without_row.db")
+    C.init(p=fresh)
+    assert MC.closed_texts(p=fresh) == {}, "no row yet is no hold"
+    with patch.object(S, "setting", side_effect=S.SettingUnreadable("machine_closed.machines: the store is locked")):
+        got = MC.closed_texts()
+    assert set(got) == {STEVE} and "COULD NOT LOOK" in got[STEVE] and MC.CLOSED_MARK in got[STEVE], got
+    with patch.object(S, "setting", side_effect=S.SettingUnreadable("locked")):
+        snap = T3._snapshot(claude_arch=False)
+        refused = _route(snap, model="opus", keep_model=True)
+    assert refused["provider"] is None and "COULD NOT LOOK" in refused["why"], refused
+
+
+def main():
+    tests = [
+        t_a_closed_machine_takes_no_new_launch,
+        t_a_pin_on_a_closed_machine_waits,
+        t_the_refusal_reads_as_a_wait,
+        t_his_pass_does_not_open_it,
+        t_runs_already_live_are_not_touched,
+        t_closing_and_lifting_are_one_line_commands,
+        t_a_closed_machine_shows_in_pipe_show,
+        t_a_store_that_cannot_be_read_closes_it,
+    ]
+    failed = 0
+    for fn in tests:
+        try:
+            fn()
+            print("PASS %s" % fn.__name__)
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("\n%d/%d passed" % (len(tests) - failed, len(tests)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

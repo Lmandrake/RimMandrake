@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_machine_closed.py",
+  "seconds": 12,
+  "inputs": [
+    "src/RimMandrake/rimflow/machine_closed.py",
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "design/specs/2026-12-12-machine-closed/boundary.md"
+  ],
+  "_why": "A closed machine takes no new launch: the user's hold on SteveDesktop (item RIMMANDRAKE_RECONFIGURE_STEVEDESKTOP_DISKS_TO_STUDY_PICK_A)"
+}

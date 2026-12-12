@@ -4043,6 +4043,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
         out.append("control rev %d%s: ALL %s" % (r0, " (Archmagi's copy)" if on_copy else "",
                                                  "; ".join(describe(s) for s in glob) if glob else "ON"))
     out += game_lines()
+    out += closed_machine_lines(p)
     for s in sw:
         if not s["scope"].startswith("mod:") and s["scope"] != "all":
             out.append("%s %s" % (s["scope"], label(s)[:150]))  # cut-ok: terminal display
@@ -4099,6 +4100,17 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     if rd:
         out.append("tick last read %s" % rd.get("at_pac", UNM))
     return out
+
+
+def closed_machine_lines(p=None):
+    """-> one line per machine the user closed to new launches (machine_closed.py); none when none is closed. A store that
+    cannot be read is a line that says so, never nothing."""
+    try:
+        sys.path.insert(0, HERE) if HERE not in sys.path else None
+        import machine_closed as MC
+        return MC.show_lines(p)
+    except Exception as e:      # noqa: BLE001
+        return ["machines closed: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e)]
 
 
 def game_lines(short=False):
