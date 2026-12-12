@@ -41,7 +41,10 @@ Each promise has a test of its name in `src/RimMandrake/Utils/testq/selftest_sta
 - **the-verdict-is-the-checks-own-row.** Each check of a run is a row of its own name. Only the script's own PASS or
   FAIL is a verdict. A crash, a timeout, no output, INVALID, ERROR, a site that was not verified, and a row that is
   missing read UNMEASURED with the cause. A script that loads its own site (its route makes none) and writes that site,
-  verified, into its result file gives the row that site, so the row says the site was checked first.
+  verified, into its result file gives the row that site, so the row says the site was checked first. On a command
+  that several checks share (Explosive Knockback's runner batches), each check reads its own entry scene and the scenes
+  named after it (`<entry>_*`, its controls), never another check's scene; another check's failed scene explains the
+  runner's non-zero exit only when the runner finished (its `VERDICT` line).
 - **one-run-serves-all-its-checks.** Checks that one command decides run that command once.
 - **the-job-form-is-checked.** A checks job without a tier, on another lane, or with a second selector key is refused.
 - **the-worker-publishes-each-check.** The worker runs the runner on the exact tier, publishes one row per check, and

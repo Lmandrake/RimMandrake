@@ -410,18 +410,38 @@ def read_gss_proof(tids, specs, text, rcs, out):
     return got
 
 
+def _ek_own_scenes(t, specs, tids, scenes):
+    """-> the scenes of the command that check T reads. Alone on its command it reads every scene. On a shared command
+    (several checks, each with its own entry scene) it reads its entry scene and the scenes named after it (its
+    controls: <entry>_*, the longest matching entry wins), never another check's (visit 1 of 0.3.0, 2026-12-11:
+    spared_states' FAIL failed the eight other checks of its batch)."""
+    entry = str(specs[t].get("entry") or "")
+    entries = {str(specs[o].get("entry") or "") for o in tids} & set(scenes)
+    if entry not in scenes or len(entries) < 2:
+        return list(scenes)
+
+    def owner(w):
+        return max((e for e in entries if w == e or w.startswith(e + "_")), key=len, default=None)
+    return [w for w in scenes if owner(w) == entry]
+
+
 def read_ek_scenes(tids, specs, text, rcs, out):
     got = {}
     for t in tids:
         m = re.search(r"--scenes ([\w,]+)", _cmd(specs[t]))
-        want = m.group(1).split(",") if m else []
+        scenes = m.group(1).split(",") if m else []
+        want = _ek_own_scenes(t, specs, tids, scenes)
         st = {}
         for ln in (text or "").splitlines():
             x = re.match(r"^(\w+)\s+(PASS|FAIL|INVALID|ERROR)\b\s*(.*)$", ln.strip())
             if x:
                 st[x.group(1)] = (x.group(2), x.group(3))
         v = _verdict_of(st.get(w, ("absent",))[0] for w in want)
-        if v == "PASS" and rcs[-1] != 0:
+        # a non-zero exit is explained only by a finished runner (its VERDICT line) whose non-PASS line is another
+        # check's scene; else (a crash after the lines, a scene of this check) the PASS could not be read
+        finished = bool(re.search(r"^VERDICT ", text or "", re.M))
+        others_failed = any(st.get(w, ("absent",))[0] != "PASS" for w in scenes if w not in want)
+        if v == "PASS" and rcs[-1] != 0 and not (finished and others_failed and len(want) < len(scenes)):
             v = "UNMEASURED"
         det = "; ".join("%s %s %s" % (w, *(st.get(w) or ("no line", ""))) for w in want)
         if not st:

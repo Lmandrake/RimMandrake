@@ -194,6 +194,29 @@ def t_the_verdict_is_the_checks_own_row():
     check(ekrun(["a_scene  INVALID x", "a_control  PASS y"], 1) == "UNMEASURED", n + "INVALID (the runner exits 1) is UNMEASURED")
     check(ekrun(["a_scene  ERROR x", "a_control  PASS y"], 1) == "UNMEASURED", n + "ERROR is UNMEASURED")
     check(ekrun(["PROOF BUILD REQUIRED: the release build"], 3) == "UNMEASURED", n + "the release DLL is UNMEASURED")
+    # a shared command (visit 1 of 0.3.0, 2026-12-11: spared_states' FAIL failed the eight other checks of its batch):
+    # each check reads its own entry scene and the scenes named after it (its controls), and another check's failed
+    # scene explains the runner's exit only when the runner finished (its VERDICT line)
+    def ekbatch(lines, rc):
+        def script(line, out):
+            if "live_site" in line:
+                return 0, "READY"
+            if "stage6_site" in line:
+                return 0, 'SITE_JSON {"biome": "AridShrubland"}\n'
+            return rc, "\n".join(lines)
+        sc = "a_scene,a_scene_control,b_scene,loose"
+        rows, _ = fake_run("ExplosiveKnockback", "explosiveknockback_visit",
+                           {"a": ek(sc, entry="a_scene"), "b": ek(sc, entry="b_scene")}, script)
+        return rows["a"]["verdict"], rows["b"]["verdict"]
+    done = ["VERDICT FAIL  (4 scenes) -> x"]
+    check(ekbatch(["a_scene  PASS x", "a_scene_control  PASS y", "b_scene  FAIL z", "loose  PASS w"] + done, 1) == ("PASS", "FAIL"),
+          n + "in a shared command another check's failed scene leaves this check's PASS standing")
+    check(ekbatch(["a_scene  PASS x", "a_scene_control  FAIL y", "b_scene  PASS z", "loose  PASS w"] + done, 1) == ("FAIL", "PASS"),
+          n + "a check's own control belongs to it")
+    check(ekbatch(["a_scene  PASS x", "a_scene_control  PASS y", "b_scene  FAIL z"], 1)[0] == "UNMEASURED",
+          n + "a runner that did not finish (no VERDICT line) leaves a PASS UNMEASURED")
+    check(ekbatch(["a_scene  PASS x", "a_scene_control  PASS y", "b_scene  PASS z", "loose  FAIL w"] + done, 1) == ("PASS", "PASS"),
+          n + "a scene no check of the command names decides none of them")
     rows, _ = fake_run("ExplosiveKnockback", "explosiveknockback_visit", {"e": ek("a_scene")},
                        lambda line, out: (2, "NOT READY: no map"))
     check(rows["e"]["verdict"] == "UNMEASURED" and "site not made" in rows["e"]["detail"], n + "no site, no verdict")
