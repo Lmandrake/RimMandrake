@@ -51,8 +51,8 @@ def iso(t):
 
 def t_count_sums_the_readable_sources():
     need()
-    r = NH.count({"a": lambda: ["m1", "m2"], "b": boom, "c": lambda: ["r1"]})
-    assert r["no_home"] == 3 and r["by_source"] == {"a": 2, "c": 1} and r["unmeasured"] == ["b"], r
+    r = NH.count({"a": lambda: ["m1", "m2"], "z": boom, "b": boom, "c": lambda: ["r1"]})
+    assert r["no_home"] == 3 and r["by_source"] == {"a": 2, "c": 1} and r["unmeasured"] == ["z", "b"], r
     many = NH.count({"a": lambda: ["x%d" % i for i in range(20)]})
     assert many["no_home"] == 20 and len(many["names"]["a"]) == NH.NAMES_SHOWN, many
 
@@ -353,13 +353,17 @@ def t_a_wait_on_a_mod_hold_is_not_his():
         return NS(**dict({"id": iid, "open": True, "needs": "owner", "title": title, "blocked": False, "blocked_kind": None,
                           "blocked_reason": None, "blocked_on": None, "blocked_also": (), "wait_until": None, "history": [],
                           "state": "proposed", "shape": None}, **kw))
+    routed_shape = {"parts": [{"name": "fly", "effect": None, "fooled_by": None,
+                               "route": {"who": "owner", "ask": "Sit for a live flight test, 20 min", "resumes": "test"}}]}
     items = {"HOLD_WAIT": row("HOLD_WAIT", HOLD_TICKET),
              "HOLD_BLOCK": row("HOLD_BLOCK", "Fix the dust", blocked=True, blocked_kind="owner",
                                blocked_reason="Waits until the owner-held mods are lifted: when the hold lifts, run the tool"),
+             "HOLD_ROUTED": row("HOLD_ROUTED", HOLD_TICKET, needs="offline", shape=routed_shape),
              "REAL_LIFT": row("REAL_LIFT", "Decide whether to lift the Contagion hold"),
              "REAL_FLIGHT": row("REAL_FLIGHT", "Sit with an agent for the live flight test of the Skinflap")}
     n = OQ.needs_you(items, {}, {}, evs=[], now=NOW)
-    assert sorted(x["item"] for x in n["lines"]) == ["REAL_FLIGHT", "REAL_LIFT"], n["lines"]
+    assert not OQ.hold_wait(items["HOLD_ROUTED"]), "a lane ask to him overrides a hold phrase in the title"
+    assert sorted(x["item"] for x in n["lines"]) == ["HOLD_ROUTED", "REAL_FLIGHT", "REAL_LIFT"], n["lines"]
     assert sorted(x["item"] for x in n["phase"]) == ["HOLD_BLOCK", "HOLD_WAIT"], n["phase"]
     assert "hold" in OQ.PHASE_TITLE, "the group's title must say a hold also puts a ticket there"
 
