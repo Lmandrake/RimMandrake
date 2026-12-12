@@ -11391,3 +11391,31 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_list_effect.py` whole beside `src/RimMandrake/rimflow/list_effect.py` and `design/specs/2026-11-22-list-outcome-checks/boundary.md`. Verified all 22 test functions cover every promise, including non-vacuous `echo`/`printf` pipelines, unchanged-beat `close_repair` retention, and pending-ring delivery without resending close. Verified `main()` isolates all 14 environment paths in a temp directory and cleans up on exit. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_effect.py` printed `ALL PASS`, `code_review_status.py check list_effect.py` read `CLEAN` (21 of 21 promises covered), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `7354d426d60` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-control-settings-overlay-scope (1 file)   Sat Dec 12 11:40:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` (`t_census_overlay_is_scoped_to_its_source` and `main()`) beside `design/specs/2026-11-29-one-control-store/boundary.md`. Verified both `S.overlay_step` and `overlay_step` reject mismatched step or source overlays in `_legacy_readers` and pass only matching ones. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_control_settings.py` passed (`37 settings promises passed`), `boundary_check.py` covered 35 of 35 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `69f7b1adbc5`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-effect-lazy-holds (1 file)   Sat Dec 12 11:40:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_effect.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_effect.py` (`t_live_holds_skip_unused_store_reads`, `t_a_beat_shares_store_reads_until_a_close_changes_them`, `main()`) beside `src/RimMandrake/rimflow/list_effect.py` and `design/specs/2026-11-22-list-outcome-checks/boundary.md`. Verified live-unit and live-bundle holds skip unused store scans, three bundled items share scans (`[1, 1, 1]`), and a close refreshes hold snapshots. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_effect.py` printed `ALL PASS`, `boundary_check.py` covered 21 of 21 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `69f7b1adbc5`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch-live-lane-cause (2 files)   Sat Dec 12 11:40:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` (`t_scan_live_lane_cause_reads_work` and `main()`) and `design/specs/2026-11-23-list-dispatch/boundary.md` whole. Verified all 18 concrete cited paths in `boundary.md` exist. Verified `t_scan_live_lane_cause_reads_work` exercises both live unit and live bundle holds on an offered lane-cause ticket, asserting `live_run`, no second start, and `row_stage == 'work'`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_dispatch.py` passed (`PASS (0 fail)`), `boundary_check.py` covered 90 of 90 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `69f7b1adbc5` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry, with the `selftest_control_settings` and `selftest_list_effect` records)
+- machine: nothing
