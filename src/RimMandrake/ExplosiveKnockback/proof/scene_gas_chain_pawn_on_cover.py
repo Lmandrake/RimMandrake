@@ -28,7 +28,8 @@ The checks (each prints PASS or FAIL with what it read):
   V_SHOVE <lane>     exactly one `launch` record names the colonist: gas true, planned <= 1, impact 0; the colonist ends
                      spawned, exactly 1 cell (chessboard) from where it stood, and its `land` record reads the launch's `to`
   V_ON_COVER cover   that launch reads onCover true (the kernel saw a pawn on an intact cover, not one in a pit)
-  V_UNHURT <lane>    no hediff other than Burn was added (the shove harms nobody; a Burn is the fire's, printed)
+  V_UNHURT <lane>    no hediff other than the fire's and the cloud's own was added (BREATH: Burn, the cloud's toxic gas,
+                     Ignition's smoke and soot); the shove harms nobody
   V_COVER_INTACT     RimMandrake.FlowWorks.Pits.RM_PitCoverUtility.CoverAt still reads a cover on the pit cell after the
                      settle; its hitPointsInt before and after is printed
   V_BURST <lane>     at least one `gas_burst` record was written in the lane (else the lane is UNLAID: the gas never burned)
@@ -39,7 +40,8 @@ The checks (each prints PASS or FAIL with what it read):
 
 UNRUN until Stage 6: written 2026-11-24 by RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_SIX_BARS_LEFT and never run live.
 The plant `gas_chain_off` sets gasChain False (restored in a finally): V_SHOVE, V_ON_COVER and V_BURST must then FAIL on
-both lanes (the gas still burns, nobody is shoved), which shows that the checks can see a shove.
+both lanes (the gas still burns, nobody is shoved), which shows that the checks can see a shove. The plant `shove_hurts` adds a Bruise to each lane's colonist after the
+settle: V_UNHURT must then FAIL on both lanes.
 Open points for the first run:
   - the dig, the gas, the fire, the draft, the walk and the cover reads are s.raw (jawa/flowworks_excavation_drive,
     jawa/static_call, jawa/spawn_batch, jawa/set_draft, jawa/ordered_job, jawa/mod_settings_field): the run is EXPLORED
@@ -222,6 +224,8 @@ def lane(s, name, rows):
     if not lit:
         s.shot(rect, name=name + "_lit")
     s.run(until=SETTLE, limit=SETTLE + 60)
+    if scene.plant() == "shove_hurts":                 # the planted fault: the shove leaves a bruise V_UNHURT must see
+        s.raw("jawa/pawn_health", pawn=cid, action="add", hediff="Bruise", severity=1.0)
     s.shot(rect, name=name + "_after")
     recs = journal(s, t0)
     row["bursts"] = [r for r in recs if r.get("type") == "gas_burst"]
@@ -248,6 +252,7 @@ def small_list():
 
 
 planted = scene.plant() == "gas_chain_off"
+BREATH = ("Burn", "ToxGasExposure", "ToxicBuildup", "RM_SmokeInhalation", "RM_EyeSting", "RM_IgnitionSoot")
 cast = {"colonist_" + n: dict(kind="Colonist", at=(X0 + 3, z), faction="player") for n, z in LANES.items()}
 listed, list_err = small_list()
 
@@ -331,9 +336,10 @@ for name in ORDER:
         for d in b:
             if d in added:
                 added.remove(d)
-    # the shove harms nobody; a Burn is the fire's and ToxGasExposure / ToxicBuildup are the cloud's own breath (the cover
-    # colonist stands in the cloud), printed, never the shove's
-    row(added is not None and all(d in ("Burn", "ToxGasExposure", "ToxicBuildup") for d in added), "V_UNHURT " + name,
-        "hediffs added: %s (Burn is the fire's, ToxGasExposure and ToxicBuildup the cloud's)" % added)
+    # the shove harms nobody; a Burn is the fire's, ToxGasExposure / ToxicBuildup are the cloud's own breath (the cover
+    # colonist stands in the cloud), and RM_SmokeInhalation / RM_EyeSting / RM_IgnitionSoot are the fire's smoke and soot
+    # (Ignition, on the tier: both lanes read RM_EyeSting on Steve2, 2026-12-11); printed, never the shove's
+    row(added is not None and all(d in BREATH for d in added), "V_UNHURT " + name,
+        "hediffs added: %s (allowed, the fire's and the cloud's own: %s)" % (added, ", ".join(BREATH)))
 print("%s sc_gas_chain_pawn_on_cover: %d failing row(s); pictures in %s" % ("PASS" if fails == 0 else "FAIL", fails, folder))
 print(scene.judge(folder, checks=CHECKS))
