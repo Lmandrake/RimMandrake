@@ -140,20 +140,20 @@ def test_unit_state_and_scope_of():
 def test_launch_result():
     role = {"name": "r", "seat": "SEAT", "clone": "/tmp/clone", "model": "sonnet", "run_max_s": 1800}
     import tempfile
-    root = tempfile.mkdtemp(prefix="selftest_role_launch_")
-    kw = {}
+    with tempfile.TemporaryDirectory(prefix="selftest_role_launch_") as root:
+        kw = {}
 
-    def bad(argv, **k):
-        kw.update(k)
-        return cp(7, "o" * 300, "e" * 10)
-    ok, out, rec = RL.launch(role, "rm-role-r-1", "msg", root, "/usr/bin/claude", runner=bad)
-    check(ok is False and rec == {} and out.startswith("systemd-run exit 7: ") and out.endswith("o" * 300 + "e" * 10),
-          "failed systemd-run -> (False, its whole output, {}): %r" % out[-30:])
-    check(len(out.split(": ", 1)[1]) == 310, "the output is whole (310 chars, no cut)")
-    check(kw.get("capture_output") is True and kw.get("text") is True and kw.get("timeout") == 60, "launch call args %r" % kw)
-    ok, out, rec = RL.launch(role, "rm-role-r-1", "msg", root, "/usr/bin/claude", runner=lambda a, **k: cp(0))
-    check(ok is True and rec["marker"] == "rm-role-r-1" and rec["scope"] == "claude-seat-SEAT-rm-role-r-1.scope"
-          and rec["out"].endswith("rm-role-r-1.json") and rec["err"].endswith("rm-role-r-1.err"), "good launch record %r" % rec)
+        def bad(argv, **k):
+            kw.update(k)
+            return cp(7, "o" * 300, "e" * 10)
+        ok, out, rec = RL.launch(role, "rm-role-r-1", "msg", root, "/usr/bin/claude", runner=bad)
+        check(ok is False and rec == {} and out.startswith("systemd-run exit 7: ") and out.endswith("o" * 300 + "e" * 10),
+              "failed systemd-run -> (False, its whole output, {}): %r" % out[-30:])
+        check(len(out.split(": ", 1)[1]) == 310, "the output is whole (310 chars, no cut)")
+        check(kw.get("capture_output") is True and kw.get("text") is True and kw.get("timeout") == 60, "launch call args %r" % kw)
+        ok, out, rec = RL.launch(role, "rm-role-r-1", "msg", root, "/usr/bin/claude", runner=lambda a, **k: cp(0))
+        check(ok is True and rec["marker"] == "rm-role-r-1" and rec["scope"] == "claude-seat-SEAT-rm-role-r-1.scope"
+              and rec["out"].endswith("rm-role-r-1.json") and rec["err"].endswith("rm-role-r-1.err"), "good launch record %r" % rec)
 
 
 def test_launch_argv_shape():
@@ -191,7 +191,8 @@ def test_model_id():
     check(RL.model_id("opus", {"ANTHROPIC_DEFAULT_OPUS_MODEL": " claude-x[1m] "}) == "claude-x", "env id, [1m] stripped")
     home = os.environ.get("HOME")
     import tempfile
-    h = tempfile.mkdtemp(prefix="selftest_role_launch_home_")
+    home_dir = tempfile.TemporaryDirectory(prefix="selftest_role_launch_home_")
+    h = home_dir.name
     os.makedirs(os.path.join(h, ".claude"))
     with open(os.path.join(h, ".claude", "settings.json"), "w") as f:
         f.write('{"env": {"ANTHROPIC_DEFAULT_SONNET_MODEL": " from-settings "}}')
@@ -209,6 +210,8 @@ def test_model_id():
             os.environ.pop("HOME", None)
         else:
             os.environ["HOME"] = home
+
+        home_dir.cleanup()
 
 
 def test_model_id_without_home():
@@ -786,7 +789,31 @@ def test_covering_run_reads_covered_mode_model():
           "the covering run still launches with the slot's economy mode and cap")
 
 
-TESTS = (test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_launch_selftests_remove_temp_dirs():
+    import tempfile
+    import shutil
+    from unittest.mock import patch
+    import selftest_designer_chain  # initialize shared fixtures before tracking this test's directories
+    mkdtemp, created = tempfile.mkdtemp, []
+    def tracked(*a, **kw):
+        p = mkdtemp(*a, **kw)
+        if os.path.basename(p).startswith("selftest_role_launch_"):
+            created.append(p)
+        return p
+    try:
+        with patch.object(tempfile, "mkdtemp", tracked):
+            test_launch_result()
+            test_model_id()
+            test_model_id_without_home()
+        leaked = [p for p in created if os.path.exists(p)]
+        check(len(created) == 3 and not leaked,
+              "launch and model selftests remove all three temp dirs (observed %d leaks)" % len(leaked))
+    finally:
+        for p in created:
+            shutil.rmtree(p, ignore_errors=True)
+
+
+TESTS = (test_launch_selftests_remove_temp_dirs, test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
