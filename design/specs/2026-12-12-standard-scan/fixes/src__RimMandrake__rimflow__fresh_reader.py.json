@@ -1,0 +1,66 @@
+{
+  "file": "src/RimMandrake/rimflow/fresh_reader.py",
+  "findings": {
+    "historic-check-test-depends-on-live-records": {
+      "verdict": "fixed",
+      "sha": "59ee3193ed11c4cb31a61f636ec881eb612a797c",
+      "test": "src/RimMandrake/rimflow/selftest_fresh_reader.py::t_existing_reader_checks_still_work",
+      "evidence": {
+        "before": "At baseline 03b7bf7d4b, setting current_completed=True makes the original promise test fail: the check does not run holds on the fix's sha and files: 0 [].",
+        "red_first": "Before fixing the test, the selftest was run with current_completed=True and printed FAIL t_existing_reader_checks_still_work; FAILED 1 of 4.",
+        "after": "The test now isolates current_completed and checks both False (legacy holds receives the exact sha and paths) and True (sealed read skips legacy holds). An outer current_completed mock that raises on a live lookup also leaves the corrected test green.",
+        "runtime_change": "none; holds_current already implements the two correct routes"
+      }
+    },
+    "mixed-review-records-untested": {
+      "verdict": "fixed",
+      "sha": "b67a289e33890161cec6c40b835e1439e116eb32",
+      "test": "src/RimMandrake/rimflow/selftest_fresh_reader.py::t_the_check_holds_on_a_review_record",
+      "evidence": {
+        "plant": {
+          "function": "holds",
+          "replace": "for p in paths:",
+          "with": "for p in paths[:1]:"
+        },
+        "before": "The original single-path assertions passed the first-path-only mutant (SURVIVED holds).",
+        "red_first": "The new test failed on the same planted fault: mixed records ('clean', 'dirty'): expected 1, got 0.",
+        "after": "The unchanged implementation passes clean/clean, clean/dirty, clean/unreadable check, clean/unreadable flags, clean/flagged and dirty/unreadable cases, in both orders. The test checks that both paths are examined.",
+        "repeat": "python3 src/RimMandrake/rimflow/selftest_fresh_reader.py --mutants",
+        "runtime_change": "none; holds already aggregates all records and preserves unreadable precedence"
+      }
+    },
+    "earlier-findings-prohibition-untested": {
+      "verdict": "fixed",
+      "sha": "871a725d2834fd3fc1f1ee388ae7721abbea1e83",
+      "test": "src/RimMandrake/rimflow/selftest_fresh_reader.py::t_the_lane_offers_the_reader_ticket",
+      "evidence": {
+        "plant": {
+          "function": "brief_block",
+          "replace": "and do NOT read the findings, notes\nor tickets that led to it: ",
+          "with": ": "
+        },
+        "before": "Removing only the earlier-findings prohibition left the original promise assertions green (SURVIVED brief_block); the diff prohibition remained.",
+        "red_first": "The new assertion failed on that planted fault: the lane's reader brief lacks the prohibition on reading earlier findings.",
+        "after": "The actual Work brief is checked for the prohibition with case and whitespace normalized. The unmodified brief passes; the retained mutation is caught.",
+        "repeat": "python3 src/RimMandrake/rimflow/selftest_fresh_reader.py --mutants",
+        "runtime_change": "none; brief_block already carries the required prohibition"
+      }
+    }
+  },
+  "verification": {
+    "selftest": "python3 src/RimMandrake/rimflow/selftest_fresh_reader.py",
+    "selftest_reading": "ALL PASS (4)",
+    "mutants": "python3 src/RimMandrake/rimflow/selftest_fresh_reader.py --mutants",
+    "mutants_reading": "CAUGHT holds; CAUGHT brief_block; exit 0",
+    "acceptance_before": "FAIL: no fix record; 3 findings undecided",
+    "scope": "All three findings were selftest defects or missing assertions. Production fresh_reader.py and its boundary promises remain unchanged.",
+    "untested": [
+      "Live dispatch of an existing reader ticket; the command and brief routes were exercised with isolated offline fixtures."
+    ]
+  },
+  "counts": {
+    "fixed": 3,
+    "not_reproduced": 0,
+    "not_worth_it": 0
+  }
+}
