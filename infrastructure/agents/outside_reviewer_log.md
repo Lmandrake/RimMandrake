@@ -11758,3 +11758,28 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `67c30d91c -> 5df891d7d2`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 7 left of 2618 matched`: 6 reviewable files plus self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (335 BARE rows, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE publish-ejected-repair (3 files)   Sat Dec 12 14:47:21 PST 2026
+- files: src/RimMandrake/Utils/publish_ejected_repair.py, src/RimMandrake/Utils/selftest_publish_ejected_repair.py, design/specs/2026-12-12-publish-ejected-repair/boundary.md
+- result: CLEAN
+- what: Read all three files whole at `ecbfaf873a` beside `publish.py` (`restore`, `validate_ejected_repair`, `replay`, `land`, `nightly_door_list`, `full_head_tree`, `selection_tree`), `publish_job.py`, `tip_eject.py`, and `selftest_publish.py` (confirming `P.RM_ROOT` is isolated in a temp dir). Verified local commit-creation reflog provenance (`foreign-common-base`), upstream post-ejection edit check (`human-later-revert`), exact check registration + arguments + executable source checks, and post-`prepare` re-validation. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_publish_ejected_repair.py` passed (`PASS ejected-repair cases=18 worst_refusal_misses=0 limit=0` in 4.35s within `seconds: 6`), `boundary_check.py` covered 1 of 1 promise, `code_review_status.py check` read CLEAN on both `.py` files, and `style_door.py --files` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `ecbfaf873a`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE selftest_treecheck_kept (1 file)   Sat Dec 12 14:47:21 PST 2026
+- files: src/RimMandrake/Utils/selftest_treecheck_kept.py
+- result: CLEAN
+- what: Read `selftest_treecheck_kept.py` whole at `ecbfaf873a` beside `design/specs/2026-11-25-treecheck-kept-tree/boundary.md` and `publish.py` (`_on_machine_big_volume`, `kept_root`, `_machine_fresh_dir`). Verified all 17 tests (including `t_a_clone_on_the_large_volume_gets_the_machine_kept_root`) isolate env vars and temp dirs under `BASE` and restore state in `finally`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_treecheck_kept.py` passed (`RESULT: GREEN, 17 tests` in 3.20s), all 33 `MUTANTS` patterns matched `publish.py` exactly once and both large-volume mutants failed with expected `FAIL` lines (RC=1), `boundary_check.py` covered 16 of 16 promises, and `style_door.py --files` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `ecbfaf873a`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE entry-media-scope & observed-replay-resolution boundary pages (2 files)   Sat Dec 12 14:47:21 PST 2026
+- files: design/specs/2026-12-12-entry-media-scope/boundary.md, design/specs/2026-12-12-observed-replay-resolution/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole at `ecbfaf873a` beside `judge_certificate.py` (`_media_protocol_literals`, `_probe_reads_media`, `test_reads_media`), `selftest_certificate_media_entry.py`, `publish_replay_resolution.py`, and `selftest_publish_replay_resolution.py`. Verified every cited path and claim on both pages matches code and tests (including data-only protocol capture names in unmodified `unittest.TestCase` assertions and exact observed blob/mode validation on replay and retries). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_certificate_media_entry.py` passed (`Ran 8 tests in 0.512s OK`, 40 cases, 0.58s), `selftest_publish_replay_resolution.py` passed (`PASS observed-resolution cases=18 worst_lost_paths=0 limit=0`, 3.28s), `boundary_check.py` covered 1 of 1 promise on each page, and `style_door.py --files` read GREEN on both. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `ecbfaf873a` (`RESULT: 1 left of 2618 matched`, only self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
