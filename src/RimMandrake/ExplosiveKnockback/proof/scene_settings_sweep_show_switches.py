@@ -76,7 +76,9 @@ SHOW = NS + "RM_KnockbackShow"
 JOURNAL = NS + "RM_KnockbackJournal"
 SWITCHES = ("showFireAndFlash", "showScreenShake", "showAirRipple", "showCraterScars")   # RM_KnockbackMod.cs fields
 SHELL = "Shell_HighExplosive"
-STATION = (20, 20, 100, 40)
+# the stage save's map is 100 cells wide: the pads reach 70 and the throw lane 84 cells from the corner, so the station
+# starts at x 10 and is 90 wide (at (20, 20, 100, 40) 800 of its cells lay off the map: NO_CLEAN_STATION, Steve2 2026-12-11)
+STATION = (10, 20, 90, 40)
 HALF = 4                 # a pad is its centre +-4 cells: the 2.9-cell blast and our widest HE scar (7 cells) fit inside
 SETTLE = 300             # ticks after each show blast: every fleck of the show is gone in under 2 s (120 ticks)
 THROW_SETTLE = 600       # ticks after each throw: flight and landing, plus the 120-tick recovery window
