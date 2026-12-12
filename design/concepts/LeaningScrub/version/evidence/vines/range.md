@@ -33,7 +33,9 @@ Preserve real long-tick opportunities and random draws. Pools and pollution are
 independent; no pollution below cap alone does not prove output. Successful clean
 opportunities consume one lifetime budget each, even if later cleaned. Read the
 saved and loaded counter and output after reload. Shared contact/barrier and
-actual loaded description are read separately. Pool chance 0.1, radius 2 and
+actual loaded description are read separately. The Scrub master switch releases
+the size barrier through RM_LeaningScrubMod.cs Register, while the shared contact
+service stays independent. Pool chance 0.1, radius 2 and
 cap 12 originate in RM_CompProperties_Weeper; Walking step 2, growth .05, tail
 chance .5 and yield 10 originate in RM_CompProperties_Walking and its shipped def.
 Contact thresholds and doses originate in the loaded comps; common block 1.5 and

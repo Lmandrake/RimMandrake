@@ -145,7 +145,7 @@ def walking(a):
 
 def weeper(a):
     n=a['name'];active=n not in ('off','master_off','young')
-    flags(a,master=n!='master_off',enabled=n!='off',pollution_enabled=n!='pollution_off',large_blocked=True)
+    flags(a,master=n!='master_off',enabled=n!='off',pollution_enabled=n!='pollution_off',large_blocked=n!='master_off')
     need(number(a['growth']) and 0<=a['growth']<=1 and (a['growth']<.5 if n=='young' else a['growth']>=.5),'wrong growth regime')
     need(cell(a['center']) and cell(a['cleaned']),'unreadable ground coordinates')
     need(a['cap']==12 and all(type(a[k]) is int and 0<=a[k]<=a['cap'] for k in ('before','saved','loaded','after')),'invalid cumulative budget')

@@ -84,7 +84,7 @@ def fixture(kind, origin=100, shift=0):
             opportunities=[dict(tick=origin+2000,cell=[shift+1,0],in_bounds=True,walkable=True,draw=.05)],
             saved=saved,loaded=saved,reload_tick=origin+3000,after=saved,post_pools=[dict(pool,tick=origin+4000)] if active else [],
             post_opportunities=[dict(pool,tick=origin+4000)],post_pollution=[],cleaned=[shift+1,0],
-            description='Leaves venom pools and can poison nearby soil.',hazard_source='vine1',contact_damage=0 if n=='young' else 3,large_blocked=True)
+            description='Leaves venom pools and can poison nearby soil.',hazard_source='vine1',contact_damage=0 if n=='young' else 3,large_blocked=n!='master_off')
         # Before the post-reload opportunity all the remaining lifetime budget is consumed;
         # each success has an original timed pool and clean-cell pollution record.
         if pollutes:
@@ -201,6 +201,12 @@ class Instruments(unittest.TestCase):
                         spawn['at']=[v+round(d*2) for v,d in zip(spawn['from_cell'],wind)]
             self.assertEqual(C.offences('walking',arms),[],degree);cases+=1
         print(f'wind worst=0 rejected valid grid headings; limit=0; cases={cases}',flush=True)
+
+    def test_weeper_master_switch_releases_barrier(self):
+        arms=fixture('weeper')
+        self.assertEqual(C.offences('weeper',arms),[])
+        next(a for a in arms if a['name']=='master_off')['large_blocked']=True
+        self.assertTrue(C.offences('weeper',arms))
 
     def test_weeper_corruptions(self):
         for name,field,value in [('active','pools',[]),('active','loaded',0),('active','after',13),('active','description','Safe passage through this vine.'),

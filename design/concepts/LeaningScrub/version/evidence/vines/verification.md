@@ -5,7 +5,7 @@ Range and exact later live commands are in range.md and live.md beside this page
 
 `python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py` first exited 1
 before check_vines.py existed, printing `worst=3 missing instruments; limit=0;
-cases=3`. The current suite has 14 tests. Its official green output is the
+cases=3`. The current suite has 15 tests. Its official green output is the
 lossless offline_runs/selftest_vines_checks.txt.gz file beside this folder.
 The generator reads 12,870 arms, 4,279 growth-boundary arms, 72 wind headings and
 735 missing-field challenges. Exact bodies at and above 1.5, sixteen form names,
@@ -44,3 +44,22 @@ later gated pass; live.md defines one dense overlapping collection lane.
 promises covered 4 of 4. For mod files the checker prints UNREADABLE (121 unrun live bars); those files
 remain DIRTY under the standing build rule until check reads CLEAN. This batch
 makes no whole-mod CLEAN claim.
+
+The first sealed read added CLI and chain routing assertions, watched red with
+Walking incorrectly routed to Weeper, then green on the real entry points.
+The published repair is ae70d8a31bebd32014c281946d7160feb9d5ba0e. Its decision and
+repair receipt are copied beside this page as fresh-e7b097666b42492fbca6622148b98876
+JSON files. The reader withdrew a proposed bare-time equivalence requirement:
+free crossings retain ordinary plant pathCost, which can exceed bare time.
+
+A separate root probe then supplied the correct master-off Weeper barrier
+reading and was refused. master-named-red.txt.gz records the named regression
+before repair. The observer now expects the Scrub master switch to release the
+size barrier through RM_LeaningScrubMod's registered gate; the independent shared
+contact service remains on. The 15-test suite passes and its updated file has a
+recorded planted-fault red. A fresh check of this repair follows publication.
+
+The maker and its fixture were excluded from another fresh read by their existing
+FLAGGED records. fresh_reader.py holds reports those flags; the standing rule
+prohibits rereading a FLAGGED file. Their current four promise tests still read
+CLEAN. No third inspection was requested for those files.

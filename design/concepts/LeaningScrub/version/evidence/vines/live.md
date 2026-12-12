@@ -87,6 +87,8 @@ cell and observe a further successful pool opportunity: the lifetime budget must
 not reset or spend again. Keep mature contact damage attributed to the stand and young contact damage
 zero, with large-body barrier refusal and the actual loaded description in every
 arm. Young contact safety is independent of the growth-independent size barrier.
+The Scrub master-off arm releases that barrier through the registered
+modEnabled/passability gate; the separate shared contact service remains on.
 Pollution-off/capped must still produce pools; master/feature-off/young produce
 neither. Read original counter before save, saved, loaded and final, never just a
 scalar capped flag. PASS: visible pools, cumulative budget at or below 12, exact
