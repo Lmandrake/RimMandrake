@@ -15,7 +15,10 @@
     "design/specs/2026-12-12-quiet-range-map-slots/manifest.json",
     "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-quiet-range-map-slots.boundary.md.json",
     "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_range_maps.py.json",
-    "src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_range_map_core.py.json"
+    "src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_range_map_core.py.json",
+    "src/RimMandrake/Utils/northstar_driver/tool_schemas.json",
+    "src/RimMandrake/Utils/scene_modcheck.py",
+    "src/RimMandrake/LeaningScrub/colony_walk_range.py"
   ],
   "adapter_followup_paths": [
     "src/RimMandrake/LeaningScrub/weather_plain_range.py",

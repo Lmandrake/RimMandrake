@@ -228,6 +228,16 @@ class MapSlotsMixin:
         self.select_scene(scene)
         if staged.get('aux_rects'):self._claim_aux(scene,staged['aux_rects'])
         old=self._reading_maps;self._reading_maps=True
+        previous=getattr(self.s,'range_restore_scene',None)
+        def restore_scene():
+            # Internal branch reloads can select the game's original current
+            # map. Restore the saved scene before rearming or advancing it.
+            self._map_hand=None
+            self.select_scene(scene)
+            self.quiet(scene)
+        self.s.range_restore_scene=restore_scene
         try:
             with self._map_calls():return super().read(scene,staged)
-        finally:self._reading_maps=old
+        finally:
+            self._reading_maps=old
+            self.s.range_restore_scene=previous

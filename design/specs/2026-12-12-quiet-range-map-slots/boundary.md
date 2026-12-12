@@ -1,6 +1,6 @@
 # Saved quiet ranges with explicit map slots
 
-Code: `src/RimMandrake/Utils/range_maps.py`, `src/RimMandrake/Utils/scene_range.py`,
+Code: `src/RimMandrake/Utils/scene_modcheck.py`, `src/RimMandrake/LeaningScrub/colony_walk_range.py`, `src/RimMandrake/Utils/range_maps.py`, `src/RimMandrake/Utils/scene_range.py`,
 `src/RimMandrake/Utils/range_live.py`, `src/RimMandrake/Utils/range_map_driver.py`,
 `src/RimMandrake/Utils/selftest_range_maps.py`, `src/RimMandrake/Utils/selftest_static_game_state.py`,
 `src/RimMandrake/Utils/selftest_scene_range.py`,
@@ -101,3 +101,5 @@ Existing quiet-range55tests, static-state171checks, and calm-profile11checks
 plus all24fault plants pass. Actual1.7 companion compilation with the Windows
 .NET10 SDK has0warnings/errors, an own-DLL-only bundle and embedded source hash
 `f5d7edf3f29a5ffd`. This is build/protocol evidence; no live behavior is claimed.
+
+Before the internal-reload repair: vary the active scene across both original slots and every weather/temperature/time disturbance. A reader branch loading its own original save must return to that scene map, rebind original IDs, and restore all-map quiet scope and the exact active exception before any clock advance. The same policy applies to colony/home ports and RangeBridge reloads. A default one-map adapter keeps its previous reload path. This extends saved_map_identity_precedes_read and inactive_maps_keep_needs; no new promise is added.

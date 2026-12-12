@@ -32,6 +32,10 @@ class Port:
         if s._insession:s._end_hand('close',s.id);s._insession=False
         s._load({'did':[]},name,s._receipt('range.colony.reload'))
         s._settle({'did':[]},name)
+        restore=getattr(s,'range_restore_scene',None)
+        if callable(restore):
+            restore()
+            return
         s._arm({'did':[]},s.contract,s._receipt('range.colony.rearm'))
         pins=W.checked(self,'jawa/range_environment',action='arm',driver=s.id,time=True,temperature=True)
         W.require(pins.get('timePinned') is True and pins.get('temperaturePinned') is True,'range environmental pins did not re-arm')

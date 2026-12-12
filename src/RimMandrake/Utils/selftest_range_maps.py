@@ -259,6 +259,36 @@ class LiveMapProtocol(unittest.TestCase):
             return SimpleNamespace(stage=stage,read=read)
         driver.module=module
         return session,spec,driver
+    def test_adapter_reload_keeps_original_scene_and_all_map_controls(self):
+        import stage_map,sys
+        from types import SimpleNamespace
+        mod=Path(__file__).resolve().parents[1]/'LeaningScrub'
+        with patch.object(sys,'path',[str(mod)]+sys.path):
+            import colony_walk_range,scene_modcheck
+        for transport in ('colony','chain'):
+            for disturbance in ('weather','temperature','time'):
+                session,spec,driver=self.driver()
+                scene=spec['scenes'][1];scene.update(reads_needs=True,disturbs=[disturbance])
+                with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
+                    out=R.rehearse(driver,spec,'same')
+                original=driver.module
+                def read(s,data):
+                    if transport=='colony':colony_walk_range.Port(s,driver.bays['colony']['rect']).reload('branch')
+                    else:scene_modcheck.RangeBridge(s,'live').reload('branch')
+                    self.assertEqual(s.current,2,'internal reload selected a replacement map')
+                    self.assertEqual(s.hand_map,2,'internal reload kept a hand on another map')
+                    self.assertEqual(set(s.pin_ids),{1,2},'internal reload dropped inactive map pins')
+                    self.assertEqual(s.calm_scope,'1,2','internal reload dropped inactive calm scope')
+                    self.assertIn('Human1',s.held,'internal reload released inactive original needs')
+                    self.assertNotIn('Human2',s.held,'internal reload held the active needs reading')
+                    self.assertEqual(s.time_on,disturbance!='time')
+                    self.assertEqual(s.free_temperature,2 if disturbance=='temperature' else None)
+                    self.assertEqual(s.weather_except,2 if disturbance=='weather' else -1)
+                    return {'craft':dict(value='PASS',evidence='scripted internal reload only')}
+                driver.module=lambda row:SimpleNamespace(read=read)
+                driver.quiet(scene);driver.read(scene,out['staged']['colony'])
+                self.assertIsNone(getattr(session,'range_restore_scene',None),'internal reload callback leaked outside read')
+
     def test_generation_save_null_and_reads_use_original_slots(self):
         import stage_map
         session,spec,driver=self.driver()
@@ -318,6 +348,7 @@ def t_explicit_slots_preserve_single_map():
 def t_map_inputs_change_fingerprint():MapContracts().test_map_inputs_change_fingerprint()
 def t_saved_map_identity_precedes_read():
     MapContracts().test_saved_map_identity_precedes_read()
+    LiveMapProtocol().test_adapter_reload_keeps_original_scene_and_all_map_controls()
     LiveMapProtocol().test_generation_save_null_and_reads_use_original_slots()
     LiveMapProtocol().test_auxiliary_originals_are_saved_and_read_cannot_generate()
     LiveMapProtocol().test_inactive_map_interferer_is_not_hidden_by_active_map()

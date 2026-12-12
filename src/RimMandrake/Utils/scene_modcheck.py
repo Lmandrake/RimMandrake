@@ -92,6 +92,11 @@ class RangeBridge(object):
             s._insession = False
         s._load({"did": []}, save, s._receipt("range.chain.reload"))
         s._settle({"did": []}, save)
+        restore = getattr(s, "range_restore_scene", None)
+        if callable(restore):
+            restore()
+            self.reloads += 1
+            return {"success": True, "saveName": save}
         s._arm({"did": []}, s.contract, s._receipt("range.chain.rearm"))
         pins = s._look("jawa/range_environment", action="arm", driver=s.id, time=True, temperature=True)
         if pins.get("timePinned") is not True or pins.get("temperaturePinned") is not True:
