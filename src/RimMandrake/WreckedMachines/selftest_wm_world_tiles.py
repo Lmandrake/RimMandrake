@@ -36,6 +36,8 @@ class World(object):
     def __init__(self, n=120000, first_ruin=6000, ruin_every=1500, water=()):
         self.n, self.first, self.every, self.water = n, first_ruin, ruin_every, set(water)
         self.calls = []
+        self.generated_tile = None
+        self.current_tile = None
 
     def ruin(self, i):
         return i >= self.first and (i - self.first) % self.every == 0
@@ -61,6 +63,17 @@ class World(object):
                 for i in range(self.n):
                     f.write("%d,%d,%d\n" % (i, i - 1 if i else -1, i + 1 if i + 1 < self.n else -1))
             return {"success": True}
+        if tool == "jawa/world_tile_map_generate":
+            self.generated_tile = a["tile"]
+            return {"success": True}
+        if tool == "jawa/set_current_map":
+            if a["mapId"] == -1:
+                return {"success": False, "details": {"loadedMaps": [{"mapId": 1, "tile": self.generated_tile}]}}
+            assert a["mapId"] == 1
+            self.current_tile = self.generated_tile
+            return {"success": True}
+        if tool == "jawa/map_info":
+            return {"tile": self.current_tile}
         raise AssertionError("unexpected tool " + tool)
 
     def _ids(self, a):
@@ -73,6 +86,9 @@ class World(object):
 class T(object):
     def __init__(self, world):
         self.bridge_call = world
+
+    def _guard(self):
+        return True
 
 
 def t_ruins_past_the_first_page():
@@ -91,6 +107,9 @@ def t_near_tiles_nearest_first():
     ok(near[:4] == [998, 1002, 997, 1003], "the nearest land tiles without a ruin come first, water left out: %s" % near[:6])
     ok(all(abs(i - 1000) <= V.NEAR_RINGS for i in near), "no tile lies beyond NEAR_RINGS rings")
     ok(V._near_tiles(t, 1000, True) == [1010], "with ruin=True only the ruin tile within the rings: %s" % V._near_tiles(t, 1000, True))
+
+    V._gen_map(t, ruin=False, near=1000)
+    ok(w.generated_tile == 998, "the away map generates on the nearest eligible tile: %s (want 998)" % w.generated_tile)
 
 
 def main():
