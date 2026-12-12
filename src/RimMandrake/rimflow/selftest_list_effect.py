@@ -903,7 +903,7 @@ def t_closed_reads_item_states_for_a_check():
         rc = L.closed_main([a])
     finally:
         os.environ["RIMFLOW_LEDGER"] = saved
-    chk(lambda: rc != 0, "closed: an unreadable ledger never reads 0 (got %s)" % rc)
+    chk(lambda: rc == 2, "closed: an unreadable ledger is unmeasured (exit 2, got %s)" % rc)
 
 
 def t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds():
