@@ -54,6 +54,10 @@ namespace Verse
 
     public class Thing
     {
+        public ThingDef def;
+        public bool Spawned;
+        public Map Map;
+        public IntVec3 Position;
         public void Destroy() { }
     }
     public partial class Pawn : Thing

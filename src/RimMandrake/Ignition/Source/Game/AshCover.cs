@@ -1,6 +1,6 @@
 // The fallen ash as grey cover (bar ash; his words at the 0.2.0 walk, ArchBig, 2026-12-12: "the ash on the ground is so
 // sparse ... WAY more ash needs to stack up on the map and cover things"). One section layer draws the map's ash depth:
-// a quad per cell that touches ash, each corner's opacity from the four cells that meet there (RM_AshCoverLook), the
+// four triangles per cell that touches ash, with depth at the center and shared corner opacity (RM_AshCoverLook), the
 // opacity of a cell RM_AshKernel.CoverOpacity (faint at a dusting, whole at burial depth), over a powdery grey texture in
 // world space. It draws over the ground and floors and under the ash clumps, the mound, plants, things and pawns
 // (FloorEmplacement), lit by the game like the ground. It follows the depth alone, so it stays until a sweep or the rain
@@ -78,13 +78,25 @@ namespace RimMandrake.Ignition
                     sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x), (float)RM_AshCoverLook.UV(z + 1), 0f));
                     sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x + 1), (float)RM_AshCoverLook.UV(z + 1), 0f));
                     sm.uvs.Add(new Vector3((float)RM_AshCoverLook.UV(x + 1), (float)RM_AshCoverLook.UV(z), 0f));
+                    // The center follows this cell even when its neighbours keep the corners covered.
+                    sm.verts.Add(new Vector3(x + 0.5f, altitude, z + 0.5f));
+                    sm.uvs.Add(new Vector3((float)(RM_AshCoverLook.UV(x) + RM_AshCoverLook.UV(x + 1)) * 0.5f,
+                                           (float)(RM_AshCoverLook.UV(z) + RM_AshCoverLook.UV(z + 1)) * 0.5f, 0f));
                     for (int k = 0; k < 4; k++)
-                        sm.colors.Add(new Color32(255, 255, 255, (byte)Math.Round(255 * Math.Max(0.0, Math.Min(1.0, corner[k])))));
-                    sm.tris.Add(v); sm.tris.Add(v + 1); sm.tris.Add(v + 2);
-                    sm.tris.Add(v); sm.tris.Add(v + 2); sm.tris.Add(v + 3);
+                        sm.colors.Add(CoverColor(corner[k]));
+                    sm.colors.Add(CoverColor(Op(comp, depth, x, z)));
+                    for (int k = 0; k < 4; k++)
+                    {
+                        sm.tris.Add(v + k);
+                        sm.tris.Add(v + (k + 1) % 4);
+                        sm.tris.Add(v + 4);
+                    }
                 }
             if (sm.verts.Count > 0) sm.FinalizeMesh(MeshParts.All);
         }
+
+        private static Color32 CoverColor(double opacity) =>
+            new Color32(255, 255, 255, (byte)Math.Round(255 * Math.Max(0.0, Math.Min(1.0, opacity))));
 
         /// <summary>A cell's cover opacity; off the map, none.</summary>
         private static double Op(RM_IgnitionMapComponent comp, float[] depth, int x, int z) =>

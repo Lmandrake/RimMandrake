@@ -317,6 +317,13 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             encoding="utf-8",
         )
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SootReachChecks.cs.txt", folder / "SootReachChecks.cs")
+        patches = (game / "Patches.cs").read_text(encoding="utf-8")
+        start = patches.index("public static class Patch_Thing_Print_AshCoverHidesClumps")
+        end = patches.index("\n    }", start) + len("\n    }")
+        (folder / "AshClumpPrint.cs").write_text(
+            "using RimWorld; using Verse; namespace RimMandrake.Ignition {\n" + patches[start:end] + "\n}",
+            encoding="utf-8",
+        )
         ash = (game / "HeatAshSky.cs").read_text(encoding="utf-8")
         # ShowAsh, the surface reads and the world edge of RM_AshShow (AshShowWorld): the shipped game side of the drawn ash
         start = ash.index("        private void ShowAsh(int t)")

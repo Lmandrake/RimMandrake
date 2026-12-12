@@ -20,7 +20,8 @@ Each check names what it guards:
              ash/cover_under_filth_and_hides_clumps (the live look on Steve2, 2026-12-12: dark stripes along section
              borders where a neighbouring section's clumps drew under the cover; the cover's render queue lies below
              every transparent layer, and clumps hide under heavy cover with one Things redraw at the change).
-  mesh       the game layer finalizes visible cover triangles at burial depth and clears the cover after a sweep.
+  mesh       the game layer finalizes visible cover at burial depth and uncovers the center of a swept cell.
+  print      the shipped prefix permits spawned clumps under shallow cover and suppresses them under heavy cover.
   layer      the game draws the cover: a SectionLayer in Source/Game reads the map's ash depth through
              RM_AshKernel.CoverOpacity and redraws on Ignition's own map-mesh flag RM_AshCover, which a MapMeshFlagDef
              in Defs declares; AshShowWorld.CoverChanged marks that flag; the layer's file is compiled; the layer's
@@ -70,7 +71,7 @@ def check_kernel() -> None:
     ok, out = _run_csharp_harness(dotnet, "ash")
     check(ok, "kernel: the C# ash suite passes (%s)" % (out.strip().splitlines()[-1] if out.strip() else "no output"))
     check(check_game_smoke(dotnet, "ash_filth"),
-          "mesh: the game layer draws visible ash at burial depth and clears it after a sweep")
+          "mesh and print: a sweep uncovers the cell center and the print prefix hides clumps under heavy cover")
 
 
 def check_layer() -> None:

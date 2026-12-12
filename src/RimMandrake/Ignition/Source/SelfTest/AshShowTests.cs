@@ -121,6 +121,9 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(seam <= 3 * inner + n, $"the cover texture tiles: its wrap seam differs by {seam} against {inner} inside");
                 double lone = RM_AshCoverLook.CornerOpacity(1, 0, 0, 0);
                 TestRunner.AssertTrue(lone > 0.5 && lone < 1.0, $"a lone covered cell's corner fades into the bare ground ({lone:F2})");
+                TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 1, 0, 0), 1e-12, "the second cell contributes equally");
+                TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 0, 1, 0), 1e-12, "the third cell contributes equally");
+                TestRunner.AssertNear(lone, RM_AshCoverLook.CornerOpacity(0, 0, 0, 1), 1e-12, "the fourth cell contributes equally");
                 TestRunner.AssertNear(1.0, RM_AshCoverLook.CornerOpacity(1, 1, 1, 1), 1e-12, "whole cover meets whole cover");
             });
 

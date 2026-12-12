@@ -122,6 +122,8 @@ namespace RimMandrake.Ignition
             FlushAshCover();
             if (map.mapDrawer.Dirty.Contains((1, 1)) || AshClumpsHiddenAt(cell))
                 throw new Exception("A dusting of ash keeps its clumps drawn (no Things redraw).");
+            if (!Patch_Thing_Print_AshCoverHidesClumps.Prefix(dust))
+                throw new Exception("The print prefix must allow spawned ash filth under shallow cover.");
             map.mapDrawer.CoverDirty.Clear();
 
             ashDepth[index] = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
@@ -139,6 +141,8 @@ namespace RimMandrake.Ignition
                 throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
             if (!AshClumpsHiddenAt(cell) || !map.mapDrawer.Dirty.Contains((1, 1)))
                 throw new Exception("Ash deep enough for heavy cover must hide its clumps and redraw the cell's things.");
+            if (Patch_Thing_Print_AshCoverHidesClumps.Prefix(drift))
+                throw new Exception("The print prefix must suppress spawned ash filth under heavy cover.");
 
             var cover = new SectionLayer_RMAshCover(new Section(map));
             cover.Regenerate();
@@ -199,6 +203,37 @@ namespace RimMandrake.Ignition
             cover.Regenerate();
             if (cover.HasPaintedSheet("RM_IgnitionAshCover"))
                 throw new Exception("Clearing the last ash must remove the visible cover mesh.");
+
+            // Sweeping one cell inside a deep patch must expose its center while the patch still draws.
+            float deep = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
+            for (int z = swept.z - 1; z <= swept.z + 1; z++)
+                for (int x = swept.x - 1; x <= swept.x + 1; x++)
+                    ashDepth[Idx(x, z)] = deep;
+            ShowAirStep(8);
+            cover.Regenerate();
+            if (!CenterHasAlpha(cover.Mesh, swept, visible: true))
+                throw new Exception("The deep patch must cover the cell center before sweeping.");
+            ash.Sweep(ashDepth, swept.x, swept.z);
+            OnAshCleared(swept);
+            cover.Regenerate();
+            if (!CenterHasAlpha(cover.Mesh, swept, visible: false)
+                || !CenterHasAlpha(cover.Mesh, CellOf(Idx(swept.x + 1, swept.z)), visible: true))
+                throw new Exception("Sweeping inside a deep patch must uncover the cell center and leave its neighbour covered.");
+        }
+        private static bool CenterHasAlpha(LayerSubMesh mesh, IntVec3 cell, bool visible)
+        {
+            float x = cell.x + 0.5f, z = cell.z + 0.5f;
+            for (int t = 0; t < mesh.tris.Count; t += 3)
+                for (int edge = 0; edge < 3; edge++)
+                {
+                    int a = mesh.tris[t + edge], b = mesh.tris[t + (edge + 1) % 3];
+                    Vector3 va = mesh.verts[a], vb = mesh.verts[b];
+                    if (va.x == x && va.z == z)
+                        return (mesh.colors[a].a > 0) == visible;
+                    if ((va.x + vb.x) / 2 == x && (va.z + vb.z) / 2 == z)
+                        return (mesh.colors[a].a + mesh.colors[b].a > 0) == visible;
+                }
+            return false;
         }
     }
 }
@@ -328,7 +363,7 @@ namespace RimWorld
         public static bool TryMakeFilth(IntVec3 cell, Map map, ThingDef def)
         {
             if (map.Ash.TryGetValue((cell.x, cell.z), out Filth f) && !f.Destroyed) return false;
-            map.Ash[(cell.x, cell.z)] = new Filth();
+            map.Ash[(cell.x, cell.z)] = new Filth { def = def, Map = map, Position = cell, Spawned = true };
             return true;
         }
     }
