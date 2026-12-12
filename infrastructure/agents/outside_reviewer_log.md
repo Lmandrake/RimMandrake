@@ -10433,3 +10433,12 @@ Outcome: CLEAN
 - what: Read both files whole beside their boundary pages, `maturation.py`, `refusal_contract.py`, and `code_review_calibration_set.json`. Verified `boundary_check.py` (18/18 wrong-check, 8/8 check-tree-owner, 4/4 judge-calibration-folder, 11/11 keep-judge-authority) and `style_door.py` (`RESULT: GREEN`). Verified `selftest_wrong_check_fixed_in_sitting.py` (24 tests PASS, all 7 mutants caught) and `selftest_check_tree_owner.py` (`PASS 0`). For `code_review.json`, verified `brief_hash` (`5f1d88e7e0cfa462`), `status: CALIBRATED`, `stale: False`, `advisory: False`, and 35/35 `planted` match. Verified `selftest_judge_calibration.py` (`PASS`), `selftest_judge_authority.py` (`0 failure(s)`), and `selftest_calibration_rows_current.py` (`ALL PASS`). Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `1fc28ffae91` (`RESULT: 2 left of 2520 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge-calibration-repaired-check (1 file)   Fri Dec 11 22:32:26 PST 2026
+- files: infrastructure/state/judge_calibration/repaired_check.json
+- result: CLEAN
+- what: Read `repaired_check.json` whole beside `2026-12-02-look-judge-calibration/boundary.md`, its `polish.md`, `2026-12-07-keep-judge-authority/boundary.md`, `refusal_contract.py`, and `look_judge_calibration.py`. Verified valid JSON, the four narrowed `judge_beside.py` prompt roots, and exact 2/2 `planted` match. Verified `last_attempt` kept `status: CALIBRATED`, `hash: 8d6109f3af30b69c`, and `last_run` (`stale: True`, `advisory: False`). The pre-narrowing `note` polish item is already on `2026-12-02-look-judge-calibration/polish.md`. Verified `selftest_look_judge_calibration.py`, `selftest_judge_authority.py` (`0 failure(s)`), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `9c0a128f3b2` (`RESULT: 1 left of 2520 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
