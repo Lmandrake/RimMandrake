@@ -314,6 +314,14 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(maxStep <= 0.2, $"the soot has a hard edge (a step of {maxStep:F3} between neighbours): spots, not a dusting");
                 TestRunner.AssertTrue(dustShare >= 0.6, $"soot lies over {dustShare:P0} of the pawn: isolated spots, not a dusting");
                 TestRunner.AssertTrue(darkShare >= 0.15 && darkShare <= 0.6, $"the dark smears cover {darkShare:P0}: a flat coat or nothing");
+                // The judge beside the live game on Steve1 (look LOOK-Ignition-live_game-1-6a20dc, 2026-12-12): "dark smudge
+                // streaks ... but the smudging is faint at play zoom". Reading then: the overlay darkened the pawn by 0.85 x
+                // mean alpha = about 0.3 on average and 0.15 under the dusting. Soot that reads as blackened at play zoom
+                // darkens the pawn by at least 0.45 on average and at least 0.3 everywhere it lies.
+                double floorAlpha = 1.0; foreach (double x in a) floorAlpha = Math.Min(floorAlpha, x);
+                double meanDark = RM_PawnSootKernel.TintAlpha * mean, floorDark = RM_PawnSootKernel.TintAlpha * floorAlpha;
+                Console.WriteLine($"  pawn soot strength: mean darkening {meanDark:F3} (at least 0.45), lightest dusting {floorDark:F3} (at least 0.3)");
+                TestRunner.AssertTrue(meanDark >= 0.45 && floorDark >= 0.3, $"the soot darkens the pawn by {meanDark:F2} on average and {floorDark:F2} at its lightest: faint at play zoom, not blackened");
             });
             t.RunCase("soot/off_lays_none", () =>
             {

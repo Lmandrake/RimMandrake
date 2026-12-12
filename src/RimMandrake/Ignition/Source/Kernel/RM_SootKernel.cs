@@ -259,8 +259,9 @@ namespace RimMandrake.Ignition
         public const double TintAlpha = 0.85;
         /// <summary>The smudge texture's side in texels (it tiles 1.4 times across a body, as vanilla's firefoam does).</summary>
         public const int SmudgeTexSize = 128;
-        /// <summary>The dusting every texel keeps, and the share the fine grain takes off it.</summary>
-        public const double SmudgeDust = 0.18, SmudgeGrain = 0.15;
+        /// <summary>The dusting every texel keeps, and the share the fine grain takes off it. A 0.18 dusting read as faint at
+        /// play zoom beside the live game (look LOOK-Ignition-live_game-1-6a20dc, 2026-12-12).</summary>
+        public const double SmudgeDust = 0.45, SmudgeGrain = 0.15;
         private static double[] smudge;
 
         /// <summary>The smudge texture: SmudgeTexSize^2 alphas (index v * size + u) that wrap both ways. Two octaves of value
@@ -275,7 +276,7 @@ namespace RimMandrake.Ignition
                 for (int u = 0; u < n; u++)
                 {
                     double streak = (Lattice(u + v, v, 2, 6, 91) + 0.5 * Lattice(u + v, v, 4, 12, 92)) / 1.5;
-                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.26) / 0.55));
+                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.22) / 0.5));
                     double dark = SmudgeDust + (1.0 - SmudgeDust) * Smooth(t);
                     a[v * n + u] = Math.Max(0.0, Math.Min(1.0, dark * (1.0 - SmudgeGrain + SmudgeGrain * Lattice(u, v, 16, 16, 77))));
                 }
