@@ -1,0 +1,49 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "save-load",
+ "tier": "gimmesomeslack",
+ "started": "2026-12-12T08:49:28",
+ "rows": [
+  {
+   "id": "SAVE_landed_new_file_only",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "new": [
+     "GSS_REMOVAL_V2_20261212.rws"
+    ],
+    "changed": [],
+    "gone": [],
+    "size": [
+     4306180,
+     1797094170
+    ],
+    "tool": true
+   }
+  },
+  {
+   "id": "M9a_save_holds_nothing_of_ours",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "count": 2,
+    "first": [
+     "this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</descriptionFlavor>\r\n\t\t\t\t\t\t<joyFactor>1",
+     "this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</description>\r\n\t\t\t\t\t</thing>\r\n\t\t\t\t\t<thi"
+    ]
+   }
+  },
+  {
+   "id": "SAVE_load",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "loadSeconds": 3
+   }
+  }
+ ],
+ "save_mentions": [
+  "he camera past the map edge\r\nDECIDE: is this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</descriptionFlavor>\r\n\t\t\t\t\t\t<joyFactor>1",
+  "he camera past the map edge\r\nDECIDE: is this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</description>\r\n\t\t\t\t\t</thing>\r\n\t\t\t\t\t<thi"
+ ]
+}

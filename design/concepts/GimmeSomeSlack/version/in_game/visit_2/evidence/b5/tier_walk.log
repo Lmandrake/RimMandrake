@@ -1,0 +1,35 @@
+SUCCESS: Sent termination signal to the process with PID 22080.
+installed mods discovered: 139
+
+tier 'joint__gimmesomeslack_walk__flowworks_list': a joint walk of the tiers gimmesomeslack_walk, flowworks_list (design/RimMandrake/standing_rulings.md §One walk may cover several mods)
+
+    1  brrainz.harmony                              Harmony
+    2  ludeon.rimworld                              Ludeon.RimWorld
+    3  ludeon.rimworld.royalty                      Ludeon.RimWorld.Royalty
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  dubwise.dubsbadhygiene.lite                  Dubs Bad Hygiene Lite
+   10  owlchemist.cherrypicker                      Cherry Picker
+   11  oskarpotocki.vanillafactionsexpanded.core    Vanilla Expanded Framework
+   12  ray1203.simplecamerasetting                  SimpleCameraSetting
+   13  toastyman.moreritualseats                    More Ritual Seats
+   14  vanillaexpanded.vchemfuele                   Vanilla Chemfuel Expanded
+   15  void.charactereditor                         Character Editor
+   16  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   17  mandrake.rm.flowworks                        FlowWorks: Earth & Water
+   18  mandrake.rm.hugethings                       RimMandrake: Huge Things
+   19  mandrake.rm.ignition                         Ignition: Fire & Air
+   20  mandrake.rm.luminouspigment                  RimMandrake: Luminous Pigment
+   21  mandrake.rm.biomes                           RimMandrake: Baroque Biomes
+   22  mandrake.rm.patches                          RimMandrake Patches
+
+  22 mods.
+
+  backed up  -> /mnt/d/RimTest/data/modset_swaps/BENCH.b/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (22 active)
+  restore with: RM_GAME_INSTANCE=b python src/RimMandrake/Utils/modset_builder.py --restore-own BENCH
+apply rc=0
+started Steve2, pid 39532, bridge on port 5175 after 57 s; behind his windows, guard pid 36792, log D:\ClaudeWork\scratch\launch_behind\guard_20261212T092538_1361169.jsonl; log route: Logs -> /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs; Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a again; its log opened after 1 s; list md5 e15841b4 (22 mods, mtime 2026-12-12 09:25:35 PST) = tier joint__gimmesomeslack_walk__flowworks_list, written by BENCH at 09:25 PST

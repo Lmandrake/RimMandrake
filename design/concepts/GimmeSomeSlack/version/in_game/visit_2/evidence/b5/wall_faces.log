@@ -1,0 +1,2 @@
+{"verdict": "SUCCESS", "diffs": {"1": 6.49, "3": 15.22}}
+[bridge split] 1.5 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 1.0 / outside calls 0.5 s

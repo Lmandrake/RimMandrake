@@ -1,0 +1,29 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "removal-check",
+ "started": "2026-12-12T09:20:05",
+ "rows": [
+  {
+   "id": "M9_remove_mod_clean",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "running": 10,
+    "loadSeconds": 5,
+    "errorsNamingMod": [],
+    "playerLogLinesNamingMod": [],
+    "playerLogErrorLines": [],
+    "otherErrors": [
+     "Exception spawning loaded thing null: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref A086AC3F]\n   at Verse.Map.Final",
+     "Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 552303EF]\n   at Verse.Thing.ExposeData(",
+     "Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 552303EF]\n   at Verse.Thing.ExposeData(",
+     "Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 4DF8E17B]\n   at Verse.Thing.ExposeData(",
+     "Exception registering Verse.Building Verse.Building in loaded object directory with unique thing ID -1: System.ArgumentException: An item with the same key has ",
+     "Exception registering Verse.Building Verse.Building in loaded object directory with unique load ID [excepted]: System.NullReferenceException: Object reference n"
+    ],
+    "newWarnings": 27,
+    "conduitStillThere": 3
+   }
+  }
+ ]
+}

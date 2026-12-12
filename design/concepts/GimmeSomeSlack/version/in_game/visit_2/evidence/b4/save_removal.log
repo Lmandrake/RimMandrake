@@ -1,0 +1,5 @@
+SAVE_landed_new_file_only    PASS      {'new': ['GSS_REMOVAL_V2_20261212.rws'], 'changed': [], 'gone': [], 'size': (4306180, 1797094170), 'tool': True}
+M9a_save_holds_nothing_of_ours FAIL      {'count': 2, 'first': ['this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</descriptionFlavor>\r\n\t\t\t\t\t\t<joyFactor>1', 'this fault there? anything drawn in the black past the edge; a red error naming GimmeSomeSlack\r\n\r\nKey sheet: station 18.</description>\r\n\t\t\t\t\t</thing>\r\n\t\t\t\t\t<thi']}
+SAVE_load                    PASS      {'loadSeconds': 3}
+save-load: 3 rows, 1 not PASS -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b4\save_removal.json
+[bridge split] 7.8 s wall: load 0.5 / ticks 0.2 / reads 0.3 / other 0.3 / outside calls 6.5 s

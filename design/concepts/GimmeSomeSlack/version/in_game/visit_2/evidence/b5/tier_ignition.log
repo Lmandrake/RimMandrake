@@ -1,0 +1,30 @@
+SUCCESS: Sent termination signal to the process with PID 31260.
+installed mods discovered: 139
+
+tier 'joint__gimmesomeslack_walk__mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor': a joint walk of the tiers gimmesomeslack_walk, mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor (design/RimMandrake/standing_rulings.md §One walk may cover several mods)
+
+    1  brrainz.harmony                              Harmony
+    2  ludeon.rimworld                              Ludeon.RimWorld
+    3  ludeon.rimworld.royalty                      Ludeon.RimWorld.Royalty
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  owlchemist.cherrypicker                      Cherry Picker
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+   11  void.charactereditor                         Character Editor
+   12  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   13  mandrake.rm.flowworks                        FlowWorks: Earth & Water
+   14  mandrake.rm.hugethings                       RimMandrake: Huge Things
+   15  mandrake.rm.ignition                         Ignition: Fire & Air
+   16  mandrake.rm.luminouspigment                  RimMandrake: Luminous Pigment
+   17  mandrake.rm.biomes                           RimMandrake: Baroque Biomes
+
+  17 mods.
+
+  backed up  -> /mnt/d/RimTest/data/modset_swaps/BENCH.b/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (17 active)
+  restore with: RM_GAME_INSTANCE=b python src/RimMandrake/Utils/modset_builder.py --restore-own BENCH
+apply rc=0
+started Steve2, pid 22080, bridge on port 5175 after 74 s; behind his windows, guard pid 13892, log D:\ClaudeWork\scratch\launch_behind\guard_20261212T092255_1346251.jsonl; log route: Logs -> /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs; Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a again; its log opened after 1 s; list md5 953c3f9a (17 mods, mtime 2026-12-12 09:22:48 PST) = tier joint__gimmesomeslack_walk__mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor, written by BENCH at 09:22 PST

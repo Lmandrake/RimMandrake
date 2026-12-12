@@ -1,0 +1,147 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "ignition_wind",
+ "script": "validation_aerial.py --ignition-wind",
+ "rows": [
+  {
+   "id": "IW1_ignition_bridge_bound",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "ignitionwind": {
+     "success": true,
+     "cmd": "ignitionwind",
+     "available": true,
+     "ignitionLawAvailable": true,
+     "vx": 0.391,
+     "vz": -0.0533,
+     "calm": false,
+     "lastSpanLean": -0.0412,
+     "_probeSerial": 8
+    }
+   }
+  },
+  {
+   "id": "IW1_lean_follows_ignition_bearing",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "dir": [
+     2,
+     11
+    ],
+    "owner": [
+     92,
+     180
+    ],
+    "reads": {
+     "bearing30": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": 2.5981,
+      "vz": 1.5,
+      "calm": false,
+      "lastSpanLean": -0.6765,
+      "_probeSerial": 9,
+      "_dt": 600,
+      "cross": -2.287864256130595
+     },
+     "calm": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": 0,
+      "vz": 0,
+      "calm": true,
+      "lastSpanLean": 0,
+      "_probeSerial": 10,
+      "_dt": 2200,
+      "cross": 0.0
+     },
+     "bearing130": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": -1.9284,
+      "vz": 2.2981,
+      "calm": false,
+      "lastSpanLean": 0.6863,
+      "_probeSerial": 11,
+      "_dt": 1200,
+      "cross": 2.3083913601640424
+     }
+    },
+    "why": null
+   }
+  },
+  {
+   "id": "IW1_calm_hangs_still",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "dir": [
+     2,
+     11
+    ],
+    "owner": [
+     92,
+     180
+    ],
+    "reads": {
+     "bearing30": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": 2.5981,
+      "vz": 1.5,
+      "calm": false,
+      "lastSpanLean": -0.6765,
+      "_probeSerial": 9,
+      "_dt": 600,
+      "cross": -2.287864256130595
+     },
+     "calm": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": 0,
+      "vz": 0,
+      "calm": true,
+      "lastSpanLean": 0,
+      "_probeSerial": 10,
+      "_dt": 2200,
+      "cross": 0.0
+     },
+     "bearing130": {
+      "success": true,
+      "cmd": "spanlean",
+      "available": true,
+      "ignitionLawAvailable": true,
+      "vx": -1.9284,
+      "vz": 2.2981,
+      "calm": false,
+      "lastSpanLean": 0.6863,
+      "_probeSerial": 11,
+      "_dt": 1200,
+      "cross": 2.3083913601640424
+     }
+    }
+   }
+  },
+  {
+   "id": "IW1_no_log_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": 0
+   }
+  }
+ ],
+ "started": "2026-12-12T09:25:00"
+}

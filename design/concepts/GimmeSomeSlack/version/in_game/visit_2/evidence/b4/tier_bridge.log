@@ -1,0 +1,23 @@
+SUCCESS: Sent termination signal to the process with PID 35060.
+installed mods discovered: 139
+
+tier 'bridge': Prove RimBridge connects and debug actions fire, with nothing else that could explain a failure.
+
+    1  brrainz.harmony                              Harmony
+    2  ludeon.rimworld                              Ludeon.RimWorld
+    3  ludeon.rimworld.royalty                      Ludeon.RimWorld.Royalty
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  owlchemist.cherrypicker                      Cherry Picker
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+
+  10 mods.
+
+  backed up  -> /mnt/d/RimTest/data/modset_swaps/BENCH.b/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (10 active)
+  restore with: RM_GAME_INSTANCE=b python src/RimMandrake/Utils/modset_builder.py --restore-own BENCH
+apply rc=0
+started Steve2, pid 31260, bridge on port 5175 after 35 s; behind his windows, guard pid 34824, log D:\ClaudeWork\scratch\launch_behind\guard_20261212T091908_1323585.jsonl; log route: Logs -> /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs; Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a again; its log opened after 1 s; list md5 f0d1f6d1 (10 mods, mtime 2026-12-12 09:19:05 PST) = tier bridge, written by BENCH at 09:19 PST

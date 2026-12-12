@@ -1,0 +1,26 @@
+SUCCESS: Sent termination signal to the process with PID 26524.
+installed mods discovered: 139
+
+tier 'flowworks': FLOWWORKS_NORTHSTAR trial (FlowWorks_trial_plan.md 3.1): FlowWorks alone with the bridge -- canals, the depth/fill primitive, liquid stock, superdeep pits. All five DLCs and Harmony resolve automatically. REFUSES if the stale mandrake.rm.pits (22/22 defName collision) or a terrain donor (Alpha Biomes, ManyWaters) is in the closure, so a slime/tar terrain cannot come from a donor.
+
+    1  brrainz.harmony                              Harmony
+    2  ludeon.rimworld                              Ludeon.RimWorld
+    3  ludeon.rimworld.royalty                      Ludeon.RimWorld.Royalty
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  owlchemist.cherrypicker                      Cherry Picker
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+   11  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   12  mandrake.rm.flowworks                        FlowWorks: Earth & Water
+   13  mandrake.rm.patches                          RimMandrake Patches
+
+  13 mods.
+
+  backed up  -> /mnt/d/RimTest/data/modset_swaps/BENCH.b/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (13 active)
+  restore with: RM_GAME_INSTANCE=b python src/RimMandrake/Utils/modset_builder.py --restore-own BENCH
+apply rc=0
+started Steve2, pid 35060, bridge on port 5175 after 29 s; behind his windows, guard pid 35244, log D:\ClaudeWork\scratch\launch_behind\guard_20261212T091715_1299510.jsonl; log route: Logs -> /mnt/d/ClaudeWork/rimmandrake/instances/b/Logs; Logs -> /mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a again; its log opened after 1 s; list md5 ee994700 (13 mods, mtime 2026-12-12 09:17:13 PST) = tier flowworks, written by BENCH at 09:17 PST
