@@ -80,3 +80,26 @@ Next (in order):
 Each WM validation.py commit makes the certificate stale; the dispatch's zero-token rerun restamps it (a hand rerun of
 the same stamps conflicted with it twice: let the dispatch do it, then read `report_cards.py live-gate`).
 Members not started: Ignition, FlowWorks, Pyrelands, GimmeSomeSlack, Graffiti; DirectSun by another run.
+
+## Restart 4 (2026-12-12 15:22-15:50 PST), offline only: both games held
+
+Landed: 056a905f70 (MOD fault fixed: the Kludged and Refurbished level of each of the 17 processing lines now holds
+CompProperties_Breakdownable; onboard.py derive() stamps it; tests red first: selftest_wm_breakdownable.py 34 of 34 levels,
+Source/selftest_onboard.py 0 comps; the stamped smelter still equals the shipped smelter field by field; not yet seen live),
+ce957927915e (selftest_wm_home_cell.py: offline test of the caravan's home cell `_home_cells_near`, five planted faults red).
+Fresh read of 7bbff6bf62: ENDED (reader Gemini; one TEST GAP in selftest_wm_range.py, repaired by the reader in 730ec0e87a;
+selftest_wm_range 16/16 after the repair).
+
+Not done, test-2 evidence "you lack the access": ArchBig held by BENCH (embers look, since 15:25 PST), ArchSmall held by
+CODEX_FLOWWORKS_CARD (since 09:06 PST), SteveDesktop closed to new work by the user. Looked twice (15:30, 15:45 PST).
+The rehearsal is UNRUN in this restart. Its command: `python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game <free-game> --speed Ultrafast`
+(scratch/wm_port3/take_first_free.sh sets the tier, companion and mods). The two saves of from_saves_of_play need a game too:
+`wm_whole_journey_start` (WHOLE_START_SAVE, validation.py `_whole_start`: made by play at the first visit, nothing placed by hand)
+and `RM_WM_OLD_SAVE_BEFORE_THE_MOD` (chain make_old_save: `python3 src/RimMandrake/Utils/modset_builder.py --tier
+wreckedmachines_old_save_maker --apply`, restart the game, `MODCHECK_KEEP_MODLIST=1 python.exe
+src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines --chains make_old_save`).
+The range fingerprint is stale (Defs changed by 056a905f70): the next rehearsal rebuilds the range.
+
+Next, in order, once a game is free: (1) deploy WM to the game, rehearse; (2) read the caravan home cell, sc_all_switches_off
+(finish_all), sc_repair_needs_ground, sc_repair_cancelled, and sc_marks_agree (the Kludged smelter should now break down: the
+comp_set Breakdownable call finds the comp); (3) make the two saves; (4) rehearse again until check reads other than REFUSED.
