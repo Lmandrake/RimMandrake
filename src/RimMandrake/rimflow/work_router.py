@@ -465,7 +465,7 @@ def _gemini_desktop_max_live():
     return CS.setting("ticket_lane.gemini_desktop_max_live")
 
 
-def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False):
+def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, state=...):
     import machine_line as ML
     from gemini_lane import WORK_DESKTOP, desktop_room
     from test_process import under_test
@@ -590,7 +590,7 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False):
     # Each machine's Gemini slots, as the lane counts them (codex_lane.plan): a sent Gemini job holds a slot of the
     # machine it runs on. Archmagi's sign-in and load alone said "room" while its 4 slots were full (2026-12-07).
     import control_settings as CS
-    lane = read_value(errors, "Codex lane", CL.saved_status)
+    lane = read_value(errors, "Codex lane", CL.saved_status) if state is ... else state
     if lane is not None:
         landed = read_value(errors, "Work Desktop landed jobs", CL.desktop_landed)
         if landed is None:      # unread: its cause is in errors, and every sent job counts against its machine
@@ -2244,7 +2244,7 @@ def collect(*, scope="page"):
     dispatch = read_value(errors, "Claude lane", LD.saved_status)
     state = read_value(errors, "Codex lane", CL.saved_status)
     cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
-    machines = machines_of(dispatch, cfg, frame, policy, now, errors)
+    machines = machines_of(dispatch, cfg, frame, policy, now, errors, state=state)
     cl_state = read_value(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
     world = read_value(errors, "Ticket ledger (checkout)", given_world) if scope != "start" else None    # the lane's own World, when it passed one
     if world is None and scope != "start":

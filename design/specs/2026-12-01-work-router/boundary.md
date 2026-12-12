@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **collection_shares_one_codex_lane_reading.** Account and machine projection use the same Codex lane snapshot, including a failed read. Standalone machine projection reads the lane once when no snapshot was supplied.
+
 - **page_evaluates_its_plan_once.** A page cycle renders and records the same single plan evaluation.
 
 - **plan_history_keeps_needed_rows_and_joins_once.** The plan log keeps today’s samples and the longer window needed by runs in the snapshot, plus the latest earlier row for each open or observed ticket. Agreement consumes sorted samples once and keeps every launch category.

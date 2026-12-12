@@ -1657,8 +1657,19 @@ def t_page_evaluates_its_plan_once():
         check.assertEqual(planner.call_count, 1)
 
 
+def t_collection_shares_one_codex_lane_reading():
+    with fixture_collection() as reads:
+        s = R.collect()
+        check.assertIn("Codex", s["lanes"])
+        check.assertEqual(reads[R.CL, "saved_status"].call_count, 1)
+    with fixture_collection() as reads:
+        R.machines_of({}, {}, {}, None, NOW, {})
+        reads[R.CL, "saved_status"].assert_called_once()
+
+
 def main():
     tests = (
+        t_collection_shares_one_codex_lane_reading,
         t_page_evaluates_its_plan_once,
         t_plan_history_keeps_needed_rows_and_joins_once,
         t_judge_moves_only_for_a_measured_load_line,
