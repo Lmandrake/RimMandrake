@@ -259,7 +259,7 @@ namespace RimMandrake.CreatureBehaviors
             int lastIdx = -1;
             for (int s = 1; s <= steps; s++)
             {
-                float t = s * 0.5f;
+                float t = Math.Min(s * 0.5f, length);
                 // Round the OFFSET from the caster, halves away from zero: the lee is the same at every column and
                 // row and in every direction. Rounding the absolute cell (Math.Round, halves to even) made the first
                 // half step fall back on an even caster's own cell, so a wall at an even column threw a shorter lee,

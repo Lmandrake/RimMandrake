@@ -372,9 +372,9 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			if (plantRecomputeRequested && now - lastRecomputeTick >= PlantRecomputeMinTicks)
 			{
-				recomputeRequested = true;
+				Recompute();
 			}
-			if (spreadActive)
+			else if (spreadActive)
 			{
 				StepSpreadRecompute();
 			}
@@ -929,7 +929,6 @@ namespace RimMandrake.CreatureBehaviors
 				workCanopyOwner = new int[n];
 			}
 			recomputeRequested = false;
-			plantRecomputeRequested = false;
 			lastSettingsKey = SettingsKey();
 			System.Array.Clear(workCastShade, 0, n);
 			System.Array.Clear(workCanopyShade, 0, n);
@@ -1006,7 +1005,11 @@ namespace RimMandrake.CreatureBehaviors
 			renderedCrowns.Clear();
 			renderedCrowns.AddRange(workRenderedCrowns);
 			workRenderedCrowns.Clear();
-			lastRecomputeTick = Find.TickManager?.TicksGame ?? 0;
+			// A slice may have scanned a tree before it despawned. Keep the pending request's deadline.
+			if (!plantRecomputeRequested)
+			{
+				lastRecomputeTick = Find.TickManager?.TicksGame ?? 0;
+			}
 			FinishRecompute(width, height, n);
 		}
 

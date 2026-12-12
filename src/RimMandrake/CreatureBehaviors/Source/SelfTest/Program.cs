@@ -677,6 +677,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     if (LeeShadeBehindWall(14f, k) >= 0.6f) cells = k;
                 }
                 Assert(cells >= 3 && cells <= 5, "the lee at E 14 is " + cells + " cells for a height-1 wall, want about 4");
+                Assert(LeeShadeBehindWall(14f, 5) == 0f, "the lee at E 14 reaches the fifth cell past its geometric tip");
                 Assert(LeeShadeBehindWall(45f, 2) == 0f || LeeShadeBehindWall(14f, 2) > LeeShadeBehindWall(45f, 2), "shade does not grow as the sun drops");
                 // Blind look LOOK-DirectSun-blind_round-1 (inv_wall_lee, solid_things_cast_lee): the same wall under the
                 // same sun throws the same lee wherever it stands. It once depended on whether the wall's column or row

@@ -251,6 +251,12 @@ def check_settings(root, rows, fails):
 
 WIRING = [
     ("RM_MapComponent_ShadeGrid.cs", r"CastCrownOf\(tree, width, height\)", "Recompute casts each tree's crown"),
+    ("RM_MapComponent_ShadeGrid.cs",
+     r"private void StepSpreadRecompute\(\)[\s\S]*?CastCrownInto\(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns\);",
+     "the periodic sweep casts crowns and their owners into the staging buffers"),
+    ("RM_MapComponent_ShadeGrid.cs",
+     r"if \(plantRecomputeRequested && now - lastRecomputeTick >= PlantRecomputeMinTicks\)\s*\{\s*Recompute\(\);\s*\}\s*else if \(spreadActive\)",
+     "a due plant request publishes immediately, even during a periodic sweep"),
     ("RM_MapComponent_ShadeGrid.cs", r"RM_SunHeatMath\.CastCrown\(canopyShade,", "the crown goes through RM_SunHeatMath.CastCrown"),
     ("RM_MapComponent_ShadeGrid.cs", r"if \(canopyShade\[k\] > castShade\[k\]\)", "the crowns fold into the cast layer"),
     ("RM_MapComponent_ShadeGrid.cs", r"DrawnSize\(drawX, p\.visualSizeRange\.min, p\.visualSizeRange\.max, plant\.Growth\)",
@@ -372,6 +378,9 @@ PLANTS = [
     ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs", "public static bool canopyGroundTint = true;",
      "public static bool canopyGroundTint = false;"),
     ("wiring", CB + "/Source/RM_MapComponent_ShadeGrid.cs", "CastCrownOf(tree, width, height);", "// crowns not cast"),
+    ("wiring", CB + "/Source/RM_MapComponent_ShadeGrid.cs",
+     "CastCrownInto(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns);",
+     "// periodic crowns not cast"),
     # The veluthar flagged too (a second species draws), and the tint stacking on the drawn shadow.
     ("drawn_shadow", GIANTS_XML, "<crownRadiusFactor>0.95</crownRadiusFactor>\n          <crownHeightFactor>0.78</crownHeightFactor>",
      "<crownRadiusFactor>0.95</crownRadiusFactor>\n          <crownHeightFactor>0.78</crownHeightFactor>\n          <renderedShadow>true</renderedShadow>"),
