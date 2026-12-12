@@ -1021,7 +1021,19 @@ def mod_list_relation(root, mod):
     sys.path.insert(0, UTILS) if UTILS not in sys.path else None
     import small_list as SL
 
-    @cache
+    def read_once(read):
+        @cache
+        def outcome():
+            try:
+                return read(), None
+            except (OSError, ValueError, KeyError, TypeError, SL.CouldNotLook) as e:
+                if could_not_look(e):
+                    raise
+                # Keep the failed reading, without retaining exception tracebacks for every check.
+                return None, str(e)
+        return outcome
+
+    @read_once
     def scenes():
         path = os.path.join(root, "design", "concepts", mod, "scenes.json")
         if not os.path.exists(path):        # a mod with no scenes file names no scene reads
@@ -1029,7 +1041,7 @@ def mod_list_relation(root, mod):
         with open(path, encoding="utf-8") as f:
             return {s["id"]: s for s in json.load(f)["scenes"]}
 
-    @cache
+    @read_once
     def common():
         folder = SL.mod_dir(root, mod)
         pid = _first_package_id(os.path.join(folder, "About", "About.xml"))
@@ -1065,12 +1077,18 @@ def mod_list_relation(root, mod):
         if not (left or joined):
             return False, "the mod list order differs: %s" % _first_diff(old, new)
         try:
-            scene = scenes().get(test, {})
+            scene_map, error = scenes()
+            if error is not None:
+                return False, "the mod read list cannot be read: %s" % error
+            scene = scene_map.get(test, {})
             lists = [s["mods"] for s in (spec, scene) if "mods" in s]
             if any(not isinstance(xs, list) or any(not isinstance(p, str) or not norm_pid(p) for p in xs)
                    for xs in lists):
                 return False, "the check or scene's mod read list cannot be read"
-            reads = common() | {norm_pid(p) for xs in lists for p in xs}
+            shared, error = common()
+            if error is not None:
+                return False, "the mod read list cannot be read: %s" % error
+            reads = shared | {norm_pid(p) for xs in lists for p in xs}
         except (OSError, ValueError, KeyError, TypeError, SL.CouldNotLook) as e:
             if could_not_look(e):
                 raise

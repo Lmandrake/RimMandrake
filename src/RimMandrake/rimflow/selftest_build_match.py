@@ -932,6 +932,40 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_mod_list_failure_read_once():
+    sys.path.insert(0, B.UTILS)
+    import small_list as SL
+    with tempfile.TemporaryDirectory() as root:
+        folder = os.path.join(root, "src", "RimMandrake", "ListMod")
+        write(os.path.join(folder, "About", "About.xml"), ABOUT % "test.listmod")
+        write(os.path.join(folder, "Patches", "target.xml"),
+              '<Patch><Operation Class="PatchOperationFindMod"><mods><li>Missing Target</li></mods></Operation></Patch>')
+        with patch.object(SL, "needs", wraps=SL.needs) as needs, patch.object(SL, "scan", return_value={}) as scan:
+            compare = B.mod_list_relation(root, "ListMod")
+            results = [compare(t, {}, ["core"], ["core", "unrelated"]) for t in ("a", "b", "c")]
+            check(all(not ok and "Missing Target".lower() in why.lower() for ok, why in results) and
+                  len(set(results)) == 1, "all checks preserve the same unreadable patch-target refusal")
+            check(needs.call_count == scan.call_count == 1,
+                  "three checks share one failed needs/installed scan (%d, %d)" % (needs.call_count, scan.call_count))
+            check(compare("clean", {}, ["core"], ["core"])[0], "an equal list still counts beside failed reads")
+        scenes = os.path.join(root, "design", "concepts", "ListMod", "scenes.json")
+        write(scenes, "{broken")
+        with patch.object(B.json, "load", wraps=B.json.load) as loads:
+            compare = B.mod_list_relation(root, "ListMod")
+            results = [compare(t, {}, ["core"], ["core", "unrelated"]) for t in ("a", "b", "c")]
+        check(all(not ok and "cannot be read" in why for ok, why in results) and loads.call_count == 1,
+              "three checks share one failed scenes JSON read (%d)" % loads.call_count)
+        with patch.object(SL, "needs", side_effect=OSError(errno.ENOMEM, "memory")):
+            os.unlink(scenes)
+            compare = B.mod_list_relation(root, "ListMod")
+            try:
+                compare("a", {}, ["core"], ["core", "unrelated"])
+            except OSError as e:
+                check(e.errno == errno.ENOMEM, "kernel memory failure still propagates as could not look")
+            else:
+                check(False, "kernel memory failure still propagates as could not look")
+
+
 def t_visit_rows_read_early_once():
     import maturation as M
     import conductor_assert as CA
@@ -1113,6 +1147,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()
         t_list_mate_relation_is_lazy()
         t_planned_list_uses_other_install()
