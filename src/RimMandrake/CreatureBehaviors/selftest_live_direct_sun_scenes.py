@@ -527,6 +527,39 @@ def wrong_canopy_species_fails():
         assert rc == expected, output.getvalue()
 
 
+class Forge:
+    """A Forge whose air heat follows its setting only at the sync tick (RM_MapComponent_AirHeat: TicksGame % 2500 ==
+    41) and whose outdoor air follows 120 ticks later, on a clock that stops `over` ticks past each advance's aim (the
+    quiet range's scene.py run stops on "tick >= start + n")."""
+    def __init__(self, over):
+        self.over, self.t, self.on, self.cond, self.since = over, 2500 * 40 + 7, True, True, -10 ** 6
+
+    def call(self, tool, **kw):
+        if tool == "jawa/mod_settings_fields":
+            if kw.get("setField"): self.on = kw["setValue"] == "true"; return {"success": True}
+            return {"success": True, "values": {"airHeatEnabled": "True", "airHeatC": "15"}}
+        if tool == "jawa/static_call": return {"success": True, "result": "1.0"}
+        if tool == "jawa/read_paths": return {"values": [{"state": "ok", "v": self.t}]}
+        if tool == "jawa/map_info": return {"mapId": 7}
+        if tool == "jawa/safe_advance":
+            n = kw["ticks"] + self.over
+            for _ in range(n):
+                self.t += 1
+                if self.t % 2500 == 41 and self.cond != self.on: self.cond, self.since = self.on, self.t
+            return {"success": True, "executed": n, "state": "done"}
+        if tool == "jawa/cell_temperature":
+            heat = self.cond if self.t - self.since >= 120 else (not self.cond)
+            return {"outdoorTemp": 30.0 + (15.0 if heat else 0.0)}
+        if tool == "jawa/shadegrid_read": return {"cells": [{"x": 5, "z": 5, "exposure": 1.0}]}
+        raise AssertionError(tool)
+
+
+def air_heat_waits_from_the_tick_it_reads():
+    for over in (0, 5):
+        row = A.air_heat_row(Forge(over), (5, 5))
+        assert row["verdict"] == "PASS", "a clock that stops %d tick(s) late: %s" % (over, row)
+
+
 def advance_goes_on_after_a_part():
     """A part of an advance that ran ticks goes on, whatever its state reads; a part that runs none stops the scene
     (scene_mountain_band_drawn, visit 1, Steve2 2026-12-11: 420 of 4200 ticks, the state a dict of the game's state)."""
@@ -584,7 +617,8 @@ KNOWN_OPEN = {}
 
 def main():
     bad = []
-    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
+    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
+                  air_heat_waits_from_the_tick_it_reads):
         try:
             check()
         except AssertionError as e:

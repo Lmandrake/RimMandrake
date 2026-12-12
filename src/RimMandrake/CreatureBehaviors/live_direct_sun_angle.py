@@ -486,8 +486,17 @@ def air_heat_row(s, open_c):
         call(s, "jawa/mod_settings_fields", typeName=fs, setField="airHeatEnabled", setValue="false")
         static(s, "RimMandrake.TheForge.RM_TheForgeAirHeatApplier", "Apply")
         # the condition ends at the sync (tick % 2500 == 41); MapTemperature's outdoor value follows within 120 ticks
-        # (measured 2026-11-26: 34.15 -> 34.15 two ticks after the sync, 19.22 at +120)
-        advance(s, 2 + OUTDOOR_LAG)
+        # (measured 2026-11-26: 34.15 -> 34.15 two ticks after the sync, 19.22 at +120). The wait counts from the tick
+        # read now, not from the tick the advance above aimed at: the quiet range's clock (scene.py run, "tick >= start
+        # + n") can stop past its aim, past the sync, and the air heat then read unchanged 122 ticks later (DirectSun
+        # rehearsal on ArchBig 2026-12-12: fell -0.08 C; the same chain off the range read PASS). On an exact clock the
+        # wait is the same 122 ticks as before.
+        t_off = tick(s)
+        if t_off is None:
+            return {"verdict": "UNMEASURED", "why": "cannot read the tick before the air heat went off"}
+        wait = ((41 - t_off) % SYNC or SYNC) + 1 + OUTDOOR_LAG
+        advance(s, wait)
+        t_read = tick(s)
         off = call(s, "jawa/cell_temperature", cell="%d,%d" % open_c)
         g_off, c_off = shade(s, [open_c])
         # outdoorTemp, not temperature: the cell's 'temperature' is its room's value, which lags the outdoor one
@@ -496,8 +505,8 @@ def air_heat_row(s, open_c):
             return {"verdict": "UNMEASURED", "why": "cell_temperature gave no temperature: %s" % json.dumps(on)[:200]}
         drop = float(ton) - float(toff)
         if abs(drop - offset) > 0.5:
-            fails.append("outdoor temperature fell %.2f C in %d ticks when the air heat went off; its offset is %.2f C" % (
-                drop, 2 + OUTDOOR_LAG, offset))
+            fails.append("outdoor temperature fell %.2f C in %s ticks (tick %s to %s) when the air heat went off; its "
+                         "offset is %.2f C" % (drop, (t_read - t_off) if t_read is not None else "?", t_off, t_read, offset))
         e_on, e_off = (c_on.get(open_c) or {}).get("exposure"), (c_off.get(open_c) or {}).get("exposure")
         if e_on is None or e_off is None or abs(e_on - e_off) > TOL:
             fails.append("the open cell's Direct Sun exposure moved with the air heat: %s -> %s" % (e_on, e_off))
