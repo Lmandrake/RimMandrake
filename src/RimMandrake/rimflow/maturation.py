@@ -4062,6 +4062,11 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
     far = _far_game(game)
     if far:     # another machine's game: the run starts there and drives its game by its letter there
         env = dict(env, RM_GAME_INSTANCE=far[1])
+    unresumed = None
+    if far and session:
+        # a holder session is a transcript of this machine, and detached_helper refuses --resume beside --host: the
+        # driver starts on its game's machine fresh from the packet (RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_SIX)
+        unresumed, session = session, None
     if not isinstance(budget_usd, (int, float)) or isinstance(budget_usd, bool) or budget_usd <= 0:
         return 2, "REFUSED: a spend cap is required (--budget-usd > 0); there is no default", None
     if not item:
@@ -4165,6 +4170,10 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
     if session:
         text = (judge_resumed_text(f, session) if f.get("stage") == "blind_challenge" else
                 resumed_text(mod, session)) + "\n" + text
+    if unresumed:
+        text = ("**You start fresh on %s's game machine, from the packet:** the holder session %s is a transcript of the "
+                "machine that launched you, so it is not resumed. The ledger packet is your memory.\n\n" % (
+                    mod, unresumed)) + text
     if far and f.get("stage") == "in_game":
         if host and host.strip().lower() != far[0]:
             return 2, "REFUSED: an in-game visit on %s starts on its machine %s, never on %s" % (

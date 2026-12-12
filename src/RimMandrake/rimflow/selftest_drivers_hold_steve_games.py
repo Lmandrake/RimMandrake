@@ -104,6 +104,33 @@ def t_the_launch_starts_the_driver_on_its_steve_game():
             and "game-repair Pyrelands --game Steve2" in brief)
 
 
+def t_a_held_session_never_goes_to_steve():
+    """RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_SIX: GimmeSomeSlack's visit driver went to a SteveDesktop
+    game with its holder session to resume, and detached_helper refused "--resume ... cannot run with --host
+    stevedesktop" (2026-12-11). A holder session is a transcript of this machine: a visit on another machine's game
+    starts there fresh from the holder's packet (the rotate path), from the tick's placement and from launch_mod alike."""
+    row = {"holder": {"action": "resume", "session_id": "sess-1", "why": "resume session sess-1"}}
+    kw = MD.placed_kw({}, "Pyrelands", {"session": "sess-1", "reconcile": "r"}, row, {}, capture_launch,
+                      game="stevedesktop.b")
+    placed = (kw.get("host") == "stevedesktop" and "session" not in kw and kw.get("reconcile") == "r"
+              and row["holder"].get("action") == "packet" and "sess-1" in row["holder"].get("why", ""))
+    open(T.W["log"], "w").close()
+    r = M.launch_mod(T.W["root"], "Pyrelands", 20, "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_TEST",
+                     bridge=lambda p, s, game="a": (True, "TAKEABLE  free"), companion=lambda game="a": None,
+                     twins=lambda *a: ([], None), game="stevedesktop.b", session="sess-1")
+    rows = T.launches()
+    argv = json.loads(rows[0]) if r[0] == 0 and len(rows) == 1 else []
+    brief = ""
+    if argv:
+        with open(argv[argv.index("--brief-file") + 1], encoding="utf-8") as f:
+            brief = f.read()
+    launched = (bool(argv) and "--resume" not in argv and argv[argv.index("--host") + 1] == "stevedesktop"
+                and "holder, resumed" not in brief and "sess-1" in brief)
+    if not (placed and launched):
+        print("     placed %s %s; launch rc %s %s; argv %s" % (placed, row, r[0], (r[1] or "")[:300], argv[-8:]))
+    return placed and launched
+
+
 class Ran:
     def __init__(self, rc, out, err=""):
         self.returncode, self.stdout, self.stderr = rc, out, err
@@ -172,6 +199,9 @@ def main():
         T.chk(t_the_launch_starts_the_driver_on_its_steve_game,
               "the-launch-starts-the-driver-on-its-steve-game: launch_mod on Steve2 starts the run on SteveDesktop with "
               "RM_GAME_INSTANCE=b, reads Steve2's bridge, repairs nothing here, and briefs Steve2 and its game-repair")
+        T.chk(t_a_held_session_never_goes_to_steve,
+              "a-held-session-never-goes-to-steve: a visit on a SteveDesktop game with a holder session to resume "
+              "starts there fresh from the packet: no --resume beside --host, from the tick and from launch_mod")
         T.chk(t_a_steve_lock_is_read_on_steve,
               "a-steve-lock-is-read-on-steve: Steve1's bridge is read from its lock on SteveDesktop over its WSL door: "
               "FREE is takeable; HELD, his hold, a failed reading and a flyer flight are not")

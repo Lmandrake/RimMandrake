@@ -7717,7 +7717,18 @@ def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
                                                           run_host.NAMES.get(far[0], far[0]))
         if _takes(do_launch, "host"):
             row["host"] = far[0]
-            return dict(kw, host=far[0])
+            kw = dict(kw, host=far[0])
+            if kw.get("session"):
+                # a holder session is a transcript of this machine, and detached_helper refuses --resume beside --host:
+                # the driver starts on its game's machine fresh from the packet, as a rotate does
+                # (RIMMANDRAKE_REPAIR_GIMMESOMESLACK_FORM_REFUSAL_AT_THE_RUN_SIX)
+                sid = kw.pop("session")
+                if isinstance(row.get("holder"), dict):
+                    row["holder"] = dict(row["holder"], action="packet", session_id=None, rotated_from=sid,
+                                         why="%s; session %s stays on this machine: the run drives %s there, fresh "
+                                         "from the packet" % (row["holder"].get("why") or "", sid,
+                                                              _GN.show(game or kw.get("game"))))
+            return kw
         return kw
     route = row.get("router_route") if isinstance(row.get("router_route"), dict) else {}
     keep = (SH.stays(game or kw.get("game"), session, live=bool(kw.get("share"))) or not cfg.get("stage_hosts", True)
