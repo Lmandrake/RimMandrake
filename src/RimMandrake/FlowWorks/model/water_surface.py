@@ -224,8 +224,11 @@ def sheet_pieces(d, n, s, w, e, nw, ne, lv, wet_x=(0.0, 1.0), wet_z=(0.0, 1.0)):
         pieces.append(clip_x_le(fc["E"], 1.0 - wp["R"]))
     if "CNW" in fc:
         pieces.append(clip_x_ge(fc["CNW"], wp["CnwW"]))
+        # the foot: the part of the corner piece west of its dry width but below its dry height (the riser's waterline)
+        pieces.append(clip_z_le(clip_x_le(fc["CNW"], wp["CnwW"]), 1.0 - hd(max(0.0, de - nw))))
     if "CNE" in fc:
         pieces.append(clip_x_le(fc["CNE"], 1.0 - wp["CneW"]))
+        pieces.append(clip_z_le(clip_x_ge(fc["CNE"], 1.0 - wp["CneW"]), 1.0 - hd(max(0.0, de - ne))))
     out = []
     for q in pieces:
         q = clip_z_le(clip_z_ge(clip_x_le(clip_x_ge(q, wet_x[0]), wet_x[1]), wet_z[0]), wet_z[1])
@@ -293,9 +296,13 @@ def depth_at(d, n, s, w, e, nw, ne, x, z):
         return w + _inv(wd, x)
     if k == "E":
         return e + _inv(wd, 1.0 - x)
-    if k in ("CNW", "WGNW"):
+    if k == "CNW":   # a corner piece is bounded by its width drop AND its height drop: it stands as deep as the deeper of the two
+        return nw + max(_inv(wd, x), _inv(hd, 1.0 - z))
+    if k == "CNE":
+        return ne + max(_inv(wd, 1.0 - x), _inv(hd, 1.0 - z))
+    if k == "WGNW":
         return nw + _inv(wd, x)
-    if k in ("CNE", "WGNE"):
+    if k == "WGNE":
         return ne + _inv(wd, 1.0 - x)
     if k == "WGW":
         return nw + _inv(hd, 1.0 - z)
@@ -350,6 +357,26 @@ def check_square(nb, lv, fails, label):
             fails.append("%s lv=%.2f: at (%.3f, %.3f) depth %.3f vs waterline %.3f: sheet %s, truth %s"
                          % (label, lv, x, z, z_true, de, cover == 1, wet))
             return
+    # a corner piece hangs from its diagonal's top like the riser beside it: above the line it is drawn the size the plan at the liquid's
+    # level gives it (width AND height by the drop law of the drop to the line), the rest of it lies under the sheet. Its width alone
+    # decided this once, and the narrow foot of a corner piece stood below the riser's waterline as a pointed tail (his walk
+    # 2026-12-12, station 1, the islands' lower corners in water).
+    fc = faces(f)
+    for key, top, east in (("CNW", nw, False), ("CNE", ne, True)):
+        q = fc.get(key)
+        if not q:
+            continue
+        cw, ch = wd(max(0.0, de - top)), hd(max(0.0, de - top))
+        for x, z in samples():
+            if not inside_poly(q, x, z) or near_edge(pieces + [q], x, z):
+                continue
+            dry = ((x > 1.0 - cw) if east else (x < cw)) and z > 1.0 - ch
+            covered = any(inside_poly(p, x, z) for p in pieces)
+            if dry == covered:
+                fails.append("%s lv=%.2f: corner piece %s at (%.3f, %.3f): %s but the sheet %s it (dry part is x %s %.3f and z > %.3f)"
+                             % (label, lv, key, x, z, "dry" if dry else "drowned", "covers" if covered else "leaves bare",
+                                ">" if east else "<", (1.0 - cw) if east else cw, 1.0 - ch))
+                return
 
 
 def pit_grids():
@@ -365,10 +392,10 @@ def pit_grids():
         out["3x3 d%d" % d] = rect(0, 0, 3, 3, d)
     out["5x1 d1 (E/W sluice)"] = rect(0, 0, 5, 1, 1)
     out["1x5 d1 (N/S sluice)"] = rect(0, 0, 1, 5, 1)
-    out["1x1 d2 in 4 (hole in a hole)"] = rect(0, 0, 3, 3, 4, rect(1, 1, 1, 1, 8))
+    out["1x1 d2 in 4 (hole in a hole)"] = rect(1, 1, 1, 1, 8, rect(0, 0, 3, 3, 4))   # the inner rect is written last: it was written first and overwritten
     out["L d4/d2"] = rect(0, 0, 4, 2, 2, rect(0, 2, 2, 2, 4))
     out["stepped 4 beside 8"] = rect(0, 0, 2, 3, 4, rect(2, 0, 2, 3, 8))
-    out["inner block d2 in d6 (corner pieces)"] = rect(0, 0, 5, 5, 6, rect(2, 2, 1, 1, 2))
+    out["inner block d2 in d6 (corner pieces)"] = rect(2, 2, 1, 1, 2, rect(0, 0, 5, 5, 6))   # as above: the block was overwritten by its own pit, so no corner piece was ever swept
     # three floors at a corner (the foot wedges, 2026-12-12): under a north face, and beside a side strip
     out["three floors, wedge under the face"] = rect(0, 2, 2, 2, 2, rect(2, 2, 2, 2, 6, rect(0, 0, 4, 4, 12)))
     out["three floors, wedge beside the strip"] = rect(0, 2, 1, 2, 2, rect(0, 0, 1, 2, 6, rect(0, 0, 3, 4, 12)))

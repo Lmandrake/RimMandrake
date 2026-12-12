@@ -1074,7 +1074,36 @@ namespace RimMandrake.FlowWorks
 			{
 				AddUnderLine(polys[i], kinds[i], CutAt(kinds[i], tops[i], deWet), wx0, wx1, wz0, wz1, into);
 			}
+			AddCornerFeet(full, deWet, wx0, wx1, wz0, wz1, into);
 			return into.Count;
+		}
+
+		/// <summary>The drowned foot of each corner piece: a corner piece hangs from its diagonal's top like the riser beside it, so
+		/// above the liquid's line it keeps the width AND the height the drop law gives the drop to that line, and the rest of it lies
+		/// under the sheet. <see cref="AddUnderLine"/> cuts a corner piece by width alone (kind CutWest/CutEast), which left the narrow
+		/// foot below the riser's waterline bare as a pointed tail (walk 2026-12-12, station 1, the islands' lower corners in
+		/// water). This adds that foot: the corner piece's part within its dry width and below its dry height, inside the wet window.
+		/// Twin: model/water_surface.py sheet_pieces.</summary>
+		public static void AddCornerFeet(StepPlan full, float deWet, float wx0, float wx1, float wz0, float wz1,
+			System.Collections.Generic.List<float[]> into)
+		{
+			float[] xz = new float[8];
+			for (int side = 0; side < 2; side++)
+			{
+				bool east = side == 1;
+				float w = east ? full.CneW : full.CnwW, h = east ? full.CneH : full.CnwH;
+				if (!(w > 0f)) continue;
+				float drop = Math.Max(0f, deWet - (east ? full.Zne : full.Znw));
+				float cw = Wd(drop), ch = Hd(drop);
+				CornerPoly(east, w, h, xz);
+				float[] q = ClipHalf((float[])xz.Clone(), 0, east ? 1f - cw : cw, east);
+				q = ClipHalf(q, 1, 1f - ch, false);
+				q = ClipHalf(q, 0, wx0, true);
+				q = ClipHalf(q, 0, wx1, false);
+				q = ClipHalf(q, 1, wz0, true);
+				q = ClipHalf(q, 1, wz1, false);
+				if (q.Length >= 6 && PolyArea(q) > 1e-6f) into.Add(q);
+			}
 		}
 
 		/// <summary>The part of a shut sluice's square that carries the sheet. A gate turned east or west (rot 1, 3: the side view) parts

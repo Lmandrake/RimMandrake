@@ -4,6 +4,8 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-12-12: under clear water the lower corners of a raised block (the side strips of a plateau, a column base, a stair step)
+  no longer end in a pointed tail below the riser's waterline: the drowned foot of each corner piece lies under the sheet.
 - 2026-12-12: damp ground beside a cut draws as damp ground right after a load (it drew as a water film until the first flow
   pulse, so a paused game showed every full pit as overflowed); a cut whose water stands more than 0.5 m below the ground
   no longer wets the ground round it.

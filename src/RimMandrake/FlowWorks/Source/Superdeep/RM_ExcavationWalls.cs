@@ -1202,6 +1202,7 @@ namespace RimMandrake.FlowWorks
 			{
 				RM_PitReliefMath.AddUnderLine(facePolys[i], faceKinds[i], faceCuts[i], wx0, wx1, wz0, wz1, sheetPieces);
 			}
+			if (relief) RM_PitReliefMath.AddCornerFeet(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
 			// ONE sheet: one colour, one alpha, over every piece
 			float levelM = lv * RM_UnderLiquid.Notch;
 			float seen = RM_UnderLiquid.Seen(look.seeThrough, levelM);

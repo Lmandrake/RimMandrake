@@ -439,6 +439,19 @@ namespace RimMandrake.FlowWorks.SelfTest
             }
             // a face point stands its distance from the face's edge down the drop law of the wall it belongs to, from that wall's top
             int top = tops[hit];
+            // a corner piece is bounded by its width drop AND its height drop: it stands as deep as the deeper of the two
+            for (int side = 0; side < 2; side++)
+            {
+                bool east = side == 1;
+                float cw = east ? f.CneW : f.CnwW, ch = east ? f.CneH : f.CnwH;
+                if (!(cw > 0f)) continue;
+                var cp = new float[8];
+                RM_PitReliefMath.CornerPoly(east, cw, ch, cp);
+                bool same = polys[hit].Length == 8;
+                for (int k = 0; same && k < 8; k++) if (Math.Abs(polys[hit][k] - cp[k]) > 1e-6f) same = false;
+                if (!same) continue;
+                return top + Math.Max(Inv(RM_PitLookMath.SideWidthForDrop, east ? 1f - x : x), Inv(RM_PitLookMath.WallHeightForDrop, 1f - z));
+            }
             if (kinds[hit] == RM_PitReliefMath.CutNorth) return top + Inv(RM_PitLookMath.WallHeightForDrop, 1f - z);
             if (kinds[hit] == RM_PitReliefMath.CutWest) return top + Inv(RM_PitLookMath.SideWidthForDrop, x);
             return top + Inv(RM_PitLookMath.SideWidthForDrop, 1f - x);
