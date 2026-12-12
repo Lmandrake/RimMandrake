@@ -11,7 +11,7 @@ Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
 Code: `src/RimMandrake/rimflow/report_cards.py`, `red_dispatch.py`, `left_open_continue.py`, `role_launch.py`,
 `dispatcher.py`, `judge_beside.py`, `overmeasure.py`, `modledger.py`, `fresh_reader.py`, `fast_add.py`,
-`maturation_dispatch.py`, `maturation_autonomy.py` and `control.py`, each as the list below says.
+`maturation_dispatch.py`, `maturation_autonomy.py`, `bar_text_repair.py` and `control.py`, each as the list below says.
 
 Code that this page names (built by tickets 1 to 6):
 
@@ -33,6 +33,8 @@ Code that this page names (built by tickets 1 to 6):
   card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it;
   `overlay_whole_jobs` puts a whole job that only its item id places on the mod in `id_units`.
 - `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
+- `src/RimMandrake/rimflow/bar_text_repair.py` (new): which look ends hold only flawed bar texts, the bar-text
+  repair run's brief, and its record (`bar_text_repair.py record`), which the tick reads.
 - `src/RimMandrake/rimflow/control.py`: `order_runs(kind="stop")`.
 
 The live wiring is tracked on the [Cards wiring page](../2026-12-01-cards-wiring/one_page.md).
@@ -599,6 +601,41 @@ For a mod's line items, the judge loop repeats via forks until a judge passes. T
 - **the-loop-never-writes-a-pass-of-its-own.**
   Only a judge's PASS completes a look. The program, the fixer and the builder cannot write one.
 
+### A look that ends with a flawed bar text
+
+The judge classes a bar BAR FLAWED when the bar's own text is wrong (the criteria repair route). A loop end that held
+one stopped the mod until the Conductor restated the text by hand and cleared the stop (WreckedMachines, look
+`rm-card-look-wreckedmachines-1-9afc6745f194`, loop end of 2026-12-12T00:06:59Z; hand repair `cad15ef1bcde`). The tick
+now takes that end itself (`maturation_dispatch.decide_blind`, `bar_text_repair.py`).
+
+- **a-look-that-ends-bar-flawed-starts-one-bar-text-repair.**
+  When the end of the tick's card look holds one or more flawed bar texts and no other stop, the tick files one
+  item and starts ONE bar-text repair run for the mod: not a look and not a mod fixer. A bar's text is flawed when
+  the judge classed the bar BAR FLAWED, or when the neutral fixer read its criterion `flawed` at its third refusal.
+  The run reads, for each flawed bar, the judge's reason in the sealed rows, the bar's text and its source, the
+  user's later words on the mod (`owner_rulings.py --grep`, the ledger's `--owner-said` events) and the newer bars.
+  A text that is older than those it restates; it changes no check and no mod file, and it lands the text with its
+  record (`bar_text_repair.py record`). When the record is on the tree, the tick starts a fresh look on HEAD with no
+  hand clear. The repair run and the fresh look after it spend no try of the look. A repair run that ended with no
+  record, or that did not start, stops the mod for the Conductor with its unit or its failure named; one that a
+  system failure killed is started again (it spent nothing). (Replay of the
+  WreckedMachines loop end above: `inv_smelter_line` classed BAR FLAWED, `no_setting_named` read flawed.)
+- **two-texts-of-the-user-that-differ-wait-for-his-choice.**
+  When a flawed bar's old text and its new text are both the user's words and give the player different things,
+  the run changes neither, and the mod stops in the class `owner` with a line that names both texts with their
+  sources and says that the user chooses. Only this end waits for a person.
+- **a-bar-flawed-again-after-its-repair-stops-for-the-conductor.**
+  One repair run for each look end. When the look after a repair ends with a flawed text on a bar that the repair
+  read, the mod stops for the Conductor, naming the bar; no second repair starts (no loop).
+- **a-look-end-with-another-stop-takes-no-bar-text-repair.**
+  A look end that holds any other stop beside its flawed texts (a refusal's circle, a COULD NOT LOOK, a finding
+  recorded as polish, a real stop, the spend line) is not taken by this route: it stops as before.
+- **a-bar-text-repair-record-refuses-a-changed-check-or-mod-file.**
+  `bar_text_repair.py record` writes no record while the run's tree changes a file outside the mod's text files
+  (`record.json`, `journal.md`, `version/bars.md`, `version/build_state.md`, `version/test_table.json`), or a check
+  in its test table (a field of `tests` other than `runs_today`); the refusal names each path or check. A restated
+  bar needs its old text, its new text and their sources; a choice for the user needs both texts and both sources.
+
 ### The builder run and its reload
 
 - **live-wait-uses-only-actionable-orders.** The wait command returns for a write-now or easy-spot order. An account
@@ -705,6 +742,12 @@ For a mod's line items, the judge loop repeats via forks until a judge passes. T
   judge session whose context is already huge swells it further and burns cache reads on every turn. Evidence: the
   user's ruling on `RIMMANDRAKE_BOUND_JUDGE_LOOK_PACKET_AND_ESCAPE_AT_500K` (2026-12-07). At 500,000 tokens, a fresh
   fixer takes over instead of `--resume`.
+
+- **One bar-text repair run for each look end.** Danger: a repair and a look that take turns on one bar without
+  end, each one a paid run (the user's condition of 2026-11-14 about 9 PM PST: "As long as we don't have automated loops
+  rejecting/cycling things, we can't get into too much trouble."). Evidence: a text that the judge still reads
+  flawed after its repair is a text that the repair could not settle; the Conductor reads it. It ends no other bar's
+  route: a flawed text on a bar that no repair read gets its own one run.
 
 ## Offline simulation: yes
 

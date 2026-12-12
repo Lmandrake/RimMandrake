@@ -127,10 +127,9 @@ When a mod reads STOPPED after a look:
   each bar that is left can be decided only by a live scene or the user's walk. The command is
   `maturation.py advance <Mod> --to in_game --conductor-decision "<the looks and what they passed>"`.
   A thing that only a later stage can decide never holds an earlier stage back.
-- BAR FLAWED: read whether the bar's text is older than the user's later words or the newer bars. When it is,
-  restate the text and change no check (by your hand for one bar, a worker for several); then clear the stop
-  (`maturation_dispatch.py clear`). When the
-  old text and the new both are the user's words and give the player different things, the choice is the user's.
+- BAR FLAWED: the tick gives an end with only flawed bar texts one repair run, then a fresh look
+  (`bar_text_repair.py`). It stops for you on a run with no record or a bar flawed again; the class owner is the
+  user's choice. Beside another stop: restate a text older than his later words, no check, then `clear`.
 - COULD NOT LOOK: read the cause that the row records (a judge room without its files, no memory, a missing
   input). Repair that cause first; a new look before the repair ends the same way.
 - Then apply rule 9.

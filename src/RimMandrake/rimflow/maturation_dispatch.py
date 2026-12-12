@@ -182,6 +182,7 @@ import mod_model as MM           # noqa: E402  one mod's builders on a pinned mo
 import form_fault as FF          # noqa: E402  a fault of form is repaired where it is found, never counted
 import role_launch as RL         # noqa: E402  the one dollar<->weighted-token rate (list_usd_to_weighted)
 import report_cards as RC        # noqa: E402  a stage is a report card; the stops reach a live run
+import bar_text_repair as BTR    # noqa: E402  a look end that holds only flawed bar texts: one repair run, then a look
 
 UNM = "UNMEASURED"
 RELEASE_STAGES = ("offline_build", "blind_challenge", "in_game")
@@ -1638,6 +1639,7 @@ def add_blind(root, mod, f, runs):
         f["look_ends"] = loop_events(root, mod, "blind_round")
         f["look_rows"] = look_rows(root, mod, "blind_round")
         f["fix_look_rows"] = look_rows(root, mod, "code_fix")      # the judge loop's validation looks (loop_passed)
+        f["text_repairs"] = BTR.records(root, mod)      # the bar-text repair runs' records (decide_blind, BTR.route)
     except OSError as e:     # could not look: the stop then says so, never "wrote no record"
         f["look_ends"] = None
         f["look_ends_error"] = "%s: %s" % (type(e).__name__, e)
@@ -4993,6 +4995,9 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         retry, retry_kind = last, "stopped"     # its judge loop repaired and a validation look passed: a fresh look, on HEAD
     elif last and look_answered(last, end):
         retry, retry_kind = last, "stopped"     # a clear answered this look's end: a fresh look, on HEAD
+    text = BTR.route(last, end, f.get("text_repairs")) if last and end and not retry else None
+    if text and text["state"] == "repaired":
+        retry, retry_kind = last, "stopped"     # its flawed bar texts were repaired: a fresh look, on HEAD, no try spent
     resume = retry_kind == "killed"     # a killed judge's half-written cycle is resumed, not unfinished
     if owed == "no exit block" and not resume:
         put("cycle_unfinished", "nothing is live and %s has no exit block" % summ,
@@ -5005,6 +5010,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         return False
     if mine and not retry:
         x = mine[-1]
+        if text:
+            return decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases)
         if end:
             why, need, act = look_stop_said(cfg, n, x, end, mod)
             put("stopped", why, need)
@@ -5083,7 +5090,14 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None, f
         row["retry_kind"] = retry_kind
         if retry_kind == "stopped" and (end or {}).get("cause") == "wait":
             row["retry_wait"] = True        # the look it follows ended on a wait: it spent no trial (card_look_entry)
-    if retry_kind == "stopped" and look_answered(retry, end):
+        if text and text["state"] == "repaired":
+            # the look it follows ended with flawed bar texts that a repair run read: no trial spent (card_look_entry)
+            row["retry_text"] = {"bars": sorted(f_["bar"] for f_ in text["flaws"]),
+                                 "record_at": text["record"].get("at")}
+    if row.get("retry_text"):
+        again = ", a fresh look after look %s ended with flawed bar texts (%s) and the repair run's record of %s; no " \
+                "trial spent" % (retry.get("unit"), ", ".join(row["retry_text"]["bars"]), row["retry_text"]["record_at"])
+    elif retry_kind == "stopped" and look_answered(retry, end):
         again = ", a fresh look after look %s ended %s and a clear answered it" % (
             retry.get("unit"), (end or {}).get("cause") or "-")
     elif retry_kind == "stopped" and row.get("retry_wait"):
@@ -5274,9 +5288,13 @@ def look_end(f, x):
                "(refusal_contract.py)" % (r.get("look_id"), cal))
         return {"cause": "uncalibrated_refusal", "why": why, "at": r.get("at")}
     open_exit = (" (its cycle did not close: %s)" % r["cycle_close_open"]) if r.get("cycle_close_open") else ""
-    return {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
-            "why": "look %s ended %s (brief %s) and wrote no cycle record%s" % (
-                r.get("look_id"), r.get("verdict"), cal, open_exit)}
+    end = {"cause": "look_%s" % str(r.get("verdict") or "-").lower(), "at": r.get("at"),
+           "why": "look %s ended %s (brief %s) and wrote no cycle record%s" % (
+               r.get("look_id"), r.get("verdict"), cal, open_exit)}
+    if r.get("bar_flawed"):     # the row's flawed texts and whether it holds another stop (bar_text_repair.flaws)
+        end.update(bar_flawed=list(r["bar_flawed"]), looks=[r.get("look_id")],
+                   other_stops=bool(r.get("refusals") or r.get("could_not_look")))
+    return end
 
 
 def stopped_launch(end):
@@ -5366,16 +5384,127 @@ def look_stop_said(cfg, n, x, end, mod):
     return why, "stopped, %s; %s" % (why, then), act
 
 
+def decide_text_repair(cfg, s, f, row, put, n, x, end, text, account, live_total, releases=None):
+    """One decision for a card look `x` whose end holds flawed bar texts and no other stop (bar_text_repair.route ->
+    `text`; design/specs/2026-12-01-stages-are-report-cards/boundary.md §A look that ends with a flawed bar text). Its
+    owed repair run launches (row["bar_text_repair"]: execute's text_repair_launch files its item and starts it) within
+    the blind switch, the steward cap, the stage ceiling, the account and a Claude slot; a run killed by a system failure is started again
+    (it spent nothing); a run that did not start or ended with no record, and a flawed text again on a bar a repair
+    read, stop for the Conductor; a record whose bar the user must choose waits in the class owner, naming both texts.
+    A record on the tree is not decided here: decide_blind's fresh look on HEAD takes it. -> True to launch."""
+    mod = f.get("mod")
+    state, book = text["state"], text.get("book") or {}
+    where = "%s at %s" % (LOOK_RECORD % mod, end.get("at"))
+    if state == "repairing" and book.get("unit") in (f.get("killed") or {}):
+        state = "owed"      # killed before its record by a system failure: it spent nothing, so it starts again
+    if state == "repairing" and book.get("unit") in (f.get("live_units") or []):
+        put("live", "the bar-text repair run %s is live on it (look %s, bars %s)" % (
+            book["unit"], x.get("unit"), ", ".join(book.get("bars") or [])))
+        return False
+    if state in ("repairing", "failed"):
+        why = ("the bar-text repair run %s of look %s's end (%s) ended and wrote no record" % (
+            book.get("unit"), x.get("unit"), where) if state == "repairing" else
+            "the bar-text repair run of look %s's end (%s) did not start: %s" % (x.get("unit"), where, book.get("failed")))
+        put("stopped", why, "stopped, %s; nothing launches: the Conductor reads its item %s (one repair run for each "
+            "look end)" % (why, book.get("item")))
+        return False
+    if state == "again":
+        why = ("look %s ended (%s) with a flawed text again on bar %s after a bar-text repair run read it: one repair "
+               "run for each look end, so no second one starts" % (x.get("unit"), where, ", ".join(text["bars"])))
+        put("stopped", why, "stopped, %s; nothing launches: the Conductor reads the look's rows and the repair's record "
+            "in %s" % (why, LOOK_RECORD % mod))
+        return False
+    if state == "his_choice":
+        why = ("the bar-text repair of look %s's end (%s) changed nothing on %s: %s; the user chooses (the record: %s, "
+               "kind bar_text_repair, at %s)" % (x.get("unit"), end.get("at"), ", ".join(b.get("bar") for b in text["bars"]),
+                                                 BTR.choice_said(text["bars"]), LOOK_RECORD % mod, text["record"].get("at")))
+        put("owner", why, why)
+        return False
+    if not cfg.get("blind_enabled"):
+        put("blind_off", "blind_enabled is off in maturation_dispatch.json",
+            "a bar-text repair run is owed on look %s's end; the Dispatch step's blind launches are off" % x.get("unit"))
+        return False
+    cap = cfg.get("steward_cap_tokens")
+    if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
+        put("no_cap", "the settings have no positive steward_cap_tokens; no bar-text repair run launches without a cap")
+        return False
+    if reserve_refused(cfg, f, row, put, cap, "blind_challenge", s.get("blind_auto"), s, releases):
+        return False
+    if not account[0]:
+        put("account_hold", account[1])
+        return False
+    if no_slot(cfg, live_total, put):
+        return False
+    bars = [f_["bar"] for f_ in text["flaws"]]
+    row.update(cap=cap, bar_text_repair={"look_unit": x.get("unit"), "end_at": end.get("at"), "bars": bars,
+                                         "flaws": text["flaws"], "looks": list(end.get("looks") or [])})
+    put("launch", "blind cycle %s: look %s ended (%s) with flawed bar texts (%s) and no other stop: one bar-text repair "
+        "run, then a fresh look on HEAD (%s)" % (n, x.get("unit"), where, ", ".join(bars), account[1]))
+    return True
+
+
+def text_repair_launch(cfg, st, row, now, fx, known, do_file):
+    """execute's act for decide_text_repair's launch: file the run's item (one name per look end, kept on the entry for
+    a launch that waits), start ONE run on bar_text_repair.brief, and book it on the look's blind_auto entry
+    (`text_repair`: unit, item, at, end_at, bars, failed). A refusal whose cause ends by itself books no run: the next
+    tick tries again. -> True when it started."""
+    mod, s = row["mod"], st["mods"][row["mod"]]
+    plan = row["bar_text_repair"]
+    entry = next((e for e in s.get("blind_auto") or [] if isinstance(e, dict) and e.get("unit") == plan["look_unit"]
+                  and e.get("cycle") == row.get("cycle")), None)
+    name = (entry or {}).get("text_repair_item") or fit_name(BTR.item_words(mod), known)
+    text = None
+    if not name:
+        text = "no free item name for the bar-text repair run"
+    elif not (entry or {}).get("text_repair_item"):
+        title = ("%s: restate the flawed bar text of %s that card look %s classed (filed by the Dispatch step)"
+                 % (mod, ", ".join(plan["bars"]), plan["look_unit"]))
+        why = ("delegated: maturation_dispatch.py; look %s ended at %s with flawed bar texts and no other stop "
+               "(bar_text_repair.py), measured %s" % (plan["look_unit"], plan["end_at"], pac(now)))
+        filed, ftext = do_file(name, title, why)
+        if filed:
+            known.add(name) if isinstance(known, set) else None
+            if entry is not None:
+                entry["text_repair_item"] = name
+        else:
+            text = ftext
+    unit = None
+    if text is None:
+        brief = BTR.brief(mod, name, {"unit": plan["look_unit"]}, {"at": plan["end_at"], "looks": plan.get("looks")},
+                          plan["flaws"])
+        do_brief = fx.get("launch_brief") or AUT.launch_brief
+        rc, text, unit = do_brief(name, brief, cfg.get("steward_model", "opus"), row["cap"], cfg.get("seat", "BENCH"),
+                                  env=control_env(mod, None))
+        unit = unit if rc == 0 else None
+    if not unit and (AUT.wait_refusal(text) or AUT.transient(text)):
+        row.update(decision="launch_wait", why="the bar-text repair run waits on a cause that ends by itself (no try "
+                   "spent); the next tick tries it again: %s" % text)
+        return False
+    book = {"unit": unit, "item": name, "at": now, "end_at": plan["end_at"], "bars": list(plan["bars"]),
+            "failed": None if unit else str(text)}
+    if entry is not None:
+        entry["text_repair"] = book
+    if unit:
+        row.update(decision="launched", unit=unit, item=name, why=text)
+        return True
+    row.update(decision="launch_failed", why=str(text), need="%s: the bar-text repair run of look %s did not start "
+               "(%s); never retried on its own" % (mod, plan["look_unit"], text))
+    return False
+
+
 def card_look_entry(row, now, unit):
     """-> the blind_auto book entry of a card look the tick launched (unit None: it did not start). A relaunch carries
     the units before it: killed_before (retriable) and stopped_before (look_retriable) count its tries."""
     prior = row.get("retry_of") or {}
     entry = {"cycle": row["cycle"], "visit_id": row.get("visit_id"), "at": now, "program_look": True}
-    for key in ("killed_before", "stopped_before"):
+    for key in ("killed_before", "stopped_before", "text_repaired"):
         if prior.get(key):
             entry[key] = list(prior[key])
+    if row.get("retry_text"):   # the bars a repair run read: a second flawed text on one of them stops (BTR.route)
+        entry["text_repaired"] = sorted(set(entry.get("text_repaired") or []) | set(row["retry_text"]["bars"]))
     kind = row.get("retry_kind")
-    if prior.get("unit") and kind in ("killed", "stopped") and not (kind == "stopped" and row.get("retry_wait")):
+    if prior.get("unit") and kind in ("killed", "stopped") and not (
+            kind == "stopped" and (row.get("retry_wait") or row.get("retry_text"))):
         key = kind + "_before"
         entry[key] = list(entry.get(key) or []) + [prior["unit"]]
     if unit:
@@ -7284,6 +7413,10 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             continue
         if row.get("look_cal_key"):     # the look judges' brief first, then the card look (look_cal_said)
             look_cal_launch(row, now, fx)
+            continue
+        if row.get("bar_text_repair"):  # a look end with only flawed bar texts: one repair run (decide_text_repair)
+            if text_repair_launch(cfg, st, row, now, fx, known, do_file):
+                done.append(row)
             continue
         blind = row.get("stage") == "blind_challenge"
         cards = any(entry.get("cards") and (entry.get("unit") in (row.get("beside") or [])
@@ -9397,6 +9530,9 @@ def _launch_kind(cfg, r, root=None):
         return {"kind": "game copy deploy", "model": "none (zero tokens)", "cap_tokens": 0, "rule": "decide_ingame"}
     if r.get("cert_rerun_key"):
         return {"kind": "certificate rerun", "model": "none (zero tokens)", "cap_tokens": 0, "rule": "cert_rerun_decide"}
+    if r.get("bar_text_repair"):
+        return {"kind": "bar-text repair", "model": cfg.get("steward_model", "opus"), "cap_tokens": r.get("cap"),
+                "rule": "decide_text_repair on %s" % ", ".join(r["bar_text_repair"].get("bars") or [])}
     if r.get("cert_reds"):
         if r.get("whole_job"):
             p = r.get("provider") or "gemini"

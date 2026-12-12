@@ -5302,6 +5302,258 @@ def t_only_rejects_unknown_test_names():
            % (selection, result.returncode, result.stdout, result.stderr))
 
 
+# ---- a look that ends with a flawed bar text (design/specs/2026-12-01-stages-are-report-cards/boundary.md §A look that
+# ends with a flawed bar text) ------------------------------------------------------------------------------------------
+
+WM_UNIT = "rm-card-look-wreckedmachines-1-9afc6745f194"     # WreckedMachines 0.1.0, its loop ended circle 2026-12-12 00:06:59Z
+WM_LAUNCH = "2026-12-11T22:00:00Z"                          # before its first sealed row (22:48:14Z)
+
+
+def _wm_rows():
+    """-> (look_ends, look_rows) of the WreckedMachines look WM_UNIT, read from its recorded verdicts file (append-only,
+    so the rows of this unit stand as they were written)."""
+    p = os.path.join(HERE, "..", "..", "..", "design", "concepts", "WreckedMachines", "version", "judge_looks",
+                     "verdicts.jsonl")
+    ends, rows = [], []
+    with open(p, encoding="utf-8") as fh:
+        for ln in fh:
+            rec = json.loads(ln)
+            if rec.get("unit") != WM_UNIT:
+                continue
+            if rec.get("kind") == "judge_loop" and rec.get("look_kind") == "blind_round":
+                ends.append(rec)
+            elif rec.get("sealed") and rec.get("kind") == "blind_round":
+                rows.append(rec)
+    return ends, rows
+
+
+def _btr_entry(**kw):
+    return dict({"cycle": 1, "visit_id": "0.3.0#1", "at": MD._ts(WM_LAUNCH), "program_look": True, "unit": WM_UNIT,
+                 "cap_tokens": 1_000_000}, **kw)
+
+
+def _btr_decide(entry, look_ends=(), look_rows=(), repairs=(), live=(), execute=None, killed=None):
+    """decide (and, when `execute` is a dict of fakes, execute) one tick for MOD at the blind card with one card look
+    `entry` booked. -> (row, launches, st)."""
+    st = {"mods": {MOD: {"blind_auto": [dict(entry)]}}}
+    cal = {"status": {f: "CALIBRATED" for f in MD.LOOK_CAL_FAMILIES}, "key": "blind_round:k1,code_fix:k2",
+           "book": None, "result": None, "live": False, "landed": None}
+    f = blind_facts(live_units=list(live), look_ends=list(look_ends), look_rows=list(look_rows), fix_look_rows=[],
+                    look_cal=cal, blind_runs=[], text_repairs=list(repairs), killed=dict(killed or {}))
+    c = cfg(steward_cap_tokens=2_000_000)
+    rows, launches = MD.decide(c, st, {MOD: f}, NOW)
+    if execute is not None and MOD in launches:
+        MD.execute(_TMP, c, st, rows, launches, NOW, execute)
+    return rows[0], list(launches), st
+
+
+def _btr_fakes(filed, briefs):
+    return {"known": lambda: set(),
+            "file": lambda name, title, why, **kw: (filed.append((name, title, why)) or (True, "filed %s" % name)),
+            "launch_brief": lambda item, text, model, cap, seat="BENCH", **kw: (
+                briefs.append((item, text, model, cap, kw.get("env"))) or (0, "DETACHED rm-detached-btr-1",
+                                                                          "rm-detached-btr-1"))}
+
+
+def t_a_look_that_ends_bar_flawed_starts_one_bar_text_repair():
+    """WreckedMachines 0.1.0, 2026-12-12 00:06:59Z: the loop of look rm-card-look-wreckedmachines-1-9afc6745f194 ended
+    circle on inv_smelter_line classed BAR FLAWED and no_setting_named read flawed by the neutral fixer, and the tick
+    stopped the mod until the Conductor restated the text by hand (cad15ef1bcde) and cleared it. Replayed from the
+    recorded rows: the tick starts one bar-text repair run, and after its record a fresh look on HEAD, no hand clear."""
+    ends, rows = _wm_rows()
+    filed, briefs = [], []
+    first, la1, st = _btr_decide(_btr_entry(), ends, rows, execute=_btr_fakes(filed, briefs))
+    want = ["inv_smelter_line", "no_setting_named"]
+    plan = first.get("bar_text_repair") or {}
+    booked = (st["mods"][MOD]["blind_auto"][0].get("text_repair") or {})
+    brief = briefs[0][1] if briefs else ""
+    end_at = ends[-1]["at"] if ends else None
+    # the run is live: the mod waits on it; it ended with no record: the Conductor reads it
+    entry2 = _btr_entry(text_repair={"unit": "rm-detached-btr-1", "item": "X", "at": NOW - 900, "end_at": end_at,
+                                     "bars": want})
+    live, la_live, _ = _btr_decide(entry2, ends, rows, live=["rm-detached-btr-1"])
+    norec, la_norec, _ = _btr_decide(entry2, ends, rows)
+    killed, la_killed, _ = _btr_decide(entry2, ends, rows, killed={"rm-detached-btr-1": {"why": "account switch"}})
+    # its record is on the tree: a fresh look on HEAD, no try spent, the repaired bars carried on the new entry
+    rec = {"kind": "bar_text_repair", "mod": MOD, "look_unit": WM_UNIT, "end_at": end_at, "at": "2026-12-12T00:40:00Z",
+           "bars": [{"bar": "inv_smelter_line", "outcome": "restated", "old": "the one factory machine treated",
+                     "new": "the first of the treated machines", "old_source": "record.json",
+                     "new_source": "OWNER:1795761534460592124"},
+                    {"bar": "no_setting_named", "outcome": "unchanged", "why": "its meant and range answer the doubts"}]}
+    fresh, la_fresh, _ = _btr_decide(entry2, ends, rows, repairs=[rec])
+    new_entry = MD.card_look_entry(fresh, NOW, "rm-card-look-testmod-1-bbbbbbbbbbbb") if fresh.get("retry_of") else {}
+    # the same route for a look whose first verdict was BAR FLAWED (no loop record: its sealed row alone)
+    solo = {"sealed": True, "kind": "blind_round", "verdict": "BAR FLAWED", "starts_fix": False,
+            "calibration_status": "CALIBRATED", "look_id": "LOOK-TestMod-blind_round-1-aaaaaa", "unit": WM_UNIT,
+            "at": "2026-12-11T23:00:00Z", "refusals": [], "could_not_look": [], "later_stage": [],
+            "bar_flawed": [{"clause": "B1", "criterion_verdict": "flawed", "why": "B1 says one machine; B4 says 18"}]}
+    one, la_one, _ = _btr_decide(_btr_entry(), (), [solo])
+    checks = [
+        ("the recorded end plans one bar-text repair run, not a stop", first.get("decision") == "launched"
+         and la1 == [MOD] and sorted(plan.get("bars") or []) == want and not first.get("retry_of")),
+        ("one item filed and one run started on it, placed on the mod", len(filed) == 1 and len(briefs) == 1
+         and filed[0][0].startswith("RIMMANDRAKE_RESTATE_") and briefs[0][0] == filed[0][0]
+         and (briefs[0][4] or {}).get("RM_CONTROL_MOD") == MOD),
+        ("the run is booked on the look's entry", booked.get("unit") == "rm-detached-btr-1"
+         and booked.get("end_at") == end_at and sorted(booked.get("bars") or []) == want),
+        ("the brief names each bar, its reason, the record command and no check change",
+         all(b in brief for b in want) and "bar_text_repair.py record" in brief and "owner_rulings.py --grep" in brief
+         and "no check" in brief.lower() and WM_UNIT in brief and "inert, no comps" in brief),
+        ("a live repair run holds the mod", live.get("decision") == "live" and not la_live),
+        ("a repair run that ended with no record stops for the Conductor", norec.get("decision") == "stopped"
+         and "rm-detached-btr-1" in (norec.get("why") or "") and "no record" in (norec.get("why") or "")
+         and not la_norec),
+        ("a repair run killed by a system failure is started again", killed.get("decision") == "launch"
+         and la_killed == [MOD] and sorted((killed.get("bar_text_repair") or {}).get("bars") or []) == want),
+        ("with its record on the tree, a fresh look on HEAD launches", fresh.get("decision") == "launch"
+         and la_fresh == [MOD] and (fresh.get("retry_of") or {}).get("unit") == WM_UNIT
+         and fresh.get("retry_kind") == "stopped" and not fresh.get("bar_text_repair")),
+        ("the fresh look spends no try and carries the repaired bars", not new_entry.get("stopped_before")
+         and sorted(new_entry.get("text_repaired") or []) == want),
+        ("a first verdict BAR FLAWED with no loop takes the same route", one.get("decision") == "launch"
+         and la_one == [MOD] and (one.get("bar_text_repair") or {}).get("bars") == ["B1"]),
+    ]
+    bad = [name for name, good in checks if not good]
+    return ok(not bad, "a-look-that-ends-bar-flawed-starts-one-bar-text-repair: replay of WreckedMachines %s: one "
+              "repair run, then a fresh look on HEAD with no hand clear (failed: %s; %s)" % (
+                  WM_UNIT, bad, [(r.get("decision"), str(r.get("why"))[:160]) for r in (first, live, norec, fresh, one)]))
+
+
+def t_two_texts_of_the_user_that_differ_wait_for_his_choice():
+    ends, rows = _wm_rows()
+    end_at = ends[-1]["at"]
+    rec = {"kind": "bar_text_repair", "mod": MOD, "look_unit": WM_UNIT, "end_at": end_at, "at": "2026-12-12T00:40:00Z",
+           "bars": [{"bar": "inv_smelter_line", "outcome": "his_choice",
+                     "old": "the smelter alone is treated", "old_source": "OWNER:1795755673273656447",
+                     "new": "all 18 machines are treated", "new_source": "OWNER:1795761534460592124",
+                     "why": "the first card treats one machine, the later card eighteen"},
+                    {"bar": "no_setting_named", "outcome": "unchanged", "why": "its meant answers the doubts"}]}
+    entry = _btr_entry(text_repair={"unit": "rm-detached-btr-1", "item": "X", "at": NOW - 900, "end_at": end_at,
+                                    "bars": ["inv_smelter_line", "no_setting_named"]})
+    row, la, _ = _btr_decide(entry, ends, rows, repairs=[rec])
+    why = row.get("why") or ""
+    return ok(row.get("decision") == "owner" and not la and "the smelter alone is treated" in why
+              and "all 18 machines are treated" in why and "OWNER:1795755673273656447" in why
+              and "OWNER:1795761534460592124" in why and "chooses" in why and not row.get("retry_of"),
+              "two-texts-of-the-user-that-differ-wait-for-his-choice: the mod waits in the class owner on a line that "
+              "names both texts and their sources (%s: %s)" % (row.get("decision"), why[:300]))
+
+
+def t_a_bar_flawed_again_after_its_repair_stops_for_the_conductor():
+    ends, rows = _wm_rows()
+    again, la, _ = _btr_decide(_btr_entry(text_repaired=["inv_smelter_line"]), ends, rows)
+    # a flawed text on a bar that no repair read gets its own run
+    other, la_other, _ = _btr_decide(_btr_entry(text_repaired=["inv_more_factory_machines"]), ends, rows)
+    return ok(again.get("decision") == "stopped" and not la and not again.get("bar_text_repair")
+              and "inv_smelter_line" in (again.get("why") or "") and "again" in (again.get("why") or "")
+              and other.get("decision") == "launch" and la_other == [MOD],
+              "a-bar-flawed-again-after-its-repair-stops-for-the-conductor: a second flawed text on a repaired bar "
+              "stops for the Conductor, no second repair (%s: %s; other bar: %s)" % (
+                  again.get("decision"), str(again.get("why"))[:200], other.get("decision")))
+
+
+def t_a_look_end_with_another_stop_takes_no_bar_text_repair():
+    base = {"kind": "judge_loop", "look_kind": "blind_round", "mod": MOD, "cause": "circle",
+            "at": "2026-12-12T00:06:59Z", "unit": WM_UNIT, "commit": "c" * 40, "looks": ["LOOK-1"], "repairs": []}
+    flawed = "TestMod: bar B1 classed BAR FLAWED (criteria repair route): B1 says one machine; B4 says 18"
+    cases = {
+        "could not look": {"B1": flawed, "B2": "COULD NOT LOOK: room lacks required input"},
+        "a refusal's circle": {"B1": flawed, "B2": "TestMod: fault key ('B2', 'x', 'wrong') returned on B2 after an "
+                                                   "earlier fix claimed to repair it"},
+        "polish": {"B1": flawed, "B2": "recorded as polish (no concrete case)"},
+    }
+    out = {}
+    for name, stopped in cases.items():
+        end = dict(base, stopped=stopped, needs_conductor=list(stopped.values()))
+        row, la, _ = _btr_decide(_btr_entry(), [end], [])
+        out[name] = (row.get("decision"), bool(row.get("bar_text_repair")), la)
+    real = dict(base, cause="real_stop", why="the repair must publish from its assigned clone")
+    row, la, _ = _btr_decide(_btr_entry(stopped_before=["a", "b", "c"]), [real], [])
+    out["real stop"] = (row.get("decision"), bool(row.get("bar_text_repair")), la)
+    cnl = {"sealed": True, "kind": "blind_round", "verdict": "COULD NOT LOOK", "starts_fix": False,
+           "calibration_status": "CALIBRATED", "look_id": "LOOK-TestMod-blind_round-1-bbbbbb", "unit": WM_UNIT,
+           "at": "2026-12-11T23:00:00Z", "refusals": [], "later_stage": [],
+           "could_not_look": [{"clause": "B2", "why": "the room lacks Defs/"}],
+           "bar_flawed": [{"clause": "B1", "criterion_verdict": "flawed", "why": "stale"}]}
+    row, la, _ = _btr_decide(_btr_entry(), [], [cnl])
+    out["a first verdict COULD NOT LOOK"] = (row.get("decision"), bool(row.get("bar_text_repair")), la)
+    bad = [k for k, v in out.items() if v != ("stopped", False, [])]
+    return ok(not bad, "a-look-end-with-another-stop-takes-no-bar-text-repair: an end with any other stop beside its "
+              "flawed texts stops as before (failed: %s; %s)" % (bad, out))
+
+
+def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
+    import bar_text_repair as BTR
+    root = tempfile.mkdtemp(prefix="btr_record_", dir=_TMP)
+    concept = os.path.join(root, "design", "concepts", MOD)
+    os.makedirs(os.path.join(concept, "version", "judge_looks"))
+    os.makedirs(os.path.join(root, "src", "M"))
+    table = {"bars": [{"id": "B1", "text": "one machine"}],
+             "tests": {"T1": {"id": "T1", "bar": "B1", "command": "python3 t1.py", "runs_today": {"rc": 0}}}}
+    files = {"record.json": json.dumps({"inventory": [{"id": "B1", "what": "one machine"}]}),
+             "journal.md": "# journal\n", "version/test_table.json": json.dumps(table, indent=1),
+             "version/bars.md": "| x | y |\n", "version/judge_looks/verdicts.jsonl": ""}
+    for rel, text in files.items():
+        with open(os.path.join(concept, rel), "w") as fh:
+            fh.write(text)
+    with open(os.path.join(root, "src", "M", "Mod.cs"), "w") as fh:
+        fh.write("class A {}\n")
+    for cmd in (["init", "-q"], ["config", "user.email", "t@t"], ["config", "user.name", "t"], ["add", "-A"],
+                ["commit", "-qm", "base"]):
+        subprocess.run(["git", "-C", root] + cmd, check=True, capture_output=True)
+    good = [{"bar": "B1", "outcome": "restated", "old": "one machine", "new": "eighteen machines",
+             "old_source": "record.json", "new_source": "OWNER:1"}]
+    written = []
+
+    def attempt(bars, edits):
+        for rel, text in edits.items():
+            with open(os.path.join(root, rel), "w") as fh:
+                fh.write(text)
+        try:
+            row = BTR.record(root, MOD, WM_UNIT, "2026-12-12T00:06:59Z", bars, expect=["B1"])
+            why = None
+        except BTR.Refused as exc:
+            row, why = None, str(exc)
+        with open(os.path.join(concept, "version", "judge_looks", "verdicts.jsonl")) as fh:
+            written.append([json.loads(ln) for ln in fh if ln.strip()])
+        subprocess.run(["git", "-C", root, "checkout", "-q", "--", "."], check=True, capture_output=True)
+        return row, why
+
+    rec = "design/concepts/%s/record.json" % MOD
+    tt = "design/concepts/%s/version/test_table.json" % MOD
+    new_text = json.dumps({"inventory": [{"id": "B1", "what": "eighteen machines"}]})
+    src_row, src_why = attempt(good, {rec: new_text, "src/M/Mod.cs": "class B {}\n"})
+    new_row, new_why = attempt(good, {rec: new_text, "src/M/NewCheck.py": "assert True\n"})
+    os.remove(os.path.join(root, "src", "M", "NewCheck.py"))
+    moved = json.loads(json.dumps(table))
+    moved["tests"]["T1"]["command"] = "python3 t1.py --loose"
+    chk_row, chk_why = attempt(good, {rec: new_text, tt: json.dumps(moved)})
+    stamped = json.loads(json.dumps(table))
+    stamped["tests"]["T1"]["runs_today"] = {"rc": 0, "at": "2026-12-12T00:29:08Z"}
+    stamped["bars"][0]["text"] = "eighteen machines"
+    no_old_row, no_old_why = attempt([dict(good[0], old="")], {rec: new_text})
+    choice_row, choice_why = attempt([{"bar": "B1", "outcome": "his_choice", "old": "one", "new": "eighteen",
+                                       "old_source": "OWNER:1"}], {})
+    missing_row, missing_why = attempt([], {rec: new_text})
+    ok_row, ok_why = attempt(good, {rec: new_text, tt: json.dumps(stamped), "scratch.json": "[]"})
+    checks = [
+        ("a changed mod file is refused by its path", src_row is None and "src/M/Mod.cs" in (src_why or "")),
+        ("a new file under src/ is refused by its path", new_row is None and "src/M/NewCheck.py" in (new_why or "")),
+        ("a changed check is refused by its id", chk_row is None and "T1" in (chk_why or "")),
+        ("a restated bar with no old text is refused", no_old_row is None and "old" in (no_old_why or "")),
+        ("a choice for the user needs both sources", choice_row is None and "new_source" in (choice_why or "")),
+        ("an expected bar with no outcome is refused", missing_row is None and "B1" in (missing_why or "")),
+        ("text, a run stamp and a bar's table text are taken", ok_row is not None and ok_why is None),
+        ("only the taken record is written", [len(w) for w in written] == [0, 0, 0, 0, 0, 0, 1]
+         and written[-1][0].get("kind") == "bar_text_repair" and written[-1][0].get("look_unit") == WM_UNIT
+         and written[-1][0]["bars"][0]["outcome"] == "restated"
+         and sorted(written[-1][0]["paths"]) == sorted([rec, tt])),
+    ]
+    bad = [name for name, good_ in checks if not good_]
+    return ok(not bad, "a-bar-text-repair-record-refuses-a-changed-check-or-mod-file (failed: %s; %s)" % (
+        bad, [src_why, chk_why, no_old_why, choice_why, missing_why, ok_why]))
+
+
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
@@ -5431,6 +5683,11 @@ def main(argv=None):
              t_a_repaired_check_owes_a_look,
              t_a_dead_fork_spends_no_trial,
              t_the_loop_never_writes_a_pass_of_its_own,
+             t_a_look_that_ends_bar_flawed_starts_one_bar_text_repair,
+             t_two_texts_of_the_user_that_differ_wait_for_his_choice,
+             t_a_bar_flawed_again_after_its_repair_stops_for_the_conductor,
+             t_a_look_end_with_another_stop_takes_no_bar_text_repair,
+             t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file,
              t_a_reload_keeps_the_unit,
              t_a_reload_spends_no_trial,
              t_a_reload_measures_nothing_again,
