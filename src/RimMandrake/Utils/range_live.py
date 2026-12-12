@@ -32,6 +32,27 @@ def config(root, mod):
     return R.validate(json.loads(path.read_text(encoding='utf-8')))
 
 
+def local_mod_dirs(root, mod, spec):
+    """Source folders of the local mods a range loads: the mod, its small list's tier and `also`, and each scene's needs_mods."""
+    import xml.etree.ElementTree as ET
+    import modset_builder
+    root = Path(root)
+    small = json.loads((root / 'design' / 'concepts' / mod / 'version' / 'small_list.json').read_text(encoding='utf-8'))
+    want = set(small.get('also') or {})
+    tier = modset_builder.tier_def(small.get('tier')) if small.get('tier') else None
+    want |= set((tier or {}).get('want') or [])
+    want |= {p for row in spec.get('scenes', []) for p in row.get('needs_mods', [])}
+    # A mods__ tier read without the installed list keeps its tokens (dots as underscores): match both spellings.
+    want = {modset_builder.mods_token(str(p)) for p in want}
+    folders = {root / 'src' / tier_dir / mod for tier_dir in ('RimMandrake', 'RimStarWars', 'RimUtinni')
+               if (root / 'src' / tier_dir / mod).is_dir()}
+    for about in sorted(root.glob('src/*/*/About/About.xml')):
+        pid = (ET.parse(about).getroot().findtext('packageId') or '').strip()
+        if pid and modset_builder.mods_token(pid) in want:
+            folders.add(about.parent.parent)
+    return sorted(folders)
+
+
 def input_hash(root, mod, spec):
     """Hash repository inputs, including patches and assemblies of small-list local mods."""
     import scene
@@ -40,9 +61,11 @@ def input_hash(root, mod, spec):
     paths = {base / name for name in ('range.json', 'live_plan.md', 'locked_bars.json')}
     small = base / 'small_list.json'
     paths.add(small)
-    # Def XML and source stamps: another local mod can patch a held def or its policy.
-    paths.update((root / 'src').rglob('*.xml'))
-    paths.update((root / 'src').rglob('*.srchash'))
+    # Def XML and source stamps of the local mods the range loads: a loaded local mod can patch a held def or its
+    # policy. A mod the range never loads cannot (2026-12-11: Leaning Scrub XML made Utility Creatures' range stale).
+    for folder in local_mod_dirs(root, mod, spec):
+        paths.update(folder.rglob('*.xml'))
+        paths.update(folder.rglob('*.srchash'))
     for row in spec['scenes']:
         module = root / row['module']
         paths.add(module)
@@ -149,6 +172,54 @@ def record_path(mod):
     return R.record_dir(mod) / 'rehearsal.json'
 
 
+def summary_path(root, mod):
+    return Path(root) / 'design' / 'concepts' / mod / 'version' / 'range_rehearsal.json'
+
+
+def gate_summary(record):
+    """The fields live-gate reads, small enough to commit: the full record (up to 9 MB) stays on the game's machine."""
+    keep = ('schema', 'mod', 'fingerprint', 'state', 'at', 'written', 'game', 'command', 'rehearsal_speed',
+            'selected_scene', 'why')
+    out = {k: record[k] for k in keep if k in record}
+    if isinstance(record.get('loaded_mods'), dict):
+        out['loaded_mods'] = {'hash': record['loaded_mods'].get('hash')}
+    if isinstance(record.get('saved'), dict):
+        out['saved'] = {k: record['saved'][k] for k in ('save', 'confirmed', 'sha256', 'defs', 'path') if k in record['saved']}
+    for k in ('null', 'null_before_save', 'null_before_first_scene', 'null_after_final_load'):
+        if isinstance(record.get(k), dict):
+            out[k] = {'state': record[k].get('state')}
+    scenes = {}
+    for name, row in (record.get('scenes') or {}).items():
+        row = row if isinstance(row, dict) else {}
+        readings = {bar: {'value': r.get('value'), 'evidence': str(r.get('evidence') or '')[:200]}
+                    for bar, r in (row.get('readings') or {}).items() if isinstance(r, dict)}
+        scenes[name] = {k: v for k, v in (('state', row.get('state')), ('wall_seconds', row.get('wall_seconds')),
+                                          ('null_after_load', {'state': (row.get('null_after_load') or {}).get('state')}),
+                                          ('readings', readings)) if v is not None}
+    out['scenes'] = scenes
+    return out
+
+
+def write_record(root, mod, path, record):
+    """Write the game machine's full record and the committed summary beside the mod's range.json."""
+    record = dict(record, written=time.time())
+    R.atomic_record(path, record)
+    R.atomic_record(summary_path(root, mod), gate_summary(record))
+
+
+def newest_record(root, mod):
+    """The newer of this machine's full record and the repo summary; FileNotFoundError when neither exists."""
+    rows = []
+    for path in (record_path(mod), summary_path(root, mod)):
+        try:
+            rows.append(json.loads(Path(path).read_text(encoding='utf-8')))
+        except FileNotFoundError:
+            pass
+    if not rows:
+        raise FileNotFoundError(2, 'no rehearsal record here or in the repo', str(summary_path(root, mod)))
+    return max(rows, key=lambda r: float(r.get('written') or r.get('at') or 0) if isinstance(r, dict) else 0)
+
+
 def saved_file_matches(saved):
     import hashlib
     import game_paths
@@ -192,12 +263,18 @@ def read_gate(root, mod, plan=None):
             if names != {s['name'] for s in spec['scenes']}:
                 return dict(state='REFUSED', why=['range scenes differ from the live plan'], path=command)
         current = input_hash(root, mod, spec)
-        record = json.loads(record_path(mod).read_text(encoding='utf-8'))
+        record = newest_record(root, mod)
         reading = R.record_reading(record, spec, current)
         if not record.get('loaded_mods', {}).get('hash'):
             return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
         if reading['state'] == 'OK':
-            if not saved_file_matches(record['saved']):
+            try:
+                matches = saved_file_matches(record['saved'])
+            except FileNotFoundError:
+                # The save is on the game's machine, not this one; the visit there checks its hash before loading.
+                matches = True
+                reading['save_check'] = 'the save is on %s\'s machine; the visit checks its hash' % record.get('game')
+            if not matches:
                 return dict(state='REFUSED', why=['the range save changed; rehearse again'], path=command)
         reading['path'] = command
         return reading
@@ -545,6 +622,13 @@ def main(argv=None):
     path = record_path(args.mod)
     read_path = path.with_name('diagnostic.json') if selected is not None else path
     write_path = path.with_name('visit.json') if args.verb == 'visit' else read_path
+
+    def put(target, record):
+        # The main record also lands as the repo summary; diagnostic and visit records stay on this machine.
+        if target == path:
+            write_record(ROOT, args.mod, target, record)
+        else:
+            R.atomic_record(target, record)
     try:
         if args.verb == 'check':
             out = read_gate(ROOT, args.mod)
@@ -558,7 +642,7 @@ def main(argv=None):
         if args.verb == 'unrun':
             out = dict(state='UNRUN', command=command, why=args.why or 'no rehearsal was run', fingerprint=current,
                        scenes={s['name']: dict(state='UNRUN', command=command, bars=s['bars']) for s in spec['scenes']})
-            R.atomic_record(path, out)
+            write_record(ROOT, args.mod, path, out)
             print(json.dumps(out, indent=2))
             return 0
         if not args.game:
@@ -604,7 +688,7 @@ def main(argv=None):
                 starting = dict(state='INCOMPLETE', command=command, fingerprint=current)
                 if selected is not None:
                     starting['selected_scene'] = selected
-                R.atomic_record(write_path, starting)
+                put(write_path, starting)
             try:
                 if args.verb == 'visit':
                     driver.loaded_defs = previous['saved'].get('defs')
@@ -623,7 +707,7 @@ def main(argv=None):
                     out['rehearsal_speed'] = args.speed
                     if isinstance(driver.control_renewals, int):
                         out['control_renewals'] = driver.control_renewals
-                R.atomic_record(write_path, out)
+                put(write_path, out)
                 print(json.dumps(out, indent=2))
                 success = 'PARTIAL' if selected is not None else 'COMPLETE'
                 return 0 if out['state'] == success or (args.verb == 'plant-fire' and out['state'] == 'SITE') else 1
@@ -637,7 +721,7 @@ def main(argv=None):
         if selected is not None:
             out['selected_scene'] = selected
             out['scenes'] = {name: row for name, row in out['scenes'].items() if name == selected}
-        R.atomic_record(write_path, out)
+        put(write_path, out)
         print(json.dumps(out, indent=2))
         return 2
 

@@ -36,6 +36,15 @@ protocol, never an observation of RimWorld.
   or a `range.json` whose adapter module is absent, refuses with the port as its
   path to pass (`roles/builder.md`, the range and the rehearsal), never a bare
   `rehearse` command that cannot pass.
+- **test_unrelated_mod_xml_keeps_the_range_current**: the fingerprint hashes the def XML
+  and source stamps of the local mods that the range loads (the mod, its small list's
+  tier and `also`, each scene's `needs_mods`), never every mod under `src/`. A def edit in
+  a mod that the range never loads leaves the range current.
+- **test_gate_reads_a_rehearsal_made_on_the_other_machine**: each write of the main record
+  also writes its gate summary (under 20 KB) to
+  `design/concepts/<Mod>/version/range_rehearsal.json`, which the rehearsing run publishes.
+  The gate reads the newer of this machine's record and that summary. The save's hash is
+  checked where the save is; on the other machine, the visit checks it before loading.
 
 Additional regression tests: **test_report_cards_reads_rehearsal** exercises the
 actual report-card entry point; **test_saved_range_is_not_staged_again** checks
@@ -56,7 +65,8 @@ mapping of bar ids to readings. A reading carries a value and evidence; FAIL is 
 valid rehearsal reading, while UNMEASURED is not.
 The range reader also hashes the mod's small list, locked bars, live plan, manifest,
 scene modules and their repo imports. The def census contributes its own hash.
-Range records are under the agent storage root `scratch/scene_ranges/<Mod>/`.
+Full range records are under the agent storage root `scratch/scene_ranges/<Mod>/` of the
+game's machine; the gate summary beside `range.json` carries the gate's fields to the other machine.
 A record is published atomically after the game confirms the save. On a failed
 rehearsal the record is incomplete. An old successful record cannot mask a new fault.
 

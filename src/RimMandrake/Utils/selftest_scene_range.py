@@ -877,6 +877,84 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(result['path'],
                          'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
 
+    def test_unrelated_mod_xml_keeps_the_range_current(self):
+        # A def edit in a mod the range never loads leaves the fingerprint; the mod's own and its listed dependency's do not.
+        import json
+        from unittest.mock import patch
+        import range_live
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            utils = root / 'src' / 'RimMandrake' / 'Utils'
+            utils.mkdir(parents=True)
+            for name in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py',
+                         'stage_map.py', 'scene_stations.py'):
+                (utils / name).write_text('#', encoding='utf-8')
+            tools = root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools'
+            tools.mkdir(parents=True)
+            for name in ('JawaBenchRangeTools.cs', 'JawaBenchSocietyTools.cs', 'JawaBenchMapTools.cs'):
+                (tools / name).write_text('//', encoding='utf-8')
+            defs = {}
+            for folder, pid in (('Example', 'mandrake.rm.example'), ('Needed', 'mandrake.rm.needed'),
+                                ('Other', 'mandrake.rm.other')):
+                about = root / 'src' / 'RimMandrake' / folder / 'About'
+                about.mkdir(parents=True)
+                (about / 'About.xml').write_text('<ModMetaData><packageId>%s</packageId></ModMetaData>' % pid, encoding='utf-8')
+                defs[folder] = root / 'src' / 'RimMandrake' / folder / 'Defs' / 'D.xml'
+                defs[folder].parent.mkdir()
+                defs[folder].write_text('<Defs/>', encoding='utf-8')
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            for name in ('range.json', 'live_plan.md', 'locked_bars.json'):
+                (version / name).write_text('{}', encoding='utf-8')
+            (version / 'small_list.json').write_text(json.dumps(
+                dict(mod='Example', tier='no_such_tier', also={'mandrake.rm.needed': 'a dependency'})), encoding='utf-8')
+            module = root / 'src' / 'RimMandrake' / 'Example' / 'range_scenes.py'
+            module.write_text('#', encoding='utf-8')
+            spec_ = dict(scenes=[dict(module='src/RimMandrake/Example/range_scenes.py')])
+            with patch.object(range_live, 'HERE', utils), patch('scene.scene_imports', return_value=([], [], [])):
+                first = range_live.input_hash(root, 'Example', spec_)
+                defs['Other'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
+                self.assertEqual(range_live.input_hash(root, 'Example', spec_), first)
+                defs['Needed'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
+                second = range_live.input_hash(root, 'Example', spec_)
+                self.assertNotEqual(second, first)
+                defs['Example'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
+                self.assertNotEqual(range_live.input_hash(root, 'Example', spec_), second)
+
+    def test_gate_reads_a_rehearsal_made_on_the_other_machine(self):
+        # A rehearsal record lives on the game's machine; the repo summary lets the other machine's gate read it.
+        import json
+        from unittest.mock import patch
+        import range_live
+        out = R.rehearse(Game(), spec(), 'same')
+        out.update(loaded_mods={'hash': 'mods', 'packages': ['x'] * 500}, game='ArchBig',
+                   saved=dict(out['saved'], path=r'D:\\Other\\Saves/RM_Range_Example.rws', sha256='abc', defs='d'))
+        out['scenes']['quiet']['readings']['a']['evidence'] = 'e' * 100000
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            (version / 'live_plan.md').write_text('', encoding='utf-8')
+            there = root / 'other_machine' / 'rehearsal.json'
+            here = root / 'this_machine' / 'rehearsal.json'
+            with patch.object(range_live, 'config', return_value=spec()), \
+                 patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
+                 patch.object(range_live, 'input_hash', return_value='same'), \
+                 patch('game_paths.win_to_wsl', return_value=str(root / 'absent.rws')):
+                range_live.write_record(root, 'Example', there, out)
+                summary = version / 'range_rehearsal.json'
+                self.assertLess(len(summary.read_text(encoding='utf-8')), 20000)
+                with patch.object(range_live, 'record_path', return_value=here):
+                    gate = range_live.read_gate(root, 'Example')
+                    self.assertEqual(gate['state'], 'OK', gate)
+                    # A newer local record (a rehearsal that failed here) wins over the older summary.
+                    range_live.R.atomic_record(here, dict(state='INCOMPLETE', fingerprint='same', written=1e12))
+                    self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'REFUSED')
+                # A summary whose record is stale or incomplete never opens the gate.
+                range_live.write_record(root, 'Example', there, dict(out, fingerprint='old'))
+                with patch.object(range_live, 'record_path', return_value=here.with_name('none.json')):
+                    self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'REFUSED')
+
     def test_absent_range_names_the_port(self):
         # A mod with a live plan and no range.json cannot pass by `rehearse`: the path names the port.
         import json
@@ -968,6 +1046,14 @@ def t_test_absent_range_names_the_port():
     RangeTests('test_absent_range_names_the_port').debug()
 
 
+def t_test_gate_reads_a_rehearsal_made_on_the_other_machine():
+    RangeTests('test_gate_reads_a_rehearsal_made_on_the_other_machine').debug()
+
+
+def t_test_unrelated_mod_xml_keeps_the_range_current():
+    RangeTests('test_unrelated_mod_xml_keeps_the_range_current').debug()
+
+
 def t_test_manifest_and_independent_observations_match_live_plan():
     _utility_case('test_manifest_and_independent_observations_match_live_plan')
 
@@ -994,6 +1080,8 @@ def main():
     t_test_gate_requires_current_saved_rehearsals()
     t_test_interferer_refuses_before_stage()
     t_test_absent_range_names_the_port()
+    t_test_gate_reads_a_rehearsal_made_on_the_other_machine()
+    t_test_unrelated_mod_xml_keeps_the_range_current()
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RangeTests)
     result = unittest.TextTestRunner().run(suite)
     if not result.wasSuccessful():
