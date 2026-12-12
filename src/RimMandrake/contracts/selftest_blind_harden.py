@@ -151,6 +151,29 @@ def f2_registry():
     return bool(a) and b and c, "multi-part %s refresh %s fail-closed %s" % (bool(a), b, c)
 
 
+def f2_registry_atomic_replace():
+    """A metadata-preserving rules replacement must refuse the new account on the next lookup."""
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, "ops_watch_rules.json")
+        replacement = p + ".new"
+        for path, name in ((p, "janet"), (replacement, "marta")):
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({"accounts": {name: {}}}, f)
+        before = os.stat(p)
+        os.utime(replacement, ns=(before.st_atime_ns, before.st_mtime_ns))
+        old = C.RULE_FILES
+        C.RULE_FILES = (p,)
+        try:
+            warm = C.ident_problem("JANET_REPORT") == "account_name" and C.ident_problem("MARTA_REPORT") is None
+            os.replace(replacement, p)
+            after = os.stat(p)
+            same_metadata = (before.st_mtime_ns, before.st_size) == (after.st_mtime_ns, after.st_size)
+            got = C.ident_problem("MARTA_REPORT")
+        finally:
+            C.RULE_FILES = old
+    return warm and same_metadata and got == "account_name", repr((warm, same_metadata, got))
+
+
 def f2_store_read_once():
     """A page build asks account_keys() tens of thousands of times (52,764 in 12 builds of selftest_delegated_digest,
     71 of 100 s, one sqlite open each). The registry reads the control store when the store changed, not per call;
@@ -728,6 +751,7 @@ CHECKS = [("F1 a figure or key in a name is refused by the strict name grammar",
           ("F1 digest subject and evidence file name pass the strict grammar or drop", f1_digest_subject_path),
           ("F2 account names match across case and camel segmentation", f2_case),
           ("F2 registry: multi-part names, refreshed on change, fail closed when unreadable", f2_registry),
+          ("F2 a same-size atomic rules replacement refreshes account names", f2_registry_atomic_replace),
           ("F2 the registry reads the control store once per store change, not once per call", f2_store_read_once),
           ("F3 a note's sha shows only when it resolves to a real commit", f3_note_sha),
           ("F3 digest: an unresolved or art-ledger sha never shows", f3_digest_shas),

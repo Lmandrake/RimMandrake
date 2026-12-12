@@ -125,19 +125,19 @@ def _stamp():
             st = os.stat(fn)
         except OSError as e:
             raise RegistryUnavailable("account rules unreadable: %s" % os.path.basename(fn)) from e
-        out.append((fn, st.st_mtime_ns, st.st_size))
+        out.append((fn, (st.st_dev, st.st_ino, st.st_mtime_ns), st.st_size))
     return tuple(out)
 
 
 def _registry():
     """Lower-case account and model names: ACCOUNT_NAMES plus every account of the account plan (the store's
     account_plan.accounts, read in place of slot_rules.json) and every key of the other RULE_FILES' `accounts`.
-    Re-read whenever a rule file changes (path, mtime, size); a missing or unreadable file RAISES RegistryUnavailable:
+    Re-read whenever a rule file changes (path, device, inode, mtime, size); a missing or unreadable file RAISES RegistryUnavailable:
     an incomplete name set never builds a page (fail closed)."""
     stamp = _stamp()
     if stamp not in _names_cache:
         names, keys = set(ACCOUNT_NAMES), set()
-        for fn, _mtime, _size in stamp:
+        for fn, *_ in stamp:
             if fn == "store:" + STORE_ACCOUNTS:
                 d = {"accounts": _store_accounts()}
             else:
