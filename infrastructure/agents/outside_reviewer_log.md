@@ -10496,3 +10496,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_waiting_starts.py` whole beside `design/specs/2026-12-10-who-starts-next/boundary.md`, `design/specs/2026-12-10-who-starts-next/polish.md`, and `src/RimMandrake/rimflow/waiting_starts.py`. Verified all 18 boundary promises are covered by named tests (`boundary_check.py`: `promises covered 18 of 18`) plus the 9 regression tests, including `t_end_of_a_frozen_run_thaws_its_unit` covering failed thaw retention (`end_thaw_pending`), high-load `maintain()` thaw retry, successful thaw cleanup on `ended()` and `journal_end()`, and no-op once cleared, and `patch.object(W, 'systemctl', ...)` isolation in `t_freeze_end_is_system_failure` and `t_journal_preserves_success_alias_after_freeze`. Verified `selftest_waiting_starts.py` (`PASS: 27`, RC=0) and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `c1d43cfd785` (`RESULT: 3 left of 2522 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-waiting-starts-unit-gone (1 file)   Fri Dec 11 23:17:36 PST 2026
+- files: src/RimMandrake/rimflow/selftest_waiting_starts.py
+- result: CLEAN
+- what: Read updated `src/RimMandrake/rimflow/selftest_waiting_starts.py` whole beside `design/specs/2026-12-10-who-starts-next/boundary.md` and `waiting_starts.py`. Verified the added `t_a_unit_that_is_gone_holds_no_freeze_record` covers `unit_gone()` across `ended()` and `maintain()` while keeping records on transient errors. Verified `selftest_waiting_starts.py` (`PASS: 28`), `boundary_check.py` (18 of 18), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `82e28f215d8` (`RESULT: 3 left of 2522 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
