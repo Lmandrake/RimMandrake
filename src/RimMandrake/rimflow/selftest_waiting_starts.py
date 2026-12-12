@@ -33,6 +33,25 @@ import waiting_replay as Replay
 
 check=unittest.TestCase()
 
+def t_a_unit_that_is_gone_holds_no_freeze_record():
+    """a_unit_that_is_gone_holds_no_freeze_record: systemd answers a thaw of a unit that ended with "Unit ... not
+    found". Nothing is frozen then, so the record is dropped and no thaw is sent again. Danger: most frozen runs
+    that end are dead (a hang guard kills them); their records would stay for ever and each admission would send
+    one more thaw and add one more event (growth with no bound)."""
+    gone=lambda verb,unit,machine: (False,'Failed to add reference to unit rm-review.service: Unit rm-review.service not found.')
+    with TemporaryDirectory() as t:
+        p=Path(t)/'waiting.json';s=W.empty();s['frozen']['rm-review']={'at':1000,'machine':'Archmagi'};W.save(s,p)
+        W.ended('rm-review',path=p,effect=gone)
+        check.assertFalse(W.read(p)['frozen'])
+    s=W.empty();s['frozen']['rm-review']={'at':1000,'machine':'Archmagi','end_thaw_pending':True}
+    W.maintain(s,dict(at=2000,machines={}),P,effect=gone)
+    check.assertFalse(s['frozen'])
+    # A failure that does not say the unit is gone (an unreachable machine) keeps the record for the next try.
+    s=W.empty();s['frozen']['rm-review']={'at':1000,'machine':'Archmagi','end_thaw_pending':True}
+    W.maintain(s,dict(at=2000,machines={}),P,effect=lambda *a:(False,'ssh: connect to host timed out'))
+    check.assertIn('rm-review',s['frozen'])
+
+
 def t_end_of_a_frozen_run_thaws_its_unit():
     """end_of_a_frozen_run_thaws_its_unit: a record of a frozen unit is never dropped while the unit stays frozen.
     Danger: rm-fw-mutation-census stayed frozen 25 h (2026-12-10 21:14 to 2026-12-11 22:43) with no record that
@@ -568,7 +587,8 @@ def main():
     t_blind_look_waiter_nobody_asks_holds_no_slot()
     t_a_refusal_that_no_wait_ends_is_told_once()
     t_end_of_a_frozen_run_thaws_its_unit()
-    print('PASS: '+str(27))
+    t_a_unit_that_is_gone_holds_no_freeze_record()
+    print('PASS: '+str(28))
     return 0
 
 

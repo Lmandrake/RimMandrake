@@ -278,10 +278,17 @@ def maintain(s, snap, p, effect=systemctl, checkpoint=None):
                 exposure = s.get('exposed', {}).get(unit)
                 if exposure:
                     exposure['thawed_at'] = now
-        elif verb=='freeze':
+        elif verb=='freeze' or unit_gone(why):
             s['frozen'].pop(unit,None)
         if checkpoint: checkpoint(s)
     return actions
+
+
+def unit_gone(why):
+    """True when systemd's answer to a thaw says that the unit no longer exists ("Unit <name> not found."; read on
+    Archmagi 2026-12-11 for an ended transient unit). Nothing is frozen then, so its freeze record is dropped and no
+    thaw is sent again. Any other failure (a machine that does not answer) keeps the record for the next try."""
+    return isinstance(why,str) and ('not found' in why or 'not loaded' in why)
 
 
 def drop_stale_mod_stages(s, offers, snap):
@@ -450,7 +457,7 @@ def _thaw_before_forget(s, name, path, effect):
     try: ok, why = effect('thaw', name, machine)
     except Exception as exc: ok, why = False, str(exc)
     s['events'].append(dict(at=rec.get('at'), verb='thaw', unit=name, machine=machine, ok=ok, why='at end: ' + str(why)))
-    if ok:
+    if ok or unit_gone(why):
         s['frozen'].pop(name, None)
     else:
         rec.update(machine=machine, end_thaw_pending=True)
