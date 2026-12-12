@@ -3984,30 +3984,40 @@ def t_scan_judge_word_boundaries():
 def t_scan_failed_bundle_members_wait():
     import work_bundle as WB
     ld = LD()
-    def rows():
-        return [{'item': 'A', 'decision': 'launch', 'model': 'opus', 'cap': 12,
-                 'bundle': {'system': 'pipeline:scan', 'members': ['A', 'B']}},
-                {'item': 'B', 'decision': 'bundled'}, {'item': 'OTHER', 'decision': 'bundled'}]
-    records = [(0, {'id': 'WB-ok', 'units': [{'unit': 'u1'}], 'members': ['A', 'B']}, 'launched'),
-               (2, 'already live', 'bundle_live'),
-               (3, {'decision': 'host_wait', 'launch_out': 'host refused'}, 'host_wait'),
-               (1, {'id': 'WB-scan', 'launch_out': 'broken'}, 'launch_failed')]
-    for rc, rec, expected in records:
-        rr = rows()
-        with patch.object(WB, 'launch_bundle', return_value=(rc, rec)):
-            ld.launch_bundle_row(CFG, {}, rr[0], {'A': it(), 'B': it()}, NOW, lambda *a: None, rows=rr)
+    def rows(extra_c='bundled', host=None):
+        bundle = {'system': 'pipeline:scan', 'members': ['A', 'B', 'C']}
+        if host:
+            bundle['host'] = host
+        return [{'item': 'A', 'decision': 'launch', 'model': 'opus', 'cap': 12, 'bundle': bundle},
+                {'item': 'B', 'decision': 'bundled'},
+                {'item': 'C', 'decision': extra_c},
+                {'item': 'OTHER', 'decision': 'bundled'}]
+    records = [(0, {'id': 'WB-ok', 'units': [{'unit': 'u1'}], 'members': ['A', 'B', 'C']}, 'launched', None, 'bundled'),
+               (2, 'already live', 'bundle_live', None, 'live'),
+               (3, {'decision': 'host_wait', 'launch_out': 'host refused', 'left_out': {'C': 'other lease'}},
+                'host_wait', 'SteveDesktop', 'host_left_out'),
+               (1, {'id': 'WB-scan', 'launch_out': 'broken', 'left_out': {'C': 'held by live run'}},
+                'launch_failed', None, 'live')]
+    for rc, rec, expected, host, c_expected in records:
+        rr = rows(extra_c='live' if rc == 2 else 'bundled', host=host)
+        fn = 'launch_remote' if host else 'launch_bundle'
+        with patch.object(WB, fn, return_value=(rc, rec)):
+            ld.launch_bundle_row(CFG, {}, rr[0], {'A': it(), 'B': it(), 'C': it()}, NOW, lambda *a: None, rows=rr)
         chk(lambda: rr[0]['decision'] == expected and rr[1]['decision'] == ('bundled' if rc == 0 else expected),
             'failed bundle updates lead and member to %s (%s)' % (expected, rr))
-        chk(lambda: rr[2]['decision'] == 'bundled', 'unrelated bundle member is unchanged')
+        chk(lambda: rr[2]['decision'] == c_expected,
+            'individual %s member retains its decision on %s (%s)' % (c_expected, expected, rr[2]))
+        chk(lambda: rr[3]['decision'] == 'bundled', 'unrelated bundle member is unchanged')
     for reason in ('model', 'slots', 'paths'):
-        rr = rows(); rr[0]['decision'] = 'router_send'; rr[0]['why'] = 'planned'
+        rr = rows(extra_c='live'); rr[0]['decision'] = 'router_send'; rr[0]['why'] = 'planned'
         route = {'provider': 'Gemini', 'model': 'unused'}
         with patch.object(ld, '_validate_plan_model', return_value=('unused', 'high', 'bad' if reason == 'model' else None)), \
              patch.object(ld, 'gemini_slots_full', return_value='full' if reason == 'slots' else None):
             ld.router_sends(CFG, {}, rr, {'A': route}, NOW,
                             {'owned_paths': lambda *a: (_ for _ in ()).throw(ValueError('unreadable'))}, True)
-        chk(lambda: rr[0]['decision'] == rr[1]['decision'] == 'router_waits',
-            'router %s refusal updates all bundled members (%s)' % (reason, rr))
+        chk(lambda: rr[0]['decision'] == rr[1]['decision'] == 'router_waits' and rr[2]['decision'] == 'live'
+            and rr[3]['decision'] == 'bundled',
+            'router %s refusal updates bundled members while keeping live and unrelated rows (%s)' % (reason, rr))
 
 
 def t_scan_pause_reads_once_per_gather():
