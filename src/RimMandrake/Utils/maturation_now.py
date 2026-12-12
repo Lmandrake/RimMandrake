@@ -62,6 +62,7 @@ the pages (PIL for the phone images), no network, no model. Selftest: selftest_m
 """
 
 import argparse
+from contextlib import nullcontext
 import datetime as dt
 import errno
 import glob
@@ -690,9 +691,6 @@ def live_facts(mods, tick=False):
             home = no_home.reading(evs, world.items, out["records"], now)
             out["view"] = {"his": out["questions"], "ours": owner_queue.ours(n, world.items, now), "home": home,
                            "phase": n["phase"]}
-            failed = owner_queue.write_view(out["view"]["his"], out["view"]["ours"], home, now, phase=n["phase"])
-            if failed:
-                out["errors"].append("the owner's one view was not written: %s" % failed)
         except Exception as e:      # noqa: BLE001  no view: the page falls back to its own lists, named
             out["errors"].append("the owner's one view: %s: %s" % (e.__class__.__name__, str(e)))
     return out
@@ -1584,7 +1582,7 @@ def dispatch_pipeline(now, errors):
     return out
 
 
-def gather(root, live=True, tick=False):
+def gather(root, live=True, tick=False, readonly=False):
     """-> the page's facts. tick: only the facts the Dispatch tick's decisions read (maturation_dispatch.gather reads
     each mod's name, runs and boxes): the page's other sections are not gathered (_gather_tick)."""
     import waiting_starts
@@ -1592,7 +1590,7 @@ def gather(root, live=True, tick=False):
         with maturation_read_cache.reading():
             return _gather_tick(root, live)
     if live:
-        with maturation_read_cache.reading():
+        with nullcontext() if readonly else maturation_read_cache.reading():
             data = _gather(root, live)
         data["waiting_starts_line"] = waiting_starts.status_line()
     else:
@@ -3369,7 +3367,7 @@ def main(argv=None):
     ap.add_argument("--no-live", action="store_true")
     ap.add_argument("--no-phone", action="store_true", help="write no phone images")
     a = ap.parse_args(argv)
-    d = gather(os.path.abspath(a.root), live=not a.no_live)
+    d = gather(os.path.abspath(a.root), live=not a.no_live, readonly=a.json or a.print_ or a.print_detail)
     if a.json:
         print(json.dumps(d, indent=1, default=str))
         return 0
@@ -3379,6 +3377,14 @@ def main(argv=None):
     if a.print_ or a.print_detail:
         sys.stdout.write((md if a.print_ else "") + (dmd if a.print_detail else ""))
         return 0
+    if d.get("view") is not None:
+        import owner_queue
+        v = d["view"]
+        failed = owner_queue.write_view(v["his"], v["ours"], v["home"], d["now"], phase=v.get("phase"))
+        if failed:
+            d["errors"].append("the owner's one view was not written: %s" % failed)
+            md, page = build(d, now)
+            dmd, dpage = build_detail(d, now)
     os.makedirs(a.out, exist_ok=True)
     for name, text in (("MATURATION_NOW.md", md), ("MATURATION_NOW.html", page),
                        (DETAIL + ".md", dmd), (DETAIL + ".html", dpage)):

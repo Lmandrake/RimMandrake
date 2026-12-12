@@ -1446,12 +1446,60 @@ def p22_tick_launch_badges_and_escaped_cards():
           M.status_word(m_bare, short=True) == "could not look", repr(M.status_word(m_bare, short=True)))
 
 
+def t_stdout_modes_write_nothing():
+    import contextlib
+    import io
+    import types
+    import fleet_mods
+    import owner_queue
+    import detached_helper
+    import waiting_starts
+    M = MN()
+    with tempfile.TemporaryDirectory() as root, selftest_state():
+        fixture = os.path.join(root, "fixture.json")
+        with open(fixture, "w") as f:
+            json.dump({"value": 1}, f)
+        view = {"his": [], "ours": [], "home": {}, "phase": []}
+        def gathered(*args):
+            M.read_json(fixture)
+            M.live_facts([])
+            return {"now": 1, "view": view, "errors": [], "mods": []}
+        world = types.SimpleNamespace(items={})
+        with patch.object(fleet_mods, "ledger", return_value=([], world)), \
+             patch.object(fleet_mods, "run_store_states", return_value={}), \
+             patch.object(owner_queue, "needs_you", return_value={"awaiting_designer": [], "lines": [], "phase": []}), \
+             patch.object(owner_queue, "designer_turns", return_value=[]), \
+             patch.object(owner_queue, "ours", return_value=[]), \
+             patch.object(detached_helper, "all_records", return_value=[]), \
+             patch.object(detached_helper, "owed_lines", return_value=[]), \
+             patch("no_home.reading", return_value={}), \
+             patch.object(M, "_gather", side_effect=gathered), \
+             patch.object(M, "build", return_value=("summary", "html")), \
+             patch.object(M, "build_detail", return_value=("detail", "html")), \
+             patch.object(waiting_starts, "status_line", return_value="waiting"), \
+             patch.object(M.maturation_read_cache, "slow", return_value=True), \
+             patch.object(owner_queue, "write_view", return_value=None) as writes, \
+             patch.object(M.maturation_read_cache, "save") as saves:
+            for mode in ("--print", "--print-detail", "--json"):
+                writes.reset_mock(); saves.reset_mock()
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    rc = M.main([mode, "--root", root])
+                check("scan %s writes no owner view or read cache" % mode,
+                      rc == 0 and output.getvalue() and writes.call_count == saves.call_count == 0,
+                      "view writes=%d cache writes=%d" % (writes.call_count, saves.call_count))
+            writes.reset_mock()
+            with contextlib.redirect_stdout(io.StringIO()):
+                M.main(["--root", root, "--out", os.path.join(root, "out"), "--no-phone"])
+            check("scan a published page still writes its owner view", writes.call_count == 1)
+
+
 @selftest_state()
 def main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
         print("FAILED: 1")
         return 1
+    t_stdout_modes_write_nothing()
     t_selftest_writes_use_disposable_state()
     p1_no_model_no_network()
     d, page = data_of(REPO, live=True), page_of(REPO, live=True)
