@@ -420,7 +420,7 @@ def freeze_cause(unit, *, ended_at=None, path=None):
     return 'system failure during review freeze at ' + str(at) if at is not None else None
 
 
-def journal_end(unit, success, *, ended_at=None, path=None):
+def journal_end(unit, success, *, ended_at=None, path=None, effect=None):
     if not unit or not Path(path or state_path()).exists():
         return
     with transaction(path) as s:
@@ -428,13 +428,29 @@ def journal_end(unit, success, *, ended_at=None, path=None):
         if at is not None and not success:
             s.setdefault('lost', {})[unit] = 'system failure during review freeze at ' + str(at)
         for name in (unit, unit.removesuffix('.service')):
+            _thaw_before_forget(s, name, path, effect)
             s['running'].pop(name, None)
             s['frozen'].pop(name, None)
             s.get('exposed', {}).pop(name, None)
 
 
-def ended(unit, *, path=None):
+def _thaw_before_forget(s, name, path, effect):
+    """A frozen record is the only thing a thaw is sent by, so it is never dropped while its unit may still be frozen.
+    Danger guarded: a unit frozen with no record stays frozen for ever and no stop order reaches it
+    (rm-fw-mutation-census, 25 h, 2026-12-10). On the live state the thaw goes to systemd; a thaw of a unit that is
+    gone fails and harms nothing. A state file of a test sends none unless the test gives its own effect."""
+    rec = s['frozen'].get(name)
+    if not rec: return
+    effect = effect or (systemctl if path is None else None)
+    if effect is None: return
+    try: ok, why = effect('thaw', name, rec.get('machine') or (s['running'].get(name) or {}).get('machine'))
+    except Exception as exc: ok, why = False, str(exc)
+    s['events'].append(dict(at=rec.get('at'), verb='thaw', unit=name, machine=rec.get('machine'), ok=ok, why='at end: ' + str(why)))
+
+
+def ended(unit, *, path=None, effect=None):
     with transaction(path) as s:
+        _thaw_before_forget(s, unit, path, effect)
         s['running'].pop(unit,None)
         s['frozen'].pop(unit,None)
         s.get('exposed',{}).pop(unit,None)

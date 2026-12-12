@@ -33,6 +33,24 @@ import waiting_replay as Replay
 
 check=unittest.TestCase()
 
+def t_end_of_a_frozen_run_thaws_its_unit():
+    """end_of_a_frozen_run_thaws_its_unit: a record of a frozen unit is never dropped while the unit stays frozen.
+    Danger: rm-fw-mutation-census stayed frozen 25 h (2026-12-10 21:14 to 2026-12-11 22:43) with no record that
+    anything could thaw it by; a stop order could not reach it."""
+    for end in (lambda p,fx: W.ended('rm-review',path=p,effect=fx),
+                lambda p,fx: W.journal_end('rm-review.service',False,ended_at=1050,path=p,effect=fx)):
+        with TemporaryDirectory() as t:
+            p=Path(t)/'waiting.json';s=W.empty()
+            s['frozen']['rm-review']={'at':1000,'machine':'Archmagi'};s['running']['rm-review']={'machine':'Archmagi'};W.save(s,p)
+            calls=[]
+            end(p,lambda verb,unit,machine: (calls.append((verb,unit,machine)),(True,''))[1])
+            check.assertEqual(calls,[('thaw','rm-review','Archmagi')])
+            check.assertFalse(W.read(p)['frozen'])
+            calls.clear();end(p,lambda *a: (calls.append(a),(True,''))[1])
+            check.assertEqual(calls,[])  # no frozen record: no thaw is sent
+
+
+
 def t_dec10_judge_precedes_later_reviews():
     """dec10_judge_precedes_later_reviews: a staged game's judge wins before each later independent review."""
     fixture=json.loads(Replay.FIXTURE.read_text())
@@ -526,7 +544,8 @@ def main():
     t_true_waiter_still_reserves_room()
     t_blind_look_waiter_nobody_asks_holds_no_slot()
     t_a_refusal_that_no_wait_ends_is_told_once()
-    print('PASS: '+str(26))
+    t_end_of_a_frozen_run_thaws_its_unit()
+    print('PASS: '+str(27))
     return 0
 
 
