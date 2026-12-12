@@ -325,7 +325,7 @@ namespace Verse
         public void FinalizeMesh(MeshParts parts) => Finalized = true;
     }
     public enum MeshParts { All }
-    public static class MapMeshFlagDefOf { public const int Gas = 1; }
+    public static class MapMeshFlagDefOf { public const int Gas = 1, Things = 2; }
     public static class ShaderDatabase { public static readonly UnityEngine.Shader FirefoamOverlay = new UnityEngine.Shader(); public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
     public static partial class MaterialPool
     {

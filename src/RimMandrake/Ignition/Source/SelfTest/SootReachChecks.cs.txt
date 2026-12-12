@@ -69,7 +69,7 @@ namespace Verse
         public ColorDef PaintColorDef;
         public void ChangePaint(ColorDef color) => PaintColorDef = color;
     }
-    public class ThingDef { public readonly BuildingProperties building = new BuildingProperties(); }
+    public partial class ThingDef { public readonly BuildingProperties building = new BuildingProperties(); }
     public class BuildingProperties { public bool paintable = true; }
     public class ColorDef { public string defName; }
     public class HediffDef { }

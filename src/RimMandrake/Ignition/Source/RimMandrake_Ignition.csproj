@@ -36,6 +36,7 @@
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitCore.cs" Link="Shared\SettingsKitCore.cs" />
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
     <Compile Include="Kernel\RM_AshKernel.cs" />
+    <Compile Include="Kernel\RM_AshShow.cs" />
     <Compile Include="Kernel\RM_BurnRecordKernel.cs" />
     <Compile Include="Kernel\RM_SmokePaint.cs" />
     <Compile Include="Kernel\RM_BlastKernel.cs" />

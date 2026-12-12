@@ -1,5 +1,5 @@
 // Heat (hot walls, source heat, Direct Sun read, shimmer), ash and the sky (red sun). The decisions are the kernels'
-// (RM_SkyKernel, RM_ShimmerKernel, RM_AshKernel, RM_HotWallRule); this file feeds them the map and shows what they return.
+// (RM_SkyKernel, RM_ShimmerKernel, RM_AshKernel, RM_AshShow, RM_HotWallRule); this file feeds them the map and shows what they return.
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
@@ -226,7 +226,9 @@ namespace RimMandrake.Ignition
 
         internal RM_AshKernel ash;
         private readonly Dictionary<string, DeclaredAshFall> ashFalls = new Dictionary<string, DeclaredAshFall>();
-        private readonly HashSet<int> ashShown = new HashSet<int>();
+        /// <summary>What the ash draws on each cell, and when to ask the world again (Kernel/RM_AshShow.cs).</summary>
+        private RM_AshShow ashShow;
+        private AshShowWorld ashShowWorld;
 
         public void RegisterAshFall(DeclaredAshFall f) => ashFalls[f.Id] = f;
         public void UnregisterAshFall(string id) => ashFalls.Remove(id);
@@ -237,7 +239,8 @@ namespace RimMandrake.Ignition
         private void InitAsh()
         {
             ash = new RM_AshKernel(Width, Height);
-            ashShown.Clear();
+            ashShow = new RM_AshShow(Width * Height, AshVisibleDepth);
+            ashShowWorld = new AshShowWorld(this);
         }
 
         private bool AshExposed(int x, int z)
@@ -250,14 +253,15 @@ namespace RimMandrake.Ignition
 
         private void TickAsh(int t)
         {
-            if (t % IgnitionMath.AirStepTicks != 0) return;
             if (ash == null) InitAsh();
             bool on = S.AshEnabled;
+            // the drawn ash follows the depth: each tick the cells of its phase, so each cell once in each air step
+            ShowAsh(t);
+            if (t % IgnitionMath.AirStepTicks != 0) return;
             if (on) EmitAsh(t);
             List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
             if (on) foreach (int i in crossed) BuryAt(CellOf(i));
             // a buried stack shows again when its ash cache reveals (Moving Dunes reads AshDepthAt on its own rare tick)
-            ShowAsh();
         }
 
         /// <summary>Burning cells loft ash into the air their smoke rides (the same amounts as CollectFireEmissions);
@@ -359,63 +363,61 @@ namespace RimMandrake.Ignition
 
         /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, as thick as the depth
         /// (RM_AshKernel.FilthThickness: one clump for a dusting, the most at burial depth), gone when the ash is.</summary>
-        private void ShowAsh()
+        /// <summary>Shows the ash depth as the player meets it (plan.md, the actual ash surface): vanilla ash filth that thickens
+        /// with the depth, the path cost vanilla gives the same depth of snow or sand (WeatherBuildupUtility), and the plant
+        /// hidden when RM_AshKernel.HidesPlant says so. RM_AshShow decides which cells need the world this tick.</summary>
+        private void ShowAsh(int t)
         {
-            var gone = new List<int>();
-            foreach (int i in ashShown)
-                if (ashDepth[i] < AshVisibleDepth) gone.Add(i);
-            foreach (int i in gone)
-            {
-                ashShown.Remove(i);
-                if (sootDepth[i] < SootVisibleDepth)
-                    CellOf(i).GetFirstThing(map, ThingDefOf.Filth_Ash)?.Destroy();
-            }
-            foreach (int i in ash.AshCells)
-            {
-                if (ashDepth[i] < AshVisibleDepth) continue;
-                IntVec3 c = CellOf(i);
-                Thing shown = c.GetFirstThing(map, ThingDefOf.Filth_Ash);
-                if (ashShown.Add(i) && shown == null && FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash))
-                    shown = c.GetFirstThing(map, ThingDefOf.Filth_Ash);
-                // the drawn ash follows the depth both ways (soot keeps its one clump: ThinFilth at 1 would destroy it)
-                if (!(shown is Filth f)) continue;
-                int want = System.Math.Max(1, RM_AshKernel.FilthThickness(ashDepth[i], AshVisibleDepth));
-                while (f.thickness < want && f.CanBeThickened) f.ThickenFilth();
-                while (f.thickness > want) f.ThinFilth();
-            }
-            var look = new HashSet<int>(ash.AshCells);
-            look.UnionWith(ashSurface);
-            foreach (int i in look) UpdateAshSurfaceAt(i);
+            ashShow.Tick(t, IgnitionMath.AirStepTicks, ashDepth, ashPathCost, ashHidesPlant, ashShowWorld);
         }
-
-        /// <summary>Cells whose ash adds path cost or hides a plant now (so a cleared cell is set back).</summary>
-        private readonly HashSet<int> ashSurface = new HashSet<int>();
 
         public int AshPathCostAt(IntVec3 c) => ashPathCost != null && c.InBounds(map) ? ashPathCost[Idx(c)] : 0;
         public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
 
-        /// <summary>The actual ash surface for movement and drawing (plan.md): the path cost vanilla gives the same depth of
-        /// snow or sand (WeatherBuildupUtility), and the plant hidden when RM_AshKernel.HidesPlant says so.</summary>
-        private void UpdateAshSurfaceAt(int i)
+        /// <summary>The world calls of RM_AshShow on this map.</summary>
+        private sealed class AshShowWorld : IAshShowWorld
         {
-            IntVec3 c = CellOf(i);
-            float d = ashDepth[i];
-            int cost = WeatherBuildupUtility.MovementTicksAddOn(WeatherBuildupUtility.GetBuildupCategory(d));
-            if (cost != ashPathCost[i])
+            private readonly RM_IgnitionMapComponent c;
+            internal AshShowWorld(RM_IgnitionMapComponent comp) { c = comp; }
+
+            private Filth AshFilth(int i) => c.CellOf(i).GetFirstThing(c.map, ThingDefOf.Filth_Ash) as Filth;
+
+            public int FilthAt(int i)
             {
-                ashPathCost[i] = cost;
-                map.pathing.RecalculatePerceivedPathCostAt(c);
+                Filth f = AshFilth(i);
+                return f == null ? 0 : Math.Max(1, f.thickness);
             }
-            Plant p = c.GetPlant(map);
-            bool hide = p != null && RM_AshKernel.HidesPlant(d, p.def.hideAtSnowOrSandDepth, p.def.plant != null && p.def.plant.IsTree,
-                                                            p.Growth, AshVisibleDepth, p.def.plant != null && p.def.plant.Sowable);
-            if (hide != ashHidesPlant[i])
+
+            public bool MakeFilth(int i) => FilthMaker.TryMakeFilth(c.CellOf(i), c.map, ThingDefOf.Filth_Ash);
+
+            public void SetFilthThickness(int i, int k)
             {
-                ashHidesPlant[i] = hide;
-                map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
+                Filth f = AshFilth(i);
+                if (f == null) return;
+                while (f.thickness < k && f.CanBeThickened) f.ThickenFilth();
+                while (f.thickness > k && f.thickness > 1) f.ThinFilth();
             }
-            if (cost > 0 || hide) ashSurface.Add(i);
-            else ashSurface.Remove(i);
+
+            public void RemoveFilth(int i) => AshFilth(i)?.Destroy();
+
+            public bool SootShows(int i) => c.sootDepth[i] >= SootVisibleDepth;
+
+            public int PathCost(float depth) =>
+                WeatherBuildupUtility.MovementTicksAddOn(WeatherBuildupUtility.GetBuildupCategory(depth));
+
+            public void PathCostChanged(int i) => c.map.pathing.RecalculatePerceivedPathCostAt(c.CellOf(i));
+
+            public bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown)
+            {
+                Plant p = c.CellOf(i).GetPlant(c.map);
+                hideDepth = p?.def.hideAtSnowOrSandDepth ?? 0.0;
+                tree = p?.def.plant != null && p.def.plant.IsTree;
+                growth = p?.Growth ?? 0.0;
+                sown = p?.def.plant != null && p.def.plant.Sowable;
+                return p != null;
+            }
+
+            public void HideChanged(int i) => c.map.mapDrawer.MapMeshDirty(c.CellOf(i), MapMeshFlagDefOf.Things);
         }
 
         private void ExposeAsh()
@@ -447,7 +449,7 @@ namespace RimMandrake.Ignition
                 ash.RebuildCells(ashDepth);
                 ashFalls.Clear();
                 if (falls != null) foreach (DeclaredAshFall f in falls) if (f?.Id != null) ashFalls[f.Id] = f;
-                for (int i = 0; i < N; i++) if (ashDepth[i] >= AshVisibleDepth) ashShown.Add(i);
+                ashShow.Load(ashDepth);
             }
         }
 
@@ -457,7 +459,8 @@ namespace RimMandrake.Ignition
         {
             if (!c.InBounds(map)) return;
             if (RM_AshKernel.ShouldReveal(ashDepth[Idx(c)])) RM_DunesAdapter.RevealAshAt(c, map);
-            ShowAsh();
+            ashShow.Visit(Idx(c), Find.TickManager.TicksGame / IgnitionMath.AirStepTicks, true, ashDepth, ashPathCost,
+                          ashHidesPlant, ashShowWorld);
         }
 
         // ------------------------------------------------------------ Direct Sun, red sun and shimmer

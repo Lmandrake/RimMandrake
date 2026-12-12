@@ -53,7 +53,7 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("contracts")) KernelTests.RunContractsSuite(runner);
             if (Run("settings")) KernelTests.RunSettingsSuite(runner);
             if (Run("game_rules")) GameRulesTests.Run(runner);
-            if (Run("ash")) AshTests.Run(runner);
+            if (Run("ash")) { AshTests.Run(runner); AshShowTests.Run(runner); }
             if (Run("black")) BlackTests.Run(runner);
             if (Run("blast")) BlastTests.Run(runner);
             if (Run("sky")) SkyTests.Run(runner);

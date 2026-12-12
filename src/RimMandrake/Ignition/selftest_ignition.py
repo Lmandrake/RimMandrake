@@ -299,10 +299,11 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         )
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SootReachChecks.cs.txt", folder / "SootReachChecks.cs")
         ash = (game / "HeatAshSky.cs").read_text(encoding="utf-8")
-        start = ash.index("        private void ShowAsh()")
-        end = ash.index("\n        }", start) + len("\n        }")
+        # ShowAsh, the surface reads and the world edge of RM_AshShow (AshShowWorld): the shipped game side of the drawn ash
+        start = ash.index("        private void ShowAsh(int t)")
+        end = ash.index("        private void ExposeAsh()", start)
         (folder / "ShowAsh.cs").write_text(
-            "using System.Collections.Generic; using RimWorld; using Verse; namespace RimMandrake.Ignition {"
+            "using System; using System.Collections.Generic; using RimWorld; using Verse; namespace RimMandrake.Ignition {"
             "public partial class RM_IgnitionMapComponent {\n" + ash[start:end] + "\n}}",
             encoding="utf-8",
         )
@@ -396,6 +397,8 @@ namespace Verse
     }
     public class Thing { public bool DunesEligible; }
     public static class Log { public static void Warning(string text) { } }
+    public static class Find { public static readonly TickManager TickManager = new TickManager(); }
+    public class TickManager { public int TicksGame => 0; }
     public static class GenTypes
     {
         public static Type GetTypeInAnyAssembly(string name) => typeof(GenTypes).Assembly.GetType(name);
@@ -422,7 +425,24 @@ namespace RimMandrake.Ignition
         private float[] ashDepth => map.AshDepth;
         private void InitAsh() => ash = new RM_AshKernel(1, 1);
         private int Idx(IntVec3 cell) => 0;
-        private void ShowAsh() { }
+        // OnAshCleared shows the swept cell through the drawn-ash book (Kernel/RM_AshShow.cs); this check reads the burial
+        private readonly RM_AshShow ashShow = new RM_AshShow(1, 0.03);
+        private readonly int[] ashPathCost = new int[1];
+        private readonly bool[] ashHidesPlant = new bool[1];
+        private readonly IAshShowWorld ashShowWorld = new NoWorld();
+        private sealed class NoWorld : IAshShowWorld
+        {
+            public int FilthAt(int i) => 0;
+            public bool MakeFilth(int i) => false;
+            public void SetFilthThickness(int i, int k) { }
+            public void RemoveFilth(int i) { }
+            public bool SootShows(int i) => false;
+            public int PathCost(float depth) => 0;
+            public void PathCostChanged(int i) { }
+            public bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown)
+            { hideDepth = 0; tree = false; growth = 0; sown = false; return false; }
+            public void HideChanged(int i) { }
+        }
         public float AshDepthAt(IntVec3 cell) => ashDepth[Idx(cell)];
     }
 }

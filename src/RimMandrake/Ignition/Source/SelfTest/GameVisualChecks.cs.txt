@@ -84,29 +84,76 @@ namespace RimMandrake.Ignition
     public partial class RM_IgnitionMapComponent
     {
         private const float AshVisibleDepth = 0.03f, SootVisibleDepth = 0.1f;
-        private readonly HashSet<int> ashShown = new(), ashSurface = new();
         private float[] ashDepth, sootDepth;
+        private int[] ashPathCost;
+        private bool[] ashHidesPlant;
         private RM_AshKernel ash;
-        private void UpdateAshSurfaceAt(int i) { }
+        private RM_AshShow ashShow;
+        private AshShowWorld ashShowWorld;
+
+        /// <summary>One air step of the shipped ShowAsh: every tick of it, so every cell is visited once.</summary>
+        private void ShowAirStep(int step)
+        {
+            for (int k = 0; k < IgnitionMath.AirStepTicks; k++) ShowAsh(step * IgnitionMath.AirStepTicks + k);
+        }
 
         public void CheckAshFilth()
         {
             ash = new RM_AshKernel(Width, Height);
             ashDepth = new float[Width * Height];
             sootDepth = new float[ashDepth.Length];
-            int index = Idx(1, 1);
+            ashPathCost = new int[ashDepth.Length];
+            ashHidesPlant = new bool[ashDepth.Length];
+            ashShow = new RM_AshShow(ashDepth.Length, AshVisibleDepth);
+            ashShowWorld = new AshShowWorld(this);
+            int index = Idx(1, 1), grass = Idx(3, 2), sooted = Idx(5, 4);
             var cell = CellOf(index);
+            map.Plants[(3, 2)] = new Plant { Growth = 1f };
+            map.Plants[(3, 2)].def.hideAtSnowOrSandDepth = 0.2f;
+
             ashDepth[index] = AshVisibleDepth;
-            ash.RebuildCells(ashDepth);
-            ShowAsh();
+            ShowAirStep(0);
             if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth dust || dust.thickness != 1)
                 throw new Exception("Visible ash must start with one clump.");
+            if (ashPathCost[index] != 0 || map.pathing.Recalculated.Count != 0)
+                throw new Exception("A dusting of ash must cost a walker nothing (vanilla: a dusting of snow adds 0).");
 
             ashDepth[index] = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
-            ShowAsh();
+            ShowAirStep(1);
             if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth drift
                 || drift.thickness != RM_AshKernel.FilthThicknessMost)
                 throw new Exception("Ash at burial depth must draw the thickest mound.");
+            if (ashPathCost[index] != 4 || map.pathing.Recalculated.Count != 1)
+                throw new Exception($"Ash of burial depth must cost what thin snow costs (4), recalculated once; got {ashPathCost[index]}, {map.pathing.Recalculated.Count} recalculations.");
+
+            // grass with a show-through depth of 0.2 hides under 0.3 of ash and shows again when the rain takes it to 0.1
+            ashDepth[grass] = 0.3f;
+            ShowAirStep(2);
+            if (!ashHidesPlant[grass] || !map.mapDrawer.Dirty.Contains((3, 2)))
+                throw new Exception("Grass under ash deeper than its show-through depth must hide, and its mesh redraw.");
+            ashDepth[grass] = 0.1f;
+            ShowAirStep(3);
+            if (ashHidesPlant[grass])
+                throw new Exception("Grass must show again when the ash falls under its show-through depth.");
+
+            // ash that goes takes its filth, unless soot shows there
+            ashDepth[sooted] = 0.2f;
+            ShowAirStep(4);
+            sootDepth[sooted] = SootVisibleDepth;
+            ashDepth[index] = 0f;
+            ashDepth[sooted] = 0f;
+            ShowAirStep(5);
+            if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) != null)
+                throw new Exception("Ash washed under the visible depth must take its filth.");
+            if (CellOf(sooted).GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth)
+                throw new Exception("Sooted ground keeps its ash filth when the ash goes.");
+
+            // a quiet air step asks the world nothing but the refresh visits (the stall: every ash cell, every air step)
+            long reads = ashShow.WorldReads;
+            int recalcs = map.pathing.Recalculated.Count;
+            ShowAirStep(6);
+            if (map.pathing.Recalculated.Count != recalcs || ashShow.WorldReads - reads > 1)
+                throw new Exception($"An air step with no change read the world {ashShow.WorldReads - reads} times and recalculated {map.pathing.Recalculated.Count - recalcs} path costs.");
         }
     }
 }
@@ -115,12 +162,45 @@ namespace Verse
 {
     public partial struct IntVec3
     {
-        public Thing GetFirstThing(Map map, ThingDef def) => map.Ash.GetValueOrDefault((x, z));
+        public Thing GetFirstThing(Map map, ThingDef def) =>
+            map.Ash.TryGetValue((x, z), out Filth f) && !f.Destroyed ? f : null;
+        public Plant GetPlant(Map map) => map.Plants.GetValueOrDefault((x, z));
     }
 
     public partial class Map
     {
         public readonly Dictionary<(int, int), Filth> Ash = new();
+        public readonly Dictionary<(int, int), Plant> Plants = new();
+        public readonly Pathing pathing = new();
+    }
+
+    public class Pathing
+    {
+        public readonly List<IntVec3> Recalculated = new();
+        public void RecalculatePerceivedPathCostAt(IntVec3 cell) => Recalculated.Add(cell);
+    }
+
+    public partial class ThingDef
+    {
+        public float hideAtSnowOrSandDepth = 99999f;
+        public PlantProperties plant = new();
+    }
+
+    public class PlantProperties { public bool IsTree, Sowable; }
+
+    public enum WeatherBuildupCategory { None, Dusting, Thin, Medium, Thick }
+
+    // vanilla 1.7 Verse.WeatherBuildupUtility (thresholds and add-ons as shipped)
+    public static class WeatherBuildupUtility
+    {
+        public static WeatherBuildupCategory GetBuildupCategory(float depth) =>
+            depth < 0.03f ? WeatherBuildupCategory.None : depth < 0.25f ? WeatherBuildupCategory.Dusting
+            : depth < 0.5f ? WeatherBuildupCategory.Thin : depth < 0.75f ? WeatherBuildupCategory.Medium : WeatherBuildupCategory.Thick;
+
+        public static int MovementTicksAddOn(WeatherBuildupCategory category) => category switch
+        {
+            WeatherBuildupCategory.Thin => 4, WeatherBuildupCategory.Medium => 8, WeatherBuildupCategory.Thick => 12, _ => 0,
+        };
     }
 
     public partial class Pawn
@@ -180,9 +260,17 @@ namespace RimWorld
     public class Filth : Thing
     {
         public int thickness = 1;
+        public bool Destroyed;
         public bool CanBeThickened => thickness < 5;
         public void ThickenFilth() => thickness++;
-        public void ThinFilth() => thickness--;
+        public void ThinFilth() { if (--thickness <= 0) Destroyed = true; }
+        public new void Destroy() => Destroyed = true;
+    }
+
+    public class Plant : Thing
+    {
+        public readonly ThingDef def = new();
+        public float Growth;
     }
 
     public static class ThingDefOf
@@ -192,8 +280,12 @@ namespace RimWorld
 
     public static class FilthMaker
     {
-        public static bool TryMakeFilth(IntVec3 cell, Map map, ThingDef def) =>
-            map.Ash.TryAdd((cell.x, cell.z), new Filth());
+        public static bool TryMakeFilth(IntVec3 cell, Map map, ThingDef def)
+        {
+            if (map.Ash.TryGetValue((cell.x, cell.z), out Filth f) && !f.Destroyed) return false;
+            map.Ash[(cell.x, cell.z)] = new Filth();
+            return true;
+        }
     }
 
     public struct PawnDrawParms { }

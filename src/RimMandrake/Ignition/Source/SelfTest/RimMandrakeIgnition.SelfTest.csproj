@@ -25,6 +25,7 @@
     <Compile Include="KernelTests.cs" />
     <Compile Include="GameRulesTests.cs" />
     <Compile Include="AshTests.cs" />
+    <Compile Include="AshShowTests.cs" />
     <Compile Include="BlackTests.cs" />
     <Compile Include="BlastTests.cs" />
     <Compile Include="SkyTests.cs" />
