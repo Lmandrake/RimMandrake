@@ -119,10 +119,17 @@ def t_a_game_only_ticket_goes_to_the_visit():
     alone = facts(tree(visits=2, events=live))
     mixed = facts(tree(visits=2, events=live + [filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1)]))
     listed = sorted(x["ref"] for x in alone["open_set"]["items"])
-    ok = (alone.get("owed") == "run" and blocks(alone) == [] and listed == sorted(x["id"] for x in live)
+    ids = [x["id"] for x in live]
+    # The offline fixer has had its try. The owed driver now carries the remaining live-game work.
+    state = {"road_back": {"caused_by": ROUTE1, "at": 1, "from": "in_game"}, "steward": {},
+             "fixers": {item: {"unit": "u-fixer"} for item in ids}}
+    driver = {"mod": MOD, "stage": "in_game", "decision": "launch"}
+    held = MA._road_back(state, driver, lambda _: live)
+    ok = (alone.get("owed") == "run" and blocks(alone) == [] and listed == sorted(ids)
           and all("live game" in x["what"] for x in alone["open_set"]["items"])
-          and mixed.get("owed") == "fix" and blocks(mixed) == ["RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"])
-    return ok, (alone.get("owed"), blocks(alone), listed, mixed.get("owed"), blocks(mixed))
+          and mixed.get("owed") == "fix" and blocks(mixed) == ["RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"]
+          and held is False and driver["decision"] == "launch" and sorted(driver.get("game_items") or []) == sorted(ids))
+    return ok, (alone.get("owed"), blocks(alone), listed, mixed.get("owed"), blocks(mixed), held, driver)
 
 
 def t_a_cited_old_item_holds():
