@@ -1069,14 +1069,21 @@ def t_a_direct_ticket_job_end_reaches_the_conductor():
     for kind, told in (("direct", True), ("task", False), (None, True)):
         with tempfile.TemporaryDirectory() as directory:
             log = Path(directory, "conductor.log")
+            ledger = Path(directory, "events.jsonl")
+            events = ""
+            if kind is not None:
+                event = {"event": "file", "seat": "BENCH", "id": ITEM, "title": "Route proof",
+                         "for": "BENCH", "kind": kind, "ts": model.stamp(NOW - 100)}
+                events = json.dumps(event) + "\n"
+            ledger.write_text(events, encoding="utf-8")
             unit = "rm-codex-job-direct-%s" % kind
             rec = dict(unit=unit, host=WR.ARCH, request={"provider": "codex"})
             result = dict(outcome="done", result_path=f"/jobs/{unit}/done.json", outside_paths=[])
             with patch.dict(os.environ, RM_RUN_END_CLASS_FILE=str(Path(directory, "c.jsonl")),
-                            RM_HANDOFF_JOURNAL=str(Path(directory, "h.jsonl"))), \
+                            RM_HANDOFF_JOURNAL=str(Path(directory, "h.jsonl")), RIMFLOW_LEDGER=str(ledger)), \
                     patch.object(HR, "old_line_owed", return_value=False), \
                     patch.object(HR, "ledger_state", return_value="open"), \
-                    patch.object(WJ, "ticket_kind", return_value=kind, create=True):
+                    patch.object(model, "EVENTS", str(ledger)):
                 WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
             text = log.read_text(encoding="utf-8") if log.exists() else ""
             assert (f"NEEDS CONDUCTOR (slender job ended) [{unit}]" in text) == told, (kind, text)
