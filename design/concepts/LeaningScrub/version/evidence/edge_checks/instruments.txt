@@ -1,0 +1,8 @@
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.821s
+
+OK
+valid observation regimes worst=0 offences; limit=0; cases=240
+malformed observation sweep worst=0 crashes; limit=0; cases=1417
+edge checks worst=0 failed tests; limit=0; cases=14

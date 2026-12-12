@@ -1,0 +1,31 @@
+ok   real tree: def 
+ok   real tree: gate 
+ok   real tree: setting 
+ok   real tree: build 
+ok   real tree: walk 
+ok   planted break caught: def (<MaxFlightTime>3</MaxFlightTime> -> <MaxFlightTime>0</MaxFlightTim) 
+ok   planted break caught: def (<MaxFlightTime>3</MaxFlightTime> -> <MaxFlightTime>20</MaxFlightTi) 
+ok   planted break caught: def (<FlightCooldown>30</FlightCooldown> -> ) 
+ok   planted break caught: def (<flightStartChanceOnJobStart>0</flightSt -> <flightStartChanceOnJobStart>0) 
+ok   planted break caught: def (<flightSpeedFactor>1.5</flightSpeedFacto -> <flightSpeedFactor>1.5</flight) 
+ok   planted break caught: def (<li Class="RimMandrake.CreatureBehaviors -> <li Class="RimMandrake.Creatur) 
+ok   planted break caught: def (<homeTrees><li>RM_SweetlineTree</li></ho -> <homeTrees><li>RM_SweetlineTre) 
+ok   planted break caught: def (<hopMin>10</hopMin> -> <hopMinimum>10</hopMinimum>) 
+ok   planted break caught: def (<!-- SHIRREL_DECIDE_GALE_GLIDE (owner -> <!-- STUB SHIRREL_DECIDE_GALE_) 
+ok   planted break caught: gate (nameof(Pawn_FlightTracker.CanFlyNow) -> nameof(Pawn_FlightTracker.CanE) 
+ok   planted break caught: gate (isGlider ? vanilla && launching : vanill -> vanilla) 
+ok   planted break caught: gate (launching = true;
+            try { RM_F -> launching = true;
+            ) 
+ok   planted break caught: gate (if (!FeatureOn || !gale || lean == null) -> if (!FeatureOn || lean == null) 
+ok   planted break caught: gate (tether?.SetHome(IntVec3.Invalid); -> tether?.SetHome(parent.Positio) 
+ok   planted break caught: gate (if (map == null) return "UNMEASURED no m -> if (map == null) return "UNMEA) 
+ok   planted break caught: setting (public static bool shirrelGlideEnabled = -> public static bool shirrelGlid) 
+ok   planted break caught: setting ("galeDustOverlayEnabled", "shirrelGlideE -> "galeDustOverlayEnabled", "dri) 
+ok   planted break caught: setting (list.CheckboxLabeled("Shirrel: glides on -> list.Label("Shirrel: glides on) 
+ok   planted break caught: build (<Compile Include="RM_ShirrelGlide.cs" /> -> ) 
+ok   planted break caught: build (<Compile Include="LeaningScrubGlideCheck -> ) 
+ok   planted break caught: build (&& glide ? 0 : 1 -> ? 0 : 1) 
+ok   planted break caught: walk (JOINT SESSION ONLY -> LIVE) 
+ok   planted break caught: def (flip-book north frozen on frame 1) 
+PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)

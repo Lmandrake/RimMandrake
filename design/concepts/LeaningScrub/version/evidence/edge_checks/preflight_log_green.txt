@@ -1,0 +1,1 @@
+preflight log reader worst=0 lost diagnostic lines; limit=0; cases=6

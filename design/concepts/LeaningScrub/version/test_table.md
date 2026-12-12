@@ -1,14 +1,14 @@
 # LeaningScrub 0.1.0 test table (read view of test_table.json)
 
-Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
+Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T03:33:51Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
 
 ## Counts
 
 - bars: 123 (locked: 123)
-- tests: 95 (12 built offline, 82 scene tests, 1 look)
-- scene entries present: 53, absent (Stage 3 work): 29
-- built offline green today: 12, red: 0
-- bars with every decider runnable today: 78
+- tests: 96 (13 built offline, 82 scene tests, 1 look)
+- scene entries present: 56, absent (Stage 3 work): 26
+- built offline green today: 13, red: 0
+- bars with every decider runnable today: 84
 - bars with no deciding test: 0
 
 ## Bars
@@ -43,7 +43,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | hoard | live_minimal | 6 | sc_hoard | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST, T_GPT_FIXES, T_FUZZ | - | yes |
 | quench | live_minimal | 6 | sc_quench, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST, T_FUZZ | - | yes |
 | sworn | live_minimal | 6 | sc_sworn | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_GPT_FIXES | - | no |
-| shedding | live_minimal | 6 | sc_shedding | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_strangler, sc_weeper, sc_sleeper, sc_lure | - | no |
+| shedding | live_minimal | 6 | sc_shedding | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_EDGE_CHECKS | - | yes |
 | strangler | live_minimal | 6 | sc_strangler | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_weeper, sc_sleeper, sc_lure | - | no |
 | weeper | live_minimal | 6 | sc_weeper | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_sleeper, sc_lure | - | no |
 | sleeper | live_minimal | 6 | sc_sleeper, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_lure, T_SELFTEST | - | no |
@@ -63,8 +63,8 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | thornhold_den_stand | not_opened | 6 | sc_thornhold_den | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | no |
 | surrik_crustswim | not_opened | 6 | sc_surrik | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | no |
 | ribbonwhip_wind_concealment | not_opened | 6 | sc_concealment, sc_bloom | sc_stall_wait, sc_lee_reveal, sc_stall_predation, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | yes |
-| shirrel_glide | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places | - | no |
-| shirrel_flight_art | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places | - | no |
+| shirrel_glide | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places, T_EDGE_CHECKS | - | yes |
+| shirrel_flight_art | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places, T_EDGE_CHECKS | - | yes |
 | rollbug_carrion | not_opened | 6 | sc_rollbug | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, ix_ecology_places, T_STAGE3_BATCH | - | yes |
 | ruin_injections | later | 6 | sc_ruins | T_STAGE3_BATCH | - | yes |
 | wind_vaporator | later | 6 | sc_vaporator | - | - | no |
@@ -79,7 +79,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | ordered_crossing_policy | approved | 6 | sc_ordered_travel, ix_route_growth | sc_working_wind, sc_home_routes | - | yes |
 | fire_maker_witness_trail | approved | 6 | sc_maker, ix_fire_accountability | sc_fire_bias, sc_stamping, T_SELFTEST | - | yes |
 | premium_dead_cane | approved | 6 | sc_cane_fuel | sc_tree_landmark, sc_tree_shed, sc_tree_scratch, sc_tree_healing, sc_tree_bank, sc_felt_comfort, sc_tree_traces, sc_smother_claim, ix_materials | - | yes |
-| shokka_ambush | approved | 6 | sc_shokka | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | no |
+| shokka_ambush | approved | 6 | sc_shokka | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places, T_EDGE_CHECKS | - | yes |
 | fuzzviper_ambush | approved | 6 | sc_fuzzviper | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | yes |
 | ribbonwhip_canopy_route | approved | 6 | sc_ribbon_route | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | yes |
 | pillowmoss_wet_spot | approved | 6 | sc_pillowmoss | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places, T_SELFTEST | - | yes |
@@ -126,16 +126,16 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | thornhold_quill | live_minimal | 6 | sc_thornhold_quill | - | - | no |
 | thornhold_den | live_minimal | 6 | sc_thornhold_den | - | - | no |
 | surrik | live_minimal | 6 | sc_surrik | T_FAUNA_BEHAVIOURS | - | no |
-| shokka | live_minimal | 6 | sc_shokka | - | - | no |
+| shokka | live_minimal | 6 | sc_shokka | T_EDGE_CHECKS | - | yes |
 | fuzzviper | live_minimal | 6 | sc_fuzzviper | - | - | yes |
 | ribbon_route | live_minimal | 6 | sc_ribbon_route | T_SELFTEST | - | yes |
 | pillowmoss | live_minimal | 6 | sc_pillowmoss | T_SELFTEST | - | yes |
 | tanglefuzz | live_minimal | 6 | sc_tanglefuzz | - | - | no |
 | cruststar | live_minimal | 6 | sc_cruststar | T_SELFTEST | - | yes |
-| shirrel_flight | live_minimal | 6 | sc_shirrel_flight | - | - | no |
+| shirrel_flight | live_minimal | 6 | sc_shirrel_flight | T_EDGE_CHECKS | - | yes |
 | rollbug | live_minimal | 6 | sc_rollbug | T_SELFTEST, T_FAUNA_BEHAVIOURS, T_STAGE3_BATCH | - | yes |
 | stamping | live_minimal | 6 | sc_stamping | - | - | yes |
-| maker | live_minimal | 6 | sc_maker | T_SELFTEST | - | yes |
+| maker | live_minimal | 6 | sc_maker | T_EDGE_CHECKS, T_SELFTEST | - | yes |
 | cuts | live_minimal | 6 | sc_cuts, sc_removed_save_preservation, floor_payload, floor_recovery | - | - | yes |
 | colony_walk | live_minimal | 6 | sc_colony_walk, floor_runtime, sc_settings, floor_persistence | T_SELFTEST | - | yes |
 
@@ -143,6 +143,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 
 | test | kind | stage | file::entry | today | item |
 |---|---|---|---|---|---|
+| T_EDGE_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_edge_checks.py | PASS | - |
 | T_SELFTEST | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub.py | PASS | - |
 | T_FAUNA_BEHAVIOURS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py | PASS | - |
 | T_GPT_FIXES | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py | PASS | - |
@@ -182,7 +183,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | sc_hoard | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_hoard | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_quench | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_quench | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_sworn | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_sworn | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
-| sc_shedding | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_shedding | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
+| sc_shedding | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_edges.py::scene_shedding | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_strangler | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_strangler | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_weeper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_weeper | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_sleeper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_sleeper | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
@@ -203,13 +204,13 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T02:11:18Z. A bar passes
 | sc_thornhold_quill | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_thornhold_quill | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_thornhold_den | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_thornhold_den | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_surrik | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_surrik | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
-| sc_shokka | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_shokka | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
+| sc_shokka | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_edges.py::scene_shokka | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_fuzzviper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_fuzzviper | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_ribbon_route | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_ribbon_route | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_pillowmoss | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_pillowmoss | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_tanglefuzz | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_tanglefuzz | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_cruststar | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_cruststar | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
-| sc_shirrel_flight | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_shirrel_flight | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
+| sc_shirrel_flight | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_edges.py::scene_shirrel_flight | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_rollbug | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_rollbug | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_ruins | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_ruins | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | sc_vaporator | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_vaporator | entry absent | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |

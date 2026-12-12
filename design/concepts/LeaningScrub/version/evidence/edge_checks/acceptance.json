@@ -1,0 +1,32 @@
+{
+  "implementation": "fd4e88f7181582e31d5c7b1a9f8ce6779a7d0b1c",
+  "observer_repair": "cd12677567ccaefa5218795966b466cbfc22da40",
+  "before": 45,
+  "after": 39,
+  "assigned": {
+    "shedding": [
+      "sc_shedding"
+    ],
+    "shirrel_flight": [
+      "sc_shirrel_flight"
+    ],
+    "shirrel_flight_art": [
+      "sc_shirrel_flight"
+    ],
+    "shirrel_glide": [
+      "sc_shirrel_flight"
+    ],
+    "shokka": [
+      "sc_shokka"
+    ],
+    "shokka_ambush": [
+      "sc_shokka"
+    ]
+  },
+  "implemented_offline_green": 15,
+  "stale": [],
+  "offline_entries_still_missing": [
+    "sc_witness_observer"
+  ],
+  "no_live_pass": true
+}

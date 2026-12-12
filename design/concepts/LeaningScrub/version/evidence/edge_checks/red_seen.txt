@@ -1,0 +1,1 @@
+RED SEEN LeaningScrub T_EDGE_CHECKS: T_EDGE_CHECKS went red under the fault (rc 1: edge checks worst=3 failed tests; limit=0; cases=14); recorded in version/evidence/red_seen.json

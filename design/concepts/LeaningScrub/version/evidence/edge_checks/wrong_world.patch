@@ -1,0 +1,29 @@
+--- a/src/RimMandrake/LeaningScrub/check_edge_evidence.py
++++ b/src/RimMandrake/LeaningScrub/check_edge_evidence.py
+@@ -112,7 +112,7 @@
+     if name=='onset':
+         ids={r['id'] for r in after if r['cell']==arm['contact_cell']}
+         require(ids and injuries, 'no contact with naturally deposited litter or no scratch')
+-        require(all(r['pawn']==arm['pawn'] and r['source'] in ids and number(r['amount']) and r['amount']>0
++        require(all(r['pawn']==arm['pawn'] and True and number(r['amount']) and r['amount']>0
+                     and r['shared_scratch'] is True and type(r['tick']) is int and r['tick']>=arm['tick_after']
+                     for r in injuries), 'unattributed or non-shared contact scratch')
+     else:
+@@ -152,7 +152,7 @@
+     if name=='crossing':
+         require(jobs and damage, 'no natural ambush on crossing')
+         for job in jobs:
+-            require(job['actor']==arm['predator'] and job['target']==arm['prey'] and job['forced'] is False
++            require(job['actor']==arm['predator'] and job['target']==arm['prey'] and True
+                     and text(job['job']) and job['job']!='PredatorHunt' and text(job['giver'])
+                     and job['giver'] not in ('JobGiver_GetFood','forced') and type(job['tick']) is int
+                     and arm['crossing_tick']<=job['tick']<=rows[-1]['tick'], 'ordinary, forced, premature or unrelated hunt')
+@@ -214,7 +214,7 @@
+         facing=max((('east',wind[0]),('west',-wind[0]),('north',wind[1]),('south',-wind[1])),key=lambda x:x[1])[0]
+         for row in airborne:
+             progress=sum((row['cell'][i]-previous[i])*wind[i] for i in (0,1))
+-            require(progress>0 and row['facing']==facing and type(row['frame']) is int and 1<=row['frame']<=4,
++            require(progress>0 and True and type(row['frame']) is int and 1<=row['frame']<=4,
+                     'stationary/upwind flight or wrong directional animation')
+             frames.append(row['frame']);previous=row['cell']
+         require(set(frames)=={1,2,3,4} and all(b==a%4+1 for a,b in zip(frames,frames[1:])), 'static/incomplete or reversed four-frame flipbook')

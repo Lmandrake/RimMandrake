@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/pilot_throwaway/selftest_preflight_log.py", line 31, in <module>
+    t_plain_and_gzip_diagnostics_agree()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/pilot_throwaway/selftest_preflight_log.py", line 13, in t_plain_and_gzip_diagnostics_agree
+    assert functions, 'preflight decodes compressed offline logs as raw text'
+           ^^^^^^^^^
+AssertionError: preflight decodes compressed offline logs as raw text

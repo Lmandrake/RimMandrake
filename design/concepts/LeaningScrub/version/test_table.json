@@ -1,7 +1,7 @@
 {
  "mod": "LeaningScrub",
  "version": "0.1.0",
- "made": "2026-12-12T02:11:18Z",
+ "made": "2026-12-12T03:33:51Z",
  "made_by": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py (throwaway, no model)",
  "stages": {
   "4-5": "offline (blind)",
@@ -29,6 +29,43 @@
  ],
  "held_note": "validation_holding names LeaningScrub in one row (owner_look_defects_2026-11-12.md row 26); no other file or row names it",
  "tests": {
+  "T_EDGE_CHECKS": {
+   "id": "T_EDGE_CHECKS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
+   "entry": null,
+   "observes": "shedding, shokka and shirrel captured-observation instruments",
+   "reads": [
+    "src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
+    "src/RimMandrake/LeaningScrub/check_edge_evidence.py",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/LeaningScrub/validation_edges.py",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py"
+   ],
+   "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
+   "new": false,
+   "item": null,
+   "defs": [],
+   "symbols": [],
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "build": "163fba1240f59f436521",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
+    "rc": 0,
+    "seconds": 0.7,
+    "last": "OK",
+    "at": "2026-12-12T03:29:38Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_edge_checks.txt.gz",
+    "result": "PASS"
+   }
+  },
   "T_SELFTEST": {
    "id": "T_SELFTEST",
    "kind": "offline",
@@ -47,15 +84,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 208.17,
-    "last": "selftest LeaningScrub: 371 components healthy-PASS 371/371; 272 breaks each turn exactly their component red",
-    "at": "2026-12-12T02:09:41Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 236.8,
+    "last": "[lscrub] 19:33:34 log_clean PASS ",
+    "at": "2026-12-12T03:33:35Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
+    "result": "PASS"
    }
   },
   "T_FAUNA_BEHAVIOURS": {
@@ -76,15 +112,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.06,
-    "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-12T02:09:41Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 0.1,
+    "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
+    "at": "2026-12-12T03:33:35Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
+    "result": "PASS"
    }
   },
   "T_GPT_FIXES": {
@@ -105,15 +140,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.02,
-    "last": "all ok",
-    "at": "2026-12-12T02:09:41Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 0.0,
+    "last": "all ok",
+    "at": "2026-12-12T03:33:35Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
+    "result": "PASS"
    }
   },
   "T_SHIRREL_GLIDE": {
@@ -134,15 +168,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.48,
-    "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)",
-    "at": "2026-12-12T02:09:42Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 0.6,
+    "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)",
+    "at": "2026-12-12T03:33:36Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
+    "result": "PASS"
    }
   },
   "T_SITE": {
@@ -163,15 +196,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.19,
-    "last": "OK selftest_leaningscrub_site",
-    "at": "2026-12-12T02:09:42Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 0.2,
+    "last": "  roster = [e.tag for e in (d.find(\"wildAnimals\") or []) if \"MayRequire\" not in e.attrib]",
+    "at": "2026-12-12T03:33:36Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
+    "result": "PASS"
    }
   },
   "T_SOUNDSCAPE": {
@@ -192,15 +224,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 3.8,
-    "last": "0 failure(s)",
-    "at": "2026-12-12T02:09:46Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 6.2,
+    "last": "0 failure(s)",
+    "at": "2026-12-12T03:33:42Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
+    "result": "PASS"
    }
   },
   "T_WILDLIFE_ZERO_PATHS": {
@@ -221,15 +252,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 4.87,
-    "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-12T02:09:50Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 3.7,
+    "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
+    "at": "2026-12-12T03:33:46Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
+    "result": "PASS"
    }
   },
   "T_WIND": {
@@ -250,15 +280,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 1.96,
-    "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-12T02:09:52Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 1.9,
+    "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
+    "at": "2026-12-12T03:33:48Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
+    "result": "PASS"
    }
   },
   "T_SHED_PROBE": {
@@ -279,15 +308,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.02,
-    "last": "0 failure(s)",
-    "at": "2026-12-12T02:09:52Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 0.0,
+    "last": "0 failure(s)",
+    "at": "2026-12-12T03:33:48Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
+    "result": "PASS"
    }
   },
   "T_FUZZ": {
@@ -308,15 +336,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 3.44,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.75s total -> OK",
-    "at": "2026-12-12T02:09:56Z",
-    "result": "PASS",
-    "build": "8c8d33be54e65e484524",
+    "build": "b0444d9b6285ffbf78c5",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
-    "margins": [],
-    "reused": true
+    "rc": 0,
+    "seconds": 3.5,
+    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.76s total -> OK",
+    "at": "2026-12-12T03:33:51Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
+    "result": "PASS"
    }
   },
   "T_LINT_DEFS": {
@@ -1286,21 +1313,27 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_edges.py",
    "entry": "scene_shedding",
    "observes": "The player sees configured downwind litter and attributed shared scratch on contact; litter lifetime and appearance agree.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_edges.py",
+    "src/RimMandrake/LeaningScrub/check_edge_evidence.py",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_shedding",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shedding",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "A",
    "why_game_from_leaf": "shedding",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_offline_observation_checker",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -1310,8 +1343,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_VINE_FORMS_AND_CRAFT)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_strangler": {
@@ -1979,21 +2012,27 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_edges.py",
    "entry": "scene_shokka",
    "observes": "At ordinary zoom the player sees motionless edge ambush react to crossing traffic, not normal predator chase.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_edges.py",
+    "src/RimMandrake/LeaningScrub/check_edge_evidence.py",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_shokka",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shokka",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "A",
    "why_game_from_leaf": "shokka",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_offline_observation_checker",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -2003,8 +2042,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_fuzzviper": {
@@ -2177,21 +2216,27 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_edges.py",
    "entry": "scene_shirrel_flight",
    "observes": "At play zoom the observer beside the owner sees actual bounded downwind flight, matching directional animation, landing and sweetline return. A capability flag does not prove flight; no sweetline does not imply no eligible launch tree.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_edges.py",
+    "src/RimMandrake/LeaningScrub/check_edge_evidence.py",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_shirrel_flight",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shirrel_flight",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "A",
    "why_game_from_leaf": "shirrel_flight",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_offline_observation_checker",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -2201,8 +2246,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_rollbug": {
@@ -3928,12 +3973,13 @@
     "sc_strangler",
     "sc_weeper",
     "sc_sleeper",
-    "sc_lure"
+    "sc_lure",
+    "T_EDGE_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -4534,12 +4580,13 @@
     "sc_tanglefuzz",
     "sc_cruststar",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_EDGE_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -4569,12 +4616,13 @@
     "sc_tanglefuzz",
     "sc_cruststar",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_EDGE_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -4887,12 +4935,13 @@
     "sc_cruststar",
     "sc_shirrel_flight",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_EDGE_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -5814,12 +5863,14 @@
    "decides": [
     "sc_shokka"
    ],
-   "supports": [],
+   "supports": [
+    "T_EDGE_CHECKS"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "fuzzviper",
@@ -5916,12 +5967,14 @@
    "decides": [
     "sc_shirrel_flight"
    ],
-   "supports": [],
+   "supports": [
+    "T_EDGE_CHECKS"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "rollbug",
@@ -5969,6 +6022,7 @@
     "sc_maker"
    ],
    "supports": [
+    "T_EDGE_CHECKS",
     "T_SELFTEST"
    ],
    "held": [],

@@ -1,0 +1,17 @@
+.....F.......
+======================================================================
+FAIL: test_judge_contracts_cover_the_six_bars (__main__.EdgeChecks.test_judge_contracts_cover_the_six_bars)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/src/RimMandrake/LeaningScrub/selftest_edge_checks.py", line 121, in test_judge_contracts_cover_the_six_bars
+    self.assertTrue({'frame_1','frame_2','frame_3','frame_4'}.issubset(contract['states']))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.752s
+
+FAILED (failures=1)
+valid observation regimes worst=0 offences; limit=0; cases=240
+malformed observation sweep worst=0 crashes; limit=0; cases=1417
+edge checks worst=1 failed tests; limit=0; cases=13
