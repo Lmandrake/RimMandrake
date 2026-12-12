@@ -12,6 +12,11 @@ from selftest_range_check_acceptance import CheckAcceptance
 READY='FIXTURE_READY'
 
 class FixtureVisits(unittest.TestCase):
+    def complete(self):
+        row=R.rehearse(Game(),spec(),'same')
+        row['loaded_mods']={'hash':'measured-list'}
+        row['saved'].update(path='native-save',sha256='original-save',defs={'native':'defs'})
+        return row
     def incomplete(self):
         row=CheckAcceptance().incomplete()
         row['loaded_mods']={'hash':'measured-list'}
@@ -24,6 +29,10 @@ class FixtureVisits(unittest.TestCase):
         self.assertEqual(R.record_reading(row,spec(),'same')['state'],'REFUSED')
         self.assertEqual(R.record_reading(row,spec(),'same',selection={'burn':['c']})['state'],'REFUSED')
         self.assertEqual(row,before)
+        done=self.complete();done_before=copy.deepcopy(done)
+        self.assertEqual(self.reading(done)['state'],READY)
+        self.assertEqual(R.record_reading(done,spec(),'same')['state'],'OK')
+        self.assertEqual(done,done_before)
         row['scenes']['quiet']['readings']={}
         self.assertEqual(self.reading(row)['state'],READY,'absence of an old observation does not erase the apparatus')
         self.assertEqual(R.record_reading(row,spec(),'same',purpose='unknown')['state'],'REFUSED')
@@ -59,11 +68,13 @@ class FixtureVisits(unittest.TestCase):
         class Saved(Game):
             def stage(self,*a):raise AssertionError('a visit cannot stage')
             def build(self,*a):raise AssertionError('a visit cannot build')
+            def save(self,*a):raise AssertionError('a visit cannot save')
             def read(self,scene,staged):
                 self.calls.append(('read',scene['name']));return {bar:dict(value='UNMEASURED',evidence='actual source channel absent') for bar in scene['bars']}
         row=self.incomplete();before=copy.deepcopy(row);game=Saved();out=R.visit(game,spec(),'same',row,'quiet')
         self.assertEqual(out['state'],'INCOMPLETE');self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
-        self.assertEqual(sum(c[0]=='load' for c in game.calls),2);self.assertEqual(row,before)
+        self.assertEqual([c for c in game.calls if c[0] in ('load','read')],[('load',row['save']),('read','quiet'),('load',row['save'])])
+        self.assertEqual(row,before)
         with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'changed',row,'quiet')
         with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'same',row,'unknown')
     def test_failed_final_restore_remains_a_site_fault(self):
@@ -82,22 +93,41 @@ class FixtureVisits(unittest.TestCase):
             with patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True):
                 self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],READY)
                 self.assertEqual(L.read_gate(root,'Example')['state'],'REFUSED')
+                with patch.object(L,'newest_record',return_value=self.complete()):
+                    self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],READY)
+                    self.assertEqual(L.read_gate(root,'Example')['state'],'OK')
                 with patch.object(L,'saved_file_matches',return_value=False):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
                 with patch.object(L,'saved_file_matches',side_effect=FileNotFoundError('not on this host')):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
                 with patch.object(L,'newest_record',return_value=dict(row,loaded_mods={})):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
     def test_authorized_visit_uses_original_save_and_rejects_changed_inputs(self):
-        class Reached(RuntimeError):pass
+        class Saved(Game):
+            closed=False
+            def stage(self,*a):raise AssertionError('a visit cannot stage')
+            def build(self,*a):raise AssertionError('a visit cannot build')
+            def save(self,*a):raise AssertionError('a visit cannot save')
+            def close(self):self.closed=True
+            def read(self,scene,staged):
+                self.calls.append(('read',scene['name']));return {bar:dict(value='UNMEASURED',evidence='actual source channel absent') for bar in scene['bars']}
         for changed in (None,'defs','list'):
             with tempfile.TemporaryDirectory() as tmp:
                 root=Path(tmp);row=self.incomplete();row['game']='ArchBig';self.gate_fixture(root,row)
                 record=root/'rehearsal.json';record.write_text(json.dumps(row))
                 loaded=row['loaded_mods'] if changed!='list' else {'hash':'other-list'}
                 definitions=row['saved']['defs'] if changed!='defs' else {'different':'defs'}
-                with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open',side_effect=Reached('after verified original fixture')) as opened,contextlib.redirect_stdout(io.StringIO()):
-                    self.assertEqual(L.main(['visit','Example','--game','ArchBig','--scene','quiet']),2)
-                    if changed:opened.assert_not_called()
+                game=Saved()
+                with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open') as opened,patch.object(L,'LibraryDriver',return_value=game),contextlib.redirect_stdout(io.StringIO()):
+                    rc=L.main(['visit','Example','--game','ArchBig','--scene','quiet'])
+                    if changed:
+                        self.assertEqual(rc,2);opened.assert_not_called();self.assertEqual(game.calls,[])
                     else:
-                        opened.assert_called_once();self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])
+                        self.assertEqual(rc,1);opened.assert_called_once()
+                        self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])
+                        self.assertEqual(game.loaded_defs,row['saved']['defs']);self.assertTrue(game.closed)
+                        self.assertEqual([c for c in game.calls if c[0] in ('load','read')],[('load',row['save']),('read','quiet'),('load',row['save'])])
+                        written=json.loads(record.with_name('visit.json').read_text())
+                        self.assertEqual(written['state'],'INCOMPLETE');self.assertEqual(set(written['scenes']),{'quiet'})
+                        self.assertNotIn('verdict',written);self.assertEqual(json.loads(record.read_text()),row)
+                        self.assertFalse(L.summary_path(root,'Example').exists())
 
     def test_live_authority_precedes_fixture_reuse(self):
         for authority,fixture in ((RC.GATE_REFUSED,READY),(RC.CNL,READY),(RC.GATE_OPEN,'REFUSED'),(RC.GATE_OPEN,'COULD NOT LOOK')):
