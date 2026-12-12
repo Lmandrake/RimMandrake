@@ -46,6 +46,7 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -214,7 +215,18 @@ def tile_in_band(s, band, avoid=(), max_air=None):
     ex = call(s, "jawa/world_tile_export")
     path = _win(str(ex.get("path") or ""))
     need(path, "jawa/world_tile_export wrote no file this script can read: %s" % json.dumps(ex)[:200])
-    mid, best = (band[0] + band[1]) / 2.0, None
+    mid, best, best_day = (band[0] + band[1]) / 2.0, None, None
+    # Daylight: the fixed sun stands still, but vanilla's sky glow follows each tile's local clock, so a tile at local
+    # night is dark (skyGlow 0, crops resting, panels dim; DirectSun visit 1, Steve2 2026-12-11). Prefer a tile whose
+    # local hour is now 9-13: hour = the current map's hour + (time zone - its time zone), time zone = round(long / 15).
+    g = call(s, "jawa/glow_at", cells="0,0")
+    here = call(s, "jawa/map_info").get("tile")
+    h0, lon0 = num(g.get("hour")), None
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if str(row.get("tile")) == str(here):
+                lon0 = num(row.get("long"))
+                break
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             try:
@@ -230,8 +242,15 @@ def tile_in_band(s, band, avoid=(), max_air=None):
             e = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
             if band[0] + 1 <= e <= band[1] - 1 and (best is None or abs(e - mid) < best[0]):
                 best = (abs(e - mid), tid, e)
+            if band[0] + 1 <= e <= band[1] - 1 and h0 is not None and lon0 is not None:
+                hour = (h0 + round(math.degrees(lon) / 15.0) - round(lon0 / 15.0)) % 24
+                if 9.0 <= hour <= 13.0 and (best_day is None or abs(e - mid) < best_day[0]):
+                    best_day = (abs(e - mid), tid, e)
     need(best, "no land tile with the sun between %s degrees" % (band,))
-    return best[1], best[2]
+    if best_day is None:
+        print("NOTE tile_in_band %s: no tile at local day (hour %s at long %s); the map may be dark" % (band, h0, lon0),
+              flush=True)
+    return (best_day or best)[1], (best_day or best)[2]
 
 
 def map_tiles(s):
@@ -501,11 +520,11 @@ if Suite is not None:
         for th in r.get("things") or []:
             for line in th.get("inspect") or []:
                 low = str(line).lower()
-                if "growth rate" in low and "%" in low:
-                    try:
-                        return float(low.split(":")[-1].strip().rstrip("%").strip())
-                    except ValueError:
-                        return None
+                # vanilla: "Growth rate: 0% (resting, needs light level 51%, ...)"; the old split-and-strip read the
+                # last field and returned None on every resting line (DirectSun visit 1, Steve2 2026-12-11)
+                m = re.search(r"growth rate:\s*([0-9.]+)\s*%", low)
+                if m:
+                    return float(m.group(1))
         return None
 
     def band_probe(s, sdir, size):
@@ -1009,10 +1028,13 @@ if Suite is not None:
         return dict(kv.split("=", 1) for kv in str(raw).split() if "=" in kv)
 
     def ground_glow(s, c):
-        r = call(s, "jawa/read_paths", reads=json.dumps([
-            {"of": "map:current", "path": "glowGrid.GroundGlowAt(%d,0,%d)" % c}]))
-        vals = r.get("values") or []
-        return num(vals[0].get("v")) if vals and vals[0].get("state") == "ok" else None
+        """GlowGrid.GroundGlowAt of cell c (jawa/glow_at): jawa/read_paths calls no method, so its path read of
+        GroundGlowAt was refused every time (PATH_CALLS_METHOD, DirectSun visit 1, Steve2 2026-12-11)."""
+        r = call(s, "jawa/glow_at", cells="%d,%d" % c)
+        for row in r.get("cells") or []:
+            if (row.get("x"), row.get("z")) == tuple(c):
+                return num(row.get("groundGlow"))
+        return None
 
     def ray_cells(origin, sdir, count, step=1):
         """`count` distinct cells stepping from `origin` along `sdir` (excluding origin)."""

@@ -164,6 +164,12 @@ class Fake:
                     out.append({'state': 'ok', 'v': 18 * 3600000 + 5})
             return {'success': True, 'values': out}
         if tool == 'jawa/world_tile_export': return {'success': True, 'path': csvp}
+        if tool == 'jawa/glow_at':   # the real tool: cells 'x,z;...' -> cells[{x, z, groundGlow}]
+            out = []
+            for tok in str(kw.get('cells') or '').split(';'):
+                x, z = (int(v) for v in tok.split(','))
+                out.append({'x': x, 'z': z, 'groundGlow': 1.0})   # cast shade leaves vanilla's glow grid alone
+            return {'success': True, 'cells': out}
         if tool == 'jawa/map_drop':
             had = 2 if s.tile is not None else 1
             s.tile = None
@@ -301,7 +307,7 @@ class Fake:
                 lamp_near = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps)
                 sh = 0.0 if own_tree else cell['shade']
                 share = 1.0 if (lamp_near or not (s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'))) else (1.0 - 0.6 * sh)
-                lines = ['Growth: 30%', 'Growth rate: %.0f%%' % (100.0 * share)]
+                lines = ['Growth: 30%', 'Growth rate: %.0f%% (temperature growth multiplier 95%%)' % (100.0 * share)]
                 if share < 0.999 and cell['cause'] and not own_tree:
                     lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cell['cause'], 100 * share))
                 return {'success': True, 'things': [{'inspect': lines}]}
