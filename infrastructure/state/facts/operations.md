@@ -137,14 +137,21 @@ This file is unbudgeted, like everything in `facts/`.
 - **A repair item that holds chains must have a cause that closes itself or an owner.**
   - A stale companion item sat 2 days and held 59 FlowWorks chains. So the fixed lane read EXHAUSTED ("nothing to test").
   - When the filler says exhausted, group `gaps.settled()`'s held chains by repair item before you believe the filler.
-- **A repair item with no worker does not hold its chain, so the filler re-files the same reds on each run.**
-  - Week of 2026-12-04: FlowWorks chain `core_live_rows` on the SteveDesktop filler gave 21 new signatures (E2, E4,
-    E6, E6n, E7a, E7b, S3, S5, G, P2, X7). The findings judge merged all of them into
-    `RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS`, which stayed `proposed` with no claim from 2026-11-23.
+- **An open repair item with reds merged on three days of one week holds its chain from the SteveDesktop filler (`repeat_guard.merged_red_hold`).**
   - A row that reads a quantity gets a new signature for each new number (`findings_fold.py` keeps a doubtful pair
     as two rows), so one cause shows as several NEW lines on each run.
-  - The judge merges, but the cost of the run and the judge's read repeat until the item gets a worker. When the
-    judge merges the same open item on three days in one week, file it for the Conductor (worker or chain hold).
+  - When `infrastructure/state/findings/decisions.jsonl` holds active `merge` decisions for a chain's `FAIL` rows into
+    the same open repair item (`proposed`/`ready`/`doing`, never the standing lane item) on at least three distinct UTC
+    days within any seven-day window, and the chain's latest non-partial `DONE` run still has a `FAIL` row,
+    `testq.repeat_holds(..., done=True)` holds that chain from the idle filler even after unrelated commits to the mod
+    or harness.
+  - The hold releases when the repair item leaves `proposed`/`ready`/`doing`, after a non-inert code commit naming the
+    item lands after the failing run, once a later run of the chain has no `FAIL` rows, or when `undo`/non-merge drops
+    active merge days below three in seven days. Explicit `submit` and pipeline visits (`done=False`) are never held.
+  - Measured on 2026-12-11 (`RIMMANDRAKE_ROUTE_UNWORKED_REPAIR_ITEM_FILLER_REDS_DAILY`): FlowWorks `core_live_rows`
+    merged 21 signatures across four days in seven (`2026-12-07..11`, and four days in `2026-11-23..26`) into
+    `RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS` (`proposed`, `walk_wait`), while every other
+    `(item, mod, chain)` across 255 decisions had at most two days in seven.
 - **A scene that leaves a mod's test table still runs while a live chain calls its rows.**
   - The SteveDesktop filler runs the mod's chains, not its test table. A removal recorded only in `polish.md` or the
     test table leaves the rows in the chain. The rows fail again on each run and file findings that the judge retires.

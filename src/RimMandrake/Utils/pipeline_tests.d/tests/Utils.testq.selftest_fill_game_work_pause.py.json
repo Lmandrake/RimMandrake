@@ -7,6 +7,8 @@
     "src/RimMandrake/Utils/testq/steward.py",
     "src/RimMandrake/Utils/testq/fault_monitor.py",
     "src/RimMandrake/Utils/testq/repeat_guard.py",
+    "src/RimMandrake/Utils/findings_fold.py",
+    "src/RimMandrake/Utils/findings_fold_rules.json",
     "src/RimMandrake/rimflow/list_dispatch.py",
     "design/specs/2026-11-30-testq-filler/boundary.md"
   ],

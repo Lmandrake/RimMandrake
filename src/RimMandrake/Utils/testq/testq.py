@@ -2118,7 +2118,9 @@ def repeat_holds(mod, chains, recs=None, done=False):
     """-> {chain: reason}: chains whose last run the test or the delivery machinery killed, with nothing relevant
     changed since (repeat_guard.py). An unreadable ledger only drops the "its repair item closed" release. DONE (the
     filler's only): also the chains whose last run ended DONE with rows not PASS and nothing they read changed
-    (repeat_guard.done_hold), less a kind B or C chain that may still repeat on its code version (tagged_repeats)."""
+    (repeat_guard.done_hold), less a kind B or C chain that may still repeat on its code version (tagged_repeats), and
+    the chains whose FAIL reds the findings judge merged into the same open repair item on three distinct days in seven
+    days (repeat_guard.merged_red_hold)."""
     repeat_guard = _own_repeat_guard()
     recs = records("done") if recs is None else recs
     try:
@@ -2134,6 +2136,10 @@ def repeat_holds(mod, chains, recs=None, done=False):
             out.update((c, w) for c, w in same.items() if c not in free)
         except Exception as e:  # noqa: BLE001 - a guard that crashes must not stop the lane; it says so in the log
             log("same-result guard could not read %s: %s" % (mod, e))
+        try:
+            out.update(repeat_guard.merged_red_hold(mod, chains, recs, items))
+        except Exception as e:  # noqa: BLE001 - a guard that crashes must not stop the lane; it says so in the log
+            log("merged-red guard could not read %s: %s" % (mod, e))
     try:
         out.update(repeat_guard.hold(mod, chains, recs, items))
     except Exception as e:  # noqa: BLE001 - a guard that crashes must not stop the lane; it says so in the log

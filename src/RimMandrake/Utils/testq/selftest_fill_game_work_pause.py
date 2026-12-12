@@ -11,8 +11,10 @@ reads the pause (list_dispatch.game_work); the filler did not. Page: design/spec
 A temp queue, a temp hold list and a temp pause file (RM_GAME_PAUSE_FILE, a list_dispatch.json with its game_work_pause
 key) stand in for the real ones; no ssh, ledger or game is touched.
 """
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -21,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 TMP = tempfile.mkdtemp(prefix="fill_game_pause_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["TESTQ_QUEUE"] = os.path.join(TMP, "q")
 os.environ["RIMFLOW_ITEMS"] = os.path.join(TMP, "items")
 HOLDS = os.path.join(TMP, "mod_owner_hold.json")
@@ -311,6 +314,265 @@ def t_no_rerun_of_a_same_result_selection():
         RG.git = real
 
 
+def t_filler_holds_chain_merged_into_open_repair_three_days():
+    """RIMMANDRAKE_ROUTE_UNWORKED_REPAIR_ITEM_FILLER_REDS_DAILY: when the findings judge merges a failing chain's reds
+    into the same open repair item (proposed/ready/doing) on 3 distinct UTC days within 7 days, the idle filler holds
+    that chain even after unrelated mod/harness commits, until the repair moves or a later run has no FAIL rows."""
+    import findings_fold as FF
+    import gaps
+    import repeat_guard as RG
+
+    class Item:
+        def __init__(self, state):
+            self.state = state
+
+    class World:
+        def __init__(self, items):
+            self.items = items
+
+    rules = FF.load_rules()
+    mod, chain = "FlowWorks", "core_live_rows"
+    d1_text = "pulse-0 vector != oracle (depth 12)"
+    d2_text = "pulse-0 vector != oracle (depth 19)"
+    d3_text = "rain leaves E6_open at 0 vs expected 1"
+    sig1 = FF.signature(FF.row_key(mod, chain, "E6_rain_fills_unroofed", d1_text, rules))
+    sig2 = FF.signature(FF.row_key(mod, chain, "E6_rain_fills_unroofed", d2_text, rules))
+    sig3 = FF.signature(FF.row_key(mod, chain, "E4_engine_on_scheduled", d3_text, rules))
+
+    def fail_rec(jid, rows_spec, sha=SHA_OLD, finished="2026-12-10T19:15:57Z", outcome="DONE"):
+        rows = [{"chain": chain, "row": r, "verdict": v, "detail": d} for r, v, d in rows_spec]
+        counts = {}
+        for _, v, _ in rows_spec:
+            counts[v] = counts.get(v, 0) + 1
+        return {"job": {"id": jid, "mod": mod, "selector": {"chains": [chain]}, "purpose": "fix",
+                        "requested_by": "BENCH.filler", "source_sha": sha},
+                "result": {"outcome": outcome, "counts": counts, "rows": rows, "started": finished,
+                           "finished": finished},
+                "finished": finished}
+
+    recs = [
+        fail_rec("J20261207T031921Z-aa0001", [("E6_rain_fills_unroofed", "FAIL", d1_text)],
+                 finished="2026-12-07T03:37:00Z"),
+        fail_rec("J20261207T153311Z-aa0002", [("E6_rain_fills_unroofed", "FAIL", d2_text)],
+                 finished="2026-12-07T15:46:00Z"),
+        fail_rec("J20261209T230358Z-aa0003", [("E4_engine_on_scheduled", "FAIL", d3_text),
+                                              ("E2_channels", "PASS", "")],
+                 finished="2026-12-09T23:18:00Z"),
+    ]
+
+    def mk_dec(sig, into, ts, kind="merge"):
+        d = {"sig": sig, "as": kind, "by": "BENCH", "ts": ts, "why": "test decision"}
+        if into is not None:
+            d["into"] = into
+        return d
+
+    item_id = "RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS"
+    decs_3days = [
+        mk_dec(sig1, item_id, "2026-12-07T15:25:32Z"),
+        mk_dec(sig2, item_id, "2026-12-08T15:21:15Z"),
+        mk_dec(sig3, item_id, "2026-12-10T15:22:23Z"),
+    ]
+    dec_file = os.path.join(TMP, "merged_red_decisions.jsonl")
+
+    def write_decs(lines):
+        with open(dec_file, "w", encoding="utf-8") as fh:
+            for line in lines:
+                fh.write(json.dumps(line, sort_keys=True) + "\n")
+
+    def git_with_commits(moved_paths, commits=()):
+        """Fake git: MOVED_PATHS for diff, COMMITS = [(hash, msg, [touched_paths])] for log/show/diff-tree."""
+        def g(*args):
+            cmd = args[0]
+            if cmd == "cat-file":
+                return ""
+            if cmd == "rev-parse":
+                return "2222222222222222222222222222222222222222"
+            if cmd == "diff":
+                specs = list(args[args.index("--") + 1:])
+                return "\n".join(f for f in moved_paths if any(f == p or f.startswith(p.rstrip("/") + "/") for p in specs))
+            if cmd == "log":
+                needle = next((a[len("--grep="):] for a in args if a.startswith("--grep=")), "")
+                specs = list(args[args.index("--") + 1:]) if "--" in args else []
+                hits = []
+                for h, msg, paths in commits:
+                    if needle and needle not in msg:
+                        continue
+                    if specs and not any(f == p or f.startswith(p.rstrip("/") + "/") for f in paths for p in specs):
+                        continue
+                    hits.append(h)
+                return "\n".join(hits)
+            if cmd == "show":
+                h = args[-1]
+                return next((msg for hh, msg, _ in commits if hh == h), "")
+            if cmd == "diff-tree":
+                specs = list(args[args.index("--") + 1:]) if "--" in args else []
+                h = args[args.index("--") - 1] if "--" in args else args[-1]
+                paths = next((ps for hh, _, ps in commits if hh == h), [])
+                return "\n".join(f for f in paths if not specs or any(f == p or f.startswith(p.rstrip("/") + "/") for p in specs))
+            return None
+        return g
+
+    real_git = RG.git
+    real_ledger = gaps.ledger
+    prev_dec_env = os.environ.get("FINDINGS_FOLD_DECISIONS")
+    os.environ["FINDINGS_FOLD_DECISIONS"] = dec_file
+    items_box = [{item_id: Item("proposed")}]
+    gaps.ledger = lambda: (None, [], World(items_box[0]))
+    try:
+        write_decs(decs_3days)
+        # 1. Held even when an unrelated commit touched the mod (done_hold alone would release it)
+        RG.git = git_with_commits(["src/RimMandrake/FlowWorks/Source/Unrelated.cs"], commits=[])
+        held = T.repeat_holds(mod, None, recs, done=True)
+        why = held.get(chain) or ""
+        check(chain in held and item_id in why and "proposed" in why and "3 day" in why and "runs again" in why,
+              "filler_holds_chain_merged_into_open_repair_three_days: 3 distinct merge days in 7 into proposed item "
+              "holds chain even after unrelated mod commits, naming item/state/days/release: %s" % why)
+
+        # 2. One signature re-merged on 3 distinct days in 7 also holds
+        write_decs([
+            mk_dec(sig1, item_id, "2026-12-07T15:25:32Z"),
+            mk_dec(sig1, item_id, "2026-12-08T15:21:15Z"),
+            mk_dec(sig1, item_id, "2026-12-10T15:22:23Z"),
+        ])
+        check(chain in T.repeat_holds(mod, None, recs, done=True),
+              "  one signature re-merged on 3 distinct days in 7 also holds the chain")
+
+        # 3. Also holds across ready and doing (all pre-fix cover_states)
+        write_decs(decs_3days)
+        for st in ("ready", "doing"):
+            items_box[0] = {item_id: Item(st)}
+            check(chain in T.repeat_holds(mod, None, recs, done=True),
+                  "  open pre-fix state %s still holds the chain" % st)
+        items_box[0] = {item_id: Item("proposed")}
+
+        # 4. fill_rank excludes the held chain and records it in repeat_hold
+        seen, real_rank, real_records = {}, gaps.rank, T.records
+
+        def rank(mod_, n, now, recs_, dry, exclude=()):
+            seen["exclude"] = set(exclude)
+            return {"rank": None, "pick": [], "purpose": None, "row_items": {}, "dry": [], "held": {}, "ident": {},
+                    "counts": {r: 0 for r in gaps.RANKS}, "flaky": [], "blind": [], "why": "", "all_dry": False,
+                    "text": "nothing owed"}
+        gaps.rank, T.records = rank, (lambda st: recs if st == "done" else [])
+        try:
+            plan = T.fill_rank(mod, 4, NOW)
+        finally:
+            gaps.rank, T.records = real_rank, real_records
+        check(chain in seen.get("exclude", ()) and chain in (plan.get("repeat_hold") or {}),
+              "  fill_rank excludes the merged-red held chain: %s" % plan.get("text"))
+
+        # 5. Submit (done=False) is never refused by merged_red_hold
+        check(chain not in T.repeat_holds(mod, [chain], recs, done=False),
+              "  explicit submit (repeat_holds without done) is never refused by merged_red_hold")
+
+        # 6. Fewer than 3 distinct days in 7 -> NOT held (2 days with 5 merges; or 3 days > 7 days apart)
+        write_decs([
+            mk_dec(sig1, item_id, "2026-12-07T10:00:00Z"),
+            mk_dec(sig2, item_id, "2026-12-07T15:00:00Z"),
+            mk_dec(sig3, item_id, "2026-12-08T10:00:00Z"),
+            mk_dec(sig1, item_id, "2026-12-08T15:00:00Z"),
+        ])
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  only 2 distinct UTC days in 7 (even 4 merges) does not hold")
+        write_decs([
+            mk_dec(sig1, item_id, "2026-11-14T15:00:00Z"),
+            mk_dec(sig2, item_id, "2026-11-22T15:00:00Z"),
+            mk_dec(sig3, item_id, "2026-11-23T15:00:00Z"),
+        ])
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  3 distinct days spread past a 7-day window (max 2 in 7) does not hold")
+
+        # 7. undo or retire drops active days below 3; memory annotation preserves merge
+        write_decs(decs_3days + [mk_dec(sig3, None, "2026-12-10T16:00:00Z", kind="undo")])
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  undo of day-3 merge leaves 2 active days and releases the hold")
+        write_decs(decs_3days + [mk_dec(sig3, None, "2026-12-10T16:00:00Z", kind="retire")])
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  later retire on day-3 sig leaves 2 active days and releases the hold")
+        write_decs(decs_3days + [
+            mk_dec(sig3, "infrastructure/state/facts/operations.md:140", "2026-12-10T16:00:00Z", kind="memory"),
+            mk_dec(sig3, None, "2026-12-10T16:05:00Z", kind="undo"),
+        ])
+        check(chain in T.repeat_holds(mod, None, recs, done=True),
+              "  memory annotation and undo of memory keep the standing merge active")
+
+        # 8. Leaving pre-fix states releases the hold; standing lane_item never holds
+        write_decs(decs_3days)
+        for st in ("built", "validated", "done", "dropped", "superseded"):
+            items_box[0] = {item_id: Item(st)}
+            check(chain not in T.repeat_holds(mod, None, recs, done=True),
+                  "  repair item in state %s releases the hold" % st)
+        items_box[0] = {}
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  absent repair item releases the hold")
+        lane_item = rules["lane_item"]
+        items_box[0] = {lane_item: Item("proposed")}
+        write_decs([
+            mk_dec(sig1, lane_item, "2026-12-07T15:25:32Z"),
+            mk_dec(sig2, lane_item, "2026-12-08T15:21:15Z"),
+            mk_dec(sig3, lane_item, "2026-12-10T15:22:23Z"),
+        ])
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  standing lane_item never holds a chain")
+
+        # 9. Targeted code commit naming the item releases; non-code/selftest/prefix-collision commits do NOT
+        items_box[0] = {item_id: Item("proposed")}
+        write_decs(decs_3days)
+        RG.git = git_with_commits(
+            ["src/RimMandrake/FlowWorks/Source/Unrelated.cs"],
+            commits=[("c1", "findings judge: merge into %s" % item_id,
+                      ["infrastructure/state/findings/decisions.jsonl",
+                       "src/RimMandrake/FlowWorks/selftest_foo.py",
+                       "src/RimMandrake/FlowWorks/README.md"])],
+        )
+        check(chain in T.repeat_holds(mod, None, recs, done=True),
+              "  commit naming item that touches only decisions/selftest/prose does not release hold")
+        RG.git = git_with_commits(
+            ["src/RimMandrake/FlowWorks/Source/Unrelated.cs"],
+            commits=[("c2", "%s_2: fix something else" % item_id, ["src/RimMandrake/FlowWorks/validation.py"])],
+        )
+        check(chain in T.repeat_holds(mod, None, recs, done=True),
+              "  commit naming %s_2 (prefix collision, not whole token) does not release hold" % item_id)
+        RG.git = git_with_commits(
+            ["src/RimMandrake/FlowWorks/Source/Unrelated.cs"],
+            commits=[("c3", "%s: repair pulse-0 sync" % item_id, ["src/RimMandrake/FlowWorks/validation.py"])],
+        )
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  targeted non-inert code commit naming the item releases the hold")
+
+        # 10. Later DONE run with no FAIL rows releases; UNMEASURED-only run is not merged_red_hold's
+        RG.git = git_with_commits(["src/RimMandrake/FlowWorks/Source/Unrelated.cs"], commits=[])
+        recs_pass = recs + [fail_rec("J20261211T100000Z-aa0004", [("E6_rain_fills_unroofed", "PASS", "")],
+                                     finished="2026-12-11T10:00:00Z")]
+        check(chain not in T.repeat_holds(mod, None, recs_pass, done=True),
+              "  later DONE run with no FAIL rows releases the hold")
+        recs_unm = recs + [fail_rec("J20261211T110000Z-aa0005", [("E6_rain_fills_unroofed", "UNMEASURED", "gap")],
+                                    finished="2026-12-11T11:00:00Z")]
+        check(chain not in T.repeat_holds(mod, None, recs_unm, done=True),
+              "  later DONE run with only UNMEASURED rows (no FAIL) is not held by merged_red_hold")
+
+        # 11. Blind inputs (unreadable ledger, git error, corrupt decisions) hold nothing
+        gaps.ledger = lambda: (_ for _ in ()).throw(RuntimeError("ledger unreadable"))
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  unreadable ledger holds nothing (never a silent hold)")
+        gaps.ledger = lambda: (None, [], World(items_box[0]))
+        RG.git = lambda *a: None
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  unreadable git/source sha holds nothing (blind, never a silent hold)")
+        RG.git = git_with_commits(["src/RimMandrake/FlowWorks/Source/Unrelated.cs"], commits=[])
+        with open(dec_file, "w", encoding="utf-8") as fh:
+            fh.write("{corrupt json\n")
+        check(chain not in T.repeat_holds(mod, None, recs, done=True),
+              "  corrupt decisions file does not crash or silently hold")
+    finally:
+        RG.git = real_git
+        gaps.ledger = real_ledger
+        if prev_dec_env is None:
+            os.environ.pop("FINDINGS_FOLD_DECISIONS", None)
+        else:
+            os.environ["FINDINGS_FOLD_DECISIONS"] = prev_dec_env
+
+
 def t_steward_reads_worker_held_games_as_no_stall():
     """STEVE_LANE_UNSTICK_STALLED_UNOWNED_READY_QWVYRZ_R2, 2026-12-11: both Steve1 and Steve2 were held by live BENCH
     runs via host_guard, so worker.py start returned EX_BUSY with deferred=True and busy_with='guard: BENCH (...)'.
@@ -430,6 +692,7 @@ def main():
     t_steward_reads_an_order_held_job_as_no_stall()
     t_steward_reads_worker_held_games_as_no_stall()
     t_no_rerun_of_a_same_result_selection()
+    t_filler_holds_chain_merged_into_open_repair_three_days()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

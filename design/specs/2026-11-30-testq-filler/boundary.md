@@ -1,7 +1,7 @@
 # BOUNDARY: the test queue's idle filler, Design Version 0.1.0
 
 Code: `fill_plan`, `pause_applies`, `pause_text_for`, `pause_refusal`, `worker_hold`, `set_worker_hold`, `admit` and `games_reading` in `src/RimMandrake/Utils/testq/testq.py`;
-`repeat_holds` with `done=True` in `fill_rank`, and `done_hold` in `src/RimMandrake/Utils/testq/repeat_guard.py`;
+`repeat_holds` with `done=True` in `fill_rank`, and `done_hold` and `merged_red_hold` in `src/RimMandrake/Utils/testq/repeat_guard.py`;
 `game_pause_text_for` and `game_pause_refusal` in `src/RimMandrake/Utils/testq/pipeline_admit.py`; the pause line of
 `rerun_job` in `src/RimMandrake/Utils/testq/fault_monitor.py`; the GAME_PAUSED, ORDER_HELD and HELD states of `lane_state` in
 `src/RimMandrake/Utils/testq/steward.py`. Item: `RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`, written
@@ -24,6 +24,9 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
 - **the-live-queue.** The pause binds the live queue (`TESTQ_QUEUE` unset, or the live path), or a queue whose test sets
   `RM_GAME_PAUSE_FILE`. A selftest's own queue without that variable is not the live lane (the rule of
   `switch_applies`).
+- **the-findings-decisions.** Active `merge` decisions in `infrastructure/state/findings/decisions.jsonl` (or
+  `FINDINGS_FOLD_DECISIONS`), matched to `(mod, chain)` through `findings_fold.row_key` and `findings_fold.signature`
+  over the mod's finished `DONE` records, and checked against the ledger's item states (`proposed`, `ready`, `doing`).
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -71,3 +74,17 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
   source or the harness, it is queued. A change in another mod or in prose does not release it. A kind B or C chain
   with runs left on its code version (`tagged_repeats`) may repeat. A source sha that cannot be read holds nothing. A
   submit (`repeat_holds` without `done`) is not refused by this rule.
+- **filler-holds-chain-merged-into-open-repair-three-days.** The filler holds a failing chain when the findings judge
+  has active `merge` decisions for that chain's `FAIL` rows into the same open repair item (`proposed`, `ready`, or
+  `doing`, never the standing lane item) on at least three distinct UTC calendar days within any seven-day window, even
+  when unrelated commits touch the mod or harness. The hold reason names the open repair item, its state, the merge
+  days, and what releases it. The hold releases when the item leaves `proposed`/`ready`/`doing` (`built`, `validated`,
+  `done`, `dropped`, `superseded`, or absent), when a commit after the failing run names the item as a whole token and
+  changes at least one non-inert path that the chain reads (never a commit that touches only `decisions.jsonl`, a
+  selftest, or non-walk prose), when a later finished run of the chain has no `FAIL` rows, or when `undo` or a later
+  non-merge decision brings active merge days below three in seven days. A `memory` annotation keeps its standing
+  `merge` active. Fewer than three distinct days within seven days, an unreadable ledger, or an unreadable git history
+  holds nothing. A submit (`repeat_holds` without `done`) is never refused by this rule. On 2026-12-07..11, FlowWorks
+  `core_live_rows` failed repeatedly and merged 21 signatures over four days into `walk_wait` item
+  `RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS` (`proposed`, unclaimed since 2026-11-23), repeating
+  filler runs and daily judge reads with no fix moving (`RIMMANDRAKE_ROUTE_UNWORKED_REPAIR_ITEM_FILLER_REDS_DAILY`).
