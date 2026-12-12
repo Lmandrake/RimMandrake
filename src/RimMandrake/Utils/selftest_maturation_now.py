@@ -1446,7 +1446,8 @@ def p22_tick_launch_badges_and_escaped_cards():
           M.status_word(m_bare, short=True) == "could not look", repr(M.status_word(m_bare, short=True)))
 
 
-def _main():
+@selftest_state()
+def main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
         print("FAILED: 1")
@@ -1488,10 +1489,6 @@ def _main():
     print("FAILED: %d (%s)" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
-
-def main():
-    with selftest_state():
-        return _main()
 
 
 if __name__ == "__main__":
