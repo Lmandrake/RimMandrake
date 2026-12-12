@@ -635,3 +635,5 @@ Later lists beside this page: `polish.md`.
 - **scan-judge-word-boundaries.** A judge ask extracts repository paths only at word boundaries, including Unicode words; compound words such as redesign/texture invent no path. Real missing paths remain stale. Tested by `selftest_list_dispatch.py::t_scan_judge_word_boundaries`.
 
 - **scan-failed-bundle-members-wait.** When a bundle lead waits or fails before starting, its still-bundled members report the same wait or failure; unrelated rows and individual live or left-out readings retain their decisions. Successful starts preserve bundled members. Tested by `selftest_list_dispatch.py::t_scan_failed_bundle_members_wait`.
+
+- **scan-pause-reads-once-per-gather.** Each gather shares one reading of each pause across ticket routes and the published pause counts, including unreadable settings. Review patterns compile once for the shared reading. The next gather refreshes both settings. Ticket holds and pipeline exemptions retain their meaning. Tested by `selftest_list_dispatch.py::t_scan_pause_reads_once_per_gather`.

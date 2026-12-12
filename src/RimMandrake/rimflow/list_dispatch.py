@@ -3225,13 +3225,31 @@ def review_reading(iid, facts, patterns):
     return None
 
 
-def _paused_class(iid, facts=None):
+def _pause_value(pauses, key, reader):
+    """Share one pause reading, including a failed read, within one gather only."""
+    if pauses is None:
+        return reader()
+    if key not in pauses:
+        try:
+            value = reader()
+            if key == "review" and value:
+                value = dict(value, id_patterns=[re.compile(p) for p in value.get("id_patterns") or []])
+            pauses[key] = value
+        except Exception as e:
+            pauses[key] = e
+    value = pauses[key]
+    if isinstance(value, Exception):
+        raise value
+    return value
+
+
+def _paused_class(iid, facts=None, pauses=None):
     """-> (why the ticket is held by the code review pause or None, could-not-look text or None). The pause holds a
     code review ticket (`review_reading`) while `on` is true (his order of 2026-11-27: the pipeline works before
     hardening). facts: the ticket's kind, title and check (`work_of`). No run is stopped, and nothing is refused at
     filing."""
     try:
-        s = _pause_setting()
+        s = _pause_value(pauses, "review", _pause_setting)
         if not s or not s["on"]:
             return None, None
         if review_reading(iid, facts, s["id_patterns"]):
@@ -3243,11 +3261,11 @@ def _paused_class(iid, facts=None):
     return None, None
 
 
-def pause_reading(items):
+def pause_reading(items, pauses=None):
     """-> the pause as the reading says it: {"on", "reason", "held"} (held: the lane's tickets that it holds), or
     {"could_not_look": text}."""
     try:
-        s = _pause_setting()
+        s = _pause_value(pauses, "review", _pause_setting)
     except Exception as e:  # noqa: BLE001
         return {"could_not_look": _pause_cnl(e)}
     if not s or not s["on"]:
@@ -3390,7 +3408,7 @@ def work_mods(iid, work):
     return sorted(set(([mw["mod"]] if mw.get("mod") else []) + list(mw.get("names") or []) + heading + parent))
 
 
-def _game_paused(iid, work):
+def _game_paused(iid, work, pauses=None):
     """-> (why the game work pause holds the ticket or None, could-not-look text or None). The setting is not read for
     a ticket that is never game work (art, an Ops alarm, a live promise, a pipeline: or machine: home), so a setting that
     cannot be read holds no pipeline repair. work: work_of's dict, or None when the caller read no facts."""
@@ -3401,7 +3419,7 @@ def _game_paused(iid, work):
             or str(w.get("home") or "").startswith(("pipeline:", "machine:"))):
         return None, None
     try:
-        s = _game_pause_setting()
+        s = _pause_value(pauses, "game", _game_pause_setting)
     except Exception as e:  # noqa: BLE001 - could not look is never "the pause is off"
         return None, "could not look whether game work is paused: %s (%s: %s)" % (
             os.path.basename(CFG_PATH), type(e).__name__, _one(e, 200))
@@ -3452,11 +3470,11 @@ def intake_pause(iid, it, gp):
     return "%s%s; %s; lift: %s" % (GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written", why, GAME_LIFT)
 
 
-def game_pause_reading(items):
+def game_pause_reading(items, pauses=None):
     """-> the game work pause as the reading says it: {"on", "reason", "advancing_mods", "held"} (held: the lane's rows
     that it holds), or {"could_not_look": text}."""
     try:
-        s = _game_pause_setting()
+        s = _pause_value(pauses, "game", _game_pause_setting)
     except Exception as e:  # noqa: BLE001
         return {"could_not_look": "could not look whether game work is paused: %s (%s: %s)" % (
             os.path.basename(CFG_PATH), type(e).__name__, _one(e, 200))}
@@ -3468,7 +3486,7 @@ def game_pause_reading(items):
                         if str((d or {}).get("off") or "").startswith(GAME_PAUSE_PREFIX))}
 
 
-def _off(iid, mod, work=None, families=None):
+def _off(iid, mod, work=None, families=None, pauses=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them). families: the switch families asked (default: the ticket lane's
     and "detached"). A build or repair that the Maturation tick sends for a mod passes ("detached",): the mod's own
@@ -3484,8 +3502,8 @@ def _off(iid, mod, work=None, families=None):
                 return why, None
     except Exception as e:  # noqa: BLE001 - could not look is never "nothing is off"
         return None, "the control store could not be read (%s: %s)" % (type(e).__name__, e)
-    why, cnl = _game_paused(iid, work)
-    return (why, cnl) if why or cnl else _paused_class(iid, work)
+    why, cnl = _game_paused(iid, work, pauses)
+    return (why, cnl) if why or cnl else _paused_class(iid, work, pauses)
 
 
 def _pool():
@@ -4149,7 +4167,7 @@ def no_home_cands(items, cfg, system, parked, off, held, leased, placed):
     return out
 
 
-def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
+def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=None):
     """-> {"homes": list_home.place_rows, "cands": no_home_cands}. Raises when it could not look."""
     import list_home as LH
     import model as LM
@@ -4175,7 +4193,7 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
 
     def off(i):
         mw = reading(open_[i])
-        o, cnl = _off(i, mw.get("mod"), work_of(open_[i], mw))
+        o, cnl = _off(i, mw.get("mod"), work_of(open_[i], mw), pauses=pauses)
         return o or cnl
     cands = no_home_cands(open_, cfg, system=lambda i: WB.system_of(open_[i], reading, w.items), parked=parked,
                           off=off, held=lambda i: held_work(open_[i], set(mods) | mw_mods, LM.ITEMS),
@@ -4289,7 +4307,7 @@ def onboard_facts_safe(fn):
         return {"could_not_look": "%s: %s" % (type(e).__name__, _one(e, 300))}
 
 
-def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods):
+def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=None):
     """-> work_bundle.onboard_homes over the open old tickets of the ledger, with `items` ({id: {"title", "state"}}) for
     the brief. A ticket is left out, with its reason, under a live lease or a launched run's lapsed one
     (work_bundle.lease_hold), with a wait ahead, blocked or waiting on an
@@ -4326,7 +4344,7 @@ def onboard_facts(open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, m
         if pk is not None:
             return pk.why
         mw = mw_of(i)
-        o, cnl = _off(i, mw.get("mod"), work_of(x, mw, intake=True))
+        o, cnl = _off(i, mw.get("mod"), work_of(x, mw, intake=True), pauses=pauses)
         if o or cnl:
             return o or cnl
         h = held_work(x, set(mods) | (mw_mods or set()), LM.ITEMS)
@@ -4408,6 +4426,7 @@ def filing_handoffs(items):
 
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, lane_off=None):
     import list_effect as LE
+    pauses = {}     # one snapshot per pause per gather; discarded before the next tick
     now = time.time() if now is None else now
     root = root or LE.check_root()
     try:
@@ -4655,7 +4674,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
                 join = join_candidates(cands, now, want=set(systems.values()), system=sys_of,
                                        facts=lambda x: SC.block_facts(w, x, now), lease=lambda x: LM.lease_status(x, now),
                                        off=lambda i: _off(i, mod_reading(i).get("mod"),
-                                                          work_of(cands[i], mod_reading(i), intake=True)),
+                                                          work_of(cands[i], mod_reading(i), intake=True), pauses=pauses),
                                        held=lambda i: held_work(cands[i], set(mods) | (mw_mods or set()), LM.ITEMS),
                                        refused=lambda i: ref.get(i) or (i in busy))
             except Exception as e:  # noqa: BLE001 - which systems a remote bundle holds is unknown: nothing launches
@@ -4665,7 +4684,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         onboard = {"could_not_look": "the run records or the work-bundle store could not be read (%s)" % recent}
     else:
         onboard = onboard_facts_safe(lambda: onboard_facts(
-            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods))
+            open_, now, systems, ordered, w, mw_mods, mw_cause, bundles, mods, pauses=pauses))
     _read_next(st, ordered, runs or {})
     paused = _paused(now)
     go, extra_gates = [], []
@@ -4673,7 +4692,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
         d["mod"] = (d.get("mod_work") or {}).get("mod")
         work = work_of(open_[iid], d.get("mod_work"), intake=d.get("shape_due"))
         d["group"] = work["group"]
-        d["off"], cnl = _off(iid, d["mod"], work)
+        d["off"], cnl = _off(iid, d["mod"], work, pauses=pauses)
         if cnl:
             d["off_unreadable"] = cnl
         if (d.get("kind_bundle") or d.get("provider") == "codex") and not (paused or cnl or d.get("off")):
@@ -4724,7 +4743,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
     block_wait = block_wait_scan(w, open_, op, now)
-    old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods))
+    old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods, pauses=pauses))
     # a lane that a family-wide switch holds off launches nothing, so its launch room is not read: no ssh to a host, no
     # clone pool walk (measured 2026-12-11: about 12 s of a 46 s tick)
     skipped = ("the ticket lane is switched off (%s): %s" % (_one(lane_off, 120), ROOM_NOT_READ)) if lane_off else None
@@ -4741,7 +4760,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None, 
             "close_handoffs": close_handoffs, "close_handoffs_all": close_handoffs_all,
             "closed_handoffs": closed_handoffs,
             "alarm_clear_done": alarm_clear_done,
-            "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
+            "pause": pause_reading(ordered, pauses), "game_pause": game_pause_reading(ordered, pauses),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "block_wait": block_wait,
             **({"pool": skipped} if skipped else {"pool_fn": once(_pool)}), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,

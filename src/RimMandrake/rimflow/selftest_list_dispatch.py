@@ -4010,13 +4010,36 @@ def t_scan_failed_bundle_members_wait():
             'router %s refusal updates all bundled members (%s)' % (reason, rr))
 
 
+def t_scan_pause_reads_once_per_gather():
+    ld = LD()
+    _, gather = _game_world({'on': True, 'reason': 'fixture pause', 'advancing_mods': []})
+    with patch.object(ld, '_pause_setting', wraps=ld._pause_setting) as review, \
+         patch.object(ld, '_game_pause_setting', wraps=ld._game_pause_setting) as game, \
+         patch.object(ld, 'host_facts', return_value={}):
+        facts = gather()
+        counts = (review.call_count, game.call_count)
+        chk(lambda: counts == (1, 1), 'one gather reads each pause once; observed %s' % (counts,))
+        chk(lambda: facts['items'][G_LAUNCH]['off'].startswith(ld.GAME_PAUSE_PREFIX)
+            and not facts['items'][G_PIPE].get('off'), 'shared pause keeps game hold and pipeline exemption')
+        review.reset_mock(); game.reset_mock()
+        gather()
+        chk(lambda: (review.call_count, game.call_count) == (1, 1), 'next gather refreshes both pauses')
+    with patch.object(ld, '_pause_setting', side_effect=ValueError('unreadable')) as review, \
+         patch.object(ld, '_game_pause_setting', side_effect=ValueError('unreadable')) as game, \
+         patch.object(ld, 'host_facts', return_value={}):
+        facts = gather()
+        chk(lambda: (review.call_count, game.call_count) == (1, 1), 'unreadable pauses are read once per gather')
+        chk(lambda: facts['items'][G_LAUNCH].get('off_unreadable'), 'unreadable pause still holds work blind')
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_failed_bundle_members_wait,
+    for t in (t_scan_pause_reads_once_per_gather,
+              t_scan_failed_bundle_members_wait,
               t_scan_judge_word_boundaries,
               t_scan_live_lane_cause_reads_work,
               t_scan_onboard_obeys_router,

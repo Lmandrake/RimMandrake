@@ -22,6 +22,12 @@
       "sha": "3d2379e0af75d79d29fef1d913613288d46ea0b6",
       "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_judge_word_boundaries",
       "evidence": "03 t_scan_judge_word_boundaries: RED invented design/texture, world/icon.png, src/a.py from four compound words; GREEN zero extracted paths, genuine missing design/missing.md still stale."
+    },
+    "bundled-members-left-bundled-on-lead-failure": {
+      "verdict": "fixed",
+      "sha": "9cb6c85e4d429df9502c5c9960d1ffe2b6705639",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_failed_bundle_members_wait",
+      "evidence": "04 t_scan_failed_bundle_members_wait: RED bundled members remained bundled in six refusal/failure branches; GREEN members share bundle_live, host_wait, launch_failed or router_waits; successful and unrelated members remain bundled."
     }
   }
 }
