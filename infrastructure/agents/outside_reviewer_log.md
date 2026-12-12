@@ -10813,3 +10813,11 @@ Outcome: CLEAN
 - what: Read all 7 files whole beside `report_cards.py`, `range_live.py`, and `selftest_live_range_order.py`. `selftest_stage_host.py` now pins `"maturation"` after `"--by-program"` (line 205); removed that resolved line from `design/specs/2026-11-29-stage-host/polish.md`. `live-plan`, `quiet-range`, and `builder.md` agree on `report_cards.live_gate`, `report_cards.acceptance_gate`, and `range_live.read_gate`. `art.json`, `blind_round.json`, and `code_fix.json` keep valid `CALIBRATED` state alongside their load-deferred `last_attempt` records. All checks passed (`selftest_stage_host.py`: `ALL PASS`; `selftest_live_plan_gate.py`: 0 of 15 failed; `selftest_live_range_order.py`: 4 OK; `selftest_scene_range.py`: 53 OK). `selftest_calibration_rows_current.py` (`ALL PASS`), `selftest_judge_calibration.py` (`PASS`), `boundary_check.py` (10/10, 13/13, 10/10), and `style_door.py` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked all 7 clean at `0d3261bc0c9` (`RESULT: 1 left of 2524 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (7 clean records, polish cleanup, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE judge-calibration-live-game (1 file)   Sat Dec 12 04:16:32 PST 2026
+- files: infrastructure/state/judge_calibration/live_game.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/live_game.json` whole. It keeps valid `CALIBRATED` state (`hash` `8d6109f3af30b69c`, 2 of 2 planted cases matching `expect`) beside its load-deferred `last_attempt`. `selftest_calibration_rows_current.py` (`ALL PASS`), `selftest_judge_calibration.py` (`PASS`), and `style_door.py` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `94763f62d24` (`RESULT: 1 left of 2524 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
