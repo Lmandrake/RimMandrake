@@ -3980,7 +3980,8 @@ def main():
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_onboard_obeys_router,
+    for t in (t_scan_live_lane_cause_reads_work,
+              t_scan_onboard_obeys_router,
               t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,
               t_a_check_that_holds_is_not_closed_while_a_run_holds_the_item,
