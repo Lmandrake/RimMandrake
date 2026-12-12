@@ -11251,3 +11251,22 @@ Outcome: CLEAN
 - what: Read all three files whole beside `JawaBenchWorkGiverProbeTools.cs`, `JawaBenchRunLockCore.cs`, `JawaBenchCompanionSafety.cs`, `rimbridge_client.py`, and `selftest_workgiver_probe_contract.py`. Verified every cited path and pipeline input exists. Checked all three promises against the `[Tool]` description, `looks_read_only`, `JawaBenchRunLockCore.DeclaredRead`/`Passes`/`Refuse`, and retained diagnostic calls. Ran `boundary_check.py` (3 of 3 promises covered), `selftest_workgiver_probe_contract.py` (`worst=0`, `cases=22`), `code_review_status.py check` (`CLEAN`), and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `575446f2ca6` (`RESULT: 1 left of 2555 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE run-end-wake-hook-and-page (2 files)   Sat Dec 12 10:23:39 PST 2026
+- files: .claude/hooks/run_end_wake.py, design/specs/2026-11-23-wake-carries-result/boundary.md
+- result: CLEAN
+- what: Read `.claude/hooks/run_end_wake.py` and `design/specs/2026-11-23-wake-carries-result/boundary.md` whole beside `.claude/hooks/selftest_run_end_wake.py`. Verified all 7 cited repo paths exist. Checked `AGENT_SEAT` trimming, `CLAUDE_PROJECT_DIR` fallback from deleted cwd, `sys.path[0]` replacement preventing self-import, and exception handling returning 0. Ran `boundary_check.py` (10 of 10 promises covered), `selftest_run_end_wake.py` (4 tests OK), `selftest_run_end_wake_result.py` (RC=0), and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `ffce1890e67`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-account-plan (1 file)   Sat Dec 12 10:23:39 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/selftest_account_plan.py` whole beside `design/specs/2026-11-24-account-plan-one-file/boundary.md` and `src/RimMandrake/Utils/account_plan.py`. Verified `t_scan_named_gate_keeps_its_target` tests named `can-use` fallback and unreadable-store behavior against `account_plan.run`. Verified full env isolation with no live writes. Ran `boundary_check.py` on both pages (66 of 66 and 13 of 13 promises covered), `selftest_account_plan.py` (`0 FAIL`), and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `ffce1890e67` (`RESULT: 1 left of 2555 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
