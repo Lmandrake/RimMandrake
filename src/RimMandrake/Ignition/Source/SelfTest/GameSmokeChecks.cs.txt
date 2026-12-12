@@ -174,6 +174,9 @@ namespace RimMandrake.Ignition
         private void InitHeat() { }
         private void InitAsh() { }
         private void AfterLoadFire() { }
+        private bool ashMoundsSynced;
+        private void SyncAshMounds() { ashMoundsSynced = true; }   // Game/AshMound.cs: stands mounds on ash caches after a load
+        private void ClearGoneAshMounds() { }   // Game/AshMound.cs: the mound goes with its opened cache
         private void ExposeFire() { }
         private void ExposeBurnRecord() { }
         private void ExposeHeat() { }

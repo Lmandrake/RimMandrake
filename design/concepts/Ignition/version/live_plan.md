@@ -596,21 +596,21 @@ PASS of the bar: every row below reads PASS. FAIL: any row reads FAIL (its predi
 - `drift_turns`: after the turn the north ring gains more than the south ring and more than the east ring
 - `roof_lane_clear_P1`: the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P1)
 - `roof_lane_clear_P2`: the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (P2)
-- `mound_marks_A`: one visible mound marks A: its contentIds hold A's ThingID and A is off the map (P3)
-- `mound_marks_B`: one visible mound marks B: its contentIds hold B's ThingID and B is off the map (P3)
-- `mound_marks_C`: one visible mound marks C: its contentIds hold C's ThingID and C is off the map (P3)
-- `covered_no_mound`: no mound by the roofed stack R, which still lies loose there (control, P3)
+- `mound_marks_A`: one visible mound marks A: its contentIds hold A's ThingID, A is off the map and one drawn RM_AshMound stands on the cell (P3)
+- `mound_marks_B`: one visible mound marks B: its contentIds hold B's ThingID, B is off the map and one drawn RM_AshMound stands on the cell (P3)
+- `mound_marks_C`: one visible mound marks C: its contentIds hold C's ThingID, C is off the map and one drawn RM_AshMound stands on the cell (P3)
+- `covered_no_mound`: no mound (cache or drawn) by the roofed stack R, which still lies loose there (control, P3)
 - `ash_slows`: ash on A's path adds path cost; a clean cell adds none (P3)
 - `grass_shows`: ordinary ash leaves the grass visible (P3)
 - `seedling_hidden`: the same ash covers the very small seedling (P3)
 - `bush_hidden_deep`: deeper ash (more than at the grass) hides the bush (P3)
 - `bush_alive`: the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain
 - `bush_reappears`: the bush shows again once the rain has lowered the ash
-- `sweep_recovers_A`: sweeping recovers A: no mound, the same ThingID loose once, the same count
+- `sweep_recovers_A`: sweeping recovers A: no mound (cache or drawn), the same ThingID loose once, the same count
 - `sweep_restores_travel`: after the sweep A's cell adds no ash path cost
-- `dry_control_C`: the untouched marked stack C stays buried under its mound after A's sweep (control)
-- `B_waits_for_rain`: B, not yet cleared, stays buried under its mound after A's sweep
-- `rain_recovers_B`: rain recovers B: no mound, the same ThingID loose once, the same count
+- `dry_control_C`: the untouched marked stack C stays buried under its mound (cache and drawn RM_AshMound) after A's sweep (control)
+- `B_waits_for_rain`: B, not yet cleared, stays buried under its mound (cache and drawn RM_AshMound) after A's sweep
+- `rain_recovers_B`: rain recovers B: no mound (cache or drawn), the same ThingID loose once, the same count
 - `rain_restores_travel`: after the rain B's cell adds no ash path cost
 - `once_A`: the rain neither duplicates nor removes the recovered A
 - `sand_keeps_S2`: sweeping the ash over S2 clears the ash but leaves the sand cache hidden and the meal buried
@@ -621,7 +621,7 @@ Sand depth (no row; `K4.S2.sand`, `K3.S1.sand`, `K5.S1.sand`, vanilla `map.sandG
 
 Repair notes (2026-12-03, pass 1 `20261203T115233_dn_turn_north_ArchSmall_60084`): `mound_marks_A/B/C`, `dry_control_C`, `B_waits_for_rain` were SITE (the staged walls grew the home area over the stacks, and the dune home-area exemption, which plan.md keeps for ash, kept them loose; 0187fe65 dropped the exemption from the mod instead, and the fresh read of 0187fe65 on 2026-12-04 restored it and put `RM_IgnitionFixture_OutsideHome` over the sc_ash station). The rain rows (`bush_reappears`, `rain_restores_travel`; `rain_recovers_B`, `once_A`, `no_sand_payload_K5` passed with no rain) were SITE: `RM_IgnitionFixture_RainWhole` (kind Rain) had no case in Fixtures.cs, so no rain fell (K5 depths equal P3's); the case now holds vanilla Rain from placement to +4000 and K5 reads at +4500, which washes about 0.8 against the 0.63 B and the 0.245 the bush need. `seedling_hidden` is MOD (Moving Dunes gives Plant_Potato show-through depth 0.55, so the very-small-crop rule is never reached; fix proposed in RM_AshKernel.HidesPlant). `sand_reveals_S2`: the ClearSnow order answered success false with its reason lost; the scene now keeps the reply and the sweeper's job either side (`diag.K4.*`), for the next live pass.
 
-Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `bush_killed`, `decorative_mound`, `missing_mound`, `no_slowdown`, `rain_duplicates`, `replacement_supplies`, `roof_ignored`, `sand_clear_refused`, `static_deposition`, `sweep_opens_sand`.
+Planted offline (each must read FAIL, `selftest_ignition_scenes.py`): `bush_killed`, `decorative_mound`, `invisible_mound`, `missing_mound`, `mound_left_after_sweep`, `no_slowdown`, `rain_duplicates`, `replacement_supplies`, `roof_ignored`, `sand_clear_refused`, `static_deposition`, `sweep_opens_sand`.
 
 
 Repaired after live pass 4 (2026-12-04; the pass-4 readings are in run dir `20261204T024301_dn_turn_north_ArchSmall_50740`, against pass 3's `20261203T231055_dn_turn_north_ArchSmall_27568`). K1 read at the same tick (7800) in both passes, so the K4 wait of 5a451250 did not move the K1 rows. SITE: when idle, the sweeper wandered (vanilla `JobGiver_WanderColony`) to map (5, 8), 66 cells off the station. A's sweep was still walking and working at the fixed +1200 K1 read (path cost 12.0; a `Mote_ProgressBar` on A and C left those reads unbound). The S2 order then cut the sweep, so A was never recovered (`once_A`). Now the sweeper is held with a player Wait from the start and after each order, and K1 to K4 read when the ordered job has ended (polled every 60 ticks up to 2400). HARNESS: K4 read 3 ticks after the clear ended (`ClearSnow` Succeeded at 10677). A sand cache opens only on its own rare tick (`Thing_BuriedCache.TickRare`, every 250 ticks), so the cache still stood. K4 now reads 300 ticks after the clear ends. UNRESOLVED, not classed: S1's sand-only cache opened between K3 and K5 (`no_sand_payload_K5`). It stayed shut through K5 in passes 1 to 3. Ignition writes no sand after staging, and opens only ash caches (`RM_DunesAdapter`, the ash provider). The stage save's sand-clear area is empty, and no traced pawn ran a `ClearSnow` job there. No reading could name the cause, so the scene now reads vanilla's sand depth on S1 and S2. The bridge path reader learned to index a Unity NativeArray for this (`JawaBenchPathCore`, reviewed indexer; promise `a-native-array-is-read-by-cell-through-its-reviewed-indexer`).

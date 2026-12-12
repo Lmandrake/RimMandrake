@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""selftest_ash_mound_visible.py -- T_ASH_MOUND_VISIBLE: a player SEES a mound where ash buried supplies.
+
+Bar ash: "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and can recover those
+supplies by clearing the ash."
+
+The danger (judge look LOOK-Ignition-live_game-1-e8a693, sealed refusal ash f082395126168b79): at commit 2f31684b the ash
+buried the stacks of sc_ash in Moving Dunes caches (RM_Dunes_BuriedCache at (71,14), (71,16), (72,13)), but that cache
+has drawerType None and selectable false ("The bump sprite is owed art"), and nothing in Ignition drew a mound. The
+station capture showed only the same ash clumps on the buried cells as on their neighbours. The scene's mound_marks rows
+read only that the cache thing exists, so they passed a mound nobody could see.
+
+Each check below names what it guards:
+  def        Ignition defines its own mound, RM_AshMound: a thing that draws (drawerType not None), can be selected to
+             read what lies under it, is Ethereal (so ash never buries it and no pawn hauls it), and draws above the
+             ash clumps (altitude index > Filth's) and below standing plants (< LowPlant's).
+  own art    the mound has its own texture in the mod (not the dev fixtures' texture).
+  stands out at least 15% of its picture's pixels, after the def tint, are opaque pale ash (HSV saturation <= 0.25,
+             value >= 0.70). The ash clumps are dark grey (value about 0.3) and the soil mid brown (value about 0.45),
+             so a pale heap reads against both; a mound drawn in the clumps' own dark grey fails.
+  wiring     Ignition's game code spawns RM_AshMound where it buries a stack under ash, and takes it away when that
+             cell's ash cache is gone (RM_DunesAdapter.AshCacheAt).
+  scene      sc_ash reads the spawned RM_AshMound on each buried stack's cell. decide() passes GOOD, fails a game where
+             the cache buries the stack but no mound shows (the judged fault), and fails a mound left standing after the
+             sweep or the rain gave the stack back.
+Exit 0 green, 1 red.
+
+    python3 src/RimMandrake/Ignition/selftest_ash_mound_visible.py [--root <tree>]
+"""
+from __future__ import annotations
+
+import argparse
+import colorsys
+import copy
+import glob
+import importlib
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, parse_color, read_png_rgba)
+
+MOUND = "RM_AshMound"
+ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
+PALE_SHARE, PALE_SAT, PALE_VAL, OPAQUE = 0.15, 0.25, 0.70, 0.5
+
+FAILS: list[str] = []
+
+
+def check(ok: bool, what: str) -> None:
+    print("%s  %s" % ("PASS" if ok else "FAIL", what))
+    if not ok:
+        FAILS.append(what)
+
+
+def check_def(ign: str) -> None:
+    defs = os.path.join(ign, "Defs")
+    td = M.thing_def(defs, MOUND)
+    check(td is not None, "def: %s is defined under %s" % (MOUND, defs))
+    if td is None:
+        return
+    check((td.findtext("drawerType") or "RealtimeOnly") != "None", "def: the mound draws (drawerType %r)"
+          % td.findtext("drawerType"))
+    check((td.findtext("selectable") or "").strip().lower() == "true", "def: the mound can be selected")
+    check((td.findtext("category") or "") == "Ethereal", "def: the mound is Ethereal (never buried, never hauled)")
+    layer = td.findtext("altitudeLayer") or "Item"
+    check(M.ALT.get(layer, -1) > M.ALT[ASH_LAYER], "def: the mound's layer %s draws above the ash clumps (%s)"
+          % (layer, ASH_LAYER))
+    check(M.ALT.get(layer, 99) < M.ALT[PLANT_LAYER], "def: the mound's layer %s draws below standing plants (%s)"
+          % (layer, PLANT_LAYER))
+    tex = td.findtext("graphicData/texPath") or ""
+    fixture = M.thing_def(defs, "RM_IgnitionFixtureBase", abstract=True)
+    fixture_tex = fixture.findtext("graphicData/texPath") if fixture is not None else None
+    check(bool(tex) and tex != fixture_tex, "own art: the mound's texture %r is not the fixtures' %r" % (tex, fixture_tex))
+    png = os.path.join(ign, "Textures", tex + ".png")
+    check(os.path.isfile(png), "own art: the mound's texture is in the mod (%s)" % os.path.relpath(png, ign))
+    if not os.path.isfile(png):
+        return
+    tint = M.parse_color(td.findtext("graphicData/color"))
+    try:
+        px = M.read_png_rgba(png)
+    except ValueError as e:
+        check(False, "stands out: the texture could not be read: %s" % e)
+        return
+    pale = 0
+    for r, g, b, a in px:
+        if a / 255.0 < OPAQUE:
+            continue
+        _h, s, v = colorsys.rgb_to_hsv(r / 255.0 * tint[0], g / 255.0 * tint[1], b / 255.0 * tint[2])
+        if s <= PALE_SAT and v >= PALE_VAL:
+            pale += 1
+    share = pale / float(len(px))
+    check(share >= PALE_SHARE, "stands out: %.1f%% of the mound's pixels are opaque pale ash after the tint %s (need >= "
+          "%.0f%%)" % (100 * share, tint, 100 * PALE_SHARE))
+
+
+def _strip_comments(src: str) -> str:
+    return re.sub(r"//[^\n]*|/\*.*?\*/", "", src, flags=re.S)
+
+
+def check_wiring(ign: str) -> None:
+    game = os.path.join(ign, "Source", "Game")
+    srcs = {os.path.basename(p): _strip_comments(open(p, encoding="utf-8").read())
+            for p in glob.glob(os.path.join(game, "*.cs"))}
+    sky = srcs.get("HeatAshSky.cs", "")
+    m = re.search(r"void BuryAt\(IntVec3 c\)\s*\{(.*?)\n        \}", sky, flags=re.S)
+    body = m.group(1) if m else ""
+    check(bool(m), "wiring: HeatAshSky.cs has BuryAt, the ash burial path")
+    b, p = body.find("BuryAsh("), body.find("PlaceAshMound(")
+    check(b >= 0 and p > b,
+          "wiring: BuryAt places the mound (PlaceAshMound) where BuryAsh buries the stack")
+    place = [n for n, s in srcs.items() if re.search(r"void PlaceAshMound\(IntVec3", s)]
+    check(bool(place) and any(MOUND in s or "AshMoundDefName" in s for s in srcs.values()),
+          "wiring: PlaceAshMound is defined and spawns %s (in %s)" % (MOUND, place))
+    clear = [n for n, s in srcs.items() if re.search(r"void ClearGoneAshMounds\(", s) and "AshCacheAt(" in s]
+    check(bool(clear), "wiring: ClearGoneAshMounds takes a mound away when its cell's ash cache is gone (reads "
+          "RM_DunesAdapter.AshCacheAt)")
+    calls = re.findall(r"ClearGoneAshMounds\(\)\s*;", sky)
+    check(len(calls) >= 1, "wiring: the ash step calls ClearGoneAshMounds (%d calls in HeatAshSky.cs)" % len(calls))
+
+
+def check_scene(ign: str) -> None:
+    for p in (ign, os.path.join(ign, "scenes"), os.path.join(ign, "..", "Utils")):
+        sys.path.insert(0, p)
+    for mod in ("sc_ash", "common", "whole_reads", "selftest_ignition_scenes"):
+        sys.modules.pop(mod, None)
+    sc = importlib.import_module("sc_ash")
+    import common as K
+    rows = sc.decide(copy.deepcopy(sc.GOOD))
+    bad = [r["id"] for r in rows if r["verdict"] != "PASS"]
+    check(not bad, "scene: decide(GOOD) passes every row (not passing: %s)" % bad)
+
+    def verdict_of(row_id, readings):
+        for r in sc.decide(readings):
+            if r["id"].split(":")[-1] == row_id:
+                return r["verdict"]
+        return "NO ROW"
+
+    for k in ("A", "B", "C"):
+        key = "P3.%s.shown" % k
+        unseen = copy.deepcopy(sc.GOOD)
+        unseen[key] = []
+        check(key in sc.GOOD and verdict_of("mound_marks_" + k, unseen) == "FAIL",
+              "scene: the cache buries %s but no mound shows -> mound_marks_%s FAIL (got %s)"
+              % (k, k, verdict_of("mound_marks_" + k, unseen)))
+    for row, key in (("sweep_recovers_A", "K1.A.shown"), ("rain_recovers_B", "K5.B.shown")):
+        left = copy.deepcopy(sc.GOOD)
+        left[key] = ["thing:%s900" % MOUND]
+        check(key in sc.GOOD and verdict_of(row, left) == "FAIL",
+              "scene: a mound left standing after the stack came back -> %s FAIL (got %s)" % (row, verdict_of(row, left)))
+    gone = copy.deepcopy(sc.GOOD)
+    gone["K1.C.shown"] = []
+    check(verdict_of("dry_control_C", gone) == "FAIL",
+          "scene: the untouched C loses its mound -> dry_control_C FAIL (got %s)" % verdict_of("dry_control_C", gone))
+
+    import selftest_ignition_scenes as T
+    s = T.FakeSession()
+    rd = K.Reader(s)
+    real_things = sc.W.things
+    asked = []
+
+    def spy(s_, rd_, key, cell, defname, r=0):
+        asked.append((key, defname))
+        return real_things(s_, rd_, key, cell, defname, r)
+
+    sc.W.things = spy
+    try:
+        sc.collect(s, rd)
+    finally:
+        sc.W.things = real_things
+    for k in ("A", "B", "C"):
+        check(("P3.%s.shown" % k, MOUND) in asked, "scene: collect() reads %s on %s's cell at P3" % (MOUND, k))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", help="a repo tree to test (default: this file's repo)")
+    a = ap.parse_args(argv)
+    ign = os.path.join(a.root, "src", "RimMandrake", "Ignition") if a.root else HERE
+    check_def(ign)
+    check_wiring(ign)
+    try:
+        check_scene(ign)
+    except Exception as e:  # a scene that cannot be read is red, never skipped
+        check(False, "scene: sc_ash could not be checked: %s: %s" % (type(e).__name__, e))
+    print("%s: %d failing" % ("RED" if FAILS else "GREEN", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

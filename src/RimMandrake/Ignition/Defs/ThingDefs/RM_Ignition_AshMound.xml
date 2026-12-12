@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Bar ash: "A player sees ash drift onto exposed paths, sees a mound where supplies are buried and can recover those
+       supplies by clearing the ash." The Moving Dunes cache that holds the buried stack draws nothing, so Ignition stands
+       this mound on the cell (Game/AshMound.cs). It draws at Zone, above the ash clumps (Filth) and below plants (LowPlant),
+       in its own pale-heap picture (make_ash_mound_texture.py). Ethereal: ash never buries it and no pawn hauls it.
+       selftest_ash_mound_visible.py guards the layer, the picture and the wiring. -->
+  <ThingDef>
+    <defName>RM_AshMound</defName>
+    <label>ash mound</label>
+    <description>A heap of ash over buried supplies. Select it to read what lies under it. Sweep the ash away, or let rain wash it down, to get them back.</description>
+    <thingClass>RimMandrake.Ignition.Thing_RM_AshMound</thingClass>
+    <category>Ethereal</category>
+    <graphicData>
+      <texPath>Things/Misc/RM_AshMound</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1, 1.1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Zone</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <tickerType>Never</tickerType>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <drawerType>MapMeshOnly</drawerType>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+  </ThingDef>
+</Defs>

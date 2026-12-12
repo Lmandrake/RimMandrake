@@ -462,6 +462,7 @@ namespace RimMandrake.Ignition
             { hideDepth = 0; tree = false; growth = 0; sown = false; return false; }
             public void HideChanged(int i) { }
         }
+        private void ClearGoneAshMounds() { }   // Game/AshMound.cs: the mound goes with its opened cache
         public float AshDepthAt(IntVec3 cell) => ashDepth[Idx(cell)];
     }
 }

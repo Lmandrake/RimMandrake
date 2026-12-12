@@ -55,6 +55,9 @@ namespace RimMandrake.Ignition
             RegisterBiomeWind();
             RefreshSettings(true);
             AfterLoadFire();
+            // a paused, freshly loaded save shows the mound over each ash cache at once (Game/AshMound.cs)
+            try { SyncAshMounds(); }
+            catch (Exception e) { Log.ErrorOnce("[Ignition] standing the ash mounds after load failed (the first ash step stands them): " + e, 0x1A9104); ashMoundsSynced = false; }
             if (airFieldsFromSave)
             {
                 airFieldsFromSave = false;

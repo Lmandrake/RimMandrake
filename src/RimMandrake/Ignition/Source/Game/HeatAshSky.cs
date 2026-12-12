@@ -260,8 +260,11 @@ namespace RimMandrake.Ignition
             if (t % IgnitionMath.AirStepTicks != 0) return;
             if (on) EmitAsh(t);
             List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
+            SyncAshMounds();
             if (on) foreach (int i in crossed) BuryAt(CellOf(i));
-            // a buried stack shows again when its ash cache reveals (Moving Dunes reads AshDepthAt on its own rare tick)
+            // a buried stack shows again when its ash cache reveals (Moving Dunes reads AshDepthAt on its own rare tick);
+            // its mound goes with it
+            ClearGoneAshMounds();
         }
 
         /// <summary>Burning cells loft ash into the air their smoke rides (the same amounts as CollectFireEmissions);
@@ -358,7 +361,8 @@ namespace RimMandrake.Ignition
                     && RM_DunesAdapter.IsCandidate(th, map))
                     buried.Add(th);
             }
-            if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);
+            // the cache draws nothing, so Ignition's own mound marks the buried supplies (Game/AshMound.cs)
+            if (buried.Count > 0 && RM_DunesAdapter.BuryAsh(c, map, buried)) PlaceAshMound(c);
         }
 
         /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, as thick as the depth
@@ -459,6 +463,7 @@ namespace RimMandrake.Ignition
         {
             if (!c.InBounds(map)) return;
             if (RM_AshKernel.ShouldReveal(ashDepth[Idx(c)])) RM_DunesAdapter.RevealAshAt(c, map);
+            ClearGoneAshMounds();
             ashShow.Visit(Idx(c), Find.TickManager.TicksGame / IgnitionMath.AirStepTicks, true, ashDepth, ashPathCost,
                           ashHidesPlant, ashShowWorld);
         }

@@ -30,13 +30,14 @@ Rows (each a clause of the expect or the control):
   drift_east / drift_turns      before the turn the mean ash downwind (east ring) beats the upwind ring and the north
                                 ring; across the turn the north ring gains more than the south and the east ring
   roof_lane_clear               every roofed lane cell reads 0 while each matched exposed cell reads more than 0
-  mound_marks_A/B/C             one mound at the stack, its contentIds hold that stack's ThingID, the stack is off the map
-  covered_no_mound              no mound by R and R still lies loose under the roof (control)
+  mound_marks_A/B/C             one mound at the stack, its contentIds hold that stack's ThingID, the stack is off the map,
+                                and one RM_AshMound (Ignition's drawn, selectable mound) stands on the stack's cell
+  covered_no_mound              no mound (cache or drawn) by R and R still lies loose under the roof (control)
   ash_slows                     ash adds path cost on A's cell; a clean cell adds none
   grass_shows / seedling_hidden / bush_hidden_deep   ordinary ash leaves grass visible, can hide the seedling at the
                                 same depth, and deeper ash hides the bush
   bush_alive / bush_reappears   the bush stands (one Plant_Bush) under the ash and is visible again after the rain
-  sweep_recovers_A              A's mound is gone, exactly the same ThingID lies loose, the same count, travel restored
+  sweep_recovers_A              A's mound (cache and drawn) is gone, exactly the same ThingID lies loose, the same count
   dry_control_C / B_waits       C (never cleared) and B (before its rain) still lie under their mounds after the sweep
   rain_recovers_B               the same for B after rain
   once_A                        A is still there exactly once after the rain (no duplicate)
@@ -44,7 +45,9 @@ Rows (each a clause of the expect or the control):
                                 meal exactly once
   no_sand_payload_K3            sweeping ash neither opens, copies nor consumes the sand-only cache
 Left out: the save/load payload identity (the reload verb is not built: RIMMANDRAKE_BUILD_LOAD_CROSSING_ACT_REBINDS_ALIASES);
-the visible look of mound, grass and seedling (the pictures, for the fresh judge). Needs Moving Dunes (mandrake.rm.movingdunes, composed into
+the look of mound, grass and seedling (the pictures, for the fresh judge). The mound rows read that the drawn mound is
+there (RM_AshMound on the cell: the Moving Dunes cache draws nothing, sealed refusal ash f082395126168b79);
+selftest_ash_mound_visible.py reads that its def draws above the ash in a pale picture of its own. Needs Moving Dunes (mandrake.rm.movingdunes, composed into
 mandrake.rm.biomes): NEEDS_MODS below, read by common.run into needs["mods"].
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\scenes\\sc_ash.py
@@ -87,6 +90,7 @@ CLEAN = (2, 3)                                      # upwind of both winds, no a
 HOME_CLEAR = (12, 13)   # OutsideHome (41 x 41 centred, the fixture def): x -8..32, z -7..33 holds the 24 x 26 station whole
 SWEEPER = (16, 20)
 EIGHTH = 1.0 / 8.0
+MOUND = "RM_AshMound"   # Ignition's drawn mound over an ash cache (Game/AshMound.cs, Defs/ThingDefs/RM_Ignition_AshMound.xml)
 JOB_POLL = 60       # one game second: the grain of the wait for an ordered job's end (a reading choice)
 # the wait for an ordered job's end stops here and the read goes on, its staged row INVALID: it guards a job that never ends
 # (a pawn stuck on a path), which would hold the dense clock; twice the 1216 ticks of S2's sand clear in pass 3 (walk and work,
@@ -155,6 +159,7 @@ def read_trial(s, rd):
         rd.read("%s.%s.count" % (ph, k), "p" + k, "stackCount")
         if mound:
             W.mound(s, rd, "%s.%s" % (ph, k), c, 0)   # the stack's own cell: A (6, 13) and C (7, 12) touch
+            W.things(s, rd, "%s.%s.shown" % (ph, k), c, MOUND, 0)   # the mound a player sees on that cell
 
     def sand(ph, k):
         W.caches(s, rd, "%s.%s.cache" % (ph, k), SAND[k][0], None, 1)
@@ -241,14 +246,15 @@ def _tid(k):
     return "t0.%s.id" % k
 
 
-def _buried(n, ids, loose, tid):
-    """one mound, its contentIds name the stack, the stack is off the map"""
-    return len(n) == 1 and tid in W.nums(ids) and W.nums(loose) == []
+def _buried(n, ids, loose, tid, shown):
+    """one mound, its contentIds name the stack, the stack is off the map, and one drawn mound stands on the cell"""
+    return len(n) == 1 and tid in W.nums(ids) and W.nums(loose) == [] and len(shown) == 1
 
 
-def _recovered(n, loose, cnt, tid, cnt0):
-    """no mound, exactly that ThingID loose once, the same count"""
-    return len(n) == 0 and W.nums(loose) == [tid] and cnt == cnt0
+def _recovered(n, loose, cnt, tid, cnt0, shown=()):
+    """no mound (cache or drawn), exactly that ThingID loose once, the same count (a sand cache has no drawn mound: the
+    S1 re-class below leaves `shown` out)"""
+    return len(n) == 0 and W.nums(loose) == [tid] and cnt == cnt0 and list(shown) == []
 
 
 def decide(readings):
@@ -289,10 +295,12 @@ def decide(readings):
         R.check("roof_lane_clear_" + ph, "the roofed lane stays clear (every cell 0) while each matched exposed cell has ash (%s)"
                 % ph, lambda r, o: all(x == 0 for x in r) and all(x > 0 for x in o), ph + ".lane_roof", ph + ".lane_open")
     for k in ("A", "B", "C"):
-        R.check("mound_marks_" + k, "one visible mound marks %s: its contentIds hold %s's ThingID and %s is off the map (P3)"
-                % (k, k, k), _buried, "P3.%s.mounds" % k, "P3.%s.payload" % k, "P3.%s.loose" % k, _tid(k))
-    R.check("covered_no_mound", "no mound by the roofed stack R, which still lies loose there (control, P3)",
-            lambda n, loose, t: len(n) == 0 and W.nums(loose) == [t], "P3.R.mounds", "P3.R.loose", _tid("R"))
+        R.check("mound_marks_" + k, "one visible mound marks %s: its contentIds hold %s's ThingID, %s is off the map and "
+                "one drawn %s stands on the cell (P3)" % (k, k, k, MOUND), _buried,
+                "P3.%s.mounds" % k, "P3.%s.payload" % k, "P3.%s.loose" % k, _tid(k), "P3.%s.shown" % k)
+    R.check("covered_no_mound", "no mound (cache or drawn) by the roofed stack R, which still lies loose there (control, P3)",
+            lambda n, loose, t, sh: len(n) == 0 and W.nums(loose) == [t] and sh == [],
+            "P3.R.mounds", "P3.R.loose", _tid("R"), "P3.R.shown")
     R.check("ash_slows", "ash on A's path adds path cost; a clean cell adds none (P3)",
             lambda a, c: a > 0 and c == 0, "P3.A.path", "P3.clean.path")
     R.check("grass_shows", "ordinary ash leaves the grass visible (P3)", lambda d, h: d > 0 and h is False,
@@ -304,15 +312,15 @@ def decide(readings):
     R.check("bush_alive", "the hidden bush stays alive: one Plant_Bush stands there under the ash and after the rain",
             lambda a, b: len(a) == 1 and len(b) == 1, "P3.bush.alive", "K5.bush.alive")
     R.check("bush_reappears", "the bush shows again once the rain has lowered the ash", lambda h: h is False, "K5.bush.hidden")
-    R.check("sweep_recovers_A", "sweeping recovers A: no mound, the same ThingID loose once, the same count",
-            _recovered, "K1.A.mounds", "K1.A.loose", "K1.A.count", _tid("A"), "t0.A.count")
+    R.check("sweep_recovers_A", "sweeping recovers A: no mound (cache or drawn), the same ThingID loose once, the same count",
+            _recovered, "K1.A.mounds", "K1.A.loose", "K1.A.count", _tid("A"), "t0.A.count", "K1.A.shown")
     R.check("sweep_restores_travel", "after the sweep A's cell adds no ash path cost", lambda p: p == 0, "K1.A.path")
     R.check("dry_control_C", "the untouched marked stack C stays buried under its mound after A's sweep (control)",
-            _buried, "K1.C.mounds", "K1.C.payload", "K1.C.loose", _tid("C"))
+            _buried, "K1.C.mounds", "K1.C.payload", "K1.C.loose", _tid("C"), "K1.C.shown")
     R.check("B_waits_for_rain", "B, not yet cleared, stays buried under its mound after A's sweep",
-            _buried, "K1.B.mounds", "K1.B.payload", "K1.B.loose", _tid("B"))
-    R.check("rain_recovers_B", "rain recovers B: no mound, the same ThingID loose once, the same count",
-            _recovered, "K5.B.mounds", "K5.B.loose", "K5.B.count", _tid("B"), "t0.B.count")
+            _buried, "K1.B.mounds", "K1.B.payload", "K1.B.loose", _tid("B"), "K1.B.shown")
+    R.check("rain_recovers_B", "rain recovers B: no mound (cache or drawn), the same ThingID loose once, the same count",
+            _recovered, "K5.B.mounds", "K5.B.loose", "K5.B.count", _tid("B"), "t0.B.count", "K5.B.shown")
     R.check("rain_restores_travel", "after the rain B's cell adds no ash path cost", lambda p: p == 0, "K5.B.path")
     R.check("once_A", "the rain neither duplicates nor removes the recovered A", lambda loose, t: W.nums(loose) == [t],
             "K5.A.loose", _tid("A"))
@@ -399,6 +407,7 @@ def _good():
         if mound:
             g["%s.%s.mounds" % (ph, k)] = ["thing:RM_Dunes_BuriedCache%d" % (900 + IDS[k])] if buried else []
             g["%s.%s.payload" % (ph, k)] = ["Pay%d" % IDS[k]] if buried else []
+            g["%s.%s.shown" % (ph, k)] = ["thing:%s%d" % (MOUND, 700 + IDS[k])] if buried else []
 
     for k in ("A", "B", "C"):
         site("P3", k, True)
@@ -412,7 +421,7 @@ def _good():
                          ("K5", "S1", 1)):
         g["%s.%s.cache" % (ph, k)] = ["thing:RM_Dunes_BuriedCache%d" % (800 + IDS[k])] * cache
         site(ph, k, cache == 1)
-        g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)] = [], []
+        g["%s.%s.mounds" % (ph, k)], g["%s.%s.payload" % (ph, k)], g["%s.%s.shown" % (ph, k)] = [], [], []
     g["P1.pack"] = True
     g["K4.sweeper_job"] = "Wait_MaintainPosture"   # pass 3: the job the act tool gave him after the clear's end
     g.update({"K1.sweeper_job": "Wait_MaintainPosture", "K2.sweeper_job": "Wait_MaintainPosture",
@@ -436,6 +445,10 @@ PLANTS = {
     "decorative_mound": {"P3.A.payload": []},
     # no mound at all: the stack just vanishes under the ash
     "missing_mound": {"P3.B.mounds": [], "P3.B.payload": []},
+    # the judged fault (sealed refusal ash f082395126168b79): the cache buries A but nothing is drawn on the cell
+    "invisible_mound": {"P3.A.shown": []},
+    # the drawn mound outlives the sweep that gave A back
+    "mound_left_after_sweep": {"K1.A.shown": ["thing:RM_AshMound801"]},
     # pass 2 (dn_turn_north): C never buried and still loose, while a read beside A finds A's mound and A's Steel
     "C_unburied_beside_A": {"P3.C.mounds": ["thing:RM_Dunes_BuriedCache901"], "P3.C.payload": ["Steel101"],
                             "P3.C.loose": ["thing:ComponentIndustrial103"]},

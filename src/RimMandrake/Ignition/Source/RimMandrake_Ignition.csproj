@@ -55,6 +55,7 @@
     <Compile Include="Kernel\RM_SootKernel.cs" />
     <Compile Include="Kernel\RM_WindKernel.cs" />
     <Compile Include="Game\Air.cs" />
+    <Compile Include="Game\AshMound.cs" />
     <Compile Include="Game\BurnRead.cs" />
     <Compile Include="Game\SmokePaint.cs" />
     <Compile Include="Game\SmokeReadout.cs" />
