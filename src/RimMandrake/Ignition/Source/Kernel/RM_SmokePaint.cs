@@ -47,7 +47,10 @@ namespace RimMandrake.Ignition
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar)) return 12.0;
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Blast)) return 3.0;
             if (material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather)) return 1.5;
-            return 1.5;   // ordinary fire smoke
+            // ordinary fire smoke (wood, a campfire, a building): thicker than pale grass smoke, thinner than blast smoke.
+            // At 1.5 a lone lit campfire's plume (head density 0.09 two cells downwind, read live) painted at opacity 0.10
+            // and showed nothing over dark soil (judge look LOOK-Ignition-live_game-1-469e17, selftest_campfire_plume_reads.py)
+            return 2.9;
         }
 
         /// <summary>The most opaque one cloud of a material paints: a dark tar bank hides more of the ground than other smoke
@@ -71,8 +74,10 @@ namespace RimMandrake.Ignition
         public static double Opacity(double shown, int material) => Opacity(shown, Thickness(material), MaxAlphaOf(material));
 
         /// <summary>The one faint step that thin smoke paints at (his early look, 2026-12-04: thinning smoke should "diffuse
-        /// out and sparsify"). A cell thinner than this paints a wisp of this opacity or nothing (Wisp).</summary>
-        public const double WispAlpha = 0.15;
+        /// out and sparsify"). A cell thinner than this paints a wisp of this opacity or nothing (Wisp). A wisp must still
+        /// show: at 0.15 a grey wisp over soil of luminance 0.26 stood out by 0.03 (about 8 of 255) and a lone campfire's
+        /// plume read as no smoke at all (judge look LOOK-Ignition-live_game-1-469e17); at 0.35 it stands out by 0.074.</summary>
+        public const double WispAlpha = 0.35;
 
         /// <summary>What a cell of the given opacity paints: at or above WispAlpha, its own opacity; thinner, a wisp of
         /// WispAlpha on a share opacity / WispAlpha of the cells (a stable hash of the cell picks which) and nothing on the

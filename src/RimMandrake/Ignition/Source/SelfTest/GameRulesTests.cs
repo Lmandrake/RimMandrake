@@ -352,7 +352,7 @@ namespace RimMandrake.Ignition.SelfTest
                     TestRunner.AssertTrue(Math.Abs(share - expect) < 0.15 * expect + 0.005, $"the share of painted cells follows the smoke: {op} -> {share:F3} (expected {expect:F3})");
                     TestRunner.AssertTrue(Math.Abs(sum / n - op) < 0.15 * op, $"the mean opacity of a patch is the smoke's own: {op} -> {sum / n:F4}");
                 }
-                foreach (double op in new[] { RM_SmokePaint.WispAlpha, 0.3, 0.7 })
+                foreach (double op in new[] { RM_SmokePaint.WispAlpha, 0.5, 0.7 })
                     TestRunner.AssertNear(op, RM_SmokePaint.Wisp(op, 7, 11), 0.0, "smoke at or above the wisp step paints its own opacity");
                 TestRunner.AssertNear(0.0, RM_SmokePaint.Wisp(0.0, 7, 11), 0.0, "clean air paints nothing");
                 TestRunner.AssertTrue(RM_SmokePaint.WispAlpha >= 0.1 && RM_SmokePaint.WispAlpha < RM_SmokePaint.MaxAlpha, "a wisp is a readable, faint step");
