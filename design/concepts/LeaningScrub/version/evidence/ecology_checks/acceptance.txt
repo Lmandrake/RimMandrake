@@ -1,4 +1,4 @@
-.......corruptions worst=0 missed; limit=0; cases=23
+........corruptions worst=0 missed; limit=0; cases=23
 entries worst=0 missing; limit=0; cases=4
 healthy worst=0 violations; limit=0; cases=1568
 nested omissions worst=0 missed; limit=0; cases=240
@@ -15,10 +15,10 @@ omissions worst=0 missed; limit=0; cases=482
 {"outcome": "PASS", "why": "synthetic reader control"}
 {"outcome": "FAIL", "why": "planted wrong-world observation"}
 {"outcome": "UNMEASURED", "why": "missing channel"}
-..
+...
 ----------------------------------------------------------------------
-Ran 9 tests in 5.787s
+Ran 11 tests in 6.100s
 
 OK
 scene components worst=0 false passes; limit=0; cases=16
-boundary challenges worst=0 incorrect verdicts; limit=0; cases=16
+boundary challenges worst=0 incorrect verdicts; limit=0; cases=15

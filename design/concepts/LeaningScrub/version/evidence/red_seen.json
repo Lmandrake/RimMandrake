@@ -1,6 +1,6 @@
 {
  "T_ECOLOGY_CHECKS": {
-  "at": "2026-12-12T05:42:51Z",
+  "at": "2026-12-12T05:55:56Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
   "last": "scene components worst=0 false passes; limit=0; cases=16",
@@ -10,7 +10,7 @@
   ],
   "patch_sha": "3d6f353a89d612f8",
   "rc": 1,
-  "test_blob": "3c1c7a54428354dcd16ecb3fad247de2d98c6207"
+  "test_blob": "8385f46b9b13bc7962fb807414a79cbc76737c79"
  },
  "T_EDGE_CHECKS": {
   "at": "2026-12-12T03:29:35Z",

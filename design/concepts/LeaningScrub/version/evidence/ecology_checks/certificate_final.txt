@@ -1,0 +1,124 @@
+{
+  "ok": false,
+  "rows": [
+    {
+      "bar": "route_observer",
+      "test": "sc_route_observer",
+      "clause": "registered",
+      "status": "PASS",
+      "observed": "file src/RimMandrake/LeaningScrub/validation.py exists; command written",
+      "would_pass": "tests.sc_route_observer with a file that exists and a command",
+      "smallest_fix": "point tests.sc_route_observer.file at the test's real path and write its command (or build the check)"
+    },
+    {
+      "bar": "route_observer",
+      "test": "sc_route_observer",
+      "clause": "ran_on_this_build",
+      "status": "PASS",
+      "observed": "ran on build 4b9b9950f77a80700550 at 2026-12-12T04:16:46Z",
+      "would_pass": "runs_today.build == 4b9b9950f77a80700550 (the content of sc_route_observer's reads and file now)",
+      "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
+    },
+    {
+      "bar": "route_observer",
+      "test": "sc_route_observer",
+      "clause": "green",
+      "status": "PASS",
+      "observed": "rc 0, PASS: scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS ",
+      "would_pass": "rc 0, result PASS, no known_red",
+      "smallest_fix": null
+    },
+    {
+      "bar": "route_observer",
+      "test": "sc_route_observer",
+      "clause": "red_seen",
+      "status": "PASS",
+      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T04:17:49Z, against src/RimMandrake/LeaningScrub/validation.py",
+      "would_pass": "a recorded red run of sc_route_observer as it is now",
+      "smallest_fix": null
+    },
+    {
+      "bar": "witness_observer",
+      "test": "sc_witness_observer",
+      "clause": "registered",
+      "status": "PASS",
+      "observed": "file src/RimMandrake/LeaningScrub/validation.py exists; command written",
+      "would_pass": "tests.sc_witness_observer with a file that exists and a command",
+      "smallest_fix": "point tests.sc_witness_observer.file at the test's real path and write its command (or build the check)"
+    },
+    {
+      "bar": "witness_observer",
+      "test": "sc_witness_observer",
+      "clause": "ran_on_this_build",
+      "status": "REFUSED",
+      "observed": "no recorded run (runs_today {\"ran\": false, \"entry_exists\": false, \"why\": \"entry not written yet: Stage 3 wor)",
+      "would_pass": "runs_today.build == 67aa7a08242cd08e995d (the content of sc_witness_observer's reads and file now)",
+      "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
+    },
+    {
+      "bar": "witness_observer",
+      "test": "sc_witness_observer",
+      "clause": "green",
+      "status": "REFUSED",
+      "observed": "no recorded run, so no rc",
+      "would_pass": "rc 0, result PASS, no known_red",
+      "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
+    },
+    {
+      "bar": "witness_observer",
+      "test": "sc_witness_observer",
+      "clause": "red_seen",
+      "status": "REFUSED",
+      "observed": "sc_witness_observer: a deciding test nobody has seen fail (no recorded red run)",
+      "would_pass": "a planted fault recorded turning sc_witness_observer red against its file as it is now",
+      "smallest_fix": "plant a fault the test must catch and prove it: python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub sc_witness_observer --patch <fault.patch> (applied, run, reversed; recorded only when the test goes red)",
+      "proof_at": null,
+      "test_blob": "1885117f413ca27361d3be679de423726f08e5b7"
+    },
+    {
+      "bar": "economy_observer",
+      "test": "sc_economy_observer",
+      "clause": "registered",
+      "status": "PASS",
+      "observed": "file src/RimMandrake/LeaningScrub/validation.py exists; command written",
+      "would_pass": "tests.sc_economy_observer with a file that exists and a command",
+      "smallest_fix": "point tests.sc_economy_observer.file at the test's real path and write its command (or build the check)"
+    },
+    {
+      "bar": "economy_observer",
+      "test": "sc_economy_observer",
+      "clause": "ran_on_this_build",
+      "status": "PASS",
+      "observed": "ran on build df199a94fef5cf2307c1 at 2026-12-12T04:16:46Z",
+      "would_pass": "runs_today.build == df199a94fef5cf2307c1 (the content of sc_economy_observer's reads and file now)",
+      "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
+    },
+    {
+      "bar": "economy_observer",
+      "test": "sc_economy_observer",
+      "clause": "green",
+      "status": "PASS",
+      "observed": "rc 0, PASS: scene_economy_observer.economy_observer_rejects_corruption PASS ",
+      "would_pass": "rc 0, result PASS, no known_red",
+      "smallest_fix": null
+    },
+    {
+      "bar": "economy_observer",
+      "test": "sc_economy_observer",
+      "clause": "red_seen",
+      "status": "PASS",
+      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T04:17:50Z, against src/RimMandrake/LeaningScrub/validation.py",
+      "would_pass": "a recorded red run of sc_economy_observer as it is now",
+      "smallest_fix": null
+    }
+  ],
+  "did_not_run": [],
+  "to": "blind_challenge",
+  "mod": "LeaningScrub",
+  "plant": {
+    "state": "clean",
+    "files": [],
+    "line": ""
+  },
+  "run": null
+}

@@ -1,0 +1,5 @@
+Six assigned bars runnable: 6/6.
+Bars not runnable: 32 before, 24 after.
+All 17 existing runnable offline commands PASS on current input hashes (verified through judge_certificate.test_build).
+Full certificate remains refused only for the unbuilt, out-of-batch witness_observer.
+Live gate remains REFUSED on whole-version build and blind card. No game held or live pass run.

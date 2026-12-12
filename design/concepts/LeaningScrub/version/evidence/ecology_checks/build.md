@@ -7,7 +7,7 @@ C#/Defs/DLL, game or settings changed. scenes.json changes only entry/status met
 its original start/action/PASS/FAIL/control/restore contracts remain intact.
 
 The acceptance command is `python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py`.
-initial_red.txt records four missing readers; acceptance.txt records nine passing tests.
+initial_red.txt records four missing readers; acceptance.txt records eleven passing tests.
 Synthetic cases exercise instruments, never product behavior. The suite reads 1568
 valid generated arms, corrupt behavior, missing top-level and nested channels, shifted
 identities/clocks, all eight adjacent offsets, fractional/integer payout boundaries,
@@ -39,3 +39,28 @@ Code review status is kept literally in code_review.txt: maker files CLEAN again
 four tested promises; mod instrument files remain DIRTY against the whole version's
 123 locked bars, including the out-of-batch witness_observer and unrun live bars.
 This batch does not manufacture CLEAN or whole-version acceptance from instrument tests.
+
+
+The original maker cut the CPU-active legacy suite at 500 seconds and discarded its
+TimeoutExpired byte output. Tests first repaired both defects: the maker now shares
+judge_certificate.RUN_TIMEOUT_S and preserves partial stdout and stderr. Four timeout
+fixtures cover byte/string/missing/invalid-UTF8 channels with no sleeps. The official
+certificate then read T_SELFTEST PASS in 552.64 seconds: 371/371 healthy components,
+272 planted breaks. The initial empty timeout log was discarded and the historical
+committed log restored; the new certificate stamp records the current command/build,
+exit code and result. The historical log is not claimed as a new run's complete output.
+
+Published code and pipeline repair: 62a51ffee5575a9815009e9d2274e1fd3e76841e.
+Fresh-reader repair: 216b8a8bc628dc311844d4821fa0660e48258152. The reader found a
+zero-credit/zero-bank packet could pass without proving credit or a bank payout.
+Success now starts below one unit and earns a whole unit from completed rubs. A
+separate target-preference case now rules out the ownership check masking a missing
+preference check. Eleven instrument tests pass and red-seen is refreshed on those bytes.
+The separate-runner finding was withdrawn by the reader after consulting the live
+contract and generated table; the initial finding used the old generated table.
+
+The sealed decision and repair records are
+`/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/62a51ffee5575a9815009e9d2274e1fd3e76841e/015620f8bd2a4ac890c0e795172a6409.json`
+and
+`/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/62a51ffee5575a9815009e9d2274e1fd3e76841e/015620f8bd2a4ac890c0e795172a6409.repair.json`.
+No third read was started. The repaired check remains FLAGGED by the review protocol.
