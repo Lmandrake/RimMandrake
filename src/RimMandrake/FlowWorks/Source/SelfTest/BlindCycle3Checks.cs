@@ -28,17 +28,10 @@ namespace RimMandrake.FlowWorks.SelfTest
             return "";
         }
 
-        /// <summary>The sheet's SyncParams body, each call of a parameterless expression-bodied helper of the same file
-        /// read in place (5cf5a121c5 moved retention's cm-to-dL conversion into RetentionFromSettings()), so a law on
-        /// what SyncParams sets reads through a helper and stays able to fail inside it.</summary>
-        internal static string SheetSyncParams()
-        {
-            string src = Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
-            string sync = Body(src, "private void SyncParams()");
-            foreach (Match m in Regex.Matches(src, @"\bprivate static \w+ (\w+)\(\) => ([^;]*);"))
-                sync = Regex.Replace(sync, @"\b" + m.Groups[1].Value + @"\(\)", "(" + m.Groups[2].Value.Replace("$", "$$") + ")");
-            return sync;
-        }
+        // Read the same source for the sync wiring and the retention helper's own conversion.
+        internal static string SheetSource() => Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+
+        internal static string SheetSyncParams() => Body(SheetSource(), "private void SyncParams()");
 
         public static void Run(Action<string, Action> Case)
         {
@@ -58,9 +51,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                 // retention reaches the kernel through the one helper the sync and the readers share (RetentionFromSettings)
                 Assert(Regex.IsMatch(sync, @"prm\.RetentionDl = RetentionFromSettings\(\);"),
                     "can-fail: prm.RetentionDl is set from RetentionFromSettings() every sync");
-                Assert(Regex.IsMatch(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")),
+                string sheet = Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+                Assert(Regex.IsMatch(sheet,
                         @"RetentionFromSettings\(\) => [^;]*RM_SheetSettings\.retentionCm\b[^;]*;"),
                     "can-fail: RetentionFromSettings reads RM_SheetSettings.retentionCm");
+                Assert(Regex.IsMatch(sync, @"prm\.CropKillPulses = RM_SheetMath\.CropKillPulsesFor\(RM_SheetSettings\.cropDrownPulses, RimMandrakeFlowWorksSettings\.PulseIntervalTicks\);"),
+                    "can-fail: the stored crop delay is converted to pulses of the live flow interval");
                 string spills = Body(Src(System.IO.Path.Combine("Sheet", "RM_SheetSettings.cs")), "public static bool SpillsFrom(");
                 foreach (var (src, flag) in new[] { ("Pump", "spillFromPumps"), ("Rain", "spillFromRain"), ("Flood", "spillFromFloods"),
                     ("FillIn", "spillFromFillIn"), ("Gravity", "spillFromGravity") })

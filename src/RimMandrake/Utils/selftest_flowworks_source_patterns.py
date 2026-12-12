@@ -20,7 +20,8 @@ binding above the use; a lambda parameter of the same name hides it), then each 
 `Has(v, @"regex"...)` and `Regex.IsMatch(v, ...)`. A Body piece is a substring of its file, so its patterns are read on
 the whole file: a pattern gone from the file is gone from the piece, and a pattern anchored to the piece's ends (^, $,
 \\A, \\z) is skipped. A negated, OR-ed or computed use is skipped and counted, never guessed. The file's own Src or
-GssSrc decides if the text is whitespace-flattened, as the C# does. Exit 0: every read pattern holds. Exit 1: a pattern
+GssSrc decides if the text is whitespace-flattened, as the C# does. SheetSyncParams() reads the actual SyncParams
+body, matching the C# reader. Exit 0: every read pattern holds. Exit 1: a pattern
 is gone (each named with its file:line, the source file and the repair). Exit 2: the test could not look (no SelfTest
 folder, or too few patterns read to mean anything).
 
@@ -48,6 +49,8 @@ BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*' + SRC_CALL + r'\s*;')
 # a method body of a source (`Body(src, "signature")` or `Body(Src(...), "signature")`): its text is a piece of the
 # file, so a pattern found in it is in the whole file, and a pattern gone from the whole file is gone from it
 BODY_BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*Body\(\s*(?:' + SRC_CALL + r'|(\w+))\s*,\s*"[^"\n]*"\s*\)\s*;')
+SHEET_SYNC_BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*(?:BlindCycle3Checks\.)?SheetSyncParams\(\s*\)\s*;')
+SHEET_SOURCE = "Sheet/RM_MapComponent_Sheet.cs"
 LAMBDA = re.compile(r'(?:\(([\w\s,]*)\)|\b(\w+))\s*=>')
 ANCHOR = re.compile(r'(?<![\\\[])\^|(?<!\\)\$|\\[AzZG]')  # tied to the piece's own start or end ([^ is a class, not an anchor)
 ANY_BIND = re.compile(r'(?:\b(?:string|var)\s+|[;{}]\s*)(\w+)\s*=(?![=>])')  # every (re)binding of a name: a later one that is no source ends the source
@@ -77,6 +80,22 @@ def cs_unescape(s):
 
 def flat(t):
     return re.sub(r"\s+", " ", t)
+
+
+def sheet_sync_params(src):
+    """Read the same method body as BlindCycle3Checks.SheetSyncParams."""
+    head = src.find("private void SyncParams()")
+    if head < 0:
+        return ""
+    start = src.find("{", head)
+    if start < 0:
+        return ""
+    depth = 0
+    for end in range(start, len(src)):
+        depth += (src[end] == "{") - (src[end] == "}")
+        if depth == 0:
+            return src[start:end + 1]
+    return ""
 
 
 def flattens(text, fn):
@@ -146,6 +165,8 @@ def read_file(path, text, cache):
 
     for m in BIND.finditer(text):
         src_at[m.start(1)] = (m.group(2), lits(m, 3, 4), False)
+    for m in SHEET_SYNC_BIND.finditer(text):
+        src_at[m.start(1)] = ("RiverSwitchFlipChecks.Src", SHEET_SOURCE, "sheet_sync")
     for m in LAMBDA.finditer(text):  # a lambda's parameter hides an outer source of its name inside the lambda
         for name in re.findall(r"\w+", m.group(1) if m.group(1) is not None else m.group(2)):
             binds.append((m.start(), name, None, None, False))
@@ -179,7 +200,10 @@ def read_file(path, text, cache):
         body = cache[p]
         if body is None:
             return (fn, rel, None, piece)
-        return (fn, rel, flat(body) if flattens(text, fn) else body, piece)
+        body = flat(body) if flattens(text, fn) else body
+        if piece == "sheet_sync":
+            body = sheet_sync_params(body)
+        return (fn, rel, body, piece)
 
     for kind, rx in (("Contains", CONTAINS), ("Has", HAS), ("IsMatch", ISMATCH)):
         for m in rx.finditer(text):
@@ -196,7 +220,7 @@ def read_file(path, text, cache):
                 found = body is not None and pat in body
             else:
                 pat = m.group(2).replace('""', '"') if m.group(2) is not None else cs_unescape(m.group(3))
-                if piece and ANCHOR.search(pat):
+                if piece is True and ANCHOR.search(pat):
                     skipped += 1
                     continue
                 try:
@@ -266,6 +290,24 @@ def planted():
         got = [r[4] for r in rows]
         if got != want:
             fails.append("planted %s: read %s, want %s" % (name, got, want))
+    # The two caller forms read the raw assignment. The companion source law
+    # detects when a block-bodied helper makes the pinned conversion stale.
+    sheet_path = os.path.join(BASES["Src"], *SHEET_SOURCE.split("/"))
+    sheet = ("private void SyncParams() { prm.RetentionDl = RetentionFromSettings(); } "
+             "private static int RetentionFromSettings() => RM_SheetSettings.retentionCm * DlPerCm;")
+    block = sheet.replace("=> RM_SheetSettings.retentionCm * DlPerCm;",
+                          "{ var cm = RM_SheetSettings.retentionCm; return cm * DlPerCm; }")
+    for call in ("SheetSyncParams()", "BlindCycle3Checks.SheetSyncParams()"):
+        check = ('string sync = %s;\n'
+                 r'Assert(Regex.IsMatch(sync, @"prm\.RetentionDl = RetentionFromSettings\(\);"), "x");'
+                 '\nstring sheet = Src("Sheet/RM_MapComponent_Sheet.cs");\n'
+                 r'Assert(Regex.IsMatch(sheet, @"RetentionFromSettings\(\) => [^;]*RM_SheetSettings\.retentionCm \* DlPerCm"), "x");'
+                 % call)
+        for sample, want in ((sheet, [True, True]), (block, [True, False])):
+            rows, _ = read_file("planted.cs", check, {sheet_path: sample})
+            got = [row[4] for row in rows]
+            if got != want:
+                fails.append("planted %s: read %s, want %s" % (call, got, want))
     return fails
 
 

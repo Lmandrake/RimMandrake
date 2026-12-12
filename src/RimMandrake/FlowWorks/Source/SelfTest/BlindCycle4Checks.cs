@@ -72,7 +72,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "can-fail: the door slider's percent reaches the kernel as permille (x 10)");
                 Assert(Regex.IsMatch(sync, @"prm\.SheetCapDl = [^;]*RM_SheetSettings\.sheetCapCm \* DlPerCm\b[^;]*;"),
                     "can-fail: the sheet cap's centimetres reach the kernel as decilitres (x DlPerCm)");
-                Assert(Regex.IsMatch(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")),
+                string sheet = Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+                Assert(Regex.IsMatch(sheet,
                         @"RetentionFromSettings\(\) => [^;]*RM_SheetSettings\.retentionCm \* DlPerCm\b[^;]*;")
                     && Regex.IsMatch(sync, @"prm\.RetentionDl = RetentionFromSettings\(\);"),
                     "can-fail: retention's centimetres reach the kernel as decilitres (x DlPerCm)");
@@ -92,7 +93,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 int step = pulse.IndexOf("RM_SheetMath.Pulse(state, world, prm, rep);", StringComparison.Ordinal);
                 Assert(step > 0, "the kernel step found in EnginePulse");
                 Assert(en > 0 && en < step, "can-fail: EnginePulse calls Ensure before the kernel steps");
-                Assert(Regex.IsMatch(ensure, @"SyncParams\(\);\s*\}\s*$"),
+                Assert(Regex.IsMatch(ensure, @"[;{}]\s*SyncParams\(\);\s*\}\s*$"),
                     "can-fail: Ensure ends with SyncParams() outside every branch, so each pulse re-reads the Mod Settings");
             });
 
