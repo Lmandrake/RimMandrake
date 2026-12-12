@@ -852,7 +852,8 @@ def gather(now=None, slow=False) -> dict:
             "store_rev": plan_store_rev(),
             "markers": markers, "state": ACT.load_state(), "hold_file": (ACT.OUT / "HOLD").exists(),
             "codex": codex, "genai": cache.get("genai"), "slow_at": cache.get("at"), "entry": entry,
-            AGY: agy_reading(now), "load": load, "ncpu": os.cpu_count() or 1}
+            AGY: agy_reading(now, window_h=dig(plan or {}, "numbers.forecast.burn_window_h") or 24), "load": load,
+            "ncpu": os.cpu_count() or 1}
 
 
 def entry_level(series, switches, account):
@@ -879,19 +880,22 @@ def readings_of(f) -> dict:
     return rd
 
 
-def agy_reading(now) -> dict:
+def agy_reading(now, window_h=None, snapshot_path=None, history_path=None) -> dict:
     """Gemini's weekly reading (the `agy` pool) from Augur's live snapshot, as the plan reads it: UNMEASURED by name
-    when the snapshot has no such row or cannot be read."""
+    when neither the snapshot nor the history of readings has such a row, or they cannot be read. window_h: also give
+    burn_h, the points of the week an hour burned over that many hours (gemini_lane.history_burn), None if unmeasured."""
     try:
         _rimflow_mods()
         import gemini_lane as GL
-        row = GL.read_augur_pools(now).get(GL.POOL)
+        row = GL.read_augur_pools(now, snapshot_path=snapshot_path, history_path=history_path).get(GL.POOL)
+        burn = GL.history_burn(GL.POOL, now, window_h, history_path=history_path) if window_h else None
     except Exception as e:  # noqa: BLE001  a reader that broke is could not look, by name
         return {**reading(None, now), "why": "COULD NOT LOOK: the Antigravity reader failed (%s: %s)" % (
-            type(e).__name__, e)}
+            type(e).__name__, e), "burn_h": None}
     r = reading(row, now)
+    r["burn_h"] = burn
     if row is None:
-        r["why"] = "Augur's snapshot has no reading of the Gemini pool"
+        r["why"] = "Augur's snapshot has no reading of the Gemini pool, and no reading of it is recorded"
     return r
 
 

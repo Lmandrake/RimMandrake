@@ -82,6 +82,21 @@ def _fmt_age(age_s) -> str:
     return "%gd" % round(hours / 24.0, 1)
 
 
+# Not a limit (it ends no work): a tolerance. An unused Antigravity pool reads its reset 168.0 h after each reading
+# (445 of 445 readings at 100%, 2026-12-08..11); a pool whose week began reads less (151 h was the most seen at 100%).
+WEEK_NOT_STARTED_SLACK_S = 600
+
+
+def week_not_started(r, now) -> bool:
+    """An Antigravity pool whose week has not begun: 100% left and its reset a full week after its reading. Its reset
+    moves with the clock until the first use, so its points do not expire at the reset it shows."""
+    left, reset, age = r.get("left"), r.get("reset"), r.get("age_min")
+    if not (_is_num(left) and left >= 100.0 and _is_num(reset)):
+        return False
+    measured = now - 60.0 * (age if _is_num(age) else 0.0)
+    return reset - measured >= AP.WEEK - WEEK_NOT_STARTED_SLACK_S
+
+
 def expiring_allowance(*, left, hours_to_reset, rate_pct_h, line=0.0) -> dict:
     """Compute allowance (in weekly percentage points) that expires unused before reset.
 
@@ -188,6 +203,10 @@ def _account_readings(plan, frame, snapshot, now) -> dict:
             state, stale, reset_passed, ok = "UNMEASURED", False, False, False
             left, reset, age_min, burn_h = None, None, None, None
             why = "missing meter reading"
+
+        if burn_h is None and acct in (AP.AGY, "agy claude+gpt"):   # an Antigravity pool: its history of readings
+            import gemini_lane as GL
+            burn_h = GL.history_burn(acct, now, AP.dig(plan or {}, "numbers.forecast.burn_window_h") or 24)
 
         # If reset timestamp is already in the past relative to now, treat as expired.
         if _is_num(reset) and reset <= now:
@@ -666,6 +685,14 @@ def build_demand_line(
                 "expiring_unused_pts": None,
                 "usable_pts": None,
                 "why": r.get("why") or ("meter reads %s" % (r.get("state") or "UNMEASURED")),
+            }
+        elif acct in (AP.AGY, "agy claude+gpt") and week_not_started(r, now):
+            exp = {
+                "status": "MEASURED",
+                "expiring_unused_pts": 0.0,
+                "usable_pts": None,
+                "why": "the week of %s has not started: at 100%% its reset is a week after each reading and moves "
+                       "with the clock, so nothing expires" % acct,
             }
         else:
             exp = expiring_allowance(
