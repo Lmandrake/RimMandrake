@@ -1,0 +1,2 @@
+A MapComponent cache built lazily at the first game pulse is null on a freshly loaded, paused game: a section layer or mouseover reading it draws the fallback look or throws until one tick runs (FlowWorks damp film drew as water, and the mouseover threw). Draw and readout paths read terrain and settings, or are tested paused right after a load.
+home: skills/rimworld-modding/references/traps-diagnosis.md
