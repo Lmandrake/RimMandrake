@@ -1,0 +1,6 @@
+Command: python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py
+Before implementation: exit 1
+worst=5 missing check instruments; limit=0; cases=5
+
+The first full legacy run then exposed missing delegated fixtures and omitted media.
+See stall_forms_legacy_initial.txt.gz for the full original diagnostic.

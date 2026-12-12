@@ -48,3 +48,29 @@ code_review_status.py reads the table-maker files CLEAN against their four
 promises. Mod files remain UNREADABLE against all 123 locked bars until real
 in-game readings exist; this batch does not relabel that result CLEAN. No final
 whole-mod acceptance or stage advancement follows from runnable check entries.
+
+
+The required fresh read is sealed at
+`/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/e084790c1b8011c775ec3073c503ed877d5eed0a/bb3335001f1f4c4e99e5fea9b6a75281.json`.
+Its repairs landed in 5cea54f90bf0e97df158ae7056090b577804aac7: successful claim due
+must fit the engine clock; a wake-positive arm needs an eligible victim; the Shirrel
+postfix must assign its kernel result. The new clock/victim cases and discarded-return
+mutation passed, and the edited tests have new red-seen proofs. check_stall_forms.py
+is FLAGGED under the one-check-of-a-repair rule, so no third fresh read was started.
+The repaired instrument suite has nine tests; Shirrel has 24 planted breaks.
+
+The certificate also identified the clone as a media-omitting checkout. After the
+owned textures had been restored for the asset tests, scratch_clone.py shape --full
+restored the full checkout for the certificate's media guard. No tracked media changed.
+
+
+Final table verification: all 16 existing runnable offline commands are PASS with
+current input hashes; all six assigned bars are runnable. Bars not runnable fell
+from 39 to 32, including the additional shared stall_wait bar. The full certificate
+attempted the still-absent sc_witness_observer entry and remains REFUSED only for
+witness_observer, explicitly assigned to later batches by this brief. No missing
+witness check or whole-version acceptance is claimed. Compressed final outputs are
+stall_forms_table_build.txt.gz, stall_forms_certificate.txt.gz, stall_forms_next.txt.gz,
+remaining code-review status in stall_forms_code_review.txt.gz, and the closed live
+gate in stall_forms_live_gate.txt.gz. The table preserves commands, input hashes,
+return codes and full compressed stdout/stderr for each runnable offline command.

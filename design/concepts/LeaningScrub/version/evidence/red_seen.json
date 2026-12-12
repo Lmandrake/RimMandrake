@@ -13,7 +13,7 @@
   "test_blob": "8de4bf56ef62530e26d2f2d3fe5baa4f32156104"
  },
  "T_SELFTEST": {
-  "at": "2026-12-12T04:21:40Z",
+  "at": "2026-12-12T04:32:29Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
   "last": "seal identity worst=0 accepted stale or unsealed looks; limit=0; cases=11",
@@ -26,7 +26,7 @@
   "test_blob": "d0bd4f75c45c01d26bb8427e77cdd46ba6f0ac6f"
  },
  "T_SHIRREL_GLIDE": {
-  "at": "2026-12-12T04:18:38Z",
+  "at": "2026-12-12T04:32:08Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
   "last": "FAILED 2: real tree: build, planted break build/program applies",
@@ -36,10 +36,10 @@
   ],
   "patch_sha": "12659c4889cb59a4",
   "rc": 1,
-  "test_blob": "6044652e99ebe920e4c77813e79a9d9d65987157"
+  "test_blob": "eb13146ab0ac0d92a7f7380b0fda4c85dff4b808"
  },
  "T_STALL_FORMS_CHECKS": {
-  "at": "2026-12-12T04:21:19Z",
+  "at": "2026-12-12T04:32:06Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
   "last": "seal identity worst=0 accepted stale or unsealed looks; limit=0; cases=11",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "00fcc7042e85fef3",
   "rc": 1,
-  "test_blob": "6760a6332fe4fca1cbf1e1d9f249c4b7a011ffe5"
+  "test_blob": "b58233def79beaf8e8e2e9e3b5ff0aeb3cacfc34"
  },
  "sc_economy_observer": {
   "at": "2026-12-12T04:17:50Z",

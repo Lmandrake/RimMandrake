@@ -1,7 +1,7 @@
 {
  "mod": "LeaningScrub",
  "version": "0.1.0",
- "made": "2026-12-12T03:33:51Z",
+ "made": "2026-12-12T04:36:36Z",
  "made_by": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py (throwaway, no model)",
  "stages": {
   "4-5": "offline (blind)",
@@ -29,6 +29,38 @@
  ],
  "held_note": "validation_holding names LeaningScrub in one row (owner_look_defects_2026-11-12.md row 26); no other file or row names it",
  "tests": {
+  "T_STALL_FORMS_CHECKS": {
+   "id": "T_STALL_FORMS_CHECKS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+   "entry": null,
+   "observes": "assigned Stall, Sleeper and Smother observation instruments",
+   "reads": [
+    "src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/LeaningScrub/validation.py"
+   ],
+   "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+   "new": false,
+   "item": null,
+   "defs": [],
+   "symbols": [],
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "build": "eb3c4faee72648667b56",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+    "rc": 0,
+    "seconds": 0.3,
+    "last": "OK",
+    "at": "2026-12-12T04:32:30Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_stall_forms_checks.txt.gz",
+    "result": "PASS"
+   }
+  },
   "T_EDGE_CHECKS": {
    "id": "T_EDGE_CHECKS",
    "kind": "offline",
@@ -56,14 +88,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "163fba1240f59f436521",
+    "build": "7c9c7b97e5f702060b16",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
     "rc": 0,
-    "seconds": 0.7,
+    "seconds": 1.0,
     "last": "OK",
-    "at": "2026-12-12T03:29:38Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_edge_checks.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:23:04Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_edge_checks.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SELFTEST": {
@@ -74,7 +107,12 @@
    "entry": null,
    "observes": "the mod's main offline selftest",
    "reads": [
-    "src/RimMandrake/LeaningScrub/selftest_leaningscrub.py"
+    "src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
    "new": false,
@@ -84,13 +122,13 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "5ea8da445895d99d82d8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
     "rc": 0,
-    "seconds": 236.8,
-    "last": "[lscrub] 19:33:34 log_clean PASS ",
-    "at": "2026-12-12T03:33:35Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
+    "seconds": 245.7,
+    "last": "[lscrub] 20:36:35 log_clean PASS ",
+    "at": "2026-12-12T04:36:36Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
     "result": "PASS"
    }
   },
@@ -112,14 +150,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "rc": 0,
     "seconds": 0.1,
     "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-12T03:33:35Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:22Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_GPT_FIXES": {
@@ -140,14 +179,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "all ok",
-    "at": "2026-12-12T03:33:35Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:22Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SHIRREL_GLIDE": {
@@ -168,14 +208,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "rc": 0,
-    "seconds": 0.6,
-    "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)",
-    "at": "2026-12-12T03:33:36Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
-    "result": "PASS"
+    "seconds": 0.7,
+    "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
+    "at": "2026-12-12T04:27:23Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SITE": {
@@ -196,14 +237,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "rc": 0,
-    "seconds": 0.2,
+    "seconds": 0.3,
     "last": "  roster = [e.tag for e in (d.find(\"wildAnimals\") or []) if \"MayRequire\" not in e.attrib]",
-    "at": "2026-12-12T03:33:36Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:23Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SOUNDSCAPE": {
@@ -224,14 +266,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "rc": 0,
-    "seconds": 6.2,
+    "seconds": 6.9,
     "last": "0 failure(s)",
-    "at": "2026-12-12T03:33:42Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:30Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_WILDLIFE_ZERO_PATHS": {
@@ -252,14 +295,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "rc": 0,
-    "seconds": 3.7,
+    "seconds": 5.7,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-12T03:33:46Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:36Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_WIND": {
@@ -280,14 +324,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "rc": 0,
-    "seconds": 1.9,
+    "seconds": 2.6,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-12T03:33:48Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:39Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SHED_PROBE": {
@@ -308,14 +353,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "0 failure(s)",
-    "at": "2026-12-12T03:33:48Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T04:27:39Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_FUZZ": {
@@ -336,14 +382,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "b0444d9b6285ffbf78c5",
+    "build": "00d62974b80746eebcfd",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
     "rc": 0,
-    "seconds": 3.5,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.76s total -> OK",
-    "at": "2026-12-12T03:33:51Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-350886ba-1797043806/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
-    "result": "PASS"
+    "seconds": 4.3,
+    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.77s total -> OK",
+    "at": "2026-12-12T04:27:43Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_LINT_DEFS": {
@@ -402,14 +449,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.68,
-    "last": "stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders",
-    "at": "2026-12-12T02:09:57Z",
-    "result": "PASS",
-    "build": "cf5d3f2a52dc4069be41",
+    "build": "9ab3f6505115d284b13a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_batch.py",
-    "margins": [],
+    "rc": 0,
+    "seconds": 0.8,
+    "last": "OK",
+    "at": "2026-12-12T04:16:46Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_stage3_batch.txt.gz",
+    "result": "PASS",
     "reused": true
    }
   },
@@ -723,7 +770,10 @@
    "entry": "scene_stall_wait",
    "observes": "At ordinary zoom the observer sees eligible small wanderers wait in Stall while larger animals and higher-priority jobs remain active, then normal wandering returns.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_stall_wait",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
@@ -731,9 +781,9 @@
    "live_kind": null,
    "why_game_from_leaf": "stall_wait",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "offline_built_captured_observation",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -743,8 +793,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_concealment": {
@@ -822,7 +872,10 @@
    "entry": "scene_stall_predation",
    "observes": "The observer sees the actual Stall hunter select eligible visible reachable prey and complete approach/attack, avoiding hidden/blocked prey.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_stall_predation",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
@@ -830,9 +883,9 @@
    "live_kind": null,
    "why_game_from_leaf": "stall_predation",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "offline_built_captured_observation",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -842,8 +895,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_island_land": {
@@ -1422,7 +1475,10 @@
    "entry": "scene_sleeper",
    "observes": "The player sees one awakening preserving growth and shared-controlled grounded wake hits; saved awake stand does not wake-hit again.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_sleeper",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
@@ -1430,9 +1486,9 @@
    "live_kind": null,
    "why_game_from_leaf": "sleeper",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "offline_built_captured_observation",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -1442,8 +1498,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_VINE_FORMS_AND_CRAFT)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_lure": {
@@ -1488,7 +1544,10 @@
    "entry": "scene_smother_claim",
    "observes": "The observer sees one finished job consume one blanket for one saved countdown. Fresh default 120 engine days is two 60-day years; ordinary range 120\u2013600 days. Per-claim duration is frozen. Off refuses new jobs/holds due claims; re-enable pays once. Compression proves boundaries without a years-long live run.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_smother_claim",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
@@ -1496,9 +1555,9 @@
    "live_kind": null,
    "why_game_from_leaf": "smother_claim",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "offline_built_captured_observation",
    "hold": "immediate",
    "new": false,
    "defs": [],
@@ -1508,8 +1567,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_VINE_FORMS_AND_CRAFT)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_cane_fuel": {
@@ -2623,14 +2682,14 @@
    ],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.19,
-    "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS",
-    "at": "2026-12-12T02:09:57Z",
-    "result": "PASS",
-    "build": "682cdd624a1c26a9b805",
+    "build": "4b9b9950f77a80700550",
     "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
-    "margins": [],
+    "rc": 0,
+    "seconds": 0.2,
+    "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS ",
+    "at": "2026-12-12T04:16:46Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/validation__scene_route_observer.txt.gz",
+    "result": "PASS",
     "reused": true
    }
   },
@@ -2662,9 +2721,15 @@
     "mandrake.rm.leaningscrub"
    ],
    "runs_today": {
-    "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_WIND_FIRE_AND_RITUAL)"
+    "ran": true,
+    "rc": 2,
+    "seconds": 0.17,
+    "last": "no offline chain 'scene_witness_observer' (offline: ['scene_economy_observer', 'scene_route_observer'])",
+    "at": "2026-12-12T04:37:02Z",
+    "result": "FAIL",
+    "build": "67aa7a08242cd08e995d",
+    "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_witness_observer",
+    "margins": []
    }
   },
   "sc_economy_observer": {
@@ -2697,14 +2762,14 @@
    ],
    "runs_today": {
     "ran": true,
-    "rc": 0,
-    "seconds": 0.13,
-    "last": "scene_economy_observer.economy_observer_rejects_corruption PASS",
-    "at": "2026-12-12T02:09:57Z",
-    "result": "PASS",
-    "build": "7d551a4e450fc1181224",
+    "build": "df199a94fef5cf2307c1",
     "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
-    "margins": [],
+    "rc": 0,
+    "seconds": 0.1,
+    "last": "scene_economy_observer.economy_observer_rejects_corruption PASS ",
+    "at": "2026-12-12T04:16:46Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-4d3c2b33-1797048346/design/concepts/LeaningScrub/version/evidence/offline_runs/validation__scene_economy_observer.txt.gz",
+    "result": "PASS",
     "reused": true
    }
   },
@@ -2882,7 +2947,10 @@
    "entry": "scene_ix_conceal_hunt",
    "observes": "Visible eligible prey are chosen while hidden prey are not; windbreak/moving-in-Stall reveal and target selection agree; higher-priority hunt/escape survive.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/check_stall_forms.py",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "src/RimMandrake/rimflow/judge_beside.py"
    ],
    "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_ix_conceal_hunt",
    "why_game": "an interaction: concealment, lee_reveal, stall_wait, stall_predation acting together on one live map; each rule alone has its own test, the joint behaviour exists only in the running game",
@@ -2890,9 +2958,9 @@
    "live_kind": null,
    "why_game_from_leaf": "steward",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": null,
+   "scene_status": "offline_built_captured_observation",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -2902,8 +2970,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "ix_materials": {
@@ -3347,12 +3415,13 @@
     "sc_cruststar",
     "sc_shirrel_flight",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_STALL_FORMS_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -3486,6 +3555,7 @@
     "sc_shirrel_flight",
     "sc_rollbug",
     "ix_ecology_places",
+    "T_STALL_FORMS_CHECKS",
     "T_SELFTEST",
     "T_FAUNA_BEHAVIOURS"
    ],
@@ -3558,12 +3628,14 @@
     "sc_cruststar",
     "sc_shirrel_flight",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_STALL_FORMS_CHECKS",
+    "T_SELFTEST"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -4069,12 +4141,13 @@
     "sc_strangler",
     "sc_weeper",
     "sc_lure",
+    "T_STALL_FORMS_CHECKS",
     "T_SELFTEST"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -4127,12 +4200,13 @@
     "sc_tree_bank",
     "sc_felt_comfort",
     "sc_tree_traces",
-    "ix_materials"
+    "ix_materials",
+    "T_STALL_FORMS_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -5403,12 +5477,15 @@
    "decides": [
     "sc_stall_wait"
    ],
-   "supports": [],
+   "supports": [
+    "T_STALL_FORMS_CHECKS",
+    "T_SELFTEST"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "concealment",
@@ -5453,12 +5530,15 @@
    "decides": [
     "sc_stall_predation"
    ],
-   "supports": [],
+   "supports": [
+    "T_STALL_FORMS_CHECKS",
+    "T_SELFTEST"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "island_land",
@@ -5611,12 +5691,15 @@
    "decides": [
     "sc_smother_claim"
    ],
-   "supports": [],
+   "supports": [
+    "T_STALL_FORMS_CHECKS",
+    "T_SELFTEST"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "cane_fuel",
