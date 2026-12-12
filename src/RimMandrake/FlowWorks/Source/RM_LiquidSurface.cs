@@ -715,6 +715,7 @@ namespace RimMandrake.FlowWorks
 			{
 				return;
 			}
+			RM_MapComponent_Excavation eng = map.GetComponent<RM_MapComponent_Excavation>();
 			foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
 			{
 				if (p.Flying || p.pather == null || !p.pather.Moving)
@@ -723,6 +724,16 @@ namespace RimMandrake.FlowWorks
 				}
 				TerrainDef under = map.terrainGrid.TerrainAt(p.Position);
 				RM_LiquidSurfaceLook look = LookFor(under);
+				if (look == null && eng != null)
+				{
+					// a pit's water at 1 m and 2 m+ lies on vanilla ladder terrain that wears no look: ask the pit's own water
+					// (owner walk 2026-12-12: pit water keeps its ripples, especially when things move through it)
+					int pitDepth = eng.ExcavatedDepthAt(p.Position);
+					if (pitDepth > 0 && RM_WakeMath.Asked(false, pitDepth, eng.WaterDlAt(p.Position)))
+					{
+						look = RM_SubmergeDraw.LookAt(map, eng, p.Position);
+					}
+				}
 				if (look == null || look.wake <= 0f)
 				{
 					continue;

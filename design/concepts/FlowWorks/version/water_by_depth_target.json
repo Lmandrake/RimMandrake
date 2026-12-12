@@ -110,16 +110,17 @@
         0.96
       ],
       "net_cell_cells": 0.625,
-      "what": "a drifting net of thin light lines on the water, additive, alpha = peak x exp(-metres / fade_metres): strong in the shallows, faint by 2 m",
+      "what": "a drifting net of thin light lines on the water, additive, alpha = peak x (deep_share + (1 - deep_share) x exp(-metres / fade_metres)): strongest in the shallows, half of that at every depth below (owner walk 2026-12-12: \"All depths should maintain the rippling, it's beautiful.\"; before: peak x exp(-metres / fade_metres), gone by 2 m)",
       "alpha_by_depth": {
-        "0.2": 0.1202,
-        "0.5": 0.0783,
-        "1.0": 0.0383,
-        "1.5": 0.0188,
-        "2.0": 0.0092,
-        "5.0": 0.0001,
-        "8.0": 0.0
-      }
+        "0.2": 0.1401,
+        "0.5": 0.1192,
+        "1.0": 0.0992,
+        "1.5": 0.0894,
+        "2.0": 0.0846,
+        "5.0": 0.0801,
+        "8.0": 0.08
+      },
+      "deep_share": 0.5
     },
     "bottom_distortion": {
       "judged_peak_cells": 0.046875,

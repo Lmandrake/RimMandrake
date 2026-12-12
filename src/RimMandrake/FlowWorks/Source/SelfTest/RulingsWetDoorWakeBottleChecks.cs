@@ -152,6 +152,29 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_WakeCount.Reset() == 3 && RM_WakeCount.Total() == 0, "Reset returns what it cleared");
             });
 
+            // RIMMANDRAKE_KEEP_WATER_PATTERNS_AND_RIPPLES_AT_EVERY_DEPTH (owner, 2026-12-12: "The water in pits no longer seems to have the
+            // rippling effects of water? It should keep them, especially when things move through it."): the freshwater ladder's
+            // vanilla rungs (WaterShallow 1 m, WaterDeep 2 m+) wear no look, so the terrain alone asked no wake in a pit there.
+            // Not proven here: the V on screen in a live pit (judged beside the game).
+            Case("Wakes_every_depth_in_pit_water_are_asked_for", () =>
+            {
+                foreach (double m in new[] { 0.5, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 30.0 })
+                {
+                    long dl = (long)Math.Round(m / RM_LevelSolve.MetresPerUnit);
+                    Assert(RM_WakeMath.Asked(false, 8, dl), "can-fail: a pawn moving in " + m + " m of pit water is asked for a wake (terrain wears no look)");
+                    Assert(RM_WakeMath.Asked(true, 8, dl) && RM_WakeMath.Asked(true, 0, 0), "a terrain that wears a look always asks");
+                }
+                Assert(!RM_WakeMath.Asked(false, 8, 0), "can-fail: a dry pit floor stirs nothing");
+                Assert(!RM_WakeMath.Asked(false, 0, (long)Math.Round(2.0 / RM_LevelSolve.MetresPerUnit)), "can-fail: no wake on a square that is not dug (a lake's own terrain decides there)");
+                Assert(!RM_WakeMath.Asked(false, 8, (long)Math.Round(0.1 / RM_LevelSolve.MetresPerUnit)), "can-fail: the damp film thinner than the silt stirs nothing");
+                string s = Src("RM_LiquidSurface.cs");
+                int tick = s.IndexOf("public override void MapComponentTick()", StringComparison.Ordinal);
+                int ask = s.IndexOf("RM_WakeMath.Asked(", tick, StringComparison.Ordinal);
+                int fleck = s.IndexOf("FleckDefOf.WaterRipple", tick, StringComparison.Ordinal);
+                Assert(tick > 0 && ask > tick && ask < fleck && s.IndexOf("RM_SubmergeDraw.LookAt(map, eng, p.Position)", ask, StringComparison.Ordinal) > ask,
+                    "can-fail: the wake tick asks the pit's own water look before it throws the V");
+            });
+
             Case("BottleLoop_no_tank_takes_bottles_unasked_and_gives_them_back", () =>
             {
                 foreach (RM_TankMode m in Modes)

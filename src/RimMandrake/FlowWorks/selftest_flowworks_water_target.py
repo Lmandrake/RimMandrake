@@ -112,15 +112,15 @@ def effects_checks(t, model, ul_cs, walls_cs, surface_cs):
     # 5c. the C# literals
     ulm = mask_comments(ul_cs)
     got = {n: cs_float(ulm, n) for n in ("DefaultWetDarken", "WetBandCells", "WetBandDarken",
-                                          "DefaultRipplePeak", "RippleFadeMetres")}
+                                          "DefaultRipplePeak", "RippleFadeMetres", "RippleDeepShare")}
     want = {"DefaultWetDarken": wg["darken"], "WetBandCells": wb["cells"], "WetBandDarken": wb["darken"],
-            "DefaultRipplePeak": rl["peak"], "RippleFadeMetres": rl["fade_metres"]}
+            "DefaultRipplePeak": rl["peak"], "RippleFadeMetres": rl["fade_metres"], "RippleDeepShare": rl["deep_share"]}
     bad = [f"{n}={got[n]} want {v}" for n, v in want.items() if not near(got[n], v)]
     for n, v in (("RippleColour", rl["colour"]),):
         if not nearv(cs_float3(ulm, n), v):
             bad.append(f"{n}={cs_float3(ulm, n)} want {v}")
     bad += [f"{n} still declared (the waterline is removed)" for n in wl_names if re.search(r"\b" + n + r"\b", ulm)]
-    out.append((f"5c C# effect literals are the target's (6 read, 3 removed names checked absent){': ' + '; '.join(bad) if bad else ''}", not bad))
+    out.append((f"5c C# effect literals are the target's (7 read, 3 removed names checked absent){': ' + '; '.join(bad) if bad else ''}", not bad))
     # 5d. the drawers call them
     wm_ = mask_comments(walls_cs)
     sm_ = mask_comments(surface_cs)

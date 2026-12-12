@@ -20,6 +20,21 @@ namespace RimMandrake.FlowWorks
 			return body * 0.35f * (0.5f + 0.5f * Clamp01(wake));
 		}
 
+		/// <summary>Owner, FlowWorks 0.2.0 walk 2026-12-12: <i>"The water in pits no longer seems to have the rippling effects of
+		/// water? It should keep them, especially when things move through it. All depths should maintain the rippling."</i>
+		/// Is a wake asked for a pawn moving on this square? Yes when the terrain under it wears a liquid look, or when it is
+		/// a dug square holding water of the Thin rung or deeper (the freshwater ladder's vanilla rungs, WaterShallow at 1 m
+		/// and WaterDeep at 2 m and deeper, wear no look: AddOwned keeps vanilla lakes out, so the terrain alone never asked
+		/// a wake in a pit at those depths). The damp film thinner than the silt stirs nothing, as before. Verse-free.</summary>
+		public static bool Asked(bool terrainWearsLook, int dugDepthNotches, long waterDl)
+		{
+			if (terrainWearsLook)
+			{
+				return true;
+			}
+			return dugDepthNotches > 0 && waterDl > 0 && RM_WaterLadder.WearsLiquidLook(RM_WaterLadder.RungForDl(waterDl));
+		}
+
 		private static float Clamp01(float v)
 		{
 			return v < 0f || float.IsNaN(v) ? 0f : (v > 1f ? 1f : v);

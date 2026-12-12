@@ -165,6 +165,10 @@ namespace RimMandrake.FlowWorks
 		/// pitWaterRippleLight (0 = off).</summary>
 		public const float DefaultRipplePeak = 0.16f;
 		public const float RippleFadeMetres = 0.7f;
+		/// <summary>The share of the peak that every depth keeps (owner, FlowWorks 0.2.0 walk 2026-12-12: <i>"All depths should
+		/// maintain the rippling, it's beautiful."</i>). Above it the light fades with <see cref="RippleFadeMetres"/>, so the
+		/// shallows still shine more; depth changes the water's colour, never whether its surface moves.</summary>
+		public const float RippleDeepShare = 0.5f;
 		public static readonly Float3 RippleColour = new Float3(0.78f, 0.90f, 0.96f);
 
 		/// <summary>Setting pitWaterWetGroundEnabled (wet tint, wet band and waterline).</summary>
@@ -176,15 +180,15 @@ namespace RimMandrake.FlowWorks
 		/// <summary>The black tint over wet ground (0 with the setting off).</summary>
 		public static float WetAlpha => WetGround ? DefaultWetDarken : 0f;
 
-		/// <summary>The ripple light's alpha over water <paramref name="metresOver"/> deep: strong in the shallows, faint by
-		/// 2 m, 0 on a dry floor.</summary>
+		/// <summary>The ripple light's alpha over water <paramref name="metresOver"/> deep: strongest in the shallows, half of
+		/// that at every depth below (<see cref="RippleDeepShare"/>), 0 on a dry floor.</summary>
 		public static float RippleAlpha(float metresOver)
 		{
 			if (!(metresOver > 0f) || !(RipplePeak > 0f))
 			{
 				return 0f;
 			}
-			return RipplePeak * (float)System.Math.Exp(-metresOver / RippleFadeMetres);
+			return RipplePeak * (RippleDeepShare + (1f - RippleDeepShare) * (float)System.Math.Exp(-metresOver / RippleFadeMetres));
 		}
 
 		public struct Float3

@@ -120,7 +120,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				RM_UnderLiquid.WetGround = true;
 				RM_UnderLiquid.RipplePeak = RM_UnderLiquid.DefaultRipplePeak;
 				Assert(Near(RM_UnderLiquid.WetAlpha, 0.30f), "can-fail: wet ground is drawn under black at 0.30 (" + RM_UnderLiquid.WetAlpha + ")");
-				float[,] want = { { 0.2f, 0.1202f }, { 0.5f, 0.0783f }, { 1f, 0.0383f }, { 2f, 0.0092f }, { 5f, 0.0001f } };
+				float[,] want = { { 0.2f, 0.1401f }, { 0.5f, 0.1192f }, { 1f, 0.0992f }, { 2f, 0.0846f }, { 5f, 0.0801f } };
 				for (int i = 0; i < want.GetLength(0); i++)
 				{
 					float a = RM_UnderLiquid.RippleAlpha(want[i, 0]);

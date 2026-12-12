@@ -73,7 +73,8 @@ WET_BAND_CELLS = 0.15625    # the wet band above the line (10 px at 64 px a cell
 WET_BAND_DARKEN = 0.30      # its darkest, at the line
 # no pale waterline: RIMMANDRAKE_REMOVE_WHITE_FRAMES_AT_EVERY_WATER_EDGE_HE_SAW_THEM_EVERYWHERE (owner 2026-11-22)
 RIPPLE_PEAK = 0.16          # setting pitWaterRippleLight: the ripple light's alpha at the surface
-RIPPLE_FADE_METRES = 0.7    # it fades as exp(-metres / this): faint by 2 m
+RIPPLE_FADE_METRES = 0.7    # the part of it above the floor fades as exp(-metres / this)
+RIPPLE_DEEP_SHARE = 0.5     # the share of the peak every depth keeps (owner walk 2026-12-12: all depths keep the rippling)
 RIPPLE_COLOUR = (0.78, 0.90, 0.96)
 
 
@@ -86,7 +87,7 @@ def ripple_alpha(metres_over, peak=RIPPLE_PEAK):
     """The ripple light's alpha over water this deep (RM_UnderLiquid.RippleAlpha); 0 on a dry floor."""
     if metres_over <= 0.0 or peak <= 0.0:
         return 0.0
-    return peak * math.exp(-metres_over / RIPPLE_FADE_METRES)
+    return peak * (RIPPLE_DEEP_SHARE + (1.0 - RIPPLE_DEEP_SHARE) * math.exp(-metres_over / RIPPLE_FADE_METRES))
 
 
 def full_metres(clarity, full=FULL_METRES):

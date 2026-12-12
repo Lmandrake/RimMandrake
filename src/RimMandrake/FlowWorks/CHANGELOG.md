@@ -4,6 +4,10 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-12-12: water in a pit keeps its drifting white ripple light at every depth (it fell to nothing by 2 m, so deep blue water
+  lay still; now every depth keeps half of the shallows' strength, deeper changes the colour only), and a pawn that moves in a
+  pit's water at any depth throws its wake (at 1 m and at 2 m and deeper the terrain wore no look, so no wake was asked).
+  Owner at the 0.2.0 walk: "All depths should maintain the rippling, it's beautiful."
 - 2026-12-12: under clear water the lower corners of a raised block (the side strips of a plateau, a column base, a stair step)
   no longer end in a pointed tail below the riser's waterline: the drowned foot of each corner piece lies under the sheet.
 - 2026-12-12: damp ground beside a cut draws as damp ground right after a load (it drew as a water film until the first flow
