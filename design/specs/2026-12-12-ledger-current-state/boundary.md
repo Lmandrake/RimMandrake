@@ -152,6 +152,23 @@ whole read and fold); a record made from nothing costs what a whole read and fol
 - Commands of windows and helpers (`rimflow/cli.py` and the rest): each is one short process with one read; the CLI's
   write path checks an event against a strict fold. Not adopted in this job.
 
+## Seen live (Archmagi, 2026-12-11 to 2026-12-12)
+
+The timers run the code of the last-verified pointer (`src/RimMandrake/Utils/verified_pointer.py show`); the adopted
+code reached them when the pointer moved, at 23:35:04 PST (the runner clone's reset to `700867b2bb`).
+
+- Whole-ledger opens per hour, by unit, counted by an inotify watch on each runner clone's head file
+  (`/mnt/d/ClaudeWork/scratch/ledger_readers/watch_opens.py`; 0.75 h before the move, 0.44 h after):
+  rm-maturation-dispatch 29.4 → 0; rm-metronome (dispatcher.py) 14.7 → 0; rm-deadman 4.0 → 0; rm-list-effect 4.0 → 0;
+  testq-tick 33.4 → 4.5 (the rest are its `git reset`); rm-list-dispatch 2 opens in the first window → 0.
+- ops_watch's own seconds per collector (`collector_s` in the ops series under `/mnt/d/ClaudeWork/rimmandrake/ops_watch/series/`):
+  flow median 3.08 s (n=33) → 1.58 s (n=6); roles 1.97 s (n=17) → 1.37 s (n=2); wrapup 3.84 s (n=17) → 3.22 s (n=2).
+- rm-metronome-sense passes that ran flow: median 5.36 s CPU (n=9, 22:35–23:17) → 3.04 s CPU (n=3, 23:46–23:57, no
+  rebuild in them).
+- rm-list-dispatch, CPU of one run: 20:05–23:34, 22 runs from 10.2 s to 76.6 s (median about 13 s); after the move
+  9.0 s, 23.8 s and 27.5 s (00:06, at a load of 18.8 on 14 CPUs, with a launch). The tick's ledger part is a small
+  share of its cost: its CPU follows its launches and the machine's load, and no drop is seen in its Consumed line.
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **A ledger in a working tree** whose `infrastructure/state/ledger/` holds the frozen `events.jsonl` and the per-seat
