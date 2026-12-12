@@ -1,0 +1,5 @@
+SC_switch_off_cords_connected PASS      {'near': '24.5,170.5,1.5', 'stranded_tips_near': 2, 'endsOn': 0, 'endsOff': 0, 'both': 0, 'none': 0, 'bad': []}
+SC_switch_off_on_differs_only_in_power PASS      {'on': ['battery:17,170|transmitter:25,170', 'consumer:32,170|transmitter:25,170'], 'off': ['battery:17,170|transmitter:25,170', 'consumer:32,170|transmitter:25,170']}
+SCENE_sc_switch_off_ends     PASS      {'rows': {'SC_switch_off_cords_connected': ['PASS'], 'SC_switch_off_on_differs_only_in_power': ['PASS']}}
+scene_switch_off_ends: PASS, 3 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_switch_off_ends.json
+[bridge split] 1.6 s wall: load 0.0 / ticks 0.4 / reads 0.0 / other 0.4 / outside calls 0.8 s

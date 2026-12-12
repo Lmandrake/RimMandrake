@@ -1,0 +1,10 @@
+SC_every_off_read_back       PASS      {'switches': 32, 'notOff': {}, 'plantedKeptOn': []}
+SC_every_off_lamp_powered    PASS      {'lamp': [23, 166], 'powerOn': True, 'poweredAfterTicks': 120, 'net': {'success': True, 'cmd': 'net', 'x': 23, 'z': 166, 'net': -1, 'things': [{'id': 21451, 'def': 'StandingLamp', 'faction': 'New Arrivals', 'net': 44852006, 'compNet': 44852006, 'powerOn': True, 'outputW': -30, 'wantsOn': True, 'needsPowerOverlay': False, 'connectParent': 21450}], '_probeSerial': 786}}
+SC_every_off_vanilla_art     PASS      {'invisibleApplied': False, 'spawnedConduitTexture': 'PowerConduit_Atlas', 'layerVisible': False, 'layerVerts': 0, 'texPaths': {'PowerConduit': 'Things/Building/Linked/PowerConduit_Atlas', 'WaterproofConduit': 'Things/Building/Linked/WaterproofConduit_Atlas'}, 'decals': None}
+SC_every_off_no_new_errors   PASS      {'errors': [], 'newLines': 0}
+SC_every_off_restored        PASS      {'moved': {}, 'switches': 32}
+SCENE_sc_every_switch_off    PASS      {'rows': {'SC_every_off_read_back': ['PASS'], 'SC_every_off_lamp_powered': ['PASS'], 'SC_every_off_vanilla_art': ['PASS'], 'SC_every_off_no_new_errors': ['PASS'], 'SC_every_off_restored': ['PASS']}}
+ST5_every_switch_off_vanilla_power: PASS, 6 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\ST5_every_switch_off_vanilla_power.json
+[bridge split] 5.8 s wall: load 0.0 / ticks 0.9 / reads 0.1 / other 1.7 / outside calls 3.1 s
+[bridge split] WARN 96 calls of jawa/mod_settings_field (0.5 s): batch them
+[bridge split] WARN 92 calls of jawa/mod_settings_fields (1.0 s): batch them

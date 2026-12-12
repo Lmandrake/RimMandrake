@@ -1,0 +1,109 @@
+{
+ "scene": "ST5_every_switch_off_vanilla_power",
+ "status": "PASS",
+ "rows": [
+  {
+   "id": "SC_every_off_read_back",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "switches": 32,
+    "notOff": {},
+    "plantedKeptOn": []
+   }
+  },
+  {
+   "id": "SC_every_off_lamp_powered",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "lamp": [
+     23,
+     166
+    ],
+    "powerOn": true,
+    "poweredAfterTicks": 120,
+    "net": {
+     "success": true,
+     "cmd": "net",
+     "x": 23,
+     "z": 166,
+     "net": -1,
+     "things": [
+      {
+       "id": 21451,
+       "def": "StandingLamp",
+       "faction": "New Arrivals",
+       "net": 44852006,
+       "compNet": 44852006,
+       "powerOn": true,
+       "outputW": -30,
+       "wantsOn": true,
+       "needsPowerOverlay": false,
+       "connectParent": 21450
+      }
+     ],
+     "_probeSerial": 786
+    }
+   }
+  },
+  {
+   "id": "SC_every_off_vanilla_art",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "invisibleApplied": false,
+    "spawnedConduitTexture": "PowerConduit_Atlas",
+    "layerVisible": false,
+    "layerVerts": 0,
+    "texPaths": {
+     "PowerConduit": "Things/Building/Linked/PowerConduit_Atlas",
+     "WaterproofConduit": "Things/Building/Linked/WaterproofConduit_Atlas"
+    },
+    "decals": null
+   }
+  },
+  {
+   "id": "SC_every_off_no_new_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": [],
+    "newLines": 0
+   }
+  },
+  {
+   "id": "SC_every_off_restored",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "moved": {},
+    "switches": 32
+   }
+  },
+  {
+   "id": "SCENE_sc_every_switch_off",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "rows": {
+     "SC_every_off_read_back": [
+      "PASS"
+     ],
+     "SC_every_off_lamp_powered": [
+      "PASS"
+     ],
+     "SC_every_off_vanilla_art": [
+      "PASS"
+     ],
+     "SC_every_off_no_new_errors": [
+      "PASS"
+     ],
+     "SC_every_off_restored": [
+      "PASS"
+     ]
+    }
+   }
+  }
+ ]
+}

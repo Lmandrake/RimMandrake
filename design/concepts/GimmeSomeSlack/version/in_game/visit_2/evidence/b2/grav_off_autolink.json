@@ -1,0 +1,115 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-12T08:28:24",
+ "rows": [
+  {
+   "id": "GS3_auto_link_on_keep_wires_off_span_stays_down",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "setting": "keepWiresOnGravship",
+    "value": false,
+    "netBefore": [
+     [
+      "Battery10777",
+      25009532
+     ],
+     [
+      "StandingLamp10778",
+      25009532
+     ],
+     [
+      "StandingLamp10779",
+      25009532
+     ]
+    ],
+    "mode": "off_autolink",
+    "before": {
+     "spansUp": 2
+    },
+    "after": {
+     "spansUp": 0,
+     "spansCut": 0
+    },
+    "aboardSpanUp": false,
+    "groundLinkKept": false,
+    "cords": {
+     "cordEdges": 5,
+     "cordsAcrossNets": 0,
+     "verticesInUnwalkable": 15,
+     "conduitCells": 8,
+     "inBracketWalls": [
+      15,
+      0
+     ]
+    },
+    "links": [],
+    "ids": [
+     10765,
+     10766,
+     10767,
+     10768
+    ],
+    "netAfter": [
+     [
+      "Battery10777",
+      41200632
+     ],
+     [
+      "StandingLamp10779",
+      41200632
+     ],
+     [
+      "StandingLamp10778",
+      41200632
+     ]
+    ],
+    "cordsRead": 5,
+    "whyNot": [],
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "GS2_prelaunch_cords_fail_on_landed_map",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "prelaunchCords": 5,
+    "failByName": [
+     [
+      "consumer:63,55|battery:60,56",
+      "ends outside the landed net: [(63, 55), (60, 56)]"
+     ],
+     [
+      "consumer:66,55|battery:60,56",
+      "ends outside the landed net: [(66, 55), (60, 56)]"
+     ],
+     [
+      "junction:60,56|battery:60,56",
+      "ends outside the landed net: [(60, 56), (60, 56)]"
+     ],
+     [
+      "junction:60,56|terminal:64,56",
+      "ends outside the landed net: [(60, 56), (64, 56)]"
+     ]
+    ],
+    "faults": 5
+   }
+  },
+  {
+   "id": "GS4_ground_wire_snaps_at_launch",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "fallenBefore": [
+     0,
+     0
+    ],
+    "groundAnchorAfterLaunch": 1,
+    "shipPoleAfterLanding": 1
+   }
+  }
+ ]
+}

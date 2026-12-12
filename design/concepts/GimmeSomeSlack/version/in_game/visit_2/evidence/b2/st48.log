@@ -1,0 +1,7 @@
+signs {'success': True, 'action': 'place', 'placed': [{'id': 'Novel21573', 'x': 17, 'z': 49, 'moved': False}], 'refused': [], 'removed': 0, 'count': 1, 'ticksGame': 10519, 'operation': {'OperationId': 'op_c
+labels {'success': True, 'action': 'add', 'installed': True, 'sidecarHooks': True, 'sidecarDir': 'D:\\ClaudeWork\\rimmandrake\\instances\\b\\JawaBenchReviewSigns', 'lastSidecarCount': 0, 'visible': True, 'ad
+PASS           48_cut_staged  {"A": [[21571, "Cut"]], "C": [[21570, "Cut"]], "halfA": 1, "halfC": 1, "shockInStation": 21, "fallenLiveA": true}
+PASS           48_unjoined_cut_stays  {"A": [[21571, "Cut"], [21572, "Up"]], "C": [[21570, "Cut"]], "halfA": 1, "halfC": 1}
+PASS           48_rejoined_cut_cleared  {"A": [[21572, "Up"]], "B": [[21570, "Up"], [21571, "Up"]], "C": [[21572, "Up"]], "halfA": 0, "halfC": 0, "fallenA": 0, "fallenB": 0, "fallenC": 0, "shockInStation": [], "shockOrphans": 0, "shockCellsFresh": 38}
+PASS           48_links_up_nothing_else  {"A": [[21572, "Up"]], "B": [[21570, "Up"], [21571, "Up"]], "C": [[21572, "Up"]], "fallenB": 0}
+[bridge split] 3.2 s wall: load 0.0 / ticks 0.9 / reads 0.0 / other 1.2 / outside calls 1.2 s

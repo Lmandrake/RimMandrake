@@ -1,0 +1,7 @@
+SC_look_icons_build_menu     PASS      {'entries': 150, 'wrong': [], 'blind': []}
+SC_look_icons_restyle_menus  PASS      {'wrong': [], 'blind': []}
+SC_look_icons_same_picture   PASS      {'lookWithManyPictures': {}}
+SC_look_icons_shot           UNMEASURED {'shot': ['D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\sc_look_icon_Scrapper.png', 'D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\sc_look_icon_Industrial.png', 'D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\sc_look_icon_Modern.png', 'D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\sc_look_icon_Futuristic.png'], 'judge': "the Restyle button in each capture wears its look's own icon, the four tell apart before the label is read"}
+SCENE_sc_look_menu_icons     UNMEASURED {'rows': {'SC_look_icons_build_menu': ['PASS'], 'SC_look_icons_restyle_menus': ['PASS'], 'SC_look_icons_same_picture': ['PASS'], 'SC_look_icons_shot': ['UNMEASURED']}}
+scene_look_menu_icons: UNMEASURED, 5 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_look_menu_icons.json
+[bridge split] 3.1 s wall: load 0.0 / ticks 0.7 / reads 0.1 / other 1.2 / outside calls 1.1 s

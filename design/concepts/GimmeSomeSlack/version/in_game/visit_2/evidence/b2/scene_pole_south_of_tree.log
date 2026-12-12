@@ -1,0 +1,5 @@
+SC_pole_prints_on_common_layer PASS      {'reads': [{'success': True, 'cmd': 'drawlayer:20,169', 'mast': 'RM_AerialMast', 'layer': 'BuildingOnTop', '_probeSerial': 831}, {'success': True, 'cmd': 'drawlayer:28,171', 'mast': 'RM_AerialMast', 'layer': 'BuildingOnTop', '_probeSerial': 832}]}
+SC_pole_south_of_tree_shot   UNMEASURED {'shot': '\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_GIMMESOMESLACK_IN_GAME_VISIT_TWO_RUN_SIX.det\\Transient\\messy_conduit_live_20261002\\sc_pole_south_of_tree.png', 'judge': 'mast at (20, 169) in front of the tree north of it; mast at (28, 171) behind the tree south of it'}
+SCENE_sc_pole_south_of_tree  UNMEASURED {'rows': {'SC_pole_prints_on_common_layer': ['PASS'], 'SC_pole_south_of_tree_shot': ['UNMEASURED']}}
+scene_pole_south_of_tree: UNMEASURED, 3 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_pole_south_of_tree.json
+[bridge split] 1.3 s wall: load 0.0 / ticks 0.1 / reads 0.0 / other 0.7 / outside calls 0.5 s

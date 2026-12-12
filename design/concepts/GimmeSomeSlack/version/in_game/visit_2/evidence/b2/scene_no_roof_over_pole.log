@@ -1,0 +1,6 @@
+SC_roof_designator_refuses_pole_cell PASS      {'success': True, 'cmd': 'roofgate:22,170', 'mast': 'scrap power mast', 'accepted': False, 'reason': 'No roof over a scrap power mast: it stands too tall for a roof.', 'buildRoof': False, 'roofed': False, '_probeSerial': 833}
+SC_auto_roof_skips_pole_cell PASS      {'poleCell': {'success': True, 'cmd': 'roofpaint:22,170', 'mast': 'scrap power mast', 'accepted': False, 'reason': 'No roof over a scrap power mast: it stands too tall for a roof.', 'buildRoof': False, 'roofed': False, '_probeSerial': 834}, 'neighbour': {'success': True, 'cmd': 'roofpaint:23,170', 'mast': '', 'accepted': False, 'reason': '', 'buildRoof': True, 'roofed': False, '_probeSerial': 835}}
+SC_forced_roof_still_cuts_spans PASS      {'upBefore': 2, 'roofedAfterForce': True, 'ticksWaited': 262, 'afterForcedRoof': [{'other': 21515, 'state': 'Cut', 'hp': 0}, {'other': 21514, 'state': 'Cut', 'hp': 0}]}
+SCENE_sc_no_roof_over_pole   PASS      {'rows': {'SC_roof_designator_refuses_pole_cell': ['PASS'], 'SC_auto_roof_skips_pole_cell': ['PASS'], 'SC_forced_roof_still_cuts_spans': ['PASS']}}
+scene_no_roof_over_pole: PASS, 4 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_no_roof_over_pole.json
+[bridge split] 1.7 s wall: load 0.0 / ticks 0.5 / reads 0.0 / other 0.4 / outside calls 0.7 s

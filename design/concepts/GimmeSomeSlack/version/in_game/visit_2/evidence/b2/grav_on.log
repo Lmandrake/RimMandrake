@@ -1,0 +1,49 @@
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (78, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left): CALM
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 88,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 2170 > aboard 250.', 'Beyond thruster range: distance 217 > 10.']
+target tile: 47792 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+colonists standing on the pad: 3
+ok: at least one colonist aboard before launch
+links Ok Ok
+ok: launched; origin map will be destroyed: True
+snap polls (s, ground anchor, ship pole) [(0.1, 0, 0), (0.1, 0, 0), (0.7, 0, 0), (1.3, 1, None)] 3
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+GOVERNOR_STOP {"utc": "2026-12-12T16:26:39Z", "message": "safe_advance {'programState': 'Playing', 'hasCurrentGame': True, 'paused': False, 'timeSpeed': 'Normal', 'tick': 3945} after None of None tick(s): No game/map loaded.", "state": {"programState": "Playing", "hasCurrentGame": true, "paused": false, "timeSpeed": "Normal", "tick": 3945}, "executed": null, "requested": null, "stopBy": null, "refused": null, "abortWhy": null, "triggers": [], "argv": ["src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py", "on", "--out", "D:\\ClaudeWork\\rimmandrake\\scratch\\gss_v2\\b2\\grav_on.json"]}
+  state: cutscene=False travelling=True landing=False
+  state: cutscene=False travelling=True landing=True
+ok: reached the landing-marker halfway state
+ok: landing confirmed at {'x': 121, 'z': 173, 'rot': 0, 'mapId': 1}
+ok: engine exists after landing
+ok: new map tile == target (47792)
+snap ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}] {'error': None, 'fallenCords': 1}
+{"setting": "keepWiresOnGravship", "value": true, "netBefore": [["Battery40456", 58681787], ["StandingLamp40457", 58681787], ["StandingLamp40458", 58681787]], "snap": ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}], "control": ["PASS", "HARNESS", {"prelaunchCords": 5, "failByName": [["consumer:87,55|battery:84,56", "ends outside the landed net: [(87, 55), (84, 56)]"], ["consumer:90,55|battery:84,56", "ends outside the landed net: [(90, 55), (84, 56)]"], ["junction:84,56|battery:84,56", "ends outside the landed net: [(84, 56), (84, 56)]"], ["junction:84,56|terminal:88,56", "ends outside the landed net: [(84, 56), (88, 56)]"]], "faults": 5}], "mode": "on", "before": {"spansUp": 2}, "after": {"spansUp": 1, "spansCut": 0}, "aboardSpanUp": true, "groundLinkKept": false, "cords": {"cordEdges": 5, "cordsAcrossNets": 0, "verticesInUnwalkable": 15, "conduitCells": 8, "inBracketWalls": [15, 0]}, "links": [[40444, 40445, "Up"], [40445, 40444, "Up"]], "ids": [40444, 40445, 40446, 40447], "netAfter": [["Battery40456", 52915764], ["StandingLamp40457", 52915764], ["StandingLamp40458", 52915764]], "cordsRead": 5, "whyNot": [], "verdict": "PASS"}
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\grav_on.json
+[bridge split] 72.9 s wall: load 3.1 / ticks 4.0 / reads 2.1 / other 35.6 / outside calls 28.1 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.8 s): batch them
+[bridge split] WARN 94 calls of jawa/mod_settings_fields (0.6 s): batch them

@@ -1,0 +1,47 @@
+{
+ "scene": "scene_pole_icons_loaded",
+ "status": "PASS",
+ "rows": [
+  {
+   "id": "SC_pole_icons_main_thread_log",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "log": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Logs\\Player.log",
+    "lines": [],
+    "modInLog": true
+   }
+  },
+  {
+   "id": "SC_pole_icons_loaded",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "success": true,
+    "cmd": "icons",
+    "link": true,
+    "unlink": true,
+    "retract": true,
+    "linkName": "TryReconnect",
+    "unlinkName": "Cancel",
+    "retractName": "TryReconnect",
+    "_probeSerial": 830
+   }
+  },
+  {
+   "id": "SCENE_sc_pole_icons_loaded",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "rows": {
+     "SC_pole_icons_main_thread_log": [
+      "PASS"
+     ],
+     "SC_pole_icons_loaded": [
+      "PASS"
+     ]
+    }
+   }
+  }
+ ]
+}

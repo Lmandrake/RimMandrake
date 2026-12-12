@@ -1,0 +1,9 @@
+SC_switch_light_dark_unpowered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': True, 'powered': False}, 'want': 'Dark', 'setting': True, 'batteries': [{'success': True, 'cmd': 'battery', 'storedWd': 0}, {'success': True, 'cmd': 'battery', 'storedWd': 0}]}
+SC_switch_light_green_closed_powered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Green', 'closed': True, 'powered': True}, 'want': 'Green', 'setting': True, 'west': {'success': True, 'cmd': 'battery', 'storedWd': 600}}
+SC_switch_light_red_open_powered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Red', 'closed': False, 'powered': True}, 'want': 'Red', 'setting': True, 'flick': {'success': True, 'cmd': 'flick', 'on': False, 'thing': 'PowerSwitch'}}
+SC_switch_light_dark_after_power_lost PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': False, 'powered': False}, 'want': 'Dark', 'setting': True, 'west': {'success': True, 'cmd': 'battery', 'storedWd': 0}}
+SC_switch_light_red_far_side PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Red', 'closed': False, 'powered': True}, 'want': 'Red', 'setting': True, 'east': {'success': True, 'cmd': 'battery', 'storedWd': 600}}
+SC_switch_light_setting_off_dark PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': True, 'powered': True}, 'want': 'Dark', 'setting': False, 'set': {'success': True, 'cmd': 'set:switchLight=false', 'value': 'False'}}
+SCENE_sc_switch_light        PASS      {'rows': {'SC_switch_light_dark_unpowered': ['PASS'], 'SC_switch_light_green_closed_powered': ['PASS'], 'SC_switch_light_red_open_powered': ['PASS'], 'SC_switch_light_dark_after_power_lost': ['PASS'], 'SC_switch_light_red_far_side': ['PASS'], 'SC_switch_light_setting_off_dark': ['PASS']}}
+scene_switch_light: PASS, 7 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_switch_light.json
+[bridge split] 3.1 s wall: load 0.0 / ticks 1.0 / reads 0.0 / other 1.1 / outside calls 1.0 s

@@ -1,0 +1,5 @@
+SC_pole_icons_main_thread_log PASS      {'log': 'D:\\ClaudeWork\\rimmandrake\\instances\\b\\Logs\\Player.log', 'lines': [], 'modInLog': True}
+SC_pole_icons_loaded         PASS      {'success': True, 'cmd': 'icons', 'link': True, 'unlink': True, 'retract': True, 'linkName': 'TryReconnect', 'unlinkName': 'Cancel', 'retractName': 'TryReconnect', '_probeSerial': 830}
+SCENE_sc_pole_icons_loaded   PASS      {'rows': {'SC_pole_icons_main_thread_log': ['PASS'], 'SC_pole_icons_loaded': ['PASS']}}
+scene_pole_icons_loaded: PASS, 3 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\b2\scene_pole_icons_loaded.json
+[bridge split] 1.0 s wall: load 0.0 / ticks 0.1 / reads 0.0 / other 0.3 / outside calls 0.5 s
