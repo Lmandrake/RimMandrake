@@ -1721,8 +1721,21 @@ def t_waiting_disk_guard_applies_to_all_providers():
         check.assertIsNone(row["provider"], (provider, row))
 
 
+def t_load_only_collection_keeps_published_core_counts():
+    dispatch = dict(at=NOW, items={}, machines={R.ARCH: dict(cores=4),
+                                               R.STEVE: dict(cores=3, load=1)})
+    cfg = dict(machine_load_per_core=1)
+    with fixture_collection(), patch.object(R.os, "cpu_count", return_value=64):
+        full = R.machines_of(dispatch, cfg, {}, None, NOW, {})
+        loads = R.machines_of(dispatch, cfg, {}, None, NOW, {}, loads_only=True)
+    for name in (R.ARCH, R.STEVE):
+        check.assertEqual(loads[name]["load"], full[name]["load"])
+        check.assertEqual(loads[name]["load_line"], full[name]["load_line"], name)
+
+
 def main():
     tests = (
+        t_load_only_collection_keeps_published_core_counts,
         t_waiting_disk_guard_applies_to_all_providers,
         t_check_loads_probes_only_missing_remote_readings,
         t_codex_idle_names_reserved_and_ordered_work,

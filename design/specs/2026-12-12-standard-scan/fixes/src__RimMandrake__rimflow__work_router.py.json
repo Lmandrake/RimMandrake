@@ -45,6 +45,30 @@
       "sha": "5ffd5effd17fc3741426b5eda699cb987c9f6404",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_page_evaluates_its_plan_once",
       "evidence": "Red: 2 plan evaluations per page. Green: 1 evaluation; identical rendered output and recorded provider."
+    },
+    "plan-log-unbounded-growth": {
+      "verdict": "fixed",
+      "sha": "4f334957969bd6746301da7d01fe927a0a888194",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_plan_history_keeps_needed_rows_and_joins_once",
+      "evidence": "Red: history retained 251 lines (expected 2); agreement visited 10000 rows (expected 250). Green: 2 retained lines and 250 visits, same launch categories. Live deployed log absent on this host; no live daily growth measured."
+    },
+    "codex-lane-status-read-twice": {
+      "verdict": "fixed",
+      "sha": "e4bc9c2db9d18b2fbde37a12527596fbc08fe129",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_collection_shares_one_codex_lane_reading",
+      "evidence": "Red: 2 saved_status calls in collect. Green: 1 shared read; standalone machines_of still reads once."
+    },
+    "antigravity-fallback-double-read-unguarded": {
+      "verdict": "fixed",
+      "sha": "7076f304932752236ba93f5c73127f35427ac626",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_antigravity_fallback_reads_once_and_keeps_failure_cause",
+      "evidence": "Red: 2 Augur reads for two quota pools. Green: 1 read with unchanged 90/80 quota values; permission failure retains source cause and no reread."
+    },
+    "check-loads-redundant-ssh-probe": {
+      "verdict": "fixed",
+      "sha": "90ed32abf4280b3dfbc078ee72cd1ec637674009",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_check_loads_probes_only_missing_remote_readings",
+      "evidence": "Red: one SSH probe with complete readings. Green: zero with complete readings; missing readings still probe and distinguish reachable/unreachable hosts."
     }
   }
 }

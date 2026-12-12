@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **load_only_collection_keeps_published_core_counts.** The load-only collection uses published host core counts before a local CPU-count fallback, preserving the full snapshot’s machine lines.
+
 - **waiting_disk_guard_applies_to_all_providers.** A closed disk gate refuses Codex, Gemini and Claude, independently of judge host preference.
 
 - **check_loads_probes_only_missing_remote_readings.** Check-loads starts an SSH reachability probe only when SteveDesktop lacks a finite load or line; complete readings need no extra probe. A reachable unread host still fails and an unreachable one stays excluded.

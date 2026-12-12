@@ -483,7 +483,7 @@ def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False, 
             reading = arch_load if name == ARCH else steve_load
             if reading is not None:
                 load = reading.value if name == ARCH and reading.ok else (reading.value.get("load") if reading.ok else None)
-                cores = os.cpu_count() if name == ARCH else (reading.value.get("cores") if reading.ok else None)
+                cores = (row.get("cores") or os.cpu_count()) if name == ARCH else (reading.value.get("cores") if reading.ok else None)
                 if not reading.ok:
                     errors[f"{name} load"] = f"{CNL}: {reading.cause}"
             else:
