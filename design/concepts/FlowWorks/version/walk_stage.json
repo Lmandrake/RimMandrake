@@ -36,7 +36,11 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet.",
+      "open": [
+        "Pit joins under opaque liquid (tar) and soot on the foot wedges are untested in a game.",
+        "Pit joins rebuilt offline only; you are the first to see them in a game."
+      ]
     },
     {
       "number": 2,
@@ -56,7 +60,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 0.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 3,
@@ -76,7 +80,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 1 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 4,
@@ -96,7 +100,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 1.5 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 5,
@@ -116,7 +120,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 2 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 6,
@@ -136,7 +140,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 4 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 7,
@@ -156,7 +160,7 @@
         "pit_depth_reads_beside_pawn"
       ],
       "look": "A dry 8 m hole, a colonist standing in it. Compare its wall and how low she stands with the other holes.",
-      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line."
+      "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. Also: no band of damp ground round the hole."
     },
     {
       "number": 8,
@@ -259,7 +263,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge with railings over a 4 m pit, in the Scrapper look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 61,
@@ -276,7 +283,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge with railings over a 4 m pit, in the Industrial look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 62,
@@ -293,7 +303,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge with railings over a 4 m pit, in the Modern look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 63,
@@ -310,7 +323,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge with railings over a 4 m pit, in the Futuristic look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 64,
@@ -327,7 +343,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge laid north-south over a 4 m pit, in the Scrapper look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 65,
@@ -344,7 +363,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge laid north-south over a 4 m pit, in the Industrial look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 66,
@@ -361,7 +383,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge laid north-south over a 4 m pit, in the Modern look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 67,
@@ -378,7 +403,10 @@
         "steel_bridge_pawn_planted"
       ],
       "look": "A steel bridge laid north-south over a 4 m pit, in the Futuristic look. Compare the four looks.",
-      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
+      "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
+      "open": [
+        "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
+      ]
     },
     {
       "number": 78,
@@ -412,7 +440,10 @@
         "deployed_reel_hides_feed"
       ],
       "look": "A powered pump draws from the pool beside it; a pipe runs west to a full tank, and a hose runs from its reel to a tank on the east. Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows.",
-      "test_now": "NEW in 0.2.0: a deployed hose's reel now hides its feed pipe under its base."
+      "test_now": "NEW in 0.2.0: a deployed hose's reel now hides its feed pipe under its base. Inspect the pipe, the pump and the tank: each text now names the liquid on its pipe network.",
+      "open": [
+        "The pipe between the pump and the reel: you called it ridiculous; a redraw waits for your pick of options."
+      ]
     },
     {
       "number": 86,
@@ -458,7 +489,10 @@
         "set_liquid_per_tank_and_outlet"
       ],
       "look": "A water tank and a chemfuel tank joined by one pipe; on the pipe a fountain, a sprinkler head and a central monitor. Select the central monitor (or a tank) and open the network panel: read the stock of each liquid and each end's chosen liquid.",
-      "test_now": "NEW in 0.2.0: a central monitor on the network now opens one panel of every liquid's stock, flows and each end's choice; each tank and each outlet is now set to a liquid; an outlet never gives one you did not choose."
+      "test_now": "NEW in 0.2.0: a central monitor on the network now opens one panel of every liquid's stock, flows and each end's choice; each tank and each outlet is now set to a liquid; an outlet never gives one you did not choose. Inspect the monitor: its text names the liquid on its pipe network.",
+      "open": [
+        "Monitor art (small pipes on pipes) and its missing style selector: redraw options wait for your pick."
+      ]
     },
     {
       "number": 89,
@@ -503,7 +537,7 @@
         "pipe_follows_pit_floor_and_wall"
       ],
       "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water.",
-      "test_now": "NEW in 0.2.0: a pipe across a dug pit now follows the wall and floor and keeps carrying liquid."
+      "test_now": "NEW in 0.2.0: a pipe across a dug pit now follows the wall and floor and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network."
     },
     {
       "number": 92,
@@ -518,7 +552,10 @@
         "buried_pipe_shows_and_exposes"
       ],
       "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water.",
-      "test_now": "NEW in 0.2.0: a buried pipe now shows in a cut deeper than it lies and keeps carrying liquid."
+      "test_now": "NEW in 0.2.0: a buried pipe now shows in a cut deeper than it lies and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network.",
+      "open": [
+        "Brown sleeves round the pipe where it enters the cut and no pipe-descending art: options wait for your pick."
+      ]
     },
     {
       "number": 93,
@@ -533,7 +570,10 @@
         "fountain_runs_and_returns"
       ],
       "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head.",
-      "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump."
+      "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump. Inspect a fountain: its text names the liquid on its pipe network. The fixed pale-blue sheets on the bowls are gone.",
+      "open": [
+        "Fountain water (sprinkles, the triangular pour) is not yet redrawn: options wait for your pick."
+      ]
     },
     {
       "number": 94,
@@ -548,7 +588,10 @@
         "fountain_liquid_reads_by_motion"
       ],
       "look": "Four fountains, each fed by its own tank: water, chemfuel (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves.",
-      "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar."
+      "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar. Inspect a fountain: its text names the liquid on its pipe network.",
+      "open": [
+        "Fountain water art (sprinkles, the triangular pour) waits for your pick of options."
+      ]
     },
     {
       "number": 95,
@@ -563,7 +606,10 @@
         "works_on_approved_footprints"
       ],
       "look": "The pumping station (north row) and the detox works (south row), each wrecked, kludged and repaired, west to east. Compare each work with its other two grades, then mouse over a repaired one: its name reads Refurbished.",
-      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished."
+      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished. The tar refinery is no longer stretched; the label reads Desalination plant.",
+      "open": [
+        "Wrecked pumping station and wrecked detox plant still show green land plants; redraw options wait for your pick."
+      ]
     },
     {
       "number": 96,
@@ -578,7 +624,10 @@
         "works_on_approved_footprints"
       ],
       "look": "The desalination plant (south row) and the tar refinery (north row) in each of four turns. Compare the four turns of each work: same footprint, ports on the middle of each side.",
-      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished."
+      "test_now": "NEW in 0.2.0: each work now stands on its approved footprint through every grade, with ports in the right places as it turns; the restored grade reads Refurbished. The tar refinery is no longer stretched; the label reads Desalination plant.",
+      "open": [
+        "Tar refinery and desalination plant facings are still one picture turned; true facings wait for your pick."
+      ]
     },
     {
       "number": 97,
