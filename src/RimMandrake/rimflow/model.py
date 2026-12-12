@@ -2709,7 +2709,7 @@ def _earned_run(item, cid, level, run, ev):
         return
     if run.result == "pass" and cid:
         _criterion_passed(item, cid, level, run, ev)
-    if item.held and not item.outstanding and run.result == "pass":
+    if item.state not in TERMINAL and item.held and not item.outstanding and run.result == "pass":
         if (str(ev["ts"]) < DONE_GATE_FROM or not run_refusals(item, run.sha or item.built_sha)) and not _guard_holds(ev, item):
             _finish(item, run.sha or item.built_sha)
 
@@ -3068,6 +3068,7 @@ def _apply_item_verb(ev, index, item, seat, world):
         item.blocked_also = ()
     elif verb == "drop":
         to("dropped")
+        item.held = False
         item.released_dependents = bool(ev.get("release_dependents"))
         # ⚠️ SAME FIX AS `close`, same reason. Leaving `blocked`/`blocked_reason` set
         # on a dropped item rendered "state: dropped (BLOCKED)" with a STALE reason
@@ -3084,6 +3085,7 @@ def _apply_item_verb(ev, index, item, seat, world):
         item.blocked_also = ()
     elif verb == "supersede":
         to("superseded")
+        item.held = False
         item.superseded_by = ev["by"]
         item.blocked = False
         item.blocked_reason = item.blocked_on = item.blocked_until = None

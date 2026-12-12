@@ -1515,6 +1515,23 @@ def t_close_fold_uses_the_same_refusals_as_the_cli():
     model._fold_close_gate(dict(close, ownerSaid="close this item"), it)
 
 
+def t_retired_items_never_finish_a_held_build():
+    for verb, extra, state in (("drop", {"reason": "retired"}, "dropped"),
+                               ("supersede", {"by": "SUCCESSOR_ITEM_1"}, "superseded")):
+        w = model.replay([filed("RETIRED_HELD_BUILD_1")])
+        it = w.items["RETIRED_HELD_BUILD_1"]
+        it.state, it.held, it.built_sha = "built", True, "abc1234"
+        model._fold([ev(seat="BUILD", event=verb, id=it.id, **extra)], w, True, None, 0)
+        assert not it.held, verb
+        # Older cached projections may still carry held=True; a late pass remains a record.
+        it.held = True
+        verify = ev(seat="BUILD", event="verify", id=it.id, config="test", result="pass",
+                    sha="abc1234", level="L0", ts="2026-12-12T00:00:00Z")
+        model._fold([verify], w, False, None, 0, start=10)
+        assert not w.errors, w.errors
+        assert it.state == state and it.history[-1] == 10 and len(it.runs) == 1
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

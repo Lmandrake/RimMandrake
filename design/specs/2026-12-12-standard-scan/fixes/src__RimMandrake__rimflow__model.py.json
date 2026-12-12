@@ -23,6 +23,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_refused_true_reading_close_preserves_deaths",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "close-gate-duplicate-decider": {
+      "verdict": "fixed",
+      "sha": "3c6dac48ccf5c52948ce7249744c600749f9f9ea",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_close_fold_uses_the_same_refusals_as_the_cli",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {
