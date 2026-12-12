@@ -2922,7 +2922,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                                 "is on" % (CL.LEAN_HEAD, CL.MOD_BUILDS_ONLY)})
         elif facts.get("onboard") is not None:
             rows, launches = onboard_step(cfg, rows, launches, facts["onboard"],
-                                          facts.get("bundles_live") or {}, room)
+                                          facts.get("bundles_live") or {}, room, router_routes=facts.get("router_routes"))
     return rows, launches
 
 
@@ -2974,7 +2974,7 @@ def launch_kinds(cfg, state, now, items, ready, launches, room):
 
 
 
-def onboard_step(cfg, rows, launches, ob, live, room):
+def onboard_step(cfg, rows, launches, ob, live, room, router_routes=None):
     """Add eligible old tickets to their home's work bundle, or start that bundle with the old tickets.
     Eligibility and room are the existing old-home rules. The launch uses the ordinary work brief.
     The -onboard row records which old tickets could enter and which still wait."""
@@ -3018,6 +3018,9 @@ def onboard_step(cfg, rows, launches, ob, live, room):
             b["members"] += [i for i in mem if i not in b["members"]]
             lead["why"] = "%s; the same run takes %d old ticket(s) of %s" % (lead.get("why", ""), len(mem), s)
         else:
+            if router_routes is not None:
+                no[s] = "the router owns starts; this old home has no Claude lead this tick"
+                continue
             host, why = room(s)
             if host is None:
                 no[s] = "no room: %s" % why

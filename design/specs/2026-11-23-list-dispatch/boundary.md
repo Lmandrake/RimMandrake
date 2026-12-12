@@ -627,3 +627,5 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   usually writes the host's end first. Test: `src/RimMandrake/rimflow/selftest_list_remote_end_first_sight.py`.
 
 Later lists beside this page: `polish.md`.
+
+- **scan-onboard-obeys-router.** A bound router permits old tickets to attach to an existing Claude lead; an old home without a Claude lead starts no independent Claude bundle. Same-tick Gemini and Codex sends take no duplicate Claude run. Without router binding standalone onboarding remains available. Tested by `selftest_list_dispatch.py::t_scan_onboard_obeys_router`.
