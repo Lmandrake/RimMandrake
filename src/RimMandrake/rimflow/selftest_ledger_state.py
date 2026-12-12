@@ -638,21 +638,44 @@ def real_ledger(src, plant=False):
                 fh.writelines(lines[:k])
         same("real ledger cut back", "whole")
         same("real ledger, unchanged", "kept")
+        real = LI._fold_onto
+        plant_exercised = False
+
+        def wrong_fold(world, events, start, M, link=True):
+            nonlocal plant_exercised
+            if start and events:
+                plant_exercised = True
+            return real(world, events, 0, M, link)
+
         for step in range(3):
+            grew = False
             for f, data in full.items():
-                cur = open(f, "rb").read()
-                rest = data[len(cur):].splitlines(keepends=True)
+                with open(f, "rb") as fh:
+                    size = os.fstat(fh.fileno()).st_size
+                rest = data[size:].splitlines(keepends=True)
                 take = rest[:rnd.randint(0, len(rest))] if step < 2 else rest
-                with open(f, "ab") as fh:
-                    fh.writelines(take)
-            if plant:
-                real = LI._fold_onto
-                LI._fold_onto = lambda world, events, start, M, link=True: real(world, events, 0, M, link)
+                if take:
+                    with open(f, "ab") as fh:
+                        fh.writelines(take)
+                    grew = True
+            if plant and grew:
+                LI._fold_onto = wrong_fold
             try:
-                same("real ledger grown back, step %d" % (step + 1), "tail")
+                same("real ledger grown back, step %d" % (step + 1), "tail" if grew else "kept")
             finally:
-                if plant:
-                    LI._fold_onto = real
+                LI._fold_onto = real
+        if plant:
+            check(plant_exercised, "real ledger growth exercised the planted fold with a nonempty base and tail")
+
+
+def t_real_ledger_growth_with_unchanged_steps():
+    # One line can grow only one of the three steps. The other two must answer from the kept record.
+    with Ledger() as L:
+        write(L.base, [("events.jsonl", {
+            "event": "file", "id": "RIMMANDRAKE_FIX_FIXTURE_THING_A", "ts": _ts(1796000000),
+            "seat": "BENCH", "for": "BENCH", "title": "one filing", "kind": "fix",
+        })])
+        real_ledger(L.tmp)
 
 
 def main(argv=None):
@@ -675,7 +698,8 @@ def main(argv=None):
                t_a_union_of_clones_equals_read_ledger,
                t_the_state_folder_is_reaped,
                t_a_tail_update_writes_only_the_recent_record,
-               t_a_reader_that_does_not_use_the_kept_state_says_why):
+               t_a_reader_that_does_not_use_the_kept_state_says_why,
+               t_real_ledger_growth_with_unchanged_steps):
         print("--", fn.__name__[2:].replace("_", "-"))
         fn()
     if a.ledger:
