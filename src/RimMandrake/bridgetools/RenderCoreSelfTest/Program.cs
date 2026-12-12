@@ -24,6 +24,14 @@ namespace JawaBench.BridgeTools
 
     internal class Owner { public Owner Back; public int n = 7; }
 
+    internal class BaseState
+    {
+        private int state = 3;
+        private int ShockCount => state;
+    }
+
+    internal class DerivedState : BaseState { public int state = 7; }
+
     internal static class Program
     {
         static int n;
@@ -94,6 +102,13 @@ namespace JawaBench.BridgeTools
                 return Is(R(lays, 1000000, C.MaxDepth),
                           "[{seed=9, length=2.5} => [{Pts=[(10.50,20.25), (11.00,21.00)], Blocked=False, GroundFrom=1}]]");
             });
+            U("deep_reads_hidden_base_fields", () => Is(R(new DerivedState(), 12, 2),
+                "{state=7, JawaBench.BridgeTools.BaseState.state=3}"));
+            U("reads_private_base_property", () =>
+            {
+                var property = C.FindReadableProperty(typeof(DerivedState), "ShockCount");
+                return Is(property?.GetValue(new DerivedState())?.ToString(), "3");
+            });
             U("depth_bounds_the_walk", () =>
             {
                 var o = new Owner(); o.Back = o;
@@ -101,7 +116,7 @@ namespace JawaBench.BridgeTools
             });
             U("leaf_comes_first", () => Is(R(new Cell(3, 4), 12, C.MaxDepth), "(3, 0, 4)"));
             U("refuses_limit_below_one", () => C.Refusal(0, 1) != null && C.Refusal(1, 1) == null ? null : "limit 0 accepted or 1 refused");
-            U("refuses_depth_outside_bounds", () => C.Refusal(12, 0) != null && C.Refusal(12, C.MaxDepth + 1) != null && C.Refusal(12, C.MaxDepth) == null
+            U("refuses_depth_outside_bounds", () => C.Refusal(12, 0) != null && C.Refusal(12, 5) != null && C.Refusal(12, 4) == null
                 ? null : "depth 0 or past MaxDepth accepted, or MaxDepth refused");
             Console.WriteLine("U-count " + n);
             return 0;

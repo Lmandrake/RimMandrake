@@ -12,11 +12,15 @@ and every cut is said; (2) each planted fault (one rule broken in a copy of the 
 takes `limit` and `depth`, refuses them through the core's Refusal, renders through the core, and names every cut member in `cut`;
 comp_read and thing_read keep the default render. No game, no bridge. Without dotnet.exe it FAILS as UNMEASURED.
 Run: python3 src/RimMandrake/bridgetools/selftest_render_core.py [--no-plants]"""
+from contextlib import redirect_stdout
+from io import StringIO
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -24,7 +28,7 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORE = "JawaBenchRenderCore.cs"
 PROJ = os.path.join(HERE, "RenderCoreSelfTest", "RenderCoreSelfTest.csproj")
-N_UNITS = 12
+N_UNITS = 14
 
 # (planted fault: old -> new in the core, the unit that must go red)
 PLANTS = [
@@ -39,6 +43,10 @@ PLANTS = [
     ("if (v is IEnumerable en)", "if (v is IEnumerable en && (depth < 1 || maxDepth > 1))", None),   # equivalent: must stay green
     ("string l = leaf?.Invoke(v);\n            if (l != null) return l;", "string l = null;", "leaf_comes_first"),
     ("if (limit < 1) return", "if (limit < 0) return", "refuses_limit_below_one"),
+    ("internal const int MaxDepth = 4;", "internal const int MaxDepth = 5;", "refuses_depth_outside_bounds"),
+    ('string name = seen.Add(fi.Name) ? fi.Name : tt.FullName + "." + fi.Name;',
+     "if (!seen.Add(fi.Name)) continue; string name = fi.Name;", "deep_reads_hidden_base_fields"),
+    ("type = type.BaseType", "type = null", "reads_private_base_property"),
     ("depth > MaxDepth) return", "depth > MaxDepth + 1) return", "refuses_depth_outside_bounds"),
 ]
 
@@ -48,6 +56,7 @@ WIRING = [
     (r"int depth = 1\b", "takes depth, defaulting to the old one level"),
     (r"JawaBenchRenderCore\.Refusal\(limit, depth\)", "refuses a limit or depth through the core"),
     (r"ProbeRenderOwner\([^;]*limit, depth, cut\)", "renders each member through the core with the caller's limit and depth"),
+    (r"fi == null \? JawaBenchRenderCore\.FindReadableProperty\(ct, name\)", "looks up named properties through the component hierarchy"),
     (r"cut = cutMembers", "names every cut member in the reply"),
 ]
 
@@ -86,10 +95,12 @@ def units(core_text):
         # (measured 2026-11-27), so 180 s is far past any real run
         pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll], capture_output=True, text=True,
                                            cwd="/mnt/d/Luke/dev" if os.path.isdir("/mnt/d/Luke/dev") else None, timeout=180)
-    except (OSError, SystemExit) as e:
+    except (OSError, SystemExit, subprocess.TimeoutExpired) as e:
         raise Unmeasured("the harness could not be built or run: %s" % e)
     finally:
         shutil.rmtree(d, ignore_errors=True)
+    if pr.returncode:
+        raise Unmeasured("the harness exited %d: %s" % (pr.returncode, pr.stderr[-300:]))
     out = {}
     for ln in pr.stdout.splitlines():
         if ln.startswith("U ") and not ln.startswith("U-count"):
@@ -154,7 +165,8 @@ def t_a_whole_read_names_every_cut():
 
 
 def t_a_deep_read_reaches_the_fields_of_nested_objects():
-    return _units_green(["deep_reads_the_drawn_points", "depth_bounds_the_walk", "leaf_comes_first"])
+    return _units_green(["deep_reads_the_drawn_points", "deep_reads_hidden_base_fields",
+                         "depth_bounds_the_walk", "leaf_comes_first"])
 
 
 def t_a_limit_or_depth_out_of_bounds_is_refused():
@@ -165,7 +177,7 @@ def t_map_comp_read_renders_through_the_core():
     fails = wiring()
     for f in fails:
         print("FAIL " + f)
-    return not fails
+    return not fails and _units_green(["reads_private_base_property"])
 
 
 def plants_red():
@@ -180,29 +192,38 @@ def plants_red():
         try:
             got = units(core.replace(old, new, 1))
         except Unmeasured as e:
-            if unit is None:
-                print("FAIL the equivalent rewrite %r did not build or run: %s" % (new, e))
-                fails.append(new)
-            else:
-                print("ok   plant %r -> no build (%s): counted red" % (old, str(e)[:80]))
+            print("FAIL plant %r UNMEASURED: %s" % (new, e))
+            fails.append(new)
             continue
         if unit is None:
             red = [k for k, v in got.items() if v != "ok"]
             print(("ok   " if not red else "FAIL ") + "the equivalent rewrite %r keeps every unit green%s" % (new, "" if not red else ": " + ", ".join(red)))
             if red:
                 fails.append(new)
-        elif got.get(unit) == "ok":
-            print("FAIL plant %r -> %r left unit %s green" % (old, new, unit))
+        elif not got.get(unit, "").startswith("FAIL "):
+            print("FAIL plant %r -> %r did not produce a failure in unit %s" % (old, new, unit))
             fails.append(unit)
         else:
             print("ok   plant -> %s red" % unit)
     return not fails
 
 
+def t_a_plant_must_run_its_named_unit():
+    with patch(__name__ + ".PLANTS", [("before", "after", "target")]), patch(__name__ + ".read", return_value="before"):
+        with patch(__name__ + ".units", side_effect=Unmeasured("fixture staging failed")), redirect_stdout(StringIO()) as report:
+            unmeasured = plants_red()
+        with patch(__name__ + ".units", return_value={"target": "FAIL fixture assertion"}), redirect_stdout(StringIO()):
+            measured = plants_red()
+    if unmeasured or "UNMEASURED: fixture staging failed" not in report.getvalue() or not measured:
+        print("FAIL an unmeasured plant and an explicit unit failure were not distinguished")
+        return False
+    return True
+
+
 def main(argv):
     tests = [t_a_default_read_writes_what_it_wrote_before, t_a_whole_read_names_every_cut,
              t_a_deep_read_reaches_the_fields_of_nested_objects, t_a_limit_or_depth_out_of_bounds_is_refused,
-             t_map_comp_read_renders_through_the_core]
+             t_map_comp_read_renders_through_the_core, t_a_plant_must_run_its_named_unit]
     failed = 0
     for t in tests:
         try:

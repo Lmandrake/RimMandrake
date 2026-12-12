@@ -72,6 +72,16 @@ namespace JawaBench.BridgeTools
             return v.ToString();
         }
 
+        internal static PropertyInfo FindReadableProperty(Type type, string name)
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            for (; type != null; type = type.BaseType)
+                foreach (PropertyInfo property in type.GetProperties(flags))
+                    if (property.Name == name && property.CanRead && property.GetIndexParameters().Length == 0)
+                        return property;
+            return null;
+        }
+
         static bool OwnToString(Type t)
         {
             MethodInfo m = t.GetMethod("ToString", Type.EmptyTypes);
@@ -86,12 +96,12 @@ namespace JawaBench.BridgeTools
             for (Type tt = t; tt != null && tt != typeof(object) && tt != typeof(ValueType); tt = tt.BaseType)
                 foreach (FieldInfo fi in tt.GetFields(F))
                 {
-                    if (!seen.Add(fi.Name)) continue;
+                    string name = seen.Add(fi.Name) ? fi.Name : tt.FullName + "." + fi.Name;
                     if (sb.Length > 1) sb.Append(", ");
                     string text;
                     try { text = Render(fi.GetValue(v), depth + 1, limit, maxDepth, leaf, cut); }
                     catch (Exception e) { text = "ERR " + e.GetType().Name; }
-                    sb.Append(fi.Name).Append('=').Append(text);
+                    sb.Append(name).Append('=').Append(text);
                 }
             return sb.Append('}').ToString();
         }
