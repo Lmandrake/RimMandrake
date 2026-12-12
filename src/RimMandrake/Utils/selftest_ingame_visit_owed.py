@@ -362,8 +362,11 @@ def t_could_not_look_is_unmeasured():
 def t_alarm_crosses_and_reopens():
     rules = OW.load_rules()
     rd = dispatch()
-    check(OW.target_state({KEY: waited(rd, 30)}, rules).get(AID) is False,
+    at_limit = waited(rd, 30)
+    check(OW.target_state({KEY: at_limit}, rules).get(AID) is False,
           "alarm-crosses-and-reopens: 30 min is clear")
+    check(OW.target_state({KEY: dict(at_limit, v=31)}, rules).get(AID) is True,
+          "alarm-crosses-and-reopens: 31 min crosses the rule")
     points = {KEY: waited(rd, 60)}
     check(OW.target_state(points, rules).get(AID) is True, "alarm-crosses-and-reopens: 60 min crosses the rule")
     log = TMP / "conductor.md"
@@ -419,6 +422,10 @@ def t_visit_stuck_clock():
     rules = OW.load_rules()
     check(OW.target_state({STUCK: p}, rules).get(STUCK_AID) is True, "visit-stuck-clock: 20 h crosses the alarm line")
     check(OW.target_state({STUCK: dict(p, v=3.5)}, rules).get(STUCK_AID) is False, "visit-stuck-clock: 3.5 h is clear")
+    check(OW.target_state({STUCK: dict(p, v=4)}, rules).get(STUCK_AID) is False,
+          "visit-stuck-clock: 4 h is clear")
+    check(OW.target_state({STUCK: dict(p, v=4.01)}, rules).get(STUCK_AID) is True,
+          "visit-stuck-clock: 4.01 h crosses the alarm line")
     tg = next((t for t in rules["targets"] if t.get("key") == STUCK), {})
     check(tg.get("name") == "OPS_INGAME_VISIT_NO_PROGRESS" and tg.get("conductor_log"),
           "visit-stuck-clock: one fixed alarm name and a Conductor log line (%s)" % tg.get("name"))
