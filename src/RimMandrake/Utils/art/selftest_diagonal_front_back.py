@@ -93,9 +93,9 @@ def main() -> int:
             return R()
 
         res = D.draw(compact, t / "d", "Testfish", "A grey body.", runner=fake)
-        imgs = [c2[i + 1] for c2 in calls for i, a in enumerate(c2) if a == "--image"]
-        check("draw sends the kept side and its guide for each view", len(calls) == 2 and imgs[0] == str(compact)
-              and imgs[1].endswith("guide_south.png") and imgs[3].endswith("guide_north.png"), imgs)
+        imgs = [[cmd[i + 1] for i, arg in enumerate(cmd) if arg == "--image"] for cmd in calls]
+        expected = [[str(compact), str(t / "d" / f"guide_{view}.png")] for view in ("south", "north")]
+        check("draw sends the kept side and its guide for each view", imgs == expected, imgs)
         check("draw records each view", all(v["ok"] for v in res["views"].values())
               and (t / "d/r1/draw_north.json").is_file(), res["views"])
 

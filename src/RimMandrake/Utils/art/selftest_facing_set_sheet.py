@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageChops, ImageDraw  # noqa: E402
 
 import facing_set_sheet as FS  # noqa: E402
 
@@ -36,6 +36,21 @@ def magenta_px(png: Path) -> int:
     import numpy as np
     a = np.asarray(Image.open(png).convert("RGB")).astype(int)
     return int(((a[..., 0] > 235) & (a[..., 1] < 25) & (a[..., 2] > 235)).sum())
+
+
+def shows_no_canon_message(png):
+    phrase = "no canon in the library."
+    font = FS.f(24)
+    bounds = font.getbbox(phrase)
+    width, height = bounds[2] - bounds[0], bounds[3] - bounds[1]
+    expected = Image.new("RGB", (width, height), FS.BG[:3])
+    ImageDraw.Draw(expected).text((-bounds[0], -bounds[1]), phrase, font=font, fill=FS.COLOURS["red"])
+    with Image.open(png) as sheet:
+        x = 20 + bounds[0]
+        return any(
+            ImageChops.difference(expected, sheet.crop((x, y, x + width, y + height))).getbbox() is None
+            for y in range(sheet.height - height + 1)
+        )
 
 
 def fixture(root: Path):
@@ -97,6 +112,14 @@ def main():
         check("one_scale_per_sheet: every true-size row of a sheet has the same px per cell",
               len(ppcs) == 2 and len(set(ppcs)) == 1, ppcs)
 
+        opaque = Image.new("RGBA", (32, 32), MAGENTA + (255,))
+        facings = [(opaque, label, FS.COLOURS["text"]) for label in ("side view", "front view", "back view")]
+        scaled, ppc = FS.true_scale_row(facings, (8, 8), "Three full canvases")
+        magenta = dict((colour, count) for count, colour in scaled.getcolors(scaled.width * scaled.height)).get(
+            MAGENTA + (255,), 0)
+        check("true_size_shows_whole_canvases: all three 8-cell squares are fully visible",
+              magenta == 3 * (8 * ppc) ** 2, (magenta, ppc))
+
         named = spec_for("RM_NoSuchBeast", views, root / "named.png")
         named["rows"][0]["title"] = "Option A: turned steeply"
         cap = band(FS.build(named, canon_root=canon), "true_size").get("caption") or ""
@@ -113,6 +136,7 @@ def main():
             check("canon_row_says_no_canon: the row holds no picture", not b2.get("images"), b2.get("images"))
         check("no_canon_heading_names_no_source: an empty canon row does not claim Star Wars source pictures",
               (b2 or {}).get("heading") == "Canon", (b2 or {}).get("heading"))
+        check("canon_row_says_no_canon: the PNG renders the no-canon message", shows_no_canon_message(out2))
         n2 = magenta_px(out2)
         check("canon_row_says_no_canon: the PNG shows no canon picture", n2 == 0, f"magenta px={n2}")
 

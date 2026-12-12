@@ -128,13 +128,37 @@ def text_band(title, lines, colour="red"):
     return b.crop((0, 0, W, y + 10))
 
 
-def true_scale_row(items, ds, title, n_slots=None):
-    """human | each picture, at one ppc, the full canvas mapped onto the drawSize quad (as the engine draws it).
-    n_slots: the widest row of the sheet, so every true-size row of one sheet has the same px per cell."""
+def true_scale_label(t):
+    view = t.get("view") or ""
+    return VIEW_NAME.get(view, view).split(" (")[0] + (f" ({t['short']})" if t.get("short") else "")
+
+
+def true_scale_columns(dx, ppc, label_widths):
+    """Yield each sprite's left edge and the right edge of its sprite or label."""
+    x = max(round(1.25 * ppc), 80)
+    quad_width = max(1, round(dx * ppc))
+    step = round((max(dx, 1.0) + 0.25) * ppc)
+    for width in label_widths:
+        yield x, x + max(quad_width, width + 2)
+        x += max(step, width + 24)
+
+
+def true_scale_ppc(dx, rows):
+    """Use the actual column positions to find a common scale for every row."""
+    font = f(20, True)
+    widths = [[round(font.getlength(label)) for label in row] for row in rows]
+    for ppc in range(128, 0, -1):
+        if all(right <= W - 40 for row in widths for _, right in true_scale_columns(dx, ppc, row)):
+            return ppc
+    return 1
+
+
+def true_scale_row(items, ds, title, ppc=None):
+    """Human and each picture at one scale, mapping the full canvas to the drawSize quad."""
     dx, dy = ds
-    n = max(len(items), n_slots or 0)
-    cells_w = 1.0 + n * max(dx, 1.0) + 0.25 * n
-    ppc = max(int(min(128, (W - 40) / cells_w)), 8)
+    labels = [lab for _, lab, _ in items]
+    if ppc is None:
+        ppc = true_scale_ppc(dx, [labels])
     hum, hm, hoff = SP.human_sprite(ppc)
     qw, qh = max(1, round(dx * ppc)), max(1, round(dy * ppc))
     hum_h = hm + hoff
@@ -150,12 +174,12 @@ def true_scale_row(items, ds, title, n_slots=None):
     sc.alpha_composite(hum, (0, base - hum_h))
     d.rectangle([0, base, sc.width, sc.height], fill=(18, 16, 13, 255))
     d.text((2, base + 4), "human", font=f(20), fill=COLOURS["dim"])
-    x = max(round(1.25 * ppc), 80)
-    for im, lab, c in items:
+    font = f(20, True)
+    columns = true_scale_columns(dx, ppc, [round(font.getlength(lab)) for lab in labels])
+    for (im, lab, c), (x, _) in zip(items, columns):
         if im is not None:
             sc.alpha_composite(SP._premul_resize(im.convert("RGBA"), qw, qh), (x, base - qh))
-        d.text((x + 2, base + 4), lab, font=f(20, True), fill=c)
-        x += max(round((max(dx, 1.0) + 0.25) * ppc), round(d.textlength(lab, font=f(20, True))) + 24)
+        d.text((x + 2, base + 4), lab, font=font, fill=c)
     head = Image.new("RGBA", (W - 40, 40), BG)
     hd = ImageDraw.Draw(head)
     text = title + f"  ({ppc} px per cell)"
@@ -313,23 +337,25 @@ def build(spec, canon_root=None):
     facts["bands"].append(cfacts)
 
     side = 373
-    n_slots = max([len(r.get("tiles") or []) for r in spec.get("rows") or [] if r.get("true_size")] or [0])
-    for row in spec.get("rows") or []:
+    rows = spec.get("rows") or []
+    true_labels = [[true_scale_label(t) for t in row.get("tiles") or []] for row in rows if row.get("true_size")]
+    ppc = true_scale_ppc(ds[0], true_labels) if ds and true_labels else None
+    for row in rows:
         tiles, items = [], []
         for t in row.get("tiles") or []:
             p = t.get("path")
             im = Image.open(p) if p and Path(p).exists() else None
             label = VIEW_NAME.get(t.get("view"), t.get("view") or "")
             tiles.append(tile(im, side, side, label, t.get("tag") or "", col(t.get("colour"))))
-            items.append((im, label.split(" (")[0] + (f" ({t['short']})" if t.get("short") else ""), col(t.get("colour"))))
+            items.append((im, true_scale_label(t), col(t.get("colour"))))
         parts.append(band(row["title"], tiles))
         facts["bands"].append({"kind": "pictures", "title": row["title"],
                                "images": [t.get("path") for t in row.get("tiles") or []]})
         if row.get("true_size") and ds:
             caption = f"True size: {row['title'][:1].lower()}{row['title'][1:]}, beside a vanilla human"
-            r, ppc = true_scale_row(items, ds, caption, n_slots)
+            r, row_ppc = true_scale_row(items, ds, caption, ppc)
             parts.append(r)
-            facts["bands"].append({"kind": "true_size", "title": row["title"], "caption": caption, "ppc": ppc})
+            facts["bands"].append({"kind": "true_size", "title": row["title"], "caption": caption, "ppc": row_ppc})
 
     foot = Image.new("RGBA", (W, 70), BG)
     fd = ImageDraw.Draw(foot)
