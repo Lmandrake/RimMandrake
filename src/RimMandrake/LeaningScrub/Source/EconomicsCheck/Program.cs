@@ -19,8 +19,9 @@ class Program
             for(int days=120;days<=600;days++)
             foreach(double scale in new[]{1.0,.1/days,1.0/(days*60000.0)})
             {
-                var origin=RM_SmotherClaim.Begin(0,days,scale);
-                long boundary=(long)int.MaxValue-origin.ScheduledDuration;
+                int duration=days*60000;
+                int scheduled=(int)Math.Max(1,Math.Round(duration*scale));
+                long boundary=(long)int.MaxValue-scheduled;
                 for(int offset=-8;offset<=8;offset++)
                 {
                     long raw=boundary+offset;if(raw<0||raw>int.MaxValue)continue;
@@ -28,8 +29,8 @@ class Program
                     bool expected=offset<=0;
                     if(claim.Valid!=expected)worst=1;
                     Check(claim.Valid==expected,"engine clock validity due="+claim.Due+" limit="+int.MaxValue);
-                    Check(claim.Duration==origin.Duration&&claim.ScheduledDuration==origin.ScheduledDuration,"full owed duration/schedule not clipped at clock end");
-                    Check(claim.Due==raw+origin.ScheduledDuration,"diagnostic retains the attempted full due");
+                    Check(claim.Duration==duration&&claim.ScheduledDuration==scheduled,"full owed duration/schedule not clipped at clock end");
+                    Check(claim.Due==raw+scheduled,"diagnostic retains the attempted full due");
                     if(!expected)Check(claim.Remaining(int.MaxValue)==int.MaxValue,"invalid overflow never becomes payable");
                     int installed=0,consumed=0;
                     bool committed=RM_SmotherClaim.Commit(claim,false,c=>{installed++;Check(object.ReferenceEquals(c,claim),"commit installs the measured candidate without recomputation");},()=>consumed++);

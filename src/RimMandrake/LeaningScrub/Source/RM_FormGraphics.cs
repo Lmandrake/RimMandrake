@@ -29,7 +29,7 @@ namespace RimMandrake.LeaningScrub
         static RM_RoutineThornRoutes()
         {
             RM_RouteCellFilters.RegisterPawn("leaning-scrub-marked-thorns",
-                p => HasStand(p.Map) && RM_RouteSettings.enabled && p.Faction == Faction.OfPlayer && !p.Flying && !RM_ExpeditionRoute.Allowed(p),
+                p => RM_LeaningScrubSettings.modEnabled && HasStand(p.Map) && RM_RouteSettings.enabled && p.Faction == Faction.OfPlayer && !p.Flying && !RM_ExpeditionRoute.Allowed(p),
                 (p, map, cell) =>
                 {
                     if (!RM_EnvironmentalHazardsSettings.contactVenomEnabled

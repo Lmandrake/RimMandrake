@@ -39,6 +39,9 @@ class Program
         if(RM_FormVisualKernel.Variant("RM_QuenchVenomvine",true)!="b" || RM_FormVisualKernel.Variant("RM_QuenchVenomvine",false)!="d") worst++;
         if(RM_FormVisualKernel.Height("RM_TwitcherVenomvine",false)>=1f) worst++;
         bool removed;
+        if (RM_HealingKernel.Reduce(.5f, .125f, .125f, true, out removed) != .375f || removed) worst++;
+        if (RM_HealingKernel.Reduce(.25f, .125f, .125f, true, out removed) != 0f || !removed) worst++;
+        cases += 2;
         if(RM_HealingKernel.Reduce(.01f,.01f,.001f,false,out removed)!=.01f || removed) worst++;
         if(RM_HealingKernel.Refresh(500,250)!=500 || RM_HealingKernel.Refresh(1,60000)!=60000) worst++;
         int remaining=60000,remainder=249;

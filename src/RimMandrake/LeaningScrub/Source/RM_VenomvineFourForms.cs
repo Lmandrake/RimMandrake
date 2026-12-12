@@ -334,6 +334,7 @@ namespace RimMandrake.LeaningScrub
             foreach (IntVec3 c in map.AllCells)
             {
                 if (c.x < 30 || c.z < 30 || c.x > map.Size.x - 30 || c.z > map.Size.z - 30 || c.x % 7 != 0 || c.z % 7 != 0) continue;
+                if (c.GetPlant(map) != null || (c + IntVec3.East).GetPlant(map) != null) continue;
                 bool ok = true;
                 foreach (IntVec3 o in GenRadial.RadialCellsAround(c, 6f, true))
                 {
@@ -347,8 +348,7 @@ namespace RimMandrake.LeaningScrub
         private static Plant Stand(Map map, string defName, IntVec3 c, List<Thing> made)
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def == null) return null;
-            c.GetPlant(map)?.Destroy();
+            if (def == null || c.GetPlant(map) != null) return null;
             Plant p = (Plant)ThingMaker.MakeThing(def);
             p.Growth = 1f;
             GenSpawn.Spawn(p, c, map);

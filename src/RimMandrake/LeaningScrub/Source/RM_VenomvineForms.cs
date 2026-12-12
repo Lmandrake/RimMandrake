@@ -75,7 +75,7 @@ namespace RimMandrake.LeaningScrub
 
         public float Growth => parent is Plant plant ? plant.Growth : 1f;
 
-        public bool Armed => RM_FormsKernel.ThornsHurt(Growth, Props.minGrowth, false, true);
+        public bool Armed => parent.TryGetComp<RM_CompSmotherable>()?.Smothered != true && RM_FormsKernel.ThornsHurt(Growth, Props.minGrowth, false, true);
 
         public bool Spares(Pawn p)
         {
@@ -637,7 +637,7 @@ namespace RimMandrake.LeaningScrub
                 IntVec3 c = p.Position;
                 Plant plant = c.GetPlant(map);
                 RM_CompMarkedThorns thorns = plant?.GetComp<RM_CompMarkedThorns>();
-                if (thorns != null && RM_FormsKernel.ThornsHurt(thorns.Growth, thorns.Props.minGrowth, thorns.Spares(p), Due(nextThornTick, p, now)))
+                if (thorns != null && thorns.Armed && !thorns.Spares(p) && Due(nextThornTick, p, now))
                 {
                     RM_CompProperties_MarkedThorns pr = thorns.Props;
                     if (Scratch(p, pr.damageDef, pr.damageAmount, pr.armorPenetration, pr.bodyHeight, plant))

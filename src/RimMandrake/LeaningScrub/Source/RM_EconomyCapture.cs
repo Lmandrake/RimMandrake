@@ -75,7 +75,7 @@ namespace RimMandrake.LeaningScrub
   public bool Selects(Thing t)=>t!=null&&Core.Active&&Actors.Contains(t.ThingID);
   public void Event(string kind,string id,double amount,string owner=null,string reason=null)
   {
-   if(!Core.Active||Core.Failure!=null||amount==0&&kind!="transfer")return;
+   if(!Core.Active||Core.Failure!=null||(amount==0&&kind!="transfer"&&kind!="resource_owner"))return;
    int sequence=Core.Events.Count+1;
    Core.Append("{\"sequence\":"+sequence+",\"tick\":"+Find.TickManager.TicksGame+",\"kind\":"+Q(kind)+",\"id\":"+Q(id)
     +",\"amount\":"+N(amount)+",\"owner\":"+Q(owner)+",\"reason\":"+Q(reason)+"}");

@@ -683,8 +683,8 @@ namespace RimMandrake.LeaningScrub
                         scrubRuinsPerMap = Mathf.RoundToInt(list.Slider(scrubRuinsPerMap, 1f, 8f));
                     }
                     list.CheckboxLabeled("New Leaning Scrub maps have living camps", ref scrubCampsEnabled,
-                        "A camp of comb-row vaporator farmers and one of a scavenger clan, when those peoples exist in your "
-                        + "world and are not at war with you. They hold their camp and turn on you only if you make them "
+                        "A camp of a scavenger clan, when the clan exists in your world and is not at war with you. "
+                        + "They hold their camp and turn on you only if you make them "
                         + "enemies. Affects newly generated maps only.");
                     list.GapLine();
                 }

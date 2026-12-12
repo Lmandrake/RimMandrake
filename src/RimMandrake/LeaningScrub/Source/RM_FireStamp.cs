@@ -142,13 +142,13 @@ namespace RimMandrake.LeaningScrub
             }
         }
 
-        private List<Thing> OpenFires()
+        private List<Thing> OpenFires(List<Thing> fixture)
         {
             tmpFires.Clear();
             List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
             for (int i = 0; i < fires.Count; i++)
             {
-                if (IsOpenFire(fires[i]))
+                if ((fixture == null || fixture.Contains(fires[i])) && IsOpenFire(fires[i]))
                 {
                     tmpFires.Add(fires[i]);
                 }
@@ -157,9 +157,11 @@ namespace RimMandrake.LeaningScrub
         }
 
         /// <summary>The largest open-fire cluster at or above MinOpenFires, or Invalid.</summary>
-        public IntVec3 FindBlaze()
+        public IntVec3 FindBlaze() => FindBlaze(null);
+
+        private IntVec3 FindBlaze(List<Thing> fixture)
         {
-            List<Thing> open = OpenFires();
+            List<Thing> open = OpenFires(fixture);
             int[] xs = new int[open.Count], zs = new int[open.Count];
             for (int i = 0; i < open.Count; i++)
             {
@@ -171,16 +173,18 @@ namespace RimMandrake.LeaningScrub
         }
 
         /// <summary>Send every available stamper at the biggest blaze. Returns how many were sent.</summary>
-        public int ConvergePass(bool sendMessage)
+        public int ConvergePass(bool sendMessage) => ConvergePass(sendMessage, null);
+
+        internal int ConvergePass(bool sendMessage, List<Thing> fixture)
         {
             if (!RM_WindCalendar.On(RM_LeaningScrubSettings.fireStampEnabled))
             {
                 return 0;
             }
-            IntVec3 blaze = FindBlaze();
+            IntVec3 blaze = FindBlaze(fixture);
             if (!blaze.IsValid)
             {
-                lastBlaze = IntVec3.Invalid;
+                if (fixture == null) lastBlaze = IntVec3.Invalid;
                 return 0;
             }
             int sent = 0;
@@ -189,11 +193,11 @@ namespace RimMandrake.LeaningScrub
             for (int i = 0; i < pawns.Count; i++)
             {
                 Pawn p = pawns[i];
-                if (!Available(p))
+                if (!((fixture == null || fixture.Contains(p)) && Available(p)))
                 {
                     continue;
                 }
-                if (RM_FireWitnessAdapter.Pursue(p)) continue;
+                if (fixture == null && RM_FireWitnessAdapter.Pursue(p)) continue;
                 bool onGoto = p.CurJobDef == JobDefOf.Goto;
                 IntVec3 gotoCell = onGoto ? p.CurJob.targetA.Cell : IntVec3.Zero;
                 int action = RM_BlazeKernel.ConvergeAction(p.Position.x, p.Position.z, blaze.x, blaze.z, onGoto, gotoCell.x, gotoCell.z);
@@ -220,7 +224,7 @@ namespace RimMandrake.LeaningScrub
                 if (first == null) first = p;
             }
             bool newBlaze = RM_BlazeKernel.NewBlaze(lastBlaze.IsValid, lastBlaze.x, lastBlaze.z, blaze.x, blaze.z);
-            lastBlaze = blaze;
+            if (fixture == null) lastBlaze = blaze;
             if (sendMessage && newBlaze && first != null)
             {
                 Messages.Message("The " + first.def.label + " herd turns toward the fire.",
@@ -230,13 +234,15 @@ namespace RimMandrake.LeaningScrub
         }
 
         /// <summary>Every available stamper within StampRadius of open fire stamps it. Returns fires put out.</summary>
-        public int StampPass()
+        public int StampPass() => StampPass(null);
+
+        internal int StampPass(List<Thing> fixture)
         {
             if (!RM_WindCalendar.On(RM_LeaningScrubSettings.fireStampEnabled))
             {
                 return 0;
             }
-            List<Thing> open = new List<Thing>(OpenFires());
+            List<Thing> open = new List<Thing>(OpenFires(fixture));
             if (open.Count == 0)
             {
                 return 0;
@@ -245,19 +251,19 @@ namespace RimMandrake.LeaningScrub
             List<Pawn> pawns = new List<Pawn>(map.mapPawns.AllPawnsSpawned);
             for (int i = 0; i < pawns.Count; i++)
             {
-                Pawn s = pawns[i];
-                if (!Available(s))
+                Pawn p = pawns[i];
+                if (!((fixture == null || fixture.Contains(p)) && Available(p)))
                 {
                     continue;
                 }
                 for (int j = 0; j < open.Count; j++)
                 {
                     Thing fire = open[j];
-                    if (fire.Destroyed || !RM_BlazeKernel.Stamps(s.Position.x, s.Position.z, fire.Position.x, fire.Position.z))
+                    if (fire.Destroyed || !RM_BlazeKernel.Stamps(p.Position.x, p.Position.z, fire.Position.x, fire.Position.z))
                     {
                         continue;
                     }
-                    Stomp(s, fire);
+                    Stomp(p, fire);
                     put++;
                 }
             }
@@ -397,16 +403,16 @@ namespace RimMandrake.LeaningScrub
                 made.Add(far);
                 if (!far.Awake()) return "UNMEASURED: the spawned " + kind.defName + " is asleep";
                 Fires(map, spot, 2, made);
-                int sentSmall = comp.ConvergePass(sendMessage: false);
+                int sentSmall = comp.ConvergePass(sendMessage: false, fixture: made);
                 bool jobSmall = far.CurJobDef == JobDefOf.Goto;
                 Fires(map, spot + new IntVec3(0, 0, 1), 4, made);
-                int sentBig = comp.ConvergePass(sendMessage: false);
+                int sentBig = comp.ConvergePass(sendMessage: false, fixture: made);
                 bool goesToBlaze = far.CurJobDef == JobDefOf.Goto && far.CurJob.targetA.Cell.InHorDistOf(spot, 8f);
                 Pawn near = PawnGenerator.GeneratePawn(kind);
                 GenSpawn.Spawn(near, spot + new IntVec3(-2, 0, 0), map);
                 made.Add(near);
                 int before = map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count;
-                int put = comp.StampPass();
+                int put = comp.StampPass(fixture: made);
                 int after = map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count;
                 string st = string.Format("kind={0} small:sent={1}/goto={2} big:sent={3}/toBlaze={4} stamped={5} fires {6}->{7}",
                     kind.defName, sentSmall, jobSmall, sentBig, goesToBlaze, put, before, after);

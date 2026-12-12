@@ -171,6 +171,9 @@ namespace RimMandrake.LeaningScrub
             {
                 return;
             }
+            var station = tree.TryGetComp<RM_CompSweetlineStation>();
+            if (station == null) return;
+
             ThingDef woolDef = coat.Props.woolDef;
             List<int> stacks = new List<int>();
             RM_CoatKernel.Rub(coat.Props.woolAmount, Fullness(coat), RM_LeaningScrubSettings.sweetlineFeltShare, Rand.Value, Rand.Value,
@@ -182,7 +185,7 @@ namespace RimMandrake.LeaningScrub
                 GenPlace.TryPlaceThing(wool, tree.Position, tree.Map, ThingPlaceMode.Near);
             }
             SetFullness(coat, 0f);
-            tree.TryGetComp<RM_CompSweetlineStation>()?.Notify_Scratched(pawn, felted);
+            station.Notify_Scratched(pawn, felted);
             RM_SweetlineHealing.CompletedRub(pawn);
         }
 
