@@ -9969,3 +9969,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-11-run-speed-record/boundary.md` and `src/RimMandrake/Utils/boundary_pages.d/2026-12-11-run-speed-record.boundary.md.json` whole beside `run_speed.py`, `selftest_run_speed.py`, `work_disk.py`, `detached_helper.py`, and `measurements.md`. All 8 cited repo paths exist (`MISSING: []`). `boundary_check.py` covers 10 of 10 promises, and `code_review_status.py check run_speed.py` reads `CLEAN`. `selftest_run_speed.py` and `selftest_work_disk.py` both read `ALL PASS`. `style_door.py` reads `RESULT: GREEN`. The JSON registration matches the `{"page", "tests"}` schema of all 464 other entries in `boundary_pages.d`. Noted `tree_wait_max_s` omission and `publishes: 0` wording in `design/specs/2026-12-11-run-speed-record/polish.md`. Marked both clean at `9b1dfc982c4` (`RESULT: 1 left of 2476 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (2 clean records, 1 polish file, and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Fri Dec 11 17:12:30 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, in sync at `8f39bf61f2c`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2476 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets, both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218` present in `TerminalBiomes.md`), and Kind 5 def audit (136 unique mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then syncing and checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
