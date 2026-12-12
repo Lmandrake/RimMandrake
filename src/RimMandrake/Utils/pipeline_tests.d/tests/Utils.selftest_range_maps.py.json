@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_range_maps.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/range_maps.py",
+    "src/RimMandrake/Utils/range_map_driver.py",
+    "src/RimMandrake/Utils/scene_range.py",
+    "src/RimMandrake/Utils/range_live.py",
+    "src/RimMandrake/Utils/selftest_range_maps.py",
+    "src/RimMandrake/Utils/selftest_static_game_state.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeMapCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs",
+    "src/RimMandrake/bridgetools/selftest_range_map_core.py",
+    "src/RimMandrake/Utils/selftest_scene_range.py"
+  ]
+}

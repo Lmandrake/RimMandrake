@@ -1,6 +1,9 @@
 // Range environment pins. Python owns the range and its null comparison.
 // design/specs/2026-12-10-quiet-range/boundary.md
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using HarmonyLib;
@@ -15,8 +18,9 @@ namespace JawaBench.BridgeTools
         // Fault guard: a killed driver cannot leave pins forever.
         private static readonly TimeSpan RangeLease = TimeSpan.FromMinutes(10);
         private static Game rangeGame;
-        private static MapTemperature rangeTemperature;
-        private static bool rangeTimeOn, rangeTemperatureOn, rangePatched;
+        private static readonly Dictionary<MapTemperature,int> rangeTemperatures = new Dictionary<MapTemperature,int>();
+        private static int rangeTemperatureExceptMapId = -1;
+        private static bool rangeTimeOn, rangePatched;
         private static int rangeAbsolute;
         private static float rangeDegrees;
         private static DateTime rangeUntil;
@@ -38,11 +42,12 @@ namespace JawaBench.BridgeTools
         {
             try
             {
-                if (!RangeActive || !rangeTemperatureOn || !ReferenceEquals(rangeTemperature, __instance)) return true;
+                if (!RangeActive || !rangeTemperatures.TryGetValue(__instance,out int mapId)
+                    || !JawaBenchRangeMapCore.Held(mapId,rangeTemperatureExceptMapId)) return true;
                 __result = rangeDegrees;
                 return false;
             }
-            catch (Exception e) { rangeFault = e.ToString(); rangeTemperatureOn = false; return true; }
+            catch (Exception e) { rangeFault = e.ToString(); rangeTemperatures.Clear(); rangeTemperatureExceptMapId=-1; return true; }
         }
 
         [Tool("jawa/range_environment",
@@ -55,7 +60,8 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "arm: hold absolute date/time", DefaultValue = true)] bool time = true,
             [ToolParameter(Description = "arm: hold outdoor temperature", DefaultValue = true)] bool temperature = true,
             [ToolParameter(Description = "arm: outdoor temperature Celsius", DefaultValue = 21f)] float degrees = 21f,
-            [ToolParameter(Description = "Driver that owns the lease for arm or renew.", DefaultValue = null)] string driver = null)
+            [ToolParameter(Description = "Driver that owns the lease for arm or renew.", DefaultValue = null)] string driver = null,
+            [ToolParameter(Description = "Explicit loaded map uniqueIDs to protect; empty = current map only. A temperature disturbance releases only the current map. Absolute date remains one global game clock.", DefaultValue = null)] string mapIds = null)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
@@ -66,13 +72,23 @@ namespace JawaBench.BridgeTools
                     {
                         rangeGame = null;
                         rangeDriver = null;
-                        rangeTimeOn = rangeTemperatureOn = false;
+                        rangeTimeOn = false;
+                        rangeTemperatures.Clear();rangeTemperatureExceptMapId=-1;
                     }
                     else if (action == "arm")
                     {
                         if (Current.Game == null || Find.CurrentMap == null) return Fail("No current map.");
                         if (JawaBenchCompanionSafety.PolicyNow().DenyCampaignFamilies) return Fail("Range pins refuse a campaign.");
                         if (float.IsNaN(degrees) || float.IsInfinity(degrees)) return Fail("degrees must be finite.");
+                        List<Map> maps;
+                        try
+                        {
+                            maps=string.IsNullOrWhiteSpace(mapIds) ? new List<Map>{Find.CurrentMap} : JawaBenchRangeMapCore.Resolve(
+                                Find.Maps,mapIds.Split(new[]{',',';'},StringSplitOptions.RemoveEmptyEntries).Select(id=>id.Trim()),
+                                map=>map.uniqueID.ToString(CultureInfo.InvariantCulture),map=>map.uniqueID.ToString(CultureInfo.InvariantCulture));
+                            if(maps.Count==0)return Fail("Explicit range map scope is empty.");
+                        }
+                        catch(Exception error){return Fail("Explicit range map scope: "+error.Message);}
                         if (!rangePatched)
                         {
                             var harmony = new Harmony("JawaBench.quiet-range");
@@ -89,11 +105,12 @@ namespace JawaBench.BridgeTools
                         rangeFault = null;
                         rangeGame = Current.Game;
                         rangeDriver = driver;
-                        rangeTemperature = Find.CurrentMap.mapTemperature;
+                        rangeTemperatures.Clear();
+                        foreach(var map in maps)rangeTemperatures.Add(map.mapTemperature,map.uniqueID);
+                        rangeTemperatureExceptMapId=temperature ? -1 : Find.CurrentMap.uniqueID;
                         rangeDegrees = degrees;
                         rangeUntil = DateTime.UtcNow + RangeLease;
                         rangeTimeOn = time;
-                        rangeTemperatureOn = temperature;
                     }
                     else if (action == "renew")
                     {
@@ -105,7 +122,11 @@ namespace JawaBench.BridgeTools
                     }
                     else if (action != "read") return Fail("action must be arm, read, renew or release");
                     return new { success = rangeFault == null, fault = rangeFault, timePinned = RangeActive && rangeTimeOn,
-                        temperaturePinned = RangeActive && rangeTemperatureOn && ReferenceEquals(rangeTemperature, Find.CurrentMap?.mapTemperature),
+                        temperaturePinned = RangeActive && Find.CurrentMap!=null && rangeTemperatures.ContainsKey(Find.CurrentMap.mapTemperature)
+                            && JawaBenchRangeMapCore.Held(Find.CurrentMap.uniqueID,rangeTemperatureExceptMapId),
+                        mapIds = rangeTemperatures.Values.ToArray(),
+                        temperaturePinnedMapIds = RangeActive ? rangeTemperatures.Values.Where(id=>JawaBenchRangeMapCore.Held(id,rangeTemperatureExceptMapId)).ToArray() : Array.Empty<int>(),
+                        timeScope = "global",
                         absoluteTick = rangeAbsolute,
                         outdoorTemperature = rangeDegrees, expiresUtc = rangeUntil.ToString("O") };
                 }

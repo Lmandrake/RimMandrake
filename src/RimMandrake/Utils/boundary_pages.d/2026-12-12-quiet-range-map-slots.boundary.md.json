@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-quiet-range-map-slots/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_range_maps.py"
+}

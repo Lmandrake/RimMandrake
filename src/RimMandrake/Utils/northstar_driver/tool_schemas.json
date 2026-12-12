@@ -377,10 +377,12 @@
     "driver",
     "gate",
     "mapId",
+    "mapIds",
     "minutes",
     "name",
     "sinceSeq",
-    "spec"
+    "spec",
+    "weatherExceptMapId"
    ],
    "required": [],
    "source": "csharp"
@@ -2644,6 +2646,7 @@
     "action",
     "degrees",
     "driver",
+    "mapIds",
     "temperature",
     "time"
    ],

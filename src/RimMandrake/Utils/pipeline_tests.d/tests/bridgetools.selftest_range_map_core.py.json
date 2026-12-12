@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_range_map_core.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/bridgetools/selftest_range_map_core.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeMapCore.cs"
+  ]
+}

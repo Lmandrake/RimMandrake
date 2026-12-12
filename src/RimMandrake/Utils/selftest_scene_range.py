@@ -701,7 +701,9 @@ class RangeTests(unittest.TestCase):
                 if tool == 'jawa/list_pawns':
                     return {'success': True, 'pawns': [{'id': 'Active', 'x': 12, 'z': 12}, {'id': 'Other', 'x': 99, 'z': 99}]}
                 self.armed = json.loads(args['spec'])
-                return {'success': True, 'armed': True}
+                return {'success': True, 'armed': True, 'controls': [
+                    {'name':'needs_hold','status':'HELD' if self.armed.get('holdNeeds') else 'OFF'},
+                    {'name':'weather','status':'EXCEPTED' if self.armed.get('except')=='weather' else 'HELD'}]}
         session = Session()
         specification = spec()
         scene = dict(specification['scenes'][0], reads_needs=True)
@@ -1078,12 +1080,13 @@ class RangeTests(unittest.TestCase):
             root = Path(tmp)
             utils = root / 'src' / 'RimMandrake' / 'Utils'
             utils.mkdir(parents=True)
-            for name in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py',
+            for name in ('scene_range.py', 'range_live.py', 'range_maps.py', 'range_map_driver.py', 'scene.py', 'scene_names.py', 'scene_world.py',
                          'stage_map.py', 'scene_stations.py'):
                 (utils / name).write_text('#', encoding='utf-8')
             tools = root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools'
             tools.mkdir(parents=True)
-            for name in ('JawaBenchRangeTools.cs', 'JawaBenchSocietyTools.cs', 'JawaBenchMapTools.cs'):
+            for name in ('JawaBenchRangeTools.cs', 'JawaBenchSocietyTools.cs', 'JawaBenchMapTools.cs',
+                         'JawaBenchMapInfoTools.cs','JawaBenchCalmProfile.cs','JawaBenchRangeMapCore.cs'):
                 (tools / name).write_text('//', encoding='utf-8')
             defs = {}
             for folder, pid in (('Example', 'mandrake.rm.example'), ('Needed', 'mandrake.rm.needed'),

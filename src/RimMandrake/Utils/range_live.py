@@ -20,6 +20,8 @@ import time
 from pathlib import Path
 
 import scene_range as R
+import range_maps as M
+from range_map_driver import MapSlotsMixin
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -85,15 +87,20 @@ def input_hash(root, mod, spec):
         paths.update(Path(p) for p in imports[0])
         if imports[2]:
             raise R.RangeFault('scene imports unread: ' + '; '.join(imports[2]))
-    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
+    paths.update(HERE / p for p in ('scene_range.py', 'range_live.py', 'range_maps.py', 'range_map_driver.py', 'scene.py', 'scene_names.py', 'scene_world.py', 'stage_map.py', 'scene_stations.py'))
     paths.add(root / 'src' / 'RimMandrake' / 'bridgetools' / 'JawaBench.BridgeTools' / 'JawaBenchRangeTools.cs')
     paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSocietyTools.cs')
     paths.add(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchMapTools.cs')
+    paths.update(root / 'src/RimMandrake/bridgetools/JawaBench.BridgeTools' / name for name in
+                 ('JawaBenchMapInfoTools.cs','JawaBenchCalmProfile.cs','JawaBenchRangeMapCore.cs'))
     if mod == 'Ignition':
         paths.add(root / 'src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py')
     # Stable logical names, so two clones read the same fingerprint.
     import hashlib
     h = hashlib.sha256()
+    if spec.get('maps'):
+        try:h.update(json.dumps(M.configuration(spec),sort_keys=True,separators=(',',':')).encode())
+        except ValueError as ex:raise R.RangeFault(str(ex)) from ex
     for path in sorted(paths):
         h.update(path.relative_to(root).as_posix().encode())
         h.update(path.read_bytes())
@@ -191,15 +198,15 @@ def summary_path(root, mod):
 def gate_summary(record):
     """The fields live-gate reads, small enough to commit: the full record (up to 9 MB) stays on the game's machine."""
     keep = ('schema', 'mod', 'fingerprint', 'state', 'at', 'written', 'game', 'command', 'rehearsal_speed',
-            'selected_scene', 'why')
+            'selected_scene', 'why','time_scope')
     out = {k: record[k] for k in keep if k in record}
     if isinstance(record.get('loaded_mods'), dict):
         out['loaded_mods'] = {'hash': record['loaded_mods'].get('hash')}
     if isinstance(record.get('saved'), dict):
-        out['saved'] = {k: record['saved'][k] for k in ('save', 'confirmed', 'sha256', 'defs', 'path') if k in record['saved']}
+        out['saved'] = {k: record['saved'][k] for k in ('save', 'confirmed', 'sha256', 'defs', 'path','maps','time_scope') if k in record['saved']}
     for k in ('null', 'null_before_save', 'null_before_first_scene', 'null_after_final_load'):
         if isinstance(record.get(k), dict):
-            out[k] = {'state': record[k].get('state')}
+            out[k] = {field:record[k][field] for field in ('state','map_ids') if field in record[k]}
     scenes = {}
     for name, row in (record.get('scenes') or {}).items():
         row = row if isinstance(row, dict) else {}
@@ -207,7 +214,7 @@ def gate_summary(record):
         readings = {bar: {'value': r.get('value'), 'evidence': str(r.get('evidence') or '')[:200]}  # cut-ok: gate summary
                     for bar, r in (row.get('readings') or {}).items() if isinstance(r, dict)}
         scenes[name] = {k: v for k, v in (('state', row.get('state')), ('wall_seconds', row.get('wall_seconds')),
-                                          ('null_after_load', {'state': (row.get('null_after_load') or {}).get('state')}),
+                                          ('null_after_load', {key:value for key,value in (row.get('null_after_load') or {}).items() if key in ('state','map_ids')}),
                                           ('readings', readings)) if v is not None}
     out['scenes'] = scenes
     return out
@@ -313,7 +320,7 @@ def _new_log_rows(old, new):
     return list(new)
 
 
-class LibraryDriver:
+class _SingleMapDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal"):
         self.s, self.spec = session, spec
         self.rehearsal_speed = rehearsal_speed
@@ -432,8 +439,8 @@ class LibraryDriver:
             held = [p for p in ps if not (x < p['x'] < x+w-1 and z < p['z'] < z+h-1)]
         spec['holdNeeds'] = ','.join(str(p['id']) for p in held)
         calm = self.call('jawa/calm_profile', action='arm', driver=self.s.id, spec=json.dumps(spec))
-        if calm.get('success') is not True:
-            raise R.RangeFault('calm profile unread')
+        try:M.verify_calm(calm,bool(held),'weather' not in disturbances)
+        except ValueError as ex:raise R.RangeFault(str(ex)) from ex
 
     def _pin_renewal_deadline(self, status):
         from datetime import datetime
@@ -669,6 +676,10 @@ class LibraryDriver:
                 self.call('jawa/calm_profile', action='leave', driver=self.s.id)
 
 
+class LibraryDriver(MapSlotsMixin,_SingleMapDriver):
+    """Keep the original one-map path; opt into explicit saved map slots."""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('verb', choices=['rehearse', 'visit', 'check', 'unrun', 'plant-fire'])
@@ -744,9 +755,9 @@ def main(argv=None):
             raise R.RangeFault('saved range is stale or absent; rehearse before visiting')
         if fresh:
             import stage_map
-            bays = R.layout(spec['scenes'])
-            size = max(max(b['rect'][0] + b['rect'][2] + b['firebreak'],
-                           b['rect'][1] + b['rect'][3] + b['firebreak']) for b in bays) + R.FIREBREAK
+            bays = M.layout(spec)
+            size = max(max(slot['size']) for slot in spec['maps']) if spec.get('maps') else max(
+                max(b['rect'][0]+b['rect'][2]+b['firebreak'],b['rect'][1]+b['rect'][3]+b['firebreak']) for b in bays)+R.FIREBREAK
             if not empty_stage_reusable(args.game, empty_save, size) and stage_map.outer(
                     ['make', args.game, '--kind', 'settlement', '--size', str(size), '--save', empty_save]):
                 raise R.RangeFault('the empty stage map could not be made')
@@ -767,7 +778,7 @@ def main(argv=None):
                     out = R.visit(driver, spec, current, previous, args.scene)
                 elif args.verb == 'plant-fire':
                     R.prepare(driver, spec, None, current)
-                    bay = R.layout(spec['scenes'])[0]['rect']
+                    bay = M.layout(spec)[0]['rect']
                     driver.call('jawa/map_fire', action='start', rect='%d,%d,1,1' % (bay[0]+2, bay[1]+2), fireSize=1.0)
                     out = R.null_run(driver, spec['null_ticks'])
                 elif selected is not None:

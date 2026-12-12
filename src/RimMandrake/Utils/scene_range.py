@@ -4,6 +4,7 @@ import json
 import os
 import time
 from pathlib import Path
+import range_maps as M
 
 FIREBREAK = 8  # bare stone wider than vanilla's short fire-spread reach; destructive bays get two rings between them
 DISTURBS = {'fire', 'smoke', 'wind', 'weather', 'time', 'temperature', 'explosion', 'liquid', 'none'}
@@ -33,6 +34,10 @@ def validate(spec):
         if 'interferers' not in scene:
             raise RangeFault('each scene declares its interferers')
         interferers(scene['interferers'], dict(fires=[], hostiles=[], downed=[], errors=[], weather='Clear'))
+    try:
+        M.declarations(spec)
+        if spec.get('maps'):M.layout(spec)
+    except ValueError as ex:raise RangeFault(str(ex)) from ex
     return spec
 
 
@@ -135,16 +140,22 @@ def fingerprint(paths, facts):
 def null_run(driver, ticks):
     before = driver.snapshot()
     driver.advance(ticks)
-    return dict(null_reading(before, driver.snapshot()), ticks=ticks)
+    after=driver.snapshot();reading=dict(null_reading(before,after),ticks=ticks)
+    if 'maps' in before:
+        ids=lambda snap:{name:row['identity']['mapId'] for name,row in snap.get('maps',{}).items()}
+        reading['map_ids']=ids(before)
+        if ids(before)!=ids(after):reading.update(state='SITE',interferers=reading['interferers']+['original map scope changed during null'])
+    return reading
 
 
 def prepare(driver, spec, previous, current):
     validate(spec)
     if not previous or previous.get('fingerprint') != current or not previous.get('saved', {}).get('confirmed'):
-        driver.build(layout(spec['scenes']))
+        driver.build(M.layout(spec))
     else:
         if hasattr(driver, 'loaded_defs'):
             driver.loaded_defs = previous['saved'].get('defs')
+        if spec.get('maps'):driver.restore_maps(previous['saved'].get('maps'),previous.get('staged'))
         driver.load(previous['save'])
     # No clear=true after a load: a reload-triggered front must remain visible to the null run.
     driver.quiet()
@@ -159,6 +170,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={},
                   save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
+    if spec.get('maps'):record['time_scope']='global'
     if scene_name is not None:
         if scene_name not in {row['name'] for row in spec['scenes']}:
             raise RangeFault('unknown range scene: ' + scene_name)
@@ -167,11 +179,12 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             record['save'] += '_DIAGNOSTIC'
     try:
         record['null'] = prepare(driver, spec, previous, current)
-        bays = {b['name']: b for b in layout(spec['scenes'])}
+        bays = {b['name']: b for b in M.layout(spec)}
         staged, stage_times = {}, {}
         reusable = previous and previous.get('fingerprint') == current and previous.get('staged') and previous.get('saved', {}).get('confirmed')
         for scene in spec['scenes']:
             started = time.monotonic()
+            if spec.get('maps'):driver.quiet(scene)
             require_clear(scene['interferers'], driver.snapshot())
             staged[scene['name']] = previous['staged'][scene['name']] if reusable else driver.stage(scene, bays[scene['name']])
             # The quiet profile holds the needs of the pawns its arm saw: hold this bay's new cast through the later stages.
@@ -232,6 +245,17 @@ def record_reading(record, spec, current):
         why.append('range fingerprint is stale; rebuild and rehearse')
     if record.get('saved', {}).get('confirmed') is not True:
         why.append('no confirmed range save')
+    if spec.get('maps'):
+        try:
+            maps=M.records(spec,record.get('saved',{}).get('maps'))
+            all_ids={name:row['mapId'] for name,row in maps.items()}
+            primary={slot['name']:all_ids[slot['name']] for slot in spec['maps']}
+            for key in ('null','null_before_save','null_before_first_scene','null_after_final_load'):
+                if record.get(key,{}).get('map_ids')!=(primary if key=='null' else all_ids):why.append(key+': no null over every original map slot')
+            for scene in spec['scenes']:
+                if record.get('scenes',{}).get(scene['name'],{}).get('null_after_load',{}).get('map_ids')!=all_ids:
+                    why.append(scene['name']+': post-load null missed original map slots')
+        except (ValueError,TypeError,KeyError) as ex:why.append('saved original map slots unread: '+str(ex))
     if record.get('null', {}).get('state') != 'PASS' or record.get('null_before_save', {}).get('state') != 'PASS':
         why.append('no clean null run before staging and saving')
     if record.get('null_before_first_scene', {}).get('state') != 'PASS':
@@ -284,6 +308,8 @@ def visit(driver, spec, current, record, scene_name=None):
     if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
         raise RangeFault('unknown range scene: ' + scene_name)
     out = dict(state='COMPLETE', fingerprint=current, scenes={})
+    if spec.get('maps'):out['time_scope']='global'
+    if spec.get('maps'):driver.restore_maps(record['saved']['maps'],record.get('staged'))
     null = restore_range(driver, record['save'], spec['null_ticks'])
     for scene in spec['scenes']:
         if scene_name and scene['name'] != scene_name:

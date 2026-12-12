@@ -1,0 +1,47 @@
+{
+  "paths": [
+    "src/RimMandrake/Utils/range_maps.py",
+    "src/RimMandrake/Utils/range_map_driver.py",
+    "src/RimMandrake/Utils/scene_range.py",
+    "src/RimMandrake/Utils/range_live.py",
+    "src/RimMandrake/Utils/selftest_range_maps.py",
+    "src/RimMandrake/Utils/selftest_scene_range.py",
+    "src/RimMandrake/Utils/selftest_static_game_state.py",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeMapCore.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs",
+    "src/RimMandrake/bridgetools/selftest_range_map_core.py",
+    "design/specs/2026-12-12-quiet-range-map-slots/boundary.md",
+    "design/specs/2026-12-12-quiet-range-map-slots/manifest.json",
+    "src/RimMandrake/Utils/boundary_pages.d/2026-12-12-quiet-range-map-slots.boundary.md.json",
+    "src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_range_maps.py.json",
+    "src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_range_map_core.py.json"
+  ],
+  "adapter_followup_paths": [
+    "src/RimMandrake/LeaningScrub/weather_plain_range.py",
+    "src/RimMandrake/LeaningScrub/selftest_weather_plain_range.py",
+    "src/RimMandrake/LeaningScrub/weather_plain_ranges.md"
+  ],
+  "evidence": {
+    "boundary": "design/specs/2026-12-12-quiet-range-map-slots/boundary.md",
+    "promises": 4,
+    "native_cases": 2148,
+    "legacy_range_tests": 55,
+    "static_checks": 171,
+    "calm_checks": 11,
+    "calm_fault_plants": 24,
+    "companion_source_hash": "f5d7edf3f29a5ffd",
+    "native_compile": "ArchSmall1.7 real references, Windows.NET10 SDK; zero warnings/errors; no deployment"
+  },
+  "outside_outputs": [
+    "/mnt/d/ClaudeWork/rimmandrake/build/JawaBench/BUILD_SOURCE.json",
+    "/mnt/d/ClaudeWork/rimmandrake/build/JawaBench/src/RimMandrake/bridgetools/artifacts/BridgeTools/JawaBench/JawaBench.BridgeTools.dll",
+    "/mnt/d/ClaudeWork/rimmandrake/build/CalmProfileSelfTest/BUILD_SOURCE.json",
+    "/mnt/d/ClaudeWork/rimmandrake/build/selftest_calm_profile.log"
+  ],
+  "notes": [
+    "No game/bridge/deploy/canonical-regeneration/publication/reader used.",
+    "Additional native SDK intermediate caches remain under the normal JawaBench/CalmProfileSelfTest build directories; temporary generic selector projects were removed.",
+    "Root owns publication, fresh read and mod table/red certificates."
+  ]
+}

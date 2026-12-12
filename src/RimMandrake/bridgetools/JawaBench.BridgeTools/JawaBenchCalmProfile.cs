@@ -37,6 +37,9 @@ namespace JawaBench.BridgeTools
         private static HashSet<string> _keepDefs = new HashSet<string>(), _keepIds = new HashSet<string>();
         private static readonly Dictionary<string, long> _gateSeen = new Dictionary<string, long>();
         private static readonly List<KeyValuePair<Need, float>> _needs = new List<KeyValuePair<Need, float>>();
+        private static List<Map> _scopeMaps = new List<Map>();
+        private static List<int> _scopeMapIds = new List<int>();
+        private static int _weatherExceptMapId = -1;
         private static string _weatherWant;
         internal static string RearmPolicy;
         private static bool _weatherOff;
@@ -52,10 +55,21 @@ namespace JawaBench.BridgeTools
         private static bool Campaign() => JawaBenchCompanionSafety.PolicyNow().DenyCampaignFamilies;
 
         // ------------------------------------------------------------------ arm (main thread)
-        internal static string Arm(P.Profile p, Map map)
+        internal static string Arm(P.Profile p, Map map, string mapIds = null, int weatherExceptMapId = -1)
         {
             var hook = JawaBenchCalm.EnsurePatched();
             if (hook != null) return "REFUSED: the frame hook that ends the lease is not on (" + hook + "): nothing was armed";
+            List<Map> scope;
+            try
+            {
+                var ids=JawaBenchCalmCore.ParseNames(mapIds,null,out _);
+                scope=string.IsNullOrWhiteSpace(mapIds) ? new List<Map>{map} : JawaBenchRangeMapCore.Resolve(
+                    Find.Maps,ids,m=>m.uniqueID.ToString(CultureInfo.InvariantCulture),m=>m.uniqueID.ToString(CultureInfo.InvariantCulture));
+                if(scope.Count==0 || weatherExceptMapId>=0 && !scope.Any(m=>m.uniqueID==weatherExceptMapId))
+                    return "REFUSED: empty map scope or weather exception outside its explicit maps";
+            }
+            catch(Exception error){return "REFUSED: explicit calm map scope: "+error.Message;}
+            _scopeMaps=scope;_scopeMapIds=scope.Select(m=>m.uniqueID).ToList();_weatherExceptMapId=weatherExceptMapId;
             double minutes = p.Minutes;
             PrepareKeeps(p);
             var why = S.Arm(p, Current.Game, Campaign(), Now, (c, r) => Apply(c, r, map, p, minutes));
@@ -73,6 +87,12 @@ namespace JawaBench.BridgeTools
             if (JawaBenchCompanionSafety.LoadedSave(out _) == null) return;
             var map = Find.CurrentMap;
             if (map == null) return;
+            try
+            {
+                _scopeMaps=JawaBenchRangeMapCore.Resolve(Find.Maps,_scopeMapIds.Select(id=>id.ToString(CultureInfo.InvariantCulture)),
+                    m=>m.uniqueID.ToString(CultureInfo.InvariantCulture),m=>m.uniqueID.ToString(CultureInfo.InvariantCulture));
+            }
+            catch(Exception error){LastFault="original calm map scope missing after load: "+error.Message;return;}
             string pw, pd;
             RearmPolicy = JawaBenchCompanionSafety.Effective(out pw, out pd) + ": " + pw;
             var p = S.P;
@@ -95,7 +115,7 @@ namespace JawaBench.BridgeTools
         private static void Watch(Map map)
         {
             MapId = map.uniqueID;
-            _known = new HashSet<int>(map.mapPawns.AllPawnsSpawned.Select(x => x.thingIDNumber));
+            _known = new HashSet<int>(_scopeMaps.SelectMany(m=>m.mapPawns.AllPawnsSpawned).Select(x => x.thingIDNumber));
             Placed = 0;
             _weatherOff = false;
             _gateSeen.Clear();
@@ -115,7 +135,7 @@ namespace JawaBench.BridgeTools
                 case P.MentalGate: return Gate(r, c.Name, K.Mental, p.AllowMental);
                 case P.Queue: return Queue(r);
                 case P.Wild: return Wild(r, minutes);
-                case P.Weather: return Weather(r, map, p.Weather);
+                case P.Weather: return WeatherScope(r, p.Weather);
                 case P.Letters: return Letters(r, map);
                 case P.NeedsHold: return Needs(r, map, p.HoldNeeds);
                 case P.ClearSite: return p.Clear ? ClearSite(r, map) : P.Applied.NotOn("clear=false: nothing is removed");
@@ -175,6 +195,20 @@ namespace JawaBench.BridgeTools
             return AW.WildHolds(out why) ? P.Applied.Ok("blocked", () => AW.WildSkipped - skipped0) : P.Applied.Fail(why);
         }
 
+        private static P.Applied WeatherScope(P.Record r, string weather)
+        {
+            int held=0;
+            foreach(var map in _scopeMaps)
+            {
+                if(!JawaBenchRangeMapCore.Held(map.uniqueID,_weatherExceptMapId))continue;
+                var result=Weather(r,map,weather);
+                if(result.Error!=null || !result.ReadBack)return P.Applied.Fail(result.Error ?? result.Detail);
+                held++;
+            }
+            return held>0 ? P.Applied.Ok("weather held on "+held+" explicit maps")
+                : P.Applied.NotOn("the active map owns its weather disturbance");
+        }
+
         private static P.Applied Weather(P.Record r, Map map, string weather)
         {
             var want = DefDatabase<WeatherDef>.GetNamedSilentFail(weather ?? "Clear");
@@ -222,14 +256,14 @@ namespace JawaBench.BridgeTools
             string unknown;
             var ids = JawaBenchCalmCore.ParseNames(pawns, null, out unknown);
             if (ids.Count == 0) return P.Applied.NotOn("holdNeeds names no pawn");
-            var found = new List<Pawn>();
-            foreach (var id in ids)
+            List<Pawn> found;
+            try
             {
-                var pawn = map.mapPawns.AllPawnsSpawned.FirstOrDefault(x => x.ThingID == id || x.thingIDNumber.ToString(CultureInfo.InvariantCulture) == id);
-                if (pawn == null) return P.Applied.Fail("holdNeeds: no pawn '" + id + "' on map " + map.uniqueID);
-                if (pawn.needs == null) return P.Applied.Fail("holdNeeds: pawn " + id + " has no needs");
-                found.Add(pawn);
+                found=JawaBenchRangeMapCore.Resolve(Find.Maps.SelectMany(m=>m.mapPawns.AllPawnsSpawned),ids,
+                    pawn=>pawn.ThingID,pawn=>pawn.thingIDNumber.ToString(CultureInfo.InvariantCulture));
             }
+            catch(Exception error){return P.Applied.Fail("holdNeeds: "+error.Message);}
+            foreach(var pawn in found)if(pawn.needs==null)return P.Applied.Fail("holdNeeds: pawn "+pawn.ThingID+" has no needs");
             _needs.Clear();
             foreach (var pawn in found) foreach (var n in pawn.needs.AllNeeds) _needs.Add(new KeyValuePair<Need, float>(n, n.CurLevel));
             r.AddNeedsHold(string.Join(", ", ids.ToArray()), () => { _needs.Clear(); return null; }, () => _needs.Count == 0 ? "not held" : "held");
@@ -304,11 +338,14 @@ namespace JawaBench.BridgeTools
         private static void WatchWeather()
         {
             if (_weatherWant == null || !S.State.TryGetValue(P.Weather, out var st) || (st.Status != P.Held && st.Status != P.Unproven)) return;
-            var map = Find.Maps.FirstOrDefault(m => m.uniqueID == MapId);
-            if (map == null) return;
-            var now = map.weatherManager.curWeather?.defName;
-            bool off = now != _weatherWant;
-            if (off && !_weatherOff) S.B.Add(P.Environment, "weather", Tick(), "the weather is " + now + " (forced " + (map.weatherDecider.ForcedWeather?.defName ?? "none") + "), not " + _weatherWant);
+            bool off=false;
+            foreach(var map in _scopeMaps.Where(m=>JawaBenchRangeMapCore.Held(m.uniqueID,_weatherExceptMapId)))
+            {
+                var now=map.weatherManager.curWeather?.defName;
+                if(now==_weatherWant)continue;
+                off=true;
+                if(!_weatherOff)S.B.Add(P.Environment,"weather",Tick(),"map "+map.uniqueID+" weather is "+now+", not "+_weatherWant);
+            }
             _weatherOff = off;
         }
 
@@ -318,7 +355,7 @@ namespace JawaBench.BridgeTools
         {
             try
             {
-                if (!S.Armed || !ReferenceEquals(S.Game, Current.Game) || !runOriginal || respawningAfterLoad || pawn == null || map == null || map.uniqueID != MapId) return;
+                if (!S.Armed || !ReferenceEquals(S.Game, Current.Game) || !runOriginal || respawningAfterLoad || pawn == null || map == null || !_scopeMapIds.Contains(map.uniqueID)) return;
                 if (!_known.Add(pawn.thingIDNumber) || Kept(pawn)) return;
                 if (new StackTrace(2, false).ToString().IndexOf("DoSingleTick", StringComparison.Ordinal) >= 0)
                     S.B.Add(P.Environment, "arrival", Tick(), pawn.ThingID + " " + (pawn.kindDef?.defName ?? pawn.def?.defName) + " (" + (pawn.Faction?.def?.defName ?? "no faction") + ") at " + pawn.Position.x + "," + pawn.Position.z);
@@ -334,6 +371,7 @@ namespace JawaBench.BridgeTools
             {
                 ["action"] = action, ["armed"] = S.Armed, ["awaitingGame"] = S.AwaitingGame,
                 ["profile"] = S.P?.Id, ["driver"] = S.P?.Driver, ["mapId"] = MapId,
+                ["mapIds"] = _scopeMapIds.ToArray(), ["weatherExceptMapId"] = _weatherExceptMapId,
                 ["controls"] = S.P == null ? new List<object>() : S.P.Controls.Select(c =>
                 {
                     P.ControlState st;
@@ -411,7 +449,9 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "except: incident | quest | mental", DefaultValue = null)] string gate = null,
             [ToolParameter(Description = "except: the one event (incident def, quest root def, mental state def) let through once", DefaultValue = null)] string name = null,
             [ToolParameter(Description = "arm: map uniqueID, -1 = current map", DefaultValue = -1)] int mapId = -1,
-            [ToolParameter(Description = "read: breach rows with seq above this", DefaultValue = 0L)] long sinceSeq = 0)
+            [ToolParameter(Description = "read: breach rows with seq above this", DefaultValue = 0L)] long sinceSeq = 0,
+            [ToolParameter(Description = "arm: explicit loaded map uniqueIDs for weather/arrival scope; empty = current map only", DefaultValue = null)] string mapIds = null,
+            [ToolParameter(Description = "arm: one scoped map whose scene owns weather; -1 = weather held on all scoped maps", DefaultValue = -1)] int weatherExceptMapId = -1)
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
@@ -441,7 +481,7 @@ namespace JawaBench.BridgeTools
                     string err;
                     var map = NorthstarMap(mapId, out err);
                     if (map == null) return Done("REFUSED: " + err);
-                    return Done(JawaBenchCalmProfile.Arm(p, map));
+                    return Done(JawaBenchCalmProfile.Arm(p, map, mapIds, weatherExceptMapId));
                 }
                 if (!S.Armed && !(S.AwaitingGame && a == "leave")) return Done("REFUSED: no calm profile is armed");
                 if (a == "renew")
