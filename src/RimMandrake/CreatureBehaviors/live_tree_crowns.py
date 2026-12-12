@@ -91,6 +91,13 @@ def main():
         if not g0.get("present"):
             print("COULD NOT LOOK: no shade grid: %s" % json.dumps(g0)[:300])
             return 2
+        defs = s.call("jawa/get_defs", defs="ThingDef/" + a.tree, fields="label") or {}
+        label = next((row.get("label") for row in defs.get("defs") or []
+                      if row.get("found") and row.get("defName") == a.tree), None)
+        if not label:
+            print("COULD NOT LOOK: no in-game label for %s: %s" % (a.tree, json.dumps(defs)[:240]))
+            return 2
+        expected_cause = label + " canopy"
         site = None
         for tok in a.cell.split(";"):
             cx, cz = (int(v) for v in tok.split(","))
@@ -142,8 +149,9 @@ def main():
             return 2
         for c in inside[:150]:
             row = cells.get(c) or {}
-            if (row.get("canopy") or 0) < 0.99 or "canopy" not in str(row.get("cause")):
-                fails.append("disc cell %s: canopy %s cause %s" % (c, row.get("canopy"), row.get("cause")))
+            if (row.get("canopy") or 0) < 0.99 or row.get("cause") != expected_cause:
+                fails.append("disc cell %s: canopy %s cause %r, expected %r" % (
+                    c, row.get("canopy"), row.get("cause"), expected_cause))
         if mirror and (cells.get(mirror) or {}).get("canopy"):
             fails.append("up-sun cell %s is shaded by the crown: %s" % (mirror, cells.get(mirror)))
         print("before felling: %d of %d disc cells wrong" % (len(fails), len(inside[:150])), flush=True)

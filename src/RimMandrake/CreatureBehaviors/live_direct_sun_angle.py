@@ -15,8 +15,9 @@ design/specs/2026-11-26-direct-sun/boundary.md). Three rows, each Kind A (determ
     opportunity  the map reads sunHeatActive true with E > 0, weather is forced Clear, and the staged square is open
                  ground (no shade, no cause) before staging.
     success      every biome's E, offset, cell exposures, colonist offsets and lee length equal the first biome's (to
-                 0.01); the open cell's exposure is above the roofed and tented cells'; the lee is as long as the model
-                 says for E (RM_SunHeatMath.ShadowLengthPerHeight(E) x the wall's cast height, +-1 cell).
+                 0.01); each offset matches the configured zenith times sin(E) to 0.01 C; the open cell's exposure
+                 is above the roofed and tented cells'; the lee matches the model for E (ShadowLengthPerHeight(E)
+                 x the wall's cast height, +-1 cell).
   L1b air heat is a thermometer reading
     claim        on the Forge, the outdoor temperature with RM_ForgeAirHeat on and off differs by the condition's
                  temperatureOffset (+-0.5 C; read just before the condition's hourly sync and 120 ticks after it, the
@@ -335,6 +336,15 @@ def main():
             out["planet"] = gv
             if not (str(gv.get("Loaded")).lower() == "true" and str(gv.get("FixedSun")).lower() == "true"):
                 raise CouldNotLook("the world has no fixed sun (RM_PlanetSunGeometry %s): load tier direct_sun_fixed" % gv)
+            settings = call(s, "jawa/mod_settings_fields",
+                            typeName="RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings",
+                            fields="directSunZenithC")
+            try:
+                zenith = fnum((settings.get("values") or {}).get("directSunZenithC"))
+            except (TypeError, ValueError):
+                zenith = math.nan
+            if not math.isfinite(zenith):
+                raise CouldNotLook("cannot read directSunZenithC: %s" % json.dumps(settings)[:200])
             for b in biomes:
                 mi = regenerate(s, b)
                 conditions = hold_sky_clear(s, b)
@@ -345,6 +355,7 @@ def main():
                         b, g.get("sunHeatActive"), sg.get("sunElevationDegrees")))
                 site = find_site(s, (mi["sizeX"], mi["sizeZ"]))
                 rd = stage_and_read(s, site, (sg.get("shadowDirX") or 0.0, sg.get("shadowDirZ") or 0.0), sg["sunElevationDegrees"])
+                rd["zenithC"] = zenith
                 rd["tile"] = mi.get("tile")
                 rd["conditions"] = conditions
                 if (call(s, "jawa/weather_get").get("weather") or {}).get("current") != "Clear":
@@ -422,6 +433,13 @@ def same_numbers_row(biomes, wall_height):
             if v is None or w is None or abs(float(v) - float(w)) > TOL:
                 fails.append("%s %s = %s, %s = %s" % (k, names[0], v, n, w))
     for n, rd in biomes.items():
+        e, offset, zenith = rd["E"], rd["offsetC"], rd.get("zenithC")
+        if zenith is None:
+            return {"verdict": "UNMEASURED", "why": "%s: no configured zenith offset read" % n}
+        if e is not None and offset is not None:
+            expected = zenith * math.sin(math.radians(min(90.0, e)))
+            if not math.isclose(offset, expected, rel_tol=0.0, abs_tol=TOL):
+                fails.append("%s: offset %.2f C, zenith × sin(E) gives %.2f C" % (n, offset, expected))
         ex = rd["exposure"]
         if not (ex["open"] is not None and ex["roof"] is not None and ex["tent"] is not None
                 and ex["open"] > ex["roof"] and ex["open"] > ex["tent"]):

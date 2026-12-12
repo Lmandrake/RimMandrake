@@ -25,6 +25,7 @@ sys.path[:0] = [os.path.join(R, "src", "RimMandrake", "Utils"), os.path.join(R, 
 import scene_empty_game as SE  # noqa: E402
 import live_direct_sun_scenes as M  # noqa: E402
 import live_direct_sun_angle as A  # noqa: E402
+import live_tree_crowns as C  # noqa: E402
 from suite import TestContext  # noqa: E402
 
 BREAK = ""
@@ -398,30 +399,90 @@ MUT = {
 }
 
 
+def shared_wrong_sun_offset_fails():
+    reading = {
+        "E": 32.02, "zenithC": 55.0, "offsetC": 29.16, "leeCells": 2, "shadowLengthPerHeight": 1.6,
+        "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.15},
+        "pawnOffsetC": {"open": 29.16, "roof": 0.0, "tent": 4.37, "parasol": 7.29},
+    }
+    biomes = {name: dict(reading) for name in ("RM_LongShade", "RM_Pyrelands", "RM_TheForge")}
+    row = A.same_numbers_row(biomes, 1.0)
+    assert row["verdict"] == "PASS", row
+    for reading in biomes.values():
+        reading["offsetC"] = 30.16
+    row = A.same_numbers_row(biomes, 1.0)
+    assert row["verdict"] == "FAIL", "all three biomes agreed on the wrong offset: %s" % row
+
+
+def wrong_canopy_species_fails():
+    class Grove:
+        def __init__(self, cause):
+            self.cause = cause
+            self.planted = False
+
+        def call(self, tool, **kw):
+            if tool == "jawa/get_defs":
+                assert kw["defs"] == "ThingDef/Plant_TreePine", kw
+                return {"success": True, "defs": [
+                    {"defName": "Plant_TreePine", "found": True, "label": "pine tree"}
+                ]}
+            if tool == "jawa/set_plants":
+                self.planted = not kw["ops"].startswith("CLEAR:")
+                return {"success": True, "planted": int(self.planted)}
+            if tool == "jawa/safe_advance":
+                return {"executed": kw["ticks"]}
+            if tool == "jawa/shadegrid_read":
+                cells = []
+                for coord in filter(None, kw["cells"].split(";")):
+                    x, z = map(int, coord.split(","))
+                    shaded = self.planted and (x, z) == (60, 60)
+                    cells.append({"x": x, "z": z, "shade": int(shaded), "canopy": int(shaded),
+                                  "cause": self.cause if shaded else None})
+                return {"present": True, "shadeGrid": {"isDirectional": False, "shadowDirX": 0}, "cells": cells}
+            raise AssertionError(tool)
+
+    for cause, expected in (("pine tree canopy", 0), ("oak canopy", 1)):
+        output = io.StringIO()
+        with patch("northstar_driver.session.FastSession", return_value=contextlib.nullcontext(Grove(cause))), patch.object(
+            sys, "argv", ["live_tree_crowns.py", "--cell", "60,60"]
+        ), contextlib.redirect_stdout(output):
+            rc = C.main()
+        assert rc == expected, output.getvalue()
+
+
 def advance_keeps_map():
     """A.advance puts the current map back when an advance moves the view (visit 1, Steve2 2026-12-11: a 4200-tick
     weather settle on a fresh E 14 map handed the view to the earlier E 35 map, and the scene read the wrong sun)."""
     class Moving:
-        cur, moved, sets = 8, False, []
+        def __init__(self):
+            self.cur = 8
+            self.sets = []
+            self.advances = []
+
         def call(self, tool, **kw):
             if tool == 'jawa/map_info': return {'success': True, 'mapId': self.cur}
             if tool == 'jawa/safe_advance':
-                if not self.moved: self.cur, self.moved = 7, True
-                return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
+                self.advances.append((self.cur, kw['ticks']))
+                if len(self.advances) == 1:
+                    self.cur = 7
+                    return {'success': True, 'executed': 60, 'state': 'stopped'}
+                return {'success': True, 'executed': kw['ticks'], 'state': 'done'}
             if tool == 'jawa/set_current_map': self.sets.append(kw.get('mapId')); self.cur = kw['mapId']; return {'success': True}
             return {'success': True}
     s = Moving()
     with contextlib.redirect_stdout(io.StringIO()):
         A.advance(s, 4200)
+    assert s.advances == [(8, 4200), (8, 4140)], "advances ran on these maps: %s" % s.advances
     assert s.cur == 8 and s.sets == [8], "the advance left the view on map %s (set_current_map calls %s)" % (s.cur, s.sets)
 
 
 def main():
     bad = []
-    try:
-        advance_keeps_map()
-    except AssertionError as e:
-        bad.append("advance that moves the map: %s" % e)
+    for check in (advance_keeps_map, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
+        try:
+            check()
+        except AssertionError as e:
+            bad.append("%s: %s" % (check.__name__, e))
     base = run(Fake)
     cover = "scene_cover_at_two_heights"
     required = {"start_small_list_and_fixed_sun", "cover_high_sun", "foil_parasol_row_off", "cover_low_sun"}
