@@ -1492,6 +1492,232 @@
           ]
         }
       }
+    },
+    "sc_vine_contact": {
+      "bars": [
+        "vine_hazard",
+        "vine_contact"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
+      "states": {
+        "loaded_forms": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "crossing_bands": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "residence": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "settings_controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "nonlethal": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_walking": {
+      "bars": [
+        "walking"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "onset_one": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "trim": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "onset_two": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "connected_smother": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "protected_controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_weeper": {
+      "bars": [
+        "weeper"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "pools": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "budget": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "saved": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reloaded": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "cleaned_at_cap": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "hazards_text": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
     }
   }
 }

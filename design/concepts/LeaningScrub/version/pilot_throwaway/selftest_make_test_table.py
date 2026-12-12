@@ -71,6 +71,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_ecology_checks.py",
             "selftest_six_checks.py",
             "selftest_thorns_checks.py",
+            "selftest_vines_checks.py",
         ):
             (mod / name).touch()
 
@@ -133,6 +134,13 @@ def t_table_build_records_offline_scene_runs():
                                   for kind in thorns_kinds))
         for kind in thorns_kinds:
             scenes.append({'id':'sc_'+kind,'entry_point':f'{thorns.relative_to(root)}::scene_{kind}',
+                           'requirement':['live_observer']})
+        vines = mod / 'validation_vines.py'
+        vines_kinds=('vine_contact','walking','weeper')
+        vines.write_text(''.join(f'def scene_{kind}(t=None): raise RuntimeError("live reader executed")\n'
+                                  for kind in vines_kinds))
+        for kind in vines_kinds:
+            scenes.append({'id':'sc_'+kind,'entry_point':f'{vines.relative_to(root)}::scene_{kind}',
                            'requirement':['live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
@@ -222,6 +230,26 @@ def t_table_build_records_offline_scene_runs():
         thorns_offline=table['tests']['T_THORNS_CHECKS']
         assert thorns_reads.issubset(thorns_offline['reads']),thorns_offline
         assert thorns_offline['runs_today']['ran'] is True and thorns_offline['runs_today']['rc']==0,thorns_offline
+        vines_reads={
+            'src/RimMandrake/LeaningScrub/check_vines.py',
+            'src/RimMandrake/LeaningScrub/validation_vines.py',
+            'src/RimMandrake/EnvironmentalHazards/Source/MapComponent_ContactVenom.cs',
+            'src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_BodySizeBarrier.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_VenomvineForms.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_VenomvineFourForms.cs',
+            'design/concepts/LeaningScrub/scenes.json',
+            'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+            'src/RimMandrake/rimflow/judge_beside.py',
+        }
+        for kind in vines_kinds:
+            test=table['tests']['sc_'+kind]
+            assert test['command']==f'python3 src/RimMandrake/LeaningScrub/validation_vines.py scene_{kind}',test
+            assert test['kind']=='live_minimal' and test['entry_exists'] is True,test
+            assert test['runs_today']['ran'] is False,test
+            assert vines_reads.issubset(test['reads']),test
+        vines_offline=table['tests']['T_VINES_CHECKS']
+        assert vines_reads.issubset(vines_offline['reads']),vines_offline
+        assert vines_offline['runs_today']['ran'] is True and vines_offline['runs_today']['rc']==0,vines_offline
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"

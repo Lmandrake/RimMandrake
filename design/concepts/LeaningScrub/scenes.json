@@ -589,8 +589,8 @@
         "vine_contact"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_vine_contact",
-      "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_vines.py::scene_vine_contact",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
         "Loaded per-form lanes: Thicket, Dripping, Twitcher, Hollow, Crown, Rearing, Walking, Hoard, Quench, Sworn, Shedding, Strangler, Weeper, dormant Sleeper, awakened Sleeper and Lure. Resolve actual defNames/comps after inheritance/patching; record every effective free/thread/block threshold and contact component, explicitly absent where appropriate. Bodies 0.79, 0.8, 1.0, 1.5 and 1.51 run per form, plus just-below/at/above any different effective form threshold; young/mature/smothered and marked/immune eligibility are finite grouped arms."
@@ -616,10 +616,11 @@
       "exercises": [
         "vine_hazard"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Offline-built captured-observation reader; collect original game evidence in the gated whole-version live pass. Schema and exact commands: version/evidence/vines/live.md.",
+      "live_kind": "B"
     },
     {
       "id": "sc_dripping",
@@ -801,8 +802,8 @@
         "walking"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_walking",
-      "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_vines.py::scene_walking",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
         "Connected mature stand, downwind natural/developed matrix, cap budget, unconnected control."
@@ -823,10 +824,11 @@
       "exercises": [
         "walking"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Offline-built captured-observation reader; collect original game evidence in the gated whole-version live pass. Schema and exact commands: version/evidence/vines/live.md.",
+      "live_kind": "B"
     },
     {
       "id": "sc_hoard",
@@ -1009,8 +1011,8 @@
         "weeper"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_weeper",
-      "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_vines.py::scene_weeper",
+      "entry_point_item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
         "Mature stand, known pools/pollution, enabled pollution and shared hazard baseline."
@@ -1031,10 +1033,11 @@
       "exercises": [
         "weeper"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Offline-built captured-observation reader; collect original game evidence in the gated whole-version live pass. Schema and exact commands: version/evidence/vines/live.md.",
+      "live_kind": "B"
     },
     {
       "id": "sc_sleeper",
