@@ -1,0 +1,19 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_FOURTEEN_BARS_LEFT",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+  "red_first": {
+    "rc": 1,
+    "reading": "worst=3 missing instruments; limit=0; cases=3",
+    "cause": "check_thorns.py did not exist"
+  },
+  "green": {
+    "rc": 0,
+    "tests": 11,
+    "generated_regions": 243,
+    "omitted_fields": 941,
+    "behavior_challenges": 34,
+    "dense_boundary_cases": 67
+  },
+  "live": "not run: whole-version build and Blind challenge incomplete; no unavailable-game assertion",
+  "interpretation": "Synthetic records prove observation predicates, packet provenance and entry wiring only; no product acceptance."
+}

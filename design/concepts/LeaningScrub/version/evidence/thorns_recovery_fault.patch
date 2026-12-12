@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/check_thorns.py
++++ b/src/RimMandrake/LeaningScrub/check_thorns.py
+@@ -91,7 +91,7 @@
+              hit['damage_def']=='RM_VenomvineScratch','unattributed lash damage')
+         need(close(hit['amount'],8*a['damage_factor']),'wrong lash amount')
+     ready=first['tick']+duration
+-    need(ready<=second['tick'] and second['tick']-ready<=30,'recovery did not bound the next observed opportunity')
++    need(second['tick']-ready<=30,'recovery did not bound the next observed opportunity')
+     need(a['saved_ready']==a['loaded_ready']==ready and a['ready_after']==second['tick']+duration,
+          'saved/reloaded recovery clock changed')
+     need(type(a['reload_tick']) is int and first['tick']<a['reload_tick']<ready,'reload outside spent interval')

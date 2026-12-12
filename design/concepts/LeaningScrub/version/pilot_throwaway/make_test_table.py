@@ -87,7 +87,24 @@ SIX_CHECKS_READS = [LS + '/' + name for name in (
     'design/concepts/LeaningScrub/version/evidence/six_checks/live.md',
     'src/RimMandrake/rimflow/judge_beside.py']
 
+THORNS_READS = [LS + '/' + name for name in (
+    'check_thorns.py', 'validation_thorns.py',
+    'Source/RM_TwitcherLash.cs', 'Source/Kernel/RM_FormsKernel.cs',
+    'Source/RM_ScrubDens.cs', 'Source/RM_LeaningScrubMod.cs',
+    'Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml',
+    'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml',
+    'Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml',
+    'Defs/JobDefs/RM_ScrubDens.xml')] + [
+    'design/concepts/LeaningScrub/scenes.json',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+    'design/concepts/LeaningScrub/version/evidence/thorns_live.md',
+    'design/concepts/LeaningScrub/version/evidence/thorns_range.md',
+    'src/RimMandrake/rimflow/judge_beside.py',
+    'src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs',
+    'src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs']
+
 SCENE_READS = {
+    **{sid: THORNS_READS for sid in ('sc_twitcher', 'sc_thornhold_quill', 'sc_thornhold_den')},
     **{sid: SIX_CHECKS_READS for sid in (
         "sc_sworn", "sc_tree_shed", "sc_tree_scratch", "sc_tree_healing", "sc_tree_traces", "sc_tanglefuzz")},
     **{sid: ECOLOGY_READS for sid in (
@@ -112,6 +129,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ('T_THORNS_CHECKS', LS + '/selftest_thorns_checks.py', 'Twitcher and Thornhold observation instruments'),
     ("T_SIX_CHECKS", LS + "/selftest_six_checks.py", "Sworn, Sweetline shed/scratch/healing/traces and Tanglefuzz observation instruments"),
     ("T_ECOLOGY_CHECKS", LS + "/selftest_ecology_checks.py", "strangler, landmark, felt bank and surrik observation instruments"),
     ("T_STALL_FORMS_CHECKS", LS + "/selftest_stall_forms_checks.py", "assigned Stall, Sleeper and Smother observation instruments"),
@@ -135,6 +153,8 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_THORNS_CHECKS':
+        T[tid]['reads'] += THORNS_READS + ['design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py']
     if tid == 'T_SIX_CHECKS':
         T[tid]['reads'] += SIX_CHECKS_READS
     if tid == 'T_ECOLOGY_CHECKS':
@@ -219,7 +239,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py", LS + "/validation_six.py") else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py", LS + "/validation_six.py", LS + "/validation_thorns.py") else "bridge: %s %s" % (f, entry),
                   why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),

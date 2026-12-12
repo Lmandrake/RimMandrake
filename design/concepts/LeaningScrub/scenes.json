@@ -664,7 +664,7 @@
         "twitcher"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_twitcher",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_thorns.py::scene_twitcher",
       "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -685,10 +685,12 @@
       "exercises": [
         "twitcher"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation reader built offline; original observations and sealed live-game look required by version/evidence/thorns_live.md.",
+      "live_kind": "B",
+      "stages_raid": false
     },
     {
       "id": "sc_hollow",
@@ -1581,7 +1583,7 @@
         "thornhold_quill"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_thornhold_quill",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_thorns.py::scene_thornhold_quill",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1604,10 +1606,12 @@
       "exercises": [
         "thornhold_quills"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation reader built offline; original observations and sealed live-game look required by version/evidence/thorns_live.md.",
+      "live_kind": "B",
+      "stages_raid": false
     },
     {
       "id": "sc_thornhold_den",
@@ -1616,7 +1620,7 @@
         "thornhold_den"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_thornhold_den",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_thorns.py::scene_thornhold_den",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1639,10 +1643,12 @@
       "exercises": [
         "thornhold_den_stand"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation reader built offline; original observations and sealed live-game look required by version/evidence/thorns_live.md.",
+      "live_kind": "B",
+      "stages_raid": false
     },
     {
       "id": "sc_surrik",
