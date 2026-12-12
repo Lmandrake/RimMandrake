@@ -23,12 +23,13 @@ def panel(items, ppc, title):
     pics = [(t, im.convert("RGBA").resize((max(1, round(w * ppc)), max(1, round(h * ppc))), Image.LANCZOS))
             for t, im, w, h in items]
     height = max([hum.height] + [p.height for _, p in pics]) + 30
-    widths = [hum.width] + [max(p.width, 60 if ppc < 64 else 150) for _, p in pics]
+    caption = S.font(11)
+    widths = [max(hum.width, round(caption.getlength("colonist"))+8)] + [max(p.width, round(caption.getlength(t))+8) for t, p in pics]
     out = S.ground(sum(widths) + 14 * (len(widths) + 1), height)
     d = ImageDraw.Draw(out)
     x = 14
     for (t, p), w in zip([("colonist", hum)] + pics, widths):
-        d.text((x, 4), t[:max(4, int(w / 6.5))], fill=(255, 240, 200), font=S.font(11))
+        d.text((x, 4), t, fill=(255, 240, 200), font=caption)
         out.alpha_composite(p, (x, height - p.height - 4))
         x += w + 14
     return S.board([("%s, %d px a cell" % (title, ppc), out)])
@@ -80,10 +81,46 @@ def boards(show):
 def main(argv):
     show = Path(argv[0])
     (show / "img").mkdir(parents=True, exist_ok=True)
-    for name, im in boards(show).items():
+    pictures = round_two_boards(show) if "--round-two" in argv else boards(show)
+    for name, im in pictures.items():
         im.save(show / "img" / ("scale_%s.png" % name))
         print(name, im.size)
     return 0
+
+
+def round_two_boards(show):
+    """The revised scene pictures at their source px/cell; padding never changes scale."""
+    import fountain_options as F
+    import monitor_options as M
+    f = Path(show) / "fountain"
+    fw = (F.ROUND_TWO_BOUNDS[2]-F.ROUND_TWO_BOUNDS[0])/256
+    fh = (F.ROUND_TWO_BOUNDS[3]-F.ROUND_TWO_BOUNDS[1])/256
+    fountains = []
+    for design, title in (("A", "tiered bowl"), ("B", "spout pillar"), ("C", "cairn spring")):
+        items = [(state.replace("_", " "), Image.open(f / ("fountain_R2_design%s_%s.png" % (design, state))), fw, fh)
+                 for state in ("trickle", "half", "full", "very_high", "wind", "strong_wind")]
+        fountains.append(both(items, title + ": same cell scale in every state"))
+    ppc = S.PIT_SCENE_PX_PER_CELL
+    pits, scenes = [], []
+    for look in S.LOOKS:
+        scene = S.pit_round_two(True, look)
+        pit = scene.crop((204, S.PIT_PIPE_Y-76, 412, S.PIT_PIPE_Y+47))
+        pits.append((look + " rough entries", pit, pit.width/ppc, pit.height/ppc))
+        scenes.append((look + " collars and crossing", scene, scene.width/ppc, scene.height/ppc))
+    ends = []
+    for i, look in enumerate(S.LOOKS):
+        # Same diameter as the actual scene pipe, not an arbitrary fit of the raw art-sheet quadrant.
+        piece, _ = S.piece_of(S.quad(S.render("fwlook_pipe_descent_A"), i), round(ppc*.102))
+        tile = Image.new("RGBA", (ppc, ppc))
+        tile.alpha_composite(piece, ((ppc-piece.width)//2, (ppc-piece.height)//2))
+        ends.append((look, tile, 1, 1))
+    return {
+        "fountain": S.stack(fountains),
+        "monitor": both([(look, M.console(i), 1, 1) for i, look in enumerate(S.LOOKS)], "one-cell control panels, all four styles"),
+        "pit_sleeves": both(pits, "pit crossing, 196 source px/cell"),
+        "pit_end": S.stack([both(ends, "accepted collars, one-cell draw quads"),
+                            both(scenes, "same scene scale; crossing below collar entry")]),
+    }
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+{
+  "fountain": {
+    "bounds": [
+      -24,
+      -180,
+      420,
+      380
+    ],
+    "pixels_per_cell": 768,
+    "dry_quad_cells": [
+      1,
+      1.5
+    ],
+    "source": "RM_Fountains.xml drawSize; fountain_options.py fixed canvas bounds"
+  },
+  "monitor": {
+    "canvas_px": [
+      627,
+      627
+    ],
+    "draw_size_cells": [
+      1,
+      1
+    ],
+    "source": "Defs/Machinery/RM_LiquidLogistics.xml RM_CentralMonitor drawSize (1,1); proposed housing uses same quad"
+  },
+  "pit": {
+    "pixels_per_cell": 196,
+    "surface_y": 322,
+    "collar_entry_y": 371,
+    "buried_y": 420,
+    "wall_depth_pixels": 49,
+    "lowered_pixels": 98,
+    "source": "station 92 screenshot: original pipe tile spacing and exposed wall depth"
+  },
+  "colonist": {
+    "source": "scale_panel.human_sprite: Core body + Cloth shirt + head + Mop hair",
+    "mesh_cells": 1.5
+  },
+  "nothing_installed": true
+}

@@ -98,6 +98,11 @@ def page():
 
 def main(argv):
     show = Path(argv[0])
+    if "--round-two" in argv:
+        result = main_round_two(show)
+        if "--standalone" in argv:
+            standalone_copy(show / PAGE, Path(argv[argv.index("--standalone") + 1]))
+        return result
     (show / "img").mkdir(parents=True, exist_ok=True)
     fountain_stills(show)
     scale_boards.main([str(show)])
@@ -108,6 +113,120 @@ def main(argv):
     (show / PAGE).write_text(page(), encoding="utf-8")
     print(show / PAGE)
     return 0
+
+
+def main_round_two(show):
+    """Rebuild the four commissioned scene rows. These pictures are not installable art slots."""
+    import json
+    import fountain_options as F
+    import monitor_options as M
+
+    target = show / "img"
+    target.mkdir(parents=True, exist_ok=True)
+    M.main([str(show / "pieces")])
+    S.station_92_round_two().save(show / "pieces" / "pit_pipe.png")
+    S.station_92_end_round_two().save(show / "pieces" / "pit_end.png")
+    S.pit_round_two(True).save(show / "pieces" / "pit_scene.png")
+    for name in ("monitor.png", "monitor_states.png", "monitor_moving.gif", "pit_pipe.png", "pit_end.png", "pit_scene.png"):
+        shutil.copyfile(show / "pieces" / name, target / name)
+    # Every fountain state has the same pixel bounds; neither the high jet nor wind is shrunk to fit.
+    labels = (("trickle", "10% supply"), ("half", "45% supply"), ("full", "100% supply"),
+              ("very_high", "400% supply"), ("wind", "wind to the right"), ("strong_wind", "strong wind to the right"))
+    for design in "ABC":
+        states = []
+        for state, caption in labels:
+            source = show / "fountain" / ("fountain_R2_design%s_%s.png" % (design, state))
+            im = Image.open(source).convert("RGB")
+            states.append((caption, im.resize((333, 420), Image.LANCZOS)))
+        S.board(states).save(target / ("fountain_design%s.png" % design))
+        for state in ("full", "strong_wind", "very_high"):
+            name = "fountain_R2_design%s_%s.gif" % (design, state)
+            shutil.copyfile(show / "fountain" / name, target / name)
+    scale_boards.main([str(show), "--round-two"])
+    shutil.copyfile(show / "fountain" / "fountain_R2_rim_geometry.png", target / "fountain_R2_rim_geometry.png")
+    (show / PAGE).write_text(page_round_two(), encoding="utf-8")
+    # Source scale is recorded independently of the browser's fit-to-window image width.
+    facts = {"fountain": {"bounds": F.ROUND_TWO_BOUNDS, "pixels_per_cell": F.ROUND_TWO_PX_PER_CELL,
+                          "dry_quad_cells": [1, 1.5], "source": "RM_Fountains.xml drawSize; fountain_options.py fixed canvas bounds"},
+             "monitor": {"canvas_px": [M.BODY_EDGE, M.BODY_EDGE], "draw_size_cells": [1, 1],
+                         "source": "Defs/Machinery/RM_LiquidLogistics.xml RM_CentralMonitor drawSize (1,1); proposed housing uses same quad"},
+             "pit": {"pixels_per_cell": S.PIT_SCENE_PX_PER_CELL, "surface_y": S.SURFACE_PIPE_Y,
+                     "collar_entry_y": S.COLLAR_ENTRY_Y, "buried_y": S.PIT_PIPE_Y,
+                     "wall_depth_pixels": S.PIT_DROP_PX, "lowered_pixels": S.PIT_PIPE_Y-S.SURFACE_PIPE_Y,
+                     "source": "station 92 screenshot: original pipe tile spacing and exposed wall depth"},
+             "colonist": {"source": "scale_panel.human_sprite: Core body + Cloth shirt + head + Mop hair", "mesh_cells": 1.5},
+             "nothing_installed": True}
+    (show / "scale_facts.json").write_text(json.dumps(facts, indent=2)+"\n")
+    print(show / PAGE)
+    return 0
+
+
+def page_round_two():
+    def picture(name, alt):
+        return '<a href="img/%s" target="_blank">%s</a>' % (name, img(name, alt))
+
+    fountain = []
+    for design, title in (("A", "Tiered bowl"), ("B", "Spout pillar"), ("C", "Cairn spring")):
+        fountain += ["<h3>%s</h3>" % title, picture("fountain_design%s.png" % design, title + " supply and wind states"),
+                     '<div class=moving>' + "".join('<figure><figcaption>%s</figcaption>%s</figure>' %
+                      (label, picture("fountain_R2_design%s_%s.gif" % (design, state), title + " " + label))
+                      for state, label in (("full", "100% supply, calm"), ("strong_wind", "strong wind"), ("very_high", "400% supply, calm"))) + "</div>"]
+    parts = ["<h1>FlowWorks walk looks — round two</h1>",
+             "<p>Four revised picture rows from your 7:40 AM card. <b>Nothing is installed.</b> Tell me what still needs changing "
+             "under each heading, or accept the revised set. Independent judges inspected the pictures before this sheet was offered. "
+             "Click any picture to see its full resolution. The scale panels show 128 and 32 pixels per cell beside a vanilla colonist.</p>",
+             section("Fountain water", "Accept this ribbon-water set, or describe what needs another redraw. "
+                     "The three fountain designs are one set. Each shows trickle, 45%, full and very high supply, then two wind strengths. "
+                     "The water fills the carved outlets; free water blows downwind. Wind and very high supply are separate examples.",
+                     "<p>At 45% supply the rising jets are shorter. At 400% supply the bowl and pillar throw higher plumes, and the cairn carries more water and foam. "
+                     "Wind bends the free water; strong wind carries water onto the ground beyond the basin.</p>",
+                     picture("fountain_R2_rim_geometry.png", "Dry carved rim beside its full ribbon flow"),
+                     *fountain, picture("scale_fountain.png", "All fountain designs and states at true scale")),
+             section("Pipe network monitor", "Accept all four control panels together, or describe what needs another redraw. "
+                     "Scrapper, industrial, modern and futuristic are the four build styles of the same device, not competing picks.",
+                     picture("monitor.png", "Four distinct control panels with one screen layout"),
+                     "<p>One shared three-screen animation: liquid flow, pressure, alarms. Sample states below show normal flow, "
+                     "undersupply, oversupply and a warning. These are offline animation sketches.</p>",
+                     picture("monitor_states.png", "Shared screen states"), picture("monitor_moving.gif", "The same warning animation in all styles"),
+                     picture("scale_monitor.png", "Monitors beside a vanilla colonist at true scale")),
+             section("Buried pipe in the pit", "Accept the rough rock openings, or describe what needs another redraw. "
+                     "The pipe disappears under chipped rock at each wall. The crossing is lower than the surface pipe.",
+                     picture("pit_pipe.png", "Rough holes and lowered pipe in the pit"),
+                     picture("scale_pit_sleeves.png", "Pit crossing at true scale")),
+             section("Buried pipe where it goes underground", "The collar follows your yes. Review the alignment: "
+                     "the surface pipe turns down into the collar; the pipe in the pit is drawn lower on the screen. "
+                     "Describe any remaining fault in this picture.",
+                     picture("pit_end.png", "Accepted collars in all four styles with the lower pipe in context"),
+                     picture("scale_pit_end.png", "Collars and lower crossing beside a vanilla colonist")),
+             "<p>Only these four rows are reopened here. The other picks from the earlier sheet are recorded in your card. "
+             "This sheet offers offline scene drawings; installing a chosen look is a later act.</p>"]
+    return "<!doctype html><html lang=en><meta charset=utf-8><title>FlowWorks looks — round two</title><style>%s</style><body>%s</body></html>" % (CSS, "".join(parts))
+
+
+def standalone_copy(source, destination):
+    """One durable offline file: all pictures travel with the sheet, independent of the scratch clone."""
+    import base64
+    import re
+
+    def embedded(match):
+        attr, name = match.groups()
+        if attr == "href":
+            return 'href="#detail"'
+        path = source.parent / "img" / name
+        kind = "image/gif" if path.suffix == ".gif" else "image/png"
+        return 'src="data:%s;base64,%s"' % (kind, base64.b64encode(path.read_bytes()).decode("ascii"))
+
+    page = re.sub(r'(src|href)="img/([^\"]+)"', embedded, source.read_text())
+    viewer = """<style>#detail{background:#2a211a;color:#fff;max-width:96vw;max-height:94vh}
+#detail .viewport{overflow:auto;max-height:82vh}#detail img{max-width:none;width:auto;margin:0}
+#detail button{font:18px system-ui;padding:8px 20px}</style>
+<dialog id="detail"><button type="button">Close</button><div class="viewport"><img alt="Full resolution picture"></div></dialog>
+<script>(()=>{const box=document.getElementById('detail');box.querySelector('button').onclick=()=>box.close();
+document.querySelectorAll('a img').forEach(im=>im.addEventListener('click',ev=>{ev.preventDefault();
+box.querySelector('img').src=im.src;box.querySelector('img').alt=im.alt;box.showModal();}));})();</script>"""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(page.replace("</body>", viewer + "</body>"), encoding="utf-8")
+    print(destination)
 
 
 if __name__ == "__main__":

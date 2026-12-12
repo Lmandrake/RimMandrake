@@ -27,21 +27,25 @@ class WalkLooksChecks(unittest.TestCase):
         self.assertEqual(jet._ripple_fill(lum, hole, source)[10, 0], 0.5)
 
     def test_tar_proposal_shows_footprint_in_each_orientation(self):
-        blank = Image.new("RGBA", (320, 320))
+        # A visible neutral picture is required to measure its foot; a fully transparent
+        # mock has no art bounds. Inspect the yellow footprint independently of board spacing.
+        art = Image.new("RGBA", (320, 320), (80, 80, 80, 255))
         with patch.object(scene, "ground", side_effect=lambda w, h: Image.new("RGBA", (w, h))), \
-                patch.object(scene, "machine", return_value=blank), patch.object(scene, "load", return_value=blank), \
+                patch.object(scene, "machine", return_value=art), patch.object(scene, "load", return_value=art), \
                 patch.object(scene, "board", side_effect=lambda items: items[0][1]), \
                 patch.object(scene, "stack", side_effect=lambda rows: rows):
             rows = scene.tar()
         for proposed in rows[1::2]:
-            for i in range(4):
+            pixels = np.asarray(proposed).astype(int)
+            marks = (pixels[..., 0] > pixels[..., 1]+6) & (pixels[..., 1] > pixels[..., 2]+14)
+            occupied = np.flatnonzero(marks.any(axis=0))
+            groups = np.split(occupied, np.flatnonzero(np.diff(occupied)>1)+1)
+            self.assertEqual(len(groups), 4)
+            for i, columns in enumerate(groups):
                 with self.subTest(facing=i):
-                    x = i * (scene.PX * 4 + 14)
-                    alpha = proposed.crop((x, 5, x + 320, 325)).getchannel("A")
-                    box = alpha.getbbox()
-                    self.assertIsNotNone(box)
-                    expected = (160, 320) if i % 2 == 0 else (320, 160)
-                    self.assertEqual((box[2] - box[0], box[3] - box[1]), expected)
+                    ys, _ = np.nonzero(marks[:, columns[0]:columns[-1]+1])
+                    expected = (320, 160) if i % 2 == 0 else (160, 320)
+                    self.assertEqual((len(columns), int(ys.max()-ys.min()+1)), expected)
 
     def test_double_supply_crest_fits_at_every_phase(self):
         look = fountain.Look.__new__(fountain.Look)

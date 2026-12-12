@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 MOD = HERE.parents[1]
@@ -305,8 +305,348 @@ def to_image(dst):
     return Image.fromarray((np.clip(dst[..., :3], 0, 1) * 255).astype(np.uint8), "RGB")
 
 
+# Round two changes the preview only. Coordinates are measured on the dry stone picture,
+# not inferred from the old streams: their lip centres missed the actual notches.
+ROUND_TWO_BOUNDS = (-24, -180, 420, 380)
+ROUND_TWO_PX_PER_CELL = 256 * S
+ROUND_TWO_CASES = (("trickle", .10, 0), ("half", .45, 0), ("full", 1., 0),
+                   ("very_high", 4., 0), ("wind", 1., .75), ("strong_wind", 1., 2.))
+
+
+# These polygons follow the three carved channels, not the two raised merlons between them.
+# The C receiving shelves start below the previous boulder's front foot: 126,164,206,255.
+_RT_CHANNELS = {
+ "A": [([(96,102),(91.5,114)],13), ([(129,105),(129,123)],18),
+       ([(163,102),(167,114)],14), ([(128,281),(128,304)],43)],
+ "B": [([(128,279),(129,299),(129,334)],55)],
+ "C": [([(129,96),(129,113)],14), ([(131,125),(131,145)],16),
+       ([(133,163),(133,187)],18), ([(134,205),(134,233)],18),
+       ([(128,287),(128,328)],49)]}
+
+
+# Perspective-sloped floors: left outer lip rises to screen left; right mirrors its slope.
+# These are floor polygons, so the raised neighbouring merlons are never included.
+_RT_SLOT_POLYGONS = (
+    ((91,100),(102,105),(98,117),(85,111),(85,105)),
+    ((155,105),(166,100),(173,105),(174,111),(160,117)),
+)
+
+
+def round_two_slot_mask(design_key):
+    """Native-pixel mask of the measured angled outer channel floors."""
+    mask=Image.new("L",(W,H));d=ImageDraw.Draw(mask)
+    if design_key=="A":
+        for polygon in _RT_SLOT_POLYGONS:d.polygon(polygon,fill=255)
+    return np.asarray(mask,float)/255.
+
+
+def round_two_pool_mask(design_key):
+    source=Image.open(TEX/("RM_Fountain_%s_pool.png"%design_key)).convert("RGBA")
+    mask=source.getchannel("A")
+    d=ImageDraw.Draw(mask)
+    if design_key=="A":
+        d.rectangle((0,0,W,135),fill=0)
+        d.ellipse((83,68,173,109),fill=255)
+    if design_key=="C":
+        d.ellipse((116,84,143,101),fill=255)
+    # Mask only the floors of the actual slots. Wider horizontal ellipses painted stone faces.
+    return np.asarray(mask,float)/255.
+
+
+def round_two_source_mask(design_key):
+    im=Image.new("L",(W,H)); d=ImageDraw.Draw(im)
+    if design_key=="B":
+        d.ellipse((121,44,134,50),fill=255)
+        d.ellipse((81,79,87,91),fill=255)
+        d.ellipse((169,79,175,91),fill=255)
+    return np.asarray(im,float)/255.
+
+
+def _rt_arc(origin,velocity,fall,wind,steps=100,force=70):
+    vx,vz=velocity
+    age=(vz+math.sqrt(vz*vz+2*G*fall))/G
+    ts=np.linspace(0,age,steps)
+    return [(origin[0]+vx*t+force*wind*t*t,origin[1]-vz*t+.5*G*t*t) for t in ts]
+
+
+def round_two_geometry(design_key,supply,wind=0.):
+    if design_key not in "ABC" or supply<0 or not math.isfinite(supply) or not math.isfinite(wind):
+        raise ValueError("finite nonnegative supply and a fountain design are required")
+    out=dict(falls=[],jets=[],spills=[],channels=[])
+    if supply==0:return out
+    def stream(points,width,landing="water",**extra):
+        return dict(points=points,width=width,landing=landing,**extra)
+    out["channels"]=[stream(points,width,"stone") for points,width in _RT_CHANNELS[design_key]]
+    if design_key=="A":
+        out["channels"][0]["polygon"]=_RT_SLOT_POLYGONS[0]
+        out["channels"][2]["polygon"]=_RT_SLOT_POLYGONS[1]
+        for index,(start,end,width) in enumerate([((91.5,114),(88,222),13),((129,123),(129,250),18),((167,114),(171,222),14)]):
+            pts=_rt_arc(start,((end[0]-start[0])/math.sqrt(2*(end[1]-start[1])/G),0),end[1]-start[1],wind)
+            flow=stream(pts,width)
+            if index==0:flow["mouth"]=((85,111),(98,117))
+            if index==2:flow["mouth"]=((160,117),(174,111))
+            out["falls"].append(flow)
+    elif design_key=="B":
+        for origin,sign in (((84,84),-1),((172,84),1)):
+            pts=_rt_arc(origin,(sign*42*min(math.sqrt(supply),1.15),22),142,wind*.45)
+            out["falls"].append(stream(pts,10))
+    else:
+        for start,end,width in [((129,113),(130,126),14),((131,145),(131,164),16),
+                                ((133,187),(132,206),18),((134,233),(134,255),18)]:
+            # The short waterfalls strike the next horizontal shelf; channel floors carry the rest.
+            pts=[(start[0]+(end[0]-start[0])*u,start[1]+(end[1]-start[1])*u) for u in np.linspace(0,1,20)]
+            out["falls"].append(stream(pts,width))
+    if design_key in "AB":
+        origin=(128,83) if design_key=="A" else (127,47)
+        vz=(362 if design_key=="A" else 273)*math.sqrt(supply)
+        vz=min(vz,math.sqrt(2*G*256*MAX_HEAD))
+        if design_key=="A":
+            pts=_rt_arc(origin,(0,vz),0,wind)
+            landing="bowl"
+            if abs(pts[-1][0]-origin[0])>34:
+                pts=_rt_arc(origin,(0,vz),340-origin[1],wind);landing="ground"
+            out["jets"].append(stream(pts,10+min(supply,4)*2,landing))
+            if supply>1:
+                # Falling aerated fans, rather than a solitary rigid needle, reveal excess pressure.
+                for sign in (-1,1):
+                    out["jets"].append(stream(_rt_arc(origin,(sign*22,vz*.94),0,0),9,"bowl",spray=True))
+        elif supply>=.4:
+            # Returning jets clear the cap and pillar shoulders and land in the lower basin.
+            for sign in ((-1,1) if wind==0 else ((1,) if wind>0 else (-1,))):
+                vx=sign*58/max(math.sqrt(supply),.35)
+                pts=_rt_arc(origin,(vx,vz),180,wind*.55)
+                landing="water"
+                if not 37<pts[-1][0]<219:
+                    pts=_rt_arc(origin,(vx,vz),293,wind*.55);landing="ground"
+                out["jets"].append(stream(pts,9+min(supply,4)*1.6,landing))
+    # Water remains guided until the outermost stone lip. Only then can the gale move it sideways.
+    x,y,width={"A":(128,304,43),"B":(129,334,55),"C":(128,328,49)}[design_key]
+    out["spills"].append(stream(_rt_arc((x,y),(0,0),348-y,wind,force=1200),width,"ground"))
+    return out
+
+
+class RoundTwoLook:
+    """A translucent water drawing; all cases share one padded coordinate frame and one scale."""
+    def __init__(self):
+        self.dry={k:Image.open(TEX/("RM_Fountain_%s_dry.png"%k)).convert("RGBA") for k in "ABC"}
+        self.mask={k:round_two_pool_mask(k) for k in "ABC"}
+        l,t,r,b=ROUND_TWO_BOUNDS
+        self.size=((r-l)*S,(b-t)*S)
+        self.xx,self.yy=np.meshgrid(np.arange(self.size[0])/S+l,np.arange(self.size[1])/S+t)
+
+    def _point(self,p):
+        return ((p[0]-ROUND_TWO_BOUNDS[0])*S,(p[1]-ROUND_TWO_BOUNDS[1])*S)
+
+    def _water(self, dst, mask, t, strength=1):
+        box=mask.getbbox()
+        if box is None:
+            return
+        x0,y0,x1,y1=box
+        a=np.asarray(mask.crop(box),dtype=np.float32)/255.
+        xx,yy=self.xx[y0:y1,x0:x1],self.yy[y0:y1,x0:x1]
+        # Thin flowing streaks, with a continuous translucent body all the way to both edges.
+        phase=(yy*.22 - t*2*math.pi*3 + np.sin(xx*1.6)*.55)
+        streak=(.5+.5*np.sin(xx*2.8+np.sin(phase)))**10
+        shine=(.5+.5*np.sin(phase))**10
+        rgb=np.stack([.42+.38*streak, .70+.25*streak, .83+.17*streak],axis=-1)
+        over(dst[y0:y1,x0:x1],rgb,a*(.30+.20*streak+.10*shine)*strength)
+
+    def _pool(self,dst,mask,design_key,t):
+        box=mask.getbbox()
+        if not box:
+            return
+        x0,y0,x1,y1=box
+        xx,yy=self.xx[y0:y1,x0:x1],self.yy[y0:y1,x0:x1]
+        cx,cy,rx,ry=jet.DESIGNS[design_key].water
+        radial=np.sqrt(((xx-cx)/rx)**2+((yy-cy)/ry)**2)
+        if design_key=="A":
+            radial=np.where(yy<132,np.sqrt(((xx-128)/45)**2+((yy-86)/21)**2),radial)
+        if design_key=="C":
+            radial=np.where(yy<105,np.sqrt(((xx-130)/14)**2+((yy-93)/8)**2),radial)
+        rings=(.5+.5*np.cos(radial*31-t*math.pi*2))**16
+        caustic=(.5+.5*np.sin(xx*.16+np.sin(yy*.13)+t*(2*math.pi/3))*np.sin(yy*.24+np.cos(xx*.09)))**10
+        light=.4*rings+.3*caustic
+        rgb=np.stack([.29+light,.56+light*.75,.68+light*.65],axis=-1)
+        a=np.asarray(mask.crop(box),dtype=np.float32)/255.*(.45+.13*rings)
+        over(dst[y0:y1,x0:x1],rgb,a)
+
+    def _flow(self,dst,flow,t,supply,jet=False):
+        im=Image.new("L",self.size)
+        d=ImageDraw.Draw(im)
+        pts=flow["points"]
+        if "polygon" in flow:
+            d.polygon([self._point(p) for p in flow["polygon"]],fill=255)
+            self._water(dst,im,t,.35+.65*min(1,supply))
+            return
+        n=len(pts)
+        pp=np.asarray(pts,float)
+        tangent=np.gradient(pp,axis=0)
+        norm=np.maximum(np.linalg.norm(tangent,axis=1),1e-9)
+        normal=np.stack([-tangent[:,1]/norm,tangent[:,0]/norm],axis=1)
+        if not jet:
+            # A water sheet retains the horizontal lip cross-section; rotating that width into
+            # the wind path's normal made a huge cloth-like band at nearly horizontal velocity.
+            normal=np.tile([1.,0.],(n,1))
+        u=np.linspace(0,1,n)
+        if "mouth" in flow:
+            a,b=flow["mouth"]
+            normal[:,1]=(b[1]-a[1])/(b[0]-a[0])*(1-u)**2
+        rate=.22+.78*min(supply,1.)
+        if supply>1:rate=1+.14*min(supply-1,3)
+        guided=flow["landing"]=="stone"
+        taper=(.60+.40*np.abs(2*u-1)) if jet else 1-.03*u
+        if guided:taper=np.ones_like(u)
+        else:taper*=1+(rate-1)*np.minimum(u*4,1)
+        half=flow["width"]*.5*taper[:,None]
+        if jet:
+            for i,(p,q) in enumerate(zip(pp,pp[1:])):
+                w=flow["width"]*taper[i]*S
+                d.line((self._point(p),self._point(q)),fill=255,width=max(1,round(w)))
+                x,y=self._point(q)
+                d.ellipse((x-w/2,y-w/2,x+w/2,y+w/2),fill=255)
+        else:
+            edge_a=pp+normal*half;edge_b=pp-normal*half
+            d.polygon([self._point(p) for p in np.concatenate([edge_a,edge_b[::-1]])],fill=255)
+        self._water(dst,im,t,.35+.65*min(1,supply))
+
+    def _impact(self,dst,point,width,t,salt,ground=False,strength=1):
+        im=Image.new("RGBA",self.size)
+        d=ImageDraw.Draw(im)
+        x,y=self._point(point)
+        width=min(50,width)*S
+        if ground:
+            d.ellipse((x-width*.6,y-width*.18,x+width*.6,y+width*.18),fill=(42,96,115,80))
+        for i in range(2):
+            ph=(t+i*.5+salt*.13)%1
+            w=width*(.5+.85*ph)
+            d.ellipse((x-w/2,y-w*.14,x+w/2,y+w*.14),outline=(206,235,240,round(110*(1-ph))),width=max(1,round(S*.65)))
+        # A narrow aerated contact patch only where water meets stone, pool or ground.
+        for i in range(13):
+            dx=math.sin(i*17.11+salt)*width*.29
+            dy=math.cos(i*9.3+salt)*S*1.3
+            radius=S*(.3+.7*(.5+.5*math.sin(i*5.13+t*2*math.pi)))
+            d.ellipse((x+dx-radius,y+dy-radius,x+dx+radius,y+dy+radius),fill=(226,247,250,115 if ground else 190))
+        box=im.getbbox()
+        if box:
+            x0,y0,x1,y1=box
+            p=arr(im.crop(box))
+            over(dst[y0:y1,x0:x1],p[...,:3],p[...,3]*strength)
+
+    def _spray(self,dst,flow,t,supply):
+        pts=flow["points"]
+        crest=min(pts,key=lambda p:p[1])
+        im=Image.new("RGBA",self.size);d=ImageDraw.Draw(im)
+        count=10 if supply<=1 else 28
+        for i in range(count):
+            age=(t+i/count)%1
+            side=-1 if i%2 else 1
+            x=crest[0]+side*(3+age*(7+2*min(supply,4)))
+            y=crest[1]+2+age*age*(14+8*min(supply,4))
+            px,py=self._point((x,y));rx=S*(.45+.18*min(supply,4));ry=rx*(1.4+age)
+            d.ellipse((px-rx,py-ry,px+rx,py+ry),fill=(188,224,239,round(165*(1-age))))
+        box=im.getbbox()
+        if box:
+            x0,y0,x1,y1=box;p=arr(im.crop(box));over(dst[y0:y1,x0:x1],p[...,:3],p[...,3])
+
+    def _cairn_boil(self,dst,supply,t):
+        """An open well under excess pressure heaves a broad aerated mound, without a nozzle stalk."""
+        excess=min(1.,max(0.,(supply-1)/3))
+        if excess<=0:return
+        # The base occupies the full open well. The profile narrows upwards, rather than
+        # widening into a cap perched on a thin shaft. The froth lifts clear of the stone rim.
+        profile=[(116,96),(115,82),(118,61),(123,49),(130,43),(137,49),(143,63),(145,82),(143,96)]
+        profile=[(x,96+(y-96)*excess) for x,y in profile]
+        mask=Image.new("L",self.size);d=ImageDraw.Draw(mask)
+        d.polygon([self._point(p) for p in profile],fill=255)
+        self._water(dst,mask,t,1.7)
+        foam=Image.new("RGBA",self.size);fd=ImageDraw.Draw(foam)
+        rng=np.random.default_rng(31)
+        for i in range(110):
+            x=float(rng.uniform(115,145));y=float(rng.uniform(43,96))
+            y=96+(y-96)*excess
+            px,py=self._point((x,y))
+            if not mask.getpixel((round(px),round(py))):continue
+            radius=S*(.7+float(rng.random())*.8)
+            # Fine foam rises and settles over the mound; no opaque outline or solid mushroom cap.
+            py+=S*excess*math.sin(t*2*math.pi+i)*1.1
+            fd.ellipse((px-radius,py-radius*.75,px+radius,py+radius*.75),fill=(228,247,250,165))
+        box=foam.getbbox()
+        if box:
+            x0,y0,x1,y1=box;p=arr(foam.crop(box));over(dst[y0:y1,x0:x1],p[...,:3],p[...,3])
+
+    def frame(self,design_key,supply,t,wind=0.):
+        l,top,r,b=ROUND_TWO_BOUNDS
+        base=Image.new("RGBA",self.size,GROUND+(255,))
+        base.alpha_composite(self.dry[design_key].resize((W*S,H*S),Image.LANCZOS),(-l*S,-top*S))
+        dst=arr(base).copy()
+        if supply <= 0:
+            return to_image(dst)
+        mask=Image.fromarray((self.mask[design_key]*255).astype(np.uint8)).resize((W*S,H*S),Image.LANCZOS)
+        full=Image.new("L",self.size)
+        full.paste(mask,(-l*S,-top*S))
+        self._pool(dst,full,design_key,t)
+        g=round_two_geometry(design_key,supply,wind)
+        source=Image.fromarray((round_two_source_mask(design_key)*255).astype(np.uint8)).resize((W*S,H*S),Image.LANCZOS)
+        source_full=Image.new("L",self.size);source_full.paste(source,(-l*S,-top*S))
+        self._water(dst,source_full,t,1.5)
+        # Guided channel films are drawn before the falls. They never drift across the notch walls.
+        for flow in g["channels"]:
+            self._flow(dst,flow,t,supply)
+        for i,flow in enumerate(g["falls"]+g["jets"]+g["spills"]):
+            strength=.25+.75*min(supply,1)+(min(supply,4)-1)*.20 if supply>=1 else .18+.82*supply
+            self._impact(dst,flow["points"][-1],flow["width"]*(1.3 if supply<=1 else 1.8),t,i,flow["landing"]=="ground",strength)
+        for flow in g["falls"]+g["spills"]:
+            self._flow(dst,flow,t,supply)
+        for flow in g["jets"]:
+            self._flow(dst,flow,t,supply,True)
+            self._spray(dst,flow,t,supply)
+        if design_key=="C" and supply>1:
+            self._cairn_boil(dst,supply,t)
+            self._impact(dst,(129,96),32,t,17,False,1.8)
+            for i,point in enumerate(((130,126),(131,164),(132,206),(134,255))):
+                self._impact(dst,point,22,t,i,False,1.7)
+        return to_image(dst)
+
+
+def round_two_main(out):
+    import json
+    out=Path(out)
+    out.mkdir(parents=True,exist_ok=True)
+    look=RoundTwoLook()
+    for design in "ABC":
+        for label,supply,wind in ROUND_TWO_CASES:
+            look.frame(design,supply,.35,wind).save(out/("fountain_R2_design%s_%s.png"%(design,label)))
+        # GIFs are intentionally derived from the same function as the still being judged.
+        for label,supply,wind in (("full",1,0),("strong_wind",1,2),("very_high",4,0)):
+            frames=[look.frame(design,supply,i/8,wind).resize((666,840),Image.LANCZOS) for i in range(24)]
+            frames[0].save(out/("fountain_R2_design%s_%s.gif"%(design,label)),save_all=True,append_images=frames[1:],duration=125,loop=0)
+        print("round two design",design,"done",flush=True)
+    round_two_rim_proof(look).save(out/"fountain_R2_rim_geometry.png")
+    (out/"fountain_R2_scale.json").write_text(json.dumps(dict(bounds=ROUND_TWO_BOUNDS,pixels_per_cell=ROUND_TWO_PX_PER_CELL,
+                  dry_texture_cells=[1,1.5],notes="All cases share these original canvas bounds. No frame is fitted back into a fixed 1 x 1.5 quad."),indent=2)+"\n")
+    return 0
+
+
+def round_two_rim_proof(look):
+    """Dry and running upper rim at the same crop and scale; raised stones remain visible."""
+    box = (70, 52, 190, 132)
+    dry = Image.new("RGBA", (W, H), GROUND+(255,))
+    dry.alpha_composite(look.dry["A"])
+    l, top, _, _ = ROUND_TWO_BOUNDS
+    wet_box = tuple(round((v-(l if i%2 == 0 else top))*S) for i,v in enumerate(box))
+    panels = (dry.crop(box).convert("RGB"), look.frame("A",1,.35).crop(wet_box))
+    result = Image.new("RGB", (1232, 444), (38,32,27))
+    d = ImageDraw.Draw(result)
+    for i, (label, im) in enumerate(zip(("Dry carved rim", "Same rim, full ribbon flow"), panels)):
+        d.text((16+i*608,10),label,fill=(255,225,150))
+        result.paste(im.resize((600,400),Image.Resampling.LANCZOS),(16+i*608,32))
+    return result
+
+
 def main(argv):
     out = Path(argv[0]) if argv else Path(".")
+    if "--round-two" in argv:
+        return round_two_main(out)
     out.mkdir(parents=True, exist_ok=True)
     for key in ("A", "B", "C"):
         look = Look(key)
