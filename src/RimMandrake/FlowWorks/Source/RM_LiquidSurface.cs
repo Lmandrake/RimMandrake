@@ -727,9 +727,10 @@ namespace RimMandrake.FlowWorks
 				if (look == null && eng != null)
 				{
 					// a pit's water at 1 m and 2 m+ lies on vanilla ladder terrain that wears no look: ask the pit's own water
-					// (owner walk 2026-12-12: pit water keeps its ripples, especially when things move through it)
+					// (owner walk 2026-12-12: pit water keeps its ripples, especially when things move through it), only when the
+					// surface terrain is uncovered water (never ThinIce on a frozen pond or a Bridge over a canal)
 					int pitDepth = eng.ExcavatedDepthAt(p.Position);
-					if (pitDepth > 0 && RM_WakeMath.Asked(false, pitDepth, eng.WaterDlAt(p.Position)))
+					if (pitDepth > 0 && RM_WakeMath.Asked(false, under != null && under.IsWater, pitDepth, eng.WaterDlAt(p.Position)))
 					{
 						look = RM_SubmergeDraw.LookAt(map, eng, p.Position);
 					}

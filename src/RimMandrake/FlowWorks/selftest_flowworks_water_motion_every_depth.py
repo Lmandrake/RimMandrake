@@ -77,10 +77,14 @@ def check_cs(ul_cs, surface_cs, checks_cs):
     if not body or "RippleDeepShare" not in body.group(1):
         bad.append("RM_UnderLiquid.RippleAlpha does not use RippleDeepShare")
     sm = mask_comments(surface_cs)
-    tick = sm[sm.find("public override void MapComponentTick()"):]
-    tick = tick[:tick.find("// ── bubbles")] if "// ── bubbles" in tick else tick[:6000]
+    tick_start = sm.find("public override void MapComponentTick()")
+    tick = sm[tick_start:] if tick_start >= 0 else ""
+    bubbles_start = tick.find("private void Bubbles()")
+    tick = tick[:bubbles_start] if bubbles_start >= 0 else tick[:6000]
     if "RM_WakeMath.Asked(" not in tick or "RM_SubmergeDraw.LookAt(" not in tick:
         bad.append("the wake tick never asks the pit's own water look (RM_WakeMath.Asked / RM_SubmergeDraw.LookAt)")
+    if "under.IsWater" not in tick:
+        bad.append("the wake tick does not gate the pit fallback on under.IsWater (ThinIce / Bridge would wake)")
     if "Wakes_every_depth_in_pit_water_are_asked_for" not in checks_cs:
         bad.append("the C# case Wakes_every_depth_in_pit_water_are_asked_for is missing")
     return bad
@@ -108,6 +112,14 @@ def main():
     out.append(("can-fail: a RippleAlpha that ignores the deep share goes red (B)", bool(check_cs(ulm, surface_cs, checks_cs))))
     nowake = surface_cs.replace("RM_WakeMath.Asked(", "RM_WakeMath.Gone(")
     out.append(("can-fail: a wake tick that never asks the pit look goes red (C)", bool(check_cs(ul_cs, nowake, checks_cs))))
+    no_iswater = surface_cs.replace("under.IsWater", "true")
+    out.append(("can-fail: a wake tick that drops the under.IsWater guard goes red (C)", bool(check_cs(ul_cs, no_iswater, checks_cs))))
+    moved_look = surface_cs.replace("look = RM_SubmergeDraw.LookAt(map, eng, p.Position);", "look = null;").replace(
+        "private void Bubbles()\n\t\t{",
+        "private void Bubbles()\n\t\t{\n\t\t\tRM_SubmergeDraw.LookAt(map, null, IntVec3.Zero);",
+    )
+    out.append(("can-fail: RM_SubmergeDraw.LookAt moved from MapComponentTick into Bubbles goes red (C)",
+                bool(check_cs(ul_cs, moved_look, checks_cs))))
     for text, ok in out:
         print(("PASS " if ok else "FAIL ") + text)
     green = all(ok for _, ok in out)

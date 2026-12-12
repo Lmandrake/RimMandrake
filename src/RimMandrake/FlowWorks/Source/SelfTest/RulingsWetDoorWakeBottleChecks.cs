@@ -161,18 +161,21 @@ namespace RimMandrake.FlowWorks.SelfTest
                 foreach (double m in new[] { 0.5, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 30.0 })
                 {
                     long dl = (long)Math.Round(m / RM_LevelSolve.MetresPerUnit);
-                    Assert(RM_WakeMath.Asked(false, 8, dl), "can-fail: a pawn moving in " + m + " m of pit water is asked for a wake (terrain wears no look)");
-                    Assert(RM_WakeMath.Asked(true, 8, dl) && RM_WakeMath.Asked(true, 0, 0), "a terrain that wears a look always asks");
+                    Assert(RM_WakeMath.Asked(false, true, 8, dl), "can-fail: a pawn moving in " + m + " m of pit water is asked for a wake (vanilla water terrain wears no look)");
+                    Assert(!RM_WakeMath.Asked(false, false, 8, dl), "can-fail: non-water terrain over " + m + " m of pit water (ThinIce, Bridge) stirs nothing");
+                    Assert(RM_WakeMath.Asked(true, false, 8, dl) && RM_WakeMath.Asked(true, false, 0, 0), "a terrain that wears a look always asks");
                 }
-                Assert(!RM_WakeMath.Asked(false, 8, 0), "can-fail: a dry pit floor stirs nothing");
-                Assert(!RM_WakeMath.Asked(false, 0, (long)Math.Round(2.0 / RM_LevelSolve.MetresPerUnit)), "can-fail: no wake on a square that is not dug (a lake's own terrain decides there)");
-                Assert(!RM_WakeMath.Asked(false, 8, (long)Math.Round(0.1 / RM_LevelSolve.MetresPerUnit)), "can-fail: the damp film thinner than the silt stirs nothing");
+                Assert(!RM_WakeMath.Asked(false, true, 8, 0), "can-fail: a dry pit floor stirs nothing");
+                Assert(!RM_WakeMath.Asked(false, true, 0, (long)Math.Round(2.0 / RM_LevelSolve.MetresPerUnit)), "can-fail: no wake on a square that is not dug (a lake's own terrain decides there)");
+                Assert(!RM_WakeMath.Asked(false, true, 8, (long)Math.Round(0.1 / RM_LevelSolve.MetresPerUnit)), "can-fail: the damp film thinner than the silt stirs nothing");
                 string s = Src("RM_LiquidSurface.cs");
                 int tick = s.IndexOf("public override void MapComponentTick()", StringComparison.Ordinal);
                 int ask = s.IndexOf("RM_WakeMath.Asked(", tick, StringComparison.Ordinal);
                 int fleck = s.IndexOf("FleckDefOf.WaterRipple", tick, StringComparison.Ordinal);
-                Assert(tick > 0 && ask > tick && ask < fleck && s.IndexOf("RM_SubmergeDraw.LookAt(map, eng, p.Position)", ask, StringComparison.Ordinal) > ask,
-                    "can-fail: the wake tick asks the pit's own water look before it throws the V");
+                int lookAt = ask > 0 ? s.IndexOf("RM_SubmergeDraw.LookAt(map, eng, p.Position)", ask, StringComparison.Ordinal) : -1;
+                int isWater = ask > 0 ? s.IndexOf("under.IsWater", ask, StringComparison.Ordinal) : -1;
+                Assert(tick > 0 && ask > tick && ask < fleck && isWater > ask && isWater < lookAt && lookAt < fleck,
+                    "can-fail: the wake tick gates the pit fallback on under.IsWater and asks the pit's own water look before it throws the V");
             });
 
             Case("BottleLoop_no_tank_takes_bottles_unasked_and_gives_them_back", () =>
