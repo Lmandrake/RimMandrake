@@ -1532,6 +1532,18 @@ def t_retired_items_never_finish_a_held_build():
         assert it.state == state and it.history[-1] == 10 and len(it.runs) == 1
 
 
+def t_conductor_reclaims_owner_and_retired_seat_work():
+    for owner in ("OWNER", "FOUNDRY", "BENCH"):
+        w = model.replay([filed("CONDUCTOR_RECLAIM_WORK_1", for_=owner)])
+        it = w.items["CONDUCTOR_RECLAIM_WORK_1"]
+        it.state = "doing"
+        model.check(ev(seat="BENCH", event="reclaim", id=it.id), world=w)
+        model._fold([ev(seat="BENCH", event="reclaim", id=it.id)], w, True, None, 0)
+        assert it.state == "ready" and it.owner == owner
+    refuses(lambda: model.check(ev(seat="CHECK", event="reclaim", id=it.id), world=w),
+            "own", "unrelated seat reclaimed the item")
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

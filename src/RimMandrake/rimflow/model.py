@@ -598,7 +598,7 @@ VERBS = {
     # re-offer its own abandoned work and its queue starved (39 FOUNDRY items stuck,
     # FOUNDRY_QUEUE_NOT_OFFERING_READY_1). `who` is the "owner" sentinel: the item's
     # owning seat (and the human OWNER) may reclaim; nobody reclaims another seat's.
-    "reclaim":   {"who": ("owner",), "req": (), "opt": ("reason",)},
+    "reclaim":   {"who": "owner", "req": (), "opt": ("reason",)},
     # 🔴 ANY SEAT MAY END AN ITEM — owner's ruling, 2026-09-19. Verbatim: *"when any
     # queue item is found to have been completed, totally invalidated or superceded, or
     # otherwise rendered into something no longer worthy of being considered for
