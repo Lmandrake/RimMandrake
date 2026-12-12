@@ -12,92 +12,116 @@
     },
     "append-ignores-rimflow-ledger": {
       "verdict": "fixed",
-      "sha": "836458c255b22962b3b94ae605f1917abb409586",
+      "sha": "c207b61840ac6af112ca3044391fb8ed653ecfa3",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_append_honors_environment_ledger",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "Direct append with only RIMFLOW_LEDGER raised TestLiveEffect at the real-ledger guard; a second red showed both shared readers selecting the default checkout head.",
+      "green": "Default writes and reads use the environment ledger; rebound EVENTS takes precedence; both shared readers receive the resolved head."
     },
     "true-reading-close-mutates-before-refusal": {
       "verdict": "fixed",
       "sha": "c4a69b3d5e6d57508abd2451fa1dcb7273f7ce5e",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_refused_true_reading_close_preserves_deaths",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "An unchecked true-reading close erased deaths/open_deaths before its refusal.",
+      "green": "Unchecked, newest-fail, and already-terminal refusals retain deaths=1, open_deaths=1, settled_deaths=0 and guard debt."
     },
     "close-gate-duplicate-decider": {
       "verdict": "fixed",
       "sha": "3c6dac48ccf5c52948ce7249744c600749f9f9ea",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_close_fold_uses_the_same_refusals_as_the_cli",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "Fold accepted a no-code close whose newest run failed, while the CLI refused it.",
+      "green": "Fold and CLI refuse both newest-fail and owed-criterion cases; historical closes, recorded unchecked lifts and owner words retain their accepted behavior."
     },
     "drop-supersede-leave-held-true": {
       "verdict": "fixed",
       "sha": "e7ce9a406efffdca6f8abe785d948a256b44c79b",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_retired_items_never_finish_a_held_build",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "A dropped built item retained held=True.",
+      "green": "Drop and supersede clear held; a late unscoped passing verify on an older terminal projection records its run and history without trying to finish the terminal item."
     },
     "reclaim-blocks-conductor-on-retired-and-owner-items": {
       "verdict": "fixed",
       "sha": "2d5b2d5dd33a794c459254e9788b88806a1f607d",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_conductor_reclaims_owner_and_retired_seat_work",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "BENCH reclaim on an OWNER item raised PermissionError_.",
+      "green": "BENCH reclaims OWNER, FOUNDRY and BENCH work; CHECK remains refused."
     },
     "check-deepcopies-whole-world": {
       "verdict": "fixed",
       "sha": "3aceb81864e46d91bddc850ab06f48cf4b60f3f8",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_check_copies_only_the_objects_the_event_can_change",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "A note candidate deep-copied 100 of 100 fixture items.",
+      "green": "The same candidate copies one item and leaves the original World unchanged; chain creation, capability update/retirement and game DOWN remain isolated. Real-checkout cost is recorded separately."
     },
     "validate-rebuilds-constant-sets-per-event": {
       "verdict": "fixed",
       "sha": "21e7690b0a5b9898d750344242c48f3bc3cc24f0",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_validate_reuses_constant_membership_sets",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "Thirty note validations constructed 90 sets.",
+      "green": "Thirty note validations construct zero sets; unknown fields and malformed/unhashable seats still produce schema refusals."
     },
     "read-one-holds-raw-lines-and-dicts-together": {
       "verdict": "fixed",
       "sha": "93fec5a107f1cbc3a987b6a830922236934de522",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_read_releases_raw_lines_as_events_are_parsed",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "All 40 raw lines remained retained on the last parse.",
+      "green": "Zero raw list entries remain on the last parse; all 40 parsed events are correct and an incomplete tail still retries at its original location."
     },
     "game-down-scans-all-items-every-time": {
       "verdict": "fixed",
       "sha": "63bbf81c708982aacf3e4c4f272a0b459fc1c98c",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_game_down_visits_only_current_deployment_items",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "Five DOWN events visited all 101 fixture items each time: 505 full-item visits.",
+      "green": "Zero full-item visits on indexed Worlds; current deployment flags clear correctly; a pre-index checkpoint reconstructs once in 101 visits and then does not rescan."
     },
     "bridge-gate-loads-events-instead-of-replay-clone": {
       "verdict": "fixed",
       "sha": "b46cda9b31b5cc2783b8346c4e1dde04e3b616ac",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_bridge_gate_uses_the_kept_world_without_loading_events",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "Two fallback bridge gates made two event-list reads.",
+      "green": "The gates make zero event-list reads and two kept-World reads; matching holders pass and another holder is refused."
     },
     "lease-non-iso-ts-crashes-replay": {
       "verdict": "fixed",
       "sha": "fcd9c6a8b6c73636514117400c7c1d8e5f489e8b",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_non_iso_lease_stamp_is_a_collected_schema_refusal",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "A non-ISO take timestamp on a leased item escaped non-strict fold as TypeError.",
+      "green": "Take, renew and release with non-ISO timestamps become collected schema refusals and preserve the lease; a valid live-lease reading still reads live."
     },
     "selftest-canonical-guard-missing-seat": {
       "verdict": "fixed",
       "sha": "91fbeded66c0d430ed52959129a6ebfbc236872d",
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_canonical_guard_reaches_the_guard_checks_and_fold",
       "red_first": true,
-      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+      "red": "The canonical guard failed at the seat check before reaching guard validation.",
+      "green": "The canonical guard validates, folds and stores its hash; a missing required hash is refused."
     }
   },
   "evidence": {
     "log": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
-    "summary": "Each fixed finding was reproduced before its change. Saved per-unit versions permit separate landings while the first publisher waits for disk and the shared push lock. Final model suite: 86/86 passed.",
+    "summary": "Twelve scan findings were fixed after red-first regressions. The complete model suite has 86 cases, eight adjacent suites passed, and replay of 113943 recorded events preserved item state and all 254 existing refusals. The sealed reader added the uncheckedLifted regression.",
     "checkout_replay": {
       "command": "read checkout events once; replay with model before f1d95c32a3 and with fixed model; compare errors and state/held/deaths/open_deaths/settled_deaths/this_deployment",
       "bytes": 66366223,
@@ -130,6 +154,25 @@
       "fixed_traced_peak_bytes": 439368,
       "source_world_unchanged": true,
       "scope": "one candidate check each, tracemalloc enabled; traced allocations are not RSS and no daily invocation count was measured"
+    },
+    "acceptance": {
+      "command": "python3 design/specs/2026-12-12-standard-scan/fix_status.py src/RimMandrake/rimflow/model.py",
+      "before": "FAIL: no fix record; 14 findings undecided (observed at job start, exit 1)",
+      "after": "PASS: all 14 finding(s) of src/RimMandrake/rimflow/model.py are decided (exit 0)",
+      "after_code_sha": "c207b61840ac6af112ca3044391fb8ed653ecfa3"
+    },
+    "pipeline_checks": "Each code unit ran the complete model selftest before ./publish. The publish-selected door checks ran under the existing door policy; its logs identify checks deferred to the tip check/nightly. No deferred check is claimed green.",
+    "fresh_read": {
+      "command": "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix c207b61840ac6af112ca3044391fb8ed653ecfa3 src/RimMandrake/rimflow/model.py src/RimMandrake/rimflow/selftest_model.py",
+      "decision": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/c207b61840ac6af112ca3044391fb8ed653ecfa3/490abb6691564468bfe8279e38cb6c5b.json",
+      "repair": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/c207b61840ac6af112ca3044391fb8ed653ecfa3/490abb6691564468bfe8279e38cb6c5b.repair.json",
+      "repair_commit": "ad158332bc70796ce22a5c2cfe3c4d58664dcac1",
+      "result": "The sealed reader found a TEST GAP in selftest_model.py, strengthened the existing close-gate regression, and published it. fresh_reader holds exits 0. model.py is FLAGGED on older bytes and the tool skipped it under the no-reread rule; no new full-file model read is claimed."
     }
+  },
+  "counts": {
+    "not_worth_it": 1,
+    "not_reproduced": 1,
+    "fixed": 12
   }
 }
