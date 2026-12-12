@@ -1,0 +1,36 @@
+# The first batch: the programs that timers, landings and launches of the two pipelines run. One path a line.
+# Maturation Pipeline
+src/RimMandrake/rimflow/maturation_dispatch.py
+src/RimMandrake/rimflow/maturation.py
+src/RimMandrake/rimflow/maturation_autonomy.py
+src/RimMandrake/Utils/maturation_now.py
+src/RimMandrake/rimflow/judge_beside.py
+src/RimMandrake/rimflow/role_launch.py
+src/RimMandrake/rimflow/designer_stage.py
+src/RimMandrake/rimflow/report_cards.py
+src/RimMandrake/rimflow/build_match.py
+# Workshop Pipeline (the ticket lane)
+src/RimMandrake/rimflow/list_dispatch.py
+src/RimMandrake/rimflow/work_router.py
+src/RimMandrake/rimflow/codex_lane.py
+src/RimMandrake/rimflow/gemini_lane.py
+src/RimMandrake/rimflow/gemini_worker.py
+src/RimMandrake/rimflow/list_effect.py
+src/RimMandrake/rimflow/detached_helper.py
+src/RimMandrake/rimflow/dispatcher.py
+src/RimMandrake/rimflow/visit_first.py
+# Shared by both
+src/RimMandrake/rimflow/model.py
+src/RimMandrake/rimflow/cli.py
+src/RimMandrake/rimflow/control.py
+src/RimMandrake/rimflow/control_settings.py
+src/RimMandrake/rimflow/seat_restart.py
+src/RimMandrake/rimflow/fresh_reader.py
+src/RimMandrake/Utils/publish.py
+src/RimMandrake/Utils/tip_check.py
+src/RimMandrake/Utils/ops_watch.py
+src/RimMandrake/Utils/account_plan.py
+src/RimMandrake/Utils/scratch_reap.py
+src/RimMandrake/Utils/seat_sync.py
+src/RimMandrake/Utils/verified_pointer.py
+.claude/hooks/run_end_wake.py
