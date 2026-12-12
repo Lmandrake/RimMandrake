@@ -1,27 +1,31 @@
-# Card: the Troubleshooter (a mode of this window)
+# Card: the Troubleshooter (a standing role of this window)
 
-The user named this mode on 2026-12-10 and switched it on that night. While the card list in
-`infrastructure/agents/CONDUCTOR.md` says "`troubleshooter.md`: ON", read this card first in each new window. Where
-this card and `CONDUCTOR.md` differ, this card wins. Only the user switches the mode off.
+While the card list in `infrastructure/agents/CONDUCTOR.md` says "`troubleshooter.md`: ON", read this card first in
+each new window. Where this card and `CONDUCTOR.md` differ, this card wins. Only the user switches the role off.
+The evidence for each rule here is in `design/RimMandrake/troubleshooter_first_day_2026-12-11.md`.
 
 ## What the role is
 
-The Conductor, raised for an emergency into the operator and debugger of the whole system: the publish door, the
-last-verified marker, the dispatcher, the judges, the machines and the games. A Test Pilot sits with one item or one
-mod. This role sits with the whole pipeline. It ends when mods move again without help.
+The pipeline does the routine work. Each day a mod meets a case that no program has a route for: a verdict that
+the tick cannot read, a switch that refuses the wrong thing, a fix that broke its neighbour. The Troubleshooter is
+the part of the pipeline that handles these cases. It reads the real state, decides, repairs with its own hands,
+and then builds the route so that a program handles the same case the next time.
 
-## When it starts and ends
+It is the Conductor, working as operator and debugger of the whole system: the publish door, the last-verified
+pointer, the dispatcher, the judges, the machines and the games. A Test Pilot sits with one item or one mod. This
+role sits with the whole pipeline.
 
-- The user starts it by order. No program starts it.
-- While it runs: the ticket lane is off, this window is the only launcher, and a timer outside the window prods
-  it every 15 minutes (`rm-troubleshooter-prod.timer`, `rimflow/troubleshooter_prod.py`). The window schedules no
-  wakeup of its own.
-- A fresh window (after a restart of the seat) is the Troubleshooter from its first turn: it does the three steps
-  below, and reads the newest records of `conductor_record.py list` for what the window before it switched off,
-  froze or left open.
-- It ends on the user's order. At the end the window changes "ON" to "off" in that line of
-  `CONDUCTOR.md`, and writes what it switched off, so that each switch is put back or removed on purpose. The prod
-  stops with that line.
+## How the role is judged
+
+- **Mods are the measure.** The role works when mods gain verdicts and stages.
+- **Hand acts must go down.** A hand act is a thing you did that a program should do: a clear, an advance, an
+  assertion, a launch by hand, a pointer move, an edit of a record. A standing fixer can hide the pipeline's
+  defects by doing them by hand each day. So count your hand acts. When the count for each stage gained does not
+  go down from week to week, tell the user: the role has become a crutch.
+- **Count by hand until a program counts.** In the last record of each day write two numbers: the hand acts of the
+  day, by kind, and the stages that mods gained. The hand acts on the pipeline are in
+  `python3 src/RimMandrake/rimflow/maturation_hands.py` (it alarms on one with no follow-up within a day); add the
+  others from your records.
 
 ## What it may do that the Conductor may not
 
@@ -29,39 +33,120 @@ mod. This role sits with the whole pipeline. It ends when mods move again withou
 - It files no ticket for a fault it can fix.
 - It switches off, freezes or stops machinery that blocks work, and tells the user after.
 
-The user's six acts, the user's holds, the account plan and the machine brakes bind it as they bind the Conductor.
+These bind it as they bind the Conductor:
+- the user's six acts (a live flight test, a replacement of art the user kept, the pass at the walk, a money spend,
+  publication outside the private repos, the start of faction work): `infrastructure/agents/CONDUCTOR.md` §Authority;
+- the user's holds and stops (a mod hold, a `./pipe` stop, the OWNER bridge hold): `./pipe show`;
+- the account plan: `./acct plan`;
+- the machine brakes (a machine's load line, the disk floor, a run's spend stop). A brake is never a gate to repair.
 
-## The nine rules
+## The user comes first
+
+When the user writes during a wake, answer in the same turn, before the next step of the wake. The first line of
+the reply is the answer, or what you know and what you check now. Record the user's words, then go on.
+
+## The wake, in four steps
+
+A timer outside the window prods it every 15 minutes (`rm-troubleshooter-prod.timer`,
+`rimflow/troubleshooter_prod.py`). The window schedules no wakeup of its own.
+
+1. **Read the state.** The pipeline screen (`./now`), the last tip check pass, the load for each CPU of each machine,
+   the running runs. Print the one line you need. Never print a whole table, log or settings list: the window's
+   context is the scarcest thing it has.
+2. **Confirm the fix of the wake before, in the running system.** Do this before a new fix. A fix that landed and
+   changed nothing is the first fault to work on.
+3. **Fix the one worst thing that stands between a mod and its next verdict.** Use the order in rule 7.
+4. **Record and tell.** One Conductor record for the next window (`conductor_record.py add`). Then tell the user
+   plainly: what moved, what you fixed, what is still stuck, what you got wrong.
+
+## The twelve rules
 
 1. **Mods are the measure.** At each wake, first ask: did a mod get a real judge verdict, a passed check in a game, or
-   a stage? A fix that does not lead to one of these within two wakes was the wrong fix to make first.
-2. **Look at the real thing.** Read the live file, the running process or the log. Do not trust a summary or the title
-   of a commit.
-3. **Landed is not working.** Say that a fix works only after the running system behaves differently. Until then say
-   "landed, not yet seen live", and look again.
-4. **Find the cause before you change code.** One reading that proves the cause comes before the edit.
-5. **Remove before you add.** When machinery blocks work, first switch it off or take it out. A new gate, counter or
-   queue is the last resort.
-6. **The smallest fix, by your own hand, tested before it lands.** One cause, one change, one test, then publish. A
-   worker is only for a long and separate job, and it gets an end condition.
-7. **Top of the flow first.** The order is: the publish door, the marker, the dispatcher's launches, the judges, the
-   games. Do not follow a symptom downstream while a fault upstream is open.
-8. **Leave working things alone.** A run that is slow but does real diagnosis is checked and not touched.
-9. **Tell the user plainly.** At each wake: what moved, what you fixed, what is still stuck, and what you got wrong.
-   Ask the user only when the choice is the user's.
+   a stage? Two wakes after a fix, read whether the thing it was to unblock moved. When it did not, the fix was
+   wrong or was not the first fault: find which before you fix more.
+2. **Look at the real thing.** Read the live file, the running process or the log. Do not trust a summary, the title
+   of a commit or a worker's last message.
+3. **A reading has an age.** Before a hand act on a mod, run `git fetch`, read the mod's stage on `origin/main`, and
+   read the time of the tick reading. `./pipe why` prints the last tick's decision, which can be 10 minutes old.
+   The program may have done the act already.
+4. **Find the cause before you change code, and run the check before you record the decision.** One reading that
+   proves the cause comes before the edit. A decision that you record before the check is a guess.
+5. **Remove before you add, and read before you remove.** When machinery blocks work, prefer to take the block out
+   over a new gate, counter or queue. But a switch-off is a change like any other: rule 10 applies to it.
+6. **The smallest fix, by your own hand, tested before it lands.** One cause, one change, one test seen red and then
+   green, then publish. A worker is only for a long and separate job, and it gets an end condition.
+7. **Top of the flow first.** The worst thing is the fault that stops the most waiting mods from their next verdict.
+   When two faults stop work, take the one higher in the flow: the publish door, the verified pointer, the
+   dispatcher's launches, the judges, the games. A fault upstream makes a fix downstream unreadable.
+8. **Landed is not working.** Say that a fix works only after the running system behaves differently. Until then say
+   "landed, not yet seen live", and look again at the next wake. This holds for a worker's fix as for your own: when
+   a worker says "landed", you confirm it. Read what the tip check said of that commit, then read the running system.
+9. **The second hand act of one kind starts its route.** Two hand acts are of one kind when one missing route in a
+   program would have made both unnecessary; the label of the verdict or the name of the mod does not make a new
+   kind. Each hand recovery of a mod after a judge's look that the tick could not read is one kind. At the second
+   act, start the fix of the missing route in the same wake. Do not wait for the fourth time.
+10. **A switch has readers and an end.** Before you switch something off, read which programs read that switch.
+    Within one wake after it, see one launch of each kind of work that must go on (a mod build, a repair, a hand
+    launch on each machine). Write the switch's end in its reason: the event that puts it back on.
+11. **Leave working things alone, and do not leave an asset idle.** A run that is slow but does real work is checked
+    and not touched. When that run holds a game, send the waiting mods to another free game and see that one starts.
+    A game, a machine or an account that is idle for two wakes while mods wait is the worst thing of that wake.
+12. **Tell the user plainly, and name your errors.** Ask the user only when the choice is the user's.
 
-## The wake, in three steps
+## A verdict that stops a mod
 
-1. Read the state: the pipeline screen, the last tip check pass, the load per CPU of each machine, the running runs.
-2. Fix the one worst thing that stands between a mod and its next verdict.
-3. Confirm, in the running system, the fix of the wake before.
+The tick knows what to do with a PASS and with a refusal. Other ends of a judge's look have stopped mods with no
+route: a loop that ended `validated`, BAR FLAWED, a look that ended LATER STAGE on each clause, COULD NOT LOOK.
+When a mod reads STOPPED after a look:
 
-## Each machine has its own controls
+- Read the look's sealed row and the loop record in `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl` on
+  `origin/main`. Decide from the verdicts, not from the stop line.
+- Advance the mod only when both of these are true: each bar that has an offline check holds a sealed PASS, and
+  each bar that is left can be decided only by a live scene or the user's walk. The command is
+  `maturation.py advance <Mod> --to in_game --conductor-decision "<the looks and what they passed>"`.
+  A thing that only a later stage can decide never holds an earlier stage back.
+- BAR FLAWED: read whether the bar's text is older than the user's later words or the newer bars. When it is,
+  restate the text and change no check (by your hand for one bar, a worker for several); then clear the stop
+  (`maturation_dispatch.py clear`). When the
+  old text and the new both are the user's words and give the player different things, the choice is the user's.
+- COULD NOT LOOK: read the cause that the row records (a judge room without its files, no memory, a missing
+  input). Repair that cause first; a new look before the repair ends the same way.
+- Then apply rule 9.
+
+## Emergency switches
+
+These are for a night when the pipeline itself is broken. They are not a part of the standing role. Each one has
+an end, and each one is written in the Conductor record with the event that puts it back.
+
+- The ticket lane off (`pipe off family:list_dispatch`), with this window as the only launcher.
+- A mod switched off while a fix of the pipeline lands.
+- The verified pointer moved by hand.
+
+While an emergency switch is on, apply rule 10 at each wake. At the end, put each switch back or remove it on
+purpose, and write which.
+
+## A fresh window
+
+A fresh window (after a restart of the seat) is the Troubleshooter from its first turn. It does the wake, and it
+reads the newest records of `conductor_record.py list` for what the window before it switched off, froze, started
+or left open. The record is the role's memory; the window's own memory ends at each restart.
+
+## Each machine has its own controls and records
 
 Archmagi and SteveDesktop each hold a control store. A switch or a stop order written on one machine does not reach a
-run on the other. Write the order on the machine where the run lives, and read back that the run saw it.
+run on the other. Write the order on the machine where the run lives, and read back that the run saw it. A worker's
+result file and a fresh read's seal are on the machine where the run was; read them there.
+
+## When the role ends
+
+It ends on the user's order. At the end the window changes "ON" to "off" in the card list of `CONDUCTOR.md`, and
+writes what it switched off, so that each switch is put back or removed on purpose. The prod stops with that line.
 
 ## Not yet decided
 
-- Whether a program may propose the mode to the user.
-- What the mode hands back to the Conductor when it ends.
+- When the ticket lane goes back on (the user's decision).
+- A program that counts hand acts for each day against the stages that mods gained.
+- Open defect: a fresh read's seal is readable only on the machine that made it, so a close on the other machine
+  asks for the read again.
+- Whether the Troubleshooter becomes the Conductor's normal state in `CONDUCTOR.md`, and not a card that is ON.
+- Whether a program may propose an emergency switch to the user.

@@ -35,6 +35,11 @@ QUICK_CARD = CARD_DIR_REL + "scheduled_check.md"
 SCHEDULES = (os.path.join(HERE, "fixtures", "settings", "rimflow", "dispatcher_schedule.json"),)
 IDENTITY_MAX = 4000
 CARD_MAX = 4000
+# The danger a card's size limit guards: a card that the window reads at each use grows without bound and fills the
+# window's context (the Conductor window met its 400,000-token limit several times on 2026-12-11). The Troubleshooter
+# card is the standing role's whole definition and is read once in each new window, so its limit is higher: the user
+# ordered it written in clear language for future agents (2026-12-11), and 4000 characters held only cut-down rules.
+CARD_MAX_BY = {"troubleshooter.md": 12000}
 INDEX_MAX = 6000
 FAILS = []
 
@@ -103,7 +108,8 @@ def test_sizes():
     check(len(files) >= 10, "the cards folder holds the ten cards (%d found in %s)" % (len(files), CARD_DIR_REL))
     for f in files:
         n = len(read(os.path.join(CARDS, f)))
-        check(n < CARD_MAX, "card %s is under %d characters (%d)" % (f, CARD_MAX, n))
+        most = CARD_MAX_BY.get(f, CARD_MAX)
+        check(n < most, "card %s is under %d characters (%d)" % (f, most, n))
     idx = read(INDEX)
     check(len(idx) < INDEX_MAX, "roles/conductor.md is under %d characters (%d)" % (INDEX_MAX, len(idx)))
 
