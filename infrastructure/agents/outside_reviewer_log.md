@@ -10514,3 +10514,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole beside `design/specs/2026-11-23-list-dispatch/boundary.md` and `polish.md`. Verified `t_the_tick_reads_the_ledger_once` isolates `RM_LEDGER_STATE=off` cleanly and checks single-read, single-fold, and router child World handoff. Verified `selftest_list_dispatch.py` (`PASS (0 fail)`), `boundary_check.py` (`88 of 88`), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `8ff4e88c071` (`RESULT: 3 left of 2522 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE ledger-current-state-boundary (2 files)   Fri Dec 11 23:26:02 PST 2026
+- files: design/specs/2026-12-12-ledger-current-state/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-ledger-current-state.boundary.md.json
+- result: CLEAN
+- what: Read both files whole beside `ledger_index.py`, `model.py`, `ops_ledger.py`, and `selftest_ledger_state.py`. Verified all 9 adopted readers call `share()` or `share_ledger_state()`. Verified all 14 promises match `selftest_ledger_state.py`, including the upstream `original_count` fix for `share-is-opt-in`. Verified `boundary_check.py` (`14 of 14`), `selftest_ledger_state.py` (`PASS: 0 failed`), `selftest_shared_lists.py` (`ALL PASS`), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `b9860b07634` (`RESULT: 1 left of 2522 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
