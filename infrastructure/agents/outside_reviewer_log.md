@@ -11019,3 +11019,12 @@ Outcome: CLEAN
 - what: Read all 4 files whole beside `range_maps.py`, `range_map_driver.py`, `selftest_range_maps.py`, `selftest_range_map_core.py`, and `JawaBenchRangeMapCore.cs`. All 12 cited repo paths exist, and both C# callers invoke `JawaBenchRangeMapCore.Resolve` and `Held`. All 3 JSON filenames match `shared_lists.row_name`. Under `publish.selected_pipeline`, all 11 inputs select `selftest_range_maps.py` and both inputs select `selftest_range_map_core.py`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 4 of 4 promises. `selftest_range_maps.py` passed (`worst=0`, `cases=4`, including 55 range tests, 171 static checks, and 2148 C# cases). `selftest_range_map_core.py` passed (`worst=0`, `cases=2148`). `code_review_status.py check` read `CLEAN` on `range_maps.py` and `selftest_range_map_core.py`. `selftest_shared_lists.py` (`ALL PASS`), `selftest_test_budgets.py` (`OK`), `time_budget_lint.py` (`GREEN`), and `style_door.py --files` (`GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked all 4 clean at `d17d97252cc` (`RESULT: 1 left of 2548 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-map-slots-reload-update (1 file)   Sat Dec 12 07:24:00 PST 2026
+- files: design/specs/2026-12-12-quiet-range-map-slots/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-12-quiet-range-map-slots/boundary.md` whole beside `range_map_driver.py`, `scene_modcheck.py`, `colony_walk_range.py`, and `selftest_range_maps.py`. All 14 cited repo paths exist. `range_map_driver.read` installs `range_restore_scene` and cleans it up in `finally`. Both `RangeBridge.reload` and `Port.reload` call `range_restore_scene` when present and preserve their single-map path when absent. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 4 of 4 promises. `selftest_range_maps.py` passed (`worst=0`, `cases=4`), exercising internal reloads for both transports across weather, temperature, and time disturbances. `code_review_status.py check` read `CLEAN` on `scene_modcheck.py`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `cdae229d310` (`RESULT: 1 left of 2548 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
