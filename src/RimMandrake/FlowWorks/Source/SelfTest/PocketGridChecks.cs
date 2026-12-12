@@ -18,7 +18,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 int depth = 0;
                 for (int i = 0; i < hit.Groups[1].Index; i++)
                     if (body[i] == '{') depth++; else if (body[i] == '}') depth--;
-                if (depth == 1) return true;
+                string before = body.Substring(0, hit.Groups[1].Index);
+                if (depth == 1 && !Regex.IsMatch(before, @"\b(return|throw|goto|yield)\b")) return true;
             }
             return false;
         }
@@ -272,6 +273,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string update = File.ReadAllText(RiverSwitchFlipChecks.SrcPath("RM_MapComponent_Excavation.cs"));
                 Assert(PausedUpdateEveryFrame(update), "the excavation component calls the paused update unconditionally every frame");
                 Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "")), "can-fail: missing paused call");
+                Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "return; RM_PocketGrid.UpdatePaused(map, this);")), "can-fail: early return skips the paused call");
                 Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "if (Find.TickManager.Paused) { RM_PocketGrid.UpdatePaused(map, this); }")), "can-fail: a guarded paused call");
                 Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "if (Find.TickManager.Paused) RM_PocketGrid.UpdatePaused(map, this);")), "can-fail: an unbraced guarded paused call");
             });
