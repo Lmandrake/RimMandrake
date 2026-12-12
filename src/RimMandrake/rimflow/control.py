@@ -780,11 +780,26 @@ def order_path(r, spec):
     return ORDER_PATH if ordered_fix_passes(r, dict(spec, ordered_fix={"why": "probe", "by": "probe"})) else ""
 
 
+# A run that acts on a held game for the hold's own purpose (the walk card holds the game with `pipe off game:<g>`, stages
+# the walk with walk_stage.py --despite-hold WHY, then orders a fresh judge beside it; the judge's look was refused by that
+# hold with no way past, 2026-12-11). A spec that names a game and carries `despite_hold` (a WHY) passes the control-layer
+# off of that game's scope only, as game_lock's --despite-hold does. His owner layer and every other switch still refuse.
+def despite_hold_passes(r, spec):
+    """-> True when switch row `r` is the control-layer off of the spec's own game and `spec` carries a despite_hold
+    WHY. Pure."""
+    spec = spec or {}
+    why = spec.get("despite_hold")
+    if not (isinstance(why, str) and why.strip() and spec.get("game") and r["layer"] == "control"):
+        return False
+    scopes = [x for x in run_scopes({"game": spec["game"]}) if x.startswith("game:")]
+    return r["scope"] in scopes
+
+
 def run_passes(r, spec):
     """-> True when an allowance of the run lets it through switch row `r` (design-only, zero-token cert_rerun on a
-    mod switched OFF, the Conductor's despite_off, or an ordered fix). Pure."""
+    mod switched OFF, the Conductor's despite_off, an ordered fix, or a despite_hold on its own game). Pure."""
     return (design_passes(r, spec) or cert_rerun_passes(r, spec)
-            or despite_off_passes(r, spec) or ordered_fix_passes(r, spec))
+            or despite_off_passes(r, spec) or ordered_fix_passes(r, spec) or despite_hold_passes(r, spec))
 
 
 STAGE3_NON_BUILDER_ROLES = ("steward", "fixer", "repair", "judge")
