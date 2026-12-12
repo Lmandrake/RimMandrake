@@ -1549,8 +1549,30 @@ def t_folded_mod_labels_agree():
                   "(%s)" % kind in md and ", %s)" % kind in html)
 
 
+
+def t_versionless_designer_badge_is_measured():
+    M = MN()
+    with tempfile.TemporaryDirectory() as root:
+        c = os.path.join(root, "design", "concepts", "FooMod")
+        os.makedirs(c)
+        for reason in ("", "the Designer examines the vision", "owner chooses a colour"):
+            with open(os.path.join(c, "stage.json"), "w") as f:
+                json.dump({"stage": 1, "status": "ready", "blocked_on": reason}, f)
+            with patch.object(M, "mod_next_text", return_value=("nothing: it may run (ready)", "next", None, None, None)):
+                m = M.read_mod(root, "FooMod", M.DESIGNER_STEPS)
+            m["runs"] = []
+            m["status"], m["status_what"] = M.badge_of(m)
+            check("scan readable versionless Designer wait has a Designer badge (%s)" % reason,
+                  M.status_word(m, short=True) == ("waits: owner" if reason.startswith("owner") else "waits: the Designer")
+                  and "could not look" not in M.status_word(m))
+        with patch.object(M, "mod_next_text", return_value=("paused: fixture", "next", "the Conductor", "resume", None)):
+            m = M.read_mod(root, "FooMod", M.DESIGNER_STEPS)
+        check("scan versionless mod keeps an explicit pause", m["waits_on"] == "paused: fixture")
+
+
 @selftest_state()
 def main():
+    t_versionless_designer_badge_is_measured()
     t_folded_mod_labels_agree()
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)

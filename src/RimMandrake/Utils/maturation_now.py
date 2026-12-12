@@ -496,6 +496,8 @@ def read_mod(root, folder, names, live=True):
         m["waits_on"] = ("the owner's lock: the Designer tree is locked, no Design Version is named yet" if m["owner_lock"]
                          else (m["designer_why"] or "the Designer; no Design Version named yet"))
         m["who"], m["act"], m["tick"] = None, None, None     # the tick's who, act and decision were of the wait this replaces
+        if not m["owner_lock"] and not re.search(r"(?i)owner|his answer|card", m["waits_on"]):
+            m["tick"] = {"decision": "designer_wait", "busy": []}
     if m["column"] == "passed":
         m["rest"] = read_rest(root, folder)
     m["questions"] = j.get("questions") or ""
