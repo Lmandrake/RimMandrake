@@ -280,7 +280,7 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         for source in (HERE / "Source" / "Kernel").glob("*.cs"):
             shutil.copyfile(source, folder / source.name)
         game = HERE / "Source" / "Game"
-        for name in ("SmokePaint.cs", "SmokeReadout.cs", "RM_IgnitionMapComponent.cs"):
+        for name in ("SmokePaint.cs", "SmokeReadout.cs", "RM_IgnitionMapComponent.cs", "AshCover.cs"):
             shutil.copyfile(game / name, folder / name)
         shutil.copyfile(HERE / "Source" / "SelfTest" / "GameSmokeChecks.cs.txt", folder / "Program.cs")
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SmokeReadoutChecks.cs.txt", folder / "SmokeReadoutChecks.cs")

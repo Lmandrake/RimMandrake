@@ -83,8 +83,10 @@ namespace RimMandrake.Ignition
 {
     public partial class RM_IgnitionMapComponent
     {
-        private const float AshVisibleDepth = 0.03f, SootVisibleDepth = 0.1f;
-        private float[] ashDepth, sootDepth;
+        public const float AshVisibleDepth = 0.03f;
+        private const float SootVisibleDepth = 0.1f;
+        public float[] ashDepth;
+        private float[] sootDepth;
         private int[] ashPathCost;
         private bool[] ashHidesPlant;
         private RM_AshKernel ash;
@@ -132,6 +134,12 @@ namespace RimMandrake.Ignition
             if (!map.mapDrawer.CoverDirty.Contains((1, 1)) || ashCoverDirty.Count != 0)
                 throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
 
+            var cover = new SectionLayer_RMAshCover(new Section(map));
+            cover.Regenerate();
+            if (!cover.HasPaintedSheet("RM_IgnitionAshCover")
+                || !cover.Mesh.tris.Exists(i => cover.Mesh.colors[i].a > 0))
+                throw new Exception("Ash at burial depth must produce finalized cover triangles with visible alpha.");
+
             // grass with a show-through depth of 0.2 hides under 0.3 of ash and shows again when the rain takes it to 0.1
             ashDepth[grass] = 0.3f;
             ShowAirStep(2);
@@ -171,14 +179,18 @@ namespace RimMandrake.Ignition
             FlushAshCover();
             map.mapDrawer.CoverDirty.Clear();
             int beforeSweep = map.pathing.Recalculated.Count;
-            ashDepth[grass] = 0f;
-            OnAshCleared(CellOf(grass));
+            var swept = CellOf(grass);
+            ash.Sweep(ashDepth, swept.x, swept.z);
+            OnAshCleared(swept);
             if (CellOf(grass).GetFirstThing(map, ThingDefOf.Filth_Ash) != null
                 || ashPathCost[grass] != 0 || map.pathing.Recalculated.Count != beforeSweep + 1
                 || ashHidesPlant[grass] || !map.mapDrawer.Dirty.Contains((3, 2)))
                 throw new Exception("Sweeping must remove ash filth, restore travel and show the plant before the next tick.");
             if (!map.mapDrawer.CoverDirty.Contains((3, 2)))
                 throw new Exception("Sweeping must redraw the cell's grey cover at once (bare ground), not at the next air step.");
+            cover.Regenerate();
+            if (cover.HasPaintedSheet("RM_IgnitionAshCover"))
+                throw new Exception("Clearing the last ash must remove the visible cover mesh.");
         }
     }
 }

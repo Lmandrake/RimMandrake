@@ -218,8 +218,6 @@ namespace RimMandrake.Ignition
         public static string D(double value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
         public static double P(string value) => double.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
     }
-    // Game/AshCover.cs: the cover's own map-mesh flag (a MapMeshFlagDef in the game)
-    public static class SectionLayer_RMAshCover { public static ulong Flag => 1UL << 40; }
 }
 
 namespace Verse
@@ -303,7 +301,7 @@ namespace Verse
     public abstract class SectionLayer
     {
         protected readonly Section section;
-        protected int relevantChangeTypes;
+        protected ulong relevantChangeTypes;
         protected Map Map => section.Map;
         // one sub-mesh per material, as the game keeps them; Mesh is the first (the cloud layer)
         private readonly List<(UnityEngine.Material mat, LayerSubMesh mesh)> subMeshes = new List<(UnityEngine.Material, LayerSubMesh)>();
@@ -335,9 +333,13 @@ namespace Verse
         public bool Finalized;
         public void FinalizeMesh(MeshParts parts) => Finalized = true;
     }
+    public class MapMeshFlagDef
+    {
+        public static implicit operator ulong(MapMeshFlagDef flag) => 1UL << 40;
+    }
     public enum MeshParts { All }
     public static class MapMeshFlagDefOf { public const int Gas = 1, Things = 2; }
-    public static class ShaderDatabase { public static readonly UnityEngine.Shader FirefoamOverlay = new UnityEngine.Shader(); public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
+    public static class ShaderDatabase { public static readonly UnityEngine.Shader FirefoamOverlay = new UnityEngine.Shader(); public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Transparent = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
     public static partial class MaterialPool
     {
         public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material((UnityEngine.Material)null);
@@ -346,7 +348,7 @@ namespace Verse
 
 namespace RimWorld
 {
-    public enum AltitudeLayer { Gas }
+    public enum AltitudeLayer { Gas, FloorEmplacement }
     public static class Altitude { public static float AltitudeFor(this AltitudeLayer layer) => 0; }
 }
 

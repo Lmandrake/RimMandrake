@@ -15,7 +15,7 @@ Each check below names what it guards:
              read what lies under it, is Ethereal (so ash never buries it and no pawn hauls it), and draws above the
              ash clumps (altitude index > Filth's) and below standing plants (< LowPlant's).
   own art    the mound has its own texture in the mod (not the dev fixtures' texture).
-  generator  the placeholder generator itself produces a visible mound, even when the installed art is still good.
+  generator  the placeholder generator meets the mound pixel checks even when the installed art is still good.
   ash heap   the mound is a slumped heap of the same ash as the grey cover around it. Of its opaque pixels (after the def
              tint): at least 90% are neutral (HSV saturation <= 0.20); the median value lies within 0.07 of the cover's
              grey (RM_AshCoverLook.Grey); at most 3% are near-white (value >= 0.85); the shading is soft (the 90th minus
@@ -107,10 +107,14 @@ def check_def(ign: str) -> None:
     except ValueError as e:
         check(False, "stands out: the texture could not be read: %s" % e)
         return
-    grey = cover_grey(ign)
+    check_heap_pixels(px, tint, cover_grey(ign), "installed texture")
     ds = re.findall(r"[0-9.]+", td.findtext("graphicData/drawSize") or "1")
     check(bool(ds) and min(float(x) for x in ds) >= DRAW_MIN,
           "ash heap: the mound is drawn wider than its cell (drawSize %s, at least %.1f)" % (ds, DRAW_MIN))
+
+
+def check_heap_pixels(px, tint, grey: float, source: str) -> None:
+    print("ash heap: checking %s" % source)
     side = int(round(len(px) ** 0.5))
     drawn = [a / 255.0 for _r, _g, _b, a in px if a / 255.0 > 0.05]
     soft = sum(1 for a in drawn if a < 0.9) / float(max(1, len(drawn)))
@@ -160,10 +164,7 @@ def check_generator(ign: str) -> None:
         except (OSError, subprocess.CalledProcessError, ValueError) as exc:
             check(False, "generator: could not generate and read the mound PNG: %s" % exc)
             return
-    opaque = sum(a / 255.0 >= OPAQUE for _, _, _, a in pixels)
-    check(bool(pixels) and opaque >= len(pixels) * MIN_OPAQUE_SHARE,
-          "generator: the mound covers at least 15%% of its picture (%d of %d pixels opaque)"
-          % (opaque, len(pixels)))
+    check_heap_pixels(pixels, M.parse_color(None), cover_grey(ign), "generator output")
 
 
 def _strip_comments(src: str) -> str:

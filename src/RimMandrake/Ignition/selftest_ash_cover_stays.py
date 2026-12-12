@@ -17,6 +17,7 @@ Each check names what it guards:
              a fall ends with no rain and no sweep, every cell keeps its cover; rain takes it down; a sweep clears it),
              ash/cover_redrawn_only_on_change (RM_AshShow asks the world to redraw a cell's cover only when its cover
              level changes, and a pawn cleaning the ash clumps leaves the cover as it is).
+  mesh       the game layer finalizes visible cover triangles at burial depth and clears the cover after a sweep.
   layer      the game draws the cover: a SectionLayer in Source/Game reads the map's ash depth through
              RM_AshKernel.CoverOpacity and redraws on Ignition's own map-mesh flag RM_AshCover, which a MapMeshFlagDef
              in Defs declares; AshShowWorld.CoverChanged marks that flag; the layer's file is compiled.
@@ -35,7 +36,7 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from selftest_ignition import _run_csharp_harness, find_dotnet  # noqa: E402
+from selftest_ignition import _run_csharp_harness, check_game_smoke, find_dotnet  # noqa: E402
 
 CASES = ("ash/cover_whole_at_burial_depth", "ash/cover_stays_after_fall_ends", "ash/cover_redrawn_only_on_change")
 FLAG = "RM_AshCover"
@@ -62,6 +63,8 @@ def check_kernel() -> None:
         return
     ok, out = _run_csharp_harness(dotnet, "ash")
     check(ok, "kernel: the C# ash suite passes (%s)" % (out.strip().splitlines()[-1] if out.strip() else "no output"))
+    check(check_game_smoke(dotnet, "ash_filth"),
+          "mesh: the game layer draws visible ash at burial depth and clears it after a sweep")
 
 
 def check_layer() -> None:

@@ -75,6 +75,7 @@ namespace Verse
     public class HediffDef { }
     public static class DefDatabase<T> where T : new()
     {
+        public static T GetNamed(string name) => GetNamedSilentFail(name);
         public static T GetNamedSilentFail(string name) => new T();
     }
     public class TerrainDef { public bool IsFloor, IsRoad, IsWater; }
