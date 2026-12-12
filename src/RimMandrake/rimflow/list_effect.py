@@ -92,7 +92,7 @@ def cmd_path(base, wsl=None, isdir=os.path.isdir, globber=None):
 OUT_IN_EVENT = 400
 # Hang guard for the `rimflow close` subprocess (a publish retries a push; minutes at worst).
 CLOSE_TIMEOUT_S = 21600  # budget: class=publish
-VACUOUS = re.compile(r"^\s*(?:true|/bin/true|/usr/bin/true|:|exit(?:\s+0)?|echo\b.*|printf\b.*|test\s+1|\[\s+1\s+\])"
+VACUOUS = re.compile(r"^\s*(?:true|/bin/true|/usr/bin/true|:|exit(?:\s+0)?|(?:echo|printf)\b[^|&;$`]*|test\s+1|\[\s+1\s+\])"
                      r"\s*;?\s*$")
 
 

@@ -297,6 +297,12 @@ def t_a_check_that_already_holds_is_refused_at_attach_unless_seen_failing_at_fil
     for vac in ("cmd:true", "cmd: : ", "cmd:exit 0", "cmd:echo done", "cmd:/bin/true"):
         seen, why = L.attach_gate(vac, g, holds_why="because")
         chk(lambda s=seen, w=why: s is None and w, "a vacuous command %r is refused even with a reason" % vac)
+    for command in ("echo expected | diff -q - rules.md", "printf expected | diff -q - rules.md",
+                    "echo hello-out; exit 1", "printf hello-out && false",
+                    "echo $(false); exit 1", "echo `false`; exit 1"):
+        seen, why = L.attach_gate("cmd:" + command, g)
+        chk(lambda s=seen, w=why: w is None and s["verdict"] == "fails",
+            "a failing echo/printf pipeline or chain is accepted: " + command)
     seen, why = L.attach_gate("looks-done", g)
     chk(lambda: seen is None and "path-has:" in why, "an unreadable check is refused, naming the forms")
     seen, why = L.attach_gate("cmd:/no/such/program-xyz", g)
