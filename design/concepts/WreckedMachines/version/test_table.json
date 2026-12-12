@@ -475,11 +475,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 48.48,
+    "seconds": 40.76,
     "last": "WreckedMachines lint planted-defect selftest: 21/21 ok",
-    "at": "2026-12-12T20:38:40Z",
+    "at": "2026-12-12T20:51:47Z",
     "result": "PASS",
-    "build": "1231534f821a0e90d42d",
+    "build": "a4e92cfa9e69edc6b79b",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
@@ -510,11 +510,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.06,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-12T20:38:40Z",
+    "at": "2026-12-12T20:51:47Z",
     "result": "PASS",
-    "build": "317714a9fdf83dd1e8e0",
+    "build": "11533d6b0c28fd2c2064",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1234,9 +1234,9 @@
     "rc": 0,
     "seconds": 0.38,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-12T20:38:40Z",
+    "at": "2026-12-12T20:51:47Z",
     "result": "PASS",
-    "build": "00e99aecc1d68d0e62f6",
+    "build": "7b4b7234132627b224fd",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1265,11 +1265,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.02,
+    "seconds": 2.21,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-12T20:38:43Z",
+    "at": "2026-12-12T20:51:49Z",
     "result": "PASS",
-    "build": "300018b61d6dfe9fd288",
+    "build": "f4eba86c9f8b94a1dd60",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
