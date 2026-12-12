@@ -5373,6 +5373,9 @@ def t_a_look_that_ends_bar_flawed_starts_one_bar_text_repair():
                                      "bars": want})
     live, la_live, _ = _btr_decide(entry2, ends, rows, live=["rm-detached-btr-1"])
     norec, la_norec, _ = _btr_decide(entry2, ends, rows)
+    entry_failed = _btr_entry(text_repair={"unit": None, "item": "X", "at": NOW - 900, "end_at": end_at,
+                                           "bars": want, "failed": "no free clone"})
+    failed, la_failed, _ = _btr_decide(entry_failed, ends, rows)
     killed, la_killed, _ = _btr_decide(entry2, ends, rows, killed={"rm-detached-btr-1": {"why": "account switch"}})
     # its record is on the tree: a fresh look on HEAD, no try spent, the repaired bars carried on the new entry
     rec = {"kind": "bar_text_repair", "mod": MOD, "look_unit": WM_UNIT, "end_at": end_at, "at": "2026-12-12T00:40:00Z",
@@ -5403,6 +5406,9 @@ def t_a_look_that_ends_bar_flawed_starts_one_bar_text_repair():
         ("a repair run that ended with no record stops for the Conductor", norec.get("decision") == "stopped"
          and "rm-detached-btr-1" in (norec.get("why") or "") and "no record" in (norec.get("why") or "")
          and not la_norec),
+        ("a repair run that did not start stops for the Conductor naming its failure",
+         failed.get("decision") == "stopped" and "did not start" in (failed.get("why") or "")
+         and "no free clone" in (failed.get("why") or "") and not la_failed),
         ("a repair run killed by a system failure is started again", killed.get("decision") == "launch"
          and la_killed == [MOD] and sorted((killed.get("bar_text_repair") or {}).get("bars") or []) == want),
         ("with its record on the tree, a fresh look on HEAD launches", fresh.get("decision") == "launch"
@@ -5492,7 +5498,8 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
              "tests": {"T1": {"id": "T1", "bar": "B1", "command": "python3 t1.py", "runs_today": {"rc": 0}}}}
     files = {"record.json": json.dumps({"inventory": [{"id": "B1", "what": "one machine"}]}),
              "journal.md": "# journal\n", "version/test_table.json": json.dumps(table, indent=1),
-             "version/bars.md": "| x | y |\n", "version/judge_looks/verdicts.jsonl": ""}
+             "version/bars.md": "| x | y |\n",
+             "version/judge_looks/verdicts.jsonl": json.dumps({"kind": "judge_loop", "unit": WM_UNIT}) + "\n"}
     for rel, text in files.items():
         with open(os.path.join(concept, rel), "w") as fh:
             fh.write(text)
@@ -5542,6 +5549,22 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
                                        "old_source": "OWNER:1"}], {})
     missing_row, missing_why = attempt([], {rec: new_text})
     ok_row, ok_why = attempt(good, {rec: new_text, tt: json.dumps(stamped), "scratch.json": "[]"})
+    with open(os.path.join(concept, "version", "judge_looks", "verdicts.jsonl"), "a") as fh:
+        fh.write(json.dumps(ok_row, sort_keys=True) + "\n")
+    read_back = BTR.records(root, MOD)
+    bars_file = os.path.join(root, "bars_cli.json")
+    with open(bars_file, "w") as fh:
+        json.dump(good, fh)
+    with open(os.path.join(root, "src", "M", "Mod.cs"), "w") as fh:
+        fh.write("class C {}\n")
+    cli_bad_rc = BTR.main(["record", MOD, "--look-unit", WM_UNIT, "--end-at", "2026-12-12T00:06:59Z",
+                           "--expect", "B1", "--bars-file", bars_file, "--root", root])
+    subprocess.run(["git", "-C", root, "checkout", "-q", "--", "."], check=True, capture_output=True)
+    with open(os.path.join(root, rec), "w") as fh:
+        fh.write(new_text)
+    cli_ok_rc = BTR.main(["record", MOD, "--look-unit", WM_UNIT, "--end-at", "2026-12-12T00:06:59Z",
+                          "--expect", "B1", "--bars-file", bars_file, "--root", root])
+    cli_recs = BTR.records(root, MOD)
     checks = [
         ("a changed mod file is refused by its path", src_row is None and "src/M/Mod.cs" in (src_why or "")),
         ("a new file under src/ is refused by its path", new_row is None and "src/M/NewCheck.py" in (new_why or "")),
@@ -5551,10 +5574,13 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
         ("a choice for the user needs both sources", choice_row is None and "new_source" in (choice_why or "")),
         ("an expected bar with no outcome is refused", missing_row is None and "B1" in (missing_why or "")),
         ("text, a run stamp and a bar's table text are taken", ok_row is not None and ok_why is None),
-        ("only the taken record is written", [len(w) for w in written] == [0, 0, 0, 0, 0, 0, 0, 1]
-         and written[-1][0].get("kind") == "bar_text_repair" and written[-1][0].get("look_unit") == WM_UNIT
-         and written[-1][0]["bars"][0]["outcome"] == "restated"
-         and sorted(written[-1][0]["paths"]) == sorted([rec, tt])),
+        ("only the taken record is written", [len(w) for w in written] == [1, 1, 1, 1, 1, 1, 1, 2]
+         and written[-1][-1].get("kind") == "bar_text_repair" and written[-1][-1].get("look_unit") == WM_UNIT
+         and written[-1][-1]["bars"][0]["outcome"] == "restated"
+         and sorted(written[-1][-1]["paths"]) == sorted([rec, tt])),
+        ("records() reads back only bar_text_repair rows and CLI record obeys the same refusal/write rules",
+         len(read_back) == 1 and read_back[0].get("look_unit") == WM_UNIT and cli_bad_rc == 1 and cli_ok_rc == 0
+         and len(cli_recs) == 1 and cli_recs[0].get("look_unit") == WM_UNIT),
     ]
     bad = [name for name, good_ in checks if not good_]
     return ok(not bad, "a-bar-text-repair-record-refuses-a-changed-check-or-mod-file (failed: %s; %s)" % (
