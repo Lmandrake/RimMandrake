@@ -477,6 +477,20 @@ def quiet_build_end(status, request, has_copy_error):
     return status == "done" and bool(str((request or {}).get("build_mod") or "").strip()) and not has_copy_error
 
 
+def ticket_kind(iid):
+    """-> the ledger kind of ticket `iid` ("direct", "task", ...), or None when the ledger cannot be read or holds no
+    such ticket. A direct ticket's job end is the Conductor's job, as a direct launch's is (detached_helper.finish):
+    its NEEDS CONDUCTOR line is written even when this writer is live. MEASURED 2026-12-10: the Codex job on the direct
+    ticket RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE landed its fix, wrote no line, and the ticket stood open
+    two days (design/specs/2026-12-04-conductor-review/remeasure_week.md)."""
+    try:
+        import model as LM
+        it = LM.replay(LM.read()).items.get(iid)
+    except Exception:  # noqa: BLE001 - a kind that cannot be read is None: the line is written
+        return None
+    return getattr(it, "kind", None) if it is not None else None
+
+
 def record_end(iid, rec, result, end, now, path=None, check=None):
     """check: (verdict, detail) of the item's outcome check read after the run (holds | fails | unmeasured | a wrong
     check), or None when the caller did not read it. The route, the check and the climb's other facts go into the
@@ -553,7 +567,8 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
                 print(f"whole_jobs: could not write the hand-off for {unit}: {exc}", file=sys.stderr)
             quiet_build = quiet_build_end(status, request, has_copy_error)
             wrote_line = False
-            if ticket_state not in HR.CLOSED and not quiet_build and HR.old_line_owed(hrec):
+            if ticket_state not in HR.CLOSED and not quiet_build and (HR.old_line_owed(hrec)
+                                                                  or ticket_kind(iid) in ("direct", None)):
                 log.write(f"\n{stamp(when)} — {text}\n")
                 log.flush()
                 os.fsync(log.fileno())

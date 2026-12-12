@@ -62,6 +62,12 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
 - **a_mod_build_never_goes_to_the_work_desktop.** A Stage 3 build that the Maturation tick sends names its mod (`build_mod`). The route never places it on the Work Desktop, even when that machine has the most room, and a send pinned to the Work Desktop stays queued with the reason.
 - **a_work_desktop_hand_back_reads_never_started.** A void Work Desktop receipt with no start time (the worker handed the job back before pickup) settles the route with `never_started`. A void receipt with a start time does not.
 - **a_done_mod_build_end_is_quiet.** A tick-sent mod build (`request.build_mod` set) that ends `done` with no copy error writes no `NEEDS CONDUCTOR` line on an open ticket. The end step records one `quiet` row in `run_end_class` with `delivered=False`. A copy error, a non-`done` status, or a `done` open-ticket job without `build_mod` still writes `NEEDS CONDUCTOR` and classes `read`.
+- **a_direct_ticket_job_end_reaches_the_conductor.** A job that ends on an open ticket of kind `direct` writes its
+  `NEEDS CONDUCTOR` line even when the `whole_jobs` writer is live and its hand-off record goes to nobody: a direct
+  line's end is the Conductor's job, as a direct launch's is in `detached_helper.finish`. A ticket whose kind cannot be
+  read also writes the line; a `task` ticket under a live writer stays silent. MEASURED 2026-12-10: the Codex job on the
+  direct ticket `RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE` landed its fix, wrote no line, and the ticket stood
+  open two days (`../2026-12-04-conductor-review/remeasure_week.md`).
 
 ## LIMITS
 

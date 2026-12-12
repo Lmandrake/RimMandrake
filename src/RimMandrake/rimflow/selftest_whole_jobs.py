@@ -1056,6 +1056,32 @@ def t_a_done_mod_build_end_is_quiet():
             assert len(rows) == 1 and rows[0]["class"] == "read" and rows[0]["delivered"] is True, (tag, rows)
 
 
+def t_a_direct_ticket_job_end_reaches_the_conductor():
+    """A Codex or Gemini job that ends done on an open DIRECT ticket writes its NEEDS CONDUCTOR line even when the
+    whole_jobs writer is live (its hand-off record goes to nobody): a direct line's end is the Conductor's job.
+    MEASURED in window C (design/specs/2026-12-04-conductor-review/remeasure_week.md): the Codex job on the direct ticket
+    RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE landed its fix on 2026-12-10 and wrote no line; the ticket stood
+    open two days. The same end on a task ticket stays silent, as the live writer rules; a kind that cannot be read
+    writes the line."""
+    import whole_jobs as WJ
+    import handoff_record as HR
+
+    for kind, told in (("direct", True), ("task", False), (None, True)):
+        with tempfile.TemporaryDirectory() as directory:
+            log = Path(directory, "conductor.log")
+            unit = "rm-codex-job-direct-%s" % kind
+            rec = dict(unit=unit, host=WR.ARCH, request={"provider": "codex"})
+            result = dict(outcome="done", result_path=f"/jobs/{unit}/done.json", outside_paths=[])
+            with patch.dict(os.environ, RM_RUN_END_CLASS_FILE=str(Path(directory, "c.jsonl")),
+                            RM_HANDOFF_JOURNAL=str(Path(directory, "h.jsonl"))), \
+                    patch.object(HR, "old_line_owed", return_value=False), \
+                    patch.object(HR, "ledger_state", return_value="open"), \
+                    patch.object(WJ, "ticket_kind", return_value=kind, create=True):
+                WJ.record_end(ITEM, rec, result, {}, NOW, path=log)
+            text = log.read_text(encoding="utf-8") if log.exists() else ""
+            assert (f"NEEDS CONDUCTOR (slender job ended) [{unit}]" in text) == told, (kind, text)
+
+
 def main():
     import control
     import control_settings as CS
@@ -1076,7 +1102,7 @@ def main():
                  t_blind_lane_reading_names_the_cause_and_keeps_claims,
                  t_agy_claude_whole_job_takes_bridge_on_archmagi_only,
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
-                 t_a_done_mod_build_end_is_quiet)
+                 t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:

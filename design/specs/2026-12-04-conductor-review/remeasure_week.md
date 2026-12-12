@@ -119,12 +119,27 @@ Step 4 of `summary_and_plan.md` moves machine events out of the window, one clas
 
 | class | state on 2026-12-12 | reading | next |
 |---|---|---|---|
-| the class of each ended run, silent beside the delivery | built 2026-12-05 (`run_end_class.py`); the silent week is complete | `run_end_class.py report` over window C: 712 ends; 164 quiet and not delivered; 64 quiet and delivered; 74 read and not delivered; 410 read and delivered | the delivery follows the class: ticket `RIMMANDRAKE_DELIVER_RUN_ENDS_BY_CLASS_AFTER_SILENT_WEEK` |
+| the class of each ended run, silent beside the delivery | built 2026-12-05 (`run_end_class.py`); the silent week is complete | `run_end_class.py report` over window C: 712 ends; 164 quiet and not delivered; 64 quiet and delivered; 74 read and not delivered; 410 read and delivered | the Conductor decides which ends leave the window: a part routed to the Conductor on this item (see below) |
 | the Conductor log watcher | moved 2026-12-06 (`33e9fe142d`): a standing watcher in the `run_end_wake.py` Stop hook, not a background command of the window | 177 deliveries in window C, 349k characters | none |
-| the clean-up acts after a Codex or Gemini job | still the Conductor's: a job that ends `done` on an open ticket with no `build_mod` is classed `read`, and its hand-off record goes to nobody (`handoff_routes.json` row `done-open-ticket`) | 36 such ends in window C, none delivered | ticket `RIMMANDRAKE_MOVE_CODEX_GEMINI_JOB_CLEANUP_TO_A_PROGRAM` |
+| the clean-up acts after a Codex or Gemini job | moved, but for direct tickets: a job that ends `done` on an open ticket with no `build_mod` is classed `read` ("still the Conductor's"), and its hand-off record goes to nobody (`handoff_routes.json` row `done-open-ticket`), so the ticket lane and its holds carry the ticket on | 36 such ends on 23 tickets in window C, none delivered; on 2026-12-12, 19 tickets done, 2 blocked by a hold, 1 never started (the Conductor read it), 1 direct ticket open two days after its fix landed (`RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE`) | fixed in this run: a direct ticket's job end writes its line (`whole_jobs.ticket_kind`, promise `a_direct_ticket_job_end_reaches_the_conductor`); the stale reason of the class goes with the first class's decision |
 
 - The 64 quiet ends that were delivered: 40 "it ended success and closed its own item", 24 "work left:
   left_open_continue carries it on".
 - The 74 read ends that were not delivered: 36 the Codex or Gemini clean-up above, 30 "leftovers bundled", 4 "its item
   is done and the closer could not be read", 1 each of: an item closed by `rm-list-effect.service`, an item dropped
   whose closer could not be read, a `void` end, an OWED end.
+
+## The first class: the decision routed to the Conductor
+
+The silent week shows the class and the delivery disagree on 138 of 712 ends, and the larger cells follow standing
+rules, not faults:
+
+- 39 of the 64 quiet ends that were delivered are direct launches. `detached_helper.finish` delivers each by the rule
+  "a direct line's end always wakes the Conductor: it is his job".
+- 25 are LEFT OPEN ends that `left_open_continue` carries on. The Gates promise `left-open-or-owed-words-still-report`
+  (`../2026-12-01-slender-pipeline/gates/boundary.md`) delivers each.
+- 30 of the 74 read ends that were not delivered are leftovers bundled at a clone's return; their only record is the
+  ledger note of the clone return, which no reader shows the Conductor. Whether they hold lost work is not read here.
+
+Which of these leave the window is a choice between two goals: a lighter window (step 4) and a Conductor that sees
+the end of every run it launched or left open. That choice is the Conductor's; the part is routed to it on this item.
