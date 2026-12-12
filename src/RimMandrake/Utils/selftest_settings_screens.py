@@ -1122,20 +1122,24 @@ def run_mod(name, cs_name, pj_name, expected, extra):
                 dmasters.setdefault(x, set()).add(n[0])
         scope_keys = set(re.findall(r'"(\w+)"', re.match(r'using \(Dependent\(list, ([^)]*)\)', cs[dm.start():]).group(1)))
         # a dependent whose masters differ from the scope's root and touch none of its keys: planted, it is a second root
-        mixed = next(k for k in sorted(dmasters) if k not in scope_keys and not (dmasters[k] & scope_keys)
-                     and dmasters[k] != dmasters.get(dm.group(1)))
+        mixed = next((k for k in sorted(dmasters) if k not in scope_keys and not (dmasters[k] & scope_keys)
+                      and dmasters[k] != dmasters.get(dm.group(1))), None)
         plants += [
             ("a dependent dropped from its master declaration (no master, not independent)",
              lambda c, p: (c.replace(decl.group(0), re.sub(r',\s*"' + pure + '"', '', decl.group(0), count=1), 1), p), "no declared master"),
             ("a dependent drawn outside its Dependent scope",
              lambda c, p: (c.replace(dm.group(0), dm.group(0).replace(f'"{dm.group(1)}"', '"zzUnlisted"'), 1), p), "outside a Dependent scope"),
-            ("a scope mixing keys with different masters",
-             lambda c, p: (c.replace(dm.group(0), dm.group(0).replace("(list, ", f'(list, "{mixed}", '), 1), p), "mixes keys with different masters"),
             ("Reset-all button removed",
              lambda c, p: (c.replace("SettingsKitMastersDrawer.ResetAllButton", "SettingsKitMastersDrawer.ResetAllButtn"), p), "Reset-all"),
             ("masters kit dropped from the csproj",
              lambda c, p: (c, p.replace("SettingsKitMastersDrawer.cs", "SettingsKitMastersDrawr.cs")), "SettingsKitMastersDrawer.cs"),
         ]
+        if mixed is not None:
+            plants.append((
+                "a scope mixing keys with different masters",
+                lambda c, p: (c.replace(dm.group(0), dm.group(0).replace("(list, ", f'(list, "{mixed}", '), 1), p),
+                "mixes keys with different masters",
+            ))
     for label, f, want in plants:
         c2, p2 = f(cs, pj)
         total += 1
@@ -1151,6 +1155,40 @@ def run_mod(name, cs_name, pj_name, expected, extra):
         print(("ok   " if hit else "FAIL ") + f"{name}: {label}" + ("" if hit else f" | wanted {want!r}, got {e[:2]}"))
         bad += not hit
     return bad, total
+
+
+def check_single_master():
+    """A screen with one master set can run every applicable mutation."""
+    import io
+    from unittest.mock import patch
+
+    cs = """private static readonly Dictionary<string, object> shippedDefaults = SnapshotDefaults();
+    Scribe_Values.Look(ref enabled, "enabled");
+    Scribe_Values.Look(ref detail, "detail");
+    dependencies.Declare("enabled", "detail");
+        public void DoWindowContents()
+        {
+            SettingsKitDrawer.SearchBox();
+            SettingsKitMastersDrawer.ResetAllButton();
+            if (Group(list, "Fixture", RimMandrake.Shared.SettingScope.Now, new[] { "enabled", "detail" }))
+            {
+                list.CheckboxLabeled("Enabled", ref enabled);
+                using (Dependent(list, "detail"))
+                {
+                    list.CheckboxLabeled("Detail", ref detail);
+                }
+                list.GapLine();
+            }
+            list.End();
+        }
+"""
+    project = "SettingsKitCore.cs SettingsKitDrawer.cs SettingsKitMasters.cs SettingsKitMastersDrawer.cs"
+
+    def fixture_open(path, **kwargs):
+        return io.StringIO(cs if path.endswith(".cs") else project)
+
+    with patch("builtins.open", side_effect=fixture_open), patch(__name__ + ".english_keyed", return_value={}):
+        return run_mod("SingleMasterFixture", "Fixture.cs", "Fixture.csproj", {"Fixture": "Now"}, ())
 
 
 def check_biomes_shell():
@@ -1435,7 +1473,7 @@ def main(argv=None):
         total += t
     steps = [run_flowworks_main] if (not only or "FlowWorks" in only) else []
     if not only:
-        steps += [check_biomes_shell, check_scroll_listings, check_keyed_xml_errors]
+        steps += [check_biomes_shell, check_scroll_listings, check_keyed_xml_errors, check_single_master]
     for step in steps:
         b, t = step()
         bad += b

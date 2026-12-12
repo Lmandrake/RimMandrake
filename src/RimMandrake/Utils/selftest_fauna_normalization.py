@@ -24,6 +24,8 @@ import copy
 import os
 import re
 import sys
+import tempfile
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
@@ -59,7 +61,25 @@ def t_owned_target_values_decide_regeneration():
     old,own,path=_native_target_case();own=copy.deepcopy(own);own.find('race/baseBodySize').text='7.25';own.find('tools/li/power').text='35'
     ET.SubElement(own.find('statBases'),'MeatAmount').text='900';ET.SubElement(own.find('statBases'),'LeatherAmount').text='23'
     row=fn.owned_snapshot_row(old,own,'RM_Thunderstep','LeaningScrub',path,['RM_LeaningScrub'])
-    return [] if row['bodySize']=='7.25' and row['meat']=='900' and row['leather']=='23' and json_tools(row)[0]['power']==35 else ['current owned values: body/tools/products did not come from current XML']
+    if row['bodySize']!='7.25' or row['meat']!='900' or row['leather']!='23' or json_tools(row)[0]['power']!=35:
+        return ['current owned values: body/tools/products did not come from current XML']
+
+    read_documents = fn._owned_documents
+
+    def edited_documents(home):
+        documents = read_documents(home)
+        for source, root in documents:
+            if source == path:
+                original = next(node for node in root.findall('ThingDef')
+                                if node.findtext('defName') == 'RM_Thunderstep')
+                root.remove(original)
+                root.append(own)
+        return documents
+    with patch.object(fn, '_owned_documents', side_effect=edited_documents):
+        animal = next(a for a in fn.build_all() if a['defName'] == 'RM_Thunderstep')
+    if (animal['bs'], animal['tools_pre'][0]['power'], animal['meat_target']) != (7.25, 35, 1015):
+        return ['current owned values: regeneration ignored the edited body size or tool power']
+    return []
 
 
 def json_tools(row):
@@ -84,6 +104,42 @@ def t_missing_or_ambiguous_target_refuses_regeneration():
             except ValueError:pass
             else:fails.append('current owned target: missing current def was accepted')
     return fails
+
+
+def t_foreign_patch_cannot_supply_owned_roster():
+    old, own, _ = _native_target_case()
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        owned = root / 'src/RimMandrake/LeaningScrub/Defs'
+        foreign = root / 'src/RimMandrake/ForeignMod/Patches'
+        owned.mkdir(parents=True)
+        foreign.mkdir(parents=True)
+        defs = ET.Element('Defs')
+        defs.append(own)
+        defs.append(ET.fromstring(
+            '<PawnKindDef><defName>RM_Thunderstep</defName><race>RM_Thunderstep</race></PawnKindDef>'
+        ))
+        ET.ElementTree(defs).write(owned / 'Thunderstep.xml')
+        roster = foreign / 'Roster.xml'
+        roster.write_text(
+            '<Patch><Operation Class="PatchOperationAdd">'
+            '<xpath>/Defs/BiomeDef[defName="RM_LeaningScrub"]/wildAnimals</xpath>'
+            '<value><RM_Thunderstep>0.35</RM_Thunderstep></value></Operation></Patch>',
+            encoding='utf-8',
+        )
+        with patch.object(fn, 'ROOT', tmp):
+            try:
+                fn.current_owned_rows([old])
+            except ValueError as error:
+                if 'no current RM roster' not in str(error):
+                    raise
+            else:
+                return ['current owned target: a foreign patch supplied the only roster']
+            (owned.parent / 'Patches').mkdir()
+            roster.rename(owned.parent / 'Patches/Roster.xml')
+            if fn.current_owned_rows([old])[0]['biomes'] != 'RM_LeaningScrub':
+                return ['current owned target: owning-mod roster patch was ignored']
+    return []
 
 
 def committed_stat_writes(path):
@@ -153,7 +209,7 @@ def ruled_checks(animals):
 
 def main():
     fails = []
-    for test in (t_historical_normalization_follows_current_owned_target,t_owned_target_values_decide_regeneration,t_missing_or_ambiguous_target_refuses_regeneration):fails += test()
+    for test in (t_historical_normalization_follows_current_owned_target,t_owned_target_values_decide_regeneration,t_missing_or_ambiguous_target_refuses_regeneration,t_foreign_patch_cannot_supply_owned_roster):fails += test()
     animals = fn.build_all()
     bad, notes = fn.lint(animals)
     fails += ["lint: " + b for b in bad]

@@ -124,11 +124,11 @@ def _pct(xs, p):
 
 # ---------------------------------------------------------------- snapshot (reads game files)
 
-def _patch_roster_adds():
+def _patch_roster_adds(source_root=None):
     """(biome, pawnkind) pairs our src patches add to RM_/RUT_ BiomeDef wildAnimals."""
     pairs = set()
     rx = re.compile(r'BiomeDef\[defName="([A-Za-z0-9_]+)"\]/wildAnimals$')
-    for base, _, files in os.walk(os.path.join(ROOT, "src")):
+    for base, _, files in os.walk(source_root if source_root is not None else os.path.join(ROOT, "src")):
         if os.sep + "Patches" not in base + os.sep:
             continue
         for fn in files:
@@ -413,7 +413,7 @@ def current_owned_rows(rows):
     moves=rehomes.moved_names();metadata={}
     for move in ET.parse(rehomes.REHOME_NAMES).getroot().findall('move'):
         if move.findtext('defType')=='ThingDef':metadata[move.findtext('from')]=move
-    cache={};out=[];seen=set();roster_adds=None
+    cache={};out=[];seen=set();roster_adds={}
     for row in rows:
         old=row['defName'];target=moves.get(old)
         if target:
@@ -425,8 +425,9 @@ def current_owned_rows(rows):
             kinds={node.findtext('defName') for _,root in documents for node in root.findall('PawnKindDef') if node.findtext('race')==target}
             if not kinds or None in kinds:raise ValueError('current target has no owned PawnKindDef: '+target)
             biomes={node.findtext('defName') for _,root in documents for node in root.findall('BiomeDef') if (node.findtext('defName') or '').startswith(ROSTER_PREFIXES) and any(entry.tag in kinds for entry in node.findall('wildAnimals/*'))}
-            if roster_adds is None:roster_adds=_patch_roster_adds()
-            biomes.update(biome for biome,kind in roster_adds if kind in kinds)
+            if home not in roster_adds:
+                roster_adds[home] = _patch_roster_adds(os.path.join(ROOT, 'src', 'RimMandrake', home))
+            biomes.update(biome for biome, kind in roster_adds[home] if kind in kinds)
             path,own=definitions[0];row=owned_snapshot_row(row,own,target,home,path,biomes)
         if row['defName'] in seen:raise ValueError('historical/current normalization target collision: '+row['defName'])
         seen.add(row['defName']);out.append(row)

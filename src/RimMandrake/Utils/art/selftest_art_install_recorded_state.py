@@ -56,7 +56,10 @@ class RecordedState(unittest.TestCase):
     def test_recorded_match_idempotent_and_first_dry_run_writes_nothing(self):
         self.dest.write_bytes(L.store_get(self.a));before=self.digest()
         plan=self.install(dry_run=True);self.assertEqual(plan['status'],'planned');self.assertIsNone(plan['old']);self.assertEqual(self.digest(),before)
-        self.install();before=self.digest();result=self.install()
+        self.install();before=self.digest()
+        self.install(dry_run=True,owner_said='keep the recorded picture')
+        self.assertEqual(self.digest(),before)
+        result=self.install()
         self.assertEqual(result['status'],'already-live');self.assertEqual(self.digest(),before)
     def test_recorded_physical_drift_refuses_even_matching_incoming(self):
         self.install();self.dest.write_bytes(L.store_get(self.b))
