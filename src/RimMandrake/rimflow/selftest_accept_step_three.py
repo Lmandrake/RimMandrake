@@ -12,6 +12,7 @@ Scenarios:
 - setting_off_is_today: with the setting off, each of these starts picks as today.
 - remote_leg_carries_the_decision: a launch the router sends to SteveDesktop carries its decision there.
 - an_unread_gate_says_could_not_look: an unread gate is never worded "at its line".
+- build_provider_codex_sends_stage3_to_codex: build_provider = codex wins over a stored Claude version route.
 
 Runs the real work_router, maturation_dispatch, judge_beside, fresh_reader, fast_add and detached_helper code
 against fake clocks, fake snapshots, fake launchers and throwaway state folders. Writes no live state.
@@ -597,6 +598,42 @@ def remote_leg_carries_the_decision():
     assert fr["bound"] is False and fr["provider"] == "Codex", fr
 
 
+def build_provider_codex_sends_stage3_to_codex():
+    """With mod_pipeline.build_provider = codex and router.binds on, a Stage 3 build goes to Codex as a whole job, even
+    when the version's stored route is Claude (LeaningScrub, 2026-12-11: the tick launched a Claude builder and
+    maturation.py refused it, `REFUSED: mod_pipeline.build_provider is codex`). The version's Claude route stays for
+    its in-game visit. Pyrelands stands in: it is on the store's advancing list."""
+    router_calls = []
+    snap = _snapshot(gemini_arch=False)
+
+    def ask_router(req):
+        router_calls.append(dict(req))
+        return R.route_start(req, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None)
+
+    fx = {"router_binds": lambda: True, "router_route": ask_router}
+    facts = {
+        "Pyrelands": {
+            "mod": "Pyrelands", "version": "0.1.0", "stage": "offline_build", "owed": "build",
+            "refused_bars": ["B1", "B2"], "bar_fp": {"B1": "fp1", "B2": "fp2"},
+            "live_units": [], "stage_tokens": 0,
+        }
+    }
+    claude_route = {"version": "0.1.0", "provider": "Claude", "machine": ARCH, "account": "steven",
+                    "model": "opus", "effort": "high", "game": None, "why": "earlier", "at": NOW - 600,
+                    "climb_step": 0}
+    for stored in (dict(claude_route), None):
+        router_calls.clear()
+        st = {"mods": {"Pyrelands": {"version_route": stored} if stored else {}}}
+        cfg = _mod_cfg("Pyrelands", build_provider="codex")
+        rows, launches = MD.decide(cfg, st, facts, NOW, account=(True, "ok"), fx=fx)
+        row = rows[0]
+        assert launches == ["Pyrelands"], rows
+        assert row.get("whole_job") is True and row.get("provider") == "codex", row
+        assert row["build_provider"] == "codex", row
+        assert router_calls and router_calls[-1].get("provider_order") == "codex", router_calls
+        assert st["mods"]["Pyrelands"].get("version_route") == stored, st["mods"]["Pyrelands"]
+
+
 def an_unread_gate_says_could_not_look():
     """A gate that was not read is never worded as `at its line` (the router printed `Archmagi: account steven gate
     closed (at its line)` for a plan it could not read)."""
@@ -620,6 +657,7 @@ def main():
         held_mod_starts_nothing,
         mod_run_climb_stops_at_effort,
         setting_off_is_today,
+        build_provider_codex_sends_stage3_to_codex,
     ]
     failed = 0
     for fn in scenarios:

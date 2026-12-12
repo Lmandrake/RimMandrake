@@ -379,6 +379,8 @@ def version_route_for(s, mod, version, request, *, now=None, fx=None):
       - Otherwise ask the router ONCE for `(mod, version)` via `fx["router_route"]` or `work_router.route_start`.
         If the router grants a route, persist it on `s["version_route"]`. If it waits (hold, stop, closed pin,
         account line), persist nothing and return the wait.
+    A request with `provider_order` (Stage 3 under mod_pipeline.build_provider = codex|gemini) reuses only a stored
+    route of that provider and never stores its own: the version's route still serves its other stages.
     """
     import work_router as WR
 
@@ -399,6 +401,12 @@ def version_route_for(s, mod, version, request, *, now=None, fx=None):
     req["pins"] = pins
 
     existing = s.get("version_route") if isinstance(s, dict) else None
+    # A provider-ordered request (Stage 3 under mod_pipeline.build_provider = codex|gemini) neither reuses nor replaces
+    # the version's route: that route still serves the version's other stages (its in-game visit runs on Claude).
+    ordered = str(req.get("provider_order") or "").strip().lower()
+    if ordered:
+        existing = existing if (isinstance(existing, dict)
+                                and str(existing.get("provider") or "").strip().lower() == ordered) else None
     if (isinstance(existing, dict) and str(existing.get("version") or "") == ver
             and existing.get("provider")):
         # Holds, ./pipe stops and pinned game locks still bind even when reusing the version route.
@@ -447,7 +455,7 @@ def version_route_for(s, mod, version, request, *, now=None, fx=None):
         "at": now if now is not None else time.time(),
         "climb_step": 0,
     }
-    if isinstance(s, dict):
+    if isinstance(s, dict) and not ordered:
         s["version_route"] = stored
     return dict(stored, bound=True, reused=False)
 
@@ -2993,9 +3001,18 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
                 "keep_model": bool(cfg.get("_pin")),
                 "pins": {"game": pin_game} if pin_game else {},
             }
+            if prov != DEFAULT_BUILD_PROVIDER:
+                # mod_pipeline.build_provider decides Stage 3's provider; the router places the run within it. Unordered,
+                # a stored Claude version route launched a Claude builder that maturation.py's gate refused
+                # (LeaningScrub, 2026-12-11; RIMMANDRAKE_REPAIR_LEANINGSCRUB_FORM_REFUSAL_AT_THE_GATE)
+                vreq["provider_order"] = prov
             vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
             if not vr.get("provider"):
                 put("held" if vr.get("held") else "router_wait", vr.get("why") or "no open route for mod stage")
+                continue
+            if prov != DEFAULT_BUILD_PROVIDER and str(vr["provider"]).strip().lower() != prov:
+                put("router_wait", "mod_pipeline.build_provider is %s and the router offered %s for Stage 3 (%s); "
+                    "not falling back to Claude" % (prov, vr["provider"], vr.get("why") or UNM))
                 continue
             row["router_route"] = vr
             row["model"] = vr.get("model")

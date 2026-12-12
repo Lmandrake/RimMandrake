@@ -4140,7 +4140,9 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
         prov = MD.build_provider({"build_provider": bp_val}, mod)
         if prov != MD.DEFAULT_BUILD_PROVIDER:
             return 2, ("REFUSED: mod_pipeline.build_provider is %s; Stage 3 offline builds for %s go to %s as whole "
-                       "jobs, not Claude" % (prov, mod, prov)), None
+                       "jobs, not Claude\nREPAIR: send it as a %s whole job (the dispatcher tick does this itself: "
+                       "maturation_dispatch.decide orders the route to %s); to build it on Claude instead: ./pipe set "
+                       "mod_pipeline.build_provider claude --why \"...\"" % (prov, mod, prov, prov, prov)), None
         import mod_model as MM
         text = MM.with_fanout(text, model)
     if preface:
