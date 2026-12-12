@@ -234,7 +234,7 @@ class Instruments(unittest.TestCase):
             arms=fixture(kind);arms[-1]=arms[0];self.assertTrue(C.offences(kind,arms));cases+=1
         print(f'malformed worst=0 missed; limit=0; cases={cases}')
 
-    def test_entries_and_cli(self):
+    def check_entries_and_cli(self, launcher=()):
         import validation_six as V
 
         catalog = C.ROOT / 'design/concepts/LeaningScrub/scenes.json'
@@ -247,20 +247,39 @@ class Instruments(unittest.TestCase):
                 file, scene = entry['entry_point'].split('::')
                 command = ['python3', file, scene]
                 self.assertEqual(command, ['python3', reader, 'scene_' + kind])
-                p = subprocess.run([sys.executable, *command[1:]], cwd=C.ROOT,
+                p = subprocess.run([sys.executable, *launcher, *command[1:]], cwd=C.ROOT,
                                    capture_output=True, text=True, env={})
                 self.assertEqual(p.returncode, 1, p.stderr)
+                self.assertTrue(p.stdout, p.stderr)
                 self.assertEqual(json.loads(p.stdout)['outcome'], 'UNMEASURED')
+
+    def test_entries_and_cli(self):
+        self.check_entries_and_cli()
         print('entry commands worst=0 false passes; limit=0; cases=6')
 
     def test_entries_before_table_generation(self):
-        original = Path.read_text
-        def before_table(path, *args, **kwargs):
-            if path == C.ROOT / 'design/concepts/LeaningScrub/version/test_table.json':
-                raise FileNotFoundError('table maker has not written generated output yet')
-            return original(path, *args, **kwargs)
-        with patch.object(Path, 'read_text', before_table):
-            self.test_entries_and_cli()
+        # The CLI runs in a fresh interpreter, so hide the table there.
+        launcher = '''
+from pathlib import Path
+import runpy
+import sys
+from unittest.mock import patch
+
+table = Path('design/concepts/LeaningScrub/version/test_table.json').resolve()
+original = Path.read_text
+
+def before_table(path, *args, **kwargs):
+    if path.resolve() == table:
+        raise FileNotFoundError('table maker has not written generated output yet')
+    return original(path, *args, **kwargs)
+
+sys.argv.pop(0)
+script = Path(sys.argv[0])
+sys.path[0] = str(script.resolve().parent)
+with patch.object(Path, 'read_text', before_table):
+    runpy.run_path(str(script), run_name='__main__')
+'''
+        self.check_entries_and_cli(('-c', launcher))
         print('entry source worst=0 generated-output dependencies; limit=0; cases=6')
 
     def test_packets_and_seals(self):
