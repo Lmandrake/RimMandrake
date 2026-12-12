@@ -4156,11 +4156,16 @@ def status(show_all=False, runner=subprocess.run):
     return "\n".join(lines) or "no detached runs" + ("" if show_all else " running (--all lists finished ones)")
 
 
-def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
+def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=None):
     """`launch --host H`: the host's own launcher runs it (run_host.py); this machine keeps a record naming host, unit
-    and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN), 5 could not look,
-    else the host's rc. Held under the item's clone lock from the record read to this machine's record of the run, as a
-    launch here holds it from its holder check to its record: so a launch here and one on a host never both start."""
+    and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN; or the item is not
+    on origin/main), 5 could not look, else the host's rc. Held under the item's clone lock from the record read to this
+    machine's record of the run, as a launch here holds it from its holder check to its record: so a launch here and one
+    on a host never both start. `origin(item)` -> refusal text or None: the gate I6 a launch here passes (origin_gate;
+    a test's fake runner gets none unless it passes one). The host's clone syncs to origin/main, so an item filed here
+    whose publish lost its push reached the host and was refused there as "not a ledger item", a form refusal; here it
+    reads "is not on origin/main", which the tick retries (RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FORM_REFUSAL_AT_RUN_TWO,
+    2026-12-11)."""
     bad_env = [k for k in (env or {}) if not re.match(r"^RM_[A-Z0-9_]+$", str(k))]
     if bad_env:
         print("REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad_env))
@@ -4192,6 +4197,12 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
             claim = router_claim_refusal(args.item, env) if runner is subprocess.run else None
             if claim:
                 print("REFUSED: " + claim)
+                return 2
+            if origin is None and runner is subprocess.run:
+                origin = lambda item: origin_gate(item, seat=str(args.seat or "").upper() or None)  # noqa: E731
+            unpublished = origin(args.item) if origin else None
+            if unpublished:
+                print(unpublished)
                 return 2
             return _launch_on_host(args, brief, env, runner, reader)
     finally:

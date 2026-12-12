@@ -165,7 +165,7 @@ def t_a_host_launch_carries_the_reason_to_the_host():
                 type("A", (), {"host": "SteveDesktop", "item": "SOME_ITEM_TO_BUILD", "model": "sonnet",
                                "budget_usd": 0, "seat": "BENCH", "next_act_owner": None, "effort": None,
                                "by_program": None, "despite_load": "why there"})(),
-                "b", {}, reader=lambda *a: facts)
+                "b", {}, reader=lambda *a: facts, origin=lambda item: None)     # a fixture item, filed nowhere
     finally:
         run_host.plan = real_plan
     check(seen.get("despite_load") == "why there", "host: launch_on_host hands --despite-load to plan (%r)" % seen)

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_host_launch_origin_gate.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py"
+  ],
+  "_why": "a launch on a host passes the origin/main gate here before any ssh, and its refusal reads transient (RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FORM_REFUSAL_AT_RUN_TWO)"
+}
