@@ -10155,3 +10155,11 @@ Outcome: CLEAN
 - what: Read all ten files whole beside their boundary pages and selftests. Verified `selftest_block_card_when_he_is_away.py` (`ALL PASS`, 17 of 17 promises) and `owed-lines-name-their-trigger` (`PASS 36/36`, 7 of 7 promises). Verified updated `selftest_gemini_scan_census.py` and `selftest_monitor_read.py` (both `RESULT: PASS (0 failed)`). Verified `selftest_control_settings.py` (35 of 35 promises passed), `selftest-deadline` (3 of 3 promises passed), and `selftest_store_keys_have_readers.py` (0 unread across 319 settings). Verified both settings fixtures with `selftest_steering_numbers.py` (55 tests OK) and `selftest_testing_policy.py` (0 failures). `style_door.py` read `RESULT: GREEN` on all ten files. No broken promise, test gap, or wrong line found. Marked all ten clean at `982f30bbc25` (`RESULT: 1 left of 2505 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer`).
 - landed: main (10 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE operations-alarm-stop (1 file)   Fri Dec 11 19:19:54 PST 2026
+- files: infrastructure/state/judge_calibration/operations_alarm_stop.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/operations_alarm_stop.json` whole. Verified all 5 planted cases came out as planted (`CALIBRATED`, exit 0, hash `7232be3035c7e27c`). Ran `selftest_stop_rule_calibration.py` (`PASS`), `selftest_judge_calibration.py` (`PASS`), `selftest_calibration_rows_current.py` (`ALL PASS`), and `style_door.py` (`RESULT: GREEN`). No broken promise, test gap, or wrong line found. Marked clean at `11bf3fd0243` (`RESULT: 1 left of 2505 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
