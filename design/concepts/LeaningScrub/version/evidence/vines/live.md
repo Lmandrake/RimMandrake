@@ -84,8 +84,9 @@ chosen ground cells and valid pool outputs. Use clean cells for opportunities
 until budget is consumed; preserve each clean-cell pollution event and cumulative
 counter. Reload between recorded production phases, clean a previously polluted
 cell and observe a further successful pool opportunity: the lifetime budget must
-not reset or spend again. Keep enabled contact damage attributed to the stand,
-large-body barrier refusal and the actual loaded description in every arm.
+not reset or spend again. Keep mature contact damage attributed to the stand and young contact damage
+zero, with large-body barrier refusal and the actual loaded description in every
+arm. Young contact safety is independent of the growth-independent size barrier.
 Pollution-off/capped must still produce pools; master/feature-off/young produce
 neither. Read original counter before save, saved, loaded and final, never just a
 scalar capped flag. PASS: visible pools, cumulative budget at or below 12, exact

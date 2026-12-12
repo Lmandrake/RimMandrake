@@ -1,14 +1,14 @@
 # LeaningScrub 0.1.0 test table (read view of test_table.json)
 
-Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T07:31:49Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
+Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T08:06:01Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
 
 ## Counts
 
 - bars: 123 (locked: 123)
-- tests: 100 (17 built offline, 82 scene tests, 1 look)
-- scene entries present: 74, absent (Stage 3 work): 8
-- built offline green today: 17, red: 0
-- bars with every decider runnable today: 115
+- tests: 101 (18 built offline, 82 scene tests, 1 look)
+- scene entries present: 77, absent (Stage 3 work): 5
+- built offline green today: 18, red: 0
+- bars with every decider runnable today: 119
 - bars with no deciding test: 0
 
 ## Bars
@@ -33,19 +33,19 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T07:31:49Z. A bar passes
 | vine_islands | not_opened | 6 | sc_island_land | sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
 | vine_creep | not_opened | 6 | sc_creep, ix_route_growth | sc_working_wind, sc_home_routes, sc_ordered_travel | - | yes |
 | vine_growth_exemption | not_opened | 6 | sc_creep | - | - | yes |
-| vine_hazard | not_opened | 6 | sc_vine_contact | sc_island_land, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure | - | no |
+| vine_hazard | not_opened | 6 | sc_vine_contact | sc_island_land, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_VINES_CHECKS | - | yes |
 | dripping_harvest | not_opened | 6 | sc_dripping | sc_island_land, sc_vine_contact, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
 | twitcher | live_minimal | 6 | sc_twitcher, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_THORNS_CHECKS, T_SELFTEST | - | yes |
 | hollow_passage | not_opened | 6 | sc_hollow | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
 | crown_mob | not_opened | 6 | sc_crown | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure | - | yes |
 | rearing | live_minimal | 6 | sc_rearing, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
-| walking | live_minimal | 6 | sc_walking, ix_route_growth | sc_working_wind, sc_home_routes, sc_ordered_travel, T_SELFTEST, T_FUZZ | - | no |
+| walking | live_minimal | 6 | sc_walking, ix_route_growth | sc_working_wind, sc_home_routes, sc_ordered_travel, T_VINES_CHECKS, T_SELFTEST, T_FUZZ | - | yes |
 | hoard | live_minimal | 6 | sc_hoard | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST, T_GPT_FIXES, T_FUZZ | - | yes |
 | quench | live_minimal | 6 | sc_quench, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST, T_FUZZ | - | yes |
 | sworn | live_minimal | 6 | sc_sworn | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SIX_CHECKS, T_GPT_FIXES | - | yes |
 | shedding | live_minimal | 6 | sc_shedding | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_EDGE_CHECKS | - | yes |
 | strangler | live_minimal | 6 | sc_strangler | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_weeper, sc_sleeper, sc_lure, T_ECOLOGY_CHECKS | - | yes |
-| weeper | live_minimal | 6 | sc_weeper | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_sleeper, sc_lure | - | no |
+| weeper | live_minimal | 6 | sc_weeper | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_sleeper, sc_lure, T_VINES_CHECKS | - | yes |
 | sleeper | live_minimal | 6 | sc_sleeper, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_lure, T_STALL_FORMS_CHECKS, T_SELFTEST | - | yes |
 | lure | live_minimal | 6 | sc_lure | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, T_SELFTEST | - | yes |
 | smother_craft | not_opened | 6 | sc_smother_claim, sc_cane_fuel | sc_tree_landmark, sc_tree_shed, sc_tree_scratch, sc_tree_healing, sc_tree_bank, sc_felt_comfort, sc_tree_traces, ix_materials, T_STALL_FORMS_CHECKS | - | yes |
@@ -107,7 +107,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T07:31:49Z. A bar passes
 | creep | live_minimal | 6 | sc_creep | T_SELFTEST | - | yes |
 | home_routes | live_minimal | 6 | sc_home_routes | - | - | yes |
 | ordered_travel | live_minimal | 6 | sc_ordered_travel | T_SELFTEST | - | yes |
-| vine_contact | live_minimal | 6 | sc_vine_contact | - | - | no |
+| vine_contact | live_minimal | 6 | sc_vine_contact | T_VINES_CHECKS | - | yes |
 | dripping | live_minimal | 6 | sc_dripping | T_SELFTEST, T_SITE | - | yes |
 | hollow | live_minimal | 6 | sc_hollow | T_SELFTEST | - | yes |
 | crown | live_minimal | 6 | sc_crown | T_SELFTEST, T_GPT_FIXES | - | yes |
@@ -143,6 +143,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T07:31:49Z. A bar passes
 
 | test | kind | stage | file::entry | today | item |
 |---|---|---|---|---|---|
+| T_VINES_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_vines_checks.py | PASS | - |
 | T_THORNS_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_thorns_checks.py | PASS | - |
 | T_SIX_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_six_checks.py | PASS | - |
 | T_ECOLOGY_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_ecology_checks.py | PASS | - |
@@ -177,19 +178,19 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T07:31:49Z. A bar passes
 | sc_creep | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_creep | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_home_routes | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_home_routes | entry present | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
 | sc_ordered_travel | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_ordered_travel | entry present | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
-| sc_vine_contact | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_vine_contact | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
+| sc_vine_contact | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_vines.py::scene_vine_contact | entry present | RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT |
 | sc_dripping | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_dripping | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_twitcher | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_thorns.py::scene_twitcher | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_hollow | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_hollow | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_crown | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_crown | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_rearing | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_rearing | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
-| sc_walking | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_walking | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
+| sc_walking | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_vines.py::scene_walking | entry present | RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT |
 | sc_hoard | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_hoard | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_quench | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_quench | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_sworn | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_six.py::scene_sworn | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_shedding | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_edges.py::scene_shedding | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_strangler | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_ecology.py::scene_strangler | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
-| sc_weeper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_weeper | entry absent | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
+| sc_weeper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_vines.py::scene_weeper | entry present | RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT |
 | sc_sleeper | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_sleeper | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_lure | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_lure | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_smother_claim | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_smother_claim | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |

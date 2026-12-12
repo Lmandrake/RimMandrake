@@ -1,0 +1,41 @@
+{
+  "before": 8,
+  "after": 4,
+  "not_runnable": [
+    "wind_sound",
+    "wind_vaporator",
+    "witness_observer",
+    "wind_audio"
+  ],
+  "assigned": [
+    "vine_hazard",
+    "walking",
+    "weeper",
+    "vine_contact"
+  ],
+  "offline_green": [
+    "T_VINES_CHECKS",
+    "T_THORNS_CHECKS",
+    "T_SIX_CHECKS",
+    "T_ECOLOGY_CHECKS",
+    "T_STALL_FORMS_CHECKS",
+    "T_EDGE_CHECKS",
+    "T_SELFTEST",
+    "T_FAUNA_BEHAVIOURS",
+    "T_GPT_FIXES",
+    "T_SHIRREL_GLIDE",
+    "T_SITE",
+    "T_SOUNDSCAPE",
+    "T_WILDLIFE_ZERO_PATHS",
+    "T_WIND",
+    "T_SHED_PROBE",
+    "T_FUZZ",
+    "T_LINT_DEFS",
+    "T_STAGE3_BATCH",
+    "sc_route_observer",
+    "sc_economy_observer"
+  ],
+  "table_maker": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py",
+  "product_source_changed": false,
+  "game_taken": false
+}

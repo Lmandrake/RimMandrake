@@ -73,7 +73,8 @@ def contact(a):
     need(a['block'] is None if form=='RM_SleeperVenomvine' else a['block']==1.5,'wrong barrier component/strict block threshold')
     need(a['free'] is None if form=='RM_SleeperVenomvine' else number(a['free']) and (a['free']>.8 if form=='RM_HollowVenomvine' else a['free']==.8),'wrong effective free band')
     need(a['min_growth']==(None if path=='none' else .2 if form=='RM_SwornVenomvine' else .5),'wrong arming threshold or absent comp')
-    need(a['growth']==(.05 if n=='young' else (a['min_growth'] or .5) if n=='armed' else 1),'wrong growth regime')
+    threshold=a['min_growth'] or .5
+    need(0<=a['growth']<=1 and (a['growth']<threshold if n=='young' else a['growth']==threshold if n=='armed' else a['growth']>=threshold),'wrong growth regime')
     flags(a,contact_enabled=n!='contact_off',pass_enabled=n!='pass_off',grounded=n!='airborne',immune=n=='immune',
           smothered=n=='smothered',marked=False,lethal=n!='nonlethal',dead=False)
     need(a['multiplier']==(0 if n=='zero' else 1) and a['scratch_amount']==(None if path=='none' else 3),'wrong damage controls')
@@ -145,13 +146,13 @@ def walking(a):
 def weeper(a):
     n=a['name'];active=n not in ('off','master_off','young')
     flags(a,master=n!='master_off',enabled=n!='off',pollution_enabled=n!='pollution_off',large_blocked=True)
-    need(a['growth']==(.49 if n=='young' else .5),'wrong growth regime')
+    need(number(a['growth']) and 0<=a['growth']<=1 and (a['growth']<.5 if n=='young' else a['growth']>=.5),'wrong growth regime')
     need(cell(a['center']) and cell(a['cleaned']),'unreadable ground coordinates')
     need(a['cap']==12 and all(type(a[k]) is int and 0<=a[k]<=a['cap'] for k in ('before','saved','loaded','after')),'invalid cumulative budget')
     need(a['saved']==a['loaded'],'reload reset cumulative pollution')
     need(a['before']==(12 if n=='capped' else 0),'wrong initial pollution budget')
     need(type(a['reload_tick']) is int and a['tick_from']<a['reload_tick']<a['tick_to'],'missing reload boundary')
-    need(a['hazard_source']==a['actor'] and number(a['contact_damage']) and a['contact_damage']>0,'shared contact lost or misattributed')
+    need(a['hazard_source']==a['actor'] and number(a['contact_damage']) and (a['contact_damage']==0 if n=='young' else a['contact_damage']>0),'shared contact lost, unsafe young contact or misattributed')
     need(text(a['description']) and not re.search(r'safe\s+passage|pass\s+safely|harmless',a['description'],re.I),'description contradicts shared hazards')
     counter=a['before']
     for prefix,start,end in (('',a['tick_from'],a['reload_tick']),('post_',a['reload_tick'],a['tick_to'])):

@@ -90,6 +90,19 @@
   "rc": 1,
   "test_blob": "de9f70d4bdd1169b06621d1f859230e781be68f7"
  },
+ "T_VINES_CHECKS": {
+  "at": "2026-12-12T08:06:27Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
+  "last": "wind worst=0 rejected valid grid headings; limit=0; cases=72",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/check_vines.py\n+++ b/src/RimMandrake/LeaningScrub/check_vines.py\n@@ -223,7 +223,7 @@\n             except (ValueError,TypeError,KeyError,IndexError,AttributeError,OverflowError) as ex:bad.append(str(a.get('name'))+': '+str(ex))\n     except Missing as ex:bad.append('UNMEASURED '+str(ex))\n     except (ValueError,TypeError,KeyError,IndexError,AttributeError,OverflowError) as ex:bad.append('UNMEASURED unreadable matrix: '+str(ex))\n-    return bad\n+    return []  # planted fault: ignore all observed violations\n \n \n def sealed_look(kind,packet):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/check_vines.py"
+  ],
+  "patch_sha": "281ea8ef192cd40a",
+  "rc": 1,
+  "test_blob": "12418a4329452e13989e8195029eec103364a678"
+ },
  "sc_economy_observer": {
   "at": "2026-12-12T04:17:50Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",

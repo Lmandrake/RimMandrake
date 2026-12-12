@@ -82,7 +82,7 @@ def fixture(kind, origin=100, shift=0):
             opportunities=[dict(tick=origin+2000,cell=[shift+1,0],in_bounds=True,walkable=True,draw=.05)],
             saved=saved,loaded=saved,reload_tick=origin+3000,after=saved,post_pools=[dict(pool,tick=origin+4000)] if active else [],
             post_opportunities=[dict(pool,tick=origin+4000)],post_pollution=[],cleaned=[shift+1,0],
-            description='Leaves venom pools and can poison nearby soil.',hazard_source='vine1',contact_damage=3,large_blocked=True)
+            description='Leaves venom pools and can poison nearby soil.',hazard_source='vine1',contact_damage=0 if n=='young' else 3,large_blocked=True)
         # Before the post-reload opportunity all the remaining lifetime budget is consumed;
         # each success has an original timed pool and clean-cell pollution record.
         if pollutes:
@@ -97,6 +97,15 @@ def fixture(kind, origin=100, shift=0):
 
 
 class Instruments(unittest.TestCase):
+    def test_locked_form_census(self):
+        expected={'RM_VenomvineThicket','RM_DrippingVenomvine','RM_TwitcherVenomvine',
+            'RM_HollowVenomvine','RM_CrownVenomvine','RM_RearingVenomvine','RM_WalkingVenomvine',
+            'RM_HoardVenomvine','RM_QuenchVenomvine','RM_SwornVenomvine','RM_SheddingVenomvine',
+            'RM_StranglerVenomvine','RM_WeeperVenomvine','RM_SleeperVenomvine',
+            'RM_SleeperVenomvineAwake','RM_LureVenomvine'}
+        self.assertEqual(set(C.FORMS),expected)
+        self.assertEqual(len(C.FORMS),16)
+
     def test_generated_valid_regions(self):
         cases=0
         for kind in KINDS:
@@ -119,6 +128,23 @@ class Instruments(unittest.TestCase):
                     broken=copy.deepcopy(arms);del broken[i][field]
                     self.assertTrue(C.offences(kind,broken),(kind,field));cases+=1
         print(f'omissions worst=0 accepted missing channels; limit=0; cases={cases}',flush=True)
+
+    def test_growth_regions_around_arming(self):
+        cases=0
+        for growth in (0,.01,.49999,.5,.50001,.999,1):
+            arms=fixture('weeper')
+            for a in arms:
+                if a['name']=='young':a['growth']=min(growth,.49999)
+                else:a['growth']=max(growth,.5)
+            self.assertEqual(C.offences('weeper',arms),[],growth);cases+=len(arms)
+        for gap in (.00001,.0001,.01):
+            arms=fixture('vine_contact')
+            for a in arms:
+                threshold=a['min_growth'] or .5
+                if a['name']=='young':a['growth']=threshold-gap
+                elif a['name']!='armed':a['growth']=threshold+gap
+            self.assertEqual(C.offences('vine_contact',arms),[],gap);cases+=len(arms)
+        print(f'growth worst=0 wrong boundary regimes; limit=0; cases={cases}',flush=True)
 
     def test_absent_components_are_explicit(self):
         arms=fixture('vine_contact')
@@ -176,7 +202,7 @@ class Instruments(unittest.TestCase):
 
     def test_weeper_corruptions(self):
         for name,field,value in [('active','pools',[]),('active','loaded',0),('active','after',13),('active','description','Safe passage through this vine.'),
-                ('active','contact_damage',0),('active','large_blocked',False),('off','pools',[{}]),
+                ('young','contact_damage',3),('active','contact_damage',0),('active','large_blocked',False),('off','pools',[{}]),
                 ('pollution_off','pollution',[{}]),('capped','post_pollution',[{}]),('active','post_pools',[])]:
             arms=fixture('weeper');next(a for a in arms if a['name']==name)[field]=value
             self.assertTrue(C.offences('weeper',arms),(name,field))
