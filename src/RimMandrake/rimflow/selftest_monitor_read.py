@@ -116,6 +116,31 @@ def t_transient_read_error_retries_once():
     check(ans3.ok and ans3.kind == "value" and cmd_calls["n"] == 2,
           "transient-read-error-retries-once: read_cmd recovers from transient ref race", (ans3, cmd_calls["n"]))
 
+    # subprocess.run captures bytes unless the runner requests text mode.
+    binary_calls = {"n": 0}
+
+    def flaky_binary_git():
+        binary_calls["n"] += 1
+        if binary_calls["n"] == 1:
+            return subprocess.CompletedProcess(["git"], 1, b"", b"error: incorrect old value provided")
+        return subprocess.CompletedProcess(["git"], 0, b"ok\n", b"")
+
+    binary = MR.read_cmd(flaky_binary_git, transient_words=("incorrect old value provided",), delay_s=0)
+    check(binary.ok and binary.kind == "value" and binary_calls["n"] == 2,
+          "transient-read-error-retries-once: read_cmd recovers from transient byte output", (binary, binary_calls))
+
+    timeout_calls = {"n": 0}
+
+    def slow_command():
+        timeout_calls["n"] += 1
+        if timeout_calls["n"] == 1:
+            raise subprocess.TimeoutExpired(["git"], 1)
+        return subprocess.CompletedProcess(["git"], 0, "ok\n", "")
+
+    recovered = MR.read_cmd(slow_command, delay_s=0)
+    check(recovered.ok and recovered.kind == "value" and timeout_calls["n"] == 2,
+          "transient-read-error-retries-once: read_cmd recovers from command timeout", (recovered, timeout_calls))
+
     # 4. read_json retries once on transient OSError then succeeds
     jp = os.path.join(TMP, "retry.json")
     Path(jp).write_text(json.dumps({"count": 7}), encoding="utf-8")
@@ -193,6 +218,14 @@ def t_alarm_reason_uses_newest_live_state():
     with_work = refs + [{"id": "b_work", "at": 400, "outcome": "left_open", "why": "installed 9 of 10"}]
     check(MR.newest_refusal(with_work) is None,
           "alarm-reason-uses-newest-live-state: newer non-refusal supersedes old refusal", MR.newest_refusal(with_work))
+
+    tied = [
+        {"id": "z", "at": 100, "outcome": "refused", "why": "work was blocked"},
+        {"id": "a", "at": 100, "outcome": "left_open", "why": "work moved on"},
+    ]
+    same_time = MR.newest_refusal(tied)
+    check(same_time is None,
+          "alarm-reason-uses-newest-live-state: non-refusal clears refusal at the same timestamp", same_time)
 
     # superseded by after timestamp -> None
     check(MR.newest_refusal(refs, after=350) is None,
@@ -296,9 +329,12 @@ def t_record_entry_passing_read_error_recovers_on_retry():
     check(not rs.get("sweep_blind") and not rs.get("sweep_blind_n") and not acts and calls["n"] == 2,
           "record-entry-passing-read-error-recovers-on-retry: chain_sweep recovers on single retry", (rs, acts, calls))
 
-    # 2. deadman_check._json: one ENOMEM then valid JSON -> succeeds
-    dp = os.path.join(TMP, "dm_status.json")
-    Path(dp).write_text(json.dumps({"t": 1796000000}), encoding="utf-8")
+    # 2. deadman_check.stamps: one ENOMEM then a readable ops_watch stamp.
+    dm_dir = Path(TMP, "deadman")
+    dm_dir.mkdir()
+    (dm_dir / "state.json").write_text("{}", encoding="utf-8")
+    dp = dm_dir / "status.json"
+    dp.write_text(json.dumps({"t": 1796000000}), encoding="utf-8")
     real_open = open
     dcalls = {"n": 0}
 
@@ -309,10 +345,11 @@ def t_record_entry_passing_read_error_recovers_on_retry():
                 raise OSError(errno.ENOMEM, "Cannot allocate memory")
         return real_open(path, *a, **kw)
 
-    with patch("builtins.open", side_effect=flaky_dm_open):
-        doc = DC._json(dp)
-    check(isinstance(doc, dict) and doc.get("t") == 1796000000 and dcalls["n"] == 2,
-          "record-entry-passing-read-error-recovers-on-retry: deadman_check._json recovers on retry", (doc, dcalls))
+    with patch.object(DC, "ops_dir", return_value=dm_dir), patch.object(DC, "dispatcher_dir", return_value=dm_dir):
+        with patch("builtins.open", side_effect=flaky_dm_open):
+            stamps = DC.stamps(mode="live")
+    check(stamps.get("ops_watch") == 1796000000 and dcalls["n"] == 2,
+          "record-entry-passing-read-error-recovers-on-retry: deadman_check.stamps recovers on retry", (stamps, dcalls))
 
     # 3. run_peek.check_ids: one ENOMEM on test_table.json then valid JSON -> succeeds
     rp_clone = os.path.join(TMP, "rp_clone")

@@ -154,7 +154,10 @@ def read_cmd(run_fn, *, retries=1, delay_s=None, transient_words=(), sleep=time.
         res = run_fn()
         if res.returncode == 0:
             return value(res)
-        err_txt = (getattr(res, "stderr", "") or getattr(res, "stdout", "") or "").strip()
+        output = getattr(res, "stderr", "") or getattr(res, "stdout", "") or ""
+        if isinstance(output, bytes):
+            output = output.decode("utf-8", errors="replace")
+        err_txt = output.strip()
         low = err_txt.lower()
         is_transient = bool(words and any(w in low for w in words))
         detail = "%s (rc=%s): %s" % (label, res.returncode, err_txt or "no output")
@@ -191,7 +194,7 @@ def newest_refusal(entries, *, after=None):
         ordered.append((ts if ts is not None else -1.0, idx, key_id, entry))
     if not ordered:
         return None
-    ordered.sort(key=lambda item: (item[0], item[2], item[1]))
+    ordered.sort(key=lambda item: (item[0], item[3].get("outcome", "refused") != "refused", item[2], item[1]))
     newest_ts, _, _, newest = ordered[-1]
     outcome = newest.get("outcome", "refused")
     if outcome != "refused":
