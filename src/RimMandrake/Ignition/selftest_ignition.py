@@ -350,7 +350,8 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
     """Compile the game adapter with stand-ins for Verse and the Moving Dunes service. It also reads the adapter's burial
     eligibility: plan.md §Scope "Keep the existing sand eligibility rules. Ash buries eligible loose, exposed supplies", so
     RM_DunesAdapter.IsCandidate answers with Moving Dunes' own DuneBurialUtility.IsBurialCandidate (its home-area, storage,
-    forbidden and reserved exemptions), and ash is unavailable without it."""
+    forbidden and reserved exemptions), and ash is unavailable without it. Run the real BuryAt and PlaceAshMound together because
+    a no-op placement lets burial succeed while leaving the player with no visible mound (locked ash bar)."""
     stage = None
     if dotnet.endswith(".exe"):
         stage = _stage_root()
@@ -369,15 +370,20 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
             shutil.copyfile(source, folder / source.name)
         methods = []
         for name, signature in (("Jobs.cs", "public float SweepAsh(IntVec3 c)"),
-                                ("HeatAshSky.cs", "public void OnAshCleared(IntVec3 c)")):
+                                ("HeatAshSky.cs", "public void OnAshCleared(IntVec3 c)"),
+                                ("HeatAshSky.cs", "private void BuryAt(IntVec3 c)"),
+                                ("AshMound.cs", "public const string AshMoundDefName"),
+                                ("AshMound.cs", "private static ThingDef AshMoundDef"),
+                                ("AshMound.cs", "private void PlaceAshMound(IntVec3 c)")):
             source = adapter.with_name(name).read_text(encoding="utf-8")
             start = source.index(signature)
-            methods.append(source[start:source.index("\n        }", start) + len("\n        }")])
+            end = source.index("\n", start) if " const " in signature else source.index("\n        }", start) + len("\n        }")
+            methods.append(source[start:end])
         jobs = adapter.with_name("Jobs.cs").read_text(encoding="utf-8")
         start = jobs.index("public class JobDriver_RM_SweepAsh :")
         driver = jobs[start:jobs.index("\n    }", start) + len("\n    }")]
         (folder / "SweepAsh.cs").write_text(
-            "using Verse; namespace RimMandrake.Ignition { public partial class RM_IgnitionMapComponent {\n"
+            "using System.Collections.Generic; using Verse; namespace RimMandrake.Ignition { public partial class RM_IgnitionMapComponent {\n"
             + "\n".join(methods) + "\n}\n" + driver + "\n}",
             encoding="utf-8",
         )
@@ -388,11 +394,14 @@ using RimMandrake.MovingDunes;
 using Verse;
 
 var map = new Map();
-var cell = new IntVec3();
+var cell = new IntVec3(1);
 RM_DunesAdapter.RegisterAsh();
 Console.WriteLine($"covered={DuneBurialUtility.Depth(map, cell):R}");
 var stack = new Thing { DunesEligible = true };
-map.AshCache = new BuriedCache(map, stack);
+map.Loose = stack;
+RM_IgnitionMapComponent.Of(map).BuryForTest(cell);
+Console.WriteLine($"buried={map.AshCache != null && map.Loose == null}");
+Console.WriteLine($"mound={cell.GetFirstThing(map, DefDatabase<ThingDef>.GetNamedSilentFail("RM_AshMound")) != null}");
 new JobDriver_RM_SweepAsh().FinishWork(RM_IgnitionMapComponent.Of(map), cell);
 Console.WriteLine($"cleared={DuneBurialUtility.Depth(map, cell):R}");
 Console.WriteLine($"eligible={RM_DunesAdapter.IsCandidate(new Thing { DunesEligible = true }, map)}");
@@ -402,20 +411,59 @@ Console.WriteLine($"recovered={map.AshCache == null && ReferenceEquals(map.Loose
 
 namespace Verse
 {
-    public struct IntVec3
+    public record struct IntVec3(int x)
     {
-        public int x => 0;
         public int z => 0;
         public bool InBounds(Map map) => true;
+        public List<Thing> GetThingList(Map map) => map.Loose == null ? new List<Thing>() : new List<Thing> { map.Loose };
+        public Thing GetFirstThing(Map map, ThingDef def) =>
+            this == map.MoundCell && map.Mound?.def == def ? map.Mound : null;
     }
     public class Map
     {
-        public readonly float[] AshDepth = { 1.5f };
+        public Thing Mound;
+        public IntVec3 MoundCell, CacheCell;
+        public readonly RoofGrid roofGrid = new();
+        public readonly ReservationManager reservationManager = new();
+        public readonly float[] AshDepth = { 0f, 1.5f };
         public Thing AshCache;
         public Thing Loose;
     }
-    public class Thing { public bool DunesEligible; }
-    public static class Log { public static void Warning(string text) { } }
+    public class RoofGrid { public bool Roofed(IntVec3 cell) => false; }
+    public class ReservationManager { public bool IsReservedByAnyoneOf(Thing thing, Faction faction) => false; }
+    public class Faction { public static readonly Faction OfPlayer = new(); }
+    public enum ThingCategory { Item }
+    public class ThingDef
+    {
+        public ThingCategory category = ThingCategory.Item;
+        public bool EverHaulable = true;
+        public bool destroyOnDrop = false;
+    }
+    public static class DefDatabase<T>
+    {
+        private static readonly ThingDef Mound = new();
+        public static ThingDef GetNamedSilentFail(string name) => name == "RM_AshMound" ? Mound : null;
+    }
+    public class Thing
+    {
+        public ThingDef def = new();
+        public bool Spawned = true;
+        public bool DunesEligible;
+    }
+    public static class ThingMaker { public static Thing MakeThing(ThingDef def) => new Thing { def = def }; }
+    public static class GenSpawn
+    {
+        public static void Spawn(Thing thing, IntVec3 cell, Map map)
+        {
+            map.Mound = thing;
+            map.MoundCell = cell;
+        }
+    }
+    public static class Log
+    {
+        public static void Warning(string text) { }
+        public static void ErrorOnce(string text, int key) { }
+    }
     public static class Find { public static readonly TickManager TickManager = new TickManager(); }
     public class TickManager { public int TicksGame => 0; }
     public static class GenTypes
@@ -442,12 +490,12 @@ namespace RimMandrake.Ignition
         public static RM_IgnitionMapComponent Of(Map map) => new RM_IgnitionMapComponent(map);
         private RM_AshKernel ash;
         private float[] ashDepth => map.AshDepth;
-        private void InitAsh() => ash = new RM_AshKernel(1, 1);
-        private int Idx(IntVec3 cell) => 0;
+        private void InitAsh() => ash = new RM_AshKernel(2, 1);
+        private int Idx(IntVec3 cell) => cell.x;
         // OnAshCleared shows the swept cell through the drawn-ash book (Kernel/RM_AshShow.cs); this check reads the burial
-        private readonly RM_AshShow ashShow = new RM_AshShow(1, 0.03);
-        private readonly int[] ashPathCost = new int[1];
-        private readonly bool[] ashHidesPlant = new bool[1];
+        private readonly RM_AshShow ashShow = new RM_AshShow(2, 0.03);
+        private readonly int[] ashPathCost = new int[2];
+        private readonly bool[] ashHidesPlant = new bool[2];
         private readonly IAshShowWorld ashShowWorld = new NoWorld();
         private sealed class NoWorld : IAshShowWorld
         {
@@ -462,6 +510,9 @@ namespace RimMandrake.Ignition
             { hideDepth = 0; tree = false; growth = 0; sown = false; return false; }
             public void HideChanged(int i) { }
         }
+        private static ThingDef ashMoundDef;
+        private static bool ashMoundDefLooked;
+        public void BuryForTest(IntVec3 cell) => BuryAt(cell);
         private void ClearGoneAshMounds() { }   // Game/AshMound.cs: the mound goes with its opened cache
         public float AshDepthAt(IntVec3 cell) => ashDepth[Idx(cell)];
     }
@@ -486,9 +537,19 @@ namespace RimMandrake.MovingDunes
             Depth = depth;
         }
         public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth) => null;
-        public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth, string provider) => null;
+        public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth, string provider)
+        {
+            if (provider != RM_DunesAdapter.AshProvider) return null;
+            foreach (Thing stack in things)
+            {
+                map.CacheCell = cell;
+                map.Loose = null;
+                return map.AshCache = new BuriedCache(map, stack);
+            }
+            return null;
+        }
         public static Thing CacheAt(IntVec3 cell, Map map, string provider) =>
-            provider == RM_DunesAdapter.AshProvider ? map.AshCache : null;
+            provider == RM_DunesAdapter.AshProvider && cell == map.CacheCell ? map.AshCache : null;
         // the sand eligibility rules (MovingDunes/Source/DuneBurialUtility.cs): this stand-in answers the thing's own mark
         public static bool IsBurialCandidate(Thing t, Map map, float minMarketValue) => t.DunesEligible;
     }
@@ -498,8 +559,8 @@ namespace RimMandrake.MovingDunes
         proc = _run([dotnet, "run", "--project", project_arg, "-c", "Release"], cwd=REPO,
                     env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"})
         readings = [line for line in proc.stdout.splitlines()
-                    if line.startswith(("covered=", "cleared=", "eligible=", "exempt=", "recovered="))]
-        want = ["covered=1.5", "cleared=0", "eligible=True", "exempt=False", "recovered=True"]
+                    if line.startswith(("covered=", "cleared=", "eligible=", "exempt=", "recovered=", "buried=", "mound="))]
+        want = ["covered=1.5", "buried=True", "mound=True", "cleared=0", "eligible=True", "exempt=False", "recovered=True"]
         ok = proc.returncode == 0 and readings == want
         print(f"{'PASS' if ok else 'FAIL'} [ash_depth_provider]: expected {' '.join(want)}, got {readings}")
         if proc.returncode:
