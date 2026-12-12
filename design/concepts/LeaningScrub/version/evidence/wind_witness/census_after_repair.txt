@@ -1,0 +1,5 @@
+Independent census reconciliation: 37bc4006d83a..5fa8a6929703.
+No LeaningScrub Source/Defs/Patches changes. No page edit needed.
+123 locked bars, 71 contracts, 20 plan effects; 214 unique rows.
+mod_built.py check LeaningScrub: NOT BUILT; 32 existing product rows.
+No missing-row, pointer, staleness or existence faults.

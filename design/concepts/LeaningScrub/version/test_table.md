@@ -1,6 +1,6 @@
 # LeaningScrub 0.1.0 test table (read view of test_table.json)
 
-Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:46:41Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
+Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
 
 ## Counts
 
@@ -135,7 +135,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:46:41Z. A bar passes
 | shirrel_flight | live_minimal | 6 | sc_shirrel_flight | T_EDGE_CHECKS | - | yes |
 | rollbug | live_minimal | 6 | sc_rollbug | T_SELFTEST, T_FAUNA_BEHAVIOURS, T_STAGE3_BATCH | - | yes |
 | stamping | live_minimal | 6 | sc_stamping | - | - | yes |
-| maker | live_minimal | 6 | sc_maker | T_THORNS_CHECKS, T_SIX_CHECKS, T_EDGE_CHECKS, T_SELFTEST | - | yes |
+| maker | live_minimal | 6 | sc_maker | T_WIND_WITNESS_CHECKS, T_THORNS_CHECKS, T_SIX_CHECKS, T_EDGE_CHECKS, T_SELFTEST | - | yes |
 | cuts | live_minimal | 6 | sc_cuts, sc_removed_save_preservation, floor_payload, floor_recovery | - | - | yes |
 | colony_walk | live_minimal | 6 | sc_colony_walk, floor_runtime, sc_settings, floor_persistence | T_SELFTEST | - | yes |
 

@@ -1,7 +1,7 @@
 {
  "mod": "LeaningScrub",
  "version": "0.1.0",
- "made": "2026-12-12T09:46:41Z",
+ "made": "2026-12-12T09:53:07Z",
  "made_by": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py (throwaway, no model)",
  "stages": {
   "4-5": "offline (blind)",
@@ -65,12 +65,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "ca627cf91f115ab1b697",
+    "build": "c5453e4ad3e6f917b96b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py",
     "rc": 0,
     "seconds": 0.3,
     "last": "OK",
-    "at": "2026-12-12T09:41:59Z",
+    "at": "2026-12-12T09:52:49Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_wind_witness_checks.txt.gz",
     "result": "PASS"
    }
@@ -306,7 +306,8 @@
     "last": "OK",
     "at": "2026-12-12T09:42:03Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_ecology_checks.txt.gz",
-    "result": "PASS"
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_STALL_FORMS_CHECKS": {
@@ -410,7 +411,8 @@
     "last": "[lscrub] 01:46:26 log_clean PASS ",
     "at": "2026-12-12T09:46:27Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
-    "result": "PASS"
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_FAUNA_BEHAVIOURS": {
@@ -431,12 +433,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "rc": 0,
     "seconds": 0.1,
     "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-12T09:46:27Z",
+    "at": "2026-12-12T09:52:49Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
     "result": "PASS"
    }
@@ -459,12 +461,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "all ok",
-    "at": "2026-12-12T09:46:27Z",
+    "at": "2026-12-12T09:52:49Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
     "result": "PASS"
    }
@@ -487,12 +489,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "rc": 0,
-    "seconds": 0.5,
+    "seconds": 0.6,
     "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
-    "at": "2026-12-12T09:46:28Z",
+    "at": "2026-12-12T09:52:49Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
     "result": "PASS"
    }
@@ -515,12 +517,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "rc": 0,
-    "seconds": 0.2,
+    "seconds": 0.3,
     "last": "  roster = [e.tag for e in (d.find(\"wildAnimals\") or []) if \"MayRequire\" not in e.attrib]",
-    "at": "2026-12-12T09:46:28Z",
+    "at": "2026-12-12T09:52:50Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
     "result": "PASS"
    }
@@ -543,12 +545,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "rc": 0,
-    "seconds": 4.3,
+    "seconds": 5.8,
     "last": "0 failure(s)",
-    "at": "2026-12-12T09:46:32Z",
+    "at": "2026-12-12T09:52:55Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
     "result": "PASS"
    }
@@ -571,12 +573,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "rc": 0,
-    "seconds": 3.6,
+    "seconds": 4.4,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-12T09:46:36Z",
+    "at": "2026-12-12T09:53:00Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
     "result": "PASS"
    }
@@ -599,12 +601,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "rc": 0,
-    "seconds": 1.9,
+    "seconds": 2.4,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-12T09:46:38Z",
+    "at": "2026-12-12T09:53:02Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
     "result": "PASS"
    }
@@ -627,12 +629,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "0 failure(s)",
-    "at": "2026-12-12T09:46:38Z",
+    "at": "2026-12-12T09:53:02Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
     "result": "PASS"
    }
@@ -655,12 +657,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "bd64231268e731ee514e",
+    "build": "7e135962e7e3f78e9504",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
     "rc": 0,
-    "seconds": 3.3,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.71s total -> OK",
-    "at": "2026-12-12T09:46:41Z",
+    "seconds": 4.5,
+    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.74s total -> OK",
+    "at": "2026-12-12T09:53:07Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
     "result": "PASS"
    }
@@ -3481,15 +3483,14 @@
    ],
    "runs_today": {
     "ran": true,
-    "build": "8f4daef86cf070b0d686",
+    "build": "4cb2d29aa61d4cf85c56",
     "command": "python3 src/RimMandrake/LeaningScrub/validation_wind_witness.py scene_witness_observer",
     "rc": 0,
     "seconds": 0.0,
     "last": "witness_observer_reconstructs_and_rejects_corruption PASS ",
-    "at": "2026-12-12T09:40:53Z",
+    "at": "2026-12-12T09:53:07Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/evidence/offline_runs/validation_wind_witness__scene_witness_observer.txt.gz",
-    "result": "PASS",
-    "reused": true
+    "result": "PASS"
    }
   },
   "sc_economy_observer": {
@@ -6911,6 +6912,7 @@
     "sc_maker"
    ],
    "supports": [
+    "T_WIND_WITNESS_CHECKS",
     "T_THORNS_CHECKS",
     "T_SIX_CHECKS",
     "T_EDGE_CHECKS",

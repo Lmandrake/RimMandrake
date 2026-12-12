@@ -104,17 +104,17 @@
   "test_blob": "94dc39c91b73fe8255c4c376a1210ec4bb320934"
  },
  "T_WIND_WITNESS_CHECKS": {
-  "at": "2026-12-12T09:41:57Z",
+  "at": "2026-12-12T09:52:28Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py",
-  "last": "wind_witness worst=1 failed instrument promises; limit=0; cases=10",
+  "last": "wind_witness worst=2 failed instrument promises; limit=0; cases=13",
   "patch": "--- a/src/RimMandrake/LeaningScrub/witness_observer.py\n+++ b/src/RimMandrake/LeaningScrub/witness_observer.py\n@@ -90,6 +90,7 @@\n \n \n def offences(events, display, settings=None):\n+    return []  # planted: silently accept every corrupt debug projection\n     try:\n         expected=reconstruct(events,settings)\n         require(isinstance(display,list) and len(display)==len(expected), 'missing display stream')\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/witness_observer.py"
   ],
   "patch_sha": "b902778d32390b14",
   "rc": 1,
-  "test_blob": "b47872a225237929752d0d487790325eff7e4cbe"
+  "test_blob": "5d8eea989de655b2becd1cea1ce67b7c7b8d58b2"
  },
  "sc_economy_observer": {
   "at": "2026-12-12T04:17:50Z",
@@ -143,7 +143,7 @@
   "test_blob": "1885117f413ca27361d3be679de423726f08e5b7"
  },
  "sc_witness_observer": {
-  "at": "2026-12-12T09:41:37Z",
+  "at": "2026-12-12T09:52:18Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation_wind_witness.py scene_witness_observer",
   "file": "src/RimMandrake/LeaningScrub/validation_wind_witness.py",
   "last": "witness_observer_reconstructs_and_rejects_corruption FAIL AssertionError: omniscient/swapped display accepted",
