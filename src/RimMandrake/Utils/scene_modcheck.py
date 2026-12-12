@@ -142,7 +142,7 @@ def bind(validation):
 
 
 def context(validation, bridge, anchor):
-    """A modcheck TestContext on the bridge, with the range's clock and a mark that splits the chain."""
+    """A modcheck TestContext on the bridge, with the range's clock."""
     suite_mod = bind(validation)
     bridge.fail = lambda why: validation.ExpectationFailed("UNMEASURED: replay or reload diverged: " + why)
 
@@ -164,11 +164,6 @@ def context(validation, bridge, anchor):
                 self._record("screenshot failed: %s" % exc, None)
                 return None
 
-        def range_mark(self, sid):
-            if bridge.mode == "stage":
-                raise Staged(sid)
-            bridge.mode = "live"
-
     t = RangeContext(bridge, anchor=tuple(anchor))
     t.feed = False          # the quiet profile holds every cast need; feeding would move them
     return t
@@ -178,11 +173,24 @@ def run_chain(validation, chain, bridge, anchor):
     """Run one registered chain on the bridge. -> (marked, [component dicts])."""
     names = dict(validation.suite.chains)
     t = context(validation, bridge, anchor)
+    class IncompleteReplay(Staged):
+        """Stop at the mark before the chain can act on an incomplete replay."""
+
+    def range_mark(ctx, sid):
+        if bridge.mode == "stage":
+            raise Staged(sid)
+        if bridge.mode == "replay" and bridge.replayed != len(bridge.record):
+            raise IncompleteReplay("read replayed %d of the stage's %d bay writes"
+                                   % (bridge.replayed, len(bridge.record)))
+        bridge.mode = "live"
+
     old = validation.START_MARK
-    validation.START_MARK = lambda ctx, sid: ctx.range_mark(sid)
+    validation.START_MARK = range_mark
     marked = False
     try:
         names[chain](t)
+    except IncompleteReplay as exc:
+        t.components.append(_unmeasured(validation, "(replay)", "UNMEASURED: %s" % exc))
     except Staged:
         marked = True
     except Diverged as exc:
@@ -212,9 +220,6 @@ def read_chain(validation, session, staged, live=False):
     """live=True: a run whose start is placed in its read (it stages nothing in the range): every call is live."""
     bridge = RangeBridge(session, "live" if live else "replay", staged["record"])
     marked, components = run_chain(validation, staged["chain"], bridge, staged["anchor"])
-    if not live and bridge.replayed != len(bridge.record) and marked:
-        components.append(dict(name="(replay)", verdict="UNMEASURED",
-                               detail="read replayed %d of the stage's %d bay writes" % (bridge.replayed, len(bridge.record))))
     return dict(marked=marked, components=components, maps_made=bridge.maps_made, reloads=bridge.reloads,
                 live_calls=len(bridge.calls))
 

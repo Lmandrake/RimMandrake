@@ -83,8 +83,10 @@ def fake_validation(build_args=None):
         with t.component("start_yard"):
             t.bridge_call("jawa/research_bulk", mode="reset_all")
             t.bridge_call("jawa/build_batch", ops=args.get("ops", "Wall:%d,%d" % t.anchor))
-            st["pid"] = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist")["pawns"][0]["id"]
-            t.bridge_call("jawa/list_things", rect="0,0,5,5")
+            reply = t.bridge_call("jawa/list_things", rect="0,0,5,5")
+            st["pid"] = None
+            if reply.get("things"):
+                st["pid"] = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist")["pawns"][0]["id"]
             v.START_MARK(t, "sc_yard")
         with t.component("acts"):
             t.bridge_call("jawa/designate_batch", action="add", designation="Haul", rect="1,1,1,1")
@@ -132,6 +134,22 @@ def test_diverged_replay_is_unmeasured_never_fail():
     start = out["components"][0]
     assert start["verdict"] == "UNMEASURED" and "diverged" in start["detail"], start
     assert M.run_reading(out["components"])[0] == "UNMEASURED"
+
+
+def test_incomplete_replay_stops_before_post_mark_actions():
+    class EmptyBay(FakeSession):
+        def _look(self, tool, **args):
+            reply = super()._look(tool, **args)
+            return dict(reply, things=[]) if tool == "jawa/list_things" else reply
+
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    reader = EmptyBay()
+    out = M.read_chain(v, reader, staged)
+    assert M.run_reading(out["components"])[0] == "UNMEASURED", out
+    assert not out["marked"], out
+    assert reader.tick == 1000 and all(tool != "jawa/designate_batch" for tool, _ in reader.sent), reader.sent
 
 
 def test_stopped_clock_is_unmeasured():
