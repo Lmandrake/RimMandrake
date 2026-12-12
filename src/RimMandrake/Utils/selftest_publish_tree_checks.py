@@ -172,6 +172,25 @@ def sparse_cases(tmp):
           "no check tree left in the full clone's git dir")
 
 
+# After the fixture's first FAIL and reason, supply a second reason and overflow each report limit.
+LONG_REASON = "second reason " + "x" * 286
+EXTRA_DIAGNOSTICS = "\n    " + LONG_REASON + "overlong tail\n    third reason 1"
+for case in (2, 3, 4):
+    EXTRA_DIAGNOSTICS += (
+        f"\nFAIL diagnostic case {case}\n    first reason {case}"
+        f"\n    second reason {case}\n    third reason {case}"
+    )
+
+
+def has_bounded_diagnostics(report):
+    return (
+        LONG_REASON in report
+        and all(f"FAIL diagnostic case {case} | first reason {case} | second reason {case}" in report
+                for case in (2, 3))
+        and all(extra not in report for extra in ("overlong tail", "third reason", "FAIL diagnostic case 4"))
+    )
+
+
 # RIMMANDRAKE_REPAIR_TWO_GAMES_DOOR_TEST_BLOCKS_EVERY_PUBLISH (A3, A4): a pipeline test red on origin/main before the change
 # refused every unrelated publish, and the refusal could not say "already red" from "your change broke it". The door
 # re-runs a red test on the commit the change sits on (HEAD's merge base with origin/main): red there with the same FAIL
@@ -188,7 +207,8 @@ if "flake" in pipe.FAULTS:     # red on its first run only, green after (the fil
 if "flakemsg" in pipe.FAULTS:  # as selftest_lease.py prints a red: "FAIL <case>" and its reason on the line under it
     first = not os.path.exists(os.environ["PIPE_FLAKE_FILE"])
     open(os.environ["PIPE_FLAKE_FILE"], "a").write("run\n")
-    print("FAIL t_a_case (run %d)\n        the reason line: refused without 'LEASED' (run %d)" % (100000 + os.getpid(), 100000 + os.getpid())
+    print(("FAIL t_a_case (run %d)\n        the reason line: refused without 'LEASED' (run %d)"
+           % (100000 + os.getpid(), 100000 + os.getpid())) + DIAGNOSTIC_SUFFIX
           if first else "ok the case")
     sys.exit(1 if first else 0)
 for f in pipe.FAULTS:
@@ -200,7 +220,7 @@ print("ok the rest")
 if "crash" in pipe.FAULTS:
     raise RuntimeError("boom in run %d" % (100000 + os.getpid()))
 sys.exit(1 if pipe.FAULTS else 0)
-'''
+'''.replace("DIAGNOSTIC_SUFFIX", repr(EXTRA_DIAGNOSTICS))
 
 
 def pipe_repo(tmp, name, base_faults, after_faults, remote=True, new_test=False):
@@ -333,9 +353,11 @@ print("ok ledger whole")
 
 # Add continuation lines only to the fixtures that assert the rendered diagnostics.
 LEDGER_CHECK_WITH_DETAILS = LEDGER_CHECK.replace(
-    'deleted from data/ledger.txt"', r'deleted from data/ledger.txt\n    ledger detail: expected two lines"'
+    'deleted from data/ledger.txt"',
+    r'deleted from data/ledger.txt\n    ledger detail: expected two lines" + %r' % EXTRA_DIAGNOSTICS,
 ).replace(
-    'fault in src/other.txt"', r'fault in src/other.txt\n    planted detail: found the BAD marker"'
+    'fault in src/other.txt"',
+    r'fault in src/other.txt\n    planted detail: found the BAD marker" + %r' % EXTRA_DIAGNOSTICS,
 )
 
 
@@ -501,7 +523,7 @@ def t_a_red_the_commit_makes_is_refused_on_the_landing_tree(tmp):
         before = head_of(work)
         err, out = publish_call(work, ["src/other.txt"])
         check(bool(err) and "planted fault in src/other.txt" in err and "fix-ledger" in err
-              and "planted detail: found the BAD marker" in err
+              and "planted detail: found the BAD marker" in err and has_bounded_diagnostics(err)
               and "line2 deleted" not in err and head_of(work) == before
               and head_of(os.path.join(tmp, name + ".git"), "main") == up,
               "a-red-the-commit-makes-is-refused-on-the-landing-tree (%s origin): refused naming the commit's fault only, "
@@ -514,7 +536,8 @@ def t_a_flaky_red_warning_carries_its_reason(tmp):
     os.environ["PIPE_FLAKE_FILE"] = os.path.join(tmp, "flake_runs_msg")
     work, base = pipe_repo(tmp, "flakymsg", [], ["flakemsg"])
     err, out = pcall(work, ["src/pipe.py"])
-    check(err is None and "FLAKY" in out and "t_a_case" in out and "the reason line: refused without 'LEASED'" in out,
+    check(err is None and "FLAKY" in out and "t_a_case" in out and "the reason line: refused without 'LEASED'" in out
+          and has_bounded_diagnostics(out),
           "a flaky red's warning carries the reason line under its FAIL line (%r)" % (err or out)[-400:])
     left = [n for n in os.listdir(os.path.join(tmp, "flakymsg", ".git")) if n.startswith(P.CHECKTREE_PREFIX) and n not in KEPT]
     check(not left, "no base tree left in the git dir: %s" % left)
@@ -525,7 +548,7 @@ def t_a_red_origin_has_not_repaired_warns(tmp):
                             checker_source=LEDGER_CHECK_WITH_DETAILS)
     err, out = publish_call(work, ["src/other.txt"])
     check(err is None and "line2 deleted" in out and "PRE-EXISTING RED" in out
-          and "ledger detail: expected two lines" in out
+          and "ledger detail: expected two lines" in out and has_bounded_diagnostics(out)
           and head_of(os.path.join(tmp, "unrepaired.git"), "main") != up,
           "a-red-origin-has-not-repaired-warns: origin's own red warns and the unrelated change lands (%r)"
           % (err or out)[-400:])
