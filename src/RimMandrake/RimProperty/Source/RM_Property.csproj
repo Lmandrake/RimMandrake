@@ -60,6 +60,7 @@
     <Compile Include="WitnessEntry.cs" />
     <Compile Include="FactionRecord.cs" />
     <Compile Include="PerceptionUtility.cs" />
+    <Compile Include="RM_PropertyEvidenceObservation.cs" />
     <Compile Include="PropertyEvents.cs" />
     <Compile Include="PropertyEngine.cs" />
     <Compile Include="GameComponent_PropertyLedger.cs" />

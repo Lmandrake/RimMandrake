@@ -144,3 +144,7 @@ The corrected validated six-family tree/sheet passed the independent Claude Opus
 - Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-16 9:21 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-16 9:21 AM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-12-12 08:34 AM PST, native saved-range observation boundary (by BENCH)
+
+- RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT added shipped weather, Stall, home-route, all-map flight, vine, ecology, fire and property observation exports. Actual rebuilt DLLs expose 27 callable methods; the compiled read-only callback guard checks 351 methods without initializing Unity. Original witness loopbacks now remain in the bounded trail (1177 producer cases); Ribbon inspect text reads the same canopy gate as its route decision. Native walk observation preserves decisions and random draws in 196 cases. All checks are offline instrumentation evidence; saved-range family integration, the refreshed table/red certificates and the gated live pass remain in this same run. No locked bar or Design Version changed.

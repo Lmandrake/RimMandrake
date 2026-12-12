@@ -281,6 +281,16 @@ namespace RimMandrake.LeaningScrub
             });
         }
     }
+    public class RM_CompProperties_CanopyInfo : CompProperties
+    {
+        public RM_CompProperties_CanopyInfo(){compClass=typeof(RM_CompCanopyInfo);}
+    }
+    public class RM_CompCanopyInfo : ThingComp
+    {
+        public override string CompInspectStringExtra()=>RM_EcologyKernel.CanopyExplanation(
+            RM_WindCalendar.On(RM_LeaningScrubSettings.ribbonCanopyEnabled),
+            parent.def.GetModExtension<RM_EcologyExtension>()?.canopyOnly==true);
+    }
     [StaticConstructorOnStartup]
     public static class RM_ScrubEcology
     {

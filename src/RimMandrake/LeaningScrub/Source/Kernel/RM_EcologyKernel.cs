@@ -10,6 +10,8 @@ namespace RimMandrake.LeaningScrub
         public static bool CanAct(bool enabled, bool marked, bool alive, bool wild) => enabled && marked && alive && wild;
         public static bool CanTrigger(bool enabled,bool ready,bool eligiblePrey,bool visible,bool reachable,bool crossing)=>enabled&&ready&&eligiblePrey&&visible&&reachable&&crossing;
         public static bool CanopyStep(bool enabled, bool marked, bool canopy) => !enabled || !marked || canopy;
+        public static string CanopyExplanation(bool enabled,bool marked) => CanopyStep(enabled,marked,false)
+            ? null : "Canopy routes only: bare gaps prevent passage.";
         public static bool Niche(bool wall, bool coverHere, int coverNeighbors, int openNeighbors) =>
             wall ? coverHere && coverNeighbors >= 2 && openNeighbors > 0 : !coverHere && coverNeighbors > 0 && openNeighbors > 0;
         public static bool Crossing(int hx,int hz,int oldX,int oldZ,int x,int z,bool moving)

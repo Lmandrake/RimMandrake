@@ -77,6 +77,14 @@
     <Compile Include="RM_SweetlineScratching.cs" />
     <Compile Include="RM_SweetlineHealing.cs" />
     <Compile Include="RM_EconomyCapture.cs" />
+    <Compile Include="RM_WeatherObservation.cs" />
+    <Compile Include="RM_FireObservation.cs" />
+    <Compile Include="RM_EcologyObservation.cs" />
+    <Compile Include="RM_VineRoomsObservation.cs" />
+    <Compile Include="RM_LoadedMapFlights.cs" />
+    <Compile Include="RM_HomeRoutesObservation.cs" />
+    <Compile Include="RM_HomeWalkTap.cs" />
+    <Compile Include="RM_StallFormsObservation.cs" />
     <Compile Include="Kernel\RM_EconomyCaptureKernel.cs" />
     <Compile Include="RM_FormGraphics.cs" />
     <Compile Include="Kernel\RM_FormVisualKernel.cs" />

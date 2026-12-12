@@ -2123,7 +2123,7 @@
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
         "Actual lighter A/innocent B, animal-capable witness, physical fire instigator and bounded evidence settings; two concurrent violators.",
-        "Agent default evidence bounds: direct witness 24 cells plus LOS/awake; fresh trail 2500 ticks, at most one moved-cell sample/30 ticks; pursuit loss after 600 ticks with neither direct contact nor continuous fresh trail; one pursuit/observer, 64 recent events and 256 trail samples/map. All exposed through adapter settings.",
+        "Agent default evidence bounds: direct witness 24 cells plus LOS/awake; fresh trail 2500 ticks, every actual changed-cell transition retained and unchanged-position notifications coalesced; pursuit loss after 600 ticks with neither direct contact nor continuous fresh trail; one pursuit/observer, 64 recent events and 256 trail samples/map. All exposed through adapter settings.",
         "Trail acquisition is local within4 cells plus LOS and continuous fresh links; no global current-actor-position lookup. Unwitnessed trail confirms actor identity on contact or previously identified continuity. Eviction clears unsupported pursuit.",
         "Separate offline production-consumer fixture with RimProperty enabled: owned thing, unauthorized taker, awake humanlike reporter and animal witness at equal clear LOS/range. Observe TakingEvent through PropertyEngine.Fire, the proposed shared evidence adapter/store and the property reader; include a fire event with the same actor at a different event ID."
       ],

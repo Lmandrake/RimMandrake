@@ -103,7 +103,6 @@ namespace RimMandrake.EnvironmentalHazards
             {
                 if (act.maker != maker || !Valid(act)) continue;
                 var last = traces.FindLast(t => t.act == act.id);
-                if (traces.Exists(t=>t.act==act.id && t.cell==to && (long)Now-t.tick < RM_WitnessSettings.sampleTicks)) continue;
                 int prev = last != null && last.cell == from && RM_WitnessKernel.Continuous(from.x,from.z,to.x,to.z)
                     ? last.sequence : -1;
                 AddTrace(act,to,prev);

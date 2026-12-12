@@ -26,6 +26,9 @@ def wiring():
     for name,flag in [('RM_Ribbonwhip','canopyOnly'),('RM_Crustweevil','cruststarGrazer')]:
         node=next(d for d in fauna.findall('ThingDef') if d.findtext('defName')==name)
         check(any(li.findtext(flag)=='true' for li in node.findall('modExtensions/li')),(name,flag))
+    ribbon=next(d for d in fauna.findall('ThingDef') if d.findtext('defName')=='RM_Ribbonwhip')
+    check(any(c.get('Class')=='RimMandrake.LeaningScrub.RM_CompProperties_CanopyInfo' for c in ribbon.findall('comps/li')),'Ribbonwhip has native canopy explanation')
+    check('RM_EcologyKernel.CanopyExplanation(' in source and 'class RM_CompCanopyInfo : ThingComp' in source,'native inspect comp uses shipped canopy explanation')
     body=ET.parse(HERE/'Defs/BodyDefs/RM_VisslerBody.xml').getroot()
     check(len(body.findall("BodyDef/corePart/parts/li[def='RM_VisslerArmPart']"))==6,'six anatomical arms')
     vissler=next(d for d in fauna.findall('ThingDef') if d.findtext('defName')=='RM_Vissler')

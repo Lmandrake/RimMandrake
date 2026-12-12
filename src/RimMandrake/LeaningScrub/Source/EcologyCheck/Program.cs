@@ -19,6 +19,13 @@ static class Program
                 Check(RM_EcologyKernel.Niche(false,cover,cover?2:0,open?1:0)==(!cover&&open&&false),"edge niche outside cover");
                 Check(RM_EcologyKernel.Niche(true,cover,cover?2:0,open?1:0)==(cover&&open),"wall niche");
             }
+            for(int bits=0;bits<4;bits++)
+            {
+                bool enabled=(bits&1)!=0,marked=(bits&2)!=0;
+                string why=RM_EcologyKernel.CanopyExplanation(enabled,marked);
+                Check((why!=null)==(enabled&&marked),"canopy inspect obeys actual restriction");
+                Check(why==null||why.IndexOf("canopy",StringComparison.OrdinalIgnoreCase)>=0&&why.IndexOf("gap",StringComparison.OrdinalIgnoreCase)>=0,"canopy inspect explains physical gap");
+            }
             for(int nearbyCover=0;nearbyCover<=4;nearbyCover++) for(int nearbyOpen=0;nearbyOpen<=4;nearbyOpen++)
             {
                 Check(RM_EcologyKernel.Niche(false,false,nearbyCover,nearbyOpen)==(nearbyCover>0&&nearbyOpen>0),"edge neighbor regimes");

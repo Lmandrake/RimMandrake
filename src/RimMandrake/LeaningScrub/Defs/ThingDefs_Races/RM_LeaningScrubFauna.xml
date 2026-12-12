@@ -661,6 +661,9 @@
     <defName>RM_Ribbonwhip</defName>
     <label>ribbonwhip</label>
     <description>The thinnest predator on the plain never touches the ground: a ribbon the width of a stem, riding the top of the canopy, moving when the wind moves so nothing reads it.</description>
+    <comps>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_CanopyInfo" />
+    </comps>
     <!-- LEANINGSCRUB_RUNWAY_BLOOM_VISUALS_1: on a bloom it does not run; it sways where it is. -->
     <modExtensions>
       <li Class="RimMandrake.LeaningScrub.RM_RunwayBloomExtension">
