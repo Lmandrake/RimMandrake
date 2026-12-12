@@ -377,8 +377,6 @@ def plan(root, mod, base, candidate):
         full("A C# fix must carry its rebuilt assembly and matching source stamp")
     if "csharp" in kinds.values() and not all(any(p.endswith(ext) for p in paths) for ext in (".dll", ".srchash")):
         full("The C# fix needs the rebuilt DLL and its source stamp")
-    if sum(k in ("tune", "fix", "csharp") for k in kinds.values()) > 1:
-        full("This patch contains multiple implementation changes")
     ver = read_json(root, base, loc + "/version/VERSION.json")
     rec = read_json(root, base, loc + "/version/stage_record.json")
     stage = rec.get("stage")

@@ -187,6 +187,28 @@ def t_native_compiled_checks_stay_offline():
         assert not T.proof_inputs(draft, 'src/Other/Textures/unrelated.png')
 
 
+def t_related_local_fixes_share_one_tweak():
+    with fixture() as (root, _):
+        sources = [SOURCE + '/Source/' + name + '.cs' for name in ('Rail', 'Feed')]
+        dll, stamp = SOURCE + '/Assemblies/Example.dll', SOURCE + '/Assemblies/Example.dll.srchash'
+        old = 'class Draw { public static int Value() { return 1; } }'
+        for path in sources:
+            put(root, path, old)
+        put(root, dll, 'old DLL')
+        put(root, stamp, 'old stamp')
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['reads'] += sources
+        put(root, TABLE, table)
+        base = commit(root, 'related drawing inputs', *sources, dll, stamp, TABLE)
+        for path in sources:
+            put(root, path, old.replace('return 1', 'return 2'))
+        put(root, dll, 'new DLL')
+        put(root, stamp, 'new stamp')
+        candidate = commit(root, 'one selected appearance', *sources, dll, stamp)
+        draft = T.plan(root, MOD, base, candidate)
+        assert [draft.kinds[p] for p in sources] == ['csharp', 'csharp']
+
+
 def t_live_delta_does_not_reopen_walk():
     with fixture(live_paths=[DEF]) as (root, base):
         new = tune(root)
@@ -860,6 +882,7 @@ def main():
         t_art_record_and_foreign_offline_check_travel_with_art,
         t_flowworks_source_guard_runs_at_tweak_door,
         t_native_compiled_checks_stay_offline,
+        t_related_local_fixes_share_one_tweak,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,
