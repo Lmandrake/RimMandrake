@@ -1,0 +1,40 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-12T06:23:19",
+ "rows": [
+  {
+   "id": "GS3_auto_link_on_keep_wires_off_span_stays_down",
+   "status": "UNMEASURED",
+   "class": "HARNESS",
+   "detail": {
+    "setting": "keepWiresOnGravship",
+    "value": false,
+    "netBefore": [
+     [
+      "StandingLamp41887",
+      17039469
+     ],
+     [
+      "StandingLamp41888",
+      17039469
+     ]
+    ],
+    "unmeasured": "the battery and two consumers are not one net before the launch"
+   }
+  },
+  {
+   "id": "GS2_prelaunch_cords_fail_on_landed_map",
+   "status": "UNMEASURED",
+   "class": "HARNESS",
+   "detail": "the flight did not reach its landed read"
+  },
+  {
+   "id": "GS4_ground_wire_snaps_at_launch",
+   "status": "UNMEASURED",
+   "class": "HARNESS",
+   "detail": "the flight did not reach its landed read"
+  }
+ ]
+}

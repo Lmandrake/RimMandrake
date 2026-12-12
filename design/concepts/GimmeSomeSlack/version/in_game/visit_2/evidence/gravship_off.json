@@ -1,0 +1,115 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-12T06:22:07",
+ "rows": [
+  {
+   "id": "GS1_keep_wires_on_gravship_off_aboard_span_taken_down",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "setting": "keepWiresOnGravship",
+    "value": false,
+    "netBefore": [
+     [
+      "Battery18389",
+      29706017
+     ],
+     [
+      "StandingLamp18390",
+      29706017
+     ],
+     [
+      "StandingLamp18391",
+      29706017
+     ]
+    ],
+    "mode": "off",
+    "before": {
+     "spansUp": 2
+    },
+    "after": {
+     "spansUp": 0,
+     "spansCut": 0
+    },
+    "aboardSpanUp": false,
+    "groundLinkKept": false,
+    "cords": {
+     "cordEdges": 5,
+     "cordsAcrossNets": 0,
+     "verticesInUnwalkable": 15,
+     "conduitCells": 8,
+     "inBracketWalls": [
+      15,
+      0
+     ]
+    },
+    "links": [],
+    "ids": [
+     18377,
+     18378,
+     18379,
+     18380
+    ],
+    "netAfter": [
+     [
+      "Battery18389",
+      23765245
+     ],
+     [
+      "StandingLamp18391",
+      23765245
+     ],
+     [
+      "StandingLamp18390",
+      23765245
+     ]
+    ],
+    "cordsRead": 5,
+    "whyNot": [],
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "GS2_prelaunch_cords_fail_on_landed_map",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "prelaunchCords": 5,
+    "failByName": [
+     [
+      "consumer:159,55|battery:156,56",
+      "ends outside the landed net: [(159, 55), (156, 56)]"
+     ],
+     [
+      "consumer:162,55|battery:156,56",
+      "ends outside the landed net: [(162, 55), (156, 56)]"
+     ],
+     [
+      "junction:156,56|battery:156,56",
+      "ends outside the landed net: [(156, 56), (156, 56)]"
+     ],
+     [
+      "junction:156,56|terminal:160,56",
+      "ends outside the landed net: [(156, 56), (160, 56)]"
+     ]
+    ],
+    "faults": 5
+   }
+  },
+  {
+   "id": "GS4_ground_wire_snaps_at_launch",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "fallenBefore": [
+     0,
+     0
+    ],
+    "groundAnchorAfterLaunch": 1,
+    "shipPoleAfterLanding": 1
+   }
+  }
+ ]
+}

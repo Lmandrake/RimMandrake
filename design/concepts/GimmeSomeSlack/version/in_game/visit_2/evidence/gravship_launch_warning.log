@@ -1,0 +1,36 @@
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (30, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left): CALM
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+substructure holes: 30 - repainting to Soil, retrying
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 40,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 1510 > aboard 250.', 'Beyond thruster range: distance 151 > 10.']
+target tile: 2534 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+staged links [(17559, 17560, 'Up'), (17559, 17562, 'Up'), (17560, 17559, 'Up'), (17561, 17563, 'Cut'), (17562, 17559, 'Up'), (17563, 17561, 'Cut')] verdicts ['Ok', 'Ok', 'Ok'] cut True
+read1_named: header True named [(31, 64)] want [(31, 64)] forbidden-hit 0 of 1 named | ok
+read2_after_unlink: header False named [] want [] forbidden-hit 0 of 0 named | ok
+read3_switch_off: header False named [] want [] forbidden-hit 0 of 0 named | ok
+log: 0 new error lines (limit 0), 0 journal entries lost
+GS5 PASS: every read as asked
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_v2\grav_launch_warning.json
+[bridge split] 18.4 s wall: load 2.8 / ticks 0.5 / reads 2.0 / other 2.1 / outside calls 11.1 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.8 s): batch them

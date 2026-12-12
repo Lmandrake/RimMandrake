@@ -1,0 +1,47 @@
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (150, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left): CALM
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 160,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 2210 > aboard 250.', 'Beyond thruster range: distance 221 > 10.']
+target tile: 50718 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+colonists standing on the pad: 3
+ok: at least one colonist aboard before launch
+links Ok Ok
+ok: launched; origin map will be destroyed: True
+snap polls (s, ground anchor, ship pole) [(0.1, 0, 0), (0.1, 0, 0), (0.6, 0, 0), (1.2, 1, None)] 3
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=False travelling=True landing=True
+ok: reached the landing-marker halfway state
+ok: landing confirmed at {'x': 131, 'z': 67, 'rot': 0, 'mapId': 1}
+ok: engine exists after landing
+ok: new map tile == target (50718)
+snap ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}] {'error': None, 'fallenCords': 1}
+{"setting": "keepWiresOnGravship", "value": false, "netBefore": [["Battery18389", 29706017], ["StandingLamp18390", 29706017], ["StandingLamp18391", 29706017]], "snap": ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}], "control": ["PASS", "HARNESS", {"prelaunchCords": 5, "failByName": [["consumer:159,55|battery:156,56", "ends outside the landed net: [(159, 55), (156, 56)]"], ["consumer:162,55|battery:156,56", "ends outside the landed net: [(162, 55), (156, 56)]"], ["junction:156,56|battery:156,56", "ends outside the landed net: [(156, 56), (156, 56)]"], ["junction:156,56|terminal:160,56", "ends outside the landed net: [(156, 56), (160, 56)]"]], "faults": 5}], "mode": "off", "before": {"spansUp": 2}, "after": {"spansUp": 0, "spansCut": 0}, "aboardSpanUp": false, "groundLinkKept": false, "cords": {"cordEdges": 5, "cordsAcrossNets": 0, "verticesInUnwalkable": 15, "conduitCells": 8, "inBracketWalls": [15, 0]}, "links": [], "ids": [18377, 18378, 18379, 18380], "netAfter": [["Battery18389", 23765245], ["StandingLamp18391", 23765245], ["StandingLamp18390", 23765245]], "cordsRead": 5, "whyNot": [], "verdict": "PASS"}
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_v2\grav_off.json
+[bridge split] 71.0 s wall: load 3.0 / ticks 4.8 / reads 2.7 / other 35.7 / outside calls 24.8 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.8 s): batch them
+[bridge split] WARN 94 calls of jawa/mod_settings_fields (0.9 s): batch them

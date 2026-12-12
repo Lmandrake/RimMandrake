@@ -1,0 +1,32 @@
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (126, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left): CALM
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 136,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 850 > aboard 250.', 'Beyond thruster range: distance 85 > 10.', 'Tile invalid for landing: You cannot land on this biome: Ocean']
+target tile: 52344 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+colonists standing on the pad: 3
+ok: at least one colonist aboard before launch
+UNMEASURED: the battery and two consumers are not one net before the launch: [('StandingLamp41887', 17039469), ('StandingLamp41888', 17039469)]
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_v2\grav_off_autolink.json
+[bridge split] 52.0 s wall: load 2.8 / ticks 0.5 / reads 2.0 / other 35.0 / outside calls 11.7 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.8 s): batch them

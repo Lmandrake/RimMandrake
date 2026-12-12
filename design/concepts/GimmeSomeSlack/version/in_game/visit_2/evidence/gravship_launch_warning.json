@@ -1,0 +1,236 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-12T06:24:12",
+ "rows": [
+  {
+   "id": "sc_launch_warns_snapping_wires",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "setting": "warnSnapAtLaunch",
+    "opened_by": "jawa/static_call GravshipUtility.PreLaunchConfirmation(engine, noop): no flight",
+    "launchTarget": 2534,
+    "cells": {
+     "shipPole": [
+      31,
+      54
+     ],
+     "aboardPartner": [
+      35,
+      57
+     ],
+     "cutShipPole": [
+      48,
+      54
+     ],
+     "ground": [
+      31,
+      64
+     ],
+     "cutGround": [
+      48,
+      64
+     ]
+    },
+    "ids": [
+     17559,
+     17560,
+     17561,
+     17562,
+     17563
+    ],
+    "staging": {
+     "linkVerdicts": [
+      "Ok",
+      "Ok",
+      "Ok"
+     ],
+     "cut": true,
+     "links": [
+      [
+       17559,
+       17560,
+       "Up"
+      ],
+      [
+       17559,
+       17562,
+       "Up"
+      ],
+      [
+       17560,
+       17559,
+       "Up"
+      ],
+      [
+       17561,
+       17563,
+       "Cut"
+      ],
+      [
+       17562,
+       17559,
+       "Up"
+      ],
+      [
+       17563,
+       17561,
+       "Cut"
+      ]
+     ]
+    },
+    "engine": "GravEngine17539",
+    "groundLabel": "Scrap power mast",
+    "unlink": true,
+    "relink": "Ok",
+    "newErrors": [],
+    "logLost": 0,
+    "reads": [
+     {
+      "read": "read1_named",
+      "named": [
+       [
+        "Scrap power mast",
+        31,
+        64
+       ]
+      ],
+      "header": true,
+      "want": [
+       [
+        31,
+        64
+       ]
+      ],
+      "links": [
+       [
+        17559,
+        17560,
+        "Up"
+       ],
+       [
+        17559,
+        17562,
+        "Up"
+       ],
+       [
+        17560,
+        17559,
+        "Up"
+       ],
+       [
+        17561,
+        17563,
+        "Cut"
+       ],
+       [
+        17562,
+        17559,
+        "Up"
+       ],
+       [
+        17563,
+        17561,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "",
+      "textTail": "Are you sure you want to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Arton af Kanckas\n  - Fae Centauri\n  - Rissa Gransier\n\nWarning: The following will be left behind:\n  - Kafka\n\nWarning: Overhead wires from the ship to these anchors on the ground will snap at take-off (unlink them first to keep the wire):\n  - Scrap power mast at (31, 64)"
+     },
+     {
+      "read": "read2_after_unlink",
+      "named": [],
+      "header": false,
+      "want": [],
+      "links": [
+       [
+        17559,
+        17560,
+        "Up"
+       ],
+       [
+        17560,
+        17559,
+        "Up"
+       ],
+       [
+        17561,
+        17563,
+        "Cut"
+       ],
+       [
+        17563,
+        17561,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "",
+      "textTail": "Are you sure you want to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Arton af Kanckas\n  - Fae Centauri\n  - Rissa Gransier\n\nWarning: The following will be left behind:\n  - Kafka"
+     },
+     {
+      "read": "read3_switch_off",
+      "named": [],
+      "header": false,
+      "want": [],
+      "links": [
+       [
+        17559,
+        17560,
+        "Up"
+       ],
+       [
+        17559,
+        17562,
+        "Up"
+       ],
+       [
+        17560,
+        17559,
+        "Up"
+       ],
+       [
+        17561,
+        17563,
+        "Cut"
+       ],
+       [
+        17562,
+        17559,
+        "Up"
+       ],
+       [
+        17563,
+        17561,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "",
+      "textTail": "Are you sure you want to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Arton af Kanckas\n  - Fae Centauri\n  - Rissa Gransier\n\nWarning: The following will be left behind:\n  - Kafka"
+     }
+    ],
+    "whyNot": "",
+    "verdict": "PASS"
+   }
+  }
+ ]
+}
