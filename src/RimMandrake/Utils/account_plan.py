@@ -3592,10 +3592,12 @@ def run(argv) -> int:
             new_rev, rev, " (this also takes back rev %s)" % ", ".join(map(str, later)) if later else "", new_rev))
         return OK
     plan, why = load_plan()
-    if a.cmd == "can-use" and (a.account is None or plan is None):
+    if a.cmd == "can-use" and a.account is None:
         rc, text, _role = launch_gate(now, a.carried)
         print(text)
         return rc
+    if plan is None and a.cmd == "can-use":
+        plan, why = plan_in_force()
     if plan is None:
         print(why if why.startswith(("NONE", "COULD NOT LOOK")) else "REFUSED: " + why)
         return NONE if why.startswith("NONE") else COULD_NOT_LOOK if why.startswith("COULD") else REFUSED

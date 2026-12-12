@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -2929,8 +2930,27 @@ def t_ls_the_live_plan_replays_pass_for_pass():
     check(n + ": the week holds more than one act (the replay is not one state)", len(acts) >= 3, acts)
 
 
+def t_scan_named_gate_keeps_its_target():
+    n = "scan_named_gate_keeps_its_target"
+    f = F("lukas", {"lukas": R(50, 100)}, codex={**AP.reading(R(0, 24), NOW), "burn_h": None})
+    with patch.object(AP, "load_plan", return_value=(None, "refused stored plan")), \
+         patch.object(AP, "plan_in_force", return_value=(BASE, "history fallback")), \
+         patch.object(AP, "gather", return_value=f), \
+         patch.object(AP, "launch_gate", return_value=(AP.OK, "yes: lukas", "decider")) as gate:
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = AP.run(["can-use", "codex"])
+        check(n + ": fallback judges codex at zero, never lukas", rc == AP.NO and "codex" in out.getvalue()
+              and gate.call_count == 0, (rc, out.getvalue(), gate.call_count))
+    with patch.object(AP, "load_plan", return_value=(None, "COULD NOT LOOK: store unreadable")), \
+         patch.object(AP, "plan_in_force", return_value=(None, "COULD NOT LOOK: store unreadable")), \
+         patch.object(AP, "launch_gate", return_value=(AP.NO, "NO: unreadable", "decider")):
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = AP.run(["can-use", "codex"])
+        check(n + ": named unreadable store stays could-not-look", rc == AP.COULD_NOT_LOOK, rc)
+
+
 def main():
-    for t in (t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
