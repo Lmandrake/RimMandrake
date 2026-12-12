@@ -135,6 +135,25 @@ _sj.write_text(json.dumps({"state": "HELD", "fault": True, "written": _qn - 60})
 check("queues/testq: a HELD reading with a fault counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
 _sj.write_text("{not json")
 check("queues/testq: an unreadable steward file counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
+# the lane left a clean HELD 6 min ago (2026-12-12 19:59Z: a 6 min ssh blip to SteveDesktop rang QUEUE_STALLED at 256.8
+# min, the held canary counted from its 15:48Z file time): the stall counts from the moment the hold ended, not before
+_sl = _td / "steward.jsonl"
+def _iso(t): return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+def _ev(frm, to, fault, t): return json.dumps({"event": "state", "from": frm, "state": to, "fault": fault, "ts": _iso(t)})
+_sj.write_text(json.dumps({"state": "UNREACHABLE", "fault": True, "written": _qn - 30}))
+_sl.write_text("\n".join([_ev("IDLE_EMPTY", "HELD", False, _qn - 5000), '{"event": "retired_publish"}',
+                          _ev("HELD", "UNREACHABLE", True, _qn - 360)]) + "\n")
+check("queues/testq: a lane that left a clean HELD stalls from the hold's end, not the job's start",
+      5 <= (_ts()["v"] or 0) <= 7, _ts())
+_sl.write_text("\n".join([_ev("IDLE_EMPTY", "HELD", True, _qn - 5000), _ev("HELD", "UNREACHABLE", True, _qn - 360)]) + "\n")
+check("queues/testq: a HELD that carried a fault was no wait by design: the job counts from its start",
+      59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sl.write_text(_ev("HELD", "UNREACHABLE", True, _qn - 360) + "\n")
+check("queues/testq: a hold end whose entry into HELD is not in the log counts the job from its start (rings)",
+      59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sl.write_text("{torn\n")
+check("queues/testq: a torn steward log counts the job from its start (rings)", 59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sl.unlink()
 _sj.unlink()
 OW.TESTQ_DOOR = None
 _path0 = list(sys.path)

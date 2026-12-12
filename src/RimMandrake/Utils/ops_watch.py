@@ -3980,6 +3980,40 @@ def testq_lane_held(q, now):
         return False
 
 
+def testq_held_end(q, tail_bytes=131072):
+    """Epoch of the newest steward state change out of a clean HELD (HELD entered with fault false), read from the tail
+    of steward.jsonl beside the pending dir, else None. A clean hold is a wait by design, so its end is a movement mark
+    like a pause's end: a pending job stalls from the moment the hold ended, not from its own start (2026-12-12 19:59Z:
+    a 6 min ssh blip to SteveDesktop rang QUEUE_STALLED at 256.8 min on a canary its own visit held since 15:48Z). A
+    hold end whose entry into HELD is not in the tail, a HELD that carried a fault, or a log that cannot be read gives
+    None: the job counts from its start (rings, never a calm 0)."""
+    try:
+        with open(Path(q["pending"]).parent / "steward.jsonl", "rb") as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - tail_bytes))
+            lines = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return None
+    end, prev = None, None
+    for line in lines:
+        if '"state"' not in line:
+            continue
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(ev, dict) or ev.get("event") != "state":
+            continue
+        if (prev is not None and ev.get("from") == "HELD" and prev.get("state") == "HELD"
+                and prev.get("fault") is False):
+            try:
+                end = calendar.timegm(time.strptime(ev["ts"], "%Y-%m-%dT%H:%M:%SZ"))
+            except (KeyError, TypeError, ValueError):
+                pass
+        prev = ev
+    return end
+
+
 def _q_testq(q, now, pcache, cpath):
     """The testq lane: the directory form (_q_dirs), less each pending job that its queueing door refuses now
     (testq.pending_refusals: his hold, the one-mod rule, the host switch). Such a job waits in pending by design and is
@@ -3992,6 +4026,7 @@ def _q_testq(q, now, pcache, cpath):
         return plist, alist, marks
     if testq_lane_held(q, now):     # every Steve game is held by a live driver: the lane waits by design
         return [], alist, marks
+    marks = list(marks) + [testq_held_end(q)]     # the end of a clean hold is movement; None is dropped by c_queues
     pend, jobs = q["pending"], {}
     for name in os.listdir(pend):
         if not name.endswith(".json"):
