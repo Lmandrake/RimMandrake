@@ -15697,3 +15697,4 @@
 {"seat":"RUNNER","event":"note","id":"OPS_TESTQ_UNSTICK_ECPK_LZZW","text":"ops_watch: cleared at 2026-12-12T20:56:54Z (queues.testq.stalled_min now 0.0)","ts":"2026-12-12T20:57:03Z","tsn":1797109023807746500}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"broken","detail":"Ops alarm SEAT_CLONE_DIRT: design/specs/2026-12-12-standard-scan/findings/src__RimMandrake__rimflow__cli.py.json -- disk.seat_dirt = 24 paths dirty in the seat ","ts":"2026-12-12T20:59:34Z","tsn":1797109174791802323}
 {"seat":"RUNNER","event":"raise","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-12T20:59:45Z","tsn":1797109185879965000}
+{"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","ts":"2026-12-12T21:03:31Z","tsn":1797109411435519408}
