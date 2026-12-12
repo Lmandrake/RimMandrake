@@ -1042,9 +1042,9 @@ def free_failed_proof(root, work):
     any doubt keeps the checkout and names it."""
     try:
         subprocess.run(["git", "-C", str(work), "add", "-A", "--", ".", ":!**/__pycache__/**"], check=True,
-                       capture_output=True, timeout=120)
+                       capture_output=True, timeout=time_budget.CALL_S)
         diff = subprocess.run(["git", "-C", str(work), "diff", "--cached", "--binary", "HEAD"], check=True,
-                              capture_output=True, timeout=120).stdout
+                              capture_output=True, timeout=time_budget.CALL_S).stdout
         unpushed = git(work, "log", "origin/main..HEAD", "--oneline")
         if unpushed:
             raise RuntimeError("the checkout holds commits no remote has")
