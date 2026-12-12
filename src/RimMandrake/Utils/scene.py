@@ -1283,7 +1283,10 @@ def page_arguments(name, text_=None):
         if call:
             out[call.group(1)] = [a.strip().lstrip("*") for a in call.group(2).split(",") if a.strip()]
         else:
-            base = re.match(r"\w+", cell).group(0)
+            base = re.match(r"\w+", cell)
+            if base is None:
+                raise ValueError("page %s: the Accepts row %r names no argument" % (name, ln.strip()))
+            base = base.group(0)
             if base not in out[name]:
                 out[name].append(base)
     return out

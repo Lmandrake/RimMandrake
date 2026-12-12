@@ -630,6 +630,11 @@ def test_help_prints_ten_names_and_each_built_page_matches_its_signature():
             must(sorted(args) == sorted(scene.signature(fn)), "page %s says %s takes %s; the function takes %s" % (n, fn, args, scene.signature(fn)))
     planted = scene.page("run").replace("| `speed` |", "| `pace` |")
     must("pace" in scene.page_arguments("run", planted)["run"], "the reader of the page is blind")
+    try:
+        scene.page_arguments("run", scene.page("run").replace("| `speed` |", "| `-speed` |"))
+        must(False, "an Accepts row with no argument name was read")
+    except ValueError as exc:
+        must("-speed" in str(exc), "the refusal names the row: %s" % exc)
     with contextlib.redirect_stdout(io.StringIO()):
         must(scene.main(["help", "nothing"]) == 3 and scene.main(["help", "cond"]) == 0, "help of another name")
 
