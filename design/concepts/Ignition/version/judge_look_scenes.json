@@ -824,7 +824,6 @@
     },
     "sc_ember_mark_look": {
       "bars": [
-        "embers",
         "fire_start_mark"
       ],
       "capture_with": "screen",
