@@ -39,6 +39,11 @@ CFG = _DEFAULT_CFG
 # waited for a CPU, from /proc/pressure/cpu, times WSL's CPUs). 1.00 per CPU = every CPU busy and nothing waiting.
 # The count of runnable WSL tasks at one instant was tried first and dropped: it read 21 while Windows read the
 # machine 58% busy (2026-12-10), a burst of one moment.
+# The disk is in the load too: + the share of the last minute in which EVERY waiting WSL task was stalled on the disk
+# (the "full" line of /proc/pressure/io, avg60), times WSL's CPUs. In that share no WSL CPU does work, so a run started
+# then only joins the stall. Read 2026-12-12 11:25 AM PST on SteveDesktop: io full avg60=68.12 and avg300=68.68, 51
+# tasks blocked on the disk, 24 run units live, and the load without the disk read 0.78 per CPU: "room for 4 more".
+# A working disk reads low: Archmagi read io full avg60=3.62 at the same minute, with tree checks running.
 WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 WIN_SCRIPT = ("$s=(Get-Counter '\\Processor(_Total)\\% Processor Time','\\System\\Processor Queue Length' "
               "-SampleInterval 1 -MaxSamples 3).CounterSamples; "
@@ -52,9 +57,10 @@ WIN_B64 = base64.b64encode(WIN_SCRIPT.encode("utf-16-le")).decode("ascii")
 WIN_READ_S = 45
 WIN_MARK = "WIN"
 # what a host prints for its reading over ssh: the mark and Windows' line (busy percent, queue length, CPUs; absent
-# when Windows cannot be read), then /proc/loadavg's line, WSL's CPU count and WSL's CPU pressure line
+# when Windows cannot be read), then /proc/loadavg's line, WSL's CPU count, WSL's CPU pressure line and the "full"
+# line of WSL's disk pressure
 REMOTE_CMD = ("echo %s; timeout %d %s -NoProfile -EncodedCommand %s 2>/dev/null | tail -n 1; "
-              "cat /proc/loadavg; nproc; head -n 1 /proc/pressure/cpu" % (WIN_MARK, WIN_READ_S, WIN_POWERSHELL, WIN_B64))
+              "cat /proc/loadavg; nproc; head -n 1 /proc/pressure/cpu; sed -n 2p /proc/pressure/io" % (WIN_MARK, WIN_READ_S, WIN_POWERSHELL, WIN_B64))
 # the local reading is taken at most this often; between readings the last one stands
 CACHE_S = 30
 FLAG = "--despite-load"
@@ -140,9 +146,10 @@ def alarm_line_of(cores, cfg=None):
     return float(per) * cores, float(per), None
 
 
-def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None):
+def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, wsl_io_full_pct=None):
     """-> the whole machine's load: busy CPUs + Windows' ready queue + WSL's CPU pressure (percent of time a task
-    waited) times WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
+    waited) times WSL's CPUs + WSL's disk stall (percent of time every waiting task was stalled on the disk) times
+    WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
     try:
         b, q, n = float(busy_pct), float(queue), int(win_cpus)
     except (TypeError, ValueError):
@@ -153,18 +160,23 @@ def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None):
     if (isinstance(wsl_wait_pct, (int, float)) and math.isfinite(wsl_wait_pct) and 0 <= wsl_wait_pct <= 100
             and isinstance(wsl_cpus, int) and wsl_cpus > 0):
         extra = float(wsl_wait_pct) / 100.0 * wsl_cpus
+    if (isinstance(wsl_io_full_pct, (int, float)) and not isinstance(wsl_io_full_pct, bool)
+            and math.isfinite(wsl_io_full_pct) and 0 <= wsl_io_full_pct <= 100
+            and isinstance(wsl_cpus, int) and wsl_cpus > 0):
+        extra += float(wsl_io_full_pct) / 100.0 * wsl_cpus
     return b / 100.0 * n + q + extra
 
 
-def _pressure_pct(line):
-    """-> the avg10 percent of /proc/pressure/cpu's "some" line, or None when the line is not that line. Pure."""
+def _pressure_pct(line, kind="some", avg="avg10"):
+    """-> the percent of one line of a /proc/pressure file (default: the avg10 of the "some" line, the CPU reading;
+    the disk reading is the avg60 of the "full" line), or None when the line is not that line. Pure."""
     f = (line or "").split()
-    if not f or f[0] != "some":
+    if not f or f[0] != kind:
         return None
     for tok in f[1:]:
-        if tok.startswith("avg10="):
+        if tok.startswith(avg + "="):
             try:
-                v = float(tok[6:])
+                v = float(tok[len(avg) + 1:])
             except ValueError:
                 return None
             return v if math.isfinite(v) and 0 <= v <= 100 else None
@@ -207,9 +219,13 @@ def parse(text):
         return {"could_not_look": "the load reading %r is out of range" % "\n".join(lines[:2])}
     if win is None:
         return {"load1": l1, "load5": l5, "load15": l15, "cores": cores, "source": "wsl"}
-    total = machine_load(win[0], win[1], win[2], _pressure_pct(lines[2]) if len(lines) > 2 else None, cores)
-    return {"load1": total, "load5": total, "load15": total, "cores": win[2], "source": "machine",
-            "busy_pct": win[0], "queue": win[1], "wsl_load1": l1}
+    io_full = _pressure_pct(lines[3], "full", "avg60") if len(lines) > 3 else None
+    total = machine_load(win[0], win[1], win[2], _pressure_pct(lines[2]) if len(lines) > 2 else None, cores, io_full)
+    out = {"load1": total, "load5": total, "load15": total, "cores": win[2], "source": "machine",
+           "busy_pct": win[0], "queue": win[1], "wsl_load1": l1}
+    if io_full is not None:
+        out["io_full_pct"] = io_full
+    return out
 
 
 try:
@@ -273,6 +289,18 @@ def _wsl_wait_pct():
     return PR.failed("/proc/pressure/cpu's first line is %r" % line.strip()) if pct is None else PR.value(pct)
 
 
+def _wsl_io_full_pct():
+    """-> probe_result: the percent of the last minute in which every waiting WSL task was stalled on the disk."""
+    PR = _probe()
+    try:
+        with open("/proc/pressure/io", encoding="ascii") as fh:
+            lines = fh.read().splitlines()
+    except OSError as e:
+        return PR.could_not_look("/proc/pressure/io: %s" % e)
+    pct = _pressure_pct(lines[1], "full", "avg60") if len(lines) > 1 else None
+    return PR.failed("/proc/pressure/io has no full line with avg60: %r" % lines[:2]) if pct is None else PR.value(pct)
+
+
 def machine_loadavg(now=None, read_windows=_read_windows, path=None):
     """-> (1 min, 5 min, 15 min) of the WHOLE machine's load (machine_load), read at most every CACHE_S seconds and
     smoothed over the readings in machine_load.json. When Windows cannot be read: WSL's os.getloadavg() (an
@@ -297,11 +325,14 @@ def machine_loadavg(now=None, read_windows=_read_windows, path=None):
         return tuple(float(v) for v in os.getloadavg())
     win = got.value
     wait = _wsl_wait_pct()
-    x = machine_load(win[0], win[1], win[2], wait.value if wait.ok else None, os.cpu_count())
+    io = _wsl_io_full_pct()
+    x = machine_load(win[0], win[1], win[2], wait.value if wait.ok else None, os.cpu_count(),
+                     io.value if io.ok else None)
     prev = tuple(float(v) for v in rec["avg"]) if ok and rec.get("source") == "machine" else None
     avg = smooth(prev, x, (now - rec["at"]) if prev is not None else None)
     _write_cache(path, {"at": now, "avg": list(avg), "source": "machine", "busy_pct": win[0], "queue": win[1],
-                        "cpus": win[2], "now": x, "wsl_wait": wait.value if wait.ok else "could not look: %s" % wait.cause})
+                        "cpus": win[2], "now": x, "wsl_wait": wait.value if wait.ok else "could not look: %s" % wait.cause,
+                        "wsl_io_full": io.value if io.ok else "could not look: %s" % io.cause})
     return avg
 
 

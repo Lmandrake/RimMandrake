@@ -32,10 +32,21 @@ def near(a, b):
 
 LOADAVG = "6.31 6.24 7.12 4/619 308836"
 PRESSURE = "some avg10=10.00 avg60=9.40 avg300=11.68 total=1"
+IO_FULL = "full avg10=49.47 avg60=68.12 avg300=68.68 total=1"
 
 # the machine's load from its parts
 check(near(M.machine_load(46.1, 0.33, 18), 46.1 / 100 * 18 + 0.33), "busy CPUs plus Windows' queue")
 check(near(M.machine_load(50, 0, 14, 10.0, 14), 7.0 + 1.4), "WSL's CPU pressure adds its share of WSL's CPUs")
+# the disk: SteveDesktop, 2026-12-12 11:25 AM PST, read 0.78 per CPU with /proc/pressure/io full avg60=68.12 and 51
+# tasks blocked on the disk; the launch count gave it room for 4 more runs
+check(near(M.machine_load(50, 0, 14, 10.0, 14, 50.0), 7.0 + 1.4 + 7.0),
+      "WSL's disk stall (io full) adds its share of WSL's CPUs: CPUs that no task can use")
+check(M.machine_load(77.67, 0, 18, 3.3, 18, 68.12) > 22.5,
+      "SteveDesktop's jam of 2026-12-12 reads over its launch line of 22.5")
+check(near(M.machine_load(50, 0, 14, 10.0, 14, None), 8.4) and near(M.machine_load(50, 0, 14, 10.0, 14, 140.0), 8.4),
+      "a disk figure that is absent or out of range adds nothing")
+check(M._pressure_pct(IO_FULL, "full", "avg60") == 68.12 and M._pressure_pct(IO_FULL) is None
+      and M._pressure_pct(PRESSURE, "full", "avg60") is None, "the disk reading is the full line's avg60, no other line")
 check(M.machine_load("x", 0, 14) is None and M.machine_load(50, 0, 0) is None and M.machine_load(140, 0, 14) is None
       and M.machine_load(50, -1, 14) is None, "figures out of range are no load, never 0")
 
@@ -45,6 +56,13 @@ check(r.get("source") == "machine" and r["cores"] == 18 and near(r["load1"], 46.
       and r["load1"] == r["load5"] == r["load15"] and near(r["wsl_load1"], 6.31),
       "a reading with Windows' line is the whole machine's load (the games' CPUs are in it)")
 check(r["load1"] > 6.31, "SteveDesktop's case: the machine reads busier than WSL's 6.31")
+
+# a host's answer with the disk line: the stall is in the load, and the reading names it
+r_io = M.parse("%s\n46.10 0.33 18\n%s\n18\n%s\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE, IO_FULL))
+check(near(r_io["load1"], 46.1 / 100 * 18 + 0.33 + 1.8 + 0.6812 * 18) and r_io.get("io_full_pct") == 68.12,
+      "a reading with the disk line adds the disk stall and keeps its percent")
+check("io_full_pct" not in r, "a host that prints no disk line reads as before")
+check("/proc/pressure/io" in M.REMOTE_CMD, "the remote command reads the disk pressure")
 
 # Windows could not be read on the host: WSL's averages, and the reading says so
 r2 = M.parse("%s\n%s\n18\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE))
@@ -64,6 +82,7 @@ a = M.smooth((10.0, 10.0, 10.0), 20.0, 60.0)
 check(10 < a[2] < a[1] < a[0] < 20, "a new reading moves the 1 minute average most and the 15 minute average least")
 check(M.smooth((10.0, 10.0, 10.0), 20.0, 3600.0) == (20.0, 20.0, 20.0), "a reading after a long gap starts again")
 
+M._wsl_io_full_pct = lambda: PR.could_not_look("not read in this test")
 # the local reader: cache, smoothing, and the WSL stand-in when Windows cannot be read
 d = tempfile.mkdtemp()
 path = os.path.join(d, "machine_load.json")
@@ -107,6 +126,15 @@ with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object
     with tempfile.TemporaryDirectory() as pressure_dir:
         pressured = M.machine_loadavg(now=1000.0, read_windows=win_ok,
                                       path=os.path.join(pressure_dir, "machine_load.json"))
+with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object(M.os, "cpu_count", return_value=14), \
+        patch.object(M, "_wsl_io_full_pct", return_value=PR.value(50.0)):
+    with tempfile.TemporaryDirectory() as io_dir:
+        io_path = os.path.join(io_dir, "machine_load.json")
+        jammed = M.machine_loadavg(now=1000.0, read_windows=win_ok, path=io_path)
+        with open(io_path, encoding="utf-8") as fh:
+            io_rec = json.load(fh)
+check(all(near(v, 16.4) for v in jammed) and io_rec.get("wsl_io_full") == 50.0,
+      f"a 50% disk stall lifts the first local averages from 9.4 to 16.4, and the cache keeps it (got {jammed!r})")
 check(len(pressured) == 3 and all(near(v, 9.4) for v in pressured),
       f"10% WSL CPU pressure lifts the first local averages from 8.0 to 9.4 (got {pressured!r})")
 
