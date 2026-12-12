@@ -11,8 +11,11 @@
 - Polish: stale polish line on seat_restart's typed model id deleted (113e2fc58c).
 - Step 4 classes: log watcher moved 2026-12-06 (33e9fe142d), no ticket.
 
+- Step 4, Codex/Gemini class: 19 of 23 tickets done by programs; the gap was a direct ticket's job end that wrote no
+  line. Fixed at 8df21dfb93 (`whole_jobs.ticket_kind`, test `t_a_direct_ticket_job_end_reaches_the_conductor` red on
+  parent, green after); fresh read sealed, the reader closed a test gap itself (02e257bb46).
+- Step 4, run-end delivery: the filing gate refused a ticket twice; the choice is a part routed to the Conductor on the
+  item (shape 760aa12786). The refusals are resolved (none left).
+
 ## Next
-- The run-end delivery follows run_end_class (step 4, first class): the set-down judge refused filing it as
-  `independent`, so it is this run's work: read a sample of the 64 quiet-delivered ends, then change the delivery.
-- The Codex/Gemini clean-up class (36 ends a week): file or do.
-- Close the item with the page's sha.
+- Nothing for a builder until the Conductor answers the routed part; the item waits with a dated wait.
