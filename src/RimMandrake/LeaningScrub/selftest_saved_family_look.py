@@ -1,0 +1,274 @@
+"""Explicit offline native-transport fixtures, never a game/mod acceptance.
+
+Only FreshLookFixture in a disposable temp tree receives a synthetic REFUSE
+ledger row; no real judge is launched and no PASS/capture of the mod is forged.
+"""
+import contextlib,copy,json,tempfile,unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import saved_family_look as F
+
+COMMIT='a'*40
+MOD='FreshLookFixture'
+FRAME=dict(bars=['fixture_bar'],capture_with='screen',saved_family=dict(schema=1,
+    settings_types=['Fixture.Settings'],checks=['fixture_check'],range_scene='fixture_range',stations={
+    'original_a':dict(map_path=['maps','a'],rect_path=['rects','a'],subjects={'actor':['ids','a']}),
+    'original_b':dict(map_path=['maps','b'],rect_path=['rects','b'],subjects={'actor':['ids','b']})},
+    states={'before':dict(stations=['original_a','original_b'],allow_absent=[])}))
+STAGED=dict(maps=dict(a=dict(mapId=1,tile=11,size=[250,250],biome='FixtureBiome'),b=dict(mapId=2,tile=22,size=[100,100],biome='FixtureBiome')),
+    rects=dict(a=[12,14,10,10],b=[50,60,6,7]),ids=dict(a='OriginalA1',b='OriginalB1'))
+
+
+class Native:
+    """Exact setup/read/capture replies; it simulates no mod decision."""
+    def __init__(self,folder):
+        self.folder=folder;self.current=1;self.tick=42;self.paused=False;self.calls=[];self.counter=0;self.setting=True
+        self.rows={1:[dict(id='OriginalA1',def_='FixtureA',x=15,z=16,stackCount=1,hitPoints=100,spawned=True,rot=0,faction=None,stuff=None,quality=None)],2:[dict(id='OriginalB1',def_='FixtureB',x=51,z=62,stackCount=1,hitPoints=100,spawned=True,rot=0,faction=None,stuff=None,quality=None)]}
+        for rows in self.rows.values():
+            for row in rows:row['def']=row.pop('def_')
+        self.complete=True;self.drift=False;self.build=('native-build','native-mod-list');self.process=dict(pid=123,start='offline-fixture');self.lock='owned-generation';self.judges=0
+    def call(self,tool,**args):
+        self.calls.append((tool,copy.deepcopy(args)))
+        if tool=='rimworld/pause_game':self.paused=args['pause'];return dict(success=True)
+        if tool=='rimbridge/get_bridge_status':return dict(success=True,state=dict(paused=self.paused))
+        if tool=='rimworld/get_game_info':return dict(success=True,ticksGame=self.tick)
+        if tool=='rimworld/get_camera_state':return dict(success=True,fixtureCamera='raw-native-camera-reply')
+        if tool=='jawa/set_current_map':
+            assert args['mapId'] in (1,2);self.current=args['mapId'];return dict(success=True)
+        if tool=='jawa/map_info':
+            m=STAGED['maps']['a' if self.current==1 else 'b'];return dict(success=True,mapId=m['mapId'],tile=m['tile'],sizeX=m['size'][0],sizeZ=m['size'][1],mapBiome=m['biome'],operation={'duration':self.counter})
+        if tool=='jawa/list_things':
+            assert args['includePawns'] is True and args['limit']==F.J.EVERY_THING
+            x,z,w,h=map(int,args['rect'].split(','));rows=[dict(r,selected=bool(self.counter%2),label='volatile label '+str(self.counter)) for r in self.rows[self.current] if x<=r['x']<x+w and z<=r['z']<z+h]
+            self.counter+=1;return dict(success=True,things=rows,isCompleteList=self.complete)
+        if tool=='jawa/mod_settings_field':
+            assert args==dict(typeName='Fixture.Settings',action='list')
+            return dict(success=True,fields=[dict(name='enabled',type='Boolean',value=self.setting)])
+        if tool=='rimworld/screenshot_cell_rect':
+            self.counter+=1;p=self.folder/('offline_native_transport_capture_'+str(self.counter)+'.png')
+            from PIL import Image,PngImagePlugin
+            metadata=PngImagePlugin.PngInfo();metadata.add_text('OFFLINE_TRANSPORT_FIXTURE',str(self.counter)+'/'+self.process['start'])
+            Image.new('RGB',(1,1),(self.current*80,20,30)).save(p,pnginfo=metadata)
+            if self.drift:self.tick+=1
+            return dict(success=True,path=str(p))
+        raise AssertionError('unrequested native operation: '+tool)
+
+
+@contextlib.contextmanager
+def harness(frame=None,gate='OPEN'):
+    with tempfile.TemporaryDirectory(prefix='saved-look-offline-') as tmp:
+        root=Path(tmp);native=Native(root);session=SimpleNamespace(id='original-fixture-session',hand=object(),_insession=True,_look=native.call)
+        document=dict(scenes={'fixture_scene':copy.deepcopy(frame or FRAME)})
+        def look(repo,mod,kind,commit,model,runner,**kw):
+            native.judges+=1;options=kw['look_options'];live=options['bridge']
+            assert kw['provider'] in ('codex','gemini') and kind=='live_game' and live.bridge.session is session
+            evidence=F.J.gather_live_evidence(options['scene_contract'],live,native.build[0])
+            # A synthetic REFUSE in a temporary fixture ledger tests transport
+            # and official ledger linkage. It never claims a mod has passed.
+            row=dict(look_id='OFFLINE-TRANSPORT-FIXTURE',kind='live_game',mod=mod,commit=commit,game=kw['game'],scene=kw['scene'],loaded_build=native.build[0],mod_list_hash=native.build[1],tick_start=evidence['tick_start'],tick_end=live.read_tick(),scope=['fixture_bar'],verdict='REFUSE',void=False)
+            return F.J.seal_verdict(repo,mod,row)
+        with contextlib.ExitStack() as s:
+            s.enter_context(patch.object(F.RC,'live_gate',return_value=dict(state=gate,why=['fixture gate'])))
+            s.enter_context(patch.object(F.J,'published_commit',side_effect=lambda r,c:COMMIT))
+            table=dict(tests={'fixture_check':dict(range_scene='fixture_range',file='src/RimMandrake/'+MOD+'/saved_range.py',entry='read',command='python3 src/RimMandrake/Utils/range_live.py visit '+MOD+' --game <free-game> --scene fixture_range')},bars=[dict(id='fixture_bar',decides=['fixture_check'])])
+            s.enter_context(patch.object(F.J,'_commit_json',side_effect=lambda root,sha,path:table if path.endswith('test_table.json') else document))
+            s.enter_context(patch.object(F.J,'_held_game',return_value=('FixtureGame','FixtureGame')))
+            s.enter_context(patch.object(F.J.LiveEvidence,'identity',side_effect=lambda:native.build))
+            s.enter_context(patch.object(F.J.LiveEvidence,'process',side_effect=lambda:copy.deepcopy(native.process)))
+            s.enter_context(patch.object(F.J.LiveEvidence,'holder',side_effect=lambda g:native.lock))
+            s.enter_context(patch.object(F.J,'card_launch_runner',side_effect=lambda *a,**k:object()))
+            s.enter_context(patch.object(F.J,'look',side_effect=look))
+            def make():return F.FamilyLook(session,root,MOD,COMMIT,'FixtureGame','fixture_scene',STAGED,root/'look')
+            yield SimpleNamespace(root=root,native=native,session=session,make=make)
+
+
+class Family(unittest.TestCase):
+    def test_requires_published_original_station_frame(self):
+        bound=F.bind_frame(FRAME,STAGED);self.assertEqual(bound['stations']['original_a']['rect'],[12,14,10,10])
+        for bad in [dict(FRAME,saved_family=None),dict(FRAME,saved_family={}),dict(bars=['fixture_bar'],captures={'legacy':[100,100,50,50]})]:
+            with self.assertRaises(F.LookFault):F.bind_frame(bad,STAGED)
+        for key,value in [('rects',dict(a=[249,249,2,2],b=STAGED['rects']['b'])),('ids',dict(a='',b='B'))]:
+            with self.assertRaises(F.LookFault):F.bind_frame(FRAME,dict(STAGED,**{key:value}))
+    def test_actual_check_ids_and_retained_range_entry_are_required(self):
+        binding=F.bind_frame(FRAME,STAGED)
+        row=dict(range_scene='fixture_range',file='src/RimMandrake/'+MOD+'/saved_range.py',entry='read',command='python3 src/RimMandrake/Utils/range_live.py visit '+MOD+' --game <free-game> --scene fixture_range')
+        table=dict(tests={'fixture_check':row},bars=[dict(id='fixture_bar',decides=['fixture_check'])])
+        F.check_rows(binding,FRAME,table,MOD)
+        for change in [dict(entry='scene_concealment'),dict(file='src/RimMandrake/'+MOD+'/validation.py'),dict(command='bridge: validation.py scene_concealment'),dict(range_scene='other_scene')]:
+            bad=copy.deepcopy(table);bad['tests']['fixture_check'].update(change)
+            with self.assertRaises(F.LookFault):F.check_rows(binding,FRAME,bad,MOD)
+        bad=copy.deepcopy(table);bad['tests']={}
+        with self.assertRaises(F.LookFault):F.check_rows(binding,FRAME,bad,MOD)
+
+    def test_closed_gate_refuses_before_any_native_or_judge(self):
+        with harness(gate='REFUSED') as h:
+            with self.assertRaises(F.LookFault):h.make()
+            self.assertEqual(h.native.calls,[]);self.assertEqual(h.native.judges,0)
+    def test_exact_native_maps_original_rects_and_subjects_captured_without_clock(self):
+        with harness() as h:
+            guard=h.make();row=guard.capture('before',{'native':{'original_actual_count':2}})
+            self.assertEqual(row['tick'],42);self.assertEqual(h.native.tick,42);self.assertEqual(h.native.current,1)
+            shots=[args for tool,args in h.native.calls if tool=='rimworld/screenshot_cell_rect']
+            self.assertEqual({(a['x'],a['z'],a['width'],a['height']) for a in shots},{(12,14,10,10),(50,60,6,7)})
+            self.assertEqual(row['observations'],{'native':{'original_actual_count':2}})
+            for cap in row['captures']:self.assertTrue(Path(cap['path']).is_file())
+            self.assertNotIn('rimworld/load_game_ready',[t for t,a in h.native.calls])
+    def test_requires_sealed_original_before_handoff_and_records_refusal_honestly(self):
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'native':{'source':'fixture'}});actions=[]
+            with self.assertRaises(F.LookFault):guard.handoff('schema reload',lambda:actions.append('loaded'))
+            self.assertEqual(actions,[])
+            result=guard.seal();self.assertEqual(result['observed']['verdict'],'REFUSE');self.assertFalse(result['bar_acceptance'])
+            self.assertTrue(F.J.valid_seal(result['observed']));self.assertTrue(Path(result['verdict_path']).is_file())
+            self.assertEqual(guard.handoff('schema reload',lambda:actions.append('loaded') or 17),17)
+            self.assertEqual(actions,['loaded']);self.assertEqual(h.native.judges,1)
+            with self.assertRaises(F.LookFault):guard.before_handoff('another restart')
+    def test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical(self):
+        for fault in ('hand','process','lock','build','cell','settings','tick'):
+            with self.subTest(fault=fault),harness() as h:
+                guard=h.make();guard.capture('before',{'native':{}});guard.seal()
+                if fault=='hand':h.session.hand=object()
+                elif fault=='process':h.native.process['pid']+=1
+                elif fault=='lock':h.native.lock='other owner'
+                elif fault=='build':h.native.build=('other-build','native-mod-list')
+                elif fault=='cell':h.native.rows[1][0]['x']+=1
+                elif fault=='settings':h.native.setting=False
+                else:h.native.tick+=1
+                with self.assertRaises(F.LookFault):guard.before_handoff('must not hand off')
+    def test_missing_temporal_state_or_corrupted_original_files_refuses(self):
+        frame=copy.deepcopy(FRAME);frame['saved_family']['states']['after']=copy.deepcopy(frame['saved_family']['states']['before'])
+        with harness(frame) as h:
+            guard=h.make();first=guard.capture('before',{'events':[]})
+            with self.assertRaises(F.LookFault):guard.seal()
+            self.assertEqual(h.native.judges,0)
+            h.native.tick+=60;guard.capture('after',{'events':[]})
+            Path(first['captures'][0]['path']).write_bytes(b'CORRUPTED OFFLINE FIXTURE')
+            with self.assertRaises(F.LookFault):guard.seal()
+            self.assertEqual(h.native.judges,0)
+    def test_truncated_swapped_moved_native_original_or_clock_never_supplies_capture(self):
+        for fault in ('cut','id','outside','tick'):
+            with self.subTest(fault=fault),harness() as h:
+                guard=h.make()
+                if fault=='cut':h.native.complete=False
+                elif fault=='id':h.native.rows[2][0]['id']='SubstituteB'
+                elif fault=='outside':h.native.rows[2][0]['x']=99
+                else:h.native.drift=True
+                with self.assertRaises((F.LookFault,F.J.CouldNotLook)):guard.capture('before',{'native':{}})
+                self.assertEqual(h.native.current,1);self.assertEqual(guard.live.states,{})
+    def test_raw_trace_is_copied_hashed_and_cannot_change_after_capture(self):
+        with harness() as h:
+            trace=h.root/'native_trace.jsonl';trace.write_text('{"source":"OFFLINE_NATIVE_TRACE_FIXTURE","tick":42}\n')
+            guard=h.make();row=guard.capture('before',{'traces':[]},files=[trace]);kept=Path(row['files'][0]['path'])
+            self.assertTrue(kept.is_file());self.assertEqual(kept.read_bytes(),trace.read_bytes());self.assertNotEqual(kept,trace)
+            kept.write_bytes(b'CHANGED FIXTURE')
+            with self.assertRaises(F.LookFault):guard.seal()
+    def test_duplicate_source_basenames_keep_distinct_original_bytes(self):
+        with harness() as h:
+            (h.root/'one').mkdir();(h.root/'two').mkdir();a=h.root/'one/native.jsonl';b=h.root/'two/native.jsonl'
+            a.write_bytes(b'OFFLINE SOURCE ONE');b.write_bytes(b'OFFLINE SOURCE TWO')
+            guard=h.make();row=guard.capture('before',{'events':[]},files=[a,b])
+            paths=[Path(f['path']) for f in row['files']]
+            self.assertEqual(len({p.name for p in paths}),2)
+            self.assertEqual([p.read_bytes() for p in paths],[a.read_bytes(),b.read_bytes()])
+            guard.seal()
+    def test_existing_composed_identity_or_scope_refusal_is_not_bypassed(self):
+        with harness() as h,patch.object(F.J.LiveEvidence,'identity',side_effect=F.J.CouldNotLook('actual composed-payload reader refused')):
+            with self.assertRaises(F.J.CouldNotLook):h.make()
+            self.assertEqual(h.native.judges,0)
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'events':[]})
+            with patch.object(F.J,'look',side_effect=F.J.Refused('no line item owes this look')):
+                with self.assertRaises(F.J.Refused):guard.seal()
+            with self.assertRaises(F.LookFault):guard.before_handoff('no fabricated seal fallback')
+    def test_official_ledger_and_state_artifacts_must_still_match_at_boundary(self):
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'native':{}});receipt=guard.seal()
+            Path(receipt['verdict_path']).write_text('')
+            with self.assertRaises(F.LookFault):guard.before_handoff('ledger lost')
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'native':{}});guard.seal()
+            (guard.folder/'before/state.json').write_text('CHANGED OFFLINE STATE FIXTURE')
+            with self.assertRaises(F.LookFault):guard.before_handoff('state artifact changed')
+
+    def test_capture_cancel_restores_map_or_preserves_visible_restore_failure(self):
+        for failed_restore in (False,True):
+            with self.subTest(failed_restore=failed_restore),harness() as h:
+                guard=h.make();original=h.native.call;cancelled=False
+                def call(tool,**args):
+                    nonlocal cancelled
+                    if tool=='rimworld/screenshot_cell_rect' and h.native.current==2:
+                        cancelled=True;raise KeyboardInterrupt('offline cancellation')
+                    if failed_restore and cancelled and tool=='jawa/set_current_map' and args['mapId']==1:raise ValueError('actual current-map restore refused')
+                    return original(tool,**args)
+                h.session._look=call
+                with self.assertRaises(KeyboardInterrupt) as cm:guard.capture('before',{'native':{}})
+                self.assertEqual(h.native.current,2 if failed_restore else 1)
+                if failed_restore:self.assertIn('restore refused',' '.join(cm.exception.__notes__))
+                self.assertEqual(guard.live.states,{})
+                with self.assertRaises(F.LookFault):guard.before_handoff('cancelled capture')
+
+    def test_complete_flag_without_native_pose_and_identity_fields_refuses(self):
+        for field in ('def','x','spawned','stackCount','hitPoints'):
+            with self.subTest(field=field),harness() as h:
+                guard=h.make();original=h.native.call
+                def call(tool,**args):
+                    reply=original(tool,**args)
+                    if tool=='jawa/list_things':
+                        for row in reply['things']:row.pop(field,None)
+                    return reply
+                h.session._look=call
+                with self.assertRaises(F.LookFault):guard.capture('before',{'native':{}})
+                self.assertEqual(guard.live.states,{})
+
+    def test_semantic_native_inputs_ignore_outer_worker_paths_and_png_metadata(self):
+        contexts=[];capture_bytes=[]
+        for suffix in ('first_worker','second_worker'):
+            with harness() as h:
+                h.session.id=suffix;h.native.process={'pid':123 if suffix=='first_worker' else 456,'start':suffix}
+                guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'},'commands':[{'transport':suffix}]})
+                contexts.append(guard.live.look_input_context());capture_bytes.append(guard.live.states['before']['captures'][0]['sha256'])
+        self.assertEqual(contexts[0],contexts[1]);self.assertNotEqual(capture_bytes[0],capture_bytes[1])
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'}})
+            before=guard.live.look_input_context();h.native.tick+=60
+            with self.assertRaises(F.LookFault):guard.live.look_input_context()
+        with harness() as h:
+            guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'ChangedOriginal'}})
+            self.assertNotEqual(before,guard.live.look_input_context())
+
+    def test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision(self):
+        with harness() as h:
+            guard=h.make()
+            for raw in ({'verdict':'PASS'},{'native':{'outcome':'PASS'}},{'events':[{'diagnosis':'it works'}]},{'native':{'result':'PASS proof helper'}},{'native':{'tick':999}}):
+                with self.assertRaises(F.LookFault):guard.capture('before',raw)
+            guard.capture('before',{'native':{}})
+            with self.assertRaises(F.LookFault):guard.seal(provider='claude')
+            self.assertEqual(h.native.judges,0)
+            with patch.object(F.J,'look',return_value=dict(verdict='PASS',sealed=True)):
+                with self.assertRaises(F.LookFault):guard.seal()
+            self.assertIsNone(guard.sealed)
+            with patch.object(F.J,'read_sealed_verdicts',return_value=[]):
+                with self.assertRaises(F.LookFault):guard.seal()
+            self.assertIsNone(guard.sealed)
+
+
+def t_published_frame_scope():
+    t=Family();t.test_requires_published_original_station_frame();t.test_actual_check_ids_and_retained_range_entry_are_required();t.test_closed_gate_refuses_before_any_native_or_judge();t.test_existing_composed_identity_or_scope_refusal_is_not_bypassed()
+
+def t_original_native_epoch():
+    t=Family();t.test_exact_native_maps_original_rects_and_subjects_captured_without_clock();t.test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical();t.test_truncated_swapped_moved_native_original_or_clock_never_supplies_capture();t.test_capture_cancel_restores_map_or_preserves_visible_restore_failure();t.test_complete_flag_without_native_pose_and_identity_fields_refuses()
+
+def t_immutable_temporal_evidence():
+    t=Family();t.test_missing_temporal_state_or_corrupted_original_files_refuses();t.test_raw_trace_is_copied_hashed_and_cannot_change_after_capture();t.test_duplicate_source_basenames_keep_distinct_original_bytes();t.test_semantic_native_inputs_ignore_outer_worker_paths_and_png_metadata()
+
+def t_official_sealed_boundary():
+    t=Family();t.test_requires_sealed_original_before_handoff_and_records_refusal_honestly();t.test_official_ledger_and_state_artifacts_must_still_match_at_boundary();t.test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision()
+
+def main():
+    try:
+        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary):test()
+    except BaseException:
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=16');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=16');return 0
+if __name__=='__main__':raise SystemExit(main())

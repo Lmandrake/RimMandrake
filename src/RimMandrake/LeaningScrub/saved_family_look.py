@@ -1,0 +1,268 @@
+"""Capture and seal a fresh look before an original saved scene is handed away.
+
+Only published selector frames bind geometry. judge_beside owns identity,
+blind launch, verdict validation and sealing. This module makes no verdict.
+"""
+import contextlib,copy,hashlib,json,re,shlex,subprocess,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+for p in (HERE.parent/'rimflow',HERE.parent/'Utils'):
+    if str(p) not in sys.path:sys.path.insert(0,str(p))
+import judge_beside as J
+import report_cards as RC
+
+
+class LookFault(RuntimeError):pass
+
+def need(ok,why):
+    if not ok:raise LookFault(why)
+
+def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+def at(value,path):
+    need(isinstance(path,list) and path,'published selector path absent')
+    try:
+        for key in path:
+            need((isinstance(value,dict) and isinstance(key,str)) or (isinstance(value,list) and type(key) is int and key>=0),'selector type mismatch')
+            value=value[key]
+    except (KeyError,IndexError,TypeError) as error:raise LookFault('original staged selector absent: '+str(path)) from error
+    return copy.deepcopy(value)
+
+
+def raw_only(value):
+    if isinstance(value,dict):
+        need(not(set(value)&set(('verdict','outcome','faults','expected','diagnosis','leaning','would_pass','criterion_verdict','refusals','passed'))),'builder verdict/expectation/diagnosis is not native evidence')
+        for v in value.values():raw_only(v)
+    elif isinstance(value,list):
+        for v in value:raw_only(v)
+    elif isinstance(value,str):need(not re.match(r'^(PASS|FAIL|REFUSE|UNMEASURED|CAPTURED)(?:\s|$)',value.strip()),'positive/negative proof words are not native observations')
+
+
+def observation_clock(value,tick):
+    if isinstance(value,dict):
+        for key,v in value.items():
+            if key in ('tick','tick_from','tick_to'):
+                need(type(v) is int and 0<=v<=tick,'attached native observation has invalid/future game clock')
+            observation_clock(v,tick)
+    elif isinstance(value,list):
+        for v in value:observation_clock(v,tick)
+
+
+def check_rows(binding,entry,table,mod):
+    checks=binding['checks'];tests=table.get('tests',{})
+    if isinstance(tests,list):tests={r['id']:r for r in tests}
+    for check in checks:
+        row=tests.get(check);need(isinstance(row,dict),'actual published test ID absent: '+check)
+        need(row.get('range_scene')==binding['range_scene'] and row.get('file')=='src/RimMandrake/'+mod+'/saved_range.py' and row.get('entry')=='read','published test still names a legacy/destructive callback: '+check)
+        try:words=shlex.split(row.get('command',''))
+        except ValueError as error:raise LookFault('published check command malformed: '+check) from error
+        options={words[i]:words[i+1] for i in range(4,len(words)-1,2)}
+        need(words[:4]==['python3','src/RimMandrake/Utils/range_live.py','visit',mod] and options.get('--scene')==binding['range_scene'] and bool(options.get('--game')),'published check command does not visit its actual retained range: '+check)
+    bars=table.get('bars',[])
+    if isinstance(bars,dict):bars=[dict(r,id=k) for k,r in bars.items()]
+    by={r['id']:r for r in bars}
+    need(all(bar in by and set(by[bar].get('decides',[]))&set(checks) for bar in entry['bars']),'published check IDs do not decide the selected locked bars')
+
+
+def bind_frame(entry,staged):
+    """Expand published selectors; never fall back to a legacy fixed rectangle."""
+    spec=entry.get('saved_family');need(isinstance(spec,dict) and spec.get('schema')==1,'land a saved_family selector frame; legacy fixed capture rectangle is not a station')
+    need(isinstance(entry.get('bars'),list) and entry['bars'] and all(isinstance(b,str) and b for b in entry['bars']),'published locked bar scope absent')
+    checks=spec.get('checks');scene=spec.get('range_scene')
+    need(isinstance(checks,list) and checks and len(set(checks))==len(checks) and all(isinstance(c,str) and c for c in checks) and isinstance(scene,str) and scene,'published actual test IDs/range_scene absent')
+    definitions=spec.get('stations');states=spec.get('states')
+    need(isinstance(definitions,dict) and definitions and isinstance(states,dict) and states,'published original stations/temporal states absent')
+    stations={}
+    for name,row in definitions.items():
+        need(re.fullmatch(r'[A-Za-z0-9_-]+',name) and isinstance(row,dict),'bad station name/frame')
+        m=at(staged,row.get('map_path'));r=at(staged,row.get('rect_path'));need(isinstance(m,dict),'native original map record absent')
+        need(type(m.get('mapId')) is int and m['mapId']>=0 and type(m.get('tile')) is int and m['tile']>=0 and isinstance(m.get('size'),list) and len(m['size'])==2 and all(type(v) is int and v>0 for v in m['size']) and isinstance(m.get('biome'),str) and m['biome'],'native original map identity incomplete')
+        need(isinstance(r,list) and len(r)==4 and all(type(v) is int for v in r) and min(r[:2])>=0 and min(r[2:])>0 and r[0]+r[2]<=m['size'][0] and r[1]+r[3]<=m['size'][1],'actual station rectangle lies outside original map')
+        selectors=row.get('subjects');need(isinstance(selectors,dict) and selectors,'original station subject selectors absent')
+        subjects={role:at(staged,path) for role,path in selectors.items()}
+        need(all(re.fullmatch(r'[A-Za-z0-9_-]+',role) and isinstance(identity,str) and identity for role,identity in subjects.items()) and len(set(subjects.values()))==len(subjects),'original subject identity absent/duplicated')
+        stations[name]=dict(map=m,rect=r,subjects=subjects)
+    roles={name+':'+role for name,s in stations.items() for role in s['subjects']}
+    for name,row in states.items():
+        need(re.fullmatch(r'[A-Za-z0-9_-]+',name) and isinstance(row,dict) and isinstance(row.get('stations'),list) and row['stations'] and len(set(row['stations']))==len(row['stations']) and set(row['stations'])==set(stations),'bad published temporal station selection')
+        absent=row.get('allow_absent',[]);need(isinstance(absent,list) and len(set(absent))==len(absent) and set(absent)<=roles,'bad original absence declaration')
+    types=spec.get('settings_types');need(isinstance(types,list) and types and len(set(types))==len(types) and all(isinstance(t,str) and t for t in types),'bad declared settings types')
+    contract=dict(bars=list(entry['bars']),capture_with=entry.get('capture_with','screen'),captures={name:s['rect'] for name,s in stations.items()},state_reads=['map']+list(stations))
+    if 'ppc' in entry:
+        need(type(entry['ppc']) is int and entry['ppc']>0,'committed measured pixels/cell absent');contract['ppc']=entry['ppc']
+    need(contract['capture_with']=='screen','saved-family capture uses actual native screen renderer')
+    return dict(stations=stations,states=copy.deepcopy(states),contract=contract,settings_types=types,checks=checks,range_scene=scene)
+
+
+class SessionBridge:
+    def __init__(self,session):self.session=session
+    def call(self,tool,args):return self.session._look(tool,**args)
+
+
+class FamilyLive(J.LiveEvidence):
+    def __init__(self,*args,binding,**kwargs):
+        super().__init__(*args,**kwargs);self.binding=binding;self.states={};self.state_files={};self.state=None;self.observations={};self.commands=[]
+    def call(self,tool,**args):
+        answer=super().call(tool,**args)
+        record=dict(tool=tool,args=copy.deepcopy(args),success=answer.get('success'))
+        if tool=='rimworld/screenshot_cell_rect':record['native_capture']={k:answer[k] for k in ('path','croppedPath','clipRect','requestedRect','paddedRect','appliedRootSize','fullyVisible') if k in answer}
+        self.commands.append(record)
+        return answer
+    @contextlib.contextmanager
+    def station(self,name):
+        prior=self.call('jawa/map_info').get('mapId');need(type(prior) is int,'current native map unread')
+        station=self.binding['stations'][name];m=station['map'];original=None
+        try:
+            if prior!=m['mapId']:self.call('jawa/set_current_map',mapId=m['mapId'])
+            info=self.call('jawa/map_info')
+            need((info.get('mapId'),info.get('tile'),[info.get('sizeX'),info.get('sizeZ')],info.get('mapBiome'))==(m['mapId'],m['tile'],m['size'],m['biome']),'original station map/tile/size/biome changed')
+            yield station,info
+        except BaseException as error:original=error;raise
+        finally:
+            try:
+                if self.call('jawa/map_info').get('mapId')!=prior:self.call('jawa/set_current_map',mapId=prior)
+                need(self.call('jawa/map_info').get('mapId')==prior,'original current map did not restore')
+            except BaseException as error:
+                if original is not None:original.add_note('fresh-look map restoration: '+str(error))
+                else:raise
+    def census(self,name):
+        with self.station(name) as (station,info):
+            reply=self.call('jawa/list_things',rect=','.join(map(str,station['rect'])),includePawns=True,limit=J.EVERY_THING)
+            rows=reply.get('things');need(reply.get('isCompleteList') is True and isinstance(rows,list),'original station census truncated/unread')
+            ids=[r.get('id') for r in rows];need(all(isinstance(i,str) and i for i in ids) and len(set(ids))==len(ids),'native station identities absent/duplicated')
+            absent=set(self.binding['states'][self.state].get('allow_absent',[]));missing=[]
+            for role,identity in station['subjects'].items():
+                if identity not in ids:
+                    need(name+':'+role in absent,'original subject absent/outside its actual station: '+identity);missing.append(dict(role=role,id=identity))
+            fields=('id','def','x','z','spawned','rot','stackCount','hitPoints','faction','stuff','quality')
+            x,z,w,h=station['rect']
+            for row in rows:
+                need(all(k in row for k in fields) and isinstance(row['def'],str) and row['def'] and all(type(row[k]) is int for k in ('x','z','rot','stackCount','hitPoints')) and row['stackCount']>0 and row['spawned'] is True and x<=row['x']<x+w and z<=row['z']<z+h,'native station pose/identity fields incomplete or outside exact measured rectangle')
+            stable=[{k:row[k] for k in fields} for row in rows]
+            return dict(map={k:info[k] for k in ('mapId','tile','sizeX','sizeZ','mapBiome')},rect=station['rect'],subjects=station['subjects'],missing=missing,things=sorted(stable,key=lambda r:r['id']))
+    def settings(self):
+        out={}
+        for type_ in self.binding['settings_types']:
+            reply=self.call('jawa/mod_settings_field',typeName=type_,action='list');rows=reply.get('fields')
+            need(isinstance(rows,list) and rows and all(isinstance(r,dict) and r.get('name') and 'value' in r and r.get('type') for r in rows),'actual complete settings census unread')
+            need(len({r['name'] for r in rows})==len(rows),'actual settings identities duplicate')
+            out[type_]=sorted((dict(name=r['name'],type=r['type'],value=r['value']) for r in rows),key=lambda r:r['name'])
+        return out
+    def _read_state(self,name):
+        if name=='map':return {n:self.census(n)['map'] for n in self.binding['states'][self.state]['stations']}
+        if name=='observations':return copy.deepcopy(self.observations)
+        if name=='settings':return self.settings()
+        if name in self.binding['stations']:return self.census(name)
+        raise LookFault('undeclared native state read: '+str(name))
+    def scene_fingerprint(self):
+        return digest(dict(tick=self.read_tick(),process=self.process(),build=self.identity(),settings=self.settings(),stations={n:self.census(n) for n in self.binding['states'][self.state]['stations']}))
+    def look_input_context(self):
+        """Validated semantic native inputs, excluding outer worker/transport data."""
+        from look_input_identity import pixel_identity
+        need(self.states and self.state in self.states,'no captured original native context')
+        need(self.scene_fingerprint()==self.states[self.state]['scene_fp'],'original live scene changed before semantic look input')
+        semantic={}
+        for state in sorted(self.states):
+            self.earlier_state(state);record=self.states[state]
+            captures=[dict(name=c['name'],pixels=pixel_identity(c['path'])) for c in record['captures']]
+            observations={k:v for k,v in record['observations'].items() if k!='commands'}
+            semantic[state]=dict(contract=record['contract'],tick=record['tick'],observations=copy.deepcopy(observations),settings=record['settings'],state_reads=[dict(name=r['name'],data=r['data']) for r in record['state_reads']],captures=captures,native_files=sorted([dict(sha256=f['sha256'],bytes=Path(f['path']).stat().st_size) for f in record['files']],key=lambda f:(f['sha256'],f['bytes'])))
+        origin=next(iter(self.states.values()))['origin']
+        return dict(schema=1,source='saved_family_native',scene=self.scene,origin=dict(path=origin['path'],binding_sha256=digest(self.binding)),checks=self.binding['checks'],range_scene=self.binding['range_scene'],stations=self.binding['stations'],states=semantic)
+
+    def take_capture(self,name):
+        with self.station(name):return super().take_capture(name)
+    def earlier_state(self,state):
+        record=self.states.get(state)
+        need(record is not None,'required temporal state was not captured: '+state)
+        need(record['process']==self.process() and record['build']==self.identity()[0],'earlier native process/build changed')
+        artifact=self.state_files[state];need(Path(artifact['path']).is_file() and J.sha256_file(artifact['path'])==artifact['sha256'],'earlier native state artifact changed/missing')
+        need(digest(json.loads(Path(artifact['path']).read_text()))==digest(record),'retained native state changed in memory after capture')
+        for file in record['files']:need(Path(file['path']).is_file() and J.sha256_file(file['path'])==file['sha256'],'earlier native trace/audio/raw file changed/missing')
+        for cap in record['captures']:need(Path(cap['path']).is_file() and J.sha256_file(cap['path'])==cap['sha256'],'earlier native capture changed/missing')
+        return copy.deepcopy(record)
+
+
+class FamilyLook:
+    def __init__(self,session,root,mod,commit,game,scene,staged,folder):
+        self.root=str(Path(root).resolve());self.mod=mod;self.scene=scene;self.session=session
+        gate=RC.live_gate(self.root,mod);need(gate.get('state')==RC.GATE_OPEN,'fresh family look requires OPEN live gate: '+str(gate.get('why')))
+        self.commit=J.published_commit(self.root,commit)
+        path='design/concepts/'+mod+'/version/judge_look_scenes.json'
+        data=J._commit_json(self.root,self.commit,path);entry=(data.get('scenes') or {}).get(scene)
+        need(isinstance(entry,dict),'land the named saved-family scene frame')
+        self.binding=bind_frame(entry,staged)
+        table=J._commit_json(self.root,self.commit,'design/concepts/'+mod+'/version/test_table.json');check_rows(self.binding,entry,table,mod)
+        self.origin=dict(path=path,commit=self.commit,frame_sha256=digest(entry),staged_sha256=digest(staged))
+        self.folder=Path(folder).absolute();need(not self.folder.is_symlink(),'look evidence folder is a symlink')
+        need(not self.folder.exists() or not any(self.folder.iterdir()),'new original epoch requires an empty evidence folder')
+        self.folder.mkdir(parents=True,exist_ok=True);self.hand=session.hand;self.session_id=session.id
+        need(self.hand is not None and getattr(session,'_insession',False) is True,'original native Scene hand is not armed')
+        g,_=J._held_game(game)
+        self.live=FamilyLive(self.root,mod,g,self.binding['contract'],str(self.folder),SessionBridge(session),self.commit,scene=scene,binding=self.binding)
+        self.live.generation=self.live.holder(g);self.process=self.live.process();self.identity=self.live.identity()
+        self.current=None;self.sealed=None;self.closed=False
+    def epoch(self):
+        need(not self.closed and self.session.id==self.session_id and self.session.hand is self.hand and getattr(self.session,'_insession',False) is True,'original hand changed/closed; judge before reload/rearm/restart')
+        need(self.live.process()==self.process and self.live.identity()==self.identity,'original process/loaded published identity changed')
+        need(self.live.holder(self.live.game)==self.live.generation,'original game lock changed')
+    def capture(self,state,observations,files=()):
+        self.epoch();need(state in self.binding['states'],'temporal state is not in published frame')
+        need(state not in self.live.states,'temporal original state already captured; use an explicit new epoch/frame')
+        need(isinstance(observations,dict) and observations and set(observations)<=set(('native','events','traces','settings','commands')),'supply raw native observation channels, never a builder verdict/diagnosis')
+        raw_only(observations)
+        self.live.state=state;self.live.observations=copy.deepcopy(observations);self.live.pause()
+        status=self.live.call('rimbridge/get_bridge_status');need(status.get('state',{}).get('paused') is True,'original game did not pause')
+        tick=self.live.read_tick();need(type(tick) is int and tick>=0,'native clock unread')
+        observation_clock(observations,tick)
+        if isinstance(observations.get('native'),dict) and 'tick' in observations['native']:need(observations['native']['tick']==tick,'current native snapshot belongs to another tick')
+        need(not self.live.states or tick>=max(r['tick'] for r in self.live.states.values()),'native clock rewound inside unchanged hand')
+        folder=self.folder/state;folder.mkdir();self.live.folder=str(folder)
+        stations=self.binding['states'][state]['stations'];contract=dict(self.binding['contract'],captures={n:self.binding['stations'][n]['rect'] for n in stations},state_reads=['map']+stations)
+        old=self.live.contract;self.live.contract=contract
+        try:
+            evidence=J.gather_live_evidence(contract,self.live,self.identity[0]);need(self.live.read_tick()==tick and self.live.scene_fingerprint()==evidence['scene_fp_start'],'original scene moved during capture')
+            caps=[dict(c,sha256=J.sha256_file(c['path'])) for c in evidence['captures']]
+            copied=[]
+            for index,file in enumerate(files):
+                source=Path(file).absolute()
+                rel,=J.copy_evidence_no_links([str(source)],[str(source.parent)],str(folder),subdir='native_files/'+str(index))
+                made=folder/rel;sha=J.sha256_file(str(made));name=state+'_'+str(index)+'_'+sha+'_'+re.sub(r'[^A-Za-z0-9._-]','_',source.name)
+                kept=folder/'native_files'/name;made.rename(kept);copied.append(str(kept.relative_to(folder)))
+            record=dict(build=self.identity[0],process=self.process,tick=tick,contract=contract,captures=caps,state_reads=evidence['state_reads'],files=[dict(path=str(folder/p),sha256=J.sha256_file(str(folder/p))) for p in copied],observations=copy.deepcopy(observations),settings=self.live.settings(),camera=self.live.call('rimworld/get_camera_state'),origin=self.origin,session=self.session_id,scene_fp=evidence['scene_fp_start'],commands=copy.deepcopy(self.live.commands))
+            self.epoch();(folder/'state.json').write_text(json.dumps(record,sort_keys=True,allow_nan=False)+'\n')
+            self.live.state_files[state]=dict(path=str(folder/'state.json'),sha256=J.sha256_file(str(folder/'state.json')))
+            self.live.states[state]=record;self.current=state;self.sealed=None
+            return copy.deepcopy(record)
+        finally:self.live.contract=old;self.live.folder=str(self.folder)
+    def seal(self,model=None,runner=subprocess.run,provider='codex'):
+        need(provider in ('codex','gemini'),'fresh judge provider must use an authorized non-Claude route')
+        self.epoch();need(self.current is not None,'capture the actual current original state before look')
+        missing=set(self.binding['states'])-set(self.live.states);need(not missing,'required temporal original states missing: '+','.join(sorted(missing)))
+        self.live.state=self.current;current=self.live.states[self.current]
+        need(self.live.scene_fingerprint()==current['scene_fp'],'original scene changed since its native capture')
+        for state in self.live.states:self.live.earlier_state(state)
+        stations=self.binding['states'][self.current]['stations']
+        contract=dict(self.binding['contract'],captures={n:self.binding['stations'][n]['rect'] for n in stations},state_reads=['map']+stations,states={s:dict(captures=self.binding['states'][s]['stations'],state_reads=['map']+self.binding['states'][s]['stations']) for s in self.live.states if s!=self.current})
+        J.check_scene_contract(contract);self.live.contract=contract
+        payload=self.folder/'observations.json';portable=copy.deepcopy(self.live.states)
+        for record in portable.values():
+            for artifact in record['captures']+record['files']:artifact['path']='evidence/'+Path(artifact['path']).name
+        payload.write_text(json.dumps(dict(origin=self.origin,checks=self.binding['checks'],range_scene=self.binding['range_scene'],states=portable),sort_keys=True,allow_nan=False)+'\n')
+        bounded=J.card_launch_runner(self.mod,'live_game',model,None,runner,game=self.live.game)
+        result=J.look(self.root,self.mod,'live_game',self.commit,model,bounded,game=self.live.game,scene=self.scene,provider=provider,look_options=dict(bridge=self.live,game_lock=self.live,scene_contract=contract,deployed_build=self.identity[0],mod_list_hash=self.identity[1],applicable=self.binding['contract']['bars'],evidence_files=[str(payload)]+[f['path'] for r in self.live.states.values() for f in r['files']],evidence_roots=[str(self.folder)]))
+        self.epoch();need(self.live.scene_fingerprint()==current['scene_fp'],'original scene moved while the fresh judge decided')
+        need(J.valid_seal(result) and result.get('writer')=='JUDGE.'+str(result.get('look_id')) and result.get('kind')=='live_game' and result.get('commit')==self.commit and result.get('game')==self.live.game and result.get('scene')==self.scene and result.get('loaded_build')==self.identity[0] and result.get('mod_list_hash')==self.identity[1] and result.get('tick_start')==current['tick']==result.get('tick_end') and set(result.get('scope',[]))==set(self.binding['contract']['bars']) and not result.get('void'),'fresh original look has no matching official sealed verdict')
+        official=J.read_sealed_verdicts(self.root,self.mod);need(any(J.valid_seal(r) and r==result for r in official),'sealed verdict is absent from official ledger')
+        self.sealed=result
+        ledger=Path(self.root)/'design/concepts'/self.mod/'version/judge_looks/verdicts.jsonl'
+        return dict(observed=copy.deepcopy(result),verdict_path=str(ledger),evidence_dir=str(self.folder),bar_acceptance=False)
+    def before_handoff(self,reason):
+        need(isinstance(reason,str) and reason.strip(),'name the actual reload/restart/teardown boundary')
+        self.epoch();need(self.sealed is not None and J.valid_seal(self.sealed),'fresh judge must seal before '+reason)
+        need(any(J.valid_seal(r) and r==self.sealed for r in J.read_sealed_verdicts(self.root,self.mod)),'official fresh verdict ledger no longer holds this seal')
+        for state in self.live.states:self.live.earlier_state(state)
+        need(self.live.scene_fingerprint()==self.live.states[self.current]['scene_fp'],'original scene changed after fresh seal; keep it for a new look')
+        return dict(reason=reason,look_id=self.sealed['look_id'],seal_sha256=self.sealed['seal_sha256'],bar_acceptance=False)
+    def handoff(self,reason,action,*args,**kwargs):
+        self.before_handoff(reason);answer=action(*args,**kwargs);self.closed=True;return answer

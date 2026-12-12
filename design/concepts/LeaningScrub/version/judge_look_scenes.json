@@ -1,12 +1,56 @@
 {
   "mod": "LeaningScrub",
-  "version": "0.1.0",
-  "why": "Offline-built contracts for the six assigned bars. The live pass stages its dense Gale/litter and owner-attended edge-ecology scenarios in the observation lane, the central 50-cell fifth of site_spec.MAP_SIZE=250. Capture earlier states with judge_beside capture; keep original temporal traces and frame captures beside the observation packet. A final frozen picture alone cannot establish deposition, ambush or flight. No flight is driven by these contracts or by the observation readers. Screen scale is measured by the live pass; no unmeasured pixels-per-cell value is claimed.",
-  "scenes": {
-    "sc_shedding": {
-      "bars": [
-        "shedding"
+  "saved_family_generation": {
+    "excluded": {
+      "ix_ecology_places": "deferred/out of current scope",
+      "ix_materials": "deferred/out of current scope",
+      "look_existing_home": "deferred/out of current scope",
+      "sc_bloom": "owner-only observation; builder never starts flight",
+      "sc_camps": "deferred/out of current scope",
+      "sc_crown": "owner-only observation; builder never starts flight",
+      "sc_economy_production_observer": "deferred/out of current scope",
+      "sc_pyre_beliefs": "deferred/out of current scope",
+      "sc_pyre_ritual": "deferred/out of current scope",
+      "sc_ruins": "deferred/out of current scope",
+      "sc_shirrel_flight": "owner-only observation; builder never starts flight",
+      "sc_vaporator": "deferred/out of current scope"
+    },
+    "inputs": {
+      "exclude_bars": [
+        "bloom",
+        "crown",
+        "crown_mob",
+        "runway_bloom",
+        "shirrel_flight",
+        "shirrel_flight_art",
+        "shirrel_glide"
       ],
+      "exclude_checks": [
+        "sc_bloom",
+        "sc_crown",
+        "sc_shirrel_flight"
+      ],
+      "numerical_checks": [],
+      "scope": null,
+      "settings_types": [
+        "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+        "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+        "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+        "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+        "RimMandrake.Property.PropertySettings"
+      ]
+    },
+    "made_by": "src/RimMandrake/LeaningScrub/saved_family_frames.py",
+    "schema": 1,
+    "table": "design/concepts/LeaningScrub/version/test_table.json",
+    "table_sha256": "b02b13021700d1216a5af51fbb4f833789bd80d893a1c96fbf846a8f7dd6a698"
+  },
+  "scenes": {
+    "ix_conceal_hunt": {
+      "bars": [
+        "stall_hunter"
+      ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -15,13 +59,663 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
       "states": {
-        "onset": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight."
+    },
+    "saved_family_fire_accountability": {
+      "bars": [
+        "downwind_fire",
+        "fire_bias",
+        "fire_maker_witness_trail",
+        "fire_stamping",
+        "maker",
+        "stamping"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "ix_fire_accountability",
+          "sc_fire_bias",
+          "sc_maker",
+          "sc_stamping"
+        ],
+        "range_scene": "fire_accountability",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_home_routes_expedition": {
+      "bars": [
+        "creep",
+        "dependable_home_routes",
+        "gale_turbines",
+        "home_routes",
+        "island_land",
+        "ordered_crossing_policy",
+        "ordered_travel",
+        "vine_creep",
+        "vine_growth_exemption",
+        "vine_islands",
+        "walking",
+        "working_wind"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "ix_route_growth",
+          "sc_creep",
+          "sc_home_routes",
+          "sc_island_land",
+          "sc_ordered_travel",
+          "sc_walking",
+          "sc_working_wind"
+        ],
+        "range_scene": "home_routes_expedition",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_loaded_colony": {
+      "bars": [
+        "acoustic_payload",
+        "biome_cast",
+        "cane_fuel",
+        "colony_walk",
+        "cuts",
+        "dead_cane_fuel",
+        "gale_drawing",
+        "native_cast",
+        "premium_dead_cane",
+        "proximity_hatch",
+        "quench",
+        "rearing",
+        "settings",
+        "sleeper",
+        "smother_claim",
+        "smother_craft",
+        "tree_landmark",
+        "twitcher",
+        "wind_plain"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "floor_payload",
+          "floor_persistence",
+          "floor_recovery",
+          "floor_runtime",
+          "floor_visual",
+          "sc_acoustic_payload",
+          "sc_cane_fuel",
+          "sc_colony_walk",
+          "sc_cuts",
+          "sc_native_cast",
+          "sc_proximity_hatch",
+          "sc_removed_save_preservation",
+          "sc_settings",
+          "sc_smother_claim"
+        ],
+        "range_scene": "loaded_colony",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_runway_ecology": {
+      "bars": [
+        "arm_food",
+        "arm_regrowth",
+        "concealment",
+        "cruststar",
+        "cruststar_grazing_ecology",
+        "fuzzviper",
+        "fuzzviper_ambush",
+        "lee_reveal",
+        "pillowmoss",
+        "pillowmoss_wet_spot",
+        "ribbon_route",
+        "ribbonwhip_canopy_route",
+        "ribbonwhip_wind_concealment",
+        "ripple",
+        "rollbug",
+        "rollbug_carrion",
+        "shokka",
+        "shokka_ambush",
+        "sleeper",
+        "stall_freeze",
+        "stall_hunter",
+        "stall_predation",
+        "stall_wait",
+        "surrik",
+        "surrik_crustswim",
+        "tanglefuzz",
+        "tanglefuzz_den_ecology",
+        "thornhold_den",
+        "thornhold_den_stand",
+        "thornhold_quill",
+        "thornhold_quills",
+        "vissler_arm_food",
+        "vissler_finite_arm_regrowth",
+        "windbreak_lee"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "ix_conceal_hunt",
+          "sc_arm_food",
+          "sc_arm_regrowth",
+          "sc_concealment",
+          "sc_cruststar",
+          "sc_fuzzviper",
+          "sc_lee_reveal",
+          "sc_pillowmoss",
+          "sc_ribbon_route",
+          "sc_rollbug",
+          "sc_shokka",
+          "sc_sleeper",
+          "sc_stall_predation",
+          "sc_stall_wait",
+          "sc_surrik",
+          "sc_tanglefuzz",
+          "sc_thornhold_den",
+          "sc_thornhold_quill"
+        ],
+        "range_scene": "runway_ecology",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_sweetline_economy": {
+      "bars": [
+        "felt_comfort",
+        "sweetline_canopy",
+        "sweetline_felt_bank",
+        "sweetline_landmark",
+        "sweetline_scratching",
+        "sweetline_scratching_healing",
+        "sweetline_shed",
+        "sweetline_visits",
+        "tree_bank",
+        "tree_healing",
+        "tree_landmark",
+        "tree_scratch",
+        "tree_shed",
+        "tree_traces"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "sc_felt_comfort",
+          "sc_tree_bank",
+          "sc_tree_healing",
+          "sc_tree_landmark",
+          "sc_tree_scratch",
+          "sc_tree_shed",
+          "sc_tree_traces"
+        ],
+        "range_scene": "sweetline_economy",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_vine_rooms": {
+      "bars": [
+        "dripping",
+        "dripping_harvest",
+        "hoard",
+        "hollow",
+        "hollow_passage",
+        "lure",
+        "quench",
+        "rearing",
+        "shedding",
+        "strangler",
+        "sworn",
+        "twitcher",
+        "vine_contact",
+        "vine_hazard",
+        "weeper"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "sc_dripping",
+          "sc_hoard",
+          "sc_hollow",
+          "sc_lure",
+          "sc_quench",
+          "sc_rearing",
+          "sc_shedding",
+          "sc_strangler",
+          "sc_sworn",
+          "sc_twitcher",
+          "sc_vine_contact",
+          "sc_weeper"
+        ],
+        "range_scene": "vine_rooms",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "saved_family_weather_plain": {
+      "bars": [
+        "gale_drawing",
+        "gale_dust",
+        "gale_exposure",
+        "gale_raid_weight",
+        "lean_heading",
+        "plant_lean",
+        "raid_weight",
+        "scent",
+        "upwind_scent",
+        "weather_calendar",
+        "wind_audio",
+        "wind_plain",
+        "wind_sound"
+      ],
+      "capture_with": "screen",
+      "saved_family": {
+        "checks": [
+          "sc_gale_drawing",
+          "sc_gale_exposure",
+          "sc_raid_weight",
+          "sc_scent",
+          "sc_wind_audio",
+          "sc_wind_plain"
+        ],
+        "range_scene": "weather_plain",
+        "schema": 1,
+        "settings_types": [
+          "RimMandrake.LeaningScrub.RM_LeaningScrubSettings",
+          "RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings",
+          "RimMandrake.EnvironmentalHazards.RM_RouteSettings",
+          "RimMandrake.EnvironmentalHazards.RM_WitnessSettings",
+          "RimMandrake.Property.PropertySettings"
+        ],
+        "states": {
+          "after": {
+            "allow_absent": [
+              "original_scene:anchor"
+            ],
+            "stations": [
+              "original_scene"
+            ]
+          },
+          "before": {
+            "allow_absent": [],
+            "stations": [
+              "original_scene"
+            ]
+          }
+        },
+        "stations": {
+          "original_scene": {
+            "map_path": [
+              "look",
+              "map"
+            ],
+            "rect_path": [
+              "look",
+              "rect"
+            ],
+            "subjects": {
+              "anchor": [
+                "look",
+                "anchor"
+              ]
+            }
+          }
+        }
+      },
+      "saved_family_hook": {
+        "capture_scale": "native_current",
+        "numerical_checks": [],
+        "numerical_only": false,
+        "originals": "native census plus retained manifest paths",
+        "schema": 1
+      }
+    },
+    "sc_shedding": {
+      "bars": [
+        "shedding"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "before_expiry": {
           "captures": [
             "observation_lane"
           ],
@@ -39,7 +733,16 @@
             "observation_lane"
           ]
         },
-        "off": {
+        "damage_off": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "expired": {
           "captures": [
             "observation_lane"
           ],
@@ -57,7 +760,7 @@
             "observation_lane"
           ]
         },
-        "damage_off": {
+        "off": {
           "captures": [
             "observation_lane"
           ],
@@ -66,82 +769,7 @@
             "observation_lane"
           ]
         },
-        "before_expiry": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "expired": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_shokka": {
-      "bars": [
-        "shokka",
-        "shokka_ambush"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "states": {
-        "hold": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "crossing": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "attack": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "off_edge": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "no_cover": {
+        "onset": {
           "captures": [
             "observation_lane"
           ],
@@ -158,6 +786,7 @@
         "shirrel_flight_art",
         "shirrel_flight"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -166,66 +795,11 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
       "states": {
-        "takeoff": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "landing": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "return_home": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "other_tree": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "off": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "no_gale": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "busy": {
           "captures": [
             "observation_lane"
@@ -236,15 +810,6 @@
           ]
         },
         "cooldown": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "no_tree": {
           "captures": [
             "observation_lane"
           ],
@@ -288,30 +853,8 @@
             "map",
             "observation_lane"
           ]
-        }
-      }
-    },
-    "sc_stall_wait": {
-      "bars": [
-        "stall_freeze",
-        "stall_wait"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
-      "states": {
-        "before": {
+        },
+        "landing": {
           "captures": [
             "observation_lane"
           ],
@@ -320,7 +863,7 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "no_gale": {
           "captures": [
             "observation_lane"
           ],
@@ -329,7 +872,7 @@
             "observation_lane"
           ]
         },
-        "control": {
+        "no_tree": {
           "captures": [
             "observation_lane"
           ],
@@ -338,38 +881,7 @@
             "observation_lane"
           ]
         },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_stall_predation": {
-      "bars": [
-        "stall_hunter",
-        "stall_predation"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
-      "states": {
-        "before": {
+        "off": {
           "captures": [
             "observation_lane"
           ],
@@ -378,7 +890,7 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "other_tree": {
           "captures": [
             "observation_lane"
           ],
@@ -387,7 +899,7 @@
             "observation_lane"
           ]
         },
-        "control": {
+        "return_home": {
           "captures": [
             "observation_lane"
           ],
@@ -396,7 +908,7 @@
             "observation_lane"
           ]
         },
-        "reload": {
+        "takeoff": {
           "captures": [
             "observation_lane"
           ],
@@ -407,10 +919,12 @@
         }
       }
     },
-    "ix_conceal_hunt": {
+    "sc_shokka": {
       "bars": [
-        "stall_hunter"
+        "shokka",
+        "shokka_ambush"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -419,14 +933,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
       "states": {
-        "before": {
+        "attack": {
           "captures": [
             "observation_lane"
           ],
@@ -435,7 +947,7 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "crossing": {
           "captures": [
             "observation_lane"
           ],
@@ -444,7 +956,7 @@
             "observation_lane"
           ]
         },
-        "control": {
+        "hold": {
           "captures": [
             "observation_lane"
           ],
@@ -453,7 +965,16 @@
             "observation_lane"
           ]
         },
-        "reload": {
+        "no_cover": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "off_edge": {
           "captures": [
             "observation_lane"
           ],
@@ -468,6 +989,7 @@
       "bars": [
         "sleeper"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -476,14 +998,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
       "states": {
-        "before": {
+        "action": {
           "captures": [
             "observation_lane"
           ],
@@ -492,7 +1012,7 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -519,13 +1039,15 @@
             "observation_lane"
           ]
         }
-      }
+      },
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight."
     },
     "sc_smother_claim": {
       "bars": [
         "smother_craft",
         "smother_claim"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -534,14 +1056,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
       "states": {
-        "before": {
+        "action": {
           "captures": [
             "observation_lane"
           ],
@@ -550,7 +1070,7 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -577,12 +1097,15 @@
             "observation_lane"
           ]
         }
-      }
+      },
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight."
     },
-    "sc_strangler": {
+    "sc_stall_predation": {
       "bars": [
-        "strangler"
+        "stall_hunter",
+        "stall_predation"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -591,13 +1114,20 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
       "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
         "before": {
           "captures": [
             "observation_lane"
@@ -607,7 +1137,7 @@
             "observation_lane"
           ]
         },
-        "wrap": {
+        "control": {
           "captures": [
             "observation_lane"
           ],
@@ -617,6 +1147,94 @@
           ]
         },
         "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight."
+    },
+    "sc_stall_wait": {
+      "bars": [
+        "stall_freeze",
+        "stall_wait"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight."
+    },
+    "sc_strangler": {
+      "bars": [
+        "strangler"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -626,6 +1244,15 @@
           ]
         },
         "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
           "captures": [
             "observation_lane"
           ],
@@ -642,158 +1269,25 @@
             "map",
             "observation_lane"
           ]
+        },
+        "wrap": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      }
-    },
-    "sc_tree_landmark": {
-      "bars": [
-        "sweetline_landmark",
-        "sweetline_canopy",
-        "tree_landmark"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
       },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
-      "states": {
-        "generation": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "close": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "colony": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "history": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_tree_bank": {
-      "bars": [
-        "sweetline_felt_bank",
-        "tree_bank"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
-      "states": {
-        "rub": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "harvest": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "failed": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "repeat": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior."
     },
     "sc_surrik": {
       "bars": [
         "surrik_crustswim",
         "surrik"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -802,40 +1296,11 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
       "states": {
-        "under": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "travel": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "strike": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "bloom_under": {
           "captures": [
             "observation_lane"
@@ -862,13 +1327,42 @@
             "map",
             "observation_lane"
           ]
+        },
+        "strike": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "travel": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "under": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      }
+      },
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior."
     },
     "sc_sworn": {
       "bars": [
         "sworn"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -877,14 +1371,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
       "states": {
-        "before": {
+        "action": {
           "captures": [
             "observation_lane"
           ],
@@ -893,7 +1385,16 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "after": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -919,291 +1420,16 @@
             "map",
             "observation_lane"
           ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
         }
-      }
-    },
-    "sc_tree_shed": {
-      "bars": [
-        "sweetline_shed",
-        "tree_shed"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
       },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_tree_scratch": {
-      "bars": [
-        "sweetline_scratching",
-        "tree_scratch"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_tree_healing": {
-      "bars": [
-        "sweetline_scratching_healing",
-        "tree_healing"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
-    },
-    "sc_tree_traces": {
-      "bars": [
-        "sweetline_visits",
-        "tree_traces"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "controls": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "after": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
     },
     "sc_tanglefuzz": {
       "bars": [
         "tanglefuzz",
         "tanglefuzz_den_ecology"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1212,14 +1438,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight.",
       "states": {
-        "before": {
+        "action": {
           "captures": [
             "observation_lane"
           ],
@@ -1228,7 +1452,16 @@
             "observation_lane"
           ]
         },
-        "action": {
+        "after": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -1254,6 +1487,256 @@
             "map",
             "observation_lane"
           ]
+        }
+      },
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
+    },
+    "sc_thornhold_den": {
+      "bars": [
+        "thornhold_den",
+        "thornhold_den_stand"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "recovered": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "spent_or_scoped": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid."
+    },
+    "sc_thornhold_quill": {
+      "bars": [
+        "thornhold_quill",
+        "thornhold_quills"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "recovered": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "spent_or_scoped": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid."
+    },
+    "sc_tree_bank": {
+      "bars": [
+        "sweetline_felt_bank",
+        "tree_bank"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "failed": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "harvest": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "repeat": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "rub": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior."
+    },
+    "sc_tree_healing": {
+      "bars": [
+        "sweetline_scratching_healing",
+        "tree_healing"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         },
         "after": {
           "captures": [
@@ -1263,13 +1746,320 @@
             "map",
             "observation_lane"
           ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      }
+      },
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
+    },
+    "sc_tree_landmark": {
+      "bars": [
+        "sweetline_landmark",
+        "sweetline_canopy",
+        "tree_landmark"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "close": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "colony": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "generation": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "history": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior."
+    },
+    "sc_tree_scratch": {
+      "bars": [
+        "sweetline_scratching",
+        "tree_scratch"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "after": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
+    },
+    "sc_tree_shed": {
+      "bars": [
+        "sweetline_shed",
+        "tree_shed"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "after": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
+    },
+    "sc_tree_traces": {
+      "bars": [
+        "sweetline_visits",
+        "tree_traces"
+      ],
+      "capture_with": "screen",
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "after": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "why": "Read original temporal traces and all regimes from version/evidence/six_checks/live.md. Synthetic fixtures and direct helper calls establish no behavior. Preserve identity across reload. No raids or flight."
     },
     "sc_twitcher": {
       "bars": [
         "twitcher"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1278,22 +2068,11 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid.",
       "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "action": {
           "captures": [
             "observation_lane"
@@ -1303,7 +2082,7 @@
             "observation_lane"
           ]
         },
-        "spent_or_scoped": {
+        "before": {
           "captures": [
             "observation_lane"
           ],
@@ -1321,15 +2100,6 @@
             "observation_lane"
           ]
         },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "recovered": {
           "captures": [
             "observation_lane"
@@ -1338,39 +2108,8 @@
             "map",
             "observation_lane"
           ]
-        }
-      }
-    },
-    "sc_thornhold_quill": {
-      "bars": [
-        "thornhold_quill",
-        "thornhold_quills"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
-      },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
         },
-        "action": {
+        "reload": {
           "captures": [
             "observation_lane"
           ],
@@ -1387,117 +2126,16 @@
             "map",
             "observation_lane"
           ]
-        },
-        "control": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "recovered": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
         }
-      }
-    },
-    "sc_thornhold_den": {
-      "bars": [
-        "thornhold_den",
-        "thornhold_den_stand"
-      ],
-      "captures": {
-        "observation_lane": [
-          100,
-          100,
-          50,
-          50
-        ]
       },
-      "capture_with": "screen",
-      "state_reads": [
-        "map",
-        "observation_lane"
-      ],
-      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid.",
-      "states": {
-        "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "action": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "spent_or_scoped": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "control": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reload": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "recovered": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        }
-      }
+      "why": "Read original temporal observations and ordinary-zoom captures for all regimes in version/evidence/thorns_live.md. Pose, damage provenance and natural damage-hook causation require the running game. No flight or raid."
     },
     "sc_vine_contact": {
       "bars": [
         "vine_hazard",
         "vine_contact"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1506,13 +2144,20 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
       "states": {
+        "crossing_bands": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
         "loaded_forms": {
           "captures": [
             "observation_lane"
@@ -1522,7 +2167,7 @@
             "observation_lane"
           ]
         },
-        "crossing_bands": {
+        "nonlethal": {
           "captures": [
             "observation_lane"
           ],
@@ -1548,22 +2193,15 @@
             "map",
             "observation_lane"
           ]
-        },
-        "nonlethal": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
         }
-      }
+      },
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid."
     },
     "sc_walking": {
       "bars": [
         "walking"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1572,41 +2210,12 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
       "states": {
         "before": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "onset_one": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "trim": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "onset_two": {
           "captures": [
             "observation_lane"
           ],
@@ -1624,6 +2233,24 @@
             "observation_lane"
           ]
         },
+        "onset_one": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "onset_two": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
         "protected_controls": {
           "captures": [
             "observation_lane"
@@ -1632,13 +2259,24 @@
             "map",
             "observation_lane"
           ]
+        },
+        "trim": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      }
+      },
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid."
     },
     "sc_weeper": {
       "bars": [
         "weeper"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1647,12 +2285,10 @@
           50
         ]
       },
-      "capture_with": "screen",
       "state_reads": [
         "map",
         "observation_lane"
       ],
-      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid.",
       "states": {
         "before": {
           "captures": [
@@ -1663,34 +2299,7 @@
             "observation_lane"
           ]
         },
-        "pools": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "budget": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "saved": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "reloaded": {
           "captures": [
             "observation_lane"
           ],
@@ -1716,14 +2325,43 @@
             "map",
             "observation_lane"
           ]
+        },
+        "pools": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reloaded": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "saved": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      }
+      },
+      "why": "Read original temporal data and ordinary-zoom captures against version/evidence/vines/live.md and the locked bars; no flight or raid."
     },
     "sc_wind_audio": {
       "bars": [
         "wind_audio",
         "wind_sound"
       ],
+      "capture_with": "screen",
       "captures": {
         "observation_lane": [
           100,
@@ -1732,31 +2370,13 @@
           50
         ]
       },
-      "capture_with": "screen",
+      "listening_contract": "Original WAVs, packet clip hashes and recording intervals are mandatory evidence_files for run_look. Listen to every ordinary clear/fog day/night bed, Stall, Gale, both returns and each muted/restored control. No screenshot, SoundDef or nonzero PCM establishes audibility. Explicit wind_audio and wind_sound PASS requires correct beds, quieter Stall, audible restore and no stuck/doubled loops. A judge unable to hear the original clips cannot pass. See version/evidence/wind_witness/live.md.",
       "state_reads": [
         "map",
         "observation_lane"
       ],
       "states": {
-        "ordinary": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
         "fog": {
-          "captures": [
-            "observation_lane"
-          ],
-          "state_reads": [
-            "map",
-            "observation_lane"
-          ]
-        },
-        "stall": {
           "captures": [
             "observation_lane"
           ],
@@ -1774,7 +2394,7 @@
             "observation_lane"
           ]
         },
-        "return": {
+        "muted": {
           "captures": [
             "observation_lane"
           ],
@@ -1783,7 +2403,7 @@
             "observation_lane"
           ]
         },
-        "muted": {
+        "ordinary": {
           "captures": [
             "observation_lane"
           ],
@@ -1800,9 +2420,28 @@
             "map",
             "observation_lane"
           ]
+        },
+        "return": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "stall": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
         }
-      },
-      "listening_contract": "Original WAVs, packet clip hashes and recording intervals are mandatory evidence_files for run_look. Listen to every ordinary clear/fog day/night bed, Stall, Gale, both returns and each muted/restored control. No screenshot, SoundDef or nonzero PCM establishes audibility. Explicit wind_audio and wind_sound PASS requires correct beds, quieter Stall, audible restore and no stuck/doubled loops. A judge unable to hear the original clips cannot pass. See version/evidence/wind_witness/live.md."
+      }
     }
-  }
+  },
+  "version": "0.1.0",
+  "why": "Saved-family frames bind actual retained map identities, declared bay/auxiliary geometry, original native subject IDs and temporal states through saved_range/read. Native camera scale is measured and UI windows retain their original native screen. Owner flight checks remain outside this builder scope. Legacy named entries remain provenance/owner contracts; the saved reader never invokes their staging callbacks."
 }
