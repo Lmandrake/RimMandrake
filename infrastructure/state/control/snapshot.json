@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797032996.4674954,
+ "last_act_at": 1797034333.2938504,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 948,
+ "rev": 949,
  "schema": 1,
- "sent_at": 1797033287.0937958,
- "sent_at_utc": "2026-12-11T23:54:47Z",
+ "sent_at": 1797035087.589761,
+ "sent_at_utc": "2026-12-12T00:24:47Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -788,16 +788,6 @@
    "scope": "family:list_dispatch",
    "until": null,
    "why": "Fixer, on his order of 8:53 PM PST 2026-12-10: new ticket launching is off entirely; this window is the only launcher"
-  },
-  {
-   "act": "ct_000948",
-   "at_pacific": "2026-12-11 03:49:56 PM PST",
-   "date": "2026-12-11",
-   "layer": "control",
-   "said": null,
-   "scope": "game:b",
-   "until": null,
-   "why": "the user's walk: FlowWorks 0.2.0 reached his_walk at 3:46 PM PST 2026-12-11 and he is at the keyboard (his words 11:14 AM: I am at the keyboard)"
   },
   {
    "act": "ct_000919",
