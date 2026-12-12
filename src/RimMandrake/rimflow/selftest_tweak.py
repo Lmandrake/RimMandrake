@@ -220,12 +220,31 @@ def t_related_local_fixes_share_one_tweak():
 def t_planned_support_check_keeps_its_owed_work():
     with fixture() as (root, _):
         table = json.loads((root / TABLE).read_text())
-        table['tests']['FUTURE'] = {'kind': 'offline', 'file': '(specified, Stage 3)', 'reads': [DEF],
-                                    'owed_under': 'RIMMANDRAKE_BUILD_FUTURE_CHECK', 'runs_today': {'ran': False}}
+        planned = {'kind': 'offline', 'file': '(specified, Stage 3)', 'reads': [DEF],
+                   'owed_under': 'RIMMANDRAKE_BUILD_FUTURE_CHECK', 'runs_today': {'ran': False}}
+        table['tests']['FUTURE'] = dict(planned)
         put(root, TABLE, table)
         base = commit(root, 'planned support', TABLE)
         candidate = tune(root)
         assert set(T.plan(root, MOD, base, candidate).checks) == {'RATE'}
+        # A planned support check grants no evidence on its own when no runnable check covers the change.
+        solo = json.loads((root / TABLE).read_text())
+        solo['tests'].pop('RATE')
+        put(root, TABLE, solo)
+        put(root, DEF, '<Defs><ThingDef><defName>Example</defName><rate>2</rate></ThingDef></Defs>')
+        base = commit(root, 'planned support grants no evidence', TABLE, DEF)
+        candidate = tune(root)
+        refuses(lambda: T.plan(root, MOD, base, candidate), 'no offline check that reads the change')
+        # Missing owed-work ticket or an already-run support check with no command still refuses.
+        for bad_spec in ({**planned, 'owed_under': ''}, {**planned, 'runs_today': {'ran': True, 'rc': 1}}):
+            bad_table = json.loads((root / TABLE).read_text())
+            bad_table['tests']['RATE'] = {'kind': 'offline', 'reads': [DEF], 'file': TEST, 'command': 'python3 ' + TEST}
+            bad_table['tests']['FUTURE'] = bad_spec
+            put(root, TABLE, bad_table)
+            put(root, DEF, '<Defs><ThingDef><defName>Example</defName><rate>2</rate></ThingDef></Defs>')
+            base = commit(root, 'support check must stay unrun and owed', TABLE, DEF)
+            candidate = tune(root)
+            refuses(lambda: T.plan(root, MOD, base, candidate), 'no runnable offline command')
         table['bars'] = [{'id': 'real_bar', 'offline_decides': ['FUTURE']}]
         put(root, TABLE, table)
         put(root, DEF, '<Defs><ThingDef><defName>Example</defName><rate>2</rate></ThingDef></Defs>')
