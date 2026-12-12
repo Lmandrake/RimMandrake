@@ -798,6 +798,7 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `exposure_gear_matrix_spec.md` | Exposure gear matrix — design spec | — |
 | `facing_capped_sets_2026-11-26.md` | Facing redraw sets at the art-eval round cap (FACING_CAPPED_REDRAW_STUBBORN_NORTHS), 2026-11-26 | — |
 | `facing_capped_sets_review_2026-11-28.md` | Review pictures of the 42 capped facing sets that hold a picture he kept, 2026-11-28 | — |
+| `facing_capped_last_card_2026-12-12.md` | The last card of the capped facing sets: which never reached him, the true count, and the young fambaa pick sheet with canon beside, 2026-12-12 | — |
 | `faction_authoring_mechanism.md` | faction_authoring_mechanism.md — How we make rich, differentiated factions |  |
 | `factions_unwanted_and_lingering_2026-10-20.md` | Unwanted and lingering factions: how a faction hangs around, and how we stop it (2026-10-20) | 📜 names a retired era |
 | `fanout_sim_refit_2026-11-01.md` | Fan-out on equal terms: simulator upgrade, census and refit | 📜 names a retired era |

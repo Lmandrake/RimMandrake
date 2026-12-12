@@ -1,5 +1,7 @@
 # Review pictures of the 42 capped facing sets that hold a picture he kept, 2026-11-28
 
+Outcome of every set, and the true count, on 2026-12-12: `design/RimMandrake/facing_capped_last_card_2026-12-12.md`.
+
 Item: RIMMANDRAKE_BUILD_PICK_SHEET_CAPPED_FACINGS_HE_ASKED_FOR_PNG. The set list is
 `design/RimMandrake/facing_capped_sets_2026-11-26.md`, section "Sets with a picture he kept (42)".
 
