@@ -13,8 +13,8 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-10 4:07 AM PST).
-- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-10 4:07 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 4:15 PM PST).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 4:15 PM PST (`version/stage_record.json`).
 - **Mod:** no shipping folder of its own. The code is in `src/RimMandrake/CreatureBehaviors` (a member of
   `mandrake.rm.biomes`, namespace `RimMandrake.CreatureBehaviors`); the shade-gear defs in
   `src/RimMandrake/EnvironmentalHazards`; the air-heat defs in TheForge, TerminalBiomes and Greentide.
@@ -112,3 +112,18 @@ RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE). His words ask for de
 - `inv_settings` now names the rows that ship in Mod Settings, each default, and that each switch turns off and on; it has a mountain-shade row and the decoy and smoke-haze rows ship off. `inv_shade_haze` now says smoke and haze do not make a cast shadow longer, as `one_rule_every_map` says. The haze row stays off; the haze code stays until the user rules on removing it (`RM_ShadeHaze.cs`, `RM_MapComponent_ShadeGrid.cs`).
 - `tree.json` is not touched: its `one_rule_every_map` intent still calls the haze "recommended for retirement", a sentence that is no bar, and a change to `tree.json` would void the Stage 4 exam frozen against the tree.
 - Lost: nothing in the game. Undo: revert the repair commit and re-pin.
+
+### Conductor interventions
+
+- CONDUCTOR INTERVENED (stage 6, 2026-12-11 4:15 PM PST, kind decision): DirectSun 0.1.0 blind challenge: every bar with an offline check has a sealed blind PASS on the build (look a45fa4 PASS 21 of 21 at 8e774e6bc0; look 387495 passed 13 and refused inv_settings; its repair 641db93e0fab seen red then green; look ed13e9 PASS 15 of 15, loop validated). The 14 clauses left (look 99b9e4, LATER STAGE, no refusal) have only live scenes or his walk as their checks, and a thing that only a later stage decides never holds an earlier stage back. lost: no cycle_1 record folder exists, because judge_beside writes one only on PASS or POLISH. undo: maturation.py advance DirectSun --to blind_challenge. Source: maturation.py advance by BENCH, cycle 1.
+
+### 2026-12-11 4:15 PM PST, stage change: Blind challenge, tests first (Stages 4 and 5) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: DirectSun 0.1.0 blind challenge: every bar with an offline check has a sealed blind PASS on the build (look a45fa4 PASS 21 of 21 at 8e774e6bc0; look 387495 passed 13 and refused inv_settings; its repair 641db93e0fab seen red then green; look ed13e9 PASS 15 of 15, loop validated). The 14 clauses left (look 99b9e4, LATER STAGE, no refusal) have only live scenes or his walk as their checks, and a thing that only a later stage decides never holds an earlier stage back. lost: no cycle_1 record folder exists, because judge_beside writes one only on PASS or POLISH. undo: maturation.py advance DirectSun --to blind_challenge
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, judge_certificate.
+- Steward confirms: the Conductor read design/concepts/DirectSun/version/judge_looks/verdicts.jsonl: unit rm-card-look-directsun-1-1b68e5696219 loop validated (looks 387495, ed13e9 PASS); unit rm-card-look-directsun-1-fdd6e5639d1d look 99b9e4 LATER STAGE with no refusal
+- Conductor decision: DirectSun 0.1.0 blind challenge: every bar with an offline check has a sealed blind PASS on the build (look a45fa4 PASS 21 of 21 at 8e774e6bc0; look 387495 passed 13 and refused inv_settings; its repair 641db93e0fab seen red then green; look ed13e9 PASS 15 of 15, loop validated). The 14 clauses left (look 99b9e4, LATER STAGE, no refusal) have only live scenes or his walk as their checks, and a thing that only a later stage decides never holds an earlier stage back. lost: no cycle_1 record folder exists, because judge_beside writes one only on PASS or POLISH. undo: maturation.py advance DirectSun --to blind_challenge
+- Owner said: per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: DirectSun 0.1.0 blind challenge: every bar with an offline check has a sealed blind PASS on the build (look a45fa4 PASS 21 of 21 at 8e774e6bc0; look 387495 passed 13 and refused inv_settings; its repair 641db93e0fab seen red then green; look ed13e9 PASS 15 of 15, loop validated). The 14 clauses left (look 99b9e4, LATER STAGE, no refusal) have only live scenes or his walk as their checks, and a thing that only a later stage decides never holds an earlier stage back. lost: no cycle_1 record folder exists, because judge_beside writes one only on PASS or POLISH. undo: maturation.py advance DirectSun --to blind_challenge
+- Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-10 4:07 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-10 4:07 AM PST).
+- Record: `version/stage_record.json`.
