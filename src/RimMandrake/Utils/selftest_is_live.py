@@ -20,6 +20,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
@@ -190,6 +191,11 @@ def t_a_dead_tests_marked_dir_is_a_fixture():
                   "a-dead-tests-marked-dir-is-a-fixture: the same holds in the /tmp backstop root")
             check(plain / "pipe" in clones,
                   "a-dead-tests-marked-dir-is-a-fixture: an unmarked folder of the same shape stays a clone row")
+            fresh = R.sweep_fixtures(fake_ctx(time.time()), True, 0)
+            check(dead.exists() and in_tmp.exists(),
+                  "a-dead-tests-marked-dir-is-a-fixture: a newly abandoned fixture is kept (%r)" % fresh)
+            if not (dead.exists() and in_tmp.exists()):
+                return
             for p in (dead, live, in_tmp):
                 for f in p.rglob("*"):
                     os.utime(f, (time.time() - 3 * 86400,) * 2, follow_symlinks=False)
@@ -256,6 +262,9 @@ def t_the_three_signals_read_three_answers():
               "the-three-signals-read-three-answers: live prose reads LIVE whatever the ledger says")
         check(L.item_state("B_ONE", last, items) == L.NOT_LIVE,
               "the-three-signals-read-three-answers: closed prose reads NOT_LIVE")
+        with patch.object(Path, "stat", side_effect=PermissionError("items cannot be searched")):
+            check(L.item_state("A_ONE", last, items) == L.COULD_NOT_LOOK,
+                  "the-three-signals-read-three-answers: unreadable items override a ledger close")
     check(L.judge(L.NOT_LIVE, L.LIVE) == L.LIVE, "the-three-signals-read-three-answers: judge: any LIVE is LIVE")
     check(L.judge(L.NOT_LIVE, L.COULD_NOT_LOOK) == L.COULD_NOT_LOOK,
           "the-three-signals-read-three-answers: judge: could not look holds over not live")

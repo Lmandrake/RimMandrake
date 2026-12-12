@@ -209,6 +209,12 @@ def t_tweak_unread_csharp_files_join_the_census():
     check(rc == 1 and "src/RimMandrake/Example/Source/M.cs" in out.splitlines()
           and last_line(out) == "RESULT: 1 left of 2 matched",
           "tweak-unread-csharp-files-join-the-census: unread Tweak C# file is left", (rc, out, err))
+    old = tree(files, records=[rec("pipe/a.py", a),
+                               rec("src/RimMandrake/Example/Source/M.cs", b"public class Old {}\n", seat="BENCH")])
+    rc, out, err = run(old, "--list")
+    check(rc == 1 and "src/RimMandrake/Example/Source/M.cs" in out.splitlines()
+          and last_line(out) == "RESULT: 1 left of 2 matched",
+          "tweak-unread-csharp-files-join-the-census: an older read leaves the file listed", (rc, out, err))
     # Once any reviewer reads it at its current bytes, it leaves the count.
     root2 = tree(files, records=[rec("pipe/a.py", a), rec("src/RimMandrake/Example/Source/M.cs", cs, seat="BENCH")])
     rc2, out2, err2 = run(root2, "--list")

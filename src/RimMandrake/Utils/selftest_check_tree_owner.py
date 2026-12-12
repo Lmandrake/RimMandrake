@@ -11,12 +11,14 @@ run. The scratch reap's fixture sweep knew neither name. Its borrower `find` wal
 Each test has the name of its promise on design/specs/2026-11-27-check-tree-owner/boundary.md. Pure: temp dirs, child
 processes of its own, a fake reaper context; it never reads the real ~/.seat-tmp or the real owner registry."""
 import os
+import select
 import signal
 import subprocess
 import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 RIMFLOW = HERE.parent / "rimflow"
@@ -80,6 +82,22 @@ def wait_for(pred, what):
             return got
         time.sleep(0.2)
     raise RuntimeError("never happened in %d s: %s" % (WAIT_S, what))
+
+
+def read_startup_line(child, timeout):
+    """Read a child's first stdout line within its startup deadline, even if it writes a partial line."""
+    fd = child.stdout.fileno()
+    end = time.monotonic() + timeout
+    line = bytearray()
+    while True:
+        remaining = end - time.monotonic()
+        if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
+            raise subprocess.TimeoutExpired(child.args, timeout)
+        chunk = os.read(fd, 4096)
+        first, newline, _ = chunk.partition(b"\n")
+        line.extend(first)
+        if newline or not chunk:
+            return line.decode(child.stdout.encoding).strip()
 
 
 def start_publisher():
@@ -164,7 +182,7 @@ def t_an_imported_wrong_check_tree_goes_at_exit():
 def t_a_killed_wrong_check_tree_goes_at_the_next_run():
     p = importer("sleep")
     try:
-        raw = p.stdout.readline().strip()
+        raw = read_startup_line(p, WAIT_S)
         tmp = Path(raw) if raw else None
     finally:
         p.kill()
@@ -209,7 +227,7 @@ def t_a_tree_whose_owner_lives_is_kept():
     p = subprocess.Popen([sys.executable, "-c", OWNER], env=ENV, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                          text=True)
     try:
-        raw = p.stdout.readline().strip()
+        raw = read_startup_line(p, WAIT_S)
         tree = Path(raw) if raw else None
         ck(tree is not None and tree.parent == SEAT and tree.is_dir() and p.poll() is None,
            "a-tree-whose-owner-lives-is-kept: the live owner's tree exists (%s)" % tree)
@@ -263,6 +281,34 @@ print(d, os.path.isdir(d), flush=True)
 """ % str(HERE)
 
 
+def t_registry_failure_removes_the_tree():
+    import selftest_own_dirs as O
+
+    blocked = OUTER / "blocked-registry"
+    blocked.write_text("not a directory")
+    with patch.dict(os.environ, SELFTEST_OWN_DIRS_REG=str(blocked)):
+        try:
+            with O.own_dir("failed_registration", dir=str(PUB_TMP)):
+                ck(False, "a failed registration must not yield a tree")
+        except NotADirectoryError:
+            ck(not list(PUB_TMP.glob("selftest_failed_registration_*")),
+               "a failed registration leaves no tree")
+
+
+def t_a_partial_startup_line_times_out():
+    with subprocess.Popen([sys.executable, "-c",
+                           "import os, time; os.write(1, b'partial'); time.sleep(2)"],
+                          stdout=subprocess.PIPE, text=True) as child:
+        try:
+            read_startup_line(child, 0.2)
+        except subprocess.TimeoutExpired:
+            ck(True, "a partial startup line times out")
+        else:
+            ck(False, "a partial startup line must time out")
+        finally:
+            child.kill()
+
+
 def t_a_forked_child_leaves_its_parents_tree():
     p = subprocess.run([sys.executable, "-c", FORKER], env=ENV, capture_output=True, text=True, timeout=WAIT_S)
     parts = p.stdout.split()
@@ -277,7 +323,8 @@ def main() -> int:
         for t in (t_a_terminated_publish_leaves_no_tree, t_a_hangup_publish_leaves_no_tree,
                   t_a_killed_publish_tree_goes_at_the_next_run, t_an_imported_wrong_check_tree_goes_at_exit,
                   t_a_killed_wrong_check_tree_goes_at_the_next_run, t_a_tree_whose_owner_lives_is_kept,
-                  t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree):
+                  t_an_aged_unmarked_check_tree_is_swept, t_a_forked_child_leaves_its_parents_tree,
+                  t_registry_failure_removes_the_tree, t_a_partial_startup_line_times_out):
             try:
                 t()
             except Exception as e:                        # one broken case is a red, never a crash of the rest

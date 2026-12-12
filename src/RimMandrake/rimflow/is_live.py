@@ -18,6 +18,7 @@ detached_helper.py (_alive). Pure reads: it writes nothing and reads only /proc 
 import json
 import os
 import re
+import stat
 from pathlib import Path
 
 LIVE = "LIVE"
@@ -62,10 +63,23 @@ def item_state(item: str, last: dict, items_dir=None) -> str:
         return COULD_NOT_LOOK
     if items_dir is not None:
         d = Path(items_dir)
-        if (d / f"{item}.md").exists():
+        try:
+            (d / f"{item}.md").stat()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return COULD_NOT_LOOK
+        else:
             return LIVE
-        if (d / "closed" / f"{item}.md").is_file():
-            return NOT_LIVE
+        try:
+            closed = (d / "closed" / f"{item}.md").stat()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return COULD_NOT_LOOK
+        else:
+            if stat.S_ISREG(closed.st_mode):
+                return NOT_LIVE
     if item in last:
         return NOT_LIVE if last[item][1] in ENDS else LIVE
     return COULD_NOT_LOOK

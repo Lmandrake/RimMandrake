@@ -110,26 +110,28 @@ def own_dir(tag: str, dir: str | None = None, *, prefix: str | None = None, sign
     (./publish's _on_term) keeps them."""
     reap(tag)
     d = Path(tempfile.mkdtemp(prefix=prefix or f"selftest_{tag}_", dir=dir))
-    ident = {"pid": os.getpid(), "start": proc_start(os.getpid()), "path": str(d), "tag": tag}
-    (d / MARK).write_text(json.dumps(ident))
-    reg = registry() / tag
-    reg.mkdir(parents=True, exist_ok=True)
-    entry = reg / f"{d.name}.json"
-    entry.write_text(json.dumps(ident))
+    owner = os.getpid()
+    entry = None
     saved = {}
-    if signals and threading.current_thread() is threading.main_thread():
-        def unwind(sig, _frame):
-            raise SystemExit(128 + sig)
-        for s in (signal.SIGTERM, signal.SIGHUP):
-            saved[s] = signal.signal(s, unwind)
     try:
+        ident = {"pid": owner, "start": proc_start(owner), "path": str(d), "tag": tag}
+        (d / MARK).write_text(json.dumps(ident))
+        reg = registry() / tag
+        reg.mkdir(parents=True, exist_ok=True)
+        entry = reg / f"{d.name}.json"
+        entry.write_text(json.dumps(ident))
+        if signals and threading.current_thread() is threading.main_thread():
+            def unwind(sig, _frame):
+                raise SystemExit(128 + sig)
+            for s in (signal.SIGTERM, signal.SIGHUP):
+                saved[s] = signal.signal(s, unwind)
         yield str(d)
     finally:
         for s, h in saved.items():
             signal.signal(s, h)
-        if os.getpid() == ident["pid"]:              # a forked child's exit leaves the tree: its parent still uses it
+        if os.getpid() == owner:                     # a forked child's exit leaves the tree: its parent still uses it
             force_rm(d)
-            if not os.path.lexists(d):
+            if entry is not None and not os.path.lexists(d):
                 entry.unlink(missing_ok=True)
 
 
