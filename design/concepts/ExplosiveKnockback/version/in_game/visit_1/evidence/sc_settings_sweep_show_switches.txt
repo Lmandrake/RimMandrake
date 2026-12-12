@@ -1,0 +1,4 @@
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_settings_sweep_show_switches.py at 6e89785dd14d
+INFO journal mark: 189 line(s) before this run
+ACCEPT src/RimMandrake/ExplosiveKnockback/proof/scene_settings_sweep_show_switches.py: FAULT NO_CLEAN_STATION: the station 20,20,100,40 did not come out of the roof area: {'message': None, 'requested': 4000, 'setCount': 3200, 'failedVerify': 0, 'outOfBounds': 800} | done: ['cleaned the station (20, 20, 100, 40)', 'took the roof off the station 20,20,100,40 (0 cell(s) were roofed)']. For a kept run, use scene.py judge.
+[bridge split] 51.7 s wall: load 1.9 / ticks 0.0 / reads 1.0 / other 0.1 / outside calls 48.7 s
