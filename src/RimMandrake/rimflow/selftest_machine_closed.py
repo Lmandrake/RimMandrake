@@ -25,6 +25,7 @@ import selftest_step_three as T3  # noqa: E402  (its import builds the throwaway
 import control as C  # noqa: E402
 import control_settings as S  # noqa: E402
 import detached_helper as DH  # noqa: E402
+import host_work_switch as HWS  # noqa: E402
 import judge_beside as JB  # noqa: E402
 import machine_closed as MC  # noqa: E402
 import maturation_autonomy as MA  # noqa: E402
@@ -77,17 +78,24 @@ def _gemini_steve_only():
     return snap, dict(provider_order="gemini"), "Gemini"
 
 
+def _fresh_reader_steve_only():
+    snap, req, provider = _codex_steve_only()
+    req.update(kind="fresh_reader", needs="offline", read_only=True, fresh_reader=True, blind_judge=True)
+    return snap, req, provider
+
+
 def t_a_closed_machine_takes_no_new_launch():
     """With SteveDesktop closed a request with room there only is refused with the reason; room on Archmagi goes to
-    Archmagi; with the list empty the same requests place as today. Every provider."""
+    Archmagi; with the list empty the same requests place as today. Every provider and class."""
     _clean()
     try:
-        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+        cases = (_claude_steve_only, _codex_steve_only, _gemini_steve_only, _fresh_reader_steve_only)
+        for make in cases:
             snap, req, provider = make()
             before = _route(copy.deepcopy(snap), **req)
             assert (before["provider"], before["machine"]) == (provider, STEVE), (provider, "red before: no closure", before)
         _close()
-        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+        for make in cases:
             snap, req, provider = make()
             got = _route(snap, **req)
             assert got["provider"] is None and got["machine"] is None, (provider, got)
@@ -96,8 +104,11 @@ def t_a_closed_machine_takes_no_new_launch():
         # room on Archmagi: an unpinned offline request goes there, though it prefers SteveDesktop when both are open
         both = _route(T3._snapshot(), model="opus", keep_model=True)
         assert (both["provider"], both["machine"]) == ("Claude", ARCH), both
+        fr_arch = _route(T3._snapshot(), kind="fresh_reader", provider_order="codex", needs="offline",
+                         read_only=True, fresh_reader=True, blind_judge=True)
+        assert (fr_arch["provider"], fr_arch["machine"]) == ("Codex", ARCH), fr_arch
         _open()
-        for make in (_claude_steve_only, _codex_steve_only, _gemini_steve_only):
+        for make in cases:
             snap, req, provider = make()
             got = _route(snap, **req)
             assert (got["provider"], got["machine"]) == (provider, STEVE), (provider, "lifted", got)
@@ -198,18 +209,26 @@ def t_runs_already_live_are_not_touched():
         assert snap == frozen, "the router changed the snapshot it read"
         assert snap["runs"] and snap["runs"][0]["machine"] == STEVE
         db.close()
-        cfg = {"hosts": {STEVE: {}}}
+        cfg_both = {"hosts": {ARCH: {}, STEVE: {}}}
+        cfg_steve = {"hosts": {STEVE: {}}}
         seen = []
 
         def host_first(cfg_, facts, placed, offer):
-            seen.append(sorted(cfg_.get("hosts") or {}))
-            return (STEVE, None) if cfg_.get("hosts") else (None, None)
+            hosts = sorted(cfg_.get("hosts") or {})
+            seen.append(hosts)
+            if STEVE in hosts:
+                return STEVE, None
+            if ARCH in hosts:
+                return ARCH, None
+            return None, None
         with patch.object(R.LD, "host_first", host_first):
-            host, _ = R.workshop_host("claude", cfg, {"hosts": {STEVE: {}}}, {"needs": "offline"})
+            host, _ = R.workshop_host("claude", cfg_both, {"hosts": {ARCH: {}, STEVE: {}}}, {"needs": "offline"})
+            assert host == ARCH and seen[-1] == [ARCH], (host, seen)
+            host, _ = R.workshop_host("claude", cfg_steve, {"hosts": {STEVE: {}}}, {"needs": "offline"})
             assert host is None and seen[-1] == [], (host, seen)
             _open()
-            host, _ = R.workshop_host("claude", cfg, {"hosts": {STEVE: {}}}, {"needs": "offline"})
-            assert host == STEVE and seen[-1] == [STEVE], (host, seen)
+            host, _ = R.workshop_host("claude", cfg_both, {"hosts": {ARCH: {}, STEVE: {}}}, {"needs": "offline"})
+            assert host == STEVE and seen[-1] == sorted([ARCH, STEVE]), (host, seen)
     finally:
         _clean()
 
@@ -238,6 +257,12 @@ def t_closing_and_lifting_are_one_line_commands():
         assert rc == 1 and "REFUSED" in out, "only SteveDesktop closes: " + out
         rc, out = run("open", STEVE)
         assert rc == 1 and "REFUSED" in out and "--said" in out, (rc, out)
+        rc, out = run("open", STEVE, "--per-ruling", "x", "--why", "y")
+        assert rc == 1 and "REFUSED" in out, (rc, out)
+        non_conductor = {"AGENT_SEAT": "BENCH", "RM_ROLE_UNIT": "rm-worker-not-conductor"}
+        with patch.dict(os.environ, non_conductor, clear=False):
+            rc, out = run("open", STEVE, "--per-ruling", HWS.CONDUCTOR_ACT, "--why", "not conductor")
+        assert rc == 1 and "REFUSED" in out and "Conductor window" in out, (rc, out)
         assert STEVE in MC.closed_texts(), "open without authority must leave SteveDesktop closed"
         rc, out = run("open", STEVE, "--said", "the disks are done")
         assert rc == 0 and "OPENED" in out, (rc, out)
@@ -249,6 +274,21 @@ def t_closing_and_lifting_are_one_line_commands():
         db.close()
         assert REASON in acts[0][0] and REASON not in acts[0][1], "the lift keeps the closed row in the act record"
         assert REASON in acts[1][1], "the close wrote its row"
+        # Conductor --per-ruling path: refused outside Conductor window, accepted inside it
+        with patch.dict(os.environ, non_conductor, clear=False):
+            rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS,
+                          "--per-ruling", HWS.CONDUCTOR_ACT, "--why", "not conductor")
+        assert rc == 1 and "REFUSED" in out and "Conductor window" in out, (rc, out)
+        conductor_env = {k: v for k, v in os.environ.items() if k != "RM_ROLE_UNIT"}
+        conductor_env["AGENT_SEAT"] = "BENCH"
+        with patch.dict(os.environ, conductor_env, clear=True):
+            rc, out = run("close", STEVE, "--reason", REASON, "--ends-when", ENDS,
+                          "--per-ruling", HWS.CONDUCTOR_ACT, "--why", "conductor hold")
+            assert rc == 0 and "CLOSED" in out, (rc, out)
+            rc, out = run("show")
+            assert rc == 0 and "the Conductor" in out and HWS.CONDUCTOR_ACT in out and "conductor hold" in out, (rc, out)
+            rc, out = run("open", STEVE, "--per-ruling", HWS.CONDUCTOR_ACT, "--why", "conductor lift")
+            assert rc == 0 and "OPENED" in out, (rc, out)
         # First close on a store with no machine_closed.machines row writes the setting's first row itself
         first_db = DB.with_name("first_close_without_row.db")
         C.init(p=first_db, seed_settings=False)
@@ -293,6 +333,17 @@ def t_a_store_that_cannot_be_read_closes_it():
         snap = T3._snapshot(claude_arch=False)
         refused = _route(snap, model="opus", keep_model=True)
     assert refused["provider"] is None and "COULD NOT LOOK" in refused["why"], refused
+    # A malformed row in the store (missing required reason/ends_when) also reads as COULD NOT LOOK and closes SteveDesktop
+    bad = DB.with_name("corrupt_row.db")
+    if bad.exists():
+        bad.unlink()
+    C.init(p=bad)
+    db = sqlite3.connect(str(bad))
+    db.execute("UPDATE settings SET value = ? WHERE name = ?", ('[{"machine": "SteveDesktop"}]', S.MACHINE_CLOSED))
+    db.commit()
+    db.close()
+    bad_got = MC.closed_texts(p=bad)
+    assert set(bad_got) == {STEVE} and "COULD NOT LOOK" in bad_got[STEVE] and MC.CLOSED_MARK in bad_got[STEVE], bad_got
 
 
 def main():
