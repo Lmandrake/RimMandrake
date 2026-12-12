@@ -11561,3 +11561,31 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2843193d8 -> 33417cadd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 9 left of 2575 matched`: 8 reviewable files + self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (pending publish)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-six-promises (1 file)   Sat Dec 12 12:52:24 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`account_rows`, `machines_of`, `_route_offer`, `codex_idle`, `main`) and `src/RimMandrake/rimflow/selftest_work_router.py`. Verified all 3 concrete cited paths exist and all 6 new promises (`load_only_collection_keeps_published_core_counts`, `waiting_disk_guard_applies_to_all_providers`, `check_loads_probes_only_missing_remote_readings`, `codex_idle_names_reserved_and_ordered_work`, `antigravity_fallback_reads_once_and_keeps_failure_cause`, `collection_shares_one_codex_lane_reading`) match the code and tests. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 56 promises passed`), `boundary_check.py` covered 51 of 51 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `5af3ab584f4`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE composed-live-identity (3 files)   Sat Dec 12 12:52:24 PST 2026
+- files: design/specs/2026-12-12-composed-live-identity/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-composed-live-identity.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_composed_live_identity.py.json
+- result: CLEAN
+- what: Read all three files whole beside `src/RimMandrake/rimflow/committed_compose.py`, `src/RimMandrake/rimflow/judge_beside.py` (`LiveEvidence.identity`), `src/RimMandrake/rimflow/loaded_build.py` (`loaded_host`), `src/RimMandrake/rimflow/selftest_composed_live_identity.py`, and `design/specs/2026-12-12-composed-live-identity/evidence.json`. Verified all 8 concrete paths in `boundary.md`, 2/2 paths in `boundary_pages.d`, and 9/9 paths in `pipeline_tests.d` exist, all 3 promises (`committed_complete_host`, `all_loaded_host_assemblies`, `deploy_freshness_stays_required`) match code and tests, and `evidence.json` matches the stated counts (5,188 files, 35 DLLs, 755,485,237 bytes, 5.80s). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_composed_live_identity.py` passed (`Ran 10 tests in 2.350s OK`, within `seconds: 5`), `boundary_check.py` covered 3 of 3 promises, `tests_name_their_part.py file` read `1 declaration file(s) read, 0 refused`, `code_review_status.py check src/RimMandrake/rimflow/committed_compose.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `5af3ab584f4`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-dispatch-failed-bundle-gap (1 file)   Sat Dec 12 12:52:24 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py
+- result: TEST GAP
+- what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole at `33417cadd4f` beside `design/specs/2026-11-23-list-dispatch/boundary.md` and `src/RimMandrake/rimflow/list_dispatch.py` (`bundle_wait_rows`, `launch_bundle_row`, `router_sends`). Found a Reason 2 test gap under promise `scan-failed-bundle-members-wait`: the promise requires that individual `live` or `left_out` (`host_left_out`) member readings retain their decisions when a bundle lead waits or fails, but `t_scan_failed_bundle_members_wait` only included `bundled` members, so dropping `row.get("decision") == "bundled"` in `bundle_wait_rows` left all checks passing (`PLANTED_FAILS_BEFORE_FIX: 0`). Added member `C` covering local `left_out -> live` (`rc == 1`), remote `left_out -> host_left_out` (`rc == 3`), and pre-existing `live` (`rc == 2` and `router_sends`); verified FAIL on the planted `bundle_wait_rows` fault (`PLANTED_FAILS: 6`, `CAUGHT drop_bundled_guard_in_bundle_wait_rows`) and PASS on real code (`selftest_list_dispatch: PASS (0 fail)`, `boundary_check.py` 92 of 92, `style_door.py --files` GREEN). Landed the test-gap fix as `5af3ab584f43`; upstream `2fc2bd172ea` also modified `selftest_list_dispatch.py` during publish, so it remains unmarked for a read of its new bytes.
+- landed: main 5af3ab584f43 (test-gap fix in `selftest_list_dispatch.py`); main (this log entry)
+- machine: nothing
