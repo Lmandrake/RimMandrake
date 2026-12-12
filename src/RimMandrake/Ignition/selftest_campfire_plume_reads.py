@@ -9,7 +9,7 @@ to see: ordinary fire smoke at a lone campfire's density painted at opacity 0.10
 "wisps" of 0.15, a mid grey (0.47) that over ground of luminance 0.26 stands out by 0.15 * 0.21 = 0.03.
 
 This test runs the shipped kernel (Source/Kernel/*.cs, compiled as is into a scratch probe, so the tree is never edited)
-on the campfire's real emission (Game/Air.cs CampfireSmokePerStep times a vanilla campfire's CompFireOverlay fireSize 1)
+on the smoke collected by Game/Air.cs for a fueled campfire with vanilla CompFireOverlay fireSize 1
 under the scene's ordinary wind (RM_IgnitionFixture_WindScript_TurnNorth: strength 3). It paints each cell by the game's
 law (RM_SmokePaint.Opacity of the ordinary-fire material, then .Wisp, as Game/SmokePaint.cs CellPaint does for a cell of
 one material). It averages over 24 source positions, so the wisp hash's luck decides nothing. It reads how much each
@@ -60,7 +60,7 @@ namespace RimMandrake.Ignition.Probe
     {
         private static int Main(string[] args)
         {
-            double amount = double.Parse(args[0], CultureInfo.InvariantCulture);
+            double size = double.Parse(args[0], CultureInfo.InvariantCulture);
             double strength = double.Parse(args[1], CultureInfo.InvariantCulture);
             int steps = int.Parse(args[2]), origins = int.Parse(args[3]);
             int m = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.OrdinaryFire);
@@ -74,7 +74,17 @@ namespace RimMandrake.Ignition.Probe
                 int ox = 5 + 7 * (o % 6), oz = 5 + 11 * (o / 6);
                 var k = new RM_PlumeKernel();
                 var wind = new WindSample(strength, 0.0);
-                var em = new List<SmokeEmission> { new SmokeEmission(new Cell2(ox, oz), amount, SmokeMaterialKind.OrdinaryFire) };
+                var em = new RM_IgnitionMapComponent().CampfireEmissions(new Cell2(ox, oz), size);
+                if (em.Count != 1)
+                {
+                    Console.WriteLine("FAIL campfire source: expected one emission from a lit campfire, got " + em.Count);
+                    return 1;
+                }
+                if (em[0].Material != SmokeMaterialKind.OrdinaryFire)
+                {
+                    Console.WriteLine("FAIL campfire source: expected ordinary smoke, got " + em[0].Material);
+                    return 1;
+                }
                 for (int s = 0; s < steps; s++) k.Step(s * IgnitionMath.AirStepTicks, wind, em);
                 for (int dx = 1; dx <= 14; dx++)
                     for (int dz = -2; dz <= 2; dz++)
@@ -111,16 +121,71 @@ CSPROJ = """<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <Compile Include="Kernel\\*.cs" />
     <Compile Include="Probe.cs" />
+    <Compile Include="FireSource.cs" />
   </ItemGroup>
 </Project>
 """
 
 
-def campfire_amount() -> float:
-    m = re.search(r"CampfireSmokePerStep\s*=\s*([0-9.]+)", AIR.read_text(encoding="utf-8"))
-    if not m:
-        raise SystemExit("selftest_campfire_plume_reads: UNMEASURED (no CampfireSmokePerStep in %s)" % AIR)
-    return float(m.group(1)) * min(1.5, CAMPFIRE_FIRE_SIZE)
+# Compile the shipped collector with only the game services it calls.
+SOURCE_FIXTURE = r"""
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition
+{
+    internal class RM_IgnitionMapComponent
+    {
+        private readonly Listings map = new Listings();
+        private RM_FireEdgeKernel fireEdge = null;
+        private static Cell2 C2(Cell2 cell) => cell;
+        private static int Idx(Cell2 cell) => 0;
+
+        public List<SmokeEmission> CampfireEmissions(Cell2 cell, double size)
+        {
+            var building = new Thing { Position = cell };
+            building.Components.Add(new CompFireOverlay { Props = new OverlayProps { fireSize = size } });
+            building.Components.Add(new CompRefuelable { HasFuel = true });
+            map.listerThings.Buildings.Add(building);
+            var emissions = new List<SmokeEmission>();
+            CollectFireEmissions(emissions);
+            return emissions;
+        }
+
+        // SHIPPED_SOURCE
+    }
+
+    internal class Listings
+    {
+        public readonly Listings listerThings;
+        public readonly List<Thing> Buildings = new List<Thing>();
+        public Listings() { listerThings = this; }
+        public List<Thing> ThingsOfDef(object def) => new List<Thing>();
+        public List<Thing> ThingsInGroup(ThingRequestGroup group) => Buildings;
+    }
+    internal enum ThingRequestGroup { BuildingArtificial }
+    internal static class ThingDefOf { public static readonly object Fire = new object(); }
+    internal class Thing
+    {
+        public Cell2 Position;
+        public readonly List<object> Components = new List<object>();
+        public T TryGetComp<T>() where T : class => Components.Find(c => c is T) as T;
+    }
+    internal class Fire : Thing { public bool Spawned; public double fireSize; }
+    internal class OverlayProps { public double fireSize; }
+    internal class CompFireOverlay { public OverlayProps Props; }
+    internal class CompRefuelable { public bool HasFuel; }
+    internal class CompPowerTrader { public bool PowerOn; }
+}
+"""
+
+
+def source_fixture(air: str) -> str:
+    constant = re.search(r"^        public const double CampfireSmokePerStep[^;]*;", air, re.M)
+    collector = re.search(r"^        private void CollectFireEmissions\(.*?^        }", air, re.M | re.S)
+    if not constant or not collector:
+        raise ValueError("CampfireSmokePerStep or CollectFireEmissions missing from Air.cs")
+    return SOURCE_FIXTURE.replace("// SHIPPED_SOURCE", constant[0] + "\n" + collector[0])
 
 
 def _wsl_to_win(path: Path) -> str:
@@ -141,17 +206,18 @@ def _stage_root(dotnet: str) -> str | None:
     return str(root)
 
 
-def run_probe(dotnet: str, amount: float) -> tuple[int, str]:
+def run_probe(dotnet: str, fixture: str) -> tuple[int, str]:
     with tempfile.TemporaryDirectory(prefix="ignition-campfire-", dir=_stage_root(dotnet)) as tmp:
         stage = Path(tmp)
         (stage / "Kernel").mkdir()
         for src in KERNEL.glob("*.cs"):
             shutil.copyfile(src, stage / "Kernel" / src.name)
+        (stage / "FireSource.cs").write_text(fixture, encoding="utf-8")
         (stage / "Probe.cs").write_text(PROBE, encoding="utf-8")
         (stage / "Probe.csproj").write_text(CSPROJ, encoding="utf-8")
         arg = _wsl_to_win if dotnet.endswith(".exe") else str
         cmd = [dotnet, "run", "--project", arg(stage / "Probe.csproj"), "-c", "Release", "--",
-               repr(amount), repr(WIND_STRENGTH), str(STEPS), str(ORIGINS)]
+               repr(CAMPFIRE_FIRE_SIZE), repr(WIND_STRENGTH), str(STEPS), str(ORIGINS)]
         env = {**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1",
                "DOTNET_ROLL_FORWARD": os.environ.get("DOTNET_ROLL_FORWARD", "Major"), "DOTNET_NOLOGO": "1"}
         sys.path.insert(0, str(REPO / "src" / "RimMandrake" / "Utils"))
@@ -208,16 +274,24 @@ def main() -> int:
     if dotnet is None:
         print("selftest_campfire_plume_reads: UNMEASURED (no dotnet SDK on this machine)")
         return 2
-    amount = campfire_amount()
-    rc, out = run_probe(dotnet, amount)
+    try:
+        fixture = source_fixture(AIR.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"selftest_campfire_plume_reads: UNMEASURED ({exc})")
+        return 2
+    rc, out = run_probe(dotnet, fixture)
+    failure = next((ln for ln in out.splitlines() if ln.startswith("FAIL campfire source:")), None)
+    if rc == 1 and failure:
+        print(failure)
+        return 1
     line = next((ln for ln in out.splitlines() if ln.startswith("PROBE ")), None)
     if rc != 0 or line is None:
         print(out[-4000:])
         print("selftest_campfire_plume_reads: UNMEASURED (the probe did not run, rc %d)" % rc)
         return 2
     data = json.loads(line[len("PROBE "):])
-    print("campfire emission %.3f per air step, wind strength %.1f, %d steps, %d source positions"
-          % (amount, WIND_STRENGTH, STEPS, ORIGINS))
+    print("campfire fire size %.1f, wind strength %.1f, %d steps, %d source positions"
+          % (CAMPFIRE_FIRE_SIZE, WIND_STRENGTH, STEPS, ORIGINS))
     fails = judge(data["lum"], data["cells"])
     for f in fails:
         print("FAIL  " + f)

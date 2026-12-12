@@ -42,6 +42,18 @@ switch (args[0])
         before.DirtySmokeAt(15, 15);
         if (!map.mapDrawer.Dirty.Contains((17, 0)))
             throw new Exception("A changed sample at x=15 also changes the clipped cloud of x=16 in the next section.");
+        int tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+        for (int z = 7; z <= 9; z++)
+            for (int x = 7; x <= 9; x++)
+            {
+                before.smokeHead[z * map.Size.x + x] = 5f;
+                before.smokeMaterial[z * map.Size.x + x] = tar;
+            }
+        var tarLayer = new SectionLayer_RMSmoke(new Section(map));
+        tarLayer.Regenerate();
+        for (int j = 0; j < 2; j++)
+            if (!tarLayer.HasPaintedSheet("RM_IgnitionSmokeFlow" + j))
+                throw new Exception("Dense tar smoke is missing textured flow sheet " + j + " with visible alpha.");
         break;
     case "room":
     case "paused":
@@ -276,6 +288,10 @@ namespace Verse
         public LayerSubMesh Mesh => subMeshes.Count > 0 ? subMeshes[0].mesh : new LayerSubMesh();
         public int AllVerts { get { int n = 0; foreach (var (_, m) in subMeshes) n += m.verts.Count; return n; } }
         public bool AllFinalized { get { foreach (var (_, m) in subMeshes) if (!m.Finalized && m.verts.Count > 0) return false; return subMeshes.Count > 0; } }
+        public bool HasPaintedSheet(string name) => subMeshes.Exists(entry =>
+            entry.mat.name == name && entry.mat.mainTexture is UnityEngine.Texture2D texture
+            && texture.Pixels != null && Array.Exists(texture.Pixels, c => c.a > 0)
+            && entry.mesh.Finalized && entry.mesh.verts.Count > 0 && entry.mesh.colors.Exists(c => c.a > 0));
         protected SectionLayer(Section section) { this.section = section; }
         protected void ClearSubMeshes(MeshParts parts) => subMeshes.Clear();
         protected LayerSubMesh GetSubMesh(UnityEngine.Material material)
@@ -335,13 +351,14 @@ namespace UnityEngine
     public class Texture2D : Texture
     {
         public Texture2D(int w, int h, TextureFormat format, bool mips) { }
-        public void SetPixels32(Color32[] px) { }
+        public Color32[] Pixels { get; private set; }
+        public void SetPixels32(Color32[] px) => Pixels = px;
         public void Apply(bool mips, bool readOnly) { }
     }
     public enum TextureFormat { RGBA32 }
     public enum TextureWrapMode { Repeat }
     public enum FilterMode { Bilinear }
-    public struct Color32 { public Color32(byte r, byte g, byte b, byte a) { } }
+    public struct Color32 { public readonly byte a; public Color32(byte r, byte g, byte b, byte a) { this.a = a; } }
     public struct Vector2
     {
         public float x, y;
