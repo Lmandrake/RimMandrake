@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797049229.0692177,
+ "last_act_at": 1797053659.194864,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 956,
+ "rev": 957,
  "schema": 1,
- "sent_at": 1797049491.1036444,
- "sent_at_utc": "2026-12-12T04:24:51Z",
+ "sent_at": 1797053992.0985432,
+ "sent_at_utc": "2026-12-12T05:39:52Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -838,6 +838,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000957",
+   "at_pacific": "2026-12-11 09:34:19 PM PST",
+   "date": "2026-12-12",
+   "layer": "control",
+   "said": "Yes hold the walk for me. I'm almost home.",
+   "scope": "game:a",
+   "until": null,
+   "why": "the user's walk"
+  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
