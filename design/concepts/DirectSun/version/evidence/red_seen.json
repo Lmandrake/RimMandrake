@@ -143,15 +143,15 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_TREE_CROWNS": {
-  "at": "2026-12-12T09:53:45Z",
+  "at": "2026-12-12T10:02:31Z",
   "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
   "file": "src/RimMandrake/Utils/selftest_tree_crowns.py",
   "last": "1 check(s) failed",
-  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs\n@@ -477,7 +477,7 @@\n         public static bool treeCanopyShadeEnabled = true;\n         public static float canopyShadeStrength = 1f;\n         public static bool shadeOverlayButton = true;\n-        public static bool canopyGroundTint = true;\n+        public static bool canopyGroundTint = false;\n         // RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE: the greatbole's crown shadow drawn as a soft disc.\n         public static bool renderedCrownShadows = true;\n         public static bool sunPathingEnabled = true;\n",
+  "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n@@ -634,7 +634,7 @@\n \n         /// <summary>Crown radius = factor \u00d7 drawn size / 2. INVENTED default (the crown covers most of the sprite's\n         /// width, less trunk and gaps).</summary>\n-        public const float RadiusFactorDefault = 0.8f;\n+        public const float RadiusFactorDefault = 0.5f;\n \n         /// <summary>Crown height = factor \u00d7 drawn size; also the trunk strip's height (today's 0.5).</summary>\n         public const float HeightFactorDefault = 0.5f;\n",
   "patch_files": [
-   "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs"
+   "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs"
   ],
-  "patch_sha": "efe451eeeaea709b",
+  "patch_sha": "49224bed96b0ffb1",
   "rc": 1,
   "test_blob": "d021fdda8d90518ce4e354f3849d72ed095194e2"
  }
