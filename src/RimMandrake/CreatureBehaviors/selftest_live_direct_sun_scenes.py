@@ -103,6 +103,15 @@ class Fake:
         ex = 1.0 - sh
         if c in s.sand and c not in s.paved and s.on('sandGlareEnabled'): ex = max(ex, 0.3)
         return dict(x=x, z=z, shade=sh, cause=cause, canopy=can, exposure=ex)
+    def hediffs(s, i):
+        c = s.pos.get(i, (0, 0))
+        hs = []
+        if s.ticks >= 5000 and s.biome == 'Desert' and s.pawn_offset(i) > 25.0:
+            hs.append({'def': 'Heatstroke', 'severity': 0.25})
+        if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved and i not in s.goggles and s.cell(c)['exposure'] > 0.6:
+            hs.append({'def': 'RM_GlareBlind', 'severity': 0.2})
+        return hs
+
     def pawn_offset(s, pid):
         if not (s.on('sunHeatEnabled') and s.on('shadeGridEnabled')): return 0.0
         import math
@@ -138,7 +147,10 @@ class Fake:
             for r in reads:
                 of, path = str(r.get('of') or ''), str(r.get('path') or '')
                 if 'stellar' in path: out.append({'state': 'ok', 'v': 0})
-                elif path == 'AmbientTemperature':
+                elif path == 'maps.Count': out.append({'state': 'ok', 'v': 2 if s.tile is not None else 1})
+                elif path.startswith('maps[') and path.endswith('tile.tileId'):
+                    out.append({'state': 'ok', 'v': s.tile if (path.startswith('maps[1]') and s.tile is not None) else 0})
+                elif path == 'ambientTemp' and of.startswith('thing:'):
                     pid = of.split(':', 1)[1]
                     base = -15.0 if s.biome == 'IceSheet' else 32.0
                     out.append({'state': 'ok', 'v': base + s.pawn_offset(pid)})
@@ -148,6 +160,10 @@ class Fake:
                     out.append({'state': 'ok', 'v': 18 * 3600000 + 5})
             return {'success': True, 'values': out}
         if tool == 'jawa/world_tile_export': return {'success': True, 'path': csvp}
+        if tool == 'jawa/map_drop':
+            had = 2 if s.tile is not None else 1
+            s.tile = None
+            return {'success': True, 'mapCountBefore': had, 'mapCountAfter': had - 1}
         if tool == 'jawa/world_tile_map_generate':
             s.tile = kw['tile']; s.biome = kw.get('biome', 'Desert'); s.weather = 'Clear'
             s.roof.clear(); s.mroof_thick.clear(); s.mroof_thin.clear(); s.tents.clear(); s.walls.clear()
@@ -217,6 +233,9 @@ class Fake:
             return {'success': True}
         if tool == 'jawa/set_draft':
             (s.drafted.add if kw['drafted'] else s.drafted.discard)(kw['pawnId']); return {'success': True}
+        if tool == 'jawa/pawn_get':
+            i = kw['pawn']
+            return {'success': True, 'pawns': [{'thingId': i, 'hediffs': s.hediffs(i)}]}
         if tool == 'jawa/pawn_census':
             ids = (kw.get('ids') or '').split(',')
             hot = s.elev() > 10 and s.biome != 'IceSheet'
@@ -224,14 +243,8 @@ class Fake:
             for i in ids:
                 if not i: continue
                 c = s.pos.get(i, (0, 0))
-                hs = []
-                if s.ticks >= 5000 and s.biome == 'Desert' and s.pawn_offset(i) > 25.0:
-                    hs.append({'def': 'Heatstroke', 'severity': 0.25})
-                if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved and i not in s.goggles and s.cell(c)['exposure'] > 0.6:
-                    hs.append({'def': 'RM_GlareBlind', 'severity': 0.2})
                 pawns.append({'id': i, 'x': c[0], 'z': c[1],
-                              'job': 'RM_ShadeDash' if hot and s.on('shadeHopEnabled') else 'Wander',
-                              'health': {'hediffs': hs}})
+                              'job': 'RM_ShadeDash' if hot and s.on('shadeHopEnabled') else 'Wander'})
             return {'success': True, 'pawns': pawns}
         if tool == 'jawa/order_pawn':
             pid = kw['pawnId']; (x0, z0), (x1, z1) = s.pos[pid], (kw['x'], kw['z'])

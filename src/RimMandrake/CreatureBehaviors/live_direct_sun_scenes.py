@@ -231,9 +231,37 @@ def tile_in_band(s, band, avoid=()):
     return best[1], best[2]
 
 
+def map_tiles(s):
+    """-> [(index, tile)] of every map of the game, in index order (Map.Index is the place in Find.Maps)."""
+    r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps.Count"}]))
+    v = (r.get("values") or [{}])[0]
+    need(v.get("state") == "ok", "cannot count the maps: %s" % json.dumps(r)[:200])
+    n = int(num(v.get("v")))
+    if n <= 0:
+        return []
+    r = call(s, "jawa/read_paths", reads=json.dumps(
+        [{"of": "game", "path": "maps[%d].info.parent.tile.tileId" % i} for i in range(n)]))
+    vs = r.get("values") or []
+    need(len(vs) == n and all(x.get("state") == "ok" for x in vs), "cannot read the maps' tiles: %s" % json.dumps(r)[:200])
+    return [(i, int(num(x.get("v")))) for i, x in enumerate(vs)]
+
+
+def drop_maps(s, keep_first=True, tile=None):
+    """Drops the test maps an earlier scene or step left (jawa/map_drop): every map but the first (the quicktest home),
+    or only the maps on `tile`. A map left on a tile is handed back by the next generate on that tile with its staging
+    still standing (DirectSun visit 1, Steve2 2026-12-11: four sites read a shade tent and a roof of an earlier scene)."""
+    for i, t in reversed(map_tiles(s)):
+        if (tile is None and keep_first and i == 0) or (tile is not None and t != tile):
+            continue
+        r = call(s, "jawa/map_drop", mapIndex=i, notifyPlayer=False)
+        need(r.get("success") and r.get("mapCountAfter") == r.get("mapCountBefore", 0) - 1,
+             "jawa/map_drop of map %d (tile %d) did not take: %s" % (i, t, json.dumps(r)[:200]))
+
+
 def map_at(s, band, biome, hilliness="Flat", avoid=()):
-    """Generates a test map of `biome` on a tile whose E lies in band and makes it current. -> map_info."""
+    """Generates a fresh test map of `biome` on a tile whose E lies in band and makes it current. -> map_info."""
     tile, _ = tile_in_band(s, band, avoid)
+    drop_maps(s, tile=tile)
     w = call(s, "jawa/world_tile_set", tiles=str(tile), biome=biome, hilliness=hilliness)
     call(s, "jawa/world_commit")
     g = call(s, "jawa/world_tile_map_generate", tile=tile, sizeX=MAP_SIZE, sizeZ=MAP_SIZE, biome=biome)
@@ -866,17 +894,20 @@ if Suite is not None:
     # ---- shared helpers for the remaining DirectSun 0.1.0 scenes ----
 
     def felt_temp(s, pid):
-        """Pawn's AmbientTemperature (the felt temperature vanilla's Heatstroke reads, RM_SunHeatPatches)."""
-        r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "pawn:%s" % pid, "path": "AmbientTemperature"}]))
+        """Pawn's AmbientTemperature (the felt temperature vanilla's Heatstroke reads, RM_SunHeatPatches), through the
+        bridge's reviewed reader `ambientTemp` on thing:<id> (a `pawn:` target and the bare property are refused:
+        DirectSun visit 1, Steve2 2026-12-11)."""
+        r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "thing:%s" % pid, "path": "ambientTemp"}]))
         vals = r.get("values") or []
         return num(vals[0].get("v")) if vals and vals[0].get("state") == "ok" else None
 
     def hediff_sev(s, pid, def_name):
-        """Severity of `def_name` on `pid` (0.0 when the pawn is found and does not carry it, None if unreadable)."""
-        r = call(s, "jawa/pawn_census", ids=pid, limit=5)
+        """Severity of `def_name` on `pid` (0.0 when the pawn is found and does not carry it, None if unreadable).
+        jawa/pawn_get lists a pawn's hediffs; jawa/pawn_census carries none (DirectSun visit 1, Steve2 2026-12-11)."""
+        r = call(s, "jawa/pawn_get", pawn=pid)
         for p in r.get("pawns") or []:
-            if (p.get("id") or p.get("thingId")) == pid or p.get("x") is not None:
-                hs = (p.get("health") or {}).get("hediffs")
+            if p.get("thingId") in (pid, "Thing_" + pid):
+                hs = p.get("hediffs")
                 if not isinstance(hs, list):
                     return None
                 for h in hs:
@@ -1785,6 +1816,14 @@ def main(argv=None):
     rc, failed = 0, False
     with FastSession(strict=False, focus=False) as s:
         for n in names:
+            try:
+                drop_maps(s)    # each scene starts with only the quicktest home map
+            except Exception as e:  # noqa: BLE001  the judge's own ExpectationFailed, whichever module made it
+                if not _is_expectation(e):
+                    raise
+                print("UNMEASURED %s/start: the earlier test maps could not be dropped: %s" % (n, e), flush=True)
+                rc = 2
+                continue
             t = TestContext(s)
             base = log_base(s) if hasattr(A, "log_seq") else None
             chains[n](t)
