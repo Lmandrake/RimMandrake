@@ -682,7 +682,7 @@ def t_tweak_starts_no_blind_read():
     cs_old = "namespace RimMandrake.Example {\n    public static class RateCalc {\n        public static int Value() { return 2; }\n    }\n}\n"
     cs_new = "namespace RimMandrake.Example {\n    public static class RateCalc {\n        public static int Value() { return 3; }\n    }\n}\n"
 
-    for kind in ("def", "cs"):
+    for kind in ("def", "cs", "offline_failure"):
         with fixture() as (root, base):
             put(root, cs_path, cs_old)
             put(root, dll_path, "DLL-V1")
@@ -690,7 +690,9 @@ def t_tweak_starts_no_blind_read():
             tbl = json.loads((root / TABLE).read_text(encoding="utf-8"))
             tbl["tests"]["RATE_CS"] = {"kind": "offline", "reads": [cs_path], "file": TEST, "command": "python3 " + TEST}
             put(root, TABLE, tbl)
-            base = commit(root, "add csharp fixture", cs_path, dll_path, hash_path, TABLE)
+            if kind == "offline_failure":
+                put(root, TEST, f"from pathlib import Path\nassert '<rate>2</rate>' in Path({DEF!r}).read_text(), 'candidate rate rejected'\n")
+            base = commit(root, "add csharp fixture", cs_path, dll_path, hash_path, TABLE, TEST)
             git(root, "branch", "-M", "main")
             remote = root / ".git" / "origin.git"
             git(root, "init", "-q", "--bare", str(remote))
@@ -701,7 +703,7 @@ def t_tweak_starts_no_blind_read():
             db = str(root / ".git" / "control.db")
             C.init(db)
             S.set_values({"mod_pipeline.advancing": [MOD]}, "fixture advancing list", p=db)
-            if kind == "def":
+            if kind != "cs":
                 put(root, DEF, (root / DEF).read_text().replace(">2<", ">3<"))
                 edited = [DEF]
             else:
@@ -730,8 +732,14 @@ def t_tweak_starts_no_blind_read():
                     patch.object(T, "review", side_effect=AssertionError("Tweak must not call review")), \
                     patch.object(T, "pick_reader", side_effect=AssertionError("Tweak must not call pick_reader")), \
                     patch.object(T, "provider_read", side_effect=AssertionError("Tweak must not call provider_read")):
-                T.run(root, args)
+                if kind == "offline_failure":
+                    refuses(lambda: T.run(root, args), "RATE did not pass offline (exit 1: AssertionError: candidate rate rejected)")
+                else:
+                    T.run(root, args)
 
+            if kind == "offline_failure":
+                assert git(remote, "rev-parse", "refs/heads/main") == base
+                continue
             git(root, "fetch", "-q", "origin", "main")
             head = git(root, "rev-parse", "origin/main")
             recs = [p for p in T.changes(root, base, head) if p.startswith(f"{CONCEPT}/version/tweaks/") and p.endswith(".json")]
@@ -782,6 +790,7 @@ def mutants():
         (t_reader_respects_the_account_plan, patch.object(T, "pick_reader", pick_ignoring_plan)),
         (t_closed_readers_are_named_with_reasons, patch.object(T, "pick_reader", pick_without_reasons)),
         (t_tweak_starts_no_blind_read, patch.object(T, "unread_csharp_paths", lambda _paths: [])),
+        (t_tweak_starts_no_blind_read, patch.object(T, "proof_runs", return_value={})),
     ):
         with plant:
             try:
