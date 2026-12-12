@@ -8,9 +8,9 @@
        Patches/LiquidTypes/RM_FluidSurfaceLooks.xml). -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Oil</defName>
-    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <coats>true</coats>
+    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLING_HOT_TUB: bathes over a sunk geyser (owner by card 2026-11-12) -->
     <bathGroup>Oil</bathGroup>
     <bathCost>
@@ -62,9 +62,9 @@
        Settings ("Liquids that can fill a cut"). -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Blood</defName>
-    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <coats>true</coats>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLING_HOT_TUB: bathes over a sunk geyser (owner by card 2026-11-12) -->
     <bathGroup>Blood</bathGroup>
     <bathCost>
@@ -188,9 +188,9 @@
 
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_IcyWater</defName>
-    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <washesCoat>true</washesCoat>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>icy water</label>
     <cold>true</cold>
     <floodTerrain>RM_Fill_IcyWater_Trace</floodTerrain>
