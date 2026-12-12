@@ -72,7 +72,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "can-fail: the door slider's percent reaches the kernel as permille (x 10)");
                 Assert(Regex.IsMatch(sync, @"prm\.SheetCapDl = [^;]*RM_SheetSettings\.sheetCapCm \* DlPerCm\b[^;]*;"),
                     "can-fail: the sheet cap's centimetres reach the kernel as decilitres (x DlPerCm)");
-                Assert(Regex.IsMatch(sync, @"prm\.RetentionDl = [^;]*RM_SheetSettings\.retentionCm \* DlPerCm\b[^;]*;"),
+                Assert(Regex.IsMatch(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")),
+                        @"RetentionFromSettings\(\) => [^;]*RM_SheetSettings\.retentionCm \* DlPerCm\b[^;]*;")
+                    && Regex.IsMatch(sync, @"prm\.RetentionDl = RetentionFromSettings\(\);"),
                     "can-fail: retention's centimetres reach the kernel as decilitres (x DlPerCm)");
                 Assert(DlPerCm == 200, "1 cm over a square is 200 dL (" + DlPerCm + ")");
             });

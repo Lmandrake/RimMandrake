@@ -52,9 +52,15 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(sync.Length > 0, "SyncParams found");
                 foreach (var (field, setting) in new[] {
                     ("CropKillPulses", "cropDrownPulses"), ("SheetCapDl", "sheetCapCm"), ("MaxWetCells", "maxWetSquares"),
-                    ("RetentionDl", "retentionCm"), ("SweepsPerPulse", "sweepsPerPulse"), ("DoorLeakPermille", "doorLeakPercent") })
+                    ("SweepsPerPulse", "sweepsPerPulse"), ("DoorLeakPermille", "doorLeakPercent") })
                     Assert(Regex.IsMatch(sync, @"prm\." + field + @" = [^;]*RM_SheetSettings\." + setting + @"\b[^;]*;"),
                         "can-fail: prm." + field + " is set from RM_SheetSettings." + setting + " every sync");
+                // retention reaches the kernel through the one helper the sync and the readers share (RetentionFromSettings)
+                Assert(Regex.IsMatch(sync, @"prm\.RetentionDl = RetentionFromSettings\(\);"),
+                    "can-fail: prm.RetentionDl is set from RetentionFromSettings() every sync");
+                Assert(Regex.IsMatch(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")),
+                        @"RetentionFromSettings\(\) => [^;]*RM_SheetSettings\.retentionCm\b[^;]*;"),
+                    "can-fail: RetentionFromSettings reads RM_SheetSettings.retentionCm");
                 string spills = Body(Src(System.IO.Path.Combine("Sheet", "RM_SheetSettings.cs")), "public static bool SpillsFrom(");
                 foreach (var (src, flag) in new[] { ("Pump", "spillFromPumps"), ("Rain", "spillFromRain"), ("Flood", "spillFromFloods"),
                     ("FillIn", "spillFromFillIn"), ("Gravity", "spillFromGravity") })
