@@ -1114,6 +1114,9 @@ def planned_list_owed(root, mod, tests, last, new):
         if tiers is None:
             tiers, lists = tier_lister({}), mod_list_relation(root, mod)
         ref, why = tiers(tier) if tier else (None, "the check and its row name no tier")
+        if ref is None and tier:
+            _game, ref, said = home_refused_tier(tier, r.get("active_mods"), tiers)
+            why = "%s%s" % (why, said)
         if ref is None:
             out[t] = "the new mod list cannot be read: %s" % why
             continue

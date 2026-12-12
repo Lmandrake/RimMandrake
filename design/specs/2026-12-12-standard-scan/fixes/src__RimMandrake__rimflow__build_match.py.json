@@ -1,0 +1,14 @@
+{
+  "findings": {
+    "stale-walk-missing-relation-counts": {
+      "verdict": "not_worth_it",
+      "why": "needs src/RimMandrake/rimflow/selftest_rerun_relation.py: its t_walk_not_the_source_is_one_deploy explicitly expects a row with an empty relation to count, and t_stale_walk_folder_still_reads_the_source_change expects the missing sc_d relation to count. Honest regression t_stale_walk_requires_relation in selftest_build_match.py reproduced 3 false-positive counts; the proposed guard turned all 3 green with untouched/current controls green (118 selftest checks), but made these 2 pipeline behaviour tests red (2 of 250). The brief limits edits to build_match.py, its own selftest, boundary and record, so the attempted guard and regression were removed. Leaving it costs one false-positive count per same-hash row with a missing source relation while deploy is owed; live frequency unmeasured."
+    },
+    "homed-composed-stamp-corrupts-biomes": {
+      "verdict": "fixed",
+      "sha": "98bf7b6c5fda968925a80eda00fcc6dd510d6a4d",
+      "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_nested_walk_does_not_stamp",
+      "evidence": "Before fix: 3 FAIL (nested stamp and lock created, stale hash reused, composed hash changed). After fix: 0 of 113 checks failed and 29/29 mutants caught; top-level stamp reuse still walks zero files."
+    }
+  }
+}

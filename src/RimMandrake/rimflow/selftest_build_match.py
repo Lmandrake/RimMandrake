@@ -932,6 +932,27 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_planned_list_uses_other_install():
+    def tiers(t):
+        return None, "home install lacks target"
+    tiers.others = lambda t: [("ArchSmall", ["core", "target"], None)]
+    row = {"mod_sha": "old", "tier": "small", "active_mods": ["core", "target"],
+           "mod_hash": "hash", "game_build": "game"}
+    tests = [("check", {"tier": "small"})]
+    with patch.object(B.RR, "Git") as git, patch.object(B, "tier_lister", return_value=tiers):
+        git.return_value.rev.return_value = "old"
+        git.return_value.changed.return_value = ["small_list.json"]
+        owed = B.planned_list_owed("unused", "Mod", tests, {"check": row}, "new")
+        check(owed == {}, "planned list accepts the matching other install: %s" % owed)
+        walk = dict(row)
+        check(B.judge_row("check", tests[0][1], row, walk, tiers)[0],
+              "visit and planned list agree when the home tier is refused")
+        tiers.others = lambda t: [("ArchSmall", None, "also missing")]
+        owed = B.planned_list_owed("unused", "Mod", tests, {"check": row}, "new")
+        check("check" in owed and "also missing" in owed["check"],
+              "a tier refused by every install still owes the row and says why: %s" % owed)
+
+
 def t_nested_walk_does_not_stamp():
     """A homed member's forecast must not add files to the enclosing composed build."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -1031,6 +1052,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_planned_list_uses_other_install()
         t_nested_walk_does_not_stamp()
         io_checks(tmp)
         compare_checks()
