@@ -1,0 +1,2 @@
+land.sh -m lands the bytes in the working tree on top of the tip of origin/main without a merge, so a tick act on a stale clone (sync REFUSED, then the act goes on) overwrites a newer stage move with no error. A caller that lands a record from a stale clone passes LAND_EXPECT (maturation_autonomy.land_base) so land.sh refuses when origin changed the path.
+item: RIMMANDRAKE_RUN_LOSS_TRIAL_C_LOSE_RESULTS_IN_SCRATCH
