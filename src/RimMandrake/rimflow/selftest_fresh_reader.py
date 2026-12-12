@@ -49,20 +49,24 @@ def t_existing_reader_checks_still_work():
     import shlex
     import contextlib
     import io
+    from unittest.mock import patch
     assert it["effect"].startswith("cmd:"), it["effect"]
     words = shlex.split(it["effect"][len("cmd:"):])
     assert words[1:3] == ["src/RimMandrake/rimflow/fresh_reader.py", "holds"], words
-    real, seen = f.holds, []
-    try:
-        f.holds = lambda sha, paths, **kw: seen.append((sha, paths)) or 0
-        with contextlib.redirect_stderr(io.StringIO()):
-            rc = f.main(words[2:])
-    except SystemExit as e:
-        rc = "the parser refused the check's words (exit %s)" % e.code
-    finally:
-        f.holds = real
-    assert rc == 0 and seen == [(SHA, [PATH])], "the check does not run holds on the fix's sha and files: %s %s" % (
-        rc, seen)
+    # Exercise both routes without consulting this checkout's live sealed-read store.
+    for sealed in (False, True):
+        seen = []
+        with patch.object(f, "holds", lambda sha, paths: seen.append((sha, paths)) or 0), \
+                patch.object(f, "current_completed", return_value=sealed) as completed, \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                rc = f.main(words[2:])
+            except SystemExit as e:
+                rc = "the parser refused the check's words (exit %s)" % e.code
+        completed.assert_called_once_with(f.REPO, PATH)
+        expected = [] if sealed else [(SHA, [PATH])]
+        assert rc == 0 and seen == expected, "wrong historic check route (sealed=%s): %s %s" % (sealed, rc, seen)
+
 
 
 def t_the_lane_offers_the_reader_ticket():
