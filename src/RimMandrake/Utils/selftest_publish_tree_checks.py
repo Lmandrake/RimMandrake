@@ -192,7 +192,9 @@ if "flakemsg" in pipe.FAULTS:  # as selftest_lease.py prints a red: "FAIL <case>
           if first else "ok the case")
     sys.exit(1 if first else 0)
 for f in pipe.FAULTS:
-    if f not in ("crash", "silent"):
+    if f.startswith("refused"):  # as a guard prints its red (tests_name_their_part.py): "REFUSED  <row>  <reason>"
+        print("REFUSED  rows/%s.json inputs: 'src/x/*.xml' names a whole folder" % f)
+    elif f not in ("crash", "silent"):
         print("FAIL %s fault (run %d)" % (f, 100000 + os.getpid()))
 print("ok the rest")
 if "crash" in pipe.FAULTS:
@@ -245,6 +247,17 @@ def door_base_cases(tmp):
           and "old fault" in out and "0 green, 1 PRE-EXISTING red" in out,
           "a test red the same way on origin/main before the change: named PRE-EXISTING with the base sha, not refused "
           "(%r)" % (err or out)[-240:])
+    # RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_EIGHT: tests_name_their_part.py prints REFUSED, not
+    # FAIL; red on origin/main 7325780dff, the door read "no FAIL line" and refused every publish, a certificate rerun's too
+    work, base = pipe_repo(tmp, "refusedpre", ["refused"], ["refused"])
+    err, out = pcall(work, ch)
+    check(err is None and "PRE-EXISTING" in out and "rows/refused.json" in out,
+          "a guard's REFUSED line red the same way on origin/main: PRE-EXISTING, not refused (%r)" % (err or out)[-240:])
+    work, base = pipe_repo(tmp, "refusednew", ["refused"], ["refused", "refused_b"])
+    err, out = pcall(work, ch)
+    check(bool(err) and "rows/refused_b.json" in err.split("new in this change:")[-1]
+          and "rows/refused.json" not in err.split("new in this change:")[-1],
+          "a guard's new REFUSED line beside the old one: refused, naming only the new line (%r)" % err)
     work, base = pipe_repo(tmp, "broke", [], ["old"])
     err, out = pcall(work, ch)
     check(bool(err) and "selftest_pipe.py" in err and "green on origin/main %s" % base[:10] in err,

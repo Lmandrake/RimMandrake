@@ -677,7 +677,9 @@ def t_tip_check_alarm_carries_a_reason_without_fail_lines():
     ok(TC.red_text("FAIL a is bad\nok b\n") == "FAIL a is bad", "FAIL lines are the reason, as before: %r"
        % TC.red_text("FAIL a is bad\n"))
     why = TC.red_text("tests name their part: 510 read\nREFUSED  x.json T_A inputs: 'src/*' names a whole tree\n\n")
-    ok(why.startswith("no FAIL line") and "REFUSED  x.json T_A" in why, "a REFUSED line is the reason: %r" % why)
+    ok(why.startswith("REFUSED  x.json T_A"), "a REFUSED line is the reason, read as a red line: %r" % why)
+    why = TC.red_text("checked 4 files\nTraceback (most recent call last):\nValueError: x\n")
+    ok(why.startswith("no FAIL line") and "ValueError: x" in why, "a crash with no red line ends the reason: %r" % why)
     ok(TC.red_text("") == "no FAIL line; no output", "an empty output says so: %r" % TC.red_text(""))
     fresh_root()
     origin, clone = tip_fixture()

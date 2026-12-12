@@ -329,7 +329,8 @@ def main(argv=None):
             print("FAIL %s: %s" % (os.path.relpath(ROW, ROOT), rel))
             continue
         print("FAIL a check reads %s, which no `inputs` glob of %s names: a change to it would not run this "
-              "test at ./publish. REPAIR: add a glob for it to that row's inputs." % (rel, os.path.relpath(ROW, ROOT)))
+              "test at ./publish. REPAIR: add \"%s\" to that row's inputs (the file itself or a family glob `dir/name*`; "
+              "a whole-folder glob is refused by tests_name_their_part.py)." % (rel, os.path.relpath(ROW, ROOT), rel))
     fails += ["unwatched %s" % r for r in unguarded]
     if len(rows) < MIN_READ:
         print("COULD NOT LOOK: read only %d source patterns (the reader broke; at least %d expected)" % (len(rows), MIN_READ))

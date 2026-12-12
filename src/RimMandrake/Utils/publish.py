@@ -2372,8 +2372,10 @@ def door_base(top, rev="HEAD"):
     return sha, None
 
 
+# REFUSED: a guard's red line (tests_name_their_part.py); without it a red already on origin/main read "no FAIL line"
+# and the door refused every publish (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_EIGHT, 2026-12-12).
 FAIL_RX = re.compile(
-    r"\s*(FAIL|RED|BROKEN|STALE|NEW(?=\s)|UNREADABLE(?=:|\s)|COULD NOT LOOK(?=:|\s)"
+    r"\s*(FAIL|RED|BROKEN|STALE|NEW(?=\s)|UNREADABLE(?=:|\s)|COULD NOT LOOK(?=:|\s)|REFUSED(?=\s)"
     r"|RETIRED (?:NAME|THING)(?=\s)|REMNANT(?=\s)|ROLE(?=\s)|PROBLEM(?=\s)|ERA TEXT(?=\s))"
 )
 # Selftests put inline reasons after a separator or in a diagnostic parenthesis. A colon can be part of a prose name.
