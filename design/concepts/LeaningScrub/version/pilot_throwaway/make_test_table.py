@@ -38,10 +38,15 @@ T = {}
 SCENE_READS = {
     "sc_route_observer": [LS + "/route_observer.py", LS + "/selftest_route_observer.py"],
     "sc_economy_observer": [LS + "/economy_fixture.py"],
-    "sc_scent": [LS + "/check_scent.py"],
-    "sc_rollbug": [LS + "/check_rollbug.py", LS + "/check_scent.py"],
-    "sc_ruins": [LS + "/check_injections.py"],
-    "sc_camps": [LS + "/check_injections.py"],
+    "sc_scent": [LS + "/check_scent.py", LS + "/Source/RM_TheLean.cs",
+                 LS + "/Source/Kernel/RM_LeanKernel.cs", LS + "/Source/RM_LeaningScrubMod.cs"],
+    "sc_rollbug": [LS + "/check_rollbug.py", LS + "/check_scent.py", LS + "/Source/RM_ScrubDens.cs",
+                   LS + "/Defs/JobDefs/RM_ScrubDens.xml", LS + "/Source/RM_LeaningScrubMod.cs"],
+    "sc_ruins": [LS + "/check_injections.py", LS + "/Source/RM_ScrubInjections.cs",
+                 LS + "/Defs/MapGeneration/RM_ScrubInjections_GenStep.xml"],
+    "sc_camps": [LS + "/check_injections.py", LS + "/Source/RM_ScrubInjections.cs",
+                 LS + "/Defs/MapGeneration/RM_ScrubInjections_GenStep.xml",
+                 "src/RimUtinni/UtinniPatches/Patches/RM_ScrubInjections_ScavengerClans.xml"],
 }
 
 # ---- built offline tests (all exist today; each is run below) ----
@@ -138,7 +143,8 @@ for sid, sc in SCENES.items():
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
                   reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" else "bridge: %s %s" % (f, entry),
-                  why_game=why, why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
+                  why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
+                  why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
                   new=False, defs=[], symbols=[], mods=["mandrake.rm.leaningscrub"])
 
@@ -220,7 +226,7 @@ def previous_run(t):
 def run_offline(t):
     kept = previous_run(t)
     if kept is not None:
-        return kept
+        return dict(kept, reused=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     log = RUNS / offline_log_name(t)
     build = input_build(t)
@@ -240,7 +246,7 @@ def run_offline(t):
 for t in T.values():
     if t["kind"] == "offline" and (not t.get("entry") or t["entry_exists"]):
         t["runs_today"] = run_offline(t)
-        print("ran", t["id"], t["runs_today"]["result"], t["runs_today"]["seconds"], "s", flush=True)
+        print("kept" if t["runs_today"].get("reused") else "ran", t["id"], t["runs_today"]["result"], t["runs_today"]["seconds"], "s", flush=True)
     elif t.get("entry"):
         t["runs_today"] = {"ran": False, "entry_exists": t["entry_exists"],
                            "why": ("entry present; a scene is run at its stage" if t["entry_exists"] else
