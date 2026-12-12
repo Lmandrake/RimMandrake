@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_home_walk_tap_native.py compiles this standalone harness.
 // Offline harness: compile the shipped kernel and the exact observation wrapper.
 using System;
 using System.Collections.Generic;

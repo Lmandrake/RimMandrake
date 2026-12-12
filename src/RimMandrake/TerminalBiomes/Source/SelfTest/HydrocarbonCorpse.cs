@@ -1,3 +1,4 @@
+// deliberately NOT in this pure-kernel csproj: this standalone test needs Harmony and game assemblies.
 using System;
 using System.Collections.Generic;
 using HarmonyLib;

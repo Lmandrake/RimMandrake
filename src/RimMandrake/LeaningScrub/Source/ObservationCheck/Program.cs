@@ -1,3 +1,4 @@
+// deliberately NOT in the shipping csproj; selftest_observer_readonly.py compiles this standalone program.
 // Inspect the actual shipped callbacks without executing a Unity player.
 using System;
 using System.Collections.Generic;
