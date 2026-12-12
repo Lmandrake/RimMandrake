@@ -44,6 +44,7 @@ namespace RimMandrake.LeaningScrub
         static RM_RegrowingHarvest()
         {
             Apply();
+            RM_DrippingStartupObservation.RecordStartup();
         }
 
         // Called at startup and whenever the Mod Settings are written.

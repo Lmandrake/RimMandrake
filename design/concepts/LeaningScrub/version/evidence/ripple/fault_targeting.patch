@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs
+@@ -5,7 +5,7 @@
+  {
+   public static bool KeepTarget(bool engineAllows,bool active,bool playerAction,bool ownHediff,bool psychologicallyInvisible)
+   {
+-   return engineAllows && !(active && playerAction && ownHediff && psychologicallyInvisible);
++   return engineAllows;
+   }
+  }
+ }

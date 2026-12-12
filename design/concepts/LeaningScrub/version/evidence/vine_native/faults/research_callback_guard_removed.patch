@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs b/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs
+--- a/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs
++++ b/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs
+@@ -278,7 +278,7 @@
+   public static void ResearchBefore(out Before __state)
+   {__state=default(Before);try{var p=Find.ResearchManager.GetProject();__state=C==null||p==null?null:new Before{Id=p.defName,Value=Find.ResearchManager.GetProgress(p),Natural=Natural};}catch(Exception observationError){RecordFault(observationError);}}
+   public static void ResearchAfter(float amount,Pawn researcher,Before __state)
+-  {try{if(__state!=null&&C!=null&&Watched(researcher)){var p=DefDatabase<ResearchProjectDef>.GetNamed(__state.Id);C.Event("native_research","actor",researcher.ThingID,"natural",__state.Natural,"project",p.defName,"amount",amount,"before",__state.Value,"after",Find.ResearchManager.GetProgress(p),"finished",p.IsFinished,"job",researcher.CurJobDef?.defName,"job_id",researcher.CurJob?.loadID.ToString());}}catch(Exception observationError){RecordFault(observationError);}}
++  {if(__state!=null&&C!=null&&Watched(researcher)){var p=DefDatabase<ResearchProjectDef>.GetNamed(__state.Id);C.Event("native_research","actor",researcher.ThingID,"natural",__state.Natural,"project",p.defName,"amount",amount,"before",__state.Value,"after",Find.ResearchManager.GetProgress(p),"finished",p.IsFinished,"job",researcher.CurJobDef?.defName,"job_id",researcher.CurJob?.loadID.ToString());}}
+   public static void UseBefore(CompUsable __instance,Pawn p,out Before __state)
+   {__state=default(Before);try{if(C!=null&&Watched(p)&&Watched(__instance.parent))__state=new Before{Id=__instance.parent.ThingID,Target=p.ThingID,Capture=C.Core.Id,Natural=Natural&&worker==p,Value=new Dictionary<string,object>{{"item",ThingFact(__instance.parent)},{"health",ThingFact(p)},{"job",p.CurJobDef?.defName},{"job_id",p.CurJob?.loadID.ToString()}}};}catch(Exception observationError){RecordFault(observationError);}}
+   public static void UseAfter(CompUsable __instance,Pawn p,Before __state)

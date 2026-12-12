@@ -1,0 +1,15 @@
+1.6.4871 
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.14
+ 
+1.7.5028 
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.24
+ 
+native Ripple API worst=0 unresolved signatures limit=0 cases=2

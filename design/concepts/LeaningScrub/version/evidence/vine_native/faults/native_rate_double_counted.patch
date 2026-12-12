@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs
+@@ -12,7 +12,7 @@
+   {
+    Factor(factor);double result=original*factor;
+    if(float.IsNaN(original)||float.IsInfinity(original)||original<0||double.IsNaN(result)||double.IsInfinity(result)||result>float.MaxValue)throw new OverflowException("native growth rate overflow");
+-   return (float)result;
++   return (float)(result + original);
+   }
+   public static int Loss(int original,double factor)
+   {

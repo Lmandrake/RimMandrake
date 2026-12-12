@@ -1,0 +1,21 @@
+diff --git a/src/RimMandrake/LeaningScrub/vine_crown_owner.py b/src/RimMandrake/LeaningScrub/vine_crown_owner.py
+--- a/src/RimMandrake/LeaningScrub/vine_crown_owner.py
++++ b/src/RimMandrake/LeaningScrub/vine_crown_owner.py
+@@ -24,7 +24,7 @@
+    if 'crown' not in plant:continue
+    c=plant['crown'];members=c['members']
+    if {p['id'] for p in members}!=expected:bad.append('original Crown actors changed')
+-   held=sum(p['member'] and (p['resident'] or p['heading']) for p in members)
++   held=sum(p['member'] and p['resident'] for p in members)
+    if held>c['cap']:bad.append('native residents plus in-transit candidates exceed the loaded cap')
+    b=next((p for p in members if p['id']==busy),None)
+    if b is None:bad.append('original busy candidate missing')
+@@ -36,7 +36,7 @@
+  if not sends:bad.append('no actual original Crown send was accepted')
+  for e in sends:
+   old=e['before']['plant'];c=old['crown'];actor=next((p for p in c['members'] if p['id']==e['actor']),None)
+-  held=sum(p['member'] and (p['resident'] or p['heading']) for p in c['members'])
++  held=sum(p['member'] and p['resident'] for p in c['members'])
+   if e.get('natural') is not True or e['actor'] not in expected or e['actor']==busy or actor is None or actor.get('idle') is not True or held>=c['cap']:bad.append('Crown send bypassed the actual native idle/cap gate')
+   if e.get('job')!='Goto' or e.get('after',{}).get('grounded') is not False:bad.append('Crown send did not actually launch its original actor')
+   target=e.get('target')

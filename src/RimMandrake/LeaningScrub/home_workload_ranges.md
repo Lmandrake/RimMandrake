@@ -85,7 +85,7 @@ Offline commands (no bridge calls):
 - `python3 src/RimMandrake/LeaningScrub/selftest_home_wind_range.py`
 - `python3 src/RimMandrake/LeaningScrub/selftest_home_walk_tap.py`
 - `python3 src/RimMandrake/LeaningScrub/selftest_home_walk_tap_native.py`
-- `python3 src/RimMandrake/LeaningScrub/selftest_home_observer_api.py`
+- `python3 src/RimMandrake/LeaningScrub/selftest_observer_packaging.py`
 
 A mechanical Walking or island result is CAPTURED until the existing fresh
 judge reads the scene. Native tail draws are actual production draws. Neither

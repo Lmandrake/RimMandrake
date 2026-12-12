@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/LeaningScrub/vine_rooms_range.py b/src/RimMandrake/LeaningScrub/vine_rooms_range.py
+--- a/src/RimMandrake/LeaningScrub/vine_rooms_range.py
++++ b/src/RimMandrake/LeaningScrub/vine_rooms_range.py
+@@ -62,7 +62,7 @@
+     need(numeric(body) and body>0,'native body size unread')
+     if not enabled or block is None:return 'free'
+     need(numeric(free) and numeric(block) and 0<=free<=block,'loaded native thresholds unread')
+-    return 'blocked' if body>block else 'thread' if body>free else 'free'
++    return 'blocked' if body>=block else 'thread' if body>free else 'free'
+ 
+ 
+ def contact_faults(row):

@@ -117,6 +117,12 @@
     <Compile Include="Kernel\RM_PyreKernel.cs" />
     <Compile Include="Kernel\RM_InjectionKernel.cs" />
     <Compile Include="RM_Ripple.cs" />
+    <Compile Include="Kernel\RM_RippleTargetingKernel.cs" />
+    <Compile Include="RM_RippleTargeting.cs" />
+    <Compile Include="RM_RippleObservation.cs" />
+    <Compile Include="RM_VineFormsObservation.cs" />
+    <Compile Include="RM_NativeProgressScope.cs" />
+    <Compile Include="Kernel\RM_ProgressScopeKernel.cs" />
     <Compile Include="RM_CallingPyre.cs" />
     <Compile Include="RM_ScrubInjections.cs" />
     <Compile Include="Kernel\RM_StallHuntKernel.cs" />
