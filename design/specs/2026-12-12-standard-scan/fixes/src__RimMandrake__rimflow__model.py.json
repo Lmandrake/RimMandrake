@@ -16,6 +16,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_append_honors_environment_ledger",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "true-reading-close-mutates-before-refusal": {
+      "verdict": "fixed",
+      "sha": "c4a69b3d5e6d57508abd2451fa1dcb7273f7ce5e",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_refused_true_reading_close_preserves_deaths",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {

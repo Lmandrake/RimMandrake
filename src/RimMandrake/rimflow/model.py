@@ -2810,14 +2810,12 @@ def _fold_close_gate(ev, item):
     `cmd_close` refuses first; this is for the writer that lacks that code (KNOWN_RESULTS_BUILD_MEASURED_DEPENDENCIES,
     closed from a clone behind the gate). His word on the event lifts a fail, as on the cli; his own words or the
     Conductor's act (his_or_conductor) also lift `unchecked`."""
-    if _guard_holds(ev, item):
-        raise TransitionError("%s: close at %s has not earned done: %s" % (item.id, str(ev["sha"])[:12], guard_why(item)))
-    if str(ev["ts"]) < CLOSE_FOLD_FROM or ev.get("noCode"):
+    if str(ev["ts"]) < CLOSE_FOLD_FROM:
         return
-    said = _owner_word(ev)
-    word = his_or_conductor(ev)
-    found = [why for k, why in run_refusals(item, ev["sha"]) if not (k == "fail" and said)
-             and not (k == "unchecked" and (word or ev.get("uncheckedLifted")))]
+    found = [why for k, why in close_refusals(item, ev["sha"], bool(ev.get("noCode")),
+                                            owner=_owner_word(ev), word=his_or_conductor(ev))
+             if not (k == "unchecked" and ev.get("uncheckedLifted"))
+             and not (k == "guard" and str(ev["ts"]) < GUARD_GATE_FROM)]
     if found:
         raise TransitionError("%s: close at %s has not earned done: %s" % (item.id, str(ev["sha"])[:12], "; ".join(found)))
 

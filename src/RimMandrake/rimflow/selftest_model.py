@@ -1495,6 +1495,26 @@ def t_refused_true_reading_close_preserves_deaths():
         assert model.guard_owed(it), refusal
 
 
+def t_close_fold_uses_the_same_refusals_as_the_cli():
+    for kind in ("fail", "owed"):
+        it = model.Item("CLOSE_GATE_SHARED_1", 0)
+        it.state, it.built_sha = "built", "abc1234"
+        it.runs.append(model.Run(it.id, 1, "test", "fail" if kind == "fail" else "pass",
+                                 "test", "abc1234", "2026-12-12T00:00:00Z", 1, level="L0"))
+        if kind == "owed":
+            it.criteria = [{"id": "A1", "level": "L1", "text": "scene"}]
+            it.outstanding = ["A1"]
+        close = ev(seat="BUILD", event="close", id=it.id, sha="abc1234", noCode="records only" if kind == "fail" else False,
+                   ts="2026-12-12T00:00:00Z")
+        assert model.close_refusals(it, "abc1234", bool(close["noCode"]))[0][0] == kind
+        refuses(lambda: model._fold_close_gate(close, it), "earned", kind)
+    # Recorded lifts excuse only the missing pass; historical closes retain the old contract.
+    it.runs, it.criteria, it.outstanding = [], [], []
+    model._fold_close_gate(dict(close, uncheckedLifted=True), it)
+    model._fold_close_gate(dict(close, ts="2026-08-20T00:00:00Z"), it)
+    model._fold_close_gate(dict(close, ownerSaid="close this item"), it)
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":
