@@ -304,11 +304,14 @@ def tell_owed(row, rep, now=None, log_path=None, runner=subprocess.run):
     """-> the lines of what was told or could not be: one line per slow step of this run, and one per disk step that
     reads FAIL and was not FAIL when last told. A line is marked told only when it reached a log."""
     told, said = _load_told(), []
-    todo = []
+    pending = told.pop("pending_slow", {})
     for step, v, limit in slow_steps(row):
-        todo.append(("slow:%s:%s" % (row["unit"], step),
-                     "%s on %s: its %s took %.1f s, more than %.1f s (%.1f times the trial page's worst for a %s)."
-                     % (row["unit"], row["disk"], step, v, limit, SLOW_FACTOR, row["kind"])))
+        key = "slow:%s:%s" % (row["unit"], step)
+        if key not in told:
+            pending[key] = (
+                "%s on %s: its %s took %.1f s, more than %.1f s (%.1f times the trial page's worst for a %s)."
+                % (row["unit"], row["disk"], step, v, limit, SLOW_FACTOR, row["kind"]))
+    todo = list(pending.items())
     for kind, m, ratio in failing(rep):
         key = "fail:%s:%s" % (kind, m)
         if key not in told:
@@ -327,6 +330,9 @@ def tell_owed(row, rep, now=None, log_path=None, runner=subprocess.run):
         said.append(("TOLD " if ok else "") + (where if not ok else "%s -> %s" % (text, where)))
         if ok:
             told[key] = where
+            pending.pop(key, None)
+    if pending:
+        told["pending_slow"] = pending
     try:
         os.makedirs(os.path.dirname(_told_path()) or ".", exist_ok=True)
         with open(_told_path(), "w", encoding="utf-8") as f:

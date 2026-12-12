@@ -15,6 +15,7 @@ import sys
 import tempfile
 import types
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
@@ -216,12 +217,41 @@ def t_the_line_reaches_the_conductor_log_from_this_host(fx):
     check(ok3 and "RUN SPEED: here" in fx.log.read_text() and len(sent) == n + 1, w + "a host with the log folder appends there and sends nothing")
 
 
+def t_a_slow_step_stays_owed_after_failed_ssh(fx):
+    w = "a-slow-step-stays-owed-after-failed-ssh: "
+    sent, runner = _tell_fixture(fx)
+    slow = {"unit": "slow-run", "kind": "helper", "disk": "large", "clone_s": 60.0}
+    next_row = {"unit": "next-run", "kind": "helper", "disk": "large", "clone_s": 10.0}
+    rep = RS.report([slow, next_row])
+
+    def offline(*args, **kwargs):
+        return types.SimpleNamespace(returncode=255, stderr="no route")
+
+    said = RS.tell_owed(slow, rep, log_path=str(fx.log), runner=offline)
+    check(any("NOT TOLD" in line and "no route" in line for line in said), w + "the SSH failure is reported")
+    RS.tell_owed(next_row, rep, log_path=str(fx.log), runner=runner)
+    check(len(sent) == 1 and "slow-run" in sent[0][1] and "clone_s" in sent[0][1],
+          w + "the next run delivers the original slow-clone alert")
+    RS.tell_owed(next_row, rep, log_path=str(fx.log), runner=runner)
+    check(len(sent) == 1, w + "successful delivery clears the pending alert")
+
+
 def t_a_run_end_writes_its_row(fx):
     w = "a-run-end-writes-its-row: "
     fx.log.parent.mkdir()
-    line = DH._run_speed_step(fx.rec("u1", fx.B), 1.0)
-    check(line.startswith("run speed row written") and len(RS.read_rows()) == 1, w + "the return step writes the row: %s" % line)
-    check("_run_speed_step(rec, now)" in inspect.getsource(DH.return_clone), w + "return_clone calls it")
+    root = fx.rows.parent / "dispatcher"
+    rec = fx.rec("u1", fx.B, item="u1", seat="BENCH")
+    Path(rec["clone"]).mkdir()
+    DH.write_record(rec, root)
+    with patch.object(DH, "pool_roots", return_value=[fx.B / "runs"]), patch.object(
+            DH, "clone_return_handoff", return_value=None), patch.object(
+            DH, "conductor_log_path", return_value=str(fx.log)):
+        rc, line = DH.return_clone(
+            "u1", now=2.0, root=root, publish_ledger=False, log_path=str(fx.log),
+            runner=lambda *a, **k: types.SimpleNamespace(returncode=0),
+            evictor=lambda *a: (None, None), busy=lambda clone: False, scan=lambda *a, **k: ([], None))
+    check(rc == 0 and DH.read_record("u1", root).get("returned") == 2.0, w + "the clone return completes")
+    check([row["unit"] for row in RS.read_rows()] == ["u1"], w + "the return writes exactly one row for its unit: %s" % line)
     saved = RS.make_row
     RS.make_row = lambda *a, **k: 1 / 0
     try:
@@ -237,7 +267,8 @@ def main():
     tests = (t_a_row_reads_its_disk_from_the_clone_path, t_a_value_not_measured_is_written_unmeasured,
              t_a_row_sums_the_publishes_of_its_run, t_a_run_has_one_row, t_the_report_compares_the_disks_by_kind,
              t_too_few_rows_read_undecided, t_a_failing_kind_tells_the_conductor_once, t_a_slow_disk_step_tells_the_conductor,
-             t_the_line_reaches_the_conductor_log_from_this_host, t_a_run_end_writes_its_row)
+             t_the_line_reaches_the_conductor_log_from_this_host, t_a_slow_step_stays_owed_after_failed_ssh,
+             t_a_run_end_writes_its_row)
     for t in tests:
         with tempfile.TemporaryDirectory(prefix="selftest_run_speed_") as td:
             fx = Fixture(td)
