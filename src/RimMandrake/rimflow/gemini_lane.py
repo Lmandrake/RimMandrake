@@ -131,11 +131,13 @@ def augur_snapshot_path():
     return Path.home() / "ClaudeWork" / "augur" / "live" / "snapshot.json"
 
 
-# budget: danger=a Gemini level that no longer describes the pool: work goes to a pool that burned past its line after
-# budget: the reading; evidence=2026-12-06..11 (design/RimMandrake/gemini_level_reading_diagnosis_2026-12-11.md): Augur's
-# budget: meter measures each 600 s, its gap reached 1299 s (p90 912 s), and the old 900 s limit (augur_snapshot
-# budget: DEFAULT_MAX_AGE_S) read STALE in 81 of 8380 minutes; the fastest fall of the weekly pool inside 45 min was 3
-# budget: points. Ends no work by itself: past it the level is STALE (could not look), never 0, and its reset stays known.
+# budget: danger=a Gemini level that no longer describes the pool, so new work goes to a pool that burned past its line
+# budget: after the reading; evidence=design/RimMandrake/gemini_level_reading_diagnosis_2026-12-11.md: Augur's meter
+# budget: measures each 600 s, and the old 900 s limit (augur_snapshot.DEFAULT_MAX_AGE_S) read STALE in 81 of 8380
+# budget: minutes; the fastest fall of the weekly level inside 2700 s was 3.0 points;
+# budget: longest=1299s (the longest gap between two measurements, agy_level_census.py, 2026-12-06..11);
+# budget: stays=a freshness tolerance that ends no live work: past it the level is STALE (no new Gemini job is sent,
+# budget: never 0) and its reset stays known; ten times the gap would act on a level hours old
 AGY_READING_MAX_AGE_S = 2700
 HISTORY_NAME = "agy_readings.jsonl"     # one line per new reading of a pool: the plan's Gemini burn rate reads it
 # budget: danger=a history file that grows with no bound; evidence=about 150 readings a pool a day at about 200 bytes is
