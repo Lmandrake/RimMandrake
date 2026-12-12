@@ -69,8 +69,8 @@ ESTIMATE_COUNT_PCT = 50.0
 # (WARM_EVERY) and polls every 15 minutes, so each dormant account reads ESTIMATE for up to 45 minutes of an hour
 # with nothing wrong. Counted at half, that took one run slot each time: on 2026-12-11 the cap fell 3 -> 2 at 11:00 PM
 # (steven) and again at 11:40 PM (lukas) while three mods read slots_full and a game stood free.
-# budget: danger=points that another machine spent since the reading are counted (in 75 minutes: a few points of an
-# account's week, read again every pass); ends no work: only sizes the concurrent slot cap
+# In 75 minutes another machine can spend only a few points of an account's week, and each pass reads the count again.
+# budget: danger=points that another machine spent since the reading are counted; ends no work: only sizes concurrent slot cap
 ESTIMATE_FRESH_MIN = 75.0
 # An estimate older than this counts nothing (longer than one 8-hour vault-token life plus a missed warm).
 # budget: danger=a figure unread for days counted as supply; ends no work: only leaves an account out of the pool
