@@ -461,6 +461,10 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
     chk(lambda: sent.count(iid) == 1 and row["decision"] == "close_refused", "the close is sent and refused (%s)" % row)
     chk(lambda: not [n for n in needs if iid in n], "a guard-owed refusal rings no Needs Conductor line (%d)" % len(needs))
     chk(lambda: "list_dispatch" in row["why"], "the row says the lane's run takes the repair: %s" % row["why"][-160:])
+    again = L.tick(apply=True, publish=False, root=X["root"], fx=fx)["items"][iid]
+    chk(lambda: again.get("close_repair") == row.get("close_repair") and bool(again.get("close_repair"))
+        and again["why"] == row["why"] and sent.count(iid) == 1,
+        "an unchanged beat keeps the same-run repair and list_dispatch explanation without resending close")
     cli("note", iid, "--text", "the run works on the guard", "--why", "selftest")
     L.tick(apply=True, publish=False, root=X["root"], fx=fx)
     chk(lambda: sent.count(iid) == 2 and not [n for n in needs if iid in n],

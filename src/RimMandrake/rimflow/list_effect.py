@@ -767,6 +767,8 @@ def _tick(apply, publish, root, fx, now, d):
         ref = s.get("refused") or {}
         if ref.get("fp") == fp:
             put("close_refused", ref.get("why") or "refused")
+            if ref.get("close_repair"):
+                row["close_repair"] = ref["close_repair"]
             ring_once(iid, s, row, fx, do_need, now)       # a ring that a live run held back
             continue
         try:
@@ -825,6 +827,7 @@ def _tick(apply, publish, root, fx, now, d):
                           "close-fix fallback only if the closing run has already ended without closing, and rings the "
                           "Conductor only if that run ends without it"
                           % (why, " (%s)" % repair_tail if repair_tail else ""))
+            s["refused"].update(why=row["why"], close_repair=repair_msg)
             continue
         s["ring"] = {"key": [eff, it.state, refusal_cause(why)], "evidence": epath,
                      "text": "%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends "
