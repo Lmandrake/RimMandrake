@@ -1,12 +1,18 @@
 {
   "test": "src/RimMandrake/rimflow/selftest_ledger_landing.py",
-  "seconds": 6.0,
+  "seconds": 15.0,
   "inputs": [
     "src/RimMandrake/rimflow/ledger_landing.py",
     "src/RimMandrake/rimflow/selftest_ledger_landing_recorded.jsonl",
     "src/RimMandrake/rimflow/cli.py",
     "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/role_clones.py",
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/ruling_fast.py",
     "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/seat_sync.py",
+    "src/RimMandrake/Utils/scene.py",
     "design/specs/2026-11-22-ledger-write-lands-its-shard/boundary.md"
   ]
 }

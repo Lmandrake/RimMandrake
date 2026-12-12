@@ -1094,7 +1094,7 @@ def land_ledger(top, named, msg, *, priority=False):
     def one(attempt):
         """One try, under the push lock: fetch, replay the lines, push. -> ("landed"|"held", sha), ("race", None) or
         ("route", None) when the ordinary route must take it."""
-        if run(top, "fetch", "-q", REMOTE, check=False).returncode or not ref_exists(top, track):
+        if _fetch(top, check=False).returncode or not ref_exists(top, track):
             return "route", None
         up = out(top, "rev-parse", track)
         base = run(top, "merge-base", "HEAD", up, check=False).stdout.strip()
@@ -1139,7 +1139,7 @@ def land_ledger(top, named, msg, *, priority=False):
             before_push(attempt)
         with judge_file_publication(named):
             r = run(top, "push", "-q", REMOTE, "%s:%s" % (tip, dest), check=False)
-        run(top, "fetch", "-q", REMOTE, check=False)
+        _fetch(top, check=False)
         if not r.returncode or (ref_exists(top, track) and is_ancestor(top, tip, track)):
             return "landed", tip
         err = (r.stderr or r.stdout).strip()
@@ -1156,7 +1156,7 @@ def land_ledger(top, named, msg, *, priority=False):
         with (push_lock(priority=True) if priority else push_lock()):
             how, sha = one(attempt)
         if how in ("landed", "held"):
-            _level_if_free(top)                          # outside the push lock: a sync is this clone's business
+            _level_if_free(top, landed_sha=sha)          # outside the push lock: a sync is this clone's business
             return sha
         if how == "route":
             return None
@@ -1166,9 +1166,41 @@ def land_ledger(top, named, msg, *, priority=False):
         time.sleep(min(0.5 * (attempt + 1), RACE_PAUSE_MAX_S))
 
 
-def _level_if_free(top):
+def _replay_unlanded_after_ledger(top, track, sync_out):
+    """When seat_sync refused because `main` holds unlanded local commits, replay those local commits onto `track`
+    by plumbing and move `main` via `_move_branch` (never pushing them and never rebuilding DLLs). -> None when moved,
+    else the plain cause string for LANDED, CLONE NOT MOVED."""
+    import seat_sync
+    cause = next((ln.strip() for ln in reversed(sync_out.splitlines()) if ln.strip()), "seat_sync refused")
+    gd = out(top, "rev-parse", "--absolute-git-dir")
+    for marker in ("rebase-merge", "rebase-apply", "MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD"):
+        if os.path.exists(os.path.join(gd, marker)):
+            return cause
+    branch = run(top, "symbolic-ref", "-q", "--short", "HEAD", check=False).stdout.strip()
+    if branch != BRANCH or not ref_exists(top, track):
+        return cause
+    up = out(top, "rev-parse", track)
+    head = out(top, "rev-parse", "HEAD")
+    if is_ancestor(top, head, up):
+        return cause
+    try:
+        tip, rebuilt = replay(top, up, head, say=lambda *_: None)
+        if rebuilt:
+            return "local commit has a DLL conflict with %s (%s); %s" % (track, ", ".join(sorted(rebuilt)), cause)
+        if tip != head:
+            _move_branch(
+                top, head, tip,
+                moved_msg="HEAD moved from %s to %%s while levelling after ledger landing" % head[:12])
+        return None
+    except (Refuse, seat_sync.Refused, OSError, subprocess.SubprocessError) as e:
+        return "%s: %s" % (type(e).__name__, e)
+
+
+def _level_if_free(top, landed_sha=None):
     """After land_ledger: move this clone onto origin/main as ./sync does, unless a publish holds the clone (it moves the
-    branch itself). What cannot move stays as it is; the next publish or ./sync carries it. Never a refusal."""
+    branch itself). When `main` holds unlanded local commits, replay them onto origin/main in place (never pushing them)
+    so the landed ledger lines sit in HEAD's ancestry and the writer's shard stays clean. What cannot move stays as it is
+    and prints LANDED, CLONE NOT MOVED with its cause. Never a refusal."""
     import seat_sync
     fd = os.open(lock_path(top), os.O_CREAT | os.O_RDWR, 0o644)
     try:
@@ -1177,8 +1209,19 @@ def _level_if_free(top):
         os.close(fd)
         return
     try:
-        with contextlib.redirect_stdout(io.StringIO()):
-            seat_sync.main(["--repo", top, "--no-fetch"])
+        _, track, _ = target_ref(top)
+        if landed_sha and (not ref_exists(top, track) or not is_ancestor(top, landed_sha, track)):
+            _fetch(top, check=False)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = seat_sync.main(["--repo", top, "--no-fetch"])
+        if rc == 0:
+            if landed_sha and (not ref_exists(top, track) or not is_ancestor(top, landed_sha, track)):
+                print("LANDED, CLONE NOT MOVED: %s does not yet hold %s" % (track, landed_sha[:12]))
+            return
+        reason = _replay_unlanded_after_ledger(top, track, buf.getvalue().strip())
+        if reason:
+            print("LANDED, CLONE NOT MOVED: %s" % reason)
     except Exception as e:  # noqa: BLE001  the landing is done
         print("LANDED, CLONE NOT MOVED: %s: %s" % (type(e).__name__, e))
     finally:
