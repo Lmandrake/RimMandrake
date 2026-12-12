@@ -88,6 +88,8 @@ def main():
         ok(r["m"] == "MEASURED" and abs(r["v"] - 150) < 1.5, "ops_reading_names_old_code: %r" % (r,))
         said = (r.get("x") or {}).get("said", "")
         ok("runs old code" in said and p[:12] in said, "ops_reading_names_old_code: said %r" % said)
+        lag_text = "%.0f min" % lag["min"]
+        ok(lag_text in said, "ops_reading_names_old_code: expected %r in %r" % (lag_text, said))
         u = OW.runner_code_lag_reading(now, repo=repo, root=os.path.join(tmp, "none"))["testing.runner_code_lag_min"]
         ok(u["m"] == "UNMEASURED", "ops_reading_names_old_code: no pointer reads UNMEASURED, not 0: %r" % (u,))
 
@@ -98,9 +100,16 @@ def main():
         ok(len(rule) == 1, "ops_rule_rings_past_the_line: one rule for testing.runner_code_lag_min")
         if rule:
             rr = rule[0]
-            ok(rr.get("alarm") is True and rr.get("op") == ">" and isinstance(rr.get("value"), (int, float))
-               and rr.get("tag") != "SEAT_CLONE_DIRT" and rr.get("title_field") == "said",
-               "ops_rule_rings_past_the_line: %r" % ({k: rr.get(k) for k in ("op", "value", "alarm", "tag", "name")},))
+            threshold = rr.get("value")
+            ok(OW.is_num(threshold) and rr.get("title_field") == "said",
+               "ops_rule_rings_past_the_line: expected a numeric threshold and the reading's title: %r" % rr)
+            if OW.is_num(threshold):
+                key = "testing.runner_code_lag_min"
+                aid = "RUNNER_RUNS_OLD_CODE:" + key
+                at_line = OW.target_state({key: dict(r, v=threshold)}, rules)
+                over_line = OW.target_state({key: dict(r, v=threshold + 1)}, rules)
+                ok(at_line == {aid: False}, "ops_rule_rings_past_the_line: at threshold: %r" % at_line)
+                ok(over_line == {aid: True}, "ops_rule_rings_past_the_line: above threshold: %r" % over_line)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("FAILED: %d" % len(FAILS) if FAILS else "ALL PASS")
