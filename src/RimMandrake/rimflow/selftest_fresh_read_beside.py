@@ -1157,6 +1157,18 @@ class ReaderTests(unittest.TestCase):
                                  lambda _: ("new-reader", {check: {"decision": "PASS"}}))
             self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
 
+    def test_a_homed_mods_files_read_as_that_mod(self):
+        # A mod built inside other mods' folders (design/concepts/<Mod>/code_home.json) owns the files of its homes: a
+        # fresh read of DirectSun's fix in src/RimMandrake/CreatureBehaviors was refused as game work of a mod named
+        # "CreatureBehaviors", which is no pipeline mod (2026-12-12, fix 482cd6b3dc). Read on this repo's own homes.
+        f = self.module._mod_of_rel
+        self.assertEqual(f("src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py"), "DirectSun")
+        self.assertEqual(f("src/RimMandrake/CreatureBehaviors/Source/RM_AirHeat.cs"), "DirectSun")
+        self.assertEqual(f("src/RimMandrake/SolarMirrors/Source/Anything.cs"), "DirectSun")
+        self.assertEqual(f("src/RimMandrake/WreckedMachines/range_scenes.py"), "WreckedMachines")
+        self.assertEqual(f("src/RimMandrake/Pits/Source/Pit.cs"), "Pits")
+        self.assertIsNone(f("src/RimMandrake/Utils/range_live.py"))
+
     def test_an_ordered_fix_passes_the_mod_off_and_none_does_not(self):
         # 2026-12-05: the owner ordered the FlowWorks humanlike guard landed while `pipe off FlowWorks` (ct_000395)
         # stood; the fresh read of 8c74c497b50e was refused "OFF by pipe" (check_stops). Item
@@ -1574,6 +1586,7 @@ def main():
         t_every_codex_call_carries_a_name_in_words_for_the_fleet_page(),
         ReaderTests("test_check_stops_and_completed_normalize_dot_slash_and_abs_paths"),
         t_an_ordered_fix_passes_the_mod_off_and_none_does_not(),
+        ReaderTests("test_a_homed_mods_files_read_as_that_mod"),
         ReaderTests("test_an_ordered_fix_passes_broad_stops_and_none_does_not"),
         t_an_ordered_read_carries_its_order_into_the_repair_session(),
         ReaderTests("test_mod_concept_checks_receive_version_inputs_in_packet"),

@@ -61,10 +61,25 @@ def clean_rel(path, root=None):
     return rel
 
 
+def _homed_mod(rel):
+    """-> the mod whose design/concepts/<Mod>/code_home.json names a home folder that holds `rel`, or None. A mod built
+    inside other mods' folders owns its homes' files for a fresh read: DirectSun's fix in src/RimMandrake/CreatureBehaviors
+    read as a mod named "CreatureBehaviors", no pipeline mod, and the one-mod rule refused it (2026-12-12, 482cd6b3dc)."""
+    root = Path(__file__).resolve().parents[3]
+    for page in sorted(root.glob("design/concepts/*/code_home.json")):
+        try:
+            homes = json.loads(page.read_text(encoding="utf-8")).get("homes") or []
+        except (OSError, ValueError, AttributeError):
+            continue
+        if any(rel.startswith(str(h.get("folder") or "\0").rstrip("/") + "/") for h in homes if isinstance(h, dict)):
+            return page.parent.name
+    return None
+
+
 def _mod_of_rel(rel):
     import code_review_status
 
-    mod = code_review_status.mod_of(rel)
+    mod = code_review_status.mod_of(rel) or _homed_mod(rel)
     if mod:
         return mod
     parts = rel.split("/")
