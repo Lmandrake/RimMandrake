@@ -11125,3 +11125,22 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. Verified `code_review_status.py check` covers 21 of 21 promises (`CLEAN`) and `selftest_tweak.py --mutants` passed. Found Reason 2 test gaps under promise `art_record_and_foreign_offline_check_travel_with_art` in `t_art_record_and_foreign_offline_check_travel_with_art`: overwriting `record` with `{"type":"purge","mod":"src/RimMandrake/Other"}` tripped the rewrite check before reaching the other-mod or non-install operation checks, and no foreign live check was tested, so dropping `(e.get("type") != "ruling" and e.get("mod") != RR.mod_root(mod))`, `e.get("type") not in ("variant", "live", "ruling")`, or `spec.get("kind") != "offline"` in `tweak.py` all left the test passing. Added separate checks for appending a valid install record, `refuse_pipeline` admission of art event logs, rewritten record, appended other-mod record, appended non-install `purge` record, and foreign `live_minimal` check refusal. Confirmed FAIL on all four planted faults in `tweak.py` and PASS on real code (`selftest_tweak.py --mutants` RC=0, `style_door.py --files` GREEN). Landed the test-gap fix as `c5ab940a628c` and marked `selftest_tweak.py` clean at `c5ab940a628`.
 - landed: main c5ab940a628c (test-gap fix in `selftest_tweak.py`); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-tweak-native-checks (1 file)   Sat Dec 12 09:07:43 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read updated `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md`, `src/RimMandrake/rimflow/tweak.py`, and `src/RimMandrake/FlowWorks/selftest_flowworks_stock.py`. Verified `t_native_compiled_checks_stay_offline` covers `small_csharp` field edits vs field renames, read-only `.dotnet` and `.nuget/packages` mounts inside `bwrap --unshare-all --clearenv` (no `--bind`, `RM_NATIVE_DOTNET` and `NUGET_PACKAGES` set), and `proof_inputs` selecting FlowWorks C# compile inputs while excluding unrelated paths; verified `t_directional_art_keeps_existing_building` tests `T.plan` with `live_paths=[DEF]` under the updated visual-conversion clause while `t_live_delta_does_not_reopen_walk` still enforces live-row refusal without a visual conversion. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` (RC=0), `code_review_status.py check` (`CLEAN`, 22 of 22 promises covered), and `style_door.py --files` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `f397fdb6501`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-map-slots-fresh-map-ownership (1 file)   Sat Dec 12 09:07:43 PST 2026
+- files: design/specs/2026-12-12-quiet-range-map-slots/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-12-quiet-range-map-slots/boundary.md` whole beside `src/RimMandrake/Utils/range_map_driver.py` and `src/RimMandrake/Utils/selftest_range_maps.py`. Verified all 13 cited repo paths exist, `range_map_driver.build` and `_map_calls(staging=True)` both require `wasAlreadyGenerated is False` before selecting, emptying, writing fixtures, or recording ownership, and `test_preexisting_or_unread_maps_never_become_owned_range_slots` exercises both `wasAlreadyGenerated=True` and absent `wasAlreadyGenerated` across primary slots and auxiliary maps. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` (4 of 4 promises covered), `selftest_range_maps.py` (`worst=0`, `cases=4`, including 55 range tests, 171 static-state checks, and 2154 C# selector cases), `code_review_status.py check src/RimMandrake/Utils/range_map_driver.py` (`CLEAN`), and `style_door.py --files` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `f397fdb6501` (`RESULT: 1 left of 2550 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
