@@ -122,7 +122,23 @@ VINES_READS = [LS + '/' + name for name in (
     'design/concepts/LeaningScrub/version/evidence/vines/range.md',
     'src/RimMandrake/rimflow/judge_beside.py']
 
+WIND_AUDIO_READS = [LS + '/check_wind_audio.py', LS + '/validation_wind_witness.py',
+    LS + '/Defs/WeatherDefs/RM_LeaningScrub_Weather.xml',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+    'design/concepts/LeaningScrub/version/evidence/wind_witness/live.md',
+    'src/RimMandrake/rimflow/judge_beside.py']
+WITNESS_READS = [LS + '/witness_observer.py', LS + '/selftest_witness_observer.py',
+    LS + '/validation_wind_witness.py', 'design/concepts/LeaningScrub/plan.md',
+    'design/concepts/LeaningScrub/version/evidence/wind_witness/range.md']
+VAPORATOR_READS = [LS + '/check_vaporator.py', LS + '/check_injections.py',
+    LS + '/validation_wind_witness.py', LS + '/Defs/ThingDefs_Buildings/RM_WindVaporator.xml',
+    'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs',
+    'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNorthstarTools.cs']
+
 SCENE_READS = {
+    'sc_wind_audio': WIND_AUDIO_READS,
+    'sc_vaporator': VAPORATOR_READS,
+    'sc_witness_observer': WITNESS_READS,
     **{sid: VINES_READS for sid in ('sc_vine_contact', 'sc_walking', 'sc_weeper')},
     **{sid: THORNS_READS for sid in ('sc_twitcher', 'sc_thornhold_quill', 'sc_thornhold_den')},
     **{sid: SIX_CHECKS_READS for sid in (
@@ -149,6 +165,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ('T_WIND_WITNESS_CHECKS', LS + '/selftest_wind_witness_checks.py', 'wind_audio, wind_sound, wind_vaporator and witness_observer instruments'),
     ('T_VINES_CHECKS', LS + '/selftest_vines_checks.py', 'vine_contact, vine_hazard, walking and weeper observation instruments'),
     ('T_THORNS_CHECKS', LS + '/selftest_thorns_checks.py', 'Twitcher and Thornhold observation instruments'),
     ("T_SIX_CHECKS", LS + "/selftest_six_checks.py", "Sworn, Sweetline shed/scratch/healing/traces and Tanglefuzz observation instruments"),
@@ -174,6 +191,8 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_WIND_WITNESS_CHECKS':
+        T[tid]['reads'] += WIND_AUDIO_READS + WITNESS_READS + VAPORATOR_READS + ['design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py']
     if tid == 'T_VINES_CHECKS':
         T[tid]['reads'] += VINES_READS + ['design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py']
     if tid == 'T_THORNS_CHECKS':
@@ -262,7 +281,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py", LS + "/validation_six.py", LS + "/validation_thorns.py", LS + "/validation_vines.py") else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py", LS + "/validation_six.py", LS + "/validation_thorns.py", LS + "/validation_vines.py", LS + "/validation_wind_witness.py") and sid != "sc_vaporator" else "bridge: %s %s" % (f, entry),
                   why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),

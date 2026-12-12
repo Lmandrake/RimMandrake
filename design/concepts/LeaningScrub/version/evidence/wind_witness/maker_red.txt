@@ -1,0 +1,14 @@
+table evidence worst=0 lost output channels or shorter deadlines; limit=0; cases=6
+certified run reuse worst=0 stale or repeated runs; limit=0; cases=6
+table maker worst=0 omitted entries or log collisions; limit=0; cases=6
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/pilot_throwaway/selftest_make_test_table.py", line 381, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/pilot_throwaway/selftest_make_test_table.py", line 376, in main
+    t_table_build_records_offline_scene_runs()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/design/concepts/LeaningScrub/version/pilot_throwaway/selftest_make_test_table.py", line 262, in t_table_build_records_offline_scene_runs
+    wind_offline=table['tests']['T_WIND_WITNESS_CHECKS']
+                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'T_WIND_WITNESS_CHECKS'

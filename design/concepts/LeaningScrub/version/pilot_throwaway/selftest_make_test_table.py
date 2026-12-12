@@ -72,6 +72,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_six_checks.py",
             "selftest_thorns_checks.py",
             "selftest_vines_checks.py",
+            "selftest_wind_witness_checks.py",
         ):
             (mod / name).touch()
 
@@ -142,6 +143,14 @@ def t_table_build_records_offline_scene_runs():
         for kind in vines_kinds:
             scenes.append({'id':'sc_'+kind,'entry_point':f'{vines.relative_to(root)}::scene_{kind}',
                            'requirement':['live_observer']})
+        wind = mod / 'validation_wind_witness.py'
+        wind.write_text('def scene_witness_observer(t=None): print("witness fixture ran")\n'
+                        'def scene_wind_audio(t=None): raise RuntimeError("live reader executed")\n'
+                        'def scene_vaporator(t=None): raise RuntimeError("live reader executed")\n'
+                        'if __name__ == "__main__":\n import sys\n globals()[sys.argv[1]]()\n')
+        for kind in ('wind_audio','vaporator','witness_observer'):
+            scenes.append({'id':'sc_'+kind,'entry_point':f'{wind.relative_to(root)}::scene_{kind}',
+                           'requirement':['observer' if kind=='witness_observer' else 'live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
                 {"id": "observer", "tier_proposed": "offline"},
@@ -250,6 +259,20 @@ def t_table_build_records_offline_scene_runs():
         vines_offline=table['tests']['T_VINES_CHECKS']
         assert vines_reads.issubset(vines_offline['reads']),vines_offline
         assert vines_offline['runs_today']['ran'] is True and vines_offline['runs_today']['rc']==0,vines_offline
+        wind_offline=table['tests']['T_WIND_WITNESS_CHECKS']
+        assert wind_offline['runs_today']['rc']==0,wind_offline
+        for kind in ('wind_audio','vaporator','witness_observer'):
+            test=table['tests']['sc_'+kind]
+            assert test['entry_exists'] is True,test
+            assert test['kind']==('offline' if kind=='witness_observer' else 'live_minimal'),test
+            assert test['runs_today']['ran'] is (kind=='witness_observer'),test
+            assert 'src/RimMandrake/LeaningScrub/witness_observer.py' in wind_offline['reads']
+            assert 'src/RimMandrake/LeaningScrub/check_wind_audio.py' in wind_offline['reads']
+            if kind!='vaporator':assert test['command']==f'python3 src/RimMandrake/LeaningScrub/validation_wind_witness.py scene_{kind}',test
+            else:assert test['command'].startswith('bridge: '),test
+        assert 'src/RimMandrake/LeaningScrub/witness_observer.py' in table['tests']['sc_witness_observer']['reads']
+        assert 'src/RimMandrake/LeaningScrub/check_wind_audio.py' in table['tests']['sc_wind_audio']['reads']
+        assert 'src/RimMandrake/LeaningScrub/check_injections.py' in table['tests']['sc_vaporator']['reads']
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"

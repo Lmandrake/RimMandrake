@@ -1718,6 +1718,91 @@
           ]
         }
       }
+    },
+    "sc_wind_audio": {
+      "bars": [
+        "wind_audio",
+        "wind_sound"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "ordinary": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "fog": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "stall": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "gale": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "return": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "muted": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "restored": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      },
+      "listening_contract": "Original WAVs, packet clip hashes and recording intervals are mandatory evidence_files for run_look. Listen to every ordinary clear/fog day/night bed, Stall, Gale, both returns and each muted/restored control. No screenshot, SoundDef or nonzero PCM establishes audibility. Explicit wind_audio and wind_sound PASS requires correct beds, quieter Stall, audible restore and no stuck/doubled loops. A judge unable to hear the original clips cannot pass. See version/evidence/wind_witness/live.md."
     }
   }
 }
