@@ -16,6 +16,10 @@ A modcheck chain (modcheck/suite.py) stages, acts and reads in one function. A c
 A read never sends a bay write that the stage made. A replayed call that differs from the recorded call (another tool
 or other arguments) ends the run UNMEASURED: the instrument, not the mod, diverged.
 
+A run's cast works only in the run's sub-bay (`confine_to`): one allowed area, painted to the active run's rectangle,
+binds each colonist the run spawns. On the shared range a free colonist otherwise takes another bay's work (seen live,
+2026-12-11: sc_uninstall_during_repair's colonist never delivered to its own repair in 30000 ticks of staging).
+
 Inside a range session, `jawa/safe_advance` (refused by an open scene session) is the session clock, and a save then a
 load of the same name is a session-aware reload that re-arms the range pins and the quiet profile.
 """
@@ -29,6 +33,7 @@ REPLAYED = frozenset((
     "jawa/set_draft", "jawa/storage_settings", "jawa/set_terrain_designation",
 ))
 MAP_TOOLS = ("jawa/world_tile_map_generate",)
+RUN_AREA = "RM_RangeRun"    # the allowed area of the active run: its sub-bay, repainted for each run's stage and read
 
 
 class Staged(BaseException):
@@ -47,8 +52,9 @@ def _norm(args):
 class RangeBridge(object):
     """The `session` a modcheck TestContext calls, over a scene-library session."""
 
-    def __init__(self, session, mode, record=None):
+    def __init__(self, session, mode, record=None, confine=False):
         self.s = session
+        self.confine = confine            # bind each player pawn spawned live to RUN_AREA
         self.mode = mode                  # "stage" | "replay" (read, before the mark) | "live" (read, after the mark)
         self.record = [] if record is None else list(record)
         self.replayed = 0
@@ -124,6 +130,11 @@ class RangeBridge(object):
         if tool in MAP_TOOLS:
             self.maps_made = True
         result = self._send(tool, args)
+        if self.confine and tool == "jawa/spawn_pawn" and args.get("faction") == "player":
+            for row in (result or {}).get("pawns") or []:
+                back = self._send("jawa/set_player_settings", {"pawnId": row.get("id"), "area": RUN_AREA})
+                if (back or {}).get("area") != RUN_AREA:
+                    raise self.fail("spawned %s did not take the run's area: %s" % (row.get("id"), str(back)[:160]))  # cut-ok: a message that a person reads
         if self.mode == "stage" and tool in REPLAYED:
             self.record.append({"tool": tool, "args": args, "result": result})
         if self.mode == "live":
@@ -209,16 +220,45 @@ def _unmeasured(validation, name, detail):
     return c
 
 
-def stage_chain(validation, session, chain, anchor):
-    bridge = RangeBridge(session, "stage")
+def confine(session, rect):
+    """Paint RUN_AREA to exactly `rect` (x, z, w, h): the cells where the active run's colonists may work."""
+    out = session._look("jawa/paint_area", area=RUN_AREA, ops="%d,%d,%d,%d" % tuple(rect), value=True,
+                        clearAreaFirst=True, createIfMissing=True) or {}
+    if out.get("success") is not True or out.get("failedVerify") or out.get("trueCountNow") != rect[2] * rect[3]:
+        raise Diverged("the run's area did not read back as %s: %s" % (list(rect), str(out)[:200]))  # cut-ok: a message that a person reads
+
+
+def _confined(validation, session, rect):
+    """-> None, or the UNMEASURED component of a run whose area could not be painted."""
+    try:
+        confine(session, rect)
+    except Diverged as exc:
+        return _unmeasured(validation, "(area)", "UNMEASURED: %s" % exc)
+    return None
+
+
+def stage_chain(validation, session, chain, anchor, confine_to=None):
+    """confine_to: the run's sub-bay; the stage paints the run's area to it and binds each colonist the chain spawns."""
+    if confine_to:
+        bad = _confined(validation, session, confine_to)
+        if bad is not None:
+            return dict(chain=chain, anchor=list(anchor), marked=False, record=[],
+                        stage_components=[dict(name=bad.name, verdict=bad.verdict, detail=bad.detail)])
+    bridge = RangeBridge(session, "stage", confine=bool(confine_to))
     marked, components = run_chain(validation, chain, bridge, anchor)
     return dict(chain=chain, anchor=list(anchor), marked=marked, record=bridge.record,
                 stage_components=[] if marked else components)
 
 
-def read_chain(validation, session, staged, live=False):
-    """live=True: a run whose start is placed in its read (it stages nothing in the range): every call is live."""
-    bridge = RangeBridge(session, "live" if live else "replay", staged["record"])
+def read_chain(validation, session, staged, live=False, confine_to=None):
+    """live=True: a run whose start is placed in its read (it stages nothing in the range): every call is live.
+    confine_to: the run's sub-bay, painted as the run's area before the read (its staged cast holds the area in the save)."""
+    if confine_to:
+        bad = _confined(validation, session, confine_to)
+        if bad is not None:
+            return dict(marked=False, components=[dict(name=bad.name, verdict=bad.verdict, detail=bad.detail)],
+                        maps_made=False, reloads=0, live_calls=0)
+    bridge = RangeBridge(session, "live" if live else "replay", staged["record"], confine=bool(confine_to))
     marked, components = run_chain(validation, staged["chain"], bridge, staged["anchor"])
     return dict(marked=marked, components=components, maps_made=bridge.maps_made, reloads=bridge.reloads,
                 live_calls=len(bridge.calls))

@@ -41,6 +41,13 @@ class FakeRange(WS.FakeSession):
             return {"success": True, "pawns": [{"id": "Pawn_1"}] if "rect" in args else []}
         if tool == "jawa/pen_pin":
             return {"success": True, "pawns": [{"pawn": p, "job": "Wait"} for p in args["pawns"].split(",")]}
+        if tool == "jawa/paint_area":
+            self.calls.append((tool, args))
+            w, h = [int(n) for n in args["ops"].split(",")[2:]]
+            return {"success": True, "failedVerify": 0, "trueCountNow": w * h}
+        if tool == "jawa/set_player_settings":
+            self.calls.append((tool, args))
+            return {"success": True, "area": args.get("area")}
         return self.call(tool, **args)
 
     def run(self, until, limit, speed):
@@ -111,6 +118,159 @@ def test_read_never_calls_stage_and_sends_no_staged_bay_write():
                      for r in marked for row in staged["runs"][r]["record"]]
     sent = [(t, json.dumps(a, sort_keys=True)) for t, a in reader.calls]
     assert not set(staged_writes) & set(sent), "read sent a bay write that the stage made"
+
+
+def test_each_run_works_in_its_own_sub_bay():
+    """On the shared range a free colonist took another run's work (2026-12-11): each run's area is its sub-bay, painted
+    before its stage and its read; a run whose start is placed in its read (another map or save) is not confined."""
+    session = FakeRange()
+    bay = _bay("smelter_comes_home")
+    staged = json.loads(json.dumps(RS.stage(session, bay)))
+    painted = [a["ops"] for t, a in session.calls if t == "jawa/paint_area"]
+    want = ["%d,%d,%d,%d" % tuple(RS._sub_rect(bay, cell)) for run, cell in RS.layout("smelter_comes_home")[0]
+            if run not in RS.LIVE_START and run not in RS.OTHER_LIST]
+    assert painted == want, (painted, want)
+    bound = {a["pawnId"] for t, a in session.calls if t == "jawa/set_player_settings"}
+    spawned = {r["result"]["pawns"][0]["id"] for row in staged["runs"].values() for r in row["record"]
+               if r["tool"] == "jawa/spawn_pawn" and r["args"].get("faction") == "player"}
+    assert spawned and bound == spawned, (bound, spawned)
+    reader = FakeRange()
+    RS.read(reader, staged)
+    read_painted = [a["ops"] for t, a in reader.calls if t == "jawa/paint_area"]
+    assert read_painted == want, (read_painted, want)
+
+
+class Floor(WS.StalledSession):
+    """A fake game (whose start reads are healthy) that keeps each built footprint; every machine is 5 x 5, the largest
+    of the factory lines."""
+
+    def __init__(self, refuse_work=()):
+        WS.StalledSession.__init__(self, proof=True)
+        self.rects, self.refuse_work = [], refuse_work
+
+    def call(self, tool, **kw):
+        if tool == "jawa/get_defs" and kw.get("fields") == "size":
+            self.calls.append((tool, kw))
+            return {"success": True, "defs": [{"defName": d.split("/", 1)[1], "fields": {"size": {"x": 5, "z": 5}}}
+                                              for d in kw["defs"].split(";")]}
+        if tool == "jawa/build_batch":
+            x, z = [int(n) for n in kw["ops"].split(":")[1].split(",")[:2]]
+            self.rects.append((x - 2, z - 2, x + 2, z + 2))
+        if tool == "jawa/set_work_priority" and kw.get("workType") in self.refuse_work and kw.get("priority"):
+            self.calls.append((tool, kw))
+            return {"success": False, "message": "work type disabled for this pawn"}
+        return WS.StalledSession.call(self, tool, **kw)
+
+
+def _context(game, anchor=(100, 100)):
+    from suite import TestContext
+    t = TestContext(game, anchor=anchor)
+    t.feed, t.wait_ticks, t.screenshot, t.mark_log = False, (lambda n, **kw: None), (lambda *a, **kw: None), (lambda: None)
+    return t
+
+
+def test_take_apart_machines_stand_apart():
+    """sc_no_handouts staged each machine's three levels two cells apart: 134 of its 180 builds destroyed a machine it had
+    placed (build_batch `displaced`, rehearsal 2026-12-11), and its take-apart read a quarter of what it named."""
+    game = Floor()
+    t = _context(game)
+    RS.V.START_MARK = lambda ctx, sid: (_ for _ in ()).throw(RS.M.Staged(sid))
+    RS.M.bind(RS.V)
+    try:
+        dict(RS.V.suite.chains)["scene_no_handouts"](t)
+    except RS.M.Staged:
+        pass
+    rects = game.rects
+    assert len(rects) == 3 * 3 * 6, "the fake lists six lines: %d builds" % len(rects)
+    for i, a in enumerate(rects):
+        assert 100 - 40 <= a[0] and a[2] < 100 + 40 and 100 - 44 <= a[1] and a[3] < 100 + 44, ("off the floor", a)
+        for b in rects[i + 1:]:
+            assert a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1], ("footprints overlap", a, b)
+
+
+def test_colonist_takes_the_work_of_its_scenes():
+    """12 of 16 staged colonists had Construction off and never uninstalled or repaired (read live 2026-12-11); 3 of 30
+    could not construct or research at all."""
+    game = Floor()
+    pid = RS.V._colonist(_context(game), 1, 2)
+    work = {(a["workType"], a["priority"]) for tool, a in game.calls if tool == "jawa/set_work_priority" and a["pawnId"] == pid}
+    assert work == {("Construction", 3)}, "a colonist who is not the researcher keeps Research as the game set it: %s" % work
+    game = Floor()
+    RS.V._colonist(_context(game), 1, 2, research=True)
+    assert {(a["workType"], a["priority"]) for t, a in game.calls if t == "jawa/set_work_priority"} == {("Construction", 3), ("Research", 3)}
+    game = Floor()
+    RS.V._colonist(_context(game), 1, 2, research=False)
+    assert {(a["workType"], a["priority"]) for t, a in game.calls if t == "jawa/set_work_priority"} == {("Construction", 3), ("Research", 0)}
+
+    class OnceUnable(Floor):
+        def call(self, tool, **kw):
+            if tool == "jawa/set_work_priority" and not any(t == "jawa/set_draft" for t, _ in self.calls):
+                self.calls.append((tool, kw))
+                return {"success": False, "message": "'Construction' is DISABLED for this pawn"}
+            return Floor.call(self, tool, **kw)
+    game = OnceUnable()
+    RS.V._colonist(_context(game), 1, 2)
+    tools = [t for t, _ in game.calls]
+    assert tools.count("jawa/spawn_pawn") == 2 and tools.count("jawa/set_draft") == 1, "the unable colonist stands aside: %s" % tools
+    game = Floor(refuse_work=("Construction",))
+    try:
+        RS.V._colonist(_context(game), 1, 2)
+    except RS.V.ExpectationFailed as exc:
+        assert str(exc).startswith("UNMEASURED"), exc
+        assert [t for t, _ in game.calls].count("jawa/spawn_pawn") == RS.V.COLONIST_TRIES
+    else:
+        raise AssertionError("a colonist who cannot construct was staged as a worker")
+
+
+def test_each_start_clears_the_study_records():
+    """A finished project force-completes the study of each thing it requires (ResearchManager), and every run's staging
+    is in the saved range before any read: sc_study_opens_first_project read the smelter studied 3 of 3 at its start
+    (rehearsal 2026-12-11). A start clears the study records as it clears research."""
+    game = Floor()
+    RS.V._start(_context(game), "sc_test")
+    tools = [(tool, a.get("mode") or a.get("action")) for tool, a in game.calls]
+    assert ("jawa/study_record", "reset_all") in tools, tools
+    assert tools.index(("jawa/study_record", "reset_all")) > tools.index(("jawa/research_bulk", "reset_all")), tools
+
+    class Refuses(Floor):
+        def call(self, tool, **kw):
+            if tool == "jawa/study_record":
+                return {"success": False, "message": "A study reset refuses a campaign."}
+            return Floor.call(self, tool, **kw)
+    try:
+        RS.V._start(_context(Refuses()), "sc_test")
+    except RS.V.ExpectationFailed as exc:
+        assert str(exc).startswith("UNMEASURED"), exc
+    else:
+        raise AssertionError("a start whose study reset was refused went on")
+
+
+def test_a_build_that_destroys_a_placed_thing_fails_the_staging():
+    class Crowd(Floor):
+        def call(self, tool, **kw):
+            out = Floor.call(self, tool, **kw)
+            if tool == "jawa/build_batch" and kw["ops"].startswith("B:"):
+                return dict(out, displaced=[{"destroyed": "A", "x": 10, "z": 10}])
+            return out
+    t = _context(Crowd())
+    RS.V._build(t, "A", 10, 10)
+    try:
+        RS.V._build(t, "B", 10, 12)
+    except RS.V.ExpectationFailed as exc:
+        assert "destroyed what the scene had placed" in str(exc), exc
+    else:
+        raise AssertionError("a build that destroyed a staged machine passed")
+
+
+def test_a_downed_pawn_is_named_not_cast():
+    class Lying(FakeRange):
+        def _look(self, tool, **args):
+            if tool == "jawa/list_pawns" and "rect" in args:
+                return {"success": True, "pawns": [{"id": "Pawn_1"}, {"id": "Pawn_2", "downed": True}]}
+            return FakeRange._look(self, tool, **args)
+    row = {}
+    assert RS._pin(Lying(), [0, 0, 10, 10], row) == ["Pawn_1"]
+    assert row["not_cast"] == [{"id": "Pawn_2", "x": None, "z": None, "downed": True, "dead": None}], row
 
 
 def test_other_list_run_is_not_read_here_and_says_where():

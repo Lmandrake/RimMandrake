@@ -31,6 +31,7 @@ class FakeSession(object):
         self._insession = True
         self.contract = None
         self.loads = []
+        self.area_back = None             # a set_player_settings read-back other than the area asked
 
     def _look(self, tool, **args):
         self.sent.append((tool, args))
@@ -46,6 +47,11 @@ class FakeSession(object):
             return {"pawns": [{"id": "Human1"}]}
         if tool == "jawa/calm_profile":
             return {"success": True}
+        if tool == "jawa/paint_area":
+            x, z, w, h = [int(n) for n in args["ops"].split(",")]
+            return {"success": True, "failedVerify": 0, "trueCountNow": w * h}
+        if tool == "jawa/set_player_settings":
+            return {"success": True, "area": self.area_back if self.area_back is not None else args.get("area")}
         return {"success": True}
 
     def run(self, until, limit, speed):
@@ -86,7 +92,7 @@ def fake_validation(build_args=None):
             reply = t.bridge_call("jawa/list_things", rect="0,0,5,5")
             st["pid"] = None
             if reply.get("things"):
-                st["pid"] = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist")["pawns"][0]["id"]
+                st["pid"] = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist", faction="player")["pawns"][0]["id"]
             v.START_MARK(t, "sc_yard")
         with t.component("acts"):
             t.bridge_call("jawa/designate_batch", action="add", designation="Haul", rect="1,1,1,1")
@@ -196,6 +202,39 @@ def test_save_then_load_in_a_scene_rearms_the_range():
     assert "rimworld/load_game_ready" not in tools, "a raw load would drop the session's pins"
     assert tools.index("jawa/calm_profile") < tools.index("rimworld/save_game"), "the quiet profile leaves before the save"
     assert ("jawa/range_environment", {"action": "arm", "driver": "drv1", "time": True, "temperature": True}) in s.sent
+
+
+def test_staged_cast_is_confined_to_its_run():
+    """A colonist of one run works only in its own sub-bay: on the shared range a free colonist took other bays' work and
+    never delivered to its own repair (sc_uninstall_during_repair waited 30000 ticks in staging, rehearsal 2026-12-11)."""
+    v = fake_validation()
+    s = FakeSession()
+    staged = M.stage_chain(v, s, "scene_yard", (10, 20), confine_to=[0, 0, 30, 30])
+    tools = [c[0] for c in s.sent]
+    paint = [a for t, a in s.sent if t == "jawa/paint_area"]
+    assert paint and paint[0]["area"] == M.RUN_AREA and paint[0]["ops"] == "0,0,30,30" and paint[0]["clearAreaFirst"], paint
+    assert tools.index("jawa/paint_area") < tools.index("jawa/spawn_pawn"), "the area stands before the cast: %s" % tools
+    pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    settings = [a for t, a in s.sent if t == "jawa/set_player_settings"]
+    assert settings == [{"pawnId": pid, "area": M.RUN_AREA}], settings
+    assert [r["tool"] for r in staged["record"]] == ["jawa/build_batch", "jawa/spawn_pawn"], "confinement is not a bay write"
+    s2 = FakeSession()
+    s2.area_back = "Home"
+    staged2 = M.stage_chain(v, s2, "scene_yard", (10, 20), confine_to=[0, 0, 30, 30])
+    assert staged2["marked"] is False and staged2["stage_components"][0]["verdict"] == "UNMEASURED", staged2
+
+
+def test_read_confines_its_run_and_sends_no_staged_confinement():
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20), confine_to=[0, 0, 30, 30])
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    s = FakeSession()
+    out = M.read_chain(v, s, staged, confine_to=[0, 0, 30, 30])
+    tools = [c[0] for c in s.sent]
+    assert tools[0] == "jawa/paint_area", "the run's area is painted before its read: %s" % tools
+    assert "jawa/set_player_settings" not in tools, "the staged cast holds its area in the save: %s" % tools
+    assert {c["name"]: c["verdict"] for c in out["components"]} == {"start_yard": "PASS", "acts": "PASS",
+                                                                      "control_after": "PASS"}, out
 
 
 def test_packed_sub_bays_do_not_overlap():

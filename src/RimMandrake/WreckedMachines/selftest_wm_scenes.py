@@ -140,8 +140,16 @@ class FakeSession(object):
         self.proof = proof
         self.calls = []
 
+    @staticmethod
+    def sizes(kw):
+        """A footprint read (validation._sizes): every def answers 3 x 4."""
+        return {"success": True, "defs": [{"defName": d.split("/", 1)[1], "fields": {"size": {"x": 3, "z": 4}}}
+                                          for d in kw["defs"].split(";")]}
+
     def call(self, tool, **kw):
         self.calls.append((tool, kw))
+        if tool == "jawa/get_defs" and kw.get("fields") == "size":
+            return self.sizes(kw)
         if tool == "jawa/static_call":
             if not self.proof:
                 return {"success": False, "error": "type not found"}
@@ -241,7 +249,7 @@ class StalledSession(FakeSession):
             mods = ("ludeon.rimworld", "ludeon.rimworld.ideology", "ludeon.rimworld.odyssey", "ludeon.rimworld.anomaly")
             return {"success": True, "thingSetMakers": [{"defName": "G_%d" % i, "mod": m} for i, m in enumerate(mods)],
                     "traders": [{"defName": "T_0", "mod": mods[0]}]}
-        if tool == "jawa/get_defs":
+        if tool == "jawa/get_defs" and kw.get("fields") != "size":
             self.calls.append((tool, kw))
             return {"success": True, "defs": [{"defName": "Recipe_Plain", "fields": {"products": "Steel"}}]}
         if tool == "jawa/list_things" and kw.get("defName") == "RM_WM_AncientComponent":

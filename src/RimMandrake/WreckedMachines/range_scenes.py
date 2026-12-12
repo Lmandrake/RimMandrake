@@ -5,7 +5,8 @@ Library: src/RimMandrake/Utils/scene_modcheck.py (the stage and read halves of a
 Tests: src/RimMandrake/WreckedMachines/selftest_wm_range.py.
 
 Each scene of the plan is one bay. Each run of the scene has its own square sub-bay in the bay, its chain's anchor at
-the sub-bay's centre (the chains build within RUN_SIDE // 2 - 2 cells of the anchor). Each bar's reading joins the runs
+the sub-bay's centre (the chains build within RUN_SIDE // 2 - 2 cells of the anchor). A run's colonists work only in
+its sub-bay (scene_modcheck `confine_to`), in its stage and in its read. Each bar's reading joins the runs
 of the scene that decide it (test_table.json `bars[].decides`), each run read by "spoiled is not failed".
 
 Runs that cannot stage in a bay of this range (LIVE_START: the start is placed in the read, every call live):
@@ -94,14 +95,24 @@ def _anchor(bay, cell):
     return (x + dx + s // 2, z + dz + s // 2)
 
 
-def _pin(session, rect):
+def _pin(session, rect, out=None):
+    """Pin every pawn standing in the sub-bay in a long Wait. A downed or dead pawn cannot take the pin and is no cast:
+    it is named in out["not_cast"] (a downed colonist stood in sc_repair_on_machine's sub-bay, 2026-12-11)."""
     pawns = session._look("jawa/list_pawns", rect=",".join(map(str, rect)), limit=200).get("pawns") or []
+    lying = [p for p in pawns if isinstance(p, dict) and (p.get("downed") or p.get("dead"))]
+    if lying and out is not None:
+        out["not_cast"] = [{k: p.get(k) for k in ("id", "x", "z", "downed", "dead")} for p in lying]
+    pawns = [p for p in pawns if p not in lying]
     ids = [p["id"] for p in pawns if isinstance(p, dict) and p.get("id")]
     if ids:
         pinned = session._look("jawa/pen_pin", pawns=",".join(ids), includeHumanlike=True, restore=False, ticks=600000)
         waiting = {row.get("pawn") for row in pinned.get("pawns") or [] if row.get("job") == "Wait"}
         if waiting != set(ids):
-            raise M.Diverged("cast did not take Wait: expected %s, waiting %s" % (ids, sorted(waiting)))
+            rows = {row.get("pawn"): row.get("job") for row in pinned.get("pawns") or []}
+            raise M.Diverged("cast did not take Wait in %s: expected %s, waiting %s; jobs %s; skipped %s; pawns %s"
+                             % (rect, ids, sorted(waiting), rows, pinned.get("skipped"),
+                                [{k: p.get(k) for k in ("id", "x", "z", "downed", "dead", "stunned")} for p in pawns
+                                 if p.get("id") not in waiting]))
     return ids
 
 
@@ -123,9 +134,9 @@ def stage(session, bay):
                              rect=_sub_rect(bay, cell))
             continue
         with _lines_off(session, anchor, run in LINES_OFF):
-            staged = M.stage_chain(V, session, chain_of(run), anchor)
+            staged = M.stage_chain(V, session, chain_of(run), anchor, confine_to=_sub_rect(bay, cell))
         staged["rect"] = _sub_rect(bay, cell)
-        staged["cast"] = _pin(session, staged["rect"])
+        staged["cast"] = _pin(session, staged["rect"], staged)
         runs[run] = staged
     # Research is not the bay's: each read sets its own. A staged finish leaves a knowledge key of a project that Cherry
     # Picker cut, and the saved range then logs "Could not load reference to ... AdvancedPsychicRituals" on each load
@@ -171,7 +182,8 @@ def read(session, staged):
         if run in OFF_RANGE:
             M.go_away(session, home)
         with _lines_off(session, row["anchor"], run in LINES_OFF):
-            out = M.read_chain(V, session, row, live=run in LIVE_START)
+            out = M.read_chain(V, session, row, live=run in LIVE_START,
+                               confine_to=None if run in LIVE_START else row.get("rect"))
         results[run] = out["components"]
         # A foreign-start run loads its own save at its start; the scene's restore puts the range back after the scene.
         if run not in FOREIGN_START and (out["maps_made"] or run in OFF_RANGE):

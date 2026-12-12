@@ -1524,7 +1524,7 @@ namespace JawaBench.BridgeTools
                 CellRect r;
                 if (!TryRect(rect, map, out r, out err)) return Fail(err);
 
-                int added = 0, removed = 0, already = 0, alreadyAbsent = 0, skippedWrongType = 0;
+                int added = 0, removed = 0, already = 0, alreadyAbsent = 0, skippedWrongType = 0, claimed = 0;
                 // 🔴 DESIGNATE_BATCH_PROBLEMS_CAPPED_1. `problems` is capped at 15 entries so
                 // the body stays small, and there was NO total beside it - the same capped-list
                 // lie already fixed in set_substructure_batch, set_terrain_layer and
@@ -1564,6 +1564,11 @@ namespace JawaBench.BridgeTools
                                     // (or from another mod) must still be removable.
                                     if (!CanDesignateThingByType(dd, t)) { skippedWrongType++; continue; }
                                     if (dm.DesignationOn(t, dd) != null) { already++; continue; }
+                                    // Designator_Uninstall.DesignateThing claims a building that is not the player's
+                                    // before it orders the uninstall; WorkGiver_Uninstall refuses a claimable building of
+                                    // another faction, so without the claim no colonist ever took the order (an unowned
+                                    // wreck stood untouched on the WreckedMachines range, 2026-12-11).
+                                    if (dd == DesignationDefOf.Uninstall && t.Faction != Faction.OfPlayer) { t.SetFaction(Faction.OfPlayer); claimed++; }
                                     dm.AddDesignation(new Designation(t, dd)); added++;
                                 }
                                 else { var ex = dm.DesignationOn(t, dd); if (ex != null) { dm.RemoveDesignation(ex); removed++; } else alreadyAbsent++; }
@@ -1590,7 +1595,7 @@ namespace JawaBench.BridgeTools
                 return (object)new
                 {
                     success = true, action = A, designation = dd.defName,
-                    added, removed, alreadyPresent = already, alreadyAbsent, skippedWrongType,
+                    added, removed, alreadyPresent = already, alreadyAbsent, skippedWrongType, claimed,
                     targetType = dd.targetType.ToString(), targetedThings = wantThings,
                     note = targetNote,
                     onThings,

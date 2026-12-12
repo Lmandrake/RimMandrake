@@ -174,6 +174,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             started = time.monotonic()
             require_clear(scene['interferers'], driver.snapshot())
             staged[scene['name']] = previous['staged'][scene['name']] if reusable else driver.stage(scene, bays[scene['name']])
+            # The quiet profile holds the needs of the pawns its arm saw: hold this bay's new cast through the later stages.
+            driver.quiet()
             stage_times[scene['name']] = time.monotonic() - started
         record['staged'] = staged
         driver.quiet()

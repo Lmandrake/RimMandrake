@@ -312,7 +312,9 @@ class LibraryDriver:
                          for row in log['messages']}
 
     def daylight(self):
-        """Set the disposable bare map to local noon before cast and pins exist."""
+        """Set the disposable map's real clock to local noon, with no time pin armed (a pin answers the hour of its arm):
+        once on the bare map before staging, and once before the range save, so that every load starts at noon. The jump
+        simulates nothing; the saved cast is pinned in Wait jobs far longer than a day."""
         def hour():
             out = self.call('jawa/cond_eval', tree=json.dumps({'cmp': [{'p': 'game.hour'}, '>=', 0]}))
             values = out.get('values', [])
@@ -479,7 +481,11 @@ class LibraryDriver:
         self.call('rimworld/pause_game', pause=True)
         # A forced-weather condition is scribed into the map. Leave it out of the fixture.
         self.call('jawa/calm_profile', action='leave', driver=self.s.id)
+        # Staging runs the real clock past the pinned noon (30000 ticks in WreckedMachines' range: it loaded at 00:12 and
+        # its colonists slept). The pins answer the hour of their arm, so they come off before the real hour is read.
+        self.call('jawa/range_environment', action='release')
         try:
+            self.daylight()
             self.call('rimworld/save_game', saveName=save)
         finally:
             self.quiet(self.active_scene)

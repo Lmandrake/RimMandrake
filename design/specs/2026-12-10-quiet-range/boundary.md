@@ -123,6 +123,13 @@ decide readability. Frame-dependent readings can remain UNMEASURED.
 Null intervals and actual visits retain the Normal clock.
 
 **test_daylight_setup_reads_the_actual_map_hour** checks local daylight before staging.
+**test_saved_range_loads_in_daylight** checks that the save takes the time pin off, sets the real clock to local
+noon, then saves: a pin answers the hour of its arm while staging runs the real clock, and a range saved past midnight
+loaded with its cast asleep. **test_each_stage_holds_its_new_cast** checks that the quiet profile is armed again after
+each bay's stage, so that the needs of the cast staged there are held through the later stages.
+**test_a_module_loaded_by_path_is_a_range_input** checks that a module that a scene loads with
+`spec_from_file_location(name, path)` is an input of the range fingerprint: an edited chain file never reuses an old
+saved range.
 Missing clock observations stop setup. The disposable bare map alone gets a
 declared clock discontinuity; the rehearsal and null clocks still simulate ticks.
 Ignition fingerprints include the dynamically loaded Explosive Knockback handoff guard.
@@ -236,6 +243,10 @@ is live, because another bay's staging or the settings file changed them since. 
 - **test_save_then_load_in_a_scene_rearms_the_range**: a save then a load inside a chain leaves the quiet profile
   before the save and loads through the session, then re-arms the range pins and the quiet profile.
 - **test_packed_sub_bays_do_not_overlap**: the sub-bays of a scene's runs never overlap and fit the scene's size.
+- **test_staged_cast_is_confined_to_its_run** and **test_read_confines_its_run_and_sends_no_staged_confinement**:
+  with `confine_to`, the run's allowed area (`RUN_AREA`) is painted to its sub-bay before its stage and before its
+  read, and each player pawn that the chain spawns live is bound to it; a binding that does not read back ends the run
+  UNMEASURED. On a shared range a free colonist otherwise takes another run's work.
 
 **test_long_stage_renews_pins** in `selftest_scene_range.py`: a stage that outlasts the pin lease renews the range pins
 as a read does, and a stage whose pins expired refuses. A range of many bays (WreckedMachines, 2026-12-11) stages for
@@ -264,3 +275,14 @@ the next run.
   finish left a knowledge key of a project that Cherry Picker cut, which logged a load error on each restore.
 - **test_other_list_run_is_not_read_here_and_says_where**: the run on another list is skipped in the stage and in
   the read, and its bars' evidence names the list.
+- **test_each_run_works_in_its_own_sub_bay**: each run (but a run whose start is placed in its read) paints its
+  sub-bay as the run's area in its stage and in its read, and binds each colonist it stages.
+- **test_a_downed_pawn_is_named_not_cast**: a downed or dead pawn in a sub-bay is named in the run's `not_cast` and
+  is not pinned.
+- Chain staging in `validation.py`, tested here: **test_colonist_takes_the_work_of_its_scenes** (a staged colonist
+  has Construction on, and Research on only as the run's researcher; a colonist unable to take the work stands aside
+  drafted and another is made, at most `COLONIST_TRIES`, then the run is UNMEASURED);
+  **test_take_apart_machines_stand_apart** (sc_no_handouts packs every machine by its footprint, none overlapping);
+  **test_a_build_that_destroys_a_placed_thing_fails_the_staging**; **test_each_start_clears_the_study_records** (a
+  start resets the study records through `jawa/study_record action=reset_all`, as it resets research: a finished
+  project force-completes the study of what it requires).

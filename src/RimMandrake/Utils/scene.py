@@ -1316,6 +1316,13 @@ def scene_imports(path, repo):
                 fn = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
                 if fn in ("import_module", "__import__", "run_path", "spec_from_file_location"):
                     mods.add(n.args[0].value.replace("\\", "/").rsplit("/", 1)[-1].replace(".py", ""))
+                if fn == "spec_from_file_location":
+                    # The location (`HERE / "x.py"`): its first argument is only the module's name, and a module read by
+                    # its path alone went unread (WreckedMachines' validation.py, 2026-12-11).
+                    for a in n.args[1:]:
+                        for c in ast.walk(a):
+                            if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.endswith(".py"):
+                                mods.add(c.value.replace("\\", "/").rsplit("/", 1)[-1][:-3])
         for m in sorted(x for x in mods if x):
             parts = m.split(".")
             if parts[0] in ("scene", "scene_cond", "scene_core"):

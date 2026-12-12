@@ -517,8 +517,13 @@ def _start(t, sid, lines_on=True):
         raise ExpectationFailed("start of %s: the proof type answered %r, not LOADED" % (sid, loaded))
     # No project finished at a start, whatever ran before in this game: three scenes finish every research project as their
     # action, and a scene run after one of them read every order as researched (seen live, 2026-11-27). Each scene then
-    # finishes what its own start names (_finish_first). The base game's study progress (AnalysisManager) is not reset here.
+    # finishes what its own start names (_finish_first). The base game's study records (AnalysisManager) are cleared too: a
+    # finished project force-completes the study of each thing it requires, and on the quiet range every run's staging stands
+    # in the save before any read (sc_study_opens_first_project read the smelter studied 3 of 3, rehearsal 2026-12-11).
     t.bridge_call("jawa/research_bulk", mode="reset_all")
+    cleared = t.bridge_call("jawa/study_record", action="reset_all") or {}
+    if _live(t) and cleared.get("success") is not True:
+        raise ExpectationFailed("UNMEASURED: start of %s: the study records were not cleared: %s" % (sid, str(cleared)[:160]))
     off_shipped = ["%s=%s (shipped %s)" % (s["_word"], s.get("value"), s.get("shipped"))
                    for s in _proof(t, "Settings") if s["_verb"] == "SETTING" and s.get("value") != s.get("shipped")]
     ms = _machines(t)
@@ -574,6 +579,11 @@ def _build(t, defname, x, z, rot="south", faction="player"):
     r = t.bridge_call("jawa/build_batch", ops="%s:%d,%d,%s" % (defname, x, z, _facing(t, defname, rot)), faction=faction)
     if not t._guard():
         return None
+    built = t.__dict__.setdefault("_wm_built", set())
+    lost = [d for d in (r or {}).get("displaced") or [] if (d.get("destroyed"), d.get("x"), d.get("z")) in built]
+    if lost:
+        raise ExpectationFailed("staging: %s at (%d,%d) destroyed what the scene had placed: %s" % (defname, x, z, lost[:3]))
+    built.add((defname, x, z))
     rows = (t.bridge_call("jawa/list_things", defName=defname, rect=rect) or {}).get("things") or []
     if not rows:
         raise ExpectationFailed("staging: %s did not stand at (%d,%d) after build_batch: %s" % (defname, x, z, str(r)[:160]))
@@ -649,14 +659,67 @@ def _floor(t, terrain, x, z, w, h):
             raise ExpectationFailed("staging: %s could not be laid at (%d,%d) %dx%d: %s" % (terrain, x, z, w, h, str(r)[:200]))
 
 
-def _colonist(t, x, z, research=True):
-    r = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist", faction="player", x=x, z=z)
-    pid = (((r or {}).get("pawns") or [{}])[0]).get("id")
-    if _live(t) and not pid:
-        raise ExpectationFailed("staging: no colonist spawned: %s" % str(r)[:160])
-    if pid and not research:
-        t.bridge_call("jawa/set_work_priority", pawnId=pid, workType="Research", priority=0)
-    return pid
+COLONIST_TRIES = 3     # a colonist unable to take the run's work stands aside drafted and another is made; the danger is
+                       # an endless roll: ~1 in 10 colonists cannot construct (3 of 30 staged, 2026-12-11)
+
+
+def _colonist(t, x, z, research=None):
+    """A player colonist at (x, z) who takes the scenes' work: Construction (uninstall, install, repair) and, with
+    research=True, Research (research=False switches Research off; None leaves it as the game set it). The game switches
+    on only some work types of a new colonist: on the quiet range 12 of 16 staged colonists had Construction off, none
+    of them unable to do it, and no wreck was uninstalled or repaired (read live 2026-12-11). A colonist unable to take
+    the work is drafted where it stands (the bridge removes no pawn) and another is made; after COLONIST_TRIES the run
+    is spoiled (UNMEASURED)."""
+    want = [("Construction", 3)] + ([("Research", 3 if research else 0)] if research is not None else [])
+    refused = None
+    for _ in range(COLONIST_TRIES):
+        r = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist", faction="player", x=x, z=z)
+        pid = (((r or {}).get("pawns") or [{}])[0]).get("id")
+        if _live(t) and not pid:
+            raise ExpectationFailed("staging: no colonist spawned: %s" % str(r)[:160])
+        if not pid:
+            return pid
+        refused = None
+        for work, priority in want:
+            out = t.bridge_call("jawa/set_work_priority", pawnId=pid, workType=work, priority=priority) or {}
+            if _live(t) and priority and out.get("success") is not True:
+                refused = (pid, work, str(out)[:160])
+                break
+        if refused is None:
+            return pid
+        t.bridge_call("jawa/set_draft", pawnId=pid, drafted=True)
+    raise ExpectationFailed("UNMEASURED: staging: %d colonists in a row could not take the work; the last, %s, cannot take %s: %s"
+                            % ((COLONIST_TRIES,) + refused))
+
+
+def _sizes(t, defnames):
+    """{defName: (x, z)} footprints read from the game in one call (ThingDef.size, a struct: deep=True)."""
+    names = sorted(set(defnames))
+    r = t.bridge_call("jawa/get_defs", defs=";".join("ThingDef/" + d for d in names), fields="size", limit=len(names) + 1,
+                      deep=True) or {}
+    out = {}
+    for row in r.get("defs") or []:
+        size = (row.get("fields") or {}).get("size")
+        if isinstance(size, dict) and isinstance(size.get("x"), int) and isinstance(size.get("z"), int):
+            out[row.get("defName")] = (size["x"], size["z"])
+    if _live(t) and set(out) != set(names):
+        raise ExpectationFailed("UNMEASURED: staging: footprints unread for %s" % sorted(set(names) - set(out)))
+    return out
+
+
+def _shelf(sizes, width, margin=1):
+    """Centre offsets (dx, dz) from the corner of a floor `width` cells wide, one for each footprint (x, z) in `sizes`,
+    in the same order: rows filled deepest first, each footprint `margin` cells clear of the next (a footprint of even
+    length sits one cell off centre). -> (offsets, depth used)."""
+    order = sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], i))
+    out, x, z, row = [None] * len(sizes), 0, 0, 0
+    for i in order:
+        w, h = sizes[i][0] + 2 * margin, sizes[i][1] + 2 * margin
+        if x and x + w > width:
+            x, z, row = 0, z + row, 0
+        out[i] = (x + margin + sizes[i][0] // 2, z + margin + sizes[i][1] // 2)
+        x, row = x + w, max(row, h)
+    return out, z + row
 
 
 def _job(t, pid):
@@ -856,10 +919,18 @@ def scene_no_handouts(t):
             st["sets"], st["traders"] = sets, traders
             x, z = t.anchor
             _floor(t, FACTORY_FLOOR, x - 40, z - 44, 80, 88)
-            st["parts"] = [[_build(t, m[lvl], x - 36 + (i % 6) * 12, z - 40 + r * 28 + (i // 6) * 7 + 2 * j)
-                            for i, (key, m) in enumerate(sorted(st["ms"].items())) for j, lvl in enumerate(("wrecked", "kludged", "refurbished"))]
-                           for r in range(TAKE_APART_REPEATS)]
-            st["crew"] = [_colonist(t, x + k, z) for k in range(4)]
+            # Each machine apart by its own footprint: three levels two cells apart destroyed 134 of 180 staged machines
+            # (build_batch's `displaced`, rehearsal 2026-12-11), so the take-apart read a quarter of what it named.
+            sets = [[m[lvl] for _, m in sorted(st["ms"].items()) for lvl in ("wrecked", "kludged", "refurbished")]
+                    for _ in range(TAKE_APART_REPEATS)]
+            sizes = _sizes(t, [d for one in sets for d in one])
+            spots, depth = _shelf([sizes.get(d, (1, 1)) for one in sets for d in one], 80)
+            if depth > 84:
+                raise ExpectationFailed("staging: the take-apart machines need %d rows of the floor's 84" % depth)
+            spots = iter(spots)
+            st["parts"] = [[_build(t, d, x - 40 + dx, z - 44 + dz) for d in one for dx, dz in [next(spots)]]
+                           for one in sets]
+            st["crew"] = [_colonist(t, x + k, z + 42) for k in range(4)]
             START_MARK(t, "sc_no_handouts")
     with t.component("generators_give_no_ancient_machine"):
         if _live(t):
@@ -1166,7 +1237,7 @@ def _study_stage(t, sid):
     st["ctl"] = _staged_wreck(t, "autoloom", x + 8, z)
     st["w2"] = _staged_wreck(t, "smelter", x - 8, z + 12)
     _build(t, BENCH, x, z + 6)
-    st["r"], st["nr"] = _colonist(t, x, z - 4), _colonist(t, x + 2, z - 4, research=False)
+    st["r"], st["nr"] = _colonist(t, x, z - 4, research=True), _colonist(t, x + 2, z - 4, research=False)
     p = [pp for s_, pp in _projects(t, "smelter") if s_ == "1"]
     pc = [pp for s_, pp in _projects(t, "autoloom") if s_ == "1"]
     if not p or not pc:
@@ -1267,7 +1338,7 @@ def scene_second_study(t):
             st["k"] = _build(t, pc["kludged"], x - 4, z)
             st["w"] = _build(t, pc["wrecked"], x + 4, z)
             _build(t, BENCH, x, z + 6)
-            st["r"] = _colonist(t, x, z - 4)
+            st["r"] = _colonist(t, x, z - 4, research=True)
             if _research_row(t, st["p2"]).get("analyzedThingsRequirementsMet") is not False:
                 raise ExpectationFailed("start: the second project is not locked by study")
             START_MARK(t, "sc_second_study")
@@ -1926,7 +1997,10 @@ def scene_component_gate(t):
                     raise ExpectationFailed("read %d: the smelter is not at its cell (level %r)" % (i, lvl))
                 if lvl == "Refurbished":
                     break
-            row = (here or [{}])[0]
+            # The smelter's own row: the cell also holds what the cancelled repair gave back, and the first row read was a
+            # stack facing north (rehearsal 2026-12-11).
+            done = _line(t, t._wm_ms, "smelter")["refurbished"]
+            row = next((r_ for r_ in here if str(r_.get("def") or r_.get("defName")) == done), {})
             t._current.detail = "reads %s" % reads[-6:]
             if reads[-1][0] != "Refurbished" or str(row.get("rot") or row.get("rotation")) not in ("1", "east", "East") or _count(t, COMPONENT):
                 raise ExpectationFailed("ended %r facing %r, %d components left" % (reads[-1][0], row.get("rot"), _count(t, COMPONENT)))

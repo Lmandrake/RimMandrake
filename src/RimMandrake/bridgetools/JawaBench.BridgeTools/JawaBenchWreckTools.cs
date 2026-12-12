@@ -235,7 +235,13 @@ namespace JawaBench.BridgeTools
                 "no_study_comp, no_record (never studied: AnalysisManager.IsAnalysisComplete would say TRUE here, a trap), partial, " +
                 "complete. Also every ResearchProjectDef that lists the def in requiredAnalyzed, each with how many of its required " +
                 "things are complete (the rule of ResearchProjectDef.AnalyzedThingsCompleted) and whether it is finished. " +
-                "def = a ThingDef defName, or thing = a ThingID whose def is read. Reads only; changes nothing.",
+                "def = a ThingDef defName, or thing = a ThingID whose def is read. action=read (default) changes nothing. " +
+                "action=reset gives the def's analysis a fresh record, as its first spawn makes it (CompAnalyzable.PostSpawnSetup: " +
+                "0 sessions done of the def's analysisRequiredRange); a record is never just removed, because " +
+                "AnalysisManager.IsAnalysisComplete reads a missing record as complete. action=reset_all does the same for every " +
+                "record (a record of no study def keeps its required count, 0 done), as a test start that resets research must: " +
+                "ResearchManager.FinishProject force-completes the record of each thing a finished project requires, and " +
+                "research_bulk reset_all leaves it. Both resets refuse a campaign. The def's record is read back after the reset.",
             ResultDescription =
                 "success, def, analysisID, status, timesDone, required, projects[] (defName, requiredDefs[] (def, status), completed, " +
                 "requiredCount, analyzedMet, gameSays (ResearchProjectDef.AnalyzedThingsCompleted), finished).")]
@@ -243,12 +249,35 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "ThingDef defName.")] string def = null,
-            [ToolParameter(Description = "Or a ThingID; its def (the inner def of a minified thing) is read.")] string thing = null)
+            [ToolParameter(Description = "Or a ThingID; its def (the inner def of a minified thing) is read.")] string thing = null,
+            [ToolParameter(Description = "read | reset (this def's record) | reset_all (every record; def optional).", DefaultValue = "read")] string action = "read")
         {
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.AnalysisManager == null) return Fail("No game loaded.");
+                string act = (action ?? "read").Trim().ToLowerInvariant();
+                if (act != "read" && act != "reset" && act != "reset_all") return Fail("action must be read, reset or reset_all.");
+                int reset = 0;
+                if (act == "reset_all")
+                {
+                    if (JawaBenchCompanionSafety.PolicyNow().DenyCampaignFamilies) return Fail("A study reset refuses a campaign.");
+                    var ranges = new Dictionary<int, IntRange>();
+                    foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                    {
+                        var dp = d.GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
+                        if (dp != null && !ranges.ContainsKey(dp.analysisID)) ranges[dp.analysisID] = dp.analysisRequiredRange;
+                    }
+                    foreach (AnalysisDetails det in Find.AnalysisManager.AnalysisDetailsForReading.ToList())
+                    {
+                        if (ranges.TryGetValue(det.id, out IntRange r)) StudyFresh(det.id, r);
+                        else det.timesDone = 0;
+                        reset++;
+                    }
+                    int left = Find.AnalysisManager.AnalysisDetailsForReading.Count(d => d.timesDone != 0);
+                    if (string.IsNullOrWhiteSpace(def) && string.IsNullOrWhiteSpace(thing))
+                        return (object)new { success = left == 0, action = act, reset, left, ticksGame = TicksGameSafe() };
+                }
                 ThingDef td = null;
                 if (!string.IsNullOrWhiteSpace(thing))
                 {
@@ -263,6 +292,14 @@ namespace JawaBench.BridgeTools
                     if (td == null) return Fail("No ThingDef '" + def + "'.", new { suggestions = DefSuggestions<ThingDef>(def ?? "") });
                 }
 
+                if (act == "reset")
+                {
+                    if (JawaBenchCompanionSafety.PolicyNow().DenyCampaignFamilies) return Fail("A study reset refuses a campaign.");
+                    var rp = td.GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
+                    if (rp == null) return Fail("ThingDef '" + td.defName + "' has no study comp: nothing to reset.");
+                    StudyFresh(rp.analysisID, rp.analysisRequiredRange);
+                    reset = 1;
+                }
                 Func<ThingDef, object[]> rec = d =>
                 {
                     var props = d.GetCompProperties<CompProperties_CompAnalyzableUnlockResearch>();
@@ -286,10 +323,18 @@ namespace JawaBench.BridgeTools
                 }
                 return (object)new
                 {
-                    success = true, def = td.defName, analysisID = me[0], status = (string)me[1], timesDone = me[2], required = me[3],
+                    success = act == "read" || ((string)me[1] == "partial" && me[2] is int doneNow && doneNow == 0), action = act, reset,
+                    def = td.defName, analysisID = me[0], status = (string)me[1], timesDone = me[2], required = me[3],
                     projects, ticksGame = TicksGameSafe()
                 };
             }, cancellationToken);
+        }
+
+        /// <summary>The record a first spawn makes (CompAnalyzable.PostSpawnSetup): 0 of the range's count done.</summary>
+        private static void StudyFresh(int id, IntRange range)
+        {
+            Find.AnalysisManager.RemoveAnalysisDetails(id);
+            Find.AnalysisManager.AddAnalysisTask(id, range.RandomInRange);
         }
 
         // ================================================================

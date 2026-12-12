@@ -542,9 +542,55 @@ class RangeTests(unittest.TestCase):
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: events.append('quiet')
+        driver.daylight = lambda: None      # the hour is test_saved_range_loads_in_daylight's
         driver.save('range')
         self.assertLess(events.index('jawa/calm_profile:leave'), events.index('rimworld/save_game:'))
         self.assertGreater(events.index('quiet'), events.index('rimworld/save_game:'))
+
+    def test_saved_range_loads_in_daylight(self):
+        """The time pin holds the absolute tick of its arm, and the save keeps the real clock: staging ran 30000 ticks
+        past the build's noon and the range loaded at 00:12, its cast asleep (rehearsal 4, 2026-12-11). The save puts
+        the real clock at noon first, with the time pin off so the real hour is read."""
+        import range_live
+        from types import SimpleNamespace
+        events = []
+        class Session:
+            _saves = '/test/saves'
+            id = 'driver'
+            W = SimpleNamespace(stage_made=lambda *args: None)
+            def _look(self, tool, **args):
+                events.append(tool + ':' + args.get('action', ''))
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+            def _fixture_sha(self, save): return 'hash', None
+        driver = range_live.LibraryDriver(Session(), {})
+        driver.quiet = lambda *args: events.append('quiet')
+        driver.daylight = lambda: events.append('daylight')
+        driver.save('range')
+        self.assertLess(events.index('jawa/range_environment:release'), events.index('daylight'))
+        self.assertLess(events.index('daylight'), events.index('rimworld/save_game:'))
+        self.assertGreater(events.index('quiet'), events.index('rimworld/save_game:'))
+
+    def test_each_stage_holds_its_new_cast(self):
+        """The quiet profile holds the needs of the pawns it saw at its arm: a cast staged after the arm starved
+        through the later bays' staging (Food 0.12 at load, 2026-12-11). Each stage is followed by a re-arm."""
+        game = Game()
+        R.rehearse(game, spec(), 'hash')
+        for i, call in enumerate(game.calls):
+            if call[0] == 'stage':
+                self.assertEqual(game.calls[i + 1], ('quiet', None), game.calls)
+
+    def test_a_module_loaded_by_path_is_a_range_input(self):
+        """WreckedMachines' adapter loads its chains with spec_from_file_location('wm_validation', HERE / 'validation.py'):
+        the import walk read only the name, and an edited validation.py reused the old saved range (2026-12-11)."""
+        import os, scene
+        with tempfile.TemporaryDirectory() as root:
+            mod = Path(root, 'src', 'Mod')
+            mod.mkdir(parents=True)
+            (mod / 'chains.py').write_text('X = 1\n')
+            (mod / 'adapter.py').write_text('import importlib.util\nfrom pathlib import Path\nHERE = Path(__file__).parent\n'
+                                            'S = importlib.util.spec_from_file_location("my_chains", HERE / "chains.py")\n')
+            read = scene.scene_imports(str(mod / 'adapter.py'), root)[0]
+            self.assertIn(os.path.abspath(str(mod / 'chains.py')), [os.path.abspath(p) for p in read])
 
     def test_need_reader_releases_only_its_own_bay(self):
         import range_live, json

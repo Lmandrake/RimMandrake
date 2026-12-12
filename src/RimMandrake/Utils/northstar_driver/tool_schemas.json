@@ -3596,6 +3596,7 @@
   },
   "jawa/study_record": {
    "parameters": [
+    "action",
     "def",
     "thing"
    ],
