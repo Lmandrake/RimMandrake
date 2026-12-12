@@ -19,6 +19,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scenes"))
+sys.path.insert(0, HERE)
 import common as K  # noqa: E402
 import sc_fire_start_mark as M  # noqa: E402
 import ash_cover_look as A  # noqa: E402  (its midday and K_find helpers)
