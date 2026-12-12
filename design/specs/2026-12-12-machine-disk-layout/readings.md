@@ -120,6 +120,11 @@ Codex job clones of 8.2 to 8.7 GB each; `runs/clones` 51.0 GB. Inside one Codex 
 `ls -d /home/mandrake/rmbig/*/*/*/.git/rm-treecheck-*/`: 17 under `scratch/BENCH`, 5 under `runs/clones`, of 23
 clones; the same pattern under `/home/mandrake/rm` finds 0. `stat` of the 17: first made 10:10 AM, last 12:20 PM.
 
+The publish of this page's first version (`d7018855c7`, started 2:11 PM with PSI io full avg10 at 70.5, two text
+files) printed: "tree checks: the commit is what lands, running them on a full checkout ... the kept tree
+rm-treecheck-text, made fresh (none kept yet) (156.8 s, wrote 6302 MB)". The publish took 374 s from start to its
+last line. After it, this run's clone held `.git/rm-treecheck-text` and its `.git` was 6.1 GB (55 MB before).
+
 `~/.local/state/rm-ssd/pool_room.json` at 1:13 PM: verdict SHORT; `/home/mandrake/rm` 16.18 GB free of 83.96; floor
 12.0; 3 clones; largest 6.55 GB; kept trees `rm-treecheck-kept-0` 6.15 GB and `rm-treecheck-kept-1` 5.76 GB under
 `/home/mandrake/rm-trees/treecheck-kept`.

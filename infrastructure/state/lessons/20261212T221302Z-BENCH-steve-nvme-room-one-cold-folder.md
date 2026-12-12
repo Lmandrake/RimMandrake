@@ -1,0 +1,3 @@
+Before a shortage of room on SteveDesktop's NVMe is answered with the hard disk, read what fills C:. 562 GB of its 931 GB is one cold folder, C:\Users\sjlewis\OneDrive\Desktop\old_computer, whose every file has a checked copy on D: since 2026-11-01 (ledger item STEVE_POST_DIAGNOSE_FIVE_MINUTE_BOOT). Four moves of the work between the disks (2026-11-11, 11-25, 11-29, 12-11) were fights for the room that folder leaves. Moving it is the user's word. Page: design/specs/2026-12-12-machine-disk-layout/study.md.
+item: RIMMANDRAKE_STUDY_MACHINE_DISK_LAYOUT_FROM_HISTORY_AND_READINGS
+home: skills/using-stevedesktop/SKILL.md

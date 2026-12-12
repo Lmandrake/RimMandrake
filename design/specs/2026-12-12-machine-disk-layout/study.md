@@ -65,7 +65,7 @@ The tree at `HEAD` on 2026-12-12 `[measured, git ls-tree]`:
 | a slim clone (no media) | 52,488 | 1.84 GB | each helper run and each Codex job |
 | the publish selection tree (`*.py`, `*.json`) | 18,672 | 821 MB | **each publish**, made and deleted (`publish.py selection_tree`) |
 | the publish style tree | 6,547 and the changed paths | 90 MB | each publish, made and deleted (`publish.py style_tree`) |
-| a private text check tree (the defect, section 8) | 75,940 | 6.06 GB | each clone under `/home/mandrake/rmbig`, once |
+| a private text check tree (the defect, section 8) | 75,940 | 6.06 GB; 6,302 MB written in 156.8 s on the hard disk | each clone under `/home/mandrake/rmbig`, at its first publish |
 
 One kind of run, on the two disks `[measured]`:
 
@@ -299,6 +299,8 @@ door that every publish uses.
   clone makes `.git/rm-treecheck-text` for itself. Reading on 2026-12-12: 22 of the 23 clones there hold
   one; a Codex job clone is 8.2 to 8.7 GB against 1.95 GB for a clone that has not published;
   no clone under `~/rm` holds one `[measured]`. The 17 in Codex job clones were made between 10:10 AM and 12:20 PM.
+  This run's own publish of these two text pages (`d7018855c7`, 2:17 PM) showed it live. The door printed: "the kept
+  tree rm-treecheck-text, made fresh (none kept yet) (156.8 s, wrote 6302 MB)". The whole publish took 374 s.
   Fix: `kept_root` asks `work_disk` for both roots. Acceptance test: a
   selftest with a clone under a second root that must get the machine's kept root; red on today's code.
 - **Each publish writes an 18,672-file tree into its clone's `.git` and deletes it** (`selection_tree`,
