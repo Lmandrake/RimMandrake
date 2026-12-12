@@ -1,0 +1,3 @@
+Never chain a game-state change after a refusable game command with ';' (e.g. './game down; modset_builder --apply'): when ./game refuses (another run's driver lock), the next command still runs and acts on that run's game. Chain with '&&', and take the game (rimflow bridge take) before any ModsConfig write. Cost on 2026-12-12 05:01 PST: the DirectSun run wrote ArchSmall's list while the WreckedMachines run held it; that run's restart loaded the wrong list and its full rehearsal ended. modset_builder --apply now also refuses under another live driver (driver_ok).
+item: RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE
+home: skills/rimworld-load-round/SKILL.md

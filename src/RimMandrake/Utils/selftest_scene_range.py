@@ -1147,6 +1147,27 @@ class RangeTests(unittest.TestCase):
                 with patch.object(range_live, 'record_path', return_value=here.with_name('none.json')):
                     self.assertEqual(range_live.read_gate(root, 'Example')['state'], 'REFUSED')
 
+    def test_a_homed_mod_loads_its_homes(self):
+        # A mod built inside other mods' folders (code_home.json) has no package of its own: the range loads the folder
+        # of each home, never the mod's name (DirectSun, 2026-12-12: MOD_NOT_LOADED: not in the loaded list: DirectSun).
+        import json
+        import range_live
+        import rerun_relation
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'src' / 'RimMandrake' / 'Own').mkdir(parents=True)
+            self.assertEqual(range_live.range_mods(root, 'Own', {'scenes': [{'needs_mods': ['Other', 'Own']}]}),
+                             ['Own', 'Other'])
+            real = rerun_relation.code_homes
+            rerun_relation.code_homes = lambda mod, root=None: ([{'folder': 'src/RimMandrake/CreatureBehaviors'},
+                                                                 {'folder': 'src/RimMandrake/SolarMirrors/'}]
+                                                                if mod == 'Homed' else None)
+            try:
+                self.assertEqual(range_live.range_mods(root, 'Homed', {'scenes': [{}]}),
+                                 ['CreatureBehaviors', 'SolarMirrors'])
+            finally:
+                rerun_relation.code_homes = real
+
     def test_absent_range_names_the_port(self):
         # A mod with a live plan and no range.json cannot pass by `rehearse`: the path names the port.
         import json

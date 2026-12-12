@@ -1,0 +1,196 @@
+{
+ "mod": "DirectSun",
+ "version": "0.1.0",
+ "null_ticks": 250,
+ "defs": [
+  "BiomeDef/Desert",
+  "BiomeDef/RM_TheForge",
+  "BiomeDef/TemperateForest",
+  "HediffDef/RM_GlareBlind",
+  "ThingDef/Plant_TreePine",
+  "ThingDef/RM_DecoyShadeTarp",
+  "ThingDef/RM_Harrok",
+  "ThingDef/RM_ShadeTent",
+  "ThingDef/SolarGenerator"
+ ],
+ "scenes": [
+  {
+   "name": "ds_mountain_camp_and_light",
+   "runs": [
+    "sc_mountain_bulk_and_height",
+    "sc_mountain_band_drawn",
+    "sc_crops_in_shade",
+    "sc_panels_in_shade",
+    "sc_band_takes_heat_and_light",
+    "sc_readouts_name_cause",
+    "sc_whole_mountain_camp"
+   ],
+   "bars": [
+    "inv_drawn_crown_shadow",
+    "inv_mountain_shade",
+    "inv_shade_readable",
+    "inv_shade_takes_light",
+    "mountain_band_drawn",
+    "mountain_long_shadow",
+    "shade_readable",
+    "shade_takes_light",
+    "whole_camp_under_the_mountain"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
+  },
+  {
+   "name": "ds_sun_cover_and_casters",
+   "runs": [
+    "sc_sun_by_height",
+    "sc_cover_at_two_heights",
+    "sc_lee_of_solids",
+    "sc_creature_lee_moves",
+    "sc_colonist_shade_path",
+    "sc_sand_glare"
+   ],
+   "bars": [
+    "colonists_keep_to_shade",
+    "cover_takes_sun",
+    "inv_cover",
+    "inv_direct_sun_heat",
+    "inv_moving_shade",
+    "inv_sand_glare",
+    "inv_standing_lee_casters",
+    "inv_sun_pathing",
+    "inv_wall_lee",
+    "sand_glare",
+    "solid_things_cast_lee",
+    "sun_felt_by_height"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
+  },
+  {
+   "name": "ds_forest_crowns_and_herds",
+   "runs": [
+    "sc_crown_disc_and_felling",
+    "sc_animals_dash"
+   ],
+   "bars": [
+    "animals_dash_shade",
+    "crowns_shade_ground",
+    "inv_shade_hop",
+    "inv_tree_crowns"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
+  },
+  {
+   "name": "ds_fixed_sun_and_biomes",
+   "runs": [
+    "sc_sun_stands_still",
+    "sc_air_heat_not_cooled"
+   ],
+   "bars": [
+    "inv_air_heat",
+    "inv_fixed_sun",
+    "inv_sky_light",
+    "one_rule_every_map",
+    "sun_stands_still"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
+  },
+  {
+   "name": "ds_settings_switches",
+   "runs": [
+    "sc_settings_each_off"
+   ],
+   "bars": [
+    "inv_decoy_tarp",
+    "inv_mirage",
+    "inv_settings",
+    "inv_shade_haze",
+    "switches_off_cleanly"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
+  }
+ ]
+}

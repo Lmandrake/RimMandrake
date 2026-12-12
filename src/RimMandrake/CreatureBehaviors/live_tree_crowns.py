@@ -55,6 +55,97 @@ def read(s, cells):
     return r, {(c["x"], c["z"]): c for c in r.get("cells") or []}
 
 
+def _cnl(say, why):
+    say("COULD NOT LOOK: " + why)
+    return {"verdict": "COULD NOT LOOK", "why": why, "fails": []}
+
+
+def crowns(s, cells, tree="Plant_TreePine", drawn=3.0, rf=0.8, hf=0.5, keep_tree=False, say=print):
+    """The scene on the current map, through any session with `call` (a FastSession, or a modcheck chain's bridge on
+    the quiet range: live_direct_sun_scenes.scene_crown_disc_and_felling). -> {"verdict": PASS | FAIL | COULD NOT LOOK,
+    "fails", "why"}; keep_tree is the planted fault (no felling, so the check must read FAIL)."""
+    g0, _ = read(s, [])
+    if not g0.get("present"):
+        return _cnl(say, "no shade grid: %s" % json.dumps(g0)[:300])
+    defs = s.call("jawa/get_defs", defs="ThingDef/" + tree, fields="label") or {}
+    label = next((row.get("label") for row in defs.get("defs") or []
+                  if row.get("found") and row.get("defName") == tree), None)
+    if not label:
+        return _cnl(say, "no in-game label for %s: %s" % (tree, json.dumps(defs)[:240]))
+    expected_cause = label + " canopy"
+    site = None
+    for tok in cells.split(";"):
+        cx, cz = (int(v) for v in tok.split(","))
+        rect = "%d,%d,%d,%d" % (cx - HALF, cz - HALF, 2 * HALF + 1, 2 * HALF + 1)
+        say("clear %s:" % tok, json.dumps(s.call("jawa/set_plants", ops="CLEAR:" + rect))[:160], flush=True)
+        # Clearing despawns the square's trees, which asks the grid for a recompute (the despawn patch).
+        s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT)
+        ring = [(x, z) for x in range(cx - 4, cx + 5) for z in range(cz - 4, cz + 5)]
+        _, pre = read(s, ring)
+        # Open ground only: no shade of any kind and no cause (a roof, a cave, indoors, another crown).
+        shaded = [c for c in ring if (pre.get(c) or {}).get("shade") or (pre.get(c) or {}).get("cause")]
+        if shaded:
+            say("  %s is not open unshaded ground (%d of %d cells, e.g. %s); next" % (
+                tok, len(shaded), len(ring), (pre.get(shaded[0]) or {}).get("cause")), flush=True)
+            continue
+        r = s.call("jawa/set_plants", ops="%s:%d,%d,1,1" % (tree, cx, cz), growth=1.0) or {}
+        say("  plant:", json.dumps(r)[:240], flush=True)
+        if r.get("planted"):
+            site = (cx, cz)
+            break
+    if site is None:
+        return _cnl(say, "no tried cell took the tree in an unshaded square (%s)" % cells)
+    cx, cz = site
+    s.call("jawa/safe_advance", action="start", ticks=RECOMPUTE_WAIT)
+    g, _ = read(s, [])
+    sg = g.get("shadeGrid") or {}
+    if sg.get("shadowDirX") is None:
+        return _cnl(say, "the companion is older than this build (no shadowDirX); deploy it and rerun")
+    drawn = float(drawn)
+    directional = bool(sg.get("isDirectional"))
+    e = sg.get("sunElevationDegrees")
+    cot = 1.0 / math.tan(math.radians(max(0.5, min(90.0, e)))) if directional and e else 0.0
+    hc, rad = hf * drawn, rf * drawn / 2
+    off = min(16.0, hc * cot)
+    dx, dz = (sg["shadowDirX"], sg["shadowDirZ"]) if directional else (0.0, 0.0)
+    ox, oz = cx + dx * off, cz + dz * off
+    inside = [(x, z) for x in range(cx - HALF, cx + HALF + 1) for z in range(cz - HALF, cz + HALF + 1)
+              if (x - ox) ** 2 + (z - oz) ** 2 <= (rad - 0.5) ** 2]
+    mirror = (int(round(cx - dx * (off + rad + 1))), int(round(cz - dz * (off + rad + 1)))) if directional else None
+    probe = inside[:150] + ([mirror] if mirror else [])
+    _, cells = read(s, probe)
+    say("sun: directional=%s E=%s dir=(%.2f,%.2f); disc centre (%.1f,%.1f) r %.2f; %d cells inside" % (
+        directional, e, dx, dz, ox, oz, rad, len(inside)), flush=True)
+    fails = []
+    if any(cells[c].get("canopy") is None for c in probe if c in cells):
+        return _cnl(say, "the companion reads no canopy (old build)")
+    for c in inside[:150]:
+        row = cells.get(c) or {}
+        if (row.get("canopy") or 0) < 0.99 or row.get("cause") != expected_cause:
+            fails.append("disc cell %s: canopy %s cause %r, expected %r" % (
+                c, row.get("canopy"), row.get("cause"), expected_cause))
+    if mirror and (cells.get(mirror) or {}).get("canopy"):
+        fails.append("up-sun cell %s is shaded by the crown: %s" % (mirror, cells.get(mirror)))
+    say("before felling: %d of %d disc cells wrong" % (len(fails), len(inside[:150])), flush=True)
+    if keep_tree:
+        say("PLANTED: the tree is not felled (--keep-tree)", flush=True)
+    else:
+        say("fell:", json.dumps(s.call("jawa/set_plants", ops="CLEAR:%d,%d,1,1" % (cx, cz)))[:200], flush=True)
+    w = s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT) or {}
+    if int(w.get("executed") or 0) != FELL_WAIT:
+        return _cnl(say, "the wait after felling ran %s of %d ticks: %s" % (w.get("executed"), FELL_WAIT,
+                                                                          json.dumps(w)[:200]))
+    _, after = read(s, inside[:150])
+    left = [c for c in inside[:150] if (after.get(c) or {}).get("canopy")]
+    if left:
+        fails.append("%d disc cells still shaded %d ticks after felling, e.g. %s" % (len(left), FELL_WAIT, left[:3]))
+    for f in fails[:20]:
+        say("FAIL " + f)
+    say("PASS live tree crowns" if not fails else "FAIL live tree crowns (%d)" % len(fails))
+    return {"verdict": "PASS" if not fails else "FAIL", "fails": fails, "site": [cx, cz], "E": e,
+            "disc": len(inside[:150])}
+
+
 def main():
     ap = argparse.ArgumentParser()
     grid = ";".join("%d,%d" % (x, z) for x in range(35, 220, 30) for z in range(35, 220, 30))
@@ -87,91 +178,8 @@ def main():
             if a.cell == grid:
                 a.cell = ";".join("%d,%d" % (x, z) for x in range(35, size - 30, 25) for z in range(35, size - 30, 25))
             print("fresh map: tile %s, size %s" % (mi.get("tile"), size), flush=True)
-        g0, _ = read(s, [])
-        if not g0.get("present"):
-            print("COULD NOT LOOK: no shade grid: %s" % json.dumps(g0)[:300])
-            return 2
-        defs = s.call("jawa/get_defs", defs="ThingDef/" + a.tree, fields="label") or {}
-        label = next((row.get("label") for row in defs.get("defs") or []
-                      if row.get("found") and row.get("defName") == a.tree), None)
-        if not label:
-            print("COULD NOT LOOK: no in-game label for %s: %s" % (a.tree, json.dumps(defs)[:240]))
-            return 2
-        expected_cause = label + " canopy"
-        site = None
-        for tok in a.cell.split(";"):
-            cx, cz = (int(v) for v in tok.split(","))
-            rect = "%d,%d,%d,%d" % (cx - HALF, cz - HALF, 2 * HALF + 1, 2 * HALF + 1)
-            print("clear %s:" % tok, json.dumps(s.call("jawa/set_plants", ops="CLEAR:" + rect))[:160], flush=True)
-            # Clearing despawns the square's trees, which asks the grid for a recompute (the despawn patch).
-            s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT)
-            ring = [(x, z) for x in range(cx - 4, cx + 5) for z in range(cz - 4, cz + 5)]
-            _, pre = read(s, ring)
-            # Open ground only: no shade of any kind and no cause (a roof, a cave, indoors, another crown).
-            shaded = [c for c in ring if (pre.get(c) or {}).get("shade") or (pre.get(c) or {}).get("cause")]
-            if shaded:
-                print("  %s is not open unshaded ground (%d of %d cells, e.g. %s); next" % (
-                    tok, len(shaded), len(ring), (pre.get(shaded[0]) or {}).get("cause")), flush=True)
-                continue
-            r = s.call("jawa/set_plants", ops="%s:%d,%d,1,1" % (a.tree, cx, cz), growth=1.0) or {}
-            print("  plant:", json.dumps(r)[:240], flush=True)
-            if r.get("planted"):
-                site = (cx, cz)
-                break
-        if site is None:
-            print("COULD NOT LOOK: no tried cell took the tree in an unshaded square (%s)" % a.cell)
-            return 2
-        cx, cz = site
-        s.call("jawa/safe_advance", action="start", ticks=RECOMPUTE_WAIT)
-        g, _ = read(s, [])
-        sg = g.get("shadeGrid") or {}
-        if sg.get("shadowDirX") is None:
-            print("COULD NOT LOOK: the companion is older than this build (no shadowDirX); deploy it and rerun")
-            return 2
-        drawn = a.drawn
-        directional = bool(sg.get("isDirectional"))
-        e = sg.get("sunElevationDegrees")
-        cot = 1.0 / math.tan(math.radians(max(0.5, min(90.0, e)))) if directional and e else 0.0
-        hc, rad = a.hf * drawn, a.rf * drawn / 2
-        off = min(16.0, hc * cot)
-        dx, dz = (sg["shadowDirX"], sg["shadowDirZ"]) if directional else (0.0, 0.0)
-        ox, oz = cx + dx * off, cz + dz * off
-        inside = [(x, z) for x in range(cx - HALF, cx + HALF + 1) for z in range(cz - HALF, cz + HALF + 1)
-                  if (x - ox) ** 2 + (z - oz) ** 2 <= (rad - 0.5) ** 2]
-        mirror = (int(round(cx - dx * (off + rad + 1))), int(round(cz - dz * (off + rad + 1)))) if directional else None
-        probe = inside[:150] + ([mirror] if mirror else [])
-        _, cells = read(s, probe)
-        print("sun: directional=%s E=%s dir=(%.2f,%.2f); disc centre (%.1f,%.1f) r %.2f; %d cells inside" % (
-            directional, e, dx, dz, ox, oz, rad, len(inside)), flush=True)
-        fails = []
-        if any(cells[c].get("canopy") is None for c in probe if c in cells):
-            print("COULD NOT LOOK: the companion reads no canopy (old build)")
-            return 2
-        for c in inside[:150]:
-            row = cells.get(c) or {}
-            if (row.get("canopy") or 0) < 0.99 or row.get("cause") != expected_cause:
-                fails.append("disc cell %s: canopy %s cause %r, expected %r" % (
-                    c, row.get("canopy"), row.get("cause"), expected_cause))
-        if mirror and (cells.get(mirror) or {}).get("canopy"):
-            fails.append("up-sun cell %s is shaded by the crown: %s" % (mirror, cells.get(mirror)))
-        print("before felling: %d of %d disc cells wrong" % (len(fails), len(inside[:150])), flush=True)
-        if a.keep_tree:
-            print("PLANTED: the tree is not felled (--keep-tree)", flush=True)
-        else:
-            print("fell:", json.dumps(s.call("jawa/set_plants", ops="CLEAR:%d,%d,1,1" % (cx, cz)))[:200], flush=True)
-        w = s.call("jawa/safe_advance", action="start", ticks=FELL_WAIT) or {}
-        if int(w.get("executed") or 0) != FELL_WAIT:
-            print("COULD NOT LOOK: the wait after felling ran %s of %d ticks: %s" % (w.get("executed"), FELL_WAIT,
-                                                                                     json.dumps(w)[:200]))
-            return 2
-        _, after = read(s, inside[:150])
-        left = [c for c in inside[:150] if (after.get(c) or {}).get("canopy")]
-        if left:
-            fails.append("%d disc cells still shaded %d ticks after felling, e.g. %s" % (len(left), FELL_WAIT, left[:3]))
-        for f in fails[:20]:
-            print("FAIL " + f)
-        print("PASS live tree crowns" if not fails else "FAIL live tree crowns (%d)" % len(fails))
-        return 0 if not fails else 1
+        out = crowns(s, a.cell, a.tree, a.drawn, a.rf, a.hf, a.keep_tree)
+        return {"PASS": 0, "FAIL": 1}.get(out["verdict"], 2)
 
 
 if __name__ == "__main__":

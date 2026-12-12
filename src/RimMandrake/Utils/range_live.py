@@ -34,6 +34,16 @@ def config(root, mod):
     return R.validate(json.loads(path.read_text(encoding='utf-8')))
 
 
+def range_mods(root, mod, spec):
+    """The mod folders the range loads: the mod's own folder, or, for a mod built inside other mods' folders
+    (design/concepts/<Mod>/code_home.json), the folder of each home; then each scene's needs_mods. A homed mod has no
+    package of its own, and scene.open resolves only mod folders (DirectSun, 2026-12-12: MOD_NOT_LOADED: DirectSun)."""
+    import rerun_relation
+    homes = None if (Path(root) / 'src' / 'RimMandrake' / mod).is_dir() else rerun_relation.code_homes(mod, str(root))
+    own = [h['folder'].rstrip('/').rsplit('/', 1)[-1] for h in homes] if homes else [mod]
+    return own + sorted({name for row in spec['scenes'] for name in row.get('needs_mods', [])} - set(own))
+
+
 def local_mod_dirs(root, mod, spec):
     """Source folders of the local mods a range loads: the mod, its small list's tier and `also`, and each scene's needs_mods."""
     import xml.etree.ElementTree as ET
@@ -742,7 +752,7 @@ def main(argv=None):
                 raise R.RangeFault('the empty stage map could not be made')
         base = empty_save if fresh else previous['save']
         # Open without a destructive calm: a pre-existing fault remains observable.
-        required = [args.mod] + sorted({name for row in spec['scenes'] for name in row.get('needs_mods', [])} - {args.mod})
+        required = range_mods(ROOT, args.mod, spec)
         with scene.open(args.game, needs={'mods': required, 'map': base}) as session:
             driver = LibraryDriver(session, spec, rehearsal_speed=args.speed)
             # Invalidate the old complete record before any live action.

@@ -1753,6 +1753,31 @@ def bridge_ok(override):
     return False
 
 
+def driver_ok(override):
+    """A new list is never written under another live driver of this game (game_lock: held, alive, not this process's
+    tree). The seat gate above passes two runs of one seat; on 2026-12-12 05:01 PST a run whose `./game down` the other
+    run's driver lock refused still wrote ArchSmall's list, and the other run's restart loaded it
+    (selftest_modset_driver_gate.py). A lock that cannot be looked at is not a refusal here: the seat gate still stands."""
+    sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
+    try:
+        import game_lock
+        g = game_lock.current_game()
+        r = game_lock.query(g)
+    except Exception as e:                       # the tool must still work without rimflow importable
+        print("  (driver gate skipped: the game lock could not be read: %s)" % e)
+        return True
+    if r.get("state") != "HELD" or game_lock.mine(g)[0] == 0:
+        return True
+    why = "%s is HELD by a live driver that is not this process: seat %s, for %r" % (
+        r.get("game"), r.get("seat"), r.get("purpose"))
+    if override:
+        print("  DRIVER GATE OVERRIDDEN: %s -- reason given: %s" % (why, override))
+        return True
+    print("\n  REFUSING TO WRITE ModsConfig.xml: %s\n  (take the game first: rimflow bridge take --host <game>; "
+          "override: --not-my-bridge \"<reason>\")" % why)
+    return False
+
+
 class RestoreRefused(Exception):
     pass
 
@@ -2321,7 +2346,7 @@ def main():
             print("           %s" % t["why"])
         return 0
 
-    if (a.apply or a.restore or a.restore_full) and not bridge_ok(a.not_my_bridge):
+    if (a.apply or a.restore or a.restore_full) and not (bridge_ok(a.not_my_bridge) and driver_ok(a.not_my_bridge)):
         return 1
 
     if a.restore or a.restore_full:

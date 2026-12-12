@@ -159,6 +159,7 @@ class Fake:
             for r in reads:
                 of, path = str(r.get('of') or ''), str(r.get('path') or '')
                 if 'stellar' in path: out.append({'state': 'ok', 'v': 0})
+                elif path == 'tickManager.ticksGameInt': out.append({'state': 'ok', 'v': s.clock})
                 elif path == 'maps.Count': out.append({'state': 'ok', 'v': 2 if s.tile is not None else 1})
                 elif path.startswith('maps[') and path.endswith('tile.tileId'):
                     out.append({'state': 'ok', 'v': s.tile if (path.startswith('maps[1]') and s.tile is not None) else 0})
@@ -301,6 +302,16 @@ class Fake:
         if tool == 'jawa/mod_settings_field':
             if kw.get('action') == 'set': s.set[kw['field']] = kw['value']; return {'success': True}
             return {'success': True, 'value': s.set.get(kw['field'], 'True')}
+        if tool == 'jawa/mod_settings_fields' and str(kw.get('typeName')).endswith('RM_TheForgeSettings'):
+            # the Forge's air heat (scene_air_heat_not_cooled): its rows, set by setField/setValue
+            if kw.get('setField'): s.set[kw['setField']] = kw['setValue']; return {'success': True}
+            return {'success': True, 'values': {'airHeatEnabled': s.set.get('airHeatEnabled', 'True'), 'airHeatC': '15'}}
+        if tool == 'jawa/cell_temperature':
+            heat = 15.0 if (s.biome == 'RM_TheForge' and s.on('airHeatEnabled')) else 0.0
+            return {'success': True, 'outdoorTemp': 30.0 + heat, 'temperature': 30.0 + heat}
+        if tool == 'jawa/get_defs':
+            # the crowns scene expects the cause '<label> canopy'; this toy names every crown 'tree canopy'
+            return {'success': True, 'defs': [{'defName': kw['defs'].split('/', 1)[1], 'found': True, 'label': 'tree'}]}
         if tool == 'jawa/mod_settings_fields':
             return {'success': True, 'values': {f: s.set.get(f, 'False' if f in ('decoyShadeEnabled', 'smokeHazeEffectsEnabled') else 'True') for f in kw['fields'].split(',')}}
         if tool == 'rimbridge/list_logs': return {'success': True, 'logs': [{'Sequence': 1}]}
@@ -454,6 +465,14 @@ MUT = {
  'glare_hits_paved': ("if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand and c not in s.paved",
                       "if s.on('sandGlareEnabled') and s.on('glareBlindEnabled') and c in s.sand"),
  'tick_cost_spike': ("'maxMs': 4.2", "'maxMs': 78.5"),
+ # the three chains that ran as scripts before the quiet range (scene_sun_stands_still, scene_air_heat_not_cooled,
+ # scene_crown_disc_and_felling): the sun drifts with the clock; the Forge's air heat moves the sun's exposure; a
+ # felled crown stays
+ 'sun_drifts': ("'sunElevationDegrees': s.elev(), 'isDirectional'",
+                "'sunElevationDegrees': s.elev() + (s.clock - 500000) / 30000.0, 'isDirectional'"),
+ 'air_heat_moves_exposure': ("        ex = 1.0 - sh\n",
+                             "        ex = 1.0 - sh - (0.2 if s.biome == 'RM_TheForge' and s.on('airHeatEnabled') else 0.0)\n"),
+ 'felled_crown_stays': ("                    s.trees -= pts\n", "                    s.trees -= pts - s.big_trees\n"),
 }
 
 

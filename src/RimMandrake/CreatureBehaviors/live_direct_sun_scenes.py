@@ -87,6 +87,11 @@ E_MID = (25.0, 45.0)         # the settings camp: lees two to four cells long be
 # cast is full to 0.75 of its length, RM_SunHeatMath.CastInto); at E_HIGH a wall throws no lee at all (DirectSun visit 1,
 # Steve2 2026-12-11: lee exposure read 1.00 on sand and on paving at E 74.5)
 E_LEE = (25.0, 35.0)
+# The tiles of maps a scene never takes, generates on or drops: on the quiet range, the range's map and the green room
+# (direct_sun_range_scenes.read sets it to every map loaded before the run). A scene picks its own tile by its sun, and
+# without this it could pick the range's tile and drop or regenerate the saved range under the other scenes.
+KEEP_TILES = set()
+CROWNS_KEEP_TREE = False     # the planted fault of scene_crown_disc_and_felling: the tree is not felled (--keep-tree)
 
 
 # The class a component's judge knows: `modcheck.suite` and the bare `suite` that `modcheck` imports are two module
@@ -138,6 +143,13 @@ def num(x):
     except (TypeError, ValueError):
         return None
     return v if not math.isnan(v) else None
+
+
+def START_MARK(t, sid):
+    """The point where a chain's staging ends (scene_modcheck splits a chain there). No DirectSun chain marks: every
+    run makes its own map on a tile chosen by its sun, so the quiet range starts each run in its read
+    (direct_sun_range_scenes.py); scene_modcheck.run_chain swaps this name while a chain runs."""
+    return None
 
 
 # ---- the start state ----
@@ -239,7 +251,7 @@ def tile_in_band(s, band, avoid=(), max_air=None):
                 tid, lat, lon = int(row["tile"]), math.radians(float(row["lat"])), math.radians(float(row["long"]))
             except (KeyError, ValueError):
                 continue
-            if tid in avoid or "ocean" in str(row.get("biome", "")).lower() or "lake" in str(row.get("biome", "")).lower():
+            if tid in avoid or tid in KEEP_TILES or "ocean" in str(row.get("biome", "")).lower() or "lake" in str(row.get("biome", "")).lower():
                 continue
             if max_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) <= max_air):
                 continue
@@ -278,7 +290,7 @@ def drop_maps(s, keep_first=True, tile=None):
     or only the maps on `tile`. A map left on a tile is handed back by the next generate on that tile with its staging
     still standing (DirectSun visit 1, Steve2 2026-12-11: four sites read a shade tent and a roof of an earlier scene)."""
     for i, t in reversed(map_tiles(s)):
-        if (tile is None and keep_first and i == 0) or (tile is not None and t != tile):
+        if (tile is None and keep_first and i == 0) or (tile is not None and t != tile) or t in KEEP_TILES:
             continue
         r = call(s, "jawa/map_drop", mapIndex=i, notifyPlayer=False)
         need(r.get("success") and r.get("mapCountAfter") == r.get("mapCountBefore", 0) - 1,
@@ -2132,6 +2144,66 @@ if Suite is not None:
             in_band = sum(1 for r in open_g if "mountain" in str(r.get("cause") or "").lower())
             t._record("E %.1f: %d of %d open cells (%.1f %%) in mountain band" % (e, in_band, len(open_g), 100.0 * in_band / len(open_g)),
                       {"E": e, "in_band": in_band, "open": len(open_g)})
+
+    # ---- the three checks that ran as their own scripts until the quiet range (live_direct_sun_angle.py still_sun_row
+    # and air_heat_row, live_tree_crowns.py): the same reads, as chains, so the range runs them like every other scene
+    # (RIMMANDRAKE_PORT_DIRECTSUN_SCENES_ONTO_QUIET_RANGE). Each makes its own map, as the scripts' --fresh-map did.
+
+    def _row(t, row, what):
+        """A script row {"verdict", "fails", "why"} as this component's verdict. A reply the row could not parse (a
+        ValueError, TypeError or KeyError in its arithmetic) reaches here as an exception, not a row: see _rowed."""
+        t._record("%s: %s" % (what, json.dumps(row, default=str)[:300]), row)
+        v = str(row.get("verdict") or "")
+        if v == "FAIL":
+            fail("%s: %s" % (what, "; ".join(row.get("fails") or []) or row))
+        need(v == "PASS", "%s read %s: %s" % (what, v or "no verdict", row.get("why") or row))
+
+    def _rowed(fn, *a):
+        """Runs a script row; a reply it could not parse is the instrument's fault, so UNMEASURED, never the mod's FAIL."""
+        try:
+            return looked(fn, *a)
+        except (ValueError, TypeError, KeyError) as e:
+            unmeasured("%s could not read a reply: %s: %s" % (fn.__name__, type(e).__name__, e))
+
+    @suite.chain("scene_sun_stands_still", tick_cap=80000)
+    def scene_sun_stands_still(t):
+        s = bind(t)
+        with t.component("start_small_list_and_fixed_sun"):
+            t._record("running packages", assert_small_list(s))
+            map_at(s, E_MID, "Desert")
+            looked(A.hold_sky_clear, s, "still sun")
+            assert_fixed_sun(s, E_MID)
+        with t.component("elevation_still_across_a_day"):
+            _row(t, _rowed(A.still_sun_row, s), "the sun's elevation over 60000 ticks")
+
+    @suite.chain("scene_air_heat_not_cooled", tick_cap=30000)
+    def scene_air_heat_not_cooled(t):
+        s = bind(t)
+        with t.component("start_small_list_and_forge"):
+            t._record("running packages", assert_small_list(s))
+            mi = map_at(s, E_MID, "RM_TheForge")
+            looked(A.hold_sky_clear, s, "RM_TheForge")
+            assert_fixed_sun(s)
+            open_c = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+        with t.component("air_heat_off_leaves_sun_offset"):
+            _row(t, _rowed(A.air_heat_row, s, tuple(open_c)), "the Forge's air heat on and off")
+
+    @suite.chain("scene_crown_disc_and_felling", tick_cap=20000)
+    def scene_crown_disc_and_felling(t):
+        import live_tree_crowns as C
+        s = bind(t)
+        with t.component("start_small_list_and_open_forest"):
+            t._record("running packages", assert_small_list(s))
+            mi = map_at(s, E_MID, "TemperateForest")
+            looked(A.hold_sky_clear, s, "crowns")
+            assert_fixed_sun(s)
+            size = min(int(mi.get("sizeX") or MAP_SIZE), int(mi.get("sizeZ") or MAP_SIZE))
+        with t.component("crown_disc_moves_down_sun_and_goes_when_felled"):
+            cells = ";".join("%d,%d" % (x, z) for x in range(35, size - 30, 25) for z in range(35, size - 30, 25))
+            said = []
+            out = C.crowns(s, cells, keep_tree=CROWNS_KEEP_TREE, say=lambda *a, **k: said.append(" ".join(map(str, a))))
+            t._record("crowns: %s" % said[-3:], said)
+            _row(t, out, "a grown pine's crown disc")
 else:
     suite = None
 

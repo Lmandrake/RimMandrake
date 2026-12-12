@@ -292,6 +292,32 @@ the next run.
   start resets the study records through `jawa/study_record action=reset_all`, as it resets research: a finished
   project force-completes the study of what it requires).
 
+## Direct Sun adapter
+
+Code: `src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py`; the chains are in
+`src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py`. Tests: `src/RimMandrake/CreatureBehaviors/selftest_direct_sun_range.py`;
+the chains run on the toy world of `src/RimMandrake/CreatureBehaviors/selftest_live_direct_sun_scenes.py`.
+Every run of Direct Sun places its start in its read: each run makes its own map on a world tile chosen for its sun's
+elevation (the bars read how heat and shade change with E), and a saved range is one map with one E. A scene's bay is a
+token square; the range gives these runs the session, the quiet profile, the null intervals and the restore. The three
+checks that ran as scripts (`live_direct_sun_angle.py` still_sun_row and air_heat_row, `live_tree_crowns.py`) run here as
+chains of the same reads; the test table's script commands still run them outside the range.
+Offline simulation: yes for the plan match, the tile guard, the plant and the read order; no for any Direct Sun reading.
+
+- **test_scenes_and_bars_equal_the_live_plan_and_range_json**: the adapter, `range.json`, the live plan and the test
+  table's live checks name the same scenes, runs and bars.
+- **test_every_run_is_a_registered_chain_that_never_marks**: each run is a chain of the scenes file, and no chain marks a
+  start (a mark would replay a staging that the range never saved).
+- **test_stage_places_nothing** and **test_read_never_calls_stage_and_keeps_the_range_tiles**: the stage makes no call;
+  each run reads with `S.KEEP_TILES` set to the tiles of the maps loaded before it, and after it the maps it made are
+  dropped and the range map is current.
+- **test_a_run_never_takes_or_drops_a_kept_tile**: a run's tile search never picks, and its map drop never drops, the
+  range's map or the green room. Danger: a run on the range's tile drops the saved range under the other scenes.
+- **test_plant_turns_its_row_off_for_its_run_only_and_names_it** and **test_keep_tree_plant_and_bad_words**:
+  `DIRECTSUN_PLANT="<run>:<settings row>"` turns that row off for that run only, puts it back, and names the plant in the
+  evidence of each bar that the run decides; a word that is not `<run>:<row>` is refused. Danger: a planted reading
+  taken for the real build, or a plant that silently did not happen shown as the FAIL side of a both-ways pair.
+
 ## Ordered permission and saved-range acceptance
 
 Game permission and evidence acceptance answer different questions. `report_cards.live_gate`
