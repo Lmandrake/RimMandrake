@@ -176,6 +176,12 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
                  lambda a:a[0].update(after=[])]
         for change in changes:self.reject('shedding',change)
 
+    def test_shokka_requires_prey_to_enter_crossing_cell(self):
+        arms = fixture('shokka')
+        crossing = arms[0]
+        crossing['rows'][0]['prey_cell'] = crossing['crossing']
+        self.assertTrue(C.offences('shokka', arms))
+
     def test_shokka_rejects_chase_and_forced_hunt(self):
         for change in (lambda a:a[0]['jobs'][0].update(forced=True),
                        lambda a:a[0]['jobs'][0].update(job='PredatorHunt'),
@@ -231,8 +237,14 @@ assert {n for n,_ in m.suite.chains}=={'scene_shedding','scene_shokka','scene_sh
                 path.write_text(json.dumps(packet))
                 with mock.patch.object(C,'sealed_look',return_value=True):
                     self.assertEqual(C.evaluate(kind,path)['outcome'],'FAIL')
-            source.write_text('changed capture')
-            self.assertNotEqual(C.evaluate(kind,path)['outcome'],'PASS')
+            packet['arms'] = fixture(kind)
+            path.write_text(json.dumps(packet))
+            with mock.patch.object(C, 'sealed_look', return_value=True):
+                self.assertEqual(C.evaluate(kind, path)['outcome'], 'PASS')
+                source.write_text('changed capture')
+                reading = C.evaluate(kind, path)
+                self.assertEqual(reading['outcome'], 'UNMEASURED')
+                self.assertIn('changed capture capture.txt', reading['why'])
 
     def test_sealed_look_build_scope_and_scene_match(self):
         sys.path.insert(0,str(C.ROOT/'src/RimMandrake/rimflow'))

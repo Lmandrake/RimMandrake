@@ -141,15 +141,16 @@ def shokka(arm):
     rows=rows_of(arm['rows'])
     require(all(cell(r['predator_cell']) and cell(r['prey_cell']) and text(r['job']) for r in rows), 'position/job channel unreadable')
     require(rows[-1]['tick']-rows[0]['tick']>=PHASE_TICKS, 'crossing/control phase shorter than declared')
-    require(any(r['tick']==arm['crossing_tick'] and r['prey_cell']==arm['crossing'] for r in rows), 'prey did not cross observed lane')
     held=[r for r in rows if r['tick']<=arm['crossing_tick']]
     require(len(held)>=2 and all(r['predator_cell']==arm['edge'] for r in held), 'no motionless edge hold before crossing')
+    before_crossing, crossing = held[-2:]
+    require(crossing['tick'] == arm['crossing_tick'] and crossing['prey_cell'] == arm['crossing']
+            and before_crossing['prey_cell'] != arm['crossing'], 'prey did not enter observed crossing cell')
     require(any(r['tick']>arm['crossing_tick'] for r in rows), 'no observation after crossing')
     jobs,damage=arm['jobs'],arm['damage']
     require(isinstance(jobs,list) and isinstance(damage,list), 'job/damage channel missing')
     if name=='crossing':
         require(jobs and damage, 'no natural ambush on crossing')
-        require(any(r['tick']==arm['crossing_tick'] and r['prey_cell']==arm['crossing'] for r in rows), 'prey did not cross held edge')
         for job in jobs:
             require(job['actor']==arm['predator'] and job['target']==arm['prey'] and job['forced'] is False
                     and text(job['job']) and job['job']!='PredatorHunt' and text(job['giver'])
