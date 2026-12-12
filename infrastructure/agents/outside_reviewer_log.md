@@ -10222,3 +10222,12 @@ Outcome: CLEAN
 - what: Read all five boundary pages whole after form-only flags ended in `0db25d9b48a`. Every cited repo path exists (`missing=[]`). `boundary_check.py` covered 35/35 (`one-control-store`), 7/7 (`conductor-jobs`), 28/28 (`pipeline-integration`), 6/6 (`seat-model-in-store`), and 5/5 (`building-art-sheet`) promises. All associated selftests (`selftest_control_settings.py`, `selftest_conductor_jobs.py`, `selftest_handoff_record.py`, `selftest_handoff_record_writers.py`, `selftest_detached_end_record.py`, `selftest_clone_return.py`, `selftest_seat_model_from_store.py`, `selftest_building_subjects.py`) passed with exit 0. `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all five clean at `e768f452a07` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE testq-filler (2 files)   Fri Dec 11 19:53:55 PST 2026
+- files: design/specs/2026-11-30-testq-filler/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.testq.selftest_fill_game_work_pause.py.json
+- result: CLEAN
+- what: Read both files whole beside `src/RimMandrake/Utils/testq/repeat_guard.py` (`merged_red_hold`) and `src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py`. Every cited repo path and test input exists (`missing_inputs: []`, `missing_page: []`). `boundary_check.py` covered 7 of 7 promises (`BC_RC=0`). `selftest_fill_game_work_pause.py` passed (`0 failure(s)`, `ST_RC=0`), exercising every clause of `filler-holds-chain-merged-into-open-repair-three-days`. `selftest_shared_lists.py` passed (`ALL PASS`), and `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked both clean at `e341ab850d5` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
