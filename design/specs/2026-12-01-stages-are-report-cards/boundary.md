@@ -3,7 +3,7 @@
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
 **A page of promises for machinery that is built for Tickets 1 to 6.** Tickets 1 to 6 of `design.md` §14 are built;
-only ticket 7 (the standalone Tweak process) keeps its PLANNED marks. The design is `design.md` in this folder. Item
+ticket 7 (the standalone Tweak process) has its own page, `design/specs/2026-12-01-tweak-process/boundary.md`. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
