@@ -400,6 +400,13 @@ class WorldFake(FakeRange):
             return {"success": True}
         if tool == "jawa/map_info":
             return {"success": True, "tile": next(m["tile"] for m in self.maps if m["mapId"] == self.current), "sizeX": 250, "sizeZ": 250}
+        if tool == "jawa/list_things":
+            return {"success": True, "things": []}
+        if tool == "jawa/static_call" and args.get("method") == "Placement":
+            defs = [line.split(" | wrecked ", 1)[1].split(" | ", 1)[0]
+                    for line in self.answer("Machines", "").splitlines()]
+            return {"success": True, "result": "\n".join("PLACE %s | where ruin" % d
+                                                          for d in defs + [RS.V.COMPONENT])}
         if tool == "jawa/world_tile_map_generate":
             self.maps.append({"mapId": len(self.maps) + 10, "tile": args["tile"]})
             self.calls.append((tool, args))
@@ -409,7 +416,7 @@ class WorldFake(FakeRange):
             self.maps = [m for m in self.maps if m["tile"] != args["tile"]]
             return {"success": True}
         if tool == "jawa/world_mutators_get":
-            return {"success": True, "tiles": [{"tile": 100 + i, "mutators": "AncientRuins" if i % 2 else ""} for i in range(40)]}
+            return {"success": True, "tiles": [{"tile": 100 + i, "mutators": "AncientRuins" if i % 2 else ""} for i in range(2 * max(RS.V.RUIN_MAPS, RS.V.ORDINARY_MAPS))]}
         if tool == "jawa/tile_settleable":
             return {"success": True, "tiles": [{"tile": int(x), "settleable": True} for x in args["tiles"].split(",")]}
         return FakeRange._look(self, tool, **args)
@@ -419,19 +426,25 @@ def test_world_map_runs_start_off_the_range_and_drop_only_their_maps():
     staged = json.loads(json.dumps(RS.stage(WorldFake(), _bay("wrecks_in_the_world"))))
     assert all(row["skipped"] == "start placed in the read" for row in staged["runs"].values()), staged["runs"]
     game = WorldFake()
-    seen = []
+    seen, generated, loaded_at_start = [], [], []
     real = game._look
 
     def look(tool, **args):
         if tool == "jawa/static_call" and args.get("method") == "Loaded":
-            seen.append(game.current)            # the map each run's start reads
+            seen.append(game.current)
+            generated.append([])
+            loaded_at_start.append({m["mapId"] for m in game.maps})
+        if tool == "jawa/world_tile_map_generate":
+            generated[-1].append(args["tile"])
         return real(tool, **args)
     game._look = look
     readings = RS.read(game, staged)
     assert set(readings) == set(RS.bars("wrecks_in_the_world")), sorted(readings)
     assert seen[:2] == [0, 0], "the placement runs did not start on the green room: maps %s" % seen
     assert {m["mapId"] for m in game.maps} == {0, 1} and game.current == 1, (game.maps, game.current)
-    assert 3 not in game.dropped and 7 not in game.dropped, game.dropped
+    assert [len(tiles) for tiles in generated[:2]] == [RS.V.RUIN_MAPS, RS.V.ORDINARY_MAPS], generated
+    assert loaded_at_start == [{0, 1}] * len(RS.SCENES["wrecks_in_the_world"]), loaded_at_start
+    assert sorted(game.dropped) == sorted(tile for tiles in generated for tile in tiles), (game.dropped, generated)
 
 
 def main():

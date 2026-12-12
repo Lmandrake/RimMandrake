@@ -97,7 +97,9 @@ def fake_validation(build_args=None):
         with t.component("acts"):
             t.bridge_call("jawa/designate_batch", action="add", designation="Haul", rect="1,1,1,1")
             t.wait_ticks(600)
-            t.bridge_call("jawa/safe_advance", ticks=300)
+            advanced = t.bridge_call("jawa/safe_advance", ticks=300)
+            if not advanced["success"]:
+                raise ExpectationFailed("UNMEASURED: safe_advance stopped after %d of 300 ticks" % advanced["executed"])
             if st["pid"] != v.expect_pid:
                 raise ExpectationFailed("the cast pawn is %s" % st["pid"])
         with t.component("control_after"):
@@ -198,6 +200,22 @@ def test_stopped_clock_is_unmeasured():
     out = M.read_chain(v, FakeSession(stop_clock=True), staged)
     acts = [c for c in out["components"] if c["name"] == "acts"][0]
     assert acts["verdict"] == "UNMEASURED" and "range clock stopped" in acts["detail"], acts
+
+
+def test_short_safe_advance_is_unmeasured():
+    class ShortAdvance(FakeSession):
+        def run(self, until, limit, speed):
+            self.stop_clock = until == 300
+            return super().run(until, limit, speed)
+
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    reader = ShortAdvance()
+    out = M.read_chain(v, reader, staged)
+    acts = next(c for c in out["components"] if c["name"] == "acts")
+    assert reader.tick == 1000 + 600 + 150, reader.tick
+    assert acts["verdict"] == "UNMEASURED" and "150 of 300" in acts["detail"], acts
 
 
 def test_refused_call_is_unmeasured_never_fail():
