@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797095663.3317573,
+ "last_act_at": 1797101357.833417,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 969,
+ "rev": 970,
  "schema": 1,
- "sent_at": 1797096300.3497684,
- "sent_at_utc": "2026-12-12T17:25:00Z",
+ "sent_at": 1797101701.1346052,
+ "sent_at_utc": "2026-12-12T18:55:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -838,16 +838,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000969",
-   "at_pacific": "2026-12-12 09:14:23 AM PST",
-   "date": "2026-12-12",
-   "layer": "control",
-   "said": null,
-   "scope": "game:a",
-   "until": null,
-   "why": "the user's walk: FlowWorks 0.2.0 rewalk, save FLOWWORKS_0.2.0_WALK_REBUILT_20261212_064044; he is at the keyboard"
-  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
