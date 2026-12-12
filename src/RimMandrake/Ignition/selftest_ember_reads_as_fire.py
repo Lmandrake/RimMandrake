@@ -74,6 +74,13 @@ def check_source(mod: str) -> None:
     check("DrawMeshInstanced" not in body and "enableInstancing" not in body,
           "own colours: EmberGlow draws no instanced mesh (the glow shader has no instancing variant)")
     check("Graphics.DrawMesh(" in body, "own colours: EmberGlow draws each ember with Graphics.DrawMesh")
+    # Danger guarded: PositionOf holds the shared wind drift of every tick alike, so a tail drawn from PositionOf(t - n) to
+    # PositionOf(t) shows the scatter only and points any way under a gale (live look, ArchBig, 2026-12-12: a fresh judge
+    # found 33 of 79 embers with tails pointing into an east gale). The tail and the smoke take TrailPosition, which adds
+    # back the drift flown (kernel case embers/trail_follows_the_path_flown_wind_drift_included).
+    check("TrailPosition(fl, t, TailTicks" in body and "TrailPosition(fl, t, SmokeTicks" in body
+          and "PositionOf(fl, Math.Max(fl.LaunchedTick" not in body,
+          "streamer: the tail and the smoke trail the path flown, wind drift included (TrailPosition, not two PositionOf points)")
 
 
 STREAK_PROBE = r"""

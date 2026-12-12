@@ -196,7 +196,7 @@ namespace RimMandrake.Ignition
         /// that, so the direction and speed of the ember read at a glance (the user's look of 2026-12-12: embers read as
         /// green grass seeds; make them "bits of fire with smoke streamers"). One pooled matrix list per picture, drawn
         /// one Graphics.DrawMesh each.</summary>
-        public static void EmberGlow(Map map, RM_EmberKernel embers, int t)
+        public static void EmberGlow(Map map, RM_EmberKernel embers, int t, Func<IntVec3, WindSample> windAt)
         {
             if (embers == null || embers.Flights.Count == 0) return;
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
@@ -206,8 +206,11 @@ namespace RimMandrake.Ignition
                 EmberPosition p = embers.PositionOf(fl, t);
                 if (!view.Contains(new IntVec3((int)p.X, 0, (int)p.Y))) continue;
                 Vector3 headAt = DrawPoint(p);
-                Vector3 tailAt = DrawPoint(embers.PositionOf(fl, Math.Max(fl.LaunchedTick, t - TailTicks)));
-                Vector3 smokeAt = DrawPoint(embers.PositionOf(fl, Math.Max(fl.LaunchedTick, t - SmokeTicks)));
+                // The tail and the smoke trail along the path flown, the wind drift of those ticks included (TrailPosition: two
+                // PositionOf points differ by the scatter only, which drew tails pointing any way under a gale).
+                WindSample over = windAt(new IntVec3((int)Math.Round(p.X), 0, (int)Math.Round(p.Y)));
+                Vector3 tailAt = DrawPoint(embers.TrailPosition(fl, t, TailTicks, over));
+                Vector3 smokeAt = DrawPoint(embers.TrailPosition(fl, t, SmokeTicks, over));
                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);
                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);
                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,

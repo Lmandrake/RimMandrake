@@ -187,6 +187,21 @@ namespace RimMandrake.Ignition
             return Coordinates(flight, tick, WindX, WindY);
         }
 
+        /// <summary>Where a flight was <paramref name="ticksBack"/> ticks ago, on the path it flew (never before its launch),
+        /// for the tail an ember draws. PositionOf puts the wind drift the kernel has accumulated into every tick alike (it
+        /// moves a whole flight with the shared wind), so two PositionOf points of one flight differ by the scatter only: a
+        /// tail drawn between them points along the scatter, whatever the wind (live look, ArchBig, 2026-12-12: tails
+        /// pointing every way under a gale that blows east). The drift flown meanwhile comes back here from the wind over
+        /// the flight.</summary>
+        public EmberPosition TrailPosition(EmberFlight flight, double tick, double ticksBack, WindSample windOver)
+        {
+            double back = Math.Max(0.0, Math.Min(ticksBack, tick - flight.LaunchedTick));
+            EmberPosition then = PositionOf(flight, tick - back);
+            Vec2 d = DriftStep(windOver);
+            double perTick = DriftScale / IgnitionMath.StepTicks;
+            return new EmberPosition(then.X - d.X * perTick * back, then.Y - d.Y * perTick * back, then.Height);
+        }
+
         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>
         public static double SurfaceShare(EmberFlight flight) => 1.0 / (1.0 + Math.Max(0.0, flight.Loft));
 

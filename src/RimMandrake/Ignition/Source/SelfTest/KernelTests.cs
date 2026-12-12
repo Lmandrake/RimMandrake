@@ -741,6 +741,36 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertNear(lp.Y, rp.Y, 1e-12, "reload keeps the local offset y");
             });
 
+            // The tail an ember draws runs from where it was a few ticks ago to where it is. PositionOf holds the wind drift
+            // of every tick alike, so the tail must take the drift flown from the wind over the flight, else a gale's embers
+            // draw tails along their scatter only, pointing any way (live look, ArchBig, 2026-12-12).
+            t.RunCase("embers/trail_follows_the_path_flown_wind_drift_included", () =>
+            {
+                var flight = new EmberFlight
+                {
+                    Serial = 1, Source = new Cell2(50, 50), LaunchedTick = 0, LandsTick = 240, Heat = 1.0,
+                    ScatterX = -0.4, ScatterY = 0.1, Roll = 0.99, Cause = "test", ActorId = "",
+                };
+                var east = new WindSample(24.0, 0.0);
+                var map = new FakeMap(120, FuelKind.Bare, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var k = new RM_EmberKernel(7UL, 1.0);
+                k.LoadState(new EmberSnapshot { DriftScale = 1.0, Flights = new List<EmberFlight> { flight }, Sources = new List<EmberSourceSchedule>() });
+                for (int tk = 10; tk <= 100; tk += 10) k.Step(map, edge, tk, east, east);
+                EmberFlight f = k.Flights[1];
+                EmberPosition head = k.PositionOf(f, 100);
+                EmberPosition tail = k.TrailPosition(f, 100, 10, east);
+                Vec2 v = k.VelocityOf(f, 100, east);
+                TestRunner.AssertNear(v.X * 10.0, head.X - tail.X, 1e-9, "tail x spans the distance flown in 10 ticks (drift + scatter)");
+                TestRunner.AssertNear(v.Y * 10.0, head.Y - tail.Y, 1e-9, "tail y spans the distance flown in 10 ticks (drift + scatter)");
+                TestRunner.AssertTrue(head.X - tail.X > 0.0, "a gale from the west: the flight moves east, so its tail trails to the west of its head");
+                // a flight 5 ticks old has a tail no longer than its life: it reaches back to the launch, not 10 ticks
+                EmberPosition fresh = k.TrailPosition(f, 5, 10, east);
+                EmberPosition born = k.PositionOf(f, 0);
+                Vec2 dr = RM_EmberKernel.DriftStep(east);
+                TestRunner.AssertNear(born.X - dr.X * 5.0 / IgnitionMath.StepTicks, fresh.X, 1e-9, "tail of a young flight stops at its launch (x)");
+            });
+
             // a flight the column lofted rides above the surface flow for the lofted part of its flight (Launch: aloft
             // 1 + loft times as long): the local flow bends it for 1 / (1 + loft) of what it bends a plain hop, and the
             // drift readout says the same (sc_embers heat_changes_reach; sc_fire_weather ember_follows_flow).
