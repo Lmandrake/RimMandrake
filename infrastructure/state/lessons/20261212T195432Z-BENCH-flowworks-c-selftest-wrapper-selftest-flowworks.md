@@ -1,0 +1,1 @@
+The FlowWorks C# selftest wrapper (selftest_flowworks_stock.py) on SteveDesktop rewrote every mod's Assemblies/*.dll.srchash in the clone with changed line endings (copy-back from the D: stage), 120 files dirty after one --only run: restore them with git checkout before committing; never commit them as part of a FlowWorks change.

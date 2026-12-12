@@ -99,8 +99,12 @@ class Plan:
         self.sp: dict = {}
 
 
-def _side_poly(full, top, hv, t, east):
-    if t <= 0:
+def _side_poly(full, top, hv, t, east, cw=0.0, ch=0.0):
+    if t <= 0 and cw > 0:
+        # a corner piece above it (the mouth of a shallower cut, step_plan_new): the strip starts along the piece's mitred foot
+        m = min(cw, ch)
+        pts = [(0.0, 1.0), (0.0, ch), (full, ch - m * full / cw), (full, 1.0)]
+    elif t <= 0:
         pts = [(0.0, 1.0), (0.0, 0.0), (full, 0.0), (full, 1.0)]
     else:
         pts = [(0.0, 1.0), (0.0, 0.0), (top, 0.0), (top, hv), (full, t), (full, 1.0)]
@@ -124,9 +128,9 @@ def _faces_of(sp) -> list:
         out.append(("north", [(sp["Lt"], 0.0), (1.0 - sp["Rt"], 0.0), (1.0 - sp["Rt"], sp["HvR"]), (1.0 - sp["R"], t),
                               (sp["L"], t), (sp["Lt"], sp["HvL"])]))
     if sp["L"] > 0:
-        out.append(("west", _side_poly(sp["L"], sp["Lt"], sp["HvL"], t, False)))
+        out.append(("west", _side_poly(sp["L"], sp["Lt"], sp["HvL"], t, False, sp["CnwW"], sp["CnwH"])))
     if sp["R"] > 0:
-        out.append(("east", _side_poly(sp["R"], sp["Rt"], sp["HvR"], t, True)))
+        out.append(("east", _side_poly(sp["R"], sp["Rt"], sp["HvR"], t, True, sp["CneW"], sp["CneH"])))
     if sp["CnwW"] > 0:
         out.append(("corner_nw", _corner_poly(False, sp["CnwW"], sp["CnwH"])))
     if sp["CneW"] > 0:
@@ -214,9 +218,16 @@ def plan_old(n9, lv: float = 0.0) -> Plan:
 
 # ── the new joins: one face law for every size, and every line and lip band ends where the floor it marks ends ──────────────
 
-def step_plan_new(d, n, w, e, nw, ne, lv=0.0) -> dict:
+def step_plan_new(d, n, w, e, nw, ne, lv=0.0, mouth=True) -> dict:
     """PlanStep under one law: every face size, the join sizes included, is the drop law of the wall it draws (its top to
-    this floor), so a riser's top meets a side strip at exactly the width that strip shows at the riser's top depth."""
+    this floor), so a riser's top meets a side strip at exactly the width that strip shows at the riser's top depth.
+
+    mouth (the walk of 2026-12-12, station 24: "Graphical tangle ... where a higher channel enters a lower pit, at the corners
+    where they touch"): a corner piece stands in a north corner wherever the north square hangs no band over this one and the
+    square beside it hangs a north band (its diagonal shallower than its visible floor): as wide as the north square's strip
+    above it, as tall as that band, its foot mitred. Beside a SHALLOWER square (a channel's mouth) the step's strip then starts
+    along that foot, so no part of the step stands beside the band above the shallower floor. False: the rules of the first
+    walk of 2026-12-12 (a corner piece only beside a square at least as deep; a 45-degree wedge under the north square's strip)."""
     sp = dict(T=0.0, L=0.0, R=0.0, Lt=0.0, Rt=0.0, HvL=0.0, HvR=0.0, CnwW=0.0, CnwH=0.0, CneW=0.0, CneH=0.0)
     if d <= 0:
         return sp
@@ -235,10 +246,16 @@ def step_plan_new(d, n, w, e, nw, ne, lv=0.0) -> dict:
         sp["L"] = wd(de - w)
     if e < de:
         sp["R"] = wd(de - e)
-    if n >= d and w >= d and nw < de:
-        sp["CnwW"], sp["CnwH"] = wd(de - nw), hd(de - nw)
-    if n >= d and e >= d and ne < de:
-        sp["CneW"], sp["CneH"] = wd(de - ne), hd(de - ne)
+    if mouth:
+        if n >= d and nw < min(w, de):
+            sp["CnwW"], sp["CnwH"] = wd(de - nw), hd(min(w, de) - nw)
+        if n >= d and ne < min(e, de):
+            sp["CneW"], sp["CneH"] = wd(de - ne), hd(min(e, de) - ne)
+    else:
+        if n >= d and w >= d and nw < de:
+            sp["CnwW"], sp["CnwH"] = wd(de - nw), hd(de - nw)
+        if n >= d and e >= d and ne < de:
+            sp["CneW"], sp["CneH"] = wd(de - ne), hd(de - ne)
     # foot wedges: where one wall stands on this floor with two drops side by side (three floors meet at a corner), the
     # taller face's foot is carried into this square's shorter face by a 45-degree wedge instead of a sudden step
     sp["WgW"] = sp["WgE"] = sp["WgNW"] = sp["WgNE"] = 0.0
@@ -249,30 +266,42 @@ def step_plan_new(d, n, w, e, nw, ne, lv=0.0) -> dict:
     if n < de and e == d and ne < n:
         sp["WgEh"] = hd(de - ne)
         sp["WgE"] = sp["WgEh"] - sp["T"]
-    if w < de and n == d and nw < w:            # the north square's west strip, under the higher nw, is wider than this one's
+    if not mouth and w < de and n == d and nw < w:   # the north square's west strip, under the higher nw, is wider
         sp["WgNWw"] = wd(de - nw)
         sp["WgNW"] = sp["WgNWw"] - sp["L"]
-    if e < de and n == d and ne < e:
+    if not mouth and e < de and n == d and ne < e:
         sp["WgNEw"] = wd(de - ne)
         sp["WgNE"] = sp["WgNEw"] - sp["R"]
     return sp
 
 
-def floor_edge_span(n9, side: str) -> tuple[float, float]:
+def floor_edge_span(n9, side: str, water=None, mouth=True) -> tuple[float, float]:
     """Where the HIGHER neighbour's floor touches the shared edge, in this square's frame (0..1 along the edge, west to east or
     north to south): the neighbour's floor less its own faces that reach that edge. The black line and the lip band both span
-    exactly this, so they end where that floor ends (at the neighbour's own side strip or corner piece), on all four sides."""
+    exactly this, so they end where that floor ends (at the neighbour's own side strip or corner piece), on all four sides.
+
+    water: the liquid's line (notches below the ground; None dry). A neighbour's face shows only down to that line and the rest
+    lies under the liquid, so the line runs on over the drowned part to the dry face (his walk of 2026-12-12, station 1:
+    "Regions that are under water should also have their black frame drawn underwater as well")."""
     (nw, n, ne), (w, d, e), (sw, s, se) = n9
+
+    def drop(top, floor):           # a face's visible drop: from its top to the neighbour's floor or the liquid's line
+        return (floor if water is None else min(floor, water)) - top
+
     if side == "n":     # the north neighbour's south edge: its full-height side strips
-        return (wd(n - nw) if nw < n else 0.0), 1.0 - (wd(n - ne) if ne < n else 0.0)
-    if side == "s":     # the south neighbour's north edge: its side strips, else its corner pieces (it has no north band:
-        a0 = wd(s - sw) if sw < s else (wd(s - w) if w < s else 0.0)      # this square is deeper)
-        a1 = wd(s - se) if se < s else (wd(s - e) if e < s else 0.0)
+        return (wd(drop(nw, n)) if nw < n else 0.0), 1.0 - (wd(drop(ne, n)) if ne < n else 0.0)
+    if side == "s":     # the south neighbour's north edge: its side strips and its corner pieces (it has no north band:
+        if mouth:       # this square is deeper); a corner piece stands beside a strip at a channel's mouth (step_plan_new)
+            a0 = max(wd(drop(sw, s)) if sw < s else 0.0, wd(drop(w, s)) if w < min(sw, s) else 0.0)
+            a1 = max(wd(drop(se, s)) if se < s else 0.0, wd(drop(e, s)) if e < min(se, s) else 0.0)
+        else:
+            a0 = wd(drop(sw, s)) if sw < s else (wd(drop(w, s)) if w < s else 0.0)
+            a1 = wd(drop(se, s)) if se < s else (wd(drop(e, s)) if e < s else 0.0)
         return a0, 1.0 - a1
     if side == "w":     # the west neighbour's east edge: its north band's end, else its north-east corner piece
-        return (hd(w - nw) if nw < w else (hd(w - n) if n < w else 0.0)), 1.0
+        return (hd(drop(nw, w)) if nw < w else (hd(drop(n, w)) if n < w else 0.0)), 1.0
     if side == "e":
-        return (hd(e - ne) if ne < e else (hd(e - n) if n < e else 0.0)), 1.0
+        return (hd(drop(ne, e)) if ne < e else (hd(drop(n, e)) if n < e else 0.0)), 1.0
     raise ValueError(side)
 
 
@@ -287,7 +316,7 @@ def closes_corner_new(d, da, db, dg) -> bool:
     return d > dg and da > dg and db > dg
 
 
-def plan_new(n9, lv: float = 0.0) -> Plan:
+def plan_new(n9, lv: float = 0.0, water=None, mouth: bool = True) -> Plan:
     """The joins after the walk of 2026-12-12:
       faces    one law: every size, joins included, is the drop law of its own wall (step_plan_new);
       outline  one width (EDGE) for every piece; a line along an edge spans exactly where the higher floor touches that edge
@@ -298,25 +327,25 @@ def plan_new(n9, lv: float = 0.0) -> Plan:
                this one) closed by one LIP x LIP square (no notch)."""
     (nw, n, ne), (w, d, e), (sw, s, se) = n9
     p = Plan()
-    sp = step_plan_new(d, n, w, e, nw, ne, lv)
+    sp = step_plan_new(d, n, w, e, nw, ne, lv, mouth)
     p.sp = sp
     if d > 0:
         p.faces = _faces_of(sp)
         k = EDGE
         if n < d:
-            a0, a1 = floor_edge_span(n9, "n")
+            a0, a1 = floor_edge_span(n9, "n", water, mouth)
             if a1 > a0:
                 p.lines.append((a0, 0.0, a1, k))
         if s < d:
-            a0, a1 = floor_edge_span(n9, "s")
+            a0, a1 = floor_edge_span(n9, "s", water, mouth)
             if a1 > a0:
                 p.lines.append((a0, 1.0 - k, a1, 1.0))
         if w < d:
-            t0, t1 = floor_edge_span(n9, "w")
+            t0, t1 = floor_edge_span(n9, "w", water, mouth)
             if t1 > t0:
                 p.lines.append((0.0, t0, k, t1))
         if e < d:
-            t0, t1 = floor_edge_span(n9, "e")
+            t0, t1 = floor_edge_span(n9, "e", water, mouth)
             if t1 > t0:
                 p.lines.append((1.0 - k, t0, 1.0, t1))
         # the corner square closes the L the lines of the two squares beside a corner make round a HIGHER diagonal square
@@ -531,7 +560,7 @@ def check_grid(grid, planner):
     plans = plan_grid(grid, planner)
     rows, cols = len(grid), len(grid[0])
     fails = {k: [] for k in ("line_gap", "line_spur", "line_width", "lip_overlap", "lip_notch", "lip_on_face", "lip_gap",
-                             "face_meets_strip", "corner_meets_strip", "corner_meets_band", "foot_step")}
+                             "face_meets_strip", "corner_meets_strip", "corner_meets_band", "foot_step", "step_beside_band")}
     cases = 0
     k = EDGE
     kn = int(round(k * G))
@@ -650,6 +679,22 @@ def check_grid(grid, planner):
                 if up > down + TOL:
                     cases += 1
                     fails["foot_step"].append(((r, c), "strip_e" if east else "strip_w", round(up, 3), round(down, 3)))
+        # a step down from a shallower square beside this one (a channel's mouth, his walk of 2026-12-12, station 24): beside the
+        # north band that square hangs, this square shows the wall of that band's own drop, never the step's strip, so no part of
+        # the step stands above the shallower floor ("Graphical tangle ... where a higher channel enters a lower pit")
+        for east, dc in ((False, -1), (True, 1)):
+            if d <= 0 or not (0 <= c + dc < cols) or not (0 < grid[r][c + dc] < d):
+                continue
+            band = _depth_down(plans[(r, c + dc)], 0 if east else G - 1)
+            if band <= TOL:
+                continue
+            cases += 1
+            x = 1 - _EPS if east else _EPS
+            ys = _FINE[_FINE < band - TOL]
+            hit = _faces_at(p, np.full_like(ys, x), ys, ("east",) if east else ("west",))
+            if hit.any():
+                fails["step_beside_band"].append(((r, c), "east" if east else "west", round(band, 3),
+                                                  round(float(ys[np.argmax(hit)]), 3), n9_at(grid, r, c)))
         # a corner piece meets the strip above it and the band beside it
         for kind, dc in (("corner_nw", -1), ("corner_ne", 1)):
             if not any(kk == kind for kk, _ in p.faces) or r == 0 or not (0 <= c + dc < cols):
@@ -660,8 +705,10 @@ def check_grid(grid, planner):
                 nwid = _strip_width_at(plans[(r - 1, c)], dc > 0, G - 1)
                 if abs(pw - nwid) > TOL:
                     fails["corner_meets_strip"].append(((r, c), kind, round(nwid, 3), round(pw, 3)))
-            if grid[r][c + dc] == d:
-                ph = _depth_down(p, 0 if dc < 0 else G - 1)
+            if 0 < grid[r][c + dc] <= d:
+                xe = _EPS if dc < 0 else 1 - _EPS
+                hit = _faces_at(p, np.full_like(_FINE, xe), _FINE, (kind,))
+                ph = int(np.argmin(hit)) / len(hit) if not hit.all() else 1.0
                 bh = _depth_down(plans[(r, c + dc)], G - 1 if dc < 0 else 0)
                 if abs(ph - bh) > TOL:
                     fails["corner_meets_band"].append(((r, c), kind, round(bh, 3), round(ph, 3)))
@@ -704,7 +751,26 @@ def kinds(hi: int, lo: int, mid: int):
     g["peninsula"] = [[0] * 6, [0, Lo, Lo, Lo, Lo, 0], [0, H, H, H, Lo, 0], [0, Lo, Lo, Lo, Lo, 0], [0] * 6]
     # a diagonal edge between two floors (a staircase of corners)
     g["diagonal_edge"] = [[0] * 6] + [[0] + [Lo if (c > r) else M for c in range(4)] + [0] for r in range(4)] + [[0] * 6]
+    # a shallower channel opening into a deeper pit (his walk, station 24): a mouth one square wide and two wide
+    g.update(channel_kinds(M, Lo))
     return g
+
+
+def channel_kinds(a: int, b: int):
+    """{name: grid} of a channel a notches deep opening from the west into a pit b deep (a < b), ringed by ground: a mouth one
+    square wide and two wide in the middle of the pit's side (two outside corners of the ground at each mouth), and a mouth
+    flush with the pit's north (south) side, where the channel's wall runs on into the pit's (an inside corner)."""
+    def grid(rows_open):
+        g = [[0] * 9 for _ in range(7)]
+        for r in range(1, 6):
+            for c in range(4, 8):
+                g[r][c] = b
+        for r in rows_open:
+            for c in range(1, 4):
+                g[r][c] = a
+        return g
+    return {"channel_mouth_1": grid((3,)), "channel_mouth_2": grid((2, 3)), "channel_flush_n": grid((1,)),
+            "channel_flush_s": grid((5,))}
 
 
 HEIGHT_SETS = [(0, 8, 4), (2, 12, 8), (4, 8, 6), (2, 4, 3), (1, 16, 6), (0, 4, 2)]
@@ -792,11 +858,133 @@ def kind_failures(planner):
     return out
 
 
+# ── the second walk of 2026-12-12 (stations 1 and 24): the frame under liquid, the bank band, the channel's mouth ────────────
+
+def plan_walk1(n9, lv: float = 0.0, water=None) -> Plan:
+    """The rules this sweep replaced (after the first walk of 2026-12-12): no corner piece beside a shallower square, a 45-degree
+    wedge under the north square's strip, and the black line spanned by the DRY faces under any liquid."""
+    return plan_new(n9, lv, None, mouth=False)
+
+
+def wet_planner(base, water: int):
+    """A planner for a pit holding liquid up to `water` notches below the ground (one level surface): each square's faces show
+    down to that line (the drawn part above the sheet, or above an opaque liquid), and its black line is spanned at it."""
+    def plan(n9):
+        d = n9[1][1]
+        lv = float(max(0, d - water))
+        return plan_new(n9, lv, water) if base is plan_new else base(n9, lv, water)
+    return plan
+
+
+LINE_CHECKS = ("line_gap", "line_spur", "line_width")
+WATERLINES = (0, 1, 2, 3, 4, 6, 8, 10, 12)
+
+
+def channel_cases(depths=range(1, 17)):
+    """(name, side, (a, b), grid) of every channel kind for every pair of depths a < b, on all four sides."""
+    out = []
+    for b in depths:
+        for a in depths:
+            if not 0 < a < b:
+                continue
+            for name, g in channel_kinds(a, b).items():
+                gg = g
+                for side in ("N", "E", "S", "W"):
+                    out.append((name, side, (a, b), gg))
+                    gg = rot90(gg)
+    return out
+
+
+def wet_cases():
+    """(name, side, heights + (water,), grid) of every join kind, station 1's west half and the channels, at every waterline."""
+    base = [c for c in all_cases() if c[2] in ((2, 12, 8), (0, 8, 4))] + [("station1_half", "N", (0, 16, 8), station1_half())]
+    base += [c for c in channel_cases((2, 4, 8, 12)) if c[1] == "N"]
+    return [(name, side, hs, w, g) for name, side, hs, g in base for w in WATERLINES if w < max(map(max, g))]
+
+
+def wet_sweep(base):
+    """The black outline under a level liquid: {check: [failures, examples]}, cases read."""
+    totals, nread = {}, 0
+    for name, side, hs, w, g in wet_cases():
+        f, k = check_grid(g, wet_planner(base, w))
+        nread += k
+        for key in LINE_CHECKS:
+            t = totals.setdefault(key, [0, []])
+            t[0] += len(f[key])
+            if f[key] and len(t[1]) < 3:
+                t[1].append((name, side, hs, w, f[key][0]))
+    return totals, nread
+
+
+BAND = 0.15625      # RM_UnderLiquid.WetBandCells: the damp band on the bank beside a drowned edge
+
+
+def bank_bands(grid, r, c, water, new=True):
+    """The damp bank bands a wet square (r, c) lays beside each edge whose wall the liquid drowns whole (the walls layer's
+    WetEdges, brim-full branch): [(neighbour (r, c), the band's rectangle in that square's frame, y down)]. Before (new False):
+    the strip BAND deep along the whole edge is laid whatever stands there. Now: only on a neighbour holding no liquid (its floor
+    at the line: the bank), and bank_check lays it on that square's FLOOR only (RM_PitReliefMath.BankBand clips it to
+    FloorPieces), so the band never crosses a wall face (his walk of 2026-12-12, station 1: "two mysterious lines in the northern
+    pit wall face"). The C# case PitEdge_bank_band_lies_on_floor_only holds the C#'s clip to the same rule."""
+    rows, cols = len(grid), len(grid[0])
+    d = grid[r][c]
+    if d <= water:
+        return []
+    out = []
+    for side, (dr, dc) in STEP.items():
+        rr, cc = r + dr, c + dc
+        if not (0 <= rr < rows and 0 <= cc < cols):
+            continue
+        nb = grid[rr][cc]
+        if not (d - nb > 0 and nb >= water):        # the wall to it shows dry, and the liquid drowns it whole
+            continue
+        o = OPP[side]                               # the edge of the neighbour shared with this square
+        rect = {"n": (0.0, 0.0, 1.0, BAND), "s": (0.0, 1.0 - BAND, 1.0, 1.0),
+                "w": (0.0, 0.0, BAND, 1.0), "e": (1.0 - BAND, 0.0, 1.0, 1.0)}[o]
+        if new and nb > water:
+            continue
+        out.append(((rr, cc), _rect(*rect)))
+    return out
+
+
+def bank_check(grid, water, new=True):
+    """{band_on_face, band_under_liquid: [failures]}, cases read: a bank band over a face of the square it lies in, or on a
+    square holding liquid (under its sheet; on its dry face above the line)."""
+    fails = {"band_on_face": [], "band_under_liquid": []}
+    n = 0
+    rows, cols = len(grid), len(grid[0])
+    for r in range(rows):
+        for c in range(cols):
+            for (rr, cc), poly in bank_bands(grid, r, c, water, new):
+                n += 1
+                inside = _poly_mask(poly)
+                faces = masks(plan_new(n9_at(grid, rr, cc)))[0]
+                if new:
+                    inside &= ~faces            # laid on the floor pieces only
+                hit = _first(inside & faces)
+                if hit:
+                    fails["band_on_face"].append(((r, c), (rr, cc), hit, n9_at(grid, rr, cc)))
+                if grid[rr][cc] > water:
+                    fails["band_under_liquid"].append(((r, c), (rr, cc), n9_at(grid, rr, cc)))
+    return fails, n
+
+
+def bank_sweep(new=True):
+    totals, nread = {"band_on_face": [0, []], "band_under_liquid": [0, []]}, 0
+    for name, side, hs, w, g in wet_cases():
+        f, k = bank_check(g, w, new)
+        nread += k
+        for key, lst in f.items():
+            totals[key][0] += len(lst)
+            if lst and len(totals[key][1]) < 3:
+                totals[key][1].append((name, side, hs, w, lst[0]))
+    return totals, nread
+
+
 # ── the golden of equal answers: the C# (RM_PitReliefMath.PlanStep / JoinLines / JoinLips) against this model ───────────────
 GOLDEN_CS = HERE.parent / "Source" / "SelfTest" / "PitEdgeJoinChecks.cs"
 GOLDEN_SETS = [(2, 12, 8), (0, 8, 4)]
-PLAN_KEYS = ("T", "L", "R", "Lt", "Rt", "HvL", "HvR", "CnwW", "CnwH", "CneW", "CneH",
-             "WgW", "WgWh", "WgE", "WgEh", "WgNW", "WgNWw", "WgNE", "WgNEw")
+PLAN_KEYS = ("T", "L", "R", "Lt", "Rt", "HvL", "HvR", "CnwW", "CnwH", "CneW", "CneH", "WgW", "WgWh", "WgE", "WgEh")
 
 
 def golden_cases():
@@ -837,11 +1025,35 @@ def _num(v: float) -> str:
     return (t if t not in ("-0", "") else "0") + "f"
 
 
+def wet_golden_rows():
+    """The black outline under a level liquid, for the C# JoinLines(..., water): each golden square at two lines above its
+    floor (1 and 6 notches of liquid, the line at or under the ground; 6 drowns a higher floor in 77 rows, where the line
+    runs longer than dry): the 9 depths, the line, the rectangles' count, then
+    each (x0, z0, x1, z1, z north)."""
+    out = []
+    for n9 in golden_cases():
+        d = n9[1][1]
+        for lv in (1, 6):
+            water = d - lv
+            if water < 0:
+                continue
+            p = plan_new(n9, float(lv), water)
+            vals = [float(v) for row in n9 for v in row] + [float(water), float(len(p.lines))]
+            for x0, y0, x1, y1 in p.lines:
+                vals += [x0, 1.0 - y1, x1, 1.0 - y0]
+            out.append(vals)
+    return out
+
+
 def golden_text() -> str:
     lines = ["\t\t// BEGIN JOIN GOLDEN (src/RimMandrake/FlowWorks/model/pitedges.py --golden write)",
              "\t\tinternal static readonly float[][] JoinGolden =", "\t\t{"]
     for n9 in golden_cases():
         lines.append("\t\t\tnew[] { " + ", ".join(_num(v) for v in golden_row(n9)) + " },")
+    lines += ["\t\t};", "\t\t// 9 depths, the liquid's line (notches below the ground), line count, rectangles (x0, z0, x1, z1)",
+              "\t\tinternal static readonly float[][] WetLineGolden =", "\t\t{"]
+    for vals in wet_golden_rows():
+        lines.append("\t\t\tnew[] { " + ", ".join(_num(v) for v in vals) + " },")
     lines += ["\t\t};", "\t\t// END JOIN GOLDEN"]
     return "\n".join(lines)
 

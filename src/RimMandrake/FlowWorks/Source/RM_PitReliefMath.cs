@@ -339,9 +339,6 @@ namespace RimMandrake.FlowWorks
 			/// <summary>West / east wedge under the north face: its width along the face's foot and the depth (y) its point reaches
 			/// down the side edge (the west / east square's taller north band, over the higher diagonal).</summary>
 			public float WgW, WgWh, WgE, WgEh;
-			/// <summary>North-west / north-east wedge beside a side strip: its height down the strip's edge and the width (x from the
-			/// side) its point reaches along the north edge (the north square's wider side strip, under the higher diagonal).</summary>
-			public float WgNW, WgNWw, WgNE, WgNEw;
 
 			/// <summary>The west (or east) wall's width at height y: the strip at the floor below the north face; beside the face,
 			/// straight down by hv at the top width, then a mitre to the floor strip.</summary>
@@ -374,15 +371,20 @@ namespace RimMandrake.FlowWorks
 			p.L = w < de ? Wd(de - w) : 0f;
 			p.R = e < de ? Wd(de - e) : 0f;
 			p.Sl = RM_PitLookMath.EdgeLineWidth(d, s);
-			if (n >= d && w >= d && nw < de)
+			// a corner piece stands in a north corner wherever the north square hangs no band over this one and the square beside it
+			// hangs a north band (its diagonal shallower than its visible floor): as wide as the north square's strip above it, as tall
+			// as that band. Beside a SHALLOWER square (a channel's mouth) the step's strip starts along the piece's mitred foot, so no
+			// part of the step stands beside the band above the shallower floor (his walk of 2026-12-12, station 24: "Graphical tangle
+			// around station 24 where a higher channel enters a lower pit, at the corners where they touch"; twin model/pitedges.py)
+			if (n >= d && nw < Math.Min(w, de))
 			{
 				p.CnwW = Wd(de - nw);
-				p.CnwH = Hd(de - nw);
+				p.CnwH = Hd(Math.Min(w, de) - nw);
 			}
-			if (n >= d && e >= d && ne < de)
+			if (n >= d && ne < Math.Min(e, de))
 			{
 				p.CneW = Wd(de - ne);
-				p.CneH = Hd(de - ne);
+				p.CneH = Hd(Math.Min(e, de) - ne);
 			}
 			// the foot wedges: one wall on this floor with two drops side by side (three floors meet at a corner); the taller face's
 			// foot runs into this square's shorter face at 45 degrees instead of a sudden step (Codex review 2, 2026-12-12)
@@ -395,16 +397,6 @@ namespace RimMandrake.FlowWorks
 			{
 				p.WgEh = Hd(de - ne);
 				p.WgE = p.WgEh - p.T;
-			}
-			if (w < de && n == d && nw < w)
-			{
-				p.WgNWw = Wd(de - nw);
-				p.WgNW = p.WgNWw - p.L;
-			}
-			if (e < de && n == d && ne < e)
-			{
-				p.WgNEw = Wd(de - ne);
-				p.WgNE = p.WgNEw - p.R;
 			}
 			return p;
 		}
@@ -424,24 +416,29 @@ namespace RimMandrake.FlowWorks
 		/// <summary>Where the HIGHER neighbour's floor on <paramref name="side"/> touches the shared edge, from <paramref name="a0"/>
 		/// to <paramref name="a1"/> along it (0..1, west to east or north to south): that floor less its own faces that reach the
 		/// edge (its side strips, else its corner pieces or the end of its north band).</summary>
-		public static void FloorEdgeSpan(int side, int n, int s, int w, int e, int nw, int ne, int sw, int se, out float a0, out float a1)
+		/// <paramref name="water"/>: the liquid's line (notches below the ground; +infinity dry). A face of that floor shows only down
+		/// to the line and the rest lies under the liquid, so the line runs on over the drowned part to the dry face (his walk of
+		/// 2026-12-12, station 1: "Regions that are under water should also have their black frame drawn underwater as well").
+		public static void FloorEdgeSpan(int side, int n, int s, int w, int e, int nw, int ne, int sw, int se, out float a0, out float a1,
+			float water = float.PositiveInfinity)
 		{
 			switch (side)
 			{
 				case SideN:
-					a0 = nw < n ? Wd(n - nw) : 0f;
-					a1 = 1f - (ne < n ? Wd(n - ne) : 0f);
+					a0 = nw < n ? Wd(Math.Min(n, water) - nw) : 0f;
+					a1 = 1f - (ne < n ? Wd(Math.Min(n, water) - ne) : 0f);
 					return;
 				case SideS:
-					a0 = sw < s ? Wd(s - sw) : (w < s ? Wd(s - w) : 0f);
-					a1 = 1f - (se < s ? Wd(s - se) : (e < s ? Wd(s - e) : 0f));
+					// its side strips and the corner pieces that stand beside them at a channel's mouth (PlanStep)
+					a0 = Math.Max(sw < s ? Wd(Math.Min(s, water) - sw) : 0f, w < Math.Min(sw, s) ? Wd(Math.Min(s, water) - w) : 0f);
+					a1 = 1f - Math.Max(se < s ? Wd(Math.Min(s, water) - se) : 0f, e < Math.Min(se, s) ? Wd(Math.Min(s, water) - e) : 0f);
 					return;
 				case SideW:
-					a0 = nw < w ? Hd(w - nw) : (n < w ? Hd(w - n) : 0f);
+					a0 = nw < w ? Hd(Math.Min(w, water) - nw) : (n < w ? Hd(Math.Min(w, water) - n) : 0f);
 					a1 = 1f;
 					return;
 				default:
-					a0 = ne < e ? Hd(e - ne) : (n < e ? Hd(e - n) : 0f);
+					a0 = ne < e ? Hd(Math.Min(e, water) - ne) : (n < e ? Hd(Math.Min(e, water) - n) : 0f);
 					a1 = 1f;
 					return;
 			}
@@ -456,30 +453,32 @@ namespace RimMandrake.FlowWorks
 		}
 
 		/// <summary>The stepped rule's black outline of a dug square: rectangles (x0, z0, x1, z1; z north) into
-		/// <paramref name="into"/> (32 floats). Returns how many.</summary>
-		public static int JoinLines(int d, int n, int s, int w, int e, int nw, int ne, int sw, int se, float[] into)
+		/// <paramref name="into"/> (32 floats), each line spanned at the liquid's line <paramref name="water"/> (FloorEdgeSpan). Returns
+		/// how many.</summary>
+		public static int JoinLines(int d, int n, int s, int w, int e, int nw, int ne, int sw, int se, float[] into,
+			float water = float.PositiveInfinity)
 		{
 			if (d <= 0) return 0;
 			float k = EdgeLine, a0, a1;
 			int c = 0;
 			if (n < d)
 			{
-				FloorEdgeSpan(SideN, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				FloorEdgeSpan(SideN, n, s, w, e, nw, ne, sw, se, out a0, out a1, water);
 				if (a1 > a0) Rect(into, c++, a0, 1f - k, a1, 1f);
 			}
 			if (s < d)
 			{
-				FloorEdgeSpan(SideS, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				FloorEdgeSpan(SideS, n, s, w, e, nw, ne, sw, se, out a0, out a1, water);
 				if (a1 > a0) Rect(into, c++, a0, 0f, a1, k);
 			}
 			if (w < d)
 			{
-				FloorEdgeSpan(SideW, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				FloorEdgeSpan(SideW, n, s, w, e, nw, ne, sw, se, out a0, out a1, water);
 				if (a1 > a0) Rect(into, c++, 0f, 1f - a1, k, 1f - a0);
 			}
 			if (e < d)
 			{
-				FloorEdgeSpan(SideE, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				FloorEdgeSpan(SideE, n, s, w, e, nw, ne, sw, se, out a0, out a1, water);
 				if (a1 > a0) Rect(into, c++, 1f - k, 1f - a1, 1f, 1f - a0);
 			}
 			if (ClosesJoin(d, n, w, nw)) Rect(into, c++, 0f, 1f - k, k, 1f);
@@ -554,6 +553,38 @@ namespace RimMandrake.FlowWorks
 			return into.Count;
 		}
 
+		/// <summary>Does a square at depth <paramref name="d"/> holding <paramref name="lv"/> notches of liquid lay the damp bank band
+		/// on its neighbour at <paramref name="nb"/>? Only when the liquid drowns the wall between them whole AND the neighbour holds
+		/// none (its floor at the liquid's line: the bank). A neighbour under the liquid is no bank (his walk of 2026-12-12, station 1:
+		/// "two mysterious lines in the northern pit wall face"; the band lay on a step holding 0.5 m beside a deeper one).</summary>
+		public static bool LaysBankBand(int d, int nb, float lv)
+		{
+			float line = d - (lv > 0f ? lv : 0f);
+			return nb < d && nb >= line - 1e-3f && nb <= line + 1e-3f;
+		}
+
+		/// <summary>The damp bank band on a square whose edge <paramref name="side"/> (SideN/S/W/E, in its own frame) borders a
+		/// drowned wall: <paramref name="band"/> deep from that edge, on its FLOOR only (FloorPieces of its plan
+		/// <paramref name="q"/>), so it never lies on a wall face of that square (it lay the square's full height, over its north face:
+		/// the two lines he saw in the north wall at station 1). Polygons (x, z pairs, z north) into <paramref name="into"/>, cleared
+		/// first. Returns how many.</summary>
+		public static int BankBand(int side, StepPlan q, float band, System.Collections.Generic.List<float[]> into)
+		{
+			into.Clear();
+			float x0 = 0f, x1 = 1f, z0 = 0f, z1 = 1f;
+			switch (side)
+			{
+				case SideN: z0 = 1f - band; break;
+				case SideS: z1 = band; break;
+				case SideW: x1 = band; break;
+				default: x0 = 1f - band; break;
+			}
+			var floor = new System.Collections.Generic.List<float[]>(4);
+			FloorPieces(q, floor);
+			foreach (float[] f in floor) AddUnderLine(f, -1, 0f, x0, x1, z0, z1, into);
+			return into.Count;
+		}
+
 		/// <summary>A rectangle given y DOWN from the north edge, as a clockwise polygon in x, z (z north).</summary>
 		private static float[] Down(float x0, float y0, float x1, float y1)
 		{
@@ -582,11 +613,12 @@ namespace RimMandrake.FlowWorks
 			into.Add(q);
 		}
 
-		/// <summary>Wedge indices: under the north face at its west / east end; beside the west / east strip at its north end.</summary>
-		public const int WedgeW = 0, WedgeE = 1, WedgeNW = 2, WedgeNE = 3;
+		/// <summary>Wedge indices: under the north face at its west / east end (beside a side strip at its north end a corner piece
+		/// stands instead: PlanStep).</summary>
+		public const int WedgeW = 0, WedgeE = 1, Wedges = 2;
 
 		/// <summary>Does the plan carry any foot wedge?</summary>
-		public static bool HasWedge(StepPlan p) => p.WgW > 0f || p.WgE > 0f || p.WgNW > 0f || p.WgNE > 0f;
+		public static bool HasWedge(StepPlan p) => p.WgW > 0f || p.WgE > 0f;
 
 		/// <summary>Foot wedge <paramref name="which"/> as a triangle (x, z pairs, z north, clockwise seen from above) in
 		/// <paramref name="xz"/> (6 floats): its right-angle corner first, then the two ends of its slope. False when there is none.</summary>
@@ -599,17 +631,9 @@ namespace RimMandrake.FlowWorks
 					if (!(p.WgW > 0f)) return false;
 					Set6(xz, 0f, t, p.WgW, t, 0f, 1f - p.WgWh);
 					return true;
-				case WedgeE:
+				default:
 					if (!(p.WgE > 0f)) return false;
 					Set6(xz, 1f, t, 1f, 1f - p.WgEh, 1f - p.WgE, t);
-					return true;
-				case WedgeNW:
-					if (!(p.WgNW > 0f)) return false;
-					Set6(xz, p.L, 1f, p.WgNWw, 1f, p.L, 1f - p.WgNW);
-					return true;
-				default:
-					if (!(p.WgNE > 0f)) return false;
-					Set6(xz, 1f - p.R, 1f, 1f - p.R, 1f - p.WgNE, 1f - p.WgNEw, 1f);
 					return true;
 			}
 		}
@@ -625,7 +649,7 @@ namespace RimMandrake.FlowWorks
 		{
 			if (!HasWedge(p)) return q;
 			float[] w = new float[6];
-			for (int k = 0; k < 4 && q.Length >= 6; k++)
+			for (int k = 0; k < Wedges && q.Length >= 6; k++)
 			{
 				if (WedgePoly(p, k, w))
 				{
@@ -710,10 +734,8 @@ namespace RimMandrake.FlowWorks
 			if (fx < p.SideAt(false, fy)) return p.Zw;
 			if (fy < p.T) return p.Zn;
 			// The triangular extensions start at the diagonal's top, as in WedgePoly.
-			if (InFootWedge(fx, fy - p.T, p.WgW, p.WgWh - p.T)
-				|| InFootWedge(fx - p.L, fy, p.WgNWw - p.L, p.WgNW)) return p.Znw;
-			if (InFootWedge(1f - fx, fy - p.T, p.WgE, p.WgEh - p.T)
-				|| InFootWedge(1f - fx - p.R, fy, p.WgNEw - p.R, p.WgNE)) return p.Zne;
+			if (InFootWedge(fx, fy - p.T, p.WgW, p.WgWh - p.T)) return p.Znw;
+			if (InFootWedge(1f - fx, fy - p.T, p.WgE, p.WgEh - p.T)) return p.Zne;
 			return d;
 		}
 
@@ -998,10 +1020,14 @@ namespace RimMandrake.FlowWorks
 			{
 				bool east = side == 1;
 				float full = east ? p.R : p.L, top = east ? p.Rt : p.Lt, hv = east ? p.HvR : p.HvL;
+				float cw = east ? p.CneW : p.CnwW, ch = east ? p.CneH : p.CnwH;
 				if (!(full > 0f)) continue;
-				float[] q = t <= 0f
-					? new[] { 0f, 0f, 0f, 1f, full, 1f, full, 0f }
-					: new[] { 0f, 0f, 0f, 1f, top, 1f, top, 1f - hv, full, 1f - t, full, 0f };
+				// below a corner piece (a channel's mouth, PlanStep) the strip starts along the piece's mitred foot
+				float[] q = t > 0f
+					? new[] { 0f, 0f, 0f, 1f, top, 1f, top, 1f - hv, full, 1f - t, full, 0f }
+					: cw > 0f
+						? new[] { 0f, 0f, 0f, 1f - ch, full, 1f - ch + Math.Min(cw, ch) * full / cw, full, 0f }
+						: new[] { 0f, 0f, 0f, 1f, full, 1f, full, 0f };
 				if (east)
 				{
 					// mirrored, then its vertex order reversed so it winds as the drawn faces do (SideFaceStep): a mirrored polygon
@@ -1035,12 +1061,12 @@ namespace RimMandrake.FlowWorks
 				tops?.Add(p.Zne);
 			}
 			float[] wg = new float[6];
-			for (int k = 0; k < 4; k++)
+			for (int k = 0; k < Wedges; k++)
 			{
 				if (!WedgePoly(p, k, wg)) continue;
 				polys.Add((float[])wg.Clone());
-				kinds.Add(k == WedgeNW ? CutWest : k == WedgeNE ? CutEast : CutNorth);
-				tops?.Add(k == WedgeW || k == WedgeNW ? p.Znw : p.Zne);
+				kinds.Add(CutNorth);
+				tops?.Add(k == WedgeW ? p.Znw : p.Zne);
 			}
 		}
 

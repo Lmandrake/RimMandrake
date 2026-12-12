@@ -47,6 +47,32 @@ new 0 failing, old 10 checks failing). Selftest: `src/RimMandrake/FlowWorks/self
 | peninsula | corner meets band and strip, face meets strip, line gap, line spur, line width, lip overlap | as the plateau and the shelf |
 | diagonal edge | corner meets band and strip, face meets strip, line gap, line spur, line width, lip notch, lip overlap | as all above |
 
+## The second walk (stations 1 and 24, 2026-12-12)
+
+His words (walk of 0.2.0, ArchBig, 2026-12-12), station 1: "Regions that are under water should also have their black frame
+drawn underwater as well (this will help a lot). Most station 1 frame gaps are repaired. Northeast section of Station 1 has two
+mysterious lines in the northern pit wall face." Station 24: "Graphical tangle around station 24 where a higher channel enters
+a lower pit, at the corners where they touch."
+
+- Frame under liquid: a line along an edge is spanned at the liquid's line (`FloorEdgeSpan` / `JoinLines`, argument `water`).
+  A face of the higher floor shows only down to that line, so the line runs on over the drowned part to the face that shows.
+  Before, the line stopped where the dry face would reach the edge, so it ended short in open water. The rule is the same
+  for clear liquid (lines on top of the sheet), opaque liquid and tar. Model sweep `wet_sweep` (every join kind at two height
+  sets, station 1's west half, the channels, waterlines 0 to 12): new 0 failing; the rules before fail `line_gap`.
+- The two lines in the north wall face: the damp bank band of a brim-full cut (`WetEdges`) was laid along the whole edge
+  of every neighbour whose wall the liquid drowns whole. That included a neighbour holding liquid itself (a 3 m step beside
+  a 3.5 m step holding 0.5 m), whose north wall face it crossed. Now the band lies only on a neighbour holding no liquid (its
+  floor at the line: `LaysBankBand`), and only on its floor pieces (`BankBand`).
+- The channel's mouth: where a shallower cut opens into a deeper one, the deeper square has no north band (its north
+  neighbour is as deep), and its side strip stood full height beside the channel's north band. A 45-degree wedge sat at the
+  top of the strip. Now a corner piece stands there (`PlanStep`: wherever the north square hangs no band and the square
+  beside hangs a north band). It is as wide as the north square's strip and as tall as that band, and the strip starts along
+  its mitred foot. The strip foot wedges (north-west and north-east) are gone. Model sweep `channel_cases` (every pair of
+  depths 1 to 16; one and two squares wide; flush with either wall; four sides): new 0 failing; the rules before fail
+  `step_beside_band`.
+- Kept: the black step line along the channel-to-pit edge (the same step line as every other step of station 1), and the
+  width step at the mouth's south corner (the hidden south wall of the deeper square).
+
 ## The sheet
 
 `D:\ClaudeWork\rimmandrake\showings\flowworks_pit_edge_joins_20261212\`: every kind before and after on all four sides (two
@@ -55,6 +81,7 @@ height sets), the station's west half, and the places of his six pictures.
 ## Not tested
 
 - The picture in the game (his next look).
-- Opaque liquid in a square (level above 0) through the joins: the lines and lip bands are drawn from the dry plan only.
+- Opaque liquid in a square (level above 0) through the joins: the lip bands are drawn from the dry plan only (the lines are
+  spanned at the liquid's line since the second walk).
 - Soot (scorch) on a foot wedge is not drawn.
 - The cast shadow's march (`PointTop`) reads a wedge as floor.

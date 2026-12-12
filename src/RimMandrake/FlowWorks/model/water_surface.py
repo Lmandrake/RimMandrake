@@ -74,7 +74,10 @@ def faces(p):
             continue
         top = p["Rt"] if east else p["Lt"]
         hv = p["HvR"] if east else p["HvL"]
-        if t <= 0:
+        cw, ch = (p["CneW"], p["CneH"]) if east else (p["CnwW"], p["CnwH"])
+        if t <= 0 and cw > 0:   # a corner piece above it (a channel's mouth): the strip starts along the piece's mitred foot
+            yd = [(0.0, 1.0), (0.0, ch), (full, ch - min(cw, ch) * full / cw), (full, 1.0)]
+        elif t <= 0:
             yd = [(0.0, 1.0), (0.0, 0.0), (full, 0.0), (full, 1.0)]
         else:
             yd = [(0.0, 1.0), (0.0, 0.0), (top, 0.0), (top, hv), (full, t), (full, 1.0)]
@@ -97,10 +100,6 @@ def faces(p):
         out["WGW"] = [(0.0, t), (p["WgW"], t), (0.0, 1.0 - p["WgWh"])]
     if p.get("WgE", 0) > 0:
         out["WGE"] = [(1.0, t), (1.0, 1.0 - p["WgEh"]), (1.0 - p["WgE"], t)]
-    if p.get("WgNW", 0) > 0:
-        out["WGNW"] = [(p["L"], 1.0), (p["WgNWw"], 1.0), (p["L"], 1.0 - p["WgNW"])]
-    if p.get("WgNE", 0) > 0:
-        out["WGNE"] = [(1.0 - p["R"], 1.0), (1.0 - p["R"], 1.0 - p["WgNE"]), (1.0 - p["WgNEw"], 1.0)]
     return out
 
 
@@ -212,10 +211,6 @@ def sheet_pieces(d, n, s, w, e, nw, ne, lv, wet_x=(0.0, 1.0), wet_z=(0.0, 1.0)):
     for k, top in (("WGW", nw), ("WGE", ne)):
         if k in fc:
             pieces.append(clip_z_le(fc[k], 1.0 - hd(de - top)))
-    if "WGNW" in fc:
-        pieces.append(clip_x_ge(fc["WGNW"], wd(de - nw)))
-    if "WGNE" in fc:
-        pieces.append(clip_x_le(fc["WGNE"], 1.0 - wd(de - ne)))
     if "N" in fc:
         pieces.append(clip_z_le(fc["N"], 1.0 - wp["T"]))
     if "W" in fc:
@@ -300,10 +295,6 @@ def depth_at(d, n, s, w, e, nw, ne, x, z):
         return nw + max(_inv(wd, x), _inv(hd, 1.0 - z))
     if k == "CNE":
         return ne + max(_inv(wd, 1.0 - x), _inv(hd, 1.0 - z))
-    if k == "WGNW":
-        return nw + _inv(wd, x)
-    if k == "WGNE":
-        return ne + _inv(wd, 1.0 - x)
     if k == "WGW":
         return nw + _inv(hd, 1.0 - z)
     return ne + _inv(hd, 1.0 - z)

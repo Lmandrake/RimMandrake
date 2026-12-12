@@ -133,13 +133,16 @@ namespace RimMandrake.FlowWorks
 				// shows only the part between the two floors, so a riser's top meets the side walls part way down
 				bool relief = RM_UnderLiquid.Relief && material;
 				RM_PitReliefMath.StepPlan sp = RM_PitReliefMath.PlanStep(d, north, south, west, east, nw, ne, lv);
+				// the outline is spanned at the liquid's TRUE line: a face below it lies under the liquid (under a clear sheet too), so a
+				// line runs on over it to the dry face (FloorEdgeSpan)
+				float water = d - lvTrue;
 				// the outline marks the rim, which stands above any liquid: under a sheet it is drawn after the sheet, in the sheet's
 				// own sub-mesh, so the sheet never tints it (a brim-full pit lost its outline under the one surface, live 2026-11-25)
 				void DrawOutline()
 				{
 					if (relief)
 					{
-						OutlineStep(c, d, north, south, west, east, nw, ne, sw, se, y + 0.0009f);
+						OutlineStep(c, d, north, south, west, east, nw, ne, sw, se, water, y + 0.0009f);
 					}
 					else
 					{
@@ -375,7 +378,7 @@ namespace RimMandrake.FlowWorks
 			{
 				CornerFaceStep(map, eng, c, c + IntVec3.North + IntVec3.East, true, sp.CneW, sp.CneH, sp.Zne, y + 0.001f);
 			}
-			for (int k = 0; k < 4; k++)
+			for (int k = 0; k < RM_PitReliefMath.Wedges; k++)
 			{
 				if (RM_PitReliefMath.WedgePoly(sp, k, wedgeXz))
 				{
@@ -419,7 +422,14 @@ namespace RimMandrake.FlowWorks
 			float full = east ? sp.R : sp.L, top = east ? sp.Rt : sp.Lt, hv = east ? sp.HvR : sp.HvL, t = sp.T;
 			Vector3[] q;
 			float[] off;
-			if (t <= 0f)
+			float cw = east ? sp.CneW : sp.CnwW, ch = east ? sp.CneH : sp.CnwH;
+			if (t <= 0f && cw > 0f)
+			{
+				// below a corner piece (a channel's mouth, RM_PitReliefMath.PlanStep): the strip starts along the piece's mitred foot
+				off = new[] { 0f, 0f, full, full };
+				q = new[] { At(c, 0f, 1f, y), At(c, 0f, ch, y), At(c, full, ch - Mathf.Min(cw, ch) * full / cw, y), At(c, full, 1f, y) };
+			}
+			else if (t <= 0f)
 			{
 				off = new[] { 0f, 0f, full, full };
 				q = new[] { At(c, 0f, 1f, y), At(c, 0f, 0f, y), At(c, full, 0f, y), At(c, full, 1f, y) };
@@ -456,37 +466,27 @@ namespace RimMandrake.FlowWorks
 
 		private readonly float[] wedgeXz = new float[6];
 
-		/// <summary>A foot wedge (RM_PitReliefMath.WedgePoly): the foot of a neighbour's taller face carried into this square where
-		/// three floors meet, drawn as that face is (its top's ground, tone and facing; the shade's fraction down that face).</summary>
+		/// <summary>A foot wedge (RM_PitReliefMath.WedgePoly): the foot of a neighbour's taller north band carried into this square
+		/// where three floors meet, drawn as that band is (its top's ground, tone and facing; the shade's fraction down that band).</summary>
 		private void WedgeFaceStep(Map map, RM_MapComponent_Excavation eng, IntVec3 c, RM_PitReliefMath.StepPlan sp, int which, float y)
 		{
-			bool west = which == RM_PitReliefMath.WedgeW || which == RM_PitReliefMath.WedgeNW;
-			bool band = which == RM_PitReliefMath.WedgeW || which == RM_PitReliefMath.WedgeE;
+			bool west = which == RM_PitReliefMath.WedgeW;
 			IntVec3 diag = c + IntVec3.North + (west ? IntVec3.West : IntVec3.East);
 			int zTop = west ? sp.Znw : sp.Zne;
 			Vector3[] q = new Vector3[3];
 			float[] frac = new float[3];
-			float reach = band ? (west ? sp.WgWh : sp.WgEh) : (west ? sp.WgNWw : sp.WgNEw);
+			float reach = west ? sp.WgWh : sp.WgEh;
 			for (int i = 0; i < 3; i++)
 			{
 				float x = wedgeXz[2 * i], z = wedgeXz[2 * i + 1];
 				q[i] = new Vector3(c.x + x, y, c.z + z);
-				// the fraction down the face it belongs to: a band's from the north edge, a strip's in from its side
-				frac[i] = (band ? 1f - z : (west ? x : 1f - x)) / reach;
+				frac[i] = (1f - z) / reach;
 			}
 			TerrainDef ground = RM_FaceMaterial.GroundBeside(map, eng, c, diag, out bool stone);
-			if (band)
-			{
-				float foot = c.z + 1f - reach;
-				Fan(RM_FaceMaterial.FaceMat(ground), q, null, true, foot);
-				FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(0, sunHere), foot);
-				Fan(stone ? RM_FaceMaterial.JointMat : RM_FaceMaterial.StrataMat, Lift(q, 0.0004f), null, true, foot);
-			}
-			else
-			{
-				Fan(RM_FaceMaterial.FaceMat(ground), q, null, false, c.z);
-				FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(west ? 1 : 2, sunHere), c.z);
-			}
+			float foot = c.z + 1f - reach;
+			Fan(RM_FaceMaterial.FaceMat(ground), q, null, true, foot);
+			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(0, sunHere), foot);
+			Fan(stone ? RM_FaceMaterial.JointMat : RM_FaceMaterial.StrataMat, Lift(q, 0.0004f), null, true, foot);
 		}
 
 		private readonly System.Collections.Generic.List<float[]> floorPieces = new System.Collections.Generic.List<float[]>();
@@ -554,11 +554,11 @@ namespace RimMandrake.FlowWorks
 
 		/// <summary>The outline under the stepped rule (RM_PitReliefMath.JoinLines): one width for every piece; a line along an edge
 		/// spans where the higher floor touches it, so it stops at that floor's own side strip; a corner square closes each L.</summary>
-		private void OutlineStep(IntVec3 c, int d, int north, int south, int west, int east, int nw, int ne, int sw, int se, float y)
+		private void OutlineStep(IntVec3 c, int d, int north, int south, int west, int east, int nw, int ne, int sw, int se, float water, float y)
 		{
 			Material m = outlineMat ?? RM_FaceMaterial.OutlineMat;
 			Color32 k = new Color32(0, 0, 0, 255);
-			int n = RM_PitReliefMath.JoinLines(d, north, south, west, east, nw, ne, sw, se, joinLines);
+			int n = RM_PitReliefMath.JoinLines(d, north, south, west, east, nw, ne, sw, se, joinLines, water);
 			for (int i = 0; i < n; i++)
 			{
 				float x0 = joinLines[4 * i], z0 = joinLines[4 * i + 1], x1 = joinLines[4 * i + 2], z1 = joinLines[4 * i + 3];
@@ -1512,23 +1512,49 @@ namespace RimMandrake.FlowWorks
 					Fan(bandMat, Verts(c, s, yb), col, false, c.z);
 				}
 			}
-			// a brim-full pit: the band lies on the bank beyond each drowned edge
-			Color32 wet = new Color32(0, 0, 0, Alpha(wetA));
-			if (RM_UnderLiquid.Exposed(d, north, 0f) > 0f && !(RM_UnderLiquid.NorthFaceAt(d, north, lv) > 0f) && wz1 >= 1f)
+			// a brim-full pit (or a step whose floor is the liquid's line): the band lies on the dry floor beyond each drowned edge,
+			// never on a wall face of that square nor on a square under the liquid (RM_PitReliefMath.LaysBankBand / BankBand)
+			if (wz1 >= 1f) BankBeyond(map, eng, c, d, lv, IntVec3.North, north, RM_PitReliefMath.SideS, wx0, wx1, 0f, 1f, wetA, band, bandMat, yb);
+			if (wz0 <= 0f) BankBeyond(map, eng, c, d, lv, IntVec3.South, south, RM_PitReliefMath.SideN, wx0, wx1, 0f, 1f, wetA, band, bandMat, yb);
+			if (wx0 <= 0f) BankBeyond(map, eng, c, d, lv, IntVec3.West, west, RM_PitReliefMath.SideE, 0f, 1f, wz0, wz1, wetA, band, bandMat, yb);
+			if (wx1 >= 1f) BankBeyond(map, eng, c, d, lv, IntVec3.East, east, RM_PitReliefMath.SideW, 0f, 1f, wz0, wz1, wetA, band, bandMat, yb);
+		}
+
+		private readonly System.Collections.Generic.List<float[]> bankPieces = new System.Collections.Generic.List<float[]>(4);
+		private readonly System.Collections.Generic.List<float[]> bankClipped = new System.Collections.Generic.List<float[]>(4);
+
+		/// <summary>The damp band on the square beyond one drowned edge (<paramref name="dir"/> from <paramref name="c"/>; its edge
+		/// <paramref name="side"/> in its own frame), within this square's wet window along the edge, darkest at the edge.</summary>
+		private void BankBeyond(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, float lv, IntVec3 dir, int nb, int side,
+			float x0, float x1, float z0, float z1, float wetA, float band, Material bandMat, float yb)
+		{
+			IntVec3 q = c + dir;
+			if (!q.InBounds(map) || !RM_PitReliefMath.LaysBankBand(d, nb, lv))
 			{
-				Quad(bandMat, c.x + wx0, c.z + 1f, wx1 - wx0, band, yb, wet, none, UvWorld);
+				return;
 			}
-			if (d - south > 0 && !(RM_UnderLiquid.Exposed(d, south, lv) > 0f) && wz0 <= 0f)
+			int dq = eng.HollowDepthAt(q);
+			RM_PitReliefMath.StepPlan qp = RM_PitReliefMath.PlanStep(dq, NeighbourLevel(map, eng, q + IntVec3.North, dq),
+				NeighbourLevel(map, eng, q + IntVec3.South, dq), NeighbourLevel(map, eng, q + IntVec3.West, dq),
+				NeighbourLevel(map, eng, q + IntVec3.East, dq), NeighbourLevel(map, eng, q + IntVec3.North + IntVec3.West, dq),
+				NeighbourLevel(map, eng, q + IntVec3.North + IntVec3.East, dq), 0f);
+			RM_PitReliefMath.BankBand(side, qp, band, bankPieces);
+			foreach (float[] p in bankPieces)
 			{
-				Quad(bandMat, c.x + wx0, c.z - band, wx1 - wx0, band, yb, none, wet, UvWorld);
-			}
-			if (RM_UnderLiquid.Exposed(d, west, 0f) > 0f && !(RM_UnderLiquid.SideFaceAt(d, west, lv) > 0f) && wx0 <= 0f)
-			{
-				QuadHWorld(bandMat, c.x - band, c.z + wz0, band, wz1 - wz0, yb, none, wet);
-			}
-			if (RM_UnderLiquid.Exposed(d, east, 0f) > 0f && !(RM_UnderLiquid.SideFaceAt(d, east, lv) > 0f) && wx1 >= 1f)
-			{
-				QuadHWorld(bandMat, c.x + 1f, c.z + wz0, band, wz1 - wz0, yb, wet, none);
+				bankClipped.Clear();
+				RM_PitReliefMath.AddUnderLine(p, -1, 0f, x0, x1, z0, z1, bankClipped);
+				foreach (float[] s in bankClipped)
+				{
+					Color32[] col = new Color32[s.Length / 2];
+					for (int k = 0; k < col.Length; k++)
+					{
+						float x = s[2 * k], z = s[2 * k + 1];
+						float dist = side == RM_PitReliefMath.SideS ? z : side == RM_PitReliefMath.SideN ? 1f - z
+							: side == RM_PitReliefMath.SideW ? x : 1f - x;
+						col[k] = new Color32(0, 0, 0, Alpha(wetA * (1f - Mathf.Clamp01(dist / band))));
+					}
+					Fan(bandMat, Verts(q, s, yb), col, false, q.z);
+				}
 			}
 		}
 

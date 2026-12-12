@@ -117,7 +117,6 @@ def plan_cell(grid, r, c, lv: float = 0.0) -> dict | None:
       cnw, cne          (width, height) of a corner piece, the side face of a shallower block to the NW / NE continued
                         down beside that block's own face; (0, 0) when none
       wg_w, wg_e        (width, reach) of a foot wedge under the north face at its west / east end; (0, 0) when none
-      wg_nw, wg_ne      (height, reach) of a foot wedge beside the west / east strip at its north end; (0, 0) when none
       zn, zw, ze, znw, zne   the depth at the TOP of each wall (the shallower side), for the depth of each wall point
     """
     d = _at(grid, r, c)
@@ -131,7 +130,6 @@ def plan_cell(grid, r, c, lv: float = 0.0) -> dict | None:
         "sl": _EDGES.EDGE if s < dn else 0.0,
         "cnw": (sp["CnwW"], sp["CnwH"]), "cne": (sp["CneW"], sp["CneH"]),
         "wg_w": (sp["WgW"], sp["WgWh"]), "wg_e": (sp["WgE"], sp["WgEh"]),
-        "wg_nw": (sp["WgNW"], sp["WgNWw"]), "wg_ne": (sp["WgNE"], sp["WgNEw"]),
         "zn": n / 2.0, "zw": w / 2.0, "ze": e / 2.0, "znw": nw / 2.0, "zne": ne / 2.0,
     }
 
@@ -190,9 +188,7 @@ def point_top(grid, x: float, y: float) -> float:
         return p["zn"]
     sp = {"T": p["t"], "L": p["l"], "R": p["r"],
           "WgW": p["wg_w"][0], "WgWh": p["wg_w"][1],
-          "WgE": p["wg_e"][0], "WgEh": p["wg_e"][1],
-          "WgNW": p["wg_nw"][0], "WgNWw": p["wg_nw"][1],
-          "WgNE": p["wg_ne"][0], "WgNEw": p["wg_ne"][1]}
+          "WgE": p["wg_e"][0], "WgEh": p["wg_e"][1]}
     for kind, poly in _EDGES._wedge_faces(sp):
         if _in_triangle(poly, fx, fy):
             return p["znw" if kind in ("wedge_w", "wedge_nw") else "zne"]

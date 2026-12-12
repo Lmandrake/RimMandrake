@@ -61,7 +61,7 @@ def tables() -> str:
         z = n * 0.5
         L.append(f"\t\t\t{{ {n}f, {f(R.H(z))}, {f(R.W(z))}, {f(R.K(z))} }},")
     L.append("\t\t};")
-    L.append("\t\t// d n s w e nw ne lv(notches) -> t l r lt rt hvL hvR sl cnwW cnwH cneW cneH wgW wgWh wgE wgEh wgNW wgNWw wgNE wgNEw")
+    L.append("\t\t// d n s w e nw ne lv(notches) -> t l r lt rt hvL hvR sl cnwW cnwH cneW cneH wgW wgWh wgE wgEh")
     L.append("\t\tinternal static readonly float[,] PlanGolden =\n\t\t{")
     rows = []
     for grid in CASES.values():
@@ -80,7 +80,7 @@ def tables() -> str:
         seen.add(key)
         p = R.plan_cell(grid, r, c, lv * 0.5)
         vals = list(nb) + [lv * 1.0, p["t"], p["l"], p["r"], p["lt"], p["rt"], p["hv_l"], p["hv_r"], p["sl"], *p["cnw"], *p["cne"],
-                           *p["wg_w"], *p["wg_e"], *p["wg_nw"], *p["wg_ne"]]
+                           *p["wg_w"], *p["wg_e"]]
         L.append("\t\t\t{ " + ", ".join(f(v) for v in vals) + " },")
     L.append("\t\t};")
     L.append("\t\t// 25 depths (5x5 notches, north row first, the square at the centre), fx, fy (y down) -> lit")

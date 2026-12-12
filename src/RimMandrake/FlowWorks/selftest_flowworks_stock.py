@@ -114,6 +114,7 @@ def main(argv=None):
             "user-local Windows-side .NET SDK (see CLAUDE.md's C# build "
             "toolchain note); UNMEASURED, not a pass or a fail" % DOTNET_CANDIDATES)
 
+    from winbuild import run_interop_captured  # Windows route only (WSL lost-launch retry)
     from selftest_winstage import windows_project_path  # an ext4 clone stages through winbuild
     with dotnet_lock():     # the stage rsync too: a peer wrapper's rsync must not land under this build or run
         win_csproj = windows_project_path(CSPROJ, restage=not a.no_build)    # --no-build reuses the last stage

@@ -4,6 +4,10 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-12-12: a pit's black frame goes on under water, opaque liquid and tar: each line now runs to the face that shows above
+  the liquid, so a drowned step keeps its outline. The damp band beside a brim-full cut lies only on the dry floor beyond
+  it (it drew two dark lines down a step's north wall face). Where a shallower channel opens into a deeper pit, the step at
+  each corner of the mouth starts below the channel's north wall face, with no wedge or overlap where they meet.
 - 2026-12-12: water in a pit keeps its drifting white ripple light at every depth (it fell to nothing by 2 m, so deep blue water
   lay still; now every depth keeps half of the shallows' strength, deeper changes the colour only), and a pawn that moves in a
   pit's water at any depth throws its wake (at 1 m and at 2 m and deeper the terrain wore no look, so no wake was asked).
