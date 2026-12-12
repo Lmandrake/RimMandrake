@@ -221,7 +221,7 @@
   "test_blob": "b7960c24245af89d6f3d10a6bfc3eff3f15dfa23"
  },
  "T_SETTINGS_SCREEN": {
-  "at": "2026-12-12T14:58:33Z",
+  "at": "2026-12-12T15:07:05Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 7/8 ok (mods: ExplosiveKnockback)",
@@ -231,7 +231,7 @@
   ],
   "patch_sha": "2ef1e8fb2d7bf78a",
   "rc": 1,
-  "test_blob": "35384b0527153e683bdc24560c4520dca8307213"
+  "test_blob": "444feecf67bc4b96487a2c4878b24cc9b836d06a"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
   "at": "2026-12-11T17:32:01Z",
