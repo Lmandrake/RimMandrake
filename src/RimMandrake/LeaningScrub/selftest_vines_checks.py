@@ -1,7 +1,9 @@
 """Synthetic challenges for sc_vine_contact, sc_walking, sc_weeper; never live evidence."""
+from contextlib import nullcontext, redirect_stdout
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -257,6 +259,20 @@ class Instruments(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('validation_vines_test',path)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         self.assertEqual(set(dict(module.suite.chains)),{'scene_'+k for k in KINDS})
+
+        for kind in KINDS:
+            scene = 'scene_' + kind
+            evidence = f'/captured/{kind}/packet.json'
+            reading = dict(outcome='PASS', worst=0, limit=0, cases=1)
+            with self.subTest(scene=scene, entry='cli'):
+                with patch.object(module, 'evaluate', return_value=reading) as evaluate, redirect_stdout(io.StringIO()):
+                    self.assertEqual(module.main([scene, '--evidence', evidence]), 0)
+                evaluate.assert_called_once_with(kind, evidence)
+            with self.subTest(scene=scene, entry='chain'):
+                context = types.SimpleNamespace(vines_evidence=evidence, component=lambda name: nullcontext())
+                with patch.object(module, 'evaluate', return_value=reading) as evaluate, redirect_stdout(io.StringIO()):
+                    dict(module.suite.chains)[scene](context)
+                evaluate.assert_called_once_with(kind, evidence)
 
 
 if __name__=='__main__':unittest.main()
