@@ -345,25 +345,55 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
             encoding="utf-8",
         )
         shutil.copyfile(adapter, folder / "DunesAdapter.cs")
+        for source in (HERE / "Source" / "Kernel").glob("*.cs"):
+            shutil.copyfile(source, folder / source.name)
+        methods = []
+        for name, signature in (("Jobs.cs", "public float SweepAsh(IntVec3 c)"),
+                                ("HeatAshSky.cs", "public void OnAshCleared(IntVec3 c)")):
+            source = adapter.with_name(name).read_text(encoding="utf-8")
+            start = source.index(signature)
+            methods.append(source[start:source.index("\n        }", start) + len("\n        }")])
+        jobs = adapter.with_name("Jobs.cs").read_text(encoding="utf-8")
+        start = jobs.index("public class JobDriver_RM_SweepAsh :")
+        driver = jobs[start:jobs.index("\n    }", start) + len("\n    }")]
+        (folder / "SweepAsh.cs").write_text(
+            "using Verse; namespace RimMandrake.Ignition { public partial class RM_IgnitionMapComponent {\n"
+            + "\n".join(methods) + "\n}\n" + driver + "\n}",
+            encoding="utf-8",
+        )
         (folder / "Program.cs").write_text("""using System;
 using System.Collections.Generic;
 using RimMandrake.Ignition;
 using RimMandrake.MovingDunes;
 using Verse;
 
-var map = new Map { AshDepth = 1.5f };
+var map = new Map();
 var cell = new IntVec3();
 RM_DunesAdapter.RegisterAsh();
 Console.WriteLine($"covered={DuneBurialUtility.Depth(map, cell):R}");
-map.AshDepth = 0f;
+var stack = new Thing { DunesEligible = true };
+map.AshCache = new BuriedCache(map, stack);
+new JobDriver_RM_SweepAsh().FinishWork(RM_IgnitionMapComponent.Of(map), cell);
 Console.WriteLine($"cleared={DuneBurialUtility.Depth(map, cell):R}");
 Console.WriteLine($"eligible={RM_DunesAdapter.IsCandidate(new Thing { DunesEligible = true }, map)}");
 Console.WriteLine($"exempt={RM_DunesAdapter.IsCandidate(new Thing { DunesEligible = false }, map)}");
 
+Console.WriteLine($"recovered={map.AshCache == null && ReferenceEquals(map.Loose, stack)}");
+
 namespace Verse
 {
-    public struct IntVec3 { }
-    public class Map { public float AshDepth; }
+    public struct IntVec3
+    {
+        public int x => 0;
+        public int z => 0;
+        public bool InBounds(Map map) => true;
+    }
+    public class Map
+    {
+        public readonly float[] AshDepth = { 1.5f };
+        public Thing AshCache;
+        public Thing Loose;
+    }
     public class Thing { public bool DunesEligible; }
     public static class Log { public static void Warning(string text) { } }
     public static class GenTypes
@@ -374,18 +404,40 @@ namespace Verse
 
 namespace RimMandrake.Ignition
 {
-    public static class RM_AshKernel { public const float RevealDepth = 0.125f; }
-    public class RM_IgnitionMapComponent
+    public enum PathEndMode { OnCell }
+    public abstract class JobDriver_RM_CellWork
+    {
+        protected abstract int WorkTicks { get; }
+        protected abstract PathEndMode EndMode { get; }
+        protected abstract void Act(RM_IgnitionMapComponent component, IntVec3 cell);
+        public void FinishWork(RM_IgnitionMapComponent component, IntVec3 cell) => Act(component, cell);
+    }
+
+    public partial class RM_IgnitionMapComponent
     {
         private readonly Map map;
         private RM_IgnitionMapComponent(Map map) { this.map = map; }
         public static RM_IgnitionMapComponent Of(Map map) => new RM_IgnitionMapComponent(map);
-        public float AshDepthAt(IntVec3 cell) => map.AshDepth;
+        private RM_AshKernel ash;
+        private float[] ashDepth => map.AshDepth;
+        private void InitAsh() => ash = new RM_AshKernel(1, 1);
+        private int Idx(IntVec3 cell) => 0;
+        private void ShowAsh() { }
+        public float AshDepthAt(IntVec3 cell) => ashDepth[Idx(cell)];
     }
 }
 
 namespace RimMandrake.MovingDunes
 {
+    public class BuriedCache(Map map, Thing stack) : Thing
+    {
+        public void Reveal()
+        {
+            map.Loose = stack;
+            map.AshCache = null;
+        }
+    }
+
     public static class DuneBurialUtility
     {
         public static Func<Map, IntVec3, float> Depth;
@@ -395,7 +447,8 @@ namespace RimMandrake.MovingDunes
         }
         public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth) => null;
         public static Thing BuryThingsAt(IntVec3 cell, Map map, IEnumerable<Thing> things, float depth, string provider) => null;
-        public static Thing CacheAt(IntVec3 cell, Map map, string provider) => null;
+        public static Thing CacheAt(IntVec3 cell, Map map, string provider) =>
+            provider == RM_DunesAdapter.AshProvider ? map.AshCache : null;
         // the sand eligibility rules (MovingDunes/Source/DuneBurialUtility.cs): this stand-in answers the thing's own mark
         public static bool IsBurialCandidate(Thing t, Map map, float minMarketValue) => t.DunesEligible;
     }
@@ -410,8 +463,8 @@ namespace RimMandrake.MovingDunes
             env={**os.environ, "DOTNET_CLI_UI_LANGUAGE": "en-US", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
         )
         readings = [line for line in proc.stdout.splitlines()
-                    if line.startswith(("covered=", "cleared=", "eligible=", "exempt="))]
-        want = ["covered=1.5", "cleared=0", "eligible=True", "exempt=False"]
+                    if line.startswith(("covered=", "cleared=", "eligible=", "exempt=", "recovered="))]
+        want = ["covered=1.5", "cleared=0", "eligible=True", "exempt=False", "recovered=True"]
         ok = proc.returncode == 0 and readings == want
         print(f"{'PASS' if ok else 'FAIL'} [ash_depth_provider]: expected {' '.join(want)}, got {readings}")
         if proc.returncode:
