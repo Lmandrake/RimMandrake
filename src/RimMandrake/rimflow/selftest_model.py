@@ -1576,6 +1576,7 @@ def t_check_copies_only_the_objects_the_event_can_change():
     model.check(ev(seat="BUILD", event="capability", system=cap.system, retired=True), world=w)
     assert w.capabilities[cap.system] is cap
     target.this_deployment = True
+    w.deployment_items.add(target.id)
     model.check(ev(seat="OWNER", event="game", state="DOWN"), world=w)
     assert target.this_deployment
 
@@ -1613,6 +1614,34 @@ def t_read_releases_raw_lines_as_events_are_parsed():
     with patch.object(model.os.path, "exists", return_value=True), \
             patch.object(model, "_read_lines", side_effect=[["\n", "{"], ["\n", good]]):
         assert model._read_one("throwaway.jsonl")[0]["text"] == "completed"
+
+
+def t_game_down_visits_only_current_deployment_items():
+    visits = []
+    class CountedItems(dict):
+        def values(self):
+            for it in super().values():
+                visits.append(it.id)
+                yield it
+    w = model.World()
+    w.items = CountedItems(("OLD_ITEM_%d" % i, model.Item("OLD_ITEM_%d" % i, i)) for i in range(100))
+    spawn = ev(seat="BUILD", event="spawn", name="CURRENT_DEPLOYMENT_1", **{"from": "OLD_ITEM_0", "for": "BUILD"}, this_deployment=True)
+    model._fold([spawn], w, True, None, 0)
+    model._fold([ev(seat="OWNER", event="game", state="UP")], w, True, None, 0)
+    assert w.items["CURRENT_DEPLOYMENT_1"].this_deployment
+    for _ in range(5):
+        model._fold([ev(seat="OWNER", event="game", state="DOWN")], w, True, None, 0)
+    print("game DOWN full-item visits for five events:", len(visits))
+    assert not visits, len(visits)
+    assert not w.items["CURRENT_DEPLOYMENT_1"].this_deployment
+    # A checkpoint from before this index gets one reconstruction, including old true flags.
+    del w.deployment_items
+    w.items["OLD_ITEM_0"].this_deployment = True
+    model._fold([ev(seat="OWNER", event="game", state="DOWN")], w, True, None, 0)
+    assert len(visits) == len(w.items) and not w.items["OLD_ITEM_0"].this_deployment
+    visits.clear()
+    model._fold([ev(seat="OWNER", event="game", state="DOWN")], w, True, None, 0)
+    assert not visits
 
 
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]

@@ -2080,6 +2080,7 @@ class World(object):
 
     def __init__(self):
         self.items = {}
+        self.deployment_items = set()    # only spawn can set this_deployment; DOWN empties it
         self.seats = {}                 # seat -> {"state":…, "reason":…, "item":…}
         self.bridge_holder = None
         self.bridge_since = None        # ts of the take/release that set the line above
@@ -2430,6 +2431,13 @@ def _apply_file(ev, index, world):
     return item
 
 
+def _deployment_ids(world):
+    """Reconstruct once for a World unpickled from a checkpoint made before this index."""
+    if not hasattr(world, "deployment_items"):
+        world.deployment_items = {it.id for it in world.items.values() if it.this_deployment}
+    return world.deployment_items
+
+
 def _apply_spawn(ev, index, world):
     """`spawn` — an item born from a finding, a run or another item."""
     name = ev["name"]
@@ -2454,6 +2462,8 @@ def _apply_spawn(ev, index, world):
     new.owner = ev["for"]
     new.needs = ev.get("needs") or "offline"
     new.this_deployment = bool(ev.get("this_deployment"))
+    if new.this_deployment:
+        _deployment_ids(world).add(name)
     new.created_at, new.caused_by = ev["ts"], ev["from"]
     new.spawned_by = ev.get("seat")
     new.provider = ev.get("provider") or None
@@ -2495,8 +2505,10 @@ def _apply_itemless(ev, seat, world):
         # The flag means "do this before the window closes"; carrying it PAST the close
         # would turn it into false urgency nobody could trace to a cause.
         if ev["state"] == "DOWN":
-            for it in world.items.values():
-                it.this_deployment = False
+            deployed = _deployment_ids(world)
+            for iid in deployed:
+                world.items[iid].this_deployment = False
+            deployed.clear()
         return
     if verb == "capability":
         system = str(ev["system"]).strip()
@@ -3492,9 +3504,8 @@ def _check_apply(ev, index, world):
     if iid in world.items:
         world.items[iid] = copy.deepcopy(world.items[iid])
     if ev["event"] == "game" and ev["state"] == "DOWN":
-        for iid, item in world.items.items():
-            if item.this_deployment:
-                world.items[iid] = copy.deepcopy(item)
+        for iid in _deployment_ids(world):
+            world.items[iid] = copy.deepcopy(world.items[iid])
     if ev["event"] == "capability":
         system = str(ev["system"]).strip()
         if system in world.capabilities:

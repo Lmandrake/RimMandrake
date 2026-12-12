@@ -58,6 +58,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_validate_reuses_constant_membership_sets",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "read-one-holds-raw-lines-and-dicts-together": {
+      "verdict": "fixed",
+      "sha": "93fec5a107f1cbc3a987b6a830922236934de522",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_read_releases_raw_lines_as_events_are_parsed",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {
