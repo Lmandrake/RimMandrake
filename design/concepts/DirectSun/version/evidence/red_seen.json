@@ -143,7 +143,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_TREE_CROWNS": {
-  "at": "2026-12-12T06:23:55Z",
+  "at": "2026-12-12T09:53:45Z",
   "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
   "file": "src/RimMandrake/Utils/selftest_tree_crowns.py",
   "last": "1 check(s) failed",
@@ -153,6 +153,6 @@
   ],
   "patch_sha": "efe451eeeaea709b",
   "rc": 1,
-  "test_blob": "fbbc915024619c4f7d22217085103ed570f9be7b"
+  "test_blob": "d021fdda8d90518ce4e354f3849d72ed095194e2"
  }
 }

@@ -158,11 +158,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 42.34,
+    "seconds": 19.5,
     "last": "ALL PASS",
-    "at": "2026-12-12T09:42:02Z",
+    "at": "2026-12-12T09:53:24Z",
     "result": "PASS",
-    "build": "d701fda7f29822f23793",
+    "build": "838cba6c81e000aa45ef",
     "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
     "margins": []
    }
