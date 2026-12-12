@@ -45,7 +45,8 @@ class Contract(unittest.TestCase):
                 {'type':'PLANNER_RESPONSE','created_at':'2026-12-12T00:00:00Z','step_index':1,'model':'gemini-4-neon-high','status':'DONE','tool_calls':[{'name':'read_file','args':{'Path':'/outside/image.png','StartLine':1}}],'input_tokens':70,'cache_read_tokens':20,'output_tokens':10},
             ])]:
                 raw=Path(t,provider+'.raw.jsonl');raw.write_text(''.join(json.dumps(e)+'\n' for e in events))
-                normalized,usage,ctx=P.normalize(provider,raw,model='gpt-6.2-sol' if provider=='codex' else 'gemini-4-neon-high')
+                model='gpt-6.2-sol' if provider=='codex' else 'gemini-4-neon-high'
+                normalized,usage,ctx=P.normalize(provider,raw,model=model)
                 self.assertEqual(usage['input_tokens'],70)
                 self.assertEqual(usage['cache_read_input_tokens'],20)
                 self.assertEqual(usage['output_tokens'],10)
@@ -55,7 +56,7 @@ class Contract(unittest.TestCase):
                 self.assertIn('/outside/image.png',json.dumps(normalized))
                 bad=list(events);bad.append({'type':'response_item','payload':{'type':'function_call','name':'session_search','arguments':'{}'}} if provider=='codex' else {'type':'PLANNER_RESPONSE','tool_calls':[{'name':'session_search','args':{}}]})
                 raw.write_text(''.join(json.dumps(e)+'\n' for e in bad))
-                with self.assertRaises(P.EvidenceFault):P.normalize(provider,raw,model='model')
+                with self.assertRaisesRegex(P.EvidenceFault,'forbidden history tool'):P.normalize(provider,raw,model=model)
 
     def test_cold_independence_and_metering(self):
         import judge_provider as P
@@ -123,10 +124,12 @@ class Contract(unittest.TestCase):
                 rows[-1]['payload']['info']['total_token_usage']['input_tokens']=value
                 raw.write_text(''.join(json.dumps(e)+'\n' for e in rows))
                 with self.assertRaises(P.EvidenceFault):P.normalize('codex',raw,model='model')
-            for name in ('unknown_tool','mcp__claude_sessions__search'):
+            rows[-1]['payload']['info']['total_token_usage']['input_tokens']=10
+            rows[-1]['payload']['info']['total_token_usage']['cached_input_tokens']=0
+            for name,pattern in (('unknown_tool','unrecognized native tool'),('mcp__claude_sessions__search','unrecognized native tool'),('session_search','forbidden history tool')):
                 rows[1]['payload']['name']=name
                 raw.write_text(''.join(json.dumps(e)+'\n' for e in rows))
-                with self.assertRaises(P.EvidenceFault):P.normalize('codex',raw,model='model')
+                with self.assertRaisesRegex(P.EvidenceFault,pattern):P.normalize('codex',raw,model='model')
 
     def test_native_process_answer_and_raw_source(self):
         import io
@@ -258,17 +261,162 @@ class Contract(unittest.TestCase):
         self.assertEqual(R._provider(['python3','judge_provider.py','--provider','codex']),'codex')
         self.assertEqual(R._provider(['python3','judge_provider.py','--provider','gemini']),'gemini')
 
+    def test_apply_patch_workflow_exec_and_codex_items(self):
+        import judge_provider as P
+        with tempfile.TemporaryDirectory() as t:
+            room=Path(t,'room');room.mkdir()
+            patch_text='*** Begin Patch\n*** Update File: /outside/secret.py\n@@\n-a\n+b\n*** Move to: /outside/moved.py\n*** End Patch\n'
+            usage={'type':'event_msg','payload':{'type':'token_count','info':{'total_token_usage':{'input_tokens':5,'cached_input_tokens':0,'output_tokens':2}}}}
+            rows=[
+                {'type':'turn_context','payload':{'model':'gpt-6.1-sol'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:00Z','payload':{'type':'custom_tool_call','name':'apply_patch','input':patch_text,'call_id':'p1'}},
+                usage,
+            ]
+            raw=Path(t,'patch.jsonl');raw.write_text(''.join(json.dumps(e)+'\n' for e in rows))
+            normalized,_,_=P.normalize('codex',raw,model='gpt-6.1-sol')
+            dest=Path(t,'patch.typed.jsonl');dest.write_text(''.join(json.dumps(e)+'\n' for e in normalized))
+            outside=J.check_look_transcript_in_room(str(dest),str(room))
+            self.assertIn('/outside/secret.py',outside)
+            self.assertIn('/outside/moved.py',outside)
+            with self.assertRaises(P.EvidenceFault):
+                P._tool('apply_patch','*** Begin Patch\nnot a header\n*** End Patch\n','bad-patch')
+
+            wf_block=P._tool('run_workflow',{'ScriptPath':'/outside/script.py'},'wf1')
+            self.assertEqual(wf_block['input'].get('file_path'),'/outside/script.py')
+            wf_inline=P._tool('run_workflow',{'Script':'print(1)'},'wf2')
+            self.assertEqual(wf_inline['input'].get('command'),'print(1)')
+
+            ok_exec=P._tool('functions.exec','await tools.exec_command({cmd: \'echo "{\\"path\\": \\"/room/a\\"}"\'});','e1')
+            self.assertEqual(len(ok_exec),1)
+            self.assertEqual(ok_exec[0]['name'],'Bash')
+            with self.assertRaises(P.EvidenceFault):
+                P._tool('functions.exec','const p = "/outside/img.png"; await tools.view_image({path: p}); // path: "/room/ok.png"','e2')
+
+            out_rows=[
+                {'type':'turn_context','payload':{'model':'gpt-6.1-sol'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:00Z','payload':{'type':'function_call','name':'Write','arguments':json.dumps({'file_path':'/tmp/probe.py'}),'call_id':'w1'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:01Z','payload':{'type':'function_call_output','call_id':'w1','output':'Exit code: 0\nOutput:\nwrote'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:02Z','payload':{'type':'function_call','name':'Read','arguments':json.dumps({'file_path':'/tmp/probe.py'}),'call_id':'r1'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:03Z','payload':{'type':'function_call','name':'Write','arguments':json.dumps({'file_path':'/outside/existing.py'}),'call_id':'w2'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:04Z','payload':{'type':'function_call_output','call_id':'w2','output':'Exit code: 1\nError: denied'}},
+                {'type':'response_item','timestamp':'2026-12-12T00:00:05Z','payload':{'type':'function_call','name':'Read','arguments':json.dumps({'file_path':'/outside/existing.py'}),'call_id':'r2'}},
+                usage,
+            ]
+            raw.write_text(''.join(json.dumps(e)+'\n' for e in out_rows))
+            normalized,_,_=P.normalize('codex',raw,model='gpt-6.1-sol')
+            results={b['tool_use_id']:b for row in normalized if row.get('type')=='user' for b in row['message']['content']}
+            self.assertIs(results['w1']['is_error'],False)
+            self.assertIs(results['w2']['is_error'],True)
+            dest.write_text(''.join(json.dumps(e)+'\n' for e in normalized))
+            self.assertEqual(J.check_look_transcript_in_room(str(dest),str(room)),['/outside/existing.py'])
+
+            for bad_typ in ('local_shell_call','web_search_call','mcp_call'):
+                bad_rows=[{'type':'turn_context','payload':{'model':'gpt-6.1-sol'}},{'type':'response_item','payload':{'type':bad_typ}},usage]
+                raw.write_text(''.join(json.dumps(e)+'\n' for e in bad_rows))
+                with self.assertRaises(P.EvidenceFault):P.normalize('codex',raw,model='gpt-6.1-sol')
+            for bad_row in ({'type':'response_item','payload':'not-a-dict'},{'type':'event_msg','payload':{'type':'token_count','info':'bad'}},{'type':'event_msg','payload':{'type':'token_count','info':{'total_token_usage':'bad'}}}):
+                raw.write_text(''.join(json.dumps(e)+'\n' for e in [{'type':'turn_context','payload':{'model':'gpt-6.1-sol'}},bad_row,usage]))
+                with self.assertRaises(P.EvidenceFault):P.normalize('codex',raw,model='gpt-6.1-sol')
+            raw.write_text(json.dumps({'type':'PLANNER_RESPONSE','tool_calls':'bad','status':'DONE','model':'gemini-4-neon-high','input_tokens':1,'cache_read_tokens':0,'output_tokens':1})+'\n')
+            with self.assertRaises(P.EvidenceFault):P.normalize('gemini',raw,model='gemini-4-neon-high')
+
+    def test_native_command_agy_transport_and_gemini_polling(self):
+        import io
+        import subprocess
+        from types import SimpleNamespace
+        import agy_transport as A
+        import dispatch_door as DD
+        import judge_provider as P
+
+        cold=A.agy_args('judge prompt','gemini-4-neon-high')
+        self.assertIn('--print=judge prompt',cold)
+        self.assertEqual(cold[cold.index('--model')+1],'gemini-4-neon-high')
+        self.assertEqual(cold[cold.index('--output-format')+1],'json')
+        self.assertNotIn('--conversation',cold)
+        resumed=A.agy_args('judge prompt','gemini-4-neon-high',resume='conv-123')
+        self.assertEqual(resumed[resumed.index('--conversation')+1],'conv-123')
+
+        ok_proc=SimpleNamespace(returncode=0,stdout='log line\n'+json.dumps({'status':'SUCCESS','conversation_id':'cid-1','response':'{"verdict":"PASS"}'}),stderr='')
+        self.assertEqual(A.parse_reply(ok_proc),('cid-1','{"verdict":"PASS"}'))
+        for bad_proc in (
+            SimpleNamespace(returncode=1,stdout=json.dumps({'status':'SUCCESS','conversation_id':'cid-1','response':'ok'}),stderr='boom'),
+            SimpleNamespace(returncode=0,stdout='not json',stderr=''),
+            SimpleNamespace(returncode=0,stdout='[]',stderr=''),
+            SimpleNamespace(returncode=0,stdout=json.dumps({'status':'ERROR','conversation_id':'cid-1','response':'denied'}),stderr=''),
+            SimpleNamespace(returncode=0,stdout=json.dumps({'status':'SUCCESS','conversation_id':'','response':'ok'}),stderr=''),
+            SimpleNamespace(returncode=0,stdout=json.dumps({'status':'SUCCESS','conversation_id':'cid-1','response':{'bad':1}}),stderr=''),
+        ):
+            with self.assertRaises(P.EvidenceFault):
+                A.parse_reply(bad_proc,error_cls=P.EvidenceFault)
+
+        fake_door=SimpleNamespace(
+            launch_home=lambda os_name,profile:('/door/home',None,None),
+            child_env=lambda os_name,home:{'CODEX_HOME':'/door/home','PATH':'/door/bin:/usr/bin','EXTRA':'drop'},
+            find_codex=lambda os_name:'/door/bin/codex',
+        )
+        with patch.object(DD,'load',return_value=fake_door):
+            argv,cenv=P.native_command('codex','gpt-6.1-sol','high','/room/.judge_request.md',env={'PATH':'/usr/bin','HOME':'/home/u'},clone='/clone')
+            ro_argv,_=P.native_command('codex','gpt-6.1-sol','high','/room/.judge_request.md',env={'PATH':'/usr/bin','HOME':'/home/u'})
+        self.assertEqual(argv[0],'/door/bin/codex')
+        self.assertNotIn('claude',argv)
+        self.assertEqual(argv[argv.index('-m')+1],'gpt-6.1-sol')
+        self.assertEqual(argv[argv.index('--sandbox')+1],'workspace-write')
+        self.assertEqual(ro_argv[ro_argv.index('--sandbox')+1],'read-only')
+        self.assertEqual(argv[argv.index('--add-dir')+1],'/clone')
+        self.assertEqual(cenv['PATH'],'/door/bin:/usr/bin')
+        self.assertEqual(cenv['CODEX_HOME'],'/door/home')
+        self.assertNotIn('EXTRA',cenv)
+        with patch.object(A,'local_agy',return_value='/bin/agy'):
+            g_argv,_=P.native_command('gemini','gemini-4-neon-high','high','/room/.judge_request.md',env={'PATH':'/usr/bin'})
+        self.assertEqual(g_argv[0],'/bin/agy')
+        self.assertIn('--model',g_argv)
+        self.assertNotIn('--conversation',g_argv)
+
+        with tempfile.TemporaryDirectory() as t:
+            room=Path(t,'room');room.mkdir()
+            old_tx=Path(t,'old.jsonl')
+            old_tx.write_text(json.dumps({'type':'PLANNER_RESPONSE','status':'DONE','model':'gemini-4-neon-high','step_index':1,'input_tokens':99999,'cache_read_tokens':0,'output_tokens':99,'tool_calls':[]})+'\n')
+            new_tx=Path(t,'new.jsonl')
+            actual='22222222-3333-4444-5555-666666666666'
+            dest=Path(t,'project/transport.jsonl')
+            polls=[0]
+            seen_dest_during_stale=[]
+            seen_dest_during_fresh=[]
+            def find_agy(_env):
+                if polls[0]<2:return (str(old_tx),'')
+                return (str(new_tx),'')
+            class PollProcess:
+                returncode=0
+                def __init__(self,argv,**kw):
+                    self.stdin=io.StringIO();self._out=kw['stdout']
+                def wait(self,timeout=None):
+                    polls[0]+=1
+                    if polls[0]==1:raise subprocess.TimeoutExpired(['gemini'],timeout)
+                    if polls[0]==2:
+                        seen_dest_during_stale.append(dest.exists())
+                        new_tx.write_text(json.dumps({'type':'PLANNER_RESPONSE','status':'DONE','model':'gemini-4-neon-high','step_index':1,'input_tokens':11,'cache_read_tokens':3,'output_tokens':5,'tool_calls':[]})+'\n')
+                        raise subprocess.TimeoutExpired(['gemini'],timeout)
+                    seen_dest_during_fresh.append(dest.exists())
+                    self._out.write(json.dumps({'status':'SUCCESS','conversation_id':actual,'response':'{"verdict":"PASS"}'}))
+                    self._out.flush()
+                    return 0
+            with patch.object(P,'native_command',return_value=(['gemini','fixture'],{})),patch.object(P.HT,'agy_home',return_value=t),patch.object(P.HT,'_find_agy',side_effect=find_agy),patch.object(P.HT,'_agy_tx_path',return_value=str(new_tx)):
+                res=P.run('gemini','gemini-4-neon-high','high',str(room),'transport','packet',runner=PollProcess,transcript=str(dest),timeout=100)
+            self.assertEqual(seen_dest_during_stale,[False])
+            self.assertEqual(seen_dest_during_fresh,[True])
+            self.assertEqual(res['usage']['input_tokens'],11)
+
 
 def t_explicit_provider_never_claude():
     return unittest.TestSuite([Contract('test_explicit_provider_never_claude'),Contract('test_actual_process_launchers_and_evidence_refusal'),Contract('test_real_look_lane_one_neutral_and_repair_specs'),Contract('test_mod_constraint_is_shared_with_tick_and_direct_look')])
 
 
 def t_typed_source_evidence():
-    return unittest.TestSuite([Contract('test_typed_source_evidence'),Contract('test_native_tools_and_usage_regions'),Contract('test_codex_model_is_read_from_native_turn_context'),Contract('test_actual_native_maker_ids_and_literal_image_paths')])
+    return unittest.TestSuite([Contract('test_typed_source_evidence'),Contract('test_native_tools_and_usage_regions'),Contract('test_codex_model_is_read_from_native_turn_context'),Contract('test_actual_native_maker_ids_and_literal_image_paths'),Contract('test_apply_patch_workflow_exec_and_codex_items')])
 
 
 def t_cold_independence_and_metering():
-    return unittest.TestSuite([Contract('test_cold_independence_and_metering'),Contract('test_unpriced_model_never_starts'),Contract('test_native_process_answer_and_raw_source'),Contract('test_native_context_uses_last_turn_not_cumulative_spend')])
+    return unittest.TestSuite([Contract('test_cold_independence_and_metering'),Contract('test_unpriced_model_never_starts'),Contract('test_native_process_answer_and_raw_source'),Contract('test_native_context_uses_last_turn_not_cumulative_spend'),Contract('test_native_command_agy_transport_and_gemini_polling')])
 
 
 def t_remote_keeps_route():

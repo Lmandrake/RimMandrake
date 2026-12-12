@@ -50,6 +50,88 @@ def _usage(inp, cached, out):
                 cache_read_input_tokens=cached, output_tokens=out)
 
 
+_PATCH_PATH_RE = re.compile(r'^\*\*\* (?:(?:Update|Add|Delete) File|Move to):[ \t]+(.+?)[ \t]*$', re.M)
+_VIEW_IMAGE_OBJ_RE = re.compile(
+    r'^\{\s*(?:(?:[A-Za-z_$][\w$]*|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')\s*:\s*(?:"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|\d+|true|false|null)\s*,\s*)*'
+    r'(?:path|["\']path["\'])\s*:\s*("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')'
+    r'\s*(?:,\s*(?:[A-Za-z_$][\w$]*|"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')\s*:\s*(?:"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|\d+|true|false|null)\s*)*,?\s*\}$'
+)
+
+
+def _call_arg_span(raw, open_paren):
+    depth = 1
+    i = open_paren + 1
+    n = len(raw)
+    quote = None
+    while i < n and depth > 0:
+        ch = raw[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+        else:
+            if ch in ('"', "'", '`'):
+                quote = ch
+            elif ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return raw[open_paren + 1:i]
+        i += 1
+    raise EvidenceFault('native image path is not a readable literal')
+
+
+def _exec_view_image_paths(raw):
+    paths = []
+    for m in re.finditer(r'\btools\.view_image\s*\(', raw):
+        arg = _call_arg_span(raw, m.end() - 1).strip()
+        m_path = _VIEW_IMAGE_OBJ_RE.match(arg)
+        if not m_path:
+            raise EvidenceFault('native image path is not a readable literal')
+        try:
+            val = ast.literal_eval(m_path.group(1))
+        except (SyntaxError, ValueError) as exc:
+            raise EvidenceFault('native image path is not a readable literal') from exc
+        if not isinstance(val, str):
+            raise EvidenceFault('native image path is not a readable literal')
+        paths.append(val)
+    return paths
+
+
+def _apply_patch_paths(args):
+    raw = args.get('native_code') if isinstance(args.get('native_code'), str) else (
+        args.get('patch') if isinstance(args.get('patch'), str) else None)
+    if not isinstance(raw, str):
+        return []
+    return [m.group(1) for m in _PATCH_PATH_RE.finditer(raw) if m.group(1)]
+
+
+def _codex_output_is_error(output):
+    """Return False only when a Codex tool output explicitly reports success; fail closed otherwise."""
+    if isinstance(output, dict):
+        meta = output.get('metadata')
+        if isinstance(meta, dict) and meta.get('exit_code') == 0:
+            return False
+        return output.get('exit_code') != 0
+    if isinstance(output, str):
+        stripped = output.strip()
+        if stripped.startswith('{'):
+            try:
+                parsed = json.loads(stripped)
+            except ValueError:
+                parsed = None
+            if isinstance(parsed, dict):
+                return _codex_output_is_error(parsed)
+        if stripped.startswith('Success.'):
+            return False
+        if re.search(r'(?:^|\n)(?:Exit code:\s*0|Process exited with code 0)\b', output):
+            return False
+    return True
+
+
 def _tool(name, args, ident):
     """A lossless input plus the common typed path/command surface; unknown calls refuse."""
     original = args
@@ -77,19 +159,33 @@ def _tool(name, args, ident):
             raise EvidenceFault('unrecognized nested native tool call')
         # Preserve the actual JavaScript and every explicit image path. Shell commands
         # remain Bash inputs, as in the existing Claude transcript boundary.
-        paths = re.findall(r"(?:\bpath|[\"']path[\"'])\s*:\s*(\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')",raw)
+        paths = _exec_view_image_paths(raw)
         if nested.count('view_image') != len(paths):
             raise EvidenceFault('native image path is not a readable literal')
-        blocks = [_tool('view_image', {'path':ast.literal_eval(p)},ident+'-image-'+str(i)) for i,p in enumerate(paths)]
+        blocks = [_tool('view_image', {'path':p},ident+'-image-'+str(i)) for i,p in enumerate(paths)]
         return [dict(type='tool_use',id=ident,name='Bash',input={'command':raw,'native_name':name,'native_input':original}),*blocks]
+    if bare == 'apply_patch':
+        paths = _apply_patch_paths(args)
+        if not paths:
+            raise EvidenceFault('native apply_patch has no readable target path')
+        blocks = [dict(type='tool_use',id=ident if i==0 else ident+'-patch-'+str(i),name='Edit',
+                       input=dict(args,file_path=p,native_name=name,native_input=original))
+                  for i,p in enumerate(paths)]
+        return blocks[0] if len(blocks)==1 else blocks
     if bare not in names:
         raise EvidenceFault('unrecognized native tool: '+str(name))
     inp = dict(args, native_name=name, native_input=original)
     inp.pop('path',None)
-    for source in ('Path','path','file_path','Cwd','workdir'):
+    for source in ('Path','path','file_path','Cwd','workdir','ScriptPath'):
         if isinstance(args.get(source),str):
             inp['file_path']=args[source]
             break
+    if bare == 'run_workflow':
+        if isinstance(args.get('ScriptPath'),str) and inp.get('file_path') != args['ScriptPath']:
+            inp['path']=args['ScriptPath']
+        if 'command' not in inp:
+            if isinstance(args.get('Script'),str):inp['command']=args['Script']
+            elif isinstance(args.get('ScriptPath'),str):inp['command']=args['ScriptPath']
     if 'CommandLine' in args:inp['command']=args['CommandLine']
     if 'cmd' in args:inp['command']=args['cmd']
     return dict(type='tool_use',id=ident,name=names[bare],input=inp)
@@ -111,7 +207,9 @@ def normalize(provider, raw, *, model):
             blocks=[]; usage=None
             stamp=e.get('timestamp') or e.get('created_at')
             if provider=='codex':
-                p=e.get('payload') or {}; typ=p.get('type')
+                raw_p=e.get('payload')
+                if raw_p is not None and not isinstance(raw_p,dict):raise EvidenceFault('native Codex payload is malformed')
+                p=raw_p or {}; typ=p.get('type')
                 if e.get('type')=='turn_context':
                     if p.get('model') != model:raise EvidenceFault('native Codex model differs from routed model')
                     native_model_seen=True
@@ -120,22 +218,35 @@ def normalize(provider, raw, *, model):
                         b=_tool(p.get('name'),p.get('arguments') if typ=='function_call' else p.get('input'),str(p.get('call_id') or i))
                         blocks.extend(b if isinstance(b,list) else [b])
                     elif typ in ('function_call_output','custom_tool_call_output'):
-                        rows.append(dict(type='user',timestamp=stamp,message={'content':[{'type':'tool_result','tool_use_id':p.get('call_id'),'content':p.get('output'),'is_error':True}]}))
-                    elif typ=='message' and p.get('role')=='assistant':
-                        blocks.extend(p.get('content') or [])
+                        rows.append(dict(type='user',timestamp=stamp,message={'content':[{'type':'tool_result','tool_use_id':p.get('call_id'),'content':p.get('output'),'is_error':_codex_output_is_error(p.get('output'))}]}))
+                    elif typ=='message':
+                        if p.get('role')=='assistant':
+                            content=p.get('content')
+                            if content is not None and not isinstance(content,list):raise EvidenceFault('native Codex message content is malformed')
+                            blocks.extend(content or [])
+                    elif typ!='reasoning':
+                        raise EvidenceFault('unsupported native Codex response item: '+str(typ))
                 if e.get('type')=='event_msg' and typ=='token_count':
-                    u=(p.get('info') or {}).get('total_token_usage')
+                    info=p.get('info')
+                    if info is not None and not isinstance(info,dict):raise EvidenceFault('native Codex usage is malformed')
+                    u=(info or {}).get('total_token_usage')
                     if u is not None:
+                        if not isinstance(u,dict):raise EvidenceFault('native Codex usage is malformed')
                         inp=u.get('input_tokens'); cached=u.get('cached_input_tokens'); out=u.get('output_tokens')
                         if not all(_whole(x) for x in (inp,cached,out)) or cached>inp:raise EvidenceFault('native Codex usage is malformed')
                         total=_usage(inp-cached,cached,out)
-                        last=(p.get('info') or {}).get('last_token_usage') or {}
+                        last=(info or {}).get('last_token_usage')
+                        if last is not None and not isinstance(last,dict):raise EvidenceFault('native Codex usage is malformed')
+                        last=last or {}
                         context=last.get('input_tokens') if _whole(last.get('input_tokens')) else None
             elif provider=='gemini':
                 if e.get('type')=='PLANNER_RESPONSE':
-                    for j,t in enumerate(e.get('tool_calls') or []):
+                    tcs=e.get('tool_calls')
+                    if tcs is not None and not isinstance(tcs,list):raise EvidenceFault('native Gemini tool calls are malformed')
+                    for j,t in enumerate(tcs or []):
                         if not isinstance(t,dict):raise EvidenceFault('native Gemini tool call is malformed')
-                        blocks.append(_tool(t.get('name'),t.get('args'),str(e.get('step_index',i))+'-'+str(j)))
+                        b=_tool(t.get('name'),t.get('args'),str(e.get('step_index',i))+'-'+str(j))
+                        blocks.extend(b if isinstance(b,list) else [b])
                     if e.get('status')=='DONE':
                         usage=_usage(e.get('input_tokens'),e.get('cache_read_tokens'),e.get('output_tokens'))
                         native_model=e.get('model')
@@ -170,8 +281,11 @@ def native_command(provider, model, effort, prompt_file, *, env, clone=None):
         if refuse:raise EvidenceFault(refuse)
         child=D.child_env('linux',home)
         # Retain only the door's sign-in variables on the already scrubbed judge env.
+        door_path=child.get('PATH')
         child={k:v for k,v in child.items() if k in ('CODEX_HOME','PATH') or k in env}
-        child.update(env);child['CODEX_HOME']=str(home)
+        child.update(env)
+        if door_path:child['PATH']=door_path
+        child['CODEX_HOME']=str(home)
         argv=[str(D.find_codex('linux')),'exec','--json','--ignore-user-config','--ignore-rules','--skip-git-repo-check',
               '--disable','plugins','--disable','hooks','--disable','memories','--disable','skill_search',
               '-c','web_search="disabled"','-c','project_doc_max_bytes=0','-c','mcp_servers={}',
@@ -205,7 +319,16 @@ def run(provider,model,effort,room,session_id,prompt,*,tools='',clone=None,runne
         argv[argv.index('--sandbox')+1]='workspace-write'
     native=artifact/'events.jsonl';err=artifact/'stderr.log';raw=None;actual=None
     started=time.monotonic();limit=timeout or time_budget.CALL_S
+    poll_s=1.0 if poll_s is None else float(poll_s)
     source_fault=None
+    pre_agy=set()
+    if provider=='gemini':
+        brain=Path(HT.agy_home({}))/'brain'
+        if brain.is_dir():
+            for p in brain.glob('*/.system_generated/logs/transcript*.jsonl'):
+                pre_agy.add(os.path.realpath(p))
+        pre_found,_=HT._find_agy({})
+        if pre_found:pre_agy.add(os.path.realpath(pre_found))
     def capture():
         nonlocal raw,actual,source_fault
         try:
@@ -215,7 +338,8 @@ def run(provider,model,effort,room,session_id,prompt,*,tools='',clone=None,runne
                     if e.get('type')=='thread.started':actual=e.get('thread_id')
                 if actual:raw,_=HT._find_codex({'CODEX_HOME':child_env['CODEX_HOME'],'CODEX_THREAD_ID':actual})
             else:
-                raw,_=HT._find_agy({})
+                cand,_=HT._find_agy({})
+                raw=cand if cand and os.path.realpath(cand) not in pre_agy else None
             if raw:
                 rows,u,context=normalize(provider,raw,model=model)
                 _write(dest,''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows))
@@ -234,7 +358,7 @@ def run(provider,model,effort,room,session_id,prompt,*,tools='',clone=None,runne
     if proc.returncode:raise EvidenceFault('native judge exited '+str(proc.returncode)+'; '+str(err))
     if provider=='gemini':
         from agy_transport import parse_reply
-        actual,answer=parse_reply(subprocess.CompletedProcess(argv,proc.returncode,native.read_text(),err.read_text()))
+        actual,answer=parse_reply(subprocess.CompletedProcess(argv,proc.returncode,native.read_text(encoding='utf-8'),err.read_text(encoding='utf-8')),error_cls=EvidenceFault)
         raw=HT._agy_tx_path(HT.agy_home({}),actual)
         if not raw:raise EvidenceFault('native Gemini judge left no transcript')
         rows,u,context=normalize(provider,raw,model=model)
