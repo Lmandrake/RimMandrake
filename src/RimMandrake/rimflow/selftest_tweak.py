@@ -614,6 +614,42 @@ def t_scoped_checker_imports_are_measured_inputs():
         T.check_names = original_names
 
 
+def t_unmeasured_imports_refresh_before_proof():
+    helper = 'src/RimMandrake/Utils/proof_helper.py'
+    with fixture() as (root, _):
+        put(root, TEST, 'from proof_helper import check\ncheck()\n')
+        put(root, helper, 'def check():\n    return True\n')
+        base = commit(root, 'proof helper', TEST, helper)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, helper, 'def check():\n    return False\n')
+        moved = commit(root, 'helper update before proof', DEF, helper)
+        T.check_drift(root, draft, moved, False, False)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+        put(root, DEF, original.replace('>2<', '>4<'))
+        moved = commit(root, 'candidate parent update', DEF)
+        refuses(lambda: T.check_drift(root, draft, moved, False, False), 'changed')
+
+
+def t_setup_main_is_local_to_its_module():
+    used = 'src/RimMandrake/Utils/used_helper.py'
+    idle = 'src/RimMandrake/Utils/idle_helper.py'
+    with fixture() as (root, _):
+        put(root, TEST, 'import used_helper\nimport idle_helper\ndef main():\n    return used_helper.check()\nmain()\n')
+        put(root, used, 'def check():\n    return True\n')
+        put(root, idle, 'def main():\n    return 1\n')
+        base = commit(root, 'separate main functions', TEST, used, idle)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, idle, 'def main():\n    return 2\n')
+        moved = commit(root, 'idle main edit', DEF, idle)
+        T.check_drift(root, draft, moved)
+
+
 def t_imported_module_setup_calls_are_measured():
     helper = 'src/RimMandrake/Utils/init_helper.py'
     leaf = 'src/RimMandrake/Utils/init_leaf.py'
@@ -1264,6 +1300,8 @@ def main():
         t_unexecuted_import_is_not_a_measured_input,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
+        t_unmeasured_imports_refresh_before_proof,
+        t_setup_main_is_local_to_its_module,
         t_imported_module_setup_calls_are_measured,
         t_unmeasured_scoped_checks_read_the_new_candidate,
         t_scoped_checks_refresh_after_offline_proof,

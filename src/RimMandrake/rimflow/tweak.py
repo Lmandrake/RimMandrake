@@ -525,7 +525,8 @@ def changed_python_inputs(root, draft, upstream, names, moved):
         while True:
             reached = RR.py_reach(readable, seeds, own=own)
             initialized = RR.py_setup_files(readable, reached, roots)
-            setup_refs = {ref for p in initialized for ref in readable.get(p, {}).get("<module>", ("", (), ()))[1]}
+            setup_refs = {("@%s.%s" % (Path(p).stem, ref) if ref in readable.get(p, {}) else ref)
+                          for p in initialized for ref in readable.get(p, {}).get("<module>", ("", (), ()))[1]}
             if setup_refs <= seeds:
                 break
             seeds.update(setup_refs)
@@ -541,8 +542,17 @@ def changed_python_inputs(root, draft, upstream, names, moved):
     return touched
 
 
-def check_drift(root, draft, upstream, scoped_measured=True):
+def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True):
     moved = changes(root, draft.base, upstream)
+    if not proof_measured:
+        # The proof checkout is replanned on its current tip before executing anything.
+        # Preserve the payload's parent and the runner; external proof inputs can refresh.
+        declared = set().union(*(check_paths(draft.mod, spec) for spec in draft.checks.values()))
+        protected = (draft.watch - declared) | set(draft.paths) | {RR.mod_root(draft.mod)}
+        for path in moved:
+            if any(RR.covers(p, path) for p in protected):
+                raise Refused(f"{path} changed before proof. Sync and rerun the same Tweak")
+        return
     scoped = check_names(root, draft.base, draft.candidate, draft.paths) if scoped_measured else []
     python_moved = {p for p in moved if p.endswith(".py")}
     python_touched = changed_python_inputs(root, draft, upstream, scoped, python_moved) if python_moved else set()
@@ -1377,7 +1387,7 @@ def run(root, args):
         draft = plan(root, mod, base, cand)
         art_only = bool(draft.paths) and all(draft.kinds[p] == "art" for p in draft.paths)
         require_idle(root, mod, stage, art_only=art_only, hand=args.ordered)
-        check_drift(root, draft, upstream, False)
+        check_drift(root, draft, upstream, False, False)
         verify_art(root, draft)
         import code_review_status
         flagged = set(code_review_status.flags()).intersection(draft.paths)
@@ -1389,7 +1399,7 @@ def run(root, args):
             # The shared-store checkout does not have this clone's unreferenced
             # candidate object. Drift checks read that candidate before replay.
             copy_candidate_objects(root, work, draft.candidate)
-            check_drift(work, draft, rev(work, "HEAD"), False)
+            check_drift(work, draft, rev(work, "HEAD"), False, False)
             # The checkout can include new unrelated commits. Recreate the same
             # candidate on that exact parent and measure what will actually land.
             write_candidate(root, work, draft)
