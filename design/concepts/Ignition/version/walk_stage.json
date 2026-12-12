@@ -138,7 +138,7 @@
         "fire_sense"
       ],
       "look": "Small grass fires lit 10 ticks before the save: two cells beside a colonist in the open, one outside the west wall of a closed granite room with a colonist inside, and one in the home area beside a starving colonist who stands next to a packaged survival meal. The colonist in the open and the one in the room have Firefighting switched off in the Work tab: with it on, they run to the nearest home-area fire anywhere on the map (another station's) and the station shows nothing.",
-      "test_now": "Press play at speed 1 for about 10 seconds. The colonist beside the open fire steps off and away from it instead of standing in it. The colonist in the walled room stays put: the fire is on the other side of the wall. The starving colonist (food bar near empty) eats the survival meal before going to beat the fire. For more: Dev mode, General, Attach fire, then click grass beside an idle colonist.",
+      "test_now": "Press play at speed 1 for about 10 seconds. The colonist beside the two burning grass cells in the open steps off and away from them instead of standing in them. The colonist in the walled room stays put: the fire is on the other side of the wall. The starving colonist (food bar near empty) picks up the survival meal beside him and eats it instead of going to beat the fire two cells away. For more: Dev mode, General, Attach fire, then click grass beside an idle colonist.",
       "holds": [
         "RM_IgnitionFixture_DeclaredIgniter"
       ]
