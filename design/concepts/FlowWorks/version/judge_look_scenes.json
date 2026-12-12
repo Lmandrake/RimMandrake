@@ -246,6 +246,147 @@
       "state_reads": [
         "map"
       ]
+    },
+    "sc_fix_pit_frame_tar": {
+      "bars": [
+        "pit_reads_as_hole",
+        "one_still_surface"
+      ],
+      "state_reads": [
+        "map"
+      ],
+      "captures": {
+        "station_01_Very_large_pit_many_shapes": [
+          14,
+          15,
+          35,
+          35
+        ],
+        "station_90_Bodies_under_tar": [
+          140,
+          108,
+          16,
+          6
+        ]
+      }
+    },
+    "sc_fix_orders_button": {
+      "bars": [
+        "dig_fill_repair_in_one_place"
+      ],
+      "state_reads": [
+        "map"
+      ],
+      "captures": {
+        "station_08_Dig_a_hole_yourself": [
+          56,
+          26,
+          5,
+          3
+        ],
+        "station_86_Fill_a_hole_yourself": [
+          56,
+          34,
+          5,
+          4
+        ]
+      }
+    },
+    "sc_fix_drawbridges": {
+      "bars": [
+        "drawbridge_clean_shores_and_looks"
+      ],
+      "state_reads": [
+        "map"
+      ],
+      "captures": {
+        "station_31_The_moat": [
+          56,
+          52,
+          12,
+          26
+        ],
+        "station_97_Five_drawbridges": [
+          215,
+          140,
+          12,
+          26
+        ]
+      }
+    },
+    "sc_fix_water_based_damp": {
+      "bars": [
+        "water_based_liquids_dampen_ground"
+      ],
+      "state_reads": [
+        "map"
+      ],
+      "captures": {
+        "station_98_Which_liquids_dampen_the_ground": [
+          150,
+          40,
+          13,
+          5
+        ]
+      }
+    },
+    "sc_fix_steel_bridge_rails": {
+      "bars": [
+        "steel_bridge_pawn_planted"
+      ],
+      "state_reads": [
+        "map"
+      ],
+      "captures": {
+        "station_60_Steel_Scrapper": [
+          14,
+          159,
+          6,
+          3
+        ],
+        "station_61_Steel_Industrial": [
+          22,
+          159,
+          6,
+          3
+        ],
+        "station_62_Steel_Modern": [
+          30,
+          159,
+          6,
+          3
+        ],
+        "station_63_Steel_Futuristic": [
+          38,
+          159,
+          6,
+          3
+        ],
+        "station_64_N_S_Scrapper": [
+          52,
+          164,
+          3,
+          6
+        ],
+        "station_65_N_S_Industrial": [
+          57,
+          164,
+          3,
+          6
+        ],
+        "station_66_N_S_Modern": [
+          62,
+          164,
+          3,
+          6
+        ],
+        "station_67_N_S_Futuristic": [
+          67,
+          164,
+          3,
+          6
+        ]
+      }
     }
   }
 }
