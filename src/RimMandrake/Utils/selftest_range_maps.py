@@ -22,6 +22,34 @@ ENV={'RM_TEST_WEATHER_TILE':'123','RM_TEST_COLONY_TILE':'456'}  # fake measured 
 
 
 class MapContracts(unittest.TestCase):
+    def test_single_owned_firebreak_fits_actual_map(self):
+        import range_maps as M
+        total=0
+        for disturbance in ('fire','smoke','explosion'):
+            for width in range(3,251):
+                for height in range(3,251):
+                    spec=specification();spec['maps']=spec['maps'][:1];scene=spec['scenes'][0]
+                    spec['scenes']=[dict(scene,size=[width,height],disturbs=[disturbance])]
+                    ordinary=R.layout(spec['scenes'])[0];x,z,w,h=ordinary['rect']
+                    old_fit=x+w+ordinary['firebreak']<250 and z+h+ordinary['firebreak']<250
+                    fits=width+2*R.FIREBREAK<=250 and height+2*R.FIREBREAK<=250
+                    if fits:
+                        actual=M.layout(spec)[0];ax,az,aw,ah=actual['rect']
+                        self.assertEqual(actual['firebreak'],R.FIREBREAK)
+                        self.assertGreaterEqual(ax,R.FIREBREAK);self.assertGreaterEqual(az,R.FIREBREAK)
+                        self.assertLessEqual(ax+aw+R.FIREBREAK,250);self.assertLessEqual(az+ah+R.FIREBREAK,250)
+                        self.assertEqual(actual['rect'],ordinary['rect'] if old_fit else [R.FIREBREAK,R.FIREBREAK,width,height])
+                    else:
+                        with self.assertRaises(ValueError):M.layout(spec)
+                    total+=1
+        single=specification();single['maps']=single['maps'][:1];single['scenes']=[dict(single['scenes'][0],size=[224,224],disturbs=['fire'])]
+        self.assertEqual(M.layout(single)[0]['rect'],[8,8,224,224])
+        two=copy.deepcopy(single);two['scenes'].append(dict(two['scenes'][0],name='another'))
+        with self.assertRaises(ValueError):M.layout(two)
+        smaller=copy.deepcopy(single);smaller['maps'][0]['size']=[239,250]
+        with self.assertRaises(ValueError):M.layout(smaller)
+        smaller['maps'][0]['size']=[240,240];self.assertEqual(M.layout(smaller)[0]['rect'],[8,8,224,224])
+        print('isolated firebreak worst=0 wrong placements/refusals; limit=0; cases='+str(total+4))
     def test_explicit_slots_preserve_single_map(self):
         import range_maps as M
         spec=specification()
@@ -450,14 +478,16 @@ def t_inactive_maps_keep_needs():
     result=subprocess.run([sys.executable,str(root/'src/RimMandrake/bridgetools/selftest_range_map_core.py')],timeout=150)
     if result.returncode:raise AssertionError('shipped native map/needs selector failed')
 
+def t_single_owned_firebreak_fits_actual_map():MapContracts().test_single_owned_firebreak_fits_actual_map()
+
 
 def main():
     failures=0
     for test in (t_explicit_slots_preserve_single_map,t_map_inputs_change_fingerprint,
-                 t_saved_map_identity_precedes_read,t_inactive_maps_keep_needs):
+                 t_saved_map_identity_precedes_read,t_inactive_maps_keep_needs,t_single_owned_firebreak_fits_actual_map):
         try:test();print('PASS '+test.__name__)
         except Exception as error:failures+=1;print('FAIL '+test.__name__+': '+repr(error))
-    print('map slots worst=%d failed promises limit=0 cases=4'%failures)
+    print('map slots worst=%d failed promises limit=0 cases=5'%failures)
     return bool(failures)
 
 

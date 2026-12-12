@@ -168,7 +168,7 @@ def prepare(driver, spec, previous, current):
 def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None):
     """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here."""
     validate(spec)
-    record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={},
+    record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={}, faults=[],
                   save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
     if spec.get('maps'):record['time_scope']='global'
     if scene_name is not None:
@@ -201,23 +201,32 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             if scene_name is not None and scene['name'] != scene_name:
                 continue
             started = time.monotonic()
-            row = record['scenes'][scene['name']] = {}
+            row = record['scenes'][scene['name']] = dict(readings={},faults=[])
             try:
                 driver.quiet(scene)
                 readings = driver.read(scene, staged[scene['name']])
-                row.update(readings=readings, wall_seconds=time.monotonic() - started + stage_times[scene['name']])
+                if isinstance(readings,dict):row['readings']=readings
+                else:row['faults'].append('scene reader returned '+type(readings).__name__+' instead of bar readings')
+            except Exception as exc:
+                if isinstance(exc,RangeFault) and str(exc).startswith('SITE:'):raise
+                row['faults'].append(type(exc).__name__+': '+str(exc))
             finally:
+                row['wall_seconds']=time.monotonic()-started+stage_times[scene['name']]
                 restore_range(driver, record['save'], spec['null_ticks'], row=row)
+            readings=row['readings']
             missing = set(scene['bars']) - set(readings)
             unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
                       or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence')]
             if missing or unread:
-                raise RangeFault('%s: missing readings %s; unread %s' % (scene['name'], sorted(missing), unread))
+                row['faults'].append('missing readings %s; unread %s' % (sorted(missing), unread))
+            if row['faults']:record['faults'].append(scene['name']+': '+'; '.join(row['faults']))
         # The last restore ran a clean null on the staged bays, after all scene acts.
         record['rehearsal_fixture'] = record['saved']
         record['saved'] = confirmed_save(driver, record['save'])
         record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'])
-        if scene_name is None:
+        if record['faults']:
+            record['why']='; '.join(record['faults'])
+        elif scene_name is None:
             record['state'] = 'COMPLETE'
         else:
             record.update(state='PARTIAL', why='single-scene instrument diagnostic')
@@ -271,7 +280,7 @@ def record_reading(record, spec, current):
             why.append(scene['name'] + ': no wall time')
         for bar in scene['bars']:
             reading = readings.get(bar, {})
-            if reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence'):
+            if not isinstance(reading,dict) or reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence'):
                 why.append(scene['name'] + ': no reading for ' + bar)
     return dict(state='REFUSED' if why else 'OK', why=why)
 
@@ -290,9 +299,12 @@ def atomic_record(path, record):
 
 
 def restore_range(driver, save, ticks, *, row=None):
-    driver.load(save)
-    driver.quiet()
-    reading = null_run(driver, ticks)
+    try:
+        driver.load(save)
+        driver.quiet()
+        reading = null_run(driver, ticks)
+    except Exception as exc:
+        raise RangeFault('SITE: original range restore failed: '+type(exc).__name__+': '+str(exc)) from exc
     if row is not None:
         row['null_after_load'] = reading
     if reading['state'] != 'PASS':

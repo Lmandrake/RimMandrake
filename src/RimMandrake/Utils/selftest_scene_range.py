@@ -34,6 +34,50 @@ class Game:
 
 
 class RangeTests(unittest.TestCase):
+    def test_rehearsal_continues_after_unread_scene(self):
+        for fault in ('missing','unmeasured','malformed','bad_bar','exception','both'):
+            class UnreadGame(Game):
+                def read(self,scene,staged):
+                    values=super().read(scene,staged)
+                    if scene['name']=='quiet' or fault=='both':
+                        if fault=='missing':return {'a':values['a']}
+                        if fault=='malformed':return None
+                        if fault=='bad_bar':return dict(values,a=123)
+                        if fault=='exception':raise RuntimeError('native capture unread')
+                        return {bar:dict(value='UNMEASURED',evidence='original channel absent') for bar in scene['bars']}
+                    return values
+            with self.subTest(fault=fault):
+                game=UnreadGame();out=R.rehearse(game,spec(),'same')
+                self.assertEqual(out['state'],'INCOMPLETE');self.assertEqual(set(out['scenes']),{'quiet','burn'})
+                self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet','burn'])
+                self.assertEqual(len(out['faults']),2 if fault=='both' else 1)
+                for name,row in out['scenes'].items():
+                    self.assertGreaterEqual(row['wall_seconds'],0)
+                    self.assertEqual(row['null_after_load']['state'],'PASS')
+                self.assertTrue(out['saved']['confirmed']);self.assertEqual(out['null_after_final_load']['state'],'PASS')
+                self.assertEqual(R.record_reading(out,spec(),'same')['state'],'REFUSED')
+        self.assertEqual(R.rehearse(Game(),spec(),'same')['state'],'COMPLETE','measured FAIL remains a valid instrument run')
+
+    def test_rehearsal_stops_after_failed_restore(self):
+        for fault in ('load','site','cancel'):
+            class FailedRestore(Game):
+                def load(self,save):
+                    super().load(save)
+                    if fault=='load' and sum(c[0]=='load' for c in self.calls)==2:raise RuntimeError('original restore failed')
+                def read(self,scene,staged):
+                    values=super().read(scene,staged)
+                    if fault=='site':raise R.RangeFault('SITE: original scene interfered')
+                    if fault=='cancel':raise KeyboardInterrupt('original cancellation')
+                    return {}
+            with self.subTest(fault=fault):
+                game=FailedRestore()
+                if fault=='cancel':
+                    with self.assertRaises(KeyboardInterrupt):R.rehearse(game,spec(),'same')
+                    self.assertEqual(sum(c[0]=='load' for c in game.calls),2)
+                else:
+                    out=R.rehearse(game,spec(),'same');self.assertEqual(out['state'],'SITE')
+                    self.assertIn('restore' if fault=='load' else 'interfered',out['why'])
+                self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
     def test_null_names_interferers(self):
         self.assertEqual(R.null_reading(census(), census())['state'], 'PASS')
         for key, name, value in [('fires', 'fire', ['Fire1']), ('hostiles', 'hostile', ['Raider1']),
@@ -1293,12 +1337,22 @@ def t_test_settings_read_uses_saved_state_and_localizes_all_off_error():
     _utility_case('test_settings_read_uses_saved_state_and_localizes_all_off_error')
 
 
+def t_test_rehearsal_continues_after_unread_scene():
+    RangeTests('test_rehearsal_continues_after_unread_scene').debug()
+
+
+def t_test_rehearsal_stops_after_failed_restore():
+    RangeTests('test_rehearsal_stops_after_failed_restore').debug()
+
+
 def main():
     # The boundary checker follows explicit named entries; discovery also runs every newer regression.
     t_test_null_names_interferers()
     t_test_fire_bays_are_separated()
     t_test_fingerprint_changes()
     t_test_rehearsal_records_each_bar()
+    t_test_rehearsal_continues_after_unread_scene()
+    t_test_rehearsal_stops_after_failed_restore()
     t_test_failed_null_never_runs_scene()
     t_test_gate_requires_current_saved_rehearsals()
     t_test_interferer_refuses_before_stage()

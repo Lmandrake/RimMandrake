@@ -7,7 +7,8 @@ Code: `src/RimMandrake/Utils/scene_modcheck.py`, `src/RimMandrake/LeaningScrub/c
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeMapCore.cs`,
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs`,
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`,
-`src/RimMandrake/bridgetools/selftest_range_map_core.py`.
+`src/RimMandrake/bridgetools/selftest_range_map_core.py`,
+`design/specs/2026-12-12-quiet-range-map-slots/boundary.md`.
 Tests: `src/RimMandrake/Utils/selftest_range_maps.py`.
 Command: `python3 src/RimMandrake/Utils/selftest_range_maps.py`.
 
@@ -29,6 +30,11 @@ Command: `python3 src/RimMandrake/Utils/selftest_range_maps.py`.
   without falling back on a name or dropping a missing ID. Releasing the active
   bay's needs leaves every other map's original pawn held. Temperature/weather
   scope names the same explicit maps; old default current-map scope remains.
+- **single_owned_firebreak_fits_actual_map**: A single hazardous bay whose
+  ordinary neighboring-bay padding does not fit may use the existing eight-cell
+  outer firebreak on its exclusively owned map. Every side retains all eight
+  cells inside the actual declared bounds. Normal layouts retain their original
+  positions; multiple bays and genuinely oversized scenes retain refusal.
 
 Offline range: two250x250 maps carrying160x180 weather and96x96 colony fixtures,
 wrong/missing identities and assignments, per-map coordinate overlaps, failed
@@ -44,6 +50,12 @@ temperature and weather remain physically controlled during that disturbance.
 Protocol fakes prove ordering and refusal, never game behavior. The permitted
 lost originals, hidden staging calls and unprotected inactive pawns are zero.
 No game, bridge, deploy or real save is opened by these offline tests.
+
+The isolated-layout range varies both dimensions over the complete declared
+3..250-cell scene range on250-cell maps, fire/smoke/explosion disturbances,
+rectangular maps, exact eight-cell boundaries, oversized scenes and second-bay
+controls. It changes neither the map size nor the existing neighboring-bay
+separation rule. A224-cell isolated Vine bay fits with eight cells on each side.
 
 ## Contract
 

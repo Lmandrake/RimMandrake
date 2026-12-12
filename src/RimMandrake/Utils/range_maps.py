@@ -43,9 +43,18 @@ def layout(spec):
         scenes=[s for s in spec['scenes'] if s['map']==slot['name']]
         if not scenes:continue
         bays=R.layout(scenes)
+        width,height=slot['size'];isolated=False
+        if len(bays)==1:
+            bay=bays[0];x,z,w,h=bay['rect'];ring=bay['firebreak']
+            if ring==R.FIREBREAK and not (x+w+ring<width and z+h+ring<height):
+                # Neighboring hazardous bays need two separating rings. An
+                # exclusively owned map has no neighbor: retain one complete
+                # existing outer firebreak, without changing the bay/map size.
+                bays=[dict(bay,rect=[R.FIREBREAK,R.FIREBREAK,w,h])];isolated=True
         for bay in bays:
-            x,z,w,h=bay['rect'];width,height=slot['size']
-            require(x+w+bay['firebreak']<width and z+h+bay['firebreak']<height,
+            x,z,w,h=bay['rect'];ring=bay['firebreak']
+            fits=(x>=ring and z>=ring and x+w+ring<=width and z+h+ring<=height) if isolated else (x+w+ring<width and z+h+ring<height)
+            require(fits,
                     'range bays do not fit declared map slot '+slot['name']+'; assign separate slots, do not enlarge the map')
             out.append(dict(bay,map=slot['name']))
     return out

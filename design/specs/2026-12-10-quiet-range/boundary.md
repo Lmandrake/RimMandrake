@@ -4,7 +4,8 @@ Item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL.
 Design: ../2026-12-10-lean-live-visits/design.md, Parts A and B.
 Code: `src/RimMandrake/Utils/scene_range.py`, `src/RimMandrake/Utils/range_live.py`,
 `src/RimMandrake/Utils/prove_quiet_range.py`, `src/RimMandrake/Utils/stage_map.py` and
-`src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`.
+`src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`,
+`design/specs/2026-12-10-quiet-range/boundary.md`.
 Gate: `src/RimMandrake/rimflow/report_cards.py`.
 Tests: `src/RimMandrake/Utils/selftest_scene_range.py`.
 
@@ -25,6 +26,15 @@ protocol, never an observation of RimWorld.
   separately and records its wall time; rehearsal makes no acceptance verdict.
   Missing readings prevent a complete record. The staged range is saved before acts
   and restored afterwards, so a visit has no staging act to repeat.
+- **test_rehearsal_continues_after_unread_scene**: An unread or missing bar, a
+  malformed return or a scene instrument exception records that scene's fault
+  and wall time. After a successful baseline restore and clean null, the pass
+  reads every later scenario once. The final record remains INCOMPLETE with all
+  faults; successful later scenarios never hide an earlier unread reading.
+- **test_rehearsal_stops_after_failed_restore**: A SITE failure or failed baseline
+  restore stops the pass before any later scene. A restored original remains the
+  prerequisite for continuation; instrument-fault collection relaxes no SITE
+  control. Cancellation still propagates after the restoration attempt.
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
 - **test_gate_requires_current_saved_rehearsals**: the saved-range gate for a
@@ -71,6 +81,9 @@ Full range records are under the agent storage root `scratch/scene_ranges/<Mod>/
 game's machine; the gate summary beside `range.json` carries the gate's fields to the other machine.
 A record is published atomically after the game confirms the save. On a failed
 rehearsal the record is incomplete. An old successful record cannot mask a new fault.
+Unread rows do not stop a safe pass: each is retained while later scenarios run
+on the same restored originals. Every scene's restoration/null and the final
+save/load proof still run. A broken restore or SITE proof stops unsafe work.
 
 No feature switch: the authorization and saved-range readers are active. Revert the
 implementation commit if a reader misreads its build/card/plan or saved-range evidence. Never replace UNRUN with SUCCESS.
