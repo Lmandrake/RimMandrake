@@ -162,8 +162,8 @@ emptying, and failed finalization never becomes a saved stage.
 terrain paint on large ranges. The 464-square clear exceeded the bridge await;
 each chunk uses the measured 100-square operation, without holes or overlaps.
 
-The stage generator supplies the SDK's `_rimBridgeTimeoutMs=600000` argument:
-the 464-square range needed 150 seconds, beyond the SDK's one-minute default.
+The stage generator supplies the SDK's `_rimBridgeTimeoutMs=1800000` argument (over ten times the longest
+measured generation): the 464-square range needed 150 seconds, beyond the SDK's one-minute default.
 The live range make validates the longer operation. The hang guard still bounds
 a generation that never returns. The SDK mechanism is defined in
 [RimBridgeServer's annotated tool provider](https://github.com/pardeike/RimBridgeServer/blob/main/Source/AnnotatedExtensionCapabilityProvider.cs).
