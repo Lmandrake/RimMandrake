@@ -1,0 +1,36 @@
+{
+ "scene": "scene_lee_of_solids",
+ "at": "2026-12-12T01:31:10Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "lees_high",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "lees_low",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "low_sun_lees_longer",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "foil_sun_shield_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  }
+ ]
+}

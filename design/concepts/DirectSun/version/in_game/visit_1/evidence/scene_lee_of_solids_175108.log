@@ -1,0 +1,7 @@
+PASS scene_lee_of_solids/start_small_list 
+UNMEASURED scene_lee_of_solids/lees_high ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_lee_of_solids/lees_low an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_lee_of_solids/low_sun_lees_longer an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_lee_of_solids/foil_sun_shield_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+[bridge split] 19.3 s wall: load 0.0 / ticks 12.4 / reads 0.1 / other 4.5 / outside calls 2.3 s
+rc=2

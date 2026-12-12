@@ -1,0 +1,24 @@
+{
+ "scene": "scene_creature_lee_moves",
+ "at": "2026-12-12T01:31:21Z",
+ "components": [
+  {
+   "name": "start_harrok_on_strip",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "lee_moves_with_creature",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "foil_moving_shade_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  }
+ ]
+}

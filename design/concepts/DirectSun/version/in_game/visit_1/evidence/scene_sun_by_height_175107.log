@@ -1,0 +1,8 @@
+PASS scene_sun_by_height/start_small_list 
+UNMEASURED scene_sun_by_height/sun_offset_hot_high ExpectationFailed: UNMEASURED: hot_high: empty reads
+UNMEASURED scene_sun_by_height/sun_offset_low an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: hot_high: empty reads
+UNMEASURED scene_sun_by_height/sun_offset_cold an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: hot_high: empty reads
+UNMEASURED scene_sun_by_height/high_exceeds_low an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: hot_high: empty reads
+UNMEASURED scene_sun_by_height/foil_sun_heat_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: hot_high: empty reads
+[bridge split] 34.9 s wall: load 0.0 / ticks 22.1 / reads 0.1 / other 8.9 / outside calls 3.7 s
+rc=2

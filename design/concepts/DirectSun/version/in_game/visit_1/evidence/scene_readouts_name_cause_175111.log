@@ -1,0 +1,5 @@
+UNMEASURED scene_readouts_name_cause/start_all_causes ExpectationFailed: UNMEASURED: no mountain band cell
+UNMEASURED scene_readouts_name_cause/readouts_and_inspect_lines an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no mountain band cell
+UNMEASURED scene_readouts_name_cause/foil_light_off_clears_crop_line an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no mountain band cell
+[bridge split] 14.5 s wall: load 0.0 / ticks 11.2 / reads 0.1 / other 2.0 / outside calls 1.2 s
+rc=2

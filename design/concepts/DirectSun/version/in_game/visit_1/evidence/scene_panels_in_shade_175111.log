@@ -1,0 +1,5 @@
+UNMEASURED scene_panels_in_shade/start_three_panels ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0
+UNMEASURED scene_panels_in_shade/panel_outputs_ordered an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0
+UNMEASURED scene_panels_in_shade/foil_shade_takes_light_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0
+[bridge split] 15.2 s wall: load 0.0 / ticks 11.7 / reads 0.0 / other 2.2 / outside calls 1.3 s
+rc=2

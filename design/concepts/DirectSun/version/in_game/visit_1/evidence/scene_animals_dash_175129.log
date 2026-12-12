@@ -1,0 +1,9 @@
+PASS scene_animals_dash/start_small_list 
+PASS scene_animals_dash/hot_sun_herd_dashes 
+PASS scene_animals_dash/forest_herd_dashes 
+PASS scene_animals_dash/foil_shadehop_off 
+PASS scene_animals_dash/gentle_sun_no_dash 
+[bridge split] 201.7 s wall: load 0.0 / ticks 156.3 / reads 0.1 / other 17.2 / outside calls 28.2 s
+[bridge split] WARN 681 calls of jawa/safe_advance (156.3 s): batch them
+[bridge split] WARN 668 calls of jawa/pawn_census (7.0 s): batch them
+rc=0

@@ -1,0 +1,10 @@
+READ RM_LongShade: {"E": 73.87727, "offsetC": 52.8368, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 52.8368, "roof": 0.0, "tent": 7.925519, "parasol": 13.2092}, "leeCells": 0, "shadowLengthPerHeight": 0.2890649, "cells": {"wall": [45, 61], "open": [47, 62], "roof": [47, 59], "tent": [33, 72], "parasol": [47, 64]}, "tile": 93308, "conditions": ["RM_AmbientRadiation", "WeatherController"]}
+READ RM_Pyrelands: {"E": 73.87727, "offsetC": 52.8368, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 52.8368, "roof": 0.0, "tent": 7.925519, "parasol": 13.2092}, "leeCells": 0, "shadowLengthPerHeight": 0.2890649, "cells": {"wall": [45, 61], "open": [47, 62], "roof": [47, 59], "tent": [33, 72], "parasol": [47, 64]}, "tile": 93308, "conditions": ["RM_AmbientRadiation", "WeatherController", "RM_SmokySky"]}
+READ RM_TheForge: {"E": 73.87727, "offsetC": 52.8368, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 52.8368, "roof": 0.0, "tent": 7.925519, "parasol": 13.2092}, "leeCells": 0, "shadowLengthPerHeight": 0.2890649, "cells": {"wall": [45, 161], "open": [47, 162], "roof": [47, 159], "tent": [33, 172], "parasol": [47, 164]}, "tile": 93308, "conditions": ["RM_ForgeAirHeat", "RM_ForgePulse", "RM_AmbientRadiation", "WeatherController"]}
+L1b {"verdict": "PASS", "fails": [], "on": 44.609524, "off": 29.633183, "offsetC": 15.0, "exposureOn": 1.0, "exposureOff": 1.0}
+L1a PASS 
+L1b PASS 
+L1c PASS 
+PASS live direct sun angle -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_ACCEPTANCE_VISIT_ONE.det\design\specs\2026-11-26-direct-sun\live_angle_result.json
+[bridge split] 185.2 s wall: load 0.0 / ticks 126.1 / reads 0.1 / other 40.4 / outside calls 18.5 s
+rc=0

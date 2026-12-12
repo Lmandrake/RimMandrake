@@ -1,0 +1,30 @@
+{
+ "scene": "scene_mountain_mined_and_unroofed",
+ "at": "2026-12-12T01:32:12Z",
+ "components": [
+  {
+   "name": "start_massif_baseline",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: baseline massif band too short: 0",
+   "evidence": []
+  },
+  {
+   "name": "mined_massif_unchanged_and_roofs_cover",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: baseline massif band too short: 0",
+   "evidence": []
+  },
+  {
+   "name": "reload_band_equal",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: baseline massif band too short: 0",
+   "evidence": []
+  },
+  {
+   "name": "unroofed_strip_shortens_band",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: baseline massif band too short: 0",
+   "evidence": []
+  }
+ ]
+}

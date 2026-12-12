@@ -31,9 +31,9 @@ pk = json.load(open(os.path.join(R, "design", "concepts", "DirectSun", "version"
 csvp = os.path.join(tempfile.mkdtemp(prefix="ds_tiles_"), "tiles.csv")
 with open(csvp, "w") as f:
     # the columns jawa/world_tile_export writes (read live on Steve2, 2026-12-11: tile, lat, long, biome, ...)
-    f.write("tile,lat,long,biome\n")
+    f.write("tile,lat,long,biome,temperature\n")
     for i in range(180):
-        f.write("%d,%f,%f,Desert\n" % (i, 0.0, i - 90))
+        f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, 15.0 + (i % 2) * 15.0))
 
 
 def rects(ops):

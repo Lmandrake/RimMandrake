@@ -1,0 +1,61 @@
+{
+ "scene": "scene_mountain_bulk_and_height",
+ "at": "2026-12-12T01:31:58Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "mountain_bands_mid",
+   "verdict": "FAIL",
+   "detail": "ExpectationFailed: mid: massif band (0) not longer than ridge band (1)",
+   "evidence": [
+    {
+     "call": "mid E 35.0 massif 0 ridge 1 outcrop 1 wall 1",
+     "result": {
+      "massif": 0,
+      "ridge": 1,
+      "outcrop": 1,
+      "wall": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "mountain_bands_low",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless",
+   "evidence": [
+    {
+     "call": "low E 14.0 massif 35 ridge 4 outcrop 4 wall 4",
+     "result": {
+      "massif": 35,
+      "ridge": 4,
+      "outcrop": 4,
+      "wall": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "lower_sun_longer_bands",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless",
+   "evidence": []
+  },
+  {
+   "name": "foil_mountain_row_off",
+   "verdict": "UNMEASURED",
+   "detail": "upstream failed -- this chain's state is meaningless",
+   "evidence": [
+    {
+     "call": "mountainShadeEnabled off: mountain band 35",
+     "result": 35
+    }
+   ]
+  }
+ ]
+}

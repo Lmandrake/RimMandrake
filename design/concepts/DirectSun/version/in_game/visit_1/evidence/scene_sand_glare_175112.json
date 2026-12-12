@@ -1,0 +1,30 @@
+{
+ "scene": "scene_sand_glare",
+ "at": "2026-12-12T01:38:00Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "glare_desert",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "glare_forest",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "foil_sand_glare_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  }
+ ]
+}

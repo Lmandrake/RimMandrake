@@ -1,0 +1,6 @@
+PASS scene_sand_glare/start_small_list 
+UNMEASURED scene_sand_glare/glare_desert ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_sand_glare/glare_forest an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_sand_glare/foil_sand_glare_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+[bridge split] 21.5 s wall: load 0.0 / ticks 14.7 / reads 0.1 / other 4.6 / outside calls 2.2 s
+rc=2

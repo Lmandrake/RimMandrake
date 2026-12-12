@@ -1,0 +1,7 @@
+UNMEASURED scene_forest_floor/start_dense_forest_high_sun ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1
+UNMEASURED scene_forest_floor/stand_mostly_crown_shade an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1
+UNMEASURED scene_forest_floor/clearing_centre_sunlit an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1
+UNMEASURED scene_forest_floor/walk_crosses_sun_only_in_gaps an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1
+UNMEASURED scene_forest_floor/foil_canopy_row_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1
+[bridge split] 10.9 s wall: load 0.0 / ticks 7.7 / reads 0.1 / other 2.0 / outside calls 1.1 s
+rc=2

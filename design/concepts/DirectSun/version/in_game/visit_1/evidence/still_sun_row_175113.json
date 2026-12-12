@@ -1,0 +1,199 @@
+{
+ "when_ticks": 82662,
+ "biomes": {
+  "RM_LongShade": {
+   "E": 73.87727,
+   "offsetC": 52.8368,
+   "exposure": {
+    "open": 1.0,
+    "roof": 0.0,
+    "tent": 0.14999998
+   },
+   "cause": {
+    "open": null,
+    "roof": "roof",
+    "tent": "shade tent"
+   },
+   "pawnOffsetC": {
+    "open": 52.8368,
+    "roof": 0.0,
+    "tent": 7.925519,
+    "parasol": 13.2092
+   },
+   "leeCells": 0,
+   "shadowLengthPerHeight": 0.2890649,
+   "cells": {
+    "wall": [
+     45,
+     61
+    ],
+    "open": [
+     47,
+     62
+    ],
+    "roof": [
+     47,
+     59
+    ],
+    "tent": [
+     33,
+     72
+    ],
+    "parasol": [
+     47,
+     64
+    ]
+   },
+   "tile": 93308,
+   "conditions": [
+    "RM_AmbientRadiation",
+    "WeatherController"
+   ]
+  },
+  "RM_Pyrelands": {
+   "E": 73.87727,
+   "offsetC": 52.8368,
+   "exposure": {
+    "open": 1.0,
+    "roof": 0.0,
+    "tent": 0.14999998
+   },
+   "cause": {
+    "open": null,
+    "roof": "roof",
+    "tent": "shade tent"
+   },
+   "pawnOffsetC": {
+    "open": 52.8368,
+    "roof": 0.0,
+    "tent": 7.925519,
+    "parasol": 13.2092
+   },
+   "leeCells": 0,
+   "shadowLengthPerHeight": 0.2890649,
+   "cells": {
+    "wall": [
+     45,
+     61
+    ],
+    "open": [
+     47,
+     62
+    ],
+    "roof": [
+     47,
+     59
+    ],
+    "tent": [
+     33,
+     72
+    ],
+    "parasol": [
+     47,
+     64
+    ]
+   },
+   "tile": 93308,
+   "conditions": [
+    "RM_AmbientRadiation",
+    "WeatherController",
+    "RM_SmokySky"
+   ]
+  },
+  "RM_TheForge": {
+   "E": 73.87727,
+   "offsetC": 52.8368,
+   "exposure": {
+    "open": 1.0,
+    "roof": 0.0,
+    "tent": 0.14999998
+   },
+   "cause": {
+    "open": null,
+    "roof": "roof",
+    "tent": "shade tent"
+   },
+   "pawnOffsetC": {
+    "open": 52.8368,
+    "roof": 0.0,
+    "tent": 7.925519,
+    "parasol": 13.2092
+   },
+   "leeCells": 0,
+   "shadowLengthPerHeight": 0.2890649,
+   "cells": {
+    "wall": [
+     45,
+     161
+    ],
+    "open": [
+     47,
+     162
+    ],
+    "roof": [
+     47,
+     159
+    ],
+    "tent": [
+     33,
+     172
+    ],
+    "parasol": [
+     47,
+     164
+    ]
+   },
+   "tile": 93308,
+   "conditions": [
+    "RM_ForgeAirHeat",
+    "RM_ForgePulse",
+    "RM_AmbientRadiation",
+    "WeatherController"
+   ]
+  }
+ },
+ "rows": {
+  "L1b": {
+   "verdict": "PASS",
+   "fails": [],
+   "on": 44.609524,
+   "off": 29.633183,
+   "offsetC": 15.0,
+   "exposureOn": 1.0,
+   "exposureOff": 1.0
+  },
+  "L1a": {
+   "verdict": "PASS",
+   "fails": [],
+   "biomes": [
+    "RM_LongShade",
+    "RM_Pyrelands",
+    "RM_TheForge"
+   ]
+  },
+  "L1c": {
+   "verdict": "PASS",
+   "elevations": [
+    73.87727,
+    73.87727,
+    73.87727,
+    73.87727
+   ],
+   "ticks": [
+    22662,
+    42662,
+    62662,
+    82662
+   ],
+   "fails": []
+  }
+ },
+ "notes": [],
+ "planet": {
+  "Loaded": "True",
+  "FixedSun": "True",
+  "DefName": "RUT_WS_AshkarrGeometry"
+ },
+ "forbidden": [],
+ "verdict": "PASS"
+}

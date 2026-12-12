@@ -1,0 +1,47 @@
+{
+ "scene": "scene_sun_by_height",
+ "at": "2026-12-12T01:21:22Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "packages",
+     "result": 20
+    }
+   ]
+  },
+  {
+   "name": "sun_offset_hot_high",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no land tile with the sun between (60.0, 89.0) degrees",
+   "evidence": []
+  },
+  {
+   "name": "sun_offset_low",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no land tile with the sun between (60.0, 89.0) degrees",
+   "evidence": []
+  },
+  {
+   "name": "sun_offset_cold",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no land tile with the sun between (60.0, 89.0) degrees",
+   "evidence": []
+  },
+  {
+   "name": "high_exceeds_low",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no land tile with the sun between (60.0, 89.0) degrees",
+   "evidence": []
+  },
+  {
+   "name": "foil_sun_heat_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no land tile with the sun between (60.0, 89.0) degrees",
+   "evidence": []
+  }
+ ]
+}

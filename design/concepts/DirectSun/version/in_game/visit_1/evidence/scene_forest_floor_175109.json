@@ -1,0 +1,36 @@
+{
+ "scene": "scene_forest_floor",
+ "at": "2026-12-12T01:31:32Z",
+ "components": [
+  {
+   "name": "start_dense_forest_high_sun",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1",
+   "evidence": []
+  },
+  {
+   "name": "stand_mostly_crown_shade",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1",
+   "evidence": []
+  },
+  {
+   "name": "clearing_centre_sunlit",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1",
+   "evidence": []
+  },
+  {
+   "name": "walk_crosses_sun_only_in_gaps",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1",
+   "evidence": []
+  },
+  {
+   "name": "foil_canopy_row_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no stand of 20 trees in a 15 x 15 window: 1",
+   "evidence": []
+  }
+ ]
+}

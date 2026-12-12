@@ -199,7 +199,7 @@ def _win(path):
     return None
 
 
-def tile_in_band(s, band, avoid=()):
+def tile_in_band(s, band, avoid=(), max_air=None):
     """-> a land tile whose sun elevation lies in band, nearest the band's middle. E = 90 - the arc from the tile to the
     planet's substellar point (RM_PlanetSunGeometry.TrySunAt); used only to choose the tile: the map's own E is read
     after it is generated (assert_fixed_sun)."""
@@ -222,6 +222,8 @@ def tile_in_band(s, band, avoid=()):
             except (KeyError, ValueError):
                 continue
             if tid in avoid or "ocean" in str(row.get("biome", "")).lower() or "lake" in str(row.get("biome", "")).lower():
+                continue
+            if max_air is not None and not (num(row.get("temperature")) is not None and num(row["temperature"]) <= max_air):
                 continue
             c = math.sin(lat) * math.sin(slat) + math.cos(lat) * math.cos(slat) * math.cos(lon - slon)
             e = 90.0 - math.degrees(math.acos(max(-1.0, min(1.0, c))))
@@ -258,9 +260,10 @@ def drop_maps(s, keep_first=True, tile=None):
              "jawa/map_drop of map %d (tile %d) did not take: %s" % (i, t, json.dumps(r)[:200]))
 
 
-def map_at(s, band, biome, hilliness="Flat", avoid=()):
-    """Generates a fresh test map of `biome` on a tile whose E lies in band and makes it current. -> map_info."""
-    tile, _ = tile_in_band(s, band, avoid)
+def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None):
+    """Generates a fresh test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
+    max_air, when given) and makes it current. -> map_info."""
+    tile, _ = tile_in_band(s, band, avoid, max_air=max_air)
     drop_maps(s, tile=tile)
     w = call(s, "jawa/world_tile_set", tiles=str(tile), biome=biome, hilliness=hilliness)
     call(s, "jawa/world_commit")
@@ -383,6 +386,7 @@ def stage_cover(s, e_band):
     pids = {k: adult(s, cells[k]) for k in ("open", "roof", "tent", "parasol")}
     w = call(s, "jawa/pawn_gear", **{"pawn": pids["parasol"], "action": "wear", "def": "RM_Parasol", "stuff": "Cloth"})
     need(w.get("success"), "the parasol could not be worn: %s" % w.get("message"))
+    hold(s, *pids.values())     # the open colonist wandered into shade before the foil (visit 1: open 7.95 C)
     return {"cells": cells, "pids": pids, "E": e, "dir": sdir}
 
 
@@ -1038,8 +1042,13 @@ if Suite is not None:
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
         ax, az = max(10, size[0] // 2 - 35), max(10, size[1] // 2 - 35)
         arena = "%d,%d,70,70" % (ax, az)
-        call(s, "jawa/set_roof_batch", ops="None:" + arena, roofDef="None")
-        d = call(s, "jawa/destroy_batch", rects=arena, categories="Building,Item,Filth,Plant")
+        # the whole map loses its own rock and roof, not the arena alone: a natural mountain beside the arena cast its
+        # band into it, onto the massif's up-sun side (visit 1, Steve2 2026-12-11), so only the staged mass casts
+        whole = "0,0,%d,%d" % size
+        call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
+        d = call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
+        need(d.get("success") is not False, "the map's rock could not be cleared: %s" % json.dumps(d)[:200])
+        d = call(s, "jawa/destroy_batch", rects=arena, categories="Plant")
         need(d.get("success") is not False, "the arena could not be cleared: %s" % json.dumps(d)[:200])
         call(s, "jawa/set_terrain_batch", ops="Soil:" + arena)
         dx, dz = sdir
@@ -1082,7 +1091,9 @@ if Suite is not None:
             t._record("packages", assert_small_list(s))
         for tag, band, biome in (("hot_high", E_HIGH, "Desert"), ("low", E_LOW, "Desert"), ("cold", E_MID, "IceSheet")):
             with t.component("sun_offset_%s" % tag):
-                map_at(s, band, biome)
+                # the hot map's air stays under vanilla's safe line (comfortable max 26 + 10 = 36 C), so only the sun can
+                # strike: on a 29 C tile the roofed colonist felt 36.4 C of air and took Heatstroke itself (visit 1)
+                map_at(s, band, biome, max_air=20.0 if tag == "hot_high" else None)
                 looked(A.hold_sky_clear, s, tag)
                 e, _ = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")

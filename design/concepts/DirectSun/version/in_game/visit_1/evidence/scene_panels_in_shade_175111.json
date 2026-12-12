@@ -1,0 +1,24 @@
+{
+ "scene": "scene_panels_in_shade",
+ "at": "2026-12-12T01:33:48Z",
+ "components": [
+  {
+   "name": "start_three_panels",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0",
+   "evidence": []
+  },
+  {
+   "name": "panel_outputs_ordered",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0",
+   "evidence": []
+  },
+  {
+   "name": "foil_shade_takes_light_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mountain band too short for a 4x4 solar panel: 0",
+   "evidence": []
+  }
+ ]
+}

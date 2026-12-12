@@ -1,0 +1,6 @@
+UNMEASURED scene_colonist_shade_path/start_routes ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_colonist_shade_path/undrafted_takes_the_shade an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_colonist_shade_path/drafted_goes_straight an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_colonist_shade_path/foil_pathing_row_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+[bridge split] 11.1 s wall: load 0.0 / ticks 7.2 / reads 0.0 / other 2.2 / outside calls 1.7 s
+rc=2

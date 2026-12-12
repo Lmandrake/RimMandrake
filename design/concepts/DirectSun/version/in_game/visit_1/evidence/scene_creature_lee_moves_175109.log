@@ -1,0 +1,5 @@
+UNMEASURED scene_creature_lee_moves/start_harrok_on_strip ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_creature_lee_moves/lee_moves_with_creature an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_creature_lee_moves/foil_moving_shade_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+[bridge split] 10.0 s wall: load 0.0 / ticks 6.4 / reads 0.0 / other 2.1 / outside calls 1.5 s
+rc=2

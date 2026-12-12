@@ -1,0 +1,30 @@
+{
+ "scene": "scene_colonist_shade_path",
+ "at": "2026-12-12T01:37:38Z",
+ "components": [
+  {
+   "name": "start_routes",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "undrafted_takes_the_shade",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "drafted_goes_straight",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  },
+  {
+   "name": "foil_pathing_row_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map",
+   "evidence": []
+  }
+ ]
+}

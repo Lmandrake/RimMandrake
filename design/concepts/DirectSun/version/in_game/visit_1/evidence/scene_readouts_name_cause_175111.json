@@ -1,0 +1,24 @@
+{
+ "scene": "scene_readouts_name_cause",
+ "at": "2026-12-12T01:34:03Z",
+ "components": [
+  {
+   "name": "start_all_causes",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: no mountain band cell",
+   "evidence": []
+  },
+  {
+   "name": "readouts_and_inspect_lines",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no mountain band cell",
+   "evidence": []
+  },
+  {
+   "name": "foil_light_off_clears_crop_line",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no mountain band cell",
+   "evidence": []
+  }
+ ]
+}

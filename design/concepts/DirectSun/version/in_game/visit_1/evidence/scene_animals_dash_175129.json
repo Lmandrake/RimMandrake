@@ -1,0 +1,341 @@
+{
+ "scene": "scene_animals_dash",
+ "at": "2026-12-12T01:37:26Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "hot_sun_herd_dashes",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "hot sun E 74.5: {'dashed': ['Dromedary135750', 'Dromedary135751', 'Dromedary135752', 'Dromedary135753', 'Dromedary135754'], 'samples': 835, 'jobs': {'Dromedary135750': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 205153, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 47, 'z': 39}, 'startTick': 208333, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 33, 'z': 40}, 'startTick': 205438, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 40}, 'startTick': 205678, 'expiryInterval': 661, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 40}, 'startTick': 206848, 'expiryInterval': 944, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 47, 'z': 39}, 'startTick': 208663, 'expiryInterval': 1363, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 208318, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 208655, 'expiryInterval': 1}\"], 'Dromedary135751': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 40}, 'startTick': 208356, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 37, 'z': 41}, 'targetB': {'x': 34, 'z': 41}, 'startTick': 205161, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 41}, 'startTick': 205206, 'expiryInterval': 937, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 41}, 'startTick': 206286, 'expiryInterval': 1392, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 46, 'z': 40}, 'startTick': 208701, 'expiryInterval': 904, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 208686, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 210156, 'expiryInterval': 1}\"], 'Dromedary135752': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 36}, 'targetB': {'x': 34, 'z': 39}, 'startTick': 205156, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 208321, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 34, 'z': 39}, 'startTick': 208546, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 205201, 'expiryInterval': 746, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 206431, 'expiryInterval': 732, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 207511, 'expiryInterval': 624, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 208801, 'expiryInterval': 1093, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 208532, 'expiryInterval': 1}\"], 'Dromedary135753': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 35, 'z': 39}, 'targetB': {'x': 33, 'z': 39}, 'startTick': 205159, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 205189, 'expiryInterval': 1017, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 206434, 'expiryInterval': 756, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 207694, 'expiryInterval': 1236, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 210139, 'expiryInterval': 908, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 210124, 'expiryInterval': 1}\"], 'Dromedary135754': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 36}, 'targetB': {'x': 33, 'z': 40}, 'startTick': 205161, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 209916, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 47, 'z': 39}, 'startTick': 205221, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 34, 'z': 40}, 'startTick': 206631, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 40}, 'startTick': 206901, 'expiryInterval': 1467, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 34, 'z': 40}, 'startTick': 208806, 'expiryInterval': 607, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 47, 'z': 39}, 'startTick': 205506, 'expiryInterval': 868, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 206616, 'expiryInterval': 1}\"]}}",
+     "result": {
+      "dashed": [
+       "Dromedary135750",
+       "Dromedary135751",
+       "Dromedary135752",
+       "Dromedary135753",
+       "Dromedary135754"
+      ],
+      "samples": 835,
+      "jobs": {
+       "Dromedary135750": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 205153, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 47, 'z': 39}, 'startTick': 208333, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 33, 'z': 40}, 'startTick': 205438, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 40}, 'startTick': 205678, 'expiryInterval': 661, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 40}, 'startTick': 206848, 'expiryInterval': 944, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 47, 'z': 39}, 'startTick': 208663, 'expiryInterval': 1363, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 208318, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 208655, 'expiryInterval': 1}"
+       ],
+       "Dromedary135751": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 40}, 'startTick': 208356, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 37, 'z': 41}, 'targetB': {'x': 34, 'z': 41}, 'startTick': 205161, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 41}, 'startTick': 205206, 'expiryInterval': 937, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 41}, 'startTick': 206286, 'expiryInterval': 1392, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 46, 'z': 40}, 'startTick': 208701, 'expiryInterval': 904, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 208686, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 210156, 'expiryInterval': 1}"
+       ],
+       "Dromedary135752": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 36}, 'targetB': {'x': 34, 'z': 39}, 'startTick': 205156, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 208321, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 34, 'z': 39}, 'startTick': 208546, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 205201, 'expiryInterval': 746, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 206431, 'expiryInterval': 732, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 207511, 'expiryInterval': 624, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 39}, 'startTick': 208801, 'expiryInterval': 1093, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 208532, 'expiryInterval': 1}"
+       ],
+       "Dromedary135753": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 35, 'z': 39}, 'targetB': {'x': 33, 'z': 39}, 'startTick': 205159, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 205189, 'expiryInterval': 1017, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 206434, 'expiryInterval': 756, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 207694, 'expiryInterval': 1236, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 33, 'z': 39}, 'startTick': 210139, 'expiryInterval': 908, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 210124, 'expiryInterval': 1}"
+       ],
+       "Dromedary135754": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 36}, 'targetB': {'x': 33, 'z': 40}, 'startTick': 205161, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 46, 'z': 39}, 'startTick': 209916, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 34, 'z': 39}, 'targetB': {'x': 47, 'z': 39}, 'startTick': 205221, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 46, 'z': 39}, 'targetB': {'x': 34, 'z': 40}, 'startTick': 206631, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 40}, 'startTick': 206901, 'expiryInterval': 1467, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 34, 'z': 40}, 'startTick': 208806, 'expiryInterval': 607, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 47, 'z': 39}, 'startTick': 205506, 'expiryInterval': 868, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 206616, 'expiryInterval': 1}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "forest_herd_dashes",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "forest herd: {'dashed': ['Deer135947', 'Deer135948', 'Deer135949', 'Deer135950', 'Deer135951'], 'samples': 835, 'jobs': {'Deer135947': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 60, 'z': 60}, 'targetB': {'x': 73, 'z': 48}, 'startTick': 214363, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 81, 'z': 72}, 'startTick': 216733, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 48}, 'startTick': 214543, 'expiryInterval': 655, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 48}, 'startTick': 215443, 'expiryInterval': 1075, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 81, 'z': 72}, 'startTick': 217483, 'expiryInterval': 1495, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 214530, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 215428, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 216718, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 217475, 'expiryInterval': 1}\"], 'Deer135948': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 62, 'z': 58}, 'targetB': {'x': 73, 'z': 46}, 'startTick': 214372, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 72}, 'startTick': 216787, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 46}, 'startTick': 214537, 'expiryInterval': 1208, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 82, 'z': 72}, 'startTick': 217522, 'expiryInterval': 889, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 82, 'z': 72}, 'startTick': 219202, 'expiryInterval': 870, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 219187, 'expiryInterval': 1}\"], 'Deer135949': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 61, 'z': 59}, 'targetB': {'x': 74, 'z': 47}, 'startTick': 214369, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 71}, 'startTick': 215524, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 71}, 'startTick': 218809, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 71}, 'targetB': {'x': 81, 'z': 48}, 'startTick': 217354, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 74, 'z': 47}, 'startTick': 214549, 'expiryInterval': 905, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 81, 'z': 48}, 'startTick': 217699, 'expiryInterval': 880, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 82, 'z': 71}, 'startTick': 216229, 'expiryInterval': 768, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 82, 'z': 71}, 'startTick': 219154, 'expiryInterval': 1345, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 216217, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 218794, 'expiryInterval': 1}\"], 'Deer135950': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 57, 'z': 58}, 'targetB': {'x': 74, 'z': 48}, 'startTick': 214371, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 214581, 'expiryInterval': 829, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 216096, 'expiryInterval': 849, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 217221, 'expiryInterval': 1084, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 219171, 'expiryInterval': 1357, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 217206, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 219156, 'expiryInterval': 1}\"], 'Deer135951': [\"{'def': 'RM_ShadeDash', 'targetA': {'x': 61, 'z': 58}, 'targetB': {'x': 73, 'z': 47}, 'startTick': 214368, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}\", \"{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 81, 'z': 71}, 'startTick': 218463, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 214533, 'expiryInterval': 753, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 215493, 'expiryInterval': 976, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 216798, 'expiryInterval': 1111, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait', 'targetA': {'x': 81, 'z': 71}, 'startTick': 219198, 'expiryInterval': 877, 'giver': 'RM_JobGiver_ShadeHop'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 216783, 'expiryInterval': 1}\"]}}",
+     "result": {
+      "dashed": [
+       "Deer135947",
+       "Deer135948",
+       "Deer135949",
+       "Deer135950",
+       "Deer135951"
+      ],
+      "samples": 835,
+      "jobs": {
+       "Deer135947": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 60, 'z': 60}, 'targetB': {'x': 73, 'z': 48}, 'startTick': 214363, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 81, 'z': 72}, 'startTick': 216733, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 48}, 'startTick': 214543, 'expiryInterval': 655, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 48}, 'startTick': 215443, 'expiryInterval': 1075, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 81, 'z': 72}, 'startTick': 217483, 'expiryInterval': 1495, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 214530, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 215428, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 216718, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 217475, 'expiryInterval': 1}"
+       ],
+       "Deer135948": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 62, 'z': 58}, 'targetB': {'x': 73, 'z': 46}, 'startTick': 214372, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 72}, 'startTick': 216787, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 46}, 'startTick': 214537, 'expiryInterval': 1208, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 82, 'z': 72}, 'startTick': 217522, 'expiryInterval': 889, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 82, 'z': 72}, 'startTick': 219202, 'expiryInterval': 870, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 219187, 'expiryInterval': 1}"
+       ],
+       "Deer135949": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 61, 'z': 59}, 'targetB': {'x': 74, 'z': 47}, 'startTick': 214369, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 71}, 'startTick': 215524, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 82, 'z': 71}, 'startTick': 218809, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 71}, 'targetB': {'x': 81, 'z': 48}, 'startTick': 217354, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 74, 'z': 47}, 'startTick': 214549, 'expiryInterval': 905, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 81, 'z': 48}, 'startTick': 217699, 'expiryInterval': 880, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 82, 'z': 71}, 'startTick': 216229, 'expiryInterval': 768, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 82, 'z': 71}, 'startTick': 219154, 'expiryInterval': 1345, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 216217, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 218794, 'expiryInterval': 1}"
+       ],
+       "Deer135950": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 57, 'z': 58}, 'targetB': {'x': 74, 'z': 48}, 'startTick': 214371, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 214581, 'expiryInterval': 829, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 216096, 'expiryInterval': 849, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 217221, 'expiryInterval': 1084, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 74, 'z': 48}, 'startTick': 219171, 'expiryInterval': 1357, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 217206, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 219156, 'expiryInterval': 1}"
+       ],
+       "Deer135951": [
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 61, 'z': 58}, 'targetB': {'x': 73, 'z': 47}, 'startTick': 214368, 'expiryInterval': -1, 'giver': 'RM_JobGiver_SunEscape'}",
+        "{'def': 'RM_ShadeDash', 'targetA': {'x': 81, 'z': 48}, 'targetB': {'x': 81, 'z': 71}, 'startTick': 218463, 'expiryInterval': -1, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 214533, 'expiryInterval': 753, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 215493, 'expiryInterval': 976, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 73, 'z': 47}, 'startTick': 216798, 'expiryInterval': 1111, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait', 'targetA': {'x': 81, 'z': 71}, 'startTick': 219198, 'expiryInterval': 877, 'giver': 'RM_JobGiver_ShadeHop'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 216783, 'expiryInterval': 1}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "foil_shadehop_off",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'shadeHopEnabled': 'false'})",
+     "result": true
+    },
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'shadeHopEnabled': 'true'})",
+     "result": true
+    },
+    {
+     "call": "shadeHopEnabled off: {'dashed': [], 'samples': 835, 'jobs': {'Dromedary136147': [\"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 71}, 'startTick': 228226, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 71}, 'startTick': 230131, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 63}, 'startTick': 229366, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 72}, 'startTick': 228961, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 58, 'z': 70}, 'startTick': 227416, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 60, 'z': 72}, 'startTick': 226246, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 60}, 'startTick': 226621, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 69}, 'startTick': 225811, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226012, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226397, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226606, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 228946, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229817, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230116, 'expiryInterval': 1}\", \"{'def': 'Wait_Wander', 'startTick': 226021, 'expiryInterval': 170, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 226411, 'expiryInterval': 174, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227236, 'expiryInterval': 121, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227926, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228586, 'expiryInterval': 206, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229126, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229831, 'expiryInterval': 224, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230536, 'expiryInterval': 177, 'giver': 'JobGiver_WanderHerd'}\"], 'Dromedary136148': [\"{'def': 'GotoWander', 'targetA': {'x': 50, 'z': 71}, 'startTick': 228674, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 73}, 'startTick': 229634, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 67}, 'startTick': 227789, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 70}, 'startTick': 228179, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 53, 'z': 67}, 'startTick': 230294, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 63}, 'startTick': 226574, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 65}, 'startTick': 227384, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 65}, 'startTick': 229034, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 64}, 'startTick': 225809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226160, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 227485, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 227774, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 228164, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 228775, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230035, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230595, 'expiryInterval': 1}\", \"{'def': 'Wait_Wander', 'startTick': 226169, 'expiryInterval': 196, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 226934, 'expiryInterval': 240, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227489, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227954, 'expiryInterval': 128, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228344, 'expiryInterval': 165, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228779, 'expiryInterval': 176, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229394, 'expiryInterval': 206, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230039, 'expiryInterval': 130, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230609, 'expiryInterval': 231, 'giver': 'JobGiver_WanderHerd'}\"], 'Dromedary136149': [\"{'def': 'GotoWander', 'targetA': {'x': 48, 'z': 74}, 'startTick': 230689, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 50, 'z': 66}, 'startTick': 226144, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 68}, 'startTick': 229789, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 69}, 'startTick': 229354, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 53, 'z': 77}, 'startTick': 230044, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 66}, 'startTick': 228469, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 71}, 'startTick': 228799, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 225814, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 65}, 'startTick': 227839, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 64, 'z': 67}, 'startTick': 226819, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 225865, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226129, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226495, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229339, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229555, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230029, 'expiryInterval': 1}\", \"{'def': 'Wait_Wander', 'startTick': 225874, 'expiryInterval': 218, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 226504, 'expiryInterval': 164, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227524, 'expiryInterval': 207, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228199, 'expiryInterval': 183, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228574, 'expiryInterval': 199, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229054, 'expiryInterval': 186, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229564, 'expiryInterval': 144, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229849, 'expiryInterval': 174, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230509, 'expiryInterval': 134, 'giver': 'JobGiver_WanderHerd'}\"], 'Dromedary136150': [\"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 75}, 'startTick': 230289, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 69}, 'startTick': 229809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 70}, 'startTick': 227889, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 61}, 'startTick': 228354, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 67}, 'startTick': 227424, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 229134, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 58, 'z': 71}, 'startTick': 226404, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 60, 'z': 68}, 'startTick': 225819, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 67}, 'startTick': 226869, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226555, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226854, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 227874, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 228805, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229794, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230274, 'expiryInterval': 1}\", \"{'def': 'Wait_Wander', 'startTick': 226074, 'expiryInterval': 204, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 226569, 'expiryInterval': 172, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227079, 'expiryInterval': 183, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227679, 'expiryInterval': 172, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228054, 'expiryInterval': 202, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228819, 'expiryInterval': 207, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229539, 'expiryInterval': 221, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230019, 'expiryInterval': 205, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230604, 'expiryInterval': 199, 'giver': 'JobGiver_WanderHerd'}\"], 'Dromedary136151': [\"{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 69}, 'startTick': 225809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 67}, 'startTick': 227189, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 230474, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 72}, 'startTick': 229904, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 63}, 'startTick': 227804, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 66}, 'startTick': 228884, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 69}, 'startTick': 229439, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 71}, 'startTick': 228269, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'GotoWander', 'targetA': {'x': 62, 'z': 68}, 'startTick': 226409, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 226394, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 227174, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 228254, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229135, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 229424, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230055, 'expiryInterval': 1}\", \"{'def': 'Wait_MaintainPosture', 'startTick': 230625, 'expiryInterval': 1}\", \"{'def': 'Wait_Wander', 'startTick': 226214, 'expiryInterval': 175, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 226964, 'expiryInterval': 139, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 227504, 'expiryInterval': 179, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228014, 'expiryInterval': 121, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 228674, 'expiryInterval': 127, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229139, 'expiryInterval': 190, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 229604, 'expiryInterval': 213, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230069, 'expiryInterval': 214, 'giver': 'JobGiver_WanderHerd'}\", \"{'def': 'Wait_Wander', 'startTick': 230639, 'expiryInterval': 213, 'giver': 'JobGiver_WanderHerd'}\"]}}",
+     "result": {
+      "dashed": [],
+      "samples": 835,
+      "jobs": {
+       "Dromedary136147": [
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 71}, 'startTick': 228226, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 71}, 'startTick': 230131, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 63}, 'startTick': 229366, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 72}, 'startTick': 228961, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 58, 'z': 70}, 'startTick': 227416, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 60, 'z': 72}, 'startTick': 226246, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 60}, 'startTick': 226621, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 69}, 'startTick': 225811, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226012, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226397, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226606, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 228946, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229817, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230116, 'expiryInterval': 1}",
+        "{'def': 'Wait_Wander', 'startTick': 226021, 'expiryInterval': 170, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 226411, 'expiryInterval': 174, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227236, 'expiryInterval': 121, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227926, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228586, 'expiryInterval': 206, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229126, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229831, 'expiryInterval': 224, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230536, 'expiryInterval': 177, 'giver': 'JobGiver_WanderHerd'}"
+       ],
+       "Dromedary136148": [
+        "{'def': 'GotoWander', 'targetA': {'x': 50, 'z': 71}, 'startTick': 228674, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 73}, 'startTick': 229634, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 67}, 'startTick': 227789, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 70}, 'startTick': 228179, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 53, 'z': 67}, 'startTick': 230294, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 63}, 'startTick': 226574, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 65}, 'startTick': 227384, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 65}, 'startTick': 229034, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 64}, 'startTick': 225809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226160, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 227485, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 227774, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 228164, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 228775, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230035, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230595, 'expiryInterval': 1}",
+        "{'def': 'Wait_Wander', 'startTick': 226169, 'expiryInterval': 196, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 226934, 'expiryInterval': 240, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227489, 'expiryInterval': 163, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227954, 'expiryInterval': 128, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228344, 'expiryInterval': 165, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228779, 'expiryInterval': 176, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229394, 'expiryInterval': 206, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230039, 'expiryInterval': 130, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230609, 'expiryInterval': 231, 'giver': 'JobGiver_WanderHerd'}"
+       ],
+       "Dromedary136149": [
+        "{'def': 'GotoWander', 'targetA': {'x': 48, 'z': 74}, 'startTick': 230689, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 50, 'z': 66}, 'startTick': 226144, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 68}, 'startTick': 229789, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 69}, 'startTick': 229354, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 53, 'z': 77}, 'startTick': 230044, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 66}, 'startTick': 228469, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 71}, 'startTick': 228799, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 225814, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 65}, 'startTick': 227839, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 64, 'z': 67}, 'startTick': 226819, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 225865, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226129, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226495, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229339, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229555, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230029, 'expiryInterval': 1}",
+        "{'def': 'Wait_Wander', 'startTick': 225874, 'expiryInterval': 218, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 226504, 'expiryInterval': 164, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227524, 'expiryInterval': 207, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228199, 'expiryInterval': 183, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228574, 'expiryInterval': 199, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229054, 'expiryInterval': 186, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229564, 'expiryInterval': 144, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229849, 'expiryInterval': 174, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230509, 'expiryInterval': 134, 'giver': 'JobGiver_WanderHerd'}"
+       ],
+       "Dromedary136150": [
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 75}, 'startTick': 230289, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 52, 'z': 69}, 'startTick': 229809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 54, 'z': 70}, 'startTick': 227889, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 55, 'z': 61}, 'startTick': 228354, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 67}, 'startTick': 227424, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 229134, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 58, 'z': 71}, 'startTick': 226404, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 60, 'z': 68}, 'startTick': 225819, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 61, 'z': 67}, 'startTick': 226869, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226555, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226854, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 227874, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 228805, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229794, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230274, 'expiryInterval': 1}",
+        "{'def': 'Wait_Wander', 'startTick': 226074, 'expiryInterval': 204, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 226569, 'expiryInterval': 172, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227079, 'expiryInterval': 183, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227679, 'expiryInterval': 172, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228054, 'expiryInterval': 202, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228819, 'expiryInterval': 207, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229539, 'expiryInterval': 221, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230019, 'expiryInterval': 205, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230604, 'expiryInterval': 199, 'giver': 'JobGiver_WanderHerd'}"
+       ],
+       "Dromedary136151": [
+        "{'def': 'GotoWander', 'targetA': {'x': 51, 'z': 69}, 'startTick': 225809, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 67}, 'startTick': 227189, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 69}, 'startTick': 230474, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 56, 'z': 72}, 'startTick': 229904, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 63}, 'startTick': 227804, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 66}, 'startTick': 228884, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 69}, 'startTick': 229439, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 57, 'z': 71}, 'startTick': 228269, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'GotoWander', 'targetA': {'x': 62, 'z': 68}, 'startTick': 226409, 'expiryInterval': -1, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 226394, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 227174, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 228254, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229135, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 229424, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230055, 'expiryInterval': 1}",
+        "{'def': 'Wait_MaintainPosture', 'startTick': 230625, 'expiryInterval': 1}",
+        "{'def': 'Wait_Wander', 'startTick': 226214, 'expiryInterval': 175, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 226964, 'expiryInterval': 139, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 227504, 'expiryInterval': 179, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228014, 'expiryInterval': 121, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 228674, 'expiryInterval': 127, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229139, 'expiryInterval': 190, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 229604, 'expiryInterval': 213, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230069, 'expiryInterval': 214, 'giver': 'JobGiver_WanderHerd'}",
+        "{'def': 'Wait_Wander', 'startTick': 230639, 'expiryInterval': 213, 'giver': 'JobGiver_WanderHerd'}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gentle_sun_no_dash",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "gentle sun E 6.0: {'dashed': [], 'samples': 530, 'jobs': {'Dromedary136399': [\"{'def': 'Goto', 'targetA': {'x': 119, 'z': 6}, 'startTick': 237085, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}\"], 'Dromedary136400': ['None', \"{'def': 'Goto', 'targetA': {'x': 0, 'z': 31}, 'startTick': 237083, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}\"], 'Dromedary136401': ['None', \"{'def': 'Goto', 'targetA': {'x': 80, 'z': 0}, 'startTick': 237086, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}\"], 'Dromedary136402': [\"{'def': 'Goto', 'targetA': {'x': 119, 'z': 76}, 'startTick': 237093, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}\"], 'Dromedary136403': ['None', \"{'def': 'Goto', 'targetA': {'x': 52, 'z': 0}, 'startTick': 237081, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}\"]}}",
+     "result": {
+      "dashed": [],
+      "samples": 530,
+      "jobs": {
+       "Dromedary136399": [
+        "{'def': 'Goto', 'targetA': {'x': 119, 'z': 6}, 'startTick': 237085, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}"
+       ],
+       "Dromedary136400": [
+        "None",
+        "{'def': 'Goto', 'targetA': {'x': 0, 'z': 31}, 'startTick': 237083, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}"
+       ],
+       "Dromedary136401": [
+        "None",
+        "{'def': 'Goto', 'targetA': {'x': 80, 'z': 0}, 'startTick': 237086, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}"
+       ],
+       "Dromedary136402": [
+        "{'def': 'Goto', 'targetA': {'x': 119, 'z': 76}, 'startTick': 237093, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}"
+       ],
+       "Dromedary136403": [
+        "None",
+        "{'def': 'Goto', 'targetA': {'x': 52, 'z': 0}, 'startTick': 237081, 'expiryInterval': 999999, 'giver': 'JobGiver_ExitMapRandom'}"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

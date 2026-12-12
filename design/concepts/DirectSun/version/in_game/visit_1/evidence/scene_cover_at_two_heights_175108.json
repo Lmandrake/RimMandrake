@@ -1,0 +1,45 @@
+{
+ "scene": "scene_cover_at_two_heights",
+ "at": "2026-12-12T01:30:50Z",
+ "components": [
+  {
+   "name": "start_small_list_and_fixed_sun",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "running packages",
+     "result": 20
+    }
+   ]
+  },
+  {
+   "name": "cover_high_sun",
+   "verdict": "UNMEASURED",
+   "detail": "ExpectationFailed: UNMEASURED: high sun: the tent colonist did not reach (37, 59): [(39, 72)]",
+   "evidence": [
+    {
+     "call": "high sun E 74.5 offsets {'open': 53.00018, 'roof': 0.0, 'tent': 7.950026, 'parasol': 13.25004} causes {'open': None, 'roof': 'roof', 'tent': 'shade tent'}",
+     "result": {
+      "open": 53.00018,
+      "roof": 0.0,
+      "tent": 7.950026,
+      "parasol": 13.25004
+     }
+    }
+   ]
+  },
+  {
+   "name": "foil_parasol_row_off",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: high sun: the tent colonist did not reach (37, 59): [(39, 72)]",
+   "evidence": []
+  },
+  {
+   "name": "cover_low_sun",
+   "verdict": "UNMEASURED",
+   "detail": "an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: high sun: the tent colonist did not reach (37, 59): [(39, 72)]",
+   "evidence": []
+  }
+ ]
+}
