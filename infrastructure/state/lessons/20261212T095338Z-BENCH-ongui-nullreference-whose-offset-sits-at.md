@@ -1,0 +1,2 @@
+An OnGUI NullReference whose offset sits at the END of a patched method (MouseoverReadoutOnGUI +0x8e6) is a finalizer's re-throw, not the fault: a Harmony finalizer that RETURNS __exception uses 'throw' and erases the real stack. Make cleanup finalizers void (selftest_finalizers_keep_the_stack.py); to read an old stack, call the suspect static through jawa/static_call, which names the throwing method.
+home: skills/rimworld-modding/references/traps-diagnosis.md
