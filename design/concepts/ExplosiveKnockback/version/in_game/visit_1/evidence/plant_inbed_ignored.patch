@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs b/src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs
+index 1bb5722168..66dd601094 100644
+--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs
++++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_MapComponent_Knockback.cs
+@@ -789,7 +789,7 @@ namespace RimMandrake.ExplosiveKnockback
+                 f.mass = PawnMass(p);
+                 f.dead = p.Dead;
+                 f.flying = p.Flying;
+-                f.inBed = p.InBed();
++                f.inBed = false; // PLANT ek_inbed_ignored
+                 f.carryingPawn = p.carryTracker?.CarriedThing is Pawn;
+                 f.downed = p.Downed;
+                 f.animal = p.RaceProps.Animal;

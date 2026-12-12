@@ -1,0 +1,1 @@
+{"n": 105, "spec": "c:sandbag:2:0;c:sandbag:3:0;t:a:steel40:1:0;b:gas:1.9", "expect": {"a": ["4,0,0"]}, "covers": "", "map": "map-4", "status": "DISAGREE", "detail": "a: game 1,0,0, model 4,0,0", "got": {"a": "1,0,0"}, "gameCovers": [], "journal": ["{\"type\":\"gas_reburst_skip\",\"tick\":34833,\"exp\":0,\"at\":[57,12],\"after\":300}"]}
