@@ -33,14 +33,6 @@
    "n": 1,
    "why": "a wait after a failed catalog build, no count"
   },
-  "src/RimMandrake/Utils/door_reads_refresh.py::_fetch::for n in range(1, FETCH_TRIES + 1)": {
-   "n": 1,
-   "why": "git fetch ref-update races with a peer's fetch or push in the same clone; a timer run, no item or trial is charged, and the next tick runs again"
-  },
-  "src/RimMandrake/Utils/door_reads_refresh.py::_fetch::n < FETCH_TRIES": {
-   "n": 1,
-   "why": "the last-try test of the same fetch race loop; it charges nothing"
-  },
   "src/RimMandrake/Utils/finish.py::land::for _ in range(PUBLISH_TRIES)": {
    "n": 1,
    "why": "bounds retries of the same publication after a Git push race. It charges no work trial and leaves the commit intact."
@@ -276,6 +268,10 @@
   "src/RimMandrake/rimflow/model.py::_apply_live::str(ev['ts']) < DEATHS_FROM": {
    "n": 1,
    "why": "a date"
+  },
+  "src/RimMandrake/rimflow/monitor_read.py::read_with_retry::for attempt in range(tries)": {
+   "n": 1,
+   "why": "shared one-retry loop for transient monitor read errors (OSError/ENOMEM/git ref race); exhaustion returns probe_result.could_not_look or failed and charges no item or work trial"
   },
   "src/RimMandrake/rimflow/model.py::guard_owed::n > max(guarded, getattr(item, 'settled_deaths', 0) or 0)": {
    "n": 1,

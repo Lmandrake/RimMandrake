@@ -42,6 +42,7 @@ def check(ok, what, got=None):
 def _git(cwd, *args):
     env = dict(os.environ, GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.com",
                GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.com")
+    # budget: danger=a hung git fixture stalls the selftest; evidence=local temp git repo; longest=1s (local test run)
     return subprocess.run(["git", "-C", str(cwd)] + list(args), capture_output=True, text=True, env=env, timeout=30)
 
 

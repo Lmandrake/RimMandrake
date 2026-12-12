@@ -29,8 +29,7 @@ from probe_result import Answer, KINDS, NotAnswered, could_not_look, empty, fail
 # budget: lines in 24 h on 2026-12-02; 1 of 64 rm-door-reads-refresh runs lost a ref race on 2026-12-03); one
 # budget: 0.2 s retry rides out a passing hiccup without stalling any tick.
 RETRY_DELAY_S = 0.2
-# budget: danger=a hung git inspection inside a wake/monitor check stalls the wake; local git rev-list/status on a
-# budget: single clone normally takes <1 s.
+# budget: danger=a hung git inspection inside a wake/monitor check stalls the wake; evidence=local git status/rev-list on a single clone; longest=1s (local git clone check)
 GIT_CALL_S = 30
 CLOSED_STATES = frozenset(("done", "dropped", "superseded"))
 
@@ -95,29 +94,20 @@ def read_text(path, *, retries=1, delay_s=None, missing="could_not_look", encodi
               sleep=time.sleep):
     """Read a text file with one retry -> Answer(value=str | empty | could_not_look | failed)."""
     p = str(path)
-    wait_s = _delay(delay_s)
-    tries = max(1, 1 + int(retries))
-    for attempt in range(tries):
+
+    def _once():
         try:
             with open(p, encoding=encoding, errors=errors) as fh:
                 return value(fh.read())
         except FileNotFoundError as err:
-            if missing == "empty":
-                return empty()
-            ans = could_not_look("%s: %s" % (p, err))
-            retryable = True
+            return empty() if missing == "empty" else could_not_look("%s: %s" % (p, err))
         except UnicodeDecodeError as err:
-            ans = failed("%s: %s" % (p, err))
-            retryable = True
+            return failed("%s: %s" % (p, err))
         except OSError as err:
-            ans = could_not_look("%s: %s" % (p, err))
-            retryable = True
-        if attempt + 1 < tries and retryable:
-            if wait_s > 0:
-                sleep(wait_s)
-            continue
-        return ans
-    return could_not_look("%s: unread" % p)
+            return could_not_look("%s: %s" % (p, err))
+
+    return read_with_retry(_once, retries=retries, delay_s=delay_s, retry_on=lambda ans: not ans.ok,
+                           sleep=sleep, label=p)
 
 
 def read_json(path, *, retries=1, delay_s=None, missing="could_not_look", expect=None, encoding="utf-8",
@@ -128,33 +118,27 @@ def read_json(path, *, retries=1, delay_s=None, missing="could_not_look", expect
     could_not_look. Invalid JSON or a type failing `expect` returns failed() (after one retry for torn writes).
     """
     p = str(path)
-    wait_s = _delay(delay_s)
-    tries = max(1, 1 + int(retries))
-    for attempt in range(tries):
+    type_mismatch = {"hit": False}
+
+    def _once():
+        type_mismatch["hit"] = False
         try:
             with open(p, encoding=encoding) as fh:
                 doc = json.load(fh)
         except FileNotFoundError as err:
-            if missing == "empty":
-                return empty()
-            ans = could_not_look("%s: %s" % (p, err))
-            retryable = True
+            return empty() if missing == "empty" else could_not_look("%s: %s" % (p, err))
         except OSError as err:
-            ans = could_not_look("%s: %s" % (p, err))
-            retryable = True
+            return could_not_look("%s: %s" % (p, err))
         except ValueError as err:
-            ans = failed("%s: %s" % (p, err))
-            retryable = True
-        else:
-            if expect is not None and not isinstance(doc, expect):
-                return failed("%s: expected %s, got %s" % (p, getattr(expect, "__name__", expect), type(doc).__name__))
-            return value(doc)
-        if attempt + 1 < tries and retryable:
-            if wait_s > 0:
-                sleep(wait_s)
-            continue
-        return ans
-    return could_not_look("%s: unread" % p)
+            return failed("%s: %s" % (p, err))
+        if expect is not None and not isinstance(doc, expect):
+            type_mismatch["hit"] = True
+            return failed("%s: expected %s, got %s" % (p, getattr(expect, "__name__", expect), type(doc).__name__))
+        return value(doc)
+
+    return read_with_retry(_once, retries=retries, delay_s=delay_s,
+                           retry_on=lambda ans: (not ans.ok) and not type_mismatch["hit"],
+                           sleep=sleep, label=p)
 
 
 def read_cmd(run_fn, *, retries=1, delay_s=None, transient_words=(), sleep=time.sleep, label="command"):
@@ -164,30 +148,21 @@ def read_cmd(run_fn, *, retries=1, delay_s=None, transient_words=(), sleep=time.
     OSError, TimeoutExpired, or non-zero matching transient_words -> retried, then could_not_look(cause).
     Other non-zero returncode -> failed(cause).
     """
-    wait_s = _delay(delay_s)
-    tries = max(1, 1 + int(retries))
     words = tuple(w.lower() for w in transient_words if w)
-    for attempt in range(tries):
-        try:
-            res = run_fn()
-        except (OSError, subprocess.TimeoutExpired) as err:
-            ans = could_not_look(_cause(label, err))
-            retryable = True
-        else:
-            if res.returncode == 0:
-                return value(res)
-            err_txt = (getattr(res, "stderr", "") or getattr(res, "stdout", "") or "").strip()
-            low = err_txt.lower()
-            is_transient = bool(words and any(w in low for w in words))
-            detail = "%s (rc=%s): %s" % (label, res.returncode, err_txt or "no output")
-            ans = could_not_look(detail) if is_transient else failed(detail)
-            retryable = is_transient
-        if attempt + 1 < tries and retryable:
-            if wait_s > 0:
-                sleep(wait_s)
-            continue
-        return ans
-    return could_not_look("%s: unread" % label)
+
+    def _once():
+        res = run_fn()
+        if res.returncode == 0:
+            return value(res)
+        err_txt = (getattr(res, "stderr", "") or getattr(res, "stdout", "") or "").strip()
+        low = err_txt.lower()
+        is_transient = bool(words and any(w in low for w in words))
+        detail = "%s (rc=%s): %s" % (label, res.returncode, err_txt or "no output")
+        return could_not_look(detail) if is_transient else failed(detail)
+
+    return read_with_retry(_once, retries=retries, delay_s=delay_s,
+                           retry_on=lambda ans: ans.kind == "could_not_look",
+                           sleep=sleep, label=label)
 
 
 def _entry_ts(entry):
