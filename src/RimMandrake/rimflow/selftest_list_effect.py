@@ -343,7 +343,11 @@ def t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output():
     rc, out = file_item(iid, "path-has:led/tick.md::SHIPPED-MARK")
     chk(lambda: rc == 0, "filed the tick's item (%s)" % out[-200:])
     page("led/tick.md", "waiting\nSHIPPED-MARK on 2026-11-22\n")
-    rd = L.tick(apply=True, publish=False, root=X["root"], fx={"pause": lambda now: None, "blocked": lambda iid: None})
+    os.makedirs(os.path.join(X["git"], "led"), exist_ok=True)
+    shutil.copyfile(os.path.join(X["root"], "led/tick.md"), os.path.join(X["git"], "led/tick.md"))
+    head = subprocess.run(["git", "-C", X["git"], "rev-parse", "--short=12", "HEAD"],
+                          check=True, capture_output=True, text=True, timeout=60).stdout.strip()
+    rd = L.tick(apply=True, publish=False, root=X["git"], fx={"pause": lambda now: None, "blocked": lambda iid: None})
     row = rd["items"].get(iid) or {}
     chk(lambda: row.get("decision") == "closed_by_check", "the beat closed it (row %s)" % row)
     cl = [e for e in events() if e.get("event") == "close" and e.get("id") == iid]
@@ -351,6 +355,8 @@ def t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output():
     e = cl[0] if cl else {}
     chk(lambda: "path-has:led/tick.md::SHIPPED-MARK" in str(e.get("noCode")), "the close names the check")
     chk(lambda: "SHIPPED-MARK on 2026-11-22" in str(e.get("noCode")), "the close carries the check's output")
+    chk(lambda: head in str(e.get("noCode")), "the close names the measured git head sha")
+    chk(lambda: e.get("seat") == "BENCH", "the close is recorded as seat BENCH")
     chk(lambda: str(e.get("role_unit") or "").startswith("rm-list-effect"), "the close carries the timer's unit")
     chk(lambda: not any(e.get(k) for k in ("ownerSaid", "byCard", "perRuling")), "the close is not his or the Conductor's")
     ev_path = row.get("evidence") or ""
