@@ -246,10 +246,13 @@ SEAM_MAX = 1.15     # set by selftest(): clean cuts of the four jetty strips 0.2
 
 def check_deck(key):
     tl = {p: load(os.path.join(TILES, "%s_%s.png" % (key, p))) for p in ("root", "mid", "tip", "solo")}
-    out = dict(key=key, rejects=[], warns=[])
+    out = dict(key=key, rejects=[], warns=[], seams={})
     for p, a in tl.items():
         if a.shape != (T, T, 4):
             out["rejects"].append("%s canvas %s" % (p, a.shape))
+    if out["rejects"]:
+        return out
+    for p, a in tl.items():
         al = a[..., 3]
         if al[0].max() > 0 or al[-1].max() > 0:
             out["rejects"].append("%s: alpha on the top or bottom row (deck touches the canvas edge)" % p)
@@ -268,7 +271,6 @@ def check_deck(key):
             if band[:, x].mean() < 0.85 * typical:
                 out["rejects"].append("%s: transparent margin at column %d (the deck does not run to the piece edge)" % (p, x))
     seqs = {1: [tl["solo"]], 2: [tl["root"], tl["tip"]], 4: [tl["root"], tl["mid"], tl["mid"], tl["tip"]]}
-    out["seams"] = {}
     for n, seq in seqs.items():
         ew = compose(seq)
         ns = np.rot90(ew, 1)                                  # north/south: the same strip turned (design.md §2)

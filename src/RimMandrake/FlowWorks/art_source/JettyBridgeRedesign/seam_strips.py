@@ -151,8 +151,15 @@ def check():
     GT.TILES, GT.SEAMS = OUT, OUT
     bad = 0
     for style in SOURCES:
+        names = [f"{style}_{piece}.png" for piece in PIECES]
+        missing = [name for name in names if not os.path.isfile(os.path.join(OUT, name))]
+        if missing:
+            bad += 1
+            print(f"{style} REJECT missing pieces: {', '.join(missing)}")
+            continue
         r = GT.check_deck(style)
-        os.replace(os.path.join(OUT, style + ".png"), os.path.join(OUT, "seams_%s.png" % style))
+        if r["seams"]:
+            os.replace(os.path.join(OUT, style + ".png"), os.path.join(OUT, "seams_%s.png" % style))
         worst = max(x for v in r["seams"].values() for x in v) if r["seams"] else float("inf")
         bad += bool(r["rejects"])
         print("%-38s %s worst seam %.2f (limit %.2f) %s %s" % (style, "REJECT" if r["rejects"] else "ok", worst, GT.SEAM_MAX,

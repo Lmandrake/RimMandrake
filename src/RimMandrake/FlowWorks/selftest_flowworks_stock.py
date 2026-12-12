@@ -35,6 +35,8 @@ _to_windows_path stays: selftest_flowworks_kernel_oracle.py imports it.
 `--only` (SELFTEST_FILTER_BUILD_SERIAL_DLL) runs only the named cases (a trailing * is a prefix); modcheck's
 validation.py passes each chain's case names, and `--no-build` after the first call of a suite run. Staging, build
 and run all sit inside dotnet_lock, so two wrappers in one seat never rsync a stage under each other's build.
+With RM_NATIVE_DOTNET, a suite can give its invocations the same private temporary directory in
+RM_FLOWWORKS_NATIVE_STAGE. A standalone build uses its own temporary directory.
 """
 from __future__ import annotations
 
@@ -102,16 +104,34 @@ def main(argv=None):
         import shutil
         import subprocess
         import tempfile
+        import fcntl
+        suite_stage = os.environ.get("RM_FLOWWORKS_NATIVE_STAGE")
+        if a.no_build and not suite_stage:
+            sys.exit("Native --no-build requires the suite's RM_FLOWWORKS_NATIVE_STAGE")
+        if suite_stage and not os.path.isdir(suite_stage):
+            sys.exit(f"Native stage directory is missing (required by --no-build): {suite_stage}")
         # The sandbox's candidate stays read-only; MSBuild writes in this copy.
-        with tempfile.TemporaryDirectory(prefix="flowworks-native-") as room:
-            stage = os.path.join(room, "repo")
-            for folder in ("src", "design"):
-                source = os.path.join(REPO, folder)
-                if os.path.isdir(source):
-                    shutil.copytree(source, os.path.join(stage, folder),
-                                    ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
-            cmd = [native, "run", "--project", os.path.join(stage, os.path.relpath(CSPROJ, REPO)), "-c", "Release",
+        room_context = (contextlib.nullcontext(suite_stage) if suite_stage
+                        else tempfile.TemporaryDirectory(prefix="flowworks-native-"))
+        with room_context as room, open(os.path.join(room, "flowworks.lock"), "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            stage = os.path.join(room, "flowworks-repo")
+            project = os.path.join(stage, os.path.relpath(CSPROJ, REPO))
+            if a.no_build:
+                if not os.path.isfile(project):
+                    sys.exit(f"Native --no-build has no staged project at {project}")
+            else:
+                if os.path.isdir(stage):
+                    shutil.rmtree(stage)
+                for folder in ("src", "design"):
+                    source = os.path.join(REPO, folder)
+                    if os.path.isdir(source):
+                        shutil.copytree(source, os.path.join(stage, folder),
+                                        ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
+            cmd = [native, "run", "--project", project, "-c", "Release",
                    "-p:UseSharedCompilation=false", "-p:RestoreIgnoreFailedSources=true"]
+            if a.no_build:
+                cmd.append("--no-build")
             if a.only:
                 cmd += ["--", "--only", a.only]
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=1200)

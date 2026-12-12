@@ -467,13 +467,19 @@ def _selftest_cases(names=None):
     if _SELFTEST_STATE["full"] or (names is not None and all(n in _SELFTEST_CASES for n in names)):
         return dict(_SELFTEST_CASES)
     import subprocess
+    run_options = {"capture_output": True, "text": True, "timeout": 1200}
+    if os.name != "nt" and os.environ.get("RM_NATIVE_DOTNET"):
+        import tempfile
+        if "native_stage" not in _SELFTEST_STATE:
+            _SELFTEST_STATE["native_stage"] = tempfile.TemporaryDirectory(prefix="flowworks-suite-")
+        run_options["env"] = dict(os.environ, RM_FLOWWORKS_NATIVE_STAGE=_SELFTEST_STATE["native_stage"].name)
     runner = os.path.join(HERE, "selftest_flowworks_stock.py")
     args = [runner] + (["--no-build"] if _SELFTEST_STATE["built"] else [])
     if names is not None:
         args += ["--only", ",".join(n for n in names if n not in _SELFTEST_CASES)]
     print("[validation] running the FlowWorks C# SelfTest (offline, %s; the game idles meanwhile)"
           % ("all cases, minutes" if names is None else "%d case(s)" % len(names)), file=sys.stderr, flush=True)
-    r = subprocess.run(_posix_python(args), capture_output=True, text=True, timeout=1200)
+    r = subprocess.run(_posix_python(args), **run_options)
     cases = _selftest_parse(r.stdout)
     if not cases and r.returncode not in (0, 1, 2, 3) and "--no-build" in args:
         # Sweep J20261026T004751Z-6e5292: one `dotnet run --no-build` crashed inside the dotnet CLI itself (rc=5,
@@ -482,7 +488,7 @@ def _selftest_cases(names=None):
         print("[validation] the SelfTest run crashed (rc=%s) before any case ran; rebuilding once"
               % r.returncode, file=sys.stderr, flush=True)
         args = [a for a in args if a != "--no-build"]
-        r = subprocess.run(_posix_python(args), capture_output=True, text=True, timeout=1200)
+        r = subprocess.run(_posix_python(args), **run_options)
         cases = _selftest_parse(r.stdout)
     nothing_selected = names is not None and r.returncode == 3 and "--only" in r.stdout   # Program.cs: none matched
     if not cases and not nothing_selected:
