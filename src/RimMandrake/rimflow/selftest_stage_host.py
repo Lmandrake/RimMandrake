@@ -202,7 +202,8 @@ def t_a_resumed_session_stays_here():
     AUT.launch_brief("RIMMANDRAKE_X_ITEM", "brief", "opus", 5, runner=runner, host="SteveDesktop")
     pure = SH.where(CFG, MOD, session="sess-1", fx={"stage_host": reading(AT_LINE)})
     return ("--host" not in seen[0] and seen[1][seen[1].index("--host") + 1] == "SteveDesktop"
-            and "--by-program" in seen[1] and pure[0] is None and "session" in pure[1]), (seen, pure)
+            and seen[1][seen[1].index("--by-program") + 1] == "maturation"
+            and pure[0] is None and "session" in pure[1]), (seen, pure)
 
 
 def t_a_steward_run_goes_to_a_host_too():
