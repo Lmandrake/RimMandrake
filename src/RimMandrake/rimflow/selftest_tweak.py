@@ -111,6 +111,28 @@ def t_directional_art_keeps_existing_building():
         refuses(lambda: T.path_kind(root, MOD, base, bad, incomplete[0]), 'outside this mod')
 
 
+def t_flowworks_source_guard_runs_at_tweak_door():
+    from unittest.mock import patch
+    path = 'src/RimMandrake/FlowWorks/Defs/Machinery/Works.xml'
+    guard = 'src/RimMandrake/Utils/selftest_flowworks_source_patterns.py'
+    cfg = {'pipeline_files': [], 'tests': [{'test': guard, 'any_change': True, 'inputs': ['src/RimMandrake/FlowWorks/Defs/*.xml']}]}
+    T.refuse_pipeline([path], cfg)
+    with fixture() as (root, base):
+        assert 'flowworks_source_patterns' in T.check_names(root, base, base, [path])
+        assert T.scoped_input('src/RimMandrake/GimmeSomeSlack/Source/Link.cs', ['flowworks_source_patterns'])
+        calls = []
+        draft = T.Plan(MOD, '0.2.0', 'passed', base, base, [path], {}, {}, set(), [])
+        with patch.object(T, 'blob', return_value=b'<Defs/>'), patch.object(T, 'input_checkout', return_value=nullcontext(root)), \
+                patch.object(T, 'run_one', side_effect=lambda r, n, spec: calls.append(spec['file'])):
+            T.scoped_checks(root, draft)
+        assert guard in calls
+    cfg['pipeline_files'] = [path]
+    refuses(lambda: T.refuse_pipeline([path], cfg), 'Pipeline paths')
+    cfg['pipeline_files'] = []
+    cfg['tests'].append({'test': 'other.py', 'any_change': True, 'inputs': [path]})
+    refuses(lambda: T.refuse_pipeline([path], cfg), 'Pipeline paths')
+
+
 def t_live_delta_does_not_reopen_walk():
     with fixture(live_paths=[DEF]) as (root, base):
         new = tune(root)
@@ -772,6 +794,7 @@ def mutants():
 def main():
     tests = (
         t_directional_art_keeps_existing_building,
+        t_flowworks_source_guard_runs_at_tweak_door,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,

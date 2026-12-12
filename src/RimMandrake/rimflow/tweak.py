@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import fcntl
 from hashlib import sha256
 from functools import cache
+from fnmatch import fnmatch
 import json
 import os
 from pathlib import Path
@@ -103,6 +104,14 @@ def refuse_pipeline(paths, cfg):
     if cfg is None:
         raise Refused("The pipeline path list is missing. Use ./publish after repairing it")
     hits = land_door.pipeline_hits(paths, cfg)
+    # This mod's class guard is also run by the scoped door below. Its any-change
+    # row must not classify every mod input as pipeline implementation.
+    hits = [p for p in hits if not (
+        flowworks_guard_input(p)
+        and not any(fnmatch(p, g) for g in cfg.get("pipeline_files", ()))
+        and all(c.get("test") == "src/RimMandrake/Utils/selftest_flowworks_source_patterns.py"
+                for c in cfg.get("tests", ()) if c.get("any_change")
+                and any(fnmatch(p, g) for g in c.get("inputs", ()))))]
     if hits:
         raise Refused(f"Pipeline paths: {', '.join(hits)}. Land them with ./publish -m \"<change>\" <paths>")
 
@@ -799,6 +808,7 @@ def proof_runs(root, draft):
 
 
 DOOR_CHECKS = {
+    "flowworks_source_patterns": "selftest_flowworks_source_patterns.py",
     "static_game_state": "selftest_static_game_state.py",
     "settings_screens": "selftest_settings_screens.py",
     "launch_gate": "modcheck/selftest_launch_gate.py",
@@ -810,9 +820,16 @@ SETTINGS.update({("FlowWorks", "RimMandrakeFlowWorksMod.cs"), ("BiomesShell", "R
 STATIC_REGRESSIONS = {row[0] for row in static_game_state.REGRESSIONS}
 
 
+def flowworks_guard_input(path):
+    return path.startswith(("src/RimMandrake/FlowWorks/Source/", "src/RimMandrake/FlowWorks/Defs/",
+                            "src/RimMandrake/FlowWorks/Patches/")) and path.endswith((".cs", ".csproj", ".xml"))
+
+
 def check_names(root, base, tip, paths):
     cs = [p for p in paths if p.endswith(".cs")]
     names = []
+    if any(flowworks_guard_input(p) for p in paths):
+        names.append("flowworks_source_patterns")
     if any(p in STATIC_REGRESSIONS or (
             any(p.startswith(d + "/") for d in static_game_state.ROOTS)
             and not static_game_state.SKIP_DIRS.intersection(p.split("/")[:-1])) for p in cs):
@@ -838,6 +855,8 @@ def scoped_input(path, names):
     if not path.startswith("src/"):
         return "drawn_art_ruled" in names and path.startswith(
             ("infrastructure/state/art/", "infrastructure/state/delegated/"))
+    if "flowworks_source_patterns" in names and path.endswith((".cs", ".xml", ".csproj")):
+        return True
     if "static_game_state" in names and (
             path in STATIC_REGRESSIONS or (path.endswith(".cs") and
                                           any(path.startswith(d + "/") for d in static_game_state.ROOTS))):

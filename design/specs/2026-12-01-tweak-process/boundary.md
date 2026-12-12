@@ -10,6 +10,7 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 ## Promises
 
 - **directional_art_keeps_existing_building.** A selected set can replace an existing building's Graphic_Single with Graphic_Multi, with square drawSize and per-facing offsets, and turn its footprint without changing its dimensions or area. All four PNGs must resolve. The texture stem and every mechanical field stay the same. The same delta can add those facing files. Missing views, a new texture stem, a larger footprint or another mechanical edit refuse. `selftest_tweak.py::t_directional_art_keeps_existing_building` checks the conversion and those refusals.
+- **flowworks_source_guard_runs_at_tweak_door.** FlowWorks mod inputs matched only by the source-pattern class guard can use Tweak. The scoped door runs that guard on committed candidate inputs, including its cross-mod source reads. An explicit pipeline-file match or another matching any-change check still refuses. `selftest_tweak.py::t_flowworks_source_guard_runs_at_tweak_door` checks the route, the executed guard and both refusals.
 
 - **live_delta_does_not_reopen_walk.** Related or unreadable live rows cause a refusal. Unrelated rows keep their proof.
 - **owner_walk_look_does_not_refuse_a_tweak.** The row of the user's own walk (command `owner walk`) declares nothing by design and refuses no Tweak. Each other live or look row that declares nothing refuses.
