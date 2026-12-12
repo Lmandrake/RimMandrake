@@ -23,7 +23,8 @@ namespace RimMandrake.LeaningScrub.SelfTest
             bool islands = LeaningScrubIslandCheck.Run();
             bool plantLean = LeaningScrubPlantLeanCheck.Run();
             bool glide = LeaningScrubGlideCheck.Run();
-            return LeaningScrubFuzz.Run(scale, one, only) && four && tonight && islands && plantLean && glide ? 0 : 1;
+            bool galeDust = LeaningScrubGaleDustCheck.Run();
+            return LeaningScrubFuzz.Run(scale, one, only) && four && tonight && islands && plantLean && glide && galeDust ? 0 : 1;
         }
     }
 }

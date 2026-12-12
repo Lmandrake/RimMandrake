@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
 
@@ -39,8 +40,14 @@ namespace RimMandrake.LeaningScrub
         public static Vector2 LastDir = Vector2.zero;
         public static bool LastDrew;
 
-        private Vector2 pan1 = Vector2.zero;
-        private Vector2 pan2 = Vector2.zero;
+        private sealed class MapPan
+        {
+            public Vector2 First;
+            public Vector2 Second;
+        }
+
+        // The WeatherDef outlives individual maps. Let unloaded maps release their offsets.
+        private ConditionalWeakTable<Map, MapPan> pans = new ConditionalWeakTable<Map, MapPan>();
 
         private static Material BuildMaterial()
         {
@@ -103,28 +110,34 @@ namespace RimMandrake.LeaningScrub
             LastTick = Find.TickManager.TicksGame;
             LastDir = dir;
             float rate = Find.TickManager.TickRateMultiplier;
-            pan1 -= worldPanDir1 * (worldOverlayPanSpeed1 * worldOverlayMat.GetTextureScale(MainTex).x * rate);
-            worldOverlayMat.SetTextureOffset(MainTex, pan1);
+            MapPan pan = pans.GetValue(map, _ => new MapPan());
+            pan.First -= worldPanDir1 * (worldOverlayPanSpeed1 * worldOverlayMat.GetTextureScale(MainTex).x * rate);
             if (worldOverlayMat.HasProperty(MainTex2))
             {
-                pan2 -= worldPanDir2 * (worldOverlayPanSpeed2 * worldOverlayMat.GetTextureScale(MainTex2).x * rate);
-                worldOverlayMat.SetTextureOffset(MainTex2, pan2);
+                pan.Second -= worldPanDir2 * (worldOverlayPanSpeed2 * worldOverlayMat.GetTextureScale(MainTex2).x * rate);
             }
         }
 
         public override void DrawOverlay(Map map)
         {
-            LastDrew = RM_WindCalendar.On(RM_LeaningScrubSettings.galeDustOverlayEnabled);
-            if (LastDrew)
+            LastDrew = worldOverlayMat != null && RM_WindCalendar.On(RM_LeaningScrubSettings.galeDustOverlayEnabled);
+            if (!LastDrew)
             {
-                base.DrawOverlay(map);
+                return;
             }
+
+            pans.TryGetValue(map, out MapPan pan);
+            worldOverlayMat.SetTextureOffset(MainTex, pan?.First ?? Vector2.zero);
+            if (worldOverlayMat.HasProperty(MainTex2))
+            {
+                worldOverlayMat.SetTextureOffset(MainTex2, pan?.Second ?? Vector2.zero);
+            }
+            base.DrawOverlay(map);
         }
 
         public override void Reset()
         {
-            pan1 = Vector2.zero;
-            pan2 = Vector2.zero;
+            pans = new ConditionalWeakTable<Map, MapPan>();
             base.Reset();
         }
     }
