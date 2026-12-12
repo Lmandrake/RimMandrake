@@ -795,7 +795,7 @@ def summarize(root):
         m["shards"] += 1
         if st.get("state") == "UNREACHED":
             m["unreached_shards"] += 1
-        if st.get("state") in ("baseline_failed", "export_failed", "SOURCE_DIRTY"):
+        if st.get("shard_timed_out") or st.get("state") in ("baseline_failed", "export_failed", "SOURCE_DIRTY"):
             m.setdefault("failed_shards", []).append(st["dir"])
         if st.get("ended") and st.get("started"):
             m["cpu_wall_s"] += st["ended"] - st["started"]

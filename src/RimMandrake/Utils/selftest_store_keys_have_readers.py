@@ -99,7 +99,7 @@ def _family_prefixes(name):
     """The prefixes by which a program reads a whole family of settings: 'a.b.c_' and 'a.b.' of 'a.b.c_d'."""
     out = set()
     for i, ch in enumerate(name):
-        if ch in "._" and "." in name[:i]:
+        if ch == "." or (ch == "_" and "." in name[:i]):
             out.add(name[:i + 1])
     return out
 
@@ -169,6 +169,7 @@ def planted():
             "src/RimMandrake/rimflow/tp_reader.py": 'import testing_policy as TP\nN = TP.param("pl.short")\n',
             "src/RimMandrake/rimflow/overlay_reader.py": 'r = load()\nn = r["plant_shape"]["leaf"]\n',
             "src/RimMandrake/rimflow/family_reader.py": 'n = [k for k in NAMES if k.startswith("plant.family.")]\n',
+            "src/RimMandrake/rimflow/root_family.py": 'n = [k for k in NAMES if k.startswith("plant.")]\nLIMIT = "limit"\n',
             "src/RimMandrake/rimflow/family_leaf.py": 'LIMIT = "fam_leaf"\n',
             "src/RimMandrake/rimflow/doc_only.py": '"""plant.only_in_docstring"""\n# plant.only_in_comment\n',
             "src/RimMandrake/rimflow/selftest_reader.py": 'X = "plant.only_in_a_test"\n',
@@ -194,6 +195,7 @@ def planted():
             ("plant.only_in_a_test", ("plant.only_in_a_test",)),
             ("plant.only_in_a_fixture", ("plant.only_in_a_fixture",)),
             ("plant.overlaid_half", ("plant_shape", "absent_leaf")),
+            ("plant.limit", ("plant.limit",)),
             ("plant.family.fam_leaf", ("plant.family.fam_leaf",)),
             ("plant.family.other_leaf", ("plant.family.other_leaf",)),
             ("plant.exempt", ("plant.exempt",)),

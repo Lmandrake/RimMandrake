@@ -299,10 +299,22 @@ def gate_checks():
                       open(os.path.join(rdir, "known_results-0", "mutants.json"), "w"))
             json.dump({"target": "dispatcher", "shard": 0, "state": "SOURCE_DIRTY", "started": 1.0, "ended": 2.0},
                       open(os.path.join(rdir, "dispatcher-0", "shard_state.json"), "w"))
+            timed_out = Path(rdir) / "close_evidence-0"
+            timed_out.mkdir()
+            (timed_out / "shard_state.json").write_text(json.dumps({
+                "target": "close_evidence", "shard": 0, "state": "done", "shard_timed_out": True,
+            }))
+            (timed_out / "mutants.json").write_text(json.dumps([
+                {"status": "killed"}, {"status": "untested"},
+            ]))
             M.cmd_collect(argparse.Namespace(run="20261202T000000", copy_to=None))
             collected = os.path.exists(os.path.join(rdir, "collected"))
             last = M.read_last() or {}
             tgs = last.get("targets", {})
+            summary = json.loads((Path(M.results_dir()) / "20261202T000000" / "summary.json").read_text())
+            partial = summary["modules"]["close_evidence"]
+            check("close_evidence" not in tgs and partial["killed"] == 1 and partial["untested"] == 1,
+                  "cmd_collect: keeps timed-out shard results and leaves the target due (targets=%s)" % sorted(tgs))
             os.environ.pop("MUTATION_RESULTS", None)
             check(collected and "known_results" in tgs and "dispatcher" not in tgs,
                   "cmd_collect: SOURCE_DIRTY is terminal (writes collected, updates clean targets only; collected=%s tgs=%s)"
