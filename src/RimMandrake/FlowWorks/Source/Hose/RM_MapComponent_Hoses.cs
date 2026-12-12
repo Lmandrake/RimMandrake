@@ -3192,7 +3192,7 @@ namespace RimMandrake.FlowWorks.Hose
             list.RemoveAt(i);
         }
 
-        internal static Exception Finalizer(Map __instance, Exception __exception, Held __state)
+        internal static void Finalizer(Map __instance, Held __state)
         {
             if (__state != null)
             {
@@ -3200,7 +3200,6 @@ namespace RimMandrake.FlowWorks.Hose
                 list.RemoveAll(c => c is RM_MapComponent_Hoses);
                 list.Insert(Math.Min(__state.Index, list.Count), __state.Comp);
             }
-            return __exception;
         }
     }
 }

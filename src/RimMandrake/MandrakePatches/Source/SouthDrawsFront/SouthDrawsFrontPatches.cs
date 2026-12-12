@@ -208,14 +208,13 @@ namespace RimMandrake.Patches
             drawingHere = true;
         }
 
-        public static Exception DynamicDrawPhaseFinalizer(Exception __exception)
+        public static void DynamicDrawPhaseFinalizer()
         {
             if (drawingHere)
             {
                 drawingThing = null;
                 drawingHere = false;
             }
-            return __exception;
         }
 
         public static void ThingDrawPosPostfix(Thing __instance, ref Vector3 __result)

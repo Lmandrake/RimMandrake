@@ -1091,7 +1091,7 @@ namespace RimMandrake.GimmeSomeSlack
             list.RemoveAt(i);
         }
 
-        private static Exception Finalizer(Map __instance, Exception __exception, Held __state)
+        private static void Finalizer(Map __instance, Held __state)
         {
             if (__state != null)
             {
@@ -1099,7 +1099,6 @@ namespace RimMandrake.GimmeSomeSlack
                 list.RemoveAll(c => c is RM_MapComponent_CordGraph);
                 list.Insert(Math.Min(__state.Index, list.Count), __state.Comp);
             }
-            return __exception;
         }
     }
 }

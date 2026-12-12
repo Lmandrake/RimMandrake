@@ -108,11 +108,10 @@ namespace RimMandrake.Stillsand
             forcedMap = map;
         }
 
-        public static System.Exception TryExecuteFinalizer(System.Exception __exception, KeyValuePair<IntVec3, Map> __state)
+        public static void TryExecuteFinalizer(KeyValuePair<IntVec3, Map> __state)
         {
             forcedEntry = __state.Key;
             forcedMap = __state.Value;
-            return __exception;
         }
 
         public static bool EntryCellPrefix(ref IntVec3 result, Map map, Predicate<IntVec3> extraValidator, ref bool __result)

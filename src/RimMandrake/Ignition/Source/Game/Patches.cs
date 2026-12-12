@@ -27,10 +27,9 @@ namespace RimMandrake.Ignition
 
         public static void Prefix(Fire __instance) => Ticking = __instance;
 
-        public static Exception Finalizer(Exception __exception)
+        public static void Finalizer()
         {
             Ticking = null;
-            return __exception;
         }
     }
 

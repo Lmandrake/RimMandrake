@@ -71,10 +71,9 @@ namespace RimMandrake.CreatureBehaviors
             inReadout = true;
         }
 
-        public static Exception Finalizer_Readout(Exception __exception)
+        public static void Finalizer_Readout()
         {
             inReadout = false;
-            return __exception;
         }
 
         public static void Postfix_GlowLabel(ref string __result)

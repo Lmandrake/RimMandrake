@@ -134,10 +134,9 @@ namespace RimMandrake.WreckedMachines
     {
         public static void Prefix() => RM_ProcessLists.suppress++;
 
-        public static Exception Finalizer(Exception __exception)
+        public static void Finalizer()
         {
             if (RM_ProcessLists.suppress > 0) RM_ProcessLists.suppress--;
-            return __exception;
         }
     }
 
@@ -151,10 +150,9 @@ namespace RimMandrake.WreckedMachines
 
         public static void Prefix() => RM_ProcessLists.suppress++;
 
-        public static Exception Finalizer(Exception __exception)
+        public static void Finalizer()
         {
             if (RM_ProcessLists.suppress > 0) RM_ProcessLists.suppress--;
-            return __exception;
         }
     }
 }

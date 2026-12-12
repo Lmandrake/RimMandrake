@@ -32,7 +32,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         // GPT review 2026-10-08 #25: Harmony runs finalizers even when an EARLIER prefix threw and ours never ran, so the
         // decrement is keyed on __state (true only when our prefix entered the scope)
         private static void Prefix(out bool __state) { AerialPowerScope.depth++; __state = true; }
-        private static Exception Finalizer(Exception __exception, bool __state) { if (__state) AerialPowerScope.depth--; return __exception; }
+        private static void Finalizer(bool __state) { if (__state) AerialPowerScope.depth--; }
     }
 
     // toggle-off: stays ungated; scope counter for power carry, gating it would unpower existing spans in a save
@@ -41,7 +41,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     internal static class Patch_PowerNetMaker_NewNet_Scope
     {
         private static void Prefix(out bool __state) { AerialPowerScope.depth++; __state = true; }
-        private static Exception Finalizer(Exception __exception, bool __state) { if (__state) AerialPowerScope.depth--; return __exception; }
+        private static void Finalizer(bool __state) { if (__state) AerialPowerScope.depth--; }
     }
 
     // toggle-off: stays ungated; this IS power carry over spans, gating it would unpower existing lines in a save

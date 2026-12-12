@@ -28,10 +28,9 @@ namespace RimMandrake.Wreckage
             RM_SalvageContext.Salvager = __instance.pawn;
         }
 
-        public static Exception Finalizer(Exception __exception)
+        public static void Finalizer()
         {
             RM_SalvageContext.Salvager = null;
-            return __exception;
         }
     }
 }

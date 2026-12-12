@@ -557,7 +557,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             list.RemoveAt(i);
         }
 
-        private static Exception Finalizer(Map __instance, Exception __exception, Held __state)
+        private static void Finalizer(Map __instance, Held __state)
         {
             if (__state != null)
             {
@@ -565,7 +565,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 list.RemoveAll(c => c is RM_MapComponent_ConduitRuns);
                 list.Insert(Math.Min(__state.Index, list.Count), __state.Comp);
             }
-            return __exception;
         }
     }
     /// <summary>GSS D4 (live 2026-10-15, validation_style S12d FAIL: a member saved while still in the pending queue came

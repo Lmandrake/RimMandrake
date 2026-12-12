@@ -126,17 +126,16 @@ namespace RimMandrake.TerminalBiomes
 
         // Defensive only: if the forced (single-cell) search itself throws,
         // make sure clusterSize is never left stuck at 1 on the instance.
-        // Returns the original exception unchanged — this Finalizer exists
+        // void, so an exception goes on unchanged with its stack trace — this Finalizer exists
         // purely to restore state, never to swallow a real error.
         [HarmonyFinalizer]
-        private static Exception Finalizer(GenStep_ScatterThings __instance, Exception __exception)
+        private static void Finalizer(GenStep_ScatterThings __instance)
         {
             if (forcedFromClusterSize.HasValue)
             {
                 __instance.clusterSize = forcedFromClusterSize.Value;
                 forcedFromClusterSize = null;
             }
-            return __exception;
         }
     }
 }
