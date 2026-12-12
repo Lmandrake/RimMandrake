@@ -1,6 +1,8 @@
 """Offline scene entries must actually execute and have distinct evidence logs."""
 import ast
+import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 
@@ -17,7 +19,7 @@ def t_offline_scene_entries_run():
     assert ns['offline_argv'](plain) == [sys.executable,'check.py']
     assert ns['offline_argv'](a) == [sys.executable,'check.py','scene_a']
     assert ns['offline_log_name'](a) != ns['offline_log_name'](b)
-    import subprocess,time
+    import time
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         (root/'check.py').write_text('import sys\nprint(sys.argv[1:])\nsys.exit(int(sys.argv[1]))\n')
@@ -30,8 +32,77 @@ def t_offline_scene_entries_run():
     print('table maker worst=0 omitted entries or log collisions; limit=0; cases=6')
 
 
+def t_table_build_records_offline_scene_runs():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        concept = root / "design/concepts/LeaningScrub"
+        version = concept / "version"
+        maker = version / "pilot_throwaway" / path.name
+        maker.parent.mkdir(parents=True)
+        maker.write_bytes(path.read_bytes())
+
+        mod = root / "src/RimMandrake/LeaningScrub"
+        mod.mkdir(parents=True)
+        for name in (
+            "selftest_leaningscrub.py",
+            "selftest_leaningscrub_fauna_behaviours.py",
+            "selftest_leaningscrub_gpt_fixes.py",
+            "selftest_leaningscrub_shirrel_glide.py",
+            "selftest_leaningscrub_site.py",
+            "selftest_scrub_soundscape.py",
+            "selftest_scrub_wildlife_zero_paths.py",
+            "selftest_scrub_wind.py",
+            "selftest_sweetline_shed_probe.py",
+            "selftest_leaningscrub_fuzz.py",
+            "lint_leaningscrub_defs.py",
+        ):
+            (mod / name).touch()
+
+        script = mod / "check.py"
+        script.write_text(
+            "import sys\n"
+            "def scene_good():\n"
+            "    print('scene_good ran')\n"
+            "    return 0\n"
+            "def scene_bad():\n"
+            "    print('scene_bad ran')\n"
+            "    return 1\n"
+            "sys.exit(globals()[sys.argv[1]]())\n"
+        )
+        scenes = [
+            {"id": entry, "entry_point": f"{script.relative_to(root)}::{entry}",
+             "requirement": ["observer"]}
+            for entry in ("scene_good", "scene_bad")
+        ]
+        for file, data in (
+            (concept / "tree.json", {"leaves": [{"id": "observer", "tier_proposed": "offline"}]}),
+            (concept / "record.json", {"inventory": []}),
+            (concept / "scenes.json", {"scenes": scenes}),
+            (concept / "coverage_verdict.json", {"checklist": []}),
+            (version / "locked_bars.json", {"ids": ["observer"]}),
+        ):
+            file.write_text(json.dumps(data))
+        held = root / "design/RimMandrake/validation_holding/owner_look_defects_2026-11-12.md"
+        held.parent.mkdir(parents=True)
+        held.touch()
+
+        subprocess.run([sys.executable, str(maker)], cwd=root, check=True, capture_output=True)
+        table = json.loads((version / "test_table.json").read_text())
+        logs = []
+        for entry, rc, result in (("scene_good", 0, "PASS"), ("scene_bad", 1, "FAIL")):
+            run = table["tests"][entry]["runs_today"]
+            assert run["ran"] is True, f"{entry} was not executed during table construction"
+            assert (run["rc"], run["result"]) == (rc, result), run
+            log = Path(run["log"])
+            assert log.read_text().strip() == f"{entry} ran", run
+            logs.append(log)
+        assert logs[0] != logs[1], logs
+        print("table build worst=0 missing or incorrect scene runs; limit=0; cases=2")
+
+
 def main():
     t_offline_scene_entries_run()
+    t_table_build_records_offline_scene_runs()
     return 0
 
 
