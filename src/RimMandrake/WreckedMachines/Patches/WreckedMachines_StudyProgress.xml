@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A study's unfinished sessions send no letter and throw nothing (DESIGN.md "Research": one letter, on completion).
+  CompAnalyzable.OnAnalyzed takes a progress letter's text from progressedLetters (.Last() past its end) after every session
+  that leaves the analysis unfinished; with the list empty it threw "Sequence contains no elements" on sessions 1 and 2 of
+  every study, and CompMachineStudy then never started its cooldown. One entry, and no progressedLetterLabel: SendLetter
+  sends nothing when the label is empty. Covers the stamped lines (Source/onboard.py) and the hand-written ones alike.
+  Test: selftest_wm_study_progress_letter.py.
+-->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef/comps/li[compClass="RimMandrake.WreckedMachines.CompMachineStudy"][not(progressedLetters)]</xpath>
+    <value>
+      <progressedLetters>
+        <li>A study session is done; the analysis is not complete yet.</li>
+      </progressedLetters>
+    </value>
+  </Operation>
+</Patch>
