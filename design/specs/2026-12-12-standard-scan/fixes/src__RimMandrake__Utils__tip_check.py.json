@@ -42,7 +42,12 @@
       "verdict": "fixed",
       "sha": "c6fe6bed928310a6a6db394e84414218a8edc934",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_reads_timing_record_once",
-      "evidence": "Measured red: two TB.record calls on one green pass and two across two fallback targets. Green: one call each; pass still advances and a red fallback target still steps back to a green target."
+      "evidence": "Measured red: two TB.record calls on one green pass and two across two fallback targets. Green: one call each; pass still advances and a red fallback target still steps back to a green target.",
+      "freshness_follow_up": {
+        "sha": "1495561fad251148aca1eafe866c10590c6c2312",
+        "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_refreshes_timing_after_append",
+        "evidence": "Red: fallback estimated 1 second after the pass appended two 9-second timings. Green: fallback reloads history after the write and estimates 9 seconds; unchanged pass/stepped-target histories still read only once."
+      }
     },
     "fallback-single-check-unbudgeted": {
       "verdict": "fixed",
@@ -63,7 +68,8 @@
       "evidence": "Measured red: alarm/ticket replays=2, ancestry checks=2; three held reds replays=3; three pre-ejection stale checks replays=3. Green: each becomes 1, while incident+ticket effects, all three rescue starts and all three new-red alarms remain. Snapshots are local to each unchanged observation; ticket-writing paths keep fresh reads.",
       "memory_follow_up": {
         "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_shares_ledger_reads",
-        "evidence": "A weak reference test went red when the shared reader retained an unrelated ledger object through incident.signal. Green: the unrelated object is released before external effects; snapshots retain only requested state/SHA pairs, while all replay counts and ticket, alarm and rescue effects remain green. Actual production peak memory was not measured."
+        "evidence": "A weak reference test went red when the shared reader retained an unrelated ledger object through incident.signal. Green: the unrelated object is released before external effects; snapshots retain only requested state/SHA pairs, while all replay counts and ticket, alarm and rescue effects remain green. Actual production peak memory was not measured.",
+        "sha": "3bdfc57591897438912be20b85572905ed75f01a"
       }
     },
     "duplicate-revert-offer-in-suspects": {
@@ -96,7 +102,15 @@
     ],
     "harness_repair": {
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_carries_green_checks_while_red_holds_pointer",
-      "evidence": "Publisher observed a flaky failure on the ticket-command unit: a slow recorded green check was legitimately sent to nightly while the carry fixture expected it to run. Deterministic reproduction seeded 30-second historical green medians for check_b.py and check_c.py: both carry assertions went red. The carry fixture now explicitly disables admission filtering for this independent proof; the same slow medians stay green and the separate admission on/off test remains green."
+      "evidence": "Publisher observed a flaky failure on the ticket-command unit: a slow recorded green check was legitimately sent to nightly while the carry fixture expected it to run. Deterministic reproduction seeded 30-second historical green medians for check_b.py and check_c.py: both carry assertions went red. The carry fixture now explicitly disables admission filtering for this independent proof; the same slow medians stay green and the separate admission on/off test remains green.",
+      "sha": "282999b21eab24344110819e8e211d75c79682cc"
+    },
+    "full_suite_at": "3bdfc57591897438912be20b85572905ed75f01a",
+    "publication_cleanup": {
+      "reason": "The duplicate timing publisher was stopped through its SIGTERM cleanup after the timing follow-up had already landed through the later fixture publication.",
+      "published_sha": "1495561fad251148aca1eafe866c10590c6c2312",
+      "proof_command": "git merge-base --is-ancestor 1495561fad251148aca1eafe866c10590c6c2312 origin/main",
+      "worker_exit": 143
     }
   },
   "counts": {
