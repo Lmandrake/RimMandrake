@@ -35,6 +35,48 @@
       "sha": "50c6ec551063290eb0d0f08a0a859e7e2c7e3fce",
       "test": "src/RimMandrake/Utils/selftest_seat_sync.py::landed_twin_batches_history",
       "evidence": "RED: 10 patch-id processes and 3 per-commit metadata reads on one twin behind 8 subsequent edits. GREEN: 2 patch-id processes and 0 per-commit metadata reads; same twin identified after later upstream changes. Existing non-UTF-8 add/edit/delete and false-twin tests also passed."
+    },
+    "carry-unconditionally-splits-whole-shard-and-quadratic-read": {
+      "verdict": "fixed",
+      "sha": "0c45b73f9999b179901d65507df68d3042ec8709",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::shard_merge_avoids_repeated_splits_and_chunk_copies",
+      "evidence": "RED: union_merge split upstream 3 times; carry split a complete merged shard once; 4 MiB carry+undo copied 25165834 bytes through repeated chunk concatenation. GREEN: 1 upstream split, 0 complete-shard tail scans, 0 repeated chunk concatenations. Inode and late append preserved across carry/undo. 10000 generated cases with seed 1729 matched original union_merge, including duplicate lines, CRLF and torn tails."
+    },
+    "plan-misses-index-only-changes-when-worktree-clean": {
+      "verdict": "fixed",
+      "sha": "004317441d60752cecc506254648e9bde7625729",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::plan_sees_index_only_changes",
+      "evidence": "Scanner example git rm --cached already refused in the original dfbfea4a31 code, verified by running the new case against that original module. A staged third blob with the working file restored to HEAD did reproduce: RED dry-run printed WOULD SYNC; GREEN dry-run names the path and refuses before mutations. Both cases preserve HEAD, exact index tree and working bytes. Cached changes are included in plan and dirty_merges."
+    },
+    "apply-and-rescued-ref-mutations-skip-lock-retry": {
+      "verdict": "fixed",
+      "sha": "877fcf65d28e7a8125929c6f7156578d14c6d577",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::sync_ref_writes_retry_lock_contention",
+      "evidence": "RED: one transient cannot-lock-ref refusal aborted each of backup branch and rescued-ref writes. GREEN: both mutations attempted twice, backup succeeds and displaced commit is pinned and named. Existing uncontended sync cases stay green."
+    },
+    "landed-twin-unchunked-rest-e2big": {
+      "verdict": "fixed",
+      "sha": "d981adbc652fffe728793aa87f0b1044713a72d1",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::landed_twin_bounds_large_path_argv",
+      "evidence": "RED: both acceptance and rejection of a 1200-path twin raised E2BIG at the real Popen boundary. GREEN under the same argv cap: a valid whole-commit twin is found, and a differing patch on the last path is refused despite identical resulting file bytes. Binary files cross each chunk boundary. Chunk patches are assembled per commit before stable patch-id, including all files."
+    },
+    "helper-subprocess-run-bypasses-run-group-timeout": {
+      "verdict": "fixed",
+      "sha": "02c5aa9277c357c9e63feb48b98181470d6c5de8",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::helpers_use_group_and_roundtrip_non_utf8",
+      "evidence": "RED: non-UTF-8 deleted path raised UnicodeEncodeError; init/check-ignore/merge-file/discovery did not use the timed group; planted discovery timeout incorrectly reported IN SYNC. GREEN: path bytes roundtrip; every helper uses _run_group and optional-lock-free environment; discovery timeout prints REFUSED. check-ignore requires GIT_LITERAL_PATHSPECS=0 because its input filenames are already literal. _blob moved to the bounded batch reader in the earlier dependent blob fix. Removed only the retired seat_sync deadline allowances; updated the existing failed-ignore-check injection to intercept the actual group wrapper."
+    },
+    "unused-deleted-key-in-dirty-merges-item": {
+      "verdict": "not_worth_it",
+      "why": "Repository search rg -n dirty_merges\\( src infrastructure --glob *.py found only seat_sync plan/reset_merging and selftest_seat_sync/selftest_publish callers; none reads deleted. Leaving the flag adds 1 dictionary insertion per matching dirty deletion, 0 subprocesses and 0 extra dictionary capacity on this Python: sys.getsizeof of the 8-key item and the 9-key item is 272 bytes each. True and the literal key already exist. No behavior changes, and a test requiring removal would only pin implementation; no code changed for this polish finding."
     }
+  },
+  "untested": [
+    "Production timer traffic, production path-count distribution, elapsed daily cost and production cgroup peak memory were not measured; counts are from disposable Git fixtures."
+  ],
+  "scope_exception": "Only seat_sync entries in call_deadline_allowlist.json were removed as required form repairs after their raw subprocess calls were eliminated.",
+  "validation": {
+    "selftest": "python3 src/RimMandrake/Utils/selftest_seat_sync.py: ALL PASS",
+    "related": "Sparse deletion, HEAD-moved-under-carry, unindexed shard, non-UTF-8 patch, verified pointer overlay and role-clone-level suites: PASS. Selected existing publish tests for merge refusal, unmerged index, index restoration and late-append rollback: PASS."
   }
 }
