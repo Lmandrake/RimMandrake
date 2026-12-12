@@ -12,10 +12,10 @@
  },
  "hash": "8d6109f3af30b69c",
  "last_attempt": {
-  "at": "2026-12-12T05:55:56Z",
+  "at": "2026-12-12T11:56:36Z",
   "cases": "did not run: drake_north_is_its_own_south, drake_north_shows_its_back",
   "exit": 0,
-  "out": "drake_north_shows_its_back                     expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+  "out": "drake_north_shows_its_back                     expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.74 per CPU (load 24.3, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
   "results": []
  },
  "last_run": {
