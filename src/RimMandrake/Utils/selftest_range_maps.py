@@ -185,8 +185,8 @@ class SlotSession:
 
 
 class LiveMapProtocol(unittest.TestCase):
-    def test_auxiliary_originals_are_saved_and_read_cannot_generate(self):
-        import stage_map,range_live,range_maps as M
+    def auxiliary_driver(self, *, declare):
+        import range_maps as M
         from types import SimpleNamespace
         session,spec,driver=self.driver();original_module=driver.module
         def module(scene):
@@ -196,11 +196,27 @@ class LiveMapProtocol(unittest.TestCase):
                 if scene['name']=='weather':
                     out=s._look('jawa/world_tile_map_generate',tile=789,biome='RM_LeaningScrub',sizeX=100,sizeZ=100)
                     s._look('jawa/set_current_map',mapId=out['mapId'])
-                    data['range_maps']=[M.identity('heading',s._look('jawa/map_info'))]
+                    if declare:
+                        data['range_maps']=[M.identity('heading',s._look('jawa/map_info'))]
                     s._look('jawa/set_current_map',mapId=home)
                 return data
             return SimpleNamespace(stage=stage,read=original.read)
         driver.module=module
+        return session,spec,driver,original_module
+
+    def test_undeclared_auxiliary_map_refuses_before_save(self):
+        import stage_map
+        session,spec,driver,_=self.auxiliary_driver(declare=False)
+        with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
+            out=R.rehearse(driver,spec,'same')
+        self.assertFalse(any(c[0]=='rimworld/save_game' for c in session.calls),out)
+        self.assertEqual(out['state'],'INCOMPLETE',out)
+        self.assertIn('staged auxiliary maps were not all declared',out.get('why',''))
+
+    def test_auxiliary_originals_are_saved_and_read_cannot_generate(self):
+        import stage_map,range_live
+        from types import SimpleNamespace
+        session,spec,driver,original_module=self.auxiliary_driver(declare=True)
         with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):out=R.rehearse(driver,spec,'same')
         self.assertEqual(out['state'],'COMPLETE',out)
         self.assertEqual(set(out['saved']['maps']),{'weather','colony','weather__heading'})
@@ -419,6 +435,7 @@ def t_saved_map_identity_precedes_read():
     LiveMapProtocol().test_adapter_reload_keeps_original_scene_and_all_map_controls()
     LiveMapProtocol().test_generation_save_null_and_reads_use_original_slots()
     LiveMapProtocol().test_auxiliary_originals_are_saved_and_read_cannot_generate()
+    LiveMapProtocol().test_undeclared_auxiliary_map_refuses_before_save()
     LiveMapProtocol().test_inactive_map_interferer_is_not_hidden_by_active_map()
 def t_inactive_maps_keep_needs():
     MapContracts().test_inactive_maps_keep_needs()
