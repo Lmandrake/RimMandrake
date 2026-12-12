@@ -2376,8 +2376,31 @@ def t_batch_reads_fetch_settings_once(tmp):
         refused(S.SettingMissing, lambda: S.read_snapshot(names, p=db), canonical)
 
 
+
+def t_undo_of_legacy_alias_act_is_refused_without_a_crash(tmp):
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS):
+        db, canonical = _legacy_presence_store(tmp)
+        alias = "slot_allocator.presence.bench_min"
+        for before in ({alias: 20}, {}, {alias: None}):
+            with C.txn(db) as conn:
+                act = C._act(conn, "set", "settings", before, {alias: 20}, "historical alias-only act")
+                conn.execute("UPDATE settings SET act=?,rev=? WHERE name=?", (act["id"], act["rev"], alias))
+            previous = acts(db)
+            result = C.undo(act["id"], WHY, p=db)
+            assert not result["ok"] and all(word in result["why"] for word in (alias, canonical, "pipe set")), result
+            assert acts(db) == previous
+        with C.txn(db) as conn:
+            conn.execute("DELETE FROM settings WHERE name=?", (alias,))
+        result = C.undo(act["id"], WHY, p=db)
+        assert not result["ok"] and alias in result["why"] and canonical in result["why"], result
+        canonical_act = S.set_values({canonical: 21}, WHY, p=db)
+        undone = C.undo(canonical_act["id"], WHY, p=db)
+        assert undone["ok"] and undone["act"]["undoes"] == canonical_act["id"] and S.setting(canonical, p=db) == 20
+
+
 def main():
     tests = (
+        t_undo_of_legacy_alias_act_is_refused_without_a_crash,
         t_batch_reads_fetch_settings_once,
         t_census_overlay_is_scoped_to_its_source,
         t_presence_alias_ranges_keep_deployed_readers_readable,

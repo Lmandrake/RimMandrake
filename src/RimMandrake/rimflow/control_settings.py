@@ -2143,8 +2143,15 @@ def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ru
         if name == "owner_holds.mods":
             raise C.Refused("owner_holds.mods lives in the store's owner layer; use "
                             "python3 src/RimMandrake/rimflow/mod_owner_hold.py hold|lift|allow-design")
+        if name in SETTING_ALIASES:
+            canonical, _ = SETTING_ALIASES[name]
+            raise C.Refused(f"{name} is a compatibility alias of {canonical}; "
+                            f"use pipe set {canonical} to restore the presence duration.")
         current = setting(name, conn=conn)
-        latest = conn.execute("SELECT act FROM settings WHERE name=?", (name,)).fetchone()["act"]
+        row = conn.execute("SELECT act FROM settings WHERE name=?", (name,)).fetchone()
+        if row is None:
+            raise C.Refused(f"{name} has no physical setting row; read pipe settings before restoring a value.")
+        latest = row["act"]
         if latest != act["id"] or _json(current) != _json(_validate({name: after})[name]):
             raise C.Refused(f"{name} is no longer at {act['id']} (current act {latest}). "
                             "Read pipe log and use pipe set to restore an older value.")
