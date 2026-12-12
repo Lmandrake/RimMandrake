@@ -186,7 +186,7 @@ class ReaderTests(unittest.TestCase):
         self._gemini_route_cases("RepairGoesToTheReader", "GeminiRepair")
 
     def test_the_gemini_reader_runs_where_agy_is(self):
-        self._gemini_route_cases("GeminiTransport", "GeminiRepair", "GeminiChoices")
+        self._gemini_route_cases("GeminiTransport", "GeminiRepair", "GeminiPatchBack", "GeminiChoices")
 
     def test_every_sealed_caller_gets_the_gemini_route(self):
         self._gemini_route_cases("SealedCallers")
@@ -1034,6 +1034,7 @@ class ReaderTests(unittest.TestCase):
             shutil.rmtree(self.store/'by-blob')
             self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
             self.assertTrue(FR.current_completed(self.root,'code.py'))
+            self.assertFalse(self.module.blob_read_complete(self.root, self.store, self.sha, "selftest_example.py"))
             # Identical content under an unread path proves nothing about it.
             (self.root/'other.py').write_bytes((self.root/'code.py').read_bytes())
             self.git('add','other.py');self.git('commit','-qm','Unreviewed alias')
@@ -1071,6 +1072,70 @@ class ReaderTests(unittest.TestCase):
             self.git('update-ref','refs/remotes/origin/main',rollback)
             self.assertFalse(FR.current_completed(self.root,'code.py'))
             self.assertEqual(FR._paths_to_read(self.root,self.store,rollback,['code.py']),['code.py'])
+
+    def test_blob_index_covers_withdrawn_and_unchanged_repaired_files(self):
+        # Withdrawn findings and files left unchanged by a repair (e.g. a test-only gap repair)
+        # cover their reviewed bytes via the blob index, and a tampered completion receipt clears no debt.
+        (self.root / "code.py").write_text("print('withdrawn bytes')")
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "Code before withdrawal", "-m", "Made-in-session: w-maker")
+        first_w = self.git("rev-parse", "HEAD")
+        (self.root / "selftest_example.py").write_text("assert 2 == 2")
+        self.git("add", "selftest_example.py")
+        self.git("commit", "-qm", "Snapshot for withdrawal", "-m", "Made-in-session: w-maker")
+        snap_w = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", snap_w)
+        store_w = Path(self.temp.name, "records-withdrawn")
+        dir_w = self.module.read_fix(
+            self.root, store_w, snap_w, ["code.py"],
+            lambda _: ("reader-w", {"code.py": {"decision": "TEST GAP", "case": "c", "repair": "r"}}),
+            repair=lambda _: self.module.Withdrawn("promise states the opposite"),
+        )
+        with patch.object(self.module, "record_store", return_value=store_w), \
+                patch.object(FR, "covered_elsewhere", return_value=False), \
+                patch.object(FR, "flag_kind", return_value=False):
+            self.assertTrue(FR.current_completed(self.root, "code.py"))
+            self.assertEqual(FR._paths_to_read(self.root, store_w, first_w, ["code.py"]), [])
+            receipt_w, = dir_w.glob("*.repair.json")
+            tampered_w = json.loads(receipt_w.read_text())
+            tampered_w["withdrawn"] = "tampered"
+            receipt_w.write_text(json.dumps(tampered_w))
+            self.assertFalse(FR.current_completed(self.root, "code.py"))
+
+        (self.root / "code.py").write_text("print('unchanged by repair')")
+        self.git("add", "code.py")
+        self.git("commit", "-qm", "Code left unchanged by repair", "-m", "Made-in-session: r-maker")
+        first_r = self.git("rev-parse", "HEAD")
+        (self.root / "selftest_example.py").write_text("assert 3 == 3")
+        self.git("add", "selftest_example.py")
+        self.git("commit", "-qm", "Snapshot for test-only repair", "-m", "Made-in-session: r-maker")
+        snap_r = self.git("rev-parse", "HEAD")
+        self.git("update-ref", "refs/remotes/origin/main", snap_r)
+        store_r = Path(self.temp.name, "records-repaired")
+
+        def repair_only_test(_records):
+            (self.root / "selftest_example.py").write_text("assert 3 == 3, 'gap fixed'")
+            self.git("add", "selftest_example.py")
+            self.git("commit", "-qm", "Repair test only")
+            sha = self.git("rev-parse", "HEAD")
+            self.git("update-ref", "refs/remotes/origin/main", sha)
+            return sha
+
+        dir_r = self.module.read_fix(
+            self.root, store_r, snap_r, ["code.py"],
+            lambda _: ("reader-r", {"code.py": {"decision": "TEST GAP", "case": "gap", "repair": "add test"}}),
+            repair=repair_only_test,
+        )
+        with patch.object(self.module, "record_store", return_value=store_r), \
+                patch.object(FR, "covered_elsewhere", return_value=False), \
+                patch.object(FR, "flag_kind", return_value=False):
+            self.assertTrue(FR.current_completed(self.root, "code.py"))
+            self.assertEqual(FR._paths_to_read(self.root, store_r, first_r, ["code.py"]), [])
+            receipt_r, = dir_r.glob("*.repair.json")
+            tampered_r = json.loads(receipt_r.read_text())
+            tampered_r["at"] = "tampered"
+            receipt_r.write_text(json.dumps(tampered_r))
+            self.assertFalse(FR.current_completed(self.root, "code.py"))
 
     def test_the_stop_guard_reports_only_unread_fixes_made_here(self):
         check = "design/concepts/Example/checks/selftest_behavior.py"
@@ -1343,7 +1408,11 @@ class ReaderTests(unittest.TestCase):
 
 
 def t_a_sealed_snapshot_covers_unchanged_file_bytes():
-    return ReaderTests("test_a_sealed_snapshot_covers_unchanged_file_bytes")
+    return unittest.TestSuite((
+        ReaderTests("test_a_sealed_snapshot_covers_unchanged_file_bytes"),
+        ReaderTests("test_blob_index_never_credits_pre_repair_faulty_bytes"),
+        ReaderTests("test_blob_index_covers_withdrawn_and_unchanged_repaired_files"),
+    ))
 
 
 def t_the_packet_contains_only_review_inputs():
@@ -1466,7 +1535,6 @@ def t_an_ordered_read_carries_its_order_into_the_repair_session():
 def main():
     suite = unittest.TestSuite((
         t_a_sealed_snapshot_covers_unchanged_file_bytes(),
-        ReaderTests("test_blob_index_never_credits_pre_repair_faulty_bytes"),
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
         t_the_packet_contains_only_review_inputs(),
         ReaderTests("test_the_input_cap_never_drops_a_boundary_page"),
