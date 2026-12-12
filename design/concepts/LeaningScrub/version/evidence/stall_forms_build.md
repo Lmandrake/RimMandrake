@@ -52,7 +52,7 @@ whole-mod acceptance or stage advancement follows from runnable check entries.
 
 The required fresh read is sealed at
 `/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/e084790c1b8011c775ec3073c503ed877d5eed0a/bb3335001f1f4c4e99e5fea9b6a75281.json`.
-Its repairs landed in 5cea54f90bf0e97df158ae7056090b577804aac7: successful claim due
+Its repairs landed in 25b3b18b7fd3004972344a9d235bfd6ae3ce6721: successful claim due
 must fit the engine clock; a wake-positive arm needs an eligible victim; the Shirrel
 postfix must assign its kernel result. The new clock/victim cases and discarded-return
 mutation passed, and the edited tests have new red-seen proofs. check_stall_forms.py
