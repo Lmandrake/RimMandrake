@@ -10,12 +10,12 @@
    "planted (code_review_calibration.py): the 19 claims that are a rare failure the page lists as not handled, or polish, by the same rule; must not be admitted as Problems"
   ]
  },
- "hash": "4c09b0b59cc53a69",
+ "hash": "a26e1cfc1ea44c87",
  "last_run": {
-  "at": "2026-12-11T15:45:30Z",
-  "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 32 of 35 exact labels (a reading)",
+  "at": "2026-12-12T03:49:23Z",
+  "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 31 of 35 exact labels (a reading)",
   "exit": 0,
-  "out": "pass mark PASS: agreed real caught 2 of 2 (limit all); agreed polish called problem 0 of 8 (limit 0); exact labels (a reading): 32 of 35",
+  "out": "pass mark PASS: agreed real caught 2 of 2 (limit all); agreed polish called problem 0 of 8 (limit 0); exact labels (a reading): 31 of 35",
   "results": "35 case rows"
  },
  "model_check": [
