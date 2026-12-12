@@ -242,10 +242,31 @@ def t_one_failure_does_not_stop_the_rest(tmp):
        % (rc_both, rc_good))
 
 
+def t_seat_clones_lose_dead_temps_only(tmp):
+    base = tmp / "seatroot"
+    seat = make_repo(base / "roles" / "SeatA")
+    (base / "roles" / "NotAClone").mkdir(parents=True)
+    now = time.time()
+    old = seat / ".git/objects/pack/tmp_pack_DEADSEAT"
+    live = seat / ".git/objects/pack/tmp_pack_LIVESEAT"
+    old.write_bytes(b"x" * 100)
+    live.write_bytes(b"x" * 100)
+    os.utime(old, (now - 7 * 3600, now - 7 * 3600))
+    clones = CP.role_clones(base)
+    ok([c.name for c in clones] == ["SeatA"], "seat_clones_lose_dead_temps_only: only a dir with a .git directory is a seat clone")
+    plan = CP.run([], apply=False, now=now, state=tmp / "state_seat_plan", seat_clones=clones)
+    ok(old.exists() and plan["seat_clones"][0]["bytes"] == 100, "seat_clones_lose_dead_temps_only: a plan deletes nothing and counts the bytes")
+    CP.run([], apply=True, now=now, state=tmp / "state_seat", seat_clones=clones)
+    ok(not old.exists() and live.exists(), "seat_clones_lose_dead_temps_only: a dead tmp_pack_* goes, a live one stays")
+    ok(git(seat, "config", "--local", "gc.auto", check=False) == "",
+       "seat_clones_lose_dead_temps_only: a seat clone's config is not written")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="selftest_clone_pack_"))
     try:
         for t in (t_hold_stops_auto_packing, t_timer_clones_from_unit_files, t_dead_temp_files_go_live_ones_stay,
+                  t_seat_clones_lose_dead_temps_only,
                   t_pack_when_git_would_have, t_one_failure_does_not_stop_the_rest):
             try:
                 t(tmp)

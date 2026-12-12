@@ -180,10 +180,36 @@ def one(root, apply, now, loose_at, packs_at):
     return row
 
 
-def run(clones, apply=False, now=None, loose_at=LOOSE_AT, packs_at=PACKS_AT, state=None):
+def role_clones(root=None):
+    """-> the seat clones under root/roles (a real .git directory). Only their dead temp files are swept: a seat's
+    config and packs belong to the seat. Danger guarded: killed fetches left 28.7 GB of tmp_pack_* in two seat clones
+    (2026-12-04 to 2026-12-10) and drove the root disk under the 210 GB pool floor (ops_watch disk.root_free_gb)."""
+    base = Path(root or ROOT) / "roles"
+    return sorted(d for d in base.glob("*") if (d / ".git").is_dir()) if base.is_dir() else []
+
+
+def sweep_dead(clones, apply, now):
+    rows = []
+    for c in clones:
+        row = {"clone": str(c), "deleted": [], "bytes": 0}
+        try:
+            dead = dead_temps(objects_dir(c), now)
+            row["bytes"] = sum(f.stat().st_size for f in dead if f.exists())
+            if apply:
+                for f in dead:
+                    f.unlink(missing_ok=True)
+            row["deleted" if apply else "would_delete"] = [str(f) for f in dead]
+        except (RuntimeError, OSError, subprocess.SubprocessError) as e:
+            row["failed"] = "%s: %s" % (type(e).__name__, e)
+        rows.append(row)
+    return rows
+
+
+def run(clones, apply=False, now=None, loose_at=LOOSE_AT, packs_at=PACKS_AT, state=None, seat_clones=()):
     now = time.time() if now is None else now
     reading = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(now)), "apply": apply,
-               "clones": [one(Path(c), apply, now, loose_at, packs_at) for c in clones]}
+               "clones": [one(Path(c), apply, now, loose_at, packs_at) for c in clones],
+               "seat_clones": sweep_dead([Path(c) for c in seat_clones], apply, now)}
     if apply:
         d = Path(state) if state else state_dir()
         d.mkdir(parents=True, exist_ok=True)
@@ -245,9 +271,14 @@ def main(argv):
                 print("%s: FAILED %s" % (c, e))
         return 3 if not clones else (1 if bad else 0)
     if cmd == "run":
-        reading = run(timer_clones(), apply="--apply" in argv)
+        reading = run(timer_clones(), apply="--apply" in argv, seat_clones=role_clones())
         for r in reading["clones"]:
             print(line(r))
+        for r in reading["seat_clones"]:
+            n = len(r.get("deleted") or r.get("would_delete") or [])
+            if r.get("failed") or n:
+                print("seat clone %s: %s" % (r["clone"], r.get("failed") or "%s %d dead tmp file(s), %d bytes" % (
+                    "deleted" if r.get("deleted") else "would delete", n, r["bytes"])))
         rc = exit_code(reading)
         print({0: "OK", 1: "FAILED: a clone failed", 3: "COULD NOT LOOK: no unit file named a clone"}[rc])
         return rc
