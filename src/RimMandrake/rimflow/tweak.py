@@ -104,6 +104,7 @@ def refuse_pipeline(paths, cfg):
     if cfg is None:
         raise Refused("The pipeline path list is missing. Use ./publish after repairing it")
     hits = land_door.pipeline_hits(paths, cfg)
+    hits = [p for p in hits if not (p.startswith("infrastructure/state/art/events/") and p.endswith(".jsonl"))]
     # This mod's class guard is also run by the scoped door below. Its any-change
     # row must not classify every mod input as pipeline implementation.
     hits = [p for p in hits if not (
@@ -176,7 +177,9 @@ def directional_art_shape(before, after):
         except (InvalidOperation, ValueError, AttributeError):
             return False
         b.remove(gb)
-        b.insert(list(a).index(ga), ET.fromstring(ET.tostring(ga)))
+        replacement = ET.fromstring(ET.tostring(ga))
+        replacement.tail = ga.tail
+        b.insert(list(a).index(ga), replacement)
         converted = True
     return converted and ET.tostring(old) == ET.tostring(new)
 
@@ -263,6 +266,17 @@ def path_kind(root, mod, base, candidate, path):
         full(f"{path} is deleted or is outside the supported file types")
     if old is not None and git(root, "ls-tree", base, "--", path).split(b" ", 1)[0] != mode:
         full(f"{path} changes file mode")
+    if path.startswith("infrastructure/state/art/events/") and path.endswith(".jsonl"):
+        if old and not new.startswith(old):
+            full(f"{path} rewrites an art record")
+        try:
+            rows = [json.loads(line) for line in new[len(old or b""):].splitlines() if line.strip()]
+            if not rows or any(e.get("type") not in ("variant", "live", "ruling") or
+                               (e.get("type") != "ruling" and e.get("mod") != RR.mod_root(mod)) for e in rows):
+                full(f"{path} is not this mod's install art record")
+        except (ValueError, AttributeError):
+            full(f"{path} has an unreadable art record")
+        return "art_record"
     if standalone(mod, path) and old is None:
         added_check(path, new)
         return "test"
@@ -279,7 +293,7 @@ def path_kind(root, mod, base, candidate, path):
         full(f"{path} changes the concept, evidence or an existing check")
     src = RR.mod_root(mod) + "/"
     if path.startswith(src) and path in directional_art_paths(root, mod, base, candidate):
-        return "art"
+        return "visual" if path.endswith(".xml") else "art"
     if not path.startswith(src) or old is None:
         full(f"{path} is outside this mod's existing files")
     relative = path.removeprefix(src)
@@ -319,6 +333,7 @@ def check_paths(mod, test):
 
 
 def matching_other_checks(root, mod, candidate, paths):
+    selected = {}
     tables = git(root, "ls-tree", "-r", "--name-only", "-z", candidate, "--", "design/concepts")
     for name in os.fsdecode(tables).split("\0"):
         fields = name.split("/")
@@ -330,7 +345,13 @@ def matching_other_checks(root, mod, candidate, paths):
             continue
         for check, spec in tests.items():
             if isinstance(spec, dict) and any(RR.covers(dep, path) for dep in check_paths(fields[2], spec) for path in paths):
-                full(f"{name} check {check} also reads the changed input")
+                if spec.get("kind") != "offline" or not spec.get("command") or spec.get("known_red"):
+                    full(f"{name} check {check} also reads the changed input")
+                stamp = spec.get("runs_today") or {}
+                if stamp.get("ran") and stamp.get("rc") != 0:
+                    full(f"{name} check {check} already has failed evidence")
+                selected[fields[2] + "::" + check] = spec
+    return selected
 
 
 def certificate_changed(spec, paths):
@@ -368,13 +389,16 @@ def plan(root, mod, base, candidate):
     tests, bars = table.get("tests"), table.get("bars")
     if not isinstance(tests, dict) or not isinstance(bars, list) or not all(isinstance(x, dict) for x in tests.values()):
         full("The test table is unreadable")
-    matching_other_checks(root, mod, candidate, paths)
+    foreign = matching_other_checks(root, mod, candidate, paths)
     relation = RR.relate(str(root), mod, tests, {tid: {"mod_sha": base} for tid in tests}, new=candidate)
     deciders = {tid for bar in bars if isinstance(bar, dict) for tid in (bar.get("offline_decides") or [])}
     selected = {}
     watch = {loc, RR.mod_root(mod), shared_lists.PIPELINE_DIR,
              *(f"src/RimMandrake/rimflow/{name}.py" for name in
                                     ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate"))}
+    for tid, spec in foreign.items():
+        selected[tid] = spec
+        watch.update(check_paths(mod, spec))
     for tid, spec in tests.items():
         row = relation["rows"][tid]
         touched = row["state"] != "untouched"
@@ -909,9 +933,10 @@ def verify_art(root, draft):
         relative = path.split("/Textures/", 1)[1]
         live = index.live.get((artledger.canonical_mod(draft.mod), artledger.canonical_rel(relative)), {})
         digest = sha256(blob(root, draft.candidate, path)).hexdigest()
-        old = sha256(blob(root, draft.base, path)).hexdigest()
+        before = blob(root, draft.base, path)
+        old = sha256(before).hexdigest() if before is not None else None
         authority = live.get("ruling_id") and index.protected(digest)
-        if live.get("sha") != digest or live.get("prev") not in (old, None) or not (
+        if live.get("sha") != digest or (not authority and live.get("prev") not in (old, None)) or not (
                 str(live.get("why", "")).startswith("delegated:") or authority):
             full(f"{path} needs the independently judged art install for these pixels")
         if index.protected(old) and not authority:

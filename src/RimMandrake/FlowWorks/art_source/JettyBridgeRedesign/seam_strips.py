@@ -56,7 +56,7 @@ F = 32          # the body's periodic fade (an eighth of a cell)
 # plank and plate edges (measured 2026-11-25, selftest_flowworks_jetty_seams.py check 5).
 PLANK_FADE = 32
 SOURCES = {
-    "RM_SuspensionJetty_Steel_Scrapper": ("Scrapper", "RM_SuspensionJetty_Steel", 30, 230, [(124, 138)], "rows"),
+    "RM_SuspensionJetty_Steel_Scrapper": ("Scrapper", "RM_SuspensionJetty_Steel", 30, 230, [], 64),
     "RM_SuspensionJetty_Heavy_Scrapper": ("Scrapper", "RM_SuspensionJetty", 12, 208, [(116, 132)], "rows"),
     "RM_SuspensionJetty_Steel_Modern": ("Modern", "RM_SuspensionJetty_Steel", 24, 228, [], F),
     "RM_SuspensionJetty_Heavy_Modern": ("Modern", "RM_SuspensionJetty", 12, 220, [], F),
@@ -86,6 +86,11 @@ def _resize_cols(a, w):
 def pieces_for(style):
     look, base, a, b, cuts, fade = SOURCES[style]
     src = GT.load(os.path.join(TEX, look, base + "_east.png"))
+    if style == "RM_SuspensionJetty_Steel_Scrapper":
+        # His riveted painting is a whole deck, rather than the old framed plank tile.
+        # Cut its complete painting with the generated-deck cutter; keep the 0.65-cell width.
+        strip = Image.fromarray(src.astype(np.uint8), "RGBA").resize((896, T), Image.LANCZOS)
+        return GT.cut(np.asarray(strip).astype(np.float32), fade=fade)[0]
     if src.shape[:2] != (T, T):
         src = np.asarray(Image.fromarray(src.astype(np.uint8), "RGBA").resize((T, T), Image.LANCZOS)).astype(np.float32)
     # the picture's transparent margin outside its end frames is dropped: the deck runs from the ledge to its last square's end

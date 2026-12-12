@@ -99,7 +99,8 @@ def _ramp(n):
     return (np.arange(n, dtype=np.float32) + 0.5)[None, :, None] / n
 
 
-def cut(S):
+def cut(S, fade=F):
+    F = fade
     W = S.shape[1]
     if W < 3 * T + F:
         raise ValueError("strip too short: %d px (%0.2f cells)" % (W, W / T))

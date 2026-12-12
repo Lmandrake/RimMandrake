@@ -84,6 +84,7 @@ def t_directional_art_keeps_existing_building():
     """A selected four-view replacement can turn a footprint, but cannot change mechanics."""
     with fixture() as (root, _):
         old = '<Defs><ThingDef><defName>Example</defName><size>(2,4)</size><graphicData><texPath>Things/Example</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData><rate>2</rate></ThingDef></Defs>'
+        old = old.replace('</graphicData>', '</graphicData>\n    ')
         put(root, DEF, old)
         base = commit(root, "existing building", DEF)
         new = old.replace('(2,4)', '(4,2)').replace('Graphic_Single', 'Graphic_Multi').replace('(3,3)', '(5.3,5.3)').replace('</graphicData>', '<drawOffsetSouth>(0,0,1)</drawOffsetSouth></graphicData>')
@@ -97,7 +98,7 @@ def t_directional_art_keeps_existing_building():
             (root / path).write_bytes(png)
             paths.append(path)
         candidate = commit(root, "selected facings", DEF, *paths)
-        assert T.path_kind(root, MOD, base, candidate, DEF) == 'art'
+        assert T.path_kind(root, MOD, base, candidate, DEF) == 'visual'
         for path in paths:
             assert T.path_kind(root, MOD, base, candidate, path) == 'art'
         for fault in (new.replace('<rate>2', '<rate>3'), new.replace('(4,2)', '(5,2)'),
@@ -110,6 +111,21 @@ def t_directional_art_keeps_existing_building():
         git(root, 'rm', '--', paths[-1])
         bad = commit(root, 'missing west', DEF)
         refuses(lambda: T.path_kind(root, MOD, base, bad, incomplete[0]), 'outside this mod')
+
+
+def t_art_record_and_foreign_offline_check_travel_with_art():
+    with fixture() as (root, base):
+        record = 'infrastructure/state/art/events/ART_FIXTURE.jsonl'
+        put(root, record, '{"type":"live","mod":"src/RimMandrake/Example"}\n')
+        foreign = 'design/concepts/Other/version/test_table.json'
+        put(root, foreign, {'tests': {'CORD': {'kind': 'offline', 'reads': [DEF], 'file': TEST, 'command': 'python3 ' + TEST}}})
+        candidate = commit(root, 'art record and census', record, foreign)
+        assert T.path_kind(root, MOD, base, candidate, record) == 'art_record'
+        checks = T.matching_other_checks(root, MOD, candidate, [DEF])
+        assert checks['Other::CORD']['file'] == TEST
+        put(root, record, '{"type":"purge","mod":"src/RimMandrake/Other"}\n')
+        bad = commit(root, 'foreign record', record)
+        refuses(lambda: T.path_kind(root, MOD, candidate, bad, record), 'art record')
 
 
 def t_flowworks_source_guard_runs_at_tweak_door():
@@ -804,6 +820,7 @@ def mutants():
 def main():
     tests = (
         t_directional_art_keeps_existing_building,
+        t_art_record_and_foreign_offline_check_travel_with_art,
         t_flowworks_source_guard_runs_at_tweak_door,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
