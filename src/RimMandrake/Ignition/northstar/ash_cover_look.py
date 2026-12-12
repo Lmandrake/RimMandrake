@@ -146,6 +146,35 @@ def collect(s, rd):
     print("SAVED %s at +%d" % (SAVES[2], t), flush=True)
 
 
+def recover(s, after):
+    """Play the recovery on the loaded look and stop paused (for judge_beside.py capture; sc_ash_cover's swept and rained
+    states). sweep: a colonist spawned beside stack A's mound is ordered to sweep it (RM_SweepAsh). rain: vanilla rain at full
+    rate from RM_IgnitionFixture_RainWhole for 4500 ticks (sc_ash's K5 reads at +4500)."""
+    rd = K.Reader(s)
+    rd.origin = (1, 1)   # the stage map's station corner (ORIGIN printed by the run that saved these looks)
+    if after == "rain":
+        s.act.place("RM_IgnitionFixture_RainWhole", rd.at((1, 1)))
+        K.play(s, 4500)
+        print("RAINED 4500", flush=True)
+        return
+    if after != "sweep":
+        raise SystemExit("ASH_COVER_AFTER is sweep or rain, not %r" % (after,))
+    a = rd.at(P.PAY["A"][1])
+    r = s._call("jawa/spawn_pawn", kindDef="Colonist", x=a[0] + 2, z=a[1], faction="player", count=1)
+    made = ((r or {}).get("readBack") or {}).get("made") or []
+    pid = str(made[0]["id"]) if made and made[0].get("id") else None
+    if not pid:
+        raise SystemExit("no sweeper was spawned: %s" % str(r)[:300])
+    pid = pid.split(":", 1)[-1]
+    print("SWEEPER %s at %s" % (pid, (a[0] + 2, a[1])), flush=True)
+    got = s.raw("jawa/ordered_job", pawnId=pid, jobDef="RM_SweepAsh", targetAX=a[0], targetAZ=a[1], waitTicks=0)
+    print("ORDER %s" % str(got)[:300], flush=True)
+    for _ in range(12):
+        K.play(s, 300)
+        job = s.raw("jawa/list_pawns")
+        print("SWEEP +300 %s" % str(job)[:160], flush=True)
+
+
 def main():
     import scene
     game = scene.LAUNCH.get("game") or "Steve1"
@@ -157,8 +186,11 @@ def main():
         if load not in SAVES:
             raise SystemExit("ASH_COVER_LOAD names none of %s" % (SAVES,))
         needs = {"mods": [K.S.MOD] + list(P.NEEDS_MODS), "map": load, "calm": "standard"}
-        with scene.open(game, contract=con, needs=needs):
+        after = os.environ.get("ASH_COVER_AFTER")   # "sweep" or "rain": the recovery the bar asks for, played on the kept look
+        with scene.open(game, contract=con, needs=needs) as s:
             print("LOADED %s" % load, flush=True)
+            if after:
+                recover(s, after)
         return
     needs = {"mods": [K.S.MOD] + list(P.NEEDS_MODS), "map": K.stage_save(game), "calm": "standard"}
     with scene.open(game, contract=con, needs=needs) as s:

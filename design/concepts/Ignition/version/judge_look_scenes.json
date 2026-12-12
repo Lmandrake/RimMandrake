@@ -232,6 +232,12 @@
           1,
           25,
           28
+        ],
+        "pile_a": [
+          3,
+          10,
+          12,
+          10
         ]
       },
       "state_reads": [
@@ -253,6 +259,19 @@
           "state_reads": []
         },
         "later": {
+          "captures": [
+            "ash_cover_station"
+          ],
+          "state_reads": []
+        },
+        "swept": {
+          "captures": [
+            "pile_a",
+            "plume_ground"
+          ],
+          "state_reads": []
+        },
+        "rained": {
           "captures": [
             "ash_cover_station"
           ],
