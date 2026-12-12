@@ -1661,6 +1661,24 @@ def t_bridge_gate_uses_the_kept_world_without_loading_events():
         assert model.bridge_gate(None) is None
 
 
+def t_non_iso_lease_stamp_is_a_collected_schema_refusal():
+    for action in ("take", "renew", "release"):
+        w = model.replay([filed("LEASE_BAD_STAMP_1")])
+        it = w.items["LEASE_BAD_STAMP_1"]
+        it.lease = {"token": "BUILD.abc.1234abcd", "seat": "BUILD", "taken": "2026-12-12T00:00:00Z",
+                    "expires": "2026-12-12T00:30:00Z"}
+        before = dict(it.lease)
+        bad = ev(seat="BUILD", event="lease", id=it.id, action=action, token=it.lease["token"],
+                 expires="2026-12-12T00:30:00Z", ts="not-an-iso-stamp")
+        if action == "release":
+            bad.pop("expires")
+        model._fold([bad], w, False, None, 0)
+        assert len(w.errors) == 1 and "ts" in w.errors[0][2], w.errors
+        assert it.lease == before
+    assert model.lease_status(it, None) == "lapsed"
+    assert model.lease_status(it, model.epoch("2026-12-12T00:01:00Z")) == "live"
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

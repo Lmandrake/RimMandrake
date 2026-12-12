@@ -1296,7 +1296,7 @@ def lease_status(item, now_epoch):
     if ls.get("released"):
         return "released"
     exp = epoch(ls.get("expires"))
-    if exp is not None and exp > now_epoch:
+    if exp is not None and now_epoch is not None and exp > now_epoch:
         return "live"
     return "lapsed"
 
@@ -3197,6 +3197,8 @@ def _apply_lease(ev, item, seat):
     lease is live (the same token re-taking is a renew)."""
     act, tok, ts = ev["action"], ev["token"], ev["ts"]
     at = epoch(ts)
+    if at is None:
+        raise SchemaError("lease %s on %s: ts %r is not an ISO timestamp" % (act, item.id, ts))
     cur = item.lease
     live = cur is not None and lease_status(item, at) == "live"
     if act in ("take", "renew"):
