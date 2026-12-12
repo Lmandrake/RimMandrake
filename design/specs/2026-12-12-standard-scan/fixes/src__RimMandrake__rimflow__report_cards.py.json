@@ -1,0 +1,13 @@
+{
+  "file": "src/RimMandrake/rimflow/report_cards.py",
+  "plan": "Reproduce each finding in scan order, fix after red, land separately, seal one fresh read, and check fix_status.",
+  "findings": {
+    "pipe-off-shadowed-by-owner-hold-design-pass": {
+      "verdict": "fixed",
+      "sha": "dee119951cb0d20ba6fb4cfd3daa35e90923a66b",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_a_design_pass_never_hides_pipe_off",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/93660586f47642cfbf7749111c11782a/evidence.log"
+    }
+  }
+}

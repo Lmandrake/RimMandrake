@@ -1300,6 +1300,20 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_later_card_segments_use_acts_with_empty_refusals():
+    got = []
+    for stage in ("blind_challenge", "in_game", "pre_human"):
+        seg = {"open": [], "stage": stage, "stage_now": stage, "at": NOW, "acts": [NOW + 1]}
+        acted = RC.segment_reading(seg, [], MD.progressed)
+        seg["acts"] = []
+        idle = RC.segment_reading(seg, [], MD.progressed)
+        seg["acts"] = None
+        blind = RC.segment_reading(seg, [], MD.progressed)
+        got.append((stage, acted[0], idle[0], blind[0]))
+    return ok(all(not acted and idle and not blind for _, acted, idle, blind in got),
+              "later-card-segments-use-acts-with-empty-refusals: acting and unreadable reloads continue; idle stops (%s)" % got)
+
+
 def t_a_design_pass_never_hides_pipe_off():
     """Owner and control switches coexist; only the owner's hold permits design work."""
     got = {}
@@ -5708,7 +5722,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,

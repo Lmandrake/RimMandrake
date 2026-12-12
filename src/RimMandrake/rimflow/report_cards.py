@@ -335,10 +335,10 @@ def fast_add_check(root, mod, check):
     return bool(isinstance(row, dict) and row.get("fast_add"))
 
 
-def rehearsal_read(root, mod, plan, check=None):
+def rehearsal_read(root, mod, plan):
     """Current saved range and rehearsal; never infer completeness from a live verdict."""
     import range_live
-    return range_live.read_gate(root, mod, plan, check=check)
+    return range_live.read_gate(root, mod, plan)
 
 
 def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None):
@@ -375,7 +375,7 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
 
 
 def acceptance_gate(root, mod, **kwargs):
-    """Acceptance needs authorized game work and the original saved proof for its check.
+    """Acceptance needs authorized game work plus a current COMPLETE saved range.
 
     live_gate grants permission to rehearse; requiring rehearsal there would
     require a game before authorizing one. Keep the saved-stage proof here and
@@ -385,7 +385,7 @@ def acceptance_gate(root, mod, **kwargs):
     if gate["state"] != GATE_OPEN:
         return gate
     try:
-        rehearsal = rehearsal_read(root, mod, None, check=kwargs.get("check"))
+        rehearsal = rehearsal_read(root, mod, None)
     except Exception as exc:
         rehearsal = {"state": CNL, "why": ["rehearsal unread: %s" % exc]}
     if rehearsal.get("state") == "OK":
@@ -659,7 +659,7 @@ def segment_reading(seg, open_now, progressed):
     if st0 != st1:
         verb = "advanced" if _STAGE_RANK[st1] > _STAGE_RANK[st0] else "changed"
         return False, "stage %s: %s -> %s" % (verb, st0, st1)
-    if fb0 is None and fb1 is None:
+    if st1 == "offline_build" and fb0 is None and fb1 is None:
         w = {"refused": len(before), "ids": before, "fp": seg.get("fp")}
         ok, why = progressed(w, now_open, seg.get("fp_now"))
         return (not ok), why
