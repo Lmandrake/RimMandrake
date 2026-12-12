@@ -208,10 +208,7 @@ def loaded(root, mod, reply, mods_dir=None, config=None, scan=None, expected_gam
     if None in (mods_dir, config):
         m, c, _v = B._paths()
         mods_dir, config = mods_dir or m, config or c
-    am, ids = B.active_mods(config), None
-    if am:
-        here, _absent, bad = B._installed_only(am, mods_dir, scan)
-        ids = here if not bad else None
+    ids = _expected_ids(config,mods_dir,scan)
     homes = B.home_folders(root, mod, mods_dir)
     if homes is not None:
         out = _judge_homes(reply, root, mod, homes, ids, expected_game, mods_dir)
@@ -220,6 +217,21 @@ def loaded(root, mod, reply, mods_dir=None, config=None, scan=None, expected_gam
         out = judge(reply, pid, dlls(folder), dlls(B._mod_src_dir(root, mod)), ids, expected_game, mod if member else None)
     out["mod"] = mod
     return out
+
+
+def _expected_ids(config,mods_dir,scan=None):
+    import build_match as B
+    am,ids = B.active_mods(config),None
+    if am:
+        here,_absent,bad = B._installed_only(am,mods_dir,scan)
+        ids = here if not bad else None
+    return ids
+
+
+def loaded_host(root,pid,reply,deployed_folder,source_folder,*,mods_dir,config,scan=None,expected_game=None):
+    """A complete generated carrier: every host DLL participates in the same native receipt judge."""
+    return judge(reply,pid,dlls(deployed_folder),dlls(source_folder),
+                 _expected_ids(config,mods_dir,scan),expected_game)
 
 
 def _has_project(folder):

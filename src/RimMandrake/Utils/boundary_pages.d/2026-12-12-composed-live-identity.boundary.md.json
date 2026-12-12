@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-composed-live-identity/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_composed_live_identity.py"
+}

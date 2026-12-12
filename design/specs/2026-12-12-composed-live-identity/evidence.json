@@ -1,0 +1,15 @@
+{
+  "kind": "offline_committed_composition",
+  "mod": "LeaningScrub",
+  "judged_commit": "626d68497555426d0cf29f62fc45404892b0d018",
+  "builder": "src/RimMandrake/Utils/biomes_compose.py::build",
+  "carrier": "mandrake.rm.biomes",
+  "target": "RimMandrake.Biomes",
+  "files": 5188,
+  "payload_bytes": 755485237,
+  "dll_files": 35,
+  "elapsed_seconds": 5.800967991992366,
+  "worst": 0,
+  "limit": 0,
+  "live_calls": 0
+}

@@ -5008,7 +5008,7 @@ def _homed_parts(root, mod, commit, homes, shippable):
     return parts
 
 
-def deployed_commit(root, mod, commit, folder, started):
+def deployed_commit(root, mod, commit, folder, started, *, expected_folder=None, payload_holds=None):
     """Read the deploy payload against Git's blob IDs and show it was in place before the game started. folder: the
     mod's deployed folder; for a mod built inside other mods' folders (design/concepts/<Mod>/code_home.json), the list
     of its homes that build_match.home_folders reads, each with its own deployed folder: a whole home is read whole, a
@@ -5018,7 +5018,25 @@ def deployed_commit(root, mod, commit, folder, started):
     import deploy_custom_mods as D
     import rerun_relation as RR
 
-    if RR.code_homes(mod, root):
+    if expected_folder is not None:
+        # A generated carrier is produced by the actual composer from the judged
+        # commit; all its files, including generated metadata, remain required.
+        fmt = _git(root,"rev-parse","--show-object-format")
+        if _is_blind(fmt):
+            raise CouldNotLook(fmt.cause)
+        algorithm = "sha256" if fmt.strip() == b"sha256" else "sha1"
+        expected = {}
+        for rel,path in BM._files(expected_folder):
+            if not D.shippable(rel):
+                continue
+            size = os.path.getsize(path)
+            blob = hashlib.new(algorithm,b"blob %d\0" % size)
+            with open(path,"rb") as source:
+                for chunk in iter(lambda:source.read(65536),b""):
+                    blob.update(chunk)
+            expected[rel] = blob.hexdigest().encode("ascii")
+        parts = [("",folder,expected,lambda rel:True)]
+    elif RR.code_homes(mod, root):
         parts = _homed_parts(root, mod, commit, folder, D.shippable)
     else:
         if not folder:
@@ -5028,7 +5046,7 @@ def deployed_commit(root, mod, commit, folder, started):
     # the deploy keeps every file a DEPLOY_HOLD.txt pattern names out of the game copy (and leaves an old copy as it is):
     # those files are no part of the payload on either side (selftest_judge_deploy_reads_holds.py; GimmeSomeSlack's
     # held northstar/ proof JSONs refused every live look, 2026-12-10)
-    holds = D.load_holds()
+    holds = D.load_holds() if payload_holds is None else payload_holds
 
     def unheld(top, rel):
         return D.hold_for(holds, "%s/%s" % (os.path.basename(os.path.normpath(top)), rel)) is None
@@ -5126,11 +5144,25 @@ class LiveEvidence:
             raise CouldNotLook(str(exc)) from exc
         if len(procs) != 1 or not procs[0]["start"] or procs[0]["pid"] != (receipt.get("loaded") or {}).get("pid"):
             raise CouldNotLook("the game process and the running mod receipt could not be matched")
-        if BM.composed_into(self.root, self.mod):
-            raise CouldNotLook("the live judge has no committed payload comparison for a composed mod")
-        deployed = deployed_commit(self.root, self.mod, self.commit, folder, procs[0]["start"])
-        reading = LB.loaded(self.root, self.mod, receipt, mods_dir=mods, config=config,
-                            expected_game=GN.key(GN.show(self.game)))
+        import committed_compose as CC
+        import deploy_custom_mods as D
+        try:
+            manifest = CC.manifest_for(self.root,self.commit,self.mod)
+            if manifest is not None:
+                folder = BM.deployed_folder(mods,manifest["about"]["packageId"],manifest["target"])
+                if not folder:
+                    raise CouldNotLook("the committed composed carrier is not deployed")
+                with CC.payload(self.root,self.commit,self.mod,D.load_holds(),manifest) as expected:
+                    deployed = deployed_commit(self.root,self.mod,self.commit,folder,procs[0]["start"],
+                                               expected_folder=expected["folder"],payload_holds=expected["holds"])
+                    reading = LB.loaded_host(self.root,expected["pid"],receipt,folder,expected["folder"],
+                                             mods_dir=mods,config=config,expected_game=GN.key(GN.show(self.game)))
+            else:
+                deployed = deployed_commit(self.root,self.mod,self.commit,folder,procs[0]["start"])
+                reading = LB.loaded(self.root,self.mod,receipt,mods_dir=mods,config=config,
+                                    expected_game=GN.key(GN.show(self.game)))
+        except CC.CouldNotCompose as exc:
+            raise CouldNotLook(str(exc)) from exc
         if reading["verdict"] in LB.FAULTS:
             raise Refused("%s. Path to pass: load the judged build on the named game." % "; ".join(reading["why"]))
         if reading["verdict"] not in (LB.MATCH, LB.NO_ASM) or not reading.get("fingerprint"):

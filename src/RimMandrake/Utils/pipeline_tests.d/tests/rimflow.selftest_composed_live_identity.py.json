@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_composed_live_identity.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/committed_compose.py",
+    "src/RimMandrake/rimflow/loaded_build.py",
+    "src/RimMandrake/rimflow/build_match.py",
+    "src/RimMandrake/Utils/biomes_compose.py",
+    "src/RimMandrake/Utils/deploy_custom_mods.py",
+    "src/RimMandrake/Utils/modset_builder.py",
+    "design/specs/2026-12-12-composed-live-identity/boundary.md"
+  ],
+  "_why": "actual committed composer and complete-host loaded/deployed identity; standalone guards retained"
+}
