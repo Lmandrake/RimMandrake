@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":61588,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4060,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=ea0b4cc16667b474f39dc797f7158820b77299e611904bd81f95a51cc779392a -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod ExplosiveKnockback) reducer=1 shards={"BACKFILL":351426,"DISPATCH":61588,"HOLDER.run-1794813483":1382,"HOLDER.run-1794824768":1788,"HOLDER.run-1794830532":2304,"HOLDER.run-1794860741":975,"HOLDER.run-1794865314":728,"HOLDER.run-1794895533":1780,"HOLDER.run-1795435910":630,"HOLDER.run-1795441975":2951,"HOLDER.run-1795448832":5159,"HOLDER.run-1795461416":958,"HOLDER.run-1795464425":3294,"HOLDER.run-1795478277":3184,"HOLDER.run-1795485747":1414,"HOLDER.run-1795487290":2197,"HOLDER.run-1795510833":4164,"HOLDER.run-1795525975":3126,"HOLDER.run-1795538786":1751,"HOLDER.run-1795548573":1024,"HOLDER.run-1795560492":1077,"HOLDER.run-1795660419":2599,"HOLDER.run-1795661891":608,"HOLDER.run-1795667763":2112,"HOLDER.run-1795670288":5015,"HOLDER.run-1795692904":1320,"HOLDER.run-1797058849":4823,"JUDGE.judge-1794890427":18837,"JUDGE.judge-1795437145":6544,"JUDGE.judge-1795662842":7876,"OWNER":1207} body_sha256=b157806fe35fed86d61a5270c00e22f55b2d937cba14e261d00453ffcacc8ba8 -->
 # ExplosiveKnockback — mod ledger packet
-version 0.3.0 · stage in_game · 841 events in 31 shards · reducer 1
-holder lease run-1797058849, token 36, last active 2026-12-12T10:00:42Z
+version 0.3.0 · stage in_game · 842 events in 31 shards · reducer 1
+holder lease run-1797058849, token 36, last active 2026-12-12T10:15:34Z
 holder session be5f754f-6cd8-46c9-8f26-a103aae3f163, context 499805 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1795692904, 2026-11-26T12:08:16Z)
-- done: steward visit 2: no mod-wrong line, no undecided bar; relation over-read fixed d36a6d272c; build match 49 count, 16 to run; advanced --to in_game
-- next: Next visit: rerun the 16 checks that build_match.py check names on the current build, then remake the walk save on it
-- ruled out: 48 of 64 reruns: only sc_settings_sweep reaches SweepLane; the rest came from the relation reading code after Build switch and the Build overload
+## Last checkpoint (HOLDER.run-1797058849, 2026-12-12T10:15:34Z)
+- done: visit 1 (Steve2): 64 of 65 checks PASS, sc_barrage_perf UNMEASURED; 4 repairs shown both ways, looks sealed PASS; walk save EK_V030_VISIT1_WALK_20261212; exit_met false (visit_1/SUMMARY.md)
+- next: sc_barrage_perf on a free Archmagi game; read the walk build on Archmagi; scene ledger counts after RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE
+- ruled out: no mod-wrong line this visit: each non-PASS row was a check, scene or reader fault
 
 ## Open findings (43)
 (claimed fixes, awaiting a judge, on one line each with the oldest 41 open findings, named without their 'finding:': `modledger.py show --mod ExplosiveKnockback finding:<NAME>`)
@@ -247,6 +247,6 @@ spend recorded: USD 178.61, 171672717 tokens
 - claimed fixes in brief: 2 on one line (name and sha), their claim, test and fix by `show`
 - open findings in brief: the oldest 41 on one line, their fix and accept by `modledger.py show --mod ExplosiveKnockback <subject>`
 - his answers and the bars' texts in brief (cut at 160 and 60 chars)
-- the full history: 841 events (views/history.md; never read whole)
+- the full history: 842 events (views/history.md; never read whole)
 
-cursor: t=2026-12-12T10:00:42Z.1797069642551864391 (modledger.py since --mod ExplosiveKnockback t=2026-12-12T10:00:42Z.1797069642551864391 prints what changed after this packet)
+cursor: t=2026-12-12T10:15:34Z.1797070534457335664 (modledger.py since --mod ExplosiveKnockback t=2026-12-12T10:15:34Z.1797070534457335664 prints what changed after this packet)

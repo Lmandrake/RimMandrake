@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "52c53a20b4e55562d710d039b958dafc74eeb9674d44836c940cbe8e539fe975",
+  "body_sha256": "514eeb1a5555a0080ea6e64a643ddb9cd0f341462a53501c0dbf6b72f0e0766e",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -29,7 +29,7 @@
    "HOLDER.run-1795667763": 2112,
    "HOLDER.run-1795670288": 5015,
    "HOLDER.run-1795692904": 1320,
-   "HOLDER.run-1797058849": 4060,
+   "HOLDER.run-1797058849": 4823,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -789,11 +789,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1795692904",
-   "done": "steward visit 2: no mod-wrong line, no undecided bar; relation over-read fixed d36a6d272c; build match 49 count, 16 to run; advanced --to in_game",
-   "next": "Next visit: rerun the 16 checks that build_match.py check names on the current build, then remake the walk save on it",
-   "ruled_out": "48 of 64 reruns: only sc_settings_sweep reaches SweepLane; the rest came from the relation reading code after Build switch and the Build overload",
-   "ts": "2026-11-26T12:08:16Z"
+   "by": "HOLDER.run-1797058849",
+   "done": "visit 1 (Steve2): 64 of 65 checks PASS, sc_barrage_perf UNMEASURED; 4 repairs shown both ways, looks sealed PASS; walk save EK_V030_VISIT1_WALK_20261212; exit_met false (visit_1/SUMMARY.md)",
+   "next": "sc_barrage_perf on a free Archmagi game; read the walk build on Archmagi; scene ledger counts after RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE",
+   "ruled_out": "no mod-wrong line this visit: each non-PASS row was a check, scene or reader fault",
+   "ts": "2026-12-12T10:15:34Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -989,7 +989,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 841,
+  "events": 842,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2628,7 +2628,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-12T10:00:42Z",
+   "last": "2026-12-12T10:15:34Z",
    "lease": "run-1797058849",
    "released": false,
    "token": 36
