@@ -1890,6 +1890,13 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         if cv is not None and job["manual"].get("revisit"):
             # a run that covers a slot IS that slot's run: its model, never a revisit's (job_model), read and launched alike
             job = dict(job, manual={k: v for k, v in job["manual"].items() if k != "revisit"})
+        if cv is not None:
+            # it covers the next scheduled slot, so it IS that run: that slot's own mode and cap (07:30 is the economy
+            # pass), the incidents first, then the slot's full check; never the memory page alone (review g2r2).
+            cm, cc = next((m, c) for hh, m, c in today if hh == cv)
+            job = dict(job, mode=cm, cap=cc, covers=cv, trigger=(job.get("incident") or {}).get("trigger", job["trigger"]) +
+                       "; INCIDENT RUN that also covers the %s slot (%s): do the incidents first, then that slot's full "
+                       "check" % (cv, cm))
         r = (obs.get("codex") or codex_reading)() if cfg.get("runner") == "codex" else reading(
             job_model(cfg, job) if cfg.get("model") else None)
         if r["state"] != "MEASURED" and cfg.get("degraded_reading_ok") is True:
@@ -1913,13 +1920,6 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             rs["codex_stop"] = [job["key"], stop]
             return
         rs.pop("codex_stop", None)
-        if cv is not None:
-            # it covers the next scheduled slot, so it IS that run: that slot's own mode and cap (07:30 is the economy
-            # pass), the incidents first, then the slot's full check; never the memory page alone (review g2r2).
-            cm, cc = next((m, c) for hh, m, c in today if hh == cv)
-            job = dict(job, mode=cm, cap=cc, covers=cv, trigger=(job.get("incident") or {}).get("trigger", job["trigger"]) +
-                       "; INCIDENT RUN that also covers the %s slot (%s): do the incidents first, then that slot's full "
-                       "check" % (cv, cm))
         # advisory (owner 2026-11-02, e7069d65ba): "a token limit for operations must be advisory only. We can't have the
         # system crash because we couldn't afford to watch." No budget or daily cap refuses, delays, skips or shrinks
         # this role's run; overspend raises an immediate alarm instead (overspend_alarm)

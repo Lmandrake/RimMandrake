@@ -770,7 +770,23 @@ def test_failed_result_keeps_stderr_excerpt():
         check(RL.read_result(run) == {"result": "ok"}, "a valid result never needs stderr")
 
 
-TESTS = (test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_covering_run_reads_covered_mode_model():
+    from unittest.mock import patch
+    actual, models = RL.ops_reading, []
+    def reading(*a, **kw):
+        if kw.get("model"):
+            models.append(kw["model"])
+        return actual(*a, **kw)
+    with patch.object(RL, "ops_reading", reading), patch.object(RL, "alarm_switch_holds", return_value={}):
+        rs, acts = scan_alarm_case(covered=True,
+                                  role_extra={"model_by_mode": {"run": "opus", "economy": "sonnet"}})
+    launches = [a for a in acts if a["do"] == "role_launch"]
+    check(models == ["sonnet"], "a covering economy run reads its economy model's meter (observed %r)" % models)
+    check(len(launches) == 1 and launches[0]["mode"] == "economy" and launches[0]["budget"] == 100000,
+          "the covering run still launches with the slot's economy mode and cap")
+
+
+TESTS = (test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
