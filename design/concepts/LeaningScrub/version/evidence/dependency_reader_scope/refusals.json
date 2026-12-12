@@ -1,0 +1,45 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "published_source": "4aaf165c2856453c010d2fc43874db02f85786f6",
+  "changed_dependency_paths": [
+    "src/RimMandrake/EnvironmentalHazards/Source/BiomeGlowPatches.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/CompContactVenom.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/MapComponent_ContactVenom.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_BodySizeBarrierPatches.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_EnvironmentalHazards.csproj",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_EnvironmentalHazardsMod.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_BodySizeBarrier.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_RouteCellFilters.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_RuntimeEvidenceExports.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessMovement.cs",
+    "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessSettings.cs",
+    "src/RimMandrake/RimProperty/Source/PerceptionUtility.cs",
+    "src/RimMandrake/RimProperty/Source/RM_Property.csproj",
+    "src/RimMandrake/RimProperty/Source/RM_PropertyEvidenceObservation.cs"
+  ],
+  "launch": {
+    "unit": "rm-codex-job-5303f4f700834e13824cc6f4aef78fb3",
+    "found": true,
+    "mods": [],
+    "valid_order": false,
+    "ordered_fix": null
+  },
+  "default_refusal": "COULD NOT LOOK: neither reader could look -- Codex: NOT ADVANCING: EnvironmentalHazards, RimProperty is not on the advancing list (mod_pipeline.advancing: Ignition, Graffiti, FlowWorks, WreckedMachines, DirectSun, ColdStorage, MachineLooks, UtilityCreatures, ExplosiveKnockback, GimmeSomeSlack, Pyrelands, LeaningScrub), so its game work does not start (his ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance; art, design text and pipeline work pass). To add it: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor); Gemini: NOT ADVANCING: EnvironmentalHazards, RimProperty is not on the advancing list (mod_pipeline.advancing: Ignition, Graffiti, FlowWorks, WreckedMachines, DirectSun, ColdStorage, MachineLooks, UtilityCreatures, ExplosiveKnockback, GimmeSomeSlack, Pyrelands, LeaningScrub), so its game work does not start (his ruling of 9:28 AM PST 2026-12-02: only the mods on that list advance; art, design text and pipeline work pass). To add it: ./pipe set mod_pipeline.advancing '[...]' --why \"...\" (the owner or the Conductor)\n",
+  "hand_order_refusal": "COULD NOT LOOK: an ordered fix is the Conductor window's or the owner's: rm-codex-job-5303f4f700834e13824cc6f4aef78fb3 gives none here; the order travels with the launch: detached_helper.py launch --ordered-fix \"<why>\" (the Conductor window or the owner)\n",
+  "tried": [
+    "actual fresh_reader read without override: NOT ADVANCING before inspection",
+    "same actual owner whole-item reason through --ordered: launched run cannot give an order",
+    "read control.gate_order and current admitted spec: no ordered_fix and no dependency scope"
+  ],
+  "needed": "Conductor principal admits a Codex independent fresh reader with an ordered_fix covering EnvironmentalHazards and RimProperty, for the actual published dependency paths; no version advance, game or mod-list change is requested",
+  "independence": "The builder must not certify its own changed code; no fresh reader has inspected these dependency paths in this run.",
+  "not_done": [
+    "no identity or environment override",
+    "no change to advancing list or holds",
+    "no fabrication of a sealed read"
+  ]
+}
