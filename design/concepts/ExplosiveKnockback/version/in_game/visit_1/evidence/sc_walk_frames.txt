@@ -1,0 +1,20 @@
+ROW                          STATUS     DETAIL
+W_PRECONDITIONS              PASS       small list, 27 active mods, storeroom stocked (frame arms only)
+FRAME_BUDGET                 PASS       -4.1% over mod off; on p99 28.1 ms (486 rows, 13 in the air), mod off p99 29.3 ms (529 rows), PASS at most +10%; on: 21 arm(s), p99s [37.4, 28.1, 28.2, 27.0, 33.3, 25.0, 27.6, 27.3, 27.6, 28.8, 26.9, 29.1, 28.6, 30.3, 28.3, 26.9, 28.1, 27.8, 75.9, 27.3, 29.5]: FRAME frames=739 probeRows=739 paused=67 wall=12.45s worstMs=51.6 meanMs=16.9 maxInAir=14 window=0.5-10s windowRows=526 windowP99Ms=37.4 pa
+evidence: D:\ClaudeWork\rimmandrake\ek_proof\walk_storeroom_raid_20261212T004828.json   throwaway saves: ['EK_WALK_RAID_BASE_20261212T004828']
+[bridge split] 689.5 s wall: load 2.6 / ticks 0.0 / reads 14.8 / other 12.2 / outside calls 659.9 s
+[bridge split] WARN 235 calls of rimworld/get_ui_state (9.5 s): batch them
+[bridge split] WARN 166 calls of rimworld/set_time_speed (2.3 s): batch them
+[bridge split] WARN 158 calls of jawa/time_clock (1.8 s): batch them
+[bridge split] WARN 151 calls of jawa/static_call (2.4 s): batch them
+[bridge split] WARN 126 calls of jawa/explosion_at (2.5 s): batch them
+[bridge split] WARN 108 calls of jawa/mod_settings_field (3.2 s): batch them
+[bridge split] WARN 69 calls of rimworld/get_game_info (5.3 s): batch them
+build Wall:96,37;Wall:96,38;Wall:96,39;Wall:96,40;Wall:96,41;Wall:96,42;Wall {'placed': 23, 'survived': 23, 'error': None}
+build LWM_WeaponsLocker:98,40 {'placed': 1, 'survived': 1, 'error': None}
+build ShelfSmall:98,42;Shelf:101,42 {'placed': 2, 'survived': 2, 'error': None}
+build RM_PitCover_WovenScrap:102,36 {'placed': 1, 'survived': 1, 'error': None}
+goods read back: [('Cloth', 101, 42), ('MedicineIndustrial', 101, 42), ('Silver', 102, 42), ('ComponentIndustrial', 102, 42), ('Beer', 98, 42), ('Chocolate', 98, 42), ('Gun_Autopistol', 98, 40), ('Gun_Revolver', 98, 40), ('Steel', 101, 41), ('WoodLog', 99, 41), ('Cloth', 102, 39)]
+pawns: [('Human82311', 101, 40), ('Human82314', 100, 39), ('Human82317', 98, 38), ('Human82320', 103, 43), ('Human82323', 102, 36)]
+STAGED EK_WALK_SMALL_COLONY_20261212T0048   --storeroom 97,37,7,7 --cover 102,36 --gas 100,41 --save EK_WALK_SMALL_COLONY_20261212T0048
+[bridge split] 3.4 s wall: load 1.0 / ticks 0.2 / reads 0.4 / other 0.6 / outside calls 1.3 s

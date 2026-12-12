@@ -1,0 +1,1 @@
+screenshot_cell_rect on a 1024x720 game window (SteveDesktop Steve2) crops the wrong part of the frame and repeats one crop byte-identical; use jump_camera_to_cell + take_screenshot full frames there (EK 0.3.0 visit 1, 2026-12-12)
