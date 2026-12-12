@@ -3,11 +3,26 @@
 // its call sites by source checks below.
 using System;
 using System.IO;
+using System.Text.RegularExpressions;
 
 namespace RimMandrake.FlowWorks.SelfTest
 {
     internal static class PocketGridChecks
     {
+        private static bool PausedUpdateEveryFrame(string source)
+        {
+            string code = Regex.Replace(source, @"/\*[\s\S]*?\*/|//[^\r\n]*", "");
+            string body = DrawbridgeChecks.Body(code, "public override void MapComponentUpdate()");
+            foreach (Match hit in Regex.Matches(body, @"(?:[;{}])\s*(RM_PocketGrid\.UpdatePaused\(map, this\);)"))
+            {
+                int depth = 0;
+                for (int i = 0; i < hit.Groups[1].Index; i++)
+                    if (body[i] == '{') depth++; else if (body[i] == '}') depth--;
+                if (depth == 1) return true;
+            }
+            return false;
+        }
+
         private static void Assert(bool ok, string msg)
         {
             if (!ok) throw new Exception(msg);
@@ -254,8 +269,11 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "paused with the clock stopped: a stale grid rebuilt at once; a stepped or idle frame stays throttled (WALL_REACH_TUNE_REBUILDS_TENFOLD)");
                 RiverSwitchFlipChecks.Has(grid, @"if \(!paused && now - builtTick < RebuildMinTicks\) \{ return; \}", "the throttle applies only while time runs");
                 RiverSwitchFlipChecks.Has(grid, @"if \(builtGeneration == eng\.ClimbGeneration && builtSalt == settingsSalt\) \{ return; \}", "and only a stale grid is rebuilt");
-                RiverSwitchFlipChecks.Has(Src("RM_MapComponent_Excavation.cs"),
-                    @"public override void MapComponentUpdate\(\) \{ base\.MapComponentUpdate\(\); // [^\n]*?RM_PocketGrid\.UpdatePaused\(map, this\); \}", "the excavation component calls it every frame");
+                string update = File.ReadAllText(RiverSwitchFlipChecks.SrcPath("RM_MapComponent_Excavation.cs"));
+                Assert(PausedUpdateEveryFrame(update), "the excavation component calls the paused update unconditionally every frame");
+                Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "")), "can-fail: missing paused call");
+                Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "if (Find.TickManager.Paused) { RM_PocketGrid.UpdatePaused(map, this); }")), "can-fail: a guarded paused call");
+                Assert(!PausedUpdateEveryFrame(update.Replace("RM_PocketGrid.UpdatePaused(map, this);", "if (Find.TickManager.Paused) RM_PocketGrid.UpdatePaused(map, this);")), "can-fail: an unbraced guarded paused call");
             });
 
             Case("Pocket_wiring_pinned_at_call_sites", () =>

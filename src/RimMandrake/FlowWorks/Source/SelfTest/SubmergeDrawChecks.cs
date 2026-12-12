@@ -21,6 +21,13 @@ namespace RimMandrake.FlowWorks.SelfTest
 
 		private const float Water = 0.45f;
 
+        private static bool NorthFaceWiring(string surface, string walls) =>
+            surface.Contains("RM_UnderLiquid.NorthFaceAt(")
+            && walls.Contains("float nd = RM_UnderLiquid.Exposed(d, north, lv);")
+            && walls.Contains("RM_PitReliefMath.PlanStep(d, north, south, west, east, nw, ne, lv)")
+            && walls.Contains("float h = relief ? sp.T : RM_UnderLiquid.NorthFace(nd);");
+
+
 		public static void Run(Action<string, Action> Case)
 		{
 			Case("Submerge_one_law_seen_through_liquid", () =>
@@ -119,8 +126,24 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Assert(walls.Contains("RM_UnderLiquid.Seen(") && walls.Contains("RM_WaterLookDraw.LookFlag") && !walls.Contains("FillAt("),
 					"can-fail: walls: the one law, re-meshed on a level move, no whole-notch fill");
 				Assert(!walls.Contains("LookFor(") , "can-fail: see-through does not hang on a look the vanilla rungs lack");
-				Assert(surface.Contains("RM_UnderLiquid.NorthFaceAt(") && walls.Contains("RM_UnderLiquid.NorthFaceAt(d, north, lv)"),
+				Assert(NorthFaceWiring(surface, walls),
 					"can-fail: the surface overlay stops at the same face line as the walls (NorthFaceAt, the stepped rule's face)");
+                Assert(!NorthFaceWiring(surface, walls.Replace("RM_UnderLiquid.Exposed(d, north, lv)", "RM_UnderLiquid.Exposed(d, west, lv)")), "can-fail: wrong neighbouring depth");
+                Assert(!NorthFaceWiring(surface, walls.Replace("RM_UnderLiquid.NorthFace(nd)", "RM_UnderLiquid.NorthFace(wd)")), "can-fail: wrong exposed drop");
+                Assert(!NorthFaceWiring(surface, walls.Replace("east, nw, ne, lv)", "east, nw, ne, 0f)")), "can-fail: relief ignores the liquid level");
+                bool previousRelief = RM_UnderLiquid.Relief;
+                try
+                {
+                    RM_UnderLiquid.Relief = true;
+                    foreach (int depth in new[] { 1, 2, 4, 8, RM_DigDepthMath.MaxDigCeiling })
+                    for (int north = 0; north <= depth + 1; north++)
+                    foreach (float level in new[] { 0f, .25f, .5f, 1f, depth - .25f, (float)depth, depth + .25f })
+                    {
+                        var plan = RM_PitReliefMath.PlanStep(depth, north, depth, depth, depth, depth, depth, level);
+                        Assert(Near(plan.T, RM_UnderLiquid.NorthFaceAt(depth, north, level)), "stepped wall and overlay use the same face law");
+                    }
+                }
+                finally { RM_UnderLiquid.Relief = previousRelief; }
 				int depthCheck = eng.IndexOf("a lake square is RM_LiquidStock.StagePond's", StringComparison.Ordinal);
 				int hook = eng.IndexOf("RM_SubmergeDraw.FillPictured(", StringComparison.Ordinal);
 				Assert(depthCheck > 0 && hook > depthCheck && hook - depthCheck < 400, "can-fail: the fill picture-writer re-meshes a noted cell");
