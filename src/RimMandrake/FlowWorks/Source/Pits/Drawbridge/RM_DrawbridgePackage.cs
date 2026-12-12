@@ -192,8 +192,8 @@ namespace RimMandrake.FlowWorks.Pits
 			Command_Action cmd = new Command_Action
 			{
 				defaultLabel = "Place winch house",
-				defaultDesc = "This leaf has no winch house. Plan one on its hinge bank, beside the anchor it swings on"
-					+ (RM_DrawbridgeMath.IsPowered(r.tier) ? " (it needs power)." : "."),
+				defaultDesc = "This leaf has no winch house. Plan one on its hinge bank, beside the anchor it swings on. With power it moves "
+					+ "the leaf by itself; without, a colonist turns it.",
 				icon = d.uiIcon,
 				action = () =>
 				{

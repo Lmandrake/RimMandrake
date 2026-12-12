@@ -18,7 +18,7 @@ OPEN_H = 0.86       # the doorway's clear height up the screen
 LINTEL_T = 0.30     # the lintel's drawn depth below the post caps
 SHEAVE_Z = 1.10     # a sheave's height up the screen
 EYE_BACK = 0.0      # a hauling line ties to the drawn tip edge itself
-MOOR_U = 0.26       # the mooring posts' distance past the tip
+MOOR_U = 0.26       # the hitch's length on screen: the peg's ring lies this far past the lowered tip's eye
 DRUM_Z = 0.10       # the rope leaves the winch this far above its square's centre
 HITCH_DEG = 3.0
 HOLD = {"N": 85.0, "S": 55.0, "E": 75.0, "W": 75.0}
@@ -57,8 +57,20 @@ def near_line(d, w, L, sgn, deg, winch_sgn, drum):
     return p + [drum]
 
 
-def moor(d, w, L, sgn):
-    return xy(d, L + MOOR_U, sgn * (w / 2 - 0.1))
+def ring(d, w, L, sgn):
+    """the far peg's ring (his walk of 2026-12-12: no bend at the peg): straight on from the line's pulley through the lowered
+    tip's eye, MOOR_U past the eye (DrawbridgeFrameMath.Ring)"""
+    e, p = eye(d, w, L, sgn, 0), sheave(d, w, sgn)
+    dx, dz = e[0] - p[0], e[1] - p[1]
+    n = math.hypot(dx, dz)
+    if n < 1e-9:
+        return xy(d, L + MOOR_U, sgn * w / 2)
+    return (e[0] + dx / n * MOOR_U, e[1] + dz / n * MOOR_U)
+
+
+def peg_foot(r, ring_up):
+    """the peg stands under its ring; ring_up: how far up its picture the ring is (FrameArt.RingUp)"""
+    return (r[0], r[1] - ring_up)
 
 
 def hitch(d, w, L, sgn, deg):
@@ -66,8 +78,7 @@ def hitch(d, w, L, sgn, deg):
     k = 1 - deg / HITCH_DEG
     if k <= 0:
         return None
-    a = moor(d, w, L, sgn)
-    a = (a[0], a[1] + 0.12)
+    a = ring(d, w, L, sgn)
     b = eye(d, w, L, sgn, deg)
     return [a, (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)]
 
@@ -167,9 +178,9 @@ def sheet(out, mats=("Timber", "Steel")):
         cv.rect(x0 - .03, z0 - .03, x1 + .03, z1 + .03, (20, 18, 16, 255))
         cv.quad(foot, (60, 120, 190, 190), [(x0, z1), (x1, z1), (x1, z0), (x0, z0)], .55)
         mt, mb, mw, mh = (tex(S + "RM_SuspensionAnchor_Timber_north"), (54, 104, 108, 190), .21, .335) if m == "Timber" else (tex(S + "RM_SuspensionAnchor_Steel"), (42, 134, 100, 242), .225, .42)
-        for s in sorted((-1, 1), key=lambda s: -moor(d, w, L, s)[1]):
-            c = O(moor(d, w, L, s))
-            cv.plane(mt, mb, c[0], c[1] + mh / 2 - .1, mw, mh)
+        for s in sorted((-1, 1), key=lambda s: -ring(d, w, L, s)[1]):
+            c = O(peg_foot(ring(d, w, L, s), mh * (0.35 if m == "Timber" else 0.80)))
+            cv.plane(mt, mb, c[0], c[1] + mh / 2, mw, mh)
         # winch beside the hinge anchor, lane = w
         wc = O(xy(d, -.5, w / 2 + .5))
         wf = {"N": "south", "S": "north", "E": "east", "W": "east"}[d]

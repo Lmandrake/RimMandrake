@@ -258,13 +258,13 @@ def faults(w, proof, ox, oz, need, fails):
     info = w.call("jawa/inspect_string", rect="%d,%d,%d,%d" % (X, Z - 1, 1, 3), limit=20) or {}
     texts = ["\n".join(map(str, i.get("inspect") or [])) if isinstance(i.get("inspect"), list) else str(i.get("inspect") or "")
              for i in info.get("things") or []]
-    hit = [s for s in texts if "Raise ordered" in s]
+    hit = [s for s in texts if "Raising" in s]
     line = w.call("jawa/static_call", type="RimMandrake.FlowWorks.Pits.RM_DrawbridgeProofs", method="ProofOrderLine", args="%d,%d" % (X + 1, Z)) or {}
     txt = str(line.get("result") or line)
-    res["ORDER_SHOWS"] = (need("Raise ordered" in txt, "the readout names the order", txt), txt, hit[:1])
+    res["ORDER_SHOWS"] = (need(txt.split(" | ")[0].find("Raising") >= 0, "the readout names the move (one order: Raising N%)", txt), txt, hit[:1])
     w.call("rimworld/step_game_ticks", ticks=60, pauseFirst=True, timeoutMs=60000)
     txt = str((w.call("jawa/static_call", type="RimMandrake.FlowWorks.Pits.RM_DrawbridgeProofs", method="ProofOrderLine", args="%d,%d" % (X + 1, Z)) or {}).get("result"))
-    res["ORDER_NAMES_WORKER"] = (need("winch" in txt, "the readout names its worker", txt), txt)
+    res["ORDER_NAMES_WORKER"] = (need("winch" in txt.split(" | ")[0], "the readout names its worker (the status, not the power line)", txt), txt)
     for k, v in res.items():
         print("%-22s %s %s" % (k, "PASS" if v[0] else "FAIL", v[1:]))
     return 1 if fails else 0

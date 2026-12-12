@@ -245,7 +245,7 @@
         "inv_doors",
         "drawbridge_clean_shores_and_looks"
       ],
-      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands.",
+      "look": "A 4 m moat with 2 m of water, a raised timber drawbridge across it, a colonist swimming, and at its south end a shut sluice gate into a dry 8 m drain pit. Select the sluice gate at the south end, open it, and unpause: the moat drains and she stands. Then click the drawbridge's deck: one button, Lower (Raise when it is down), a Hold toggle and the Railings switch; Lower it and click again while it moves: it turns back.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
     },
     {
@@ -641,7 +641,7 @@
       "bars": [
         "drawbridge_clean_shores_and_looks"
       ],
-      "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor.",
+      "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor. Each deck carries its railing; each line runs from the winch's drum over its pulley to the tip, and lowered straight on to its peg's ring with no bend. Click any deck, frame or winch: one Raise button (Lower when raised), and Hold freezes it where it is. A winch with power moves its bridge by itself; with none, a colonist goes to the winch.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
     },
     {

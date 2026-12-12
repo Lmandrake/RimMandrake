@@ -53,6 +53,18 @@ namespace RimMandrake.FlowWorks.SelfTest
             return null;
         }
 
+        private static double Dist(DrawbridgeFrameMath.P a, DrawbridgeFrameMath.P b) => Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Z - b.Z) * (a.Z - b.Z));
+
+        /// <summary>The bend at m of the run a, m, b in degrees (0: straight on).</summary>
+        private static double Bend(DrawbridgeFrameMath.P a, DrawbridgeFrameMath.P m, DrawbridgeFrameMath.P b)
+        {
+            double ux = m.X - a.X, uz = m.Z - a.Z, vx = b.X - m.X, vz = b.Z - m.Z;
+            double nu = Math.Sqrt(ux * ux + uz * uz), nv = Math.Sqrt(vx * vx + vz * vz);
+            if (nu < 1e-12 || nv < 1e-12) return 0;
+            double c = Math.Max(-1, Math.Min(1, (ux * vx + uz * vz) / (nu * nv)));
+            return Math.Acos(c) * 180 / Math.PI;
+        }
+
         public static void Run(Action<string, Action> Case)
         {
             // ISLAND_RAIDERS_NEVER_CROSS_LOWERED_LEAF (test pilot 2026-11-21): grenadiers sent at a winch by
@@ -83,8 +95,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "can-fail: rope and heavy are not (answer 8)");
                 Assert(RM_DrawbridgeMath.DefaultMaxLeaf(SuspensionTier.Timber) == 4 && RM_DrawbridgeMath.DefaultMaxLeaf(SuspensionTier.Steel) == 8
                     && RM_DrawbridgeMath.DefaultMaxLeaf(SuspensionTier.Rope) == 0, "leaf length by material: timber 4, steel 8");
-                Assert(!RM_DrawbridgeMath.IsPowered(SuspensionTier.Timber) && RM_DrawbridgeMath.IsPowered(SuspensionTier.Steel),
-                    "timber is hand-winched, steel powered");
+                Assert(!RM_DrawbridgeMath.IsSteel(SuspensionTier.Timber) && RM_DrawbridgeMath.IsSteel(SuspensionTier.Steel),
+                    "timber ropes, steel cables (material only: power is the winch's, his walk of 2026-12-12)");
             });
 
             Case("Drawbridge_P1_one_leaf_on_the_colony_bank_never_two", () =>
@@ -122,7 +134,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     && RM_DrawbridgeMath.Step(3, false, full, 5) == 0, "steps clamp");
                 Assert(RM_DrawbridgeMath.AtTarget(0, false, full) && !RM_DrawbridgeMath.AtTarget(0, true, full), "at target");
                 Assert(RM_DrawbridgeMath.StateLine(0, false, full, false) == "lowered" && RM_DrawbridgeMath.StateLine(full, true, full, false) == "raised"
-                    && RM_DrawbridgeMath.StateLine(full / 2, true, full, true) == "raising 50% (stopped)", "readout");
+                    && RM_DrawbridgeMath.StateLine(full / 2, true, full, true) == "raising 50% (held)", "readout");
             });
 
             Case("Drawbridge_P2_tip_order_nearest_hinge_then_cell", () =>
@@ -202,21 +214,55 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "the driver re-checks the side when the colonist arrives (the order commits there)");
             });
 
-            Case("Drawbridge_P3_drive_timber_hands_steel_power_freezes", () =>
+            // His walk of 2026-12-12: "If ANY of the winches are powered, the bridge can open/close itself on command without a worker.
+            // If it has no power, then clicking it creates a worker job to do so." The same for every material and look.
+            Case("Drawbridge_P3_drive_any_winch_powered_moves_itself_else_hands", () =>
             {
-                Assert(RM_DrawbridgeMath.DriveMoves(SuspensionTier.Timber, true, false, true) && !RM_DrawbridgeMath.DriveMoves(SuspensionTier.Timber, true, true, false),
-                    "can-fail: timber moves only while a colonist turns the winch");
-                Assert(RM_DrawbridgeMath.DriveMoves(SuspensionTier.Steel, true, true, false) && !RM_DrawbridgeMath.DriveMoves(SuspensionTier.Steel, true, false, true),
-                    "can-fail: steel moves on power, never by hand (no hand fallback)");
-                Assert(!RM_DrawbridgeMath.DriveMoves(SuspensionTier.Timber, false, true, true), "no winch house: nothing moves it");
-                Assert(RM_DrawbridgeMath.FrozenFor(SuspensionTier.Steel, true, false) && !RM_DrawbridgeMath.FrozenFor(SuspensionTier.Steel, true, true)
-                    && !RM_DrawbridgeMath.FrozenFor(SuspensionTier.Timber, true, false), "steel without power freezes (STEEL_UNPOWERED_FREEZES)");
+                Assert(RM_DrawbridgeMath.DriveMoves(false, true, true, false), "can-fail: a powered winch moves the leaf with nobody at it");
+                Assert(!RM_DrawbridgeMath.DriveMoves(false, true, false, false) && RM_DrawbridgeMath.DriveMoves(false, true, false, true),
+                    "can-fail: with no power it moves only while a colonist works the winch");
+                Assert(!RM_DrawbridgeMath.DriveMoves(false, false, true, true), "no winch house: nothing moves it");
+                Assert(!RM_DrawbridgeMath.DriveMoves(true, true, true, true), "can-fail: held, nothing moves it, powered or worked");
+                Assert(RM_DrawbridgeMath.NeedsWorker(false, true, false, false) && !RM_DrawbridgeMath.NeedsWorker(false, true, true, false)
+                    && !RM_DrawbridgeMath.NeedsWorker(false, true, false, true) && !RM_DrawbridgeMath.NeedsWorker(true, true, false, false),
+                    "a worker job only with no power, short of target, not held");
+                Assert(RM_DrawbridgeMath.MovesByItself(true, true) && !RM_DrawbridgeMath.MovesByItself(true, false) && !RM_DrawbridgeMath.MovesByItself(false, true), "moves by itself");
+                Assert(RM_DrawbridgeMath.PowerLine(true, true) == "Moves by itself: a winch has power"
+                    && RM_DrawbridgeMath.PowerLine(true, false) == "Needs a worker at the winch: no winch has power", "the inspect text (the brief's words)");
+                // travel: powered about 2 s a leaf, by hand about 4 s a square, the same for timber and steel
+                Assert(RM_DrawbridgeMath.TravelTicks(true, 4, 1, 1f) == RM_DrawbridgeMath.PoweredTicksPerLeaf
+                    && RM_DrawbridgeMath.TravelTicks(false, 4, 1, 1f) == 4 * RM_DrawbridgeMath.HandTicksPerSquare, "travel by power and by hand");
+                const int TickInterval = 5;   // RM_Drawbridges.TickInterval (game side; pinned below)
+                foreach (SuspensionTier t in new[] { SuspensionTier.Timber, SuspensionTier.Steel })
+                {
+                    for (int len = 1; len <= 8; len++)
+                    {
+                        foreach (bool pow in new[] { true, false })
+                        {
+                            int full = RM_DrawbridgeMath.FullTicks(t, len, 2, 1f), travel = RM_DrawbridgeMath.TravelTicks(pow, len, 2, 1f);
+                            long sum = 0;
+                            int steps = travel / TickInterval;
+                            for (long i = 0; i < steps; i++) sum += RM_DrawbridgeMath.StepUnits(full, travel, TickInterval, i);
+                            Assert(Math.Abs(sum - full) <= full * TickInterval / (double)travel + 1,
+                                "can-fail: " + t + " L" + len + (pow ? " powered" : " by hand") + " crosses its whole travel in its travel time (" + sum + " of " + full + ")");
+                        }
+                    }
+                }
+                Assert(RM_DrawbridgeMath.StepUnits(960, 0, 4, 1) == 0 && RM_DrawbridgeMath.StepUnits(960, 120, 4, -1) == 0, "bad input moves nothing");
                 string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
                 string tick = Body(db, "public static void Tick(RM_MapComponent_SuspensionBridges comp, int now)");
-                int frz = tick.IndexOf("l.frozen = RM_DrawbridgeMath.FrozenFor(");
-                Assert(frz >= 0 && frz < tick.IndexOf("RM_DrawbridgeMath.Step(") && tick.Contains("if (l.frozen ||"),
-                    "a frozen leaf holds where it is");
-                Assert(tick.Contains("now <= l.workedUntilTick"), "the hand winch moves only while worked");
+                Assert(db.Contains("public const int TickInterval = 5;"), "the drive's step, as summed above");
+                Assert(tick.Contains("AnyWinchPowered(r)") && !tick.Contains("IsSteel") && !tick.Contains("r.tier"),
+                    "can-fail: the drive reads any winch's power, never the material");
+                Assert(tick.Contains("RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, now <= l.workedUntilTick)"), "the hand winch moves only while worked");
+                Assert(Body(db, "public static bool AnyWinchPowered(SuspensionBridgeRecord r)").Contains("any |= w.Powered;"), "any winch of the bridge");
+                string ctl = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
+                Assert(Body(ctl, "public static bool NeedsHands(").Contains("RM_DrawbridgeMath.NeedsWorker(l.held, RM_Drawbridges.HasWinch(l), RM_Drawbridges.AnyWinchPowered(r)"),
+                    "can-fail: the work giver offers the job only by the same rule");
+                string xml = File.ReadAllText(Path.Combine(Path.GetDirectoryName(RiverSwitchFlipChecks.SrcPath("RM_SpanMath.cs")), "..", "Defs", "Pits", "ThingDefs", "RM_Drawbridge.xml"));
+                int timber = xml.IndexOf("<defName>RM_DrawbridgeWinch_Timber</defName>"), steel = xml.IndexOf("<defName>RM_DrawbridgeWinch_Steel</defName>");
+                string timberDef = timber < 0 ? "" : xml.Substring(timber, (steel > timber ? steel : xml.Length) - timber);
+                Assert(timberDef.Contains("CompProperties_Power") && timberDef.Contains("CompPowerTrader"), "can-fail: the timber winch takes power too");
             });
 
             Case("Drawbridge_P3_winch_lost_crashes_down_and_hits", () =>
@@ -580,52 +626,246 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "a raised leaf's railing does not hang in the gap");
             });
 
+            // His walk of 2026-12-12: "Weird cable attachment angles when the bridge is down to the grounding pegs"; "More thought
+            // needs to be given to where the drawn rope or cables or chains actually connect to the winch." Swept over every winch
+            // picture a drawbridge can draw, every direction, both hinge ends, widths 1-4, lengths 1-8, both winch sides, both line
+            // sides, lowered, part way and at the hold.
+            Case("Drawbridge_Ends_drum_pulley_ring_every_look_facing_and_state", () =>
+            {
+                var pictures = new[] { "Timber", "Timber_Scrapper", "Steel", "Steel_Futuristic", "Steel_Industrial", "Steel_Modern" };
+                double worstBend = 0, oldBend = 0;
+                int n = 0;
+                foreach (string pic in pictures)
+                {
+                    foreach (int[] d in new[] { new[] { 0, 1 }, new[] { 0, -1 }, new[] { 1, 0 }, new[] { -1, 0 } })
+                    {
+                        int fx = d[0], fz = d[1], rot = fz == 1 ? 0 : fx == 1 ? 1 : fz == -1 ? 2 : 3;
+                        Assert(DrawbridgeWinchDrums.TryGet(pic, rot, out DrawbridgeWinchDrums.Drum drum, out bool flip), "a measured drum: " + pic + " rot " + rot);
+                        Assert(flip == (rot == 3), "west is east mirrored");
+                        foreach (int turn in new[] { -1, 1 })
+                        {
+                            int sx = turn * fz, sz = -turn * fx;
+                            double hold = DrawbridgeLeafPose.HoldDegrees(fx, fz);
+                            for (int w = 1; w <= 4; w++)
+                            {
+                                for (int len = 1; len <= 8; len++)
+                                {
+                                    foreach (int ws in new[] { -1, 1 })
+                                    {
+                                        DrawbridgeFrameMath.P centre = DrawbridgeFrameMath.At(fx, fz, sx, sz, -0.5, ws * (w / 2.0 + 0.5), 0);
+                                        DrawbridgeFrameMath.P pulley = DrawbridgeFrameMath.Sheave(fx, fz, sx, sz, w, ws);
+                                        DrawbridgeFrameMath.P a = DrawbridgeWinchDrums.Anchor(drum, flip, centre, pulley);
+                                        DrawbridgeFrameMath.P c = DrawbridgeWinchDrums.Centre(drum, flip, centre);
+                                        double r = drum.R * DrawbridgeWinchDrums.DrawSize;
+                                        Assert(Math.Abs(Dist(a, c) - r) < 1e-6, "can-fail: the line meets the drum's rim, not the winch's middle (" + pic + ")");
+                                        if (drum.EndOn && Dist(pulley, c) > r)
+                                        {
+                                            double dot = (a.X - c.X) * (pulley.X - a.X) + (a.Z - c.Z) * (pulley.Z - a.Z);
+                                            Assert(Math.Abs(dot) < 1e-6, "an end-on drum lets the line go along its own direction (tangent): " + pic + " rot " + rot);
+                                            Assert(a.Z >= c.Z - 1e-6 || pulley.Z < c.Z, "it leaves over the top");
+                                        }
+                                        else
+                                        {
+                                            Assert(Math.Abs(a.X - c.X) < 1e-9 && a.Z > c.Z, "a drum seen across its axis gives the line its top");
+                                        }
+                                        foreach (double deg in new[] { 0.0, hold / 2, hold })
+                                        {
+                                            foreach (int sgn in new[] { -1, 1 })
+                                            {
+                                                List<DrawbridgeFrameMath.P> line = DrawbridgeFrameMath.NearLine(fx, fz, sx, sz, w, len, sgn, deg, ws, a);
+                                                DrawbridgeFrameMath.P last = line[line.Count - 1], before = line[line.Count - 2];
+                                                Assert(Dist(last, a) < 1e-9 && Dist(before, pulley) < 1e-9, "can-fail: the line runs pulley to drum and ends on the drum");
+                                                Assert(Dist(line[1], DrawbridgeFrameMath.Sheave(fx, fz, sx, sz, w, sgn)) < 1e-9, "it passes its own pulley");
+                                                n++;
+                                            }
+                                        }
+                                    }
+                                    foreach (int sgn in new[] { -1, 1 })
+                                    {
+                                        DrawbridgeFrameMath.P eye = DrawbridgeFrameMath.Eye(fx, fz, sx, sz, w, len, sgn, 0), sheave = DrawbridgeFrameMath.Sheave(fx, fz, sx, sz, w, sgn);
+                                        Assert(DrawbridgeFrameMath.Hitch(fx, fz, sx, sz, w, len, sgn, 0, out DrawbridgeFrameMath.P ring, out DrawbridgeFrameMath.P tip), "lowered: hitched");
+                                        Assert(Dist(tip, eye) < 1e-9 && Math.Abs(Dist(ring, eye) - DrawbridgeFrameMath.MoorU) < 1e-9, "the hitch runs from the ring to the tip's eye");
+                                        worstBend = Math.Max(worstBend, Bend(sheave, eye, ring));
+                                        DrawbridgeFrameMath.P old = DrawbridgeFrameMath.At(fx, fz, sx, sz, len + DrawbridgeFrameMath.MoorU, sgn * (w / 2.0 - 0.1), 0.12);
+                                        oldBend = Math.Max(oldBend, Bend(sheave, eye, old));
+                                        Assert(!DrawbridgeFrameMath.Hitch(fx, fz, sx, sz, w, len, sgn, hold, out _, out _), "at the hold the far bank draws no line");
+                                        foreach (bool bollard in new[] { true, false })
+                                        {
+                                            double up = (bollard ? 0.335 : 0.42) * DrawbridgeArtPaths.BollardOrClevisRing(bollard);
+                                            DrawbridgeFrameMath.P foot = DrawbridgeFrameMath.PegFoot(ring, up);
+                                            Assert(Math.Abs(foot.X - ring.X) < 1e-9 && Math.Abs(ring.Z - foot.Z - up) < 1e-9, "the peg stands under its ring");
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                Assert(worstBend < 0.01, "can-fail: lowered, the line runs pulley, tip, peg with no bend (worst " + worstBend.ToString("0.00000") + " deg)");
+                Assert(oldBend > 5, "can-fail: the peg point before his walk bent the line (worst " + oldBend.ToString("0.0") + " deg), so this sweep can see a bend");
+                Assert(n > 10000, "the sweep ran (" + n + " lines)");
+            });
+
+            Case("Drawbridge_Ends_every_winch_picture_has_its_drum_inside_the_picture", () =>
+            {
+                var seen = new HashSet<string>();
+                foreach (SuspensionTier t in new[] { SuspensionTier.Timber, SuspensionTier.Steel })
+                {
+                    foreach (string look in new string[] { null }.Concat(DrawbridgeArtPaths.Looks))
+                    {
+                        string[] cands = DrawbridgeArtPaths.Winch(t, look);
+                        bool any = false;
+                        foreach (string path in cands)
+                        {
+                            string pic = DrawbridgeWinchDrums.PictureOf(path);
+                            Assert(pic != null, "the picture name reads from " + path);
+                            if (DrawbridgeWinchDrums.Table.ContainsKey(pic + "/south"))
+                            {
+                                any = true;
+                                seen.Add(pic);
+                            }
+                        }
+                        Assert(any, "can-fail: " + t + " look " + (look ?? "none") + " has a measured drum among its pictures");
+                    }
+                }
+                foreach (var kv in DrawbridgeWinchDrums.Table)
+                {
+                    DrawbridgeWinchDrums.Drum dr = kv.Value;
+                    Assert(dr.R > 0.05 && dr.U - dr.R >= 0 && dr.U + dr.R <= 1 && dr.V - dr.R >= 0 && dr.V + dr.R <= 1, "the drum lies inside its picture: " + kv.Key);
+                    Assert(dr.EndOn == kv.Key.EndsWith("/east"), "the side picture shows the drum end on: " + kv.Key);
+                    string pic = kv.Key.Substring(0, kv.Key.IndexOf('/'));
+                    foreach (string facing in new[] { "south", "north", "east" })
+                    {
+                        Assert(DrawbridgeWinchDrums.Table.ContainsKey(pic + "/" + facing), "every facing measured: " + pic + "/" + facing);
+                    }
+                }
+                Assert(DrawbridgeWinchDrums.PictureOf("Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeWinch_Steel_Modern") == "Steel_Modern"
+                    && DrawbridgeWinchDrums.PictureOf("Things/Other/Thing") == null && DrawbridgeWinchDrums.PictureOf(null) == null, "picture names");
+                Assert(!DrawbridgeWinchDrums.TryGet("Nope", 0, out _, out _), "can-fail: an unmeasured picture has no drum (the art falls back to DrumZ)");
+                string art = Src("Pits", "Drawbridge", "RM_DrawbridgeArt.cs");
+                Assert(Body(art, "public static void DrawLines(").Contains("DrumAnchor(w,") && Body(art, "public static DrawbridgeFrameMath.P DrumAnchor(").Contains("DrawbridgeWinchDrums.Anchor(d, flip, centre, pulley)"),
+                    "can-fail: the drawn line ends at the drum of the picture shown");
+                Assert(art.Contains("DrawbridgeFrameMath.PegFoot(DrawbridgeFrameMath.Ring("), "the peg is printed under its ring");
+            });
+
             // DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD (owner 2026-11-03: "When I clicked on a button to raise/lower it, nothing happened";
             // test pilot 16eff7aa52: the order was taken and waited, unseen, for a colonist 50 cells away)
             Case("Drawbridge_Order_shows_itself_and_its_worker_until_done", () =>
             {
-                string S(SuspensionTier t, int pend, bool target, int prog, string who, bool at, bool winch, bool frozen, bool any)
-                    => RM_DrawbridgeMath.OrderStatus(t, pend, target, prog, 960, who, at, winch, frozen, any);
-                const SuspensionTier T = SuspensionTier.Timber, St = SuspensionTier.Steel;
-                Assert(S(T, RM_DrawbridgeMath.OrderNone, false, 0, null, false, true, false, true) == null, "a leaf at rest with no order says nothing");
-                Assert(S(T, RM_DrawbridgeMath.OrderLower, true, 960, "Nel", false, true, false, true) == "Lower ordered: Nel is on the way to the winch", "the owner's case: who is coming");
-                Assert(S(T, RM_DrawbridgeMath.OrderRaise, false, 0, null, false, true, false, true) == "Raise ordered: waiting for a free colonist", "nobody yet");
-                Assert(S(T, RM_DrawbridgeMath.OrderRaise, false, 0, null, false, true, false, false) == "Raise ordered: no colonist here can do basic work", "nobody ever");
-                Assert(S(T, RM_DrawbridgeMath.OrderRaise, false, 0, null, false, false, false, true) == "Raise ordered: there is no winch house to work", "no winch");
-                Assert(S(T, RM_DrawbridgeMath.OrderNone, true, 480, "Nel", true, true, false, true) == "Raising 50%: Nel is at the winch", "a hand on it, until it is done");
-                Assert(S(T, RM_DrawbridgeMath.OrderNone, true, 480, null, false, true, false, true) == "Raising 50%: stopped, waiting for a colonist at the winch", "left half way");
-                Assert(S(St, RM_DrawbridgeMath.OrderNone, false, 480, null, false, true, false, true) == "Lowering 50%", "a powered leaf needs nobody");
-                Assert(S(St, RM_DrawbridgeMath.OrderNone, false, 480, null, false, true, true, true) == "Lowering 50%: stopped, the winch has no power", "no power");
-                Assert(S(T, RM_DrawbridgeMath.OrderNone, true, 960, null, false, true, false, true) == null, "done: nothing left to show");
-                Assert(RM_DrawbridgeMath.OrderButton(true, RM_DrawbridgeMath.OrderRaise, false, 0, 960) == "Raise ordered" && RM_DrawbridgeMath.OrderButton(false, RM_DrawbridgeMath.OrderRaise, false, 0, 960) == "Lower drawbridge",
-                    "the pressed button stays marked");
-                Assert(RM_DrawbridgeMath.OrderButton(true, RM_DrawbridgeMath.OrderNone, true, 480, 960) == "Raising 50%" && RM_DrawbridgeMath.OrderButton(true, RM_DrawbridgeMath.OrderNone, true, 960, 960) == "Raise drawbridge", "then shows the travel");
-                Assert(RM_DrawbridgeMath.OrderPointless(true, RM_DrawbridgeMath.OrderNone, true, 960, 960) && !RM_DrawbridgeMath.OrderPointless(true, RM_DrawbridgeMath.OrderLower, true, 960, 960)
-                    && !RM_DrawbridgeMath.OrderPointless(false, RM_DrawbridgeMath.OrderNone, true, 960, 960), "a raised leaf cannot be raised again, unless that takes back a lower order");
+                string S(bool held, bool target, int prog, string who, bool at, bool winch, bool power, bool any)
+                    => RM_DrawbridgeMath.OrderStatus(held, target, prog, 960, winch, power, who, at, any);
+                Assert(S(false, false, 0, null, false, true, false, true) == null, "a leaf at rest says nothing");
+                Assert(S(false, false, 960, "Nel", false, true, false, true) == "Lowering 0%: Nel is on the way to the winch", "the owner's case: who is coming");
+                Assert(S(false, true, 0, null, false, true, false, true) == "Raising 0%: waiting for a colonist at the winch", "nobody yet");
+                Assert(S(false, true, 0, null, false, true, false, false) == "Raising 0%: no colonist here can do basic work", "nobody ever");
+                Assert(S(false, true, 0, null, false, false, false, true) == "Raising 0%: stopped, there is no winch house", "no winch");
+                Assert(S(false, true, 480, "Nel", true, true, false, true) == "Raising 50%: Nel is at the winch", "a hand on it, until it is done");
+                Assert(S(false, false, 480, null, false, true, true, true) == "Lowering 50%", "can-fail: a powered leaf needs nobody, any material");
+                Assert(S(true, true, 480, "Nel", true, true, true, true) == "Raising 50%: held where it is", "can-fail: held, it says so before anything else");
+                Assert(S(false, true, 960, null, false, true, false, true) == null, "done: nothing left to show");
                 string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
-                Assert(Body(db, "public static string InspectLine(").Contains("OrderStatusLine(map, r, l)"), "can-fail: the readout names the order and its worker");
-                string giz = Body(db, "public static IEnumerable<Gizmo> Gizmos(");
-                Assert(giz.Contains("RM_DrawbridgeMath.OrderButton(") && giz.Contains("OrderStatusLine(map, r, l)") && giz.Contains("RM_DrawbridgeMath.OrderPointless("), "can-fail: the buttons show the order");
+                Assert(Body(db, "public static string InspectLine(").Contains("OrderStatusLine(map, r, l)")
+                    && Body(db, "public static string InspectLine(").Contains("RM_DrawbridgeMath.PowerLine("), "can-fail: the readout names the move, its worker and the power rule");
                 Assert(Body(db, "public static void OrderByClick(").Contains("Messages.Message("), "can-fail: a click answers at once");
                 Assert(Body(Src("Pits", "Drawbridge", "RM_DrawbridgeArt.cs"), "public static void DrawLeaves(Map map, IReadOnlyList<SuspensionBridgeRecord> bridges)").Contains("DrawOrderMark(map, r, l);"),
-                    "can-fail: the leaf itself shows the order until it is done");
+                    "can-fail: the leaf itself shows that it waits for hands until it is done");
 
-                // With the drive disabled, a Raise click or a saved order on a lowered leaf must never start work.
+                // With the drive disabled, an order on a lowered leaf must never start work.
                 const string off = "if (!RM_DrawbridgeSettings.drawbridgesEnabled)";
                 string order = Body(db, "public static void Order(");
                 int refuse = order.IndexOf("!RM_DrawbridgeSettings.drawbridgesEnabled", StringComparison.Ordinal);
-                Assert(refuse >= 0 && refuse < order.IndexOf("l.pendingOrder =", StringComparison.Ordinal),
-                    "Raise queues an order with drawbridges disabled, so a colonist can take work the drive cannot finish");
-                string disabled = Body(Body(db, "public static void Tick("), off);
-                Assert(disabled.IndexOf("l.pendingOrder = RM_DrawbridgeMath.OrderNone;", StringComparison.Ordinal) >= 0
-                    && disabled.IndexOf("l.pendingOrder = RM_DrawbridgeMath.OrderNone;", StringComparison.Ordinal) < disabled.IndexOf("if (l.progress > 0 || l.targetRaised)", StringComparison.Ordinal),
-                    "the disabled tick clears a saved pending order even when the leaf has never moved");
+                Assert(refuse >= 0 && refuse < order.IndexOf("l.targetRaised = raise;", StringComparison.Ordinal),
+                    "an order is refused with drawbridges disabled, so a colonist never takes work the drive cannot finish");
                 string control = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
                 Assert(Body(Body(control, "public static bool NeedsHands("), off).Contains("return false;"),
-                    "pending orders are not offered as work while disabled, even before the next bridge tick");
+                    "no work is offered while disabled, even before the next bridge tick");
                 string driver = control.Substring(control.IndexOf("public class JobDriver_WorkDrawbridge", StringComparison.Ordinal));
                 Assert(Body(driver, "protected override IEnumerable<Toil> MakeNewToils()").Contains("this.FailOn(() => !RM_DrawbridgeSettings.drawbridgesEnabled);"),
                     "queued or active work is refused during travel and at the winch");
+            });
+
+
+            // His walk of 2026-12-12: "There should be a single order clickable anywhere on the bridge: Raise (if lowered) or Lower (if
+            // raised)... If the bridge is in the process of raising or lowering, clicking the Raise/Lower button again reverses the motion."
+            Case("Drawbridge_OneOrder_raise_or_lower_reverses_anywhere_on_the_bridge", () =>
+            {
+                Assert(RM_DrawbridgeMath.OneOrderRaises(false) && !RM_DrawbridgeMath.OneOrderRaises(true), "lowered or lowering: Raise; raised or raising: Lower");
+                Assert(RM_DrawbridgeMath.OrderLabel(true) == "Raise" && RM_DrawbridgeMath.OrderLabel(false) == "Lower", "the two labels");
+                // a click while moving: target flips, so the second click reverses and its label names the new direction
+                bool target = false;
+                target = RM_DrawbridgeMath.OneOrderRaises(target);   // click 1 on a lowered leaf: raising
+                Assert(target && RM_DrawbridgeMath.OrderLabel(RM_DrawbridgeMath.OneOrderRaises(target)) == "Lower", "raising: the button offers Lower");
+                target = RM_DrawbridgeMath.OneOrderRaises(target);   // click 2 mid-raise: lowering
+                Assert(!target && RM_DrawbridgeMath.OrderLabel(RM_DrawbridgeMath.OneOrderRaises(target)) == "Raise", "can-fail: a second click reverses the motion");
+                Assert(RM_DrawbridgeMath.Step(480, target, 960, 5) == 475, "it turns back from where it is");
+                Assert(RM_DrawbridgeMath.MigrateOrder(RM_DrawbridgeMath.OrderRaise, false) && !RM_DrawbridgeMath.MigrateOrder(RM_DrawbridgeMath.OrderLower, true)
+                    && RM_DrawbridgeMath.MigrateOrder(RM_DrawbridgeMath.OrderNone, true) && !RM_DrawbridgeMath.MigrateOrder(RM_DrawbridgeMath.OrderNone, false),
+                    "a save with an order waiting loads with that order as its target");
+                string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
+                string giz = Body(db, "public static IEnumerable<Gizmo> Gizmos(");
+                Assert(giz.Split(new[] { "new Command_Action" }, StringSplitOptions.None).Length == 2 && giz.Split(new[] { "new Command_Toggle" }, StringSplitOptions.None).Length == 2,
+                    "can-fail: one order and one Hold (the winch house's placement comes from WinchGizmo)");
+                Assert(giz.Contains("defaultLabel = RM_DrawbridgeMath.OrderLabel(raise)") && giz.Contains("RM_DrawbridgeMath.OneOrderRaises(l.targetRaised)")
+                    && giz.Contains("action = () => OrderByClick(map, r, l)"), "the one order's label and action");
+                foreach (string gone in new[] { "Hold raised", "Raise drawbridge", "Lower drawbridge", "Raise ordered", "Lower ordered", "OrderPointless", "OrderButton" })
+                {
+                    Assert(!db.Contains(gone), "can-fail: the old button or label is gone: " + gone);
+                }
+                Assert(Body(db, "public static void OrderByClick(").Contains("Order(map, r, l, RM_DrawbridgeMath.OneOrderRaises(l.targetRaised));"), "the click sends the other way");
+                string order = Body(db, "public static void Order(");
+                Assert(order.Contains("l.targetRaised = raise;") && !order.Contains("pendingOrder"), "the order sets the target at once (no waiting order)");
+                // anywhere on the bridge: its deck, its frame (the anchors) and its winch house
+                string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");
+                string deckGiz = Body(deck.Substring(deck.IndexOf("public class Building_SuspensionDeck")), "public override IEnumerable<Gizmo> GetGizmos()");
+                Assert(deckGiz.Contains("RM_Drawbridges.DeckGizmos(Map, Record, Position)") && deckGiz.Contains("RM_MapComponent_SuspensionBridges.RailingGizmo(Map, Record)"),
+                    "the deck: the order, Hold and the Railings switch");
+                string anchorGiz = Body(deck.Substring(deck.IndexOf("public class Building_SuspensionAnchor")), "public override IEnumerable<Gizmo> GetGizmos()");
+                Assert(anchorGiz.Contains("RM_Drawbridges.AnchorGizmos(Map, b?.RecordAt(Position), Position)"), "can-fail: the frame carries the order too");
+                Assert(Body(db, "public static IEnumerable<Gizmo> AnchorGizmos(").Contains("Gizmos(map, r, near)"), "the frame's leaf");
+                Assert(Body(Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs"), "public override IEnumerable<Gizmo> GetGizmos()").Contains("RM_Drawbridges.Gizmos(Map, r, l)"), "the winch house");
+            });
+
+            // His walk of 2026-12-12: "The Hold toggle should literally freeze the bridge where it is, whether raised, lowered, or
+            // in-between and not allow anyone to raise or lower it until the toggle is released."
+            Case("Drawbridge_Hold_freezes_where_it_is_until_released", () =>
+            {
+                Assert(RM_DrawbridgeMath.OrderRefusal(true, true, true) == "Held" && RM_DrawbridgeMath.HeldReason == "Held", "can-fail: held, the order shows disabled: Held");
+                Assert(RM_DrawbridgeMath.OrderRefusal(true, false, true) == null, "free: the order is live");
+                Assert(RM_DrawbridgeMath.OrderRefusal(false, true, true) == "Drawbridges are disabled.", "settings off comes first");
+                foreach (bool power in new[] { true, false })
+                {
+                    foreach (bool worked in new[] { true, false })
+                    {
+                        Assert(!RM_DrawbridgeMath.DriveMoves(true, true, power, worked), "can-fail: held: the drive never moves it (power " + power + ", worked " + worked + ")");
+                    }
+                    Assert(!RM_DrawbridgeMath.NeedsWorker(true, true, power, false), "held: no worker job");
+                }
+                Assert(RM_DrawbridgeMath.StateLine(480, true, 960, true) == "raising 50% (held)", "the readout says it is held");
+                string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
+                Assert(Body(db, "public static void Order(").Contains("|| l.held)"), "can-fail: an order on a held leaf does nothing");
+                string mode = Body(db, "private static void Mode(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l, int now)");
+                int heldAt = mode.IndexOf("if (l.held)", StringComparison.Ordinal);
+                Assert(heldAt > 0 && heldAt < mode.IndexOf("ShouldCancelAutoLower", StringComparison.Ordinal) && heldAt < mode.IndexOf("ShouldAutoLower(", StringComparison.Ordinal),
+                    "can-fail: no automatic rule (peace lowering, a lock) changes a held leaf's target");
+                string tick = Body(db, "public static void Tick(RM_MapComponent_SuspensionBridges comp, int now)");
+                int skip = tick.IndexOf("if (l.held) { continue;", StringComparison.Ordinal);
+                Assert(skip > 0 && skip < tick.IndexOf("RM_DrawbridgeMath.Step(", StringComparison.Ordinal), "the tick skips a held leaf before any step");
+                string giz = Body(db, "public static IEnumerable<Gizmo> Gizmos(");
+                Assert(giz.Contains("defaultLabel = \"Hold\"") && giz.Contains("isActive = () => l.held") && giz.Contains("toggleAction = () => l.held = !l.held"), "one toggle, Hold");
+                Assert(giz.Contains("RM_DrawbridgeMath.OrderRefusal(RM_DrawbridgeSettings.drawbridgesEnabled, l.held, HasWinch(l))") && giz.Contains("order.Disable(refused)"),
+                    "the order button greys with the reason");
+                Assert(db.Contains("Scribe_Values.Look(ref held, \"held\""), "Hold is saved");
+                string driver = Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs");
+                Assert(driver.Contains("!WorkGiver_Drawbridge.NeedsHands(r, l, out bool want)"), "a colonist at the winch stops when Hold goes on (NeedsHands reads held)");
+            });
+
+            // His walk of 2026-12-12: "The DEV: raise leaf 1 doesn't seem to do anything." It set a target that nothing moved; removed.
+            Case("Drawbridge_Dev_raise_leaf_gizmo_gone", () =>
+            {
+                string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
+                string dev = Body(db, "public static IEnumerable<Gizmo> DevGizmos(");
+                Assert(!dev.Contains("raise leaf") && !dev.Contains("lower leaf") && !db.Contains("\"DEV: \" + (l.targetRaised"), "can-fail: no DEV raise/lower leaf");
+                Assert(dev.Contains("\"DEV: make drawbridge\""), "the make tool stays");
             });
 
             // DRAWBRIDGE_LOWER_FIX_LIFTS_OCCUPANTS_BENEATH: a raider swimming the moat under a raised leaf was promoted onto the deck
@@ -640,19 +880,16 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(s.Contains("SetBand(p, true)") && s.Contains("!p.Flying") && s.Contains("FloorBandPassesUnder"), "walkers below join the floor band; flyers and shallow holes do not");
             });
 
-            // TIMBER_WINCH_FIX_POWERS_STEEL_BRIDGE
-            Case("Drawbridge_Timber_winch_never_moves_a_steel_leaf", () =>
+            // TIMBER_WINCH_FIX_POWERS_STEEL_BRIDGE, after his power rule of 2026-12-12: power comes from any winch; a winch still
+            // takes only a leaf of its own material (a steel leaf is never linked to a timber winch).
+            Case("Drawbridge_Timber_winch_never_links_a_steel_leaf", () =>
             {
-                Assert(!RM_DrawbridgeMath.WinchPowers(SuspensionTier.Steel, false, false), "can-fail: a steel leaf on a timber (unpowered) winch has no power");
-                Assert(!RM_DrawbridgeMath.WinchPowers(SuspensionTier.Steel, true, false) && RM_DrawbridgeMath.WinchPowers(SuspensionTier.Steel, true, true), "steel on steel follows the current");
-                Assert(RM_DrawbridgeMath.WinchPowers(SuspensionTier.Timber, false, false) && RM_DrawbridgeMath.WinchPowers(SuspensionTier.Timber, true, false), "a timber leaf needs hands, never current");
-                Assert(!RM_DrawbridgeMath.DriveMoves(SuspensionTier.Steel, true, RM_DrawbridgeMath.WinchPowers(SuspensionTier.Steel, false, false), true), "so it does not move, worked or not");
                 RM_DrawbridgeMath.WinchCandidate other = new RM_DrawbridgeMath.WinchCandidate { Beside = true, Current = true, OtherMaterial = true };
                 Assert(RM_DrawbridgeMath.PickWinchLeaf(new[] { other }) == -1, "can-fail: a winch takes no leaf of another material");
                 Assert(RM_DrawbridgeMath.PickWinchLeaf(new[] { other, new RM_DrawbridgeMath.WinchCandidate { Beside = true, Current = true } }) == 1, "it takes the leaf of its own");
                 string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
                 Assert(Body(db, "public static void LinkWinch(").Contains("OtherMaterial = w.Tier != r.tier,"), "the link reads both materials");
-                Assert(Body(db, "public static void Tick(").Contains("w.PowersTier(r.tier)"), "can-fail: the drive reads power for the LEAF's material, not the winch's");
+                Assert(!Src("Pits", "Drawbridge", "RM_DrawbridgeControl.cs").Contains("PowersTier"), "can-fail: no material gate on power any more");
             });
 
             Case("Drawbridge_Looks_paths_look_first_then_material", () =>
@@ -805,7 +1042,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string db = Src("Pits", "Drawbridge", "RM_Drawbridges.cs");
                 string ex = Body(db, "public void ExposeData()");
                 foreach (string key in new[] { "\"v\"", "\"first\"", "\"last\"", "\"hingeAtFirst\"", "\"controlAtFirst\"", "\"targetRaised\"",
-                    "\"progress\"", "\"frozen\"", "\"holdRaised\"", "\"tipCommitted\"" })
+                    "\"progress\"", "\"held\"", "\"holdRaised\"", "\"tipCommitted\"" })
                 {
                     Assert(ex.Contains(key), "can-fail: the leaf record saves " + key + " (R9)");
                 }

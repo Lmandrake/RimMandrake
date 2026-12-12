@@ -25,7 +25,7 @@ CAN_FAIL = {
     "lower_from_far": ("LOWER_ONLY_FROM_WINCH", "FAIL", "MOD"),
     "two_leaf_allowed": ("LONG_SPAN_NOT_A_DRAWBRIDGE", "FAIL", "MOD"),
     "trapped_locks": ("HOSTILE_LOCKS", "FAIL", "MOD"),
-    "freeze_ignored": ("STEEL_UNPOWERED_FREEZES", "FAIL", "MOD"),
+    "power_ignored": ("STEEL_UNPOWERED_FREEZES", "FAIL", "MOD"),
     "no_crash": ("WINCH_LOST_CRASHES", "FAIL", "MOD"),
     "despawn_stale": ("WINCH_DESPAWN_CRASHES", "FAIL", "MOD"),
     "raid_loop": ("RAID_UP", "FAIL", "MOD"),

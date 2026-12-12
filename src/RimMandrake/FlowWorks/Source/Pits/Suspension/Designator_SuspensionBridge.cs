@@ -525,7 +525,7 @@ namespace RimMandrake.FlowWorks.Pits
 			+ "It is one leaf, up to " + RM_Drawbridges.MaxLeaf(Tier) + " squares, hinged on your starting bank; a longer span is an ordinary bridge. "
 			+ "The drag also plans the winch house beside its hinge anchor (rotate with Q/E to "
 			+ "put it on the other side)" + (RM_DrawbridgeSettings.gatesWithDrag ? " and a gate behind each lane" : "")
-			+ (RM_DrawbridgeMath.IsPowered(Tier) ? "; the winch needs power" : "") + ". It raises from either bank and lowers only from the winch's.";
+			+ ". With power at the winch it raises and lowers by itself; without, a colonist works the winch (raising from either bank, lowering only from the winch's).";
 
 		/// <summary>The bank the drag started on (the nearer end of the bridge to the start square); the colony's bank when the
 		/// start square is off the bridge's line or in its exact middle.</summary>

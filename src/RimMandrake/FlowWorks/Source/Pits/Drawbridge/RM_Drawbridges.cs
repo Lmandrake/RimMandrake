@@ -26,14 +26,15 @@ namespace RimMandrake.FlowWorks.Pits
 		public bool targetRaised;
 		/// <summary>Ticks of travel, 0 = lowered, FullTicks = raised. An interrupted move holds its part-way point.</summary>
 		public int progress;
-		/// <summary>The leaf cannot move (a steel leaf without power, R2); it holds where it is.</summary>
-		public bool frozen;
-		/// <summary>The player's "hold raised" (R4): peace mode never lowers it.</summary>
+		/// <summary>His Hold (walk of 2026-12-12): "literally freeze the bridge where it is, whether raised, lowered, or in-between
+		/// and not allow anyone to raise or lower it until the toggle is released". No order, no worker, no automatic rule moves it.</summary>
+		public bool held;
+		/// <summary>R4: a raise ordered in peace keeps the leaf up (peace mode never lowers it); a lower clears it (HoldAfterOrder).</summary>
 		public bool holdRaised;
 		/// <summary>The tip rule (R3) has run for the raise now under way; cleared when the leaf is fully lowered again.</summary>
 		public bool tipCommitted;
-		/// <summary>Phase 3: a player order (RM_DrawbridgeMath.Order*) waiting for a colonist at the winch (or, raising, at the
-		/// far anchor).</summary>
+		/// <summary>Read from a save made before 2026-12-12 only: an order that was waiting for its colonist. The load turns it
+		/// into the target (RM_DrawbridgeMath.MigrateOrder); the one order sets the target at once.</summary>
 		public int pendingOrder;
 		/// <summary>Phase 3, R4: this lower was started by peace mode (not ordered); locking cancels it.</summary>
 		public bool autoLowering;
@@ -56,7 +57,7 @@ namespace RimMandrake.FlowWorks.Pits
 			Scribe_Values.Look(ref controlAtFirst, "controlAtFirst", true);
 			Scribe_Values.Look(ref targetRaised, "targetRaised", false);
 			Scribe_Values.Look(ref progress, "progress", 0);
-			Scribe_Values.Look(ref frozen, "frozen", false);
+			Scribe_Values.Look(ref held, "held", false);
 			Scribe_Values.Look(ref holdRaised, "holdRaised", false);
 			Scribe_Values.Look(ref tipCommitted, "tipCommitted", false);
 			Scribe_Values.Look(ref pendingOrder, "pendingOrder", 0);
@@ -66,6 +67,8 @@ namespace RimMandrake.FlowWorks.Pits
 			if (Scribe.mode == LoadSaveMode.PostLoadInit)
 			{
 				version = RM_DrawbridgeMath.LeafRecordVersion;
+				targetRaised = RM_DrawbridgeMath.MigrateOrder(pendingOrder, targetRaised);
+				pendingOrder = RM_DrawbridgeMath.OrderNone;
 			}
 		}
 	}
@@ -220,27 +223,53 @@ namespace RimMandrake.FlowWorks.Pits
 			return l != null && RM_DrawbridgeMath.IsRaised(l.Span, i, l.progress, FullTicks(r, l));
 		}
 
-		/// <summary>Phase 3: the player's order. A colonist carries it out (WorkGiver_Drawbridge): raising from either bank,
-		/// lowering only from the winch bank. A raise ordered in peace holds the leaf up; one ordered while locked comes down
-		/// again once the threat is gone; a lower clears the hold.</summary>
+		/// <summary>The player's order (his walk of 2026-12-12): it sets the leaf's target at once, and a leaf on its way the other
+		/// way turns back. A winch with power then moves it by itself; with none, a colonist works the winch (WorkGiver_Drawbridge:
+		/// raising from either bank, lowering only from the winch bank). Refused while held. A raise ordered in peace keeps the
+		/// leaf up; one ordered while locked comes down again once the threat is gone; a lower clears that.</summary>
 		public static void Order(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l, bool raise)
 		{
-			if (!RM_DrawbridgeSettings.drawbridgesEnabled || r == null || l == null)
+			if (!RM_DrawbridgeSettings.drawbridgesEnabled || r == null || l == null || l.held)
 			{
 				return;
 			}
 			bool locked = FreeHostileCount(map, true) > 0;
 			l.holdRaised = RM_DrawbridgeMath.HoldAfterOrder(raise, locked, l.holdRaised);
-			l.pendingOrder = raise ? RM_DrawbridgeMath.OrderRaise : RM_DrawbridgeMath.OrderLower;
+			l.targetRaised = raise;
 			l.autoLowering = false;
 		}
 
-		/// <summary>Dev only: set the target directly (the drive still has to move it).</summary>
+		/// <summary>The proofs' staging (RM_DrawbridgeProofs.ProofDevSet): set the target directly, kept up when raised.</summary>
 		public static void DevSetTarget(DrawbridgeLeaf l, bool raise)
 		{
 			l.targetRaised = raise;
 			l.holdRaised = raise;
-			l.pendingOrder = RM_DrawbridgeMath.OrderNone;
+		}
+
+		/// <summary>His rule: any powered winch of this bridge moves every leaf of it by itself (a proof's held power state is
+		/// re-asserted first, Building_DrawbridgeWinch.HoldProofPower).</summary>
+		public static bool AnyWinchPowered(SuspensionBridgeRecord r)
+		{
+			bool any = false;
+			if (r?.leaves == null)
+			{
+				return false;
+			}
+			foreach (DrawbridgeLeaf l in r.leaves)
+			{
+				Building_DrawbridgeWinch w = l.winch != null && l.winch.Spawned ? l.winch : null;
+				if (w != null)
+				{
+					w.HoldProofPower();
+					any |= w.Powered;
+				}
+			}
+			return any;
+		}
+
+		public static bool HasWinch(DrawbridgeLeaf l)
+		{
+			return l?.winch != null && l.winch.Spawned;
 		}
 
 		/// <summary>From the bridges map component's tick: move every leaf that is not at its target and may move.</summary>
@@ -258,13 +287,13 @@ namespace RimMandrake.FlowWorks.Pits
 				{
 					continue;
 				}
+				bool powered = RM_DrawbridgeSettings.drawbridgesEnabled && AnyWinchPowered(r);
 				foreach (DrawbridgeLeaf l in r.leaves)
 				{
 					int full = FullTicks(r, l);
 					if (!RM_DrawbridgeSettings.drawbridgesEnabled)
 					{
 						// R11 all off: a suspension bridge stuck lowered; a raised leaf is set down (no crash, nobody hit)
-						l.pendingOrder = RM_DrawbridgeMath.OrderNone;
 						if (l.progress > 0 || l.targetRaised)
 						{
 							l.progress = 0;
@@ -276,10 +305,10 @@ namespace RimMandrake.FlowWorks.Pits
 						continue;
 					}
 					Mode(comp.map, r, l, now);
-					Building_DrawbridgeWinch w = l.winch != null && l.winch.Spawned ? l.winch : null;
-					w?.HoldProofPower();
-					bool powered = w != null && w.PowersTier(r.tier);
-					l.frozen = RM_DrawbridgeMath.FrozenFor(r.tier, w != null, powered);
+					if (l.held)
+					{
+						continue;   // his Hold: nothing moves it, not even peace mode (Mode changes no target while held)
+					}
 					if (RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, full))
 					{
 						if (l.progress == 0)
@@ -288,11 +317,17 @@ namespace RimMandrake.FlowWorks.Pits
 						}
 						continue;
 					}
-					if (l.frozen || !RM_DrawbridgeMath.DriveMoves(r.tier, w != null, powered, now <= l.workedUntilTick))
+					if (!RM_DrawbridgeMath.DriveMoves(l.held, HasWinch(l), powered, now <= l.workedUntilTick))
 					{
 						continue;
 					}
-					l.progress = RM_DrawbridgeMath.Step(l.progress, l.targetRaised, full, TickInterval);
+					int step = RM_DrawbridgeMath.StepUnits(full, RM_DrawbridgeMath.TravelTicks(powered, l.Span.Length, r.width, SpeedMultiplier),
+						TickInterval, now / TickInterval);
+					if (step <= 0)
+					{
+						continue;
+					}
+					l.progress = RM_DrawbridgeMath.Step(l.progress, l.targetRaised, full, step);
 					// R3: the moment the leaf leaves its seat its riders tip to the hinge bank (once per raise: tipCommitted is
 					// saved, so a reload mid-raise never tips again); the overflow falls once the squares are open hole
 					List<Pawn> fallers = null;
@@ -684,6 +719,10 @@ namespace RimMandrake.FlowWorks.Pits
 				map.reachability?.ClearCache();   // phase 6: drawbridge gates open for nobody while locked (R4, R7)
 				RM_WallReach.Bump(map);   // REACH_MAP_BUILD_WALLS_AND_DEPTH_AGREE: the gates' shut state is a reach-map input
 			}
+			if (l.held)
+			{
+				return;   // his Hold: no automatic rule raises or lowers it
+			}
 			if (RM_DrawbridgeMath.ShouldCancelAutoLower(locked, l.autoLowering))
 			{
 				l.targetRaised = true;
@@ -691,7 +730,7 @@ namespace RimMandrake.FlowWorks.Pits
 				return;
 			}
 			if (RM_DrawbridgeMath.ShouldAutoLower(locked, l.holdRaised, l.progress, l.targetRaised, l.autoLowering)
-				&& l.pendingOrder != RM_DrawbridgeMath.OrderRaise && FreeHostileCount(map, true) == 0)
+				&& FreeHostileCount(map, true) == 0)
 			{
 				l.targetRaised = false;
 				l.autoLowering = true;
@@ -874,7 +913,6 @@ namespace RimMandrake.FlowWorks.Pits
 			l.tipCommitted = false;
 			l.autoLowering = false;
 			l.holdRaised = false;
-			l.pendingOrder = RM_DrawbridgeMath.OrderNone;
 			Apply(map, r, l);
 			foreach (Pawn p in hit)
 			{
@@ -893,20 +931,18 @@ namespace RimMandrake.FlowWorks.Pits
 				new TargetInfo(r.Cell(0, l.first), map), MessageTypeDefOf.NegativeEvent);
 		}
 
-		/// <summary>The readout lines for one leaf (R11).</summary>
+		/// <summary>The readout lines for one leaf (R11): where it is, whether it moves by itself or needs a worker (his power
+		/// rule), what it is doing and who does it, and the lock.</summary>
 		public static string InspectLine(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
 			int full = FullTicks(r, l);
 			int n = FreeHostileCount(map, false);
-			string s = "Drawbridge leaf: " + RM_DrawbridgeMath.StateLine(l.progress, l.targetRaised, full, l.frozen);
-			if (l.frozen)
+			string s = "Drawbridge leaf: " + RM_DrawbridgeMath.StateLine(l.progress, l.targetRaised, full, l.held);
+			if (l.held)
 			{
-				s += " (no power)";
+				s += "\nHeld: nothing raises or lowers it until Hold is turned off";
 			}
-			if (l.winch == null || !l.winch.Spawned)
-			{
-				s += "\nNo winch house: build one beside the hinge anchor";
-			}
+			s += "\n" + RM_DrawbridgeMath.PowerLine(HasWinch(l), AnyWinchPowered(r));
 			string order = OrderStatusLine(map, r, l);
 			if (order != null)
 			{
@@ -938,8 +974,8 @@ namespace RimMandrake.FlowWorks.Pits
 			return null;
 		}
 
-		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: the order, its progress and who works it (RM_DrawbridgeMath.OrderStatus);
-		/// null when the leaf is at rest.</summary>
+		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: the travel and who works it (RM_DrawbridgeMath.OrderStatus); null when the
+		/// leaf is at rest.</summary>
 		public static string OrderStatusLine(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
 			if (!RM_DrawbridgeSettings.drawbridgesEnabled)
@@ -947,7 +983,7 @@ namespace RimMandrake.FlowWorks.Pits
 				return null;
 			}
 			int full = FullTicks(r, l);
-			if (l.pendingOrder == RM_DrawbridgeMath.OrderNone && RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, full))
+			if (RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, full))
 			{
 				return null;
 			}
@@ -964,55 +1000,52 @@ namespace RimMandrake.FlowWorks.Pits
 					}
 				}
 			}
-			return RM_DrawbridgeMath.OrderStatus(r.tier, l.pendingOrder, l.targetRaised, l.progress, full, worker?.LabelShortCap, at,
-				l.winch != null && l.winch.Spawned, l.frozen, any);
+			return RM_DrawbridgeMath.OrderStatus(l.held, l.targetRaised, l.progress, full, HasWinch(l), AnyWinchPowered(r), worker?.LabelShortCap, at, any);
 		}
 
-		/// <summary>The buttons' action: the order, and an answer at once (the click seemed dead: the order waited unseen for a
+		/// <summary>The one button's action: the order, and an answer at once (the click seemed dead: the order waited unseen for a
 		/// colonist 50 squares away).</summary>
-		public static void OrderByClick(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l, bool raise)
+		public static void OrderByClick(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
-			Order(map, r, l, raise);
+			Order(map, r, l, RM_DrawbridgeMath.OneOrderRaises(l.targetRaised));
 			string line = OrderStatusLine(map, r, l);
 			if (line != null)
 			{
-				TargetInfo at = l.winch != null && l.winch.Spawned ? new TargetInfo(l.winch) : new TargetInfo(r.Cell(0, l.first), map);
+				TargetInfo at = HasWinch(l) ? new TargetInfo(l.winch) : new TargetInfo(r.Cell(0, l.first), map);
 				Messages.Message(line + ".", at, MessageTypeDefOf.TaskCompletion, false);
 			}
 		}
 
-		/// <summary>The player's controls for one leaf: raise, lower (carried out by a colonist), hold raised.</summary>
+		/// <summary>The player's controls for one leaf, the same on its deck, its frame and its winch house (his walk of 2026-12-12):
+		/// one order, Raise when the leaf is lowered (or lowering) and Lower when it is raised (or raising), so a second click
+		/// turns a moving leaf back; the winch house's placement when it has none; and Hold, which freezes it where it is.</summary>
 		public static IEnumerable<Gizmo> Gizmos(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
 			if (map == null || r == null || l == null)
 			{
 				yield break;
 			}
-			int full = FullTicks(r, l);
+			bool raise = RM_DrawbridgeMath.OneOrderRaises(l.targetRaised);
+			bool moving = !RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, FullTicks(r, l));
 			string status = OrderStatusLine(map, r, l);
-			foreach (bool raise in new[] { true, false })
+			Command_Action order = new Command_Action
 			{
-				bool up = raise;
-				Command_Action order = new Command_Action
-				{
-					defaultLabel = RM_DrawbridgeMath.OrderButton(up, l.pendingOrder, l.targetRaised, l.progress, full),
-					defaultDesc = (up ? "A colonist raises this leaf, from either bank (timber by hand at the winch, steel by its powered winch). "
-						+ "Anyone on it is tipped onto the hinge bank; whoever finds no room falls into the pit. Raised in peacetime, it stays up; "
-						+ "raised while hostiles are about, it lowers itself for your people once they are gone."
-						: "A colonist lowers this leaf. Only from the winch house's bank.") + (status == null ? "" : "\n\n" + status + "."),
-					icon = up ? RM_DrawbridgeArt.Icon("RM_DrawbridgeRaise", TexCommand.ForbidOff) : RM_DrawbridgeArt.Icon("RM_DrawbridgeLower", TexCommand.ForbidOn),
-					action = () => OrderByClick(map, r, l, up),
-				};
-				if (!RM_DrawbridgeSettings.drawbridgesEnabled)
-				{
-					order.Disable("Drawbridges are disabled.");
-				}
-				else if (RM_DrawbridgeMath.OrderPointless(up, l.pendingOrder, l.targetRaised, l.progress, full))
-				{
-					order.Disable(up ? "It is already raised." : "It is already lowered.");
-				}
-				yield return order;
+				defaultLabel = RM_DrawbridgeMath.OrderLabel(raise),
+				defaultDesc = (raise ? "Raise the drawbridge. Anyone on it is tipped onto the hinge bank; whoever finds no room falls into the pit. "
+						+ "Raised in peacetime, it stays up; raised while hostiles are about, it lowers itself for your people once they are gone."
+						: "Lower the drawbridge.")
+					+ (moving ? " It turns back at once from where it is." : "")
+					+ "\n\nIf any of its winches has power it moves by itself; if none has, a colonist works the winch (lowering only from the winch's bank)."
+					+ (status == null ? "" : "\n\n" + status + "."),
+				icon = raise ? RM_DrawbridgeArt.Icon("RM_DrawbridgeRaise", TexCommand.ForbidOff) : RM_DrawbridgeArt.Icon("RM_DrawbridgeLower", TexCommand.ForbidOn),
+				action = () => OrderByClick(map, r, l),
+			};
+			string refused = RM_DrawbridgeMath.OrderRefusal(RM_DrawbridgeSettings.drawbridgesEnabled, l.held, HasWinch(l));
+			if (refused != null)
+			{
+				order.Disable(refused);
 			}
+			yield return order;
 			// DRAWBRIDGE_BUILD_ONE_DRAG_DOES_IT_ALL: the winch house has no Architect button; a leaf without one offers it here
 			Command_Action place = RM_DrawbridgePackage.WinchGizmo(map, r, l);
 			if (place != null)
@@ -1021,11 +1054,12 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 			yield return new Command_Toggle
 			{
-				defaultLabel = "Hold raised",
-				defaultDesc = "In peacetime a drawbridge lowers itself for your people. Hold raised keeps it up.",
+				defaultLabel = "Hold",
+				defaultDesc = "Freeze the drawbridge where it is, raised, lowered or part way. While Hold is on nobody and nothing raises or "
+					+ "lowers it: no order, no colonist, and it does not lower itself in peacetime. Turn Hold off to free it.",
 				icon = RM_DrawbridgeArt.Icon("RM_DrawbridgeHoldRaised", TexCommand.HoldOpen),
-				isActive = () => l.holdRaised,
-				toggleAction = () => l.holdRaised = !l.holdRaised,
+				isActive = () => l.held,
+				toggleAction = () => l.held = !l.held,
 			};
 		}
 
@@ -1116,7 +1150,7 @@ namespace RimMandrake.FlowWorks.Pits
 			return LineCutAt(map, GenSight.PointsOnLineOfSight(r.parent.Position, r.far));
 		}
 
-		/// <summary>The gizmos a selected deck square shows: its leaf's controls, then the dev tools.</summary>
+		/// <summary>The gizmos a selected deck square shows: its leaf's controls, then the dev tool.</summary>
 		public static IEnumerable<Gizmo> DeckGizmos(Map map, SuspensionBridgeRecord r, IntVec3 at)
 		{
 			if (r != null && r.IsDrawbridge && r.TryIndexOf(at, out _, out int i) && LeafOf(r, i) is DrawbridgeLeaf l)
@@ -1132,42 +1166,54 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 		}
 
-		/// <summary>Phase 1 has no player controls yet (phase 3 adds the winch job and the sided orders): god-mode gizmos to make
-		/// a bridge a drawbridge and to raise or lower each leaf, for the functional script and a joint look.</summary>
+		/// <summary>The gizmos a selected anchor (the frame on the hinge bank, the pegs' anchor on the far bank) shows: the controls
+		/// of the leaf nearest it (his walk of 2026-12-12: "a single order clickable anywhere on the bridge").</summary>
+		public static IEnumerable<Gizmo> AnchorGizmos(Map map, SuspensionBridgeRecord r, IntVec3 at)
+		{
+			if (r == null || !r.IsDrawbridge || r.leaves == null || !r.TryIndexOf(at, out _, out int i))
+			{
+				yield break;
+			}
+			DrawbridgeLeaf near = null;
+			int best = int.MaxValue;
+			foreach (DrawbridgeLeaf l in r.leaves)
+			{
+				int d = i < l.first ? l.first - i : i > l.last ? i - l.last : 0;
+				if (d < best)
+				{
+					best = d;
+					near = l;
+				}
+			}
+			if (near == null)
+			{
+				yield break;
+			}
+			foreach (Gizmo g in Gizmos(map, r, near))
+			{
+				yield return g;
+			}
+		}
+
+		/// <summary>God mode: make a plain bridge a drawbridge. (His walk of 2026-12-12: "DEV: raise leaf 1" set a target no drive
+		/// moved without power or a colonist, so it did nothing; it is gone, the one order moves the leaf.)</summary>
 		public static IEnumerable<Gizmo> DevGizmos(Map map, SuspensionBridgeRecord r)
 		{
-			if (!DebugSettings.godMode || map == null || r == null)
+			if (!DebugSettings.godMode || map == null || r == null || r.IsDrawbridge || !CanBeDrawbridge(r, out _))
 			{
 				yield break;
 			}
-			if (!r.IsDrawbridge)
+			yield return new Command_Action
 			{
-				if (CanBeDrawbridge(r, out _))
+				defaultLabel = "DEV: make drawbridge",
+				action = () =>
 				{
-					yield return new Command_Action
+					if (!MakeDrawbridge(r, true, out string why))
 					{
-						defaultLabel = "DEV: make drawbridge",
-						action = () =>
-						{
-							if (!MakeDrawbridge(r, true, out string why))
-							{
-								Messages.Message("Not a drawbridge: " + why, MessageTypeDefOf.RejectInput, false);
-							}
-						},
-					};
-				}
-				yield break;
-			}
-			for (int k = 0; k < r.leaves.Count; k++)
-			{
-				DrawbridgeLeaf l = r.leaves[k];
-				yield return new Command_Action
-				{
-					defaultLabel = "DEV: " + (l.targetRaised ? "lower" : "raise") + " leaf " + (k + 1),
-					action = () => DevSetTarget(l, !l.targetRaised),
-				};
-			}
+						Messages.Message("Not a drawbridge: " + why, MessageTypeDefOf.RejectInput, false);
+					}
+				},
+			};
 		}
 	}
 }
-

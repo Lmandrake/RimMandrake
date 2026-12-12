@@ -9,7 +9,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_DrawbridgeWinch_Timber</defName>
     <label>timber drawbridge winch house</label>
-    <description>The hand winch that raises and lowers one leaf of a timber drawbridge. It comes with the drawbridge, beside the anchor the leaf is hinged on. A colonist turns it to raise or lower the leaf; a leaf 4 squares wide is heavier and takes a third longer. If it is destroyed while the leaf is up, the leaf crashes down on anything beneath it.</description>
+    <description>The winch that raises and lowers one leaf of a timber drawbridge. It comes with the drawbridge, beside the anchor the leaf is hinged on. Connect it to power and the leaf raises and lowers by itself when ordered; without power a colonist turns it by hand. A leaf 4 squares wide is heavier and takes a third longer. If it is destroyed while the leaf is up, the leaf crashes down on anything beneath it.</description>
     <thingClass>RimMandrake.FlowWorks.Pits.Building_DrawbridgeWinch</thingClass>
     <graphicData>
       <texPath>Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Timber</texPath>
@@ -22,7 +22,7 @@
     <rotatable>true</rotatable>
     <selectable>true</selectable>
     <hasInteractionCell>false</hasInteractionCell>
-    <tickerType>Never</tickerType>
+    <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
     <designationCategory>Structure</designationCategory>
     <!-- DRAWBRIDGE_BUILD_ONE_DRAG_DOES_IT_ALL: no Architect button of its own; the drawbridge drag places it (RM_DrawbridgePackage) -->
@@ -35,6 +35,14 @@
       <WorkToBuild>1200</WorkToBuild>
       <Flammability>1.0</Flammability>
     </statBases>
+    <!-- his walk 2026-12-12: "If ANY of the winches are powered, the bridge can open/close itself on command without a worker" -->
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
     <building>
       <expandHomeArea>false</expandHomeArea>
       <ai_chillDestination>false</ai_chillDestination>
@@ -49,7 +57,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>RM_DrawbridgeWinch_Steel</defName>
     <label>steel drawbridge winch house</label>
-    <description>The powered winch that raises and lowers one leaf of a steel drawbridge. It comes with the drawbridge, beside the anchor the leaf is hinged on; connect it to power. A colonist throws its lever; the motor does the rest, a third slower for a leaf 4 squares wide. Without power the leaf stops where it is. If it is destroyed while the leaf is up, the leaf crashes down on anything beneath it.</description>
+    <description>The powered winch that raises and lowers one leaf of a steel drawbridge. It comes with the drawbridge, beside the anchor the leaf is hinged on; connect it to power. Powered, the leaf raises and lowers by itself when ordered, a third slower for a leaf 4 squares wide; without power a colonist turns it by hand. If it is destroyed while the leaf is up, the leaf crashes down on anything beneath it.</description>
     <thingClass>RimMandrake.FlowWorks.Pits.Building_DrawbridgeWinch</thingClass>
     <graphicData>
       <texPath>Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Steel</texPath>

@@ -1389,7 +1389,7 @@ DRAWBRIDGE_CASES = [
     "Drawbridge_P2_tip_order_nearest_hinge_then_cell", "Drawbridge_P2_six_riders_one_free_square_one_lands_five_fall",
     "Drawbridge_P2_landings_never_through_a_wall_and_within_reach",
     "Drawbridge_P2_tip_wiring_once_per_raise_band_aware_overflow_falls", "Drawbridge_P3_sides_raise_either_lower_winch_only",
-    "Drawbridge_P3_drive_timber_hands_steel_power_freezes", "Drawbridge_P3_winch_lost_crashes_down_and_hits",
+    "Drawbridge_P3_drive_any_winch_powered_moves_itself_else_hands", "Drawbridge_P3_winch_lost_crashes_down_and_hits",
     "Drawbridge_P3_winch_gone_any_way_crashes_and_unlinks", "Drawbridge_P1_tower_mid_span_refused",
     "Drawbridge_P3_one_winch_per_leaf_on_its_own_bank", "Drawbridge_P3_peace_auto_lowers_free_hostiles_lock",
     "Drawbridge_P4_raid_plank_fits_and_commits_once", "Drawbridge_P4_raiders_trench_hand_off_and_winch",
@@ -1412,7 +1412,10 @@ DRAWBRIDGE_CASES = [
     "Drawbridge_Pose_raised_leaf_no_longer_reads_lowered",
     "Drawbridge_Frame_near_lines_taut_far_side_bare_doorway_clear", "Drawbridge_Frame_wired_at_the_draw_sites",
     "Drawbridge_Order_shows_itself_and_its_worker_until_done", "Drawbridge_Lower_leaves_whoever_is_beneath_beneath",
-    "Drawbridge_Timber_winch_never_moves_a_steel_leaf", "Drawbridge_R5_winch_attack_spares_the_leaf_it_would_cross"]
+    "Drawbridge_Timber_winch_never_links_a_steel_leaf", "Drawbridge_R5_winch_attack_spares_the_leaf_it_would_cross",
+    "Drawbridge_OneOrder_raise_or_lower_reverses_anywhere_on_the_bridge", "Drawbridge_Hold_freezes_where_it_is_until_released",
+    "Drawbridge_Dev_raise_leaf_gizmo_gone", "Drawbridge_Ends_drum_pulley_ring_every_look_facing_and_state",
+    "Drawbridge_Ends_every_winch_picture_has_its_drum_inside_the_picture"]
 DRAWBRIDGE_LIVE = [
     ("RAISE_PATH", None, "a colonist holding a path over a lowered steel leaf; raised: the production path no longer crosses "
      "it, ToggleCount and RepathCount rise within 10 ticks"),
@@ -1425,7 +1428,8 @@ DRAWBRIDGE_LIVE = [
      "(his rulings of 2026-11-03: one leaf only)"),
     ("HOSTILE_LOCKS", None, "a raid cancels a pending auto-lower (target back to raised); a hostile trapped in a pit does "
      "not lock (FreeHostileCount 0)"),
-    ("STEEL_UNPOWERED_FREEZES", None, "a steel leaf part-way up stays put while its winch is unpowered; moves on when powered"),
+    ("STEEL_UNPOWERED_FREEZES", None, "a steel leaf part-way up, its winch unpowered: it no longer moves by itself and a colonist "
+     "is offered the winch job; powered again: no job, it reaches full by itself (his power rule of 2026-12-12)"),
     ("WINCH_LOST_CRASHES", None, "a destroyed winch house crashes its raised leaf down at once and hurts the pawn under it"),
     ("WINCH_DESPAWN_CRASHES", None, "a winch house despawned without being destroyed (a gravship launch's WillReplace) "
      "unlinks and crashes its raised leaf, hurting the pawn under it"),

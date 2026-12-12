@@ -133,9 +133,9 @@ def scene(look, shore, deg, w=1, L=4):
         cv.rect(x0 - .03, z0 - .03, x1 + .03, z1 + .03, (20, 18, 16, 255))
         cv.quad(foot, (60, 120, 190, 190), [(x0, z1), (x1, z1), (x1, z0), (x0, z0)], .55)
     mt, mb, mw, mh = tex(P["moor"]), (54, 104, 108, 190), .21, .335
-    for s in sorted((-1, 1), key=lambda s: -FG.moor(d, w, L, s)[1]):
-        c = O(FG.moor(d, w, L, s))
-        cv.plane(mt, mb, c[0], c[1] + mh / 2 - .1, mw, mh)
+    for s in sorted((-1, 1), key=lambda s: -FG.ring(d, w, L, s)[1]):
+        c = O(FG.peg_foot(FG.ring(d, w, L, s), mh * 0.35))
+        cv.plane(mt, mb, c[0], c[1] + mh / 2, mw, mh)
     wc = O(FG.xy(d, -.5, w / 2 + .5))
     cv.plane(tex(P["winch"]), (0, 0, 384, 384), *wc, 1.5, 1.5)
     ge = tex(P["gate_e"])

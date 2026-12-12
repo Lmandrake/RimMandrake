@@ -4,10 +4,11 @@ DrawbridgeFrameMath (Source/RM_DrawbridgeMath.cs). Offline, no dotnet. Over both
 lengths 1 to the material's longest, both winch sides:
   - FRAME: two posts outside lanes 0 and width-1, one lintel from post to post, and a doorway with no frame or line pixel in it;
   - NEAR LINES, at the hold: each starts on the drawn tip edge, runs straight over the lintel and ends at the winch (taut);
-  - FAR BANK, at the hold: no line piece at all (so none past its anchor square); lowered, the hitch stays on its anchor square;
+  - FAR BANK, at the hold: no line piece at all (so none past its anchor square); lowered, the hitch stays on its anchor square
+    and runs straight on from the hauling line (pulley, tip, peg's ring in one line: his walk of 2026-12-12, no bend at the peg);
   - MATERIAL: timber and steel take one path (the geometry takes no material; the anchor print asks nothing of the tier first);
   - NO POP: the lowered deck of a drawbridge prints the raised leaf's own picture (same file, same slice, same columns).
-Can-fail: --canfail NAME plants one fault and must FAIL: near_slack, steel_far_taut, black_doorway, pop, post_in_lane.
+Can-fail: --canfail NAME plants one fault and must FAIL: near_slack, steel_far_taut, black_doorway, pop, post_in_lane, bent_hitch.
 
     python3 src/RimMandrake/FlowWorks/selftest_flowworks_drawbridge_frame.py [--canfail NAME | --canfail all]
 """
@@ -25,7 +26,7 @@ ART = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeArt.cs")
 DECK = os.path.join(HERE, "Source", "Pits", "Suspension", "Building_SuspensionDeck.cs")
 CTRL = os.path.join(HERE, "Source", "Pits", "Drawbridge", "RM_DrawbridgeControl.cs")
 MAXLEAF = {"Timber": 4, "Steel": 8}
-FAULTS = ["near_slack", "steel_far_taut", "black_doorway", "pop", "post_in_lane"]
+FAULTS = ["near_slack", "steel_far_taut", "black_doorway", "pop", "post_in_lane", "bent_hitch"]
 # C# constant -> frame_geometry name
 CONSTS = {"Plane": "PLANE", "PostV": "POST_V", "PostW": "POST_W", "PostH": "POST_H", "OpenH": "OPEN_H", "SheaveZ": "SHEAVE_Z",
           "MoorU": "MOOR_U", "DrumZ": "DRUM_Z", "HitchDeg": "HITCH_DEG"}
@@ -83,7 +84,8 @@ def run(fault=None):
     for frag in ("X = fx * u + sx * v, Z = fz * u + sz * v + up",
                  "Leaf(fx, fz, sx, sz, length, sgn * width / 2.0, deg)",
                  "At(fx, fz, sx, sz, Plane, sgn * (width / 2.0 + PostV), SheaveZ)",
-                 "At(fx, fz, sx, sz, length + MoorU, sgn * (width / 2.0 - 0.1), 0)",
+                 "new P { X = e.X + dx / n * MoorU, Z = e.Z + dz / n * MoorU }",
+                 "a = Ring(fx, fz, sx, sz, width, length, sgn);",
                  "double k = 1.0 - deg / HitchDeg; if (k <= 0)"):
         check(frag in flat, "C# formula not found (mirror drifted): " + frag)
 
@@ -123,12 +125,21 @@ def run(fault=None):
                     for s in (-1, 1):
                         far = G.hitch(d, w, L, s, hold)
                         if fault == "steel_far_taut" and mat == "Steel":
-                            far = [G.moor(d, w, L, s), G.xy(d, L - 1.0, s * w / 2)]
+                            far = [G.ring(d, w, L, s), G.xy(d, L - 1.0, s * w / 2)]
                         check(far is None, "%s %s w%d L%d: a far line is still drawn at the hold" % (mat, d, w, L))
                         low = G.hitch(d, w, L, s, 0)
+                        if fault == "bent_hitch" and low:
+                            a = G.xy(d, L + G.MOOR_U, s * (w / 2 - 0.1))   # the peg point before his walk of 2026-12-12
+                            low = [(a[0], a[1] + 0.12), low[1]]
+                        check(low is not None, "%s %s w%d L%d: lowered, no hitch" % (mat, d, w, L))
                         for q in low or []:
-                            u = fx * q[0] + fz * (q[1] - (0.12 if d in "NS" else 0)) if d in "NS" else fx * q[0]
+                            u = fx * q[0] + fz * q[1]
                             check(u >= L - 0.13, "%s %s w%d L%d: the lowered hitch leaves its anchor square" % (mat, d, w, L))
+                        if low:
+                            p0, e = G.sheave(d, w, s), low[1]
+                            cross = (e[0] - p0[0]) * (low[0][1] - e[1]) - (e[1] - p0[1]) * (low[0][0] - e[0])
+                            ahead = (e[0] - p0[0]) * (low[0][0] - e[0]) + (e[1] - p0[1]) * (low[0][1] - e[1])
+                            check(abs(cross) < 1e-9 and ahead > 0, "%s %s w%d L%d line%+d: the lowered line bends at the tip on its way to the peg" % (mat, d, w, L, s))
 
     art = open(ART, encoding="utf-8").read()
     deck = open(DECK, encoding="utf-8").read()

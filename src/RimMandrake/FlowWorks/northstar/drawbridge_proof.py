@@ -21,7 +21,8 @@ rimworld/save_game + rimworld/load_game_ready.
 
 Owner rulings this proves (2026-10-20, by card unless quoted): raise from either side, lower only from the winch side; riders
 *"tip towards hinged side, pulls enemies inside"*, overflow falls; underpass untouched; peace auto-lower, any FREE hostile
-locks (trapped ones do not), lock cancels a pending auto-lower; timber by hand, steel powered, steel without power freezes;
+locks (trapped ones do not), lock cancels a pending auto-lower; his walk of 2026-12-12: any powered winch moves the leaf by
+itself, with none a colonist works the winch, the same for every material;
 a destroyed winch crashes its leaf down and hits what is under it (follow-up); one leaf only, a span over the longest
 leaf is not a drawbridge (his rulings of 2026-11-03: no double drawbridges, no winch on the enemy side); raiders use the trench rules + go for the winch + some bring planks laid exactly once.
 
@@ -30,7 +31,7 @@ the drag's first end, unless said):
   A  z=0   timber 1-wide (0,0)-(5,0), trench 1..4          -> LOWER_ONLY_FROM_WINCH (WorkGiver asked per pawn and bank)
   B  z=6   steel  1-wide (0,6)-(7,6), trench 1..6, granite walls z=5/z=7 x=-2..9 (the deck is the only way over)
                                                            -> RAISE_PATH
-  C  z=12  steel  1-wide (0,12)-(7,12), trench 1..6        -> STEEL_UNPOWERED_FREEZES
+  C  z=12  steel  1-wide (0,12)-(7,12), trench 1..6        -> STEEL_UNPOWERED_FREEZES (unpowered: hands; powered: by itself)
   E  z=24..26 steel 3-wide (0,24)-(5,26), trench 1..4 x 3 lanes; the hinge bank walled except ONE free square (-1,25)
                                                            -> RAISE_TIPS_RIDERS (six hostile riders)
   F  z=32  steel  1-wide (0,32)-(5,32), 4 m trench; a colonist put UNDER (2,32), a rider on (3,32)
@@ -113,12 +114,12 @@ OWED_PROOFS = {
     "ProofOneDrag": "x1,z1;x2,z2;timber|steel[;other] -> the production drawbridge button's drag (ProofDesignate, god) with "
                     "the mouse down on x1,z1; reads each leaf's hinge, its winch on the planned square and linked, the gates. "
                     "'ONEDRAG ok=True leaves=N hinges=A,B hingeAt=x,z winches=N linked=N winchAt=x,z|x,z gates=N reason=-'",
-    "ProofLeaf": "x,z (a deck square) -> 'LEAF leaf=k/n progress=P full=F target=raised|lowered raised=a/b frozen=T|F winch=T|F "
-                 "powered=T|F hold=T|F auto=T|F pending=raise|lower|none tip=T|F hinge=A|B version=V'; 'LEAF none' off a leaf",
+    "ProofLeaf": "x,z (a deck square) -> 'LEAF leaf=k/n progress=P full=F target=raised|lowered raised=a/b held=T|F winch=T|F "
+                 "powered=T|F self=T|F hold=T|F auto=T|F tip=T|F hinge=A|B version=V standing=s/n'; 'LEAF none' off a leaf",
     "ProofDevSet": "x,z;raise|lower[;instant] -> RM_Drawbridges.DevSetTarget; 'instant' also sets progress to the target and runs "
                    "the production Tip/Apply/Fall once (staging only). 'DEVSET target=.. progress=..'",
-    "ProofOrder": "x,z;raise|lower[;now] -> RM_Drawbridges.Order (the gizmo's action); 'now' also applies what the work job's "
-                  "completion applies (target from pendingOrder) without a walk. 'ORDER pending=.. hold=.. locked=.. target=..'",
+    "ProofOrder": "x,z;raise|lower[;now] -> RM_Drawbridges.Order (the one button's action): it sets the target at once ('now' "
+                  "adds nothing since 2026-12-12). 'ORDER hold=.. locked=.. target=.. held=..'",
     "ProofWorkJob": "pawnId;x,z -> WorkGiver_Drawbridge.JobOnThing for that pawn on that leaf's winch and far anchor (forced). "
                     "'WORK job=T|F spot=winch|far|none raise=T|F why=..'",
     "ProofWinchPower": "x,z;on|off -> the leaf's winch CompPowerTrader.PowerOn forced (and held) on/off. 'POWER powered=T|F'",
@@ -708,10 +709,12 @@ def _hostile_locks(ctx):
 
 
 def steel_unpowered_freezes(ctx):
-    """PROVE a steel leaf raised under power (ProofDevSet), power cut part-way (ProofWinchPower off), 120 ticks, power back.
-    EXPECT progress unchanged and frozen=True while off; moving again (to full) once on. LIES: a leaf already at full when the
-    power is cut is 'unchanged' trivially: 0 < progress < full is the precondition."""
-    P, xz, row, dproof, ticks = _c(ctx, "P", "xz", "row", "dproof", "ticks")
+    """PROVE his power rule of 2026-12-12 on a steel leaf ("If ANY of the winches are powered, the bridge can open/close itself on
+    command without a worker. If it has no power, then clicking it creates a worker job to do so."): raised under power
+    (ProofDevSet), caught part-way, power cut (ProofWinchPower off): the leaf no longer moves by itself (self=False) and a
+    colonist on the winch bank is offered the winch job; power back: no job is offered (self=True) and it reaches full with
+    nobody at the winch. LIES: a leaf already at full when the power is cut asks for nobody: 0 < progress < full first."""
+    P, xz, row, dproof, ticks, spawn = _c(ctx, "P", "xz", "row", "dproof", "ticks", "spawn")
     for i in range(1, 7):
         ctx["dig"](P(i, 12))
     ctx["build"]("C", P(0, 12), P(7, 12), "steel")
@@ -722,13 +725,17 @@ def steel_unpowered_freezes(ctx):
     p1, full = num(k1, "progress"), num(k1, "full")
     V.require(p1 is not None and full is not None and 0 < p1 < full, "caught part-way up", t1)
     ctx["power"](P(3, 12), False)
-    ticks(120)
     k2, t2 = ctx["leaf"](P(3, 12))
+    hand = spawn(P(-2, 12))
+    j2, tj2 = dproof("ProofWorkJob", "%s;%s" % (pid_num(hand), xz(P(3, 12))))
     ctx["power"](P(3, 12), True)
+    j3, tj3 = dproof("ProofWorkJob", "%s;%s" % (pid_num(hand), xz(P(3, 12))))
     ticks(full or 120)
     k3, t3 = ctx["leaf"](P(3, 12))
-    good = num(k2, "progress") == p1 and k2.get("frozen") == "True" and num(k3, "progress") == full and k3.get("frozen") == "False"
-    row("STEEL_UNPOWERED_FREEZES", "PASS" if good else "FAIL", {"partWay": t1, "unpowered": t2, "repowered": t3})
+    good = (k2.get("self") == "False" and j2.get("job") == "True" and j3.get("job") == "False"
+            and num(k3, "progress") == full and k3.get("self") == "True")
+    row("STEEL_UNPOWERED_FREEZES", "PASS" if good else "FAIL",
+        {"partWay": t1, "unpowered": t2, "workerOffered": tj2, "poweredNoWorker": tj3, "repowered": t3})
 
 
 def winch_lost_crashes(ctx):
@@ -1179,7 +1186,7 @@ class FakeBridge(object):
       lower_from_far   MOD: the far-bank pawn gets a lower job                 -> LOWER_ONLY_FROM_WINCH FAIL
       two_leaf_allowed MOD: a span over one leaf is split into two leaves      -> LONG_SPAN_NOT_A_DRAWBRIDGE FAIL
       trapped_locks    MOD: a trapped hostile counts as free                   -> HOSTILE_LOCKS FAIL
-      freeze_ignored   MOD: unpowered steel keeps moving                       -> STEEL_UNPOWERED_FREEZES FAIL
+      power_ignored    MOD: an unpowered leaf moves by itself, no worker asked  -> STEEL_UNPOWERED_FREEZES FAIL
       no_crash         MOD: a destroyed winch leaves the leaf up               -> WINCH_LOST_CRASHES FAIL
       despawn_stale    MOD: a winch despawned without destroying keeps its link -> WINCH_DESPAWN_CRASHES FAIL
       raid_loop        MOD: raider jobs are ended over and over, no progress   -> RAID_UP FAIL
@@ -1191,7 +1198,7 @@ class FakeBridge(object):
       four_refused     MOD: a 4-lane drawbridge drag is refused (1 to 3 kept)  -> ONE_DRAG_FOUR_WIDE FAIL
       wide_flat        MOD: a 4-lane leaf lifts as fast as a 1-lane one         -> ONE_DRAG_FOUR_WIDE FAIL"""
     FAULTS = ("far_reaches_winch", "no_proofs", "noclock", "no_free", "tip_all_fall", "no_repath", "underpass_tipped", "lower_from_far",
-              "two_leaf_allowed", "trapped_locks", "freeze_ignored", "no_crash", "despawn_stale", "raid_loop", "far_raiders", "dup_plank",
+              "two_leaf_allowed", "trapped_locks", "power_ignored", "no_crash", "despawn_stale", "raid_loop", "far_raiders", "dup_plank",
               "replay_tip", "drag_unlinked", "four_refused", "wide_flat", "rebuild_unlinked")
 
     def __init__(self, faults=()):
@@ -1199,7 +1206,7 @@ class FakeBridge(object):
         self.nid = 1000
         self.pawns = {}          # id -> dict(x, z, hostile, under, trapped, hediffs, lord)
         self.leaves = []         # dict(z0, z1, first, last (x), hinge 'A'|'B', ax, bx, tier, progress, full, target, hold, auto,
-        #                              pending, tip, winch (x,z) or None, powered, frozen)
+        #                              held, tip, winch (x,z) or None, powered, i (drive steps taken))
         self.cnt = {f: 0 for _, f in COUNTERS}
         self.walls = set()
         self.dug = set()
@@ -1249,25 +1256,39 @@ class FakeBridge(object):
         for p in self.pawns.values():
             p["pathing"] = False
 
+    def _self(self, l):
+        """RM_DrawbridgeMath.MovesByItself: any winch of the bridge has power (fault power_ignored: always)"""
+        return bool(l["winch"]) and (l["powered"] or "power_ignored" in self.f)
+
+    def _travel(self, l, powered):
+        """RM_DrawbridgeMath.TravelTicks: about 2 s a leaf by power, about 4 s a square by hand, any material"""
+        load = l.get("w", 1) / 3.0 if l.get("w", 1) > 3 and "wide_flat" not in self.f else 1.0
+        return max(1, int((120 if powered else 240 * (l["last"] - l["first"] + 1)) * load / self.speed + 0.5))
+
     def _step(self, l, n):
         for _ in range(n // 5):
+            if l["held"]:
+                continue
             free = self._free_hostiles()
             if l["auto"] and free:
                 l["target"], l["auto"] = "raised", False
-            elif (not free and not l["hold"] and l["target"] == "raised" and l["progress"] == l["full"] and not l["auto"]
-                  and l["pending"] != "raise"):
+            elif not free and not l["hold"] and l["target"] == "raised" and l["progress"] == l["full"] and not l["auto"]:
                 l["target"], l["auto"] = "lowered", True
-            l["frozen"] = l["tier"] == "steel" and not (l["winch"] and l["powered"]) and "freeze_ignored" not in self.f
             want = l["full"] if l["target"] == "raised" else 0
             if l["progress"] == want:
                 if want == 0:
                     l["auto"] = False
                 continue
-            moves = (l["tier"] == "steel" and (l["powered"] or "freeze_ignored" in self.f)) or l.get("hands")
-            if l["frozen"] or not moves:
+            powered = self._self(l)
+            if not l["winch"] or not (powered or l.get("hands")):
+                continue
+            travel, i = self._travel(l, powered), l.get("i", 0)
+            l["i"] = i + 1
+            step = (i + 1) * 5 * l["full"] // travel - i * 5 * l["full"] // travel   # RM_DrawbridgeMath.StepUnits
+            if step <= 0:
                 continue
             before = l["progress"]
-            l["progress"] = min(want, before + 5) if want > before else max(want, before - 5)
+            l["progress"] = min(want, before + step) if want > before else max(want, before - step)
             if before == 0 and l["progress"] > 0:
                 if not l["tip"]:
                     self._tip(l)
@@ -1463,7 +1484,7 @@ class FakeBridge(object):
                 winches.append(w)
                 self.leaves.append(dict(z0=min(z1, z2), z1=max(z1, z2), first=f_, last=l_, hinge=h, ax=x1, bx=x2, tier=tier,
                                         progress=0, full=self._full(tier, l_ - f_ + 1, abs(z2 - z1) + 1), target="lowered", hold=False, auto=False,
-                                        pending="none", tip=False, winch=w, powered=False, frozen=False, w=abs(z2 - z1) + 1))
+                                        held=False, tip=False, winch=w, powered=False, w=abs(z2 - z1) + 1))
             if x2 - x1 == 3 and tier == "steel":
                 self._islandz = min(z1, z2)
                 self._island = x1 - 4             # scene K: the island's centre is 4 west of the first anchor
@@ -1481,7 +1502,7 @@ class FakeBridge(object):
             w = (x1, z1 + 1)
             self.leaves.append(dict(z0=min(z1, z2), z1=max(z1, z2), first=lo + 1, last=hi - 1, hinge=hinge, ax=lo, bx=hi, tier=tier,
                                     progress=0, full=self._full(tier, hi - lo - 1, lanes), target="lowered", hold=False, auto=False,
-                                    pending="none", tip=False, winch=w, powered=False, frozen=False, w=lanes))
+                                    held=False, tip=False, winch=w, powered=False, w=lanes))
             return "ONEDRAG ok=True leaves=1 hinges=%s hingeAt=%d,%d winches=1 linked=%d winchAt=%d,%d gates=%d reason=-" % (
                 hinge, x1, z1, 0 if "drag_unlinked" in self.f or ("rebuild_unlinked" in self.f and (lo, min(z1, z2)) in
                                        getattr(self, "_razed", set())) else 1, w[0], w[1], lanes)
@@ -1491,16 +1512,16 @@ class FakeBridge(object):
             if l is None:
                 return "LEAF none"
             n = l["last"] - l["first"] + 1
-            return ("LEAF leaf=1/1 progress=%d full=%d target=%s raised=%d/%d frozen=%s winch=%s powered=%s hold=%s auto=%s "
-                    "pending=%s tip=%s hinge=%s version=1" % (l["progress"], l["full"], l["target"], n if l["progress"] else 0, n,
-                                                              l["frozen"], l["winch"] is not None, l["powered"], l["hold"],
-                                                              l["auto"], l["pending"], l["tip"], l["hinge"]))
+            return ("LEAF leaf=1/1 progress=%d full=%d target=%s raised=%d/%d held=%s winch=%s powered=%s self=%s hold=%s auto=%s "
+                    "tip=%s hinge=%s version=1 standing=%d/%d" % (l["progress"], l["full"], l["target"], n if l["progress"] else 0, n,
+                                                                 l["held"], l["winch"] is not None, l["powered"], self._self(l),
+                                                                 l["hold"], l["auto"], l["tip"], l["hinge"], n, n))
         l = self._leaf_at(*cell(a[0])) if a and "," in a[0] and m not in ("ProofWorkJob", "ProofGivePlank", "ProofInterrupt") else None
         if m == "ProofDevSet":
             if l is None:
                 return "REFUSED: not a leaf"
             raise_ = a[1] == "raise"
-            l.update(target="raised" if raise_ else "lowered", hold=raise_, pending="none")
+            l.update(target="raised" if raise_ else "lowered", hold=raise_)
             l["full"] = self._full(l["tier"], l["last"] - l["first"] + 1, l.get("w", 1))
             if len(a) > 2 and a[2] == "instant":
                 if raise_ and l["progress"] == 0 and not l["tip"]:
@@ -1514,19 +1535,19 @@ class FakeBridge(object):
                 return "REFUSED: not a leaf"
             raise_ = a[1] == "raise"
             locked = self._free_hostiles() > 0
-            l["hold"] = raise_ and not locked
-            l["pending"] = a[1]
-            l["auto"] = False
-            if len(a) > 2 and a[2] == "now":
+            if not l["held"]:   # RM_Drawbridges.Order: refused while held; else the target at once
+                l["hold"] = raise_ and not locked
                 l["target"] = "raised" if raise_ else "lowered"
-                l["pending"] = "none"
-            return "ORDER pending=%s hold=%s locked=%s target=%s" % (l["pending"], l["hold"], locked, l["target"])
+                l["auto"] = False
+            return "ORDER hold=%s locked=%s target=%s held=%s" % (l["hold"], locked, l["target"], l["held"])
         if m == "ProofWorkJob":
             p = self.pawns.get("Human" + a[0]) or {}
             l = self._leaf_at(*cell(a[1]))
             if l is None:
                 return "REFUSED: not a leaf"
-            raise_ = l["pending"] == "raise"
+            raise_ = l["target"] == "raised"
+            if l["held"] or self._self(l) or not l["winch"] or l["progress"] == (l["full"] if raise_ else 0):
+                return "WORK job=False spot=none raise=%s why=no_order" % raise_   # WorkGiver_Drawbridge.NeedsHands
             winch_side = (p.get("x", 0) <= l["ax"]) == (l["hinge"] == "A")
             job = raise_ or winch_side or "lower_from_far" in self.f
             return "WORK job=%s spot=%s raise=%s why=%s" % (job, "winch" if winch_side else ("far" if job else "none"), raise_,

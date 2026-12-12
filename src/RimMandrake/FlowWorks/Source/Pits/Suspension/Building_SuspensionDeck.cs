@@ -456,6 +456,10 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				yield return rail;
 			}
+			foreach (Gizmo g in RM_Drawbridges.AnchorGizmos(Map, b?.RecordAt(Position), Position))
+			{
+				yield return g;   // a drawbridge's frame carries its leaf's one order and Hold (his walk of 2026-12-12)
+			}
 		}
 	}
 

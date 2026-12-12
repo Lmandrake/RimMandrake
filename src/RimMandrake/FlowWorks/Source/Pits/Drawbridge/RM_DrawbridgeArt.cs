@@ -273,7 +273,7 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 			IntVec3 side = r.Side;
 			Vector3 o = Lip(r, l, step);
-			bool steel = RM_DrawbridgeMath.IsPowered(r.tier);
+			bool steel = RM_DrawbridgeMath.IsSteel(r.tier);
 			double th = steel ? 0.10 : 0.16;
 			Vector3 V(double along, double v, double below)
 			{
@@ -323,8 +323,9 @@ namespace RimMandrake.FlowWorks.Pits
 		}
 
 		/// <summary>The hauling lines (his ruling of 2026-11-03: the friendly side stays taut, "it's part of what the Winch is pulling
-		/// on"): from the leaf's drawn tip edge over the lintel to the winch, in every state; on the far bank only the short
-		/// mooring hitch of a lowered leaf. Rope on timber, cable on steel. Nothing crosses the open gap.</summary>
+		/// on"): from the leaf's drawn tip edge over the lintel's pulley to the winch's drum, in every state; on the far bank only
+		/// the short mooring hitch of a lowered leaf, straight on from the hauling line to the peg's ring (his walk of
+		/// 2026-12-12). Rope on timber, cable on steel. Nothing crosses the open gap.</summary>
 		public static void DrawLines(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
 			int full = RM_Drawbridges.FullTicks(r, l);
@@ -348,7 +349,8 @@ namespace RimMandrake.FlowWorks.Pits
 				{
 					Vector3 c = w.TrueCenter() - o;
 					int winchSgn = c.x * side.x + c.z * side.z >= 0f ? 1 : -1;
-					var drum = new DrawbridgeFrameMath.P { X = c.x, Z = c.z + DrawbridgeFrameMath.DrumZ };
+					DrawbridgeFrameMath.P drum = DrumAnchor(w, new DrawbridgeFrameMath.P { X = c.x, Z = c.z },
+						DrawbridgeFrameMath.Sheave(step.x, step.z, side.x, side.z, r.width, winchSgn));
 					List<DrawbridgeFrameMath.P> pts = DrawbridgeFrameMath.NearLine(step.x, step.z, side.x, side.z, r.width, length, sgn, deg, winchSgn, drum);
 					for (int i = 0; i + 1 < pts.Count; i++)
 					{
@@ -362,11 +364,23 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 		}
 
-		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: an order waiting for its colonist shows vanilla's flick mark on the winch house
-		/// and over the leaf, as a switch waiting to be flicked does, until the colonist has worked it.</summary>
+		/// <summary>Where a hauling line meets this winch house's drum (DrawbridgeWinchDrums, per picture and facing), the winch's
+		/// centre at `centre` and the line coming from `pulley` (both relative to the lip); a picture with no measured drum: just
+		/// above the winch's centre, as before.</summary>
+		public static DrawbridgeFrameMath.P DrumAnchor(Building_DrawbridgeWinch w, DrawbridgeFrameMath.P centre, DrawbridgeFrameMath.P pulley)
+		{
+			if (DrawbridgeWinchDrums.TryGet(DrawbridgeWinchDrums.PictureOf(w.Graphic?.path), w.Rotation.AsInt, out DrawbridgeWinchDrums.Drum d, out bool flip))
+			{
+				return DrawbridgeWinchDrums.Anchor(d, flip, centre, pulley);
+			}
+			return new DrawbridgeFrameMath.P { X = centre.X, Z = centre.Z + DrawbridgeFrameMath.DrumZ };
+		}
+
+		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: a leaf waiting for a colonist's hands shows vanilla's flick mark on the winch
+		/// house and over the leaf, as a switch waiting to be flicked does, until it is home.</summary>
 		private static void DrawOrderMark(Map map, SuspensionBridgeRecord r, DrawbridgeLeaf l)
 		{
-			Material mat = l.pendingOrder == RM_DrawbridgeMath.OrderNone ? null : DesignationDefOf.Flick.iconMat;
+			Material mat = WorkGiver_Drawbridge.NeedsHands(r, l, out _) ? DesignationDefOf.Flick.iconMat : null;
 			if (mat == null)
 			{
 				return;
@@ -390,7 +404,7 @@ namespace RimMandrake.FlowWorks.Pits
 		/// cable on steel. tile: how long one picture runs at the drawn thickness.</summary>
 		private static Material LineMat(SuspensionTier t, out Mesh mesh, out float tile)
 		{
-			bool cable = RM_DrawbridgeMath.IsPowered(t);
+			bool cable = RM_DrawbridgeMath.IsSteel(t);
 			float v0 = cable ? 0f : 26f / 64f, v1 = cable ? 1f : 38f / 64f;
 			if (cable)
 			{
@@ -588,8 +602,9 @@ namespace RimMandrake.FlowWorks.Pits
 			for (int k = 0; k < 2; k++)
 			{
 				int sgn = k == 0 ? -1 : 1;
-				DrawbridgeFrameMath.P p = DrawbridgeFrameMath.Moor(step.x, step.z, side.x, side.z, r.width, length, sgn);
-				Vector3 at = o + new Vector3((float)p.X, 0f, (float)p.Z + art.MoorH * 0.5f - 0.1f);
+				// the peg stands under the ring its line reaches straight on from the pulley (his walk of 2026-12-12: no bend at the peg)
+				DrawbridgeFrameMath.P p = DrawbridgeFrameMath.PegFoot(DrawbridgeFrameMath.Ring(step.x, step.z, side.x, side.z, r.width, length, sgn), art.RingUp);
+				Vector3 at = o + new Vector3((float)p.X, 0f, (float)p.Z + art.MoorH * 0.5f);
 				at.y = y - at.z * 0.0005f;   // the southern post over the northern one
 				PrintRect(layer, art.Moor, at, art.MoorW, art.MoorH, 0f);
 			}

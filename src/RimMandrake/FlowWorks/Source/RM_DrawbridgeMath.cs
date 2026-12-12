@@ -48,10 +48,10 @@ namespace RimMandrake.FlowWorks
 		/// <summary>The save record's format version (R9: versioned).</summary>
 		public const int LeafRecordVersion = 1;
 
-		/// <summary>Hand winch (timber): about 4 s per square (R2 proposal).</summary>
+		/// <summary>Worked by hand at an unpowered winch: about 4 s per square (R2 proposal).</summary>
 		public const int HandTicksPerSquare = 240;
 
-		/// <summary>Powered (steel): about 2 s for the whole leaf (R2 proposal).</summary>
+		/// <summary>Driven by a powered winch: about 2 s for the whole leaf (R2 proposal).</summary>
 		public const int PoweredTicksPerLeaf = 120;
 
 		/// <summary>Only timber and steel are drawbridges (owner answer 8).</summary>
@@ -60,8 +60,9 @@ namespace RimMandrake.FlowWorks
 			return t == SuspensionTier.Timber || t == SuspensionTier.Steel;
 		}
 
-		/// <summary>Timber is hand-winched, steel is powered (owner answer 4).</summary>
-		public static bool IsPowered(SuspensionTier t)
+		/// <summary>The steel material: it draws cable (timber draws rope) and keeps the steel leaf's travel scale (FullTicks).
+		/// Whether a leaf moves by itself is never the material's: it is the winches' power (his walk 2026-12-12, MovesByItself).</summary>
+		public static bool IsSteel(SuspensionTier t)
 		{
 			return t == SuspensionTier.Steel;
 		}
@@ -102,7 +103,9 @@ namespace RimMandrake.FlowWorks
 			return width <= WinchLanesAtPlainSpeed ? 1f : (float)width / WinchLanesAtPlainSpeed;
 		}
 
-		/// <summary>Ticks from lowered to raised for a leaf of this length and width (lanes).</summary>
+		/// <summary>The leaf's travel scale: progress runs 0 (lowered) to this (raised). It keeps the material's old travel time
+		/// in ticks (steel 2 s per leaf, timber 4 s per square), so a leaf saved part-way or raised before his walk of 2026-12-12
+		/// loads at the same share of its travel. How fast the leaf now moves is TravelTicks (power or hands), never this.</summary>
 		public static int FullTicks(SuspensionTier t, int length, int width, float speedMultiplier)
 		{
 			if (length < 1)
@@ -110,9 +113,36 @@ namespace RimMandrake.FlowWorks
 				length = 1;
 			}
 			float m = speedMultiplier <= 0.01f ? 0.01f : speedMultiplier;
-			int raw = IsPowered(t) ? PoweredTicksPerLeaf : HandTicksPerSquare * length;
+			int raw = IsSteel(t) ? PoweredTicksPerLeaf : HandTicksPerSquare * length;
 			int ticks = (int)(raw * WinchLoad(width) / m + 0.5f);
 			return ticks < length ? length : ticks;
+		}
+
+		/// <summary>Ticks a whole raise (or lower) takes now: a powered winch drives the leaf in about 2 s; worked by hand at an
+		/// unpowered winch it takes about 4 s per square. The same for every material (his rule, 2026-12-12).</summary>
+		public static int TravelTicks(bool byPower, int length, int width, float speedMultiplier)
+		{
+			if (length < 1)
+			{
+				length = 1;
+			}
+			float m = speedMultiplier <= 0.01f ? 0.01f : speedMultiplier;
+			int raw = byPower ? PoweredTicksPerLeaf : HandTicksPerSquare * length;
+			int ticks = (int)(raw * WinchLoad(width) / m + 0.5f);
+			return ticks < 1 ? 1 : ticks;
+		}
+
+		/// <summary>The progress one drive step of `stepTicks` ticks adds, the `interval`-th step since tick 0, so a leaf whose
+		/// travel scale (fullTicks) differs from its travel time crosses its whole scale in exactly travelTicks on average with
+		/// integer progress: the share is the difference of two floors (stateless, no saved remainder).</summary>
+		public static int StepUnits(int fullTicks, int travelTicks, int stepTicks, long interval)
+		{
+			if (fullTicks < 1 || travelTicks < 1 || stepTicks < 1 || interval < 0)
+			{
+				return 0;
+			}
+			long a = interval * stepTicks * fullTicks / travelTicks, b = (interval + 1) * stepTicks * fullTicks / travelTicks;
+			return (int)(b - a);
 		}
 
 		/// <summary>How many squares are no longer ground at this progress. A leaf is one rigid plank on its hinge: the moment
@@ -231,10 +261,18 @@ namespace RimMandrake.FlowWorks
 
 		// ── Phase 3: control (R2, R4, owner follow-ups 2026-10-20) ─────────────────────────────────
 
-		/// <summary>A player order waiting for a colonist to carry it out at the winch (or, for a raise, at the far anchor).</summary>
+		/// <summary>The saved order field of a leaf from before his walk of 2026-12-12 (DrawbridgeLeaf.pendingOrder): a load turns a
+		/// waiting order into the leaf's target (MigrateOrder). Nothing sets it any more.</summary>
 		public const int OrderNone = 0;
 		public const int OrderRaise = 1;
 		public const int OrderLower = 2;
+
+		/// <summary>A leaf saved with an order still waiting for its colonist: the order becomes the target (the one order sets the
+		/// target at once since 2026-12-12; the drive and the worker follow the target).</summary>
+		public static bool MigrateOrder(int pendingOrder, bool targetRaised)
+		{
+			return pendingOrder == OrderRaise || (pendingOrder != OrderLower && targetRaised);
+		}
 
 		/// <summary>ISLAND_RAIDERS_NEVER_CROSS_LOWERED_LEAF: how long (ticks) after a raider is sent at a winch his own hits
 		/// spare that winch's bridge: the attack job's expiry (600) plus a grenade's flight.</summary>
@@ -251,30 +289,71 @@ namespace RimMandrake.FlowWorks
 		/// <summary>How often (ticks) the map's free-hostile count is re-read for peace/locked mode.</summary>
 		public const int ModeCheckInterval = 60;
 
-		/// <summary>A steel lever throw: the colonist sets the powered drive going and leaves (ticks).</summary>
-		public const int LeverTicks = 60;
-
 		/// <summary>The wall-ladder rule (answer 3): a leaf raises from either bank and lowers only from its winch (control) bank.</summary>
 		public static bool MayWorkFrom(bool onControlBank, bool raise)
 		{
 			return raise || onControlBank;
 		}
 
-		/// <summary>Whether the drive can move the leaf now: steel needs power (and freezes without it, review answer 4); timber
-		/// needs a colonist at the winch this step. No winch house: nothing moves it.</summary>
-		public static bool DriveMoves(SuspensionTier t, bool hasWinch, bool powered, bool worked)
+		/// <summary>His rule (walk of 2026-12-12): "If ANY of the winches are powered, the bridge can open/close itself on command
+		/// without a worker. If it has no power, then clicking it creates a worker job to do so." Any material.</summary>
+		public static bool MovesByItself(bool hasWinch, bool anyWinchPowered)
+		{
+			return hasWinch && anyWinchPowered;
+		}
+
+		/// <summary>Whether the drive moves the leaf this step: never while it is held (his Hold freezes it where it is) or with no
+		/// winch house; by itself when a winch has power; else only while a colonist works the winch.</summary>
+		public static bool DriveMoves(bool held, bool hasWinch, bool anyWinchPowered, bool worked)
+		{
+			return !held && hasWinch && (anyWinchPowered || worked);
+		}
+
+		/// <summary>Whether the leaf wants a colonist at its winch: it is short of its target, not held, and no winch has power.</summary>
+		public static bool NeedsWorker(bool held, bool hasWinch, bool anyWinchPowered, bool atTarget)
+		{
+			return !held && hasWinch && !anyWinchPowered && !atTarget;
+		}
+
+		/// <summary>The one order (his walk of 2026-12-12: "a single order clickable anywhere on the bridge: Raise (if lowered) or
+		/// Lower (if raised)"; "If the bridge is in the process of raising or lowering, clicking the Raise/Lower button again
+		/// reverses the motion"): it always sends the leaf the other way from its target. Lowered or lowering: Raise; raised or
+		/// raising: Lower. True = Raise.</summary>
+		public static bool OneOrderRaises(bool targetRaised)
+		{
+			return !targetRaised;
+		}
+
+		public static string OrderLabel(bool raise)
+		{
+			return raise ? "Raise" : "Lower";
+		}
+
+		public const string HeldReason = "Held";
+
+		/// <summary>Why the one order cannot be given now, or null: held (his Hold: nobody raises or lowers it), drawbridges off,
+		/// no winch house to work it.</summary>
+		public static string OrderRefusal(bool enabled, bool held, bool hasWinch)
+		{
+			if (!enabled)
+			{
+				return "Drawbridges are disabled.";
+			}
+			if (held)
+			{
+				return HeldReason;
+			}
+			return hasWinch ? null : "No winch house: build one beside the hinge anchor.";
+		}
+
+		/// <summary>The inspect line of the power rule (the brief's words): which way the leaf will move.</summary>
+		public static string PowerLine(bool hasWinch, bool anyWinchPowered)
 		{
 			if (!hasWinch)
 			{
-				return false;
+				return "No winch house: build one beside the hinge anchor";
 			}
-			return IsPowered(t) ? powered : worked;
-		}
-
-		/// <summary>A steel leaf with a winch but no power is frozen where it is (it holds; no hand fallback, no drop).</summary>
-		public static bool FrozenFor(SuspensionTier t, bool hasWinch, bool powered)
-		{
-			return IsPowered(t) && hasWinch && !powered;
+			return anyWinchPowered ? "Moves by itself: a winch has power" : "Needs a worker at the winch: no winch has power";
 		}
 
 		/// <summary>R4 + review answer 3: only a FREE hostile locks a drawbridge: an active hostile threat that is neither held by
@@ -391,17 +470,9 @@ namespace RimMandrake.FlowWorks
 			{
 				return "Locked: " + freeHostiles + " free hostile" + (freeHostiles == 1 ? "" : "s") + " on the map; it moves only when ordered";
 			}
-			return holdRaised ? "Peace: held raised by order" : "Peace: lowers itself for your people";
+			return holdRaised ? "Peace: stays raised, as ordered" : "Peace: lowers itself for your people";
 		}
 
-
-		/// <summary>TIMBER_WINCH_FIX_POWERS_STEEL_BRIDGE: whether a winch drives a bridge of this material: a steel leaf needs a winch
-		/// with a power connection that is on; a timber leaf needs no current (it needs hands). The bridge's material decides, never
-		/// the winch's.</summary>
-		public static bool WinchPowers(SuspensionTier bridge, bool hasPowerComp, bool powerOn)
-		{
-			return !IsPowered(bridge) || (hasPowerComp && powerOn);
-		}
 
 		private static int Percent(bool raising, int progress, int fullTicks)
 		{
@@ -409,60 +480,33 @@ namespace RimMandrake.FlowWorks
 			return raising ? pct : 100 - pct;
 		}
 
-		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: what the leaf is waiting for or doing and who does it, from the click until
-		/// it is done; null at rest. worker: the colonist with the winch job (null: none); atWinch: they stand at it.</summary>
-		public static string OrderStatus(SuspensionTier t, int pendingOrder, bool targetRaised, int progress, int fullTicks, string worker, bool atWinch,
-			bool hasWinch, bool frozen, bool anyoneCan)
+		/// <summary>DRAWBRIDGE_BUTTON_FIX_CLICK_SEEMS_DEAD: what the leaf is doing and who does it, from the click until it is done;
+		/// null at rest. worker: the colonist with the winch job (null: none); atWinch: they stand at it.</summary>
+		public static string OrderStatus(bool held, bool targetRaised, int progress, int fullTicks, bool hasWinch, bool anyWinchPowered,
+			string worker, bool atWinch, bool anyoneCan)
 		{
-			if (pendingOrder != OrderNone)
-			{
-				string s = (pendingOrder == OrderRaise ? "Raise" : "Lower") + " ordered: ";
-				if (!hasWinch)
-				{
-					return s + "there is no winch house to work";
-				}
-				if (worker != null)
-				{
-					return s + worker + (atWinch ? " is at the winch" : " is on the way to the winch");
-				}
-				return s + (anyoneCan ? "waiting for a free colonist" : "no colonist here can do basic work");
-			}
 			if (AtTarget(progress, targetRaised, fullTicks))
 			{
 				return null;
 			}
 			string move = (targetRaised ? "Raising " : "Lowering ") + Percent(targetRaised, progress, fullTicks) + "%";
+			if (held)
+			{
+				return move + ": held where it is";
+			}
 			if (!hasWinch)
 			{
 				return move + ": stopped, there is no winch house";
 			}
-			if (IsPowered(t))
+			if (anyWinchPowered)
 			{
-				return frozen ? move + ": stopped, the winch has no power" : move;
+				return move;
 			}
-			return worker == null ? move + ": stopped, waiting for a colonist at the winch"
-				: move + ": " + worker + (atWinch ? " is at the winch" : " is on the way to the winch");
-		}
-
-		/// <summary>The button's label: the order it gave, then the travel, then itself again.</summary>
-		public static string OrderButton(bool raise, int pendingOrder, bool targetRaised, int progress, int fullTicks)
-		{
-			string verb = raise ? "Raise" : "Lower";
-			if (pendingOrder == (raise ? OrderRaise : OrderLower))
+			if (worker != null)
 			{
-				return verb + " ordered";
+				return move + ": " + worker + (atWinch ? " is at the winch" : " is on the way to the winch");
 			}
-			if (pendingOrder == OrderNone && targetRaised == raise && !AtTarget(progress, targetRaised, fullTicks))
-			{
-				return (raise ? "Raising " : "Lowering ") + Percent(raise, progress, fullTicks) + "%";
-			}
-			return verb + " drawbridge";
-		}
-
-		/// <summary>The leaf is already there and no order is taking it away: the button would send a colonist to do nothing.</summary>
-		public static bool OrderPointless(bool raise, int pendingOrder, bool targetRaised, int progress, int fullTicks)
-		{
-			return pendingOrder == OrderNone && targetRaised == raise && AtTarget(progress, targetRaised, fullTicks);
+			return move + (anyoneCan ? ": waiting for a colonist at the winch" : ": no colonist here can do basic work");
 		}
 
 		// ── Phase 4: raiders (R5) ───────────────────────────────────────────────────────────────
@@ -552,8 +596,8 @@ namespace RimMandrake.FlowWorks
 			return !locked || holdOpen;
 		}
 
-		/// <summary>R11 readout: "lowered", "raised", "raising 40%", "lowering 60%".</summary>
-		public static string StateLine(int progress, bool targetRaised, int fullTicks, bool frozen)
+		/// <summary>R11 readout: "lowered", "raised", "raising 40%", "lowering 60%"; "(held)" while his Hold is on.</summary>
+		public static string StateLine(int progress, bool targetRaised, int fullTicks, bool held)
 		{
 			string s;
 			if (progress <= 0 && !targetRaised)
@@ -569,7 +613,7 @@ namespace RimMandrake.FlowWorks
 				int pct = fullTicks < 1 ? 0 : (int)(100L * progress / fullTicks);
 				s = (targetRaised ? "raising " : "lowering ") + pct + "%";
 			}
-			return frozen ? s + " (stopped)" : s;
+			return held ? s + " (held)" : s;
 		}
 	}
 
@@ -684,6 +728,9 @@ namespace RimMandrake.FlowWorks
 		{
 			public Cut PostLeft, PostRight, PostEdge, Beam, BeamTop, Pad, Moor;
 			public float BeamDrop, BeamDepth, MoorW, MoorH, PadTurn;
+			/// <summary>How far above its foot, up the screen, a peg holds the ring its line ties to (DrawbridgeFrameMath.PegFoot):
+			/// the rope lashing of a bollard peg, the pin of the steel clevis.</summary>
+			public float RingUp;
 			/// <summary>The posts' drawn height over PostH (1 = the 300 px of the material pictures).</summary>
 			public float PostScale;
 		}
@@ -749,6 +796,8 @@ namespace RimMandrake.FlowWorks
 					: new Cut(susp + "RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190),
 				MoorW = steel ? 0.225f : 0.21f,
 				MoorH = steel ? 0.42f : 0.335f,
+				// measured on the cuts (2026-12-12): the bollard's rope lashing 0.35 of its height up, the clevis pin 0.80 up
+				RingUp = steel ? 0.42f * BollardOrClevisRing(false) : 0.335f * BollardOrClevisRing(true),
 				// the material posts' 300 px (72..372) stand PostH; a taller look post is drawn whole at the same px scale
 				PostScale = (372f - top) / 300f,
 			};
@@ -759,8 +808,16 @@ namespace RimMandrake.FlowWorks
 				art.Moor = new Cut("RimMandrake/FlowWorks/SuspensionBridge/" + look + "/RM_SuspensionAnchor_Timber_north", 256, 256, 54, 104, 108, 190);
 				art.MoorW = 0.21f;
 				art.MoorH = 0.335f;
+				art.RingUp = 0.335f * BollardOrClevisRing(true);
 			}
 			return art;
+		}
+
+		/// <summary>The share of a peg's drawn height its ring stands at: a bollard's rope lashing (0.35, the timber and every look's
+		/// peg) or the steel clevis's pin (0.80).</summary>
+		public static float BollardOrClevisRing(bool bollard)
+		{
+			return bollard ? 0.35f : 0.80f;
 		}
 
 		/// <summary>The gate square's panel: half a lane of the shut gate's planks face on; a lane of the gate's edge side on.</summary>
@@ -1271,10 +1328,9 @@ namespace RimMandrake.FlowWorks
 		public const double OpenH = 0.86;
 		/// <summary>The height up the screen where a line runs over the lintel.</summary>
 		public const double SheaveZ = 1.1;
-		/// <summary>The far bank's mooring posts stand this far past the lowered tip, on their own anchor squares.</summary>
+		/// <summary>The mooring hitch's length on screen: the peg's ring lies this far past the lowered tip's eye (Ring).</summary>
 		public const double MoorU = 0.26;
-		public const double MoorUp = 0.12;
-		/// <summary>A line reaches the winch this far above its square's centre.</summary>
+		/// <summary>A line reaches a winch with no measured drum (DrawbridgeWinchDrums) this far above its square's centre.</summary>
 		public const double DrumZ = 0.1;
 		/// <summary>The mooring hitch is cast off in the first degrees of the raise.</summary>
 		public const double HitchDeg = 3.0;
@@ -1320,17 +1376,29 @@ namespace RimMandrake.FlowWorks
 			return pts;
 		}
 
-		public static P Moor(int fx, int fz, int sx, int sz, int width, int length, int sgn)
+		/// <summary>His walk of 2026-12-12 ("Weird cable attachment angles when the bridge is down to the grounding pegs"): the
+		/// far bank peg's ring, on screen. It lies on the straight run from the line's own pulley (Sheave) through the lowered
+		/// tip's eye, MoorU past the eye, so the lowered line reaches the peg with no bend. The peg stands under its ring
+		/// (PegFoot); where it stands follows from the line, never the line from the peg.</summary>
+		public static P Ring(int fx, int fz, int sx, int sz, int width, int length, int sgn)
 		{
-			return At(fx, fz, sx, sz, length + MoorU, sgn * (width / 2.0 - 0.1), 0);
+			P e = Eye(fx, fz, sx, sz, width, length, sgn, 0), p = Sheave(fx, fz, sx, sz, width, sgn);
+			double dx = e.X - p.X, dz = e.Z - p.Z, n = System.Math.Sqrt(dx * dx + dz * dz);
+			return n < 1e-9 ? At(fx, fz, sx, sz, length + MoorU, sgn * width / 2.0, 0) : new P { X = e.X + dx / n * MoorU, Z = e.Z + dz / n * MoorU };
 		}
 
-		/// <summary>The far bank's only line: the short hitch from a mooring post to the lowered tip; false once it is cast off, so
-		/// at the hold nothing of the far bank's lines is drawn.</summary>
+		/// <summary>The peg's foot on the ground under its ring: ringUp is how far up the screen the peg's picture holds its ring
+		/// (DrawbridgeArtPaths.FrameArt.RingUp).</summary>
+		public static P PegFoot(P ring, double ringUp)
+		{
+			return new P { X = ring.X, Z = ring.Z - ringUp };
+		}
+
+		/// <summary>The far bank's only line: the short hitch from a peg's ring to the lowered tip, straight on from the hauling
+		/// line; false once it is cast off, so at the hold nothing of the far bank's lines is drawn.</summary>
 		public static bool Hitch(int fx, int fz, int sx, int sz, int width, int length, int sgn, double deg, out P a, out P b)
 		{
-			a = Moor(fx, fz, sx, sz, width, length, sgn);
-			a.Z += MoorUp;
+			a = Ring(fx, fz, sx, sz, width, length, sgn);
 			b = a;
 			double k = 1.0 - deg / HitchDeg;
 			if (k <= 0)
@@ -1351,6 +1419,115 @@ namespace RimMandrake.FlowWorks
 			z0 = At(fx, fz, sx, sz, Plane, 0, 0).Z;
 			z1 = z0 + OpenH;
 			return fx == 0;
+		}
+	}
+
+	/// <summary>
+	/// His walk of 2026-12-12 ("More thought needs to be given to where the drawn rope or cables or chains actually connect to the
+	/// winch"): where a hauling line meets each winch picture's drum, per picture and facing. Measured by eye on the installed
+	/// RM_DrawbridgeWinch_&lt;picture&gt;_&lt;facing&gt; (384 px, drawn 1.5 cells; the 12-part grid of
+	/// art_source/Drawbridge/winch_drums.md), as the drum's centre (u right, v up, 0..1 of the picture) and radius (a share
+	/// of the picture's height). A drum seen across its axis (the _south and _north pictures) gives the line its top; a drum seen
+	/// end on (the _east picture, and _west, which is _east mirrored) gives the line the point where it leaves the drum's rim
+	/// tangentially, over the top, toward its pulley. The points hold for a bare drum (no rope or chain painted coming off it:
+	/// RIMMANDRAKE_REDRAW_DRAWBRIDGE_WINCHES_BARE_AND_PEGS_BY_STYLE redraws the pictures with the drums where they are).
+	/// Pure: swept offline by DrawbridgeChecks (Drawbridge_Ends_*).
+	/// </summary>
+	public static class DrawbridgeWinchDrums
+	{
+		public struct Drum
+		{
+			public double U, V, R;
+			/// <summary>Seen end on (a circle): the line leaves its rim tangentially. Else seen across its axis: the line leaves its top.</summary>
+			public bool EndOn;
+
+			public Drum(double gridX, double gridY, double gridR, bool endOn)
+			{
+				U = gridX / 12.0;
+				V = 1.0 - gridY / 12.0;
+				R = gridR / 12.0;
+				EndOn = endOn;
+			}
+		}
+
+		/// <summary>The winch picture's drawn size in cells (RM_DrawbridgeArt.Winch: Graphic_Multi at 1.5 x 1.5).</summary>
+		public const double DrawSize = 1.5;
+
+		/// <summary>Key "&lt;picture&gt;/&lt;facing&gt;": the picture is the file name after "RM_DrawbridgeWinch_" (the materials, and each
+		/// look a drawbridge can draw: the steel looks and the Scrapper look's rope winch). Grid units: 12 to the picture's side,
+		/// x right from its left edge, y down from its top.</summary>
+		public static readonly Dictionary<string, Drum> Table = new Dictionary<string, Drum>
+		{
+			{ "Timber/south", new Drum(5.4, 5.05, 1.9, false) },
+			{ "Timber/north", new Drum(6.6, 5.05, 1.9, false) },
+			{ "Timber/east", new Drum(5.8, 5.0, 1.9, true) },
+			{ "Timber_Scrapper/south", new Drum(5.0, 5.0, 1.6, false) },
+			{ "Timber_Scrapper/north", new Drum(7.0, 4.95, 1.65, false) },
+			{ "Timber_Scrapper/east", new Drum(6.0, 4.9, 2.1, true) },
+			{ "Steel/south", new Drum(6.0, 6.0, 2.0, false) },
+			{ "Steel/north", new Drum(6.0, 4.2, 2.0, false) },
+			{ "Steel/east", new Drum(5.0, 6.2, 2.4, true) },
+			{ "Steel_Futuristic/south", new Drum(5.9, 6.2, 2.3, false) },
+			{ "Steel_Futuristic/north", new Drum(6.0, 3.0, 1.2, false) },
+			{ "Steel_Futuristic/east", new Drum(6.4, 6.7, 2.9, true) },
+			{ "Steel_Industrial/south", new Drum(5.7, 7.3, 1.9, false) },
+			{ "Steel_Industrial/north", new Drum(6.0, 2.4, 1.8, false) },
+			{ "Steel_Industrial/east", new Drum(6.5, 7.0, 2.4, true) },
+			{ "Steel_Modern/south", new Drum(4.3, 4.8, 2.4, false) },
+			{ "Steel_Modern/north", new Drum(7.7, 4.8, 2.4, false) },
+			{ "Steel_Modern/east", new Drum(6.75, 6.15, 2.1, true) },
+		};
+
+		/// <summary>The picture name of a winch texture path ("…/RM_DrawbridgeWinch_Steel_Modern" → "Steel_Modern"), or null.</summary>
+		public static string PictureOf(string texPath)
+		{
+			if (string.IsNullOrEmpty(texPath))
+			{
+				return null;
+			}
+			string file = texPath.Replace('\\', '/');
+			file = file.Substring(file.LastIndexOf('/') + 1);
+			const string pre = "RM_DrawbridgeWinch_";
+			return file.StartsWith(pre, System.StringComparison.Ordinal) ? file.Substring(pre.Length) : null;
+		}
+
+		/// <summary>The drum a winch of this picture shows at this rotation (0 north, 1 east, 2 south, 3 west: the east picture
+		/// mirrored, flip true); false when the picture has no measured drum.</summary>
+		public static bool TryGet(string picture, int rot, out Drum drum, out bool flip)
+		{
+			flip = rot == 3;
+			drum = default;
+			string facing = rot == 0 ? "north" : rot == 2 ? "south" : "east";
+			return picture != null && Table.TryGetValue(picture + "/" + facing, out drum);
+		}
+
+		/// <summary>The drum's centre on screen, the winch picture drawn centred on `centre`.</summary>
+		public static DrawbridgeFrameMath.P Centre(Drum d, bool flip, DrawbridgeFrameMath.P centre)
+		{
+			return new DrawbridgeFrameMath.P { X = centre.X + (flip ? -1 : 1) * (d.U - 0.5) * DrawSize, Z = centre.Z + (d.V - 0.5) * DrawSize };
+		}
+
+		/// <summary>Where the line toward `toward` (its pulley) leaves the drum: the top of a drum seen across its axis; on a drum
+		/// seen end on, the tangent point on the rim that lies higher on screen (the line leaves over the top), or the top when the
+		/// pulley stands inside the rim.</summary>
+		public static DrawbridgeFrameMath.P Anchor(Drum d, bool flip, DrawbridgeFrameMath.P centre, DrawbridgeFrameMath.P toward)
+		{
+			DrawbridgeFrameMath.P c = Centre(d, flip, centre);
+			double r = d.R * DrawSize;
+			DrawbridgeFrameMath.P top = new DrawbridgeFrameMath.P { X = c.X, Z = c.Z + r };
+			if (!d.EndOn)
+			{
+				return top;
+			}
+			double dx = toward.X - c.X, dz = toward.Z - c.Z, dist = System.Math.Sqrt(dx * dx + dz * dz);
+			if (dist <= r + 1e-9)
+			{
+				return top;
+			}
+			double baseAng = System.Math.Atan2(dz, dx), alpha = System.Math.Acos(r / dist);
+			DrawbridgeFrameMath.P a = new DrawbridgeFrameMath.P { X = c.X + r * System.Math.Cos(baseAng + alpha), Z = c.Z + r * System.Math.Sin(baseAng + alpha) };
+			DrawbridgeFrameMath.P b = new DrawbridgeFrameMath.P { X = c.X + r * System.Math.Cos(baseAng - alpha), Z = c.Z + r * System.Math.Sin(baseAng - alpha) };
+			return a.Z >= b.Z ? a : b;
 		}
 	}
 }

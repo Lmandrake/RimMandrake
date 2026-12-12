@@ -46,15 +46,11 @@ namespace RimMandrake.FlowWorks.Pits
 			return l != null;
 		}
 
-		private static string Pending(DrawbridgeLeaf l)
-		{
-			return l.pendingOrder == RM_DrawbridgeMath.OrderRaise ? "raise" : l.pendingOrder == RM_DrawbridgeMath.OrderLower ? "lower" : "none";
-		}
-
 		private static string NoSpaces(string s) => (s ?? "-").Replace(' ', '_');
 
-		/// <summary>"x,z" (a deck square): what the leaf's readout says of its order and its worker (RM_Drawbridges.OrderStatusLine), and the
-		/// two buttons' labels. 'ORDERLINE line | raise label | lower label'.</summary>
+		/// <summary>"x,z" (a deck square): what the leaf's readout says of its travel and its worker (RM_Drawbridges.OrderStatusLine),
+		/// the one order button's label and why it is disabled ('-': enabled), and the power line.
+		/// 'ORDERLINE line | label | refusal | power line'.</summary>
 		public static string ProofOrderLine(string arg)
 		{
 			Map map = Find.CurrentMap;
@@ -63,9 +59,10 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return "REFUSED: arg must be x,z of a drawbridge deck square";
 			}
-			int full = RM_Drawbridges.FullTicks(r, l);
-			return "ORDERLINE " + (RM_Drawbridges.OrderStatusLine(map, r, l) ?? "none") + " | " + RM_DrawbridgeMath.OrderButton(true, l.pendingOrder, l.targetRaised, l.progress, full)
-				+ " | " + RM_DrawbridgeMath.OrderButton(false, l.pendingOrder, l.targetRaised, l.progress, full);
+			bool winch = RM_Drawbridges.HasWinch(l);
+			return "ORDERLINE " + (RM_Drawbridges.OrderStatusLine(map, r, l) ?? "none") + " | " + RM_DrawbridgeMath.OrderLabel(RM_DrawbridgeMath.OneOrderRaises(l.targetRaised))
+				+ " | " + (RM_DrawbridgeMath.OrderRefusal(RM_DrawbridgeSettings.drawbridgesEnabled, l.held, winch) ?? "-")
+				+ " | " + RM_DrawbridgeMath.PowerLine(winch, RM_Drawbridges.AnyWinchPowered(r));
 		}
 
 
@@ -206,7 +203,8 @@ namespace RimMandrake.FlowWorks.Pits
 		}
 
 		/// <summary>"x,z" (a deck square): that leaf's saved state. → "LEAF leaf=k/n progress=P full=F target=raised|lowered
-		/// raised=a/b frozen=b winch=b powered=b hold=b auto=b pending=raise|lower|none tip=b hinge=A|B version=V";
+		/// raised=a/b held=b winch=b powered=b self=b hold=b auto=b tip=b hinge=A|B version=V standing=a/b" (powered: this
+		/// leaf's winch; self: it moves by itself, a winch of its bridge has power; hold: raised in peace stays up);
 		/// "LEAF none" off a leaf (an off-map square included).</summary>
 		public static string ProofLeaf(string arg)
 		{
@@ -244,9 +242,10 @@ namespace RimMandrake.FlowWorks.Pits
 				}
 			}
 			return "LEAF leaf=" + (r.leaves.IndexOf(l) + 1) + "/" + r.leaves.Count + " progress=" + l.progress + " full=" + full
-				+ " target=" + (l.targetRaised ? "raised" : "lowered") + " raised=" + up + "/" + l.Span.Length + " frozen=" + l.frozen
-				+ " winch=" + hasWinch + " powered=" + (hasWinch && l.winch.Powered) + " hold=" + l.holdRaised + " auto=" + l.autoLowering
-				+ " pending=" + Pending(l) + " tip=" + l.tipCommitted + " hinge=" + (l.hingeAtFirst ? "A" : "B") + " version=" + l.version
+				+ " target=" + (l.targetRaised ? "raised" : "lowered") + " raised=" + up + "/" + l.Span.Length + " held=" + l.held
+				+ " winch=" + hasWinch + " powered=" + (hasWinch && l.winch.Powered)
+				+ " self=" + RM_DrawbridgeMath.MovesByItself(hasWinch, RM_Drawbridges.AnyWinchPowered(r)) + " hold=" + l.holdRaised + " auto=" + l.autoLowering
+				+ " tip=" + l.tipCommitted + " hinge=" + (l.hingeAtFirst ? "A" : "B") + " version=" + l.version
 				+ " standing=" + standing + "/" + squares;
 		}
 
@@ -319,9 +318,8 @@ namespace RimMandrake.FlowWorks.Pits
 			return "DEVSET target=" + (l.targetRaised ? "raised" : "lowered") + " progress=" + l.progress;
 		}
 
-		/// <summary>"x,z;raise|lower[;now]": RM_Drawbridges.Order (the gizmo's action). 'now' also applies what the work job
-		/// applies when its colonist arrives (JobDriver_WorkDrawbridge: target from the pending order, order cleared, a raise
-		/// ends an auto-lower) without the walk. → "ORDER pending=raise|lower|none hold=b locked=b target=raised|lowered"</summary>
+		/// <summary>"x,z;raise|lower[;now]": RM_Drawbridges.Order (the one button's action; it sets the target at once, so 'now'
+		/// adds nothing since 2026-12-12 and is accepted for the older scenes). → "ORDER hold=b locked=b target=raised|lowered held=b"</summary>
 		public static string ProofOrder(string arg)
 		{
 			Map map = Find.CurrentMap;
@@ -335,17 +333,69 @@ namespace RimMandrake.FlowWorks.Pits
 				return "REFUSED: not a drawbridge leaf square";
 			}
 			RM_Drawbridges.Order(map, r, l, a[1] == "raise");
-			if (a.Length > 2 && a[2] == "now" && WorkGiver_Drawbridge.NeedsHands(r, l, out bool raise))
+			return "ORDER hold=" + l.holdRaised + " locked=" + (RM_Drawbridges.FreeHostileCount(map, true) > 0)
+				+ " target=" + (l.targetRaised ? "raised" : "lowered") + " held=" + l.held;
+		}
+
+		/// <summary>"x,z;on|off": his Hold on the leaf (the toggle's action). → "HELD held=b progress=P target=raised|lowered"</summary>
+		public static string ProofHold(string arg)
+		{
+			Map map = Find.CurrentMap;
+			string[] a = (arg ?? "").Split(';');
+			if (map == null || a.Length != 2 || !Cell(a[0], out IntVec3 c) || (a[1] != "on" && a[1] != "off"))
 			{
-				l.targetRaised = raise;
-				l.pendingOrder = RM_DrawbridgeMath.OrderNone;
-				if (raise)
+				return "REFUSED: arg must be x,z;on|off";
+			}
+			if (!LeafAt(map, c, out _, out DrawbridgeLeaf l))
+			{
+				return "REFUSED: not a drawbridge leaf square";
+			}
+			l.held = a[1] == "on";
+			return "HELD held=" + l.held + " progress=" + l.progress + " target=" + (l.targetRaised ? "raised" : "lowered");
+		}
+
+		/// <summary>"x,z": click the one order button of that leaf as the player does (its label, then its action when enabled);
+		/// → "CLICK label=Raise|Lower disabled=reason|- target=raised|lowered"</summary>
+		public static string ProofClickOrder(string arg)
+		{
+			Map map = Find.CurrentMap;
+			if (map == null || !Cell(arg ?? "", out IntVec3 c) || !LeafAt(map, c, out SuspensionBridgeRecord r, out DrawbridgeLeaf l))
+			{
+				return "REFUSED: arg must be x,z of a drawbridge deck square";
+			}
+			Command_Action order = RM_Drawbridges.Gizmos(map, r, l).OfType<Command_Action>().FirstOrDefault();
+			if (order == null)
+			{
+				return "REFUSED: the leaf shows no order button";
+			}
+			string label = order.defaultLabel;
+			if (!order.Disabled)
+			{
+				order.action();
+			}
+			return "CLICK label=" + label + " disabled=" + (order.Disabled ? NoSpaces(order.disabledReason) : "-") + " target=" + (l.targetRaised ? "raised" : "lowered");
+		}
+
+		/// <summary>"x,z": click that point as the player does (RM_SubmergeDraw.ProofSelectAt: the first selectable thing under the
+		/// mouse) and read the selected thing's gizmos (his walk of 2026-12-12: the Railings switch and the one order anywhere on
+		/// the bridge). → "GIZMOS sel=defName|none labels=a|b|c" (spaces as _; a disabled one ends "!reason")</summary>
+		public static string ProofGizmosAt(string arg)
+		{
+			RimMandrake.FlowWorks.RM_SubmergeDraw.ProofSelectAt(arg);
+			Thing t = Find.Selector.SingleSelectedThing;
+			if (t == null)
+			{
+				return "GIZMOS sel=none labels=-";
+			}
+			List<string> labels = new List<string>();
+			foreach (Gizmo g in t.GetGizmos())
+			{
+				if (g is Command cmd)
 				{
-					l.autoLowering = false;
+					labels.Add(NoSpaces(cmd.LabelCap.ToString()) + (cmd.Disabled ? "!" + NoSpaces(cmd.disabledReason) : ""));
 				}
 			}
-			return "ORDER pending=" + Pending(l) + " hold=" + l.holdRaised + " locked=" + (RM_Drawbridges.FreeHostileCount(map, true) > 0)
-				+ " target=" + (l.targetRaised ? "raised" : "lowered");
+			return "GIZMOS sel=" + t.def.defName + " labels=" + (labels.Count == 0 ? "-" : string.Join("|", labels));
 		}
 
 		/// <summary>"pawnId;x,z": would that pawn get a job working that leaf? The loaded WorkGiver_Drawbridge asked as its

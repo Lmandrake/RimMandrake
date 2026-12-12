@@ -29,31 +29,17 @@ namespace RimMandrake.FlowWorks.Pits
 
 	/// <summary>
 	/// DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS phase 3 (R2, owner follow-ups 2026-10-20): the winch house of ONE leaf, built on the
-	/// leaf's own hinge bank beside its hinge anchor (a two-leaf bridge from an older save has one on each bank). Timber: a hand winch a colonist
-	/// turns. Steel: powered (CompPowerTrader); without power its leaf freezes where it is. Gone from the map any way (destroyed,
+	/// leaf's own hinge bank beside its hinge anchor (a two-leaf bridge from an older save has one on each bank). Every winch takes
+	/// power (his walk of 2026-12-12): with any winch of the bridge powered the leaf moves by itself on the order; with none, a
+	/// colonist turns this winch by hand. Gone from the map any way (destroyed,
 	/// deconstructed, flown off on a gravship) while its leaf is up, the leaf crashes down and hits anything under it.
 	/// </summary>
 	public class Building_DrawbridgeWinch : Building
 	{
 		public SuspensionTier Tier => def.GetModExtension<RM_DrawbridgeExtension>()?.tier ?? SuspensionTier.Timber;
 
-		/// <summary>Steel: its power is on. Timber has no power and is always "powered" for this read (it is never frozen).</summary>
-		public bool Powered
-		{
-			get
-			{
-				CompPowerTrader c = GetComp<CompPowerTrader>();
-				return c == null ? !RM_DrawbridgeMath.IsPowered(Tier) : c.PowerOn;
-			}
-		}
-
-		/// <summary>Whether this winch drives a bridge of this material (RM_DrawbridgeMath.WinchPowers): a timber winch house beside a
-		/// steel drawbridge carries no current to it.</summary>
-		public bool PowersTier(SuspensionTier bridge)
-		{
-			CompPowerTrader c = GetComp<CompPowerTrader>();
-			return RM_DrawbridgeMath.WinchPowers(bridge, c != null, c != null && c.PowerOn);
-		}
+		/// <summary>Its power is on (every winch house has a power connection since 2026-12-12; none: unpowered).</summary>
+		public bool Powered => GetComp<CompPowerTrader>()?.PowerOn ?? false;
 
 		/// <summary>The functional script's power override (RM_DrawbridgeProofs.ProofWinchPower): 0 none, 1 held on, 2 held off.
 		/// Saved, so a proof's save/load keeps its staging; never set in play.</summary>
@@ -187,8 +173,8 @@ namespace RimMandrake.FlowWorks.Pits
 
 	/// <summary>
 	/// Phase 3: a colonist walks to the leaf to work it (R2). Work spots: the leaf's winch house (raise or lower), and for a
-	/// raise only, the anchor on the leaf's FAR bank (the wall-ladder rule, answer 3). Wanted while a player order waits, or
-	/// while a hand-winched (timber) leaf is short of its target (a resumed raise, a peace-mode lower).
+	/// raise only, the anchor on the leaf's FAR bank (the wall-ladder rule, answer 3). Wanted while the leaf is short of its
+	/// target, no winch of its bridge has power, and it is not held (his power rule and Hold, 2026-12-12).
 	/// </summary>
 	public class WorkGiver_Drawbridge : WorkGiver_Scanner
 	{
@@ -204,12 +190,9 @@ namespace RimMandrake.FlowWorks.Pits
 				raise = false;
 				return false;
 			}
-			raise = l.pendingOrder == RM_DrawbridgeMath.OrderRaise || (l.pendingOrder == RM_DrawbridgeMath.OrderNone && l.targetRaised);
-			if (l.pendingOrder != RM_DrawbridgeMath.OrderNone)
-			{
-				return true;
-			}
-			return !RM_DrawbridgeMath.IsPowered(r.tier) && !RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, RM_Drawbridges.FullTicks(r, l));
+			raise = l.targetRaised;
+			return RM_DrawbridgeMath.NeedsWorker(l.held, RM_Drawbridges.HasWinch(l), RM_Drawbridges.AnyWinchPowered(r),
+				RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, RM_Drawbridges.FullTicks(r, l)));
 		}
 
 		/// <summary>The anchor on this leaf's far bank (lane 0), where a raise may also be worked.</summary>
@@ -302,13 +285,12 @@ namespace RimMandrake.FlowWorks.Pits
 		}
 	}
 
-	/// <summary>Phase 3: walk to the spot, then work the leaf. The order is committed when the colonist arrives (so a lower is
-	/// only ever begun from the winch bank). Timber: the colonist turns the winch until the leaf is home (an interrupted job
-	/// leaves the leaf where it is). Steel: a lever throw and the power does the rest.</summary>
+	/// <summary>Phase 3: walk to the spot, then turn the winch by hand until the leaf is home (an interrupted job leaves the leaf
+	/// where it is). An order the other way while they turn it turns the leaf back with the same hands when the spot may work
+	/// that way (a lower only from the winch bank); a winch that gains power, or Hold, ends the job.</summary>
 	public class JobDriver_WorkDrawbridge : JobDriver
 	{
 		private bool raise;
-		private int leverTicks;
 
 		public override void ExposeData()
 		{
@@ -351,36 +333,25 @@ namespace RimMandrake.FlowWorks.Pits
 					|| !RM_DrawbridgeMath.MayWorkFrom(job.targetA.Thing is Building_DrawbridgeWinch, raise))
 				{
 					EndJobWith(JobCondition.Incompletable);
-					return;
-				}
-				l.targetRaised = raise;
-				l.pendingOrder = RM_DrawbridgeMath.OrderNone;
-				if (raise)
-				{
-					l.autoLowering = false;
 				}
 			};
 			work.tickAction = () =>
 			{
-				if (!Resolve(out SuspensionBridgeRecord r, out DrawbridgeLeaf l) || l.targetRaised != raise)
+				if (!Resolve(out SuspensionBridgeRecord r, out DrawbridgeLeaf l) || !WorkGiver_Drawbridge.NeedsHands(r, l, out bool want))
 				{
-					EndJobWith(JobCondition.Incompletable);   // someone ordered it the other way
+					ReadyForNextToil();   // home, held, or a winch gained power: the hands are done
 					return;
 				}
-				if (RM_DrawbridgeMath.IsPowered(r.tier))
+				if (want != raise)
 				{
-					if (++leverTicks >= RM_DrawbridgeMath.LeverTicks)
+					if (!RM_DrawbridgeMath.MayWorkFrom(job.targetA.Thing is Building_DrawbridgeWinch, want))
 					{
-						ReadyForNextToil();   // the lever is thrown; the powered winch does the rest
+						EndJobWith(JobCondition.Incompletable);   // ordered down while raising it from the far bank
+						return;
 					}
-					return;
+					raise = want;   // the order turned it back: the same hands turn the winch the other way
 				}
-				int now = Find.TickManager.TicksGame;
-				l.workedUntilTick = now + 2 * RM_Drawbridges.TickInterval;
-				if (RM_DrawbridgeMath.AtTarget(l.progress, l.targetRaised, RM_Drawbridges.FullTicks(r, l)))
-				{
-					ReadyForNextToil();
-				}
+				l.workedUntilTick = Find.TickManager.TicksGame + 2 * RM_Drawbridges.TickInterval;
 			};
 			work.defaultCompleteMode = ToilCompleteMode.Never;
 			yield return work;
