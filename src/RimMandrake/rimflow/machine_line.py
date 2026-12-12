@@ -41,7 +41,7 @@ CFG = _DEFAULT_CFG
 # machine 58% busy (2026-12-10), a burst of one moment.
 # The disk is in the load too: + the share of the last minute in which EVERY waiting WSL task was stalled on the disk
 # (the "full" line of /proc/pressure/io, avg60), times WSL's CPUs. In that share no WSL CPU does work, so a run started
-# then only joins the stall. Read 2026-12-12 11:25 AM PST on SteveDesktop: io full avg60=68.12 and avg300=68.68, 51
+# then only joins the stall. Read 2026-12-12 about 11:15 AM PST on SteveDesktop: io full avg60=68.12 and avg300=68.68, 51
 # tasks blocked on the disk, 24 run units live, and the load without the disk read 0.78 per CPU: "room for 4 more".
 # A working disk reads low: Archmagi read io full avg60=3.62 at the same minute, with tree checks running.
 WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"

@@ -37,7 +37,7 @@ IO_FULL = "full avg10=49.47 avg60=68.12 avg300=68.68 total=1"
 # the machine's load from its parts
 check(near(M.machine_load(46.1, 0.33, 18), 46.1 / 100 * 18 + 0.33), "busy CPUs plus Windows' queue")
 check(near(M.machine_load(50, 0, 14, 10.0, 14), 7.0 + 1.4), "WSL's CPU pressure adds its share of WSL's CPUs")
-# the disk: SteveDesktop, 2026-12-12 11:25 AM PST, read 0.78 per CPU with /proc/pressure/io full avg60=68.12 and 51
+# the disk: SteveDesktop, 2026-12-12 about 11:15 AM PST, read 0.78 per CPU with /proc/pressure/io full avg60=68.12 and 51
 # tasks blocked on the disk; the launch count gave it room for 4 more runs
 check(near(M.machine_load(50, 0, 14, 10.0, 14, 50.0), 7.0 + 1.4 + 7.0),
       "WSL's disk stall (io full) adds its share of WSL's CPUs: CPUs that no task can use")
