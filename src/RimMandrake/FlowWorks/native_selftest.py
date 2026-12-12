@@ -29,7 +29,11 @@ def run(repo, project, arguments=(), *, no_build=False, stage=None):
             for folder in ('src', 'design'):
                 source = Path(repo) / folder
                 if source.is_dir():
-                    shutil.copytree(source, tree / folder, ignore=shutil.ignore_patterns('bin', 'obj', '__pycache__'))
+                    readonly = hasattr(os, 'statvfs') and bool(os.statvfs(repo).f_flag & os.ST_RDONLY)
+                    def stage_file(src, dst):
+                        return os.symlink(os.path.abspath(src), dst) if readonly else shutil.copy2(src, dst)
+                    shutil.copytree(source, tree / folder, copy_function=stage_file,
+                                    ignore=shutil.ignore_patterns('bin', 'obj', '__pycache__'))
         command = [sdk, 'run', '--project', str(copied), '-c', 'Release',
                    '-p:UseSharedCompilation=false', '-p:RestoreIgnoreFailedSources=true']
         if no_build:

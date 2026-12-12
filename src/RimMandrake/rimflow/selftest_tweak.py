@@ -181,7 +181,10 @@ def t_native_compiled_checks_stay_offline():
         (home / '.dotnet/dotnet').touch()
         (home / '.nuget/packages').mkdir(parents=True)
         result = subprocess.CompletedProcess([], 0, 'PASS fixture\n', '')
-        with patch.object(T.Path, 'home', return_value=home), patch.object(T.subprocess, 'run', return_value=result) as run, \
+        def checked_process(argv, **kwargs):
+            Path(argv[argv.index('-o') + 1]).write_text('1 +++ exited with 0 +++\n')
+            return result
+        with patch.object(T.Path, 'home', return_value=home), patch.object(T.subprocess, 'run', side_effect=checked_process) as run, \
                 patch.object(T.JC, 'test_build', return_value='fixture'):
             T.run_one(home, 'fixture', {'command': 'python3 check.py'})
         argv = run.call_args.args[0]
@@ -563,6 +566,56 @@ def t_unexecuted_import_is_not_a_measured_input():
         put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return False\n')
         moved = commit(root, 'used import changed', helper)
         refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
+def t_completed_proof_uses_actual_file_reads():
+    helper = 'src/RimMandrake/Utils/read_helper.py'
+    carrier = 'src/RimMandrake/Utils/read_carrier.py'
+    unused = 'src/RimMandrake/rimflow/read_idle.py'
+    child = 'src/RimMandrake/rimflow/read_child.py'
+    with fixture() as (root, _):
+        put(root, TEST, "import sys, subprocess\nsys.path[:0] = ['src/RimMandrake/Utils', 'src/RimMandrake/rimflow']\nimport read_helper, read_carrier\nread_helper.check()\nread_carrier.active()\nsubprocess.run(['/bin/cat', '" + child + "'], check=True, capture_output=True)\n")
+        put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return True\n')
+        put(root, carrier, 'def active():\n    return True\ndef dispatch():\n    import read_idle, read_child\n    return read_idle.VALUE\n')
+        put(root, unused, 'VALUE = 1\n')
+        put(root, child, 'VALUE = 1\n')
+        native = SOURCE + '/native_selftest.py'
+        sdk = SOURCE + '/fake_sdk.py'
+        project = SOURCE + '/Demo.csproj'
+        put(root, native, (T.ROOT / 'src/RimMandrake/FlowWorks/native_selftest.py').read_text())
+        put(root, project, '<Project/>')
+        put(root, sdk, '#!/usr/bin/python3\nimport sys\nfrom pathlib import Path\np=Path(sys.argv[sys.argv.index("--project")+1])\nassert p.read_text() == "<Project/>"\n(p.parent / "generated.txt").write_text("output")\n')
+        (root / sdk).chmod(0o755)
+        put(root, TEST, (root / TEST).read_text() + '\nimport os\nos.environ["RM_NATIVE_DOTNET"] = "/repo/' + sdk + '"\nfrom native_selftest import run\nr=run("/repo", "/repo/' + project + '")\nassert r.returncode == 0, r.stderr\n')
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['reads'].extend([sdk, project])
+        put(root, TABLE, table)
+        base = commit(root, 'actual read fixture', TEST, helper, carrier, unused, child, native, sdk, project, TABLE)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        T.proof_runs(root, draft)
+        put(root, DEF, original)
+        put(root, unused, 'VALUE = 2\n')
+        clean = commit(root, 'unread helper edit', DEF, unused)
+        T.check_drift(root, draft, clean)
+        for path in (helper, child):
+            git(root, 'checkout', '-q', '--detach', clean)
+            put(root, path, (root / path).read_text() + '\n# changed input\n')
+            moved = commit(root, 'actual input edit', path)
+            refuses(lambda: T.check_drift(root, draft, moved), path)
+        git(root, 'checkout', '-q', '--detach', clean)
+        # A failed file lookup matters: a new file may change import resolution.
+        added = 'src/RimMandrake/Utils/read_new.py'
+        put(root, added, 'VALUE = 1\n')
+        moved = commit(root, 'new file in enumerated module directory', added)
+        refuses(lambda: T.check_drift(root, draft, moved), added)
+        trace = root / '.git/missing-trace'
+        refuses(lambda: T.read_trace(trace), 'Cannot read')
+        trace.write_text('1 openat(AT_FDCWD</repo>, "used.py", O_RDONLY) = 3</repo/used.py>\n')
+        refuses(lambda: T.read_trace(trace), 'footer')
+        trace.write_text('1 readlink("unknown.py", 0, 1) = -1 EINVAL\n1 +++ exited with 0 +++\n')
+        refuses(lambda: T.read_trace(trace), 'resolve')
 
 
 def t_offline_failure_keeps_full_output():
@@ -1379,6 +1432,7 @@ def main():
         t_compiled_groups_share_one_build,
         t_offline_python_imports_reach_the_proof,
         t_unexecuted_import_is_not_a_measured_input,
+        t_completed_proof_uses_actual_file_reads,
         t_offline_failure_keeps_full_output,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,

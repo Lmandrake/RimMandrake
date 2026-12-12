@@ -327,6 +327,7 @@ class Plan:
     checks: dict
     watch: set
     promises: list
+    measured: dict | None = None
 
 
 def check_paths(mod, test):
@@ -572,7 +573,9 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
         return
     scoped = check_names(root, draft.base, draft.candidate, draft.paths) if scoped_measured else []
     python_moved = {p for p in moved if p.endswith(".py")}
-    python_touched = changed_python_inputs(root, draft, upstream, scoped, python_moved) if python_moved else set()
+    python_touched = (changed_python_inputs(root, draft, upstream, scoped, python_moved)
+                      if python_moved and draft.measured is None else set())
+    actual_touched = {p for p in moved if measured_input_changed(root, draft, upstream, p)} if draft.measured is not None else set()
     for path in moved:
         if path.endswith("/test_table.json") and green_evidence_refresh(root, draft.base, upstream, path):
             continue
@@ -581,7 +584,7 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
         if path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
             scoped_change = path in python_touched or (
                 "drawn_art_ruled" in scoped and path == "src/RimMandrake/Utils/art/drawn_art_ruled_baseline.json")
-        if table or any(watched_input_covers(draft, p, path) for p in draft.watch) or scoped_change or path in python_touched:
+        if table or any(watched_input_covers(draft, p, path) for p in draft.watch) or scoped_change or path in python_touched or path in actual_touched:
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 
@@ -902,6 +905,94 @@ def packet(root, draft, base, candidate):
             f"Same-size art already installed through its art ruling: {assets}\n" + patch.decode("utf-8"))
 
 
+def read_trace(path):
+    """File probes from the sandbox and every child; failed lookups protect future additions."""
+    try:
+        text = path.read_text()
+    except OSError as exc:
+        raise Refused(f"Cannot read the offline file trace: {exc}") from exc
+    if not re.search(r"\+\+\+ (?:exited with \d+|killed by [^\n]+) \+\+\+\s*$", text):
+        raise Refused("The offline file trace has no completed process footer")
+    files, directories, opaque = set(), set(), set()
+    cwd = {}
+    quoted = r'"(?:[^"\\]|\\.)*"'
+    queries = {"open", "openat", "openat2", "newfstatat", "stat", "lstat", "statx", "access",
+               "faccessat", "faccessat2", "readlink", "readlinkat", "execve", "execveat"}
+    for line in text.splitlines():
+        pid = line.split()[0]
+        at_cwd = re.search(r"AT_FDCWD<([^>]+)>", line)
+        if at_cwd:
+            cwd.setdefault(pid, [at_cwd[1]])[0] = at_cwd[1]
+        fork = re.search(r"(?:clone3?|fork|vfork)(?:\(| resumed>).*?= (\d+)\s*$", line)
+        if fork and pid in cwd and fork[1] not in cwd:
+            cwd[fork[1]] = cwd[pid] if "CLONE_FS" in line else list(cwd[pid])
+        call = re.search(r"\b(\w+)\(", line)
+        if not call:
+            continue
+        strings = re.findall(quoted, line[call.end():])
+        if call[1] in {"chdir", "fchdir", "getcwd"} and re.search(r"= [0-9]+\s*$", line):
+            paths = re.findall(r"<(/[^>]+)>", line)
+            name = ast.literal_eval(strings[0]) if strings else paths[0] if paths else None
+            if name is not None:
+                if not name.startswith("/"):
+                    if pid not in cwd:
+                        raise Refused("Offline trace cannot resolve chdir: " + line)
+                    name = os.path.normpath(cwd[pid][0] + "/" + name)
+                cwd.setdefault(pid, [name])[0] = name
+        if call[1] not in queries:
+            continue
+        if not strings:
+            continue
+        try:
+            name = ast.literal_eval(strings[0])
+        except (SyntaxError, ValueError) as exc:
+            raise Refused(f"Unreadable offline path in trace: {line}") from exc
+        paths = set(re.findall(r"<(/repo(?:/[^>]*)?)>", line))
+        if name.startswith("/"):
+            paths.add(name)
+        elif name:
+            at = re.search(r"\((?:AT_FDCWD|\d+)<([^>]+)>,", line)
+            if at:
+                paths.add(os.path.normpath(at[1] + "/" + name))
+            elif pid in cwd:
+                paths.add(os.path.normpath(cwd[pid][0] + "/" + name))
+            elif not paths and "EBADF" not in line:
+                raise Refused(f"Offline trace cannot resolve a relative path: {line}")
+        for absolute in paths:
+            absolute = os.path.normpath(absolute)
+            if absolute == "/repo" or absolute.startswith("/repo/"):
+                rel = absolute[6:] if absolute.startswith("/repo/") else ""
+                files.add(rel)
+                if "O_DIRECTORY" in line:
+                    directories.add(rel)
+        if call[1] in {"execve", "execveat"} and Path(name).name == "git":
+            args = [ast.literal_eval(v) for v in strings]
+            if "ls-files" not in args and "--version" not in args:
+                opaque.add("Git object input: " + " ".join(args))
+    return {"files": sorted(files), "directories": sorted(directories), "opaque": sorted(opaque)}
+
+
+def measured_inputs(rows):
+    inputs = [row.get("inputs") for row in rows]
+    if any(value is None or value.get("opaque") for value in inputs):
+        return None  # Logical Git reads retain the conservative relation.
+    return {key: sorted({p for value in inputs for p in value[key]}) for key in ("files", "directories")}
+
+
+def measured_input_changed(root, draft, upstream, path):
+    if path in draft.measured["files"]:
+        return True
+    # Reading directory names depends on entry presence, not an unread file's content.
+    for directory in draft.measured["directories"]:
+        if directory and not RR.covers(directory, path):
+            continue
+        suffix = path[len(directory) + 1:] if directory else path
+        entry = (directory + "/" if directory else "") + suffix.split("/", 1)[0]
+        if (blob(root, draft.candidate, entry) is None) != (blob(root, upstream, entry) is None):
+            return True
+    return False
+
+
 def run_one(root, name, spec, *, red=False, output=None):
     command = spec["command"]
     # Offline commands can write temporary fixtures. The bound checkout and the
@@ -932,7 +1023,15 @@ def run_one(root, name, spec, *, red=False, output=None):
                 argv += ["--ro-bind", str(user_packages / libraries), "/offline-python/" + libraries]
     argv += ["/bin/sh", "-c", command]
     start = time.monotonic()
-    result = subprocess.run(argv, capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    tracer = shutil.which("strace")
+    if tracer is None:
+        raise Refused("Install strace beside bwrap before running an offline Tweak")
+    with tempfile.TemporaryDirectory(prefix="rm-tweak-reads-") as room:
+        trace = Path(room) / "files.log"
+        result = subprocess.run([tracer, "--seccomp-bpf", "-f", "-yy", "-q", "-s", "4096", "-e", "trace=%file,%process",
+                                 "-o", str(trace), *argv], capture_output=True, text=True,
+                                timeout=JC.RUN_TIMEOUT_S, stdin=subprocess.DEVNULL)
+        inputs = read_trace(trace)
     if output is not None:
         output.update(stdout=result.stdout, stderr=result.stderr)
     last = JC._last_line(result.stdout, result.stderr)
@@ -948,7 +1047,7 @@ def run_one(root, name, spec, *, red=False, output=None):
         detail = "; ".join(faults[:4]) if faults else last
         full(f"{name} did not pass offline (exit {result.returncode}: {detail}). Complete output: {log}")
     print(f"{'RED' if red else 'PASS'} {name}: {last}", flush=True)
-    return {"ran": True, "result": "FAIL" if red else "PASS", "rc": result.returncode,
+    return {"ran": True, "result": "FAIL" if red else "PASS", "rc": result.returncode, "inputs": inputs,
             "last": last, "command": command, "build": JC.test_build(str(root), spec, as_run=True),
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "margins": JC.CM.parse(result.stdout),
             "seconds": round(time.monotonic() - start, 3)}
@@ -1021,6 +1120,7 @@ def compiled_rows(root, checks):
 
 def proof_runs(root, draft):
     if not draft.checks:
+        draft.measured = measured_inputs([])
         return {}
     imported = imported_check_code(root, draft)
     with input_checkout(root, draft.candidate, lambda p: p in imported or proof_inputs(draft, p)) as checkout:
@@ -1028,6 +1128,7 @@ def proof_runs(root, draft):
         rows = {name: run_one(checkout, name, spec) for name, spec in draft.checks.items() if name not in compiled}
         if compiled:
             rows.update(compiled_rows(checkout, compiled))
+        draft.measured = measured_inputs(rows.values())
         return {name: rows[name] for name in draft.checks}
 
 
@@ -1103,11 +1204,14 @@ def scoped_checks(root, draft):
                 raise Refused(f"{path}: malformed XML ({exc}). Repair the XML and rerun ./tweak") from exc
             print(f"PASS XML {path}", flush=True)
     names = check_names(root, draft.base, draft.candidate, draft.paths)
+    rows = []
     if names:
         with input_checkout(root, draft.candidate, lambda p: scoped_input(p, names)) as checkout:
             for name in names:
                 path = "src/RimMandrake/Utils/" + DOOR_CHECKS[name]
-                run_one(checkout, name, {"file": path, "command": "python3 " + path})
+                rows.append(run_one(checkout, name, {"file": path, "command": "python3 " + path}))
+    if draft.measured is not None:
+        draft.measured = measured_inputs([{"inputs": draft.measured}, *rows])
 
 
 def apply_patch(root, patch, allowed):
@@ -1259,6 +1363,7 @@ def land(root, work, draft, row, message, hand=None):
     git(work, "fetch", "-q", "origin", "main")
     draft = refresh_scoped_candidate(work, draft, rev(work, "refs/remotes/origin/main"))
     scoped_checks(work, draft)
+    row["measured_inputs"] = draft.measured
     receipt = (json.dumps(row, indent=2, ensure_ascii=False) + "\n").encode()
     dest = work / recpath
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1432,7 +1537,8 @@ def run(root, args):
             readers = []
             unread = unread_csharp_paths(draft.paths)
             row = {"schema": 1, "id": ident, "mod": mod, "version": draft.version, "subject": args.message,
-                   "maker": args.maker, "paths": draft.paths, "reads": readers, "offline": measured,
+                   "maker": args.maker, "paths": draft.paths, "reads": readers, "offline": {name: {k: v for k, v in proof.items() if k != "inputs"}
+                                                  for name, proof in measured.items()},
                    "visual": "art" in draft.kinds.values(), "deferred": [],
                    "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             if unread:
