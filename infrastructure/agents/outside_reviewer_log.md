@@ -11541,3 +11541,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_fresh_reader.py` whole beside `design/specs/2026-11-26-fresh-reader-ticket/boundary.md`. Verified `t_existing_reader_checks_still_work` patches `current_completed` for both `False` and `True` without reading the checkout's sealed-read store. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_fresh_reader.py` printed `ALL PASS (4)`. `boundary_check.py` covered 4 of 4 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `79a488c9777` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-plan-history-and-single-eval (1 file)   Sat Dec 12 12:15:42 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`agreement`, `record_plan`, `main`) and `src/RimMandrake/rimflow/selftest_work_router.py`. Verified `page_evaluates_its_plan_once` and `plan_history_keeps_needed_rows_and_joins_once` match the code and tests. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 50 promises passed`). `boundary_check.py` covered 45 of 45 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `936073dc73d` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
