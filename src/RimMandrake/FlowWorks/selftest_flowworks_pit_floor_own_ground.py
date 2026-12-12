@@ -16,6 +16,7 @@ that commit instead (the parent of the fix reads RED).
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -41,7 +42,7 @@ def checks(t: dict) -> list[tuple[str, bool]]:
         ("the rule is Verse-free and needs all three conditions", bool(prints) and "using Verse" not in math
          and "materialLook && !laidFloorOnTop && groundPrintable" in prints),
         ("the ground is the terrain recorded before the first cut", bool(gmat) and "eng.OriginalTerrainAt(c)" in gmat),
-        ("a floor laid on the square is never printed over", "top.layerable" in gmat and "RM_PitReliefMath.FloorPrintsGround(" in gmat),
+        ("a floor laid on the square is never printed over", bool(re.search(r"RM_PitReliefMath\.FloorPrintsGround\(materialLook,\s*top != null && top\.layerable,\s*printable\)", gmat))),
         ("a liquid ground is never printed as a floor", "!g.IsWater" in gmat and "RM_FluidIdentity.FluidOfTerrain(g) == null" in gmat),
         ("the print is the ground as vanilla draws it there (polluted look)", "map.terrainGrid.GetMaterial(g, polluted" in gmat
          and "c.IsPolluted(map)" in gmat and "RM_FaceMaterial.FaceMat(" in gmat),
@@ -91,7 +92,10 @@ def main(argv=None) -> int:
         plants = [
             ("the print removed", "walls", "Quad(ground, c.x, c.z, 1f, 1f, y - 0.0008f, Opaque, Opaque, UvWorld);", ""),
             ("the dug terrain kept as the ground", "walls", "eng.OriginalTerrainAt(c);\n\t\t\tbool printable", "top;\n\t\t\tbool printable"),
-            ("the laid-floor guard removed", "walls", "top != null && top.layerable", "false"),
+            ("the laid-floor argument ignored", "walls",
+             "if (!RM_PitReliefMath.FloorPrintsGround(materialLook, top != null && top.layerable, printable))",
+             "bool laidFloor = top != null && top.layerable;\n"
+             "if (!RM_PitReliefMath.FloorPrintsGround(materialLook, false, printable))"),
             ("the stepped shade back on gravel", "walls", "RM_PitReliefMath.StepFloorShade(d, onGround)", "RM_PitReliefMath.StepFloorShade(d)"),
             ("the old-law shade back on gravel", "walls", "RM_PitReliefMath.FloorShade(d, ground != null)", "RM_PitReliefMath.FloorShade(d)"),
             ("the sheet's floor back on gravel", "walls", "groundFloor ??", "null ??"),

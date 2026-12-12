@@ -26,6 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "model"))
 import pitedges as E  # noqa: E402
+import pitedges_render as R  # noqa: E402
 
 REPO = HERE.parents[2]
 TWIN = REPO / "design" / "specs" / "2026-11-22-stepped-pit-inner-cliff"
@@ -34,6 +35,23 @@ TWIN = REPO / "design" / "specs" / "2026-11-22-stepped-pit-inner-cliff"
 def main() -> int:
     fails = []
     new, nread = E.sweep(E.plan_new)
+    corner = [[1, 3, 2], [3, 2, 2], [2, 2, 2]]
+    for grid in (corner, [row[::-1] for row in corner]):
+        corner_failures, count = E.check_grid(grid, E.plan_new)
+        nread += count
+        for key, examples in corner_failures.items():
+            if examples:
+                previous, samples = new.get(key, (0, []))
+                new[key] = (previous + len(examples), samples + examples[:1])
+    size = 40 * R.SS
+    north = R._lip_mask(E._rect(0, 0, 1, E.LIP), size)
+    west = R._lip_mask(E._rect(0, E.LIP, E.LIP, 1), size)
+    sample = (4, 11)
+    if north.getpixel(sample) + west.getpixel(sample) != int(255 * R.LIP_A):
+        fails.append("a shared lip boundary must paint its supersample once")
+    overlap = R._lip_mask(E._rect(0, 0, E.LIP, 1), size)
+    if north.getpixel((4, 4)) + overlap.getpixel((4, 4)) != 2 * int(255 * R.LIP_A):
+        fails.append("genuinely overlapping lips must still paint twice")
     bad_new = {k: v for k, v in new.items() if v[0]}
     print("NEW_RULES_PASS: %d cases read, %d checks failing" % (nread, len(bad_new)))
     for k, (cnt, ex) in sorted(bad_new.items()):

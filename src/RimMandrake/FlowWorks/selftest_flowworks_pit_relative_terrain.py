@@ -26,6 +26,9 @@ from __future__ import annotations
 
 import importlib.util
 import re
+import shutil
+import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -101,24 +104,75 @@ def planner_faces_every_step():
 
 
 def redraw_covers_shadow_sections(body):
-    """Check the dirty footprint for the low sun's two-cell reach plus the plan's adjacent cells."""
-    offsets = {}
-    for axis in ("dx", "dz"):
-        loop = re.search(r"for \(int " + axis + r" = (-?\d+); " + axis + r" <= (-?\d+); " + axis + r"\+\+\)", body)
-        if loop is None:
-            return False
-        first, last = map(int, loop.groups())
-        offsets[axis] = range(first, last + 1)
-    if "q = c + new IntVec3(dx, 0, dz)" not in body or not re.search(
-        r"MapMeshDirty\(q,[^;]*regenAdjacentCells: true", body
-    ):
-        return False
+    """Compile the shipping method against a bounded map and a mesh-dirty recorder."""
+    sys.path.insert(0, str(HERE.parent / "Utils"))
+    import winbuild
 
-    # A depth edit two cells from a section edge needs to dirty as far as the next section.
-    # Cover both ends on both axes, including the diagonal at a section corner.
-    dirty = {(x + nx, z + nz) for x in offsets["dx"] for z in offsets["dz"]
-             for nx in (-1, 0, 1) for nz in (-1, 0, 1)}
-    return all((x, z) in dirty for x in range(-3, 4) for z in range(-3, 4))
+    native = shutil.which("dotnet")
+    dotnet = native or winbuild.dotnet_exe()
+    root = None if native else Path(winbuild.BUILD_ROOT)
+    if root is not None:
+        root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="pit_redraw_", dir=root) as stage:
+        project = Path(stage) / "Probe.csproj"
+        project.write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>'
+                           '<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>')
+        (Path(stage) / "Program.cs").write_text("""
+using System;
+using System.Collections.Generic;
+
+struct IntVec3
+{
+    public readonly int x, z;
+    public IntVec3(int x, int y, int z) { this.x = x; this.z = z; }
+    public bool InBounds(Map map) => x >= 0 && x < 34 && z >= 0 && z < 34;
+    public static IntVec3 operator +(IntVec3 a, IntVec3 b) => new IntVec3(a.x + b.x, 0, a.z + b.z);
+}
+class Map { public readonly Recorder mapDrawer = new Recorder(); }
+class Recorder
+{
+    public readonly HashSet<(int, int)> Dirty = new HashSet<(int, int)>();
+    public void MapMeshDirty(IntVec3 c, ulong flag, bool regenAdjacentCells, bool regenAdjacentSections)
+    {
+        int radius = regenAdjacentCells ? 1 : 0;
+        for (int x = c.x - radius; x <= c.x + radius; x++)
+        for (int z = c.z - radius; z <= c.z + radius; z++)
+            Dirty.Add((x, z));
+    }
+}
+static class RM_WaterLookDraw { public const ulong LookFlag = 1; }
+static class MapMeshFlagDefOf { public const ulong Terrain = 2; }
+class Program
+{
+    public static void RedrawStep(Map map, IntVec3 c)
+    {
+""" + body + """
+    }
+    static int Main()
+    {
+        // Section boundary at 17. The far diagonal belongs to the next section on both axes.
+        var map = new Map();
+        RedrawStep(map, new IntVec3(14, 0, 14));
+        for (int x = 11; x <= 17; x++)
+        for (int z = 11; z <= 17; z++)
+            if (!map.mapDrawer.Dirty.Contains((x, z)))
+            {
+                Console.WriteLine("missing dirty cell " + (x, z));
+                return 1;
+            }
+        return 0;
+    }
+}
+""")
+        project_arg = str(project) if native else subprocess.check_output(["wslpath", "-w", str(project)], text=True).strip()
+        result = subprocess.run([str(dotnet), "run", "--project", project_arg, "-c", "Release"],
+                                capture_output=True, text=True, timeout=120)
+        if result.returncode == 0:
+            return True
+        if result.stdout.startswith("missing dirty cell "):
+            print(result.stdout, end="")
+            return False
+        raise OSError("compiled RedrawStep probe failed: " + result.stdout + result.stderr)
 
 
 def deepening_redraws_walls():

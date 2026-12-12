@@ -78,10 +78,15 @@ def p1(M):
     """Pit two columns wide inside ground: the riser square at column 0 has ground (0) to its west."""
     for a, b in itertools.combinations([1, 2, 4, 6, 8, 12], 2):
         grid = [[a, a], [b, b]]
-        p = M.plan(grid, 1, 0)
-        if p["lip_n"] is None or p["lip_n"][0] < M.W(a) - 1e-9 or M.W(a) <= 0:
-            return False, f"{a} m over {b} m: lip starts at {p['lip_n'] and round(p['lip_n'][0], 3)}, side wall line at {a} m is {round(M.W(a), 3)}"
-    return True, "every riser starts at the side wall's line at its top depth"
+        width = M.W(a)
+        for col, end, face in ((0, 0, "lt"), (1, 1, "rt")):
+            p = M.plan(grid, 1, col)
+            lip = p["lip_n"]
+            expected = width if end == 0 else 1.0 - width
+            if (width <= 0 or lip is None or abs(lip[end] - expected) > 1e-9
+                    or abs(p.get(face, 0.0) - width) > 1e-9):
+                return False, f"{a} m over {b} m, column {col}: face {p.get(face)}, outline {lip}, expected {expected:.3f}"
+    return True, "both riser ends and the outline meet the side wall's line at its top depth"
 
 
 def p2(M):

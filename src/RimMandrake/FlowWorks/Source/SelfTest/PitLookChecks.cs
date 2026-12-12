@@ -34,9 +34,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string first = null;
                 void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
 
-                // Monotonic wall height, shade, and shrinking visible floor across depths 1..20 notches (0.5m..10m)
+                // Monotonic wall height, shade, and shrinking visible floor across depths 1..40 notches (0.5m..20m)
                 float prevH = 0f, prevShade = 0f, prevFloor = 1.01f;
-                for (int d = 1; d <= 20; d++)
+                for (int d = 1; d <= 40; d++)
                 {
                     float h = RM_PitLookMath.WallHeightForDrop(d);
                     float sh = RM_PitLookMath.FloorShadeForDepth(d);

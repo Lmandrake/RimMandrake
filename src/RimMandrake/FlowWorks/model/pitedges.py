@@ -131,6 +131,11 @@ def _faces_of(sp) -> list:
         out.append(("corner_nw", _corner_poly(False, sp["CnwW"], sp["CnwH"])))
     if sp["CneW"] > 0:
         out.append(("corner_ne", _corner_poly(True, sp["CneW"], sp["CneH"])))
+    return out + _wedge_faces(sp)
+
+
+def _wedge_faces(sp):
+    out = []
     t = sp["T"]
     if sp.get("WgW", 0) > 0:
         out.append(("wedge_w", [(0.0, t), (sp["WgW"], t), (0.0, sp["WgWh"])]))
@@ -354,15 +359,17 @@ def lip_polys_new(n9, sp) -> list:
             continue
         # bottom: under the south band where it reaches this side
         bot = 1.0 - b if s_band and ((not east and s_band[0] < b) or (east and s_band[1] > 1.0 - b)) else 1.0
-        if n_band and ((not east and n_band[0] < b) or (east and n_band[1] > 1.0 - b)):
-            polys = [_rect(0.0, b, b, bot)] if bot > b else []
-        elif cw > 0:
+        n_reach = n_band and ((not east and n_band[0] < b) or (east and n_band[1] > 1.0 - b))
+        if cw > 0:
             # beside the piece: its mitred foot runs from (side, ch) up to (side + cw, ch - min(cw, ch)) (CornerPoly)
             m = min(cw, ch)
             if b <= cw:
                 polys = [[(0.0, ch), (b, ch - m * b / cw), (b, bot), (0.0, bot)]]
             else:
-                polys = [[(0.0, ch), (cw, ch - m), (cw, bot), (0.0, bot)], _rect(cw, 0.0, b, bot)]
+                start = b if n_reach else 0.0
+                polys = [[(0.0, ch), (cw, ch - m), (cw, bot), (0.0, bot)], _rect(cw, start, b, bot)]
+        elif n_reach:
+            polys = [_rect(0.0, b, b, bot)] if bot > b else []
         else:
             polys = [_rect(0.0, T, b, bot)] if bot > T else []
         for poly in polys:

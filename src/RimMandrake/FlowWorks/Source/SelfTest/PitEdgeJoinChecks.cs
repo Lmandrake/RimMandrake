@@ -599,6 +599,22 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Assert(wedges > 0 && cornerSquares > 0, "can-fail: the golden reaches the foot wedges (" + wedges + ") and the corner squares ("
 					+ cornerSquares + ")");
 			});
+			Case("PitEdge_one_notch_corner_stays_clear_of_lips", () =>
+			{
+				var lips = new List<float[]>();
+				foreach (bool east in new[] { false, true })
+				{
+					int w = east ? 2 : 3, e = east ? 3 : 2;
+					int nw = east ? 2 : 1, ne = east ? 1 : 2;
+					var p = RM_PitReliefMath.PlanStep(2, 3, 2, w, e, nw, ne, 0f);
+					RM_PitReliefMath.JoinLips(2, 3, 2, w, e, nw, ne, 2, 2, p, lips);
+					float x = east ? 0.98f : 0.02f;
+					Assert(!lips.Exists(q => WaterLookChecks.Inside(q, x, 0.92f)),
+						"the lip covers the one-notch corner face");
+					Assert(lips.Exists(q => WaterLookChecks.Inside(q, x, 0.88f)),
+						"the lip leaves a gap below the corner face");
+				}
+			});
 			// a polygon wound the other way is culled by the GPU and draws nothing (live 2026-11-25: the east walls drew dry)
 			Case("PitEdge_lips_and_wedges_wind_as_the_floor", () =>
 			{

@@ -311,10 +311,20 @@ def sweep_sheet(option, tex_dir, out):
     return out
 
 
-if __name__ == "__main__":
+def main():
     tex_dir, out_dir = sys.argv[1], sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
     opts = [a for a in sys.argv[3:] if not a.startswith("--")] or list(OPTIONS)
     if "--sweep" in sys.argv:
         for o in opts:
             print(sweep_sheet(o, tex_dir, os.path.join(out_dir, f"sweep_{o}.png")))
+    if "--pick" in sys.argv:
+        from make_pick import main as make_pick
+        captures = os.environ.get("PICK_CAPTURES")
+        if not captures:
+            raise SystemExit("--pick requires PICK_CAPTURES to point to the game captures")
+        return make_pick(tex_dir, captures, os.path.join(out_dir, "PICK_stepped_pit.png"))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

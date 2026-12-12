@@ -160,6 +160,12 @@ MARCH_STEP = 1.0 / 32.0
 SHADOW_REACH = SHADOW_K * DEEPEST ** SHADOW_POW + MARCH_STEP
 
 
+def _in_triangle(poly, x, y):
+    crosses = [(bx - ax) * (y - ay) - (by - ay) * (x - ax)
+               for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1])]
+    return all(v >= 0 for v in crosses) or all(v <= 0 for v in crosses)
+
+
 def point_top(grid, x: float, y: float) -> float:
     """The depth (m) a point casts from: a wall point stands at its wall's TOP, a floor point at its floor, ground at 0.
     x, y in squares from the grid's north-west corner, y down."""
@@ -182,6 +188,14 @@ def point_top(grid, x: float, y: float) -> float:
         return p["zw"]
     if fy < p["t"]:
         return p["zn"]
+    sp = {"T": p["t"], "L": p["l"], "R": p["r"],
+          "WgW": p["wg_w"][0], "WgWh": p["wg_w"][1],
+          "WgE": p["wg_e"][0], "WgEh": p["wg_e"][1],
+          "WgNW": p["wg_nw"][0], "WgNWw": p["wg_nw"][1],
+          "WgNE": p["wg_ne"][0], "WgNEw": p["wg_ne"][1]}
+    for kind, poly in _EDGES._wedge_faces(sp):
+        if _in_triangle(poly, fx, fy):
+            return p["znw" if kind in ("wedge_w", "wedge_nw") else "zne"]
     return p["d"]
 
 

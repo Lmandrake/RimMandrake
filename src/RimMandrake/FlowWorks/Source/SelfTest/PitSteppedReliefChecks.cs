@@ -2501,6 +2501,19 @@ namespace RimMandrake.FlowWorks.SelfTest
 					&& Near(RM_PitReliefMath.FaceLight(2), FaceLightE) && Near(RM_PitReliefMath.ShadowDark, ShadowDark),
 					"can-fail: the face light and shadow depth match the twin");
 			});
+			Case("PitStepped_foot_wedge_casts_from_its_top", () =>
+			{
+				int[] win = {
+					2, 2, 2, 2, 2,
+					2, 2, 6, 2, 2,
+					12, 12, 12, 12, 12,
+					12, 12, 12, 12, 12,
+					12, 12, 12, 12, 12,
+				};
+				Assert(Near(RM_PitReliefMath.PointTop(win, 0.05f, 0.55f), 2f), "the west wedge starts at the 1 m floor");
+				Assert(RM_PitReliefMath.Lit(win, 0.08f, 0.58f) < 0.1f, "the wedge shades the floor just below its foot");
+			});
+
 			// RIMMANDRAKE_FIX_PIT_FLOOR_TINT_PAST_TWO_M_DRAWS_ONE_COLOUR, the art judge's ruling (2026-11-23): the 2 m floor drew at 0.38 of
 			// the ground, so 3 m to 16 m fit in about 12 grey levels: 3 m looked like 4 m, 8 m like 16 m, and the deepest floors lost their
 			// grain. The ladder (design/specs/2026-11-23-pit-floor-depth-ladder/ladder.py) lifts the 2 m floor, keeps the grain at every

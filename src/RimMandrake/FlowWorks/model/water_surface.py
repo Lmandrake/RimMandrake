@@ -104,17 +104,31 @@ def faces(p):
     return out
 
 
+def floor_under_mitres(f):
+    """FloorUnderMitres: restore the floor below each sloped corner foot."""
+    top = 1.0 - f["T"]
+    z0 = min(top, 1.0 - max(f["CnwH"], f["CneH"]))
+    for east, w, h in ((False, f["CnwW"], f["CnwH"]), (True, f["CneW"], f["CneH"])):
+        if w <= 0 or h <= 0:
+            continue
+        foot = 1.0 - h
+        q = [(0.0, z0), (0.0, foot), (w, foot + min(w, h)), (w, z0)]
+        if east:
+            q = [(1.0 - x, z) for x, z in reversed(q)]
+        yield clip_z_le(clip_x_le(clip_x_ge(q, f["L"]), 1.0 - f["R"]), top)
+
+
 def floor_pieces(f):
     """The floor of a plan less its foot wedges (RM_PitReliefMath.FloorPieces): each wedge's slope cuts away its corner's side."""
     out = []
-    for r in floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"]):
-        q = rect_poly(r)
-        for k, wq in faces(f).items():
-            if k.startswith("WG"):
-                (cx, cz), (ax, az), (bx, bz) = wq
-                sc = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
-                q = clip(q, lambda P: ((bx - ax) * (P[1] - az) - (bz - az) * (P[0] - ax)) * sc <= 0,
-                         _cross_line(ax, az, bx, bz))
+    rects = floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"])
+    wedges = [q for k, q in faces(f).items() if k.startswith("WG")]
+    for q in itertools.chain(map(rect_poly, rects), floor_under_mitres(f)):
+        for wq in wedges:
+            (cx, cz), (ax, az), (bx, bz) = wq
+            sc = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
+            q = clip(q, lambda P: ((bx - ax) * (P[1] - az) - (bz - az) * (P[0] - ax)) * sc <= 0,
+                     _cross_line(ax, az, bx, bz))
         if len(q) >= 3 and area(q) > 1e-9:
             out.append(q)
     return out
@@ -327,7 +341,8 @@ def check_square(nb, lv, fails, label):
             return
         z_true = depth_at(d, n, s, w, e, nw, ne, x, z)
         if z_true is None:
-            continue
+            fails.append("%s: dry geometry does not tile the square at (%.3f, %.3f)" % (label, x, z))
+            return
         wet = lv > 0 and z_true > de + 1e-4
         if abs(z_true - de) < 1e-3:
             continue

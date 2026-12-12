@@ -524,11 +524,7 @@ namespace RimMandrake.FlowWorks
 				bool sReach = sBand && (east ? 1f - R > 1f - b : L < b);
 				bool nReach = nBand && (east ? n1 > 1f - b : n0 < b);
 				float bot = sReach ? 1f - b : 1f;
-				if (nReach)
-				{
-					if (bot > b) AddSide(into, east, YDown(0f, b, b, bot));
-				}
-				else if (cw > 0f)
+				if (cw > 0f)
 				{
 					// beside the piece: its mitred foot runs from (side, ch) up to (side + cw, ch - min(cw, ch)) (CornerPoly)
 					float m = Math.Min(cw, ch);
@@ -539,8 +535,12 @@ namespace RimMandrake.FlowWorks
 					else
 					{
 						AddSide(into, east, new[] { 0f, ch, cw, ch - m, cw, bot, 0f, bot });
-						AddSide(into, east, YDown(cw, 0f, b, bot));
+						AddSide(into, east, YDown(cw, nReach ? b : 0f, b, bot));
 					}
+				}
+				else if (nReach)
+				{
+					if (bot > b) AddSide(into, east, YDown(0f, b, b, bot));
 				}
 				else if (bot > T)
 				{
@@ -709,8 +709,16 @@ namespace RimMandrake.FlowWorks
 			if (1f - fx < p.SideAt(true, fy)) return p.Ze;
 			if (fx < p.SideAt(false, fy)) return p.Zw;
 			if (fy < p.T) return p.Zn;
+			// The triangular extensions start at the diagonal's top, as in WedgePoly.
+			if (InFootWedge(fx, fy - p.T, p.WgW, p.WgWh - p.T)
+				|| InFootWedge(fx - p.L, fy, p.WgNWw - p.L, p.WgNW)) return p.Znw;
+			if (InFootWedge(1f - fx, fy - p.T, p.WgE, p.WgEh - p.T)
+				|| InFootWedge(1f - fx - p.R, fy, p.WgNEw - p.R, p.WgNE)) return p.Zne;
 			return d;
 		}
+
+		private static bool InFootWedge(float x, float y, float width, float height)
+			=> width > 0f && height > 0f && x >= 0f && y >= 0f && x * height + y * width < width * height;
 
 		private static float Height(float notches) => notches <= 0f ? 0f : -ShadowK * (float)Math.Pow(notches * 0.5, ShadowPow);
 

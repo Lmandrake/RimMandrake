@@ -4,7 +4,7 @@ bits, over a sweep of FloorRect / SubmergedAlpha / Layout cases, for selftest_sp
 mirror (fw_scenes_spikes.py) to bit for bit.
 
 Needs Windows dotnet.exe (WSL on archmagi): the cases are written here, Harness/ plus the production sources are
-copied to <agent storage>/rimmandrake/build/spike_parity (dotnet.exe cannot build from a \\\\wsl path), built and run
+copied to a unique spike_parity directory under <agent storage>/rimmandrake/build (dotnet.exe cannot build from a \\\\wsl path), built and run
 there. Re-run whenever a file of SOURCES changes: the selftest
 refuses a golden whose source hash no longer matches.
 
@@ -22,6 +22,7 @@ import random
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -157,24 +158,25 @@ def layout_cases():
 def run_harness(lines):
     storage = subprocess.run([sys.executable, str(Path.home() / "dev/Lodestar/bin/lib/agent_storage.py")],
                              capture_output=True, text=True, check=True).stdout.strip()
-    build = Path(storage) / "rimmandrake" / "build" / "spike_parity"
-    if build.exists():
-        shutil.rmtree(build)
-    (build / "src").mkdir(parents=True)
-    for f in ("Harness.cs", "Harness.csproj"):
-        shutil.copy(HERE / f, build / f)
-    for s in SOURCES:
-        shutil.copy(FW / s, build / "src" / Path(s).name)
-    (build / "cases.txt").write_text("\n".join(lines) + "\n")
-    dotnet = os.environ.get("WINBUILD_DOTNET") or next(iter(sorted(Path("/mnt/c/Users").glob("*/.dotnet/dotnet.exe"))), None)
-    if not dotnet:
-        raise SystemExit("gen_golden: no dotnet.exe (set WINBUILD_DOTNET)")
-    win = subprocess.run(["wslpath", "-w", str(build)], capture_output=True, text=True, check=True).stdout.strip()
-    r = subprocess.run([str(dotnet), "run", "-c", "Release", "--project", win + "\\Harness.csproj", "--",
-                        win + "\\cases.txt", win + "\\out.txt"], capture_output=True, text=True, timeout=500)
-    if r.returncode:
-        raise SystemExit("gen_golden: harness failed (%d)\n%s\n%s" % (r.returncode, r.stdout[-3000:], r.stderr[-3000:]))
-    return (build / "out.txt").read_text().splitlines()
+    parent = Path(storage) / "rimmandrake" / "build"
+    parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="spike_parity_", dir=parent) as stage:
+        build = Path(stage)
+        (build / "src").mkdir(parents=True)
+        for f in ("Harness.cs", "Harness.csproj"):
+            shutil.copy(HERE / f, build / f)
+        for s in SOURCES:
+            shutil.copy(FW / s, build / "src" / Path(s).name)
+        (build / "cases.txt").write_text("\n".join(lines) + "\n")
+        dotnet = os.environ.get("WINBUILD_DOTNET") or next(iter(sorted(Path("/mnt/c/Users").glob("*/.dotnet/dotnet.exe"))), None)
+        if not dotnet:
+            raise SystemExit("gen_golden: no dotnet.exe (set WINBUILD_DOTNET)")
+        win = subprocess.run(["wslpath", "-w", str(build)], capture_output=True, text=True, check=True).stdout.strip()
+        r = subprocess.run([str(dotnet), "run", "-c", "Release", "--project", win + "\\Harness.csproj", "--",
+                            win + "\\cases.txt", win + "\\out.txt"], capture_output=True, text=True, timeout=500)
+        if r.returncode:
+            raise SystemExit("gen_golden: harness failed (%d)\n%s\n%s" % (r.returncode, r.stdout[-3000:], r.stderr[-3000:]))
+        return (build / "out.txt").read_text().splitlines()
 
 
 def main():
@@ -198,7 +200,10 @@ def main():
         "layout": [list(c) + [int(o.split(" ")[0]), hashlib.sha256(o.encode()).hexdigest()[:16]] for c, o in zip(lcases, lo)],
         "layout_full": [list(c) + [o] for c, o in list(zip(lcases, lo))[:12]],
     }
-    GOLDEN.write_text(json.dumps(golden, separators=(",", ":")) + "\n")
+    with tempfile.TemporaryDirectory(prefix=".spike_golden_", dir=GOLDEN.parent) as stage:
+        staged = Path(stage) / GOLDEN.name
+        staged.write_text(json.dumps(golden, separators=(",", ":")) + "\n")
+        staged.replace(GOLDEN)
     print("wrote %s: %d floor rects, %d layouts (%d threshold splits)" % (GOLDEN, len(fcases), len(lcases), split))
 
 

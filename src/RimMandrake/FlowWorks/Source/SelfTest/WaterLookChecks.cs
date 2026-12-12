@@ -196,6 +196,14 @@ namespace RimMandrake.FlowWorks.SelfTest
                         }
                     }
                 }
+                // Interior points of the west foot wedge under a north face and beside a side strip.
+                foreach (var fixture in new[] { (6, 12, 12, 2, 6, 0.05f, 0.45f), (12, 12, 6, 12, 2, 0.27f, 0.97f) })
+                {
+                    var (n, so, w, e, nw, px, pz) = fixture;
+                    RM_PitReliefMath.SheetPieces(12, n, so, w, e, nw, n, 12f, 0f, 1f, 0f, 1f, pieces);
+                    int cover = pieces.FindAll(p => Inside(p, px, pz)).Count;
+                    Assert(cover == 1, "a brim-full sheet covers a foot wedge once at " + (px, pz));
+                }
                 Assert(squares > 1000, "the sweep reached the wet squares (" + squares + ")");
                 // live 2026-11-25 9:00 PM PST, the first fix build: the east walls of stations 20 to 22 showed dry. An east face mirrored
                 // without its vertex order reversed winds the other way, and the GPU culls it as a back face (SideFaceStep reverses its
@@ -352,6 +360,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             o["L d4/d2"] = Rect(0, 2, 2, 2, 4, Rect(0, 0, 4, 2, 2));
             o["stepped 4 beside 8"] = Rect(2, 0, 2, 3, 8, Rect(0, 0, 2, 3, 4));
             o["inner block (corner pieces)"] = Rect(2, 2, 1, 1, 2, Rect(0, 0, 5, 5, 6));
+            o["wedge under north face"] = Rect(0, 2, 2, 2, 2, Rect(2, 2, 2, 2, 6, Rect(0, 0, 4, 4, 12)));
+            o["wedge beside side strip"] = Rect(0, 2, 1, 2, 2, Rect(0, 0, 1, 2, 6, Rect(0, 0, 3, 4, 12)));
             return o;
         }
 
@@ -367,7 +377,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             return 0.5f * a;
         }
 
-        private static bool Inside(float[] p, float x, float z)
+        internal static bool Inside(float[] p, float x, float z)
         {
             bool c = false;
             int n = p.Length / 2;

@@ -9,6 +9,9 @@ default_zoom_area_crop.png; 2026-11-22). The options are drawn by render.py from
 """
 import os
 import sys
+import subprocess
+import tempfile
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 
@@ -20,9 +23,36 @@ TEXT = (236, 214, 172)
 PPC = 110          # close rows, px a square
 DZ = 24            # the default zoom, px a square (measured on the capture: a 3-square pit is 72 px)
 COLS = [("In game today", None), ("Before  narrow shelf", "before"), ("Now  shelf fixed", "now")]
-BEFORE = dict(NORTH_TABLE=[0.0, 0.12, 0.23, 0.35, 0.50, 0.62], H_TOP=0.97, SHADOW_K=0.15)   # the rule as first built (ea50968f56)
+BEFORE_SHELF_FIX = "52182cca96a4c18d73906b1884e0a4563cffa010"
 L = Rr.CASES["his L: 4 m L in 8 m"]
 STEP = Rr.CASES["step 2 m / 6 m (E-W edge)"]
+
+
+def before_shelf_fix(tex):
+    """Render the prior column with the version that actually drew the narrow shelf."""
+    folder = Path(__file__).resolve().parent
+    repo = folder.parents[2]
+    with tempfile.TemporaryDirectory(prefix="pit_pick_") as tmp:
+        stage = Path(tmp)
+        for name in ("pitrule.py", "render.py"):
+            ref = (folder / name).relative_to(repo)
+            (stage / name).write_bytes(subprocess.check_output(
+                ["git", "-C", str(repo), "show", f"{BEFORE_SHELF_FIX}:{ref}"]))
+        subprocess.run([sys.executable, "-c", """
+import sys
+import render
+
+i = 0
+for ppc in map(int, sys.argv[2:]):
+    for name in ("his L: 4 m L in 8 m", "step 2 m / 6 m (E-W edge)"):
+        render.render(render.CASES[name], "NW", sys.argv[1], ppc).save(f"{i}.png")
+        i += 1
+""", str(Path(tex).resolve()), str(PPC), str(DZ)], cwd=stage, check=True)
+        images = []
+        for i in range(4):
+            with Image.open(stage / f"{i}.png") as image:
+                images.append(image.copy())
+        return images
 
 
 def main(tex, caps, out):
@@ -35,23 +65,11 @@ def main(tex, caps, out):
     for label, opt in COLS:
         if opt is None:
             cells.append((label, today_L, today_S, today_dL, today_dS))
+        elif opt == "before":
+            cells.append((label, *before_shelf_fix(tex)))
         else:
-            saved = {k: getattr(Rr.R, k) for k in BEFORE}
-            saved_rk, saved_reach = Rr.SHADOW_K, Rr.R.SHADOW_REACH
-            if opt == "before":
-                for k, v in BEFORE.items():
-                    setattr(Rr.R, k, list(v) if isinstance(v, list) else v)
-                Rr.SHADOW_K = BEFORE["SHADOW_K"]
-                Rr.R.SHADOW_REACH = Rr.R.SHADOW_K * Rr.R.DEEPEST ** Rr.R.SHADOW_POW + Rr.R.MARCH_STEP
-            Rr.retable()
-            try:
-                cells.append((label, Rr.render(L, "NW", tex, PPC), Rr.render(STEP, "NW", tex, PPC),
-                              Rr.render(L, "NW", tex, DZ), Rr.render(STEP, "NW", tex, DZ)))
-            finally:
-                for k, v in saved.items():
-                    setattr(Rr.R, k, v)
-                Rr.SHADOW_K, Rr.R.SHADOW_REACH = saved_rk, saved_reach
-                Rr.retable()
+            cells.append((label, Rr.render(L, "NW", tex, PPC), Rr.render(STEP, "NW", tex, PPC),
+                          Rr.render(L, "NW", tex, DZ), Rr.render(STEP, "NW", tex, DZ)))
     colw = 6 * PPC
     gap = 40
     head = 70

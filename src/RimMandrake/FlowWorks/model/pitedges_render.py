@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 import pitedges as M
@@ -41,6 +42,13 @@ def _tone(k: float):
 FACING = {"north": 0, "west": 1, "east": 2, "corner_nw": 1, "corner_ne": 2, "wedge_w": 0, "wedge_e": 0, "wedge_nw": 1, "wedge_ne": 2}
 
 
+def _lip_mask(poly, size):
+    """Assign shared edges once by testing the centers of the supersamples."""
+    centers = (np.arange(size) + 0.5) / size
+    xs, ys = np.meshgrid(centers, centers)
+    return Image.fromarray(M._poly_inside(poly, xs, ys).astype(np.uint8) * int(255 * LIP_A))
+
+
 def render(grid, planner, px=40, window=None):
     """A grid (or the window (r0, c0, rows, cols) of it, planned with its whole neighbourhood) drawn at px pixels a square."""
     R0, C0, rows, cols = window or (0, 0, len(grid), len(grid[0]))
@@ -69,9 +77,7 @@ def render(grid, planner, px=40, window=None):
         box = ((c - C0) * S, (r - R0) * S, (c - C0 + 1) * S, (r - R0 + 1) * S)
         tile = base.crop(box)
         for poly in p.lips:
-            layer = Image.new("L", (S, S), 0)
-            ImageDraw.Draw(layer).polygon([(x * S, y * S) for x, y in poly], fill=int(255 * LIP_A))
-            tile = Image.composite(white, tile, layer)
+            tile = Image.composite(white, tile, _lip_mask(poly, S))
         base.paste(tile, box[:2])
     dr = ImageDraw.Draw(base)
     for (r, c), p in plans.items():
