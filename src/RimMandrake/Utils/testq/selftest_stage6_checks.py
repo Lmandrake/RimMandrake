@@ -741,12 +741,29 @@ def mutants():
             r = subprocess.run([sys.executable, os.path.abspath(__file__)], capture_output=True, text=True, timeout=600)
         finally:
             open(p, "w").write(src)
-        red = r.returncode != 0 and "FAIL  " in r.stdout or "Error" in r.stderr
+        red = r.returncode != 0 and ("FAIL  " in r.stdout or "Error" in r.stderr)
         print("%s  mutant %s" % ("ok  " if red else "FAIL", name))
         if not red:
             bad.append(name)
     print("mutants: %d of %d caught%s" % (len(MUTANTS) - len(bad), len(MUTANTS), "; NOT: %s" % bad if bad else ""))
     return 1 if bad else 0
+
+
+def t_a_mutant_must_exit_nonzero():
+    d = tempfile.mkdtemp(dir=TMP)
+    name = "sample.py"
+    with open(os.path.join(d, name), "w") as f:
+        f.write("original")
+    cases = ((0, "", "Error: optional fixture unavailable", 1),
+             (1, "", "ValueError: planted fault", 0),
+             (1, "FAIL  planted fault", "", 0))
+    with patch(__name__ + ".HERE", d), patch.dict(MUTANTS, {"sample": (name, "original", "mutated")}, clear=True):
+        for rc, stdout, stderr, expected in cases:
+            result = subprocess.CompletedProcess([], rc, stdout, stderr)
+            with patch.object(subprocess, "run", return_value=result), redirect_stdout(io.StringIO()):
+                got = mutants()
+            check(got == expected, "a-mutant-must-exit-nonzero: child exit %d, got %d, expected %d (%s%s)"
+                  % (rc, got, expected, stdout, stderr))
 
 
 def t_a_passed_guard_stands_on_the_one_relation():
@@ -853,7 +870,7 @@ def main():
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
               t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
-              t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
+              t_a_mutant_must_exit_nonzero, t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
               t_a_concept_scene_in_its_own_file_goes_to_the_lane,
               t_flowworks_scenes_that_make_their_own_site_go_to_the_lane):
         t()
