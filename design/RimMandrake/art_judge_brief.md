@@ -92,7 +92,7 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
   incorrectly sized creatures")
 - C3. A building's south facing is drawn from the measured building camera (orthographic, ~35°; a round top is an
   ellipse 0.56 tall for its width). — `design/RimMandrake/building_camera_perspective_2026-10-14.md`
-- C3a. A building's facings are four drawings, one for each side as that side looks. A facing made by rotating
+- C3a (no facing is a rotated image). A building's facings are four drawings, one for each side as that side looks. A facing made by rotating
   another facing's image is REDO, always: the rotated picture keeps the first side's perspective, light and ground
   contact, so it never reads as the building turned. Never make, offer or install such a facing. — the user
   2026-12-12 ("doing actual \"image rotations\" to provide different \"facings\" on buildings is never going to
