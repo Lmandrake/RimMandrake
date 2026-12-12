@@ -2643,7 +2643,7 @@ def _legacy_readers(root, tracked, decls):
     filenames = {Path(d.source).name for d in decls}
     step_keys = {}
     for d in DECLARATIONS.values():
-        step_keys.setdefault(d.step, set()).add(d.key)
+        step_keys.setdefault((d.step, Path(d.source).name), set()).add(d.key)
 
     # First find files naming a source file directly, then add files that import them (fast and exact).
     candidates = {}
@@ -2685,6 +2685,14 @@ def _legacy_readers(root, tracked, decls):
     exports = {stem: {} for stem in stems}       # stem -> {var_name: set of taints}
     func_returns = {stem: {} for stem in stems}  # stem -> {func_name: set of taints}
     str_consts = {stem: {} for stem in stems}    # stem -> {var_name: str}
+
+    def overlay_taints(node, taints):
+        step = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
+        source = next((kw.value.value for kw in node.keywords if kw.arg == "source"
+                       and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str)), None)
+        return {("dict", t[1], t[2], t[3] | frozenset(step_keys.get((step, t[1]), ())))
+                if source is None or Path(source).name == t[1] else t
+                for t in taints if t[0] == "dict"}
 
     def _call_name(node):
         if isinstance(node, ast.Name):
@@ -2793,9 +2801,7 @@ def _legacy_readers(root, tracked, decls):
                     if cname == "read_text":
                         return {t for t in obj if t[0] == "path"}
                     if cname == "overlay_step" and len(node.args) >= 2:
-                        step_name = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
-                        ov_add = frozenset(step_keys.get(step_name, ()))
-                        return {("dict", t[1], t[2], t[3] | ov_add) for t in arg_taints[1] if t[0] == "dict"}
+                        return overlay_taints(node, arg_taints[1])
                     if cname in _JSON_LOADERS:
                         return {("dict", t[1], (), frozenset()) for t in (obj | all_arg) if t[0] == "path"}
                     if cname in _PATH_FUNCS:
@@ -2805,9 +2811,7 @@ def _legacy_readers(root, tracked, decls):
                         return set(func_returns.get(target_stem, {}).get(cname, ()))
                     return set()
                 if cname == "overlay_step" and len(node.args) >= 2:
-                    step_name = node.args[0].value if isinstance(node.args[0], ast.Constant) else None
-                    ov_add = frozenset(step_keys.get(step_name, ()))
-                    return {("dict", t[1], t[2], t[3] | ov_add) for t in arg_taints[1] if t[0] == "dict"}
+                    return overlay_taints(node, arg_taints[1])
                 if cname == "dict" and arg_taints:
                     kw_ov = frozenset((k,) for k in kw_taints if k)
                     return {("dict", t[1], t[2], t[3] | kw_ov) for t in arg_taints[0] if t[0] == "dict"}

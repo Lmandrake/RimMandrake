@@ -2310,8 +2310,34 @@ def t_presence_alias_ranges_keep_deployed_readers_readable(tmp):
         refused(C.Refused, lambda: S.set_values({canonical: 20, seconds: 1260}, WHY, p=db), "conflicting")
 
 
+
+def t_census_overlay_is_scoped_to_its_source(tmp):
+    """Only keys replaced for this source may hide a legacy file read."""
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS):
+        path = tmp / "reader.py"
+        decls = [d for d in S.DECLARATIONS.values() if d.step == "ticket-lane-steering"]
+        for call in ("S.overlay_step", "overlay_step"):
+            for step, source, key, setting in (
+                ("caps-and-limits", S._LANE, "max_live", "ticket_lane.max_live"),
+                ("holds-and-pauses", S._LANE, "enabled", "ticket_lane.enabled"),
+                ("ticket-lane-steering", "wrong.json", "enabled", "ticket_lane.enabled"),
+            ):
+                path.write_text("import json\nfrom pathlib import Path\nimport control_settings as S\n"
+                                f"raw = json.loads(Path('list_dispatch.json').read_text())\n"
+                                f"raw = {call}({step!r}, raw, source={source!r})\n"
+                                f"print(raw[{key!r}])\n")
+                lines = list(S._legacy_readers(tmp, {path.name}, decls))
+                assert any(setting in line for line in lines), (call, step, source, lines)
+            path.write_text("import json\nfrom pathlib import Path\nimport control_settings as S\n"
+                            "raw = json.loads(Path('list_dispatch.json').read_text())\n"
+                            f"raw = {call}('ticket-lane-steering', raw, source={S._LANE!r})\n"
+                            "print(raw['enabled'])\n")
+            assert list(S._legacy_readers(tmp, {path.name}, decls)) == []
+
+
 def main():
     tests = (
+        t_census_overlay_is_scoped_to_its_source,
         t_presence_alias_ranges_keep_deployed_readers_readable,
         t_every_act_is_a_program,
         t_a_setting_is_declared_in_code,
