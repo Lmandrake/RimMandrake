@@ -11429,3 +11429,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md`. Verified `t_scoped_checker_imports_are_measured_inputs` checks an unrelated utility passes drift checks while `control.py`, `publish.py`, entry checker, helper, and nested helper refuse. Verified every test runs in isolated temporary repositories with full cleanup and restores patched globals. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` passed all 29 tests and caught all 10 planted faults (`ST_RC=0`). `boundary_check.py` covered 28 of 28 promises, `code_review_status.py check tweak.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `72b7c3cddac` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-effect-prune-and-exact-id (1 file)   Sat Dec 12 11:48:00 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_effect.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_effect.py` whole beside `src/RimMandrake/rimflow/list_effect.py` and `design/specs/2026-11-22-list-outcome-checks/boundary.md`. Verified `t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output` checks the measured git head SHA and seat BENCH. Verified `t_a_beat_prunes_closed_and_empty_item_state` checks dry-beat preservation, pruning of closed and empty entries, and clean close cleanup. Verified `t_a_close_of_an_item_already_done_is_not_a_refusal` rejects suffix-matching other IDs. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_effect.py` printed `ALL PASS`. `boundary_check.py` covered 21 of 21 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `e9dad14083d` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
