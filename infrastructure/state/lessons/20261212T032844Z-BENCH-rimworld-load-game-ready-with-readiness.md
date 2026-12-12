@@ -1,0 +1,3 @@
+rimworld/load_game_ready with readiness=mapData answers while programState is still MapInitializing. A call made straight after it fails quietly: rimworld/step_game_ticks returns in 0.1 s with the clock unmoved, and jawa/static_call is REFUSED in the CAMPAIGN profile ('the TPS lifecycle has not entered this game'). When the next call ticks or writes the log, load with readiness=playable (measured on Steve1 2026-12-11: mapData tick 377500 -> 377500, playable tick 377501 -> 377621). A second load fired while the first initializes answers success False in 0.2 s.
+item: RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES
+home: skills/rimbridge/references/traps/lifecycle.md

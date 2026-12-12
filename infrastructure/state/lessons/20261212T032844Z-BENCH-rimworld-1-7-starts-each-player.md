@@ -1,0 +1,3 @@
+RimWorld 1.7 starts each Player.log line with a timestamp, the level and the tag ('2026-12-11 18:58:47.965  INFO [Verse] Loading game from file X with mods:'). A pattern anchored on the bare 1.6 text ('^Loading game from file') never matches a 1.7 log, so a prover built on it reads UNMEASURED on every game while its selftest, written with prefix-less lines, stays green. Copy one real line of the running game into the test before you trust a log pattern. Found on prove_jelly_policy_live.py, which also named a bridge tool (jawa/load_save) that no build has: check each tool name against skills/rimbridge/references/tool_census.txt.
+item: RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES
+home: infrastructure/state/facts/instrument_traps.md
