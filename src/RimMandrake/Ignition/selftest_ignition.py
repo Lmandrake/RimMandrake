@@ -366,7 +366,7 @@ def check_ash_depth_provider(dotnet: str, adapter: Path) -> tuple[bool, str]:
             encoding="utf-8",
         )
         shutil.copyfile(adapter, folder / "DunesAdapter.cs")
-        for source in (HERE / "Source" / "Kernel").glob("*.cs"):
+        for source in (adapter.parent.parent / "Kernel").glob("*.cs"):
             shutil.copyfile(source, folder / source.name)
         methods = []
         for name, signature in (("Jobs.cs", "public float SweepAsh(IntVec3 c)"),

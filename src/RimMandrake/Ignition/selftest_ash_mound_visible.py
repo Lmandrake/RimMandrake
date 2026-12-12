@@ -24,7 +24,8 @@ Each check below names what it guards:
              "three smooth white glossy ovals that read as eggs or snowballs, not things buried in ash", and he had
              already said the ash "vanished ... nothing was ever buried". A flat grey disc fails the shading check.
   wiring     Ignition's game code spawns RM_AshMound where it buries a stack under ash, and takes it away when that
-             cell's ash cache is gone (RM_DunesAdapter.AshCacheAt).
+             cell's ash cache is gone (RM_DunesAdapter.AshCacheAt). The compiled burial check exercises the real
+             placement method: a no-op can leave the source wiring intact while showing the player no mound.
   scene      sc_ash reads the spawned RM_AshMound on each buried stack's cell. decide() passes GOOD, fails a game where
              the cache buries the stack but no mound shows (the judged fault), and fails a mound left standing after the
              sweep or the rain gave the stack back.
@@ -42,10 +43,13 @@ import importlib
 import os
 import re
 import sys
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, parse_color, read_png_rgba)
+
+from selftest_ignition import check_ash_depth_provider, find_dotnet  # noqa: E402
 
 MOUND = "RM_AshMound"
 ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
@@ -204,6 +208,12 @@ def main(argv=None) -> int:
     ign = os.path.join(a.root, "src", "RimMandrake", "Ignition") if a.root else HERE
     check_def(ign)
     check_wiring(ign)
+    dotnet = find_dotnet()
+    if dotnet is None:
+        check(False, "burial: dotnet SDK is required to check mound placement")
+    else:
+        ok, _ = check_ash_depth_provider(dotnet, Path(ign) / "Source" / "Game" / "DunesAdapter.cs")
+        check(ok, "burial: a successfully buried stack has a mound on its cell")
     try:
         check_scene(ign)
     except Exception as e:  # a scene that cannot be read is red, never skipped
