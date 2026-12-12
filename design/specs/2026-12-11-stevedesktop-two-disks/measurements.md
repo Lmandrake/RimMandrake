@@ -65,3 +65,20 @@ The reading of each job is the ratio of its wall time on the large volume to its
   fresh read ran on the machine at the same time, so this reading is not a clean one. It is still 3.9 times Archmagi's
   736 s, and the tip check stays on Archmagi.
 - Not measured: ten runs at once on the large volume; a cold read after a reboot of SteveDesktop.
+
+## The standing record
+
+The owner, about 4:40 PM PST 2026-12-11: "Let's watch the speed of items on the big disk carefully on Steve desktop."
+Page: `design/specs/2026-12-11-run-speed-record/boundary.md`.
+
+- Every detached run that ends on SteveDesktop has one row in `/mnt/d/ClaudeWork/logs/rimmandrake/run_speed.jsonl`
+  (unit, item, disk, job kind, `clone_s`, the seconds of its publishes and their tree waits and tree checks,
+  `tool_seconds`, `model_seconds`; a value not measured reads `UNMEASURED: <cause>`). `detached_helper.return_clone` writes it.
+- Read it on SteveDesktop: `python3 src/RimMandrake/Utils/run_speed.py report`. From Archmagi:
+  `ssh mandrake@stevedesktop-wsl 'cd ~/rm/bench && python3 src/RimMandrake/Utils/run_speed.py report'`. It prints, per job kind,
+  the large-disk rows against the fast-disk rows (count, median, worst, ratio) and the `two_readings` verdict of each
+  ratio; with fewer than 3 rows on a side it prints UNDECIDED and the counts. `run_speed.py backfill` writes the rows of
+  runs that ended before the record began.
+- A disk step that reads FAIL, or a clone or tree wait over 2.0 times this page's worst value, writes one line headed
+  `RUN SPEED` to the Conductor log (over ssh to Archmagi, as SteveDesktop has no log of its own).
+- The wake does not print it: its report is on SteveDesktop's disk, and one line on Archmagi cannot read it.

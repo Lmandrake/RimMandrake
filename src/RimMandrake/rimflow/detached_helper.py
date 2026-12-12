@@ -1400,6 +1400,16 @@ def land_borrowed_transcripts(rec, runner=subprocess.run, busy=None, root=None, 
     return 0, left + "; its transcripts: " + "; ".join(steps)     # as return_clone: a failed landing is said in the steps
 
 
+def _run_speed_step(rec, now):
+    """-> one line for the return steps: the run's row of speed written once (run_speed.run_end_step; never raises).
+    Page: design/specs/2026-12-11-run-speed-record/boundary.md, a-run-end-writes-its-row."""
+    try:
+        import run_speed
+        return run_speed.run_end_step(rec, now)
+    except Exception as e:  # noqa: BLE001
+        return "run speed row NOT WRITTEN: %s: %s" % (type(e).__name__, e)
+
+
 def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, log_path=None,
                  scan=None, cgroup_of=None, kicker=None):
     """The run's last step. -> (exit code, text). Gives the pool clone back after landing what can land and bundling the
@@ -1497,6 +1507,7 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     rec.update(return_steps=steps, bundle=bundle)
     if not kept:
         rec["returned"] = now
+    steps.append(_run_speed_step(rec, now))     # the run's row of speed (run_speed.py); a fault in it stops nothing
     bundle_line_text = None
     if bundle_info is not None:
         bundle_outcome = "returned, leftovers bundled at %s (%s)" % (bundle, _bundle_detail(bundle_info))
@@ -2618,13 +2629,17 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     claim = router_claim_refusal(item, env) if runner is subprocess.run else None
     if claim:
         return 2, "REFUSED: " + claim
+    clone_timing = {}
     if clone:
         how = "given " + clone
     else:
+        t_clone, full_clone = time.monotonic(), clone_full(item, env)
         try:
-            clone, how = take_clone(item, runner=runner, name=os.path.basename(dest), full=clone_full(item, env))
+            clone, how = take_clone(item, runner=runner, name=os.path.basename(dest), full=full_clone)
         except Exception as e:  # noqa: BLE001
             return 1, "clone failed: %s" % e
+        # the seconds of the clone's making and its shape, kept on the record (run_speed.py reads them)
+        clone_timing = {"clone_s": round(time.monotonic() - t_clone, 2), "clone_kind": "mod" if full_clone else "helper"}
         if resume_session and os.path.basename(dest) != item + ".det":
             how += "; " + restore_session_bundle(item, resume_session, clone)
     notes = []
@@ -2647,6 +2662,7 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     rec = {"account": account, "attempt": env.get("RM_ATTEMPT_ID") or uuid.uuid4().hex,
            "seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
            "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how}
+    rec.update(clone_timing)
     rec.update({k: v for k, v in (extra or {}).items() if k not in rec})
     if not rec.get("direct"):       # a dispatcher's launch of an open direct line takes the same short path
         line = direct_item(clone, item)

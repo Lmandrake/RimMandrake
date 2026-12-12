@@ -75,6 +75,21 @@ def root_for(kind, fast=None):
     return big if big is not None else fast
 
 
+def disk_of(path):
+    """-> ("large" | "fast", None) for a path under the big root (when usable) or under FAST_ROOT, else (None, why).
+    The one rule that says which disk a clone path is on (run_speed.py reads it; page
+    design/specs/2026-12-11-run-speed-record/boundary.md, a-row-reads-its-disk-from-the-clone-path)."""
+    if not str(path or "").strip():
+        return None, "no path"
+    p = Path(os.path.abspath(str(path)))
+    big, _why = big_root()
+    if big is not None and p.is_relative_to(Path(os.path.abspath(str(big)))):
+        return "large", None
+    if p.is_relative_to(Path(os.path.abspath(str(FAST_ROOT)))):
+        return "fast", None
+    return None, "the path %s is under neither the fast root %s nor a usable big root" % (p, FAST_ROOT)
+
+
 def big_pool():
     """-> <big root>/runs when the big root is usable, else None. Read by every enumeration of pool clones, whether or not
     a kind is on the list now: a clone made there while a kind was on stays seen after the kind is switched off."""
