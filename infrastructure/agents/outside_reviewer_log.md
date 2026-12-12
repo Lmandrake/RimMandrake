@@ -11105,3 +11105,13 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. Verified `boundary_check.py` covers 19 of 19 promises and `code_review_status.py check` reads `CLEAN` on both files. Found one Reason 2 test gap under promise `directional_art_keeps_existing_building` in `t_directional_art_keeps_existing_building`. The promise requires a square `drawSize`, but removing `draw[0] != draw[1]` in `tweak.directional_art_shape` left all tests green. Added a non-square `drawSize` fault case `(5.3,3.0)` to `t_directional_art_keeps_existing_building`. Confirmed FAIL on the planted `directional_art_shape` fault (`PLANTED_FAULT_CAUGHT=True`) and PASS on real code (`selftest_tweak.py --mutants` RC=0, `style_door.py --files` GREEN). Landed the test-gap fix as `daea42ebd49b` and marked `selftest_tweak.py` clean at `daea42ebd49` (`RESULT: 1 left of 2550 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main daea42ebd49b (test-gap fix in `selftest_tweak.py`); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sat Dec 12 08:58:58 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `6fa20a992 -> 5e4fa9a02`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2550 matched`: `src/RimMandrake/rimflow/selftest_tweak.py`, `design/specs/2026-12-12-quiet-range-map-slots/boundary.md`, and self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then reviewing the unread Kind 3 pipeline files and re-checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
