@@ -35,6 +35,11 @@ def ash_grey():
 
 N = 128
 GREY, WARM = ash_grey()
+# The cover draws darker than its texture grey: its texture alpha (0.80 .. 1.0) lets the ground show through. Measured on
+# Steve2 2026-12-12 (ash_cover_look, storm, midday, sand): whole cover 0.53 against the texture's 0.58. The heap is drawn
+# at that drawn grey, so heap and cover read as one ash.
+DRAWN = 0.53 / 0.58
+GREY = GREY * DRAWN
 rnd = random.Random(23)
 
 # the heap: a few overlapping low lobes, wider than deep, so its outline wanders and its top is broad
@@ -64,7 +69,7 @@ def lobe(u, v, cx, cz, rx, rz, w):
 def height(x, y):
     u, v = x / N, y / N
     s = sum(lobe(u, v, *L) for L in LOBES)
-    s *= 0.70 + 0.6 * noise(LAT[0], 10, u, v)                # a wandering, lobed outline
+    s *= 0.82 + 0.36 * noise(LAT[0], 10, u, v)               # a wandering outline, not scalloped
     # slumped: the top flattens (loose ash slides off a crest), the sides run out long and low
     h = 0.32 * (1.0 - math.exp(-1.1 * s))
     return h * (0.95 + 0.10 * noise(LAT[1], 14, u, v))       # a few soft slumps on its face
@@ -87,13 +92,13 @@ for y in range(N):
             continue
         dx = (H[y][min(N - 1, x + 1)] - H[y][max(0, x - 1)]) * N * 0.5
         dy = (H[min(N - 1, y + 1)][x] - H[max(0, y - 1)][x]) * N * 0.5
-        nx, ny, nz = -0.35 * dx, -0.35 * dy, 1.0      # a low heap: gentle slopes
+        nx, ny, nz = -0.28 * dx, -0.28 * dy, 1.0      # a low heap: gentle slopes
         nn = math.sqrt(nx * nx + ny * ny + nz * nz)
         lam = (nx * lx + ny * ly + nz * lz) / nn
-        g = GREY + 0.45 * (lam - FLAT)            # soft: a few hundredths either way of the cover's grey
-        g += rnd.uniform(-0.03, 0.03)             # powder
+        g = GREY + 0.40 * (lam - FLAT)            # soft: a few hundredths either way of the cover's grey
+        g += rnd.uniform(-0.025, 0.025)           # powder
         grain = rnd.random()
-        if grain < 0.03:
+        if grain < 0.012:
             g -= 0.16                              # cinders, as in the cover
         elif grain > 0.988:
             g += 0.10

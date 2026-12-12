@@ -18,6 +18,7 @@ ends?" on the game. It saves three looks:
   IGNITION_ASH_COVER_LATER        REST ticks after the storm was removed, no rain and no sweep
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\northstar\\ash_cover_look.py --game Steve1
+With ASH_COVER_LOAD=<one of the three saves> set, it only loads that save (for judge_beside.py capture and look).
 """
 import os
 import sys
@@ -150,6 +151,15 @@ def main():
     game = scene.LAUNCH.get("game") or "Steve1"
     con = K.standard_contract("Ignition ash cover look: a point fall and a storm, then rest (a look save, no bar)",
                               ["w0"], ticks=1)
+    load = os.environ.get("ASH_COVER_LOAD")
+    if load:
+        # load one kept look for the judge (judge_look_scenes.json sc_ash_cover) and change nothing on it
+        if load not in SAVES:
+            raise SystemExit("ASH_COVER_LOAD names none of %s" % (SAVES,))
+        needs = {"mods": [K.S.MOD] + list(P.NEEDS_MODS), "map": load, "calm": "standard"}
+        with scene.open(game, contract=con, needs=needs):
+            print("LOADED %s" % load, flush=True)
+        return
     needs = {"mods": [K.S.MOD] + list(P.NEEDS_MODS), "map": K.stage_save(game), "calm": "standard"}
     with scene.open(game, contract=con, needs=needs) as s:
         rd = K.Reader(s)

@@ -22,7 +22,9 @@ Each check below names what it guards:
              the 10th percentile of value between 0.05 and 0.24) with the lit top (90th percentile) at most 0.15 over the
              cover's grey; its edge fades over a wide foot (at least 25% of its drawn pixels are partly clear, alpha
              0.05 .. 0.9); it is low and wide (its opaque part at least 1.25 times as wide as deep) and drawn wider
-             than its cell (drawSize at least 1.8). The dangers: the first mound was a pale glossy dome that a fresh
+             than its cell (drawSize at least 1.8), with a shader that blends partial alpha (Transparent): the
+             default Cutout shader alpha-tests at one half, and the live look on Steve2 (2026-12-12) showed the soft
+             foot cut away to a hard-edged white puff 1.3 cells wide that read as a cloud. The dangers: the first mound was a pale glossy dome that a fresh
              judge (2026-12-12) read as "eggs or snowballs"; the next, with a lit crown, a dark shaded side, a hard
              outline and a ground shadow (span 0.25 or more, then required here), the user read at the walk as "conical
              boulders need to look more like slumped ash" (ArchBig, 2026-12-12). A flat disc fails the span floor; a
@@ -63,6 +65,7 @@ ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
 NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, CROWN_MAX, OPAQUE = (
     0.90, 0.20, 0.07, 0.85, 0.03, (0.05, 0.24), 0.15, 0.5)
 FOOT_SHARE, WIDE, DRAW_MIN = 0.25, 1.25, 1.8
+SOFT_SHADERS = ("Transparent", "TransparentPostLight")
 
 
 def cover_grey(ign: str) -> float:
@@ -111,6 +114,10 @@ def check_def(ign: str) -> None:
     ds = re.findall(r"[0-9.]+", td.findtext("graphicData/drawSize") or "1")
     check(bool(ds) and min(float(x) for x in ds) >= DRAW_MIN,
           "ash heap: the mound is drawn wider than its cell (drawSize %s, at least %.1f)" % (ds, DRAW_MIN))
+    shader = (td.findtext("graphicData/shaderType") or "Cutout").strip()
+    check(shader in SOFT_SHADERS,
+          "ash heap: the mound draws with a shader that blends its soft foot (%s, one of %s; Cutout cuts it at half alpha)"
+          % (shader, "/".join(SOFT_SHADERS)))
 
 
 def check_heap_pixels(px, tint, grey: float, source: str) -> None:

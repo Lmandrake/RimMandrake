@@ -207,6 +207,53 @@
         "gas_corridor_and_blast"
       ]
     },
+    "sc_ash_cover": {
+      "bars": [
+        "ash",
+        "ash_storm"
+      ],
+      "capture_with": "screen",
+      "ppc": 48,
+      "captures": {
+        "ash_cover_station": [
+          1,
+          1,
+          50,
+          28
+        ],
+        "plume_ground": [
+          1,
+          1,
+          25,
+          28
+        ],
+        "storm_ground": [
+          26,
+          1,
+          25,
+          28
+        ]
+      },
+      "state_reads": [
+        "map"
+      ],
+      "states": {
+        "plume_ended": {
+          "captures": [
+            "ash_cover_station",
+            "plume_ground"
+          ],
+          "state_reads": []
+        },
+        "storm": {
+          "captures": [
+            "ash_cover_station",
+            "storm_ground"
+          ],
+          "state_reads": []
+        }
+      }
+    },
     "sc_ash": {
       "bars": [
         "ash"
