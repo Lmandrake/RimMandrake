@@ -829,9 +829,11 @@ def clean_env(base_env=None, room=None, kind=None):
     return out
 
 
-def prepare_argv(session_id, reading_list, model="opus", about="the brief and the bars"):
+def prepare_argv(session_id, reading_list, model=None, about="the brief and the bars"):
     """-> argv for launching a prepared judge session: Read tool ONLY, no session-search tools. `about`: its title's
     detail (the mod and kind)."""
+    import role_models as RM
+    model = model or RM.model("judge")     # the role's model, read from the store at launch
     return JT.title_args("Judge preparation", about) + [
         "claude", "-p",
         "--model", RL.launch_model(model),
@@ -840,7 +842,19 @@ def prepare_argv(session_id, reading_list, model="opus", about="the brief and th
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model)
+    ] + EF.effort_args(model, _role_effort(model))
+
+
+def _judge_role_model():
+    """-> the judge role's model, read from the control store now (role_models.py)."""
+    import role_models as RM
+    return RM.model("judge")
+
+
+def _role_effort(model):
+    """-> the judge role's stored effort when the judge runs on the role's own model, else None (the table's level)."""
+    import role_models as RM
+    return RM.effort_for("judge", model)
 
 
 def _collect_maker_sessions(maker_session=None, base_env=None):
@@ -937,8 +951,10 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
     return route
 
 
-def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=None, *, effort=None, maker_sessions=()):
+def judge_launch_spec(room, kind, model=None, fork_session_id=None, base_env=None, *, effort=None, maker_sessions=()):
     """-> {"argv", "env", "cwd", "mode"} for launching a judge (fork or cold) with clean env and no session-search."""
+    import role_models as RM
+    model = model or RM.model("judge")     # the role's model, read from the store at launch
     makers = set(_collect_maker_sessions(maker_sessions, base_env=None)) if maker_sessions else set()
     if fork_session_id and fork_session_id in makers:
         raise Refused("blind boundary: judge cannot fork the maker's own session %s" % fork_session_id)
@@ -948,7 +964,7 @@ def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=N
         "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
         "--dangerously-skip-permissions",
         "--output-format", "json",
-    ] + EF.effort_args(model, effort) + JT.title_args("Judge beside the game", "%s, %s" % (os.path.basename(os.path.normpath(room)), kind))
+    ] + EF.effort_args(model, effort or _role_effort(model)) + JT.title_args("Judge beside the game", "%s, %s" % (os.path.basename(os.path.normpath(room)), kind))
     if fork_session_id:
         argv += ["--resume", fork_session_id, "--fork-session"]
         mode = "fork"
@@ -1075,8 +1091,10 @@ def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_r
     return bad
 
 
-def prepare_session(mod, kind, room, reading_list, runner, model="opus", now=None, work_markers=(), repo_root=REPO):
+def prepare_session(mod, kind, room, reading_list, runner, model=None, now=None, work_markers=(), repo_root=REPO):
     """Run a prepared judge session with Read-only tools on `reading_list`, verify blindness, and return its record."""
+    import role_models as RM
+    model = model or RM.model("judge")     # the role's model, read from the store at launch
     sid = str(uuid.uuid4())
     argv = prepare_argv(sid, reading_list, model=model, about="%s %s" % (mod, kind))
     env = clean_env(room=room, kind=kind)
@@ -2059,11 +2077,11 @@ def run_look(
             # Decide fork vs cold start
             can_fork, fork_why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "no prepared session")
             fork_sid = prep_rec["session_id"] if can_fork else None
-            launch = judge_launch_spec(room, kind, model=(prep_rec or {}).get("model", "opus"),
+            launch = judge_launch_spec(room, kind, model=((prep_rec or {}).get("model") or _judge_role_model()),
                                        fork_session_id=fork_sid)
 
             res = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
-            sp = fork_spend(res, model=(prep_rec or {}).get("model", "opus"))
+            sp = fork_spend(res, model=((prep_rec or {}).get("model") or _judge_role_model()))
             spend_tokens = 0 if _is_blind(sp) else sp
             last_spend += spend_tokens
 
@@ -2141,7 +2159,7 @@ def run_look(
             if errs:
                 reasked = True
                 res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
-                sp2 = fork_spend(res2, model=(prep_rec or {}).get("model", "opus"))
+                sp2 = fork_spend(res2, model=((prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp2):
                     total_reask_spend += sp2
                     last_spend += sp2
@@ -2174,7 +2192,7 @@ def run_look(
                 packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
                 given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
                 res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
-                sp_rep = fork_spend(res_rep, model=(prep_rec or {}).get("model", "opus"))
+                sp_rep = fork_spend(res_rep, model=((prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp_rep):
                     total_reask_spend += sp_rep
                     last_spend += sp_rep
@@ -2406,12 +2424,14 @@ def needs_fresh_fixer(context_tokens, *, limit=None):
     return isinstance(context_tokens, int) and not isinstance(context_tokens, bool) and context_tokens >= cap
 
 
-def fixer_launch_spec(judge_session_id, room, fixer_clone, model="opus", base_env=None, *,
+def fixer_launch_spec(judge_session_id, room, fixer_clone, model=None, base_env=None, *,
                       context_tokens=None, fresh=False):
     """Build the launch spec for the fixer step, with a pool clone added as a second working folder (`--add-dir`).
     Normally resumes the refusing judge's session ONCE; switches to a fresh fixer session (no `--resume`) when
     `fresh` is True or context reaches `judge.fixer_context_tokens` in the control store.
     Refuses if `fixer_clone` is absent or is inside `room`."""
+    import role_models as RM
+    model = model or RM.model("judge")     # the role's model, read from the store at launch
     use_fresh = bool(fresh) or needs_fresh_fixer(context_tokens)
     if not use_fresh and not judge_session_id:
         raise Refused("fixer step requires the refusing judge's session id")
@@ -5434,7 +5454,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
         subp.add_argument("mod")
         subp.add_argument("kind", choices=LOOK_KINDS)
         subp.add_argument("--sha", required=cmd == "look")
-        subp.add_argument("--model", default="opus", choices=("opus", "fable"))
+        subp.add_argument("--model", default=None, choices=("opus", "fable"),
+                          help="default: the role judge of the control store (./pipe model judge)")
     subp.add_argument("--game")
     subp.add_argument("--scene")
     subp.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
@@ -5476,6 +5497,12 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 raise CouldNotLook(str(exc)) from exc
             if denied:
                 raise Refused(denied)
+            if a.model is None:
+                import role_models as RM
+                try:
+                    a.model = RM.model("judge")     # the judge's model, read from the store at launch
+                except C.Unreadable as exc:
+                    raise CouldNotLook(str(exc)) from exc
             head = _git(root, "rev-parse", "HEAD") if not a.sha else a.sha.encode()
             if _is_blind(head):
                 raise CouldNotLook(head.cause)

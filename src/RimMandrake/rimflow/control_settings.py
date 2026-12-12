@@ -55,6 +55,7 @@ STEPS = {
     "router-reservations": 2,
     "mod-auto-max-live": 2,
     "seat-window-models": 2,
+    "role-models": 2,
     "lane-flags": 2,
 }
 SCOPE = "settings"
@@ -339,7 +340,59 @@ def _seat_window_models_ok(vals):
                for k in ("seat_windows.conductor.model", "seat_windows.messenger.model"))
 
 
+# Every role's model and effort (item RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE; page
+# design/specs/2026-12-09-seat-model-in-store/boundary.md): the migration seed, the one copy in code. Each value is the one
+# today's code launched on at commit c5a54c00b4 (2026-12-11), where it was a constant, a JSON key or an agent file's line;
+# an effort of None is a role whose launch states none (Gemini and Codex runs, scheduled mode runs, agent files with no
+# `effort:` line). role_models.py holds what each role is; the control store holds its live value (`./pipe model`).
+# The seat windows keep their own rows (seat_windows.*, step seat-window-models) in the same table.
+ROLE_SEEDS = {
+    "conductor-check": ("opus", "high"),
+    "operations": ("opus", "high"),
+    "operations-alarm": ("sonnet", None),
+    "operations-revisit": ("sonnet", None),
+    "designer": ("opus", "high"),
+    "builder": ("opus", "high"),
+    "fixer": ("sonnet", "high"),
+    "mod-steward": ("opus", "high"),
+    "in-game-driver": ("opus", "high"),
+    "judge": ("opus", "high"),
+    "scene-look-judge": ("opus", "high"),
+    "coverage-judge": ("opus", "high"),
+    "set-down-judge": ("opus", "high"),
+    "tweak-reader": ("opus", "high"),
+    "codex-lander": ("sonnet", "high"),
+    "guiding-prose-reader": ("opus", "high"),
+    "fresh-reader": ("gpt-6.2-sol", None),
+    "gemini-lane": ("gemini-4-neon-high", None),
+    "outside-reviewer": ("gemini-4-neon-high", None),
+    "art-image": ("gemini-3-pro-image", None),
+    "rm-bridge": ("opus", None),
+    "rm-builder": ("opus", None),
+    "rm-consult": ("opus", None),
+    "rm-fixer": ("sonnet", None),
+    "rm-judge": ("opus", None),
+    "rm-testpilot": ("fable", None),
+}
+ROLE_MODEL_STEP = "role-models"
+
+
+def role_setting(role, field):
+    """-> the setting name of a role's `model` or `effort` (role_models.<role with _>.<field>)."""
+    return "role_models.%s.%s" % (role.replace("-", "_"), field)
+
+
+def _role_pair_ok(role):
+    def check(vals):
+        import role_models as RM
+        return RM.pair_fault(role, vals[role_setting(role, "model")], vals[role_setting(role, "effort")]) is None
+    return check
+
+
 RULES = {
+    **{"role_models.%s.valid" % r.replace("-", "_"): Rule(
+        "role_models.%s.valid" % r.replace("-", "_"), (role_setting(r, "model"), role_setting(r, "effort")),
+        _role_pair_ok(r)) for r in ROLE_SEEDS},
     "account_plan.reset_day_line_above_floor": Rule(
         "account_plan.reset_day_line_above_floor",
         ("account_plan.numbers.reset_day.line", "account_plan.numbers.floor_pct"),
@@ -1380,6 +1433,16 @@ DECLARATIONS = registry((
                 "Holding the Messenger window's effort only in effort.py requires a code edit and publish to adjust effort.",
                 "Owner 2026-12-03 1:58 PM PST set Messenger default effort to low; RIMMANDRAKE_SET_SEAT_MODEL_IN_STORE_NO_PUBLISH.",
                 "seat-window-models", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "effort")),
+    *(Declaration(role_setting(r, field), vt, 2,
+                  "A role's %s held in code or in a git file takes a code edit and a publish to switch (the seat window's "
+                  "took 2 min 16 s), and two copies of one model disagreed (tunables census ranks 7 and 10)." % field,
+                  "Seeded from today's launch value (ROLE_SEEDS, commit c5a54c00b4); the owner, 2026-12-09: \"Please "
+                  "capture all model role definitions into the control store along with the conductor one so switching "
+                  "models and effort is trivial.\"",
+                  ROLE_MODEL_STEP, _SCHED, ("role_models", r, field), rules=("role_models.%s.valid" % r.replace("-", "_"),))
+      for r in ROLE_SEEDS
+      for field, vt in (("model", ValueType("str", bounds=(1, 80))),
+                        ("effort", ValueType("enum", choices=("low", "medium", "high", "xhigh", "max"), nullable=True)))),
     Declaration("role_schedule.restart_reconcile_s", ValueType("int", bounds=(60, 7200)), 3,
                 "A lost seat restart goes untold without a reconciliation deadline.",
                 "600 s reconciliation bound for unmatched restart requests.",
@@ -2173,6 +2236,9 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "conductor", "effort")): "medium",
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "model")): "sonnet",
     ("src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_windows", "messenger", "effort")): "low",
+    # Every other role's model and effort (RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE): ROLE_SEEDS.
+    **{(_SCHED, ("role_models", r, field)): seed[i] for r, seed in ROLE_SEEDS.items()
+       for i, field in enumerate(("model", "effort"))},
 }
 
 

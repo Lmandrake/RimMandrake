@@ -148,7 +148,8 @@ def brief_and_model(family):
         text, why = R.inline_instructions(role, "alarm", root=REPO)
         if not text:
             raise ValueError("the alarm run's inline sections could not be read: %s" % (why or "none named"))
-        model = (role.get("model_by_mode") or {}).get("alarm") or role.get("model")
+        import role_models as RM
+        model = RM.model("operations-alarm")     # the alarm run's model, read from the control store
         return text, model
     if family == "findings_judge_stop":
         m = re.search(r'^MODEL="\$\{FINDINGS_JUDGE_MODEL:-([a-z0-9.-]+)\}"', _read("src/RimMandrake/Utils/findings_judge.sh"), re.M)

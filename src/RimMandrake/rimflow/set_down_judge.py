@@ -9,7 +9,7 @@ inside". filing_gate.py checks the words first; this judge checks that the run d
 
 The call is one `claude -p` with no tools, no settings, no MCP and no session, in an empty folder, so it reads only the
 prompt (a full fresh session costs 113k to 236k weighted tokens before its first act: the sleep-and-resume report). The
-model is RM_SET_DOWN_JUDGE_MODEL, or the alias `opus`, which the CLI resolves from the environment. A judge that cannot
+model is RM_SET_DOWN_JUDGE_MODEL, or the role `set-down-judge` of the control store (`./pipe model set-down-judge`). A judge that cannot
 answer passes the set-down, and says so. The verdict binds only when the row `set_down_judge` of the judge calibration
 registry reads CALIBRATED (refusal_contract.status).
 """
@@ -33,7 +33,7 @@ import harness_transcript as HT  # noqa: E402  one reader for each harness behin
 FAMILY = "set_down_judge"
 BRIEF = os.path.join(HERE, "roles", "set_down_judge.md")
 MODEL_ENV = "RM_SET_DOWN_JUDGE_MODEL"
-DEFAULT_MODEL = "opus"      # an alias: the CLI resolves it from the environment (ANTHROPIC_DEFAULT_OPUS_MODEL)
+ROLE = "set-down-judge"     # its model and effort live in the control store (role_models.py)
 SWITCH_ENV = "RM_SET_DOWN_JUDGE"
 CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")   # systemd's PATH lacks ~/.local/bin
 # A hang guard. Danger: a call that never returns holds the helper's `rimflow file` for good. Measured need: the
@@ -47,9 +47,11 @@ HEAD_SHARE = 0.3            # of the digest: the start of the run (its brief, it
 
 def judge_argv(env=None):
     env = os.environ if env is None else env
-    model = (env.get(MODEL_ENV) or DEFAULT_MODEL).strip()
+    import role_models as RM
+    cur = RM.read(ROLE)
+    model = (env.get(MODEL_ENV) or cur["model"]).strip()
     return [CLAUDE, "-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model) \
+            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model, cur["effort"]) \
         + JT.title_args("Set-down judge", "may %s set its work down" % (env.get("RM_ROLE_UNIT") or "a helper run")) + ["--system-prompt",
             "You judge whether a helper run may set work down. You answer with one JSON object."]
 

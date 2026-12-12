@@ -47,7 +47,17 @@ NO_TAKEOVER = "no account can take over"
 # account_plan.can_use writes "COULD NOT LOOK: codex reads ESTIMATE (...)" when the meter reading is the only blind part
 # (selftest t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready goes red if account_plan.py stops saying it)
 READING_BLIND = "reads ESTIMATE"
-LANDER_MODEL = "sonnet"     # Agent_Policy ladder: a test proves the code, so Sonnet reads and lands it
+# The lander's model and effort live in the control store: ./pipe model codex-lander (role_models.py). Seeded Sonnet
+# (Agent_Policy ladder: a test proves the code, so Sonnet reads and lands it).
+LANDER_ROLE = "codex-lander"
+
+
+def __getattr__(name):
+    """`LANDER_MODEL`: the lander's model, read from the control store at each access; never a constant."""
+    if name == "LANDER_MODEL":
+        import role_models as RM
+        return RM.model(LANDER_ROLE)
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 SANDBOX_KEYS = ("RM_MATURATION_DISPATCH_DIR", "RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR")
 CODE_REVIEW = os.path.join(HERE, "roles", "code_review.md")
 DEFAULT_RX = r"^cmd:.*(selftest_|_accept\.py)"
@@ -1054,13 +1064,16 @@ def launch_work(iid, job, unit=None):
 def launch_lander(iid, brief, cfg=None, host=None, account=None):
     import list_dispatch as LD
     cfg = cfg or LD.load_cfg()
-    cap = cfg.get("%s_cap_usd" % LANDER_MODEL) or LD._shipped().get("%s_cap_usd" % LANDER_MODEL)
+    import role_models as RM
+    cur = RM.read(LANDER_ROLE)
+    cap = cfg.get("%s_cap_usd" % cur["model"]) or LD._shipped().get("%s_cap_usd" % cur["model"])
     import start_check as SC
 
     env = {SC.ROUTE_ENV: "%s: codex" % iid}
     if account:
         env["RM_PICKED_ACCOUNT"] = account
-    return LD.launch(iid, LANDER_MODEL, cap, brief, cfg.get("seat", "BENCH"), None, host=host, env=env)
+    return LD.launch(iid, cur["model"], cap, brief, cfg.get("seat", "BENCH"), None, host=host, env=env,
+                     effort=cur["effort"])
 
 
 def patch_check(patch):

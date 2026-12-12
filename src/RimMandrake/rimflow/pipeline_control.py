@@ -387,6 +387,8 @@ class Ctx:
                 self._cfg = S.overlay_step("mod-pipeline-steering", raw)
                 self._cfg = S.overlay_step("caps-and-limits", self._cfg,
                                            source="src/RimMandrake/rimflow/maturation_dispatch.json")
+                import role_models as RM
+                self._cfg = RM.overlay_mod_pipeline(self._cfg)
                 self._cfg["advancing"] = C.advancing_mods()
             except C.Unreadable as e:
                 raise Unreadable("the control store: %s" % e) from e

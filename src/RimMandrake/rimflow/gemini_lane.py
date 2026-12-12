@@ -14,7 +14,15 @@ _UTILS = str(Path(__file__).resolve().parent.parent / "Utils")
 if _UTILS not in sys.path:
     sys.path.insert(0, _UTILS)
 
-DEFAULT_MODEL = "gemini-4-neon-high"
+ROLE = "gemini-lane"    # the lane's default model lives in the control store: ./pipe model gemini-lane (role_models.py)
+
+
+def __getattr__(name):
+    """`DEFAULT_MODEL`: the lane's default model, read from the control store at each access; never a constant."""
+    if name == "DEFAULT_MODEL":
+        import role_models as RM
+        return RM.model(ROLE)
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 POOL = "agy"
 CLAUDE_POOL = "agy claude+gpt"
 AUGUR_POOL_MAP = {"gemini models": POOL, "claude and gpt models": CLAUDE_POOL}

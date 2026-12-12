@@ -39,7 +39,19 @@ FALLBACK_FAMILY = "outside_review_land"
 SIGNAL = "outside_reviewer:down"
 UNIT_PREFIX = "rm-gemini-outside-reviewer"
 DEFAULT_AGY = os.path.expanduser("~/.local/bin/agy")
-DEFAULT_MODEL = "gemini-4-neon-high"
+ROLE = "outside-reviewer"   # the reviewer's model lives in the control store: ./pipe model outside-reviewer
+
+
+def __getattr__(name):
+    """`DEFAULT_MODEL`: the reviewer's model, read from the control store at each access (role_models.py)."""
+    if name == "DEFAULT_MODEL":
+        return _role_model()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
+
+
+def _role_model():
+    import role_models as RM
+    return RM.model(ROLE)
 LIVE_STATES = frozenset(("active", "activating", "reloading"))
 
 OK_RC = 0
@@ -188,8 +200,9 @@ def _reset_failed_units(units, runner=subprocess.run):
         pass
 
 
-def build_launch_args(unit, model=DEFAULT_MODEL, state_override=None):
+def build_launch_args(unit, model=None, state_override=None):
     """Arguments passed to control.launch_unit (never includes the launcher binary itself)."""
+    model = model or _role_model()
     path_env = os.pathsep.join((os.path.expanduser("~/.local/bin"), os.environ.get("PATH", os.defpath)))
     # Keep failed units visible until the keeper can report and reset them.
     args = [
@@ -240,8 +253,9 @@ def _default_signal(why, now, sdir=None):
     return True
 
 
-def plan(fx=None, now=None, model=DEFAULT_MODEL):
+def plan(fx=None, now=None, model=None):
     """Pure/injectable plan for one beat. Reads switches, then `agy models`, then live reviewer units."""
+    model = model or _role_model()
     fx = fx if fx is not None else {}
     now = time.time() if now is None else float(now)
     runner = fx.get("runner", subprocess.run)
@@ -367,8 +381,9 @@ def _record_alarm(alarm_state, why, now, alarm_fn):
     return new_state, err
 
 
-def review_request(model=DEFAULT_MODEL, items=None):
+def review_request(model=None, items=None):
     """A generic reviewer is independent only after reading that no fix-close read is waiting."""
+    model = model or _role_model()
     req=dict(item='outside-reviewer:Archmagi',kind='review',family=FAMILY,needs='offline',
              provider_order='gemini',model=model,keep_model=True,pins={'machine':'Archmagi'},work='pipeline')
     import fresh_reader as FR
@@ -391,8 +406,9 @@ def review_request(model=DEFAULT_MODEL, items=None):
     return req
 
 
-def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None, model=DEFAULT_MODEL):
+def tick(apply=False, state_dir_override=None, state_dir=None, fx=None, now=None, model=None):
     """Run one keeper beat. -> (exit_code, record)."""
+    model = model or _role_model()
     fx = fx if fx is not None else {}
     now = time.time() if now is None else float(now)
     sdir = globals()["state_dir"](state_dir if state_dir is not None else state_dir_override)
@@ -575,9 +591,10 @@ def _default_return_clone(clone_path, unit):
         return dict(saved, status="kept", reason=str(exc))
 
 
-def run_reviewer(unit, state_dir_override=None, state_dir=None, model=DEFAULT_MODEL,
+def run_reviewer(unit, state_dir_override=None, state_dir=None, model=None,
                  make_clone=None, return_clone=None, runner=None, now_fn=time.time, exe=None):
     """Run one outside-reviewer agy session in a fresh scratch clone of its own and return the clone on exit."""
+    model = model or _role_model()
     import job_clone_return
 
     sdir = globals()["state_dir"](state_dir if state_dir is not None else state_dir_override)
@@ -657,15 +674,15 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     p_plan = sub.add_parser("plan", help="show what one beat would do; writes nothing")
-    p_plan.add_argument("--model", default=DEFAULT_MODEL)
+    p_plan.add_argument("--model", default=None, help="default: ./pipe model outside-reviewer")
     p_plan.add_argument("--state-dir")
     p_tick = sub.add_parser("tick", help="run one keeper beat")
     p_tick.add_argument("--apply", action="store_true", help="launch unit, write readings, raise/clear alarm")
-    p_tick.add_argument("--model", default=DEFAULT_MODEL)
+    p_tick.add_argument("--model", default=None, help="default: ./pipe model outside-reviewer")
     p_tick.add_argument("--state-dir")
     p_run = sub.add_parser("run", help="run one reviewer session in a scratch clone of its own")
     p_run.add_argument("--unit", required=True)
-    p_run.add_argument("--model", default=DEFAULT_MODEL)
+    p_run.add_argument("--model", default=None, help="default: ./pipe model outside-reviewer")
     p_run.add_argument("--state-dir")
     args = ap.parse_args(argv)
 

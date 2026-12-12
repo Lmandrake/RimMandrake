@@ -519,7 +519,7 @@ def reviewed_commit(root, mod, sha, path=None):
 
 
 READERS = ("codex", "gemini", "claude")
-CLAUDE_READER_MODEL = "opus"
+CLAUDE_READER_ROLE = "tweak-reader"    # the Claude reader's model and effort: ./pipe model tweak-reader (role_models.py)
 reader_process = subprocess.run
 
 
@@ -612,16 +612,18 @@ def provider_read(provider, packet):
     with tempfile.TemporaryDirectory(prefix="rm-tweak-review-") as room:
         env = None
         if provider == "gemini":
-            from gemini_lane import DEFAULT_MODEL
-            argv = ["agy", "--print", prompt_text, "--model", DEFAULT_MODEL, "--mode", "plan", "--sandbox"]
+            import role_models as RM
+            argv = ["agy", "--print", prompt_text, "--model", RM.model("gemini-lane"), "--mode", "plan", "--sandbox"]
             prompt = None
         elif provider == "claude":
             import effort as EF
             import job_title as JT
             claude = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")    # a unit's PATH lacks ~/.local/bin
-            argv = [claude, "-p", "--model", CLAUDE_READER_MODEL, "--tools", "",
+            import role_models as RM
+            cur = RM.read(CLAUDE_READER_ROLE)
+            argv = [claude, "-p", "--model", cur["model"], "--tools", "",
                     *JT.title_args("Tweak review", "blind read"),
-                    *EF.effort_args(CLAUDE_READER_MODEL)]
+                    *EF.effort_args(cur["model"], cur["effort"])]
             prompt = prompt_text
             env = FRB.judge.clean_env()
         elif provider == "codex":

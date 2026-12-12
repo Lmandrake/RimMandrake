@@ -424,13 +424,17 @@ def file_argv(f, mod, place, said, why, per_ruling=CONDUCTOR_ACT):
     return argv + ["--publish"]
 
 
-def route_fast_add(iid, mod, *, model="opus", effort=None, game=None, machine=None, holds=None, stops=None,
+def route_fast_add(iid, mod, *, model=None, effort=None, game=None, machine=None, holds=None, stops=None,
                    router_fx=None):
     """Ask the work router for a fast-add worker route when `router.binds` is on (Step 3).
 
-    With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
+    With `router.binds` off, returns the unbound default (`model`, else the role builder of the control store, with its
+    effort) without calling the router.
     With `router.binds` on, enforces holds, stops, game/machine pins and account lines, raising Refused on a wait.
     """
+    import role_models as RM
+    model = model or RM.model("builder")     # the role's model, read from the store at launch
+    effort = effort or RM.effort_for("builder", model)
     import work_router as WR
 
     rfx = dict(router_fx or {})
@@ -441,7 +445,7 @@ def route_fast_add(iid, mod, *, model="opus", effort=None, game=None, machine=No
         on, why = WR.router_binds_on()
     if not on:
         return {
-            "bound": False, "provider": "Claude", "model": model or "opus",
+            "bound": False, "provider": "Claude", "model": model,
             "effort": effort, "machine": machine, "account": None,
             "game": WR.canonical_game(game) if game else None, "why": why,
         }
@@ -509,7 +513,7 @@ def briefs_root():
 
 
 def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, why=None, runner=None, now=None,
-                  holds=None, briefs_dir=None, runs=None, model="opus", per_ruling=CONDUCTOR_ACT, advancing=None,
+                  holds=None, briefs_dir=None, runs=None, model=None, per_ruling=CONDUCTOR_ACT, advancing=None,
                   game=None, machine=None, router_fx=None):
     """Open one fast add. -> {"id", "brief", "unit", "lines"}. Raises Refused (with its path to pass) or CouldNotLook."""
     runner = runner or default_runner
@@ -545,6 +549,7 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
     if br:
         raise Refused(br)
     route = route_fast_add(f["id"], mod, model=model, game=game, machine=machine, holds=holds, router_fx=router_fx)
+    model = model or route["model"]     # the builder role's model from the store when no --model was given
     stamp = (now or DT.datetime.now(DT.timezone.utc)).strftime("%Y%m%dT%H%M%SZ")
     bdir = briefs_dir or briefs_root()
     brief = os.path.join(bdir, "fast_add_%s_%s.md" % (f["id"], stamp))
@@ -558,7 +563,7 @@ def open_fast_add(root, mod, said=None, design_path=None, iid=None, dry=False, w
                          host=route.get("machine"), account=route.get("account"), game=route.get("game"),
                          router_decided=True)
     else:
-        la = launch_argv(f["id"], brief, model)
+        la = launch_argv(f["id"], brief, model, effort=route.get("effort"))
     pa = publish_argv(root, "%s: fast add opened on %s %s" % (f["id"], mod, place["version"]), [rec_rel(f["id"])])
     lines = list(notes)
     if dry:
@@ -930,7 +935,7 @@ def main(argv=None):
                         % CONDUCTOR_ACT)
     o.add_argument("--design-file", required=True)
     o.add_argument("--id", help="the ticket name, when the design file has no Name: line")
-    o.add_argument("--model", default="opus")
+    o.add_argument("--model", default=None, help="default: the role builder of the control store (./pipe model builder)")
     o.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("status", help="the five parts: exit 0 done, 1 not done, 2 could not look")
     s.add_argument("id")

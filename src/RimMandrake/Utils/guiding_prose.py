@@ -51,8 +51,9 @@ READER_BRIEF = os.path.join(HERE, "guiding_prose_reader.md")
 FAMILY = "guiding_prose_reader"
 ITEM_OF_THIS_CHECK = "RIMMANDRAKE_CHECK_GUIDING_PROSE_AT_WRITE_NO_SEARCHING_FOR_MEANING"
 BRIEF_PATH = "(brief)"
+# The reader's model and effort live in the control store: ./pipe model guiding-prose-reader (role_models.py). Seeded
 # Opus: Sonnet did not flag "the D/F primitive" on the owner's own line (measured 2026-11-23, boundary page).
-READER_MODEL = "opus"
+READER_ROLE = "guiding-prose-reader"
 # A hang guard. Danger: a model call that never returns keeps the writer's ./publish open after the landing. Evidence: a
 # real call took 4 to 13 s on 61 to 434 sentences (2026-11-23); this is far above that.
 # budget: danger=a model call that never returns keeps the writer's ./publish open after the landing; longest=13s (real calls of
@@ -439,8 +440,10 @@ def ask_model(prompt, about=None):
     owner's list of sessions shows; the empty folder is named from the same words."""
     about = about or "guiding prose sentences"
     with tempfile.TemporaryDirectory(prefix=JT.folder_prefix("Prose check", about)) as d:
-        r = subprocess.run([CLAUDE, "-p", "--model", READER_MODEL, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(READER_MODEL)
+        import role_models as RM
+        cur = RM.read(READER_ROLE)
+        r = subprocess.run([CLAUDE, "-p", "--model", cur["model"], "--tools", "", "--setting-sources", "", "--strict-mcp-config",
+                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(cur["model"], cur["effort"])
                            + JT.title_args("Prose check", about) + ["--system-prompt",
                             "You check rule text for terms that a reader cannot resolve. You answer with one JSON object."],
                            input=prompt, capture_output=True, text=True, cwd=d, timeout=READER_TIMEOUT_S)

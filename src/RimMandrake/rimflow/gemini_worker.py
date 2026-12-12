@@ -2957,11 +2957,28 @@ def find_agy_bin():
     return local if os.path.exists(local) else "agy"
 
 
-def resolve_model(env=None):
+def resolve_model(env=None, repo=None):
+    """-> the model a session runs on: GEMINI_WORKER_MODEL, else the role `gemini-lane` of the control store, read from
+    the store where this machine has one, else from the store's copy in git (control_copy.py: the Work Desktop is a
+    git-only machine). Raises ValueError naming the store, the copy and the key when neither gives it; never a constant."""
     e = os.environ if env is None else env
-    chosen = (e.get("GEMINI_WORKER_MODEL") or GL.DEFAULT_MODEL).strip()
+    chosen = (e.get("GEMINI_WORKER_MODEL") or "").strip()
+    if not chosen:
+        # the setting's name as control_settings.role_setting spells it (that module may be absent on a git-only machine)
+        key = "role_models.%s.model" % GL.ROLE.replace("-", "_")
+        try:
+            import role_models as RM
+            chosen = RM.model(GL.ROLE)
+        except Exception as exc:    # noqa: BLE001  no store here (unreadable, or its modules absent): read its copy in git
+            try:
+                chosen = (CC.read_tree(repo or CC.REPO).get("settings") or {}).get(key) or ""
+            except (CC.CopyRefused, OSError, ValueError) as exc2:
+                raise ValueError("no Gemini model: %s; the copy in git: %s" % (exc, exc2)) from exc2
+            if not chosen:
+                raise ValueError("no Gemini model: %s; the copy in git (%s) has no %s" % (exc, CC.SNAPSHOT_REL, key)) \
+                    from exc
     if not GL.usable_model(chosen):
-        raise ValueError("unusable Gemini model %r; expected gemini-* (default %s)" % (chosen, GL.DEFAULT_MODEL))
+        raise ValueError("unusable Gemini model %r; expected gemini-* (./pipe model gemini-lane)" % chosen)
     return chosen
 
 
@@ -3841,7 +3858,6 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
             repo, state_dir, now, "import_error",
             "pass start failed (import error): %s" % exc, pub, printer,
         )
-    model_name = model_name or resolve_model()
 
     # 3. Read hands_off.txt, hear Conductor door messages, and read fresh control state after sync
     hands_off_globs = read_hands_off(os.path.join(repo, HANDS_OFF_REL))
@@ -3872,6 +3888,12 @@ def run_one_pass(repo=REPO, state_dir=None, machine=None, now_fn=time.time, sign
                                  "why": stop_line})
         printer("gemini-worker: %s" % stop_line)
         return {"action": "store_stopped", "message": stop_line}
+    if not model_name:
+        try:
+            model_name = resolve_model()
+        except ValueError as exc:
+            return report_pass_start_failure(repo, state_dir, now, "model_unreadable",
+                                             "pass start failed (no Gemini model): %s" % exc, pub, printer)
     held_mods = ctrl["held_mods"]
     advancing_mods = ctrl["advancing_mods"]
     modset = _default_modset(repo) if advancing_mods is not None else None
@@ -4467,7 +4489,6 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
             repo, state_dir, now, "import_error",
             "pass start failed (import error): %s" % exc, coord_pub, printer, slots=slot_map_idle,
         )
-    model_name = model_name or resolve_model()
 
     stop_path = os.path.join(repo, STOP_REL)
     if os.path.exists(stop_path):
@@ -4510,6 +4531,13 @@ def run_slots_pass(repo=REPO, state_dir=None, machine=None, slots=None, session_
                                  "why": stop_line})
         printer("gemini-worker: %s" % stop_line)
         return {"action": "store_stopped", "message": stop_line}
+    if not model_name:
+        try:
+            model_name = resolve_model()
+        except ValueError as exc:
+            return report_pass_start_failure(repo, state_dir, now, "model_unreadable",
+                                             "pass start failed (no Gemini model): %s" % exc, coord_pub, printer,
+                                             slots=slot_map_idle)
     held_mods = ctrl["held_mods"]
     advancing_mods = ctrl["advancing_mods"]
     modset = ms_reader() if advancing_mods is not None else None

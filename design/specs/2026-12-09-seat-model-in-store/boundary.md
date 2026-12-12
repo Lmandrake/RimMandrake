@@ -10,6 +10,8 @@ Code: `src/RimMandrake/rimflow/seat_model.py`, `src/RimMandrake/rimflow/control_
 `recover`), `src/RimMandrake/rimflow/effort.py` (`floor`), `src/RimMandrake/Utils/install_wt_seat_profiles.py`
 (`seat_model`, `seat_effort`), `src/RimMandrake/Utils/messenger_loop.sh`, and `src/RimMandrake/Utils/seat_loop.sh`.
 Tests: `src/RimMandrake/Utils/selftest_seat_model_from_store.py` (acceptance and unit promises).
+Every other role's model and effort (the scheduled and launched roles and the `rm-*` agents) has its own page:
+`design/specs/2026-12-11-role-models-in-store/boundary.md`; `./pipe model` lists both halves.
 
 The owner, 2026-12-09: "I noticed it took a long time to change the model type for conductor. Is that also something we
 might more easily turn into deterministic python scripts to make this doable in less than a second?"

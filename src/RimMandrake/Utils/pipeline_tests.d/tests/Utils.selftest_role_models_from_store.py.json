@@ -1,0 +1,29 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_role_models_from_store.py",
+  "seconds": 45,
+  "inputs": [
+    "src/RimMandrake/rimflow/role_models.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/dispatcher.py",
+    "src/RimMandrake/rimflow/dispatcher_schedule.json",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/mod_model.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/coverage_judge.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/gemini_worker.py",
+    "src/RimMandrake/rimflow/look_judge_calibration.py",
+    "src/RimMandrake/rimflow/scene_look_calibration.py",
+    "src/RimMandrake/rimflow/art_calibration.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/seat_model.py",
+    "src/RimMandrake/rimflow/fixtures/settings/rimflow/dispatcher_schedule.json",
+    ".claude/agents/rm-*.md",
+    "src/RimMandrake/Utils/selftest_role_models_from_store.py"
+  ],
+  "_why": "acceptance and unit promises of design/specs/2026-12-11-role-models-in-store/boundary.md"
+}

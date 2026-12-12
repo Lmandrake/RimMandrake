@@ -60,7 +60,24 @@ import role_launch as RL  # noqa: E402
 
 FAMILIES = ("blind_round", "live_game", "code_fix", "repaired_check")
 OFFLINE = ("blind_round", "code_fix", "repaired_check")   # a fixture of the mark model; no game
-MODEL = "opus"   # the production look's model: judge_beside.py's --model default and the Dispatch launch's MODEL
+CALIBRATED_ROLE = "judge"   # the production model this calibrates: ./pipe model judge (role_models.py)
+
+
+def _model():
+    import role_models as RM
+    return RM.model(CALIBRATED_ROLE)
+
+
+def _effort_args():
+    import role_models as RM
+    return RM.effort_args(CALIBRATED_ROLE)
+
+
+def __getattr__(name):
+    """`MODEL`: the calibrated role's model, read from the control store at each access; never a constant."""
+    if name == "MODEL":
+        return _model()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 VERSION = "0.1.0"
 GIT_S = 60
 
@@ -415,9 +432,9 @@ def run_case(family, case, runner, pins=None):
                     else:
                         root, commit = fixture_repo(tmp, blind_files(case, "blind_challenge" if family == "blind_round"
                                                                      else "offline_build"))
-                    prep = JB.prepare(root, mod, family, commit, MODEL, watch, work="pipeline")
+                    prep = JB.prepare(root, mod, family, commit, _model(), watch, work="pipeline")
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
-                        rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, room=room,
+                        rec = JB.look(root, mod, family, commit, _model(), watch, prep=prep, room=room,
                                       cycle=1 if family == "blind_round" else None,
                                       look_options={"applicable": None}, work="pipeline")
                 else:
@@ -430,9 +447,9 @@ def run_case(family, case, runner, pins=None):
                     options = {"bridge": scene, "game_lock": scene, "scene_contract": contract,
                                "deployed_build": scene.build, "mod_list_hash": "saved", "evidence_roots": [folder],
                                "applicable": contract["bars"]}
-                    prep = JB.prepare(root, mod, family, commit, MODEL, watch, game=GAME, work="pipeline")
+                    prep = JB.prepare(root, mod, family, commit, _model(), watch, game=GAME, work="pipeline")
                     with tempfile.TemporaryDirectory(prefix="room-", dir=tmp) as room:
-                        rec = JB.look(root, mod, family, commit, MODEL, watch, prep=prep, game=GAME, scene=SCENE,
+                        rec = JB.look(root, mod, family, commit, _model(), watch, prep=prep, game=GAME, scene=SCENE,
                                       look_options=options, room=room, work="pipeline")
         except (JB.Refused, JB.CouldNotLook) as e:
             why = str(e)
@@ -454,7 +471,7 @@ def run_case(family, case, runner, pins=None):
         if len(sealed) != 1 or not JB.valid_seal(sealed[0]) or sealed[0].get("verdict") not in ("PASS", "REFUSE"):
             raise CannotRun("the sealed verdict could not be read back from the look's store")
         row = _row(case, sealed[0])
-    row.update(model=RL.launch_model(MODEL), effort=EF.effort_args(MODEL))
+    row.update(model=RL.launch_model(_model()), effort=_effort_args())
     return row
 
 

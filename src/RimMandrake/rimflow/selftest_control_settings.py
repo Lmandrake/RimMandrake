@@ -841,7 +841,8 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
     old_quiet_cfg = json.loads(quiet_fixture.read_text(encoding="utf-8"))
     stage = tmp / "stage"
     for rel_name in ("list_dispatch.json", "maturation_dispatch.json", "mod_owner_hold.json",
-                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json"):
+                     "host_work_switch.json", "raid_pause.json", "red_dispatch.json", "quiet_scan.json",
+                     "dispatcher_schedule.json"):
         dst = stage / "src/RimMandrake/rimflow" / rel_name
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text((SS.PIPELINE_FIXTURE / "rimflow" / rel_name).read_text(encoding="utf-8"), encoding="utf-8")
@@ -851,7 +852,7 @@ def t_each_migration_step_keeps_every_launch_decision(tmp):
     with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True), \
             patch.dict(os.environ, {"RM_CONTROL_DB": str(db)}):
         for step_name in ("ticket-lane-steering", "mod-pipeline-steering", "holds-and-pauses", "caps-and-limits",
-                          "lane-flags"):
+                          "lane-flags", "role-models"):
             S.migrate(step_name, root=stage)
         S.seed_fixture_store(db, steps=[name for name in S.STEPS if name.startswith("steering-")])
         # Step 1 & Step 5 direct readers: store-backed configs equal pre-move files on every migrated key.
@@ -1092,7 +1093,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "router-waiting-starts",
-                     "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "seat-window-models", "role-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1239,7 +1240,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "router-waiting-starts",
-                     "mod-auto-max-live", "seat-window-models", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "seat-window-models", "role-models", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds"):
             S.migrate(step, root=stage, p=db)
@@ -1496,6 +1497,10 @@ def t_the_role_schedule_reads_the_store(tmp):
         S.migrate("role-caps", root=stage, p=db)
         refused(S.SettingMissing, lambda: D.load_schedule(), "seat_windows.")
         S.migrate("seat-window-models", root=stage, p=db)
+        # Step role-models: the scheduled roles' models are store rows; with them missing the schedule stops by name.
+        import role_models as RM
+        refused(RM.RoleUnreadable, lambda: D.load_schedule(), "role_models.")
+        S.migrate("role-models", root=stage, p=db)
         store_sch = D.load_schedule()
         for d in PRODUCTION_DECLARATIONS.values():
             if d.step in ("role-schedule", "role-caps"):
@@ -1938,6 +1943,7 @@ def t_each_group_3_step_shows_equal_decisions_before_it_lands(tmp):
         S.migrate("role-schedule", root=stage, p=db)
         S.migrate("role-caps", root=stage, p=db)
         S.migrate("seat-window-models", root=stage, p=db)
+        S.migrate("role-models", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         file_replay = _run_slot_replay(old_rules, t0)
         store_replay = _run_slot_replay(SA.load_rules(), t0)
@@ -2035,6 +2041,7 @@ def t_each_group_3_step_has_a_tested_undo(tmp):
         S.migrate("role-schedule", root=stage, p=db)
         S.migrate("role-caps", root=stage, p=db)
         S.migrate("seat-window-models", root=stage, p=db)
+        S.migrate("role-models", root=stage, p=db)
         S.seed_fixture_store(db, steps=["slot-allocator", "steering-restart"])
         baseline_disp = _run_dispatcher_replay(D.load_schedule(), t0, tmp)
         S.set_values({

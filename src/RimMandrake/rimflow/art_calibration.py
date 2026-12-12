@@ -64,7 +64,24 @@ CONFIG = os.path.join(HERE, "art_calibration.json")
 REGRESSION = "infrastructure/state/art_eval/regression.jsonl"
 FAMILY = "art_judge_brief"
 CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # systemd's PATH lacks ~/.local/bin
-MODEL = "opus"
+CALIBRATED_ROLE = "rm-judge"   # the production model this calibrates: ./pipe model rm-judge (role_models.py)
+
+
+def _model():
+    import role_models as RM
+    return RM.model(CALIBRATED_ROLE)
+
+
+def _effort_args():
+    import role_models as RM
+    return RM.effort_args(CALIBRATED_ROLE)
+
+
+def __getattr__(name):
+    """`MODEL`: the calibrated role's model, read from the control store at each access; never a constant."""
+    if name == "MODEL":
+        return _model()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 CASE_BUDGET_USD = 4
 # budget: danger=a judge call that never returns holds the calibration; longest=134s (100 case sessions, agent transcripts, 14
 # budget: days to 2026-11-24)
@@ -362,7 +379,7 @@ def default_runner(argv, cwd):
 def _tokens(res):
     try:
         import role_launch
-        return role_launch.run_tokens(res, MODEL)
+        return role_launch.run_tokens(res, _model())
     except Exception as e:  # noqa: BLE001 - spend is reported, never guessed: an unweighable run says why
         return "UNMEASURED: %s: %s" % (type(e).__name__, e)
 
@@ -385,10 +402,10 @@ def judge(c, d, runner=None):
     """One fresh Opus judge on one staged case, its refusal record checked as production checks it. -> (got, detail)."""
     runner = runner or default_runner
     g = given(d)
-    base = [CLAUDE, "-p", None, "--model", MODEL, "--output-format", "json",
+    base = [CLAUDE, "-p", None, "--model", _model(), "--output-format", "json",
             "--json-schema", json.dumps(SCHEMA, separators=(",", ":")), "--dangerously-skip-permissions",
             "--allowed-tools", "Read",
-            *JT.title_args("Art calibration", "case %s" % c["id"])] + EF.effort_args(MODEL)
+            *JT.title_args("Art calibration", "case %s" % c["id"])] + _effort_args()
     argv = list(base)
     argv[2] = prompt(d, c["id"])
     so, res, err = _call(argv, d, runner)

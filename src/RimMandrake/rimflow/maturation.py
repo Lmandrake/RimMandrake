@@ -4013,7 +4013,7 @@ def _visit_repair(root, mod, f, game, seat, companion, deployed, game_ops, repai
     return None
 
 
-def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=subprocess.run, bridge=None,
+def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=subprocess.run, bridge=None,
                resume=None, bars=None, preface=None, env=None, session=None, reconcile=None, game=None, companion=None,
                deployed=None, twins=None, game_ops=None, continue_on_cap=0, repair_lock=None, fresh_of=None,
                repaired=None, share=None, host=None, put_file=None):
@@ -4050,6 +4050,8 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     --host; stage_host placed it), and a blind judge's sealed section is written there (put_file, run_host.put_file)
     and named by its path on the host; an in-game visit goes to a host only to drive that host's game (game: its key,
     'stevedesktop.b'; RIMMANDRAKE_LET_MODEL_DRIVERS_HOLD_STEVEDESKTOP_GAMES), else never (design/specs/2026-11-29-stage-host)."""
+    import role_models as RM
+    model = model or RM.model("builder")     # the role's model, read from the store at launch
     if game:
         env = dict(env or {}, RM_GAME_INSTANCE=game)
     game = (env or {}).get("RM_GAME_INSTANCE") or "a"
@@ -8905,7 +8907,8 @@ def build_parser():
     la.add_argument("mod")
     la.add_argument("--budget-usd", type=float, required=True, help="the spend cap; required, no default")
     la.add_argument("--item", required=True, help="the ledger item the run works under (filed on origin/main)")
-    la.add_argument("--model", default="opus", choices=("fable", "opus", "sonnet"))
+    la.add_argument("--model", default=None, choices=("fable", "opus", "sonnet"),
+                    help="default: the role builder of the control store (./pipe model builder)")
     la.add_argument("--seat", default="BENCH")
     gr = sub.add_parser("game-repair", help="the Dispatch step's deploy unit's body: read, deploy and read again a mod's "
                         "game copy under the game's driver lock (one JSON line; the Dispatch step reads it)")

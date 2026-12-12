@@ -216,7 +216,10 @@ def sha256_file(path):
 
 # ------------------------------------------------------------------ the real judge
 
-def claude_runner(model, timeout):
+ROLE = "scene-look-judge"   # the judge's model and effort live in the control store (rimflow/role_models.py)
+
+
+def claude_runner(model, timeout, effort=None):
     """callable(prompt_for_path, image) -> (ok, raw). The image is copied into a private dir under
     stage_root() used as the subprocess cwd, so the CLI's Read tool reads inside its own working
     directory. A stage without room refuses before copying (ok=False, never a verdict)."""
@@ -230,7 +233,7 @@ def claude_runner(model, timeout):
             local = os.path.join(d, "shot" + (os.path.splitext(image)[1] or ".png"))
             shutil.copyfile(image, local)
             cmd = [CLAUDE, "-p", prompt_for(local), "--output-format", "json",
-                   "--model", model, "--dangerously-skip-permissions", "--allowed-tools", "Read"] + EF.effort_args(model) \
+                   "--model", model, "--dangerously-skip-permissions", "--allowed-tools", "Read"] + EF.effort_args(model, effort) \
                 + JT.title_args("North-star picture judge", os.path.basename(image))
             try:
                 r = harness_run.run(cmd, timeout, cwd=d)  # rm-harness.slice, not the seat
@@ -754,7 +757,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("results")
     ap.add_argument("--out", help="default: rewrite the results file in place")
-    ap.add_argument("--model", default="opus", help="pinned judge model (claude --model)")
+    ap.add_argument("--model", default=None, help="pinned judge model (claude --model); default: the role "
+                    "scene-look-judge of the control store (./pipe model scene-look-judge)")
     ap.add_argument("--jobs", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=180)
     ap.add_argument("--repeat-must", type=int, default=1)
@@ -769,15 +773,18 @@ def main(argv=None):
         _p("refused: %s carries no components[] -- written by a driver before screenshot recording"
            % a.results)
         return 2
+    import role_models as RM
+    a.model = a.model or RM.model(ROLE)
+    effort = RM.effort_for(ROLE, a.model)    # the role's effort on its own model; another model's from the table
     full = doc
     if a.only_chain:
         # judge a filtered view; the saved file keeps every chain's components (bar rows are shared, so only claimed ones change)
         doc = dict(doc, components=[c for c in doc["components"] if c.get("chain") in a.only_chain])
-    judge_doc(doc, claude_runner(a.model, a.timeout), model=a.model, jobs=a.jobs,
+    judge_doc(doc, claude_runner(a.model, a.timeout, effort), model=a.model, jobs=a.jobs,
               repeat_must=a.repeat_must, repeat_cannot=a.repeat_cannot, timeout=a.timeout,
-              open_runner=None if a.no_open_look else claude_runner(a.model, a.timeout),
+              open_runner=None if a.no_open_look else claude_runner(a.model, a.timeout, effort),
               open_skip_why="--no-open-look" if a.no_open_look else None,
-              record_runner=None if a.no_records else claude_runner(a.model, a.timeout),
+              record_runner=None if a.no_records else claude_runner(a.model, a.timeout, effort),
               submit=None if a.no_records else _rc_submit(), record_skip_why="--no-records" if a.no_records else None,
               only_claimed=bool(a.only_chain))
     doc["components"] = full["components"]

@@ -213,7 +213,23 @@ def _is_no_image_failure(code, timed_out: bool, text: str, image_present: bool) 
 # this same figure — the only price point actually known — logged loudly
 # rather than silently treated as free.
 GEMINI_MODEL_COST_USD = {"gemini-3-pro-image": 0.134}
-DEFAULT_GEMINI_MODEL = "gemini-3-pro-image"
+# The image call's model lives in the control store: ./pipe model art-image (rimflow/role_models.py), read per job.
+ART_IMAGE_ROLE = "art-image"
+
+
+def _gemini_model() -> str:
+    rimflow = str(Path(__file__).resolve().parents[2] / "rimflow")
+    if rimflow not in sys.path:
+        sys.path.append(rimflow)    # appended: shadows no artpipe module
+    import role_models as RM
+    return RM.model(ART_IMAGE_ROLE)
+
+
+def __getattr__(name):
+    """`DEFAULT_GEMINI_MODEL`: the image call's model, read from the control store at each access; never a constant."""
+    if name == "DEFAULT_GEMINI_MODEL":
+        return _gemini_model()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 # 🔴 Owner, 2026-09-11: "Do not use Gemini anymore, only Codex please."
 # The ruling is enforced here as the budget gate's baseline: $0 refuses every
 # gemini admission. Re-funding the channel takes an explicit
@@ -586,11 +602,10 @@ def _gemini_model_cost(model: str) -> tuple[float, str | None]:
     finalize_job (main thread) to hand to `console.note()` — log-only,
     gemini, per §9."""
     if model not in GEMINI_MODEL_COST_USD:
-        note = (f"unrecognised gemini model {model!r} — billed at the only known "
-                f"price point (${GEMINI_MODEL_COST_USD[DEFAULT_GEMINI_MODEL]:.3f}, "
-                f"{DEFAULT_GEMINI_MODEL}), which may be wrong and would silently "
+        note = (f"unrecognised gemini model {model!r} — billed at the highest known "
+                f"price point (${GEMINI_RESERVE_ESTIMATE_USD:.3f}), which may be wrong and would silently "
                 f"skew the dollar budget if it is")
-        return GEMINI_MODEL_COST_USD[DEFAULT_GEMINI_MODEL], note
+        return GEMINI_RESERVE_ESTIMATE_USD, note
     return GEMINI_MODEL_COST_USD[model], None
 
 
@@ -2394,7 +2409,7 @@ def process_gemini_job(job: dict, job_id: str, reference, out_png: Path, ctx: Ru
     # stays None for a derive_from job and is what still reaches
     # `_check_size_and_validate` below for (skipped) reskin-validate.
     attach_image = reference or derive_master_png or common.canon_attachment(job)
-    model = job.get("model") or DEFAULT_GEMINI_MODEL
+    model = job.get("model") or _gemini_model()
 
     # Written BEFORE the subprocess spawns, deliberately — this is the
     # ONLY record of this job that exists during the actual API call, and

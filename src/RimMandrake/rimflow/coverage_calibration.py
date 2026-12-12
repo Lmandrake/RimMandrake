@@ -454,9 +454,12 @@ def judge(root, d, route=None, reader="auto", _resume=None, _before=None):
     dp = CJ.delta_plan(d, prior) if prior else None   # as production: a re-judge with hashes and gap numbers is a delta
     text = (CJ.delta_prompt(d, root, dp, 2) if dp is not None
             else CJ.prompt(d, root, CJ.required_ids(d, tree), prior is not None, 2 if prior else 1))
-    argv = [CJ.CLAUDE, "-p", text, "--model", CJ.MODEL, "--output-format", "json",
+    import role_models as RM
+    cur = RM.read(CJ.ROLE)      # the production judge's model and effort, read once for this case
+    argv = [CJ.CLAUDE, "-p", text, "--model", cur["model"], "--output-format", "json",
             "--json-schema", json.dumps(CJ.SCHEMA, separators=(",", ":")), "--dangerously-skip-permissions",
-            *JT.title_args("Coverage calibration", "case %s" % os.path.basename(d)), *EF.effort_args(CJ.MODEL)]
+            *JT.title_args("Coverage calibration", "case %s" % os.path.basename(d)),
+            *EF.effort_args(cur["model"], cur["effort"])]
     if _resume:
         argv = [CJ.CLAUDE, "-p", "Your verdict's refusal records do not meet the refusal contract:\n%s\nAnswer again "
                 "with the whole verdict, every row and every gap, each gap a complete record."

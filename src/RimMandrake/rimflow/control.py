@@ -2090,8 +2090,23 @@ def set_model(mod, model, why, owner_said=None, per_ruling=None, idem=None, p=No
 
 def cmd_model(o):
     sys.path.insert(0, HERE) if HERE not in sys.path else None
+    import role_models as RM
     import seat_model as SEAT_M
+    if o.mod is None:
+        return RM.listing_lines()
     seat = SEAT_M.resolve_seat_arg(o.mod)
+    role = RM.resolve(o.mod) if seat is None else None
+    if role is not None:
+        if o.effort_pos is not None and o.effort_flag is not None:
+            raise Refused("pipe model: give effort either as the third argument or --effort, not both")
+        effort_val = o.effort_pos if o.effort_pos is not None else o.effort_flag
+        if o.model is None and effort_val is None:
+            return [RM.show_line(role)]
+        if not (isinstance(o.why, str) and o.why.strip()):
+            raise Refused("--why is required")
+        res = RM.set_role(role, model_name=o.model, lvl=effort_val, why=o.why, owner_said=o.owner_said,
+                          per_ruling=o.per_ruling, by_card=getattr(o, "by_card", None), idem=o.idem)
+        return RM.format_write_lines(res)
     if seat is not None:
         if o.effort_pos is not None and o.effort_flag is not None:
             raise Refused("pipe model: give effort either as the third argument or --effort, not both")
@@ -2105,14 +2120,15 @@ def cmd_model(o):
                               by_card=getattr(o, "by_card", None), idem=o.idem)
         return SEAT_M.format_write_lines(res)
     if o.effort_pos is not None or o.effort_flag is not None:
-        raise Refused("pipe model: effort applies only to seat windows (conductor, messenger), not mod %r" % o.mod)
+        raise Refused("pipe model: effort applies only to roles and seat windows (./pipe model lists them), not mod %r"
+                      % o.mod)
     if o.model is None:
         raise Refused("pipe model <Mod> <model> --why ... requires a model (fable, opus, sonnet, or default)")
     if not (isinstance(o.why, str) and o.why.strip()):
         raise Refused("--why is required")
     sc = scope_of(o.mod, unseeded=True)     # a wrong name is refused with the nearest names, as `pipe off` does
     if not sc.startswith("mod:"):
-        raise Refused("pipe model takes a mod or a seat window (conductor, messenger), not %s" % sc)
+        raise Refused("pipe model takes a role, a seat window or a mod (./pipe model lists the roles), not %s" % sc)
     m = sc[4:]
     r = set_model(m, o.model, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem)
     if r["replayed"]:
@@ -4720,14 +4736,17 @@ def main(argv=None):
     p.add_argument("mod")
     p.add_argument("resource")
     p.add_argument("n")
-    p = sub.add_parser("model")
-    p.add_argument("mod", help="a mod name, or a seat window (conductor, bench, messenger, or seat:<name>)")
+    p = sub.add_parser("model", help="every role's model and effort (no argument: the listing); a role's, a seat "
+                                     "window's or a mod's builder pin")
+    p.add_argument("mod", nargs="?", help="a role (role_models.py ROLES: builder, judge, gemini-lane, rm-testpilot, ...), "
+                                          "a seat window (conductor, bench, messenger, or seat:<name>), or a mod name")
     p.add_argument("model", nargs="?",
-                   help="for a mod: fable|opus|sonnet|default; for a seat: fable|opus|sonnet|claude-<tier>-...|default")
+                   help="for a mod: fable|opus|sonnet|default; for a role or a seat: a model of its provider, or default")
     p.add_argument("effort_pos", nargs="?", metavar="effort",
-                   help="for a seat window: optional effort level beside the model (low, medium, high, xhigh, max, default)")
+                   help="for a role or a seat window: optional effort level beside the model (low, medium, high, xhigh, "
+                        "max, default, none)")
     p.add_argument("--effort", dest="effort_flag",
-                   help="for a seat window: effort level (low, medium, high, xhigh, max, default)")
+                   help="for a role or a seat window: effort level (low, medium, high, xhigh, max, default, none)")
     p.add_argument("--why")
     p.add_argument("--owner-said")
     p.add_argument("--by-card")

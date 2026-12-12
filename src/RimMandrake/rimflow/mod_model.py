@@ -88,7 +88,7 @@ def for_mod(cfg, mod):
     if not alias:
         return base
     x = cap_scale(alias)
-    out = dict(base, _base=base, _judge_model=base.get("model", "opus"),
+    out = dict(base, _base=base, _judge_model=judge_model(base),
                _pin={"mod": mod, "model": alias, "id": pin_id(alias), "cap_x": float(x)})
     for k in BUILDER_MODELS:
         out[k] = alias
@@ -100,8 +100,10 @@ def for_mod(cfg, mod):
 
 
 def judge_model(cfg):
-    """The blind judge's model: the shipped one, whatever pin the mod's builders carry."""
-    return cfg.get("_judge_model") or cfg.get("model", "opus")
+    """The blind judge's model: the role judge of the control store (the loader's `_judge_model`), whatever pin the mod's
+    builders carry; a settings dict that carries none reads the store now."""
+    import role_models as RM
+    return cfg.get("_judge_model") or RM.model("judge")
 
 
 def role_for(role, mod, pins=None):

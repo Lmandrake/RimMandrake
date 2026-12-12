@@ -263,6 +263,8 @@ def load_schedule(path=None):
         for name, value in CS.read_snapshot(names).items():
             sch["seat_restart"]["seats"]["BENCH"][name.rsplit(".", 1)[1]] = value
         sch = CS.overlay_step("seat-window-models", sch, source=_SCHED_SOURCE)
+        import role_models as RM
+        sch = RM.overlay_schedule(sch)     # each scheduled role's model and effort (./pipe model <role>)
     missing = [k for k in REQUIRED_KEYS if k not in sch]
     caps = sch.get("caps")
     if isinstance(caps, dict):

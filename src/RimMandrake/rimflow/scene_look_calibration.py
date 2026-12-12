@@ -39,7 +39,24 @@ from northstar_driver import judge_cli as JC  # noqa: E402
 judge = JC.judge
 FAMILY = "scene_look_judge_brief"
 CORPUS = os.path.join(REPO, "src", "RimMandrake", "rimflow", "calibration_corpus", "scene_look")
-MODEL = "opus"
+CALIBRATED_ROLE = "scene-look-judge"   # the production model this calibrates: ./pipe model scene-look-judge (role_models.py)
+
+
+def _model():
+    import role_models as RM
+    return RM.model(CALIBRATED_ROLE)
+
+
+def _effort_args():
+    import role_models as RM
+    return RM.effort_args(CALIBRATED_ROLE)
+
+
+def __getattr__(name):
+    """`MODEL`: the calibrated role's model, read from the control store at each access; never a constant."""
+    if name == "MODEL":
+        return _model()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 TIMEOUT_S = 240
 BAR_ID = "calibration.pit_north_ladder"
 BAR = "the north ladder is drawn in front of the pit wall, down to the water"
@@ -107,7 +124,8 @@ def grade(case, ok, raw):
 def run(runner=None, pins=None, out=print):
     """Judge every case. -> exit code (0: every case was put to a judge or reported did not run; the registry's
     judge_cases decides the status from the rows)."""
-    runner = runner or JC.claude_runner(MODEL, TIMEOUT_S)
+    import role_models as RM
+    runner = runner or JC.claude_runner(_model(), TIMEOUT_S, RM.effort(CALIBRATED_ROLE))
     rows, missed = [], []
     for c in CASES:
         why = image_problem(c["image"], pins)

@@ -142,7 +142,7 @@
    "off_switch": "enabled false here, or the file D:\\ClaudeWork\\rimmandrake\\conductor\\CONDUCTOR_OFF",
    "seat": "BENCH",
    "clone": "/home/mandrake/rm/roles/Conductor",
-   "model": "opus",
+   "_model": "Live value: ./pipe model conductor-check (role_models.py; the control store)",
    "ledger_item": "RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM",
    "off_file": "D:\\ClaudeWork\\rimmandrake\\conductor\\CONDUCTOR_OFF",
    "window_name": "AGENT CONDUCTOR",
@@ -171,12 +171,9 @@
    "off_switch": "enabled false here, or the file D:\\ClaudeWork\\rimmandrake\\ops_watch\\OPERATIONS_OFF",
    "seat": "BENCH",
    "clone": "/home/mandrake/rm/roles/Operations",
-   "model": "opus",
+   "_model": "Live value: ./pipe model operations (role_models.py; the control store)",
    "ledger_item": "OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE",
-   "model_by_mode": {
-    "alarm": "sonnet",
-    "revisit": "sonnet"
-   },
+   "_model_by_mode": "Live values: ./pipe model operations-alarm, ./pipe model operations-revisit (the control store)",
    "_model_by_mode_why": "OPS_ROLE_SHRINK_RUN_COST, owner e7069d65ba (\"cheaper triage model\"): an alarm run is triage (diagnose each alarm, note it, file or fix), cross-context judgment, Sonnet's rung (Agent_Policy). revisit: a Dispatcher incident run whose every incident is a revisit (role_launch.job_model), owner by card 2026-11-19 (RIMMANDRAKE_SONNET_OPS_REVISITS_SIX_GREPS_TIMED_OUT, \"Sonnet for follow-ups only\"), with the escalation route he named: a Sonnet run types rimflow ops-escalate and one Opus run continues (ops_escalate.py). Scheduled, economy, weekly, first-look incident runs, the daily deep read and a run that covers a slot stay opus.",
    "launch_args": [
     "--strict-mcp-config",
@@ -219,7 +216,7 @@
    "off_switch": "enabled false here (it is), or the file D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",
    "seat": "BENCH",
    "clone": "/home/mandrake/rm/roles/Designer",
-   "model": "opus",
+   "_model": "Live value: ./pipe model designer (role_models.py; the control store)",
    "ledger_item": "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING",
    "_rename": "The owner is still choosing this role's final name (2026-11-01). The name lives in this row only: change name, instructions (git mv the role file) and off_file here; the selftest finds the row by ledger_item. Prose mentions in roles/*.md and docs are not load-bearing.",
    "off_file": "D:\\ClaudeWork\\rimmandrake\\designer\\DESIGNER_OFF",

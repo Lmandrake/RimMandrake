@@ -179,6 +179,7 @@ import pipeline_control as PC       # noqa: E402  the one control store (`pipe`)
 import mod_owner_hold as OH          # noqa: E402  the owner's hold: a held mod is never decided (mod_owner_hold.json)
 import run_void as RV            # noqa: E402  a VOID run spends no trial (RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT)
 import mod_model as MM           # noqa: E402  one mod's builders on a pinned model, caps scaled (`pipe model`)
+import role_models as RM         # noqa: E402  each role's model and effort, read from the control store (`pipe model`)
 import form_fault as FF          # noqa: E402  a fault of form is repaired where it is found, never counted
 import role_launch as RL         # noqa: E402  the one dollar<->weighted-token rate (list_usd_to_weighted)
 import report_cards as RC        # noqa: E402  a stage is a report card; the stops reach a live run
@@ -232,6 +233,7 @@ def load_cfg(path=None):
     import control_settings as S
     out = S.overlay_step("mod-pipeline-steering", raw)
     out = S.overlay_step("caps-and-limits", out, source="src/RimMandrake/rimflow/maturation_dispatch.json")
+    out = RM.overlay_mod_pipeline(out)     # each role's model (builder, in-game driver, steward, judge) from the store
     out["advancing"] = C.advancing_mods()
     return out
 
@@ -4661,7 +4663,7 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
         cap = row.get("cap") or cfg["cap_tokens"]
         item = sorted(set(chosen.values()))[0]
         brief = MM.with_fanout((cert_brief if kind == "red" else red_seen_brief)(mod, chosen, cap, bars, gate),
-                               cfg.get("model", "opus"))     # a Fable builder may start subagents
+                               RM.cfg_model(cfg, "model"))     # a Fable builder may start subagents
         do_brief = fx.get("launch_brief") or AUT.launch_brief
         # the red_seen proof: resume the run that edited the decider while its context is warm, else start fresh
         sess, sunit, swhy = editing_session(root, mod, reds, now, fx) if kind == "red_seen" else (None, None, None)
@@ -4673,13 +4675,13 @@ def cert_launch(root, cfg, st, row, now, fx, known, do_file):
             except Exception as e:      # noqa: BLE001  a refused grant is a launch that never started
                 led, text = None, "REFUSED: %s's ledger launch failed: %s: %s" % (mod, type(e).__name__, e)
             if led:
-                rc, text, unit = do_brief(item, led["brief"], cfg.get("model", "opus"), cap, cfg.get("seat", "BENCH"),
+                rc, text, unit = do_brief(item, led["brief"], RM.cfg_model(cfg, "model"), cap, cfg.get("seat", "BENCH"),
                                           env=dict(led["env"], **control_env(mod, None)))
                 unit = unit if rc == 0 else None
                 text = "%s; %s" % (launch_said(text, rc, unit),
                                    ledger_after(root, st, mod, led, unit, item, now, fx))
         else:
-            rc, text, unit = do_brief(item, brief, cfg.get("model", "opus"), cap, cfg.get("seat", "BENCH"),
+            rc, text, unit = do_brief(item, brief, RM.cfg_model(cfg, "model"), cap, cfg.get("seat", "BENCH"),
                                       env=control_env(mod, None))
             unit = unit if rc == 0 else None
         if unit:
@@ -5869,7 +5871,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             "stage": "in_game",
             "version": f.get("version"),
             "needs": "bridge",
-            "model": cfg.get("ingame_model", "opus"),
+            "model": RM.cfg_model(cfg, "ingame_model"),
             "pins": {"game": _GN.show(pin_game)} if pin_game else {},
         }
         vr = version_route_for(s, mod, f.get("version"), vreq, now=now, fx=fx)
@@ -6789,8 +6791,8 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     router_route = kw.pop("router_route", None)
     if cards and stage == "offline_build":
         env = dict(env, RM_REPORT_CARDS="1")
-    model = (cfg.get("ingame_model", "opus") if stage == "in_game" else MM.judge_model(cfg)
-             if stage == "blind_challenge" else cfg.get("model", "opus"))
+    model = (RM.cfg_model(cfg, "ingame_model") if stage == "in_game" else MM.judge_model(cfg)
+             if stage == "blind_challenge" else RM.cfg_model(cfg, "model"))
     if isinstance(router_route, dict) and router_route.get("provider"):
         if router_route.get("model"):
             model = router_route["model"]
@@ -7075,7 +7077,7 @@ def road_back_holder(root, cfg, st, mod, stage, opened, item, cap, now, fx, game
                 text = "%s whole-job send refused (%s); not falling back to Claude" % (
                     sprov, (res.get("why") if isinstance(res, dict) else None) or "send refused")
         else:
-            hmodel = MM.for_mod(cfg, mod).get("steward_model", "opus")
+            hmodel = RM.cfg_model(MM.for_mod(cfg, mod), "steward_model")
             rc, text, unit = (fx.get("launch_brief") or AUT.launch_brief)(
                 item, MM.with_fanout(led["brief"], hmodel), hmodel, cap, cfg.get("seat", "BENCH"),
                 env=dict(led["env"], **control_env(mod, stage), **({"RM_GAME_INSTANCE": game} if game else {}),
@@ -9514,7 +9516,7 @@ def _launch_kind(cfg, r, root=None):
             return {"kind": "%s (%s whole job)" % (r["aut"], p), "model": p, "cap_tokens": 0,
                     "rule": "maturation_autonomy %s%s (mod_pipeline.steward_provider)" % (
                         r["aut"], " on %s" % r["fix_item"] if r.get("fix_item") else "")}
-        return {"kind": r["aut"], "model": cfg.get("steward_model", "opus"),
+        return {"kind": r["aut"], "model": RM.cfg_model(cfg, "steward_model"),
                 "cap_tokens": cfg.get("fix_cap_tokens" if r["aut"] == "fixer" else "steward_cap_tokens"),
                 "rule": "maturation_autonomy %s%s" % (r["aut"], " on %s" % r["fix_item"] if r.get("fix_item") else "")}
     if r.get("holder_items"):
@@ -9523,7 +9525,7 @@ def _launch_kind(cfg, r, root=None):
             return {"kind": "holder (%s whole job)" % p, "model": p, "cap_tokens": 0,
                     "rule": "pilot_holders on %s (mod_pipeline.steward_provider)" % ", ".join(
                         str(x.get("id") if isinstance(x, dict) else x) for x in r["holder_items"])}
-        return {"kind": "holder", "model": cfg.get("steward_model", "opus"), "cap_tokens": r.get("cap") or cfg.get("cap_tokens"),
+        return {"kind": "holder", "model": RM.cfg_model(cfg, "steward_model"), "cap_tokens": r.get("cap") or cfg.get("cap_tokens"),
                 "rule": "pilot_holders on %s" % ", ".join(
                     str(x.get("id") if isinstance(x, dict) else x) for x in r["holder_items"])}
     if r.get("game_deploy_start"):
@@ -9538,7 +9540,7 @@ def _launch_kind(cfg, r, root=None):
             p = r.get("provider") or "gemini"
             return {"kind": "builder on red deciders (%s whole job)" % p, "model": p, "cap_tokens": 0,
                     "rule": "cert_red_decide (mod_pipeline.build_provider)"}
-        return {"kind": "builder on red deciders", "model": cfg.get("model", "opus"), "cap_tokens": r.get("cap") or
+        return {"kind": "builder on red deciders", "model": RM.cfg_model(cfg, "model"), "cap_tokens": r.get("cap") or
                 cfg.get("cap_tokens"), "rule": "cert_red_decide"}
     if r.get("whole_job"):
         p = r.get("provider") or "gemini"
@@ -9549,8 +9551,8 @@ def _launch_kind(cfg, r, root=None):
     if root is not None and isinstance(cap, (int, float)) and pilot_ledger(root, r["mod"]):
         cap = holder_cap(cfg, r, cap)
     return {"kind": ROLE_OF_STAGE.get(stage, "run"),
-            "model": (cfg.get("ingame_model", "opus") if stage == "in_game" else MM.judge_model(cfg)
-                      if stage == "blind_challenge" else cfg.get("model", "opus")),
+            "model": (RM.cfg_model(cfg, "ingame_model") if stage == "in_game" else MM.judge_model(cfg)
+                      if stage == "blind_challenge" else RM.cfg_model(cfg, "model")),
             "cap_tokens": cap, "rule": {"blind_challenge": "decide_blind", "in_game": "decide_ingame"}.get(
                 stage, "decide (offline build)")}
 

@@ -41,11 +41,12 @@ EFFORT = {
 # Each tier's floor. Opus, Sonnet and the default stay at FLOOR: check_table refuses a lower one.
 FLOORS = {"default": FLOOR, "sonnet": FLOOR, "opus": FLOOR, "fable": "low"}
 # Named exceptions: a window whose level is its own, whatever its model's floor (owner 2026-12-03 1:58 PM PST, typed in
-# the Messenger window: "Please change the default effort of this window to low").
-# The Conductor window, under its seat name and its role name (owner 2026-12-05, typed in the Conductor window: "I said
-# to make this window's default effort medium from now on"). Its tile line and its in-tile relaunch both read this row,
-# so a restart keeps the level. A Fable helper has no window and still starts at low.
-WINDOWS = {"messenger": "low", "bench": "medium", "conductor": "medium"}
+# the Messenger window: "Please change the default effort of this window to low"; owner 2026-12-05, typed in the
+# Conductor window: "I said to make this window's default effort medium from now on"). The Conductor window is named
+# under its seat name and its role name. Each window's level lives in the control store (seat_windows.<seat>.effort,
+# `./pipe model <seat> --effort <level>`), read at each launch; this names the windows only. A Fable helper has no
+# window and still starts at low.
+WINDOWS = ("messenger", "bench", "conductor")
 # The stuck-worker ladder's model steps: a tier -> the model the next fresh run asks for. Fable is asked for by its
 # full name (the fleet rule; the CLI's bare "fable" once launched claude-fable-5-1). Fable has no next tier: its stuck
 # run goes to the Conductor, and the fleet allows one Fable attempt on a ticket.
@@ -73,9 +74,7 @@ def floor(model=None, window=None, floors=None):
         if here not in sys.path:
             sys.path.insert(0, here)
         import seat_model as SEAT_M
-        if SEAT_M.seat_for_schedule_key(window) is not None:
-            return SEAT_M.read_seat_effort(window)
-        return WINDOWS[window]
+        return SEAT_M.read_seat_effort(window)
     floors = FLOORS if floors is None else floors
     return floors.get(tier(model) or "default", floors.get("default", FLOOR))
 
@@ -107,9 +106,6 @@ def check_table(table=None, floors=None):
             bad.append("%s: effort %r is no level" % (k, v))
         elif f in LEVELS and LEVELS.index(v) < LEVELS.index(f):
             bad.append("%s: effort %r is under its floor %r" % (k, v, f))
-    for w, v in sorted(WINDOWS.items()):
-        if v not in LEVELS:
-            bad.append("window %s: effort %r is no level" % (w, v))
     return bad
 
 

@@ -663,8 +663,10 @@ def tests_text(ids, items, prose_of):
     return out
 
 
-def launch_run(rec, text, model="opus", cap=None, seat="BENCH", mod=None, next_act_owner=None):
+def launch_run(rec, text, model=None, cap=None, seat="BENCH", mod=None, next_act_owner=None):
     """Start the bundle's first run: one detached helper on the lead, RM_WORK_BUNDLE in its env. -> (rc, out, unit)."""
+    import role_models as RM
+    model = model or RM.model("builder")     # the role's model, read from the store at launch
     import time_budget as TB
     d = os.path.join(os.path.dirname(store_dir()), "briefs")
     os.makedirs(d, exist_ok=True)
@@ -677,7 +679,7 @@ def launch_run(rec, text, model="opus", cap=None, seat="BENCH", mod=None, next_a
     argv = [sys.executable, os.path.join(HERE, "detached_helper.py"), "launch", "--by-program", "work_bundle", "--seat", seat, "--item", rec["lead"],
             "--brief-file", path, "--model", model, "--budget-usd", "%g" % cap, "--env", "%s=%s" % (ENV, rec["id"])]
     import effort as EF
-    argv += EF.effort_args(model)     # the builder's settings: the role, the model and the effort of the one table
+    argv += RM.effort_args("builder", model)    # the builder role's effort on its own model; another's from the table
     if mod:
         argv += ["--env", "RM_CONTROL_MOD=%s" % mod]
     if next_act_owner:

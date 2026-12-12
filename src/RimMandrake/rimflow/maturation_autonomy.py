@@ -3425,7 +3425,8 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     mod, s = row["mod"], st["mods"][row["mod"]]
     live = False
     import mod_model as MM
-    model = MM.for_mod(cfg, mod).get("steward_model", "opus")     # a pinned mod's steward and fixer: its pin
+    import role_models as RM
+    model = RM.cfg_model(MM.for_mod(cfg, mod), "steward_model")     # a pinned mod's steward and fixer: its pin
     retry = row.get("retry_of") or {}
     tries, filed = int(retry.get("tries") or 0) + 1, False
     if row["aut"] == "fixer":

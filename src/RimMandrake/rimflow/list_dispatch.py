@@ -359,11 +359,21 @@ def _shipped():
     return load_cfg()
 
 
+def _role_model(role):
+    """-> a Workshop role's model (builder: a judgement; fixer: a ticket whose check is a test), read from the control
+    store at launch (./pipe model builder|fixer; role_models.py)."""
+    import role_models as RM
+    return RM.model(role)
+
+
+FIXER_WHY = "the check runs a selftest or an acceptance script, which proves the fix"
+
+
 def pick_model(cfg, effect):
     rx = cfg.get("sonnet_if_check_regex", _shipped().get("sonnet_if_check_regex"))
     if rx and re.search(rx, effect or ""):
-        return "sonnet", "the check runs a selftest or an acceptance script, which proves the fix"
-    return "opus", "the check is not a test of code"
+        return _role_model("fixer"), FIXER_WHY
+    return _role_model("builder"), "the check is not a test of code"
 
 
 # ---- the decision ---------------------------------------------------------------------------------------------------
@@ -1110,7 +1120,7 @@ def _member_offer(iid, it, cfg, now, *, system=None, host_no=None, codex_rec=Non
     model = it.get("model")
     if not model:
         if it.get("after_gemini") or NMR.is_review(it):
-            model = "opus"
+            model = _role_model("builder")
         elif it.get("effect"):
             model, _ = pick_model(cfg, it.get("effect"))
     out = dict(
@@ -2699,35 +2709,41 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["effort"] = reffort
             mwhy = "the router's plan named %s at %s effort" % (rmodel, reffort)
         elif solo and not ctake and not close_fix:
-            model, mwhy = "opus", recovery["next_act"]
+            model, mwhy = _role_model("builder"), recovery["next_act"]
             if recovery["route_row"] == "fix-unknown-pilot":
                 import maturation_autonomy as MA
                 model = MA.pilot_run_model(REPO, model)
         elif dline:
-            model, mwhy = "opus", "an open direct line: a known job one worker does on the short path"
+            model, mwhy = _role_model("builder"), "an open direct line: a known job one worker does on the short path"
         elif ctake:
-            model, mwhy = "opus", "judging whether a chain at its limit is a loop is a judgement"
+            model, mwhy = _role_model("builder"), "judging whether a chain at its limit is a loop is a judgement"
         elif shape:
-            model, mwhy = "opus", "the worker gives the ticket its first outcome check"
+            model, mwhy = _role_model("builder"), "the worker gives the ticket its first outcome check"
         elif offer:
-            model, mwhy = "opus", "finding the cause of a lane stop is a diagnosis that no test proves"
+            model, mwhy = _role_model("builder"), "finding the cause of a lane stop is a diagnosis that no test proves"
         elif take:
-            model, mwhy = "opus", "taking a wait that named the Conductor under the Evidence-for-Ask rule is a judgement"
+            model, mwhy = _role_model("builder"), "taking a wait that named the Conductor under the Evidence-for-Ask rule is a judgement"
         elif judge:
-            model, mwhy = "opus", "a judge run is a judgement on work it did not make"
+            model, mwhy = _role_model("builder"), "a judge run is a judgement on work it did not make"
         elif look:
-            model, mwhy = "opus", "a second look is a judgement"
+            model, mwhy = _role_model("builder"), "a second look is a judgement"
         elif repair:
-            model, mwhy = "opus", "the repair of a check that cannot look is a judgement"
+            model, mwhy = _role_model("builder"), "the repair of a check that cannot look is a judgement"
         elif it.get("after_gemini"):    # codex_lane.after_gemini: Gemini's tries failed; Opus, never Sonnet
-            model, mwhy = "opus", it["after_gemini"]
+            model, mwhy = _role_model("builder"), it["after_gemini"]
         elif NMR.is_review(it):
             if not NMR.parse_title(it["title"])[0]:
                 put("blind", "the machinery review ticket does not name its files and writer")
                 continue
-            model, mwhy = "opus", "new pipeline machinery gets a blind Opus review"
+            model, mwhy = _role_model("builder"), "new pipeline machinery gets a blind Opus review"
         else:
             model, mwhy = pick_model(cfg, it.get("effect"))
+        if not climb_effort and not row.get("effort"):
+            import role_models as RM
+            reff = RM.effort_override("fixer" if mwhy == FIXER_WHY else "builder", model)
+            if reff:        # the role's effort, set in the store away from the table's level for its model
+                climb_effort = reff
+                row["effort"] = reff
         if cs["has_record"]:
             import effort as EF
             cand_eff = climb_effort or EF.level(model)
@@ -2923,7 +2939,8 @@ def launch_kinds(cfg, state, now, items, ready, launches, room):
         for row in ready.values():
             row.update(decision="blind", why=str(e), could_not_look=str(e))
         return
-    cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+    bmodel = _role_model("builder")     # a bundle's run is the builder role's (./pipe model builder)
+    cap = cfg.get("%s_cap_usd" % bmodel, _shipped().get("%s_cap_usd" % bmodel))
     for kind, members in packed:
         lead = members[0]
         system = KB.system(kind, lead)
@@ -2944,7 +2961,7 @@ def launch_kinds(cfg, state, now, items, ready, launches, room):
             for iid in members:
                 ready[iid].update(decision="slots_full", why=why)
             continue
-        ready[lead].update(decision="launch", model="opus", cap=cap, kind="work",
+        ready[lead].update(decision="launch", model=bmodel, cap=cap, kind="work",
                            bundle={"system": system, "members": members, "kind": kind,
                                    "offline": kind.startswith("T")},
                            why="%s bundle of %d ready ticket(s)" % (kind, len(members)))
@@ -2980,7 +2997,8 @@ def onboard_step(cfg, rows, launches, ob, live, room):
         for s, h in homes.items()
     }
     go, no = WB.onboard_pick(homes, live, classes)
-    cap = cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+    bmodel = _role_model("builder")     # a bundle's run is the builder role's (./pipe model builder)
+    cap = cfg.get("%s_cap_usd" % bmodel, _shipped().get("%s_cap_usd" % bmodel))
     leads = {r["bundle"]["system"]: r for r in rows if r.get("bundle") and r["item"] in launches}
     started = []
     # A home with a lead already has room. Attach its old tickets before taking any new slots.
@@ -3001,7 +3019,7 @@ def onboard_step(cfg, rows, launches, ob, live, room):
             if host is None:
                 no[s] = "no room: %s" % why
                 continue
-            lead = {"item": mem[0], "decision": "launch", "kind": "work", "model": "opus", "cap": cap, "run_n": 1,
+            lead = {"item": mem[0], "decision": "launch", "kind": "work", "model": bmodel, "cap": cap, "run_n": 1,
                     "bundle": dict({"system": s, "members": mem}, **({"host": host} if host else {})),
                     "why": "Work bundle of %s: %d old ticket(s); on %s" % (s, len(mem), host or "Archmagi")}
             if host:
@@ -5712,8 +5730,8 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     `host_left_out` with the host's reason. remote: the ssh runner (a test's fake)."""
     import work_bundle as WB
     b = row["bundle"]
-    model = row["model"] if len(b["members"]) == 1 and not b.get("host") else "opus"
-    cap = row["cap"] if model == row["model"] else cfg.get("opus_cap_usd", _shipped().get("opus_cap_usd"))
+    model = row["model"] if len(b["members"]) == 1 and not b.get("host") else _role_model("builder")
+    cap = row["cap"] if model == row["model"] else cfg.get("%s_cap_usd" % model, _shipped().get("%s_cap_usd" % model))
     mod = run_mod(items.get(b["members"][0]))
     why = "the Workshop Pipeline's ready tickets of %s (list_dispatch tick, %s)" % (b["system"], UNIT)
     intake = any(not items.get(i, {}).get("effect") for i in b["members"])

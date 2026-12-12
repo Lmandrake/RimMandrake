@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-role-models-in-store/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_role_models_from_store.py"
+}

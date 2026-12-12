@@ -29,7 +29,19 @@ second fix flags its file. A test gap alone never flags it. There is no third re
 SHA = re.compile(r"[0-9a-f]{7,40}\Z")
 MOD_ROOTS = (["src", "RimMandrake"], ["src", "RimStarWars"], ["src", "RimUtinni"], ["design", "concepts"])
 NON_MOD_SRC = frozenset(("rimflow", "Utils", "bridgetools"))
-READER_MODEL = "gpt-6.2-sol"
+READER_ROLE = "fresh-reader"    # the reader's Codex model lives in the control store: ./pipe model fresh-reader
+
+
+def __getattr__(name):
+    """`READER_MODEL`: the fresh reader's model, read from the control store at each access (role_models.py)."""
+    if name == "READER_MODEL":
+        return _reader_model()
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
+
+
+def _reader_model():
+    import role_models as RM
+    return RM.model(READER_ROLE)
 # LIMIT: danger=Codex refuses a turn whose input passes 1,048,576 characters, and the whole read is then COULD NOT LOOK;
 # evidence: the read of maturation_autonomy.py at 7afcbe5fc0fb, 2026-12-03, sent 1,416,985 (input_too_large). The packet
 # keeps room under that cap for the brief and the prompt line. Supporting tests go first, largest first.
@@ -486,7 +498,7 @@ def codex_call(room, prompt, *, fork=None, resume=None, name=None):
                      "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID"):
             env.pop(var, None)
     else:
-        argv = ["codex", "exec", "--json", "-m", READER_MODEL, *PREP_TOOLS]
+        argv = ["codex", "exec", "--json", "-m", _reader_model(), *PREP_TOOLS]
         argv += ["fork", fork, "-"] if fork else ["-"]
         env = judge.clean_env()
         if "CODEX_HOME" in os.environ:
@@ -515,7 +527,7 @@ def codex_call(room, prompt, *, fork=None, resume=None, name=None):
 
 
 def prepared_session(store, room, brief):
-    name = digest([brief, READER_MODEL, PREP_TOOLS])
+    name = digest([brief, _reader_model(), PREP_TOOLS])
     prep = store / (name + ".json")
     with (store / (name + ".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

@@ -88,7 +88,15 @@ CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")  # 
 
 VERDICT_FILE = "coverage_verdict.json"
 TIMEOUT_S = 1500        # the judge's own wall bound; the Designer schedule's pre_launch_max_s holds it plus slack
-MODEL = "opus"
+ROLE = "coverage-judge"     # its model and effort live in the control store: ./pipe model coverage-judge (role_models.py)
+
+
+def __getattr__(name):
+    """`MODEL`: the role's model, read from the control store at each access (role_models.model); never a constant."""
+    if name == "MODEL":
+        import role_models as RM
+        return RM.model(ROLE)
+    raise AttributeError("module %r has no attribute %r" % (__name__, name))
 READER_BUDGET_USD = 2   # the second reader of the refusals' criteria (second_read)
 READER_TIMEOUT_S = 600
 BUDGET_USD = 8          # hard spend stop per judge call (spend_watchdog.py, from outside: the judge is never told its spend; owner 2026-11-12: "Don't let any burn go to 90M this time ok?")
@@ -1317,9 +1325,11 @@ READ_ONLY_DENY = "Edit,Write,NotebookEdit"
 def judge_tail(name, schema, may_fix=False):
     """-> the command-line tail a coverage judge or second reader starts with: its model, label, JSON answer and schema,
     and, unless may_fix (the judge, which fixes what it sees), the editing tools denied."""
-    return ["--model", MODEL, *JT.title_args(name), "--output-format", "json", "--json-schema",
+    import role_models as RM
+    cur = RM.read(ROLE)
+    return ["--model", cur["model"], *JT.title_args(name), "--output-format", "json", "--json-schema",
             json.dumps(schema, separators=(",", ":"))] + ([] if may_fix else ["--disallowedTools", READ_ONLY_DENY]) + [
-            "--dangerously-skip-permissions"] + EF.effort_args(MODEL)
+            "--dangerously-skip-permissions"] + EF.effort_args(cur["model"], cur["effort"])
 
 
 def llm_reader(d, repo, unit, charge=True, runner=None):
@@ -1338,7 +1348,7 @@ def llm_reader(d, repo, unit, charge=True, runner=None):
             if isinstance(res, dict):
                 try:
                     import role_launch as RL
-                    tok = RL.run_tokens(res, MODEL)     # modelUsage when the result has it; else usage as MODEL
+                    tok = RL.run_tokens(res, argv[argv.index("--model") + 1])     # modelUsage when the result has it; else usage as MODEL
                 except Exception:  # noqa: BLE001 - an unknown model is unmeasured, never weighed as another
                     tok = None
             try:
@@ -1858,7 +1868,7 @@ def waiting_route(d):
     import machine_route as MR
     return WR.route_start(dict(item='coverage:'+os.path.basename(os.path.normpath(d)),kind='judge',
         mod=os.path.basename(os.path.normpath(d)),work='design',stage='coverage',needs='offline',
-        model=MODEL,keep_model=True,blind_judge=True,pins={'machine':MR.this_machine()}),binds=True)
+        model=__getattr__("MODEL"),keep_model=True,blind_judge=True,pins={'machine':MR.this_machine()}),binds=True)
 
 
 def run(d, repo=None, runner=default_runner, timeout=TIMEOUT_S, now=None, charge=True, reader="auto"):
@@ -2057,7 +2067,7 @@ def _judge(d, repo, runner, timeout, now, charge, reader, unit):
         tok = None
         try:
             import role_launch as RL
-            tok = RL.run_tokens(res, MODEL)         # modelUsage when the result has it; else usage as MODEL
+            tok = RL.run_tokens(res, tail[tail.index("--model") + 1])   # modelUsage when the result has it; else usage as the model
             rec["token_unit"] = RL.TOKEN_UNIT
         except Exception as e:  # noqa: BLE001 - a charge we cannot measure is recorded as unmeasured, never fatal
             tok = None
