@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-paused-alarm-line/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_paused_alarm_line.py"
+}

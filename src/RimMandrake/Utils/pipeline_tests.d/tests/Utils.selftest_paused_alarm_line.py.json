@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_paused_alarm_line.py",
+  "seconds": 21,
+  "inputs": [
+    "src/RimMandrake/Utils/ops_watch.py",
+    "src/RimMandrake/Utils/ops_watch_rules.json",
+    "src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json",
+    "src/RimMandrake/rimflow/maturation_autonomy.py"
+  ],
+  "_why": "OPS_MATURATION_MOD_PAUSED_FYEB_TQUY: the MATURATION_PAUSED alarm counts a mod only past its paused_min line"
+}

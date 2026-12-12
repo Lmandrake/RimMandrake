@@ -4428,6 +4428,26 @@ def tick_peak_reading(now, read=None):
              launch_peaks_mb=[round(r[1]) for r in launch])
 
 
+def paused_past_line(rd, rules):
+    """maturation.paused: the mods paused for at least the rule's paused_min line (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY:
+    with no line, pauses the pipeline cleared itself within the hour rang it twice of five times on 2026-12-11;
+    selftest_paused_alarm_line.py). A mod's minutes are its paused_min, or its class clock for_min in a reading written
+    before paused_min; a paused mod with neither counts as past the line. `brief` counts the paused mods under it."""
+    row = next((t for t in (rules.get("targets") or []) if isinstance(t, dict) and t.get("key") == "maturation.paused"),
+               {}) if isinstance(rules, dict) else {}
+    line = row.get("paused_min") or 0
+    mods = rd.get("mods") or {}
+    long, brief = [], 0
+    for txt in rd.get("paused") or []:
+        m = mods.get(str(txt).partition(":")[0]) or {}
+        n = m.get("paused_min", m.get("for_min"))
+        if isinstance(n, (int, float)) and n < line:
+            brief += 1
+        else:
+            long.append("%s (%s min)" % (txt, n) if n is not None else txt)
+    return M(len(long), "mods", first=long[:4], brief=brief, line_min=line)
+
+
 def c_maturation(now, rules, ctx):
     """RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE: the longest an advancing mod at the offline build has
     had work owed (build, a hand step, ready to advance) with nothing running on it, from maturation_dispatch.py's
@@ -4449,7 +4469,7 @@ def c_maturation(now, rules, ctx):
                                                 mods=",".join(rd.get("idle_owed_mods") or []))
         out["maturation.needs_conductor"] = M(len(rd.get("needs_conductor") or []), "lines",
                                               first=(rd.get("needs_conductor") or [])[:4])
-        out["maturation.paused"] = M(len(rd.get("paused") or []), "mods", first=(rd.get("paused") or [])[:4])
+        out["maturation.paused"] = paused_past_line(rd, rules)
         out["maturation.stalled"] = M(len(rd.get("stalled") or []), "mods", mods=",".join(rd.get("stalled") or []))
         h = rd.get("hand_acts")         # maturation_hands.observe: hand acts on the pipeline with no follow-up for a day
         out["maturation.hand_acts_overdue"] = M(

@@ -292,12 +292,13 @@
   "op": ">",
   "value": 0,
   "alarm": true,
+  "paused_min": 60,
   "tag": "MATURATION_PAUSED",
   "name": "OPS_MATURATION_MOD_PAUSED",
   "marks": [
    "MEASURED"
   ],
-  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING (the owner, 2026-11-15: \"at least then it's paused animation instead of manual replication of no automation\"): the Dispatch step has PAUSED a mod (a run that did not move it, an unreadable input, a hold, a spent steward or fixer); `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` says why and what un-pauses it; one fixed id, a repeat reopens it"
+  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING (the owner, 2026-11-15: \"at least then it's paused animation instead of manual replication of no automation\"): the Dispatch step has PAUSED a mod (a run that did not move it, an unreadable input, a hold, a spent steward or fixer); `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` says why and what un-pauses it; one fixed id, a repeat reopens it. It counts a mod only after it has stayed paused paused_min (60) minutes (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY: at any pause it rang five times on 2026-12-11, two of them on pauses the pipeline cleared itself in 29 and 42 min; of 320 pauses 2026-11-15..12-12 the median lasted 17 min; the danger is a pause nobody acts on, 149 min to 2933 min measured; the same hour as OPS_MATURATION_IDLE_ADVANCING_MOD; selftest_paused_alarm_line.py)"
  },
  {
   "key": "maturation.list_gate_blind_passes",

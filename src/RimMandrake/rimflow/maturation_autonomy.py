@@ -2690,6 +2690,13 @@ def _klass(cfg, s, row, now, queue):
     if prev.get("k") != k or prev.get("d") != dec or prev.get("w", named) != named:
         s["klass_since"] = {"k": k, "d": dec, "w": named, "at": now}
     row["for_min"] = round((now - s["klass_since"]["at"]) / 60)
+    # the paused clock (OPS_MATURATION_MOD_PAUSED_FYEB_TQUY): one stretch in the paused class, whatever pause reason each
+    # tick gives (cards_open then blocked is one stretch); ops_watch rings MATURATION_PAUSED only past its line
+    if k == "paused":
+        s.setdefault("paused_since", now)
+        row["paused_min"] = round((now - s["paused_since"]) / 60)
+    else:
+        s.pop("paused_since", None)
     stuck = (k == "wait" and not row.get("waits_on")) or k not in ("launch", "wait", "paused", "owner", "rested", "held",
                                                                    "planned")
     # a mod under the pipeline's pause waits on the pause by plan: never stalled
@@ -3528,11 +3535,11 @@ def post_cards(rows, st, now, fx=None):
 
 
 def annotate(rd, rows):
-    """Add the classes to the dispatch reading: per mod klass/status/for_min, and the paused, owner and stalled lists
-    ops_watch counts (maturation.paused, maturation.stalled)."""
+    """Add the classes to the dispatch reading: per mod klass/status/for_min/paused_min, and the paused, owner and
+    stalled lists ops_watch counts (maturation.paused, past its paused_min line; maturation.stalled)."""
     for r in rows:
         m = rd["mods"].setdefault(r["mod"], {})
-        for k in ("klass", "status", "for_min", "waits_on", "queue", "unit", "item"):
+        for k in ("klass", "status", "for_min", "paused_min", "waits_on", "queue", "unit", "item"):
             if r.get(k) is not None:
                 m[k] = r.get(k)
         m["decision"], m["why"] = r.get("decision"), r.get("why")
