@@ -265,9 +265,17 @@ def wrecked(kind, name, draw):
     return board(items)
 
 
-# The levels whose facing sets are offered. Kludged is out: its east and west views both put the boiler in front, so they
-# cannot be two sides of the one machine (fresh judge, 2026-12-12); it waits for a redraw of its east view.
-DESAL_SHOWN = (("Wrecked", "Wrecked"), ("Repaired", "Refurbished"))
+DESAL_SHOWN = (("Wrecked", "Wrecked"), ("Kludged", "Kludged"), ("Repaired", "Refurbished"))
+
+
+def desal_sheet(level):
+    """The newest drawing of a level's four views. Kludged v3 (2026-12-12): the first set put the boiler in front in both
+    the east and the west view; its east picture was the true west view, and v3 draws the east anew."""
+    for again in ("_v3", "_v2", ""):
+        name = "fwlook_desal_%s_facings%s" % (level, again)
+        if (HERE / "renders" / (name + ".png")).exists():
+            return render(name)
+    raise FileNotFoundError("no drawing of the %s desalination plant in %s" % (level, HERE / "renders"))
 
 
 def desal():
@@ -277,8 +285,7 @@ def desal():
         now = ground(PX * 17, PX * 4 + 10)
         for i, ang in enumerate(TURNS):                       # the game turns the one picture
             now.alpha_composite(sized(south, 4, 4).rotate(ang, expand=True), (i * PX * 4 + 14 * i, 5))
-        again = "fwlook_desal_%s_facings_v2" % level          # redrawn after the judge refused the first sheet
-        sheet = render(again if (HERE / "renders" / (again + ".png")).exists() else "fwlook_desal_%s_facings" % level)
+        sheet = desal_sheet(level)
         new = ground(PX * 17, PX * 4 + 10)
         for i, q in enumerate((0, 1, 2, 3)):                  # sheet: south, east, north, west
             new.alpha_composite(sized(view_of(sheet, q), 4, 4), (i * PX * 4 + 14 * i, 5))

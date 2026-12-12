@@ -78,9 +78,7 @@ def page():
                 "FlowWorks buildings.", img("monitor.png", "monitor options"), scale("monitor")),
         section("Wrecked pumping station and wrecked detox works", "Pick A or B for each: the same wreck with no green plants. "
                 "A is rust, salt and tar; B adds sand and dead brown weed.", img("works_wrecked.png", "wrecked works"), scale("works")),
-        section("Desalination plant, four true facings", "Yes or no, for the wrecked and the refurbished plant. Each side is now "
-                "drawn as that side. The kludged plant is not offered yet: in its new set the east and the west view both put the "
-                "boiler in front, so they cannot be two sides of one machine; its east view is being drawn again.",
+        section("Desalination plant, four true facings", "Yes or no. Each side is now drawn as that side, at all three levels.",
                 img("desal.png", "desalination facings"), scale("desal")),
         section("Tar refinery, four true facings", "Yes or no to A. No new drawing: A is the set you passed on 30 November, "
                 "never installed. Drawn as it is, it fits the 2 by 4 footprint only with the long side to the south (4 wide, 2 deep; "

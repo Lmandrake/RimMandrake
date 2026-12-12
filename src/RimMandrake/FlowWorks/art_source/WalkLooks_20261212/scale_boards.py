@@ -56,10 +56,7 @@ def boards(show):
              for kind in ("pumping", "detox") for k in "AB"]
     desal = []
     for level, _ in S.DESAL_SHOWN:
-        name = "fwlook_desal_%s_facings" % level
-        if (S.HERE / "renders" / (name + "_v2.png")).exists():
-            name += "_v2"
-        sheet = S.render(name)
+        sheet = S.desal_sheet(level)
         desal += [("%s %s" % (level[:5], side), S.view_of(sheet, q), 4, 4) for q, side in enumerate(("south", "east", "north", "west"))]
     tar = []
     files = S.tar_passed()["Repaired"]                       # one level is enough for size: all are drawn alike
