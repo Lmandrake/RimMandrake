@@ -26,6 +26,18 @@
       "cases": 13,
       "worst": 1,
       "limit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "test_reuse_retains_the_original_archived_seal ERROR: null archival row raises AttributeError NoneType.get before a valid sealed original; repair applies the same dictionary guard as scope reader",
+      "cases": 13,
+      "worst": 1,
+      "limit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_judge_remediation.py",
+      "reading": "publish observed actual full CLI fixture STOPPED before model: cannot identify image file station PNG, whose fixture had written the commit text rather than PNG pixels",
+      "repair": "fixture now encodes the exact build text into native PNG pixels; expected verdicts, blind boundaries, model counts, lock/stop/circle checks retained; additional scope and pre-model capture reads counted explicitly"
     }
   ],
   "green": {

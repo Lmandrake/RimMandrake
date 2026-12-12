@@ -1,6 +1,6 @@
 # A live look reuses the native inputs it actually judged
 
-Code: `design/specs/2026-12-12-live-look-input-reuse/evidence.json`, `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/overmeasure.py`, `src/RimMandrake/rimflow/look_input_identity.py`, `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`, `src/RimMandrake/rimflow/selftest_report_cards.py`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-12-live-look-input-reuse.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_live_look_input_reuse.py.json`, `design/specs/2026-12-12-live-look-input-reuse/boundary.md`.
+Code: `design/specs/2026-12-12-live-look-input-reuse/evidence.json`, `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/overmeasure.py`, `src/RimMandrake/rimflow/look_input_identity.py`, `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`, `src/RimMandrake/rimflow/selftest_report_cards.py`, `src/RimMandrake/rimflow/selftest_live_judge_remediation.py`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-12-live-look-input-reuse.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_live_look_input_reuse.py.json`, `design/specs/2026-12-12-live-look-input-reuse/boundary.md`.
 Tests: `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`.
 Command: `python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`.
 
@@ -24,3 +24,5 @@ evidence remain inputs; a worker's wall clock is never an input identity.
 The former single-capture fixture used arbitrary text. It now supplies actual PNG pixels and expects the scope read, packet capture and pre-launch stability read. All three run on the same paused original station; no scene is restaged. The earlier generation fence is established before the new scope read.
 
 `reusable_live_look` re-reads the actual producer context and committed criteria and returns the original sealed record unchanged. Changed payload/list/inputs, a later same-context refusal, or distinct partial prior seals cannot be presented as one new seal. The helper records no launch or verdict.
+
+The full production CLI remediation simulation also retains exact build-to-capture equality using decodable PNG pixels. Its source repair, refusal, form correction, circle, lock-loss, account-stop, scene-scope and blind-round cases keep their original verdict and model-call assertions. Native scope and pre-launch reads are additional captures, never additional model calls.

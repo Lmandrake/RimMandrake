@@ -3420,7 +3420,7 @@ def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
         records.extend(OM._jsonl(os.path.join(version_dir, "previous", version, OM.SEALED_LOOKS_REL)))
     records.extend(read_sealed_verdicts(root, mod))
     for record in reversed(records):
-        if (record.get("look_id") == look_id and valid_seal(record) and not record.get("void")
+        if (isinstance(record, dict) and record.get("look_id") == look_id and valid_seal(record) and not record.get("void")
                 and record.get("kind") == "live_game"
                 and picture_look_valid(record, current_build, mod_list_hash, scene_input=stamp)):
             return record

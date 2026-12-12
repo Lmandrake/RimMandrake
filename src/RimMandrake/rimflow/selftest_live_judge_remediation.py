@@ -90,13 +90,21 @@ def simulate(case, kind="live_game"):
     selected_game = game_names.show("b")
     sealed_unit = "fixture-live-judge-" + case
 
+    def image_bytes(commit):
+        # Actual decodable pixels preserve the old exact build-to-capture check.
+        # Scope compares those pixels before selecting a new look.
+        from PIL import Image
+        data = io.BytesIO()
+        Image.frombytes("L", (len(commit), 1), commit.encode()).save(data, format="PNG")
+        return data.getvalue()
+
     class Bridge:
         def call(self, tool, args):
             assert not closed
             if tool == "jawa/artboard_capture":
-                Path(args["path"]).write_bytes(game_commit.encode())
+                Path(args["path"]).write_bytes(image_bytes(game_commit))
                 captured.append(game_commit)
-                return {"fileSizeBytes": 40, "cameraRestored": True}
+                return {"fileSizeBytes": len(image_bytes(game_commit)), "cameraRestored": True}
             if tool == "rimworld/get_game_info":
                 return {"ticksGame": 42}
             return {"success": True, "isCompleteList": True}
@@ -172,7 +180,7 @@ def simulate(case, kind="live_game"):
             assert packet["commit"] == game_commit
             if kind == "live_game":
                 capture, = packet["evidence"]["captures"]
-                assert (Path(cwd) / capture["path"]).read_bytes() == game_commit.encode()
+                assert (Path(cwd) / capture["path"]).read_bytes() == image_bytes(game_commit)
             judged.append((sid, packet["commit"], bool(correction)))
             if case in LATER_CASES:
                 owed = later_ids if case != "later_stage_open" else passed_ids + later_ids
@@ -283,7 +291,12 @@ def simulate(case, kind="live_game"):
             assert rc == 0 and [row["verdict"] for row in seals] == ["REFUSE", "PASS"]
     if kind == "live_game":
         assert closed and all(generation == game_generation for generation in closed)
-        assert captured == ([sha] if case == "lock_changed" else [sha] + fixed)
+        # Each original scene is read for scope and for the actual packet,
+        # then its native inputs are rechecked before each model contract call.
+        expected_captures = []
+        for pin in ([sha] if case == "lock_changed" else [sha] + fixed):
+            expected_captures.extend([pin] * (2 + sum(commit == pin for _, commit, _ in judged)))
+        assert captured == expected_captures, (captured, expected_captures)
     else:
         if case == "later_stage_open":
             assert base + "blind_challenge/cycle_2" not in publications
@@ -348,6 +361,7 @@ def main():
                       {"program_look": True, "unit": "rm-card-look-x-1-abc", "at": 0})
     assert end["cause"] == "look_later stage" and "cycle did not close: offline bar B1 has no row" in end["why"], end
     print("PASS look_end names why a LATER STAGE end wrote no cycle")
+    cases = 3  # earlier reading, overlapping file hold, and later-stage exit groups
     SM.stub_built()     # the look's fixture stands for a built mod; the mod-built door's cases: selftest_mod_built.py
     try:
         for case, kind in [("pass", "live_game"), ("circle", "live_game"), ("form", "live_game"),
@@ -358,6 +372,8 @@ def main():
                            ("later_stage_open", "blind_round"), ("directsun_replay", "blind_round")]:
             simulate(case, kind)
             print("PASS", kind, case)
+            cases += 1
+        print("live judge remediation worst=0 limit=0 cases=%d" % cases)
     finally:
         shutil.rmtree(_TMP)
 

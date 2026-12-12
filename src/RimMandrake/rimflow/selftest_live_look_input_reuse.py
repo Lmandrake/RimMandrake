@@ -81,6 +81,7 @@ class Cases(unittest.TestCase):
             current=Path(t,'design/concepts/InputFixture/version/judge_looks/verdicts.jsonl')
             archived=Path(t,'design/concepts/InputFixture/version/previous/0.1.0/judge_looks/verdicts.jsonl')
             archived.parent.mkdir(parents=True);current.rename(archived)
+            with archived.open("a") as rows:rows.write("null\n")
             with patch.object(J,'_commit_json',return_value={'version':'0.2.0'}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}):
                 result=J.reusable_live_look(t,'InputFixture','b'*40,scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
                 self.assertEqual(result,original);self.assertTrue(J.valid_seal(result))
