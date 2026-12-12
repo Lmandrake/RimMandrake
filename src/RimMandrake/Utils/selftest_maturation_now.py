@@ -1493,12 +1493,42 @@ def t_stdout_modes_write_nothing():
             check("scan a published page still writes its owner view", writes.call_count == 1)
 
 
+def scan_data():
+    return {"mods": [], "others": [], "view": None, "needs": {"mandrake": [], "conductor": []},
+            "errors": [], "intake": {"count": "UNMEASURED"}, "held": {"total": 0},
+            "waiting_starts_line": "fixture waiting", "now": 1}
+
+
+def t_unread_owner_queue_stays_unmeasured():
+    M = MN()
+    now = dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc)
+    for errors in (["ledger: unreadable"], ["live reads off (--no-live)"]):
+        for questions in ([], ["Foo: question 1, Choose a colour"]):
+            d = scan_data()
+            d["errors"] = errors
+            d["needs"]["mandrake"] = questions
+            panel = M.needs_panel(d)
+            phone = M.phone_overview(d, now)
+            words = " ".join(str(op[3]) for op in phone.ops if op[0] == "t")
+            for kind, output in (("panel", panel), ("phone", words)):
+                check("scan %s unread owner queue is UNMEASURED even with %d journal questions (%s)" %
+                      (kind, len(questions), errors[0]),
+                      "Needs Mandrake (UNMEASURED)" in output and "Could not look" in output
+                      and "Nothing waits on you" not in output)
+                if questions:
+                    check("scan %s retains known journal question beside unread ledger" % kind,
+                          "Choose a colour" in output)
+    d = scan_data()
+    check("scan an empty owner list that was read stays measured", not M.his_blind(d))
+
+
 @selftest_state()
 def main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
         print("FAILED: 1")
         return 1
+    t_unread_owner_queue_stays_unmeasured()
     t_stdout_modes_write_nothing()
     t_selftest_writes_use_disposable_state()
     p1_no_model_no_network()

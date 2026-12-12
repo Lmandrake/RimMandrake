@@ -2405,9 +2405,9 @@ def phase_line(d):
 
 
 def his_blind(d):
-    """True when his list could not be read (no view, no list and a ledger error): its count is UNMEASURED, never 0."""
-    return (d.get("view") is None and not d["needs"].get("mandrake")
-            and any(str(e).startswith("ledger") for e in d.get("errors") or []))
+    """An unread ledger makes the total unknown, even when journal questions were read."""
+    return (d.get("view") is None
+            and any(str(e).startswith(("ledger", "live reads off")) for e in d.get("errors") or []))
 
 
 def needs_panel(d):
@@ -3236,9 +3236,11 @@ def phone_overview(d, now, fonts=None):
     P.rule()
     his, co = his_rows(d), conductor_short(d["needs"].get("conductor") or [], d["mods"])
     P.text("Needs Mandrake (%s)" % (UNM if his_blind(d) else len(his)), "h2", True, fill="#f0a867", gap=12)
-    for t, act, mins, _iid in his or [("Nothing waits on you.", "", "", "")]:
+    for t, act, mins, _iid in his or ([] if his_blind(d) else [("Nothing waits on you.", "", "", "")]):
         tag = ", ".join(x for x in (act, mins) if x)
         P.text(t + (" [%s]" % tag if tag else ""), "body", bullet="•", gap=12)
+    if his_blind(d):
+        P.text("Could not look: the ledger was not read.", "body", fill=ALERT, gap=12)
     if phase_line(d):
         P.text(phase_line(d), "small", fill=DIM, gap=8)
     P.text("Needs the Conductor (%d)" % len(co), "small", True, fill=DIM, gap=6)
