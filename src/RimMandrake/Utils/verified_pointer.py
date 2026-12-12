@@ -391,13 +391,14 @@ def pointer_code_paths(repo, paths, root=None):
             revs.append(rev)
     if not revs:
         return set()
+    trees = [_tree_entries(repo, rev, candidates) for rev in revs]
     held = set()
     for path in candidates:
         full = os.path.join(repo, path)
         if os.path.lexists(full) and (os.path.islink(full) or not os.path.isfile(full)):
             continue
         here = _file_blob(repo, path)
-        if any(_tree_entry(repo, rev, path)[1] == here for rev in revs):
+        if any(tree.get(path, (None, None))[1] == here for tree in trees):
             held.add(path)
     return held
 

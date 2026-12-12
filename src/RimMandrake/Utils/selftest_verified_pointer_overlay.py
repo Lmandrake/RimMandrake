@@ -466,7 +466,36 @@ def t_collect_import_refs_scopes_guards_once():
        "collect_import_refs_scopes_guards_once: only the guarded branch suppresses the reference")
 
 
+def t_pointer_code_paths_batches_tree_reads():
+    """Recovery recognizes both pointer revisions without starting Git per path."""
+    with tempfile.TemporaryDirectory(prefix="vp_pointer_batch_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        paths = [f"src/RimMandrake/rimflow/tool_{i}.py" for i in range(8)]
+        old = land({p: "value = 1\n" for p in paths}, "old pointer")
+        new = land({p: "value = 2\n" for p in paths}, "new pointer")
+        head = land({p: "value = 3\n" for p in paths}, "head")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        VP.write(new, root)
+        VP._write_json(VP._overlay_path(repo), {"pointer": old})
+        for i, p in enumerate(paths):
+            write(os.path.join(repo, p), "value = 1\n" if i < 4 else "value = 2\n")
+        absent = "src/RimMandrake/rimflow/absent.py"
+        link = "src/RimMandrake/rimflow/link.py"
+        os.symlink(os.path.join(repo, paths[0]), os.path.join(repo, link))
+        with mock.patch.object(VP, "_git", wraps=VP._git) as calls:
+            held = VP.pointer_code_paths(repo, paths + [absent, link, "README.md"], root)
+        trees = sum(c.args[1] == "ls-tree" for c in calls.call_args_list)
+        ok(held == set(paths) | {absent},
+           "pointer_code_paths_batches_tree_reads: both pointers and held absence recognized, symlink and data excluded")
+        ok(trees <= 2, f"pointer_code_paths_batches_tree_reads: ls-tree calls={trees}, expected <=2")
+        write(os.path.join(repo, paths[0]), "value = 'hand'\n")
+        ok(paths[0] not in VP.pointer_code_paths(repo, paths, root),
+           "pointer_code_paths_batches_tree_reads: hand bytes are not recognized as verified")
+
+
 def main():
+    t_pointer_code_paths_batches_tree_reads()
     t_collect_import_refs_scopes_guards_once()
     t_overlay_imports_checks_relative_init()
     t_overlay_imports_checks_dotted_modules()
