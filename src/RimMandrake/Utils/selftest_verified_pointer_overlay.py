@@ -4,6 +4,7 @@
 
 Ticket: RIMMANDRAKE_FIX_POINTER_OVERLAY_NEW_FILE_STALLS_DISPATCH_CLONE.
 """
+import ast
 import contextlib
 import io
 import json
@@ -428,7 +429,45 @@ def t_overlay_imports_checks_relative_init():
            "overlay_imports_checks_relative_init: existing package exports stay compatible")
 
 
+def t_collect_import_refs_scopes_guards_once():
+    """Nested scopes do not repeatedly walk descendants or borrow sibling hasattr guards."""
+    mod = "src/RimMandrake/rimflow/callee.py"
+    caller = "src/RimMandrake/rimflow/caller.py"
+    source = "import callee as M\n"
+    for depth in range(12):
+        source += "    " * depth + f"def f_{depth}():\n"
+    source += "    " * 12 + "return M.stable\n"
+    node_count = sum(1 for _ in ast.walk(ast.parse(source)))
+    visits = []
+    walk = ast.walk
+
+    def counted(node):
+        for child in walk(node):
+            visits.append(child)
+            yield child
+
+    with mock.patch.object(VP.ast, "walk", counted):
+        imported, refs, gone = VP._collect_import_refs(caller, source, {mod}, {"callee": [mod]}, set(), {})
+    ok(imported == {mod} and refs == [(mod, "stable", "attr")] and not gone,
+       "collect_import_refs_scopes_guards_once: nested import and attribute result preserved")
+    ok(len(visits) <= node_count,
+       f"collect_import_refs_scopes_guards_once: ast.walk visits={len(visits)}, AST nodes={node_count}")
+    source = ("import callee as M\n"
+              "def guarded():\n    if hasattr(M, 'new'):\n        return M.new()\n"
+              "def unguarded():\n    return M.new()\n")
+    _, refs, _ = VP._collect_import_refs(caller, source, {mod}, {"callee": [mod]}, set(), {})
+    ok(refs == [(mod, "new", "attr")],
+       f"collect_import_refs_scopes_guards_once: sibling access keeps its required export: {refs}")
+    source = ("import callee as M\n"
+              "if not hasattr(M, 'new'):\n    pass\nelse:\n    M.new()\n"
+              "hasattr(M, 'new')\nM.new()\n")
+    _, refs, _ = VP._collect_import_refs(caller, source, {mod}, {"callee": [mod]}, set(), {})
+    ok(refs == [(mod, "new", "attr")],
+       "collect_import_refs_scopes_guards_once: only the guarded branch suppresses the reference")
+
+
 def main():
+    t_collect_import_refs_scopes_guards_once()
     t_overlay_imports_checks_relative_init()
     t_overlay_imports_checks_dotted_modules()
     t_overlay_imports_batches_blobs()

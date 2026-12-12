@@ -689,17 +689,24 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
                 return gone, True
         return None, False
 
+    def guards_when(test, truth):
+        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not):
+            return guards_when(test.operand, not truth)
+        if isinstance(test, ast.BoolOp):
+            groups = [guards_when(value, truth) for value in test.values]
+            if (isinstance(test.op, ast.And) and truth) or (isinstance(test.op, ast.Or) and not truth):
+                return set().union(*groups)
+            return set.intersection(*groups)
+        if (truth and isinstance(test, ast.Call) and isinstance(test.func, ast.Name)
+                and test.func.id == "hasattr" and len(test.args) == 2
+                and isinstance(test.args[0], ast.Name) and isinstance(test.args[1], ast.Constant)
+                and isinstance(test.args[1].value, str)):
+            return {(test.args[0].id, test.args[1].value)}
+        return set()
+
     def walk_scope(stmts, outer_aliases, in_import_try=False, in_attr_try=False, guarded_attrs=frozenset()):
         aliases = dict(outer_aliases)
         guarded = set(guarded_attrs)
-        for n in stmts:
-            for sub in ast.walk(n):
-                if (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name)
-                        and sub.func.id == "hasattr" and len(sub.args) == 2
-                        and isinstance(sub.args[0], ast.Name)
-                        and isinstance(sub.args[1], ast.Constant)
-                        and isinstance(sub.args[1].value, str)):
-                    guarded.add((sub.args[0].id, sub.args[1].value))
 
         def scan_expr(node, cur_aliases, cur_attr_try):
             if node is None:
@@ -820,8 +827,8 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
                 walk_scope(n.finalbody, aliases, in_import_try, in_attr_try, guarded)
             elif isinstance(n, (ast.If, ast.While)):
                 scan_expr(n.test, aliases, in_attr_try)
-                walk_scope(n.body, aliases, in_import_try, in_attr_try, guarded)
-                walk_scope(n.orelse, aliases, in_import_try, in_attr_try, guarded)
+                walk_scope(n.body, aliases, in_import_try, in_attr_try, guarded | guards_when(n.test, True))
+                walk_scope(n.orelse, aliases, in_import_try, in_attr_try, guarded | guards_when(n.test, False))
             elif isinstance(n, (ast.For, ast.AsyncFor)):
                 scan_expr(n.iter, aliases, in_attr_try)
                 for sub in ast.walk(n.target):
