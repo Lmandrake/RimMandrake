@@ -10096,3 +10096,20 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py`, `design/specs/2026-11-23-list-dispatch/boundary.md` (with `polish.md`), and `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_list_remote_end_first_sight.py.json` whole beside `src/RimMandrake/rimflow/selftest_list_remote_end_first_sight.py` and `list_dispatch._runs`. Verified all 19 cited paths on `boundary.md` exist (`MISSING: []`), `boundary_check.py` covers 88 of 88 promises (`BC_RC=0`), `selftest_list_dispatch.py` passes whole (`PASS (0 fail)`, `SLD_RC=0`, isolated via `own_dir_for_run`, `RM_UNDER_SELFTEST=1`, temp dirs, and stubbed `run_host.HOSTS`), `selftest_list_remote_end_first_sight.py` passes (`2 of 2 passed`, `REMOTE_RC=0`), `rimflow.selftest_list_remote_end_first_sight.py.json` matches the `pipeline_tests.d/tests/` schema (`inputs` lists `boundary.md`; Python imports are resolved by `publish.py`), and `style_door.py` reads `RESULT: GREEN` (`STYLE_RC=0`). No broken promise, test gap, or wrong line found. Marked all three files clean at `8a268842c26` (`RESULT: 4 left of 2490 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE stage-act-lands-on-its-base (3 files)   Fri Dec 11 19:00:36 PST 2026
+- files: design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-stage-act-lands-on-its-base.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_stage_act_lands_on_its_base.py.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md` (with `polish.md`), `boundary_pages.d/2026-12-11-stage-act-lands-on-its-base.boundary.md.json`, and `pipeline_tests.d/tests/rimflow.selftest_stage_act_lands_on_its_base.py.json` whole beside `src/RimMandrake/rimflow/selftest_stage_act_lands_on_its_base.py`, `maturation_autonomy.py` (`land_base`, `LAND_BASE_MOVED`, `_OriginMoved`, `_move_and_land`), and `land.sh` (`expect_base`, `LAND_EXPECT`). Verified all cited symbols exist, `boundary_check.py` covers 4 of 4 promises (`BC_RC=0`), `selftest_stage_act_lands_on_its_base.py` passes (`6 of 6 passed`, `ST_RC=0`, including rewind and push-race checks on isolated temp git repos), both JSON registrations match their schemas (`boundary_pages.d` and `pipeline_tests.d/tests/`), and `style_door.py` reads `RESULT: GREEN` (`STYLE_RC=0`). No broken promise, test gap, or wrong line found. Marked all three files clean at `88f585a895a`.
+- landed: main (3 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE check-tree-owner (1 file)   Fri Dec 11 19:00:36 PST 2026
+- files: design/specs/2026-11-27-check-tree-owner/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-27-check-tree-owner/boundary.md` (with `polish.md`) whole beside `src/RimMandrake/Utils/selftest_own_dirs.py` (`own_dir`, `own_dir_for_run`, `owner_alive`, `os.getpid() == ident["pid"]`) and `src/RimMandrake/Utils/selftest_check_tree_owner.py`. Verified `boundary_check.py` covers 8 of 8 promises (`CTO_BC_RC=0`), `selftest_check_tree_owner.py` passes whole (`PASS 0`, `CTO_ST_RC=0`, including `t_a_forked_child_leaves_its_parents_tree`), and `style_door.py` reads `RESULT: GREEN` (`CTO_STYLE_RC=0`). No broken promise, test gap, or wrong line found. Marked clean at `88f585a895a` (`RESULT: 1 left of 2490 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
