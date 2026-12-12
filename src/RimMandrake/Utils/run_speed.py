@@ -296,7 +296,7 @@ def tell(text, now=None, log_path=None, runner=subprocess.run):
     except (OSError, subprocess.SubprocessError) as e:
         return False, "NOT TOLD: ssh to %s failed: %s" % (ARCHMAGI, e)
     if r.returncode:
-        return False, "NOT TOLD: ssh to %s exit %d: %s" % (ARCHMAGI, r.returncode, (r.stderr or "").strip()[:200])
+        return False, "NOT TOLD: ssh to %s exit %d: %s" % (ARCHMAGI, r.returncode, (r.stderr or "").strip()[:200])  # cut-ok: a display cut of ssh's own message in one line
     return True, "%s:%s" % (ARCHMAGI, D.REAL_LOG)
 
 
