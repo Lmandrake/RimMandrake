@@ -146,6 +146,46 @@ def protected_reset_rehashes_no_file_scenario(td):
     check("far.txt" not in seen, "a sync with a protected path reads no file the move leaves alone: %r" % seen)
 
 
+def scan_repo(td, name):
+    repo = str(Path(td, name))
+    git(td, "init", "-q", "-b", "main", repo)
+    git(repo, "config", "user.name", "test")
+    git(repo, "config", "user.email", "test@example.invalid")
+    write(repo, "seed", "seed\n")
+    git(repo, "add", "seed")
+    git(repo, "commit", "-qm", "seed")
+    return repo
+
+
+def plan_untracked_shared_decision(td):
+    repo = scan_repo(td, "scan-untracked")
+    write(repo, ".gitignore", "ignored\n")
+    git(repo, "add", ".gitignore")
+    git(repo, "commit", "-qm", "ignore")
+    head = git(repo, "rev-parse", "HEAD")
+    write(repo, "ignored", "upstream\n")
+    write(repo, "collision", "upstream\n")
+    git(repo, "add", "-f", "ignored", "collision")
+    git(repo, "commit", "-qm", "added")
+    target = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", target)
+    git(repo, "reset", "--keep", head)
+    write(repo, "ignored", "local ignored bytes\n")
+    try:
+        p = S.plan(S.Git(repo))
+        check(p["move"] == [], "plan ignores an ignored upstream-added collision")
+    except S.Refused as e:
+        check(False, "plan ignores an ignored upstream-added collision: " + str(e))
+    Path(repo, "collision").mkdir()
+    Path(repo, "collision/link").symlink_to("missing")
+    try:
+        S.plan(S.Git(repo))
+    except S.UntrackedConflict as e:
+        check(e.paths == ["collision/link"], "plan refuses an unhashable directory child")
+    else:
+        check(False, "plan refuses an unhashable directory child")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -440,6 +480,7 @@ def main() -> int:
         one_sync_at_a_time_scenario(seat)
         landed_twin_scenario(td)
         protected_reset_rehashes_no_file_scenario(td)
+        plan_untracked_shared_decision(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

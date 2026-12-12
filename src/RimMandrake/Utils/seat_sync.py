@@ -1098,17 +1098,10 @@ def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
                           + ". Publish or move aside YOUR edit to those paths, then sync")
         p["merge"] = [d for d in bad]
     # 4. untracked files where upstream adds a file
-    added = set(g.lines("diff", "--name-only", "-z", "--no-renames", "--diff-filter=A", head, up)) - set(protected)
-    al, untracked = sorted(added), set()
-    for i in range(0, len(al), 500):    # chunked like blobs(): a big landing would overflow one argv (E2BIG)
-        untracked.update(g.lines("ls-files", "-z", "--others", "--", *al[i:i + 500]))
-    if untracked:
-        ul = sorted(untracked)
-        ub, wt = g.blobs(up, ul), g.wt_hashes(ul)
-        bad = [u for u in ul if ub.get(u) != wt.get(u)]
-        if bad:
-            raise UntrackedConflict(bad)
-        p["move"] = ul
+    same, other = untracked_added(g, head, up, [*p["keep"], *protected])
+    if other:
+        raise UntrackedConflict(other)
+    p["move"] = same
     return p
 
 
