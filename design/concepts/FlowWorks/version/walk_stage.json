@@ -1,7 +1,7 @@
 {
   "mod": "FlowWorks",
   "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
-  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261212_043152",
+  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261212_064044",
   "rebuild": {
     "steps": [
       {
