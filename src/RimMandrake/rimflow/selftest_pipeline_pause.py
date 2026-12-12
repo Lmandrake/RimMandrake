@@ -424,12 +424,13 @@ def main():
         _t.tzset()
         import selftest_dispatcher as SD
 
-        def drive(now_):
+        def drive(now_, resume=None):
             role = SD.operations(chain_stages=True)
             o = SD.robs(SD.ops_status(now_))
             o["stage_concepts"] = lambda: []
             acts_ = []
-            RL.decide_roles({"roles": [role]}, {"roles": {}}, o, now_, lambda **k: acts_.append(k), set(), None)
+            roles = {role["name"]: {"resume": resume}} if resume else {}
+            RL.decide_roles({"roles": [role]}, {"roles": roles}, o, now_, lambda **k: acts_.append(k), set(), None)
             return [a for a in acts_ if a.get("do") == "role_launch"], acts_
         fresh()
         t730 = SD.at_local("07:30")
@@ -439,6 +440,17 @@ def main():
         la, aa = drive(t730)
         ok(la == [] and any(a.get("do") == "role_hold" and "slot test" in str(a.get("why")) for a in aa),
            "decide_roles under pause: the slot does not launch, a role_hold note says why")
+
+        fresh()
+        resume = {"unit": "rm-role-operations-cut-off", "session": "fixture-resume", "at": t730 - 60,
+                  "due": t730, "error": "account limit", "n": 1}
+        la, _ = drive(t730, resume)
+        ok(len(la) == 1 and la[0].get("resume") == resume["session"],
+           "decide_roles launches a chain_stages role's due resume unpaused")
+        PP.pause(None, "resume test", "TEST", now=t730 - 60)
+        la, aa = drive(t730, resume)
+        ok(la == [] and any(a.get("do") == "role_hold" and "resume test" in str(a.get("why")) for a in aa),
+           "decide_roles under pause: the resume does not launch, a role_hold note says why")
     finally:
         for n, f in saved.items():
             setattr(MD, n, f)

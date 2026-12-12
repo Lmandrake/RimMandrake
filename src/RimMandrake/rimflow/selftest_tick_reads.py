@@ -310,8 +310,9 @@ def t_ledger_questions_from_one_index():
             in_scope(lambda: [answers(root, [A, B, C, D, E]) for _ in range(3)])
         finally:
             builtins.open = real_open
-        shard = os.path.join(root, "infrastructure", "state", "ledger", "events", "BENCH.jsonl")
-        check(opened.count(shard) == 1, "a scope with 33 questions opens a shard once (%d)" % opened.count(shard))
+        for shard in LI.shard_files(root):
+            check(opened.count(shard) == 1, "a scope with 33 questions opens %s once (%d)" %
+                  (os.path.basename(shard), opened.count(shard)))
         del rr
 
 
