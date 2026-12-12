@@ -63,6 +63,11 @@ and per change; the finalizer of Patch_Fire_TickInterval made void): rows ash_he
 bar_ash_recovery, perf_quiet_map and save_rebuild updated; edge_source_ids, settings_off, save_fields, ash_fall and
 bar_each_effect_once read, unchanged (the finalizer still clears Ticking; TickAsh still clears ash with the switch off; no
 saved field changed).
+Read again 2026-12-12 (a run that did not write the code) against 0a4aeae04d..cb177ab540 (the ash mound's picture
+redrawn in the drift's grey, a flatter heap with a wide powdery foot, and its draw size 1.1 to 1.5 cells in
+Defs/ThingDefs/RM_Ignition_AshMound.xml; make_ash_mound_texture.py and two selftests changed): row ash_mound_recover read,
+unchanged (the mound still stands on the cache's cell at the Zone layer, Ethereal, and marks the buried stack); no code,
+saved field or setting changed.
 - `UNREAD` rows are looks and live readings; the live plan (`live_plan.md`) and the early-look save decide them.
 - `partial` rows that remain name art (its own class of work, `CLAUDE.md` §Art), a cost that the live pass measures first,
   or tenant-mod handoffs owed in those mods' next versions.
