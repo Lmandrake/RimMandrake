@@ -110,7 +110,7 @@ def t_a_lane_launch_of_a_direct_line_gets_the_short_brief():
 
 # ---- the launch ---------------------------------------------------------------------------------------------------
 
-def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None):
+def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, load=None):
     """-> (rc, printed, opener calls, launch calls)."""
     calls, launched = [], []
 
@@ -125,8 +125,9 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None):
         launched.append((a, k))
         return 0, "DETACHED stub"
     saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after,
-             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER)
-    DH.LOAD_READER = (lambda: {"cores": 16, "load1": 0.0, "load5": 0.0})   # the machine's load is no fixture
+             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX)
+    DH.LOAD_READER = load or (lambda: {"cores": 16, "load1": 0.0, "load5": 0.0})   # the machine's load is no fixture
+    DH.HAND_ROUTER_FX = router if router is not None else {"router_binds": False}
     DH.DIRECT_OPENER, DH.DIRECT_KNOWN = opener, (lambda: set(known))
     DH.launch = DH.OWN_LAUNCH = stub_launch
     DH.prose_before = (lambda b, i: (None, prose or ""))
@@ -139,7 +140,7 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None):
             rc = DH.main(argv)
     finally:
         (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after, ru,
-         DH.LOAD_READER) = saved
+         DH.LOAD_READER, DH.HAND_ROUTER_FX) = saved
         os.environ.pop("RM_ROLE_UNIT", None)
         if ru is not None:
             os.environ["RM_ROLE_UNIT"] = ru
@@ -190,6 +191,29 @@ def t_a_failed_open_starts_nothing():
     check(rc == 1 and not launched and "could not be opened" in out, "an open that failed starts no run", (rc, out[-200:]))
     rc, out, calls, launched = _main(BASE + ["--direct", "   "])
     check(rc == 2 and not calls and not launched, "an empty line asks for the line or an item", rc)
+
+
+def t_a_refused_launch_writes_no_mark():
+    """A Conductor-window --direct launch that the router, the machine's load line or a missing cap refuses writes no
+    ledger event: the line opens (or the ticket is marked mine) only after every refusal has passed. 2026-12-12: fifteen
+    refused hand launches each published a `direct mark ... mine` (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN)."""
+    shut = {"router_binds": True,
+            "router_route": lambda req: {"provider": None, "why": "pinned machine Archmagi is closed: over its line"}}
+    rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], router=shut)
+    check(rc == 2 and not calls and not launched and "pinned machine" in out,
+          "a router refusal writes no line and starts nothing", (rc, calls, out[-200:]))
+    rc, out, calls, launched = _main(BASE + ["--direct", "take it", "--item", TICKET_ID], known={TICKET_ID}, router=shut)
+    check(rc == 2 and not calls and not launched, "a router refusal marks no filed ticket mine", (rc, calls))
+    heavy = (lambda: {"cores": 2, "load1": 90.0, "load5": 90.0, "load15": 90.0})
+    rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], load=heavy)
+    check(rc == 2 and not calls and not launched, "a load-line hold writes no line", (rc, calls, out[-200:]))
+    nocap = [a for a in BASE if a not in ("--budget-usd", "5")]
+    rc, out, calls, launched = _main(nocap + ["--direct", "fix the smoke sign"])
+    check(rc == 2 and not calls and not launched, "a launch with no spend cap writes no line", (rc, calls))
+    rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign", "--despite-load", "the troubleshooter"],
+                                     load=heavy)
+    check(rc == 0 and len(calls) == 1 and launched, "--despite-load passes the hold: the line opens once and starts",
+          (rc, calls, out[-200:]))
 
 
 # ---- the end ------------------------------------------------------------------------------------------------------
@@ -266,6 +290,7 @@ def main():
         t_a_worker_never_launches_it_opens_an_open_line,
         t_the_wording_check_prints_notes_only_on_a_direct_line,
         t_a_failed_open_starts_nothing,
+        t_a_refused_launch_writes_no_mark,
         t_a_direct_run_ends_with_no_relaunch_and_wakes_the_conductor,
         t_a_direct_line_closed_by_its_own_run_still_wakes,
     )   # named in main(), so boundary_check.py ties each promise of the page to its test

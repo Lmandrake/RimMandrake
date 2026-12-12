@@ -1317,6 +1317,24 @@ def _model_provider(model):
     return None
 
 
+def _pass_load_line(snapshot):
+    """-> (snapshot, [machine]) with each Claude machine that stands closed for its measured load line alone opened: the
+    Conductor's hand launch with --despite-load passes the router's load line as --despite-off passes a control off
+    (detached_helper.hand_load_hold keeps WHY and the reading, and writes the ledger note). A disk floor, an unreadable
+    load and a class start line under the machine's line (waiting_starts.lowered) still close the machine. Pure.
+    2026-12-12: fifteen --despite-load launches were refused here before the flag was read
+    (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN)."""
+    machines, passed = {}, []
+    for name, host in snapshot["machines"].items():
+        h = dict(host)
+        if (name in (ARCH, STEVE) and h.get("load_open") is False and h.get("disk_open") is not False
+                and number(h.get("load")) and number(h.get("load_line")) and h["load"] >= h["load_line"]):
+            h.update(load_open=True, load_why=None)
+            passed.append(name)
+        machines[name] = h
+    return dict(snapshot, machines=machines), passed
+
+
 def _route_offer(offer, snapshot, marks=None, reservations=None):
     """Route one offer (single ticket, merged bundle, or step-3 start) against one observed snapshot."""
     import effort as EF
@@ -1337,6 +1355,9 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                 h.update(load_open=False, gemini_load_open=False, gemini_why=h.get("disk_why") or "disk floor")
             guarded[name] = h
         snapshot = dict(snapshot, machines=guarded)
+    passed_load = []
+    if offer.get("despite_load"):
+        snapshot, passed_load = _pass_load_line(snapshot)
     machines, accounts = snapshot["machines"], snapshot["accounts"]
     codex = accounts.get("codex") or {}
     codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
@@ -1751,6 +1772,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
     if is_blind and route.get("session") in maker_sessions:
         route.update(machine=None, provider=None, account=None, model=None, effort=None, session=None)
         why = "blind boundary: judge route cannot reuse a maker session"
+    if route.get("provider") and route.get("machine") in passed_load:
+        why = f"{why}; --despite-load passed {route['machine']}'s load line: {offer['despite_load']}"
     return dict(route, why=why)
 
 

@@ -723,6 +723,50 @@ def t_fresh_reader_routes_its_prepared_codex_reader():
     fresh_reader_routes_its_prepared_codex_reader()
 
 
+def t_despite_load_passes_the_load_line_only():
+    """despite_load_passes_the_load_line: the Conductor's --despite-load passes a measured machine load line in the
+    router as --despite-off passes a control off; never a disk floor, never an unreadable load, never a program's launch.
+    2026-12-12: fifteen hand launches with --despite-load were refused 'pinned machine Archmagi is closed: ... at or
+    over the machine's line' before hand_load_hold read the flag (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN)."""
+    def over(**kw):
+        snap = _snapshot(arch_load_open=False)
+        snap["machines"][ARCH].update(load=30.0, load_line=24.0,
+                                      load_why="load 30 is at or over the machine's line of 24", **kw)
+        return snap
+
+    def route(snap, despite=None):
+        req = {"item": "RIMMANDRAKE_HAND_DESPITE_LOAD", "kind": "hand_launch", "model": "opus", "keep_model": True,
+               "pins": {"machine": ARCH}}
+        if despite:
+            req["despite_load"] = despite
+        return R.route_start(req, snapshot=snap, binds=True, holds=lambda _m: None, stops=lambda _s: None)
+
+    held = route(over())
+    assert held["provider"] is None and "pinned machine" in held["why"], held
+    passed = route(over(), despite="the Conductor's troubleshooter")
+    assert passed["provider"] == "Claude" and passed["machine"] == ARCH, passed
+    assert "despite-load" in passed["why"], passed
+    disk = route(over(disk_open=False, disk_why="disk floor"), despite="x")
+    assert disk["provider"] is None and "disk floor" in disk["why"], disk
+    blind = _snapshot(arch_load_open=None)
+    blind["machines"][ARCH].update(load=None, load_line=24.0)
+    unread = route(blind, despite="x")
+    assert unread["provider"] is None, unread
+
+    seen = []
+
+    def capture(req):
+        seen.append(req)
+        return {"provider": None, "why": "stand-in"}
+    for by_program, want in ((None, "the Conductor's troubleshooter"), ("list_dispatch", None)):
+        args = SimpleNamespace(item="RIMMANDRAKE_HAND_DESPITE_LOAD", model="opus", effort=None, host="archmagi",
+                               resume=None, despite_off=None, ordered_fix=None, by_program=by_program,
+                               despite_load="the Conductor's troubleshooter")
+        DH.route_hand_launch(args, {}, model_stated=True,
+                             router_fx={"router_binds": lambda: True, "router_route": capture})
+        assert seen[-1].get("despite_load") == want, (by_program, seen[-1])
+
+
 def main():
     tests = [
         t_mod_version_run_asks_the_router_once,
@@ -737,6 +781,7 @@ def main():
         t_ordered_fix_passes_a_pipe_off_never_his_hold,
         t_fast_add_forwards_the_worker_route_once,
         t_fresh_reader_routes_its_prepared_codex_reader,
+        t_despite_load_passes_the_load_line_only,
     ]
     failed = 0
     for fn in tests:

@@ -35,6 +35,9 @@ A helper works only the direct line it was launched on; it never takes or opens 
   fault is printed as a note. An ordinary brief with the same fault is returned as before (rc 5).
 - **a-failed-open-starts-nothing.** When the line could not be opened, no run starts (rc 1). An empty line asks for the
   line or an item (rc 2).
+- **a-refused-launch-writes-no-mark.** From the Conductor's window the line opens `mine` (or a filed ticket is marked
+  `mine`) only after every refusal of the launch has passed: the holds, the offs, the router, the machine's load line
+  and the spend cap. A refused launch writes no ledger event. `selftest_direct_launch.py::t_a_refused_launch_writes_no_mark`.
 - **a-direct-run-ends-with-no-relaunch-and-wakes-the-conductor.** The end of a direct run plans no continuation and
   files no remainder, also when the run failed. When the line is still open, the end says what the run was still doing
   and the one `rimflow direct close` that is owed, and it wakes the Conductor with that line.

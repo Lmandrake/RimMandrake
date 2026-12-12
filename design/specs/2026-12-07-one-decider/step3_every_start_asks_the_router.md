@@ -99,6 +99,11 @@ Tests: `src/RimMandrake/rimflow/selftest_step_three.py`, `src/RimMandrake/rimflo
 - **pin_is_never_moved.** A start pinned to a game (such as `ArchSmall`), a machine, or a session keeps that exact pin.
   If the pinned game or machine is busy, held, stopped or closed, the start waits with that reason.
   The router never moves the start to another game (such as `ArchBig`) or another machine.
+- **despite_load_passes_the_load_line_only.** A hand launch that gives `--despite-load WHY` (not a program's launch)
+  sends `despite_load` to the router, and the router opens a Claude machine that stands closed for its measured load
+  line alone, as `despite_off` passes a control off; the route's reason names the pass. A disk floor, an unreadable
+  load and a class start line under the machine's line still close it. `hand_load_hold` keeps WHY and the reading and
+  writes the ledger note. `selftest_step_three.py::t_despite_load_passes_the_load_line_only`.
 - **mod_run_climb_is_effort_only.** When a check fails on a mod version run, `climb_mod_version_run` raises effort
   one step on the same model (`effort.effort_next`). The version run continues; no fresh run starts. Once at top effort, it hands off to
   the Conductor instead of starting a fresh run on another provider or model.

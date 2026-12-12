@@ -4674,6 +4674,8 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
         "despite_off": getattr(args, "despite_off", None),
         "ordered_fix": getattr(args, "ordered_fix", None),
     }
+    if (getattr(args, "despite_load", None) or "").strip() and not getattr(args, "by_program", None):
+        req["despite_load"] = args.despite_load.strip()     # the hand launch's pass of the load line (hand_load_hold)
     if stated_model:
         req["model"] = stated_model
     if getattr(args, "effort", None):
@@ -4808,17 +4810,36 @@ def main(argv=None):
             except EF.UnderFloor as e:
                 print("REFUSED: --effort %s: %s" % (args.effort, e))
                 return 2
-        direct_extra = {}
+        direct_extra, open_later = {}, False
         if args.direct is not None or not args.item:
             if not (args.direct or "").strip():
                 print("launch: give --item <ID>, or --direct \"<the job in one line>\"")
                 return 2
-            rc_d, text_d, iid = open_direct(args)
-            print(text_d)
-            if rc_d is not None:        # the line could not be opened, or it is open for the lane: nothing starts here
-                return rc_d
-            args.item = iid
+            import principal
+            if principal.conductor_window(seat=args.seat)[0]:
+                # the Conductor's line opens (or his ticket is marked mine) only once every refusal below has passed: a
+                # refused launch writes nothing (2026-12-12: fifteen refused launches each published a mark)
+                open_later = True
+            else:
+                rc_d, text_d, iid = open_direct(args)
+                print(text_d)
+                if rc_d is not None:    # the line could not be opened, or it is open for the lane: nothing starts here
+                    return rc_d
+                args.item = iid
             direct_extra = {"direct": args.direct.strip()}
+
+        def open_now():
+            """-> None when the line is open (args.item names it), else the rc to return. Nothing is written before."""
+            nonlocal open_later
+            if not open_later:
+                return None
+            open_later = False
+            rc_o, text_o, iid_o = open_direct(args)
+            print(text_o)
+            if rc_o is not None:
+                return rc_o
+            args.item = iid_o
+            return None
         import start_check as SC
         once = _read_once(PARK_READER or SC.read_items)
         order_held, order_note = order_hold(args, env, reader=once)
@@ -4869,6 +4890,9 @@ def main(argv=None):
                 # the router decided here, where it can read every machine's facts; the host's launcher must not ask
                 # again (SteveDesktop cannot read them: every Claude start placed there was refused, 2026-12-08)
                 env["RM_ROUTER_DECIDED"] = "1"
+            rc_o = open_now()
+            if rc_o is not None:
+                return rc_o
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""
         if budget is None and args.resume:
@@ -4887,6 +4911,8 @@ def main(argv=None):
             rc, text = 2, "REFUSED: --budget-usd %g is negative (0 = no cap)" % budget
         elif held:
             rc, text = 2, held
+        elif (rc_open := open_now()) is not None:
+            rc, text = rc_open, "nothing starts: the direct line is not open"
         else:
             extra = {"continue_on_cap": args.continue_on_cap} if args.continue_on_cap > 0 else {}
             extra.update(direct_extra)
