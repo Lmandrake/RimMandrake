@@ -243,9 +243,9 @@ namespace RimMandrake.Ignition
         {
             float dx = head.x - tail.x, dz = head.z - tail.z;
             float len = Mathf.Sqrt(dx * dx + dz * dz);
+            float length = Mathf.Max(len, minLength);
             if (len < 0.001f) { dx = 0f; dz = 1f; len = 1f; }
             float angle = Mathf.Atan2(-dz, dx) * Mathf.Rad2Deg;
-            float length = Mathf.Max(len, minLength);
             Vector3 centre = head - new Vector3(dx / len, 0f, dz / len) * (length * 0.5f);
             centre.y = alt;
             into.Add(Matrix4x4.TRS(centre, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(length, 1f, width)));

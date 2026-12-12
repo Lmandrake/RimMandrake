@@ -56,8 +56,8 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(lightning.ToLowerInvariant().Contains("lightning"), $"lightning text: {lightning}");
                 TestRunner.AssertTrue(blast.ToLowerInvariant().Contains("blast"), $"blast text: {blast}");
                 TestRunner.AssertTrue(order.ToLowerInvariant().Contains("order") && order.Contains("Ada"), $"order text: {order}");
-                TestRunner.AssertTrue(creature.Contains("Boomrat"), $"creature text: {creature}");
-                TestRunner.AssertTrue(device.Contains("FuelPost"), $"device text: {device}");
+                TestRunner.AssertTrue(creature.Contains("Lit by creature: Boomrat."), $"creature text: {creature}");
+                TestRunner.AssertTrue(device.Contains("Lit by device: FuelPost."), $"device text: {device}");
                 TestRunner.AssertTrue(unknown.ToLowerInvariant().Contains("unknown"), $"unknown text: {unknown}");
 
                 var unique = new HashSet<string> { lightning, blast, order, creature, device, unknown };

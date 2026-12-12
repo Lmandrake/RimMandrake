@@ -151,13 +151,18 @@ namespace RimMandrake.Ignition
                 RM_FireIncident inc = due[i];
                 IntVec3 cell = IV(inc.Origin);
                 if (!cell.InBounds(map)) continue;
-                if (cell.GetFirstThing(map, FireStartMarkDef) != null) continue;
+                string actor = ActorLabel(inc.Actor);
+                if (cell.GetFirstThing(map, FireStartMarkDef) is Thing_RM_FireStartMark existing)
+                {
+                    existing.Initialize(inc.Cause, actor, inc.StartTick, t, inc.BurnedCells);
+                    continue;
+                }
                 var mark = (Thing_RM_FireStartMark)ThingMaker.MakeThing(FireStartMarkDef);
-                mark.Initialize(inc.Cause, ActorLabel(inc.Actor), inc.StartTick, t, inc.BurnedCells);
+                mark.Initialize(inc.Cause, actor, inc.StartTick, t, inc.BurnedCells);
                 GenSpawn.Spawn(mark, cell, map);
                 fireStartMarksPlaced++;
             }
-            if (t % 2500 == 0) burnRecord.Prune(t);
+            if (t % 2500 == 0) burnRecord.Prune(t, fireEdge?.Fires.Keys);
         }
 
         private void ExposeBurnRecord()

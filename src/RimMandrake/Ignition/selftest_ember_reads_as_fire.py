@@ -32,6 +32,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from selftest_fire_start_mark_visible import read_png_rgba  # noqa: E402
 
+from selftest_game_methods import method, run  # noqa: E402
+
 FAILS: list[str] = []
 PICTURES = ("RM_EmberHead", "RM_EmberStreak", "RM_EmberSmoke")
 VISIBLE = 40   # alpha above which a pixel counts as seen
@@ -67,6 +69,77 @@ def check_source(mod: str) -> None:
           "streamer: a tail and a smoke streamer are drawn apart from the head")
 
 
+STREAK_PROBE = r"""
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+
+var north = Draw.Streak(Vector3.Zero, new Vector3(0f, 0f, 2f));
+AssertNear(new Vector3(0f, 0f, 2f), north.Point(0.5f), "bright end at head");
+AssertNear(Vector3.Zero, north.Point(-0.5f), "dim end behind head");
+var launch = Draw.Streak(Vector3.Zero, Vector3.Zero);
+AssertNear(new Vector3(0f, 0f, -0.55f), launch.Point(-0.5f), "tail at launch");
+
+static void AssertNear(Vector3 expected, Vector3 actual, string reading)
+{
+    if (Vector3.Distance(expected, actual) > 0.0001f)
+        throw new Exception($"{reading}: expected {expected}, got {actual}");
+}
+
+static class Draw
+{
+    public static Matrix4x4 Streak(Vector3 tail, Vector3 head)
+    {
+        var matrices = new List<Matrix4x4>();
+        AddStreak(matrices, new V(tail), new V(head), 0.26f, 0.55f, 0f);
+        return matrices[0];
+    }
+    ADD_STREAK
+}
+
+struct V
+{
+    internal Vector3 value;
+    public V(Vector3 value) { this.value = value; }
+    public V(float x, float y, float z) : this(new Vector3(x, y, z)) { }
+    public float x => value.X;
+    public float z => value.Z;
+    public float y { set => this.value.Y = value; }
+    public static V operator -(V a, V b) => new V(a.value - b.value);
+    public static V operator *(V a, float scale) => new V(a.value * scale);
+    public static V up => new V(Vector3.UnitY);
+}
+
+record struct Matrix4x4(V Centre, System.Numerics.Quaternion Rotation, V Scale)
+{
+    public static Matrix4x4 TRS(V centre, System.Numerics.Quaternion rotation, V scale) =>
+        new Matrix4x4(centre, rotation, scale);
+    public Vector3 Point(float x) => Centre.value + Vector3.Transform(Vector3.UnitX * x * Scale.x, Rotation);
+}
+
+static class Quaternion
+{
+    public static System.Numerics.Quaternion identity => System.Numerics.Quaternion.Identity;
+    public static System.Numerics.Quaternion AngleAxis(float degrees, V axis) =>
+        System.Numerics.Quaternion.CreateFromAxisAngle(axis.value, degrees * MathF.PI / 180f);
+}
+
+static class Mathf
+{
+    public const float Rad2Deg = 180f / MathF.PI;
+    public static float Atan2(float y, float x) => MathF.Atan2(y, x);
+    public static float Max(float a, float b) => MathF.Max(a, b);
+    public static float Sqrt(float x) => MathF.Sqrt(x);
+}
+"""
+
+
+def check_streak(mod):
+    source = method(draw_source(mod), "private static void AddStreak(")
+    probe = STREAK_PROBE.replace("ADD_STREAK", source.replace("Vector3", "V"))
+    check(run(probe), "streamer: launch length and northbound streak endpoints")
+
+
 def check_pictures(mod: str) -> None:
     for n in PICTURES:
         px = pixels(mod, n)
@@ -100,6 +173,7 @@ def main() -> int:
     a = ap.parse_args()
     mod = os.path.join(os.path.abspath(a.root), "src", "RimMandrake", "Ignition")
     check_source(mod)
+    check_streak(mod)
     check_pictures(mod)
     print("%s: %d check(s) failed" % ("RED" if FAILS else "GREEN", len(FAILS)))
     return 1 if FAILS else 0

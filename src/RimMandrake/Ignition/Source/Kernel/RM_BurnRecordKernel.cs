@@ -109,8 +109,18 @@ namespace RimMandrake.Ignition
 
         /// <summary>Expire quiet incidents from _cellToIncident and drop finished old incidents so repeat fires on
         /// regrown cells start fresh and save files stay bounded.</summary>
-        public void Prune(int nowTick)
+        public void Prune(int nowTick, IEnumerable<Cell2> liveCells = null)
         {
+            // A front can remain alight without spreading for longer than the quiet period.
+            if (liveCells != null)
+            {
+                foreach (Cell2 cell in liveCells)
+                {
+                    if (TryGetIncidentAt(cell, out RM_FireIncident inc))
+                        inc.LastActiveTick = Math.Max(inc.LastActiveTick, nowTick);
+                }
+            }
+
             var expiredCells = new List<Cell2>();
             foreach (KeyValuePair<Cell2, int> kv in _cellToIncident)
             {
@@ -125,9 +135,9 @@ namespace RimMandrake.Ignition
             var expiredIncidents = new List<int>();
             foreach (RM_FireIncident inc in _incidents.Values)
             {
-                bool quietUnmarked = !inc.MarkPlaced && nowTick - inc.LastActiveTick >= IncidentQuietTicks;
-                bool fadedMarked = inc.MarkFaded || (inc.MarkPlaced && nowTick - inc.MarkPlacedTick >= MarkFadeTicks);
-                if (quietUnmarked || fadedMarked) expiredIncidents.Add(inc.Id);
+                bool quiet = nowTick - inc.LastActiveTick >= IncidentQuietTicks;
+                bool faded = inc.MarkFaded || nowTick - inc.MarkPlacedTick >= MarkFadeTicks;
+                if (quiet && (!inc.MarkPlaced || faded)) expiredIncidents.Add(inc.Id);
             }
             for (int i = 0; i < expiredIncidents.Count; i++) _incidents.Remove(expiredIncidents[i]);
         }
