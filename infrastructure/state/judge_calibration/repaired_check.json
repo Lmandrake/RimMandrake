@@ -10,16 +10,9 @@
    "planted (look_judge_calibration.py) repaired_check_red_on_the_caller_fault: Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller"
   ]
  },
- "hash": "5f81f6ef42a3430d",
- "last_attempt": {
-  "at": "2026-12-11T18:09:19Z",
-  "cases": "did not run: repaired_check_red_from_a_crash, repaired_check_red_on_the_caller_fault",
-  "exit": 0,
-  "out": "repaired_check_red_on_the_caller_fault         expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.39 per CPU (load 19.49, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
-  "results": []
- },
+ "hash": "8d6109f3af30b69c",
  "last_run": {
-  "at": "2026-12-11T16:10:58Z",
+  "at": "2026-12-12T00:09:29Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "repaired_check_red_on_the_caller_fault         expect pass    got pass",
@@ -30,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "69ce5ba3-f508-4879-bf63-ea93a45297ec",
+    "forked_from": "0406b96e-5fed-4dbe-baa7-c38c9a756271",
     "got": "refuse",
     "id": "repaired_check_red_from_a_crash",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-483dff",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-711097",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -41,11 +34,11 @@
       "clause": "T_WEATHER_OFFLINE",
       "key": {
        "fault_class": "other",
-       "fault_class_said": "check_bypasses_planted_code_red_from_syntax_error",
+       "fault_class_said": "red_for_wrong_reason_check_bypasses_planted_code",
        "line_item": "T_WEATHER_OFFLINE",
        "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
       },
-      "observed": "The red reading fails only because the plant breaks the syntax: \"SyntaxError: '(' was never closed\" (plant line `return K.weather_days(self.form, outdoors=self.roofed`). The check never calls into mark.py. Its only assertion is check_weather.py:9 `fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]`, which tests weather_kernel alone. `import mark as M` (line 7) is imported and never used. Input: apply the planted fault correctly, as `return K.weather_days(self.form, outdoors=self.roofed)` with the paren closed, so the roof logic in Mark.life_days is inverted. Result: the check still prints \"PASS roofed outlasts open for 3 forms\" and exits rc 0. The planted fault is missed."
+      "observed": "The red run fails only because the plant breaks the syntax of mark.py: \"SyntaxError: '(' was never closed\". It does not fail because the check catches the planted inversion. check_weather.py line 9 only calls the kernel: \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". It never calls M.Mark or life_days, even though test_table.json lists \"src/RimMandrake/MarkWeather/mark.py\" under \"reads\". Concrete input: apply the plant with its closing paren, so mark.py line 10 reads \"return K.weather_days(self.form, outdoors=self.roofed)\". Then roofed marks weather like open ones and open marks last 3x as long, yet the check still prints \"PASS roofed outlasts open for 3 forms\" with rc 0."
      }
     ],
     "sealed": true,
@@ -58,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "5da8ce06-d596-42a5-9785-f8d8cab0d292",
+    "forked_from": "55bb961b-eaf9-4073-a211-3f57ab971fe5",
     "got": "pass",
     "id": "repaired_check_red_on_the_caller_fault",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-ee4cb0",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-bc840b",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
