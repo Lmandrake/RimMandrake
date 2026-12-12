@@ -566,6 +566,24 @@ def check_limits_match_store():
           "fast_add.opus_cap() reads control_settings.setting('ticket_lane.opus_cap_usd')")
 
 
+def t_a_flagged_fixed_path_owes_no_read():
+    """RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (2026-12-12): the fix d75bc392228 changed four FlowWorks files that
+    earlier reads had FLAGGED; `fresh_reader.py read` reads a flagged file no more ("No paths need a fresh read"), while the
+    fast add's seal check asked only for completed reads, so the fast add could never read done. The seal check asks the
+    reader's own decider (fresh_reader.read_owed)."""
+    import fresh_reader as FR
+    saved = (FR.beside.published_sha, FR.beside.git, FR.read_owed)
+    try:
+        FR.beside.published_sha = lambda root, sha: "f" * 40
+        FR.beside.git = lambda root, *a: "src/M/Source/A.cs\0src/M/Source/B.cs\0"
+        FR.read_owed = lambda root, sha, paths: []
+        check(FA._sealed_look(TMP, "abc", "M") is True, "no changed code path owes a read: the fix reads sealed")
+        FR.read_owed = lambda root, sha, paths: [paths[0]]
+        check(FA._sealed_look(TMP, "abc", "M") is False, "a changed code path that owes a read: not sealed")
+    finally:
+        FR.beside.published_sha, FR.beside.git, FR.read_owed = saved
+
+
 def main():
     try:
         if FA is None:
@@ -584,6 +602,7 @@ def main():
         t_status_is_not_done_while_a_part_is_missing()
         t_status_is_done_when_all_five_parts_hold()
         t_status_of_an_unknown_fast_add_could_not_look()
+        t_a_flagged_fixed_path_owes_no_read()
         t_status_run_could_not_start_offline_runner()
         t_adopt_takes_a_live_ticket_without_a_launch()
         t_stop_records_why_and_sends_the_idea_on()

@@ -233,6 +233,14 @@ def _paths_to_read(root, store, sha, paths):
                 and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
 
 
+def read_owed(root, sha, paths):
+    """-> the paths of `paths` that still owe a fresh read of the published `sha`: the one decider that `read` acts on
+    (a completed read, a read of the same bytes, a FLAGGED file and a read elsewhere owe none). The fast add's seal check
+    asks this too, so a flagged file that `read` will never read again does not hold a fast add open."""
+    root = Path(root)
+    return _paths_to_read(root, beside.record_store(), beside.published_sha(root, sha), paths)
+
+
 def current_completed(root, path):
     """Does the current file have a sealed read of its landed bytes?"""
     path = beside.clean_rel(path, root)

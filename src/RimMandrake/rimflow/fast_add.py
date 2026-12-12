@@ -790,7 +790,8 @@ def _sealed_look(root, sha, mod):
         changed = FR.beside.git(check_root, "diff-tree", "--root", "--no-commit-id", "-r", "-z", "--name-only",
                                 "--diff-filter=ACMRT", full).split("\0")
         fixed = [path for path in changed if is_code(path)]
-        return bool(fixed) and FR.completed_paths(check_root, full, fixed)
+        # the reader's own decider: a flagged path is never read again, so it owes no read here either
+        return bool(fixed) and not FR.read_owed(check_root, full, fixed)
     except (FR.beside.CouldNotLook, OSError, subprocess.SubprocessError) as error:
         raise CouldNotLook("the sealed fresh read of %s: %s" % (sha, error)) from error
 
