@@ -11353,3 +11353,31 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/Utils/selftest_owner_one_view.py` whole beside `design/specs/2026-11-23-owner-one-view/boundary.md`, `src/RimMandrake/Utils/owner_queue.py`, `src/RimMandrake/Utils/no_home.py`, `src/RimMandrake/Utils/probe_his_words.py`, `src/RimMandrake/Utils/selftest_owner_queue.py`, and `src/RimMandrake/Utils/maturation_now.py`. Verified `boundary_check.py` covers 21 of 21 promises and `code_review_status.py check` reads `CLEAN` on `owner_queue.py` and `no_home.py`. Found two Reason 2 test gaps: (1) under `a-wait-on-a-mod-hold-is-not-his`, `t_a_wait_on_a_mod_hold_is_not_his` had no item with a lane route, so dropping `and lane_route(it) is None` from `owner_queue.hold_wait` left all 22 tests passing; (2) under `count-sums-the-readable-sources`, `t_count_sums_the_readable_sources` passed only one failing source (`"b"`), leaving the "in the order given" clause for `unmeasured` untested. Added a `HOLD_ROUTED` item (hold phrase in title + vetted owner lane route) asserting `not OQ.hold_wait` and presence in `n["lines"]`, and added two failing sources (`"z"`, `"b"`) asserting `r["unmeasured"] == ["z", "b"]`. Verified FAIL on both planted faults (`CAUGHT drop_lane_route_in_hold_wait`, `CAUGHT sort_unmeasured`) and PASS on real code (`ALL PASS (22)`, `boundary_check.py` 21 of 21, `style_door.py --files` GREEN). Also logged one minor polish note on `design/specs/2026-11-23-owner-one-view/polish.md` for `boundary.md` still saying `live_facts` calls `write_view` (now called by `main()` after `2d7b24ebff`). Landed the test-gap fix as `5d8e537ffff3` and marked `selftest_owner_one_view.py` clean at `5d8e537ffff` (`RESULT: 3 left of 2558 matched`, including two newly landed selftest files and self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main 5d8e537ffff3 (test-gap fix in `selftest_owner_one_view.py`); main (1 clean record, polish note, and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-account-plan (1 file)   Sat Dec 12 11:25:17 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py
+- result: CLEAN
+- what: Read `src/RimMandrake/Utils/selftest_account_plan.py` whole beside `src/RimMandrake/Utils/account_plan.py` (`tick`, `gather_meters`, `publish_state`, `launch_gate`), `design/specs/2026-11-24-account-plan-one-file/boundary.md`, and `design/specs/2026-11-27-account-line-schedule/boundary.md`. Verified `t_scan_tick_reads_only_needed_fields` (`measure_cost=True` inside `t_scan_tick_publishes_agy`) exercises `gather_meters` slow-probe path with full env/mock isolation (`RM_ACCOUNT_PLAN_FRAME` popped under `patch.dict`), asserts zero discarded `gather` calls, zero `plan_store_rev` rereads, one `burn_mode` call, both slow probes plus `frame.json` cache write, and published `burn_mode.json` matching `AP.burn_mode(p, slow)` with `agy` on. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_account_plan.py` passed (`0 FAIL`), `code_review_status.py check src/RimMandrake/Utils/account_plan.py` read `CLEAN` (87 of 87 and 13 of 13 promises covered), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `03b7bf7d4b0`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-control-settings (1 file)   Sat Dec 12 11:29:16 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` whole beside `design/specs/2026-11-29-one-control-store/boundary.md`. Verified all 36 tests — including `t_presence_alias_ranges_keep_deployed_readers_readable`, `t_a_canonical_write_keeps_derived_rows_for_deployed_readers`, `t_a_canonical_only_journal_materializes_legacy_mirrors`, and `t_derived_mirror_restorations_preserve_ordinary_before_checks` — run in isolated `TemporaryDirectory` stores under `RM_UNDER_SELFTEST=1` with no live writes. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_control_settings.py` passed (`36 settings promises passed`), `boundary_check.py` covered 35 of 35 promises, `code_review_status.py check src/RimMandrake/rimflow/control_settings.py` read `CLEAN` across all 11 pages, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `03b7bf7d4b0`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge-provider-route (3 files)   Sat Dec 12 11:29:16 PST 2026
+- files: design/specs/2026-12-12-judge-provider-route/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-judge-provider-route.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_provider.py.json
+- result: CLEAN
+- what: Read all three files whole beside `src/RimMandrake/rimflow/judge_provider.py`, `src/RimMandrake/rimflow/judge_remote.py`, `src/RimMandrake/rimflow/selftest_judge_provider.py`, and `design/specs/2026-12-12-judge-provider-route/accounting_gap.json`. Verified every concrete cited path in `boundary.md` (10 of 10; `design/concepts/<Mod>/version/judge_route.json` is an optional template) and every path in both JSON registrations (2/2 in `boundary_pages.d`, test + 12/12 inputs in `pipeline_tests.d`) exists. Verified all four promises (`explicit_provider_never_claude`, `typed_source_evidence`, `cold_independence_and_metering`, `remote_keeps_route`) match native Codex/Gemini normalization, model verification, unpriced-model refusal, and remote transport/mirroring. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_judge_provider.py` passed (`Ran 12 tests in 0.082s OK`, `worst=0 limit=0 cases=12`), `boundary_check.py` covered 4 of 4 promises, `code_review_status.py check src/RimMandrake/rimflow/judge_provider.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `03b7bf7d4b0` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (3 clean records and this log entry, with the `selftest_account_plan` and `selftest_control_settings` records)
+- machine: nothing
