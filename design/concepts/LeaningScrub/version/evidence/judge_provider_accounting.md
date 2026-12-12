@@ -1,0 +1,13 @@
+# Question to the Conductor: subscription judge card accounting
+
+The assigned build forbids Claude launches. The landed provider transport (`d30eeca92add90267a162958dcccd7d65ff2f92e`, followed by `fb940b458588e1bfe94ba6ee2306bacb674425c7`) can preserve the judge room, independent session, complete tool/image transcript, native usage, calibration and sealed verdict on Codex or Gemini. `version/judge_route.json` records the actual Codex order for this mod; no global model pin changed.
+
+A real judge call remains refused before launch. The canonical catalog explicitly gives the native subscription models `prices: null`; the weighted card runner has no conversion for their measured token counts. The two refusal controls launch zero processes. A broader read of every active, non-banned OpenAI/Google catalog entry finds seven models, five outside the image tier, and no priced non-image candidate. The observed fresh-reader route also names `gpt-6.2-sol`, which this catalog does not list; no list-price evidence for that route can be inferred. `judge_provider_catalog_audit.json` retains the actual entries, catalog hash and counts. No cheaper or lower-quality route was substituted. Assigning Claude weights, claiming zero usage, or deleting the standing stage ceiling would supply false evidence or remove a binding limit.
+
+The exact catalog bytes/hash, guard callsites, observed refusal cases and attempted reuse are in `design/specs/2026-12-12-judge-provider-route/accounting_gap.json`. The existing Codex builder and independent reader use the account-plan quota gate and record native usage without inventing weighted_v2. No existing capped judge-card implementation defines how that admission satisfies its separate stage ceiling.
+
+The standing stage ceiling and account-plan admission are **bar** limits. Requiring a list-price conversion for every judge provider is **our own rule**, the current weighted-card implementation. The runtime transport is repaired; the missing accounting unit remains a policy question after reading both existing implementations and testing the exact refusal.
+
+Conductor question: define the authoritative judge-card accounting unit and admission for these already-authorized subscription models. Native usage can be retained verbatim, with weighted_v2 explicitly unmeasured, and the existing account-plan gate can remain in force. A stage limit in another unit requires its actual control-store policy and value. No price, budget, or authority is guessed by this build.
+
+The builder continues all independent build and offline work. No capped judge-card call, Claude call, live game, deployment, mod-list change or stage advance has occurred in this item.

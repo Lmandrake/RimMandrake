@@ -1,0 +1,96 @@
+{
+  "at": "2026-12-12T12:51:23.160788-08:00",
+  "catalog": "/home/mandrake/dev/Lodestar/sync/models.json",
+  "sha256": "288413035813e7006dcdff4aa1d18e1fdf6e7577a5c165724fc0956abb37c1f0",
+  "active_nonbanned_provider_models": {
+    "gpt-6.1-sol": {
+      "provider": "openai",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 400000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null,
+      "note": "Codex/ChatGPT subscription model; no per-token list price in weighted_v2."
+    },
+    "gpt-5.6-sol": {
+      "provider": "openai",
+      "tier": "image",
+      "status": "active",
+      "banned": false,
+      "context": 128000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null,
+      "note": "Codex image-turn model; no per-token list price in weighted_v2."
+    },
+    "gpt-6-astra": {
+      "provider": "openai",
+      "tier": "reasoning",
+      "status": "active",
+      "banned": false,
+      "context": 400000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null
+    },
+    "gpt-6.1-terra": {
+      "provider": "openai",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 400000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null
+    },
+    "gemini-4-neon-high": {
+      "provider": "google",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 1000000,
+      "supports_1m": true,
+      "aa_family": null,
+      "prices": null,
+      "note": "Antigravity CLI default Gemini model."
+    },
+    "gemini-4-neon": {
+      "provider": "google",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 1000000,
+      "supports_1m": true,
+      "aa_family": null,
+      "prices": null
+    },
+    "gemini-3-pro-image": {
+      "provider": "google",
+      "tier": "image",
+      "status": "active",
+      "banned": false,
+      "context": 128000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null,
+      "note": "Gemini image generation channel default."
+    }
+  },
+  "nonimage_candidates": [
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6.1-terra",
+    "gemini-4-neon-high",
+    "gemini-4-neon"
+  ],
+  "counts": {
+    "active": 7,
+    "nonimage": 5,
+    "priced_nonimage": 0
+  },
+  "observed_reader_route_model": "gpt-6.2-sol",
+  "observed_reader_route_model_in_catalog": false,
+  "scope": "Read-only audit; no model launch, no quality downgrade, no price conversion and no change to any card/account limit."
+}
