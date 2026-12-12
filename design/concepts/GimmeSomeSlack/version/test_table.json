@@ -9056,6 +9056,10 @@
    "observes": "the census of the cord-entry contract on the defs of Gimme Some Slack and FlowWorks: red for a powered item with pipe connections that declares no cord entry, and for a declaration that puts the cord on a pipe port (bar cord_enters_pipe_device_at_corner)",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs",
+    "src/RimMandrake/GimmeSomeSlack/About/About.xml",
+    "src/RimMandrake/GimmeSomeSlack/Defs",
+    "src/RimMandrake/FlowWorks/About/About.xml",
     "src/RimMandrake/FlowWorks/Defs"
    ],
    "new": true,
