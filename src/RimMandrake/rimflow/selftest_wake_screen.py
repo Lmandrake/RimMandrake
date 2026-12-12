@@ -59,7 +59,7 @@ def t_record_refuses_without_decision_or_reason():
     check(not os.path.exists(p), "record: a refused record writes nothing")
 
 
-def t_long_field_is_cut_and_says_so():
+def t_long_field_is_kept_whole_and_cut_where_shown():
     p = tmp_records()
     tail = "NEXT FOR THE FRESH WINDOW: launch the worker"
     rec = CR.add("x" * 5000 + tail, "y", path=p)
@@ -220,7 +220,7 @@ def main():
     for fn in (t_compact_wake_carries_the_newest_records,
                t_record_takes_the_clock_time,
                t_record_refuses_without_decision_or_reason,
-               t_long_field_is_cut_and_says_so,
+               t_long_field_is_kept_whole_and_cut_where_shown,
                t_newest_first_counts_older_and_torn,
                t_screen_size_holds_however_much_a_source_says,
                t_four_answers,
