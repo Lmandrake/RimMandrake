@@ -11381,3 +11381,13 @@ Outcome: CLEAN
 - what: Read all three files whole beside `src/RimMandrake/rimflow/judge_provider.py`, `src/RimMandrake/rimflow/judge_remote.py`, `src/RimMandrake/rimflow/selftest_judge_provider.py`, and `design/specs/2026-12-12-judge-provider-route/accounting_gap.json`. Verified every concrete cited path in `boundary.md` (10 of 10; `design/concepts/<Mod>/version/judge_route.json` is an optional template) and every path in both JSON registrations (2/2 in `boundary_pages.d`, test + 12/12 inputs in `pipeline_tests.d`) exists. Verified all four promises (`explicit_provider_never_claude`, `typed_source_evidence`, `cold_independence_and_metering`, `remote_keeps_route`) match native Codex/Gemini normalization, model verification, unpriced-model refusal, and remote transport/mirroring. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_judge_provider.py` passed (`Ran 12 tests in 0.082s OK`, `worst=0 limit=0 cases=12`), `boundary_check.py` covered 4 of 4 promises, `code_review_status.py check src/RimMandrake/rimflow/judge_provider.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `03b7bf7d4b0` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (3 clean records and this log entry, with the `selftest_account_plan` and `selftest_control_settings` records)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-effect (1 file)   Sat Dec 12 11:32:34 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_effect.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_effect.py` whole beside `src/RimMandrake/rimflow/list_effect.py` and `design/specs/2026-11-22-list-outcome-checks/boundary.md`. Verified all 22 test functions cover every promise, including non-vacuous `echo`/`printf` pipelines, unchanged-beat `close_repair` retention, and pending-ring delivery without resending close. Verified `main()` isolates all 14 environment paths in a temp directory and cleans up on exit. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_effect.py` printed `ALL PASS`, `code_review_status.py check list_effect.py` read `CLEAN` (21 of 21 promises covered), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `7354d426d60` (`RESULT: 1 left of 2561 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
