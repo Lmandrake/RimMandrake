@@ -35,6 +35,9 @@ alarm builders; its tests run real files, git repositories, and monitor function
 - `RETRY_DELAY_S = 0.2`: danger is a single transient 9p ENOMEM or git ref-lock race ringing a false outage alarm
   (78 kernel ENOMEM lines in 24 h on 2026-12-02; 1 of 64 `rm-door-reads-refresh` runs lost a ref race on 2026-12-03);
   one 0.2 s retry rides out a passing hiccup without stalling any tick.
+- `ops_watch.read_json` reads each attempt through `enomem_read.read_json`, so an ENOMEM refusal still gets three
+  backed-off retries (`design/specs/2026-12-02-windows-drive-read-retries/boundary.md`; danger: a 9p refusal that
+  outlasts one 0.2 s retry blinds Operations; test `src/RimMandrake/Utils/selftest_enomem_read_retried.py`).
 
 ## PROMISES (each one is owed a test of the same name)
 

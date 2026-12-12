@@ -362,8 +362,11 @@ def U(why, unit=None):
 
 
 def read_json_answer(p):
+    """-> monitor_read Answer. A 9p ENOMEM refusal can outlast one 0.2 s retry (Designer sweep, 2026-12-02), so each
+    attempt reads through enomem_read's three backed-off ENOMEM retries; monitor_read classifies and retries once."""
     import monitor_read as MR
-    return MR.read_json(p, retries=1, missing="could_not_look")
+    from enomem_read import read_json as read_enomem
+    return MR.read_with_retry(lambda: read_enomem(p), retries=1, label=str(p))
 
 
 def read_json(p):

@@ -2,7 +2,6 @@
 """Replay read failures with offline Dispatcher fixtures and no actions on live state."""
 import builtins
 import errno
-import io
 import json
 import os
 from pathlib import Path
@@ -75,8 +74,8 @@ class ReadRetries(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
-    def inject(self, path, *, stage="open", failures=1, error=errno.ENOMEM, opener="builtins.open"):
-        original = builtins.open if opener == "builtins.open" else io.open
+    def inject(self, path, *, stage="open", failures=1, error=errno.ENOMEM):
+        original = builtins.open
         attempts = []
 
         def fail():
@@ -92,7 +91,7 @@ class ReadRetries(unittest.TestCase):
                 return original(name, *args, **kwargs)
             return RefusedRead(original(name, *args, **kwargs), fail)
 
-        return patch(opener, side_effect=open_file), attempts
+        return patch("builtins.open", side_effect=open_file), attempts
 
 
 def t_dispatcher_state_recovers(self):
@@ -106,8 +105,7 @@ def t_dispatcher_state_recovers(self):
     for name, read in readers.items():
         for stage in ("open", "read"):
             with self.subTest(reader=name, stage=stage):
-                opener = "io.open" if name == "Operations" else "builtins.open"
-                fault, attempts = self.inject(state, stage=stage, failures=2, opener=opener)
+                fault, attempts = self.inject(state, stage=stage, failures=2)
                 with fault:
                     self.assertEqual(read()["wakes"], [{"seat": "BENCH"}])
                 self.assertEqual(len(attempts), 3)
