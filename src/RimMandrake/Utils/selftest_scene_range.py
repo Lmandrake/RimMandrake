@@ -949,6 +949,10 @@ def t_test_interferer_refuses_before_stage():
     RangeTests('test_interferer_refuses_before_stage').debug()
 
 
+def t_test_absent_range_names_the_port():
+    RangeTests('test_absent_range_names_the_port').debug()
+
+
 def t_test_manifest_and_independent_observations_match_live_plan():
     _utility_case('test_manifest_and_independent_observations_match_live_plan')
 
@@ -974,6 +978,7 @@ def main():
     t_test_failed_null_never_runs_scene()
     t_test_gate_requires_current_saved_rehearsals()
     t_test_interferer_refuses_before_stage()
+    t_test_absent_range_names_the_port()
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RangeTests)
     result = unittest.TextTestRunner().run(suite)
     if not result.wasSuccessful():
