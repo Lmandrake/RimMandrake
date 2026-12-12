@@ -645,6 +645,44 @@ def t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends():
         "after the run ends, the next beat closes it (%s, %s)" % (got, rd["items"][iid]["decision"]))
 
 
+def t_real_run_and_bundle_stores_hold_the_item():
+    import detached_helper as DH
+    import work_bundle as WB
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_REAL_HOLD_STORES"
+    unit = "rm-detached-bench-fixture-hold"
+    it = SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None)
+    fx = {"pause": lambda now: None, "blocked": lambda i: None, "close": no_hand,
+          "run_many": lambda texts, *a, **k: ({t: ("holds", "ready") for t in texts}, {})}
+    with tempfile.TemporaryDirectory(dir=X["state"]) as state, \
+            patch.dict(os.environ, RM_DISPATCHER_STATE=state, RM_WORK_BUNDLE_DIR=os.path.join(state, "bundles")), \
+            patch.object(L, "_world", return_value=SimpleNamespace(items={iid: it})), \
+            patch.object(DH, "unit_reading", return_value="live"):
+        DH.write_record({"unit": unit, "item": iid, "status": "running"})
+        chk(lambda: L.live_runs_on(iid) == [unit] and not L.live_runs_on(iid + "_OTHER"),
+            "the real detached store selects the item's live unit")
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "run_live" and unit in row["why"],
+            "a real detached record holds the item without an injected live_runs function")
+        DH.write_record({"unit": unit, "item": iid, "status": "finished"})
+        WB.store_write({"id": "WB-fixture", "state": "live", "members": [iid]})
+        chk(lambda: L.live_bundle_of(iid) == "WB-fixture" and L.live_bundle_of(iid + "_OTHER") is None,
+            "the real bundle store selects only a live member")
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "run_live" and "WB-fixture" in row["why"],
+            "a real bundle record holds the item without an injected bundle_of function")
+        with open(WB.store_path("WB-fixture"), "w") as stream:
+            stream.write("{torn")
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "blind", "an unreadable real bundle store leaves the item blind")
+        blocked = os.path.join(state, "not-a-directory")
+        with open(blocked, "w") as stream:
+            stream.write("file")
+        with patch.dict(os.environ, RM_DISPATCHER_STATE=blocked):
+            row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "blind", "an unreadable real detached store leaves the item blind")
+
+
 def t_live_holds_skip_unused_store_reads():
     L = LE()
     iid = "RIMMANDRAKE_TEST_LIST_EFFECT_LAZY_HOLD_READS"
@@ -726,6 +764,31 @@ def t_a_beat_shares_store_reads_until_a_close_changes_them():
             rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
             chk(lambda: len(closed) == 1 and sum(r["decision"] == "run_live" for r in rd["items"].values()) == 2,
                 "a close that starts another item's run invalidates the hold snapshot")
+
+
+def t_live_wait_keeps_no_unreferenced_evidence():
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_PENDING_EVIDENCE"
+    it = SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None)
+    fx = {"pause": lambda now: None, "blocked": lambda i: None, "live_runs": lambda i: [],
+          "bundle_of": lambda i: None, "need": no_hand,
+          "run_many": lambda texts, *a, **k: ({t: ("holds", "ready") for t in texts}, {})}
+    with patch.object(L, "_world", return_value=SimpleNamespace(items={iid: it})):
+        for rc in (L.LIVE_WAIT, L.LIVE_BLIND):
+            with tempfile.TemporaryDirectory(dir=X["state"]) as state, patch.dict(os.environ, RM_LIST_EFFECT_DIR=state):
+                sent = []
+
+                def close(*args):
+                    sent.append(args)
+                    return rc, "live promise pending"
+
+                fx["close"] = close
+                rows = [L.tick(apply=True, publish=False, root=X["root"], fx=fx, now=1000 + n)["items"][iid]
+                        for n in range(3)]
+                files = [os.path.join(state, "evidence", name) for name in os.listdir(os.path.join(state, "evidence"))]
+                size = sum(os.path.getsize(name) for name in files)
+                chk(lambda: len(sent) == 3 and not files and all("evidence" not in row for row in rows),
+                    "pending close rc %s retries with no abandoned evidence: %s files, %s bytes" % (rc, len(files), size))
 
 
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
@@ -933,7 +996,9 @@ def main():
                   t_a_pending_ring_is_delivered_after_the_run_without_resending_close,
                   t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends,
                   t_live_holds_skip_unused_store_reads,
+                  t_real_run_and_bundle_stores_hold_the_item,
                   t_a_beat_shares_store_reads_until_a_close_changes_them,
+                  t_live_wait_keeps_no_unreferenced_evidence,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:

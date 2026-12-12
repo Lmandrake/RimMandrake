@@ -873,6 +873,8 @@ def _tick(apply, publish, root, fx, now, d):
                 s.pop(k, None)
             continue
         if rc in (LIVE_WAIT, LIVE_BLIND):
+            os.unlink(epath)
+            row.pop("evidence", None)
             put("blind" if rc == LIVE_BLIND else "close_refused", _one(said, 600))
             continue
         why = _one(said, 600) or "rc %s" % rc
