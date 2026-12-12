@@ -118,14 +118,19 @@ def main(argv=None):
             pre["restart"] += 1
     print("  the row before each episode: %s" % dict(pre.most_common(6)))
     ages = [r["w"] - r["gw"][1] for r in R if "gw" in r and isinstance(r["gw"][1], (int, float))]
-    print("age of the weekly row in the snapshot: median %.0f s, p90 %.0f s, max %.0f s" % (
-        st.median(ages), q(ages, .9), max(ages)))
+    if ages:
+        print("age of the weekly row in the snapshot: median %.0f s, p90 %.0f s, max %.0f s" % (
+            st.median(ages), q(ages, .9), max(ages)))
+    else:
+        print("age of the weekly row in the snapshot: unavailable")
     M = measurements(R, "gw")
     gaps = [b[0] - a_[0] for a_, b in zip(M, M[1:])]
     lag = [v[1] - k for k, v in M]
-    print("distinct measurements: %d %s; gap between them median %.0f s, p90 %.0f s, max %.0f s; first seen in a "
-          "sample median %.0f s after it was taken" % (len(M), dict(collections.Counter(v[0][3] for _, v in M)),
-                                                       st.median(gaps), q(gaps, .9), max(gaps), st.median(lag)))
+    gap_stats = ("median %.0f s, p90 %.0f s, max %.0f s" % (st.median(gaps), q(gaps, .9), max(gaps))
+                 if gaps else "unavailable")
+    lag_stats = "median %.0f s after it was taken" % st.median(lag) if lag else "unavailable"
+    print("distinct measurements: %d %s; gap between them %s; first seen in a sample %s" % (
+        len(M), dict(collections.Counter(v[0][3] for _, v in M)), gap_stats, lag_stats))
     old = [("gw" not in r) or (r["w"] - r["gw"][1] > OLD_LIMIT_S) for r in R]
     last, new, held = None, [], []
     for r in R:
@@ -162,9 +167,10 @@ def main(argv=None):
         for i in range(len(G)):
             while G[i][1] - G[j][1] > win:
                 j += 1
-            same = G[i][2] and G[j][2] and abs(G[i][2] - G[j][2]) < 3600
-            if same:
-                best = max(best, G[j][0] - G[i][0])
+            for k in range(j, i):
+                same = G[i][2] and G[k][2] and abs(G[i][2] - G[k][2]) < 3600
+                if same:
+                    best = max(best, G[k][0] - G[i][0])
         print("fastest fall of the weekly level inside %d s: %.1f points" % (win, best))
     rises = sum(1 for a_, b in zip(G, G[1:]) if b[0] - a_[0] > 1.5 and a_[2] and b[2] and abs(a_[2] - b[2]) < 3600)
     print("rises over 1.5 points inside one week: %d" % rises)

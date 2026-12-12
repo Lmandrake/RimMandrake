@@ -9,6 +9,8 @@ Page: design/RimMandrake/gemini_level_reading_diagnosis_2026-12-11.md.
 - Each new reading is recorded once in the history file, and the history gives a burn rate (points of the week an
   hour): the net fall inside one week, so the two sources' different rounding does not add up as burn.
 Fake snapshots and a temporary history file only; nothing live is read or written."""
+from contextlib import redirect_stdout
+import io
 import json
 import os
 from pathlib import Path
@@ -25,6 +27,7 @@ os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 _TMP = tempfile.mkdtemp(prefix="selftest_gemini_level_reading_")
 
 import account_plan as AP  # noqa: E402
+import agy_level_census as census  # noqa: E402
 import gemini_lane as GL  # noqa: E402
 
 NOW = 1797049800.0
@@ -82,7 +85,8 @@ def t_a_missing_block_holds_the_last_reading_with_its_age():
     assert "warming_up" in row["why"] and "holds" in row["why"], row["why"]
     assert row["session_pct_left"] == 90.0, row
     # past the limit the held reading is STALE, and its reset time is still known (the line schedule can be placed)
-    late = NOW + GL.AGY_READING_MAX_AGE_S + 60
+    # The measurement expires 200 s before it would if aged from the history write.
+    late = NOW + GL.AGY_READING_MAX_AGE_S - 100
     _snap(snap, unknown="warming_up", now=late)
     row = GL.read_augur_pools(late, snapshot_path=snap, history_path=hist)[GL.POOL]
     r = AP.reading(row, late)
@@ -193,6 +197,36 @@ def t_the_history_file_stays_bounded():
     assert lines and lines[-1]["week"] == 20.0 and all(x["at"] >= NOW - GL.HISTORY_KEEP_S for x in lines), lines[:2]
 
 
+def _census(name, blocks, step=60):
+    d = Path(_TMP, name)
+    d.mkdir()
+    (d / "snap-2026-12-11.jsonl").write_text("".join(
+        json.dumps({"written_at": NOW + i * step, "fleet": {"antigravity": block}}) + "\n"
+        for i, block in enumerate(blocks)), encoding="utf-8")
+    output = io.StringIO()
+    with redirect_stdout(output):
+        assert census.main(["--samples", str(d)]) == 0
+    return output.getvalue()
+
+
+def t_the_census_counts_a_window_with_no_weekly_rows():
+    out = _census("census_unknown", [{"unknown": "warming_up"}] * 2)
+    assert "no Gemini weekly row: 2 minutes" in out, out
+    assert (f"no usable level, new rules ({GL.AGY_READING_MAX_AGE_S} s, the last reading held): 2 minutes"
+            in out), out
+
+
+def t_the_census_reports_one_measurement_without_a_gap():
+    out = _census("census_one", [{"rows": _rows(40.0, NOW - 30)}] * 2)
+    assert "distinct measurements: 1" in out and "gap between them unavailable" in out, out
+
+
+def t_the_census_finds_the_biggest_fall_from_any_reading_in_the_window():
+    blocks = [{"rows": _rows(level, NOW + i * 300 - 30)} for i, level in enumerate((40.0, 42.0, 35.0))]
+    out = _census("census_fall", blocks, step=300)
+    assert "fastest fall of the weekly level inside 900 s: 7.0 points" in out, out
+
+
 def main():
     tests = (t_a_meter_gap_under_the_limit_keeps_the_level,
              t_a_reading_past_the_limit_is_stale_and_keeps_its_last_level_and_age,
@@ -200,7 +234,10 @@ def main():
              t_the_history_gives_a_burn_rate, t_the_plan_reading_carries_the_burn_rate,
              t_the_demand_line_reads_each_agy_pools_burn_from_the_history,
              t_an_unused_pools_week_has_not_started_and_nothing_expires,
-             t_the_history_file_stays_bounded)
+             t_the_history_file_stays_bounded,
+             t_the_census_counts_a_window_with_no_weekly_rows,
+             t_the_census_reports_one_measurement_without_a_gap,
+             t_the_census_finds_the_biggest_fall_from_any_reading_in_the_window)
     failed = 0
     try:
         for test in tests:
