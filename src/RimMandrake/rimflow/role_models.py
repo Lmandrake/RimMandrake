@@ -268,18 +268,19 @@ MOD_PIPELINE_KEYS = {"model": "builder", "ingame_model": "in-game-driver", "stew
 
 
 def overlay_mod_pipeline(cfg, p=None):
-    """-> cfg with its role models (MOD_PIPELINE_KEYS) read from the store in one read. Raises RoleUnreadable."""
-    roles = sorted(set(MOD_PIPELINE_KEYS.values()))
-    names = [setting_names(r)[0] for r in roles]
+    """Return cfg with the pipeline's role models and efforts from one store snapshot."""
+    names_by_role = {role: setting_names(role) for role in MOD_PIPELINE_KEYS.values()}
+    names = [name for pair in names_by_role.values() for name in pair]
     try:
         vals = CS.read_snapshot(names, p=p)
     except (CS.SettingMissing, C.Unreadable) as exc:
-        raise RoleUnreadable("the mod pipeline's role models: cannot read %s from %s: %s"
+        raise RoleUnreadable("the mod pipeline's role models and efforts: cannot read %s from %s: %s"
                              % (", ".join(names), _where(p), exc)) from exc
-    by_role = dict(zip(roles, (vals[n] for n in names)))
     out = dict(cfg)
     for key, role in MOD_PIPELINE_KEYS.items():
-        out[key] = by_role[role]
+        model_name, effort_name = names_by_role[role]
+        out[key] = vals[model_name]
+        out[key.removesuffix("model") + "effort"] = vals[effort_name]
     return out
 
 

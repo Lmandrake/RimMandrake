@@ -74,13 +74,26 @@ def _use(db):
     os.environ["RM_CONTROL_DB"] = db
 
 
-def _run_pipe(db, *args, timeout=30):
+def _run_pipe(db, *args, timeout=30, write_deadline=None):
     env = dict(os.environ, RM_CONTROL_DB=db, RM_UNDER_SELFTEST="1")
     env.pop("RM_CONTROL_SNAPSHOT", None)
+    rev_before = _rev(db) if write_deadline is not None else None
     t0 = time.monotonic()
-    r = subprocess.run([os.path.join(REPO, "pipe"), *args], cwd=REPO, env=env, capture_output=True, text=True,
-                       timeout=timeout)
-    return r.returncode, ((r.stdout or "") + (("\n" + r.stderr) if r.stderr else "")).strip(), time.monotonic() - t0
+    with subprocess.Popen([os.path.join(REPO, "pipe"), *args], cwd=REPO, env=env,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+        try:
+            if write_deadline is not None:
+                try:
+                    proc.communicate(timeout=max(0, write_deadline - (time.monotonic() - t0)))
+                except subprocess.TimeoutExpired:
+                    pass
+                check(_rev(db) > rev_before, "pipe-model-sets-any-role-fast-no-commit: the CLI commits within 1 s")
+            stdout, stderr = proc.communicate(timeout=max(0, timeout - (time.monotonic() - t0)))
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.communicate()
+            raise
+    return proc.returncode, (stdout + ("\n" + stderr if stderr else "")).strip(), time.monotonic() - t0
 
 
 def _head():
@@ -121,8 +134,12 @@ def t_every_role_lives_in_one_table():
     check([r["role"] for r in rows] == list(RM.ROLES) and all(r["who"] and r["at"] for r in rows),
           "every-role-lives-in-one-table: the listing names every role with who set it and when", rows[:2])
     rc, out, _dt = _run_pipe(db, "model")
-    check(rc == 0 and all(("\n%s " % r) in "\n" + out for r in RM.ROLES),
-          "every-role-lives-in-one-table: `./pipe model` with no argument lists every role", out[:400])
+    actual = {line.split()[0]: " ".join(line.split()) for line in out.splitlines()
+              if line.split() and line.split()[0] in RM.ROLES}
+    expected = {r["role"]: "%s %s %s %s set by %s at %s" %
+                (r["role"], r["kind"], r["model"], r["effort"] or "none", r["who"], r["at"]) for r in rows}
+    check(rc == 0 and actual == expected,
+          "every-role-lives-in-one-table: the CLI lists every role with its model, effort, who and when", actual)
 
 
 def t_listing_after_migration_equals_before():
@@ -164,16 +181,13 @@ def t_pipe_model_sets_any_role_fast_no_commit():
     import role_models as RM
     db = _fresh_db("fast")
     head, status = _head(), _status()
-    rc, out, dt = _run_pipe(db, "model", "coverage-judge", "fable", "--effort", "high", "--why", "selftest")
+    rc, out, dt = _run_pipe(db, "model", "coverage-judge", "fable", "--effort", "high", "--why", "selftest",
+                            write_deadline=1.0)
     check(rc == 0 and "coverage-judge: model opus -> claude-fable-5-2" in out and "applies at the next launch" in out
           and "no git commit" in out, "pipe-model-sets-any-role-fast-no-commit: prints old -> new and when it applies",
           out)
     check("NOTICE" in out and "unmeasured" in out, "pipe-model-sets-any-role-fast-no-commit: a calibrated judge's "
           "change says its calibration is now unmeasured for the new model", out)
-    t0 = time.monotonic()
-    RM.set_role("operations", model_name="sonnet", why="selftest", p=db)
-    inproc = time.monotonic() - t0
-    check(inproc < 1.0, "pipe-model-sets-any-role-fast-no-commit: the store write takes under 1 s (%.3f s)" % inproc)
     check(dt < 5.0, "pipe-model-sets-any-role-fast-no-commit: the whole command, interpreter start included, returns "
           "in %.2f s (the store write is the part bounded at 1 s)" % dt)
     check(_head() == head and _status() == status, "pipe-model-sets-any-role-fast-no-commit: no git commit and no "
@@ -225,23 +239,26 @@ def t_launch_lines_read_the_store_at_launch():
           "model and effort", (tail0, tail1))
     check(dt < 1.0, "launch-lines-read-the-store-at-launch: three sets took %.3f s, under 1 s" % dt)
     import maturation_dispatch as MD
-    RM.set_role("in-game-driver", model_name="sonnet", why="selftest", p=db)
+    RM.set_role("in-game-driver", model_name="sonnet", lvl="xhigh", why="selftest", p=db)
     cfg = MD.load_cfg()
     check((cfg["model"], cfg["ingame_model"], cfg["steward_model"], cfg["_judge_model"]) == ("opus", "sonnet", "opus",
                                                                                               "opus"),
           "launch-lines-read-the-store-at-launch: the mod pipeline's settings carry each role's model from the store",
           {k: cfg.get(k) for k in ("model", "ingame_model", "steward_model", "_judge_model")})
+    check(cfg.get("ingame_effort") == "xhigh",
+          "launch-lines-read-the-store-at-launch: the mod pipeline settings carry the new in-game effort",
+          cfg.get("ingame_effort"))
     import codex_lane as CL
     import gemini_lane as GL
     import list_dispatch as LD
-    RM.set_role("codex-lander", model_name="opus", why="selftest", p=db)
+    RM.set_role("codex-lander", model_name="opus", lvl="xhigh", why="selftest", p=db)
     RM.set_role("fixer", model_name="opus", lvl="xhigh", why="selftest", p=db)
     RM.set_role("gemini-lane", model_name="gemini-4-carbon-high", why="selftest", p=db)
     got = []
     with patch.object(LD, "launch", side_effect=lambda *a, **k: got.append((a, k)) or (0, "", "u")):
         CL.launch_lander("X", "brief", cfg={"opus_cap_usd": 30, "seat": "BENCH"})
-    check(got and got[0][0][1] == "opus" and got[0][0][2] == 30, "launch-lines-read-the-store-at-launch: the Codex "
-          "lander launches on its role's model with that model's cap", got)
+    check(got and got[0][0][1:3] == ("opus", 30) and got[0][1].get("effort") == "xhigh", "launch-lines-read-the-store-at-launch: the Codex "
+          "lander launches on its role's model and effort with that model's cap", got)
     check(LD.pick_model({"sonnet_if_check_regex": "selftest"}, "cmd:python3 selftest_x.py")[0] == "opus"
           and GL.DEFAULT_MODEL == "gemini-4-carbon-high" and CL.LANDER_MODEL == "opus",
           "launch-lines-read-the-store-at-launch: the Workshop fixer, the Gemini lane and the lander read the store")
