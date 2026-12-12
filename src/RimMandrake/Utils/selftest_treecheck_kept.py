@@ -621,6 +621,53 @@ def t_the_machine_kept_root_serves_only_its_clones():
           % (clone_root, mroot, fixture_root, under_fixture))
 
 
+def t_a_clone_on_the_large_volume_gets_the_machine_kept_root():
+    """A machine with two Linux disks puts some run clones under RM_BIG_ROOT (work_disk.py). Such a clone is the
+    machine's clone too: it takes the machine's kept trees. Before, kept_root served only RM_ROOT, so each clone under
+    RM_BIG_ROOT made a private 6 GB check tree in its git dir on SteveDesktop's hard disk (22 trees, 133 GB,
+    2026-12-12; design/specs/2026-12-12-machine-disk-layout/study.md). A fixture root (PUBLISH_RM_ROOT, a patched
+    RM_ROOT) never reaches the machine's trees through RM_BIG_ROOT."""
+    mroot = os.path.join(BASE, "machine-kept-big")
+    fake_rm = os.path.join(BASE, "fake-rm-big")
+    fake_big = os.path.join(BASE, "fake-big-volume")
+    clone = os.path.join(fake_big, "runs", "clones", "X.det")
+    outside = os.path.join(BASE, "fake-elsewhere", "repo")
+    for d in (mroot, fake_rm, clone, outside):
+        os.makedirs(d, exist_ok=True)
+    saved = {k: os.environ.get(k) for k in (KROOT_ENV, "RM_TREECHECK_KEPT_ROOT", "PUBLISH_RM_ROOT", "RM_BIG_ROOT")}
+    was, was_m = P.RM_ROOT, P.MACHINE_RM_ROOT
+    try:
+        for k in (KROOT_ENV, "PUBLISH_RM_ROOT", "RM_TREECHECK_KEPT_ROOT"):
+            os.environ.pop(k, None)
+        os.environ["RM_BIG_ROOT"] = fake_big
+        P.RM_ROOT = P.MACHINE_RM_ROOT = fake_rm
+        default_root = P.kept_root(clone)                 # no machine setting: the fast root's own folder
+        os.environ["RM_TREECHECK_KEPT_ROOT"] = mroot
+        machine_root, outside_root = P.kept_root(clone), P.kept_root(outside)
+        os.environ.pop("RM_BIG_ROOT")
+        no_big = P.kept_root(clone)
+        os.environ["RM_BIG_ROOT"] = fake_big
+        P.MACHINE_RM_ROOT = was_m
+        patched = P.kept_root(clone)                      # a fixture that patches RM_ROOT alone is not the machine
+        P.MACHINE_RM_ROOT = fake_rm
+        os.environ["PUBLISH_RM_ROOT"] = fake_rm
+        fixture = P.kept_root(clone)
+    finally:
+        P.RM_ROOT, P.MACHINE_RM_ROOT = was, was_m
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    check(machine_root == mroot and default_root == os.path.join(fake_rm, "treecheck-kept"),
+          "a-clone-on-the-large-volume-gets-the-machine-kept-root: a clone under RM_BIG_ROOT -> %s (want %s); with no "
+          "machine setting -> %s (want the fast root's treecheck-kept)" % (machine_root, mroot, default_root))
+    check(outside_root is None and no_big is None and patched is None and fixture is None,
+          "a-clone-on-the-large-volume-gets-the-machine-kept-root: a repo outside both roots -> %s, the clone with no "
+          "RM_BIG_ROOT -> %s, under a patched RM_ROOT -> %s, under PUBLISH_RM_ROOT -> %s (want None four times)"
+          % (outside_root, no_big, patched, fixture))
+
+
 def t_a_fresh_tree_goes_to_the_machine_kept_root():
     """With the machine's kept trees on another disk (RM_TREECHECK_KEPT_ROOT; SteveDesktop's 1 TB disk), a fresh tree
     made because every kept tree is held (a red re-run's base, a second user) is made under that folder too, not in the
@@ -786,6 +833,10 @@ MUTANTS = [
      "        if machine and"),
     ("the machine root reaches a patched root", "os.path.realpath(RM_ROOT) == os.path.realpath(MACHINE_RM_ROOT):",
      "True:"),
+    ("a clone on the large volume keeps a private tree", "    if _under_root(top, RM_ROOT) or _on_machine_big_volume(top):",
+     "    if _under_root(top, RM_ROOT):"),
+    ("the large volume reaches a fixture root", '    if not big or os.environ.get("PUBLISH_RM_ROOT") or \\\n            os.path.realpath(RM_ROOT) != os.path.realpath(MACHINE_RM_ROOT):\n        return False',
+     "    if not big:\n        return False"),
     ("one kept tree per clone again", "    root = kept_root(top)\n    if root is None:", '    root = None\n    if root is None:'),
     ("the old per-clone tree stays", "    dropped = _drop_clone_kept(gitdir) if", "    dropped = None if"),
     ("a temp repo writes the machine's trees", '        return os.path.join(RM_ROOT, "treecheck-kept")\n    return None',
@@ -874,7 +925,8 @@ def main():
              t_a_killed_publish_leaves_no_random_tree, t_darwin_ends_only_its_own_check_groups,
              t_one_kept_tree_serves_every_clone_of_the_machine, t_a_clone_keeps_no_kept_tree_of_its_own,
              t_a_repo_outside_rm_root_keeps_its_tree_in_its_own_git_dir,
-             t_the_machine_kept_root_serves_only_its_clones, t_a_fresh_tree_goes_to_the_machine_kept_root,
+             t_the_machine_kept_root_serves_only_its_clones, t_a_clone_on_the_large_volume_gets_the_machine_kept_root,
+             t_a_fresh_tree_goes_to_the_machine_kept_root,
              t_a_tree_left_in_the_default_root_is_removed]
     for t in tests:
         try:

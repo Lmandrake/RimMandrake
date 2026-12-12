@@ -2736,6 +2736,21 @@ def _sync_kept_refs(top, tree):
     return None
 
 
+def _under_root(top, root):
+    return os.path.realpath(top).startswith(os.path.realpath(root).rstrip(os.sep) + os.sep)
+
+
+def _on_machine_big_volume(top):
+    """True for a clone under the machine's large volume (RM_BIG_ROOT, work_disk.py): the machine's clone too. Never
+    while a fixture names the root (PUBLISH_RM_ROOT, or the module's RM_ROOT patched). Before, such a clone made a
+    private 6 GB check tree in its git dir (SteveDesktop's hard disk, 22 trees, 133 GB, 2026-12-12)."""
+    big = os.environ.get("RM_BIG_ROOT", "").strip()
+    if not big or os.environ.get("PUBLISH_RM_ROOT") or \
+            os.path.realpath(RM_ROOT) != os.path.realpath(MACHINE_RM_ROOT):
+        return False
+    return _under_root(top, big)
+
+
 def kept_root(top):
     """-> the folder of the machine's kept trees that serve `top`, or None for a repo outside RM_ROOT (a selftest's temp
     repo), which keeps its one tree in its own git dir, the layout before, and takes it away with it. KEPT_ROOT_ENV names
@@ -2743,7 +2758,7 @@ def kept_root(top):
     while PUBLISH_RM_ROOT or a patched RM_ROOT names a fixture root)."""
     if os.environ.get(KEPT_ROOT_ENV):
         return os.environ[KEPT_ROOT_ENV]
-    if os.path.realpath(top).startswith(os.path.realpath(RM_ROOT).rstrip(os.sep) + os.sep):
+    if _under_root(top, RM_ROOT) or _on_machine_big_volume(top):
         machine = os.environ.get(MACHINE_KEPT_ROOT_ENV, "").strip()
         # a fixture moves RM_ROOT (PUBLISH_RM_ROOT, or the module's RM_ROOT patched): it is not the machine
         if machine and not os.environ.get("PUBLISH_RM_ROOT") and \
