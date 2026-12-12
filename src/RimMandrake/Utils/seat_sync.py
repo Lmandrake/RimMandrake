@@ -129,6 +129,7 @@ class Git:
     def __init__(self, repo: str):
         self.repo = repo
         self._changes = {}
+        self._blob_bytes = {}
 
     def run(self, *a, check=True, inp: str | None = None, index: str | None = None) -> str:
         # surrogateescape: a patch is bytes, and a text file may hold a stray non-UTF-8 byte; it must round-trip into
@@ -161,6 +162,30 @@ class Git:
                 mode, _, sha = meta.split()
                 out[p] = f"{mode} {sha}"
         return out
+
+    def blob_bytes(self, shas) -> dict[str, bytes]:
+        """Fetch distinct immutable blob ids together, retaining them for this sync only."""
+        wanted = list(dict.fromkeys(sha for sha in shas if sha))
+        missing = [sha for sha in wanted if sha not in self._blob_bytes]
+        if missing:
+            r = _run_group(["git", "-C", self.repo, "cat-file", "--batch"],
+                           inp=("\n".join(missing) + "\n").encode(), env=_git_env())
+            if r.returncode:
+                raise Refused("git cat-file --batch failed: " + r.stderr.decode(errors="surrogateescape"))
+            off = 0
+            for sha in missing:
+                end = r.stdout.find(b"\n", off)
+                header = r.stdout[off:end].split()
+                if len(header) != 3 or header[1] != b"blob":
+                    raise Refused(f"git cat-file could not read blob {sha}")
+                size = int(header[2])
+                off = end + 1
+                blob = r.stdout[off:off + size]
+                if len(blob) != size or r.stdout[off + size:off + size + 1] != b"\n":
+                    raise Refused(f"git cat-file returned a truncated blob {sha}")
+                self._blob_bytes[sha] = blob
+                off += size + 1
+        return {sha: self._blob_bytes[sha] for sha in wanted}
 
     def changes(self, head: str, target: str) -> dict[str, str]:
         """One diff for immutable object ids; symbolic refs are read anew on every call.
@@ -204,16 +229,16 @@ def untracked_upstream(g: Git, head: str, up: str) -> list[str]:
     here = [p for p in gone if os.path.lexists(os.path.join(g.repo, p))]
     if not here:
         return []
-    igs = [p for p in g.lines("ls-tree", "-r", "-z", "--name-only", up)
-           if p == ".gitignore" or p.endswith("/.gitignore")]
+    candidates = sorted({str(parent / ".gitignore") for p in here for parent in Path(p).parents})
+    igs = g.blobs(up, candidates)
     if not igs:
         return []
+    blobs = g.blob_bytes(igs.values())
     with tempfile.TemporaryDirectory() as td:
-        for ig in igs:
+        for ig, sha in igs.items():
             dst = Path(td) / ig
             dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(subprocess.run(["git", "-C", g.repo, "cat-file", "blob", f"{up}:{ig}"],
-                                           capture_output=True, check=True).stdout)
+            dst.write_bytes(blobs[sha])
         subprocess.run(["git", "-C", td, "init", "-q"], capture_output=True, check=True)
         r = subprocess.run(["git", "-C", td, "check-ignore", "--no-index", "-z", "--stdin"],
                            input="\0".join(here) + "\0", capture_output=True, text=True)
@@ -703,7 +728,7 @@ def _read_shard(g: Git, p: str) -> bytes | None:
 
 
 def _blob(g: Git, sha: str) -> bytes:
-    return subprocess.run(["git", "-C", g.repo, "cat-file", "blob", sha], capture_output=True, check=True).stdout
+    return g.blob_bytes([sha])[sha]
 
 
 def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[dict], list[str]]:
@@ -731,16 +756,34 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
         for rec in g.lines("ls-files", "-s", "-z", "--", *paths[i:i + 500]):
             meta, q = rec.split("\t", 1)
             idx[q] = meta
+    hashes = g.wt_hashes(paths)
+    needed = []
+    for p in paths:
+        here, there = a.get(p), b.get(p)
+        entry = idx[p].split() if p in idx else None
+        if (entry and entry[2] != "0") or (p not in dirty and (not here or not there)):
+            continue
+        staged = entry[1] if entry else None
+        if staged not in (hashes.get(p), here and here[1], there and there[1]):
+            if staged is None or p not in union:
+                continue
+            needed.append(staged)
+        if here and there and here[0] == there[0] and here[0].startswith("100"):
+            needed.extend((here[1], there[1]))
+    g.blob_bytes(needed)
     items, stuck = [], []
     for p in paths:
-        here, there, ours = a.get(p), b.get(p), (_read_shard if p in union else _read_wt)(g, p)
-        wt_sha = g.wt_hashes([p]).get(p)
+        here, there = a.get(p), b.get(p)
+        ours = None
+        wt_sha = hashes.get(p)
         staged = idx[p].split()[1] if p in idx else None
         if p in idx and idx[p].split()[2] != "0":
             stuck.append(p)                             # unmerged: the index holds stages no single entry can restore
             continue
         if p not in dirty and (not here or not there):
             continue                                    # a clean shard added or deleted upstream: plain reset is right
+        if staged not in (wt_sha, here and here[1], there and there[1]) and p in union and staged is not None:
+            ours = _read_shard(g, p)
         if staged not in (wt_sha, here and here[1], there and there[1]) and not (
                 # `git commit -- path` reads the file twice, so a live shard leaves an older snapshot in the index.
                 # No index entry at all (staged None: `git rm --cached`) is no snapshot: stuck, never _blob(None)
@@ -761,6 +804,8 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
             it.update(mode="0", blob="0" * 40, base=None, deleted=True)
             items.append(it)
             continue
+        if ours is None:
+            ours = (_read_shard if p in union else _read_wt)(g, p)
         if not here or not there or ours is None or here[0] != there[0] or not here[0].startswith("100"):
             stuck.append(p)                             # added, deleted, symlink, mode change: no merge is defined
             continue

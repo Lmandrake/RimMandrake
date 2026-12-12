@@ -11,6 +11,12 @@
       "sha": "c6c68d2baf8da3f2e391b7cdb682d8ef92e965a4",
       "test": "src/RimMandrake/Utils/selftest_seat_sync.py::argv_cap_detects_unchunked",
       "evidence": "RED: a planted 1200-path unchunked Git.run bypassed the old cap. GREEN: Popen cap catches E2BIG, real chunked 1200-file landing passes."
+    },
+    "plan-and-apply-duplicate-diffs-and-dirty-merges": {
+      "verdict": "fixed",
+      "sha": "820f9adfe562247415523ae347d7e8a207030ef7",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::immutable_diff_is_shared_but_live_bytes_are_fresh",
+      "evidence": "RED: 6 immutable diff subprocesses and 1 git add; GREEN: 1 diff and 0 git add, late append retained, HEAD and index correct. Fixture before change: one dirty union shard, 35 Git.run calls, 0.217602s. Mutable worktree/index and collision reads deliberately remain fresh between preview and apply; sharing those snapshots would miss later saves/staging. Object reads are batched by the next dependent fix. Cache lifetime is one Git instance; only full immutable ids are cached."
     }
   }
 }

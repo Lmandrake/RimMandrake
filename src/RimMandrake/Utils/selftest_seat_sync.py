@@ -258,6 +258,84 @@ def immutable_diff_is_shared_but_live_bytes_are_fresh(td):
           "sharing immutable reads preserves late appends, target HEAD and clean index")
 
 
+def dirty_merge_batches_objects_and_hashes(td):
+    repo = scan_repo(td, "scan-batch")
+    paths = [f"f{i}" for i in range(5)]
+    base = "one\ntwo\nthree\nfour\nfive\n"
+    target_text = "one\ntwo\nthree\nfour\nupstream\n"
+    ours = "ours\ntwo\nthree\nfour\nfive\n"
+    for p in paths:
+        write(repo, p, base + p + "\n")
+    git(repo, "add", *paths)
+    git(repo, "commit", "-qm", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    for p in paths:
+        write(repo, p, target_text + p + "\n")
+    git(repo, "commit", "-qam", "target")
+    target = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", head)
+    for p in paths:
+        write(repo, p, (target_text if p == "f4" else ours) + p + "\n")
+    from unittest.mock import patch
+    calls, reads = [], []
+    real_popen, real_read = S.subprocess.Popen, S._read_wt
+
+    def traced(cmd, *a, **kw):
+        calls.append(cmd)
+        return real_popen(cmd, *a, **kw)
+
+    def read(g, p):
+        reads.append(p)
+        return real_read(g, p)
+
+    g = S.Git(repo)
+    with patch.object(S.subprocess, "Popen", traced), patch.object(S, "_read_wt", read):
+        items, stuck = S.dirty_merges(g, head, target, [])
+        preview_reads = list(reads)
+        park = Path(td, "batch-park")
+        park.mkdir()
+        for item in items:
+            S._carry(g, item, park)
+    hashes = sum("hash-object" in cmd for cmd in calls)
+    blobs = sum("cat-file" in cmd for cmd in calls)
+    check(hashes == 1 and blobs == 1 and "f4" not in preview_reads,
+          f"dirty merges batch hashes and immutable blobs and defer reads: hashes={hashes}, blobs={blobs}, reads={preview_reads}")
+    check(not stuck and len(items) == 5 and all(Path(repo, p).read_text() ==
+          ((target_text if p == "f4" else "ours\ntwo\nthree\nfour\nupstream\n") + p + "\n") for p in paths),
+          "batched dirty merge preserves every clean merge and already-upstream file")
+
+
+def untrack_reads_only_ancestor_ignores(td):
+    repo = scan_repo(td, "scan-ignores")
+    for p, text in {".gitignore": "*.root\n", "near/.gitignore": "*.log\n!keep.log\n",
+                    "far/.gitignore": "*\n", "near/drop.log": "ours\n", "near/keep.log": "keep\n",
+                    "near/raw.root": "root\n", "far/other": "unrelated\n"}.items():
+        write(repo, p, text)
+    git(repo, "add", "-f", ".gitignore", "near/.gitignore", "far/.gitignore", "near/drop.log", "near/keep.log", "near/raw.root", "far/other")
+    git(repo, "commit", "-qm", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    git(repo, "rm", "--cached", "near/drop.log", "near/keep.log", "near/raw.root")
+    git(repo, "commit", "-qm", "untrack")
+    target = git(repo, "rev-parse", "HEAD")
+    for p in ("near/drop.log", "near/keep.log", "near/raw.root"):
+        Path(repo, p).unlink()
+    git(repo, "reset", "--keep", head)
+    from unittest.mock import patch
+    real = S.subprocess.Popen
+    calls = []
+
+    def traced(cmd, *a, **kw):
+        calls.append(cmd)
+        return real(cmd, *a, **kw)
+
+    with patch.object(S.subprocess, "Popen", traced):
+        kept = S.untracked_upstream(S.Git(repo), head, target)
+    full = sum("ls-tree" in cmd and "--" not in cmd for cmd in calls)
+    blobs = sum("cat-file" in cmd for cmd in calls)
+    check(full == 0 and blobs == 1, f"untrack scopes ancestor ignores and batches blobs: full scans={full}, blobs={blobs}")
+    check(kept == ["near/drop.log", "near/raw.root"], "ancestor ignore lookup preserves nested negation and root rules")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -548,6 +626,8 @@ def main() -> int:
         plan_untracked_shared_decision(td)
         argv_cap_detects_unchunked(td)
         immutable_diff_is_shared_but_live_bytes_are_fresh(td)
+        dirty_merge_batches_objects_and_hashes(td)
+        untrack_reads_only_ancestor_ignores(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 
