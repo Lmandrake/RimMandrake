@@ -33,7 +33,8 @@ The steps, each timed and printed as one `step` line:
             them in its sign sidecar. A station with no test_now is a `note:` line, never NOT READY; a stale test_now
             (the mod's source changed after the commit that wrote it) is named on the READY line.
   capture   one picture per station of walk_stage.json, into the capture folder.
-  exception the first exception of the session (jawa/first_exception, armed before the load) and of Player.log after a
+  exception the first exception of the session (jawa/first_exception, armed before the load of the kept save; a rebuild
+            re-arms it at its own load step) and of Player.log after a
             launch. One exception is not READY.
 The last line is `READY <Mod> on <game>: save <name> | list <n> mods (<tier>) | captures <folder> | grid key <file> |
 labels <n> placed[; <k> note(s) above][; <Mod> TEST NOW is stale: ...] | ... | guard OFF ...` with
@@ -337,11 +338,17 @@ def clamp_rect(rect, sx, sz):
 
 def first_log_exception(text):
     """-> the first exception line of a Player.log text, or None. A 1.7 (Waylith) cold launch prints engine OnGUI
-    exceptions before Verse's own "RimWorld 1.7.x revN" banner, when no mod has loaded: those lines are skipped."""
+    exceptions before Verse's own "RimWorld 1.7.x revN" banner, when no mod has loaded: those lines are skipped. Only the
+    cold load is read, up to the first "Loading game from file": a game load after it (a rebuild's stage map that holds
+    another mod list's map components) is judged by the session tap, armed at the load of the kept save."""
     lines = text.splitlines()
     for i, line in enumerate(lines):
         if re.search(r"\[Verse\] RimWorld \d+\.\d+\.\d+ rev\d+", line):
             lines = lines[i:]
+            break
+    for i, line in enumerate(lines):
+        if "[Verse] Loading game from file " in line:
+            lines = lines[:i]
             break
     for line in lines:
         if re.search(r"\b\w*Exception\b(:| in | was thrown)", line) and "LogException" not in line:
@@ -1218,6 +1225,9 @@ def _rebuild(job, call, step, fail):
             step("rebuild", "%d ticks" % s["ticks"])
             continue
         if "load" in s:                 # the save a scene step wrote mid-run (a scene clears its stations at its end)
+            # the exception window opens at the load of the save that is kept: the scene's own load of its stage map
+            # (another mod list's map components) is the scene's to judge (Ignition rebuild, ArchSmall, 2026-12-11)
+            call("jawa/first_exception", action="arm", label="walk_stage rebuild load %s" % s["load"])
             r = call("rimworld/load_game_ready", saveName=s["load"])
             if r.get("success") is False:
                 fail("rebuild", "load_game_ready %s refused: %s" % (s["load"], r.get("message") or r.get("error")))

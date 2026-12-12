@@ -221,6 +221,18 @@ def t_a_logged_exception_is_found():
     mod_ex = boot + "2026-12-11 11:23:10.000 ERROR [Verse] Exception in X: System.NullReferenceException: boom\n"
     check("exception_after_verse_banner_is_still_found", "boom" in (W.first_log_exception(mod_ex) or ""),
           str(W.first_log_exception(mod_ex)))
+    # Ignition rebuild on ArchSmall (2026-12-11 20:10 PST): after the cold load, the rebuild's scene loaded a stage map
+    # holding another mod list's map components ("SaveableFromNode exception: System.ArgumentException: Can't load abstract
+    # class Verse.MapComponent"). That is a game load, which the session tap judges from the kept save's load; the
+    # Player.log scan reads the cold load only, up to the first "Loading game from file".
+    later = (mod_ex.replace("ERROR [Verse] Exception in X: System.NullReferenceException: boom\n", "")
+             + "2026-12-11 20:10:58.072  INFO [Verse] Loading game from file RM_Stage_ArchSmall_dense with mods:\n"
+             "2026-12-11 20:10:59.889 ERROR [Verse] SaveableFromNode exception: System.ArgumentException: Can't load "
+             "abstract class Verse.MapComponent\n")
+    check("an_exception_of_a_later_game_load_is_not_the_cold_load", W.first_log_exception(later) is None,
+          str(W.first_log_exception(later)))
+    check("an_exception_before_the_first_game_load_is_still_found",
+          "boom" in (W.first_log_exception(mod_ex + later) or ""), str(W.first_log_exception(mod_ex + later)))
 
 
 def t_a_save_comes_with_its_labels():
@@ -968,6 +980,25 @@ def t_a_rebuild_child_gets_the_hold_reason():
         shutil.rmtree(d, ignore_errors=True)
 
 
+def t_a_rebuild_arms_the_exception_tap_at_its_load():
+    # Ignition 0.2.0 walk rebuild (ArchSmall, 2026-12-11 20:10 PST): the tap was armed before the rebuild's scene run, so
+    # the scene's load of the stage map RM_Stage_ArchSmall_dense (map components of EnvironmentalHazards and Pyrelands,
+    # which the small list does not load: "Can't load abstract class Verse.MapComponent") made the walk NOT READY,
+    # though the walk save itself loaded with no error. The window must open at the load of the save that is kept.
+    import walk_stage as WS
+    calls = []
+
+    def call(tool, **k):
+        calls.append((tool, k.get("action"), k.get("saveName")))
+        return {}
+    job = {"rebuild": {"steps": [{"ticks": 5}, {"load": "WALK_EARLY"}]}, "save_as": "R", "repo": HERE, "out": HERE}
+    WS._rebuild(job, call, lambda *a: None, lambda s, why, blind=False: calls.append(("FAIL", why, None)))
+    arm = [i for i, c in enumerate(calls) if c[0] == "jawa/first_exception" and c[1] == "arm"]
+    load = [i for i, c in enumerate(calls) if c[0] == "rimworld/load_game_ready" and c[2] == "WALK_EARLY"]
+    check("a_rebuild_arms_the_exception_tap_at_its_load",
+          len(load) == 1 and arm and arm[-1] < load[0] and not [a for a in arm if a > load[0]], str(calls))
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -984,7 +1015,8 @@ def main():
               t_an_open_line_comes_from_a_row_not_passed, t_a_label_size_is_tiny_small_or_medium,
               t_a_station_with_no_test_now_still_gets_a_label, t_the_labels_go_in_the_save_sidecar,
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
-              t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason):
+              t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
+              t_a_rebuild_arms_the_exception_tap_at_its_load):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run
