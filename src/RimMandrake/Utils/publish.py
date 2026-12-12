@@ -3723,10 +3723,16 @@ def _undo(top, made, named):
     """Take this run's refused commit back off HEAD, only if HEAD is still that commit: the publish lock does not cover
     a peer's plain `git commit`, and a bare `reset --soft <made>~1` took one made on top of ours during the checks off
     the branch too (RIMMANDRAKE_GUARD_PUBLISH_ROLLBACK_AGAINST_PEER_COMMIT). -> what was done, for the refusal."""
+    # A sparse deletion has no working file to recover its intent from. Leave
+    # its index absence intact when restoring the parent HEAD. Reset only the
+    # non-deleted changed leaves, not a named directory's unrelated staged peers.
+    reset_paths = [p for p in out(top, "diff", "--name-only", "-z", "--no-renames", "--diff-filter=d",
+                                 made + "~1", made, "--", *named).split("\0") if p]
     if run(top, "update-ref", "-m", "publish: undo a refused commit", "HEAD", made + "~1", made, check=False).returncode:
         return ("HEAD moved past this run's commit %s during the checks (a commit made meanwhile), so HEAD was left as "
                 "it is: both commits are still on the branch, unpublished" % made[:12])
-    run(top, "reset", "-q", "--", *named)
+    if reset_paths:
+        run(top, "reset", "-q", "--", *reset_paths)
     return "this run's commit was undone: your files are as you left them"
 
 
