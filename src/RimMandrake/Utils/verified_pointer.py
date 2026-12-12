@@ -863,6 +863,30 @@ def _is_test_file(path):
     return base.startswith(("selftest_", "test_"))
 
 
+def _read_source_blobs(repo, specs):
+    """Read Git blob specs in one batch, including missing specs, without splitting blob contents on delimiters."""
+    if not specs:
+        return {}
+    specs = sorted(set(specs))
+    r = subprocess.run(["git", "-C", repo, "cat-file", "--batch", "-Z"],
+                       input=b"".join(os.fsencode(spec) + b"\0" for spec in specs),
+                       capture_output=True, timeout=GIT_S)
+    if r.returncode:
+        raise RuntimeError("git cat-file --batch: " + r.stderr.decode(errors="replace").strip())
+    result, offset = {}, 0
+    for spec in specs:
+        end = r.stdout.index(b"\0", offset)
+        header = r.stdout[offset:end].split()
+        offset = end + 1
+        if header[-1] == b"missing":
+            result[spec] = None
+            continue
+        size = int(header[-1])
+        result[spec] = r.stdout[offset:offset + size].decode("utf-8", errors="replace")
+        offset += size + 1
+    return result
+
+
 def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_py, hand_paths=()):
     """Check that Python files in the post-overlay tree import together and no overlaid/dropped file breaks a caller's
     imports or module attribute accesses. -> sorted list of (caller_path, callee_path, detail)."""
@@ -920,35 +944,37 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
                     candidates.add(ln)
 
     src_cache = {}
+    blob_specs = {}
+    for path in all_py:
+        if path in hand_set:
+            continue
+        if path in overlay_desired:
+            desired = overlay_desired[path]
+            if desired is not None:
+                blob_specs[path] = desired.split()[1]
+        elif path in diff_py or not os.path.isfile(os.path.join(repo, path)):
+            blob_specs[path] = f"{target_rev}:{path}"
+    blobs = None
 
     def read_source(path):
+        nonlocal blobs
         if path in src_cache:
             return src_cache[path]
-        if path in hand_set:
-            full = os.path.join(repo, path)
-            if os.path.isfile(full):
-                with open(full, encoding="utf-8", errors="replace") as fh:
-                    text = fh.read()
-            else:
-                text = None
-        elif path in overlay_desired:
-            desired = overlay_desired[path]
-            if desired is None:
-                text = None
-            else:
-                blob = desired.split()[1]
-                text = _git(repo, "cat-file", "blob", blob, binary=True).stdout.decode("utf-8", errors="replace")
-        elif path in diff_py:
-            r = _git(repo, "cat-file", "blob", f"{target_rev}:{path}", check=False, binary=True)
-            text = r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
+        if path in blob_specs:
+            if blobs is None:
+                blobs = _read_source_blobs(repo, blob_specs.values())
+            text = blobs[blob_specs[path]]
+            if text is None and path in overlay_desired:
+                raise RuntimeError(f"overlay blob missing: {blob_specs[path]}")
+        elif path not in hand_set and path in overlay_desired and overlay_desired[path] is None:
+            text = None
         else:
             full = os.path.join(repo, path)
             if os.path.isfile(full):
                 with open(full, encoding="utf-8", errors="replace") as fh:
                     text = fh.read()
             else:
-                r = _git(repo, "cat-file", "blob", f"{target_rev}:{path}", check=False, binary=True)
-                text = r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else None
+                text = None
         src_cache[path] = text
         return text
 

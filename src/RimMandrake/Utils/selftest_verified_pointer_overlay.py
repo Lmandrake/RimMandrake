@@ -331,7 +331,38 @@ def t_park_hand_batches_tree_reads():
         ok(trees <= 2, f"park_hand_batches_tree_reads: hand ls-tree calls={trees}, expected <=2 distinct revisions")
 
 
+def t_overlay_imports_batches_blobs():
+    """Read overlay and incoming blobs together while preserving compatible and incompatible decisions."""
+    with tempfile.TemporaryDirectory(prefix="vp_blob_batch_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        mods = [f"src/RimMandrake/rimflow/callee_{i}.py" for i in range(8)]
+        caller = "src/RimMandrake/rimflow/caller.py"
+        good = "".join(f"from callee_{i} import stable\n" for i in range(8))
+        pointer = land(dict({p: "stable = 1\n" for p in mods}, **{caller: good}), "pointer")
+        head = land(dict({p: "stable = 1\nnew = 2\n" for p in mods}, **{caller: good + "# incoming\n"}), "head")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", pointer)
+        desired = {p: "%s %s" % VP._tree_entry(repo, pointer, p) for p in mods}
+        # Include a real incoming caller, not yet on disk at target_rev.
+        with mock.patch.object(VP.subprocess, "run", wraps=VP.subprocess.run) as calls:
+            problems = VP.check_overlay_imports(repo, pointer, head, desired, set(mods))
+        cats = sum("cat-file" in c.args[0] for c in calls.call_args_list)
+        ok(problems == [], "overlay_imports_batches_blobs: compatible result preserved")
+        ok(cats == 1, f"overlay_imports_batches_blobs: cat-file processes={cats}, expected 1")
+        write(os.path.join(repo, caller), good + "from callee_0 import new\n")
+        problems = VP.check_overlay_imports(repo, pointer, head, desired, set(mods), hand_paths=[caller])
+        ok(problems == [(caller, mods[0], "cannot import name 'new'")],
+           "overlay_imports_batches_blobs: hand source wins over incoming blob; dropped name refused")
+        # A missing on-disk callee must still load from the target tree.
+        missing = mods[-1]
+        os.remove(os.path.join(repo, missing))
+        problems = VP.check_overlay_imports(repo, pointer, head, {mods[0]: desired[mods[0]]}, {mods[0]}, [caller])
+        ok(problems == [(caller, mods[0], "cannot import name 'new'")],
+           "overlay_imports_batches_blobs: absent worktree source loads from target")
+
+
 def main():
+    t_overlay_imports_batches_blobs()
     t_park_hand_batches_tree_reads()
     t_new_file_held_out_of_overlay()
     t_verified_pointer_show_names_overlaid_paths()
