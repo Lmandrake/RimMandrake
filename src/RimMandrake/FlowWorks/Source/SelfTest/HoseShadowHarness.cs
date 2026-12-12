@@ -217,7 +217,9 @@ namespace RimMandrake.FlowWorks.SelfTest.HoseShadowHarness
                 Assert(c.meshes[upper].crossSpans.Count==1 && previous.Destroyed,"later budget removes old crossing and keeps active one");
                 c.DropMeshes(gone); c.crossSpent=0; c.Shadow(upper);
                 Assert(c.HasShadow(upper) && !c.crossIndex.Pending(12,2),"repeat drop is harmless");
+                Mesh lastShadow = c.meshes[upper].crossShadow;
                 c.DropMeshes(active); c.crossSpent=0; c.Shadow(upper);
+                Assert(lastShadow.Destroyed, "last lower drop destroys the previous shadow mesh");
                 Assert(!c.HasShadow(upper) && c.meshes[upper].crossSpans.Count==0,"last lower drop removes dependent shadow mesh");
             });
             Case("HS_rank_toggle_and_same_key_relay", () =>

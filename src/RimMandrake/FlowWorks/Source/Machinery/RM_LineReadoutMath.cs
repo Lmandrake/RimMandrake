@@ -75,8 +75,8 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// keeps its first-seen order. The game side is RM_LiquidNet.NetLiquidLineOf.</summary>
 		public static string NetLiquidLine(bool onNet, IEnumerable<string> flowing, IEnumerable<string> standing)
 		{
-			List<string> f = (flowing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrEmpty(x)).Distinct().ToList();
-			List<string> s = (standing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrEmpty(x) && !f.Contains(x)).Distinct().ToList();
+			List<string> f = (flowing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToList();
+			List<string> s = (standing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrWhiteSpace(x) && !f.Contains(x)).Distinct().ToList();
 			if (f.Count + s.Count == 0)
 			{
 				return onNet ? "Empty: no liquid on this pipe network." : "Empty: not joined to a pipe network.";

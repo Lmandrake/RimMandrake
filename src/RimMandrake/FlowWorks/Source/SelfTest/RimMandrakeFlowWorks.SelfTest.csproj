@@ -461,4 +461,5 @@
   <ItemGroup><Compile Include="HoseShadowHarness.cs"/></ItemGroup>
   <Import Project="HoseShadowHarness.targets"/>
   <Import Project="DrawHollowHarness.targets"/>
+  <Import Project="LineReadoutChecks.targets"/>
 </Project>

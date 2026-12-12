@@ -13,8 +13,34 @@ using RimMandrake.FlowWorks.Machinery;
 
 namespace RimMandrake.FlowWorks.SelfTest
 {
-    internal static class LineReadoutChecks
+    internal static partial class LineReadoutChecks
     {
+        // The extracted postfix runs against a spawned pipe and fountain with a fixed network reading.
+        private class ThingWithComps
+        {
+            public ThingWithComps(RM_NetRole role) => Role = role;
+            public RM_NetRole Role { get; }
+            public bool Spawned => true;
+        }
+
+        private sealed class Pawn : ThingWithComps
+        {
+            private Pawn() : base(RM_NetRole.None) { }
+        }
+
+        private static class RM_MachinerySettings
+        {
+            public const bool universalPipesEnabled = true;
+        }
+
+        private static class RM_LiquidNet
+        {
+            public static RM_NetRole RoleOfKind(ThingWithComps thing) => thing.Role;
+
+            public static string NetLiquidLineOf(ThingWithComps thing) =>
+                RM_LineReadoutMath.NetLiquidLine(true, new[] { "water" }, null);
+        }
+
         private static void Assert(bool ok, string msg)
         {
             if (!ok) throw new Exception(msg);
@@ -63,6 +89,23 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(both == "Liquids on this pipe network: water (flowing), tar (standing).", "flowing first, a flowing liquid is not also listed standing, blanks dropped: " + both);
                 Assert(empty == "Empty: no liquid on this pipe network.", "empty net: " + empty);
                 Assert(alone == "Empty: not joined to a pipe network.", "no net: " + alone);
+            });
+            Case("LiquidOnNet_ignores_whitespace_labels", () =>
+            {
+                string line = RM_LineReadoutMath.NetLiquidLine(true, new[] { " " }, new[] { "water", "\t" });
+                Assert(line == "Liquid on this pipe network: water, standing (nothing moving now).",
+                    "whitespace-only labels appeared in the liquid readout: " + line);
+            });
+            Case("LiquidOnNet_inspect_result_includes_flow", () =>
+            {
+                const string line = "Liquid on this pipe network: water, flowing.";
+                string pipe = "";
+                Postfix(new ThingWithComps(RM_NetRole.Pipe), ref pipe);
+                Assert(pipe == line, "pipe inspect omitted the flowing liquid: " + pipe);
+
+                string fountain = "Fountain running.";
+                Postfix(new ThingWithComps(RM_NetRole.Machine), ref fountain);
+                Assert(fountain == "Fountain running.\n" + line, "fountain inspect omitted the flowing liquid: " + fountain);
             });
             Case("LiquidOnNet_every_pipe_and_network_building_calls_the_line", () =>
             {

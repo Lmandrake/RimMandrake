@@ -1,0 +1,33 @@
+<Project>
+  <UsingTask TaskName="ExtractLiquidInspectPostfix" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup><Source ParameterType="System.String" Required="true"/><Output ParameterType="System.String" Required="true"/></ParameterGroup>
+    <Task><Using Namespace="System.IO"/>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        string source = File.ReadAllText(Source);
+        int patch = source.IndexOf("class RM_Patch_NetLiquidInspectLine", StringComparison.Ordinal);
+        const string signature = "public static void Postfix(ThingWithComps __instance, ref string __result)";
+        int start = patch < 0 ? -1 : source.IndexOf(signature, patch, StringComparison.Ordinal);
+        int open = start < 0 ? -1 : source.IndexOf('{', start + signature.Length);
+        int depth = 0;
+        for (int i = open; i >= 0 && i < source.Length; i++) {
+          if (source[i] == '{') depth++;
+          else if (source[i] == '}' && --depth == 0) {
+            Directory.CreateDirectory(Path.GetDirectoryName(Output));
+            File.WriteAllText(Output, "// Generated from the shipping inspect postfix.\n"
+                + "using RimMandrake.FlowWorks.Machinery;\n"
+                + "namespace RimMandrake.FlowWorks.SelfTest { internal static partial class LineReadoutChecks {\nprivate "
+                + source.Substring(start + "public ".Length, i + 1 - start - "public ".Length) + "\n} }\n");
+            return true;
+          }
+        }
+        Log.LogError("Missing or unbalanced liquid inspect postfix in " + Source);
+        return false;
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="ExtractLiquidInspectPostfix" BeforeTargets="CoreCompile">
+    <ExtractLiquidInspectPostfix Source="$(MSBuildProjectDirectory)\..\Machinery\RM_LiquidNet.cs"
+                                Output="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)LiquidInspectPostfix.g.cs"/>
+    <ItemGroup><Compile Include="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)LiquidInspectPostfix.g.cs"/></ItemGroup>
+  </Target>
+</Project>
