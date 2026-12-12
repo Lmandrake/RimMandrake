@@ -131,6 +131,12 @@ Deterministic Python (his requirement):
 - **the-census-names-each-unmoved-setting.** `control_settings.py census [--step S]` reads only the repo. It names each
   declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step
   that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.
+- **every-setting-has-a-reader.** Each declared setting is read by a program that is not a test: a set of it changes
+  what the fleet does. A setting that no program reads is wired to its reader or its declaration is deleted (its rows
+  stay), unless the test's EXEMPT names it with the reason and its evidence. `selftest_store_keys_have_readers.py`
+  reads only the repo (the names in the code, not data flow: its fooled_by says what that misses); a background row,
+  red at the tip on an unread setting, with each one named. On 2026-12-11 it found 6 unread `testing.*` settings: 2
+  wired (`art_eval.regen_rounds_before_escalate`, `mutation.workers`), 4 retired.
 - **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it. On SteveDesktop
   it prints the copy that the readers there read (revision, send time, values; who and why are read on Archmagi), and
@@ -343,6 +349,7 @@ replay is equal, with its undo tested.
 |---|---|
 | every-act-is-a-program, a-setting-is-declared-in-code, a-write-is-checked-against-its-declaration, a-write-checks-rules-across-settings, a-stale-write-is-refused, an-act-binds-at-the-next-launch-decision, one-act-one-record, undo-is-a-new-act, an-unreadable-store-starts-nothing, a-missing-row-is-a-stop, no-reader-falls-back-to-a-default, only-a-migration-step-writes-a-first-row, the-census-names-each-unmoved-setting, one-command-shows-every-value | `RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME` |
 | a-test-never-reads-a-live-value | `RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` |
+| every-setting-has-a-reader | `RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK` |
 | each-starter-of-work-reads-what-binds-it | `RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT` |
 | every-act-is-copied-to-git, the-store-is-restored-from-the-acts-file | `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE` |
 | every-act-reaches-the-digest-with-its-undo | `RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO` |

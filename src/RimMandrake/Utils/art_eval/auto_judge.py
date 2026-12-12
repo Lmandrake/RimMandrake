@@ -67,7 +67,6 @@ FAUNA_JOB = re.compile(r"^arteval_(.+?)_((?:s\d+)?r\d+)_(south|east|north)\.json
 BACKOFF_S = 3600
 RUN_TIMEOUT = 900          # one runner call: CHUNK subjects, Opus ~40-70 s + GPT ~25-45 s each
 CHUNK = 2
-ROUND_CAP = 3              # drv.py cmd_regen's own cap (policy.py max_regen_rounds): a 4th round is never filed
 CAPPED_ITEM = "FACING_CAPPED_REDRAW_STUBBORN_NORTHS"     # the list item that holds every set the cap stopped
 
 
@@ -171,7 +170,7 @@ def facing_next(state: dict, judged: dict, stopped, exists, kept, queued) -> dic
             out["unread"].append(k)
         elif newer:
             continue
-        elif dec == "ESCALATE" or int(v.get("round") or 1) >= ROUND_CAP:
+        elif dec == "ESCALATE" or int(v.get("round") or 1) >= _round_cap():
             out["capped"].append((k, rid))
         else:
             out["regen"].append((k, v.get("group"), rid))
@@ -470,7 +469,10 @@ def compare_veto(cmp) -> str | None:
     return str(cmp.get("reason") or "the head-to-head compare refused the candidate (no reason given)")
 
 
-MAX_VETO_ROUNDS = 3        # policy.py max_regen_rounds
+def _round_cap() -> int:
+    """The regeneration rounds before ESCALATE: the control store's one value (policy.regen_rounds)."""
+    import policy as P
+    return P.regen_rounds()
 
 
 _GATE_REWORD = ((re.compile(r"top[- ]down(?:\s+(?:plan|view|camera))?|overhead(?:\s+(?:plan|view|camera|shot))?", re.I), "seen from above"),
@@ -486,14 +488,14 @@ def gate_safe_reason(reason: str) -> str:
     return reason
 
 
-def veto_record(rec: dict, cmp: dict, base_prompt: str, nreg: int, max_rounds: int = MAX_VETO_ROUNDS) -> dict:
+def veto_record(rec: dict, cmp: dict, base_prompt: str, nreg: int, max_rounds: int | None = None) -> dict:
     """The decision record that replaces an ACCEPT the head-to-head compare refused (ARTEVAL_COMPARE_VETO_FIX_ACCEPT_LIMBO):
     a REGEN of the def's next round whose prompt is the candidate's own prompt plus the compare's reason, or an
     ESCALATE at the round cap. `nreg` = REGEN rounds the def's series already has."""
     reason = compare_veto(cmp) or "head-to-head compare refused the candidate"
     out = dict(rec, at=now_iso(), reasons=list(rec.get("reasons") or []) + [f"head-to-head compare refused the ACCEPT: {reason}"])
     out.pop("master_job", None)   # a refused body is no master for wing layers (ARTEVAL_WIRE_FLYER_MASTER_NOBODY_WRITES_IT)
-    if nreg + 1 > max_rounds:
+    if nreg + 1 > (_round_cap() if max_rounds is None else max_rounds):
         out.update(decision="ESCALATE", round=nreg)
         out["reasons"].append(f"still failing after {nreg} regen rounds - one line to the owner")
         out.pop("regen", None)

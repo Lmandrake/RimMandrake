@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_store_keys_have_readers.py",
+  "seconds": 62,
+  "inputs": [
+    "design/specs/2026-11-29-one-control-store/boundary.md",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/testing_policy.json"
+  ],
+  "_why": "every-setting-has-a-reader on the real tree (item RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK)",
+  "background": "the harm: a declared setting that no program reads takes ./pipe set and records the act, and the fleet goes on as before (2026-12-09 tunables census: 6 testing.* settings had no reader, among them testing.mutation.workers). The scan reads every tracked .py (62 s, 2026-12-11 on SteveDesktop), so at the door each changed module would select it; a red at the tip names the setting, and the repair is one reader or one deleted declaration."
+}

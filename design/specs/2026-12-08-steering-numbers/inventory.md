@@ -59,18 +59,18 @@ The three context values are **three different policies**, not three defaults fo
 | T2 bundle size | `kind_bundles.N_T2.value=5` | Yes | File asks to correct from live carry costs; store. |
 | T3 bundle size | `kind_bundles.N_T3.value=3` | Yes | Same operational batch tuning; store. |
 | Stable mutation wait | `testing_policy.json:mutation.full_min_stable_days=3` | Yes | Operational timing before expensive testing; store. |
-| Mutation repeat frequency | `mutation.max_full_runs_per_target_per_week=1` | Yes | Testing cadence; store. |
+| Mutation repeat frequency | `mutation.max_full_runs_per_target_per_week=1` | No | Retired 2026-12-11 (RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK): no program read it. The nightly mutates only changed targets, gated by `full_min_stable_days`. |
 | Mutation workers | `mutation.workers=6` | Yes | File gives a tuning signal from queue slowdown; store. |
 | Nightly hour | `selftest.nightly_full_hour_local=3`; `rm-selftests-nightly.timer` | No | Versioned systemd cadence. Catch-up day arithmetic follows the installed timer; no independent fast-tuning history. |
 | Nightly catch-up attempts | `selftest.nightly_catchup_attempts=3` | Yes | Repeated-launch policy; store. |
-| Slow-test flag | `selftest.slow_test_flag_s=120` | Yes | File tunes this line against nightly duration; store. |
+| Slow-test flag | `selftest.slow_test_flag_s=120` | No | Retired 2026-12-11 (RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK): no program read it. `run_selftests.py --slowest` names the slow tests. |
 | Known-red nights | `selftest.known_red_after_nights=3` | Yes | Operational alarm classification; store. |
 | Known-red age | `selftest.known_red_max_age_days=14` | Yes | Operational alarm age; store. |
 | Red fix deadline | `selftest.red_fix_deadline_h=72` | Yes | Operational alarm deadline; store. |
 | New red intake | `selftest.red_new_items_per_pass=8` | Yes | Operational batch rate; store. |
 | Red rerun budget | `selftest.red_rerun_budget_s=120` | Yes | Allocation of pass time, not a call hang guard; store. |
-| Review quiet window | `code_review.full_review_quiet_hours=12` | Yes | Avoid repeated reads of changing files; store. |
-| Conditional pass rounds | `gpt_review.max_rounds_before_conditional_pass=3` | Yes | File explicitly marks the count tunable; store. |
+| Review quiet window | `code_review.full_review_quiet_hours=12` | No | Retired 2026-12-11 (RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK): no program read it. The quiet line of full-file reviews is `quiet_scan.quiet_days`. |
+| Conditional pass rounds | `gpt_review.max_rounds_before_conditional_pass=3` | No | Retired 2026-12-11 (RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK): no program read it. No program counts GPT review rounds. |
 | Art regeneration rounds | `art_eval.regen_rounds_before_escalate=3` | Yes | Operational retry count; store. |
 | Test-queue filler daily cap | `testq.fill_cap=200`; `Utils/testq/testq.py:FILL_CAP_DEFAULT=200` | Yes | Same operational backstop; store, with no second default in the consumer. |
 | Test-queue tier bonus | `Utils/testq/testq.py:TIER_STAY_BONUS=35` and env default | Yes | Throughput priority tuning between whole-list loads; store. |
@@ -215,10 +215,7 @@ The seed records migration inputs; no runtime reader uses the seed as a fallback
 | `role_schedule.seat_restart.bench.backstop_quiet_idle_s` | `selftest_steering_rest.py` |
 | `role_schedule.seat_restart.bench.backstop_quiet_tokens` | `selftest_steering_rest.py` |
 | `testing.art_eval.regen_rounds_before_escalate` | `selftest_steering_rest.py` |
-| `testing.code_review.full_review_quiet_hours` | `selftest_steering_rest.py` |
-| `testing.gpt_review.max_rounds_before_conditional_pass` | `selftest_steering_rest.py` |
 | `testing.mutation.full_min_stable_days` | `selftest_steering_rest.py` |
-| `testing.mutation.max_full_runs_per_target_per_week` | `selftest_steering_rest.py` |
 | `testing.mutation.workers` | `selftest_steering_rest.py` |
 | `testing.selftest.known_red_after_nights` | `selftest_steering_rest.py` |
 | `testing.selftest.known_red_max_age_days` | `selftest_steering_rest.py` |
@@ -226,7 +223,6 @@ The seed records migration inputs; no runtime reader uses the seed as a fallback
 | `testing.selftest.red_fix_deadline_h` | `selftest_steering_rest.py` |
 | `testing.selftest.red_new_items_per_pass` | `selftest_steering_rest.py` |
 | `testing.selftest.red_rerun_budget_s` | `selftest_steering_rest.py` |
-| `testing.selftest.slow_test_flag_s` | `selftest_steering_rest.py` |
 | `testing.testq.fill_cap` | `selftest_steering_rest.py` |
 | `testq.estimate_default_s` | `selftest_steering_testq.py` |
 | `testq.fill_drop_rounds` | `selftest_steering_testq.py` |

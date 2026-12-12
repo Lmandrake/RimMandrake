@@ -48,8 +48,10 @@ KEPT_ART_CARD = "Kept art judged really bad: may the pipeline redraw it on its o
 KEPT_ART_EVENT = "1792763093645804582"          # the OWNER ledger event (tsn) carrying that card
 DECISIONS = ("ACCEPT", "REGEN", "ESCALATE", "HOLD_KEPT", "HOLD_INPUT", "REGEN_AFTER_SOURCE", "HOLD_ERROR",
              "HOLD_CANVAS")
+# The regeneration rounds before ESCALATE live in the control store, one value for the runner and auto_judge
+# (item RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK): `./pipe settings testing.art_eval.regen_rounds_before_escalate`.
+REGEN_ROUNDS_SETTING = "testing.art_eval.regen_rounds_before_escalate"
 DEFAULT_SETTINGS = {
-    "max_regen_rounds": 3,
     "min_refute_evidence_chars": 15,
     "shadow": {t: {"on": True, "off_after_consecutive_clean": 30} for t in TEMPLATES},
 }
@@ -475,15 +477,30 @@ def shadow_status(template: str, shadow_rows: list, settings: dict) -> dict:
             "eligible_to_turn_off": streak >= need}
 
 
+def regen_rounds() -> int:
+    """The regeneration rounds a subject gets before ESCALATE, read afresh from the control store. An unreadable store
+    raises (control_settings.SettingUnreadable): no reader falls back to a default."""
+    import sys
+    rimflow = str(ROOT / "src" / "RimMandrake" / "rimflow")
+    if rimflow not in sys.path:
+        sys.path.append(rimflow)  # appended: shadows nothing
+    import control_settings as CS
+    return int(CS.setting(REGEN_ROUNDS_SETTING))
+
+
 def load_settings(path: Path | None = None) -> dict:
     p = Path(path or ROOT / "infrastructure/state/art_eval/settings.json")
     s = json.loads(json.dumps(DEFAULT_SETTINGS))
     if p.is_file():
         user = json.loads(p.read_text())
+        if "max_regen_rounds" in user:
+            raise ValueError("%s sets max_regen_rounds, a second home of the round cap: remove it; the cap is the control "
+                             "store's %s" % (p, REGEN_ROUNDS_SETTING))
         for k, v in user.items():
             if k == "shadow":
                 for t, cfg in v.items():
                     s["shadow"].setdefault(t, {}).update(cfg)
             elif not k.startswith("_"):
                 s[k] = v
+    s["max_regen_rounds"] = regen_rounds()
     return s

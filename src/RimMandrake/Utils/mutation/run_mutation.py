@@ -14,10 +14,10 @@ CPUQuota, so the game/testq lane keeps its cores). WSL python only; no worktrees
 
   run_mutation.py targets                         # the module -> selftest map
   run_mutation.py plan [--since SHA | --all]      # targets whose module or selftest changed since the last run
-  run_mutation.py launch [--targets a,b] [--changed] [--workers 6] [--gate-phases load]
+  run_mutation.py launch [--targets a,b] [--changed] [--workers N] [--gate-phases load]
   run_mutation.py status --run RUN                # per-shard progress
   run_mutation.py collect --run RUN [--copy-to DIR]   # summary.json + summary.md + survivors per module
-  run_mutation.py nightly [--workers 6]           # the timer: collect finished runs, launch changed targets
+  run_mutation.py nightly [--workers N]           # the timer: collect finished runs, launch changed targets
 
 The pre-mutation hook (`_gate`) blocks before each mutant while the testq attempt on this host is in one of the
 --gate-phases (default: none; measured 2026-10-27, see the summary's lane section). It never runs inside the timed
@@ -278,14 +278,20 @@ def gate_blocked(testq_dir, phases):
 POLICY_JSON = os.path.join(REPO, "src", "RimMandrake", "rimflow", "testing_policy.json")
 
 
+def _testing_policy():
+    """rimflow/testing_policy.py. rimflow stays on sys.path (appended: shadows nothing): its readers import
+    control_settings at the call, so a path popped after the import made every store read fail (ModuleNotFoundError)."""
+    rimflow = os.path.dirname(POLICY_JSON)
+    if rimflow not in sys.path:
+        sys.path.append(rimflow)
+    import testing_policy as TP
+    return TP
+
+
 def policy(path=None):
     """{stable_days, need_clean, bar, evolving} from testing_policy.json. Raises on a missing/malformed file or a value
     that could let the gate pass by accident (NaN, negative, non-bool) -- fail closed."""
-    sys.path.insert(0, os.path.dirname(POLICY_JSON))
-    try:
-        import testing_policy as TP
-    finally:
-        sys.path.pop(0)
+    TP = _testing_policy()
     pol = TP.load_policy(path or POLICY_JSON)
     days = float(TP.param("mutation.full_min_stable_days", pol))
     need = TP.param("mutation.full_requires_review_clean", pol)
@@ -298,6 +304,15 @@ def policy(path=None):
         raise ValueError("mutation.evolving_scope must be none|changed_functions, got %r" % (evolving,))
     return {"stable_days": days, "need_clean": need, "bar": float(TP.param("mutation.score_bar", pol)),
             "evolving": evolving}
+
+
+def store_workers():
+    """The worker units of a launch with no --workers: the control store's testing.mutation.workers, read through
+    testing_policy.json (param mutation.workers). An unreadable store raises: no default stands in for it."""
+    n = int(_testing_policy().param("mutation.workers"))
+    if n < 1:
+        raise ValueError("testing.mutation.workers must be >= 1 to launch, got %r" % n)
+    return n
 
 
 def logic_sig(source):
@@ -645,6 +660,7 @@ def prepare_clone(dst, sha, target=""):
 
 
 def cmd_launch(a):
+    workers = a.workers if a.workers is not None else store_workers()
     sh(["git", "fetch", "-q", "origin", "main"], cwd=BASE_CLONE)
     sh(["git", "checkout", "-q", "--detach", "origin/main"], cwd=BASE_CLONE)
     sha = sh(["git", "rev-parse", "HEAD"], cwd=BASE_CLONE).strip()
@@ -698,7 +714,7 @@ def cmd_launch(a):
     root = os.path.join(BASE, "shards", run)
     os.makedirs(root)
     cost = {n: sum(weights[n].values()) * float(base_s.get(n, 3.0)) for n in names}
-    unit = (sum(cost.values()) / max(1, a.workers)) or 1.0
+    unit = (sum(cost.values()) / max(1, workers)) or 1.0
     shards = []
     for n in names:
         k = max(1, min(a.max_shards, int(round(cost[n] / unit)) or 1))
@@ -711,7 +727,7 @@ def cmd_launch(a):
             shards.append({"dir": d, "target": n, "shard": i, "mutants": sum(weights[n][x] for x in lines),
                            "cost": sum(weights[n][x] for x in lines) * float(base_s.get(n, 3.0)),
                            "gate_phases": a.gate_phases, "shard_timeout_s": a.shard_timeout_h * 3600})
-    bins = plan_costs([(s["dir"], s["cost"]) for s in shards], a.workers)
+    bins = plan_costs([(s["dir"], s["cost"]) for s in shards], workers)
     by_dir = {s["dir"]: s for s in shards}
     sh(["systemctl", "--user", "set-property", "--runtime", "mutation.slice", "CPUQuota=%s" % a.slice_quota],
        check=False)
@@ -875,7 +891,8 @@ def main(argv=None):
     p.add_argument("--all", action="store_true")
     for name in ("launch", "nightly"):
         p = sp.add_parser(name)
-        p.add_argument("--workers", type=int, default=6)
+        p.add_argument("--workers", type=int, default=None,
+                       help="worker units (default: the control store's testing.mutation.workers)")
         p.add_argument("--max-shards", type=int, default=6)
         p.add_argument("--unit-quota", default="100%")
         p.add_argument("--slice-quota", default="600%")

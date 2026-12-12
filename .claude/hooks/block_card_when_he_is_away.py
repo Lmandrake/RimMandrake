@@ -10,11 +10,13 @@ WHAT. When the Conductor window (AGENT_SEAT BENCH, no RM_ROLE_UNIT: a launched r
 hook reads the window's transcript (the payload's transcript_path) for the time of his last act: a message that he
 typed (a message queued while a turn ran included) or a card that he answered. Machine input (a task notification, a
 ring, a seat peer, an sdk prompt) is not his act (seat_restart._is_human_input, the one rule).
-When that act is older than AWAY_S, or there is none in this window, or the transcript cannot be read, the card is
-held back (exit 2) and the window gets the repair text: act on the obvious answer and log it delegated, or put the
+When that act is older than the away line, or there is none in this window, or the transcript or the line cannot be
+read, the card is held back (exit 2) and the window gets the repair text: act on the obvious answer and log it delegated, or put the
 question in the reply text and end the turn. Only this one card is held back: the hook stops no other work.
 
-LIMIT. AWAY_S 1200 s, the owner's AFK line. Owner 2026-12-07:
+LIMIT. The away line is the control store's slot_allocator.presence.afk_min (20 min on 2026-12-11), read at each card:
+`./pipe settings slot_allocator.presence.afk_min`; a set there moves this hook too (item
+RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK: the hook held its own 1200 s until 2026-12-11). Owner 2026-12-07:
 "I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."
 Earlier card:
 "Up to 20 mins no response means away again. But the assumption should be stated: "No response for 20 mins, assuming AFK" For all things. Remove the rest."
@@ -34,7 +36,14 @@ RIMFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "
 sys.path.append(RIMFLOW)  # appended: shadows nothing
 
 SEAT = "BENCH"
-AWAY_S = 1200
+AWAY_SETTING = "slot_allocator.presence.afk_min"
+
+
+def away_s():
+    """The away line in seconds, read afresh from the control store. Raises when the store cannot be read: the caller
+    holds the card back (no default line stands in for the store's)."""
+    import control_settings as CS
+    return int(CS.setting(AWAY_SETTING)) * 60
 
 
 def is_conductor_window(env):
@@ -135,10 +144,11 @@ def verdict(payload, env, now):
         return message("this window holds no typed message or card answer of his (looked), so he may not be at the "
                        "desk; no typed message means no card")
     age = now - t
-    if age <= AWAY_S:
+    line = away_s()
+    if age <= line:
         return None
     return message("No response for %d mins, assuming AFK: his last typed message or card answer was at %s, "
-                   "%d min ago" % (AWAY_S // 60, pst(t), int(age // 60)))
+                   "%d min ago" % (line // 60, pst(t), int(age // 60)))
 
 
 def main():
@@ -147,7 +157,11 @@ def main():
     except Exception:
         return 0
     now = float(os.environ.get("RM_CARD_AWAY_NOW") or time.time())   # seam: the selftest's replay of a real card
-    out = verdict(payload, os.environ, now)
+    try:
+        out = verdict(payload, os.environ, now)
+    except Exception as e:  # noqa: BLE001 - a hook that cannot decide holds the card back; an exit 1 would pass it
+        out = message("COULD NOT LOOK: the away line %s or another input cannot be read (%s: %s), so the card is "
+                      "held back" % (AWAY_SETTING, type(e).__name__, str(e)[:200]))
     if out:
         sys.stderr.write(out + "\n")
         return 2

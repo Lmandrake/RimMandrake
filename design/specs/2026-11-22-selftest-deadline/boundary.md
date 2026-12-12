@@ -30,7 +30,7 @@ Code: `src/RimMandrake/Utils/run_selftests.py` (`PER_TEST_TIMEOUT_S`, `per_test_
   420 s and 526 s, and 600 s (2026-11-22) was 1.1 times 526 s.
 - `progress_guard.SILENCE_S = 1800`: a test with no output and no CPU time in its process tree for this long is ended.
   Danger and evidence: the same. Longest silence of a live test: UNMEASURED.
-- Speed is a different signal: `selftest.slow_test_flag_s` (120 s for 3 nights) flags a slow test for a split. The
-  deadline does not.
+- Speed is a different signal: `run_selftests.py --slowest` names the slow tests, each a candidate for a split. The
+  deadline does not. (The store's `selftest.slow_test_flag_s` had no reader and was retired on 2026-12-11.)
 - A tag at or below 6000 s is dead text. Nobody deletes the tags of 2026-11-22 for that: a deleted line makes the checks
   of that mod run again.

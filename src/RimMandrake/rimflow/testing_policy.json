@@ -42,13 +42,6 @@
    "provenance": "O",
    "signal": "owner only"
   },
-  "mutation.max_full_runs_per_target_per_week": {
-   "store_setting": "testing.mutation.max_full_runs_per_target_per_week",
-   "unit": "full runs / target / 7 days",
-   "why": "a stable target does not change, so a second full run in a week buys nothing new unless the selftest set changed",
-   "provenance": "A",
-   "signal": "raise if a second run in the week finds survivors the first did not (it should not); lower never"
-  },
   "mutation.workers": {
    "store_setting": "testing.mutation.workers",
    "unit": "systemd worker units on SteveDesktop",
@@ -91,13 +84,6 @@
    "provenance": "D",
    "signal": "a test over 120 s for 3 nights is a split/move-to-tier candidate, not a timeout raise"
   },
-  "selftest.slow_test_flag_s": {
-   "store_setting": "testing.selftest.slow_test_flag_s",
-   "unit": "seconds per test",
-   "why": "25 of 742 tests ran > 30 s and the top 20 are 64% of sweep test-seconds",
-   "provenance": "A",
-   "signal": "lower when the nightly wall exceeds 20 min; raise when it is under 10 min"
-  },
   "selftest.known_red_after_nights": {
    "store_setting": "testing.selftest.known_red_after_nights",
    "unit": "consecutive red nights",
@@ -139,20 +125,6 @@
    "why": "a fix's test must fail on the unfixed code first, or it may test nothing",
    "provenance": "A",
    "signal": "owner may relax per area; keep while red-first tests keep catching harness bugs"
-  },
-  "code_review.full_review_quiet_hours": {
-   "store_setting": "testing.code_review.full_review_quiet_hours",
-   "unit": "hours since the file's last edit before a full-file review is spent",
-   "why": "since 2026-10-14, 7,057 clean marks over 4,158 paths; 1,246 paths re-reviewed >= 2x and 326 >= 4x (Program.cs 28x). A review of a file still being edited is spent again within the day. Not a rule against reviewing: CLEAN is still required before mark-clean and before diff-scoped review",
-   "provenance": "A",
-   "signal": "raise if paths with cleanCount >= 4 in 14 days stay above 5% of cleaned paths; lower if review backlog blocks commits"
-  },
-  "gpt_review.max_rounds_before_conditional_pass": {
-   "store_setting": "testing.gpt_review.max_rounds_before_conditional_pass",
-   "unit": "rounds whose only findings are weak/partial, already through fix rounds",
-   "why": "\"Hours producing no issues, or only partial/weak issues that have had multiple rounds of attempting to fix them already, produce a conditional pass... and that's ok.\" (owner 2026-10-25, by card); rounds-until-zero stops there",
-   "provenance": "C",
-   "signal": "owner only for the rule; the count is A-tunable: raise if a round after the 3rd found a HIGH in >1 of the last 10 designs"
   },
   "art_eval.regen_rounds_before_escalate": {
    "store_setting": "testing.art_eval.regen_rounds_before_escalate",

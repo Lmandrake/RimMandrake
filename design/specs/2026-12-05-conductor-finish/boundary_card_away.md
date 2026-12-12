@@ -22,7 +22,7 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 
 ## PROMISES (each one is owed a check of the same name)
 
-- **card-stopped-when-he-is-away.** In the Conductor window, a card that opens more than `AWAY_S` after his last act is
+- **card-stopped-when-he-is-away.** In the Conductor window, a card that opens more than the away line after his last act is
   held back (exit 2), and the repair text says "No response for 20 mins, assuming AFK" and names the time of his
   last act and its age.
 - **refusal-names-both-ways-on.** The repair text names the two ways on: act on the obvious answer and log it
@@ -41,11 +41,18 @@ which keep their promises in `selftest_seat_restart.py`. Tests: `.claude/hooks/s
 - **real-card-of-2026-12-05-is-stopped.** The real records of 2026-12-05 (the fixture) hold back the 2:27 AM card,
   72 minutes after his card answer.
 - **real-transcript-passes-30s-after-his-answer.** The same records pass a card 30 seconds after his answer.
-- **line-is-twenty-minutes.** A card at 19 minutes passes; a card at 21 minutes is held back.
+- **line-is-twenty-minutes.** A card at 19 minutes passes; a card at 21 minutes is held back (the store's line of
+  2026-12-11, in the test's own store).
+- **line-is-the-stores-afk-min.** The away line is the control store's `slot_allocator.presence.afk_min`, read at each
+  card: a set of it to 5 minutes holds back a card 6 minutes after his act and passes one at 4.
+- **unreadable-store-holds-the-card.** A store that cannot be read holds the card back with a line that says
+  `COULD NOT LOOK` and names the setting. No default line stands in for the store's.
 
 ## LIMITS
 
-- `AWAY_S` 1200 s, the owner's AFK line (2026-12-07: "I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."). It was 300 s until then. Danger: a card that opens while he is away holds the whole window for hours (2026-12-05: 7.5 h, no
+- The away line, `slot_allocator.presence.afk_min` in the control store (20 min on 2026-12-11; `./pipe settings
+  slot_allocator.presence.afk_min`), the owner's AFK line. The hook held its own `AWAY_S = 1200` until 2026-12-11
+  (item RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK), so a set of the store's line did not move it (2026-12-07: "I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere."). It was 300 s until then. Danger: a card that opens while he is away holds the whole window for hours (2026-12-05: 7.5 h, no
   machine event or restart taken). MEASURED 2026-12-05 over 166 answered Conductor cards of 2026-11-14 to 2026-12-05:
   of the 24 cards that opened 5 minutes or more after his last act, 7 waited over 30 minutes for his answer; of the
   142 that opened sooner, 7 did. A held-back card costs one question written as text. It ends no work.

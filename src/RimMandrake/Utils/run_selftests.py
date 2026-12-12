@@ -77,7 +77,7 @@ from pathlib import Path
 # RM_SELFTEST_REPO_ROOT exists for the runner's own fixture selftests only (a fake repo in scratch).
 REPO_ROOT = Path(os.environ.get("RM_SELFTEST_REPO_ROOT") or Path(__file__).resolve().parents[3]).resolve()
 # One hang guard for every test, never a speed bar: its danger, evidence and value are the LIMITS entry of
-# design/specs/2026-11-22-selftest-deadline/boundary.md. Speed is selftest.slow_test_flag_s, not this.
+# design/specs/2026-11-22-selftest-deadline/boundary.md. Speed is not this: --slowest names the slow tests.
 # It is the backstop for a test that spins: a test that does nothing ends sooner (progress_guard.SILENCE_S).
 # budget: danger=a test in an endless loop holds a worker, and the run, with no end; evidence=the page's LIMITS entry;
 # budget: longest=599s (selftest_maturation_autonomy.py PASS at load 45, 2026-11-24)

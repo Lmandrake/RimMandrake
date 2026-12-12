@@ -171,9 +171,31 @@ def gate_checks():
             _j.dump(d, open(q, "w"))
             return q
         check(M.policy(pol_with(full_min_stable_days=3))["stable_days"] == 3, "policy: loads from a path outside rimflow/")
-        for label, over in (("NaN stable days", {"full_min_stable_days": float("nan")}),
-                            ("negative stable days", {"full_min_stable_days": -1}),
-                            ("non-bool review flag", {"full_requires_review_clean": "false"}),
+        # full_min_stable_days lives in the control store (testing_policy.json store_setting): a bad value is refused
+        # at its write by the store's declaration, so it never reaches the gate.
+        M._testing_policy()
+        import control_settings as CS
+        for label, v in (("NaN stable days", float("nan")), ("negative stable days", -1)):
+            try:
+                CS.set_values({"testing.mutation.full_min_stable_days": v}, "selftest: a bad stable-days value")
+                check(False, "policy: %s is refused" % label)
+            except Exception:
+                check(True, "policy: %s is refused" % label)
+        # --workers absent: the launch takes the store's testing.mutation.workers (item
+        # RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK; run_mutation held its own 6 until 2026-12-11)
+        before = CS.setting("testing.mutation.workers")
+        try:
+            CS.set_values({"testing.mutation.workers": 4}, "selftest: the launch reads the store's workers")
+            check(M.store_workers() == 4, "store_workers: a set of testing.mutation.workers moves the launch")
+            CS.set_values({"testing.mutation.workers": 0}, "selftest: zero workers")
+            try:
+                M.store_workers()
+                check(False, "store_workers: zero workers is refused")
+            except ValueError:
+                check(True, "store_workers: zero workers is refused")
+        finally:
+            CS.set_values({"testing.mutation.workers": before}, "selftest: put workers back")
+        for label, over in (("non-bool review flag", {"full_requires_review_clean": "false"}),
                             ("unknown evolving scope", {"evolving_scope": "sometimes"})):
             try:
                 M.policy(pol_with(**over))

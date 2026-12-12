@@ -405,6 +405,27 @@ def compare_veto():
           and "north facing" in pr and "from above" in pr, pr)
     e = AJ.veto_record(acc, {"install_b": False, "reason": why}, "x", nreg=3)
     check("veto at the round cap escalates, files nothing", e["decision"] == "ESCALATE" and not e.get("regen"), e["decision"])
+    # The round cap is the control store's testing.art_eval.regen_rounds_before_escalate (this test's own store), one
+    # value for veto_record, facing_next and policy.load_settings (item RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK).
+    import policy as PP
+    import control_settings as CS
+    cap_before = CS.setting(PP.REGEN_ROUNDS_SETTING)
+    try:
+        CS.set_values({PP.REGEN_ROUNDS_SETTING: 2}, "selftest: the regen cap is read from the store")
+        e2 = AJ.veto_record(acc, {"install_b": False, "reason": why}, "x", nreg=2)
+        check("a set of the store's regen cap moves the veto's cap", e2["decision"] == "ESCALATE", e2["decision"])
+        with tempfile.TemporaryDirectory() as td:
+            own = Path(td) / "settings.json"
+            own.write_text(json.dumps({"min_refute_evidence_chars": 15}))
+            check("load_settings takes the round cap from the store", PP.load_settings(own)["max_regen_rounds"] == 2)
+            own.write_text(json.dumps({"max_regen_rounds": 5}))
+            try:
+                PP.load_settings(own)
+                check("a settings file with its own round cap is refused", False)
+            except ValueError as exc:
+                check("a settings file with its own round cap is refused", PP.REGEN_ROUNDS_SETTING in str(exc), str(exc))
+    finally:
+        CS.set_values({PP.REGEN_ROUNDS_SETTING: cap_before}, "selftest: put the regen cap back")
     with tempfile.TemporaryDirectory() as td:
         st = Path(td)
         run = st / "runs/fauna_auto_q"

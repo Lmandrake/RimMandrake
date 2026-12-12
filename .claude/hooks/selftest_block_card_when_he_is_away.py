@@ -21,6 +21,11 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "src", "RimMandrake", "Utils"))
 import time_budget  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "src", "RimMandrake", "rimflow"))
+import control as C  # noqa: E402
+import control_settings as S  # noqa: E402
+C.db_path()   # this test's own seeded store; RM_CONTROL_DB then carries it to each hook run (never the live store)
+AFK = "slot_allocator.presence.afk_min"
 HOOK = os.path.join(HERE, "block_card_when_he_is_away.py")
 FIXTURE = os.path.join(HERE, "block_card_when_he_is_away_fixture.jsonl")
 TMP = tempfile.mkdtemp(prefix="selftest_card_away_")
@@ -217,6 +222,27 @@ def t_line_is_twenty_minutes():
     check("line-is-twenty-minutes", rc == 0 and rc2 == 2, "rc19=%s rc21=%s" % (rc, rc2))
 
 
+def t_line_is_the_stores_afk_min():
+    """A set of slot_allocator.presence.afk_min moves the hook's line (it held its own 1200 s until 2026-12-11)."""
+    before = S.setting(AFK)
+    try:
+        S.set_values({AFK: 5}, "selftest: the card hook reads the store's away line")
+        rc, err = hook(payload(transcript("store6.jsonl", [typed(NOW - 360)])))
+        rc4, _ = hook(payload(transcript("store4.jsonl", [typed(NOW - 240)])))
+    finally:
+        S.set_values({AFK: before}, "selftest: put the away line back")
+    check("line-is-the-stores-afk-min", rc == 2 and "No response for 5 mins" in err and rc4 == 0,
+          "rc6=%s rc4=%s %s" % (rc, rc4, err))
+
+
+def t_unreadable_store_holds_the_card():
+    bad = os.path.join(TMP, "not_a_store.db")
+    with open(bad, "w") as f:
+        f.write("not sqlite")
+    rc, err = hook(payload(transcript("store_bad.jsonl", [typed(NOW - 30)])), env_extra={"RM_CONTROL_DB": bad})
+    check("unreadable-store-holds-the-card", rc == 2 and "COULD NOT LOOK" in err and AFK in err, "rc=%s %s" % (rc, err))
+
+
 def main():
     for fn in (t_card_stopped_when_he_is_away, t_refusal_names_both_ways_on, t_card_passes_when_he_is_here,
                t_card_answer_counts_as_his_act,
@@ -224,7 +250,7 @@ def main():
                t_machine_input_is_not_his, t_no_message_of_his_is_away, t_unreadable_transcript_says_could_not_look,
                t_malformed_line_is_skipped, t_only_the_conductor_window, t_other_tools_and_bad_input_pass,
                t_real_card_of_2026_12_05_is_stopped, t_real_transcript_passes_30s_after_his_answer,
-               t_line_is_twenty_minutes):
+               t_line_is_twenty_minutes, t_line_is_the_stores_afk_min, t_unreadable_store_holds_the_card):
         try:
             fn()
         except Exception as e:  # noqa: BLE001 - a crash is a failure with its cause
