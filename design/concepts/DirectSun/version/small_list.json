@@ -1,7 +1,7 @@
 {
   "mod": "DirectSun",
-  "tier": "mods__mandrake_rm_biomes__mandrake_rm_solarmirrors__mandrake_rm_flowworks__mandrake_rm_luminouspigment__ray1203_simplecamerasetting__void_charactereditor",
-  "why": "Direct Sun has no folder of its own (design/concepts/DirectSun/code_home.json): its code and defs ship in Baroque Biomes (mandrake.rm.biomes holds Creature Behaviors, Environmental Hazards, the Forge, Terminal Biomes, Greentide and Long Shade) and in Solar Mirrors (the panel's light). Flow Works and Luminous Pigment are dependencies of those homes' About.xml. The tier adds the bridge, Gimme Some Slack and all five expansions by itself.",
+  "tier": "mods__mandrake_rm_biomes__mandrake_rm_solarmirrors__mandrake_rut_weathersuite__ray1203_simplecamerasetting__void_charactereditor",
+  "why": "Direct Sun has no folder of its own (design/concepts/DirectSun/code_home.json): its code and defs ship in Baroque Biomes (mandrake.rm.biomes holds Creature Behaviors, Environmental Hazards, the Forge, Terminal Biomes, Greentide and Long Shade) and in Solar Mirrors (the panel's light). Flow Works and Luminous Pigment are dependencies of those homes' About.xml. The tier adds the bridge, Gimme Some Slack and all five expansions by itself. The Weather Suite pair (mandrake.rm.weathersuite and Ash'karr's mandrake.rut.weathersuite) is on the list for the fixed sun: Direct Sun reads the PlanetGeometryDef by reflection, so no About.xml names it (the `also` block). Flow Works and Luminous Pigment come in by dependency closure, so the tier name leaves them out to stay under modset_builder's 160-character name limit.",
   "packages": [
     "ludeon.rimworld",
     "ludeon.rimworld.royalty",
@@ -14,9 +14,15 @@
     "mandrake.rm.solarmirrors",
     "mandrake.rm.flowworks",
     "mandrake.rm.luminouspigment",
+    "mandrake.rm.weathersuite",
+    "mandrake.rut.weathersuite",
     "ray1203.simplecamerasetting",
     "void.charactereditor",
     "brrainz.rimbridgeserver",
     "mandrake.rm.gimmesomeslack"
-  ]
+  ],
+  "also": {
+    "mandrake.rut.weathersuite": "RM_PlanetSunGeometry (CreatureBehaviors C#) reads Ash'karr's PlanetGeometryDef by reflection (GenTypes, no XML names it); with no such def the world has no fixed sun, sunHeatActive reads false and every Direct Sun scene is UNMEASURED (measured Steve2 2026-12-11, visit 1).",
+    "mandrake.rm.weathersuite": "defines the PlanetGeometryDef type that mandrake.rut.weathersuite ships Ash'karr's fixed sun in (its modDependency)."
+  }
 }
