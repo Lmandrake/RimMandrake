@@ -10,6 +10,8 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 
 ## Promises
 
+- **scoped_checker_imports_are_measured_inputs.** Copying utility bootstrap files into an offline namespace does not make each utility a check input. Watch each selected checker and its Python import closure at both commits, using the existing change relation. Changed checker imports still refuse; an unrelated Python utility does not. Non-Python scoped inputs and explicit Tweak machinery watches remain unchanged. `selftest_tweak.py::t_scoped_checker_imports_are_measured_inputs` plants changes to an entry point, a helper and a transitive helper.
+
 - **unread_walk_notes_do_not_change_tweak_inputs.** A peer edit to walk prose does not invalidate measured code and art unless a selected check declares that prose as an input. Version, stage, examination, standalone checks and candidate paths remain watched. `selftest_tweak.py::t_unread_walk_notes_do_not_change_tweak_inputs` checks the note and plants changes to deciding inputs.
 
 - **green_evidence_refresh_keeps_measured_inputs.** Updating an already passing test run record does not change a Tweak input. Test definitions, bar declarations, unreadable tables and nonpassing evidence still refuse. `selftest_tweak.py::t_green_evidence_refresh_keeps_measured_inputs` exercises a real Git table refresh and plants each refusal.

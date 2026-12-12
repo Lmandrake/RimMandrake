@@ -399,7 +399,10 @@ def plan(root, mod, base, candidate):
              loc + "/version/VERSION.json", loc + "/version/stage_record.json",
              RR.mod_root(mod), shared_lists.PIPELINE_DIR,
              *(f"src/RimMandrake/rimflow/{name}.py" for name in
-                                    ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate"))}
+                                    ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate",
+                                     "control", "control_settings", "game_names")),
+             *(f"src/RimMandrake/Utils/{name}.py" for name in
+                                    ("publish", "land_door", "shared_lists", "time_budget"))}
     for tid, spec in foreign.items():
         selected[tid] = spec
         watch.update(check_paths(mod, spec))
@@ -474,14 +477,29 @@ def green_evidence_refresh(root, before, after, path):
         return False
 
 
+def scoped_checker_code(root, before, after, names):
+    paths = {"src/RimMandrake/Utils/" + DOOR_CHECKS[name] for name in names}
+    relations = [RR.Relation(str(root), mod, {}, new=after) for mod in ("Utils", "rimflow")]
+    while True:
+        previous = set(paths)
+        for relation in relations:
+            paths.update(relation.py_closure(paths, before))
+        if paths == previous:
+            return paths
+
+
 def check_drift(root, draft, upstream):
     moved = changes(root, draft.base, upstream)
     scoped = check_names(root, draft.base, draft.candidate, draft.paths)
+    checker_code = scoped_checker_code(root, draft.base, upstream, scoped) if scoped else set()
     for path in moved:
         if path.endswith("/test_table.json") and green_evidence_refresh(root, draft.base, upstream, path):
             continue
         table = path.startswith("design/concepts/") and path.endswith(("/test_table.json", "/exercises.json"))
-        if table or any(RR.covers(p, path) for p in draft.watch) or (scoped and scoped_input(path, scoped)):
+        scoped_change = bool(scoped and scoped_input(path, scoped))
+        if path.endswith(".py") and path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
+            scoped_change = path in checker_code
+        if table or any(RR.covers(p, path) for p in draft.watch) or scoped_change:
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 

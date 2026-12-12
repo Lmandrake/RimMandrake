@@ -484,6 +484,37 @@ def t_holds_and_parallel_writers_fence_publish():
         refuses(lambda: T.check_drift(root, plan, moved), "changed")
 
 
+def t_scoped_checker_imports_are_measured_inputs():
+    entry = 'src/RimMandrake/Utils/selftest_flowworks_source_patterns.py'
+    helper = 'src/RimMandrake/Utils/scoped_helper.py'
+    nested = 'src/RimMandrake/rimflow/nested_helper.py'
+    unrelated = 'src/RimMandrake/Utils/account_plan.py'
+    control = 'src/RimMandrake/rimflow/control.py'
+    publish = 'src/RimMandrake/Utils/publish.py'
+    original_names = T.check_names
+    T.check_names = lambda *args: ['flowworks_source_patterns']
+    try:
+        with fixture() as (root, _):
+            for path, text in ((entry, 'import scoped_helper\n'), (helper, 'import nested_helper\n'),
+                               (nested, 'VALUE = 1\n'), (unrelated, 'VALUE = 1\n'),
+                               (control, 'VALUE = 1\n'), (publish, 'VALUE = 1\n')):
+                put(root, path, text)
+            base = commit(root, 'checker and bootstrap code', entry, helper, nested, unrelated, control, publish)
+            original = (root / DEF).read_text()
+            candidate = tune(root)
+            draft = T.plan(root, MOD, base, candidate)
+            put(root, DEF, original)
+            put(root, unrelated, 'VALUE = 2\n')
+            moved = commit(root, 'unrelated utility', DEF, unrelated)
+            T.check_drift(root, draft, moved)
+            for path in (control, publish, entry, helper, nested):
+                put(root, path, (root / path).read_text() + '# changed\n')
+                moved = commit(root, 'checker dependency', path)
+                refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+    finally:
+        T.check_names = original_names
+
+
 def t_unread_walk_notes_do_not_change_tweak_inputs():
     doc = CONCEPT + '/version/walk_brief/station_principles.md'
     with fixture() as (root, _):
@@ -1025,6 +1056,7 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
+        t_scoped_checker_imports_are_measured_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
         t_ordered_fix_passes_a_switched_off_mod,
