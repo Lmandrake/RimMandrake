@@ -10071,7 +10071,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/SectionLayer_RM_AerialGround.cs"
    ],
    "why_game": "the look of the drawn cable at play zoom is decided by a picture of the running game",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --fallen-curve (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "fallen_wire_curves_onto_ground",
    "contract": {
@@ -10401,7 +10401,7 @@
    ],
    "why_game": "floor placement, visual looks/sparks at play zoom, real PowerNet battery drain and live pawn crossings require the running game",
    "cheaper_why": "offline checks prove net liveness and contact logic; one live scene with a single hostile and single animal (no raid) verifies real PowerNet, visual rendering and pawn movement",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --shock-floor (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "shock_floor_zaps_crossers",
    "contract": {
@@ -10442,7 +10442,7 @@
    ],
    "why_game": "real colonist job AI, work ticks, blueprint draw and gizmo interaction run only in the game",
    "cheaper_why": "offline checks prove the state machine and retract eligibility; only the running game exercises RimWorld JobDriver/WorkGiver execution, pathing and live gizmos",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-jobs (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "retract_broken_wires_job",
    "contract": {
@@ -10481,7 +10481,7 @@
    ],
    "why_game": "real RimWorld hediffs, burn injuries, EMP StunHandler, flecks, sound and Messages readout run only in the game",
    "cheaper_why": "offline table sweeps all combinations; one dense live scene confirms real hediffs, EMP stun, burn injury and message dispatch",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --zap-bodies (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "zap_reads_the_body",
    "contract": {
