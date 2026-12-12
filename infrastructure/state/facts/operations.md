@@ -140,14 +140,14 @@ This file is unbudgeted, like everything in `facts/`.
 - **An open repair item with reds merged on three days of one week holds its chain from the SteveDesktop filler (`repeat_guard.merged_red_hold`).**
   - A row that reads a quantity gets a new signature for each new number (`findings_fold.py` keeps a doubtful pair
     as two rows), so one cause shows as several NEW lines on each run.
-  - When `infrastructure/state/findings/decisions.jsonl` holds active `merge` decisions for a chain's `FAIL` rows into
-    the same open repair item (`proposed`/`ready`/`doing`, never the standing lane item) on at least three distinct UTC
-    days within any seven-day window, and the chain's latest non-partial `DONE` run still has a `FAIL` row,
-    `testq.repeat_holds(..., done=True)` holds that chain from the idle filler even after unrelated commits to the mod
-    or harness.
-  - The hold releases when the repair item leaves `proposed`/`ready`/`doing`, after a non-inert code commit naming the
-    item lands after the failing run, once a later run of the chain has no `FAIL` rows, or when `undo`/non-merge drops
-    active merge days below three in seven days. Explicit `submit` and pipeline visits (`done=False`) are never held.
+  - `testq.repeat_holds(..., done=True)` holds a failing chain when `infrastructure/state/findings/decisions.jsonl`
+    has active `merge` decisions into one open repair item (`proposed`/`ready`/`doing`) on three UTC days in seven.
+  - The hold skips the standing lane item and requires a `FAIL` row on the chain's latest non-partial `DONE` run.
+    Unrelated commits to the mod or harness do not release the hold.
+  - The hold releases when the repair item leaves `proposed`/`ready`/`doing`, or when a non-inert code commit naming
+    the item lands after the failing run.
+  - The hold also releases when a later run has no `FAIL` rows, or when `undo` or a non-merge drops active days below
+    three in seven. Explicit `submit` and pipeline visits (`done=False`) are never held.
   - Measured on 2026-12-11 (`RIMMANDRAKE_ROUTE_UNWORKED_REPAIR_ITEM_FILLER_REDS_DAILY`): FlowWorks `core_live_rows`
     merged 21 signatures across four days in seven (`2026-12-07..11`, and four days in `2026-11-23..26`) into
     `RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS` (`proposed`, `walk_wait`), while every other
