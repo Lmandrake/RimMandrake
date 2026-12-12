@@ -679,7 +679,9 @@ def _den(session,whole,baseline):
                         if _distance(detail(chasing,pid)['cell'],detail(chasing,pid)['home'])>detail(chasing,pid)['home_radius']:break
                     struck=p.native()
                 if name=='attacker_downed':p.call('jawa/pawn_force_incapacitate',pawn=attacker,action='downed')
-                elif name=='despawn':p.call('jawa/pawn_force_incapacitate',pawn=attacker,action='vanish')
+                elif name=='despawn':
+                    p.call('jawa/pawn_force_incapacitate',pawn=attacker,action='vanish')
+                    p.roles={k:v for k,v in p.roles.items() if k!='attacker'}
                 elif name=='plant_lost':
                     p.call('jawa/damage',damageDef='Cut',amount=100000,thingId=m['ids']['den']);p.call('jawa/damage',damageDef='Cut',amount=100000,thingId=m['ids']['blocked_den'])
                 else:

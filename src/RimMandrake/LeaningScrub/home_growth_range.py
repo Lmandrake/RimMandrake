@@ -35,6 +35,16 @@ def edge_geometry(size,wind):
     return dict(stand=stand,positive=positive,rect=[lo[0],lo[1],hi[0]-lo[0]+1,hi[1]-lo[1]+1])
 
 
+def connected_geometry(center,wind):
+    positions=[_shift(center,_step(wind,-k)) for k in range(3)]
+    perp=[0,6] if abs(wind[0])>=abs(wind[1]) else [6,0]
+    positive=[_shift(c,perp) for c in positions]
+    pts=positions+positive+[_shift(c,_step(wind,4)) for c in (positions[0],positive[0])]
+    lo=[min(center[i]-8,min(c[i] for c in pts)) for i in (0,1)]
+    hi=[max(center[i]+8,max(c[i] for c in pts)) for i in (0,1)]
+    return dict(positions=positions,positive=positive,rect=[lo[0],lo[1],hi[0]-lo[0]+1,hi[1]-lo[1]+1])
+
+
 def _step(wind,k):return [round(wind[0]*k),round(wind[1]*k)]
 def _shift(at,by):return [at[0]+by[0],at[1]+by[1]]
 def _inside(c,r):return r[0]<=c[0]<r[0]+r[2] and r[1]<=c[1]<r[1]+r[3]
@@ -67,9 +77,9 @@ def stage(session,bay):
     for i,name in enumerate(WALK_REGIMES):
         center=[x+12+(i%4)*21,z+12+(i//4)*21]
         positions=[_shift(center,_step(wind,-k)) for k in range(3)]
-        positive=[]
+        positive=[];connected=None
         if name=='edge':positions=edge['stand'];positive=edge['positive']
-        elif name=='connected':positive=[_shift(c,[0,8]) for c in positions]
+        elif name=='connected':connected=connected_geometry(center,wind);positions=connected['positions'];positive=connected['positive']
         ids=[_plant(p,WALK,c) for c in positions+positive];allids+=ids
         # A young upwind end creates a real negative stand without a mature
         # exposed tail opportunity, rather than hiding tail observations.
@@ -87,7 +97,7 @@ def stage(session,bay):
         else:
             # Independent nonempty developed-ground sentinel for each arm.
             guard=[[center[0]+7,center[1]+7]];p.call('jawa/set_roof_batch',ops='RoofConstructed:'+','.join(map(str,guard[0]+[1,1])))
-        regions=[edge['rect']] if name=='edge' else [[center[0]-8,center[1]-8,17,18]]
+        regions=[edge['rect']] if name=='edge' else [connected['rect']] if connected is not None else [[center[0]-8,center[1]-8,17,18]]
         arms[name]=dict(name=name,ids=ids,front=ids[0],regions=regions,guard=guard,protected=_facts(p,guard))
     emitters=[[x+8+4*k,z+90] for k in range(12)];protected_center=[x+82,z+89]
     emitters.append(protected_center);creepids=[_plant(p,THICKET,c) for c in emitters]

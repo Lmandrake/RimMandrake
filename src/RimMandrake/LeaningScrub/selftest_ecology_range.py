@@ -84,10 +84,57 @@ class Ecology(unittest.TestCase):
     def test_saved_reader_has_no_staging_or_mod_proof_calls(self):
         import ast
         tree=ast.parse(self.M.__loader__.get_source(self.M.__name__))
-        reader=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read')
-        body=ast.unparse(reader)
-        for forbidden in ('stage(', 'spawn_batch','set_plants','Proof','ShedOne','ForceSurface','StartStand','TryPickDen','TryBite'):
+        readers=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name not in ('stage','_shell')]
+        self.assertIn('read',{n.name for n in readers})
+        self.assertIn('_den',{n.name for n in readers})
+        body='\n'.join(ast.unparse(n) for n in readers)
+        for forbidden in ('stage(','_shell(','spawn_batch','set_plants','Proof','ShedOne','ForceSurface','StartStand','TryPickDen','TryBite'):
             self.assertNotIn(forbidden,body)
+    def test_den_despawn_stops_tracking_vanished_attacker(self):
+        from unittest.mock import patch
+        import contextlib
+        M=self.M
+        m=dict(rect=[116,108,52,108],
+            ids=dict(actor='Thorn1',attacker='Attacker1',passer='Passer1',den='Vine1',blocked_den='Vine2'),
+            aliases=dict(actor='ls_thorn_actor',attacker='ls_thorn_attacker',passer='ls_thorn_passer'))
+        class FakePort:
+            def __init__(self):
+                self.tick=100;self.phases=[];self.vanished=set();self.events=[];self.state=None;self.pos=[134,128];self.hit_sent=False
+            @contextlib.contextmanager
+            def settings(self,**kw):yield
+            def save(self,name):pass
+            def reload(self,name):pass
+            def call(self,tool,**kw):
+                if tool=='jawa/pawn_force_incapacitate' and kw.get('action')=='vanish':
+                    self.vanished.add(kw['pawn'])
+                    self.state=None;self.pos=[133,128]
+                return dict(success=True,accepted=True)
+            def advance(self,step,names=None):
+                for key,spec in (names or {}).items():
+                    if spec is not None and spec[0].startswith('thing:') and spec[0][6:] in self.vanished:
+                        raise M.H.Unmeasured('native track unread for vanished actor: '+spec[0])
+                    if spec is None and any(key.startswith(m['aliases'][r]+'.') for r,pid in m['ids'].items() if pid in self.vanished and r in m['aliases']):
+                        raise M.H.Unmeasured('native alias track unread for vanished actor: '+key)
+                start=self.tick;self.tick+=step;self.phases.append(dict(start=start,end=self.tick))
+                if self.tick>6100 and not self.hit_sent:
+                    self.hit_sent=True;self.state='RM_ThornholdStand';self.pos=[145,128]
+                    self.events.append(dict(kind='ecology_damage',tick=self.tick,source='Attacker1',target='Thorn1',external=True,target_cell=[134,128],source_cell=[135,128]))
+                return [dict(tick=self.tick,values={})]
+            def native(self):
+                return dict(schema=1,source='native_ecology',tick=self.tick,map=7,size=[250,250],biome='RM_LeaningScrub',install_errors=[],flight_capable=[],
+                    ecology_settings=dict(modEnabled=True,thornholdStandEnabled=True,thornholdDenEnabled=True),
+                    base=dict(tick=self.tick,map=7,objects=[dict(id='Thorn1',present=True,wild=True,downed=False)]),
+                    objects=[dict(id='Thorn1',cell=list(self.pos),home=[132,128],home_radius=4,mental_state=self.state,mental_target='Attacker1' if self.state else None,
+                        hostile_targets=['Attacker1'] if self.state else [],
+                        vine_den=dict(cell=[132,128],search_radius=30,stand_radius=6,candidates=[dict(id='Vine1',cell=[132,128],distance_squared=4,reachable=True)])),
+                        dict(id='Attacker1',cell=[135,128],absent='Attacker1' in self.vanished)])
+        port=FakePort()
+        def fake_edge(p,method,arg=''):
+            return dict(active=method!='Stop',events=list(port.events))
+        with patch.object(M,'_branch',return_value=(port,m)),patch.dict(M.THORNS.ARMS,{'thornhold_den':('despawn',)}),patch.object(M.THORNS,'offences',return_value=[]),patch.object(M.COMMON,'edge',side_effect=fake_edge):
+            bad,evidence,look=M._den(None,dict(map=7,parts=dict(thorn=m)),'baseline')
+        self.assertEqual(bad,[]);self.assertEqual(len(evidence['arms']),1);self.assertEqual(evidence['arms'][0]['name'],'despawn')
+        self.assertIn('Attacker1',port.vanished);self.assertTrue(evidence['arms'][0]['recovered'])
     def test_flight_and_raids_are_absent_from_original_cast(self):
         for kind in self.M.KINDS:
             self.assertNotIn(kind,('RM_Shirrel','RM_Dustflutter','RM_Zellik'))

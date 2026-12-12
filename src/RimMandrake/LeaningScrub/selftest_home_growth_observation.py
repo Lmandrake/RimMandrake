@@ -34,6 +34,10 @@ class Native(unittest.TestCase):
     def test_no_inferred_draw_or_runner_identity(self):
         changes=[lambda e:e['data']['chances'][0].update(draws=[]),lambda e:e['data']['chances'][0].update(draws=[.2,.3]),
                  lambda e:e['data']['chances'][0].update(index=100),lambda e:e['data'].update(natural=False),
+                 lambda e:e['data'].update(was_gale=True),
+                 lambda e:(e['data'].update(cap=2),e['data']['before']['settings'].update(walking_cap=2)),
+                 lambda e:e['data']['after']['plants'].append(dict(id='extra',**{'def':'RM_WalkingVenomvine'},at=[9,9],growth=1.)),
+                 lambda e:e['data'].update(cane=[]),
                  lambda e:e['data']['after']['plants'][-1].update(id='front'),lambda e:e['data']['after'].update(map=8),
                  lambda e:e['data']['chances'][0].update(result=False),lambda e:e['data'].update(spawn_from=[100])]
         for change in changes:

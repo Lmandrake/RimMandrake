@@ -175,7 +175,7 @@ class Persistence(unittest.TestCase):
         import json
         for stop_error in (False,True):
             class Port:
-                def __init__(self):self.clock='1';self.calls=[]
+                def __init__(self):self.clock='1';self.calls=[];self.bill_suspended=True
                 def get(self,type_,field):return self.clock if field=='ProofClockScale' else '120'
                 def static(self,*a):return 7200000
                 def call(self,tool,**a):
@@ -187,14 +187,16 @@ class Persistence(unittest.TestCase):
                         if a['type']==C.E.EXPORT:return dict(success=True,result=json.dumps(dict(active=False,capture='owned-cycle')))
                     if tool=='jawa/pawn_census':return dict(success=True,pawns=[dict(id='Human'+str(i),job=dict(def_='Ingest',**{'def':'Ingest'})) for i in range(40)])
                     if tool=='jawa/mod_settings_field':self.clock=format(float(a['value']),'.15g');return dict(success=True)
-                    if tool=='jawa/bill_list':return dict(success=True,billCount=1,bills=[dict(index=0,recipeDefName=C.W.BLANKET_RECIPE,suspended=True)])
-                    if tool=='jawa/configure_bill':return dict(success=True,suspended=True)
+                    if tool=='jawa/bill_list':return dict(success=True,billCount=1,bills=[dict(index=0,recipeDefName=C.W.BLANKET_RECIPE,suspended=self.bill_suspended)])
+                    if tool=='jawa/configure_bill':self.bill_suspended=a['suspended'];return dict(success=True,suspended=self.bill_suspended)
                     raise AssertionError(tool)
             runner=C.Runner.__new__(C.Runner);runner.port=Port();runner.colony=dict(hand_bench='Bench1');runner.m=dict(cycles=[dict(stand='Stand'+str(i)) for i in range(30)],colonists=['Human'+str(i) for i in range(40)],pass_interval=2500,max_ticks=720000,billIndex=0);runner.rows=[];runner.partial=[];runner.active_native=False;runner.active_economy=None
-            def cancelled(index):runner.active_native=True;runner.active_economy='owned-cycle';raise KeyboardInterrupt('original native cancellation')
+            def cancelled(index):runner.port.bill_suspended=False;runner.active_native=True;runner.active_economy='owned-cycle';raise KeyboardInterrupt('original native cancellation')
             runner.cycle=cancelled
             with self.assertRaises(KeyboardInterrupt) as caught:runner.run()
             self.assertEqual(str(caught.exception),'original native cancellation');self.assertEqual(runner.port.clock,'1')
+            self.assertTrue(runner.port.bill_suspended)
+            self.assertTrue(any(t=='jawa/configure_bill' and a.get('giverId')=='Bench1' and a.get('billIndex')==0 and a.get('suspended') is True for t,a in runner.port.calls))
             stops=[a['type'] for t,a in runner.port.calls if t=='jawa/static_call' and a['method']=='Stop']
             self.assertEqual(stops,[C.N.EDGE,C.E.EXPORT])
             self.assertEqual(bool(getattr(caught.exception,'__notes__',[])),stop_error)

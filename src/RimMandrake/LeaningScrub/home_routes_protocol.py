@@ -179,6 +179,7 @@ class Journey:
         return dict(tick=self.native()['tick'],kind='detour_forbidden',closed=closed,cell=[x,z])
 
     def play(self,actor,ticks):
+        require(type(ticks) is int and ticks>0,'route play requires positive ticks')
         before=self.native();start=before['tick'];result=self.p.play(ticks,self.names)
         require(result['tick_from']==start and result['tick']==start+ticks,'clock discontinuity')
         frames=expand_native(result['rows'],self.names,start,start+ticks)
@@ -264,7 +265,7 @@ class Journey:
                 # is reused for automatic work or an unrelated player's order.
                 require(self.scope(actor).get('token') is None,'permission leaked after end/cancel')
                 checked(self.p,'jawa/pen_release',pawns=self.m['actors'][actor],includeHumanlike=True)
-                later,taps=self.play(actor,min(POLL*4,LIMIT-elapsed));native.extend(later);elapsed+=len(later)
+                later,taps=self.play(actor,min(POLL*4,LIMIT+POLL-elapsed));native.extend(later);elapsed+=len(later)
                 events.extend(r for r in taps if r.get('rec') in ('job_start','job_end') and r.get('alias')==alias)
                 break
             if ordinary and closed and elapsed>=LIMIT:break

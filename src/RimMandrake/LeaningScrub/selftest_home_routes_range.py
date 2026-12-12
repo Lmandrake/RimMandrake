@@ -91,6 +91,70 @@ class Protocol(unittest.TestCase):
             self.assertNotIn(forbidden,text)
         self.assertIn('stage(',source)
         self.assertIn('home_routes_protocol',source)
+        proto=Path(__file__).with_name('home_routes_protocol.py').read_text()
+        for forbidden in ('.stage(','spawn_batch','set_plants','set_pawn_skill','pawn_need','jawa/damage','comp_set'):
+            self.assertNotIn(forbidden,proto)
+
+    def test_branch_post_scope_play_handles_completion_at_limit(self):
+        from unittest.mock import patch
+        P=self.P
+        manifest=dict(actors={'worker':'Colonist100'},alias={'worker':'w'},hazards=[],rect=[0,0,64,56],
+            source='Steel1',source_cell=[20,14],home=[8,14],gate=[28,40],stockpile=[4,12,3,3],
+            destination=[20,14],threshold=1.5,baseline='base')
+        class BranchPort:
+            def __init__(self):
+                self.tick=0;self.play_ticks=[];self.cap_frames=[]
+            def reload(self,name):self.tick=0
+            def save(self,name):pass
+            def _state(self,t):
+                if t==0:return 8,14,'Wait (Job_0)'
+                if t<=8:return 20,14,'Goto (Job_1)'
+                return 8,14,'Wait (Job_2)'
+            def _vals(self,t):
+                x,z,job=self._state(t)
+                return {'Position.x':x,'Position.z':z,'thingIDNumber':100,'pather.nextCell.x':x,'pather.nextCell.z':z,
+                        'pather.curPathJobIsStale':False,'pather.lastPathedTargetPosition.x':x,'pather.lastPathedTargetPosition.z':z,
+                        'health.summaryHealth.SummaryHealthPercent':1.0,'CurJob':job}
+            def call(self,tool,**kw):
+                v=self._vals(self.tick)
+                if tool=='jawa/set_forbidden':return dict(success=True,changed=1,failedVerify=0)
+                if tool=='jawa/list_pawns':return dict(success=True,pawns=[dict(id='Colonist100',health={})])
+                if tool=='jawa/list_things':return dict(success=True,isCompleteList=True,things=[])
+                if tool=='jawa/thing_read':
+                    if kw['members']=='BodySize':return dict(success=True,truncated=False,rows=[dict(id='Colonist100',values=dict(BodySize='1.0'))])
+                    return dict(success=True,truncated=False,rows=[dict(id='Colonist100',values=dict(CurJob=v['CurJob']))])
+                if tool=='jawa/read_paths':
+                    if 'reads' in kw:
+                        reads=json.loads(kw['reads'])
+                        return dict(success=True,tick=self.tick,paused=True,values=[dict(of=r['of'],path=r['path'],state='ok',v=v[r['path']]) for r in reads])
+                    return dict(success=True,tick=self.tick,paused=True,values=[dict(state='ok',v=self.tick)])
+                if tool=='jawa/ordered_job':return dict(success=True,accepted=True)
+                if tool=='jawa/pen_release':return dict(success=True)
+                raise AssertionError(tool)
+            def play(self,ticks,names):
+                self.play_ticks.append(ticks);start=self.tick;end=start+ticks
+                rows=[dict(rec='open',n=0,tick=start)]
+                n=1
+                for t in range(start,end+1):
+                    v=self._vals(t);job=P.native_job_text(v['CurJob'])
+                    for name,pair in names.items():
+                        val=job if pair is None else v[pair[1]]
+                        rows.append(dict(rec='track',n=n,tick=t,name=name,st='ok',v=val));n+=1
+                    if t>start:
+                        self.cap_frames.append(dict(tick=t,pawn='100',cell=[v['Position.x'],v['Position.z']],job=job.rsplit('#',1)[1],armed_contact=False,token=None))
+                rows.append(dict(rec='end',n=n,tick=end));n+=1
+                rows.append(dict(rec='close',n=n,rows=n,drained=True,dropped=0,paused=True,tickAfter=end))
+                self.tick=end
+                return dict(tick_from=start,tick=end,rows=rows)
+        port=BranchPort()
+        journey=P.Journey(port,manifest)
+        with self.assertRaises(P.Unmeasured):journey.play('worker',0)
+        with patch.object(P,'LIMIT',10),patch.object(P,'POLL',4),patch.object(P,'capture_start',return_value='cap'),patch.object(P,'capture_stop',side_effect=lambda c,a:dict(raw=dict(overflow=False,frames=list(port.cap_frames),events=[]))),patch.object(P,'static',return_value=dict(pawn='100',token=None)):
+            row=journey.branch('limit_return','worker','Goto',[20,14])
+        self.assertTrue(row['returned'])
+        self.assertTrue(all(t>0 for t in port.play_ticks),port.play_ticks)
+        self.assertEqual(port.play_ticks,[4,4,2,4])
+        self.assertEqual(row['elapsed'],14)
 
     def test_reload_rebinds_original_cast_aliases(self):
         import home_routes_range as R

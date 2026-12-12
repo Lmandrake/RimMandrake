@@ -36,8 +36,9 @@ class Workload(unittest.TestCase):
     def test_workload_reader_never_restages_or_spawns(self):
         import ast
         tree=ast.parse(self.W.__loader__.get_source(self.W.__name__))
-        reader=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read')
-        source=ast.unparse(reader)
+        readers=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name!='stage']
+        self.assertTrue({'read','_arm','_phase','_census','_reading'}<={n.name for n in readers})
+        source='\n'.join(ast.unparse(n) for n in readers)
         for forbidden in ('stage(', 'spawn_batch','set_plants','set_pawn_skill','comp_set','time_set_ticks'):
             self.assertNotIn(forbidden,source)
     def test_bounded_simulation_never_uses_clock_jump(self):
