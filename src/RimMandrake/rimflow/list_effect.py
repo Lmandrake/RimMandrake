@@ -472,6 +472,9 @@ def _refusal_text(said):
 
 
 def _close_cause(text):
+    head = _refusal_head(text)
+    if head is not None:
+        return next(((cause, brief, repair) for cause, _, brief, repair in CLOSE_CAUSES if cause == head), None)
     # The wrap and the close gate's boilerplate both mention repairs that might have nothing to do with this refusal.
     body = re.sub(r"^close refused \(.+?\):\s*", "", text)
     body = re.split(r"\bA criterion passes with\b|;\s*repair:", body, maxsplit=1)[0]

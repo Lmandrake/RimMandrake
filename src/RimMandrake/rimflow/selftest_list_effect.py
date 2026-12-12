@@ -478,6 +478,12 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
     chk(lambda: L.run_can_repair(L.refusal_line("close: X needs a live line: it is an Operations alarm")) and
         not L.run_can_repair("close refused (a cause this tool does not know): odd") and not L.run_can_repair(""),
         "run_can_repair: a live line yes, an unknown cause no, nothing no")
+    for cause, _, _, repair in L.CLOSE_CAUSES:
+        truncated = L._one("close refused (%s): %s guard" % (cause, "context " * 120), 600)
+        result = L.close_repair(iid, truncated)
+        chk(lambda: L.run_can_repair(truncated) == cause and result == (cause, repair.format(item=iid))
+            and L.same_run_refusal(iid, truncated),
+            "a named refusal keeps its repair after the body keyword is truncated: " + cause)
 
 
 def t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item():
