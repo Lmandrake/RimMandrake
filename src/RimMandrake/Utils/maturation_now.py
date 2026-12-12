@@ -696,7 +696,13 @@ def live_facts(mods, tick=False, *, readonly=False):
         try:
             import no_home  # noqa: E402
             now = time_now()
-            home = no_home.reading(evs, world.items, out["records"], now, readonly=readonly)
+            if readonly:
+                home = no_home.last(now, no_home.TTL_S)
+                if home is None:
+                    home = no_home.count(no_home.sources(evs, world.items, out["records"], now))
+                    home.update(at=now, window_s=no_home.WINDOW_S)
+            else:
+                home = no_home.reading(evs, world.items, out["records"], now)
             out["view"] = {"his": out["questions"], "ours": owner_queue.ours(n, world.items, now), "home": home,
                            "phase": n["phase"]}
         except Exception as e:      # noqa: BLE001  no view: the page falls back to its own lists, named

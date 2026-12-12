@@ -1499,14 +1499,24 @@ def t_stdout_modes_write_nothing():
                 if os.path.exists(cache_path):
                     os.remove(cache_path)
                 if mode == "--json":
-                    check("scan --json still reads the no-home count",
-                          json.loads(output.getvalue())["view"]["home"]["no_home"] == 1)
+                    home = json.loads(output.getvalue())["view"]["home"]
+                    check("scan --json computes the no-home count and metadata on a cache miss",
+                          home["no_home"] == 1 and home["window_s"] == no_home.WINDOW_S and isinstance(home["at"], (int, float)))
             writes.reset_mock()
             with contextlib.redirect_stdout(io.StringIO()):
                 M.main(["--root", root, "--out", os.path.join(root, "out"), "--no-phone"])
             check("scan a published page still writes its owner view", writes.call_count == 1)
             cached = no_home.last(M.time_now(), no_home.TTL_S)
             check("scan a published page caches the no-home count", cached is not None and cached["no_home"] == 1)
+            with open(cache_path, "rb") as f:
+                cache_bytes = f.read()
+            with patch.object(no_home, "sources", side_effect=AssertionError("recounted a fresh cache")) as sources:
+                with contextlib.redirect_stdout(io.StringIO()) as output:
+                    rc = M.main(["--json", "--root", root])
+                check("scan --json returns a fresh cached reading",
+                      rc == 0 and json.loads(output.getvalue())["view"]["home"] == cached and not sources.called)
+            with open(cache_path, "rb") as f:
+                check("scan --json leaves the fresh cache unchanged", f.read() == cache_bytes)
 
 
 def scan_data():
