@@ -35,5 +35,6 @@
   "generated_arms": 2025,
   "omitted_channels": 1927,
   "synthetic_instruments_only": true,
-  "live_run": false
+  "live_run": false,
+  "checked_source_commit": "1c13698663214ffe107b40cbf9de4e94e767f381"
 }
