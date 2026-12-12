@@ -2,7 +2,7 @@
 - The identity of the Conductor is `infrastructure/agents/CONDUCTOR.md`. The SessionStart hook gives it to the window that the user talks to, at every wake.
 - This file is only the index of the cards.
 - Read a card when its kind of work starts.
-- The cards are in `src/RimMandrake/rimflow/roles/conductor_cards/`. Each card is under 4,000 characters.
+- The cards are in `src/RimMandrake/rimflow/roles/conductor_cards/`. Write each card to 4,000 characters; the check refuses a card over 5,000.
 - The Dispatcher's quick checks and incident runs read `scheduled_check.md` and no other card.
 
 | card | read it when |

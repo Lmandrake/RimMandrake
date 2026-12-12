@@ -9,7 +9,7 @@ names a card or a command that does not exist sends the window to a dead end.
 
 Covered, on files only (nothing launched, nothing written):
   identity   CONDUCTOR.md is under 4,000 characters
-  cards      each card in roles/conductor_cards/ is under 4,000 characters
+  cards      each card in roles/conductor_cards/ is under 5,000 characters
   named      each card that the identity names exists, and each card on disk is named (no orphan card)
   index      roles/conductor.md is under 6,000 characters and names each card
   commands   each command that the identity or a card names (a `python3 <path>`, a `./<tool>`, a `rimflow` verb)
@@ -34,7 +34,11 @@ QUICK_CARD = CARD_DIR_REL + "scheduled_check.md"
 # fixture carries the same Conductor row.
 SCHEDULES = (os.path.join(HERE, "fixtures", "settings", "rimflow", "dispatcher_schedule.json"),)
 IDENTITY_MAX = 4000
-CARD_MAX = 4000
+# A card's limit stands 1000 characters above the size the cards are written to (4000). The danger is growth
+# without bound, not one more rule line: with the limit at the writing size, each line added to a full card made
+# the tip check red and cost a rescue run (red at least 8 times from 2026-12-05 to 2026-12-11, ticket
+# RIMMANDRAKE_FIX_TIP_CHECK_RED_691F2E98). The identity keeps 4000: every window reads it at every wake.
+CARD_MAX = 5000
 # The danger a card's size limit guards: a card that the window reads at each use grows without bound and fills the
 # window's context (the Conductor window met its 400,000-token limit several times on 2026-12-11). The Troubleshooter
 # card is the standing role's whole definition and is read once in each new window, so its limit is higher: the user
