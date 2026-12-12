@@ -10240,3 +10240,11 @@ Outcome: CLEAN
 - what: Read both JSON files whole beside `src/RimMandrake/rimflow/selftest_host_launch_origin_gate.py`. `code_review.json` reads `CALIBRATED` at hash `a26e1cfc1ea44c87` with pass mark met (2/2 agreed real, 0/8 agreed polish, 31/35 exact). `selftest_code_review_calibration.py`, `selftest_judge_calibration.py`, and `selftest_calibration_rows_current.py` all passed (`RC=0`). `selftest_host_launch_origin_gate.py` passed (`PASS (0 fail)`, `HLOG_RC=0`), and its test registration matches `pipeline_tests.d/tests/`. `selftest_shared_lists.py` passed (`ALL PASS`), and `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked both clean at `ec6c7729f10` (`RESULT: 1 left of 2511 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Fri Dec 11 20:12:20 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `a27e43d7a -> 735d57559`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 12 left of 2516 matched`: 4 `.py`, 2 `.md`, 6 `.json` including `2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml`, 0 missing across 137 audit files). Landing PREFLIGHT, then working Kind 3 unread pipeline files in order (code, boundary pages, JSON) and re-checking Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
