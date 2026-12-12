@@ -484,6 +484,37 @@ def t_holds_and_parallel_writers_fence_publish():
         refuses(lambda: T.check_drift(root, plan, moved), "changed")
 
 
+def t_unread_walk_notes_do_not_change_tweak_inputs():
+    doc = CONCEPT + '/version/walk_brief/station_principles.md'
+    with fixture() as (root, _):
+        put(root, doc, 'Initial station notes')
+        base = commit(root, 'walk prose', doc)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, doc, 'Peer walk notes')
+        moved = commit(root, 'peer notes', DEF, doc)
+        T.check_drift(root, draft, moved)
+        for path in (VERSION, STAGE, EXAM):
+            put(root, path, {'moved': True})
+            changed = commit(root, 'peer deciding input', path)
+            refuses(lambda: T.check_drift(root, draft, changed), 'changed')
+    with fixture() as (root, _):
+        put(root, doc, 'Read by the selected check')
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['reads'].append(doc)
+        put(root, TABLE, table)
+        base = commit(root, 'declared prose input', doc, TABLE)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, doc, 'Changed declared input')
+        moved = commit(root, 'peer changes a read input', DEF, doc)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
 def t_green_evidence_refresh_keeps_measured_inputs():
     with fixture() as (root, _):
         table = json.loads((root / TABLE).read_text())
@@ -994,6 +1025,7 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
+        t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
         t_ordered_fix_passes_a_switched_off_mod,
         t_scoped_door_lands_only_tweak_and_receipt,

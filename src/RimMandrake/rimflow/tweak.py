@@ -395,7 +395,9 @@ def plan(root, mod, base, candidate):
     relation = RR.relate(str(root), mod, tests, {tid: {"mod_sha": base} for tid in tests}, new=candidate)
     deciders = {tid for bar in bars if isinstance(bar, dict) for tid in (bar.get("offline_decides") or [])}
     selected = {}
-    watch = {loc, RR.mod_root(mod), shared_lists.PIPELINE_DIR,
+    watch = {*paths, loc + "/checks", loc + "/exam.json",
+             loc + "/version/VERSION.json", loc + "/version/stage_record.json",
+             RR.mod_root(mod), shared_lists.PIPELINE_DIR,
              *(f"src/RimMandrake/rimflow/{name}.py" for name in
                                     ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate"))}
     for tid, spec in foreign.items():
