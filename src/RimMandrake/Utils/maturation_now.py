@@ -393,23 +393,25 @@ def stops_text(root, folder, version):
         return "stops COULD NOT LOOK"
 
 
-def read_mod(root, folder, names, live=True):
+def read_mod(root, folder, names, live=True, tick=False):
     c = os.path.join(root, "design", "concepts", folder)
     v, verr = read_json(os.path.join(c, "version", "VERSION.json"))
     v = v or {}
     s, serr = read_json(os.path.join(c, "stage.json"))
-    tt, tterr = read_json(os.path.join(c, "version", "test_table.json"))
+    tt, tterr = (None, "no file") if tick else read_json(os.path.join(c, "version", "test_table.json"))
     try:
         with open(os.path.join(c, "journal.md"), encoding="utf-8") as f:
             jtext = f.read()
     except OSError:
         jtext = None
     j = parse_journal(jtext) if jtext is not None else {"history": []}
-    m = {"name": folder, "label": display_name(root, folder), "unread": []}
-    m["level"], lerr = read_level(root, folder)
-    m["level_badge"] = level_badge(m["level"])
-    if lerr:
-        m["unread"].append("level: %s" % lerr)
+    m = {"name": folder, "unread": []}
+    if not tick:
+        m["label"] = display_name(root, folder)
+        m["level"], lerr = read_level(root, folder)
+        m["level_badge"] = level_badge(m["level"])
+        if lerr:
+            m["unread"].append("level: %s" % lerr)
     m["version"] = str(v["version"]) if known(v.get("version")) else UNM
     m["state"] = str(v["state"]) if known(v.get("state")) else UNM
     m["scope"] = str(v.get("scope") or "")
@@ -417,7 +419,7 @@ def read_mod(root, folder, names, live=True):
     m["judge_rounds"], m["tokens"] = num(v.get("judge_rounds")), num(v.get("tokens_spent"))
     m["locked_on"] = v.get("locked_on") or ""
     m["versionless"] = not os.path.exists(os.path.join(c, "version", "VERSION.json"))
-    m["stops"] = stops_text(root, folder, m["version"])   # the test of convergence (pipeline_stops.py)
+    m["stops"] = None if tick else stops_text(root, folder, m["version"])   # the test of convergence (pipeline_stops.py)
     # the Designer record
     if s is None:
         m["designer_step"], m["designer_status"], m["designer_why"] = UNM, UNM, ""
@@ -489,6 +491,10 @@ def read_mod(root, folder, names, live=True):
         m["column"], m["stage_text"], m["stage_from"] = UNM, UNM, "nothing on disk names it"
     if m["state"].lower().startswith("not started"):
         m["held"] = True
+    if tick:
+        m["ivs"], m["iv_bad"] = parse_interventions(jtext, "journal")
+        m["_journal"] = j
+        return m
     m["owner_lock"] = bool(m["versionless"] and str(m["designer_status"]).lower().startswith("locked"))
     m["waits_on"], m["next"], m["who"], m["act"], m["tick"] = mod_next_text(
         root, folder, m["state"] if m["held"] else None, live)
@@ -1640,7 +1646,7 @@ def _gather_tick(root, live):
     sections: held statements, the owner's queue and view, the trend, the restricted section, the non-mod section, the
     reactions, the bundles, the door time, the concepts and the convergence (42 s of a 107 s dry tick on Archmagi,
     2026-12-11; design/specs/2026-12-11-dispatch-tick-reads/boundary.md, tick-gathers-what-it-decides-on)."""
-    names = designer_names()
+    names = DESIGNER_STEPS
     croot = os.path.join(root, "design", "concepts")
     try:
         folders = sorted(f for f in os.listdir(croot) if not f.startswith("_") and os.path.isdir(os.path.join(croot, f)))
@@ -1648,7 +1654,7 @@ def _gather_tick(root, live):
         folders = []
     versioned = [f for f in folders if os.path.exists(os.path.join(croot, f, "version", "VERSION.json"))
                  or read_json(os.path.join(croot, f, "stage.json"))[0] is not None]
-    mods = [read_mod(root, f, names, live) for f in versioned]
+    mods = [read_mod(root, f, names, live, tick=True) for f in versioned]
     lf = live_facts(versioned, tick=True) if live else {"records": None, "notes": None, "errors": []}
     now = time_now()
     whole_all = []

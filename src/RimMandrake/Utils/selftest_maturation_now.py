@@ -40,6 +40,7 @@ from unittest.mock import patch
 from contextlib import contextmanager
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PROG = os.environ.get("MATURATION_NOW_UNDER_TEST") or os.path.join(HERE, "maturation_now.py")   # a mutant, to watch red
 FAILS = []
@@ -1570,8 +1571,50 @@ def t_versionless_designer_badge_is_measured():
         check("scan versionless mod keeps an explicit pause", m["waits_on"] == "paused: fixture")
 
 
+
+def t_tick_skips_page_readers_without_changing_runs():
+    import selftest_maturation_dispatch as recorded
+    from contextlib import ExitStack
+    M = MN()
+    now = 1_800_000_000.0
+    with tempfile.TemporaryDirectory() as root:
+        for mod in recorded.FOUR:
+            for rel in recorded.COPY:
+                data = recorded.fixture(mod, rel)
+                if data is not None:
+                    dst = os.path.join(root, "design", "concepts", mod, rel)
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with open(dst, "wb") as f: f.write(data)
+        records = [dict(r, env={"RM_CONTROL_MOD": "FlowWorks", "RM_CONTROL_STAGE": "offline_build"})
+                   for r in fake_recs(now)]
+        lf = {"records": records, "records_raw": records, "notes": [{"event": "note", "role_unit": records[0]["unit"],
+               "text": "recorded result"}], "errors": []}
+        with patch.object(M, "time_now", return_value=now), patch.object(M, "live_facts", return_value=lf), \
+             patch("whole_jobs.fleet_runs", return_value=([], {})):
+            before = [M.read_mod(root, mod, M.DESIGNER_STEPS, live=False) for mod in recorded.FOUR]
+            journals = {m["name"]: m["_journal"] for m in before}
+            runs = M.runs_for_mods(list(recorded.FOUR), records, lf["notes"], journals, now)
+            for m in before:
+                m["runs"] = runs[m["name"]]
+                M.last_words(m["runs"], M.ending_notes(lf["notes"]))
+                m["boxes"] = M.stage_boxes(m, m["runs"], m["ivs"], m["column"])
+            names = ("display_name", "read_level", "stops_text", "mod_next_text", "read_rest", "disagreements",
+                     "journal_questions", "designer_cycles", "fast_add_lines", "tweak_lines", "asserted_lines", "early_look_fault_lines")
+            with ExitStack() as stack:
+                spies = {n: stack.enter_context(patch.object(M, n, wraps=getattr(M, n))) for n in names}
+                tick = M._gather_tick(root, live=True)
+            count = sum(p.call_count for p in spies.values())
+            def view(mods):
+                return {m["name"]: {k: m[k] for k in ("runs", "boxes")} for m in mods}
+            check("scan tick preserves recorded mods, runs, boxes and raw records", view(before) == view(tick["mods"])
+                  and tick["records_raw"] == records)
+            check("scan tick calls no page-only per-mod readers", count == 0,
+                  "%d calls across %d recorded mods" % (count, len(before)))
+
+
 @selftest_state()
 def main():
+    t_tick_skips_page_readers_without_changing_runs()
     t_versionless_designer_badge_is_measured()
     t_folded_mod_labels_agree()
     if not os.path.exists(PROG):
