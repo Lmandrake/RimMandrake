@@ -311,6 +311,302 @@ def t_records_the_shard_each_append_wrote():
     del sys.modules["ledger_landing"]
 
 
+def _in_origin(clone, rel):
+    git(clone, "fetch", "-q", "origin")
+    r = subprocess.run(["git", "-C", clone, "cat-file", "-e", "origin/main:%s" % rel],
+                       capture_output=True, text=True, env=_genv(), timeout=60)
+    return r.returncode == 0
+
+
+def t_a_ledger_write_with_a_local_commit_leaves_its_shard_clean():
+    """Record.md 2026-12-03 2:00 AM (dd56585dd): rimflow note --publish in a clone with a local commit left BENCH.jsonl M."""
+    c = seeded("local_commit")
+    wip = os.path.join(c, "wip.cs")
+    with open(wip, "w", encoding="utf-8") as f:
+        f.write("class Wip {}\n")
+    git(c, "add", "--", "wip.cs")
+    git(c, "commit", "-q", "-m", "local wip commit")
+    with open(wip, "w", encoding="utf-8") as f:
+        f.write("class Wip { int x; }\n")
+    rc, out, err = rimflow(c, "note", ITEM, "--text", "mid-work note", "--seat", "BENCH", "--why", "t", "--publish")
+    check(rc == 0 and "PUBLISHED " in out, "a-ledger-write-with-a-local-commit-leaves-its-shard-clean: note publishes "
+          "(rc %d, out %r, err %r)" % (rc, out[-200:], err[-200:]))
+    check(landed(c) == [SEAT_SHARD] and not _in_origin(c, "wip.cs"),
+          "a-ledger-write-with-a-local-commit-leaves-its-shard-clean: only the shard lands; local commit stays off origin (%s)"
+          % landed(c))
+    dirty = git(c, "status", "--porcelain", "--", EVENTS_REL)
+    check(dirty == "", "a-ledger-write-with-a-local-commit-leaves-its-shard-clean: shard is clean in writer clone (got %r)" % dirty)
+    check(open(wip, encoding="utf-8").read() == "class Wip { int x; }\n" and git(c, "show", "HEAD:wip.cs") == "class Wip {}",
+          "a-ledger-write-with-a-local-commit-leaves-its-shard-clean: local commit and dirty edit stay intact")
+    rc2, out2, _ = rimflow(c, "show", ITEM)
+    check(rc2 == 0 and "mid-work note" in out2,
+          "a-ledger-write-with-a-local-commit-leaves-its-shard-clean: published note stays readable in the clone")
+
+
+def t_a_reap_and_return_ledger_write_takes_no_unlanded_commit():
+    """Record.md 2026-12-03 9:11 AM: control.py reap -> detached_helper.finish / return_clone and role_clones.land /
+    seat_restart.publish_shard must land only the ledger shard(s) via --ledger, never pushing an unlanded local commit."""
+    pool_root = os.path.join(TMP, "reap_pool")
+    clones_dir = os.path.join(pool_root, "clones")
+    os.makedirs(clones_dir, exist_ok=True)
+    c_src = seeded("reap_return")
+    c = os.path.join(clones_dir, ITEM + ".det")
+    shutil.move(c_src, c)
+    wip = os.path.join(c, "wip.txt")
+    with open(wip, "w", encoding="utf-8") as f:
+        f.write("dead run unlanded work\n")
+    git(c, "add", "--", "wip.txt")
+    git(c, "commit", "-q", "-m", "dead run unlanded commit")
+
+    env = cli_env(c)
+    state_dir = os.path.join(TMP, "reap_state")
+    os.makedirs(state_dir, exist_ok=True)
+    log_path = os.path.join(state_dir, "conductor.md")
+    out_path = os.path.join(state_dir, "out.json")
+    err_path = os.path.join(state_dir, "err.log")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({"result": "stopped mid-run"}, f)
+    open(err_path, "w", encoding="utf-8").close()
+
+    seat_sync_py = os.path.join(os.path.dirname(LL.PUBLISH_PY), "seat_sync.py")
+    pub_calls = []
+
+    def real_runner(argv, **kw):
+        if argv[:1] == ["systemctl"]:
+            return subprocess.CompletedProcess(argv, 0, "inactive\n", "")
+        run_env = dict(env)
+        run_env.update(RM_DISPATCHER_STATE=state_dir, RM_CONDUCTOR_LOG=log_path,
+                       RM_CONTROL_DB=os.path.join(state_dir, "control.db"), RM_DETACHED_POOL=pool_root)
+        if argv[:1] == ["./publish"]:
+            pub_calls.append(list(argv))
+            cmd = [sys.executable, LL.PUBLISH_PY] + list(argv[1:])
+            return subprocess.run(cmd, cwd=kw.get("cwd", c), capture_output=True, text=True, env=run_env,
+                                  timeout=120, stdin=subprocess.DEVNULL)
+        if argv[:1] == ["./sync"]:
+            cmd = [sys.executable, seat_sync_py] + list(argv[1:])
+            return subprocess.run(cmd, cwd=kw.get("cwd", c), capture_output=True, text=True, env=run_env,
+                                  timeout=120, stdin=subprocess.DEVNULL)
+        if len(argv) >= 2 and os.path.basename(argv[1]) == "cli.py":
+            cmd = [sys.executable, CLI] + list(argv[2:])
+            return subprocess.run(cmd, cwd=kw.get("cwd", c), capture_output=True, text=True, env=run_env,
+                                  timeout=120, stdin=subprocess.DEVNULL)
+        return subprocess.run(argv, cwd=kw.get("cwd", c), capture_output=True, text=True, env=run_env,
+                              timeout=120, stdin=subprocess.DEVNULL)
+
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import detached_helper as DH
+    import role_clones as RC
+    import run_store as RS
+    import seat_restart as SR
+
+    saved_env = {k: os.environ.get(k) for k in ("RM_DISPATCHER_STATE", "RM_CONDUCTOR_LOG", "RM_CONTROL_DB",
+                                                "RM_DETACHED_POOL", "RM_HANDOFF_JOURNAL", "RM_RUN_SPEED_LOG",
+                                                "PUBLISH_RM_ROOT")}
+    os.environ.update(RM_DISPATCHER_STATE=state_dir, RM_CONDUCTOR_LOG=log_path,
+                      RM_CONTROL_DB=os.path.join(state_dir, "control.db"), RM_DETACHED_POOL=pool_root,
+                      RM_HANDOFF_JOURNAL=os.path.join(state_dir, "handoffs.jsonl"),
+                      RM_RUN_SPEED_LOG=os.path.join(state_dir, "run_speed.jsonl"),
+                      PUBLISH_RM_ROOT=TMP)
+    try:
+        unit = "rm-detached-bench-reap-fixture-1"
+        DH.write_record({
+            "unit": unit, "item": ITEM, "seat": "BENCH", "model": "sonnet", "clone": c, "clone_how": "made fixture",
+            "at": 1796300000, "out": out_path, "err": err_path, "status": "running", "state": state_dir,
+        }, state_dir)
+        rc, text = DH.finish(unit, now=1796300060, env={"SERVICE_RESULT": "killed", "EXIT_CODE": "killed", "EXIT_STATUS": "9"},
+                             runner=real_runner)
+        check(rc == 0 and not _in_origin(c, "wip.txt") and landed(c) == [SEAT_SHARD],
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: finish lands only the shard and keeps wip.txt off "
+              "origin (rc %d, landed %s, calls %r)" % (rc, landed(c), pub_calls))
+        check(git(c, "status", "--porcelain", "--", EVENTS_REL) == "",
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: finish leaves the shard clean")
+
+        # Return clone: dirty shard + non-empty bundle note both land only the shard, never pushing wip.txt.
+        rc_n, _, _ = rimflow(c, "note", ITEM, "--text", "extra dirty note before return", "--seat", "BENCH", "--why", "t")
+        assert rc_n == 0
+        orig_inspect = RS.inspect_bundle
+        RS.inspect_bundle = lambda b: {"bundle": b, "status": "has_work", "commits": 1, "dirty": 0, "untracked": 0, "paths": ["wip.txt"]}
+        try:
+            def fake_evictor(item, clone_dir, before):
+                before(os.path.join(state_dir, "bundle.tar"))
+                return os.path.join(state_dir, "bundle.tar"), None
+            rc2, text2 = DH.return_clone(unit, now=1796300120, runner=real_runner, evictor=fake_evictor,
+                                         busy=lambda _: False, root=state_dir, log_path=log_path, scan=lambda *a, **k: [])
+        finally:
+            RS.inspect_bundle = orig_inspect
+        check(rc2 == 0 and not _in_origin(c, "wip.txt") and landed(c) == [SEAT_SHARD],
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: return_clone lands dirty shard and bundle note "
+              "without pushing wip.txt (rc %d, text %r, landed %s, calls %r)" % (rc2, text2[-200:], landed(c), pub_calls))
+        check(len(pub_calls) >= 3 and all("--ledger" in call for call in pub_calls),
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: finish and return_clone every publish passes --ledger (%r)"
+              % (pub_calls,))
+
+        # role_clones.land also routes through --ledger and never pushes wip.txt.
+        rc_n2, _, _ = rimflow(c, "note", ITEM, "--text", "role clone note", "--seat", "BENCH", "--why", "t")
+        assert rc_n2 == 0
+        rc_calls = []
+
+        def rc_runner(argv, **kw):
+            if argv[:1] == ["./publish"]:
+                rc_calls.append(list(argv))
+            return real_runner(argv, **kw)
+        res = RC.land(c, "BENCH", runner=rc_runner, tidy=lambda _c, _s: "nothing to land",
+                      exists=lambda p: True, leveller=lambda _c: {"state": "skipped"})
+        check(res["ok"] and len(rc_calls) == 1 and "--ledger" in rc_calls[0] and not _in_origin(c, "wip.txt"),
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: role_clones.land uses --ledger and keeps wip.txt off "
+              "origin (%r, %r)" % (res, rc_calls))
+
+        # seat_restart.publish_shard also routes through --ledger.
+        sr_calls = []
+        orig_sr_run = SR.subprocess.run
+        SR.subprocess.run = lambda argv, **kw: (sr_calls.append(list(argv)),
+                                                subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", ""))[1]
+        try:
+            err_sr = SR.publish_shard("BENCH", clone=c)
+        finally:
+            SR.subprocess.run = orig_sr_run
+        check(err_sr is None and len(sr_calls) == 1 and "--ledger" in sr_calls[0],
+              "a-reap-and-return-ledger-write-takes-no-unlanded-commit: seat_restart.publish_shard passes --ledger (%r, %r)"
+              % (err_sr, sr_calls))
+    finally:
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
+def t_a_mid_scene_published_note_keeps_identity_and_cleans_the_shard():
+    """Record.md 2026-12-02 / 2026-12-03 (batch b8): a real rimflow note --publish mid-scene lands on origin, leaves
+    BENCH.jsonl clean, keeps the scene's identity, and lets the next accept pass; an input edit still loses identity."""
+    import contextlib
+    import runpy
+    utils_dir = os.path.dirname(LL.PUBLISH_PY)
+    if utils_dir not in sys.path:
+        sys.path.insert(0, utils_dir)
+    import scene
+    import scene_world
+
+    c = seeded("mid_scene")
+    mod_rel = "src/RimMandrake/FixtureMod"
+    script_rel = mod_rel + "/proof/one.py"
+    source_rel = mod_rel + "/Source/Mod.cs"
+    tool_rel = "src/RimMandrake/Utils/scene_core.py"
+    for rel, content in (
+        (script_rel, "import scene\nprint('SCENE RAN', scene.LAUNCH['commit'])\nmid_scene_hook()\n"),
+        (source_rel, "class Fixture {}\n"),
+        (tool_rel, "# tool\n"),
+    ):
+        full = os.path.join(c, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(content)
+    git(c, "add", "--", script_rel, source_rel, tool_rel)
+    git(c, "commit", "-q", "-m", "fixture scene")
+    git(c, "push", "-q", "origin", "HEAD:main")
+
+    note_results = []
+
+    def run_accept(hook):
+        orig_repo, orig_world = scene_world.REPO, scene.WORLD
+        orig_run_path = runpy.run_path
+        saved_launch = dict(scene.LAUNCH)
+        scene_world.REPO = c
+        scene.WORLD = scene_world.RealWorld()
+        buf = io.StringIO()
+        try:
+            def run_script(*args, **kwargs):
+                return orig_run_path(*args, init_globals={"mid_scene_hook": hook}, **kwargs)
+            runpy.run_path = run_script
+            with contextlib.redirect_stdout(buf):
+                rc = scene.main(["accept", os.path.join(c, script_rel)])
+        finally:
+            runpy.run_path = orig_run_path
+            scene_world.REPO = orig_repo
+            scene.WORLD = orig_world
+            scene.LAUNCH.clear()
+            scene.LAUNCH.update(saved_launch)
+        return rc, buf.getvalue()
+
+    def publish_note():
+        note_results.append(rimflow(c, "note", ITEM, "--text", "mid-scene note", "--seat", "BENCH", "--why", "t", "--publish"))
+
+    rc1, out1 = run_accept(publish_note)
+    check(len(note_results) == 1 and note_results[0][0] == 0 and "PUBLISHED " in note_results[0][1],
+          "a-mid-scene-published-note-keeps-identity-and-cleans-the-shard: mid-scene note published (%r)" % (note_results,))
+    check(rc1 == 0 and "has no identity" not in out1,
+          "a-mid-scene-published-note-keeps-identity-and-cleans-the-shard: scene kept identity (rc %d, out %r)"
+          % (rc1, out1[-200:]))
+    dirty = git(c, "status", "--porcelain", "--", EVENTS_REL)
+    check(dirty == "", "a-mid-scene-published-note-keeps-identity-and-cleans-the-shard: shard left clean (got %r)" % dirty)
+    rc2, out2 = run_accept(lambda: None)
+    check(rc2 == 0 and "TREE_NOT_CLEAN" not in out2,
+          "a-mid-scene-published-note-keeps-identity-and-cleans-the-shard: next accept runs clean (rc %d)" % rc2)
+
+    def edit_source():
+        with open(os.path.join(c, source_rel), "a", encoding="utf-8") as f:
+            f.write("// edited mid-scene\n")
+
+    rc3, out3 = run_accept(edit_source)
+    check(rc3 == 1 and "has no identity" in out3,
+          "a-mid-scene-published-note-keeps-identity-and-cleans-the-shard: input change still loses identity (rc %d)" % rc3)
+
+
+def t_a_fetch_race_or_blocked_level_after_ledger_landing_is_handled():
+    """A transient ref-lock race on the post-push fetch still levels the clone; a genuine block (detached HEAD) prints
+    LANDED, CLONE NOT MOVED with its cause instead of silently leaving the shard dirty."""
+    import contextlib
+    utils_dir = os.path.dirname(LL.PUBLISH_PY)
+    if utils_dir not in sys.path:
+        sys.path.insert(0, utils_dir)
+    import publish as P
+
+    c = seeded("fetch_race")
+    rc_n, _, _ = rimflow(c, "note", ITEM, "--text", "race note", "--seat", "BENCH", "--why", "t")
+    assert rc_n == 0
+    raced = [False]
+    orig_run = P.run
+
+    def flaky_fetch(top, *a, **kw):
+        if not raced[0] and a[:1] == ("fetch",):
+            raced[0] = True
+            return subprocess.CompletedProcess(["git", *a], 1, "",
+                                               "error: fetching ref refs/remotes/origin/main failed: incorrect old value provided\n")
+        return orig_run(top, *a, **kw)
+
+    old_root = os.environ.get("PUBLISH_RM_ROOT")
+    orig_rm_root = P.RM_ROOT
+    os.environ["PUBLISH_RM_ROOT"] = TMP
+    P.RM_ROOT = TMP
+    P.run = flaky_fetch
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sha = P.land_ledger(c, [SEAT_SHARD], "ledger: fetch race test\n")
+    finally:
+        P.run = orig_run
+        P.RM_ROOT = orig_rm_root
+        if old_root is None:
+            os.environ.pop("PUBLISH_RM_ROOT", None)
+        else:
+            os.environ["PUBLISH_RM_ROOT"] = old_root
+    dirty = git(c, "status", "--porcelain", "--", EVENTS_REL)
+    check(bool(sha) and raced[0] and dirty == "",
+          "a-fetch-race-or-blocked-level-after-ledger-landing-is-handled: transient fetch ref race retried and shard clean "
+          "(sha=%r raced=%r dirty=%r)" % (sha, raced[0], dirty))
+
+    # Detached HEAD: cannot level main, must print LANDED, CLONE NOT MOVED with cause and leave HEAD untouched.
+    c2 = seeded("blocked_level")
+    head_before = git(c2, "rev-parse", "HEAD")
+    git(c2, "checkout", "-q", "--detach", "HEAD")
+    rc_d, out_d, err_d = rimflow(c2, "note", ITEM, "--text", "detached note", "--seat", "BENCH", "--why", "t", "--publish")
+    check(rc_d == 0 and "PUBLISHED " in out_d and "LANDED, CLONE NOT MOVED" in (out_d + err_d)
+          and git(c2, "rev-parse", "HEAD") == head_before and landed(c2) == [SEAT_SHARD],
+          "a-fetch-race-or-blocked-level-after-ledger-landing-is-handled: detached HEAD lands shard and reports CLONE NOT MOVED "
+          "(rc %d, out %r, err %r)" % (rc_d, out_d[-250:], err_d[-250:]))
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 def shard_of(path):
     return os.path.basename(path)[:-len(".jsonl")]
@@ -421,6 +717,10 @@ def main(argv):
         t_a_failed_move_source_lookup_stops_landing()
         t_a_write_of_nothing_says_so()
         t_a_refused_verb_lands_nothing()
+        t_a_ledger_write_with_a_local_commit_leaves_its_shard_clean()
+        t_a_reap_and_return_ledger_write_takes_no_unlanded_commit()
+        t_a_mid_scene_published_note_keeps_identity_and_cleans_the_shard()
+        t_a_fetch_race_or_blocked_level_after_ledger_landing_is_handled()
     print("%s: %d failed" % ("FAIL" if FAIL else "PASS", len(FAIL)))
     if not FAIL:
         shutil.rmtree(TMP, ignore_errors=True)      # kept on a red, for the reader

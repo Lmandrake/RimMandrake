@@ -287,6 +287,8 @@ Fixed: 0df1f0d9327
 - **Act then:** The builder holds its notes until a batch ends. The Conductor filed `RIMMANDRAKE_KEEP_SCENE_RUN_IDENTITY_WHEN_LEDGER_NOTE_LANDS` for Codex.
 - **Tools:** `scene.py` (accept, both-ways), `rimflow note`, `./publish`.
 
+Fixed: 1fade91ea3f1 (`RIMMANDRAKE_KEEP_SCENE_RUN_IDENTITY_WHEN_LEDGER_NOTE_LANDS`, closed at `516e7f4ca0`; end-to-end mid-scene `rimflow note --publish` also covered by `RIMMANDRAKE_CLEAN_ONE_WRITE_PATH_FOR_LEDGER_AND_NOTES`).
+
 ### A stop order "at an easy spot" never reaches its run
 
 - **Form:** A soft stop is written to the control store and waits for the run to read it. Nothing checks that the run can read it, and nothing escalates when the run does not, so the order reads "pending" while the run does all of its work.
@@ -312,6 +314,8 @@ Fixed: 0df1f0d9327
 - **Act then:** `git restore` of the shard and a plain `git pull --rebase` in the clone.
 - **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
 
+Fixed: `RIMMANDRAKE_CLEAN_ONE_WRITE_PATH_FOR_LEDGER_AND_NOTES` (2026-12-11): `publish.land_ledger` uses serialized retrying `_fetch`, `_level_if_free` replays unlanded local commits onto `origin/main` in place so the shard reads clean and reports `LANDED, CLONE NOT MOVED` when leveling is blocked (`ledger_landing.land` forwards the warning).
+
 - **Form:** A tool's stop verb takes only a process id and refuses the game's name, and its refusal names the wrong game for that pid.
 - **Seen:** 2026-12-03, about 4:10 AM PST, Archmagi. `game_instance.py stop ArchSmall` refused "argument pid: invalid int value"; `stop 56748` (ArchSmall's pid) refused "pid 56748 is not ArchBig's"; only `stop 56748 --instance ArchSmall` worked. MEASURED by the three exits in one session.
 - **Cost:** Three calls and a mis-read deploy ("STILL DIFFERS") while the game still ran.
@@ -323,6 +327,8 @@ Fixed: 0df1f0d9327
 - **Cost:** One SUCCESS without identity and three planted runs (about 15 minutes of game time).
 - **Act then:** restore the shard; notes and code moved to a second clone (`scratch_clone.py clone`).
 - **Tools:** `src/RimMandrake/rimflow/cli.py note --publish`, `src/RimMandrake/Utils/scene.py accept`.
+
+Fixed: `RIMMANDRAKE_CLEAN_ONE_WRITE_PATH_FOR_LEDGER_AND_NOTES` (2026-12-11): `publish.land_ledger` uses serialized retrying `_fetch`, `_level_if_free` replays unlanded local commits onto `origin/main` in place so the shard reads clean and reports `LANDED, CLONE NOT MOVED` when leveling is blocked (`ledger_landing.land` forwards the warning).
 
 ### A wake line calls landed commits unlanded
 
@@ -339,6 +345,8 @@ Fixed: 0df1f0d9327
 - **Cost:** The one mod that advances had no builder for the length of a wide publish, on the morning that the owner ordered it built.
 - **Act then:** None; the launch goes on by itself when the publish ends.
 - **Tools:** `src/RimMandrake/rimflow/control.py reap`, `src/RimMandrake/rimflow/detached_helper.py launch`, `./publish`.
+
+Fixed: `RIMMANDRAKE_CLEAN_ONE_WRITE_PATH_FOR_LEDGER_AND_NOTES` (2026-12-11): `detached_helper.finish`, `detached_helper.return_clone`, `detached_helper.origin_gate`, `role_clones.land`, `seat_restart.publish_shard`, `ruling_fast.publish_ledger`, and `ledger_landing.land` all route through `ledger_landing.publish_argv` (`--ledger`), landing only ledger shards without carrying unlanded local commits into whole-tree checks.
 
 ### The brief prose gate names new faults on each launch, and names the owner's quoted words
 
