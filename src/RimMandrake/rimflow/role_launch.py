@@ -4474,8 +4474,25 @@ def read_result(run):
             return json.load(f)
     except (OSError, ValueError, KeyError, TypeError):
         try:
-            with open(run.get("err") or "", encoding="utf-8", errors="replace") as f:
-                run["err_tail"] = f.read()
+            # A failed runner can emit megabytes (test_failed_result_keeps_stderr_excerpt). State and alarms
+            # need the first refusal and final diagnostic; the complete log stays in run["err"]. The 8 KiB excerpt
+            # is a representation bound, split between the first non-empty line and the tail.
+            with open(run.get("err") or "", "rb") as f:
+                f.seek(0, os.SEEK_END)
+                size = f.tell()
+                f.seek(0)
+                if size <= 8192:
+                    excerpt = f.read(8192)
+                else:
+                    first = b""
+                    while not first:
+                        chunk = f.readline(4096)
+                        if not chunk:
+                            break
+                        first = chunk.strip()
+                    f.seek(-4096, os.SEEK_END)
+                    excerpt = first + b"\n[stderr excerpt; full log remains on disk]\n" + f.read(4096)
+                run["err_tail"] = excerpt.decode("utf-8", errors="replace")
         except OSError:
             pass
         return None
