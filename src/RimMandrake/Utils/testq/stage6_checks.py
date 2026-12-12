@@ -417,7 +417,7 @@ def _ek_own_scenes(t, specs, tids, scenes):
     spared_states' FAIL failed the eight other checks of its batch)."""
     entry = str(specs[t].get("entry") or "")
     entries = {str(specs[o].get("entry") or "") for o in tids} & set(scenes)
-    if entry not in scenes or len(entries) < 2:
+    if entry not in scenes or entries == {entry}:
         return list(scenes)
 
     def owner(w):
