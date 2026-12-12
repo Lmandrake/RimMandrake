@@ -361,15 +361,6 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
     except Exception as e:          # noqa: BLE001
         plan = {"state": CNL, "why": ["%s: %s" % (type(e).__name__, e)]}
     g = live_card_gate(states, plan, mod, fast_add, check)
-    if g["state"] == GATE_OPEN:
-        try:
-            rehearsal = rehearsal_read(root, mod, plan)
-        except Exception as exc:
-            rehearsal = {"state": CNL, "why": ["rehearsal unread: %s" % exc]}
-        if rehearsal.get("state") != "OK":
-            g = {"state": GATE_REFUSED if rehearsal.get("state") == "REFUSED" else CNL,
-                 "why": rehearsal.get("why") or ["rehearsal unread"],
-                 "path": rehearsal.get("path") or "read the range rehearsal again"}
     if built is None or built.get("state") == MB.BUILT:
         return g
     line = MB.summary(built, mod)
@@ -383,6 +374,28 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
             "path": "read again when the cause clears"}
 
 
+def acceptance_gate(root, mod, **kwargs):
+    """Acceptance needs authorized game work plus a current COMPLETE saved range.
+
+    live_gate grants permission to rehearse; requiring rehearsal there would
+    require a game before authorizing one. Keep the saved-stage proof here and
+    in range_live.visit, so a rehearsal cannot itself become acceptance.
+    """
+    gate = live_gate(root, mod, **kwargs)
+    if gate["state"] != GATE_OPEN:
+        return gate
+    try:
+        rehearsal = rehearsal_read(root, mod, None)
+    except Exception as exc:
+        rehearsal = {"state": CNL, "why": ["rehearsal unread: %s" % exc]}
+    if rehearsal.get("state") == "OK":
+        return gate
+    return {"state": GATE_REFUSED if rehearsal.get("state") == "REFUSED" else CNL,
+            "why": rehearsal.get("why") or ["rehearsal unread"],
+            "path": rehearsal.get("path") or "read the range rehearsal again"}
+
+
+
 # ------------------------------------------------------------------ stops, the cut, the kill (pure)
 def builder_units(s):
     """-> the units of the mod's builder runs that the tick launched (its offline-build launches and holder runs): a run
@@ -392,6 +405,7 @@ def builder_units(s):
     out |= {r.get("unit") for r in (s or {}).get("ledger_runs") or [] if r.get("unit") and not r.get("ended")
             and r.get("stage") == "offline_build" and str(r.get("writer") or "").startswith("HOLDER.")}
     return out
+
 
 
 def pipe_off(mod, stage, item=None):

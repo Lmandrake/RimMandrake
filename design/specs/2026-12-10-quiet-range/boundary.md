@@ -27,9 +27,11 @@ protocol, never an observation of RimWorld.
   and restored afterwards, so a visit has no staging act to repeat.
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
-- **test_gate_requires_current_saved_rehearsals**: live-gate opens only when every
-  scenario has a complete rehearsal on the current saved range. UNRUN names its
-  exact command and never opens the gate. Unreadable records never open the gate.
+- **test_gate_requires_current_saved_rehearsals**: the saved-range gate for a
+  production visit or accepted live row opens only when every scenario has a complete
+  rehearsal on the current saved range. UNRUN names its exact command and never
+  satisfies that gate. Unreadable records never satisfy it. Game authorization is
+  separate and precedes rehearsal, as specified below.
 - **test_interferer_refuses_before_stage**: scene.open checks a declared list before
   the scene stages, without clearing an interferer. An unknown interferer refuses.
 - **test_absent_range_names_the_port**: a mod with a live plan and no `range.json`,
@@ -43,11 +45,11 @@ protocol, never an observation of RimWorld.
 - **test_gate_reads_a_rehearsal_made_on_the_other_machine**: each write of the main record
   also writes its gate summary (under 20 KB) to
   `design/concepts/<Mod>/version/range_rehearsal.json`, which the rehearsing run publishes.
-  The gate reads the newer of this machine's record and that summary. The save's hash is
+  The saved-range gate reads the newer of this machine's record and that summary. The save's hash is
   checked where the save is; on the other machine, the visit checks it before loading.
 
 Additional regression tests: **test_report_cards_reads_rehearsal** exercises the
-actual report-card entry point; **test_saved_range_is_not_staged_again** checks
+actual report-card acceptance entry point; **test_saved_range_is_not_staged_again** checks
 reuse; **test_open_checks_interferers_before_calm** checks the open phase;
 **test_wsl_scene_connect_uses_relay** checks the platform connection.
 The live command `prove_quiet_range.py --game <game> --mod Ignition --out <file>`
@@ -70,8 +72,8 @@ game's machine; the gate summary beside `range.json` carries the gate's fields t
 A record is published atomically after the game confirms the save. On a failed
 rehearsal the record is incomplete. An old successful record cannot mask a new fault.
 
-No feature switch: the live-gate reader is active. Revert the implementation commit
-if the reader wrongly holds a complete rehearsal. Never replace UNRUN with SUCCESS.
+No feature switch: the authorization and saved-range readers are active. Revert the
+implementation commit if a reader misreads its build/card/plan or saved-range evidence. Never replace UNRUN with SUCCESS.
 
 ## Utility Creatures adapter
 
@@ -90,7 +92,7 @@ Tests: `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`.
 
 **test_visit_uses_saved_stages_only** in the range selftest checks the visit path.
 `range_live.py visit <Mod> --game <game> [--scene <scenario>]` reads the saved bays
-only after live-gate opens. A stale range returns the rehearsal command.
+only after live-gate opens and current saved-range proof is complete. A stale range returns the rehearsal command.
 
 Live integration regressions in the range selftest:
 **test_snapshot_reads_recorded_weather_shape**,
@@ -208,17 +210,16 @@ new arm cannot hide the expiry. The session call and clock wrappers are restored
 on exit. Rehearsal records the count of successful control renewals.
 
 `selftest_stage_map_terrain.py::check_provision_clears_green_room_hazards_outside_colonists`
-checks green-room quieting during stage setup: non-colonist pawns are vanished and
-disjoint 100-square clears plus unfog remove Ancient Dangers outside the colonists'
-box so map 0 cannot fire a `ThreatBig` auto-pause during a map 1 scene.
+checks green-room quieting during stage setup. Non-colonist pawns are vanished.
+Disjoint 100-square clears plus unfog remove Ancient Dangers outside the colonists'
+box. Map 0 cannot then fire a `ThreatBig` auto-pause during a map 1 scene.
 
 **test_reload_rearms_range_pins_and_quiet_profile_with_driver** and
 **test_read_releases_only_staged_bay_pawns_from_wait** in
-`src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py` check that
-staged bay casts wait under `jawa/pen_pin` across null intervals and other bays'
-runs, only the active bay is released for `read`, and a mid-scene reload leaves
-`calm_profile` before saving and re-arms both range pins and `calm_profile` with
-the open session's driver id.
+`src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py` check cast waiting and reload controls.
+Staged casts wait under `jawa/pen_pin` across null intervals and other bays' runs.
+Only the active bay is released for `read`. A mid-scene reload leaves `calm_profile`
+before saving, then re-arms range pins and `calm_profile` with the open session's driver id.
 
 ## Modcheck chains on the range
 
@@ -286,3 +287,36 @@ the next run.
   **test_a_build_that_destroys_a_placed_thing_fails_the_staging**; **test_each_start_clears_the_study_records** (a
   start resets the study records through `jawa/study_record action=reset_all`, as it resets research: a finished
   project force-completes the study of what it requires).
+
+## Ordered permission and saved-range acceptance
+
+Game permission and evidence acceptance answer different questions. `report_cards.live_gate`
+authorizes rehearsal after the mod reads BUILT, the Offline build and Blind challenge
+cards are complete, and the dense live plan is landed. A rehearsal cannot precede that
+permission. A production visit additionally needs `range_live.read_gate` to read the
+current COMPLETE saved range, including every planned scene/bar. The same saved-range
+requirement applies when `maturation.py live-row` accepts an early acceptance row;
+rehearsal readings remain instrument evidence and create no acceptance row.
+
+Code: `report_cards.py` (`live_gate`, `acceptance_gate`), `range_live.py` and
+`maturation.py` (`live-row`). Tests: `src/RimMandrake/Utils/selftest_live_range_order.py`.
+Offline simulation: yes; planted cards and range records prove call ordering without
+a bridge or a game. The planted records do not certify a saved RimWorld scene.
+
+- **test_game_permission_does_not_require_a_rehearsal**: BUILT, completed cards and
+  a landed plan authorize the game even when no range has yet been rehearsed. Missing
+  build/card/plan evidence still refuses. Danger: requiring game-produced evidence
+  before granting game permission creates an unresolvable ordering cycle.
+- **test_rehearsal_obeys_game_permission_before_bridge**: a refused or unread game
+  gate stops rehearsal and its diagnostic fire probe before reading the running
+  mod list, opening the bridge or staging. Danger: a rehearsal otherwise uses the game beside an unfinished build.
+- **test_visit_requires_current_complete_saved_range**: authorization alone does not
+  permit a visit. The saved-range reader must report OK before any game read, even
+  when local reuse keys would appear current. UNRUN, incomplete, stale, mismatched
+  scene/bar and unread records refuse with their repair path. Danger: replaying an
+  incomplete or wrong saved scene gives an acceptance result for untested inputs.
+- **test_early_rows_wait_for_complete_saved_range**: the default `live-row` gate
+  requires authorization and the current COMPLETE saved range. A refused saved range
+  writes no early acceptance row. Danger: rehearsal permission could otherwise be
+  mistaken for acceptance evidence. Existing Stage 6 row identity and outcome checks
+  and the opened-visit rule are unchanged.

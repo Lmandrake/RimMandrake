@@ -377,7 +377,10 @@ python3 src/RimMandrake/Utils/whats_new.py --all                  # every seat's
 
 ## Quiet range saves
 
-Use the mod's small list on the named game.
+Use the mod's small list on the named game. Run rehearsal only after the build
+and offline cards complete, the live plan lands and `report_cards.py live-gate MOD`
+reads OPEN. Game permission does not require a prior rehearsal; a production
+visit still requires the current COMPLETE saved range.
 
 ```bash
 python3 src/RimMandrake/Utils/range_live.py check MOD
@@ -393,8 +396,8 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
   list and Def census. A saved range is eligible for reuse only on the named game
   that recorded it. Rehearsal rebuilds stale bays and can reuse a registered empty
   base with a valid record, an available save and enough map space.
-- Once `report_cards.py live-gate MOD` reads OPEN, `visit` loads the rehearsed
-  `RM_Range_<Mod>` save and replays the saved stages. Use the rehearsal command
+- After live-gate authorization and complete current saved-range proof, `visit`
+  loads the rehearsed `RM_Range_<Mod>` save and replays the saved stages. Use the rehearsal command
   returned for a stale range.
 - Each load drops the Game-scoped pins. The driver rearms them and runs a null
   interval before scene acts. A dirty interval is a SITE fault. Visits and null
@@ -402,7 +405,7 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
 
 If rehearsal cannot run, record the reason and rerun command with
 `python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
-UNRUN never opens live-gate.
+UNRUN never satisfies the saved-range requirement for a visit or accepted live row.
 
 ## 8. After the load: harvest the WHOLE log
 

@@ -304,7 +304,8 @@ class RangeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             production = Path(tmp) / 'rehearsal.json'
             production.write_text('{"production": true}', encoding='utf-8')
-            with patch.object(range_live, 'config', return_value=spec()), \
+            with patch('report_cards.live_gate',return_value={'state':'OPEN','why':[]}), \
+                 patch.object(range_live, 'config', return_value=spec()), \
                  patch.object(range_live, 'input_hash', return_value='current'), \
                  patch.object(range_live, 'record_path', return_value=production), \
                  patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}) as loaded, \
@@ -956,6 +957,7 @@ class RangeTests(unittest.TestCase):
         from types import SimpleNamespace
         import range_live, scene
         with tempfile.TemporaryDirectory() as tmp, \
+             patch('report_cards.live_gate',return_value={'state':'OPEN','why':[]}), \
              patch.object(range_live,'config',return_value=spec()), \
              patch.object(range_live,'input_hash',return_value='source'), \
              patch.object(range_live,'record_path',return_value=Path(tmp)/'record.json'), \
@@ -1002,9 +1004,9 @@ class RangeTests(unittest.TestCase):
         states = {card: (RC.COMPLETE, 'done') for card in RC.CARDS}
         plan = dict(state='OK', runs={'check': 'quiet'})
         with patch.object(RC, 'rehearsal_read', return_value=dict(state='REFUSED', why=['UNRUN quiet'], path='rehearse')):
-            red = RC.live_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
+            red = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
         with patch.object(RC, 'rehearsal_read', return_value=dict(state='OK', why=[])):
-            green = RC.live_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
+            green = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
         self.assertEqual(red['state'], RC.GATE_REFUSED)
         self.assertIn('UNRUN quiet', ' '.join(red['why']))
         self.assertEqual(green['state'], RC.GATE_OPEN)
@@ -1026,7 +1028,7 @@ class RangeTests(unittest.TestCase):
                  patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
                  patch.object(range_live, 'input_hash', return_value='same'), \
                  patch.object(range_live, 'record_path', return_value=root / 'rehearsal.json'):
-                result = RC.live_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan)
+                result = RC.acceptance_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan)
         self.assertEqual(result['state'], RC.GATE_REFUSED)
         self.assertEqual(result['path'],
                          'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')

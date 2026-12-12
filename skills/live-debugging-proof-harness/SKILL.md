@@ -65,7 +65,9 @@ Disturbances are `fire`, `smoke`, `wind`, `weather`, `time`, `temperature`,
 separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.md`
 § Map authoring.
 
-At build stage, run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
+Finish the build and offline tests, complete the Offline build and Blind challenge
+cards, and land the live plan. Require `report_cards.py live-gate <Mod>` to read OPEN.
+Then run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
 on a free game running the mod's small list. The shared program calls the
 module's `stage(session, bay)` for new bays. Return JSON-serializable staged
 state from `stage` and a mapping from bar ID to `value` and `evidence` from
@@ -91,7 +93,7 @@ To debug a new or later scene's instrument, run
 The diagnostic run uses the full manifest layout and cast and reads only the selected
 scene. The diagnostic run writes a separate map save and `scratch/scene_ranges/MOD/diagnostic.json`.
 `rehearsal.json` and the production save are preserved. A successful diagnostic
-records PARTIAL and never opens live-gate. Then run the default
+records PARTIAL and does not satisfy saved-range acceptance. Then run the default
 `rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE
 production rehearsal.
 
@@ -107,12 +109,14 @@ The program takes a null run before staging, before saving and after each load.
 A failed null run stops rehearsal with a SITE fault. The census checks for
 fire, hostiles, downed pawns, new things, errors and weather changes.
 Let the census see those conditions before any clearing.
-`report_cards.py live-gate <Mod>` requires complete rehearsals for all planned
-scenes on the current saved range. UNRUN keeps the gate closed.
+`report_cards.py live-gate <Mod>` authorizes rehearsal after the build, offline
+cards and landed plan. A production visit and an accepted `maturation.py live-row`
+additionally require complete rehearsals for all planned scenes on the current
+saved range. UNRUN never satisfies that saved-range requirement.
 
 Run pipeline visits with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
-The visit loads and replays the saved stages after live-gate opens. Use standalone
+The visit requires both live-gate authorization and complete current saved-range proof, then loads and replays the saved stages. Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
 Use the visit's separate bar readings and captures in the existing live judgement
 process. Give the fresh judge the evidence and the bar through `judge_beside.py`

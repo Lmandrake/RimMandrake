@@ -52,10 +52,11 @@ Prose anywhere else on the page is for people; the program does not read it.
 
 - **a-stale-origin-ref.** The clone's `origin/main` ref is read as it is; nothing fetches. A plan landed by another
   clone after the last fetch reads not landed until this clone fetches (`./publish` and `./sync` fetch).
-- **a-plan-that-lies.** The program cannot see that a scenario really stages what its row says. It reads the matrix,
+- **a-plan-that-lies.** The program cannot see that a scenario really stages what its row says. The program reads the matrix,
   the names and the readings as written. The fresh judges and his walk read the play.
 - **a-scene-run-by-hand.** A scene script run straight from a shell does not ask the gate. Its row is refused by
-  `live-row`, so the run counts for nothing.
+  `live-row` unless its acceptance gate also confirms the current COMPLETE saved range.
+  Game permission alone never counts a rehearsal as an acceptance run.
 
 ## UNCHANGED
 
@@ -68,8 +69,8 @@ Prose anywhere else on the page is for people; the program does not read it.
 - **a-plan-decides-every-locked-bar.** `live_plan.check` refuses a plan whose matrix leaves a locked bar out, or names
   a bar that is not locked, and names each one.
 - **a-plan-names-real-scenarios-and-checks.** `check` refuses a matrix entry that names no scenario of the page and is
-  not `offline: <id>` of an offline check of the test table, a scenario that runs a check that is not a live check of
-  the test table, and a scenario whose bars column and the matrix disagree.
+  not `offline: <id>` of an offline check of the test table. The check also refuses a scenario that names a
+  non-live check or disagrees with the matrix's bars.
 - **each-scenario-has-its-readings-before-the-run.** `check` refuses a scenario with an empty or placeholder PASS or
   FAIL reading, or the same text for both, or with no bar.
 - **a-plan-is-minimal.** `check` refuses a scenario each of whose bars another scenario also decides, and names the
@@ -85,10 +86,12 @@ Prose anywhere else on the page is for people; the program does not read it.
   landed, and its path to pass names the page, `live_plan.py draft` and `live_plan.py check`.
 - **a-fast-add-row-waits-only-for-the-plan.** For a check whose test-table row has `fast_add`, the gate does not read
   the cards; it still needs the landed plan that runs that check.
-- **live-row-refuses-a-run-the-gate-refuses.** `maturation.py live-row` exits 2 and writes nothing when the gate is
-  not OPEN or the row's check is in no scenario of the plan, and prints the gate's path to pass.
-- **the-move-into-in-game-waits-for-the-plan.** When the tick's reading of the Blind challenge exit is met and the
-  plan is not landed, the tick does not move the record into in-game acceptance; the row names the path to pass
+- **live-row-refuses-a-run-the-gate-refuses.** `maturation.py live-row` exits 2 and writes nothing when game
+  authorization is not OPEN, the row's check is in no scenario of the plan, or the current COMPLETE saved range
+  cannot be read. `report_cards.acceptance_gate` preserves that saved-range requirement separately from game
+  authorization and prints its path to pass.
+- **the-move-into-in-game-waits-for-the-plan.** A met Blind challenge exit does not move the record into in-game
+  acceptance while the plan is unlanded. The row names the path to pass
   (`live_plan_owed`, or the steward run below). With a landed plan, the move goes on as before.
 - **an-owed-plan-starts-one-run-or-waits-on-the-builder.** When the plan is owed there, the row waits (decision `live`)
   on the mod's builder run while one is live, because that run writes the plan; with no run live, the tick starts one

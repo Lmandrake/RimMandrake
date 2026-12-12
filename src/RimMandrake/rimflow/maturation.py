@@ -7904,7 +7904,7 @@ def early_visit(root, mod):
     return n + 1
 
 
-LIVE_GATE = None     # a test's planted gate for the live-row command; None: report_cards.live_gate
+LIVE_GATE = None     # a test's planted gate for live-row; None: report_cards.acceptance_gate
 
 
 def record_early_row(root, mod, item, row, by="BENCH", tt=None):
@@ -9178,7 +9178,7 @@ def main(argv=None):
                 # the live card waits for the build, the offline cards and a landed live plan (owner, 2026-12-03;
                 # design/specs/2026-12-03-live-plan-before-live-card/boundary.md): a run the gate refuses counts for nothing
                 import report_cards as RCG
-                g = (LIVE_GATE or RCG.live_gate)(root, o.mod, check=row.get("test"))
+                g = (LIVE_GATE or RCG.acceptance_gate)(root, o.mod, check=row.get("test"))
                 if g["state"] != RCG.GATE_OPEN:
                     print("REFUSED: the live card of %s is %s: %s\npath to pass: %s" % (
                         o.mod, "not open" if g["state"] == RCG.GATE_REFUSED else "unreadable (COULD NOT LOOK)",

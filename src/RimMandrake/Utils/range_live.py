@@ -7,7 +7,9 @@
   range_live.py plant-fire Ignition --game Steve1
 
 Scene modules expose stage(session, bay) and read(session, staged), with separate
-readings for every bar. UNRUN never satisfies live-gate. No mod verdict is written.
+readings for every bar. Live-gate authorizes rehearsal after the offline cards
+and plan; visits additionally require the current COMPLETE saved range.
+No mod verdict is written by rehearsal.
 """
 import argparse
 import importlib.util
@@ -696,11 +698,16 @@ def main(argv=None):
             ap.error('--game names the free game')
         if args.speed != 'Normal' and args.verb != 'rehearse':
             ap.error('alternate --speed is for rehearsal only')
-        if args.verb == 'visit':
+        if args.verb in ('rehearse', 'visit', 'plant-fire'):
             import report_cards
             gate = report_cards.live_gate(str(ROOT), args.mod)
             if gate['state'] != report_cards.GATE_OPEN:
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
+            if args.verb == 'visit':
+                saved = read_gate(ROOT, args.mod)
+                if saved['state'] != 'OK':
+                    raise R.RangeFault('saved range: ' + '; '.join(saved.get('why') or ['not complete'])
+                                       + '; path to pass: ' + str(saved.get('path') or port_path(args.mod)))
         import scene
         previous = json.loads(read_path.read_text()) if read_path.exists() else None
         loaded = runtime_mod_list(args.game)

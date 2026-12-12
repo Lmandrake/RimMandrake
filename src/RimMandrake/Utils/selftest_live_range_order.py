@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Separate game permission from saved-range acceptance; no game or bridge."""
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+HERE=Path(__file__).resolve().parent
+sys.path[:0]=[str(HERE),str(HERE.parent/'rimflow')]
+os.environ.setdefault('RM_UNDER_SELFTEST','1')
+import range_live as RL
+import report_cards as RC
+import mod_built as MB
+import maturation as M
+
+
+def specification():
+    return dict(mod='Example',null_ticks=120,scenes=[dict(name='quiet',bars=['a'],size=[20,20],disturbs=['none'],interferers=['fire'])])
+
+
+class OrderedRangeTests(unittest.TestCase):
+    def test_game_permission_does_not_require_a_rehearsal(self):
+        complete={card:(RC.COMPLETE,'verified') for card in RC.CARDS}
+        plan=dict(state='OK',landed=True,runs={'check':'quiet'})
+        with patch.object(RC,'rehearsal_read',return_value=dict(state='REFUSED',why=['no range exists'])) as rehearsal:
+            actual=RC.live_gate('.', 'Example',fast_add=False,fx_states=lambda m:complete,
+                fx_plan=lambda m:plan,fx_built=lambda m:dict(state=MB.BUILT))
+        self.assertEqual(actual['state'],RC.GATE_OPEN)
+        rehearsal.assert_not_called()
+        for card in ('offline_build','blind_challenge'):
+            missing=dict(complete,**{card:(RC.OPEN,'not complete')})
+            result=RC.live_gate('.', 'Example',fast_add=False,fx_states=lambda m:missing,
+                fx_plan=lambda m:plan,fx_built=lambda m:dict(state=MB.BUILT))
+            self.assertEqual(result['state'],RC.GATE_REFUSED)
+        for built,plan_state in ((MB.NOT_BUILT,'OK'),(MB.BUILT,'REFUSED'),('COULD NOT LOOK','OK')):
+            result=RC.live_gate('.', 'Example',fast_add=False,fx_states=lambda m:complete,
+                fx_plan=lambda m:dict(plan,state=plan_state),fx_built=lambda m:dict(state=built,faults=[],why='planted unread'))
+            self.assertNotEqual(result['state'],RC.GATE_OPEN)
+
+    def test_rehearsal_obeys_game_permission_before_bridge(self):
+        for verb in ('rehearse','plant-fire'):
+            for state in (RC.GATE_REFUSED,RC.CNL):
+                with self.subTest(verb=verb,state=state), tempfile.TemporaryDirectory() as tmp, \
+                     patch.object(RL,'ROOT',Path(tmp)), \
+                     patch.object(RL,'config',return_value=specification()), \
+                     patch.object(RL,'input_hash',return_value='current'), \
+                     patch.object(RL,'record_path',return_value=Path(tmp)/'rehearsal.json'), \
+                     patch.object(RC,'live_gate',return_value=dict(state=state,why=['build not finished'],path='finish offline')) as gate, \
+                     patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')) as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
+                     contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(RL.main([verb,'Example','--game','ArchBig']),2)
+                    gate.assert_called_once()
+                    loaded.assert_not_called();opened.assert_not_called()
+
+    def test_visit_requires_current_complete_saved_range(self):
+        # A locally fresh-looking record does not replace the full reader's
+        # scene/bar/save checks. Refuse before consulting the live game.
+        for state,why in [('REFUSED','UNRUN'),('REFUSED','scene bars differ'),
+                          ('REFUSED','incomplete saved range'),('COULD NOT LOOK','unread save')]:
+            with self.subTest(why=why), tempfile.TemporaryDirectory() as tmp, \
+                 patch.object(RL,'ROOT',Path(tmp)), \
+                 patch.object(RL,'config',return_value=specification()), \
+                 patch.object(RL,'input_hash',return_value='current'), \
+                 patch.object(RL,'record_path',return_value=Path(tmp)/'rehearsal.json'), \
+                 patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
+                 patch.object(RL,'read_gate',return_value=dict(state=state,why=[why],path='rehearse Example')) as saved, \
+                 patch.object(RL,'needs_rebuild',return_value=False), \
+                 patch.object(RL,'runtime_mod_list',side_effect=AssertionError('game read before gate')) as loaded, patch('scene.open',side_effect=AssertionError('bridge before gate')) as opened, \
+                 contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(RL.main(['visit','Example','--game','ArchBig']),2)
+                saved.assert_called_once();loaded.assert_not_called();opened.assert_not_called()
+
+    def test_early_rows_wait_for_complete_saved_range(self):
+        row=dict(test='check',verdict='PASS',outcome='SUCCESS',game='ArchBig',mod_sha='build',
+                 at='2026-12-12T10:00:00Z',before_visit=1)
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(M,'LIVE_GATE',None), \
+             patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
+             patch.object(RC,'rehearsal_read',return_value=dict(state='REFUSED',why=['UNRUN quiet'],path='rehearse Example')) as saved, \
+             patch.object(M,'record_early_row',return_value=row) as record, \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)]),2)
+            saved.assert_called_once();record.assert_not_called()
+        with patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
+             patch.object(RC,'rehearsal_read',return_value=dict(state='OK',why=[])):
+            self.assertEqual(RC.acceptance_gate('.', 'Example')['state'],RC.GATE_OPEN)
+
+
+if __name__=='__main__':
+    result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(OrderedRangeTests))
+    print('ordered range gate worst=%d failed promises; limit=0; cases=%d'%(len(result.failures)+len(result.errors),result.testsRun),flush=True)
+    sys.exit(0 if result.wasSuccessful() else 1)
