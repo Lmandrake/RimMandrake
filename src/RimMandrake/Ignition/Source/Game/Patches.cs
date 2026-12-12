@@ -112,8 +112,7 @@ namespace RimMandrake.Ignition
         }
     }
 
-    /// <summary>Ash clumps under heavy ash cover are not drawn (RM_AshKernel.CoverHidesClumps): the cell reads as one
-    /// blanket of grey ash. The filth stays as a thing (cleaning, beauty and the sweep are unchanged).</summary>
+    /// <summary>Ash clumps under the ash cover are not drawn (RM_AshKernel.CoverHidesClumps): the cover draws the ash. The filth stays as a thing (cleaning, beauty and the sweep are unchanged).</summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.Print))]
     public static class Patch_Thing_Print_AshCoverHidesClumps
     {

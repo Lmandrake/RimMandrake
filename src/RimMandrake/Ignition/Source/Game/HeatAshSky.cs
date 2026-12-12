@@ -396,7 +396,7 @@ namespace RimMandrake.Ignition
 
         public int AshPathCostAt(IntVec3 c) => ashPathCost != null && c.InBounds(map) ? ashPathCost[Idx(c)] : 0;
         public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
-        /// <summary>Whether heavy ash cover hides the ash clumps on c (Patch_Thing_Print_AshCoverHidesClumps).</summary>
+        /// <summary>Whether the ash cover hides the ash clumps on c (Patch_Thing_Print_AshCoverHidesClumps).</summary>
         public bool AshClumpsHiddenAt(IntVec3 c) => ashShow != null && c.InBounds(map) && ashShow.ClumpsHidden(Idx(c));
 
         /// <summary>The world calls of RM_AshShow on this map.</summary>

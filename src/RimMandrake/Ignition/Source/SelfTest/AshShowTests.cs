@@ -222,11 +222,11 @@ namespace RimMandrake.Ignition.SelfTest
             {
                 TestRunner.AssertTrue(RM_AshCoverLook.RenderQueue > 2450 && RM_AshCoverLook.RenderQueue < 2900,
                     $"the cover draws after cutout and terrain (2450) and before every transparent layer (2900): {RM_AshCoverLook.RenderQueue}");
-                TestRunner.AssertTrue(!RM_AshKernel.CoverHidesClumps(0) && !RM_AshKernel.CoverHidesClumps(1), "a dusting keeps its clumps");
-                TestRunner.AssertTrue(RM_AshKernel.CoverHidesClumps(RM_AshKernel.CoverLevels), "whole cover hides the clumps");
-                for (int lv = 0; lv <= RM_AshKernel.CoverLevels; lv++)
-                    TestRunner.AssertEqual(lv * 4 >= RM_AshKernel.CoverLevels * 3, RM_AshKernel.CoverHidesClumps(lv),
-                        $"cover step {lv}: clumps hide from three quarters cover up");
+                // the judge's capture of the same look (sc_ash_cover plume_ended, 2026-12-12): the clumps of the thinner
+                // cover read as a dark speckled mass, soot and not ash, over the grey; the cover draws the ash at every depth
+                TestRunner.AssertTrue(!RM_AshKernel.CoverHidesClumps(0), "bare ground hides nothing (soot's clumps still draw)");
+                for (int lv = 1; lv <= RM_AshKernel.CoverLevels; lv++)
+                    TestRunner.AssertTrue(RM_AshKernel.CoverHidesClumps(lv), $"cover step {lv}: wherever the cover draws, it hides the clumps");
                 var depth = new float[1];
                 var w = NewWorld(1);
                 var book = new RM_AshShow(1, Visible);

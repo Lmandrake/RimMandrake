@@ -120,11 +120,12 @@ namespace RimMandrake.Ignition
             if (ashPathCost[index] != 0 || map.pathing.Recalculated.Count != 0)
                 throw new Exception("A dusting of ash must cost a walker nothing (vanilla: a dusting of snow adds 0).");
             FlushAshCover();
-            if (map.mapDrawer.Dirty.Contains((1, 1)) || AshClumpsHiddenAt(cell))
-                throw new Exception("A dusting of ash keeps its clumps drawn (no Things redraw).");
-            if (!Patch_Thing_Print_AshCoverHidesClumps.Prefix(dust))
-                throw new Exception("The print prefix must allow spawned ash filth under shallow cover.");
+            if (!map.mapDrawer.Dirty.Contains((1, 1)) || !AshClumpsHiddenAt(cell))
+                throw new Exception("A dusting of ash draws as cover: its clumps hide, with one Things redraw.");
+            if (Patch_Thing_Print_AshCoverHidesClumps.Prefix(dust))
+                throw new Exception("The print prefix must suppress spawned ash filth under the faintest cover.");
             map.mapDrawer.CoverDirty.Clear();
+            map.mapDrawer.Dirty.Clear();
 
             ashDepth[index] = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
             ShowAirStep(1);
@@ -139,8 +140,8 @@ namespace RimMandrake.Ignition
             FlushAshCover();
             if (!map.mapDrawer.CoverDirty.Contains((1, 1)) || ashCoverDirty.Count != 0)
                 throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
-            if (!AshClumpsHiddenAt(cell) || !map.mapDrawer.Dirty.Contains((1, 1)))
-                throw new Exception("Ash deep enough for heavy cover must hide its clumps and redraw the cell's things.");
+            if (!AshClumpsHiddenAt(cell) || map.mapDrawer.Dirty.Contains((1, 1)))
+                throw new Exception("Deepening ash keeps its clumps hidden with no second Things redraw (one per flip).");
             if (Patch_Thing_Print_AshCoverHidesClumps.Prefix(drift))
                 throw new Exception("The print prefix must suppress spawned ash filth under heavy cover.");
 
@@ -169,8 +170,11 @@ namespace RimMandrake.Ignition
             ShowAirStep(5);
             if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) != null)
                 throw new Exception("Ash washed under the visible depth must take its filth.");
-            if (CellOf(sooted).GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth)
+            if (CellOf(sooted).GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth sootKept)
                 throw new Exception("Sooted ground keeps its ash filth when the ash goes.");
+            FlushAshCover();
+            if (AshClumpsHiddenAt(CellOf(sooted)) || !Patch_Thing_Print_AshCoverHidesClumps.Prefix(sootKept))
+                throw new Exception("Ash filth that soot keeps on bare ground must draw (no cover hides it).");
 
             // a quiet air step asks the world nothing but the refresh visits (the stall: every ash cell, every air step)
             long reads = ashShow.WorldReads;
