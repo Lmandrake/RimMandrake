@@ -101,45 +101,12 @@ def main(argv=None):
 
     native = os.environ.get("RM_NATIVE_DOTNET")
     if native:
-        import shutil
-        import subprocess
-        import tempfile
-        import fcntl
-        suite_stage = os.environ.get("RM_FLOWWORKS_NATIVE_STAGE")
-        if a.no_build and not suite_stage:
-            sys.exit("Native --no-build requires the suite's RM_FLOWWORKS_NATIVE_STAGE")
-        if suite_stage and not os.path.isdir(suite_stage):
-            sys.exit(f"Native stage directory is missing (required by --no-build): {suite_stage}")
-        # The sandbox's candidate stays read-only; MSBuild writes in this copy.
-        room_context = (contextlib.nullcontext(suite_stage) if suite_stage
-                        else tempfile.TemporaryDirectory(prefix="flowworks-native-"))
-        with room_context as room, open(os.path.join(room, "flowworks.lock"), "a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            stage = os.path.join(room, "flowworks-repo")
-            project = os.path.join(stage, os.path.relpath(CSPROJ, REPO))
-            if a.no_build:
-                if not os.path.isfile(project):
-                    sys.exit(f"Native --no-build has no staged project at {project}")
-            else:
-                if os.path.isdir(stage):
-                    shutil.rmtree(stage)
-                for folder in ("src", "design"):
-                    source = os.path.join(REPO, folder)
-                    if os.path.isdir(source):
-                        shutil.copytree(source, os.path.join(stage, folder),
-                                        ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
-            cmd = [native, "run", "--project", project, "-c", "Release",
-                   "-p:UseSharedCompilation=false", "-p:RestoreIgnoreFailedSources=true"]
-            if a.no_build:
-                cmd.append("--no-build")
-            if a.only:
-                cmd += ["--", "--only", a.only]
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=1200)
-            print(result.stdout, end="")
-            print(result.stderr, end="", file=sys.stderr)
-            sys.exit(result.returncode)
+        from native_selftest import run
+        result = run(REPO, CSPROJ, ['--only', a.only] if a.only else [], no_build=a.no_build)
+        print(result.stdout, end="")
+        print(result.stderr, end="", file=sys.stderr)
+        sys.exit(result.returncode)
 
-    from winbuild import run_interop_captured  # Windows route only
     dotnet = _find_dotnet()
     if dotnet is None:
         sys.exit(

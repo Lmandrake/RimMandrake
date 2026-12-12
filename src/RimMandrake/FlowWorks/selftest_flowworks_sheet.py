@@ -17,11 +17,25 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from selftest_flowworks_stock import CSPROJ, _find_dotnet, dotnet_lock  # noqa: E402
+from selftest_flowworks_stock import CSPROJ, REPO, _find_dotnet, dotnet_lock  # noqa: E402
 from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
 
 
 def main():
+    if os.environ.get('RM_NATIVE_DOTNET'):
+        import tempfile
+        from native_selftest import run
+        with tempfile.TemporaryDirectory(prefix='flowworks-sheet-') as stage:
+            result = run(REPO, CSPROJ, ['--sheet'], stage=stage)
+            if result.returncode == 0:
+                for mode in ('--sheet', '--hose-splice', '--hose-draw', '--hose-curves', '--hose-layouts', '--hose-fuzz'):
+                    miss = run(REPO, CSPROJ,
+                               [mode, '--only', 'Typo'], no_build=True, stage=stage)
+                    if miss.returncode != 3:
+                        sys.exit(f'{mode} --only Typo returned {miss.returncode}, expected 3\n{miss.stdout}{miss.stderr}')
+        print(result.stdout, end='')
+        print(result.stderr, end='', file=sys.stderr)
+        sys.exit(result.returncode)
     dotnet = _find_dotnet()
     if dotnet is None:
         sys.exit("dotnet.exe not found; UNMEASURED, not a pass or a fail")

@@ -7,6 +7,8 @@ import tempfile
 from unittest.mock import patch
 
 import selftest_flowworks_stock as stock
+import selftest_flowworks_sheet as sheet
+import selftest_flowworks_trench_cover as trench
 
 
 def main():
@@ -49,6 +51,44 @@ def main():
                 else:
                     raise AssertionError("expected refusal for a missing native stage")
             assert dotnet.call_count == 2
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / 'candidate'
+        project = source / 'src/Test.csproj'
+        project.parent.mkdir(parents=True)
+        project.write_text('<Project/>')
+        calls = []
+        def fake_native(command, **kwargs):
+            calls.append(command)
+            assert Path(command[command.index('--project') + 1]).is_file()
+            miss = '--only' in command
+            assert ('--no-build' in command) == miss
+            return subprocess.CompletedProcess(command, 3 if miss else 0, 'PASS native mode\n', '')
+        with patch.dict(os.environ, {'RM_NATIVE_DOTNET': 'fixture-dotnet'}), \
+                patch.object(subprocess, 'run', side_effect=fake_native), \
+                patch.multiple(sheet, REPO=str(source), CSPROJ=str(project)):
+            try:
+                sheet.main()
+            except SystemExit as error:
+                assert error.code == 0
+            else:
+                raise AssertionError('sheet wrapper did not exit')
+            assert len(calls) == 7
+            assert '--sheet' in calls[0]
+            assert all(command[-1] == 'Typo' for command in calls[1:])
+        calls.clear()
+        with patch.dict(os.environ, {'RM_NATIVE_DOTNET': 'fixture-dotnet'}), \
+                patch.object(subprocess, 'run', side_effect=fake_native), \
+                patch.multiple(trench, REPO=str(source), CSPROJ=str(project)), \
+                patch.object(trench, 'wiring_checks', return_value=[(True, 'fixture')]), \
+                patch.object(trench, 'mutant_selfcheck', return_value=[(True, 'fixture')]):
+            try:
+                trench.main()
+            except SystemExit as error:
+                assert error.code == 0
+            else:
+                raise AssertionError('trench wrapper did not exit')
+            assert len(calls) == 1
+    print('PASS native sheet modes and trench route')
     print("PASS native stage reuse")
 
 

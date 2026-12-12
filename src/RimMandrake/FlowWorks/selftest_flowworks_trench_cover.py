@@ -194,6 +194,12 @@ def main():
         sys.exit("RimMandrakeFlowWorks.TrenchSelfTest.csproj not found at %s — the "
                  "SelfTest project moved or was never built" % CSPROJ)
 
+    if os.environ.get('RM_NATIVE_DOTNET'):
+        from native_selftest import run
+        result = run(REPO, CSPROJ)
+        print(result.stdout, end='')
+        print(result.stderr, end='', file=sys.stderr)
+        sys.exit(result.returncode)
     dotnet = _find_dotnet()
     if dotnet is None:
         sys.exit(

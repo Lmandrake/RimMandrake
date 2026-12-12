@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import site
 import shutil
 import struct
 import subprocess
@@ -455,7 +456,9 @@ def plan(root, mod, base, candidate):
             full(f"{path} has no offline check that reads the change")
     relevant = [b for b in bars if isinstance(b, dict) and set(b.get("offline_decides") or []).intersection(selected)]
     promises = [{k: b[k] for k in ("id", "bar", "claim", "promise", "text") if k in b} for b in relevant]
-    return Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
+    draft = Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
+    draft.watch.update(imported_check_code(root, draft))
+    return draft
 
 
 def green_evidence_refresh(root, before, after, path):
@@ -477,15 +480,26 @@ def green_evidence_refresh(root, before, after, path):
         return False
 
 
-def scoped_checker_code(root, before, after, names):
-    paths = {"src/RimMandrake/Utils/" + DOOR_CHECKS[name] for name in names}
-    relations = [RR.Relation(str(root), mod, {}, new=after) for mod in ("Utils", "rimflow")]
+def python_code_closure(root, before, after, paths, mods):
+    paths = set(paths)
+    relations = [RR.Relation(str(root), mod, {}, new=after) for mod in sorted(mods)]
     while True:
         previous = set(paths)
         for relation in relations:
             paths.update(relation.py_closure(paths, before))
         if paths == previous:
             return paths
+
+
+def scoped_checker_code(root, before, after, names):
+    paths = {"src/RimMandrake/Utils/" + DOOR_CHECKS[name] for name in names}
+    return python_code_closure(root, before, after, paths, {"Utils", "rimflow"})
+
+
+def imported_check_code(root, draft):
+    paths = {spec["file"] for spec in draft.checks.values() if spec.get("file", "").endswith(".py")}
+    mods = {draft.mod, "Utils", "rimflow"} | {name.split("::")[0] for name in draft.checks if "::" in name}
+    return python_code_closure(root, draft.base, draft.candidate, paths, mods)
 
 
 def check_drift(root, draft, upstream):
@@ -820,7 +834,7 @@ def packet(root, draft, base, candidate):
             f"Same-size art already installed through its art ruling: {assets}\n" + patch.decode("utf-8"))
 
 
-def run_one(root, name, spec, *, red=False):
+def run_one(root, name, spec, *, red=False, output=None):
     command = spec["command"]
     # Offline commands can write temporary fixtures. The bound checkout and the
     # absence of any host game, service socket or network keep them offline.
@@ -839,9 +853,20 @@ def run_one(root, name, spec, *, red=False):
     packages = Path.home() / ".nuget/packages"
     if packages.is_dir():
         argv += ["--ro-bind", str(packages), "/nuget", "--setenv", "NUGET_PACKAGES", "/nuget"]
+    user_packages = Path(site.getusersitepackages())
+    packages = [(name, libs) for name, libs in (("numpy", "numpy.libs"), ("PIL", "pillow.libs"))
+                if (user_packages / name).is_dir()]
+    if packages:
+        argv += ["--dir", "/offline-python", "--setenv", "PYTHONPATH", "/offline-python"]
+        for package_name, libraries in packages:
+            argv += ["--ro-bind", str(user_packages / package_name), "/offline-python/" + package_name]
+            if (user_packages / libraries).is_dir():
+                argv += ["--ro-bind", str(user_packages / libraries), "/offline-python/" + libraries]
     argv += ["/bin/sh", "-c", command]
     start = time.monotonic()
     result = subprocess.run(argv, capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    if output is not None:
+        output.update(stdout=result.stdout, stderr=result.stderr)
     last = JC._last_line(result.stdout, result.stderr)
     if red:
         if result.returncode != 1 or not re.search(r"AssertionError|^FAIL\b", result.stdout + result.stderr, re.M):
@@ -880,18 +905,56 @@ def input_checkout(root, commit, includes):
 
 
 def proof_inputs(draft, path):
-    if any("selftest_flowworks_stock.py" in spec.get("command", "") for spec in draft.checks.values()):
+    if any(Path(STOCK_CHECK).name in spec.get("command", "") for spec in draft.checks.values()):
         if path.startswith("src/") and path.endswith((".cs", ".csproj", ".targets", ".props")):
             return True  # Compile inputs; --only still runs just the deciding cases.
     return path in draft.paths or any(RR.covers(dep, path) for spec in draft.checks.values()
                                       for dep in check_paths(draft.mod, spec))
 
 
+STOCK_CHECK = "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py"
+
+
+def stock_patterns(spec):
+    split = JC._only_split(spec.get("command", ""))
+    bases = (("python3", STOCK_CHECK, "--only", "\0"), ("python3", STOCK_CHECK, "--only=\0"))
+    return [p.strip() for p in split[1].split(",") if p.strip()] if split and split[0] in bases else None
+
+
+def compiled_rows(root, checks):
+    rows = {}
+    for command, members in JC._batches([(name, spec, None) for name, spec in checks.items()]):
+        output = {}
+        row = run_one(root, "compiled groups", {"file": STOCK_CHECK, "command": command}, output=output)
+        segments, start = [], 0
+        for match in re.finditer(r"(?m)^ok[ \t]+(.+?)\r?$", output.get("stdout", "")):
+            segments.append((match.group(1), output["stdout"][start:match.end()]))
+            start = match.end()
+        for name, spec, _ in members:
+            selected = [text for case, text in segments if any(fnmatch(case, p) for p in stock_patterns(spec))]
+            if not selected:
+                rows[name] = run_one(root, name, spec)
+                continue
+            text = "\n".join(selected)
+            rows[name] = dict(row, command=spec["command"], batch=command,
+                              build=JC.test_build(str(root), spec, as_run=True),
+                              last=JC._last_line(text, ""), margins=JC.CM.parse(text))
+    for name, spec in checks.items():
+        if name not in rows:
+            rows[name] = run_one(root, name, spec)
+    return rows
+
+
 def proof_runs(root, draft):
     if not draft.checks:
         return {}
-    with input_checkout(root, draft.candidate, lambda p: proof_inputs(draft, p)) as checkout:
-        return {name: run_one(checkout, name, spec) for name, spec in draft.checks.items()}
+    imported = imported_check_code(root, draft)
+    with input_checkout(root, draft.candidate, lambda p: p in imported or proof_inputs(draft, p)) as checkout:
+        compiled = {name: spec for name, spec in draft.checks.items() if stock_patterns(spec)}
+        rows = {name: run_one(checkout, name, spec) for name, spec in draft.checks.items() if name not in compiled}
+        if compiled:
+            rows.update(compiled_rows(checkout, compiled))
+        return {name: rows[name] for name in draft.checks}
 
 
 DOOR_CHECKS = {

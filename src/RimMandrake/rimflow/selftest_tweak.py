@@ -484,6 +484,80 @@ def t_holds_and_parallel_writers_fence_publish():
         refuses(lambda: T.check_drift(root, plan, moved), "changed")
 
 
+def t_compiled_groups_share_one_build():
+    from types import SimpleNamespace
+    script = 'src/RimMandrake/FlowWorks/selftest_flowworks_stock.py'
+    with fixture() as (root, base):
+        specs = {name: {'file': script, 'command': 'python3 ' + script + ' --only ' + pattern}
+                 for name, pattern in [('A', 'A*,Shared*'), ('B', 'B*,Shared*')]}
+        draft = SimpleNamespace(mod=MOD, base=base, candidate=base, checks=specs)
+        saved = T.input_checkout, T.imported_check_code, T.run_one, T.JC.test_build
+        calls = []
+        mode = 'pass'
+        def fake_run(tree, name, spec, *, output=None):
+            calls.append((name, spec['command']))
+            if mode == 'red':
+                raise T.Refused('planted compiled failure')
+            if mode == 'missing' and name == 'B':
+                raise T.Refused('no B case')
+            if output is not None:
+                output.update(stdout='ok    A_one\n' if mode == 'missing' else 'ok    A_one\nok    B_two\nok    Shared_one\n', stderr='')
+            return {'ran': True, 'rc': 0, 'result': 'PASS', 'last': 'PASS', 'command': spec['command'],
+                    'build': 'batch', 'seconds': 1.0, 'at': '2026-12-12T00:00:00Z', 'margins': []}
+        try:
+            T.input_checkout = lambda *args: nullcontext(root)
+            T.imported_check_code = lambda *args: set()
+            T.run_one = fake_run
+            T.JC.test_build = lambda root, spec, **kw: T.sha256(spec['command'].encode()).hexdigest()[:20]
+            rows = T.proof_runs(root, draft)
+            assert len(calls) == 1, calls
+            for name in ('A', 'B'):
+                assert rows[name]['command'] == specs[name]['command']
+                assert rows[name]['build'] == T.JC.test_build(root, specs[name])
+                assert rows[name]['batch'] == calls[0][1]
+                assert rows[name]['last'] == 'ok    Shared_one'
+            mode = 'missing'
+            calls.clear()
+            refuses(lambda: T.proof_runs(root, draft), 'no B case')
+            assert len(calls) == 2, calls
+            mode = 'red'
+            refuses(lambda: T.proof_runs(root, draft), 'planted compiled failure')
+        finally:
+            T.input_checkout, T.imported_check_code, T.run_one, T.JC.test_build = saved
+
+
+def t_offline_python_imports_reach_the_proof():
+    helper = 'src/RimMandrake/Utils/tweak_fixture_helper.py'
+    leaf = 'src/RimMandrake/rimflow/tweak_fixture_leaf.py'
+    with fixture() as (root, _):
+        put(root, TEST, "from pathlib import Path\nimport sys\nsys.path.insert(0, str(Path(__file__).parents[1] / 'Utils'))\nfrom tweak_fixture_helper import rate\nassert rate() == '3'\n")
+        put(root, helper, "from pathlib import Path\nimport sys\nsys.path.insert(0, str(Path(__file__).parents[1] / 'rimflow'))\nfrom tweak_fixture_leaf import rate\n")
+        put(root, leaf, "from pathlib import Path\nimport xml.etree.ElementTree as E\ndef rate():\n    return E.parse(Path(__file__).parents[1] / 'Example/Defs/Rate.xml').findtext('.//rate')\n")
+        base = commit(root, 'imported proof helpers', TEST, helper, leaf)
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        assert T.proof_runs(root, draft)['RATE']['rc'] == 0
+        assert helper in draft.watch and leaf in draft.watch
+
+
+def t_offline_numpy_stays_read_only():
+    import site
+    if not (Path(site.getusersitepackages()) / 'numpy').is_dir():
+        return
+    with fixture() as (root, _):
+        source = ("import numpy as np\nfrom PIL import Image\nimport PIL\n"
+                  "assert int(np.arange(4).sum()) == 6\n"
+                  "assert Image.new('RGBA', (2,2), (1,2,3,4)).getpixel((0,0)) == (1,2,3,4)\n"
+                  "from pathlib import Path\nimport tempfile, errno, os\n"
+                  "for package in (np, PIL):\n"
+                  "    try:\n        fd, path = tempfile.mkstemp(dir=Path(package.__file__).parent)\n"
+                  "    except OSError as error:\n        assert error.errno == errno.EROFS, str(error)\n"
+                  "    else:\n        os.close(fd)\n        os.unlink(path)\n        raise AssertionError('Package mount is writable')\n")
+        put(root, TEST, source)
+        commit(root, 'NumPy and Pillow offline check', TEST)
+        T.run_one(root, 'PYTHON_PACKAGES', {'file': TEST, 'command': 'python3 ' + TEST})
+
+
 def t_scoped_checker_imports_are_measured_inputs():
     entry = 'src/RimMandrake/Utils/selftest_flowworks_source_patterns.py'
     helper = 'src/RimMandrake/Utils/scoped_helper.py'
@@ -1078,6 +1152,9 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
+        t_compiled_groups_share_one_build,
+        t_offline_python_imports_reach_the_proof,
+        t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
