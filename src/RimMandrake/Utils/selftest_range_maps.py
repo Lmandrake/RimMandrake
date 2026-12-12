@@ -88,21 +88,38 @@ class MapContracts(unittest.TestCase):
             bad=specification();bad['maps'][0][field]=value
             env=dict(ENV,RM_DIFFERENT_TILE='123')
             self.assertNotEqual(R.fingerprint([],base),R.fingerprint([],M.inputs(bad,env)))
+        extra_spec=dict(specification(),tile_inputs=['RM_TEST_HEADING_TILE'])
+        extra_env=dict(ENV,RM_TEST_HEADING_TILE='789')
+        self.assertNotEqual(R.fingerprint([],M.configuration(extra_spec,extra_env)),
+                            R.fingerprint([],M.configuration(extra_spec,dict(extra_env,RM_TEST_HEADING_TILE='790'))))
+        with self.assertRaises(ValueError):M.configuration(extra_spec,ENV)
         import range_live,json
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);version=root/'design/concepts/Example/version';version.mkdir(parents=True)
             spec=specification()
+            spec['tile_inputs']=['RM_TEST_HEADING_TILE']
             for row in spec['scenes']:row['module']='adapter.py'
             (root/'adapter.py').write_text('')
-            for name in ('range.json','locked_bars.json','small_list.json','live_plan.md'):(version/name).write_text('{}')
+            for name in ('locked_bars.json','small_list.json','live_plan.md'):(version/name).write_text('{}')
+            (version/'range.json').write_text(json.dumps(spec))
             source=root/'src/RimMandrake';source.mkdir(parents=True)
             (source/'Utils').symlink_to(range_live.HERE,target_is_directory=True)
             (source/'bridgetools').symlink_to(range_live.HERE.parent/'bridgetools',target_is_directory=True)
-            with patch.object(range_live,'HERE',source/'Utils'),patch.dict(os.environ,ENV):
+            with patch.object(range_live,'HERE',source/'Utils'),patch.dict(os.environ,extra_env):
                 before=range_live.input_hash(root,'Example',spec)
                 with patch.dict(os.environ,RM_TEST_WEATHER_TILE='124'):
                     after=range_live.input_hash(root,'Example',spec)
+                with patch.dict(os.environ,RM_TEST_HEADING_TILE='790'):
+                    after_heading=range_live.input_hash(root,'Example',spec)
+                reassigned=copy.deepcopy(spec);reassigned['scenes'][1]['map']='weather'
+                (version/'range.json').write_text(json.dumps(reassigned))
+                after_slot=range_live.input_hash(root,'Example',reassigned)
+            with patch.object(range_live,'HERE',source/'Utils'),patch.dict(os.environ,ENV):
+                os.environ.pop('RM_TEST_HEADING_TILE',None)
+                with self.assertRaises(R.RangeFault):range_live.input_hash(root,'Example',spec)
             self.assertNotEqual(before,after,'actual configured tile must change the production fingerprint')
+            self.assertNotEqual(before,after_heading,'declared tile_inputs value must change the production fingerprint')
+            self.assertNotEqual(before,after_slot,'scene map slot assignment must change the production fingerprint')
 
     def test_saved_map_identity_precedes_read(self):
         import range_maps as M
@@ -269,6 +286,7 @@ class LiveMapProtocol(unittest.TestCase):
         with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
         self.assertFalse(any(c[0]=='jawa/world_tile_map_generate' for c in session.calls))
         # Losing an inactive auxiliary original refuses before a scene reads.
+        fresh.module=original_module
         session.calls=[];session.maps.pop(out['saved']['maps']['weather__heading']['mapId'])
         with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
         self.assertFalse(any(c[0]=='read' for c in session.calls))
