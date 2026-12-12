@@ -61,8 +61,15 @@ def t_record_refuses_without_decision_or_reason():
 
 def t_long_field_is_cut_and_says_so():
     p = tmp_records()
-    rec = CR.add("x" * 5000, "y", path=p)
-    check(len(rec["decision"]) < 700 and "[cut at" in rec["decision"], "record: a long field is cut and says so")
+    tail = "NEXT FOR THE FRESH WINDOW: launch the worker"
+    rec = CR.add("x" * 5000 + tail, "y", path=p)
+    # harm guarded: on 2026-12-12 the cut at write dropped a window's next-steps list from the only store
+    check(rec["decision"].endswith(tail) and CR.read(p)[0][0]["decision"].endswith(tail),
+          "record: the store keeps a long field whole")
+    shown = CR.newest(1, p)
+    check(len(shown) < 1000 and "[cut at" in shown and "--full" in shown and tail not in shown,
+          "record: the list cuts a long field and names the command of the whole text")
+    check(tail in CR.newest(1, p, full=True), "record: list --full shows the whole field")
 
 
 def t_newest_first_counts_older_and_torn():
@@ -156,7 +163,7 @@ def t_compact_wake_carries_the_newest_records():
     check(decisions == ["a long one", "decision 6", "decision 5", "decision 4", "decision 3"],
           "wake: the compact wake shows all five newest records in order (%s)" % decisions)
     check("next 6" in printed, "wake: the compact wake shows the next act")
-    check(any(len(x) <= SR.WAKE_RECORD_N and "[cut: conductor_record.py list]" in x for x in printed.splitlines()),
+    check(any(len(x) <= SR.WAKE_RECORD_N and "[cut: conductor_record.py list --full]" in x for x in printed.splitlines()),
           "wake: a long record is cut and names the command that prints it whole")
     check(0 <= printed.find(word) < printed.find("== YOUR RECORDS") < printed.find("OWED 1"),
           "wake: records come after his words and before the owed counts")

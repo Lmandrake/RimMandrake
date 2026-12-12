@@ -22,7 +22,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIELD_N = 600   # a cut of one field at write: a record is small by design; the cut says so in the record
+FIELD_N = 600   # a cut of one field where it is SHOWN, never where it is stored: the list stays small for the window's
+                # context, and the store keeps the whole text (a cut at write lost a next-steps list on 2026-12-12)
 
 
 def records_path():
@@ -48,8 +49,8 @@ def add(decision, reason, not_read="", next_act="", item="", path=None, clock=ti
     if not (decision or "").strip() or not (reason or "").strip():
         raise ValueError("a record needs --decision and --reason")
     t = clock()
-    rec = {"t": t, "at": pacific(t), "decision": _cut(decision), "reason": _cut(reason),
-           "not_read": _cut(not_read), "next": _cut(next_act), "item": (item or "").strip()}
+    rec = {"t": t, "at": pacific(t), "decision": (decision or "").strip(), "reason": (reason or "").strip(),
+           "not_read": (not_read or "").strip(), "next": (next_act or "").strip(), "item": (item or "").strip()}
     path = path or records_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
@@ -74,12 +75,20 @@ def read(path=None):
     return recs, torn
 
 
-def render(rec):
-    parts = ["%s: %s" % (rec.get("at"), rec.get("decision")), "because " + (rec.get("reason") or "")]
+def _show(s, full):
+    s = s or ""
+    if full or len(s) <= FIELD_N:
+        return s
+    return s[:FIELD_N] + " [cut at %d of %d chars; whole: conductor_record.py list -n <N> --full]" % (FIELD_N, len(s))
+
+
+def render(rec, full=False):
+    parts = ["%s: %s" % (rec.get("at"), _show(rec.get("decision"), full)),
+             "because " + _show(rec.get("reason"), full)]
     if rec.get("not_read"):
-        parts.append("not read: " + rec["not_read"])
+        parts.append("not read: " + _show(rec["not_read"], full))
     if rec.get("next"):
-        parts.append("next: " + rec["next"])
+        parts.append("next: " + _show(rec["next"], full))
     if rec.get("item"):
         parts.append("item " + rec["item"])
     return " | ".join(parts)
@@ -149,11 +158,11 @@ def ledger_decisions(d, tail=LEDGER_TAIL):
     return out
 
 
-def newest_rows(n=5, path=None, ledger=None):
+def newest_rows(n=5, path=None, ledger=None, full=False):
     """Return the rendered records and their notices separately: the hand records and, when ledger names a folder
     (by default when no records file is named), the window's ledger decisions, merged newest first."""
     recs, torn = read(path)
-    rows = [(r.get("t") or 0, render(r)) for r in recs]
+    rows = [(r.get("t") or 0, render(r, full)) for r in recs]
     notices = []
     if ledger is None and path is None:
         ledger = ledger_dir()
@@ -171,8 +180,8 @@ def newest_rows(n=5, path=None, ledger=None):
     return shown, notices
 
 
-def newest(n=5, path=None):
-    rows, notices = newest_rows(n, path)
+def newest(n=5, path=None, full=False):
+    rows, notices = newest_rows(n, path, full=full)
     return "\n".join(rows + notices)
 
 
@@ -187,6 +196,7 @@ def main(argv=None):
     a.add_argument("--item", default="")
     ls = sub.add_parser("list", help="the newest records, newest first")
     ls.add_argument("-n", type=int, default=5)
+    ls.add_argument("--full", action="store_true", help="show each hand record whole (the list cuts a long field)")
     args = p.parse_args(argv)
     if args.cmd == "add":
         try:
@@ -195,8 +205,12 @@ def main(argv=None):
             print("conductor_record: %s" % e, file=sys.stderr)
             return 2
         print("RECORDED %s" % rec["at"])
+        long = [k for k in ("decision", "reason", "not_read", "next") if len(rec[k]) > FIELD_N]
+        if long:
+            print("kept whole; the list shows the first %d chars of: %s (whole: list -n 1 --full)"
+                  % (FIELD_N, ", ".join(long)))
         return 0
-    text = newest(args.n)
+    text = newest(args.n, full=args.full)
     print(text or "none (looked): no record in %s" % records_path())
     return 0
 

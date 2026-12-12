@@ -32,7 +32,8 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 
 - **record-takes-the-clock-time.** A record holds the four parts and the time of the command's clock, in Pacific.
 - **record-refuses-without-decision-or-reason.** A record with no decision or no reason is refused and writes nothing.
-- **long-field-is-cut-and-says-so.** A field over `FIELD_N` is cut, and the cut says so in the record.
+- **long-field-is-kept-whole-and-cut-where-shown.** The store keeps a field whole. The list shows the first `FIELD_N`
+  characters of a longer field and names the command that prints it whole (`conductor_record.py list -n <N> --full`).
 - **ledger-decisions-are-records.** Part 5 of RIMMANDRAKE_FINISH_CONDUCTOR_REBUILD_MISSING_PARTS_CARD_FREEZE_DIGEST_QUIET
   (on 2026-12-05 the window wrote no record: the command lived in the restart card, which a window reads only at a
   restart). Each decision of the Conductor window that reaches the ledger is a record with no hand step: an event with
@@ -61,7 +62,8 @@ block engine keeps its promises on `design/specs/2026-11-23-wake-carries-result/
 - `WAKE_RECORD_N` 400 per record line in the compact wake: the compact wake's byte budget (`WAKE_BYTES`). The cut says so.
 - `LEDGER_TAIL` 1 MiB read from the end of each shard: a cut of what is read, not a limit that ends work. The five
   newest decisions are in it.
-- `FIELD_N` 600 per record field: a record is small by design. The cut says so.
+- `FIELD_N` 600 per record field where it is shown: the list stays small for the window's context. The store has no cut:
+  a cut at write lost a window's next-steps list on 2026-12-12.
 - `DEADLINE_S` 45 s: a hang guard, as `now.py`. Danger: a hung source holds the wake.
 
 ## LIFE CYCLES

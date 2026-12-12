@@ -4232,7 +4232,7 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     return 0
 
 
-WAKE_RECORD_N = 400   # a cut of one record in the compact wake; the cut names `conductor_record.py list`, which prints it whole
+WAKE_RECORD_N = 400   # a cut of one record in the compact wake; the cut names `conductor_record.py list --full`, which prints it whole
 
 
 def _wake_records(n=5):
@@ -4246,7 +4246,7 @@ def _wake_records(n=5):
         return ["== YOUR RECORDS: COULD NOT LOOK (%s: %s)" % (type(e).__name__, e), tail]
     if not text:
         return ["== YOUR RECORDS: none (looked)", tail]
-    mark = " [cut: conductor_record.py list]"
+    mark = " [cut: conductor_record.py list --full]"
     rows = [x if len(x) <= WAKE_RECORD_N else x[:WAKE_RECORD_N - len(mark)] + mark for x in text.splitlines()]
     return ["== YOUR RECORDS (conductor_record.py), newest first"] + rows + [tail]
 
