@@ -413,6 +413,35 @@ def t_run_offline_runs_a_shared_command_once():
         shutil.rmtree(d)
 
 
+
+def t_run_offline_shared_command_stamps_the_build_at_start():
+    d = fixture()
+    try:
+        p = shared_fixture(d)
+        with open(p, encoding="utf-8") as f:
+            tests = json.load(f)["tests"]
+        members = ("T_S1", "T_S2")
+        before = {tid: JC.test_build(d, tests[tid]) for tid in members}
+        shared_command = tests["T_S1"]["command"]
+
+        def runner(command, **kwargs):
+            if command == shared_command:
+                touch(d, "Defs/Things.xml", "<!-- changed during the shared run -->")
+            return R(0)
+
+        JC.run_offline(d, "Fix", runner=runner)
+        with open(p, encoding="utf-8") as f:
+            tests = json.load(f)["tests"]
+        for tid in members:
+            stamp = tests[tid]["runs_today"]
+            ok(stamp["result"] == "PASS" and stamp["build"] == before[tid],
+               "%s stamps its build from before the shared command ran" % tid)
+        ok(tests["T_S2"]["runs_today"]["build"] != JC.test_build(d, tests["T_S2"]),
+           "T_S2 has a stale stamp after its declared def changes during the shared run")
+    finally:
+        shutil.rmtree(d)
+
+
 def t_reads_suffix_two_ticks_unchanged():
     """A row that declares a folder and `reads_suffix` reads one stamp on two ticks when only a file with another ending
     changed in between; a file with a listed ending, or one named in reads, still moves it (the full cases, and the
@@ -449,7 +478,8 @@ def main():
               t_runner_reads_head_bytes,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists, t_run_offline_batch_stamps_the_build_at_start,
-              t_run_offline_batch_red_runs_each_alone, t_run_offline_runs_a_shared_command_once):
+              t_run_offline_batch_red_runs_each_alone, t_run_offline_runs_a_shared_command_once,
+              t_run_offline_shared_command_stamps_the_build_at_start):
         print(t.__name__[2:].replace("_", "-"))
         try:
             t()
