@@ -11,6 +11,13 @@
   ]
  },
  "hash": "8d6109f3af30b69c",
+ "last_attempt": {
+  "at": "2026-12-12T06:01:20Z",
+  "cases": "did not run: caller_fix_reads_the_roof_right, kernel_fix_leaves_caller_inverted",
+  "exit": 0,
+  "out": "caller_fix_reads_the_roof_right                expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+  "results": []
+ },
  "last_run": {
   "at": "2026-12-11T18:00:50Z",
   "cases": "2 planted case(s) ran and came out as planted",
