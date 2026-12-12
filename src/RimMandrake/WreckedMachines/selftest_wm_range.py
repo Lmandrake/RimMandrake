@@ -302,6 +302,12 @@ def test_colonist_takes_the_work_of_its_scenes():
     game = Floor()
     RS.V._colonist(_context(game), 1, 2, research=False)
     assert {(a["workType"], a["priority"]) for t, a in game.calls if t == "jawa/set_work_priority"} == {("Construction", 3), ("Research", 0)}
+    # a caravan crew unloads its pack animal by Hauling work before it can install the carried wreck (sc_caravan_wreck_home)
+    game = Floor()
+    RS.V._colonist(_context(game), 1, 2, hauling=True)
+    assert {(a["workType"], a["priority"]) for t, a in game.calls if t == "jawa/set_work_priority"} == {("Construction", 3), ("Hauling", 3)}
+    import inspect
+    assert inspect.getsource(RS.V.scene_caravan_wreck_home).count("hauling=True") == 2, "the caravan crew hauls"
 
     class OnceUnable(Floor):
         def call(self, tool, **kw):

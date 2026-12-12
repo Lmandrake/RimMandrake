@@ -669,14 +669,17 @@ COLONIST_TRIES = 3     # a colonist unable to take the run's work stands aside d
                        # an endless roll: ~1 in 10 colonists cannot construct (3 of 30 staged, 2026-12-11)
 
 
-def _colonist(t, x, z, research=None):
+def _colonist(t, x, z, research=None, hauling=False):
     """A player colonist at (x, z) who takes the scenes' work: Construction (uninstall, install, repair) and, with
     research=True, Research (research=False switches Research off; None leaves it as the game set it). The game switches
     on only some work types of a new colonist: on the quiet range 12 of 16 staged colonists had Construction off, none
     of them unable to do it, and no wreck was uninstalled or repaired (read live 2026-12-11). A colonist unable to take
     the work is drafted where it stands (the bridge removes no pawn) and another is made; after COLONIST_TRIES the run
-    is spoiled (UNMEASURED)."""
-    want = [("Construction", 3)] + ([("Research", 3 if research else 0)] if research is not None else [])
+    is spoiled (UNMEASURED). hauling=True switches Hauling on: a caravan's carried load is unloaded from its pack animal
+    by a colonist's Hauling work (WorkGiver_UnloadCarriers, after CaravanArrivalAction_Enter sets UnloadEverything), and
+    only then can the install be done."""
+    want = [("Construction", 3)] + ([("Research", 3 if research else 0)] if research is not None else []) + (
+        [("Hauling", 3)] if hauling else [])
     refused = None
     for _ in range(COLONIST_TRIES):
         r = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist", faction="player", x=x, z=z)
@@ -3016,7 +3019,7 @@ def scene_caravan_wreck_home(t):
                 raise ExpectationFailed("start: no second map on another tile (home %r, now %r)" % (st["home_tile"], away.get("tile")))
             ax, az = int(away.get("sizeX") or 200) // 2, int(away.get("sizeZ") or 200) // 2
             st["w"] = _build(t, _line(t, ms, "autoloom")["wrecked"], ax, az, faction="none")
-            st["crew"] = [_colonist(t, ax + 3, az + 3), _colonist(t, ax + 4, az + 3)]
+            st["crew"] = [_colonist(t, ax + 3, az + 3, hauling=True), _colonist(t, ax + 4, az + 3, hauling=True)]
             r = t.bridge_call("jawa/spawn_pawn", kindDef="Muffalo", faction="player", x=ax + 5, z=az + 3)
             st["pack"] = (((r or {}).get("pawns") or [{}])[0]).get("id")
             if not st["pack"] or None in st["crew"] or _level(t, st["w"]) != "Wrecked":
