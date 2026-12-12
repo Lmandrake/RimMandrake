@@ -5369,8 +5369,9 @@ def dry_room_faults(root, mod, kind, commit, *, current_build=None, mod_list_has
                                    "field": field})
     if faults:
         return faults
-    os.makedirs(look_store(), mode=0o700, exist_ok=True)
-    room = tempfile.mkdtemp(prefix="dry-room-", dir=look_store())
+    # made where rooms are made (look_rooms), never in a store on a Windows drive: the tick waits for this build
+    os.makedirs(look_rooms(), mode=0o700, exist_ok=True)
+    room = tempfile.mkdtemp(prefix="dry-room-", dir=look_rooms())
     try:
         # no support tree: it holds no input that a table row names, and the tick waits for this dry build
         build_room(root, commit, mod, kind, room, owed, test_table=tt, bars=_bar_words(root, mod, commit, tt, owed),

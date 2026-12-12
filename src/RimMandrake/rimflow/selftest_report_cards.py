@@ -1613,10 +1613,20 @@ def t_rooms_are_not_built_on_a_windows_drive_and_the_dry_room_has_no_support_tre
             patch.object(JB, "copy_source_text", lambda *a: asked.append(1) or []), \
             patch.object(JB, "_look_owed", return_value=(tt, ["B1"])):
         faults = JB.dry_room_faults(root, MOD, "blind_round", sha)
-    return ok(not off_drive.startswith(os.sep + "mnt" + os.sep) and beside == local and faults == [] and not asked,
+    # the dry room itself is made where rooms are made, never in the store: measured 2026-12-11 5:09 PM PST, the tick
+    # sat 6 min in disk wait building WreckedMachines' dry room (494 files) under the look store on /mnt/d
+    rooms, made = tempfile.mkdtemp(prefix="rooms_", dir=_TMP), []
+    with patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": local}), patch.object(JB, "look_rooms", return_value=rooms), \
+            patch.object(JB, "build_room", lambda root, commit, mod, kind, room, owed, **kw: made.append(room)), \
+            patch.object(JB, "_look_owed", return_value=(tt, ["B1"])):
+        JB.dry_room_faults(root, MOD, "blind_round", sha)
+    dry_in_rooms = len(made) == 1 and os.path.dirname(made[0]) == rooms and not os.path.exists(made[0])
+    return ok(not off_drive.startswith(os.sep + "mnt" + os.sep) and beside == local and faults == [] and not asked
+              and dry_in_rooms,
               "rooms-are-not-built-on-a-windows-drive-and-the-dry-room-has-no-support-tree: a look store on a Windows "
               "drive keeps its records and its rooms are made on the Linux disk; the dry room copies no support tree "
-              "(off=%s; beside=%s; faults=%s; support_built=%d)" % (off_drive, beside == local, faults, len(asked)))
+              "(off=%s; beside=%s; faults=%s; support_built=%d; dry room under look_rooms()=%s)" % (
+                  off_drive, beside == local, faults, len(asked), dry_in_rooms))
 
 
 def t_the_room_holds_the_shared_files_of_the_judged_commit():
