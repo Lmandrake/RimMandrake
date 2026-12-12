@@ -1965,6 +1965,29 @@ def _stored(d, conn):
     raise _missing(d)
 
 
+def _stored_many(decls, conn):
+    """Read and validate one batch, resolving aliases from the same canonical rows and revision."""
+    if not decls:
+        return {}, 0
+    sources = {SETTING_ALIASES.get(d.name, (d.name, 1))[0] for d in decls}
+    rows = {}
+    if _settings_table(conn):
+        rows = {row["name"]: row for row in conn.execute(
+            "SELECT name, value, rev FROM settings WHERE name IN (%s)" % ",".join("?" * len(sources)),
+            sorted(sources))}
+    decoded, values = {}, {}
+    for d in decls:
+        source, factor = SETTING_ALIASES.get(d.name, (d.name, 1))
+        declaration = _declaration(source)
+        if source not in rows:
+            raise _missing(declaration)
+        if source not in decoded:
+            decoded[source] = (_owner_holds_from_switches(conn) if source == "owner_holds.mods"
+                               else _decode(declaration, rows[source]))
+        values[d.name] = decoded[source] * factor if d.name in SETTING_ALIASES else decoded[source]
+    return values, max(int(row["rev"]) for row in rows.values())
+
+
 def setting(name, p=None, *, conn=None):
     """Read a named value afresh, or read it on the caller's existing transaction. On SteveDesktop (or when
     RM_CONTROL_SNAPSHOT is set), reads from Archmagi's pushed snapshot copy and stops on stale/missing copy."""
@@ -2476,14 +2499,8 @@ def read_snapshot(names, p=None, *, with_rev=False):
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")
-            vals = {d.name: _stored(d, db) for d in decls}
-            if not with_rev:
-                return vals
-            rev_row = db.execute(
-                "SELECT MAX(rev) AS r FROM settings WHERE name IN (%s)" % ",".join("?" * len(decls)),
-                [SETTING_ALIASES.get(d.name, (d.name, 1))[0] for d in decls],
-            ).fetchone()
-            return vals, (int(rev_row["r"]) if rev_row and rev_row["r"] is not None else 0)
+            vals, revision = _stored_many(decls, db)
+            return (vals, revision) if with_rev else vals
     except (SettingUnreadable, SettingMissing):
         raise
     except (C.Unreadable, sqlite3.Error) as exc:
@@ -2503,8 +2520,9 @@ def read_snapshot_and_advancing(names, p=None):
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")
-            vals = {d.name: _stored(d, db) for d in decls}
-            base = [C.key(m) for m in _stored(_declaration("mod_pipeline.advancing"), db)]
+            vals, _ = _stored_many([*decls, _declaration("mod_pipeline.advancing")], db)
+            base = [C.key(m) for m in vals["mod_pipeline.advancing"]]
+            vals = {d.name: vals[d.name] for d in decls}
             rows = C._queue_rows(db)
             adv = C._queue_order(rows, base) if rows else base
             return vals, adv
@@ -2533,8 +2551,9 @@ def overlay_step(step, raw, p=None, *, source=None):
     try:
         with closing(C.read(p, timeout=READ_WAIT_S)) as db:
             db.execute("BEGIN")
+            vals, _ = _stored_many(decls, db)
             for d in decls:
-                _set_nested(out, d.key, setting(d.name, conn=db))
+                _set_nested(out, d.key, vals[d.name])
     except (SettingUnreadable, SettingMissing):
         raise
     except (C.Unreadable, sqlite3.Error) as exc:

@@ -2335,8 +2335,50 @@ def t_census_overlay_is_scoped_to_its_source(tmp):
             assert list(S._legacy_readers(tmp, {path.name}, decls)) == []
 
 
+
+def t_batch_reads_fetch_settings_once(tmp):
+    """A batch preserves individual readings while issuing one settings fetch, including aliases."""
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS):
+        canonical = "slot_allocator.presence.afk_min"
+        names = [canonical, *S.SETTING_ALIASES, "mod_pipeline.advancing"]
+        original_read = C.read
+        statements = []
+        def traced(*a, **kw):
+            conn = original_read(*a, **kw)
+            conn.set_trace_callback(statements.append)
+            return conn
+        db = tmp / "batch.db"
+        C.init(db)
+        S.seed_fixture_store(db, steps=("slot-allocator", "mod-pipeline-steering"))
+        expected = {n: S.setting(n, p=db) for n in names}
+        with closing(C.read(db)) as conn:
+            revision = conn.execute("SELECT MAX(rev) FROM settings").fetchone()[0]
+        for kind in ("snapshot", "advancing", "overlay"):
+            statements.clear()
+            with patch.object(C, "read", side_effect=traced):
+                if kind == "snapshot":
+                    values, rev = S.read_snapshot(names, p=db, with_rev=True)
+                    assert values == expected and rev == revision
+                elif kind == "advancing":
+                    values, advancing = S.read_snapshot_and_advancing(names, p=db)
+                    assert values == expected and advancing == [C.key(m) for m in expected["mod_pipeline.advancing"]]
+                else:
+                    raw = {"definition": "kept"}
+                    values = S.overlay_step("slot-allocator", raw, p=db)
+                    assert values["definition"] == "kept" and raw == {"definition": "kept"}
+                    assert values["presence"]["afk_min"] == expected[canonical]
+            fetches = [q for q in statements if q.upper().startswith("SELECT") and "FROM settings" in q]
+            probes = [q for q in statements if "sqlite_master" in q and "settings" in q]
+            print("batch query measurement", kind, "settings fetches", len(fetches), "table probes", len(probes))
+            assert len(fetches) == 1 and len(probes) == 1, statements
+        with C.txn(db) as conn:
+            conn.execute("DELETE FROM settings WHERE name=?", (canonical,))
+        refused(S.SettingMissing, lambda: S.read_snapshot(names, p=db), canonical)
+
+
 def main():
     tests = (
+        t_batch_reads_fetch_settings_once,
         t_census_overlay_is_scoped_to_its_source,
         t_presence_alias_ranges_keep_deployed_readers_readable,
         t_every_act_is_a_program,
