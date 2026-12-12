@@ -455,7 +455,7 @@
         "blast_show_soot_on_pawns"
       ],
       "capture_with": "screen",
-      "ppc": 64,
+      "ppc": 96,
       "captures": {
         "blast_station": [
           1,
@@ -468,6 +468,12 @@
           66,
           15,
           12
+        ],
+        "far_colonist": [
+          32,
+          62,
+          6,
+          6
         ]
       },
       "thing_reads": {
@@ -481,31 +487,49 @@
             "Wall",
             "Door"
           ]
+        },
+        "blast_pawns": {
+          "rect": "blast_close",
+          "members": [
+            "LabelShort",
+            "CurJobDef",
+            "Downed"
+          ],
+          "defName": [
+            "Human",
+            "Muffalo"
+          ]
         }
       },
       "state_reads": [
         "map",
         "blast_station",
         "blast_close",
-        "blast_walls"
+        "far_colonist",
+        "blast_walls",
+        "blast_pawns"
       ],
       "states": {
         "at_load": {
           "captures": [
             "blast_station",
-            "blast_close"
+            "blast_close",
+            "far_colonist"
           ],
           "state_reads": [
-            "blast_walls"
+            "blast_walls",
+            "blast_pawns"
           ]
         },
         "t60": {
           "captures": [
             "blast_station",
-            "blast_close"
+            "blast_close",
+            "far_colonist"
           ],
           "state_reads": [
-            "blast_walls"
+            "blast_walls",
+            "blast_pawns"
           ]
         }
       }
@@ -559,26 +583,47 @@
       },
       "state_reads": [
         "map",
-        "foam_path_station"
+        "foam_path_station",
+        "carrier"
       ],
       "states": {
         "ordered": {
           "captures": [
             "foam_path_station"
           ],
-          "state_reads": []
+          "state_reads": [
+            "carrier"
+          ]
         },
         "t60": {
           "captures": [
             "foam_path_station"
           ],
-          "state_reads": []
+          "state_reads": [
+            "carrier"
+          ]
         },
         "crossed": {
           "captures": [
             "foam_path_station"
           ],
-          "state_reads": []
+          "state_reads": [
+            "carrier"
+          ]
+        }
+      },
+      "thing_reads": {
+        "carrier": {
+          "rect": "foam_path_station",
+          "members": [
+            "LabelShort",
+            "CurJobDef",
+            "Downed",
+            "IsBurning"
+          ],
+          "defName": [
+            "Human"
+          ]
         }
       }
     },
