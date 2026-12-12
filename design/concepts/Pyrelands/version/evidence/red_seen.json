@@ -301,7 +301,7 @@
   "test_blob": "f7beb8db34e5a5bcb33412850a6d56b6d56e748c"
  },
  "T_SITE": {
-  "at": "2026-12-12T06:33:54Z",
+  "at": "2026-12-12T07:08:47Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
@@ -311,7 +311,7 @@
   ],
   "patch_sha": "832000d1aecccda1",
   "rc": 1,
-  "test_blob": "5196495522c487edb523a33bf7d373480ffd8781"
+  "test_blob": "c45c774b56c8052e19d5219833a18e6aa5092d57"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
