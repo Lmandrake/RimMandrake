@@ -20,7 +20,9 @@ def characterize(call):
         r=call('jawa/inspect_string',thingIds=','.join(ids),limit=len(ids))
         result['inspect_observation']=r
         rows=r.get('things') if isinstance(r,dict) and r.get('success') is True else None
-        if (not isinstance(rows,list) or len(rows)!=len(ids) or {t.get('id') for t in rows}!=set(ids)
+        if (not isinstance(rows,list) or len(rows)!=len(ids)
+            or any(not isinstance(t,dict) or not isinstance(t.get('id'),str) or not t['id'] for t in rows)
+            or {t['id'] for t in rows}!=set(ids)
             or any(t.get('error') or not isinstance(t.get('inspect'),list) for t in rows)):
             return dict(result,outcome='UNMEASURED',why='existing vaporator inspect unreadable/incomplete')
     return result

@@ -66,6 +66,10 @@ def run():
         cases+=check([first,second],[('trailed',None,100),('lost',None,None)])
     cases+=check([sight(),trace(101),trace(102,ident='trace2',prev='trace1',distance=2)],
                  [('witnessed','maker',100),('trailed','maker',101),('trailed','maker',102)])
+    new_maker=sight(tick=101);new_maker['maker']='maker2'
+    new_trace=trace(102,ident='trace2');new_trace['trace']['maker']='maker2'
+    cases+=check([trace(),new_maker,new_trace],
+                 [('trailed',None,100),('witnessed','maker2',101),('trailed','maker2',102)])
     other=sight(tick=101);other['maker']='maker2'
     cases+=check([sight(),other],[('witnessed','maker',100),('witnessed','maker2',101)])
     other['observer']='observer2'
@@ -81,7 +85,8 @@ def run():
         cases+=1
     for key in ('seq','tick','map','observer','kind','awake','los','maker','maker_cell','maker_map','cell'):
         e=sight();del e[key]
-        assert offences([e],[]),key
+        display=expected([sight()],[('witnessed','maker',100)]) if key=='seq' else []
+        assert offences([e],display),key
         cases+=1
     e=sight();settings=dict(DEFAULTS,enabled=False)
     cases+=check([e],[('lost',None,None)],settings)
@@ -89,7 +94,8 @@ def run():
     cases+=check([sight(distance=1)],[('lost',None,None)],dict(DEFAULTS,witness_range=0))
     cases+=check([sight(),event('wait',101)],[('witnessed','maker',100),('lost',None,None)],dict(DEFAULTS,contact_age=0))
     for events in ([sight(),sight()], [sight(),dict(sight(),seq=1,tick=99)]):
-        assert offences(events,[])
+        display=expected(events,[('witnessed','maker',e['tick']) for e in events])
+        assert offences(events,display)
         cases+=1
     print(f'witness_observer worst=0 rejected valid or missed corrupt streams; limit=0; cases={cases}',flush=True)
     return cases

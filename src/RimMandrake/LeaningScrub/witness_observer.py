@@ -55,6 +55,8 @@ def reconstruct(events, settings=None):
             if kind=='contact':
                 seen=seen and st['status']=='trailed' and st['maker']==maker
             if seen:
+                if kind=='observe_act' and st['maker']!=maker:
+                    st['link']=None
                 st.update(status='witnessed' if kind=='observe_act' else 'trailed',target=maker,evidence_tick=tick,maker=maker)
         elif kind=='follow':
             tr=e['trace']

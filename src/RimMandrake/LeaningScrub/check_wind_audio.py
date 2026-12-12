@@ -53,10 +53,12 @@ def evaluate(path):
                 ('build','mod_list_hash','look_id','scene_fp')), 'missing scene/build/list/look identity')
         clips=p['clips']
         require(isinstance(clips,list) and len(clips)==len(ARMS) and {c['arm'] for c in clips}==set(ARMS), 'missing or duplicate audio regimes')
-        intervals={};bad=[]
+        intervals={};sources=set();bad=[]
         for c in clips:
             source=(path.parent/c['file']).resolve()
             require(source.is_relative_to(path.parent.resolve()) and source!=path.resolve(), 'audio path escapes packet')
+            require(source not in sources, 'same WAV reused for different regimes')
+            sources.add(source)
             raw=source.read_bytes();digest=hashlib.sha256(raw).hexdigest()
             require(digest==c['sha256'], 'changed original recording')
             with wave.open(str(source),'rb') as w:

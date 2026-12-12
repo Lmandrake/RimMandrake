@@ -2,6 +2,8 @@
 import copy
 import hashlib
 import json
+import os
+import runpy
 from pathlib import Path
 import struct
 import subprocess
@@ -87,6 +89,16 @@ class Tests(unittest.TestCase):
                 with patch.object(A,'sealed',return_value=True):r=A.evaluate(path)
                 self.assertNotEqual(r['outcome'],'PASS',(damage,r))
 
+    def test_audio_rejects_one_file_claimed_for_two_intervals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path,p=packet(Path(tmp))
+            clear,gale=(next(c for c in p['clips'] if c['arm']==arm) for arm in ('clear_day','gale'))
+            gale.update(file=clear['file'],sha256=clear['sha256'])
+            path.write_text(json.dumps(p))
+            with patch.object(A,'sealed',return_value=True):
+                r=A.evaluate(path)
+            self.assertEqual(r['outcome'],'UNMEASURED',r)
+
     def test_audio_identical_quiet_controls_are_valid(self):
         with tempfile.TemporaryDirectory() as tmp:
             path,p=packet(Path(tmp))
@@ -148,6 +160,49 @@ class Tests(unittest.TestCase):
                 if name=='jawa/list_things':r['isCompleteList']=False
                 return r
         self.assertEqual(V.characterize(Incomplete())['outcome'],'UNMEASURED')
+
+    def test_vaporator_unreadable_inspect_row_is_unmeasured(self):
+        class BrokenInspect(Bridge):
+            def __call__(self,name,**kw):
+                if name=='jawa/inspect_string':
+                    return dict(success=True,things=[None])
+                return super().__call__(name,**kw)
+
+        r=V.characterize(BrokenInspect([{'id':'V1','def':'RM_WindVaporator'}]))
+        self.assertEqual(r['outcome'],'UNMEASURED',r)
+
+    def test_registered_scenes_reach_their_checks(self):
+        from suite import TestContext
+
+        root=HERE.parents[2]
+        # The table maker gets scene entry points from this registry.
+        scenes=json.loads((root/'design/concepts/LeaningScrub/scenes.json').read_text())['scenes']
+        entries={s['id']:s['entry_point'].split('::') for s in scenes}
+        for scene in ('sc_witness_observer','sc_wind_audio','sc_vaporator'):
+            with self.subTest(scene=scene):
+                file,name=entries[scene]
+                module=runpy.run_path(str(root/file))
+                chain=dict(module['suite'].chains)[name]
+                t=TestContext(None,anchor=(0,0))
+                if scene=='sc_witness_observer':
+                    with patch.object(W,'run',wraps=W.run) as run:
+                        chain(t)
+                    run.assert_called_once_with()
+                    self.assertEqual([c.verdict for c in t.components],['PASS'])
+                elif scene=='sc_wind_audio':
+                    t.wind_audio_evidence='fixture-packet'
+                    with patch.object(A,'evaluate',return_value=dict(outcome='PASS')) as evaluate:
+                        chain(t)
+                    evaluate.assert_called_once_with('fixture-packet')
+                    self.assertEqual([c.verdict for c in t.components],['PASS'])
+                else:
+                    bridge=Bridge([{'id':'V1','def':'RM_WindVaporator'}])
+                    t.bridge_call=bridge
+                    with patch.dict(os.environ,LSCRUB_VAPORATOR_SITTING='authorized'):
+                        chain(t)
+                    self.assertEqual([c.verdict for c in t.components],['UNMEASURED'])
+                    self.assertEqual([name for name,args in bridge.calls],
+                                     ['jawa/running_mods','jawa/list_things','jawa/inspect_string'])
 
     def test_entries_and_no_packet_cli(self):
         self.assertEqual(set(dict(E.suite.chains)),{'scene_wind_audio','scene_vaporator','scene_witness_observer'})
