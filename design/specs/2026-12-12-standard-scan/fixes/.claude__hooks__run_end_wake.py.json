@@ -1,0 +1,8 @@
+{
+  "findings": {
+    "non-bench-python-startup": {
+      "verdict": "not_worth_it",
+      "why": "needs .claude/settings.json: gate AGENT_SEAT before its explicit python3 invocation (Stop hook command at line 304). A shell shebang or wrapper inside the named .py cannot prevent that interpreter startup. The fix brief permits edits only to this program, its selftest, boundary page and fix record. Measured AGENT_SEAT=FOUNDRY /usr/bin/time -v python3 .claude/hooks/run_end_wake.py: exit 0, no hook output, elapsed 0.01 s, user/system 0.00/0.00 s at timer resolution, peak RSS 9772 KiB, 939 minor faults, zero filesystem inputs/outputs. One Python interpreter per non-BENCH Stop; daily invocation total not measured, so no daily cost asserted."
+    }
+  }
+}
