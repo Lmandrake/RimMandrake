@@ -230,6 +230,29 @@ class Contract(unittest.TestCase):
                 raw.write_text(''.join(json.dumps(e)+'\n' for e in events))
                 with self.assertRaises(P.EvidenceFault):P.normalize('codex',raw,model='requested-model')
 
+    def test_actual_native_maker_ids_and_literal_image_paths(self):
+        import judge_provider as P
+        with patch.dict(os.environ,{'CODEX_THREAD_ID':'native-maker','ANTIGRAVITY_CONVERSATION_ID':'gemini-maker'},clear=True):
+            self.assertIn('native-maker',J._collect_maker_sessions())
+            self.assertIn('gemini-maker',J._collect_maker_sessions())
+            with self.assertRaises(J.Refused):
+                J.route_judge_look('Example','code_fix',provider='codex',binds=True,router_fn=lambda _: {'provider':'Codex','model':'gpt-6.1-sol','session':'native-maker'})
+        for code in ('await tools.view_image({"path": "/outside/image.png"});',"await tools.view_image({path: '/outside/image.png'});"):
+            blocks=P._tool('functions.exec',code,'image')
+            self.assertTrue(any(b['input'].get('file_path')=='/outside/image.png' for b in blocks))
+        with self.assertRaises(P.EvidenceFault):P._tool('functions.exec','await tools.view_image({path: imageVariable});','image')
+        for name,args in [('run_workflow',{'Cwd':'/outside','Script':'read'}),('exec_command',{'workdir':'/outside','cmd':'read'})]:
+            self.assertEqual(P._tool(name,args,'cwd')['input'].get('file_path'),'/outside')
+
+    def test_native_context_uses_last_turn_not_cumulative_spend(self):
+        with tempfile.TemporaryDirectory() as t:
+            tx=Path(t,'tx.jsonl');tx.write_text(json.dumps({'type':'assistant','message':{'usage':{'input_tokens':1000,'cache_read_input_tokens':0,'cache_creation_input_tokens':0,'output_tokens':3},'content':[]}})+'\n')
+            for provider in ('codex','gemini'):
+                source={'provider':provider,'transcript':str(tx),'context_tokens':100}
+                self.assertEqual(J.session_context_tokens(source),100)
+                source.pop('context_tokens')
+                self.assertIsNone(J.session_context_tokens(source))
+
     def test_remote_keeps_route(self):
         import judge_remote as R
         self.assertEqual(R._provider(['python3','judge_provider.py','--provider','codex']),'codex')
@@ -241,11 +264,11 @@ def t_explicit_provider_never_claude():
 
 
 def t_typed_source_evidence():
-    return unittest.TestSuite([Contract('test_typed_source_evidence'),Contract('test_native_tools_and_usage_regions'),Contract('test_codex_model_is_read_from_native_turn_context')])
+    return unittest.TestSuite([Contract('test_typed_source_evidence'),Contract('test_native_tools_and_usage_regions'),Contract('test_codex_model_is_read_from_native_turn_context'),Contract('test_actual_native_maker_ids_and_literal_image_paths')])
 
 
 def t_cold_independence_and_metering():
-    return unittest.TestSuite([Contract('test_cold_independence_and_metering'),Contract('test_unpriced_model_never_starts'),Contract('test_native_process_answer_and_raw_source')])
+    return unittest.TestSuite([Contract('test_cold_independence_and_metering'),Contract('test_unpriced_model_never_starts'),Contract('test_native_process_answer_and_raw_source'),Contract('test_native_context_uses_last_turn_not_cumulative_spend')])
 
 
 def t_remote_keeps_route():

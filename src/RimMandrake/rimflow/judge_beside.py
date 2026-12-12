@@ -865,7 +865,8 @@ def _collect_maker_sessions(maker_session=None, base_env=None):
     env = os.environ if base_env is None else base_env
     out = []
     raw = [maker_session] if isinstance(maker_session, str) else list(maker_session or ())
-    for key in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID", "RM_BUILDER_SESSION"):
+    for key in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "CODEX_SESSION_ID", "CODEX_THREAD_ID",
+                "ANTIGRAVITY_CONVERSATION_ID", "RM_BUILDER_SESSION"):
         if env.get(key):
             raw.append(env[key])
     for item in raw:
@@ -2438,6 +2439,11 @@ def session_context_tokens(session_or_res=None, *, transcript=None, session_id=N
     import detached_helper as DH
 
     src = session_or_res if isinstance(session_or_res, dict) else {}
+    if src.get("provider") in ("codex", "gemini"):
+        # The normalized usage message meters cumulative spend. Context comes
+        # only from the provider's measured last native turn, never that total.
+        raw = src.get("context_tokens")
+        return raw if isinstance(raw,int) and not isinstance(raw,bool) and raw >= 0 else None
     tp = transcript or src.get("transcript")
     if isinstance(tp, str) and tp and os.path.isfile(tp):
         ctx = DH.context_tokens(tp)

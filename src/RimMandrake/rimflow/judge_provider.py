@@ -6,6 +6,7 @@ also the existing external watchdog's metering source, under its pinned transpor
 session. The answer names the actual independent provider session separately.
 """
 import argparse
+import ast
 import datetime as dt
 import hashlib
 import json
@@ -76,14 +77,16 @@ def _tool(name, args, ident):
             raise EvidenceFault('unrecognized nested native tool call')
         # Preserve the actual JavaScript and every explicit image path. Shell commands
         # remain Bash inputs, as in the existing Claude transcript boundary.
-        paths = re.findall(r'\bpath\s*:\s*("(?:[^"\\]|\\.)*")',raw)
-        blocks = [_tool('view_image', {'path':json.loads(p)},ident+'-image-'+str(i)) for i,p in enumerate(paths)]
+        paths = re.findall(r"(?:\bpath|[\"']path[\"'])\s*:\s*(\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*')",raw)
+        if nested.count('view_image') != len(paths):
+            raise EvidenceFault('native image path is not a readable literal')
+        blocks = [_tool('view_image', {'path':ast.literal_eval(p)},ident+'-image-'+str(i)) for i,p in enumerate(paths)]
         return [dict(type='tool_use',id=ident,name='Bash',input={'command':raw,'native_name':name,'native_input':original}),*blocks]
     if bare not in names:
         raise EvidenceFault('unrecognized native tool: '+str(name))
     inp = dict(args, native_name=name, native_input=original)
     inp.pop('path',None)
-    for source in ('Path','path','file_path'):
+    for source in ('Path','path','file_path','Cwd','workdir'):
         if isinstance(args.get(source),str):
             inp['file_path']=args[source]
             break
