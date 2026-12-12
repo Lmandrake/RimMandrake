@@ -273,10 +273,30 @@ def dirty_merge_batches_objects_and_hashes(td):
         write(repo, p, target_text + p + "\n")
     git(repo, "commit", "-qam", "target")
     target = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", target)
     git(repo, "reset", "--keep", head)
     for p in paths:
         write(repo, p, (target_text if p == "f4" else ours) + p + "\n")
-    from unittest.mock import patch
+    from math import isfinite
+    from unittest.mock import Mock, patch
+    real_popen = S.subprocess.Popen
+
+    def hang_merge_file(cmd, *a, **kw):
+        if "merge-file" not in cmd:
+            return real_popen(cmd, *a, **kw)
+
+        def communicate(input=None, timeout=None):
+            if timeout is not None and isfinite(timeout) and timeout > 0:
+                raise subprocess.TimeoutExpired(cmd, timeout)
+            return b"", b""
+
+        return Mock(pid=123, returncode=0, communicate=communicate)
+
+    with patch.object(S.subprocess, "Popen", hang_merge_file), patch.object(S.os, "killpg"):
+        rc, out = run(repo, "--no-fetch", "--dry-run")
+    check(rc == 1 and "REFUSED:" in out and "merge-file" in out and "timed out" in out,
+          "a merge-file wait has a finite deadline and expiry is a named refusal: " + out.strip())
+
     calls, reads = [], []
     real_popen, real_read = S.subprocess.Popen, S._read_wt
 
