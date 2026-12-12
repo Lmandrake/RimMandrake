@@ -2529,12 +2529,23 @@ def test_gate_a_dates_this_games_own_start_2026_12_10():
     Get-Process RimWorldWin64 query found nothing and the row fell back to Player.log's first-ever creation date (FAIL on
     a game started after the deploy, ArchBig 2026-12-10); and of two games it took the newest, not this one."""
     import game_instance
-    old = game_instance.procs
+    old_games = game_instance.games
+    old_instance = os.environ.get(game_instance.INSTANCE_ENV)
     try:
-        game_instance.procs = lambda name=None: [{"pid": 7, "start": 1234567.0}]
-        check("gate A log_birth reads this instance's game start", P.Env().log_birth() == 1234567.0, P.Env().log_birth())
+        game_instance.games = lambda: [
+            {"pid": 7, "start": 1234567.0, "instance": "b"},
+            {"pid": 8, "start": 1234999.0, "instance": "a"},
+        ]
+        for instance, expected in (("b", 1234567.0), ("a", 1234999.0)):
+            os.environ[game_instance.INSTANCE_ENV] = instance
+            got = P.Env().log_birth()
+            check("gate A log_birth reads the start of instance %s" % instance, got == expected, got)
     finally:
-        game_instance.procs = old
+        game_instance.games = old_games
+        if old_instance is None:
+            os.environ.pop(game_instance.INSTANCE_ENV, None)
+        else:
+            os.environ[game_instance.INSTANCE_ENV] = old_instance
 
 
 def test_settle_holds_the_opening_front_2026_12_10():

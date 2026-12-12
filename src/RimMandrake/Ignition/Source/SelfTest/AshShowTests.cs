@@ -70,6 +70,22 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("ash/show_restores_missing_filth_on_load", () =>
+            {
+                var depth = new[] { 0.4f };
+                var world = new World
+                {
+                    Filth = new int[1], SootOn = new bool[1], HasPlant = new bool[1],
+                    Tree = new bool[1], Sown = new bool[1], HideDepth = new double[1], Growth = new double[1],
+                };
+                var book = new RM_AshShow(1, Visible);
+                book.Load(depth);
+                book.Tick(0, Air, depth, new int[1], new bool[1], world);
+                int want = RM_AshKernel.FilthThickness(depth[0], Visible);
+                TestRunner.AssertTrue(world.Filth[0] == want,
+                    $"loaded ash with no saved filth should draw {want} clumps, got {world.Filth[0]}");
+            });
+
             t.RunCase("ash/show_matches_the_full_pass_and_asks_the_world_only_on_change", () =>
             {
                 int maps = 0;
@@ -118,6 +134,8 @@ namespace RimMandrake.Ignition.SelfTest
                     }
                     var cost = new int[n];
                     var hides = new bool[n];
+                    // Each cell can read filth, lay and thicken it, update path cost, read a plant and update its mesh.
+                    int tickBudget = 6 * ((n + Air - 1) / Air);
                     int tick = 0;
                     for (int step = 0; step < 24; step++)
                     {
@@ -126,6 +144,8 @@ namespace RimMandrake.Ignition.SelfTest
                         {
                             w.TickCalls = 0;
                             book.Tick(tick, Air, depth, cost, hides, w);
+                            TestRunner.AssertTrue(w.TickCalls <= tickBudget,
+                                $"map {maps} tick {tick}: {w.TickCalls} world calls exceed the one-phase limit {tickBudget}");
                             worstTick = Math.Max(worstTick, w.TickCalls);
                         }
                         old.Step(depth, w);

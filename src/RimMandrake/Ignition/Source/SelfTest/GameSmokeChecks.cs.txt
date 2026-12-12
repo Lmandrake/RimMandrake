@@ -198,7 +198,11 @@ namespace RimMandrake.Ignition
         private void EndFireSound() { }
     }
 
-    static class RM_DunesAdapter { public static void RegisterAsh() { } }
+    static class RM_DunesAdapter
+    {
+        public static void RegisterAsh() { }
+        public static void RevealAshAt(IntVec3 cell, Map map) { }
+    }
     static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, int t) { } }
     static class RM_IgnitionSettings
     {

@@ -210,7 +210,8 @@ namespace RimMandrake.Ignition
 def _wsl_to_win(path: Path) -> str:
     p = str(path.resolve())
     if p.startswith("/mnt/") and len(p) > 6 and p[6] == "/":
-        return f"{p[5].upper()}:\\{p[7:].replace('/', '\\')}"
+        windows_tail = p[7:].replace("/", "\\")
+        return f"{p[5].upper()}:\\{windows_tail}"
     return p
 
 
@@ -320,9 +321,11 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         # ShowAsh, the surface reads and the world edge of RM_AshShow (AshShowWorld): the shipped game side of the drawn ash
         start = ash.index("        private void ShowAsh(int t)")
         end = ash.index("        private void ExposeAsh()", start)
+        cleared = ash.index("        public void OnAshCleared(IntVec3 c)")
+        cleared_end = ash.index("\n        }", cleared) + len("\n        }")
         (folder / "ShowAsh.cs").write_text(
             "using System; using System.Collections.Generic; using RimWorld; using Verse; namespace RimMandrake.Ignition {"
-            "public partial class RM_IgnitionMapComponent {\n" + ash[start:end] + "\n}}",
+            "public partial class RM_IgnitionMapComponent {\n" + ash[start:end] + ash[cleared:cleared_end] + "\n}}",
             encoding="utf-8",
         )
         start = soot.index("    public class RM_PawnSootDrawer")

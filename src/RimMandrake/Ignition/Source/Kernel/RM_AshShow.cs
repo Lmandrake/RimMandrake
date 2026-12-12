@@ -38,7 +38,7 @@ namespace RimMandrake.Ignition
         /// every ash cell on every visit is what stalled the game (header).</summary>
         public const int RefreshVisits = 16;
 
-        private const byte PlantUnread = 0, PlantNone = 1, PlantHere = 2;
+        private const byte PlantUnread = 0, PlantNone = 1, PlantHere = 2, PlantUnreadAfterLoad = 3;
         private const byte BitSmall = 1, BitSown = 2;
 
         private readonly int n;
@@ -71,7 +71,7 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < n; i++)
             {
                 drawn[i] = (byte)RM_AshKernel.FilthThickness(depth[i], visible);
-                plant[i] = PlantUnread;
+                plant[i] = drawn[i] > 0 ? PlantUnreadAfterLoad : PlantUnread;
             }
         }
 
@@ -91,11 +91,13 @@ namespace RimMandrake.Ignition
             float d = depth[i];
             if (!full && d <= 0f && drawn[i] == 0 && pathCost[i] == 0 && !hides[i]) return;   // bare ground
             Visits++;
-            bool refresh = full || (d > 0f && plant[i] == PlantUnread) || (round + i) % RefreshVisits == 0;
+            bool loaded = plant[i] == PlantUnreadAfterLoad;
+            if (loaded) plant[i] = PlantUnread;
+            bool refresh = full || loaded || (d > 0f && plant[i] == PlantUnread) || (round + i) % RefreshVisits == 0;
 
             int had = drawn[i];
             int want = RM_AshKernel.FilthThickness(d, visible);
-            if (want != had || (refresh && want > 0)) DrawFilth(i, had, want, w);
+            if (want != had || (refresh && want > 0)) DrawFilth(i, had, want, loaded, w);
 
             int cost = w.PathCost(d);
             if (cost != pathCost[i])
@@ -116,8 +118,9 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>The drawn ash follows the depth both ways. Ash first shown lays a clump only where none lies; ash that
-        /// goes takes its filth unless soot shows; soot's own clump is never thinned away (k is at least 1).</summary>
-        private void DrawFilth(int i, int had, int want, IAshShowWorld w)
+        /// goes takes its filth unless soot shows. The first visit after loading also lays a clump if a saved ash cell
+        /// has none. Soot's own clump is never thinned away (k is at least 1).</summary>
+        private void DrawFilth(int i, int had, int want, bool loaded, IAshShowWorld w)
         {
             drawn[i] = (byte)want;
             if (want == 0)
@@ -127,7 +130,7 @@ namespace RimMandrake.Ignition
             }
             WorldReads++;
             int f = w.FilthAt(i);
-            if (had == 0 && f == 0)
+            if ((had == 0 || loaded) && f == 0)
             {
                 if (!w.MakeFilth(i)) return;
                 f = 1;
