@@ -545,6 +545,18 @@ def changed_python_inputs(root, draft, upstream, names, moved):
     return touched
 
 
+def watched_input_covers(draft, watched, path):
+    if not RR.covers(watched, path):
+        return False
+    if watched != RR.mod_root(draft.mod):
+        return True
+    relative = path[len(watched) + 1:]
+    if relative.startswith("Source/") or relative == ".hashignore" or relative.endswith((".csproj", ".props", ".targets")):
+        return True  # Build inputs matter even though the deployer excludes Source.
+    import deploy_custom_mods
+    return deploy_custom_mods.shippable(relative)
+
+
 def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True):
     moved = changes(root, draft.base, upstream)
     if not proof_measured:
@@ -553,7 +565,7 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
         declared = set().union(*(check_paths(draft.mod, spec) for spec in draft.checks.values()))
         protected = (draft.watch - declared) | set(draft.paths) | {RR.mod_root(draft.mod)} | runner_inputs()
         for path in moved:
-            if any(RR.covers(p, path) for p in protected):
+            if any(watched_input_covers(draft, p, path) for p in protected):
                 raise Refused(f"{path} changed before proof. Sync and rerun the same Tweak")
         return
     scoped = check_names(root, draft.base, draft.candidate, draft.paths) if scoped_measured else []
@@ -567,7 +579,7 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
         if path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
             scoped_change = path in python_touched or (
                 "drawn_art_ruled" in scoped and path == "src/RimMandrake/Utils/art/drawn_art_ruled_baseline.json")
-        if table or any(RR.covers(p, path) for p in draft.watch) or scoped_change or path in python_touched:
+        if table or any(watched_input_covers(draft, p, path) for p in draft.watch) or scoped_change or path in python_touched:
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 

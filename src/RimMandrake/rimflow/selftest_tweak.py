@@ -775,6 +775,30 @@ def t_unread_utility_data_does_not_change_tweak_inputs():
         refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
 
+def t_unread_authoring_scripts_do_not_change_mod_inputs():
+    peer = SOURCE + '/northstar/selftest_peer.py'
+    production = SOURCE + '/Source/Shipping.cs'
+    with fixture() as (root, _):
+        put(root, peer, 'VALUE = 1\n')
+        put(root, production, 'class Shipping {}')
+        base = commit(root, 'authoring and production files', peer, production)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, peer, 'VALUE = 2\n')
+        moved = commit(root, 'unread authoring script', DEF, peer)
+        T.check_drift(root, draft, moved, False, False)
+        T.check_drift(root, draft, moved)
+        draft.watch.add(peer)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+        draft.watch.remove(peer)
+        put(root, production, 'class Shipping { int value; }')
+        moved = commit(root, 'shipping code', production)
+        refuses(lambda: T.check_drift(root, draft, moved, False, False), 'changed')
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
 def t_unread_walk_notes_do_not_change_tweak_inputs():
     doc = CONCEPT + '/version/walk_brief/station_principles.md'
     with fixture() as (root, _):
@@ -1354,6 +1378,7 @@ def main():
         t_unmeasured_scoped_checks_read_the_new_candidate,
         t_scoped_checks_refresh_after_offline_proof,
         t_unread_utility_data_does_not_change_tweak_inputs,
+        t_unread_authoring_scripts_do_not_change_mod_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
         t_ordered_fix_passes_a_switched_off_mod,
