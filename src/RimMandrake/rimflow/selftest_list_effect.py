@@ -327,6 +327,7 @@ def t_file_and_effect_record_the_check_and_its_red_reading():
     chk(lambda: rc == 0, "effect --check on an open item is recorded (rc %d: %s)" % (rc, out[-300:]))
     it = world().items.get("RIMMANDRAKE_TEST_LIST_EFFECT_CHECK_GIVEN_LATER")
     chk(lambda: it.effect == "cmd:test -f led/absent.md", "the later check replays")
+    chk(lambda: (it.effect_seen or {}).get("verdict") == "fails", "the later check replays its red reading")
     n0 = len(events())
     rc, out = cli("effect", "RIMMANDRAKE_TEST_LIST_EFFECT_CHECK_GIVEN_LATER", "--check", "cmd:test -f led/page.md",
                   "--why", "selftest")
