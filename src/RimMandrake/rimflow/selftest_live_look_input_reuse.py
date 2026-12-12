@@ -17,8 +17,9 @@ import overmeasure as O
 class Cases(unittest.TestCase):
     def context(self,actor='original-A',**more):return dict(stations={'map':1,'subjects':[actor],'pose':[2,3]},settings={'enabled':True},native={'health':100},**more)
     def stamp(self,actor='original-A',scene='scene-A',contract=None,**more):return I.identity(scene,contract or {'bars':['bar'],'captures':{'original':[1,1,3,3]}},self.context(actor,**more),criteria={'bar':'locked words'})
-    def row(self,root,stamp,look,verdict='PASS'):
-        return J.seal_verdict(str(root),'InputFixture',dict(look_id=look,mod='InputFixture',kind='live_game',version='0.1.0',commit='a'*40,loaded_build='same-build',mod_list_hash='same-list',scope=['bar'],passed=[{'clause':'bar'}] if verdict=='PASS' else [],refusals=[{'clause':'bar'}] if verdict=='REFUSE' else [],verdict=verdict,scene_input=stamp))
+    def row(self,root,stamp,look,verdict='PASS',bars=('bar',)):
+        bars=list(bars)
+        return J.seal_verdict(str(root),'InputFixture',dict(look_id=look,mod='InputFixture',kind='live_game',version='0.1.0',commit='a'*40,loaded_build='same-build',mod_list_hash='same-list',scope=bars,passed=[{'clause':b} for b in bars] if verdict=='PASS' else [],refusals=[{'clause':b} for b in bars] if verdict=='REFUSE' else [],verdict=verdict,scene_input=stamp))
     def test_changed_native_inputs_owe_a_look(self):
         a=self.stamp();prior={'verdict':'PASS','build':'same-build','mod_list_hash':'same-list','scene_input':a}
         for current in (self.stamp(actor='original-B'),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[2,1,3,3]}},self.context(),criteria={'bar':'locked words'}),I.identity('scene-A',{'bars':['bar'],'captures':{'original':[1,1,3,3]}},dict(self.context(),settings={'enabled':False}),criteria={'bar':'locked words'})):
@@ -66,8 +67,10 @@ class Cases(unittest.TestCase):
             self.row(Path(t),self.stamp(actor='B'),'other-scene')
             with patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}):
                 kwargs=dict(scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
+                before=J.read_sealed_verdicts(t,'InputFixture')
                 found=J.reusable_live_look(t,'InputFixture','a'*40,**kwargs)
                 self.assertEqual(found,original);self.assertTrue(J.valid_seal(found))
+                self.assertEqual(J.read_sealed_verdicts(t,'InputFixture'),before)
                 for key,value in (('current_build','changed-build'),('mod_list_hash','changed-list')):
                     self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**dict(kwargs,**{key:value})))
                 with self.assertRaises(J.CouldNotLook):
@@ -91,9 +94,32 @@ class Cases(unittest.TestCase):
             archived=Path(t,'design/concepts/InputFixture/version/previous/0.1.0/judge_looks/verdicts.jsonl')
             archived.parent.mkdir(parents=True);current.rename(archived)
             with archived.open("a") as rows:rows.write("null\n")
+            archived_text=archived.read_text()
             with patch.object(J,'_commit_json',return_value={'version':'0.2.0'}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}):
                 result=J.reusable_live_look(t,'InputFixture','b'*40,scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
                 self.assertEqual(result,original);self.assertTrue(J.valid_seal(result))
+                self.assertFalse(current.exists())
+                self.assertEqual(archived.read_text(),archived_text)
+
+    def test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict(self):
+        native=self.context();contract={'bars':['bar-a','bar-b'],'captures':{'original':[1,1,3,3]}}
+        criteria={'bar-a':'locked a','bar-b':'locked b'}
+        class Bridge:
+            def look_input_context(self):return copy.deepcopy(native)
+        with tempfile.TemporaryDirectory() as t:
+            stamp=I.identity('scene-A',contract,native,criteria=criteria)
+            self.row(Path(t),stamp,'partial-A',bars=['bar-a'])
+            self.row(Path(t),stamp,'partial-B',bars=['bar-b'])
+            before=J.read_sealed_verdicts(t,'InputFixture')
+            with patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value=criteria):
+                kwargs=dict(scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
+                self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
+                self.assertEqual(J.read_sealed_verdicts(t,'InputFixture'),before)
+                whole=self.row(Path(t),stamp,'whole-AB',bars=['bar-a','bar-b'])
+                before_whole=J.read_sealed_verdicts(t,'InputFixture')
+                found=J.reusable_live_look(t,'InputFixture','a'*40,**kwargs)
+                self.assertEqual(found,whole);self.assertTrue(J.valid_seal(found))
+                self.assertEqual(J.read_sealed_verdicts(t,'InputFixture'),before_whole)
 
     def test_scope_and_overmeasure_agree(self):
         a=self.stamp();b=self.stamp(actor='original-B');prior={'bar':{'verdict':'PASS','commit':'a'*40,'loaded_build':'same-build','mod_list_hash':'same-list','scene_input':a}}
@@ -174,7 +200,7 @@ class Cases(unittest.TestCase):
 
 
 def t_changed_native_inputs_owe_a_look():return unittest.TestSuite([Cases('test_changed_native_inputs_owe_a_look')])
-def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal')])
+def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal'),Cases('test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
 def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_scene_change_after_scope_refuses_before_model'),Cases('test_ordinary_native_producer_context_contains_pixels_and_reads'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():
