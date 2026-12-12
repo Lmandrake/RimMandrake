@@ -36,7 +36,7 @@ flight or raid ran. A live PASS needs original captured observations plus a matc
 sealed fresh live-game look. No missing packet, malformed channel or empty seal passes.
 
 Code review status is kept literally in code_review.txt: maker files CLEAN against
-four tested promises; mod instrument files remain DIRTY against the whole version's
+four tested promises; mod instrument files remain UNREADABLE against the whole version's
 123 locked bars, including the out-of-batch witness_observer and unrun live bars.
 This batch does not manufacture CLEAN or whole-version acceptance from instrument tests.
 
