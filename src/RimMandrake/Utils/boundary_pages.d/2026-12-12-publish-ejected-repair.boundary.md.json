@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-publish-ejected-repair/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_publish_ejected_repair.py"
+}

@@ -527,7 +527,7 @@ def _positional_paths(argv):
         if a == "--":
             paths.extend(argv[i + 1:])
             break
-        if a in ("-m", "--message", "-F", "--file", "--recovery"):
+        if a in ("-m", "--message", "-F", "--file", "--recovery", "--restore-ejected", "--resolve-replay"):
             i += 2
             continue
         if a.startswith(("-m", "--message=", "-F", "--file=", "--recovery=")) or a.startswith("-"):

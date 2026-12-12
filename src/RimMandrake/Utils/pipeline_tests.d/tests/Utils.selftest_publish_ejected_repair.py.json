@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_ejected_repair.py",
+  "seconds": 6,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/publish_job.py",
+    "src/RimMandrake/Utils/publish_ejected_repair.py",
+    "src/RimMandrake/Utils/seat_sync.py",
+    "src/RimMandrake/Utils/tip_eject.py",
+    "src/RimMandrake/Utils/selftest_publish.py",
+    "design/specs/2026-12-12-publish-ejected-repair/boundary.md"
+  ],
+  "_why": "Prove bounded official ejection restoration, follow-up replay and original-check final push admission; no real remote"
+}

@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_replay_resolution.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/publish_job.py",
+    "src/RimMandrake/Utils/publish_replay_resolution.py",
+    "src/RimMandrake/Utils/selftest_publish.py",
+    "design/specs/2026-12-12-observed-replay-resolution/boundary.md"
+  ],
+  "_why": "Actual merge-tree four-path conflicts, exact committed snapshots, stale-input and candidate controls, unrelated upstream preservation and real fixture push"
+}

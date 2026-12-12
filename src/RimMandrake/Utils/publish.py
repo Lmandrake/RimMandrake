@@ -59,6 +59,8 @@ import tempfile
 import time
 
 REMOTE, BRANCH = "origin", "main"
+_RESTORE_EJECTED = None  # explicit CLI request; never inherited by child test processes
+_REPLAY_RESOLUTION = None  # exact observed blobs; never an automatic semantic conflict choice
 OWNER_SHARD = "infrastructure/state/ledger/events/OWNER.jsonl"
 MACHINE_RM_ROOT = "/home/mandrake/rm"      # the machine's own root: MACHINE_KEPT_ROOT_ENV serves its clones only
 RM_ROOT = os.environ.get("PUBLISH_RM_ROOT", MACHINE_RM_ROOT)
@@ -621,6 +623,18 @@ def rebase(top, pinned=None):
     return rebuilt
 
 
+def validate_replay_resolution(top, head, up):
+    """Refuse changed observed blobs after replay, prepared repair or an origin retry."""
+    import publish_replay_resolution
+    publish_replay_resolution.validate(sys.modules[__name__], top, head, up, _REPLAY_RESOLUTION)
+
+
+def validate_ejected_repair(top, head, up):
+    """Every restored candidate passes its original ejecting checks immediately before push."""
+    import publish_ejected_repair
+    publish_ejected_repair.validate(sys.modules[__name__], top, head, up, _RESTORE_EJECTED)
+
+
 def replay(top, up, head, say=print):
     """-> (tip, rebuilt): HEAD's local commits re-created on `up` by plumbing only (merge-tree + commit-tree; no index,
     no worktree, no ref moved), and the DLLs whose pairs took origin's side. rebase() moves the branch to `tip`;
@@ -653,21 +667,30 @@ def replay(top, up, head, say=print):
             else:
                 say("%s is already on origin%s; not replaying it" % (c[:12], " as " + twin[:12] if twin else ""))
         todo = kept
-    tip = up
+    import publish_ejected_repair
+    tip = publish_ejected_repair.restore(sys.modules[__name__], top, up, head, _RESTORE_EJECTED, say=say)
     for c in todo:
+        resolved = None
         r = run(top, "merge-tree", "--write-tree", "--name-only", "--merge-base=%s^" % c, tip, c, check=False)
         tree = r.stdout.split("\n", 1)[0].strip()
         if r.returncode:
             paths = r.stdout.split("\n\n", 1)[0].splitlines()[1:]
             if not paths:
                 raise Refuse("git merge-tree failed replaying %s: %s" % (c[:12], r.stderr.strip()))
-            if not all(is_dll_pair_path(p) for p in paths):
-                raise ReplayConflict(c, paths)
+            conflicts = [p for p in paths if not is_dll_pair_path(p)]
+            if conflicts:
+                import publish_replay_resolution
+                tree, resolved = publish_replay_resolution.resolve(
+                    sys.modules[__name__], top, up, head, c, tree, conflicts, _REPLAY_RESOLUTION)
+                say("used observed committed replay resolution for " + ", ".join(conflicts))
+            paths = [p for p in paths if is_dll_pair_path(p)]
             # Only committed DLL/.srchash pairs conflict: take origin's side; land() rebuilds them from the
             # committed source once the branch has moved, so neither side's binary is trusted.
-            tree = take_side(top, tree, tip, c, paths)
+            if paths:
+                tree = take_side(top, tree, tip, c, paths)
             rebuilt.update(dll_of(p) for p in paths)
-            say("replay of %s: DLL conflict in %s; took origin's side, will rebuild from committed source"
+            if paths:
+                say("replay of %s: DLL conflict in %s; took origin's side, will rebuild from committed source"
                   % (c[:12], ", ".join(sorted(set(paths)))))
         tree = dedupe_shards(top, tree, tip, c)
         if tree == out(top, "rev-parse", tip + "^{tree}"):
@@ -675,6 +698,8 @@ def replay(top, up, head, say=print):
         meta = out(top, "show", "-s", "--format=%an%x00%ae%x00%aI", c).split("\0")
         env = git_env(GIT_AUTHOR_NAME=meta[0], GIT_AUTHOR_EMAIL=meta[1], GIT_AUTHOR_DATE=meta[2])
         body = out(top, "show", "-s", "--format=%B", c) + "\n"
+        if resolved:
+            body += "\nPublish-resolves-replay: " + resolved + "\n"
         tip = subprocess.run(["git", "commit-tree", tree, "-p", tip, "-F", "-"], cwd=top, input=body, env=env,
                              capture_output=True, text=True, check=True, timeout=GIT_TIMEOUT_S).stdout.strip()
     return tip, rebuilt
@@ -992,6 +1017,10 @@ def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, rec
             if prepare is not None:
                 with lk.released():
                     head = prepare(head)
+            if up:
+                with lk.released():
+                    validate_replay_resolution(top, head, up)
+                    validate_ejected_repair(top, head, up)
             if label == BRANCH and is_ancestor(top, head, track):
                 landed = "nothing local left to push"
             else:
@@ -4214,6 +4243,10 @@ def build_parser():
     ap.add_argument("paths", nargs="*")
     ap.add_argument("-m", "--message", action="append",
                     help="the commit message; each further -m is one more paragraph, as in git commit")
+    ap.add_argument("--resolve-replay", metavar="MANIFEST",
+                    help="use exact observed origin/committed HEAD blobs for declared replay conflicts")
+    ap.add_argument("--restore-ejected", metavar="REVERT_SHA",
+                    help="restore one recorded owned automatic ejection with a repair and rerun its ejecting checks")
     ap.add_argument("--ledger", action="store_true", help="land only the named ledger shards' new lines")
     ap.add_argument("-F", "--file", help="read the message from a file ('-' = stdin)")
     ap.add_argument("--recovery", metavar="INCIDENT",
@@ -4222,7 +4255,10 @@ def build_parser():
 
 
 def main(argv=None):
+    global _RESTORE_EJECTED, _REPLAY_RESOLUTION
     a = build_parser().parse_args(argv)
+    _RESTORE_EJECTED = a.restore_ejected
+    _REPLAY_RESOLUTION = a.resolve_replay
     # Progress goes to stdout and REFUSED to stderr. Under a pipe stdout is block-buffered, so `2>&1 | tail` printed the
     # progress AFTER the refusal and hid it (RIMMANDRAKE_FLUSH_PUBLISH_OUTPUT_SO_TAIL_SHOWS_REFUSAL): line-buffer it.
     sys.stdout.reconfigure(line_buffering=True)
