@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml
++++ b/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml
+@@ -502,7 +502,7 @@
+       <li>AnimalUncommon</li>
+     </tradeTags>
+     <comps>
+-      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><wallAmbush>true</wallAmbush></li>
++      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><wallAmbush>false</wallAmbush></li>
+     </comps>
+   </ThingDef>
+ 

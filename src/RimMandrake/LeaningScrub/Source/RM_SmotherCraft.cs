@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -36,6 +37,12 @@ namespace RimMandrake.LeaningScrub
     public class RM_CompSmotherable : ThingComp
     {
         private int smotherStartTick = -1;
+        private int smotherDurationTicks;
+        private int smotherScheduledTicks;
+        // Proof-only scheduling edge. Not a Mod Setting, never serialized globally.
+        // The live harness captures/restores it and discloses both clocks.
+        public static double ProofClockScale = 1;
+        private long smotherDueTick = -1;
 
         public RM_CompProperties_Smotherable Props => (RM_CompProperties_Smotherable)props;
 
@@ -43,28 +50,33 @@ namespace RimMandrake.LeaningScrub
 
         public static int ClaimTicks => RM_SmotherKernel.ClaimTicks(RM_LeaningScrubSettings.smotherDays);
 
-        public int TicksRemaining => RM_SmotherKernel.TicksRemaining(smotherStartTick, ClaimTicks, Find.TickManager.TicksGame);
+        public bool ValidClaim => new RM_SmotherClaim {Start=smotherStartTick,Duration=smotherDurationTicks,ScheduledDuration=smotherScheduledTicks,Due=smotherDueTick}.Valid;
 
-        public void StartSmother()
+        public int FrozenDurationTicks => smotherDurationTicks;
+        public long FrozenDueTick => smotherDueTick;
+        public int TicksRemaining => new RM_SmotherClaim {Start=smotherStartTick,Duration=smotherDurationTicks,ScheduledDuration=smotherScheduledTicks,Due=smotherDueTick}.Remaining(Find.TickManager.TicksGame);
+
+        public bool StartSmother(Action consume = null)
         {
-            if (Smothered)
-            {
-                return;
-            }
-            smotherStartTick = RM_SmotherKernel.Start(smotherStartTick, Find.TickManager.TicksGame);
-            parent.Map?.GetComponent<RM_MapComponent_SmotherClaims>()?.Register(this);
+            return StartSmotherAt(Find.TickManager.TicksGame, consume);
         }
 
         /// <summary>Map generation (RM_GenStep_ScrubInjections): a claim found mid-cycle, started at
-        /// <paramref name="startTick"/> (clamped to 0 or later). No-op on a stand already smothered.</summary>
-        public void StartSmotherAt(int startTick)
+        /// <paramref name="startTick"/>. Invalid clocks and already smothered stands are refused.</summary>
+        public bool StartSmotherAt(int startTick, Action consume = null)
         {
-            if (Smothered)
+            if (Smothered) return false;
+            var claim = RM_SmotherClaim.Begin(startTick, RM_LeaningScrubSettings.smotherDays, ProofClockScale);
+            if (!claim.Valid)
+                Log.Warning("LeaningScrub refused invalid smother clock for " + parent.ThingID + ": start=" + claim.Start + " duration=" + claim.Duration + " scheduled=" + claim.ScheduledDuration + " due=" + claim.Due);
+            return RM_SmotherClaim.Commit(claim, Smothered, accepted =>
             {
-                return;
-            }
-            smotherStartTick = startTick < 0 ? 0 : startTick;
-            parent.Map?.GetComponent<RM_MapComponent_SmotherClaims>()?.Register(this);
+                smotherStartTick = accepted.Start;
+                smotherDurationTicks = accepted.Duration;
+                smotherScheduledTicks = accepted.ScheduledDuration;
+                smotherDueTick = accepted.Due;
+                parent.Map?.GetComponent<RM_MapComponent_SmotherClaims>()?.Register(this);
+            }, consume);
         }
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -86,6 +98,9 @@ namespace RimMandrake.LeaningScrub
         {
             base.PostExposeData();
             Scribe_Values.Look(ref smotherStartTick, "rmSmotherStartTick", -1);
+            Scribe_Values.Look(ref smotherDurationTicks, "rmSmotherDurationTicks", 0);
+            Scribe_Values.Look(ref smotherScheduledTicks, "rmSmotherScheduledTicks", 0);
+            Scribe_Values.Look(ref smotherDueTick, "rmSmotherDueTick", -1L);
         }
 
         public override string CompInspectStringExtra()
@@ -94,12 +109,13 @@ namespace RimMandrake.LeaningScrub
             {
                 return null;
             }
+            if (!ValidClaim) return "Smothered: invalid claim fields; no fuel payout.";
             int left = TicksRemaining;
             if (left <= 0)
             {
                 return "Smothered: dead through, ready to fall.";
             }
-            return "Smothered under a blanket: dead wood in " + left.ToStringTicksToPeriod() + ".";
+            return "Smothered under a blanket: dead wood in " + left.ToStringTicksToPeriod() + ". Frozen duration: " + smotherDurationTicks.ToStringTicksToPeriod() + (smotherScheduledTicks != smotherDurationTicks ? "; proof schedule: " + smotherScheduledTicks + " ticks." : ".");
         }
     }
 
@@ -133,7 +149,7 @@ namespace RimMandrake.LeaningScrub
             tmpDue.Clear();
             foreach (RM_CompSmotherable c in claims)
             {
-                if (RM_SmotherKernel.Due(c.parent.Spawned, c.TicksRemaining))
+                if (c.ValidClaim && RM_SmotherKernel.Due(c.parent.Spawned, c.TicksRemaining))
                 {
                     tmpDue.Add(c);
                 }
@@ -206,17 +222,19 @@ namespace RimMandrake.LeaningScrub
             {
                 Thing carried = pawn.carryTracker.CarriedThing;
                 RM_CompSmotherable comp = Stand.TryGetComp<RM_CompSmotherable>();
-                if (carried == null || carried.def != RM_LeaningScrubDefOf.RM_SmotherBlanket || comp == null)
+                if (carried == null || carried.Destroyed || carried.stackCount < 1 || carried.def != RM_LeaningScrubDefOf.RM_SmotherBlanket || comp == null)
                 {
                     return;
                 }
-                Thing used = carried.SplitOff(1);
-                used.Destroy();
-                if (pawn.carryTracker.CarriedThing != null)
+                bool started = comp.StartSmother(delegate
                 {
-                    pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing _);
-                }
-                comp.StartSmother();
+                    Thing used = carried.SplitOff(1);
+                    used.Destroy();
+                    if (pawn.carryTracker.CarriedThing != null)
+                        pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing _);
+                });
+                if (!started)
+                    Messages.Message("Cannot smother: this claim is already held or cannot finish within the game's clock.", Stand, MessageTypeDefOf.RejectInput, false);
             };
             yield return finish;
         }

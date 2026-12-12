@@ -1,0 +1,18 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "scope": "shipped smother clock and material fuel credit decisions; no live verdict",
+  "red_first": [
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_economics.py", "exit": 1, "reading": "CS2001 RM_FuelKernel.cs absent before implementation"},
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_economics.py", "exit": 1, "reading": "CS1501 Begin has no three-argument overload; ScheduledDuration absent before proof scheduling implementation"},
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_economics.py", "exit": 1, "reading": "NullReferenceException in RM_FuelKernel.Valid on planted null saved credit before invalid-data fix"}
+  ],
+  "green": [
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_economics.py", "exit": 0, "reading": "PASS economics worst=9.947598300641403E-14 limit=0.00001 cases=203070 (clock boundaries, mixed credits, clipping, heat, reload, 100000 seeded operations)"},
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py --fuzz-only smother --fuzz-scale 0.1", "exit": 0, "reading": "fuzz smother: 300 cases, 12024 steps, 0 failures"},
+    {"command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py", "exit": 0, "reading": "all ok, including smother job switched-off fail condition"},
+    {"command": "python3 src/RimMandrake/Utils/winbuild.py LeaningScrub", "exit": 0, "reading": "Build succeeded, 0 warnings, 0 errors (integrated ecology and route-filter API)"},
+    {"command": "python3 skills/rimworld-modding/scripts/validate_patch.py src/RimMandrake/LeaningScrub/Patches/RM_MaterialFuel.xml --quiet", "exit": 0, "reading": "0 errors, 2 unguarded-operation warnings; targets are Core and owned cane"}
+  ],
+  "not_live": "No bridge, game, deploy, ModsConfig write or in-game check was performed by the economics builder. Real heat/work/energy, autonomous refueling, loaded defs and current-schema Scribe integration belong to the landed live plan.",
+  "range": "design/concepts/LeaningScrub/version/economics_ranges.md"
+}

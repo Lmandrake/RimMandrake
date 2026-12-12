@@ -1428,17 +1428,17 @@ RSW_ShiroTrap,5,ComfyTemperatureMax,74.7,74.9,widen to envelope +/-15C,"env -38.
 RSW_ShiroTrap,3,tools/li[1]/power,12,11.2,above band -> K=15,bodySize 0.75 band 9..11.25
 RSW_ShiroTrap,3,tools/li[2]/power,8,7.5,above band -> K=15,bodySize 0.75 band 9..11.25
 RSW_ShiroTrap,3,tools/li[3]/power,6,5.6,above band -> K=15,bodySize 0.75 band 9..11.25
-RSW_ShrublandGiant,5,ComfyTemperatureMax,50,61.9,widen to envelope +/-15C,env -7.4..46.8 (RM_LeaningScrub) +/-15
-RSW_ShrublandGiant,5,ComfyTemperatureMin,-5,-22.5,widen to envelope +/-15C,env -7.4..46.8 (RM_LeaningScrub) +/-15
-RSW_ShrublandGiant,3,tools/li[1]/power,26,90,below band -> K=15,bodySize 6 band 72..90
-RSW_ShrublandGiant,3,tools/li[1]/cooldownTime,2.6,3.68,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
-RSW_ShrublandGiant,3,tools/li[2]/power,22,76.2,below band -> K=15,bodySize 6 band 72..90
-RSW_ShrublandGiant,3,tools/li[2]/cooldownTime,2,3.12,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
-RSW_ShrublandGiant,3,tools/li[3]/power,22,76.2,below band -> K=15,bodySize 6 band 72..90
-RSW_ShrublandGiant,3,tools/li[3]/cooldownTime,2,3.12,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
-RSW_ShrublandGiant,3,tools/li[4]/power,20,69.2,below band -> K=15,bodySize 6 band 72..90
-RSW_ShrublandGiant,3,tools/li[4]/cooldownTime,2,2.83,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
-RSW_ShrublandGiant,6,MeatAmount,140,840,"meat base 140 x bodySize (megafauna rule, bs>1)",
+RM_Thunderstep,5,ComfyTemperatureMax,50,61.9,widen to envelope +/-15C,env -7.4..46.8 (RM_LeaningScrub) +/-15
+RM_Thunderstep,5,ComfyTemperatureMin,-5,-22.5,widen to envelope +/-15C,env -7.4..46.8 (RM_LeaningScrub) +/-15
+RM_Thunderstep,3,tools/li[1]/power,26,90,below band -> K=15,bodySize 6 band 72..90
+RM_Thunderstep,3,tools/li[1]/cooldownTime,2.6,3.68,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
+RM_Thunderstep,3,tools/li[2]/power,22,76.2,below band -> K=15,bodySize 6 band 72..90
+RM_Thunderstep,3,tools/li[2]/cooldownTime,2,3.12,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
+RM_Thunderstep,3,tools/li[3]/power,22,76.2,below band -> K=15,bodySize 6 band 72..90
+RM_Thunderstep,3,tools/li[3]/cooldownTime,2,3.12,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
+RM_Thunderstep,3,tools/li[4]/power,20,69.2,below band -> K=15,bodySize 6 band 72..90
+RM_Thunderstep,3,tools/li[4]/cooldownTime,2,2.83,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
+RM_Thunderstep,6,MeatAmount,140,840,"meat base 140 x bodySize (megafauna rule, bs>1)",
 RSW_Silooth,3,tools/li[1]/power,45,54,divergence terror K=18 (fauna_lore_divergence_manifest.csv),bodySize 3 band 36..45
 RSW_Silooth,3,tools/li[1]/cooldownTime,2.6,3.12,cooldown lengthened: DPS <= 10 x sqrt(bodySize),
 RSW_Silooth,3,tools/li[2]/power,18,21.6,divergence terror K=18 (fauna_lore_divergence_manifest.csv),bodySize 3 band 36..45

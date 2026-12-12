@@ -17,11 +17,16 @@ Absorbed mandrake.rm.property (BUILDING_THEFT_HAULER_1's theft-haul uninstall he
 RIMPROPERTY_ANIMAL_THEFT_1 (2026-09-08): more MayRequire-gated Droidworks loader chassis marked with TheftHaulerExtension (Imperial Labor Droid, KM1-series Mining Droid, KM1-B Excavation Droid, GE3-series labor droid); the RM_Steal TrainableDef, letting an Intermediate-or-better-trainability pet be trained to sneak off with a small unattended item; and a wild-animal instinct doing the same, gated by a WildTheftExtension mark on Core's own Raccoon. All three routes fire the same TakingEvent spine as every other taking here.</description>
   <modDependencies>
     <li>
+      <packageId>mandrake.rm.biomes</packageId>
+      <displayName>Environmental Hazards</displayName>
+    </li>
+    <li>
       <packageId>Ludeon.RimWorld</packageId>
       <displayName>RimWorld</displayName>
     </li>
   </modDependencies>
   <loadAfter>
+    <li>mandrake.rm.biomes</li>
     <li>Ludeon.RimWorld</li>
     <li>mandrake.rsw.droidworks</li>
   </loadAfter>

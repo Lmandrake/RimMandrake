@@ -112,6 +112,8 @@ class Fake(object):
         self.ticks = 1000
         self.n = 0
         self.settings = dict((k, str(v)) for k, v in V.DEFAULTS.items())
+        self.proof_clock_scale = 1.0
+        self.claim_durations = {}
         self.queued = []       # incidents a raid-weight read queued (it must queue none)
         if "setting_missing" in self.broken:
             del self.settings["leanFireBias"]
@@ -127,13 +129,18 @@ class Fake(object):
         self.rng, self.pending_fire, self.pursuit, self.drip_applied = random.Random(7), [], None, True
         self.last_blaze, self.cut_now = (0, 0), False
         # batch 5: the base stamper the rehome owes (a fake franchise-free kind), the Gale overlay clock, the selection
-        self.stamper_kinds = {V.STAMPER} | (set() if "no_base_stamper" in self.broken else {"RM_Thunderstep"})
+        self.stamper_kinds = {"RSW_ShrublandGiant"} | (set() if "no_base_stamper" in self.broken else {"RM_Thunderstep"})
         self.gale_last, self.selected, self.shots = None, None, {}
         # batch 8: live Messages, Pillowmoss wetness (cell -> last fog tick), the ProximityHatch settings, ribbon dice
         self.messages, self.wet, self.hatch, self.ribbon_rng = [], {}, {"enabled": "True"}, random.Random(11)
         self.scene = None
+        self.paused = True
         self.about = "A flat, wind-scoured plain." + (" Two bark-wardens sleep on every tree." if "about_promises_wardens"
                                                        in self.broken else "")
+
+    def stamper_layers(self):
+        return {"base": sorted(self.stamper_kinds & {"RM_Thunderstep"}),
+                "campaign": sorted(self.stamper_kinds & {"RSW_ShrublandGiant"})}
 
     # ------------------------------------------------------------ session surface
     def _ticks(self):
@@ -200,6 +207,7 @@ class Fake(object):
                 if st and bl and bl.get("stackCount", 0) > 0:
                     bl["stackCount"] -= 1
                     self.claims[st["id"]] = self.ticks
+                    self.claim_durations[st["id"]] = max(120.,float(self.settings["smotherDays"])) * 60000 * self.proof_clock_scale
                     st["smother_start"] = self.ticks
             if job["kind"] == "refuel" and "fuel_unpatched" not in b:
                 bl, fire = self.things.get(job["b"]), self.things.get(job["a"])
@@ -284,7 +292,7 @@ class Fake(object):
                 for sid, start in list(self.claims.items()):
                     if "no_mature" in b:
                         continue
-                    if self.ticks >= start + days * 60000 and sid in self.things:
+                    if self.ticks >= start + self.claim_durations.get(sid, days * 60000 * self.proof_clock_scale) and sid in self.things:
                         st = self.things.pop(sid)
                         del self.claims[sid]
                         self.new("RM_DeadVenomvine", st["x"], st["z"], stackCount=40)
@@ -392,6 +400,13 @@ class Fake(object):
     def t_set_game_speed(self, speed=None, **k):
         return {"success": True, "speedAfter": speed}
 
+    def t_pause_game(self, pause=True, **k):
+        self.paused = bool(pause)
+        return {"success": True}
+
+    def t_get_bridge_status(self, **k):
+        return {"success": True, "state": {"paused": self.paused}}
+
     def t_get_game_info(self, **k):
         return {"success": True, "ticksGame": self.ticks}
 
@@ -410,6 +425,9 @@ class Fake(object):
         return {"success": True, "weather": {"current": self.weather}}
 
     def t_mod_settings_field(self, typeName=None, action=None, field=None, value=None, **k):
+        if typeName == "RimMandrake.LeaningScrub.RM_CompSmotherable" and field == "ProofClockScale":
+            if action == "set": self.proof_clock_scale = float(value)
+            return {"success": True, "value": self.proof_clock_scale}
         if typeName == V.HATCH_SETTINGS:
             if action == "set":
                 self.hatch[field] = str(value)
@@ -418,6 +436,12 @@ class Fake(object):
             if action == "set":
                 self.scanner[field] = str(value)
             return {"success": True, "value": self.scanner.get(field)}
+        if action == "list" and typeName == V.SETTINGS:
+            def field_type(name):
+                default = V.DEFAULTS.get(name)
+                return "Boolean" if isinstance(default, bool) else "Int32" if isinstance(default, int) else "Single" if isinstance(default, float) else "String"
+            return {"success": True, "fields": [{"name": name, "type": field_type(name), "kind": "static", "value": value}
+                    for name, value in self.settings.items()]}
         if field not in self.settings:
             return {"success": False, "message": "no such field"}
         if action == "set":
@@ -596,16 +620,13 @@ class Fake(object):
         return {"success": True, "methods": []}
 
     def t_drain_log(self, contains=None, errorsOnly=False, limit=50, **k):
-        msgs = []
-        if "log_error" in self.broken and contains == "LeaningScrub":
-            msgs = [{"type": "Error", "text": "[RM LeaningScrub] stall-freeze: rule NOT armed"}]
+        # The actual tool reads retained messages; reads never invent an error.
+        rows = list(self.log)
         if contains:
-            msgs += [m for m in self.log if contains in m["text"] and (not errorsOnly or m["type"] == "Error")]
-        else:       # the whole buffer, oldest first; a broken mod's error lands inside the latest window
-            msgs = list(self.log)
-            if "log_error" in self.broken and msgs:
-                msgs.insert(len(msgs) - 1, {"type": "Error", "text": "[RM LeaningScrub] stall-freeze: rule NOT armed"})
-        return {"success": True, "totalInBuffer": 321, "messages": msgs}
+            rows = [m for m in rows if contains in m["text"]]
+        if errorsOnly:
+            rows = [m for m in rows if m["type"] in ("Error", "Warning")]
+        return {"success": True, "totalInBuffer": len(self.log), "messages": rows[-limit:]}
 
     def t_spawn_pawn(self, kindDef=None, x=0, z=0, faction="none", count=1, **k):
         self.n += 1
@@ -644,16 +665,20 @@ class Fake(object):
               p.get("job", "Wait_Wander"))}
             for p in self.pawns.values()]}
 
-    def t_list_things(self, defName=None, rect=None, limit=1, **k):
+    def t_list_things(self, defName=None, rect=None, limit=1, includePawns=False, **k):
         if self.cur_map in self.gen_maps and "," in str(defName):
             rows = [dict(r, id="I%d" % i) for i, r in enumerate(self.island_cells()) if r["def"] in defName.split(",")]
             return {"success": True, "countMatched": len(rows), "isCompleteList": True, "things": rows}
         if self.cur_map in self.gen_maps:
             return {"success": True, "countMatched": self.gen_census(defName), "things": []}
         rr = V_rect(rect) if rect else None
-        rows = [t for t in self.of(defName) if not rr or inrect(t["x"], t["z"], rr)]
-        return {"success": True, "scanned": 100, "countMatched": len(rows),
-                "things": [dict(t) for t in rows[:limit]]}
+        rows = [t for t in (self.of(defName) if defName else self.things.values())
+                if not rr or inrect(t["x"], t["z"], rr)]
+        if includePawns:
+            rows += [dict(p, **{"def": p["kind"]}) for p in self.pawns.values()
+                     if (not defName or p["kind"] == defName) and (not rr or inrect(p["x"], p["z"], rr))]
+        return {"success": True, "scanned": len(self.things) + len(self.pawns), "countMatched": len(rows),
+                "isCompleteList": len(rows) <= limit, "things": [dict(t) for t in rows[:limit]]}
 
     def t_static_call(self, type=None, method=None, args="", **k):
         if type == "RimMandrake.LeaningScrub.FakeMessages":
@@ -666,6 +691,10 @@ class Fake(object):
         if type == "RimMandrake.LeaningScrub.FakeWetness":
             return {"success": True, "result": "%.2f" % self.wetness(*[int(v) for v in args.split(",")])}
         if type == "Verse.Log":
+            # One retained engine fault inside the explicit recovery test window;
+            # subsequent readers see the same fault rather than creating another.
+            if "log_error" in self.broken and args.startswith("LSCRUB_RECOVERY_END_"):
+                self.log.append({"type": "Error", "text": "[RM LeaningScrub] stall-freeze: rule NOT armed"})
             self.log.append({"type": method, "text": args})
             return {"success": True}
         if type == "RimMandrake.LeaningScrub.FakeCapacity":       # GetLevel: the shipped capMods on a deafened pawn
@@ -1114,7 +1143,8 @@ class Fake(object):
 
     def t_map_info(self, **k):
         lat, lon = self.geo()
-        return {"success": True, "mapId": self.cur_map, "latitude": lat, "longitude": lon}
+        return {"success": True, "mapId": self.cur_map, "latitude": lat, "longitude": lon,
+                "tile": (getattr(self, "gen_tiles", {}).get(self.cur_map) or (0,))[0], "sizeX": 250, "sizeZ": 250}
 
     # ------------------------------------------------------------ batch 7: wind plain, lee, islands, ordered, lure
     def geo(self):
@@ -1372,13 +1402,17 @@ class Fake(object):
         return {"success": True, "meanTickTime": 4.2}
 
     def t_save_game(self, saveName=None, **k):
-        if saveName.startswith("lscrub_sc_"):
-            self.scene = saveName            # _scene's recovery save: which scene is on the map
-        self.saves[saveName] = copy.deepcopy((self.ticks, self.pawns, self.things))
+        # A save restores game state, not static Mod Settings or instrument logs/counters.
+        omitted = {"saves", "settings", "hatch", "scanner", "proof_clock_scale", "broken", "log", "shots", "save_count", "master_was_off"}
+        self.saves[saveName] = copy.deepcopy({name: value for name, value in self.__dict__.items() if name not in omitted})
+        if saveName.startswith(("lscrub_sc_", "lscrub_recovery_sc_")):
+            self.scene = saveName.replace("lscrub_recovery_sc_", "lscrub_sc_", 1)
         return {"success": True}
 
     def t_load_game_ready(self, saveName=None, **k):
-        ticks, pawns, things = copy.deepcopy(self.saves[saveName])
+        snapshot = copy.deepcopy(self.saves[saveName])
+        self.__dict__.update(snapshot)
+        ticks, pawns, things = self.ticks, self.pawns, self.things
         if saveName == self.scene:
             self.scene = None
         if "hoard_forgets_on_reload" in self.broken:
@@ -1410,6 +1444,7 @@ class Fake(object):
                 t["ready"] = 0
         if "pursuit_forgets_on_reload" in self.broken:     # the saved maker relation does not survive the load
             self.pursuit = None
+            self.pending_fire = [(tick, x, z, None) for tick, x, z, actor in self.pending_fire]
             for t in things.values():
                 t.pop("instigator", None)
         for p in pawns.values():
@@ -1712,7 +1747,7 @@ class Fake(object):
                 lines = ["Poised to strike." if self.ticks >= t.get("ready", 0)
                          else "Spent, drooping: strikes again in 1 hour."]
         elif d == "RM_HollowVenomvine" and t["id"] in self.claims:
-            due = self.ticks >= self.claims[t["id"]] + float(self.settings["smotherDays"]) * 60000
+            due = self.ticks >= self.claims[t["id"]] + self.claim_durations.get(t["id"], float(self.settings["smotherDays"]) * 60000 * self.proof_clock_scale)
             lines = ["Smothered: dead through, ready to fall." if due
                      else "Smothered under a blanket: dead wood in 2 days."]
         elif d == "RM_DrippingVenomvine":
@@ -1927,7 +1962,7 @@ def V_rect(s):
 
 # Dedicated models remain acceptance dependencies of main(); the legacy Fake
 # cannot manufacture sealed live evidence. No original scene or fault is excluded.
-DELEGATED_CHAINS = {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"} | {
+DELEGATED_CHAINS = {"scene_colony_walk", "scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"} | {
     "scene_" + k for k in ("stall_wait", "stall_predation", "ix_conceal_hunt", "sleeper", "smother_claim")}
 
 ROOF_STRIPS = []    # rects the suite opened to the sky (modcheck4 2026-10-16: unsupported mountain roof crushed actors)
@@ -1938,7 +1973,7 @@ def run(broken=()):
     V._about_text = lambda: game.about
     V._save_bytes = game.save_bytes
     V._load_json = game.blind_or_art
-    V._stamper_kinds = lambda: {"base": sorted(game.stamper_kinds - {V.STAMPER}), "campaign": [V.STAMPER]}
+    V._stamper_kinds = game.stamper_layers
     results = {}
     for name, fn in V.suite.chains:
         # New batch has independent scripted bridge models (selftest_stage3_batch.py).
@@ -1950,7 +1985,6 @@ def run(broken=()):
             fn(t)
         except Exception as ex:            # a chain-level crash is a script bug
             results[name + ".<CRASH>"] = ("CRASH", "%s: %s" % (type(ex).__name__, ex))
-            continue
         for c in t.components:
             results["%s.%s" % (name, c.name)] = (c.verdict, c.detail)
     return results
@@ -1970,8 +2004,7 @@ BREAKS = {
     "rule_unarmed": "patches.rules_armed",
     "thicket_unpatched": "patches.thicket_smotherable",
     "arm_not_rotting": "patches.vissler_arm_is_rotting_meat",
-    "fuel_unpatched": ("patches.dead_venomvine_fuels_fire", "scene_cane_fuel.cane_accepted_by_wood_filter",
-                       "scene_colony_walk.walk_order_a_trip_then_fuel"),
+    "fuel_unpatched": ("patches.dead_venomvine_fuels_fire", "scene_cane_fuel.cane_accepted_by_wood_filter"),
     "setting_missing": ("settings.defaults", "scene_settings.settings_census", "scene_fire_bias.fire_bias_beds_staged"),
     "set_plants_drops": "flora.flora_spawns",
     "no_pollute": "flora.flora_spawns",          # LIVE 2026-10-07: RM_Grellspine on a clean cell
@@ -2031,7 +2064,7 @@ BREAKS = {
     "map_step_ignores_chance": "sweetline.map_step_chance_zero_plants_none",
     "visitors_ignore_toggle": "sweetline.visitors_toggle_off_quiet",
     "no_visits": "sweetline.visitors_come_and_leave_marks",
-    "log_error": ("log.log_clean", "scene_floor_recovery.recovery_log_window_clean"),
+    "log_error": ("log.log_clean", "scene_floor_recovery.recovery_log_window_clean", "scene_floor_recovery.<CRASH>"),
     "stamp_never": "stamp.stamp_answers_a_blaze",
     "stamp_ignores_toggle": "stamp.stamp_toggle_off_ignores_fire",
     "stallhunt_never": "stallhunt.stallhawk_hunts_in_the_stall",
@@ -2101,9 +2134,10 @@ BREAKS.update({
     "cane_no_heat_bonus": "scene_cane_fuel.cane_heat_rate_higher",
     "cane_credit_lost_on_reload": "scene_cane_fuel.cane_credit_survives_reload",
     "fuel_meter_biased": "scene_cane_fuel.cane_wood_control_alike",
-    "trip_never_returns": ("scene_colony_walk.walk_order_a_trip_then_fuel",
-                           "scene_ordered_travel.ordered_trip_carried_out"),
-    "reload_loses_pawn": "scene_colony_walk.walk_save_reload_resumes",
+    # The joined driver retains trip_never_returns, reload_loses_pawn,
+    # fuel_unpatched and downed-colonist challenges in FullNativeProtocol.
+    # This legacy model still independently decides the ordinary travel row.
+    "trip_never_returns": "scene_ordered_travel.ordered_trip_carried_out",
     "timing_no_work": "scene_floor_runtime.runtime_work_counted",
     "save_grows": "scene_floor_persistence.persist_no_growth",
     "reload_adds_thing": "scene_floor_persistence.persist_three_cycles",
@@ -2130,7 +2164,8 @@ BREAKS.update({
     "fire_bias_ignores_zero": "scene_fire_bias.fire_bias_control_plain",
     "blame_nearest": ("scene_ix_fire_accountability.accountability_maker_not_innocent",
                       "scene_maker.maker_witnessed_identified"),
-    "pursuit_forgets_on_reload": "scene_ix_fire_accountability.accountability_maker_not_innocent",
+    "pursuit_forgets_on_reload": ("scene_ix_fire_accountability.accountability_maker_not_innocent",
+                                      "scene_maker.maker_pursuit_survives_reload"),
     "unwitnessed_pursues": ("scene_ix_fire_accountability.accountability_unwitnessed_no_pursuit",
                             "scene_maker.maker_no_event_no_pursuit"),
     "regrow_ignores_write": "scene_dripping.dripping_scene_write_off_one_shot",
@@ -2153,7 +2188,8 @@ BREAKS.update({
     "stamp_never_stamps": "scene_stamping.stamping_campaign_binding",
     "stamp_roofed_fire": "scene_stamping.stamping_controls_quiet",
     "stamp_subthreshold": ("scene_stamping.stamping_controls_quiet", "scene_ix_fire_accountability.accountability_blaze_answered"),
-    "no_base_stamper": "scene_stamping.stamping_base_binding",
+    "no_base_stamper": ("scene_stamping.stamping_base_binding", "scene_maker.maker_witnessed_identified",
+                        "scene_ix_fire_accountability.accountability_blaze_answered"),
     "store_reads_fire_as_taking": "scene_maker.maker_shared_evidence_store",
     "viper_never_holds": "scene_fuzzviper.fuzzviper_holds_run_wall",
     "viper_never_strikes": "scene_fuzzviper.fuzzviper_strikes_from_wall",
@@ -2266,6 +2302,11 @@ BREAKS.update({         # batch 8: rearing, quench, proximity_hatch, pillowmoss,
 
 
 def main():
+    # Run the actual joined Walk and locked catalog entry through their dedicated
+    # native bridge protocol. The old Fake has no production capture/save model.
+    from selftest_colony_walk import main as joined_colony_checks
+    if joined_colony_checks():
+        return 1
     # The five v2 batch entries have dedicated bridge models, all exercised once.
     from selftest_stage3_batch import main as batch_checks
     if batch_checks():

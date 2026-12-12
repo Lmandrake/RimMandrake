@@ -1,0 +1,32 @@
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+  "exit": 0,
+  "elapsed_seconds": 263.21,
+  "tail": [
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "scene log worst=0 owned errors; limit=0; cases=0",
+    "selftest LeaningScrub: 371 components healthy-PASS 371/371; 272 breaks each turn exactly their component red"
+  ],
+  "raw": "design/concepts/LeaningScrub/version/evidence/recovery_integration_full.log.gz"
+}

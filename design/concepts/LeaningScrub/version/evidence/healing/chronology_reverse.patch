@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/validation.py
++++ b/src/RimMandrake/LeaningScrub/validation.py
+@@ -5843,7 +5843,7 @@
+     a = dict((o["id"], o) for o in after.get("objects") or [])
+     flow, frac, owner = {}, {}, {}
+     held = {i: float(o.get("count", 0)) for i, o in b.items()}
+-    for e in events:
++    for e in reversed(events):
+         if e.get("kind") == "accrue":
+             frac[e["id"]] = frac.get(e["id"], 0) + float(e.get("delta", 0))
+             continue

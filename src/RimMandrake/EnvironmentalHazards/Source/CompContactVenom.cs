@@ -46,6 +46,9 @@ namespace RimMandrake.EnvironmentalHazards
         // grown). 0 = always armed, every def that does not set it.
         public float minGrowth = 0f;
 
+        // Opt-in: routine player work detours; only the named expedition job crosses.
+        public bool avoidRoutine = false;
+
         public CompProperties_ContactVenom()
         {
             compClass = typeof(CompContactVenom);

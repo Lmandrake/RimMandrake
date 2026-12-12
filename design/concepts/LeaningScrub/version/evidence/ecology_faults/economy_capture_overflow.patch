@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs
+@@ -23,7 +23,7 @@
+   public bool Append(string json)
+   {
+    if(!Active||Failure!=null)return false;
+-   if(Events.Count>=EventLimit){Failure="event overflow";return false;}
++   if(Events.Count>EventLimit){Failure="event overflow";return false;}
+    Events.Add(json);return true;
+   }
+   public void Stop(){Active=false;}

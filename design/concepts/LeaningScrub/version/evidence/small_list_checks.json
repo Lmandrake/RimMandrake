@@ -1,0 +1,64 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "red_first": [
+    {
+      "command": "python3 src/RimMandrake/Utils/small_list.py show LeaningScrub",
+      "exit": 1,
+      "reading": "no design/concepts/LeaningScrub/version/small_list.json; 1 fault"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_witness_runtime.py",
+      "exit": 1,
+      "reading": "witness provider worst=2 missing compiled-provider guarantees; limit=0; cases=4"
+    }
+  ],
+  "green": [
+    {
+      "command": "python3 src/RimMandrake/Utils/small_list.py show LeaningScrub",
+      "exit": 0,
+      "reading": "24 mods; 0 faults; existing joint__leaningscrub__mods__mandrake_rm_property__mandrake_rm_proximityhatch__vanillaexpanded_vmemese__void_charactereditor tier"
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/small_list.py check --mod LeaningScrub",
+      "exit": 0,
+      "reading": "1 mod; 0 faults"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_witness_runtime.py",
+      "exit": 0,
+      "reading": "166 shipped witness decision cases and 4 actual compiled-provider packaging guarantees; worst=0 for both"
+    }
+  ],
+  "members": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.rimbridgeserver",
+    "owlchemist.cherrypicker",
+    "oskarpotocki.vanillafactionsexpanded.core",
+    "ray1203.simplecamerasetting",
+    "vanillaexpanded.vmemese",
+    "void.charactereditor",
+    "mandrake.rm.gimmesomeslack",
+    "mandrake.rm.flowworks",
+    "mandrake.rm.hugethings",
+    "mandrake.rm.ignition",
+    "mandrake.rm.luminouspigment",
+    "mandrake.rm.biomes",
+    "mandrake.rm.property",
+    "mandrake.rm.proximityhatch",
+    "mandrake.rm.weathersuite",
+    "mandrake.rsw.swbestiary",
+    "mandrake.rut.patches"
+  ],
+  "off_list": [
+    "Better Trees",
+    "RimMandrake: Acoustic Scanner"
+  ],
+  "packaging": "Biomes.compose.json names EnvironmentalHazards as an active composed member. RimProperty depends on and loads after mandrake.rm.biomes, while its existing C# reference still targets the actual RimMandrake.EnvironmentalHazards.dll. No folded standalone package is requested.",
+  "scope": "Data and metadata only. Reuses existing named plus generic joint tier machinery; modset_builder.py unchanged. No game, deployment or ModsConfig write."
+}

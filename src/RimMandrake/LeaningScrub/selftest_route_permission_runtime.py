@@ -1,0 +1,73 @@
+"""Exercise the shipped generic route decision, including permission leaks.
+
+Ranges: 2^8 boolean combinations; strict size thresholds +/- and equality;
+current versus mismatched pawn/map/job ids; cancelled/completed and stale jobs.
+Real pathfinder, float menu and current-schema save integration remain live.
+"""
+from pathlib import Path
+import subprocess
+import tempfile
+import os
+import sys
+import copy
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = ROOT/'src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs'
+PROGRAM = r'''
+using System;
+using RimMandrake.EnvironmentalHazards;
+class Program {
+ static int cases, faults;
+ static void Check(bool ok) { cases++; if(!ok) faults++; }
+ static void Main() {
+  for(int bits=0;bits<256;bits++) {
+   bool enabled=(bits&1)!=0, player=(bits&2)!=0, flying=(bits&4)!=0, armed=(bits&8)!=0;
+   bool permit=(bits&16)!=0, physical=(bits&32)!=0, same=(bits&64)!=0, active=(bits&128)!=0;
+   bool expected=!physical && !(enabled&&player&&!flying&&armed&&!(permit&&same&&active));
+   Check(RM_RoutePermissionKernel.MayEnter(enabled,player,flying,armed,physical,permit&&same&&active)==expected);
+  }
+  for(int p=1;p<=3;p++) for(int m=1;m<=3;m++) for(int j=1;j<=3;j++) for(int phase=-1;phase<4;phase++)
+   Check(RM_RoutePermissionKernel.Matches(1,2,3,p,m,j,phase)==(p==1&&m==2&&j==3&&(phase==0||phase==1)));
+  foreach(float size in new[]{0f,0.8f,1.4999f,1.5f,1.5001f,100f})
+   Check(RM_RoutePermissionKernel.PhysicallyBlocked(size,1.5f)==(size>1.5f));
+  Console.WriteLine("route permission worst="+faults+" forbidden decisions; limit=0; cases="+cases);
+  Environment.Exit(faults==0?0:1);
+ }
+}'''
+
+def route_metadata():
+    """Apply the shipped thicket patch to the real shared def, preserving the desert form."""
+    doc=ET.parse(ROOT/'src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Plants/RM_Venomvine.xml').getroot()
+    patch=ROOT/'src/RimMandrake/LeaningScrub/Patches/RM_ThicketRoutineRoute.xml'
+    cases=0
+    if patch.exists():
+        for operation in ET.parse(patch).getroot():
+            if not isinstance(operation.tag,str):continue
+            assert operation.get('Class')=='PatchOperationAdd','unsupported thicket routing patch operation'
+            xpath=operation.findtext('xpath')
+            assert xpath.startswith('Defs/'),'thicket patch must address the native Defs document'
+            targets=doc.findall('./'+xpath.removeprefix('Defs/'));cases+=1
+            assert len(targets)==1,'thicket routing patch does not select exactly its actual comp'
+            for child in operation.find('value'):targets[0].append(copy.deepcopy(child))
+    cls='RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom'
+    for name,want in [('RM_VenomvineThicket',True),('RM_Venomvine',False)]:
+        comp=doc.findall('./ThingDef[defName="'+name+'"]/comps/li[@Class="'+cls+'"]')
+        cases+=1
+        assert len(comp)==1 and (comp[0].findtext('avoidRoutine','false').lower()=='true')==want,name+' routine route opt-in is incorrect'
+    print('route metadata worst=0 unsafe shared-thicket or changed desert policy; limit=0; cases='+str(cases))
+
+
+def main():
+    try:route_metadata()
+    except AssertionError as error:
+        print("route metadata worst=1 unsafe/misdirected policy; limit=0; cases=1; "+str(error));return 1
+    if not SOURCE.exists():
+        print('route permission worst=1 missing shipped decision; limit=0; cases=1')
+        return 1
+    with tempfile.TemporaryDirectory(prefix='scrub-route-') as tmp:
+        p=Path(tmp)
+        (p/'Program.cs').write_text(PROGRAM)
+        (p/'check.csproj').write_text(f'<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="Program.cs"/><Compile Include="{SOURCE}"/></ItemGroup></Project>')
+        return subprocess.run([str(Path.home()/'.dotnet/dotnet'),'run','--project',str(p/'check.csproj'),'--verbosity','quiet'],env=dict(os.environ,DOTNET_CLI_TELEMETRY_OPTOUT='1',DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1')).returncode
+if __name__=='__main__':sys.exit(main())

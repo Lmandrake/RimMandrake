@@ -132,6 +132,7 @@ namespace RimMandrake.EnvironmentalHazards
         // customizer at all.
         private readonly Dictionary<int, BarrierGrid> gridsByBucket = new Dictionary<int, BarrierGrid>();
 
+        private readonly Dictionary<string, BarrierGrid> filteredGrids = new Dictionary<string, BarrierGrid>();
         private bool dirty = true;
 
         public RM_MapComponent_BodySizeBarrier(Map map)
@@ -229,9 +230,10 @@ namespace RimMandrake.EnvironmentalHazards
 
         // The customizer for a pawn of this size starting from this cell, or
         // null when the pawn is blocked by nothing on this map.
-        public PathRequest.IPathGridCustomizer CustomizerFor(float bodySize, IntVec3 start)
+        public PathRequest.IPathGridCustomizer CustomizerFor(float bodySize, IntVec3 start, bool avoidRoutine = false, Pawn pawn = null)
         {
-            if (cells.Count == 0)
+            string filterKey = pawn == null ? "" : RM_RouteCellFilters.Key(pawn);
+            if (cells.Count == 0 && !avoidRoutine && filterKey.Length == 0)
             {
                 return null;
             }
@@ -247,7 +249,7 @@ namespace RimMandrake.EnvironmentalHazards
                 }
             }
 
-            if (bucket == 0)
+            if (bucket == 0 && !avoidRoutine && filterKey.Length == 0)
             {
                 return null;
             }
@@ -259,18 +261,43 @@ namespace RimMandrake.EnvironmentalHazards
             // from its own cell reported impassable and would stand there
             // failing to path forever. It cannot path back IN afterwards,
             // because by then it is standing outside.
-            if (Blocks(start, bodySize))
+            if (Blocks(start, bodySize) && !avoidRoutine && filterKey.Length == 0)
             {
                 return null;
             }
 
-            if (!gridsByBucket.TryGetValue(bucket, out BarrierGrid grid))
+            int key = avoidRoutine ? -bucket - 1 : bucket;
+            if (filterKey.Length > 0)
+            {
+                string combinedKey = key.ToString() + ":" + filterKey;
+                if (!filteredGrids.TryGetValue(combinedKey, out BarrierGrid combined))
+                {
+                    combined = new BarrierGrid(map.cellIndices.NumGridCells);
+                    filteredGrids[combinedKey] = combined;
+                }
+                Rebuild(combined, bucket);
+                if (avoidRoutine)
+                    foreach (IntVec3 c in map.GetComponent<MapComponent_ContactVenom>().RoutineHazardCells())
+                        combined.Mark(map.cellIndices.CellToIndex(c));
+                foreach (IntVec3 c in map.AllCells)
+                    if (RM_RouteCellFilters.Forbidden(pawn, c)) combined.Mark(map.cellIndices.CellToIndex(c));
+                return combined;
+            }
+            if (!gridsByBucket.TryGetValue(key, out BarrierGrid grid))
             {
                 grid = new BarrierGrid(map.cellIndices.NumGridCells);
-                gridsByBucket[bucket] = grid;
+                gridsByBucket[key] = grid;
                 Rebuild(grid, bucket);
             }
 
+            if (avoidRoutine)
+            {
+                // Growth and settings can arm/disarm a standing plant without a spawn.
+                // Refresh only this sparse grid at each request; bucket grids stay stable.
+                Rebuild(grid, bucket);
+                foreach (IntVec3 cell in map.GetComponent<MapComponent_ContactVenom>().RoutineHazardCells())
+                    grid.Mark(map.cellIndices.CellToIndex(cell));
+            }
             return grid;
         }
 
@@ -297,7 +324,7 @@ namespace RimMandrake.EnvironmentalHazards
 
             foreach (KeyValuePair<int, BarrierGrid> pair in gridsByBucket)
             {
-                Rebuild(pair.Value, pair.Key);
+                Rebuild(pair.Value, pair.Key < 0 ? -pair.Key - 1 : pair.Key);
             }
 
             dirty = false;
@@ -350,6 +377,8 @@ namespace RimMandrake.EnvironmentalHazards
                 pair.Value.Dispose();
             }
 
+            foreach (BarrierGrid grid in filteredGrids.Values) grid.Dispose();
+            filteredGrids.Clear();
             gridsByBucket.Clear();
             cells.Clear();
             thresholds.Clear();

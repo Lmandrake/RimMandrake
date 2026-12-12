@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  SWB_INVENTED_MIGRATE_TWENTY_LEFT: our own invented livestock (LIVESTOCK_STARTER_TRIO_1), not a Star Wars creature (Q11a); moved to the RM tier with defNames RSW_ -> RM_ (aliases in src/RimMandrake/LeaningScrub/Defs/Misc/RM_SWBRehome_Aliases.xml).
+  SWB_INVENTED_MIGRATE_TWENTY_LEFT: our own invented livestock (LIVESTOCK_STARTER_TRIO_1), not a Star Wars creature (Q11a); moved to the RM tier with defNames RSW_ -> RM_ (aliases in src/RimMandrake/Stillsand/Defs/Misc/RM_StillsandRehome_Aliases.xml).
   Owner 2026-10-24: "Yes, it appears that a lot of alpha animal ports got
   classified as Star Wars. We should move all of those."
   Moved here (batch 4) from src/RimStarWars/SWBestiary/Defs/Livestock/PawnKindDefs/PawnKindDefs_Karrask.xml.

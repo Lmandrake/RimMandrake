@@ -1,0 +1,17 @@
+{
+  "mod": "LeaningScrub",
+  "tier": "joint__leaningscrub__mods__mandrake_rm_property__mandrake_rm_proximityhatch__vanillaexpanded_vmemese__void_charactereditor",
+  "why": "The existing LeaningScrub campaign tier supplies composed Baroque Biomes, SWBestiary and Utinni roster patches. Its existing generic joint tier adds only the Property reuse consumer, active Proximity Hatch integration, still-shipped VMemesE-gated characterization and Character Editor. The tier resolver supplies all five expansions, Harmony, bridge, advanced zoom and Cherry Picker, and closes actual About dependencies. Folded LeaningScrub, EnvironmentalHazards and CreatureBehaviors do not load separately.",
+  "also": {
+    "mandrake.rm.property": "The maker/property-reuse scenario fires actual TakingEvents through the shared witness store. Its witness assembly is shipped by composed Baroque Biomes.",
+    "mandrake.rsw.swbestiary": "The declared campaign fauna roster includes its conditional wildlife rows.",
+    "mandrake.rut.patches": "WildAnimals_LeaningScrub.xml supplies the campaign roster.",
+    "mandrake.rm.proximityhatch": "The current full list enables the egg-proximity integration named by the mod patch.",
+    "vanillaexpanded.vmemese": "Still-shipped calling-pyre characterization has an explicit MayRequire on this current-full-list package."
+  },
+  "character_editor": "void.charactereditor",
+  "optional_off_list": {
+    "RimMandrake: Acoustic Scanner": "No package on the recorded full list enables this optional scanner integration; small_list reports the guarded branch OFF LIST.",
+    "Better Trees": "Installed display name exists but the recorded full list does not enable it; the defensive sweetline patch stays off."
+  }
+}

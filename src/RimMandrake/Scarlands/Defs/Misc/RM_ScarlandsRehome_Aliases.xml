@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Existing compatibility for this mod's own renamed fauna; no Scrub targets.
+     Offline rename history is design/Jawa/fauna/rehome_names.xml. -->
+<Defs>
+  <RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+    <defName>RM_ScarlandsRehomeAliases</defName>
+    <aliases>
+      <li>
+        <from>RSW_Korrum</from>
+        <to>RM_Korrum</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>Corpse_RSW_Korrum</from>
+        <to>Corpse_RM_Korrum</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>Meat_RSW_Korrum</from>
+        <to>Meat_RM_Korrum</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>RSW_Korrum</from>
+        <to>RM_Korrum</to>
+        <defType>PawnKindDef</defType>
+      </li>
+    </aliases>
+  </RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+</Defs>

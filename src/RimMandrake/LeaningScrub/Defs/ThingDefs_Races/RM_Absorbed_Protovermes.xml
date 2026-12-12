@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  SWB_RM_FAUNA_DECIDE_HOME_LIKE_CHIKKA: a Jurassic-donor port, not a Star Wars creature; moved to the RM tier with defNames RSW_ -> RM_ (aliases in src/RimMandrake/LeaningScrub/Defs/Misc/RM_SWBRehome_Aliases.xml).
+  SWB_RM_FAUNA_DECIDE_HOME_LIKE_CHIKKA: a Jurassic-donor port, not a Star Wars creature; moved to the RM tier with defNames RSW_ -> RM_.
   Owner 2026-10-24: "Yes, it appears that a lot of alpha animal ports got
   classified as Star Wars. We should move all of those."
   Moved here (batch 3) from src/RimStarWars/SWBestiary/Defs/ThingDefs_Races/RSW_Absorbed_Protovermes.xml.

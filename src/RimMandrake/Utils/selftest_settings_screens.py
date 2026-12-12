@@ -103,6 +103,7 @@ MODS = {
         "Cleaning": "Now",
     }, ()),
     "LeaningScrub": ("RM_LeaningScrubMod.cs", "RM_LeaningScrub.csproj", {
+        "Ecology, recovery and fuel": "Now",  # tick/job guards, healing pulse and fuel admission/heat reads; same names array drives per-group ResetFields
         "Mod and venomvine passability": "Now",
         "The Stall and the Gale": "Now",
         "Gale raid weighting": "NextPulse",

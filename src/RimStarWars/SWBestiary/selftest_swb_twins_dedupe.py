@@ -4,7 +4,7 @@
 RSW_SandLion (SWBestiary) was a twin of RM_Vekka (Stillsand, mandrake.rm.biomes). The SWB copy is retired:
   1. no def anywhere under src/ is named RSW_SandLion;
   2. RM_Vekka exists as a ThingDef and a PawnKindDef;
-  3. a save holding the old name loads it as RM_Vekka: RM_SWBRehome_Aliases.xml maps RSW_SandLion (ThingDef and
+  3. a save holding the old name loads it as RM_Vekka: Stillsand/Defs/Misc/RM_StillsandRehome_Aliases.xml maps RSW_SandLion (ThingDef and
      PawnKindDef) and Corpse_RSW_SandLion;
   4. no XML outside that alias file names RSW_SandLion in an element, attribute or text (comments are history and
      are stripped), and no C# names it;
@@ -28,7 +28,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(ROOT, "src")
-ALIASES = os.path.join(SRC, "RimMandrake", "LeaningScrub", "Defs", "Misc", "RM_SWBRehome_Aliases.xml")
+ALIASES = os.path.join(SRC, "RimMandrake", "Stillsand", "Defs", "Misc", "RM_StillsandRehome_Aliases.xml")
 TOLER = os.path.join(SRC, "RimUtinni", "UtinniPatches", "Patches", "AnimalTolerances_Ashkarr.xml")
 MEGA = os.path.join(SRC, "RimUtinni", "Doctrine", "Patches", "MegafaunaYield.xml")
 OLD, NEW = "RSW_SandLion", "RM_Vekka"
@@ -36,9 +36,12 @@ SKIP = {"obj", "bin", "Textures", ".git", "node_modules"}
 COMMENT = re.compile(r"<!--.*?-->", re.S)
 
 FAILS = []
+CASES = 0
 
 
 def check(name, cond, detail=""):
+    global CASES
+    CASES += 1
     print("%s  %s %s" % ("ok  " if cond else "FAIL", name, ("" if cond else detail)))
     if not cond:
         FAILS.append(name)
@@ -137,7 +140,7 @@ def main():
         f, t, k = li.findtext("from"), li.findtext("to"), li.findtext("defType")
         if f and t and k:
             have.add((f.strip(), t.strip(), k.strip()))
-    check("3. RM_SWBRehome_Aliases maps the three old names", want <= have, repr(sorted(want - have)))
+    check("3. Stillsand aliases map the three old names", want <= have, repr(sorted(want - have)))
 
     # 4. nothing else names it
     hits = []
@@ -168,6 +171,7 @@ def main():
         k = sorted({t for _, t in defs_named(n)})
         check("guard: %s still defined (ThingDef + PawnKindDef)" % n, "ThingDef" in k and "PawnKindDef" in k, repr(k))
 
+    print("worst=%d faults; limit=0; cases=%d" % (len(FAILS), CASES))
     print("\n%s: %d failure(s)" % ("CLEAN" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 

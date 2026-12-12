@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/validation.py
++++ b/src/RimMandrake/LeaningScrub/validation.py
+@@ -1407,7 +1407,7 @@
+                     if original_error is None: raise
+                     if hasattr(original_error, "add_note"):
+                         original_error.add_note("proof clock restoration failed: " + str(restore_error))
+-    _stable(t, guarded_body)
++    _stable(t, body)
+ 
+ 
+ # --------------------------------------------------------------------------- chain: dripping

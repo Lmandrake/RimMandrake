@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using RimMandrake.EnvironmentalHazards;
 
 namespace RimMandrake.Property
 {
@@ -37,6 +38,16 @@ namespace RimMandrake.Property
                 if (!GenSight.LineOfSight(p.Position, targetPos, map)) continue;
 
                 witnesses.Add(p);
+            }
+            // Actual TakingEvent calls this from PropertyEngine.Fire. The
+            // shared typed store retains fire and taking edges separately;
+            // only humanlike reporting candidates above enter this adapter.
+            if (actor != null)
+            {
+                var evidence = map.GetComponent<RM_MapComponent_WitnessEvidence>();
+                int id = evidence.Record("taking", actor, targetPos, witnesses, radius);
+                map.GetComponent<RM_MapComponent_PerceptionCapture>().Act("taking",actor,targetPos);
+                return evidence.DirectWitnesses(id);
             }
             return witnesses;
         }

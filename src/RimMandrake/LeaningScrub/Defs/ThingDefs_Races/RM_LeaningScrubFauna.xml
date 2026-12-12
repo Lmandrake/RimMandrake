@@ -82,6 +82,10 @@
         <fleeDistance>20</fleeDistance>
       </li>
     </modExtensions>
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_HomeTether"><tetherRadius>8</tetherRadius></li>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><denUser>true</denUser><denPlant>RM_Tanglefuzz</denPlant></li>
+    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -240,7 +244,7 @@
     </lifeStages>
   </PawnKindDef>
 
-  <!-- STUB: flat-hold ambush at surfacing crossings (fuzz-edge cells) is SCRUBAMBUSHERS_BUILD_EDGE_RUN_CANOPY; here it is a plain predator. -->
+  <!-- Edge-niche holding and observed crossing triggers: RM_CompNativeEcology. -->
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Shokka</defName>
     <label>shokka</label>
@@ -301,6 +305,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <comps>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><edgeAmbush>true</edgeAmbush></li>
+    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -448,7 +455,7 @@
     </lifeStages>
   </PawnKindDef>
 
-  <!-- STUB: run-wall ambush behaviour is SCRUBAMBUSHERS_BUILD_EDGE_RUN_CANOPY; plain predator here. -->
+  <!-- Run-wall niche holding and observed crossing triggers: RM_CompNativeEcology. -->
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Fuzzviper</defName>
     <label>fuzzviper</label>
@@ -494,6 +501,9 @@
     <tradeTags>
       <li>AnimalUncommon</li>
     </tradeTags>
+    <comps>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><wallAmbush>true</wallAmbush></li>
+    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -646,7 +656,7 @@
   <!-- BUILT (LEANINGSCRUBFAUNA_BUILD_STUBBED_BEHAVIOURS): 'moving when the wind moves, so nothing reads it' is the ripple
        (RM_Ripple.cs: a wild creature within rippleMaxBodySize on fuzz cover is hidden in wind, moving or not; in the Stall a
        mover is seen) plus the runway bloom's Sway response below. Pinned by selftest_leaningscrub_fauna_behaviours.py.
-       STUB: canopy-top confinement (never touches bare ground) is SCRUBAMBUSHERS_BUILD_EDGE_RUN_CANOPY; plain predator otherwise. -->
+       Canopy-only route and execution filtering is registered by RM_ScrubEcology. -->
   <ThingDef ParentName="AnimalThingBase">
     <defName>RM_Ribbonwhip</defName>
     <label>ribbonwhip</label>
@@ -658,6 +668,7 @@
         <delayTicks>20</delayTicks>
         <swayTicks>180</swayTicks>
       </li>
+      <li Class="RimMandrake.LeaningScrub.RM_EcologyExtension"><canopyOnly>true</canopyOnly></li>
     </modExtensions>
     <statBases>
       <MoveSpeed>3.8</MoveSpeed>
@@ -759,7 +770,7 @@
       </li>
     </tools>
     <race>
-      <body>BeetleLike</body>
+      <body>RM_VisslerBody</body>
       <bloodDef>Filth_BloodInsect</bloodDef>
       <hediffGiverSets><li>OrganicStandard</li></hediffGiverSets>
       <baseBodySize>0.15</baseBodySize>
@@ -794,6 +805,10 @@
         <shedChance>0.5</shedChance>
       </li>
     </modExtensions>
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_HomeTether"><tetherRadius>8</tetherRadius></li>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><denUser>true</denUser><denPlant>RM_Tanglefuzz</denPlant><finiteArms>true</finiteArms><shedThing>RM_VisslerArm</shedThing><shedPart>RM_VisslerArmPart</shedPart></li>
+    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">
@@ -1123,6 +1138,7 @@
         <delayTicks>0</delayTicks>
         <fleeDistance>8</fleeDistance>
       </li>
+      <li Class="RimMandrake.LeaningScrub.RM_EcologyExtension"><cruststarGrazer>true</cruststarGrazer></li>
     </modExtensions>
   </ThingDef>
 
@@ -1296,6 +1312,10 @@
     <tradeTags>
       <li>AnimalCommon</li>
     </tradeTags>
+    <comps>
+      <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_HomeTether"><tetherRadius>8</tetherRadius></li>
+      <li Class="RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology"><denUser>true</denUser><denPlant>RM_Tanglefuzz</denPlant></li>
+    </comps>
   </ThingDef>
 
   <PawnKindDef ParentName="AnimalKindBase">

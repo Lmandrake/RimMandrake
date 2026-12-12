@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs
+@@ -6,7 +6,7 @@
+     // Shipped ecology decisions; game objects and all mutation stay in RM_ScrubEcology.
+     public static class RM_EcologyKernel
+     {
+-        public const long SeasonTicks = 15L * 60000; // plan.md: one 15-day engine season
++        public const long SeasonTicks = 14L * 60000; // plan.md: one 15-day engine season
+         public static bool CanAct(bool enabled, bool marked, bool alive, bool wild) => enabled && marked && alive && wild;
+         public static bool CanTrigger(bool enabled,bool ready,bool eligiblePrey,bool visible,bool reachable,bool crossing)=>enabled&&ready&&eligiblePrey&&visible&&reachable&&crossing;
+         public static bool CanopyStep(bool enabled, bool marked, bool canopy) => !enabled || !marked || canopy;

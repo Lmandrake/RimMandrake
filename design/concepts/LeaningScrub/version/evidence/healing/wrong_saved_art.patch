@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormVisualKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormVisualKernel.cs
+@@ -7,7 +7,7 @@
+         {
+             switch(form)
+             {
+-                case "RM_RearingVenomvine": return active ? "e" : "h";
++                case "RM_RearingVenomvine": return "h";
+                 case "RM_QuenchVenomvine": return active ? "b" : "d";
+                 case "RM_TwitcherVenomvine": return active ? "a" : "c";
+                 default: throw new ArgumentException("No saved-state graphic for " + form);

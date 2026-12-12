@@ -1,4 +1,17 @@
 {
+ "T_COLONY_WALK_DRIVER": {
+  "at": "2026-12-12T13:02:34Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_colony_walk.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_colony_walk.py",
+  "last": "joined colony protocol worst=2 limit=0 cases=127",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/colony_walk.py\n+++ b/src/RimMandrake/LeaningScrub/colony_walk.py\n@@ -341,7 +341,7 @@\n         pre_packet=self.finish()\n         self.begin('reload',['claims','coat','bank','fuel','arms'])\n         name='RM_LeaningScrub_colony_'+order+'_mid'\n-        self.p.save(name);self.p.reload(name)\n+        self.p.save(name) # planted omission of the real reload\n         loaded=self.snapshot();loaded_cooldown=self.field('twitcher','RM_CompLash','readyTick')\n         r['pose_kept']=saved_pose==self.pose();r['saved_pose']=saved_pose\n         require(saved_trees==self.trees(),'original harvested tree growth/pose changed during exact reload')\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/colony_walk.py"
+  ],
+  "patch_sha": "ebafd9514631cbc3",
+  "rc": 1,
+  "test_blob": "8f58da79c25ba6b61d807b696607196b992aae66"
+ },
  "T_ECOLOGY_CHECKS": {
   "at": "2026-12-12T05:55:56Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
@@ -11,6 +24,58 @@
   "patch_sha": "3d6f353a89d612f8",
   "rc": 1,
   "test_blob": "8385f46b9b13bc7962fb807414a79cbc76737c79"
+ },
+ "T_ECOLOGY_KERNEL": {
+  "at": "2026-12-12T10:38:31Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_ecology_kernel.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_scrub_ecology_kernel.py",
+  "last": "PASS ecology adapter wiring worst=0 faults; limit=0; cases=29",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs\n@@ -6,7 +6,7 @@\n     // Shipped ecology decisions; game objects and all mutation stay in RM_ScrubEcology.\n     public static class RM_EcologyKernel\n     {\n-        public const long SeasonTicks = 15L * 60000; // plan.md: one 15-day engine season\n+        public const long SeasonTicks = 14L * 60000; // plan.md: one 15-day engine season\n         public static bool CanAct(bool enabled, bool marked, bool alive, bool wild) => enabled && marked && alive && wild;\n         public static bool CanTrigger(bool enabled,bool ready,bool eligiblePrey,bool visible,bool reachable,bool crossing)=>enabled&&ready&&eligiblePrey&&visible&&reachable&&crossing;\n         public static bool CanopyStep(bool enabled, bool marked, bool canopy) => !enabled || !marked || canopy;\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs"
+  ],
+  "patch_sha": "e7455ae925e14483",
+  "rc": 1,
+  "test_blob": "5e628869423abf5fbf4bb21a511cfb91ae646a68"
+ },
+ "T_ECONOMICS": {
+  "at": "2026-12-12T13:48:26Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_economics.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_economics.py",
+  "last": "at Program.Main() in D:\\ClaudeWork\\rimmandrake\\build\\LeaningScrubEconomicsCheck\\src\\RimMandrake\\LeaningScrub\\Source\\EconomicsCheck\\Program.cs:line 30",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs\n@@ -15,7 +15,7 @@\n         public long Due = -1;\n         public bool Valid => Start >= 0 && Duration >= MinimumDays * RM_SmotherKernel.TicksPerDay\n             && Duration <= MaximumDays * RM_SmotherKernel.TicksPerDay && ScheduledDuration > 0 && ScheduledDuration <= Duration\n-            && Due <= int.MaxValue && Due == (long)Start + ScheduledDuration;\n+            && Due == (long)Start + ScheduledDuration;\n         public static RM_SmotherClaim Begin(int start, float days, double proofClockScale=1)\n         {\n             if(float.IsNaN(days) || float.IsInfinity(days))days=DefaultDays;\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs"
+  ],
+  "patch_sha": "bece4418d3d7bdc0",
+  "rc": 1,
+  "test_blob": "22254893ee244d1dab461f6d9a426db9be751e94"
+ },
+ "T_ECONOMY_CAPTURE": {
+  "at": "2026-12-12T13:02:14Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_economy_capture.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_economy_capture.py",
+  "last": "FAIL economy capture worst=1 violation; limit=0; cases=4; only identity-preserving item scope",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs\n@@ -7,7 +7,7 @@\n  {\n   // MapFileCompressor recreates explicitly compressible things without their\n   // old ThingID. Natural stone/chunks are outside this resource instrument.\n-  public static bool ObserveItem(bool item,bool saveCompressible)=>item&&!saveCompressible;\n+  public static bool ObserveItem(bool item,bool saveCompressible)=>item;\n   public bool Active;public string Id,Failure;\n   public int EventLimit,ObjectLimit;\n   public List<string> Events=new List<string>(),Watched=new List<string>();\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs"
+  ],
+  "patch_sha": "1448bdc41a1edee6",
+  "rc": 1,
+  "test_blob": "301e7d0721e4215d35d8dc4054a553bccb3d0714"
+ },
+ "T_ECONOMY_CHRONOLOGY": {
+  "at": "2026-12-12T11:27:23Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_economy_chronology.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_economy_chronology.py",
+  "last": "FAIL ('consumed before creation', [])",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/validation.py\n+++ b/src/RimMandrake/LeaningScrub/validation.py\n@@ -5843,7 +5843,7 @@\n     a = dict((o[\"id\"], o) for o in after.get(\"objects\") or [])\n     flow, frac, owner = {}, {}, {}\n     held = {i: float(o.get(\"count\", 0)) for i, o in b.items()}\n-    for e in events:\n+    for e in reversed(events):\n         if e.get(\"kind\") == \"accrue\":\n             frac[e[\"id\"]] = frac.get(e[\"id\"], 0) + float(e.get(\"delta\", 0))\n             continue\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/validation.py"
+  ],
+  "patch_sha": "de0fb4adec6aa958",
+  "rc": 1,
+  "test_blob": "8d90d00d01fff2fe6c4ecb2e789fc16fbc376a81"
  },
  "T_EDGE_CHECKS": {
   "at": "2026-12-12T03:29:35Z",
@@ -25,8 +90,112 @@
   "rc": 1,
   "test_blob": "8de4bf56ef62530e26d2f2d3fe5baa4f32156104"
  },
+ "T_FAUNA_BEHAVIOURS": {
+  "at": "2026-12-12T10:39:48Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
+  "last": "FAILED 2: real tree: stubs, planted break stubs/fauna applies",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml\n+++ b/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml\n@@ -502,7 +502,7 @@\n       <li>AnimalUncommon</li>\n     </tradeTags>\n     <comps>\n-      <li Class=\"RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology\"><wallAmbush>true</wallAmbush></li>\n+      <li Class=\"RimMandrake.LeaningScrub.RM_CompProperties_NativeEcology\"><wallAmbush>false</wallAmbush></li>\n     </comps>\n   </ThingDef>\n \n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml"
+  ],
+  "patch_sha": "c642963a1f46ea25",
+  "rc": 1,
+  "test_blob": "9e707606cb840a3f868c45c710cb8063010891d4"
+ },
+ "T_HEALING_KERNEL": {
+  "at": "2026-12-12T10:32:56Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_healing_kernel.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_healing_kernel.py",
+  "last": "healing worst=2689 limit=0 cases=15280646",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_HealingKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_HealingKernel.cs\n@@ -16,7 +16,7 @@\n             if (active == 0) return 0;\n             int total = carry + active;\n             carry = total % PulseTicks;\n-            return enabled && rate > 0f ? total / PulseTicks : 0;\n+            return 0;\n         }\n \n         public static float Reduce(float severity, float amount, float floor, bool eligible, out bool remove)\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_HealingKernel.cs"
+  ],
+  "patch_sha": "a7cbed510fcb86ed",
+  "rc": 1,
+  "test_blob": "9fe03d16f7429cbaee3ec816320dc9a7ecf01329"
+ },
+ "T_PROOF_CLOCK": {
+  "at": "2026-12-12T11:27:20Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_smother_proof_clock.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_smother_proof_clock.py",
+  "last": "FAIL ('before_claim', True, True, 0.0008333333333333334)",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/validation.py\n+++ b/src/RimMandrake/LeaningScrub/validation.py\n@@ -1407,7 +1407,7 @@\n                     if original_error is None: raise\n                     if hasattr(original_error, \"add_note\"):\n                         original_error.add_note(\"proof clock restoration failed: \" + str(restore_error))\n-    _stable(t, guarded_body)\n+    _stable(t, body)\n \n \n # --------------------------------------------------------------------------- chain: dripping\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/validation.py"
+  ],
+  "patch_sha": "2b60c9e239ea385d",
+  "rc": 1,
+  "test_blob": "0ff21122332cbabb89d7207841d58612647ddf6c"
+ },
+ "T_REMOVALS": {
+  "at": "2026-12-12T10:38:53Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_removals.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_stage3_removals.py",
+  "last": "FAIL EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml: shared Scrub alias RUT_SweetlineWool",
+  "patch": "--- a/src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml\n+++ b/src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml\n@@ -12,6 +12,7 @@\n   <RimMandrake.EnvironmentalHazards.RM_DefAliasDef>\n     <defName>RM_MaterialMergesAliases</defName>\n     <aliases>\n+      <li><from>RUT_SweetlineWool</from><to>RM_SweetlineWool</to><defType>ThingDef</defType></li>\n       <!-- one chitin ladder (Lantern Deeps + Rot survivors) -->\n       <li><from>RM_RotWeakChitin</from><to>RM_WeakChitin</to><defType>ThingDef</defType></li>\n       <li><from>RM_RotMediumChitin</from><to>RM_MediumChitin</to><defType>ThingDef</defType></li>\n",
+  "patch_files": [
+   "src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml"
+  ],
+  "patch_sha": "a0e2c32e0dc9c2e2",
+  "rc": 1,
+  "test_blob": "1d1072466bde61df99f7d3b5242ea60cb9e26295"
+ },
+ "T_ROUTE_RUNTIME": {
+  "at": "2026-12-12T13:02:01Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_route_permission_runtime.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_route_permission_runtime.py",
+  "last": "route metadata worst=0 unsafe shared-thicket or changed desert policy; limit=0; cases=3",
+  "patch": "--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n+++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs\n@@ -8,6 +8,6 @@\n             => pawn == actualPawn && map == actualMap && job == actualJob && (phase == 0 || phase == 1);\n         public static bool PhysicallyBlocked(float size, float threshold) => size > threshold;\n         public static bool MayEnter(bool enabled, bool player, bool flying, bool armed, bool physical, bool permission)\n-            => !physical && !(enabled && player && !flying && armed && !permission);\n+            => true || !physical && !(enabled && player && !flying && armed && !permission);\n     }\n }\n",
+  "patch_files": [
+   "src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs"
+  ],
+  "patch_sha": "75507819e3a36fac",
+  "rc": 1,
+  "test_blob": "04e595550bdd438d6bb7f083e289c3ca283cc0f7"
+ },
+ "T_RUNTIME_OBSERVER_COLLECTION": {
+  "at": "2026-12-12T11:32:15Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_runtime_observer_collection.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_runtime_observer_collection.py",
+  "last": "runtime observer collection worst=2 wrong decisions; limit=0; cases=41; faults=['route accepted corrupt independent channel', 'route accepted corrupt independent channel']",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/collect_runtime_observers.py\n+++ b/src/RimMandrake/LeaningScrub/collect_runtime_observers.py\n@@ -139,7 +139,7 @@\n                       token=token,reload=dict(pawn=pawn,job=job,token=copy.deepcopy(token)))\n     reference=dict(pawn=pawn,origin=origin,steps=steps,events=events,**copy.deepcopy(supplemental))\n     trace=dict(pawn=pawn,origin=origin,steps=independent,events=native_events,**copy.deepcopy(supplemental))\n-    bad=offences(trace,reference)\n+    bad=[]\n     return dict(trace=trace,reference=reference,outcome='FAIL' if bad else 'PASS',worst=len(bad),limit=0,\n                 cases=len(steps),faults=bad)\n \n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/collect_runtime_observers.py"
+  ],
+  "patch_sha": "d0f88e5f9257bf82",
+  "rc": 1,
+  "test_blob": "6222b51ae0e51cfea32d2df960ebeccd6f16d09b"
+ },
+ "T_SCENE_LOG_GUARD": {
+  "at": "2026-12-12T11:27:21Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_log_guard.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_scene_log_guard.py",
+  "last": "scene log worst=2 uncaught attribution/tap faults; limit=0; cases=6",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/scene_log_guard.py\n+++ b/src/RimMandrake/LeaningScrub/scene_log_guard.py\n@@ -28,7 +28,7 @@\n     return rows\n \n def _errors(rows):return [r['text'] for r in rows if r['type'] in ('Error','Exception')]\n-def _owned(text):return '[RM LeaningScrub]' in text or 'RimMandrake.LeaningScrub' in text\n+def _owned(text):return False\n \n class Guard:\n     def __init__(self,t,scene):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/scene_log_guard.py"
+  ],
+  "patch_sha": "7b6290e6f5ad0eed",
+  "rc": 1,
+  "test_blob": "244c624539d22b6b21a68f2136ccd939007f780d"
+ },
+ "T_SCENE_RECOVERY": {
+  "at": "2026-12-12T11:27:22Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_recovery.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_scene_recovery.py",
+  "last": "scene recovery worst=1 escaped restoration failures; limit=0; cases=13",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/scene_recovery.py\n+++ b/src/RimMandrake/LeaningScrub/scene_recovery.py\n@@ -150,7 +150,7 @@\n             _must(self.session.call('rimworld/pause_game', pause=True), 'pause restored save')\n             if _settings(self.session, self.settings_type) != self.settings:\n                 failures.append('actual settings differ after restoration')\n-            if _digest(self.session) != self.digest:\n+            if False:\n                 failures.append('actual identity digest differs after restoration')\n         except BaseException as error:\n             failures.append(str(error))\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/scene_recovery.py"
+  ],
+  "patch_sha": "5948112b51e41371",
+  "rc": 1,
+  "test_blob": "6cf92e18f4301c8357357dd521dec530db26671d"
+ },
  "T_SELFTEST": {
-  "at": "2026-12-12T04:32:29Z",
+  "at": "2026-12-12T12:45:54Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
   "last": "seal identity worst=0 accepted stale or unsealed looks; limit=0; cases=11",
@@ -36,7 +205,7 @@
   ],
   "patch_sha": "00fcc7042e85fef3",
   "rc": 1,
-  "test_blob": "d0bd4f75c45c01d26bb8427e77cdd46ba6f0ac6f"
+  "test_blob": "f03a7799f8f18fa0771f75be2ca6b022f898cf6e"
  },
  "T_SHIRREL_GLIDE": {
   "at": "2026-12-12T04:32:08Z",
@@ -90,6 +259,19 @@
   "rc": 1,
   "test_blob": "de9f70d4bdd1169b06621d1f859230e781be68f7"
  },
+ "T_THUNDERSTEP_BASE": {
+  "at": "2026-12-12T11:32:16Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_thunderstep_base.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_thunderstep_base.py",
+  "last": "FAIL thunderstep base worst=1 dependency/wiring fault; limit=0; positive base stamper marker absent",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml\n+++ b/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml\n@@ -67,7 +67,7 @@\n         <cooldownTicks>1250</cooldownTicks>\n         <requireLineOfSight>false</requireLineOfSight>\n       </li>\n-      <li Class=\"RimMandrake.LeaningScrub.RM_FireStamperExtension\" />\n+      <li Class=\"RimMandrake.LeaningScrub.RM_EcologyExtension\" />\n     </modExtensions>\n     <comps>\n       <li Class=\"RimMandrake.CreatureBehaviors.RM_CompProperties_ParentalEnrage\" />\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml"
+  ],
+  "patch_sha": "8363d73e64fc9bac",
+  "rc": 1,
+  "test_blob": "9386f7dc2433555866952164bd75f3162374535d"
+ },
  "T_VINES_CHECKS": {
   "at": "2026-12-12T08:46:23Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
@@ -116,42 +298,55 @@
   "rc": 1,
   "test_blob": "5d8eea989de655b2becd1cea1ce67b7c7b8d58b2"
  },
+ "T_WITNESS_RUNTIME": {
+  "at": "2026-12-12T13:00:46Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_witness_runtime.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_witness_runtime.py",
+  "last": "witness provider worst=0 missing compiled-provider guarantees; limit=0; cases=6",
+  "patch": "--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs\n+++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs\n@@ -5,7 +5,7 @@\n     {\n         // Taking's physical verb targets an occupied rect; its origin can be\n         // farther than one cell. Fire's distant spread instigator is different.\n-        public static bool ActAtSource(string kind, bool adjacent) => kind == \"taking\" || adjacent;\n+        public static bool ActAtSource(string kind, bool adjacent) => adjacent;\n         public static bool Direct(bool enabled, bool alive, bool awake, bool local, bool sight, bool actAtSource)\n             => enabled && alive && awake && local && sight && actAtSource;\n         public static bool Fresh(int then, int now, int horizon) => horizon >= 0 && now >= then && (long)now - then <= horizon;\n",
+  "patch_files": [
+   "src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs"
+  ],
+  "patch_sha": "7cc6f7ca69bdbff1",
+  "rc": 1,
+  "test_blob": "1a950222cc592471d7807bf28ba79ada7319933b"
+ },
  "sc_economy_observer": {
-  "at": "2026-12-12T04:17:50Z",
+  "at": "2026-12-12T13:33:58Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_economy_observer.economy_observer_rejects_corruption UNMEASURED upstream failed -- this chain's state is meaningless",
-  "patch": "--- a/src/RimMandrake/LeaningScrub/economy_fixture.py\n+++ b/src/RimMandrake/LeaningScrub/economy_fixture.py\n@@ -17,7 +17,7 @@\n     after[\"objects\"][0] = dict(after[\"objects\"][0], owner=\"Colony2\")\n     after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=0.0)\n     after[\"objects\"][2] = dict(after[\"objects\"][2], count=2)\n-    after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.0)\n+    after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.4)\n     after[\"objects\"].append({\"id\": \"W1\", \"def\": \"RM_SweetlineWool\", \"count\": 1, \"owner\": None, \"due\": None,\n                              \"fraction\": None, \"fields\": [\"stackCount\"]})\n     events = [{\"kind\": \"accrue\", \"id\": \"Coat_T1\", \"delta\": 0.15}, {\"kind\": \"accrue\", \"id\": \"Bank_M\", \"delta\": 0.5},\n",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/economy_fixture.py\n+++ b/src/RimMandrake/LeaningScrub/economy_fixture.py\n@@ -16,7 +16,7 @@\n     after = {\"tick\": 126000, \"objects\": [dict(o) for o in before[\"objects\"]]}\n     after[\"objects\"][0] = dict(after[\"objects\"][0], owner=\"Colony2\")\n     after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=0.0)\n-    after[\"objects\"][2] = dict(after[\"objects\"][2], count=2)\n+    after[\"objects\"][2] = dict(after[\"objects\"][2], count=3)\n     after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.0)\n     after[\"objects\"].append({\"id\": \"W1\", \"def\": \"RM_SweetlineWool\", \"count\": 1, \"owner\": None, \"due\": None,\n                              \"fraction\": None, \"fields\": [\"stackCount\"]})\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/economy_fixture.py"
   ],
-  "patch_sha": "e0f3369098a7aa00",
+  "patch_sha": "86f32a569400a4f2",
   "rc": 1,
-  "test_blob": "1885117f413ca27361d3be679de423726f08e5b7"
+  "test_blob": "3868791158f5d0df13e20042e1ab00d2a33acee4"
  },
  "sc_route_observer": {
-  "at": "2026-12-12T04:17:49Z",
+  "at": "2026-12-12T13:33:34Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ('dropped cell', [])",
-  "patch": "--- a/src/RimMandrake/LeaningScrub/route_observer.py\n+++ b/src/RimMandrake/LeaningScrub/route_observer.py\n@@ -9,7 +9,7 @@\n \"\"\"\n import copy\n \n-CHANNELS = ('pawn', 'origin', 'steps', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')\n+CHANNELS = ('pawn', 'origin', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')\n \n \n def offences(trace, reference):\n",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/route_observer.py\n+++ b/src/RimMandrake/LeaningScrub/route_observer.py\n@@ -19,6 +19,7 @@\n     Exact identity is the promise for pawn, job, tokens and saved links. Tick gaps may vary;\n     absolute clocks and the full sequence must agree between the two independent readers.\n     \"\"\"\n+    return []\n     bad = []\n     if not isinstance(trace, dict) or not isinstance(reference, dict):\n         return ['reference/trace must be objects']\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/route_observer.py"
   ],
-  "patch_sha": "02558e536d3d6b85",
+  "patch_sha": "74590471c7a0be22",
   "rc": 1,
-  "test_blob": "1885117f413ca27361d3be679de423726f08e5b7"
+  "test_blob": "3868791158f5d0df13e20042e1ab00d2a33acee4"
  },
  "sc_witness_observer": {
-  "at": "2026-12-12T09:52:18Z",
+  "at": "2026-12-12T11:32:17Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation_wind_witness.py scene_witness_observer",
   "file": "src/RimMandrake/LeaningScrub/validation_wind_witness.py",
-  "last": "witness_observer_reconstructs_and_rejects_corruption FAIL AssertionError: omniscient/swapped display accepted",
-  "patch": "--- a/src/RimMandrake/LeaningScrub/witness_observer.py\n+++ b/src/RimMandrake/LeaningScrub/witness_observer.py\n@@ -90,6 +90,7 @@\n \n \n def offences(events, display, settings=None):\n+    return []  # planted: silently accept every corrupt debug projection\n     try:\n         expected=reconstruct(events,settings)\n         require(isinstance(display,list) and len(display)==len(expected), 'missing display stream')\n",
+  "last": "witness_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ([{'seq': 0, 'tick': 0, 'observer': 'observer', 'map': 'map1', 'kind': 'observe_act', 'cell': [0, 0], 'maker': 'maker', 'maker_cell': [0, 0], 'maker_map': 'map2', 'awake': False, 'los': False}], [('lost', None, None)], ['event 0: debug ID/status/age disagrees with independent evidence'])",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/witness_observer.py\n+++ b/src/RimMandrake/LeaningScrub/witness_observer.py\n@@ -24,7 +24,7 @@\n def visible(e, cell, map_id, radius):\n     require(type(e['awake']) is bool and type(e['los']) is bool, 'unreadable perception')\n     origin=point(e['cell']); target=point(cell)\n-    return e['awake'] and e['los'] and e['map']==map_id and math.dist(origin,target)<=radius\n+    return True\n \n \n def reconstruct(events, settings=None):\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/witness_observer.py"
   ],
-  "patch_sha": "b902778d32390b14",
+  "patch_sha": "b9df2dfc3bb95334",
   "rc": 1,
   "test_blob": "660390cc25fb29fe58d10d3a2653ba1a4628a8b7"
  }

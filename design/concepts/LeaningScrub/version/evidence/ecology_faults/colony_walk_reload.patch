@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/colony_walk.py
++++ b/src/RimMandrake/LeaningScrub/colony_walk.py
+@@ -341,7 +341,7 @@
+         pre_packet=self.finish()
+         self.begin('reload',['claims','coat','bank','fuel','arms'])
+         name='RM_LeaningScrub_colony_'+order+'_mid'
+-        self.p.save(name);self.p.reload(name)
++        self.p.save(name) # planted omission of the real reload
+         loaded=self.snapshot();loaded_cooldown=self.field('twitcher','RM_CompLash','readyTick')
+         r['pose_kept']=saved_pose==self.pose();r['saved_pose']=saved_pose
+         require(saved_trees==self.trees(),'original harvested tree growth/pose changed during exact reload')

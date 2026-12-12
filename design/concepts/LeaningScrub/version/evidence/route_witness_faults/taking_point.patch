@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs
++++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessKernel.cs
+@@ -5,7 +5,7 @@
+     {
+         // Taking's physical verb targets an occupied rect; its origin can be
+         // farther than one cell. Fire's distant spread instigator is different.
+-        public static bool ActAtSource(string kind, bool adjacent) => kind == "taking" || adjacent;
++        public static bool ActAtSource(string kind, bool adjacent) => adjacent;
+         public static bool Direct(bool enabled, bool alive, bool awake, bool local, bool sight, bool actAtSource)
+             => enabled && alive && awake && local && sight && actAtSource;
+         public static bool Fresh(int then, int now, int horizon) => horizon >= 0 && now >= then && (long)now - then <= horizon;

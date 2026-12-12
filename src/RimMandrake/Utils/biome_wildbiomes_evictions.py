@@ -47,6 +47,7 @@ import json
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -64,33 +65,29 @@ PAIR_RE = re.compile(
     r'/Defs/ThingDef\[defName="([^"]+)"\]/race/wildBiomes/([A-Za-z0-9_]+)')
 
 
-ALIASES = os.path.join(REPO, "src", "RimMandrake", "LeaningScrub", "Defs", "Misc",
-                       "RM_SWBRehome_Aliases.xml")
+REHOME_NAMES = os.path.join(REPO, "design", "Jawa", "fauna", "rehome_names.xml")
 
 
 def moved_names(def_types=("ThingDef",)):
-    """{old RSW_ name: new RM_ name} for creatures moved out of SWBestiary, read from the
-    alias rows whose defType is in `def_types` (ThingDef by default).
+    """Old -> current names from the offline typed rehome record, never runtime aliases.
 
-    🔑 PAWN KINDS. A kind can be renamed with no ThingDef row of the same name
-    (RSW_Tellurox -> RM_Tellurox; its race is RSW_TelluroxRace). Code that canonicalizes a
-    PawnKindDef name passes ("ThingDef", "PawnKindDef"); the file maps no old name to two
-    different new names, so the union is unambiguous.
-
-    🔑 WHY. The newest capture predates a move: it still knows RSW_Baseopsis and has never
-    heard of RM_Baseopsis. Left raw, a regeneration would re-emit the dead RSW_ rows
-    from the capture half of the animal scan, and drop the live
-    RM_ rows as "not in the live mod set". RM_SWBRehome_Aliases.xml is the move tools' own
-    record of old -> new, so every name read from a capture is canonicalized through it.
+    Historical captures still use retired names after compatibility is removed.
+    A kind-only move is included only when the caller asks for PawnKindDef.
+    Missing/malformed/conflicting input raises instead of silently changing roster decisions.
     """
     out = {}
-    if os.path.isfile(ALIASES):
-        with open(ALIASES, encoding="utf-8") as fh:
-            for m in re.finditer(
-                    r"<from>([^<]+)</from><to>([^<]+)</to><defType>([^<]+)</defType>",
-                    fh.read()):
-                if m.group(3) in def_types:
-                    out[m.group(1)] = m.group(2)
+    root = ET.parse(REHOME_NAMES).getroot()
+    if root.tag != "RehomeNames" or not root.findall("move"):
+        raise ValueError("Invalid or empty offline rehome record: " + REHOME_NAMES)
+    for row in root.findall("move"):
+        old, new, kind = ((row.findtext(key) or "").strip() for key in ("from", "to", "defType"))
+        if not old or not new or not kind:
+            raise ValueError("Incomplete offline rehome row in " + REHOME_NAMES)
+        if kind not in def_types:
+            continue
+        if old in out and out[old] != new:
+            raise ValueError("Conflicting offline rehome for " + old + " in " + REHOME_NAMES)
+        out[old] = new
     return out
 
 

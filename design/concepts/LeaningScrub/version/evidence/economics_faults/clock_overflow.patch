@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs
+@@ -15,7 +15,7 @@
+         public long Due = -1;
+         public bool Valid => Start >= 0 && Duration >= MinimumDays * RM_SmotherKernel.TicksPerDay
+             && Duration <= MaximumDays * RM_SmotherKernel.TicksPerDay && ScheduledDuration > 0 && ScheduledDuration <= Duration
+-            && Due <= int.MaxValue && Due == (long)Start + ScheduledDuration;
++            && Due == (long)Start + ScheduledDuration;
+         public static RM_SmotherClaim Begin(int start, float days, double proofClockScale=1)
+         {
+             if(float.IsNaN(days) || float.IsInfinity(days))days=DefaultDays;

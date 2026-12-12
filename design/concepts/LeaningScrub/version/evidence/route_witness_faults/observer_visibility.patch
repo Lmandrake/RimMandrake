@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/witness_observer.py
++++ b/src/RimMandrake/LeaningScrub/witness_observer.py
+@@ -24,7 +24,7 @@
+ def visible(e, cell, map_id, radius):
+     require(type(e['awake']) is bool and type(e['los']) is bool, 'unreadable perception')
+     origin=point(e['cell']); target=point(cell)
+-    return e['awake'] and e['los'] and e['map']==map_id and math.dist(origin,target)<=radius
++    return True
+ 
+ 
+ def reconstruct(events, settings=None):

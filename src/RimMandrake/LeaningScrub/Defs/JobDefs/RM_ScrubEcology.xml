@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RM_GrazeCruststar</defName>
+    <driverClass>RimMandrake.LeaningScrub.RM_JobDriver_GrazeCruststar</driverClass>
+    <reportString>grazing TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+</Defs>

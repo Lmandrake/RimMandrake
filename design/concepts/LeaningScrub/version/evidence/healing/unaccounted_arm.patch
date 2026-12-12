@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/economy_fixture.py
++++ b/src/RimMandrake/LeaningScrub/economy_fixture.py
+@@ -16,7 +16,7 @@
+     after = {"tick": 126000, "objects": [dict(o) for o in before["objects"]]}
+     after["objects"][0] = dict(after["objects"][0], owner="Colony2")
+     after["objects"][1] = dict(after["objects"][1], fraction=0.0)
+-    after["objects"][2] = dict(after["objects"][2], count=2)
++    after["objects"][2] = dict(after["objects"][2], count=3)
+     after["objects"][3] = dict(after["objects"][3], fraction=3.0)
+     after["objects"].append({"id": "W1", "def": "RM_SweetlineWool", "count": 1, "owner": None, "due": None,
+                              "fraction": None, "fields": ["stackCount"]})

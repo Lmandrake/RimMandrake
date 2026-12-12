@@ -414,10 +414,15 @@ ITEM = re.compile(r"\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+){2,}\b")
 def check_stubs(t):
     errs = []
     stubs = STUB.findall(t["fauna"])
-    # five at birth; SHIRREL_DECIDE_GALE_GLIDE, THORNHOLD_DECIDE_DEN_AND_STAND and
-    # ROLLBUG_DECIDE_CARRION_BALL closed three (2026-10-26); SCRUBAMBUSHERS owns the rest.
-    if len(stubs) < 3:
-        errs.append("probe: only %d STUB comments seen (expected the three SCRUBAMBUSHERS ones still owed)" % len(stubs))
+    # New shipped niche/route roles replace the three historical unbuilt stub obligations.
+    fauna = ET.fromstring(t["fauna"])
+    for name, field in (("RM_Shokka", "edgeAmbush"), ("RM_Fuzzviper", "wallAmbush")):
+        node = next((d for d in fauna.findall("ThingDef") if d.findtext("defName") == name), None)
+        if node is None or node.findtext("comps/li/" + field) != "true":
+            errs.append(name + " lacks its shipped niche behavior")
+    ribbon = next((d for d in fauna.findall("ThingDef") if d.findtext("defName") == "RM_Ribbonwhip"), None)
+    if ribbon is None or not any(li.findtext("canopyOnly") == "true" for li in ribbon.findall("modExtensions/li")):
+        errs.append("Ribbonwhip lacks its canopy route marker")
     for s in stubs:
         ids = ITEM.findall(s)
         closed = [i for i in ids if i in CLOSED]
@@ -469,7 +474,7 @@ BREAKS = [
     ("rollbug", "settings", "rollbugTakesColonyCorpses = true", "rollbugTakesColonyCorpses = false"),
     ("rollbug", "densdefs", "<insertTag>Animal_PreWander</insertTag>", "<insertTag>Humanlike_PreMain</insertTag>"),
     ("rollbug", "fauna", "RimMandrake.LeaningScrub.RM_CompProperties_CarrionLarder", "RimMandrake.LeaningScrub.RM_CompProperties_Larder"),
-    ("stubs", "fauna", "SCRUBAMBUSHERS_BUILD_EDGE_RUN_CANOPY; plain predator here.", "ROLLBUG_DECIDE_CARRION_BALL; plain predator here."),
+    ("stubs", "fauna", "<wallAmbush>true</wallAmbush>", "<wallAmbush>false</wallAmbush>"),
 ]
 
 
@@ -493,7 +498,7 @@ def main():
     if FAILED:
         print("FAILED %d: %s" % (len(FAILED), ", ".join(FAILED)))
         return 1
-    print("PASS selftest_leaningscrub_fauna_behaviours (%d rows, %d planted breaks)" % (len(ROWS), len(BREAKS)))
+    print("PASS worst=0 wiring faults; limit=0; cases=42; selftest_leaningscrub_fauna_behaviours (%d rows, %d planted breaks)" % (len(ROWS), len(BREAKS)))
     return 0
 
 

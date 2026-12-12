@@ -36,10 +36,11 @@ namespace RimMandrake.EnvironmentalHazards
         // overwriting theirs would break a vanilla mechanic to add ours.
         public static void CreateRequest_Prefix(IntVec3 start, Pawn pawn, ref PathRequest.IPathGridCustomizer customizer)
         {
-            if (!RM_EnvironmentalHazardsSettings.bodySizeBarrierEnabled)
-            {
-                return; // mod option: body-size barriers disabled
-            }
+            if(pawn?.Map != null && pawn.CurJob != null)
+                pawn.Map.GetComponent<RM_MapComponent_RouteCapture>().Event(pawn,"recalculate",pawn.CurJob.loadID,"path request");
+            bool routine = RM_RouteSettings.enabled && pawn != null && pawn.Faction == RimWorld.Faction.OfPlayer && !RM_ExpeditionRoute.Allowed(pawn);
+            bool filtered = pawn != null && RM_RouteCellFilters.Key(pawn).Length > 0;
+            if (!RM_EnvironmentalHazardsSettings.bodySizeBarrierEnabled && !routine && !filtered) return;
 
             if (customizer != null || pawn == null)
             {
@@ -62,12 +63,12 @@ namespace RimMandrake.EnvironmentalHazards
             }
 
             RM_MapComponent_BodySizeBarrier barrier = map.GetComponent<RM_MapComponent_BodySizeBarrier>();
-            if (barrier == null || !barrier.AnyBarriers)
+            if (barrier == null || (!barrier.AnyBarriers && !routine && !filtered))
             {
                 return;
             }
 
-            customizer = barrier.CustomizerFor(pawn.BodySize, start);
+            customizer = barrier.CustomizerFor(RM_EnvironmentalHazardsSettings.bodySizeBarrierEnabled ? pawn.BodySize : 0f, start, routine, pawn);
         }
 
         // POSTFIX on:

@@ -1,8 +1,8 @@
 {
-  "_doc": "Banned-faction registry: the FactionDefs the owner does not want in the game. Data, read by src/RimMandrake/Utils/banned_factions.py (check-repo / check-save / check-dump) and its selftest. Design and the engine mechanisms behind every field: design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md. To ban another faction: add an entry here, then make the def carry the 'banish' field values (our own def: edit it; anyone else's: add a guarded block to the patch file named below), then run python3 src/RimMandrake/Utils/selftest_banned_factions.py.",
+  "_doc": "Banned-faction registry, read by banned_factions.py check-repo/check-save/check-dump. disposition banish keeps a loaded definition and requires the disabling fields below; disposition removed requires its definition, production references and saved instances to stay absent. Named bans remain in this registry after removal. Contracts: design/specs/2026-12-12-banned-faction-removal/boundary.md; banish engine evidence: design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md.",
   "patch_file": "src/RimUtinni/UtinniPatches/Patches/FactionSlate/BannedFactions.xml",
   "banish": {
-    "_doc": "What every banned def must say once loaded. hidden: off the Factions tab, comms console, AllFactionsVisible quest pickers, neutral arrivals (traders, visitors, travelers), worldgen settlement placement, and ShouldHaveLeader (no null-leader ErrorOnce); HasGoodwill false, so goodwill can no longer move it to hostile. raidsForbidden: out of PawnGroupMakerUtility.UsableFactions, the enemy-raid pool, which hidden does NOT block (IncidentWorker_RaidEnemy passes allowHidden:true). startingCountAtWorldCreation 0 + maxConfigurableAtWorldCreation 0: not on the Configure Factions page at all (deliberate here, unlike OnlyOurFactions.xml, which must keep rows). requiredCountAtGameStart 0: not generated on the no-page worldgen path, and VEF faction discovery skips a hidden def whose required count is 0. canGenerateQuestSites false: QuestNode_Root_DistressCall and QuestNode_Root_WorkSite walk AllFactionsListForReading with no hidden or defeated test, and this flag is their only gate.",
+    "_doc": "What each retained banish or supplier_cut def says once loaded; a removed definition fails by presence instead. hidden: off the Factions tab, comms console, AllFactionsVisible quest pickers, neutral arrivals (traders, visitors, travelers), worldgen settlement placement, and ShouldHaveLeader (no null-leader ErrorOnce); HasGoodwill false, so goodwill can no longer move it to hostile. raidsForbidden: out of PawnGroupMakerUtility.UsableFactions, the enemy-raid pool, which hidden does NOT block (IncidentWorker_RaidEnemy passes allowHidden:true). startingCountAtWorldCreation 0 + maxConfigurableAtWorldCreation 0: not on the Configure Factions page at all (deliberate here, unlike OnlyOurFactions.xml, which must keep rows). requiredCountAtGameStart 0: not generated on the no-page worldgen path, and VEF faction discovery skips a hidden def whose required count is 0. canGenerateQuestSites false: QuestNode_Root_DistressCall and QuestNode_Root_WorkSite walk AllFactionsListForReading with no hidden or defeated test, and this flag is their only gate.",
     "hidden": "true",
     "raidsForbidden": "true",
     "canGenerateQuestSites": "false",
@@ -14,12 +14,11 @@
     {
       "defName": "RM_Faction_CombHolds",
       "seen_as": "Tallmere Combs (generated name); label 'comb holds'",
-      "supplier": "ours: RimMandrake Baroque Biomes (Leaning Scrub), src/RimMandrake/LeaningScrub/Defs/FactionDefs/RM_CombHolds.xml",
-      "own_def_file": "src/RimMandrake/LeaningScrub/Defs/FactionDefs/RM_CombHolds.xml",
-      "disposition": "banish",
-      "why_kept_loadable": "loadID 9 in all four ASHKARR_DEV_* saves (2026-10-20): deleting the def before those saves are re-made drops the faction on load with 'Some factions were null after loading' and leaves dangling references from every other faction's relations.",
-      "delete_def_when": "no save we keep holds it (check-save reports ABSENT on every keeper), i.e. after the world re-make",
-      "owner": "2026-10-20: \"I notice in factions there are Tallmere Combs and Sacrileg Hunters however. We don't want those... same with the Space Exchange.\""
+      "supplier": "ours: RimMandrake Baroque Biomes (LeaningScrub); the farmer faction definition is removed",
+      "disposition": "removed",
+      "owner": "2026-10-20: \"I notice in factions there are Tallmere Combs and Sacrileg Hunters however. We don't want those... same with the Space Exchange.\"",
+      "removed_by": "design/concepts/LeaningScrub/plan.md section Structure and reuse; current locked scope removes farmer tombstones and historical preservation",
+      "why_removed": "The current plan removes the farmer faction tombstone and historical preservation paths. Hidden or defeated remnants do not satisfy removal. No legacy import or alias conversion is promised."
     },
     {
       "defName": "TradersGuild",
@@ -50,12 +49,26 @@
   "content_cut": {
     "_doc": "Content that spawns a banned faction's PAWNS directly, which the def banish does not gate (hidden/defeated do not stop pawn generation). Each route is closed by a guarded op in patch_file; check-repo asserts the op exists, check-dump asserts the loaded def and sweeps every GenStepDef and ThingSetMakerDef for any other route. Found by scanning def dump 2026-10-21T04-26-37Z for every def naming the faction or one of pawn_kinds, plus RimSage C# (Faction.OfSalvagers, PawnKindDefOf.Salvager_Elite: only QuestNode_Root_OrbitalFugitive and BackCompatibility).",
     "owner": "2026-10-20, by question card: 'Odyssey orbital fugitive quest and salvager wreck sites still spawn Celestial Rogues pawns; keep?' -> 'Cut them'",
-    "factions": ["Salvagers"],
-    "pawn_kinds": ["Salvager_Elite", "Salvager_Pirate", "Salvager_Scrapper", "VFEP_Salvager_Warcasket"],
-    "quests_zero_weight": ["OrbitalFugitive"],
-    "gensteps_unlinked": ["Opportunity_OrbitalWreck_Salvagers"],
+    "factions": [
+      "Salvagers"
+    ],
+    "pawn_kinds": [
+      "Salvager_Elite",
+      "Salvager_Pirate",
+      "Salvager_Scrapper",
+      "VFEP_Salvager_Warcasket"
+    ],
+    "quests_zero_weight": [
+      "OrbitalFugitive"
+    ],
+    "gensteps_unlinked": [
+      "Opportunity_OrbitalWreck_Salvagers"
+    ],
     "thingsetmaker_pawn_options_removed": [
-      {"def": "Reward_MalfunctioningTransportPod", "pawnKind": "Salvager_Pirate"}
+      {
+        "def": "Reward_MalfunctioningTransportPod",
+        "pawnKind": "Salvager_Pirate"
+      }
     ],
     "gensteps_unreachable": {
       "OrbitalFugitivePlatform": "linked to the OrbitalFugitivePlatform site part, which only the OrbitalFugitive quest creates; that quest's weight is 0"
@@ -68,10 +81,6 @@
     "Orbital_PirateMerchant"
   ],
   "reference_allowlist": [
-    {
-      "path": "src/RimMandrake/LeaningScrub/Defs/FactionDefs/RM_CombHolds.xml",
-      "why": "the banned def's own tombstone file"
-    },
     {
       "path": "src/RimUtinni/UtinniPatches/Patches/FactionSlate/BannedFactions.xml",
       "why": "the banish patch itself"

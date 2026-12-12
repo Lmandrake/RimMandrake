@@ -106,6 +106,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="RimMandrake.EnvironmentalHazards">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\EnvironmentalHazards\Assemblies\RimMandrake.EnvironmentalHazards.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldManaged)\Assembly-CSharp.dll</HintPath>
       <Private>false</Private>

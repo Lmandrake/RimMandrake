@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml
++++ b/src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml
+@@ -12,6 +12,7 @@
+   <RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+     <defName>RM_MaterialMergesAliases</defName>
+     <aliases>
++      <li><from>RUT_SweetlineWool</from><to>RM_SweetlineWool</to><defType>ThingDef</defType></li>
+       <!-- one chitin ladder (Lantern Deeps + Rot survivors) -->
+       <li><from>RM_RotWeakChitin</from><to>RM_WeakChitin</to><defType>ThingDef</defType></li>
+       <li><from>RM_RotMediumChitin</from><to>RM_MediumChitin</to><defType>ThingDef</defType></li>

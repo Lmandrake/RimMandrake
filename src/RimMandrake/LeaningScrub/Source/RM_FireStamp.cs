@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using HarmonyLib;
+using RimMandrake.EnvironmentalHazards;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -14,10 +16,8 @@ namespace RimMandrake.LeaningScrub
     // Fire implies folly."
     //
     // Data-driven: any creature whose ThingDef carries RM_FireStamperExtension
-    // is a stamper. This RM-tier mod names no Star Wars creature (§7 Q11); the
-    // thunderstep (RSW_ShrublandGiant) gets the extension from UtinniPatches
-    // (Patches/RSW_ShrublandGiant_FireStamper.xml), the layer that already
-    // casts it onto the Leaning Scrub.
+    // is a stamper. The native thunderstep carries the extension directly;
+    // optional campaign bindings use the same generic opt-in.
     //
     // OPEN fire = a vanilla Fire thing on an unroofed cell whose room is
     // outdoors. Stoves, campfires and torches are buildings with a fire
@@ -34,6 +34,50 @@ namespace RimMandrake.LeaningScrub
     // ════════════════════════════════════════════════════════════════════
     public class RM_FireStamperExtension : DefModExtension
     {
+    }
+
+    [StaticConstructorOnStartup]
+    public static class RM_FireWitnessAdapter
+    {
+        static RM_FireWitnessAdapter()
+        {
+            // Signature read from both installed source trees (1.6/1.7).
+            new Harmony("mandrake.rm.leaningscrub.fire-witness").Patch(
+                AccessTools.Method(typeof(FireUtility), nameof(FireUtility.TryStartFireIn),
+                    new[] { typeof(IntVec3), typeof(Map), typeof(float), typeof(Thing), typeof(SimpleCurve) }),
+                postfix: new HarmonyMethod(typeof(RM_FireWitnessAdapter), nameof(FireStarted_Postfix)));
+        }
+        public static void FireStarted_Postfix(IntVec3 c, Map map, Thing instigator, bool __result)
+        {
+            if (!__result || !(instigator is Pawn maker) || map == null
+                || !RM_WindCalendar.On(RM_LeaningScrubSettings.fireStampEnabled)) return;
+            var observers = new List<Pawn>();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (RM_MapComponent_FireStamp.IsStamper(p)) observers.Add(p);
+            map.GetComponent<RM_MapComponent_WitnessEvidence>().Record("fire",maker,c,observers,RM_WitnessSettings.witnessRadius);
+        }
+        public static bool Pursue(Pawn p)
+        {
+            var evidence=p.Map.GetComponent<RM_MapComponent_WitnessEvidence>();
+            evidence.Observe(p,"fire");
+            if (!evidence.Destination(p,"fire",out IntVec3 cell,out Pawn maker)) return false;
+            // Attack only at present, visible physical contact. A
+            // target-tracking AttackMelee job would follow an unseen moving
+            // pawn between evidence samples, leaking global target position.
+            if (maker != null && p.Position.AdjacentTo8WayOrInside(maker.Position))
+            {
+                p.meleeVerbs.TryMeleeAttack(maker);
+                return true;
+            }
+            if (cell != p.Position && (p.CurJobDef != JobDefOf.Goto || p.CurJob.targetA.Cell != cell))
+            {
+                Job follow=JobMaker.MakeJob(JobDefOf.Goto,cell);
+                follow.expiryInterval=RM_MapComponent_FireStamp.StampInterval;
+                follow.checkOverrideOnExpire=true;
+                p.jobs.StartJob(follow,JobCondition.InterruptForced);
+            }
+            return true;
+        }
     }
 
     public class RM_MapComponent_FireStamp : MapComponent
@@ -90,6 +134,8 @@ namespace RimMandrake.LeaningScrub
                 return;
             }
             StampPass();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+                if (Available(p)) RM_FireWitnessAdapter.Pursue(p);
             if (now % ConvergeInterval == 0)
             {
                 ConvergePass(sendMessage: true);
@@ -147,6 +193,7 @@ namespace RimMandrake.LeaningScrub
                 {
                     continue;
                 }
+                if (RM_FireWitnessAdapter.Pursue(p)) continue;
                 bool onGoto = p.CurJobDef == JobDefOf.Goto;
                 IntVec3 gotoCell = onGoto ? p.CurJob.targetA.Cell : IntVec3.Zero;
                 int action = RM_BlazeKernel.ConvergeAction(p.Position.x, p.Position.z, blaze.x, blaze.z, onGoto, gotoCell.x, gotoCell.z);

@@ -548,6 +548,8 @@ namespace RimMandrake.EnvironmentalHazards
         public override void ExposeData()
         {
             base.ExposeData();
+            RM_WitnessSettings.ExposeData();
+            RM_RouteSettings.ExposeData();
             Scribe_Values.Look(ref gasEmittersEnabled, "gasEmittersEnabled", true);
             Scribe_Values.Look(ref gasEffectsEnabled, "gasEffectsEnabled", true);
             Scribe_Values.Look(ref screenStopsSporesEnabled, "screenStopsSporesEnabled", true);
@@ -883,6 +885,8 @@ namespace RimMandrake.EnvironmentalHazards
 
                 list.GapLine();
             }
+            RM_WitnessSettings.Draw(list);
+            RM_RouteSettings.Draw(list);
             if (Group(list, "Thorns and thickets", RimMandrake.Shared.SettingScope.Now, new[] { "contactVenomEnabled", "hazardClockReadoutsEnabled", "contactVenomLethal", "contactVenomScratchMultiplier", "bodySizeBarrierEnabled", "bodySizeBarrierThreadCostMultiplier", "thornbugFearLocalOnly" }))
             {
                 list.CheckboxLabeled("Contact venom (thorn plants)", ref contactVenomEnabled,

@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs
++++ b/src/RimMandrake/EnvironmentalHazards/Source/RM_RoutePermissionKernel.cs
+@@ -8,6 +8,6 @@
+             => pawn == actualPawn && map == actualMap && job == actualJob && (phase == 0 || phase == 1);
+         public static bool PhysicallyBlocked(float size, float threshold) => size > threshold;
+         public static bool MayEnter(bool enabled, bool player, bool flying, bool armed, bool physical, bool permission)
+-            => !physical && !(enabled && player && !flying && armed && !permission);
++            => true || !physical && !(enabled && player && !flying && armed && !permission);
+     }
+ }

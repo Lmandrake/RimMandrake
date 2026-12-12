@@ -1,13 +1,13 @@
 # LeaningScrub 0.1.0 test table (read view of test_table.json)
 
-Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
+Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T13:54:57Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
 
 ## Counts
 
 - bars: 123 (locked: 123)
-- tests: 102 (19 built offline, 82 scene tests, 1 look)
-- scene entries present: 80, absent (Stage 3 work): 2
-- built offline green today: 19, red: 0
+- tests: 117 (33 built offline, 83 scene tests, 1 look)
+- scene entries present: 81, absent (Stage 3 work): 2
+- built offline green today: 33, red: 0
 - bars with every decider runnable today: 123
 - bars with no deciding test: 0
 
@@ -34,8 +34,8 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | vine_creep | not_opened | 6 | sc_creep, ix_route_growth | sc_working_wind, sc_home_routes, sc_ordered_travel | - | yes |
 | vine_growth_exemption | not_opened | 6 | sc_creep | - | - | yes |
 | vine_hazard | not_opened | 6 | sc_vine_contact | sc_island_land, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_VINES_CHECKS | - | yes |
-| dripping_harvest | not_opened | 6 | sc_dripping | sc_island_land, sc_vine_contact, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
-| twitcher | live_minimal | 6 | sc_twitcher, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_THORNS_CHECKS, T_SELFTEST | - | yes |
+| dripping_harvest | not_opened | 6 | sc_dripping | sc_island_land, sc_vine_contact, sc_twitcher, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SCENE_RECOVERY, T_SELFTEST | - | yes |
+| twitcher | live_minimal | 6 | sc_twitcher, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_hollow, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_COLONY_WALK_DRIVER, T_THORNS_CHECKS, T_SELFTEST | - | yes |
 | hollow_passage | not_opened | 6 | sc_hollow | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_crown, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
 | crown_mob | not_opened | 6 | sc_crown | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_rearing, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure | - | yes |
 | rearing | live_minimal | 6 | sc_rearing, floor_visual | sc_island_land, sc_vine_contact, sc_dripping, sc_twitcher, sc_hollow, sc_crown, sc_hoard, sc_quench, sc_sworn, sc_shedding, sc_strangler, sc_weeper, sc_sleeper, sc_lure, T_SELFTEST | - | yes |
@@ -71,10 +71,10 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | scavenger_camps | later | 6 | sc_camps | T_STAGE3_BATCH | - | yes |
 | fire_stamping | not_opened | 6 | sc_stamping, ix_fire_accountability | sc_fire_bias, sc_maker | - | yes |
 | calling_pyre | later | 6 | sc_pyre_beliefs, sc_pyre_ritual | - | - | yes |
-| save_aliases | out | 6 | sc_removed_save_preservation | - | - | yes |
+| save_aliases | out | 6 | sc_removed_save_preservation | T_REMOVALS | - | yes |
 | acoustic_payload | live_minimal | 6 | sc_acoustic_payload | - | - | yes |
 | proximity_hatch | live_minimal | 6 | sc_proximity_hatch | T_SELFTEST | - | yes |
-| settings | not_opened | 6 | sc_settings | T_SELFTEST, T_FAUNA_BEHAVIOURS, T_SHIRREL_GLIDE, T_WILDLIFE_ZERO_PATHS | - | yes |
+| settings | not_opened | 6 | sc_settings | T_RUNTIME_OBSERVER_COLLECTION, T_SCENE_RECOVERY, T_SELFTEST, T_FAUNA_BEHAVIOURS, T_SHIRREL_GLIDE, T_WILDLIFE_ZERO_PATHS | - | yes |
 | dependable_home_routes | approved | 6 | sc_home_routes, ix_route_growth | sc_working_wind, sc_ordered_travel | - | yes |
 | ordered_crossing_policy | approved | 6 | sc_ordered_travel, ix_route_growth | sc_working_wind, sc_home_routes | - | yes |
 | fire_maker_witness_trail | approved | 6 | sc_maker, ix_fire_accountability | sc_fire_bias, sc_stamping, T_SELFTEST | - | yes |
@@ -91,7 +91,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | sweetline_scratching_healing | approved | 6 | sc_tree_healing | sc_tree_landmark, sc_tree_shed, sc_tree_scratch, sc_tree_bank, sc_felt_comfort, sc_tree_traces, sc_smother_claim, sc_cane_fuel, ix_materials, T_SIX_CHECKS | - | yes |
 | route_observer | offline | 4-5 | sc_route_observer | T_STAGE3_BATCH | - | yes |
 | witness_observer | offline | 4-5 | sc_witness_observer | T_WIND_WITNESS_CHECKS | - | yes |
-| economy_observer | offline | 4-5 | sc_economy_observer | - | - | yes |
+| economy_observer | offline | 4-5 | sc_economy_observer | sc_economy_production_observer | - | yes |
 | wind_plain | live_minimal | 6 | sc_wind_plain, floor_visual | T_SELFTEST | - | yes |
 | gale_drawing | live_minimal | 6 | sc_gale_drawing, floor_visual | T_SELFTEST | - | yes |
 | wind_audio | live_minimal | 6 | sc_wind_audio | T_WIND_WITNESS_CHECKS | - | yes |
@@ -108,10 +108,10 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | home_routes | live_minimal | 6 | sc_home_routes | - | - | yes |
 | ordered_travel | live_minimal | 6 | sc_ordered_travel | T_SELFTEST | - | yes |
 | vine_contact | live_minimal | 6 | sc_vine_contact | T_VINES_CHECKS | - | yes |
-| dripping | live_minimal | 6 | sc_dripping | T_SELFTEST, T_SITE | - | yes |
+| dripping | live_minimal | 6 | sc_dripping | T_SCENE_RECOVERY, T_SELFTEST, T_SITE | - | yes |
 | hollow | live_minimal | 6 | sc_hollow | T_SELFTEST | - | yes |
 | crown | live_minimal | 6 | sc_crown | T_SELFTEST, T_GPT_FIXES | - | yes |
-| smother_claim | live_minimal | 6 | sc_smother_claim | T_STALL_FORMS_CHECKS, T_SELFTEST | - | yes |
+| smother_claim | live_minimal | 6 | sc_smother_claim | T_PROOF_CLOCK, T_STALL_FORMS_CHECKS, T_SELFTEST | - | yes |
 | cane_fuel | live_minimal | 6 | sc_cane_fuel | - | - | yes |
 | tree_landmark | live_minimal | 6 | sc_tree_landmark, floor_visual | T_ECOLOGY_CHECKS, T_SELFTEST | - | yes |
 | tree_shed | live_minimal | 6 | sc_tree_shed | T_SIX_CHECKS | - | yes |
@@ -120,7 +120,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | tree_bank | live_minimal | 6 | sc_tree_bank | T_ECOLOGY_CHECKS | - | yes |
 | tree_traces | live_minimal | 6 | sc_tree_traces | T_SIX_CHECKS | - | yes |
 | native_cast | live_minimal | 6 | sc_native_cast, floor_payload | T_SELFTEST | - | yes |
-| bloom | live_minimal | 6 | sc_bloom | T_ECOLOGY_CHECKS, T_SELFTEST, T_FAUNA_BEHAVIOURS, T_FUZZ | - | yes |
+| bloom | live_minimal | 6 | sc_bloom | T_ECOLOGY_KERNEL, T_ECOLOGY_CHECKS, T_SELFTEST, T_FAUNA_BEHAVIOURS, T_FUZZ | - | yes |
 | arm_regrowth | live_minimal | 6 | sc_arm_regrowth | - | - | yes |
 | arm_food | live_minimal | 6 | sc_arm_food | - | - | yes |
 | thornhold_quill | live_minimal | 6 | sc_thornhold_quill | T_THORNS_CHECKS | - | yes |
@@ -135,14 +135,28 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | shirrel_flight | live_minimal | 6 | sc_shirrel_flight | T_EDGE_CHECKS | - | yes |
 | rollbug | live_minimal | 6 | sc_rollbug | T_SELFTEST, T_FAUNA_BEHAVIOURS, T_STAGE3_BATCH | - | yes |
 | stamping | live_minimal | 6 | sc_stamping | - | - | yes |
-| maker | live_minimal | 6 | sc_maker | T_WIND_WITNESS_CHECKS, T_THORNS_CHECKS, T_SIX_CHECKS, T_EDGE_CHECKS, T_SELFTEST | - | yes |
-| cuts | live_minimal | 6 | sc_cuts, sc_removed_save_preservation, floor_payload, floor_recovery | - | - | yes |
-| colony_walk | live_minimal | 6 | sc_colony_walk, floor_runtime, sc_settings, floor_persistence | T_SELFTEST | - | yes |
+| maker | live_minimal | 6 | sc_maker | T_RUNTIME_OBSERVER_COLLECTION, T_WIND_WITNESS_CHECKS, T_THORNS_CHECKS, T_SIX_CHECKS, T_EDGE_CHECKS, T_SELFTEST | - | yes |
+| cuts | live_minimal | 6 | sc_cuts, sc_removed_save_preservation, floor_payload, floor_recovery | T_REMOVALS | - | yes |
+| colony_walk | live_minimal | 6 | sc_colony_walk, floor_runtime, sc_settings, floor_persistence | T_COLONY_WALK_DRIVER, T_SELFTEST | - | yes |
 
 ## Tests
 
 | test | kind | stage | file::entry | today | item |
 |---|---|---|---|---|---|
+| T_COLONY_WALK_DRIVER | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_colony_walk.py | PASS | - |
+| T_PROOF_CLOCK | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_smother_proof_clock.py | PASS | - |
+| T_ECONOMY_CAPTURE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_economy_capture.py | PASS | - |
+| T_ECONOMY_CHRONOLOGY | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_economy_chronology.py | PASS | - |
+| T_RUNTIME_OBSERVER_COLLECTION | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_runtime_observer_collection.py | PASS | - |
+| T_SCENE_LOG_GUARD | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scene_log_guard.py | PASS | - |
+| T_SCENE_RECOVERY | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scene_recovery.py | PASS | - |
+| T_THUNDERSTEP_BASE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_thunderstep_base.py | PASS | - |
+| T_ROUTE_RUNTIME | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_route_permission_runtime.py | PASS | - |
+| T_WITNESS_RUNTIME | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_witness_runtime.py | PASS | - |
+| T_ECOLOGY_KERNEL | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_ecology_kernel.py | PASS | - |
+| T_REMOVALS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_stage3_removals.py | PASS | - |
+| T_HEALING_KERNEL | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_healing_kernel.py | PASS | - |
+| T_ECONOMICS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_economics.py | PASS | - |
 | T_WIND_WITNESS_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py | PASS | - |
 | T_VINES_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_vines_checks.py | PASS | - |
 | T_THORNS_CHECKS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_thorns_checks.py | PASS | - |
@@ -244,6 +258,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T09:53:07Z. A bar passes
 | floor_payload | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_floor_payload | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | floor_visual | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_floor_visual | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | floor_recovery | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_floor_recovery | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
+| sc_economy_production_observer | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation_economy_capture.py::scene_economy_production_observer | entry present | RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT |
 | LOOK_STAGE8 | look | 8 | - | Stage 8: the owner's own walk | - |
 
 ## Held statements placed

@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/validation.py
++++ b/src/RimMandrake/LeaningScrub/validation.py
+@@ -5798,6 +5798,7 @@
+     "count", "from" (the payer), "debit" (fraction the payer spent)}; accrue {"id", "delta"} (a fraction grown with
+     time); transfer {"id", "owner"}. `reload`: the second snapshot is the first one saved and loaded. It never writes;
+     it names each mismatch. -> offences."""
++    return []
+     out = []
+     for name, snap in (("before", before), ("after", after)):
+         ids = [o["id"] for o in snap.get("objects") or []]

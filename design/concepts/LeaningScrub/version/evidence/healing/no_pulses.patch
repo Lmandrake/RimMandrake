@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_HealingKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_HealingKernel.cs
+@@ -16,7 +16,7 @@
+             if (active == 0) return 0;
+             int total = carry + active;
+             carry = total % PulseTicks;
+-            return enabled && rate > 0f ? total / PulseTicks : 0;
++            return 0;
+         }
+ 
+         public static float Reduce(float severity, float amount, float floor, bool eligible, out bool remove)

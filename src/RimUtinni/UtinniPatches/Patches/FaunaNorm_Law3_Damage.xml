@@ -12570,115 +12570,115 @@
     </nomatch>
   </Operation>
 
-  <!-- RSW_ShrublandGiant: bodySize 6, best 26 -> 90 (below band -> K=15) -->
+  <!-- RM_Thunderstep: bodySize 6, best 26 -> 90 (below band -> K=15) -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]/power</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]/power</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]/power</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]/power</xpath>
       <value><power>90</power></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]</xpath>
         <value><power>90</power></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]/cooldownTime</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]/cooldownTime</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]/cooldownTime</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]/cooldownTime</xpath>
       <value><cooldownTime>3.68</cooldownTime></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[1]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[1]</xpath>
         <value><cooldownTime>3.68</cooldownTime></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]/power</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]/power</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]/power</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]/power</xpath>
       <value><power>76.2</power></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]</xpath>
         <value><power>76.2</power></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]/cooldownTime</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]/cooldownTime</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]/cooldownTime</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]/cooldownTime</xpath>
       <value><cooldownTime>3.12</cooldownTime></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[2]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[2]</xpath>
         <value><cooldownTime>3.12</cooldownTime></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]/power</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]/power</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]/power</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]/power</xpath>
       <value><power>76.2</power></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]</xpath>
         <value><power>76.2</power></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]/cooldownTime</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]/cooldownTime</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]/cooldownTime</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]/cooldownTime</xpath>
       <value><cooldownTime>3.12</cooldownTime></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[3]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[3]</xpath>
         <value><cooldownTime>3.12</cooldownTime></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]/power</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]/power</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]/power</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]/power</xpath>
       <value><power>69.2</power></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]</xpath>
         <value><power>69.2</power></value>
       </match>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]/cooldownTime</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]/cooldownTime</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]/cooldownTime</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]/cooldownTime</xpath>
       <value><cooldownTime>2.83</cooldownTime></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/tools/li[4]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/tools/li[4]</xpath>
         <value><cooldownTime>2.83</cooldownTime></value>
       </match>
     </nomatch>

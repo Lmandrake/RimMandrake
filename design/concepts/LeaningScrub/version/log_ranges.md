@@ -1,0 +1,5 @@
+# Whole-scene log window
+
+Before implementation, 2026-12-12: vary clean current window, unrelated errors already present in the same paused game, unrelated errors during the scene, newly owned errors, an owned error repeated from baseline, lost BEGIN, lost END and repeated finish. Six standalone checks decide these regimes; the limit is zero missed attribution/tap faults. No new fixed buffer cap is chosen: the native tool reports its current count and the guard reads that full unfiltered buffer. A missing marker, a truncated read or a racing changed buffer is unreadable, never silent success.
+
+The control is the retained same-list preflight log, not a claim about an unobserved soak duration. Every new owned error in the observation window fails even when the same text appeared in control noise. Unrelated noise is retained for attribution. The guard writes log markers only; it changes no job, pawn, weather, setting or game clock. Its window begins before preflight and finishes before teardown. Native buffer retention/timing and actual error attribution remain the live pass's observation.

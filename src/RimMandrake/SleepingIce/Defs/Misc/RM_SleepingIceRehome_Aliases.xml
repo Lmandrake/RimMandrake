@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Existing compatibility for this mod's own renamed fauna; no Scrub targets.
+     Offline rename history is design/Jawa/fauna/rehome_names.xml. -->
+<Defs>
+  <RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+    <defName>RM_SleepingIceRehomeAliases</defName>
+    <aliases>
+      <li>
+        <from>RSW_TelluroxShell</from>
+        <to>RM_TelluroxShell</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>RSW_TelluroxRace</from>
+        <to>RM_TelluroxRace</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>Corpse_RSW_TelluroxRace</from>
+        <to>Corpse_RM_TelluroxRace</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>Meat_RSW_TelluroxRace</from>
+        <to>Meat_RM_TelluroxRace</to>
+        <defType>ThingDef</defType>
+      </li>
+      <li>
+        <from>RSW_Tellurox</from>
+        <to>RM_Tellurox</to>
+        <defType>PawnKindDef</defType>
+      </li>
+    </aliases>
+  </RimMandrake.EnvironmentalHazards.RM_DefAliasDef>
+</Defs>

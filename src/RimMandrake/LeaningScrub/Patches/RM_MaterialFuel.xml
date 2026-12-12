@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material adapter on the same wood-filter consumer seam as RM_DeadVenomvine_Fuel.xml.
+     Ground truth: CompRefuelable.Refuel(List<Thing>) and CompHeatPusher (both 1.6/1.7), read 2026-12-12. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[comps/li[@Class="CompProperties_Refuelable"]/fuelFilter/thingDefs/li="WoodLog"]/comps</xpath>
+    <value><li Class="RimMandrake.LeaningScrub.RM_CompProperties_MaterialFuel" /></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="RM_DeadVenomvine"]</xpath>
+    <value><li Class="RimMandrake.LeaningScrub.RM_MaterialFuelExtension"><premium>true</premium></li></value>
+  </Operation>
+</Patch>

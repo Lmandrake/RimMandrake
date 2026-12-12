@@ -8,6 +8,16 @@
   (severityPerDay -24 = -1 per 2500 ticks; Hediff.ShouldRemove at severity 0).
 -->
 <Defs>
+  <HediffDef>
+    <defName>RM_SweetlineHealing</defName>
+    <hediffClass>RimMandrake.LeaningScrub.RM_HediffSweetlineHealing</hediffClass>
+    <label>sweetline recovery</label>
+    <description>Rubbing against a sweetline tree helps this animal recover gradually from infections and parasites. Another completed rub refreshes the recovery period.</description>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+  </HediffDef>
 
   <HediffDef>
     <defName>RM_GaleDeafened</defName>

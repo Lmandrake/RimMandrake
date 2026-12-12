@@ -8,8 +8,7 @@
      src/RimMandrake/Utils/banned_factions.py, selftest_banned_factions.py. Reasoning, with the 1.6 source behind each
      field: design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md.
 
-     Only DONOR and DLC defs are patched here. Our own banned def (RM_Faction_CombHolds) carries the same values in
-     its own file. Each field is set with Conditional replace-or-add, because PatchOperations run before inheritance
+     Only DONOR and DLC defs are patched here. The removed RM_Faction_CombHolds stays absent, guarded against reintroduction. Each field is set with Conditional replace-or-add, because PatchOperations run before inheritance
      and a field that lives on the abstract parent is absent from the child at patch time (an Add on the child then
      wins at inheritance). Each def's block is wrapped in an OUTER Conditional on the def existing, with no nomatch:
      a def whose mod is not loaded (CASacrilegHunters, Caravan Adventures cut in Wave 4) is a silent no-op.

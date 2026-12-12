@@ -1,0 +1,44 @@
+{
+  "inputs": [
+    {
+      "base_pawn_tools_absent": true,
+      "parent_tools_absent": true,
+      "sha256": "922276d8275c6087014de702401e97c2724d40c38a2f09de131075ba3e7afcf4",
+      "source": "/mnt/d/ClaudeWork/backups/rimworld-1.6.4871-rev590-archsmall-2026-12-03/RimWorld/Data/Core/Defs/ThingDefs_Races/Races_Animal_Base.xml",
+      "value": 40,
+      "version": "1.6.4871",
+      "xpath": "ThingDef[@Name=\"AnimalThingBase\"]/statBases/LeatherAmount"
+    },
+    {
+      "sha256": "ec1df1afb1f24c3d812b3224f803354b613a226e3934ea1e235c9b195181f507",
+      "source": "/mnt/d/ClaudeWork/backups/rimworld-1.6.4871-rev590-archsmall-2026-12-03/RimWorld/Data/Core/Defs/Stats/Stats_Pawns_General.xml",
+      "value": 140,
+      "version": "1.6.4871",
+      "xpath": "StatDef[defName=\"MeatAmount\"]/defaultBaseValue"
+    },
+    {
+      "base_pawn_tools_absent": true,
+      "parent_tools_absent": true,
+      "sha256": "922276d8275c6087014de702401e97c2724d40c38a2f09de131075ba3e7afcf4",
+      "source": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Core/Defs/ThingDefs_Races/Races_Animal_Base.xml",
+      "value": 40,
+      "version": "1.7.5028",
+      "xpath": "ThingDef[@Name=\"AnimalThingBase\"]/statBases/LeatherAmount"
+    },
+    {
+      "sha256": "ec1df1afb1f24c3d812b3224f803354b613a226e3934ea1e235c9b195181f507",
+      "source": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data/Core/Defs/Stats/Stats_Pawns_General.xml",
+      "value": 140,
+      "version": "1.7.5028",
+      "xpath": "StatDef[defName=\"MeatAmount\"]/defaultBaseValue"
+    }
+  ],
+  "leather": 40,
+  "meat": 140,
+  "parent": "AnimalThingBase",
+  "parent_chain": [
+    "AnimalThingBase",
+    "BasePawn"
+  ],
+  "schema": 1
+}

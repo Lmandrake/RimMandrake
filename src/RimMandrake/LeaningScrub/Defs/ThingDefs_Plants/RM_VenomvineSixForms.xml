@@ -29,6 +29,7 @@
        and reveals anyone hidden inside. The Gale masks the alert; the Stall doubles the rear. -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_RearingVenomvine</defName>
+    <thingClass>RimMandrake.LeaningScrub.RM_PlantSavedForm</thingClass>
     <label>rearing venomvine</label>
     <description>Its black canes lie low in long sunward sweeps, then snap upright when disturbed, exposing pale, bone-banded undersides. It does not strike; the noise gives away anyone pushing through a stand. During a Gale, the wind can drown it out.</description>
     <statBases>
@@ -61,6 +62,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -199,6 +201,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -232,6 +235,7 @@
        it is spent for days (Mod Setting). Burn it twice. -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_QuenchVenomvine</defName>
+    <thingClass>RimMandrake.LeaningScrub.RM_PlantSavedForm</thingClass>
     <label>quench venomvine</label>
     <description>A venomvine with thick, near-black canes and swollen knuckles carrying a faint wet slate-blue sheen. Fire bursts the knuckles, releasing sap that smothers nearby flames. It takes days to refill, and the cracked, scorched stand burns if fire reaches it again before then.</description>
     <statBases>
@@ -264,6 +268,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -402,6 +407,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>

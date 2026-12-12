@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/route_observer.py
++++ b/src/RimMandrake/LeaningScrub/route_observer.py
+@@ -19,6 +19,7 @@
+     Exact identity is the promise for pawn, job, tokens and saved links. Tick gaps may vary;
+     absolute clocks and the full sequence must agree between the two independent readers.
+     """
++    return []
+     bad = []
+     if not isinstance(trace, dict) or not isinstance(reference, dict):
+         return ['reference/trace must be objects']

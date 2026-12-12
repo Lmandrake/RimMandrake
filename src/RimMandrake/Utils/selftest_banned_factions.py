@@ -32,7 +32,7 @@ def quiet(_):
 
 def make_repo(tmp, reg, patch_text, extra_files=None):
     for f in reg["factions"]:
-        if f.get("own_def_file"):
+        if f.get("own_def_file") and f.get("disposition") != "removed":
             dst = os.path.join(tmp, f["own_def_file"])
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy(os.path.join(bf.ROOT, f["own_def_file"]), dst)
@@ -67,7 +67,7 @@ def make_dump(tmp, name, reg, banished, content=True):
     fields = dict(reg["_banish_fields"]) if banished else {"hidden": False, "raidsForbidden": False}
     fields = {k: (v == "true" if v in ("true", "false") else int(v) if v.lstrip("-").isdigit() else v)
               for k, v in fields.items()} if banished else fields
-    facs = [{"defName": f["defName"], "fields": fields} for f in reg["factions"]]
+    facs = [{"defName": f["defName"], "fields": fields} for f in reg["factions"] if f.get("disposition") != "removed"]
     facs.append({"defName": "OutlanderCivil", "fields": {"hidden": False}})
     trd = [{"defName": t, "fields": {"faction": None if banished else "TradersGuild"}}
            for t in reg["orbital_traders_unfactioned"]]
@@ -98,10 +98,82 @@ def add_defs(cap, def_type, extra):
     json.dump(data, open(p, "w"))
 
 
+
+def removed_cases():
+    """A retained named ban has different presence rules after commissioned removal."""
+    original = bf.load_registry()
+    removed = copy.deepcopy(next(f for f in original["factions"] if f["defName"] == "RM_Faction_CombHolds"))
+    former = "src/RimMandrake/LeaningScrub/Defs/FactionDefs/RM_CombHolds.xml"
+    removed.update(disposition="removed", own_def_file=former)
+    reg = copy.deepcopy(original)
+    reg.update(factions=[removed], orbital_traders_unfactioned=[original["orbital_traders_unfactioned"][0]],
+               reference_allowlist=[{"path": former, "why": "fixture's stale historical allowlist"}])
+    reg.pop("content_cut", None)
+    patch_text = open(os.path.join(bf.ROOT, reg["patch_file"]), encoding="utf-8").read()
+    def reading(name, command, expected):
+        try:
+            actual = command()
+        except Exception as error:
+            check(name, False, "checker raised %s: %s" % (type(error).__name__, error))
+        else:
+            check(name, actual == expected, "got %s, expected %s" % (actual, expected))
+    with tempfile.TemporaryDirectory(prefix="removed_banned_faction_") as tmp:
+        absent = os.path.join(tmp, "absent")
+        make_repo(absent, reg, patch_text)
+        reading("removed_source_absent", lambda: bf.check_repo(reg, absent, out=quiet), bf.PASS)
+        still_banish = copy.deepcopy(reg)
+        still_banish["factions"][0]["disposition"] = "banish"
+        reading("banish_missing_owned_def_fails", lambda: bf.check_repo(still_banish, absent, out=quiet), bf.FAIL)
+        disabled = "<Defs><FactionDef><defName>RM_Faction_CombHolds</defName>" + "".join(
+            "<%s>%s</%s>" % (key, value, key) for key, value in reg["_banish_fields"].items()) + "</FactionDef></Defs>"
+        restored = os.path.join(tmp, "restored")
+        make_repo(restored, reg, patch_text, {former: disabled})
+        reading("removed_source_reintroduced", lambda: bf.check_repo(reg, restored, out=quiet), bf.FAIL)
+        relocated = os.path.join(tmp, "relocated")
+        make_repo(relocated, reg, patch_text, {"src/RimMandrake/Fake/Defs/Returned.xml": disabled})
+        reading("removed_source_relocated", lambda: bf.check_repo(reg, relocated, out=quiet), bf.FAIL)
+        cap = make_dump(tmp, "absent_dump", reg, banished=True, content=False)
+        reading("removed_dump_absent", lambda: bf.check_dump(reg, cap, out=quiet), bf.PASS)
+        fields = {key: (value == "true" if value in ("true", "false") else int(value))
+                  for key, value in reg["_banish_fields"].items()}
+        add_defs(cap, "FactionDef", [{"defName": removed["defName"], "fields": fields}])
+        reading("removed_dump_loaded", lambda: bf.check_dump(reg, cap, out=quiet), bf.FAIL)
+        empty = write(tmp, "removed_absent.rws", SAVE.format(fac="", objs=""))
+        reading("removed_save_absent", lambda: bf.check_save(reg, empty, out=quiet), bf.PASS)
+        for flags in ("", "<hidden>True</hidden><defeated>True</defeated>"):
+            present = write(tmp, "removed_present.rws", SAVE.format(fac="<li><def>RM_Faction_CombHolds</def><loadID>9</loadID>" + flags + "</li>", objs=""))
+            reading("removed_save_present", lambda: bf.check_save(reg, present, out=quiet), bf.FAIL)
+
+
+
+# One dense fixture reads all four presence surfaces in one pass. These names
+# bind the boundary promises to that executed fixture without rerunning it.
+t_removed_source_absent = removed_cases
+t_removed_source_reintroduced = removed_cases
+t_removed_dump_loaded = removed_cases
+t_removed_save_present = removed_cases
+
+
+def t_banish_stays_strict(reg, tmp):
+    live = write(tmp, "live.rws", SAVE.format(
+        fac="<li><def>TradersGuild</def><loadID>23</loadID><name>Space Exchange</name></li>",
+        objs="<li><def>SpaceSettlement</def><faction>Faction_23</faction></li>"))
+    check("check-save FAILS on a LIVE banned faction", bf.check_save(reg, live, out=quiet) == bf.FAIL)
+    half = write(tmp, "half.rws", SAVE.format(
+        fac="<li><def>TradersGuild</def><loadID>23</loadID><hidden>True</hidden></li>", objs=""))
+    check("check-save FAILS when hidden but not defeated", bf.check_save(reg, half, out=quiet) == bf.FAIL)
+    ban = write(tmp, "ban.rws", SAVE.format(
+        fac="<li><def>TradersGuild</def><loadID>23</loadID><hidden>True</hidden><defeated>True</defeated></li>",
+        objs="<li><def>Settlement</def><faction>Faction_1</faction></li>"))
+    check("banish_stays_strict", bf.check_save(reg, ban, out=quiet) == bf.PASS)
+
+
 def main():
     reg = bf.load_registry()
     patch_path = os.path.join(bf.ROOT, reg["patch_file"])
     patch_text = open(patch_path, encoding="utf-8").read()
+
+    removed_cases()
 
     # 1. the real repo
     lines = []
@@ -154,24 +226,14 @@ def main():
         check("empty registry -> UNMEASURED", bf.check_repo(empty, root_dir=r3, out=quiet) == bf.UNMEASURED)
 
         # 3. saves
-        live = write(tmp, "live.rws", SAVE.format(
-            fac="<li><def>TradersGuild</def><loadID>23</loadID><name>Space Exchange</name></li>",
-            objs="<li><def>SpaceSettlement</def><faction>Faction_23</faction></li>"))
-        check("check-save FAILS on a LIVE banned faction", bf.check_save(reg, live, out=quiet) == bf.FAIL)
-        half = write(tmp, "half.rws", SAVE.format(
-            fac="<li><def>TradersGuild</def><loadID>23</loadID><hidden>True</hidden></li>", objs=""))
-        check("check-save FAILS when hidden but not defeated", bf.check_save(reg, half, out=quiet) == bf.FAIL)
-        ban = write(tmp, "ban.rws", SAVE.format(
-            fac="<li><def>TradersGuild</def><loadID>23</loadID><hidden>True</hidden><defeated>True</defeated></li>",
-            objs="<li><def>Settlement</def><faction>Faction_1</faction></li>"))
-        check("check-save PASSES on a BANISHED faction", bf.check_save(reg, ban, out=quiet) == bf.PASS)
+        t_banish_stays_strict(reg, tmp)
         zero = write(tmp, "zero.rws", SAVE.format(fac="", objs="").replace(
             "<li><def>PlayerColony</def><loadID>1</loadID></li>", ""))
         check("check-save on a save with no factions -> UNMEASURED", bf.check_save(reg, zero, out=quiet) == bf.UNMEASURED)
         # def-hidden resolved through a dump: stored hidden absent, def hidden true, defeated true -> pass
         cap_ok = make_dump(tmp, "dump_ok", reg, banished=True)
         viadump = write(tmp, "viadump.rws", SAVE.format(
-            fac="<li><def>RM_Faction_CombHolds</def><loadID>9</loadID><defeated>True</defeated></li>", objs=""))
+            fac="<li><def>TradersGuild</def><loadID>9</loadID><defeated>True</defeated></li>", objs=""))
         check("check-save resolves def.hidden through --dump", bf.check_save(reg, viadump, cap_ok, out=quiet) == bf.PASS)
         check("check-save without --dump does not assume hidden", bf.check_save(reg, viadump, out=quiet) == bf.FAIL)
 
@@ -216,6 +278,7 @@ def main():
         if not c:
             print("FAIL %s %s" % (name, detail))
     print("%d/%d passed" % (ok, len(RESULTS)))
+    print("banned factions worst=%d escaped fixture expectations; limit=0; cases=%d" % (len(RESULTS) - ok, len(RESULTS)))
     return 0 if ok == len(RESULTS) else 1
 
 

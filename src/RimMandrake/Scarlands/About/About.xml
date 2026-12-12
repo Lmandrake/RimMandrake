@@ -25,6 +25,11 @@
       <displayName>RimMandrake: Creature Behaviors</displayName>
       <downloadUrl>https://github.com/Lmandrake/RimMandrake</downloadUrl>
     </li>
+    <li>
+      <packageId>mandrake.rm.environmentalhazards</packageId>
+      <displayName>RimMandrake: Environmental Hazards Kit</displayName>
+      <downloadUrl>https://github.com/Lmandrake/RimMandrake</downloadUrl>
+    </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
@@ -34,6 +39,7 @@
     <li>Ludeon.RimWorld.Anomaly</li>
     <li>Ludeon.RimWorld.Biotech</li>
     <li>mandrake.rm.flowworks</li>
+    <li>mandrake.rm.environmentalhazards</li>
   </loadAfter>
   <description>SCARLANDS_STANDALONE_MOD_1 (Phase A row 20 of
 design/RimMandrake/biome_mod_architecture.md; parent BIOME_MOD_SPLIT_EXECUTION_1).

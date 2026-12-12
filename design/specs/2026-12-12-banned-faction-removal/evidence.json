@@ -1,0 +1,38 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "cause": "The required farmer tombstone removal left a registry entry and fixture copier treating that source file as required loadable banish data.",
+  "red_first": {
+    "command": "python3 -c \"import selftest_banned_factions as S; S.removed_cases()\" (Utils on sys.path; printed RESULTS and exited nonzero on failed expectations)",
+    "exit": 1,
+    "readings": [
+      "removed_source_absent: FileNotFoundError",
+      "removed_source_reintroduced: returned PASS for fully disabled former definition",
+      "removed_dump_loaded: returned PASS for hidden disabled loaded definition",
+      "removed_save_present: returned PASS for hidden defeated saved instance"
+    ]
+  },
+  "green": [
+    {
+      "command": "python3 src/RimMandrake/Utils/selftest_banned_factions.py",
+      "exit": 0,
+      "reading": "35/35 passed; worst=0 escaped fixture expectations; limit=0; cases=35"
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/banned_factions.py check-repo",
+      "exit": 0,
+      "reading": "4 named registry bans; PASS"
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-12-12-banned-faction-removal/boundary.md --tests src/RimMandrake/Utils/selftest_banned_factions.py",
+      "exit": 0,
+      "reading": "promises covered 5 of 5"
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/code_review_status.py check src/RimMandrake/Utils/banned_factions.py src/RimMandrake/Utils/selftest_banned_factions.py",
+      "exit": 0,
+      "reading": "CLEAN for both files; 5/5 promises and passing registered selftest"
+    }
+  ],
+  "live": "No game/save/ModsConfig/deploy action; check-save and check-dump were exercised only on synthetic fixtures.",
+  "outside_outputs": "No persistent outside output file created by this repair; fixture temporary directories are removed."
+}

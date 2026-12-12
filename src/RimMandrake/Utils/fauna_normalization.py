@@ -61,6 +61,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 DATA = os.path.join(ROOT, "design", "Jawa", "worldbuilding", "data")
 SNAPSHOT = os.path.join(DATA, "fauna_norm_input.csv")
 SNAPSHOT_META = os.path.join(DATA, "fauna_norm_input.meta.json")
+NATIVE_DEFAULTS = os.path.join(DATA, "fauna_norm_native_defaults.json")
 MANIFEST = os.path.join(DATA, "fauna_norm_manifest.csv")
 DIVERGENCE = os.path.join(DATA, "fauna_lore_divergence_manifest.csv")
 TILES = os.path.join(ROOT, "world", "ASHKARR_WORLDMAP_tiles.csv")
@@ -355,9 +356,86 @@ def law3_target(bs, best, div):
     return max(1.0, round(K_SET * bs, 1)), ("above band -> K=15" if best > hi else "below band -> K=15")
 
 
+def _owned_documents(home):
+    """Current source declarations of the rehome record's owning mod."""
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',home or ''):
+        raise ValueError('invalid current target home: '+str(home))
+    folder=os.path.join(ROOT,'src','RimMandrake',home,'Defs')
+    if not os.path.isdir(folder):raise ValueError('current target home has no Defs: '+home)
+    documents=[]
+    for base,dirs,files in os.walk(folder):
+        dirs.sort()
+        for name in sorted(files):
+            if name.endswith('.xml'):
+                path=os.path.join(base,name);documents.append((path,ET.parse(path).getroot()))
+    return documents
+
+
+def owned_snapshot_row(historical,own,target,home,source,biomes):
+    """Project one explicit current native race; never read its retired donor.
+
+    Native defaults are measured inputs, independently exported from Core1.6
+    and Core1.7 XML with paths/XPaths/hashes in fauna_norm_native_defaults.json.
+    AnimalThingBase supplies leather40, MeatAmount's StatDef supplies140;
+    neither native parent contributes melee tools. Unsupported inheritance
+    refuses instead of guessing from the historical row.
+    """
+    if own.get('ParentName')!='AnimalThingBase' or own.get('Abstract','False').lower()=='true' or own.findtext('defName')!=target:
+        raise ValueError('unsupported current target declaration/parent: '+target)
+    required=('race/baseBodySize','race/leatherDef','statBases/ComfyTemperatureMin','statBases/ComfyTemperatureMax')
+    if any(not own.findtext(key) for key in required) or not own.findall('tools/li'):
+        raise ValueError('current target needs explicit normalization fields: '+target)
+    if not biomes:raise ValueError('current target has no current RM roster: '+target)
+    with open(NATIVE_DEFAULTS,encoding='utf-8') as handle:defaults=json.load(handle)
+    if defaults.get('schema')!=1 or defaults.get('parent')!='AnimalThingBase' or defaults.get('parent_chain')!=['AnimalThingBase','BasePawn']:
+        raise ValueError('native normalization defaults are not the supported measured parent')
+    versions={entry.get('version') for entry in defaults.get('inputs',[])}
+    for version in versions:
+        entries=[entry for entry in defaults['inputs'] if entry['version']==version]
+        if len(entries)!=2 or sorted(entry.get('value') for entry in entries)!=sorted((defaults['leather'],defaults['meat'])) or not all(entry.get('source') and len(entry.get('sha256',''))==64 for entry in entries):
+            raise ValueError('native normalization default source provenance is inconsistent')
+        if not any(entry.get('parent_tools_absent') is True and entry.get('base_pawn_tools_absent') is True for entry in entries):
+            raise ValueError('native normalization parent tools were not measured')
+    if versions!={'1.6.4871','1.7.5028'}:raise ValueError('native normalization defaults need both supported measured versions')
+    row=dict(historical,defName=target,mod='RimMandrake: '+home,sourceFile=os.path.relpath(source,os.path.join(ROOT,'src','RimMandrake',home)).replace(os.sep,'/'),
+             bodySize=own.findtext('race/baseBodySize'),biomes=';'.join(sorted(set(biomes))),rostered='1',leatherDef=own.findtext('race/leatherDef'))
+    for key,tag,default in [('comfyMin','ComfyTemperatureMin',None),('comfyMax','ComfyTemperatureMax',None),('meat','MeatAmount',defaults['meat']),('leather','LeatherAmount',defaults['leather'])]:
+        value=own.findtext('statBases/'+tag);row[key+'_own']=value or '';row[key]=value if value is not None else str(default)
+    tools=[dict(i=i,label=t.findtext('label') or '',power=fnum(t.findtext('power')),cooldown=fnum(t.findtext('cooldownTime'))) for i,t in enumerate(own.findall('tools/li'),1)]
+    if fnum(row['bodySize']) is None or any(t['power'] is None for t in tools):raise ValueError('current target numeric normalization fields unreadable: '+target)
+    row.update(tools_own_count=str(len(tools)),tools_json=json.dumps(tools,separators=(',',':')),tools_xml=ET.tostring(own.find('tools'),encoding='unicode').strip())
+    return row
+
+
+def current_owned_rows(rows):
+    """Canonicalize historical inputs through the typed, offline rehome record."""
+    import biome_wildbiomes_evictions as rehomes
+    moves=rehomes.moved_names();metadata={}
+    for move in ET.parse(rehomes.REHOME_NAMES).getroot().findall('move'):
+        if move.findtext('defType')=='ThingDef':metadata[move.findtext('from')]=move
+    cache={};out=[];seen=set();roster_adds=None
+    for row in rows:
+        old=row['defName'];target=moves.get(old)
+        if target:
+            if target in moves:raise ValueError('chained current target moves unsupported: '+old)
+            home=metadata[old].findtext('targetHome')
+            if home not in cache:cache[home]=_owned_documents(home)
+            documents=cache[home];definitions=[(path,node) for path,root in documents for node in root.findall('ThingDef') if node.findtext('defName')==target]
+            if len(definitions)!=1:raise ValueError('current target needs exactly one owned race: '+target)
+            kinds={node.findtext('defName') for _,root in documents for node in root.findall('PawnKindDef') if node.findtext('race')==target}
+            if not kinds or None in kinds:raise ValueError('current target has no owned PawnKindDef: '+target)
+            biomes={node.findtext('defName') for _,root in documents for node in root.findall('BiomeDef') if (node.findtext('defName') or '').startswith(ROSTER_PREFIXES) and any(entry.tag in kinds for entry in node.findall('wildAnimals/*'))}
+            if roster_adds is None:roster_adds=_patch_roster_adds()
+            biomes.update(biome for biome,kind in roster_adds if kind in kinds)
+            path,own=definitions[0];row=owned_snapshot_row(row,own,target,home,path,biomes)
+        if row['defName'] in seen:raise ValueError('historical/current normalization target collision: '+row['defName'])
+        seen.add(row['defName']);out.append(row)
+    return out
+
+
 def build_all():
     """Everything generate/check need: per-animal decisions, simulated post values, findings."""
-    snap = load_csv(SNAPSHOT)
+    snap = current_owned_rows(load_csv(SNAPSHOT))
     env = envelopes()
     divs = divergences()
     bn = prior_law3()

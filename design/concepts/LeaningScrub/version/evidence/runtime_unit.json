@@ -1,0 +1,39 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "at": "2026-12-12 05:29 AM PST",
+  "initial_bars_not_runnable": 0,
+  "initial_mod_built_faults": 32,
+  "main_offline": {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+    "healthy": 365,
+    "planted_faults": 270,
+    "evidence": "design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz"
+  },
+  "pipeline_repairs": {
+    "banned_factions": {
+      "command": "python3 src/RimMandrake/Utils/selftest_banned_factions.py",
+      "cases": 35
+    },
+    "offline_rehome_names": {
+      "command": "python3 src/RimMandrake/Utils/selftest_wildbiomes_evictions_moved.py",
+      "cases": 23
+    },
+    "non_scrub_alias_control": {
+      "command": "python3 src/RimStarWars/SWBestiary/selftest_swb_twins_dedupe.py",
+      "cases": 21
+    }
+  },
+  "live": "NOT RUN: build and final offline work continue; live gate closed; no game acquired",
+  "remaining_build": "independent census refresh and production saved-range observation bindings",
+  "joined_colony": {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_colony_walk.py",
+    "cases": 127,
+    "native_replay_adversaries": 15
+  },
+  "integration_checks": {
+    "fauna": "python3 src/RimMandrake/Utils/selftest_fauna_normalization.py",
+    "settings": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod LeaningScrub",
+    "modlist": "python3 src/RimMandrake/Utils/selftest_modlist_order_lint.py",
+    "declarations": "python3 src/RimMandrake/rimflow/tests_name_their_part.py check --base origin/main"
+  }
+}

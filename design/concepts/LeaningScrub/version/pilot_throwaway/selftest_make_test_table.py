@@ -54,6 +54,20 @@ def t_table_build_records_offline_scene_runs():
         mod = root / "src/RimMandrake/LeaningScrub"
         mod.mkdir(parents=True)
         for name in (
+            "selftest_colony_walk.py",
+            "selftest_smother_proof_clock.py",
+            "selftest_economy_capture.py",
+            "selftest_economy_chronology.py",
+            "selftest_runtime_observer_collection.py",
+            "selftest_scene_log_guard.py",
+            "selftest_scene_recovery.py",
+            "selftest_thunderstep_base.py",
+            "selftest_route_permission_runtime.py",
+            "selftest_witness_runtime.py",
+            "selftest_scrub_ecology_kernel.py",
+            "selftest_stage3_removals.py",
+            "selftest_healing_kernel.py",
+            "selftest_economics.py",
             "selftest_leaningscrub.py",
             "selftest_leaningscrub_fauna_behaviours.py",
             "selftest_leaningscrub_gpt_fixes.py",
@@ -151,6 +165,8 @@ def t_table_build_records_offline_scene_runs():
         for kind in ('wind_audio','vaporator','witness_observer'):
             scenes.append({'id':'sc_'+kind,'entry_point':f'{wind.relative_to(root)}::scene_{kind}',
                            'requirement':['observer' if kind=='witness_observer' else 'live_observer']})
+        (mod / 'validation_economy_capture.py').write_text(
+            "SUPPORTS = ('observer',)\ndef scene_economy_production_observer(t=None): raise RuntimeError('live reader executed')\n")
         for file, data in (
             (concept / "tree.json", {"leaves": [
                 {"id": "observer", "tier_proposed": "offline"},
@@ -166,8 +182,17 @@ def t_table_build_records_offline_scene_runs():
         held.parent.mkdir(parents=True)
         held.touch()
 
-        subprocess.run([sys.executable, str(maker)], cwd=root, check=True, capture_output=True)
+        completed = subprocess.run([sys.executable, str(maker)], cwd=root, capture_output=True, text=True)
+        assert completed.returncode == 0, completed.stdout + completed.stderr
         table = json.loads((version / "test_table.json").read_text())
+        compiler_reads={'src/RimMandrake/Utils/winbuild.py','src/Directory.Build.targets','src/Directory.Build.props'}
+        for tid in ('T_HEALING_KERNEL','T_ECONOMICS','T_FUZZ'):
+            assert compiler_reads.issubset(table['tests'][tid]['reads']), 'compiled evidence omits build tool inputs: '+tid
+        assert table['tests']['T_REMOVALS'].get('whole_why'), 'cross-mod resurrection scan has no whole-unit reason'
+        production=table['tests']['sc_economy_production_observer']
+        assert production['entry_exists'] and production['runs_today']['ran'] is False, production
+        observer=next(b for b in table['bars'] if b['id']=='observer')
+        assert 'sc_economy_production_observer' in observer['supports'], observer
         edge_test=table['tests']['sc_shedding']
         assert edge_test['command']=='python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shedding',edge_test
         assert edge_test['entry_exists'] is True and edge_test['runs_today']['ran'] is False,edge_test

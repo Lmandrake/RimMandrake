@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-banned-faction-removal/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_banned_factions.py"
+}

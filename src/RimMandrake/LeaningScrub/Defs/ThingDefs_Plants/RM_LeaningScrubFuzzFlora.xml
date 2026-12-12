@@ -8,10 +8,9 @@
   Descriptions are the bible's (design/Jawa/worldbuilding/biomes/
   leaningscrub_bedazzle_cast_2026-09-29.md section 5).
 
-  STUB: the vaporator/fog-condenser behaviour of Pillowmoss, the den-anchor
-  behaviour of Tanglefuzz and the crustweevil grazing of Cruststar are
-  LEANINGSCRUB_MECHANICS_BUILD_1's; here they are plain plants. Numbers are
-  design proposals; FOUNDRY calibrates.
+  Pillowmoss fog condensation and Cruststar renewable nutrition use RM_CompEcologyPlant.
+  Tanglefuzz is the saved den anchor selected by marked native animals. Initial
+  timing/resource choices are recorded in Source/EcologyCheck/range.md.
 
   Art: each texPath is a Graphic_Random FOLDER (Things/Plant/RM_<Name>/) whose
   render is wired as <Name>_a.png (LEANINGSCRUB_ART_WIRING_1).
@@ -63,6 +62,7 @@
   </ThingDef>
 
   <ThingDef ParentName="PlantBaseNonEdible">
+    <thingClass>RimMandrake.LeaningScrub.RM_PlantPillowmoss</thingClass>
     <defName>RM_Pillowmoss</defName>
 <altitudeLayer>FloorEmplacement</altitudeLayer>  <!-- ground cover: under every LowPlant plant (owner 2026-10-14) -->
     <label>pillowmoss</label>
@@ -97,6 +97,7 @@
       <wildOrder>1</wildOrder>
       <purpose>Misc</purpose>
     </plant>
+    <comps><li Class="RimMandrake.LeaningScrub.RM_CompProperties_EcologyPlant"><condenses>true</condenses><fogWeather><li>RM_ScrubWindFog</li><li>Fog</li><li>FoggyRain</li></fogWeather></li></comps>
   </ThingDef>
 
   <ThingDef ParentName="PlantBaseNonEdible">
@@ -166,6 +167,7 @@
       <wildOrder>1</wildOrder>
       <purpose>Misc</purpose>
     </plant>
+    <comps><li Class="RimMandrake.LeaningScrub.RM_CompProperties_EcologyPlant"><lichen>true</lichen></li></comps>
   </ThingDef>
 
 </Defs>

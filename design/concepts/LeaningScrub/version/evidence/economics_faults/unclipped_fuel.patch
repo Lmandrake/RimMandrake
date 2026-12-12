@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_FuelKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_FuelKernel.cs
+@@ -28,7 +28,7 @@
+         public static double Add(List<RM_FuelCredit> credits,string material,int count,double unitsPerItem,double capacity,double fuel,bool premium=false)
+         {
+             if(count<=0 || unitsPerItem<=0 || double.IsNaN(unitsPerItem) || double.IsInfinity(unitsPerItem))return 0;
+-            double accepted=Math.Max(0,Math.Min(count*unitsPerItem,capacity-fuel));
++            double accepted=count*unitsPerItem; // planted fault: capacity clipping is lost
+             Record(credits,material,accepted,unitsPerItem,premium); return accepted;
+         }
+ 

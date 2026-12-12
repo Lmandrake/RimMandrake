@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Scrub fortress form shares the native contact comp with the desert
+     form. Opt its armed contact into ordinary-work avoidance without changing
+     the desert scatter plant or overriding other path customizers. -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="RM_VenomvineThicket"]/comps/li[@Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom"]</xpath>
+    <value><avoidRoutine>true</avoidRoutine></value>
+  </Operation>
+</Patch>

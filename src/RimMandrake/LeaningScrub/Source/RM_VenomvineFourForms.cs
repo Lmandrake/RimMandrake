@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using RimMandrake.EnvironmentalHazards;
 using UnityEngine;
 using Verse;
 
@@ -207,7 +208,7 @@ namespace RimMandrake.LeaningScrub
             parent.DeSpawn(DestroyMode.Vanish);
             Plant awake = (Plant)ThingMaker.MakeThing(Props.awakeDef);
             GenSpawn.Spawn(awake, pos, map);
-            awake.Growth = Mathf.Max(growth, 0.5f);
+            awake.Growth = growth;
             DamageDef venom = DefDatabase<DamageDef>.GetNamedSilentFail("RM_VenomvineScratch");
             List<Pawn> hit = new List<Pawn>();
             foreach (Thing t in GenRadial.RadialDistinctThingsAround(pos, map, Props.wakeRadius, true))
@@ -216,7 +217,7 @@ namespace RimMandrake.LeaningScrub
             }
             foreach (Pawn p in hit)
             {
-                if (venom != null && !p.Dead && !p.Flying) p.TakeDamage(new DamageInfo(venom, Props.wakeDamage, 0.05f, -1f, awake));
+                MapComponent_ContactVenom.ApplyScratch(p, awake.TryGetComp<CompContactVenom>(), Props.wakeDamage);
             }
             Messages.Message(disturber != null ? disturber.LabelShort + " disturbed a dead-looking vine, and it was not dead."
                 : "A dead-looking vine was not dead.", new TargetInfo(pos, map), MessageTypeDefOf.ThreatSmall, false);

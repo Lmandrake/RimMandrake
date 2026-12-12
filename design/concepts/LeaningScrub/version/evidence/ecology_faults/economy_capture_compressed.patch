@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_EconomyCaptureKernel.cs
+@@ -7,7 +7,7 @@
+  {
+   // MapFileCompressor recreates explicitly compressible things without their
+   // old ThingID. Natural stone/chunks are outside this resource instrument.
+-  public static bool ObserveItem(bool item,bool saveCompressible)=>item&&!saveCompressible;
++  public static bool ObserveItem(bool item,bool saveCompressible)=>item;
+   public bool Active;public string Id,Failure;
+   public int EventLimit,ObjectLimit;
+   public List<string> Events=new List<string>(),Watched=new List<string>();

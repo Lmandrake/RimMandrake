@@ -65,6 +65,23 @@ namespace RimMandrake.EnvironmentalHazards
         {
         }
 
+        // Read by routing and its execution guard; observation grants no permission.
+        public bool ArmedForRoutine(IntVec3 cell)
+        {
+            if (!RM_EnvironmentalHazardsSettings.contactVenomEnabled
+                || RM_EnvironmentalHazardsSettings.contactVenomScratchMultiplier <= 0f
+                || RM_EnvironmentalHazardsSettings.hazardDamageMultiplier <= 0f) return false;
+            if (!armedCells.TryGetValue(cell, out CompContactVenom vine)
+                || vine?.Props == null || !vine.Props.avoidRoutine || !vine.parent.Spawned) return false;
+            return !(vine.parent is Plant plant) || plant.Growth >= vine.Props.minGrowth;
+        }
+
+        public IEnumerable<IntVec3> RoutineHazardCells()
+        {
+            foreach (IntVec3 cell in armedCells.Keys)
+                if (ArmedForRoutine(cell)) yield return cell;
+        }
+
         public void RegisterCell(IntVec3 cell, CompContactVenom comp)
         {
             if (!cell.IsValid || comp == null)
@@ -276,48 +293,34 @@ namespace RimMandrake.EnvironmentalHazards
             return false;
         }
 
-        private static void Scratch(Pawn pawn, CompContactVenom vine)
+        private static void Scratch(Pawn pawn, CompContactVenom vine) => ApplyScratch(pawn, vine);
+
+        public static void ApplyScratch(Pawn pawn, CompContactVenom vine, float? baseAmount = null)
         {
-            CompProperties_ContactVenom props = vine.Props;
-            DamageDef damage = props.damageDef ?? DamageDefOf.Scratch;
+            if (vine?.Props == null || vine.parent == null
+                || (vine.parent is Plant young && young.Growth < vine.Props.minGrowth)) return;
+            ApplyScratch(pawn, vine.parent, vine.Props.damageDef, baseAmount ?? vine.Props.damageAmount,
+                vine.Props.armorPenetration, vine.Props.bodyHeight);
+        }
 
-            float amount = props.damageAmount
-                         * RM_EnvironmentalHazardsSettings.hazardDamageMultiplier
-                         * RM_EnvironmentalHazardsSettings.contactVenomScratchMultiplier;
-            if (amount <= 0f)
-            {
-                return;
-            }
-
-            // Instigator is the VINE THING, never a pawn (design §1b "who it
-            // hurts"): a Thing instigator means no manhunter response and no
-            // faction relation hit, while still naming the vine in the health
-            // tab and the combat log.
-            DamageInfo dinfo = new DamageInfo(
-                damage,
-                amount,
-                props.armorPenetration,
-                -1f,
-                vine.parent,
-                null,
-                vine.parent.def,
-                DamageInfo.SourceCategory.ThingOrUnknown,
-                vine.parent);
-            dinfo.SetBodyRegion(props.bodyHeight, BodyPartDepth.Outside);
-
-            // CONTACT_VENOM_NONLETHAL_ORDER_1: the additionalHediffs land inside TakeDamage
-            // (PostApplyDamage -> AddHediff -> CheckForStateChange), which kills synchronously, so the
-            // non-lethal clamp has to run INSIDE that call, not after it. The scope arms a narrow prefix.
+        // All thorn/sleeper adapters use this same damage scope. Additional
+        // hediffs can kill inside TakeDamage, so the nonlethal guard surrounds
+        // that call instead of trying to repair the victim after death.
+        public static void ApplyScratch(Pawn pawn, Thing source, DamageDef damage, float baseAmount,
+            float armorPenetration, BodyPartHeight bodyHeight)
+        {
+            if (pawn == null || source == null || pawn.Flying || IsImmune(pawn)
+                || !RM_EnvironmentalHazardsSettings.contactVenomEnabled) return;
+            damage = damage ?? DamageDefOf.Scratch;
+            float amount = baseAmount * RM_EnvironmentalHazardsSettings.hazardDamageMultiplier
+                * RM_EnvironmentalHazardsSettings.contactVenomScratchMultiplier;
+            if (amount <= 0f) return;
+            DamageInfo dinfo = new DamageInfo(damage, amount, armorPenetration, -1f, source, null,
+                source.def, DamageInfo.SourceCategory.ThingOrUnknown, source);
+            dinfo.SetBodyRegion(bodyHeight, BodyPartDepth.Outside);
             RM_ContactVenomNonLethalPatch.Begin(pawn, damage);
-            try
-            {
-                pawn.TakeDamage(dinfo);
-            }
-            finally
-            {
-                RM_ContactVenomNonLethalPatch.End();
-            }
-
+            try { pawn.TakeDamage(dinfo); }
+            finally { RM_ContactVenomNonLethalPatch.End(); }
             ApplyLethalityOption(pawn, damage);
         }
 

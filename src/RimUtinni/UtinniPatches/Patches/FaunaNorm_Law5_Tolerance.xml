@@ -5786,50 +5786,50 @@
     </nomatch>
   </Operation>
 
-  <!-- RSW_ShrublandGiant: env -7.4..46.8 C (RM_LeaningScrub), band -5..50 -> -22.5..61.9 -->
+  <!-- RM_Thunderstep: env -7.4..46.8 C (RM_LeaningScrub), band -5..50 -> -22.5..61.9 -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMax</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMax</xpath>
     <match Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMax[number(.) &lt; 61.9]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMax[number(.) &lt; 61.9]</xpath>
       <match Class="PatchOperationReplace">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMax[number(.) &lt; 61.9]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMax[number(.) &lt; 61.9]</xpath>
         <value><ComfyTemperatureMax>61.9</ComfyTemperatureMax></value>
       </match>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
         <value><ComfyTemperatureMax>61.9</ComfyTemperatureMax></value>
       </match>
       <nomatch Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
         <match Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+          <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
           <value><statBases><ComfyTemperatureMax>61.9</ComfyTemperatureMax></statBases></value>
         </match>
       </nomatch>
     </nomatch>
   </Operation>
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMin</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMin</xpath>
     <match Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMin[number(.) &gt; -22.5]</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMin[number(.) &gt; -22.5]</xpath>
       <match Class="PatchOperationReplace">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/ComfyTemperatureMin[number(.) &gt; -22.5]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/ComfyTemperatureMin[number(.) &gt; -22.5]</xpath>
         <value><ComfyTemperatureMin>-22.5</ComfyTemperatureMin></value>
       </match>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
         <value><ComfyTemperatureMin>-22.5</ComfyTemperatureMin></value>
       </match>
       <nomatch Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
         <match Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+          <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
           <value><statBases><ComfyTemperatureMin>-22.5</ComfyTemperatureMin></statBases></value>
         </match>
       </nomatch>

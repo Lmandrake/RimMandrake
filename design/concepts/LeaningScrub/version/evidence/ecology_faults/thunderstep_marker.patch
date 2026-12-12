@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml
++++ b/src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml
+@@ -67,7 +67,7 @@
+         <cooldownTicks>1250</cooldownTicks>
+         <requireLineOfSight>false</requireLineOfSight>
+       </li>
+-      <li Class="RimMandrake.LeaningScrub.RM_FireStamperExtension" />
++      <li Class="RimMandrake.LeaningScrub.RM_EcologyExtension" />
+     </modExtensions>
+     <comps>
+       <li Class="RimMandrake.CreatureBehaviors.RM_CompProperties_ParentalEnrage" />

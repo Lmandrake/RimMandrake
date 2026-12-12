@@ -2791,23 +2791,23 @@
     </nomatch>
   </Operation>
 
-  <!-- RSW_ShrublandGiant: bodySize 6 -->
+  <!-- RM_Thunderstep: bodySize 6 -->
   <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/MeatAmount</xpath>
+    <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/MeatAmount</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases/MeatAmount</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases/MeatAmount</xpath>
       <value><MeatAmount>840</MeatAmount></value>
     </match>
     <nomatch Class="PatchOperationConditional">
-      <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+      <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
       <match Class="PatchOperationAdd">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]/statBases</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]/statBases</xpath>
         <value><MeatAmount>840</MeatAmount></value>
       </match>
       <nomatch Class="PatchOperationConditional">
-        <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+        <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
         <match Class="PatchOperationAdd">
-          <xpath>/Defs/ThingDef[defName="RSW_ShrublandGiant"]</xpath>
+          <xpath>/Defs/ThingDef[defName="RM_Thunderstep"]</xpath>
           <value><statBases><MeatAmount>840</MeatAmount></statBases></value>
         </match>
       </nomatch>

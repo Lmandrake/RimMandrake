@@ -28,7 +28,6 @@
       <li><from>RUT_SeepStone</from><to>RM_SeepStone</to><defType>ThingDef</defType></li>
       <li><from>RUT_SaltCameo</from><to>RM_SaltCameo</to><defType>ThingDef</defType></li>
       <li><from>RUT_Hardwood</from><to>RM_GreatboleHardwood</to><defType>ThingDef</defType></li>
-      <li><from>RUT_SweetlineWool</from><to>RM_SweetlineWool</to><defType>ThingDef</defType></li>
       <!-- one common salt -->
       <li><from>RM_DeltaSalt</from><to>RM_RawSalt</to><defType>ThingDef</defType></li>
       <li><from>RM_SeepSalt</from><to>RM_RawSalt</to><defType>ThingDef</defType></li>

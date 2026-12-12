@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_SmotherKernel.cs
+@@ -25,7 +25,7 @@
+         public int Remaining(long now)
+         {
+             if(!Valid)return int.MaxValue;
+-            long left=Due-now; return (int)Math.Max(int.MinValue,Math.Min(int.MaxValue,left));
++            long left=Due-now+1; return (int)Math.Max(int.MinValue,Math.Min(int.MaxValue,left)); // planted semantic late payout
+         }
+     }
+ 

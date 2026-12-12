@@ -48,6 +48,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -80,7 +81,7 @@
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_WeeperVenomvine</defName>
     <label>weeper venomvine</label>
-    <description>Every cane ends in a slow bead of tea-brown venom, keeping the ground beneath it wet. After a season, dark pools ring the stand and nothing green grows there. It is safe to pass, but dangerous to farm beside.</description>
+    <description>Every cane ends in a slow bead of tea-brown venom, keeping the ground beneath it wet. After a season, dark pools ring the stand and nothing green grows there. Its canes still scratch and block large bodies; the venom and polluted ground make it dangerous to farm beside.</description>
     <statBases>
       <MaxHitPoints>550</MaxHitPoints>
       <Flammability>0.1</Flammability>
@@ -111,6 +112,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -222,6 +224,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -279,6 +282,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>

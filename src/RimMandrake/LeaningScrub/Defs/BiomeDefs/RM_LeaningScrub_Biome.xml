@@ -165,6 +165,7 @@
       <RM_ScrubOvercast>5</RM_ScrubOvercast>
     </baseWeatherCommonalities>
     <wildAnimals>
+      <RM_Thunderstep>0.35</RM_Thunderstep>  <!-- existing commissioned invented giant, now native and a base fire stamper -->
       <RM_Vurra>0.7</RM_Vurra>  <!-- vurra - our port of the donor terrorworm (this mod, ThingDefs_Races/RM_Vurra.xml), Q9 -->
       <RM_Chikka>0.25</RM_Chikka>  <!-- cactipine - non-Star-Wars donor, Q9; defined in this mod since CHIKKA_HOME_DECIDE_NOT_STAR_WARS (ThingDefs_Races/RM_Chikka.xml) -->
       <RM_Durrok>0.1</RM_Durrok>  <!-- wildpawn - non-Star-Wars donor, Q9 -->

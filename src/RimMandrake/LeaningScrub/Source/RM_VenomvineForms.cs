@@ -725,27 +725,7 @@ namespace RimMandrake.LeaningScrub
             {
                 return false;
             }
-            DamageInfo dinfo = new DamageInfo(damage, amount, ap, -1f, source, null, source.def,
-                DamageInfo.SourceCategory.ThingOrUnknown, source);
-            dinfo.SetBodyRegion(height, BodyPartDepth.Outside);
-            p.TakeDamage(dinfo);
-            if (RM_EnvironmentalHazardsSettings.contactVenomLethal || damage.additionalHediffs == null || p.health == null)
-            {
-                return true;
-            }
-            for (int i = 0; i < damage.additionalHediffs.Count; i++)
-            {
-                HediffDef hd = damage.additionalHediffs[i].hediff;
-                if (hd == null || hd.lethalSeverity <= 0f)
-                {
-                    continue;
-                }
-                Hediff h = p.health.hediffSet.GetFirstHediffOfDef(hd);
-                if (h != null && h.Severity > hd.lethalSeverity * 0.99f)
-                {
-                    h.Severity = hd.lethalSeverity * 0.99f;
-                }
-            }
+            MapComponent_ContactVenom.ApplyScratch(p, source, damage, baseAmount, ap, height);
             return true;
         }
 
@@ -910,13 +890,14 @@ namespace RimMandrake.LeaningScrub
                 RM_CompSmotherable sm = w.parent.TryGetComp<RM_CompSmotherable>();
                 smothered[i] = sm != null && sm.Smothered;
             }
+            HashSet<ThingDef> vine = RM_VenomvineIslandsUtil.Counted(RM_VenomvineIslandsUtil.For(map));
+            foreach (var cell in cells) vine.Add(cell.parent.def);
             RM_FormsKernel.WalkResult result = new RM_FormsKernel.WalkResult();
             RM_FormsKernel.Walk(n, xs, zs, growth, isPlant, smothered, maxStep, tailDie, dir.x, dir.y, cap,
                 (from, x, z) =>
                 {
                     IntVec3 dest = new IntVec3(x, 0, z);
-                    return dest.InBounds(map) && dest.GetPlant(map) == null && dest.GetEdifice(map) == null
-                        && ((Plant)cells[from].parent).def.CanEverPlantAt(dest, map);
+                    return RM_VenomvineIslandsUtil.NaturalFree(dest, map, cells[from].parent.def, vine);
                 },
                 (lo, hi) => Rand.RangeInclusive(lo, hi),
                 p => Rand.Chance(p),

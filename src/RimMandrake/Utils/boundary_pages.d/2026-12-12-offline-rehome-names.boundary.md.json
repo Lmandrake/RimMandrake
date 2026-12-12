@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-offline-rehome-names/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_wildbiomes_evictions_moved.py"
+}

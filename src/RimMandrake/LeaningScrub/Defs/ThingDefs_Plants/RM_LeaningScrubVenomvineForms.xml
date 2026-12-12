@@ -59,6 +59,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -92,6 +93,7 @@
   <!-- The lash (strike-once, then recovery droop) is RM_CompProperties_Lash below, driven by RM_MapComponent_TwitcherLash (Source/RM_TwitcherLash.cs) - never a plant CompTick (plants only TickLong). The comp holds the tuning and the Scribed ready-tick and shows the spent/poised inspect line. The recovery-droop retint is a follow-on art derive. -->
   <ThingDef ParentName="PlantBaseNonEdible">
     <defName>RM_TwitcherVenomvine</defName>
+    <thingClass>RimMandrake.LeaningScrub.RM_PlantSavedForm</thingClass>
     <label>twitcher venomvine</label>
     <description>A twitcher stand strikes once at whatever comes close - one whip-crack of a cane, fast as a snake - and then spends an hour drooping, visibly spent, earning the next one.</description>
     <statBases>
@@ -124,6 +126,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>
@@ -240,6 +243,7 @@
     </plant>
     <comps>
       <li Class="RimMandrake.EnvironmentalHazards.CompProperties_ContactVenom">
+        <avoidRoutine>true</avoidRoutine>
         <damageDef>RM_VenomvineScratch</damageDef>
         <damageAmount>3</damageAmount>
         <armorPenetration>0.05</armorPenetration>

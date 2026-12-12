@@ -55,6 +55,31 @@ namespace RimMandrake.EnvironmentalHazards
                   AccessTools.Method(typeof(BiomeGlowPatches), nameof(BiomeGlowPatches.InSunlightApplies_Postfix)),
                   "biome-sunlight-suppression");
 
+            Apply(harmony,
+                  AccessTools.Method(typeof(Reachability), nameof(Reachability.CanReach),new[] {
+                      typeof(IntVec3),typeof(LocalTargetInfo),typeof(Verse.AI.PathEndMode),typeof(TraverseParms) }),
+                  AccessTools.Method(typeof(RM_ExpeditionRoute), nameof(RM_ExpeditionRoute.Reachability_Postfix)),
+                  "explicit-expedition-feasibility");
+
+            Apply(harmony,
+                  AccessTools.Method(typeof(Verse.AI.Pawn_PathFollower), "TryEnterNextPathCell"),
+                  AccessTools.Method(typeof(RM_ExpeditionRoute), nameof(RM_ExpeditionRoute.Enter_Prefix)),
+                  "explicit-expedition-execution", asPrefix: true);
+
+            harmony.Patch(AccessTools.Method(typeof(TickManager), "DoSingleTick"),
+                postfix:new HarmonyMethod(typeof(RM_RuntimeEvidenceExports),nameof(RM_RuntimeEvidenceExports.EndTick_Postfix)));
+            harmony.Patch(AccessTools.Method(typeof(FireUtility), nameof(FireUtility.TryStartFireIn), new[] {
+                typeof(IntVec3),typeof(Map),typeof(float),typeof(Thing),typeof(SimpleCurve) }),
+                postfix:new HarmonyMethod(typeof(RM_RuntimeEvidenceExports),nameof(RM_RuntimeEvidenceExports.FireFact_Postfix)));
+            harmony.Patch(AccessTools.Method(typeof(Verse.AI.Pawn_JobTracker), "StartJob"),
+                postfix: new HarmonyMethod(typeof(RM_RuntimeEvidenceExports), nameof(RM_RuntimeEvidenceExports.JobStarted_Postfix)));
+            harmony.Patch(AccessTools.Method(typeof(Verse.AI.Pawn_JobTracker), "CleanupCurrentJob"),
+                prefix: new HarmonyMethod(typeof(RM_RuntimeEvidenceExports), nameof(RM_RuntimeEvidenceExports.JobCleanup_Prefix)));
+
+            harmony.Patch(AccessTools.PropertySetter(typeof(Thing), nameof(Thing.Position)),
+                new HarmonyMethod(typeof(RM_WitnessMovement), nameof(RM_WitnessMovement.Position_Prefix)),
+                new HarmonyMethod(typeof(RM_WitnessMovement), nameof(RM_WitnessMovement.Position_Postfix)));
+
             // VENOMVINE_FORTRESS_PASSABILITY_1. Both targets are resolved by
             // explicit parameter types rather than by name alone: each has an
             // overload beside it, and AccessTools.Method would otherwise pick

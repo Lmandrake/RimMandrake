@@ -162,8 +162,12 @@ namespace RimMandrake.LeaningScrub
         /// <summary>The rub's end: drop most of the coat at the trunk, felt the rest, zero the coat.</summary>
         public static void Rub(Pawn pawn, Thing tree)
         {
+            // A direct call cannot bypass the completed job's eligibility gates.
+            if (!On || pawn == null || pawn.Dead || !pawn.Spawned || !pawn.RaceProps.Animal
+                || tree == null || !tree.Spawned || pawn.Map != tree.Map
+                || (pawn.roping != null && pawn.roping.IsRoped)) return;
             CompShearable coat = pawn.TryGetComp<CompShearable>();
-            if (coat == null || coat.Props.woolDef == null || tree == null || !tree.Spawned)
+            if (coat == null || coat.Props.woolDef == null || Fullness(coat) < RM_LeaningScrubSettings.sweetlineCoatReady)
             {
                 return;
             }
@@ -179,6 +183,7 @@ namespace RimMandrake.LeaningScrub
             }
             SetFullness(coat, 0f);
             tree.TryGetComp<RM_CompSweetlineStation>()?.Notify_Scratched(pawn, felted);
+            RM_SweetlineHealing.CompletedRub(pawn);
         }
 
         /// <summary>

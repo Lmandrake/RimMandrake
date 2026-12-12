@@ -1,0 +1,36 @@
+{
+  "item": "RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_recovery.py",
+  "red_first": [
+    "ModuleNotFoundError: scene_recovery before the wrapper existed (exit 1)",
+    "Changing only label/selection metadata refused the save identity (exit 1)",
+    "A failed reload left the game running after a scene unpaused it (exit 1)",
+    "Catalogued mutative scene had no preflight guard; native stamper fake had no independent base classification (exit 1, two integration failures)",
+    "Owner-review checkpoint method absent and missing live log tap still allowed scene code (exit1, two failures)",
+    "A log-guard failure during cleanup masked original KeyboardInterrupt (exit1)"
+  ],
+  "green": {
+    "exit": 0,
+    "reading": "scene recovery worst=0 escaped restoration failures; limit=0; cases=13"
+  },
+  "range": "design/concepts/LeaningScrub/version/recovery_ranges.md",
+  "not_live": "No game, bridge, save or settings change was executed outside the fake offline session. The loaded save/settings/identity contract remains owed to the gated live pass.",
+  "integration_healthy": {
+    "command": "python3 -c \"import selftest_leaningscrub as S; S.run()\" (with mod directory on sys.path)",
+    "reading": "healthy components 371, not PASS 0"
+  },
+  "integration": "Catalog mutative validation.py entries are protected before preflight. Captured-packet/offline/characterization readers and uncatalogued support chains keep their cheap path. Whole-scene log guard starts before scene code and finishes before _stable cleanup and save reload. Owner-review save is captured before cleanup, once; catalog owner_review hold survives a narrower inner immediate hold. Nested floor_recovery_probe keeps its independent injected load test. Original cancellation survives log/restore failure.",
+  "targeted_mutations": {
+    "no_base_stamper": "stamping base binding, witnessed maker and accountability blaze availability all refuse absent native kind",
+    "pursuit_forgets_on_reload": "both maker and fire accountability refuse loss of saved evidence; pending spread events lose maker relation too",
+    "ripple_dead_after_master_off": "static defect marker remains outside saved world, so lee/ribbon/settings checks all see the defect",
+    "log_error": "one retained error injected before explicit recovery END makes both original log checks and outer whole-scene guard red; drain reads never manufacture errors"
+  },
+  "full_suite": {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+    "exit": 0,
+    "reading": "371 components healthy-PASS 371/371; 272 breaks each turn exactly their component red",
+    "summary": "design/concepts/LeaningScrub/version/evidence/recovery_integration_full.json",
+    "raw": "design/concepts/LeaningScrub/version/evidence/recovery_integration_full.log.gz"
+  }
+}

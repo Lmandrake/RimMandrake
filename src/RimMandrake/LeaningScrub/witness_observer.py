@@ -49,16 +49,19 @@ def reconstruct(events, settings=None):
         st=states.setdefault(observer,dict(status='lost',target=None,evidence_tick=None,map=map_id,link=None,maker=None))
         if st['map']!=map_id or (st['evidence_tick'] is not None and tick-st['evidence_tick']>s['contact_age']) or not s['enabled']:
             st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None,map=map_id)
-        if kind in ('observe_act','contact'):
+        if kind in ('observe_act','contact','sight'):
             maker=e['maker']; require(isinstance(maker,str) and maker and maker!=observer, 'invalid maker')
             seen=visible(e,e['maker_cell'],e['maker_map'],s['witness_range']) and s['enabled']
             if kind=='contact':
                 seen=seen and st['status']=='trailed' and st['maker']==maker
+            if kind=='sight':
+                seen=seen and st['status'] in ('witnessed','trailed') and st['target']==maker
             if seen:
                 if kind=='observe_act' and st['maker']!=maker:
                     st['link']=None
-                st.update(status='witnessed' if kind=='observe_act' else 'trailed',target=maker,evidence_tick=tick,maker=maker)
-        elif kind=='follow':
+                status=st['status'] if kind=='sight' else 'witnessed' if kind=='observe_act' else 'trailed'
+                st.update(status=status,target=maker,evidence_tick=tick,maker=maker)
+        elif kind in ('follow','follow_contact'):
             tr=e['trace']
             require(isinstance(tr,dict) and isinstance(tr['id'],str) and bool(tr['id']) and
                     isinstance(tr['maker'],str) and bool(tr['maker']) and type(tr['tick']) is int and
@@ -74,6 +77,13 @@ def reconstruct(events, settings=None):
             if continuous and fresh and local and s['enabled']:
                 known=st['target'] if st['maker']==tr['maker'] else None
                 st.update(status='trailed',target=known,evidence_tick=tick,link=tr['id'],maker=tr['maker'])
+                if kind=='follow_contact':
+                    require(e['maker']==tr['maker'], 'contact actor differs from followed physical trail')
+                    contact=dict(e,los=e['contact_los'])
+                    require(visible(contact,e['maker_cell'],e['maker_map'],s['trail_range'])
+                            and math.dist(point(e['maker_cell']),tr['cell'])<=1,
+                            'identified maker without actual local contact')
+                    st.update(target=e['maker'])
             else:
                 st.update(status='lost',target=None,evidence_tick=None,link=None,maker=None)
             samples[tr['id']]=copy.deepcopy(tr)

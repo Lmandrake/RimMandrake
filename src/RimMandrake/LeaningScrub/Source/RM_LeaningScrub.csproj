@@ -75,6 +75,17 @@
     <Compile Include="RM_SweetlineStation.cs" />
     <Compile Include="RM_VisslerArm.cs" />
     <Compile Include="RM_SweetlineScratching.cs" />
+    <Compile Include="RM_SweetlineHealing.cs" />
+    <Compile Include="RM_EconomyCapture.cs" />
+    <Compile Include="Kernel\RM_EconomyCaptureKernel.cs" />
+    <Compile Include="RM_FormGraphics.cs" />
+    <Compile Include="Kernel\RM_FormVisualKernel.cs" />
+    <Compile Include="RM_ScrubEcology.cs" />
+    <Compile Include="Kernel\RM_EcologyKernel.cs" />
+    <Compile Include="RM_MaterialFuel.cs" />
+    <Compile Include="Kernel\RM_FuelKernel.cs" />
+
+    <Compile Include="Kernel\RM_HealingKernel.cs" />
     <Compile Include="RM_GenStep_SweetlineTrees.cs" />
     <Compile Include="RM_SweetlineFelt.cs" />
     <Compile Include="RM_FireStamp.cs" />

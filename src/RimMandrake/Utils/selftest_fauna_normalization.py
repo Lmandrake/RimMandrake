@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -35,6 +36,54 @@ RULED_MARGIN_C = 15.0
 RULED_K_LO, RULED_K_HI = 12.0, 15.0
 RULED_MEAT_BASE, RULED_LEATHER_BASE = 140.0, 40.0
 TOL = 0.05
+
+
+def t_historical_normalization_follows_current_owned_target():
+    before=open(fn.SNAPSHOT,'rb').read();rows=fn.current_owned_rows(fn.load_csv(fn.SNAPSHOT));fails=[]
+    names=[r['defName'] for r in rows]
+    if 'RSW_ShrublandGiant' in names or names.count('RM_Thunderstep')!=1:fails.append('current owned target: historical giant did not resolve once to native Thunderstep')
+    target=next(r for r in rows if r['defName']=='RM_Thunderstep')
+    if target['biomes']!='RM_LeaningScrub' or target['leatherDef']!='Leather_Heavy' or target['meat']!='140' or target['leather']!='40' or not target['sourceFile'].endswith('RM_Thunderstep.xml'):fails.append('current owned target: native roster/products/provenance were not read')
+    if before!=open(fn.SNAPSHOT,'rb').read():fails.append('current owned target: frozen input snapshot was mutated')
+    return fails
+
+
+def _native_target_case():
+    old=next(r for r in fn.load_csv(fn.SNAPSHOT) if r['defName']=='RSW_ShrublandGiant')
+    path=os.path.join(fn.ROOT,'src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_Thunderstep.xml')
+    own=next(e for e in ET.parse(path).getroot().findall('ThingDef') if e.findtext('defName')=='RM_Thunderstep')
+    return old,own,path
+
+
+def t_owned_target_values_decide_regeneration():
+    old,own,path=_native_target_case();own=copy.deepcopy(own);own.find('race/baseBodySize').text='7.25';own.find('tools/li/power').text='35'
+    ET.SubElement(own.find('statBases'),'MeatAmount').text='900';ET.SubElement(own.find('statBases'),'LeatherAmount').text='23'
+    row=fn.owned_snapshot_row(old,own,'RM_Thunderstep','LeaningScrub',path,['RM_LeaningScrub'])
+    return [] if row['bodySize']=='7.25' and row['meat']=='900' and row['leather']=='23' and json_tools(row)[0]['power']==35 else ['current owned values: body/tools/products did not come from current XML']
+
+
+def json_tools(row):
+    import json
+    return json.loads(row['tools_json'])
+
+
+def t_missing_or_ambiguous_target_refuses_regeneration():
+    old,own,path=_native_target_case();fails=[]
+    cases=[]
+    custom=copy.deepcopy(own);custom.set('ParentName','CustomParent');cases.append(lambda:fn.owned_snapshot_row(old,custom,'RM_Thunderstep','LeaningScrub',path,['RM_LeaningScrub']))
+    missing=copy.deepcopy(own);missing.find('race').remove(missing.find('race/baseBodySize'));cases.append(lambda:fn.owned_snapshot_row(old,missing,'RM_Thunderstep','LeaningScrub',path,['RM_LeaningScrub']))
+    cases += [lambda:fn.owned_snapshot_row(old,own,'RM_Thunderstep','LeaningScrub',path,[]),lambda:fn.current_owned_rows([old,dict(old,defName='RM_Thunderstep')])]
+    for i,run in enumerate(cases):
+        try:run()
+        except ValueError:pass
+        else:fails.append('current owned target: invalid input %d was accepted'%i)
+    one=ET.Element('Defs');one.append(copy.deepcopy(own))
+    for documents in ([],[(path,ET.Element('Defs'))],[(path,one),(path,one)]):
+        with patch.object(fn,'_owned_documents',return_value=documents):
+            try:fn.current_owned_rows([old])
+            except ValueError:pass
+            else:fails.append('current owned target: missing current def was accepted')
+    return fails
 
 
 def committed_stat_writes(path):
@@ -104,6 +153,7 @@ def ruled_checks(animals):
 
 def main():
     fails = []
+    for test in (t_historical_normalization_follows_current_owned_target,t_owned_target_values_decide_regeneration,t_missing_or_ambiguous_target_refuses_regeneration):fails += test()
     animals = fn.build_all()
     bad, notes = fn.lint(animals)
     fails += ["lint: " + b for b in bad]

@@ -214,9 +214,9 @@ namespace RimMandrake.LeaningScrub
             }
             if (ext.response == RM_RunwayBloomResponse.Shed && ext.shedThing != null && Rand.Chance(ext.shedChance))
             {
-                Thing shed = ThingMaker.MakeThing(ext.shedThing);
-                shed.stackCount = Mathf.Max(1, ext.shedCount);
-                GenPlace.TryPlaceThing(shed, a.Position, map, ThingPlaceMode.Near);
+                // The actual finite anatomical comp owns the loss, item, and saved per-part season clock.
+                // Missing comp is not permission to manufacture infinite bait.
+                a.TryGetComp<RM_CompNativeEcology>()?.ShedOne(a);
             }
             Job flee = FleeFrom(a, from, ext.fleeDistance);
             if (flee == null)

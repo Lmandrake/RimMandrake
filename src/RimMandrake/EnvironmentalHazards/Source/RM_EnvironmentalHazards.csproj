@@ -49,6 +49,14 @@
     <Compile Include="..\..\_Shared\LightLedger\LightLedger.cs" Link="Shared\LightLedger.cs" />
     <Compile Include="..\..\_Shared\LightLedger\LightLedgerKernel.cs" Link="Shared\LightLedgerKernel.cs" />
     <Compile Include="HazardTargeting.cs" />
+    <Compile Include="RM_RoutePermissionKernel.cs" />
+    <Compile Include="RM_ExpeditionRoute.cs" />
+    <Compile Include="RM_RouteCellFilters.cs" />
+    <Compile Include="RM_WitnessKernel.cs" />
+    <Compile Include="RM_WitnessEvidence.cs" />
+    <Compile Include="RM_WitnessSettings.cs" />
+    <Compile Include="RM_WitnessMovement.cs" />
+    <Compile Include="RM_RuntimeEvidenceExports.cs" />
     <Compile Include="RM_GeoStones.cs" />
     <Compile Include="RM_HazardNativeExtension.cs" />
     <Compile Include="RM_Alert_VenomContactClock.cs" />

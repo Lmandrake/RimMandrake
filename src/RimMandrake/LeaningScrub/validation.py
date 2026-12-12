@@ -62,12 +62,26 @@ if HERE not in sys.path:  # modcheck imports this file by path from outside the 
 
 # Shipped defaults, read off RM_LeaningScrubMod.cs (public static field initialisers).
 DEFAULTS = {
+    "shokkaAmbushEnabled": True,
+    "fuzzviperAmbushEnabled": True,
+    "ribbonCanopyEnabled": True,
+    "pillowmossCondensationEnabled": True,
+    "tanglefuzzDenEnabled": True,
+    "cruststarGrazingEnabled": True,
+    "visslerRegrowthEnabled": True,
+    "sweetlineHealingEnabled": True,
+    "sweetlineHealingDays": 1.0,
+    "sweetlineHealingRate": 0.01,
+    "premiumCaneFuelEnabled": True,
+    "premiumCaneFuelValue": 2.0,
+    "premiumCaneHeatFactor": 1.25,
+
     "modEnabled": True, "venomvinePassabilityEnabled": True,
     "stallFreezeEnabled": True, "stallFreezeMaxBodySize": 0.5,
     "galeDeafenEnabled": True, "galeTurbineSurgeEnabled": True, "galeTurbineSurgeFactor": 1.3,
     "galeTurbineBreakdownMtbDays": 3.0, "galeRaidWeightingEnabled": True, "galeRaidWeightFactor": 2.0,
     "twitcherLashEnabled": True, "twitcherLashDamageFactor": 1.0, "twitcherLashRecoveryFactor": 1.0,
-    "smotherCraftEnabled": True, "smotherDays": 30.0, "smotherYieldFactor": 1.0,
+    "smotherCraftEnabled": True, "smotherDays": 120.0, "smotherYieldFactor": 1.0,
     "leanEnabled": True, "leanScentEnabled": True, "leanScentRange": 16.0, "leanFireEnabled": True,
     "leanFireBias": 0.5, "leanPlantsEnabled": True, "galeDustOverlayEnabled": True,
     "drippingRegrowEnabled": True, "crownMobEnabled": True, "runwayBloomEnabled": True,
@@ -597,15 +611,25 @@ def _stable(t, fn):
     try:
         fn()
     finally:
-        _unlock_weather(t)
-        if t.session is not None and getattr(t, "anchor", None):
-            try:
-                t.session.call("jawa/destroy_batch", rects=_rs(_rect(t, PAD_SIZE + 8)),
-                               categories="All")
-            except Exception as ex:
-                print("[lscrub] pad cleanup failed: %s" % ex, file=sys.stderr, flush=True)
-            _open_sky(t, _rect(t, PAD_SIZE + 8), raw=True)   # its own guard: the gale room's walls go here, its roof must not fall
-
+        original_error = sys.exc_info()[1]
+        try:
+            checkpoint = getattr(t, "_lscrub_recovery", None)
+            if checkpoint is not None:
+                checkpoint.finish_observation()
+        except BaseException as observation_error:
+            if original_error is None:
+                raise
+            if hasattr(original_error, "add_note"):
+                original_error.add_note("whole-scene observation failed: " + str(observation_error))
+        finally:
+            _unlock_weather(t)
+            if t.session is not None and getattr(t, "anchor", None):
+                try:
+                    t.session.call("jawa/destroy_batch", rects=_rs(_rect(t, PAD_SIZE + 8)),
+                                   categories="All")
+                except Exception as ex:
+                    print("[lscrub] pad cleanup failed: %s" % ex, file=sys.stderr, flush=True)
+                _open_sky(t, _rect(t, PAD_SIZE + 8), raw=True)   # its own guard: the gale room's walls go here, its roof must not fall
 
 # --------------------------------------------------------------------------- chain: defs
 
@@ -1272,12 +1296,15 @@ def smother_chain(t):
     _prep(t, "smother")
     x, z = t.anchor
     ids = {}
+    clock_type = "RimMandrake.LeaningScrub.RM_CompSmotherable"
+    clock_before = None
 
     def banked(stand):
         _, lines = _inspect(t, stand)
         return "Smothered under a blanket" in " ".join(lines), lines
 
     def body():
+        nonlocal clock_before
         with _comp(t, "smother_site_ready", poison=True):
             if _live(t):
                 for dz in (0, 4):
@@ -1295,7 +1322,16 @@ def smother_chain(t):
                 ids["blanket"] = blanket[0]["id"]
                 ids["col"] = _spawn(t, "Colonist", x - 4, z + 2, faction="player")
                 _full(t, ids["col"])
-                _set(t, "smotherDays", 0.1)   # 6000 ticks; the shipped 30 days is not observable
+                # Disclosed compression affects the production scheduling edge; claims retain unscaled duration.
+                clock_before = _ok(t.bridge_call("jawa/mod_settings_field", typeName=clock_type,
+                    action="get", field="ProofClockScale"), "read proof clock").get("value")
+                scale = .1 / max(120., float(_get_setting(t, "smotherDays")))
+                _ok(t.bridge_call("jawa/mod_settings_field", typeName=clock_type,
+                    action="set", field="ProofClockScale", value=str(scale)), "compress claim schedule")
+                actual = _ok(t.bridge_call("jawa/mod_settings_field", typeName=clock_type,
+                    action="get", field="ProofClockScale"), "verify proof clock").get("value")
+                if not _same(actual, scale): _fail("proof clock compression did not take")
+                _note(t, "claim schedule compression; frozen duration unchanged", {"scale": scale, "ticks": 6000})
         with _comp(t, "smother_claims_stands", toggle="smotherCraftEnabled"):
             if _live(t):
                 for sid in ids["stands"]:
@@ -1345,8 +1381,33 @@ def smother_chain(t):
                         _fail("two matured stands yielded only %d dead venomvine (expect ~2 x 40)" % wood)
         finally:
             _restore(t, "smotherCraftEnabled")
-            _restore(t, "smotherDays")
-    _stable(t, body)
+            if clock_before is not None:
+                restored_clock = t.session.call("jawa/mod_settings_field", typeName=clock_type,
+                    action="set", field="ProofClockScale", value=str(clock_before))
+                _ok(restored_clock, "restore proof clock")
+    def guarded_body():
+        original_error = None
+        try:
+            body()
+        except BaseException as error:
+            original_error = error
+            raise
+        finally:
+            # The claim/setup scopes precede body's inner finally. Cancellation
+            # between components must restore this unsaved static field as well.
+            if clock_before is not None:
+                try:
+                    _ok(t.session.call("jawa/mod_settings_field", typeName=clock_type,
+                        action="set", field="ProofClockScale", value=str(clock_before)), "restore proof clock")
+                    actual = _ok(t.session.call("jawa/mod_settings_field", typeName=clock_type,
+                        action="get", field="ProofClockScale"), "verify restored proof clock").get("value")
+                    if not _same(actual, float(clock_before)):
+                        raise RuntimeError("proof clock did not return; restore %s.ProofClockScale=%s" % (clock_type, clock_before))
+                except BaseException as restore_error:
+                    if original_error is None: raise
+                    if hasattr(original_error, "add_note"):
+                        original_error.add_note("proof clock restoration failed: " + str(restore_error))
+    _stable(t, guarded_body)
 
 
 # --------------------------------------------------------------------------- chain: dripping
@@ -2252,6 +2313,15 @@ def _scene(t, sid, hold):
     """scene-begin, recovery save, body, restore (settings by _setting, the save reloaded, its tick read back),
     scene-end; `hold` "owner_review" saves the end state for him and calls scene-hold instead."""
     if not _live(t):
+        yield
+        return
+    checkpoint = getattr(t, "_lscrub_recovery", None)
+    if checkpoint is not None and sid != "floor_recovery_probe":
+        # The full entry was checkpointed before _prep/preflight, rather than
+        # taking a second save after it. The floor probe deliberately owns its
+        # injected load-failure checkpoint inside that outer safety boundary.
+        if hold == "owner_review":
+            checkpoint.hold = hold
         yield
         return
     name = "lscrub_%s_%d" % (sid, int(time.time()))
@@ -3439,122 +3509,33 @@ def _temp(t, x, z):
 COLONY_SIZE = 40
 
 
-def _walk_offences(trips, census_before, census_after, hurt):
-    """The colony-walk checker, pure. trips [{"order", "out", "back", "fuel_gain"}]; the census {pawn id: True} before
-    the save and after the reload; hurt [pawn ids dead, downed or marked]. -> offences."""
-    out = []
-    for tr in trips:
-        if not tr.get("out") or not tr.get("back"):
-            out.append("order %s: the expedition did not reach its spot and come home" % tr.get("order"))
-        if not tr.get("fuel_gain") or tr["fuel_gain"] <= 0:
-            out.append("order %s: the fuel run burned nothing" % tr.get("order"))
-    if sorted(census_before or {}) != sorted(census_after or {}):
-        out.append("the reloaded colony is not the saved one (%d pawns -> %d, ids differ)"
-                   % (len(census_before or {}), len(census_after or {})))
-    if len(census_before or {}) < COLONY_SIZE:
-        out.append("only %d of %d colonists stood at the save" % (len(census_before or {}), COLONY_SIZE))
-    if hurt:
-        out.append("colonists hurt, downed or dead on ordinary work: %s" % sorted(hurt)[:6])
-    return out
-
-
 @suite.chain("scene_colony_walk")
 def scene_colony_walk(t):
-    """sc_colony_walk (colony_walk): forty fed colonists on the pad do ordinary deliberate work in two orders --
-    order A an expedition out and home, then a dead-cane fuel run; save mid-way and reload that exact save (no actor is
-    restaged); order B the fuel run first, then the expedition, by the SAME pawns. Both orders complete, the reloaded
-    colony is the saved one, nobody is hurt. The claim, felt bank and wind-power parts of the walk are decided by their
-    own scenes (smother, sweetline, gale); this scene is their ordinary-life frame."""
-    _prep(t, "spawn", 24)
-    x, z = t.anchor
-    r = _rect(t)
-    st = {"trips": []}
-
-    def trip(order, who):
-        _order_goto(t, who, x + 9, z + 9)
-        t.wait_ticks(600)
-        out = _dist(_xz(_rows(t).get(who)) or (0, 0), (x + 9, z + 9)) <= 2
-        _order_goto(t, who, x - 9, z - 9)
-        t.wait_ticks(600)
-        back = _dist(_xz(_rows(t).get(who)) or (0, 0), (x - 9, z - 9)) <= 2
-        return out, back
-
-    def fuel_run(who):
-        fire = st["fire"]
-        f0 = _fuel(t, fire)
-        stack = _things(t, CANE, _rs(r))
-        if not stack:
-            t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d,10" % (CANE, x + 2, z - 9))
-            stack = _things(t, CANE, _rs(r))
-        t.bridge_call("jawa/ordered_job", pawnId=who, jobDef="Refuel", targetAId=fire, targetBId=stack[0]["id"],
-                      count=10, waitTicks=60)
-        t.wait_ticks(900)
-        return _fuel(t, fire) - f0
-
+    """The joined saved-colony workflow, on original quiet-range fixture IDs."""
     def body():
-        with _comp(t, "walk_colony_staged", poison=True):
+        with _comp(t, "walk_joined_workflow", poison=True):
             if _live(t):
-                st["pawns"] = [_spawn(t, "Colonist", r[0] + 1 + i % 8, r[1] + 1 + i // 8, faction="player")
-                               for i in range(COLONY_SIZE)]
-                for p in st["pawns"]:
-                    _full(t, p)
-                t.bridge_call("jawa/spawn_batch", ops="Campfire:%d,%d" % (x, z - 9))
-                fire = _things(t, "Campfire", _rs(r))
-                if not fire:
-                    _unmeasured(t, "no campfire on the pad")
-                st["fire"] = fire[0]["id"]
-                _wait(t, 30000)            # the fire burns down so a Refuel job takes fuel
-        with _comp(t, "walk_order_a_trip_then_fuel"):
-            if _live(t):
-                who = st["pawns"][0]
-                out, back = trip("A", who)
-                st["trips"].append({"order": "A", "out": out, "back": back, "fuel_gain": fuel_run(who)})
-                bad = [b for b in _walk_offences(st["trips"][-1:], {}, {}, []) if "order" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "walk_save_reload_resumes"):
-            if _live(t):
-                rows = _rows(t)       # whole map: forty colonists wander off the pad over a day
-                st["before"] = dict((pid, True) for pid in st["pawns"] if pid in rows and not rows[pid].get("dead"))
-                name = "lscrub_walk_mid_%d" % int(time.time())
-                _ok(t.bridge_call("rimworld/save_game", saveName=name), "save_game")
-                _ok(t.bridge_call("rimworld/load_game_ready", saveName=name, timeoutMs=240000), "load_game_ready")
-                rows = _rows(t)
-                st["after"] = dict((pid, True) for pid in st["pawns"] if pid in rows and not rows[pid].get("dead"))
-                bad = [b for b in _walk_offences([], st["before"], st["after"], []) if "reloaded" in b or "colonists" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "walk_order_b_fuel_then_trip"):
-            if _live(t):
-                who = st["pawns"][1]
-                _wait(t, 15000)           # order A's run left the fire near full: the Refuel job ends at once on IsFull
-                gain = fuel_run(who)
-                out, back = trip("B", who)
-                st["trips"].append({"order": "B", "out": out, "back": back, "fuel_gain": gain})
-                bad = [b for b in _walk_offences(st["trips"][-1:], st["before"], st["before"], []) if "order" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "walk_nobody_hurt"):
-            if _live(t):
-                rows = _rows(t, health=True)
-                hurt = [pid for pid in st["pawns"] if pid not in rows or rows[pid].get("dead") or rows[pid].get("downed")
-                        or _lash_marks(rows[pid])]
-                bad = [b for b in _walk_offences([], st["before"], st["before"], hurt) if "hurt" in b]
-                if bad:
-                    _fail("; ".join(bad))
-        with _comp(t, "walk_checker_rejects_injections"):
-            if _live(t):
-                ids = dict((i, True) for i in range(COLONY_SIZE))
-                ok_trip = [{"order": "A", "out": True, "back": True, "fuel_gain": 2.0}]
-                if _walk_offences(ok_trip, ids, ids, []):
-                    _fail("the walk checker refuses a clean walk: %s" % _walk_offences(ok_trip, ids, ids, []))
-                injected = {"stranded expedition": ([dict(ok_trip[0], back=False)], ids, ids, []),
-                            "fuel run burned nothing": ([dict(ok_trip[0], fuel_gain=0.0)], ids, ids, []),
-                            "restaged after load": (ok_trip, ids, dict((i + 100, True) for i in ids), []),
-                            "colonist downed": (ok_trip, ids, ids, [3])}
-                missed = sorted(k for k, a in injected.items() if not _walk_offences(*a))
-                if missed:
-                    _fail("the walk checker passed injected walk(s) %s: it is blind there" % missed)
+                from colony_walk import preview
+                from colony_walk_range import from_context
+                staged = getattr(t, "colony_walk_staged", None)
+                if staged is None:
+                    path = os.environ.get("LSCRUB_COLONY_WALK_STAGED")
+                    if not path:
+                        _unmeasured(t, "joined colony requires the landed quiet-range staged manifest; set LSCRUB_COLONY_WALK_STAGED to its JSON")
+                    try:
+                        with open(path, encoding="utf-8") as source:
+                            staged = json.load(source)
+                    except (OSError, ValueError) as error:
+                        _unmeasured(t, "joined colony manifest unreadable: %s" % error)
+                if not isinstance(staged, dict) or not isinstance(staged.get("manifest"), dict):
+                    _unmeasured(t, "joined colony requires the actual adapter stage result with its original manifest")
+                _note(t, "joined colony finite phase preview", preview())
+                result = from_context(t, staged)
+                _note(t, "joined colony actual production observations", result)
+                if result["outcome"] == "UNMEASURED":
+                    _unmeasured(t, result.get("why", "joined production observation incomplete"))
+                if result["outcome"] != "PASS":
+                    _fail(result.get("why", "joined production workflow refused"))
     with _scene(t, "sc_colony_walk", "immediate"):
         _stable(t, body)
 
@@ -4397,6 +4378,12 @@ def _save_manifest():
     aliases = sorted("%s/%s" % (tag, n) for tag, n, _b, _f in blocks if tag.endswith("RM_DefAliasDef"))
     tombs = sorted("FactionDef/%s" % n for tag, n, b, f in blocks if tag == "FactionDef" and "<hidden>true</hidden>" in b
                    and not any(">%s<" % n in ob for _t, _n, ob, of in blocks if of != f))     # named only by its own file
+    # Known removed definitions remain in the negative probe universe after deletion.
+    # Names were read from the removed registration/faction defs, not inferred from absence.
+    aliases = sorted(set(aliases) | {
+        "RimMandrake.EnvironmentalHazards.RM_DefAliasDef/RM_ChikkaRehomeAliases",
+        "RimMandrake.EnvironmentalHazards.RM_DefAliasDef/RM_SWBRehomeAliases"})
+    tombs = sorted(set(tombs) | {"FactionDef/RM_Faction_CombHolds"})
     eggs = sorted("ThingDef/%s" % n for tag, n, _b, _f in blocks if tag == "ThingDef" and "Egg" in n
                   and any("<eggFertilizedDef>%s<" % n in b or "<eggUnfertilizedDef>%s<" % n in b for _t, _n, b, _f in blocks))
     legacy = []
@@ -4921,7 +4908,7 @@ def scene_fire_bias(t):
 
 # --------------------------------------------------------------------------- scene: ix_fire_accountability
 
-STAMPER = "RSW_ShrublandGiant"     # the thunderstep: RM_FireStamperExtension is patch-added (RSW_ShrublandGiant_FireStamper.xml)
+STAMPER = "RM_Thunderstep"     # the thunderstep: RM_FireStamperExtension is patch-added (RSW_ShrublandGiant_FireStamper.xml)
 STAMP_REACH = 6.0                  # cells: a stamper this close to the blaze has answered it (RM_BlazeKernel.StampRadius scale)
 PURSUIT_REACH = 3.0                # cells: a stamper this close to a pawn after contact broke is pursuing it
 
@@ -5766,6 +5753,7 @@ def _economy_offences(before, after, events, reload=False):
     b = dict((o["id"], o) for o in before.get("objects") or [])
     a = dict((o["id"], o) for o in after.get("objects") or [])
     flow, frac, owner = {}, {}, {}
+    held = {i: float(o.get("count", 0)) for i, o in b.items()}
     for e in events:
         if e.get("kind") == "accrue":
             frac[e["id"]] = frac.get(e["id"], 0) + float(e.get("delta", 0))
@@ -5775,10 +5763,19 @@ def _economy_offences(before, after, events, reload=False):
             continue
         if e.get("kind") == "pay" and e.get("from"):
             frac[e["from"]] = frac.get(e["from"], 0) - float(e.get("debit", 0))
-        if e.get("id") not in b and e.get("kind") == "consume":
-            out.append("event consumes %s, which no snapshot held" % e.get("id"))
-        sign = -1 if e.get("kind") == "consume" else 1
-        flow[e.get("id")] = flow.get(e.get("id"), 0) + sign * float(e.get("count", 0))
+        kind, ident = e.get("kind"), e.get("id")
+        if kind not in ("consume", "produce", "pay"):
+            out.append("unrecognized resource event %s" % kind)
+            continue
+        amount = float(e.get("count", 0))
+        if not math.isfinite(amount) or amount < 0:
+            out.append("invalid resource count for %s" % ident)
+            continue
+        if kind == "consume" and (ident not in held or amount > held[ident] + 1e-6):
+            out.append("event consumes %s before enough original or produced units were held" % ident)
+        sign = -1 if kind == "consume" else 1
+        held[ident] = held.get(ident, 0) + sign * amount
+        flow[ident] = flow.get(ident, 0) + sign * amount
     for i, o in sorted(b.items()):
         want = float(o.get("count", 0)) + flow.get(i, 0)
         if i not in a:
@@ -9445,10 +9442,15 @@ def scene_ribbon_route(t):
         _stable(t, body)
 
 
-def _batch_api():
-    # Some existing tests load validation with module_from_spec without registering it.
+def _batch_api(t=None):
+    # Some tests load validation with module_from_spec without registering it.
     from types import SimpleNamespace
-    return sys.modules.get(__name__) or SimpleNamespace(**globals())
+    api = SimpleNamespace(**globals())
+    if t is not None and getattr(t, "_lscrub_recovery", None) is not None:
+        # Delegated mutative scenes retain their local save/digest checks, while
+        # the entry checkpoint owns the one durable stage recovery record.
+        api.SCENE_RECORD = lambda *args: t._record("nested recovery record", args)
+    return api
 
 
 @suite.chain("scene_route_observer", offline=True, inputs=[])
@@ -9467,25 +9469,25 @@ def scene_route_observer(t):
 @suite.chain("scene_scent")
 def scene_scent(t):
     from check_scent import run
-    run(t, _batch_api())
+    run(t, _batch_api(t))
 
 
 @suite.chain("scene_rollbug")
 def scene_rollbug(t):
     from check_rollbug import run
-    run(t, _batch_api())
+    run(t, _batch_api(t))
 
 
 @suite.chain("scene_ruins")
 def scene_ruins(t):
     from check_injections import run
-    run(t, _batch_api(), "ruins")
+    run(t, _batch_api(t), "ruins")
 
 
 @suite.chain("scene_camps")
 def scene_camps(t):
     from check_injections import run
-    run(t, _batch_api(), "camps")
+    run(t, _batch_api(t), "camps")
 
 
 # Captured-observation deciders: the later gated live pass supplies the packet.
@@ -9493,31 +9495,31 @@ def scene_camps(t):
 @suite.chain("scene_stall_wait")
 def scene_stall_wait(t):
     from check_stall_forms import run
-    run(t, _batch_api(), "stall_wait")
+    run(t, _batch_api(t), "stall_wait")
 
 
 @suite.chain("scene_stall_predation")
 def scene_stall_predation(t):
     from check_stall_forms import run
-    run(t, _batch_api(), "stall_predation")
+    run(t, _batch_api(t), "stall_predation")
 
 
 @suite.chain("scene_ix_conceal_hunt")
 def scene_ix_conceal_hunt(t):
     from check_stall_forms import run
-    run(t, _batch_api(), "ix_conceal_hunt")
+    run(t, _batch_api(t), "ix_conceal_hunt")
 
 
 @suite.chain("scene_sleeper")
 def scene_sleeper(t):
     from check_stall_forms import run
-    run(t, _batch_api(), "sleeper")
+    run(t, _batch_api(t), "sleeper")
 
 
 @suite.chain("scene_smother_claim")
 def scene_smother_claim(t):
     from check_stall_forms import run
-    run(t, _batch_api(), "smother_claim")
+    run(t, _batch_api(t), "smother_claim")
 
 
 def _run_offline(name):
@@ -9555,6 +9557,47 @@ def log_chain(t):
                                   "bufferLines": buf.get("totalInBuffer")})
             if bad or xref:
                 _fail("log carries errors: %s" % [str(x)[:160] for x in (bad + xref)[:4]])
+
+
+def _protect_catalog_scenes():
+    """Only catalogued entries that mutate the game own an outer recovery.
+
+    Captured-observation readers and offline stream instruments stage nothing;
+    they keep their cheap deciding path. Old support chains are not acceptance
+    entries and are not wrapped by a second scene registry.
+    """
+    import functools
+    from scene_recovery import protect
+    with open(os.path.join(CONCEPT, "scenes.json"), encoding="utf-8") as source:
+        catalog = json.load(source)["scenes"]
+    this_file = os.path.relpath(__file__, REPO).replace(os.sep, "/")
+    # These catalog entries only read captured packets or characterize defs.
+    read_only = {"sc_stall_wait", "sc_stall_predation", "ix_conceal_hunt", "sc_sleeper", "sc_smother_claim", "sc_ruins", "sc_camps"}
+    entries = {}
+    for row in catalog:
+        path, sep, function = row["entry_point"].partition("::")
+        if sep and path == this_file and row["id"] not in read_only:
+            entries[function] = row
+    replaced = []
+    for name, function in suite.chains:
+        row = entries.get(function.__name__)
+        if row is None or name in suite.offline_chains:
+            replaced.append((name, function))
+            continue
+        def wrap(fn, spec):
+            @functools.wraps(fn)
+            def guarded(t):
+                return protect(t, lambda: fn(t), scene=spec["id"], concept=CONCEPT,
+                               record=lambda *args: SCENE_RECORD(*args), hold=spec.get("hold", "immediate"))
+            guarded._lscrub_scene_id = spec["id"]
+            return guarded
+        guarded = wrap(function, row)
+        globals()[function.__name__] = guarded
+        replaced.append((name, guarded))
+    suite.chains = replaced
+
+
+_protect_catalog_scenes()
 
 
 if __name__ == "__main__":

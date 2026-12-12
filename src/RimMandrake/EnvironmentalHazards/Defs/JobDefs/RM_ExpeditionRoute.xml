@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>RM_ExpeditionRoute</defName>
+    <driverClass>RimMandrake.EnvironmentalHazards.RM_JobDriver_ExpeditionRoute</driverClass>
+    <reportString>following the ordered expedition and return route.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>RM_ExpeditionHaul</defName>
+    <driverClass>RimMandrake.EnvironmentalHazards.RM_JobDriver_ExpeditionHaul</driverClass>
+    <reportString>bringing TargetA back along the ordered expedition route.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

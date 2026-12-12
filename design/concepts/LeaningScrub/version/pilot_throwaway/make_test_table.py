@@ -12,7 +12,7 @@ version/evidence/offline_runs); a scene's entry function is looked up in its fil
 
 Writes design/concepts/LeaningScrub/version/test_table.json and test_table.md.
 """
-import gzip, json, os, re, subprocess, sys, time
+import ast, gzip, json, os, re, subprocess, sys, time
 from collections import defaultdict
 from pathlib import Path
 
@@ -135,7 +135,10 @@ VAPORATOR_READS = [LS + '/check_vaporator.py', LS + '/check_injections.py',
     'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTerrainTools.cs',
     'src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchNorthstarTools.cs']
 
+COLONY_READS = [LS + '/' + p for p in ('scene_recovery.py', 'Source/RM_TwitcherLash.cs', 'Source/RM_FormGraphics.cs', 'Source/RM_FireStamp.cs', 'colony_walk.py', 'colony_walk_range.py', 'colony_walk_ranges.md', 'economy_capture.py', 'validation.py', 'selftest_leaningscrub.py', 'Source/RM_EconomyCapture.cs', 'Source/Kernel/RM_EconomyCaptureKernel.cs', 'Source/RM_SmotherCraft.cs', 'Source/Kernel/RM_SmotherKernel.cs', 'Source/RM_SweetlineScratching.cs', 'Source/RM_SweetlineStation.cs', 'Source/RM_MaterialFuel.cs', 'Source/Kernel/RM_FuelKernel.cs', 'Defs/ThingDefs_Plants/RM_SweetlineTree.xml', 'Defs/ThingDefs_Items/RM_SweetlineTree_Items.xml', 'Defs/ThingDefs_Items/RM_SmotherCraft.xml', 'Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml', 'Defs/ThingDefs_Races/RM_Thunderstep.xml')] + ['src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs', 'src/RimMandrake/EnvironmentalHazards/Source/RM_RuntimeEvidenceExports.cs', 'src/RimMandrake/Utils/scene_names.py', 'src/RimMandrake/Utils/scene.py', 'src/RimMandrake/Utils/range_live.py'] + [str(p.relative_to(ROOT)) for p in sorted((ROOT / LS / 'Defs').rglob('*.xml'))]
+
 SCENE_READS = {
+    "sc_colony_walk": COLONY_READS,
     'sc_wind_audio': WIND_AUDIO_READS,
     'sc_vaporator': VAPORATOR_READS,
     'sc_witness_observer': WITNESS_READS,
@@ -165,6 +168,20 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ("T_COLONY_WALK_DRIVER", LS + "/selftest_colony_walk.py", "colony_walk joined useful labor, scoped expedition, physical material transactions and original saved-state replay in both action orders"),
+    ("T_PROOF_CLOCK", LS + "/selftest_smother_proof_clock.py", "smother_claim restoration before claim phases and interruption"),
+    ("T_ECONOMY_CAPTURE", LS + "/selftest_economy_capture.py", "economy_observer smother_claim tree_bank arm_regrowth cane_fuel production capture and independent snapshots"),
+    ("T_ECONOMY_CHRONOLOGY", LS + "/selftest_economy_chronology.py", "economy_observer chronological resource events accept transient produced-then-consumed identities"),
+    ("T_RUNTIME_OBSERVER_COLLECTION", LS + "/selftest_runtime_observer_collection.py", "route_observer witness_observer normalized independent production collection"),
+    ("T_SCENE_LOG_GUARD", LS + "/selftest_scene_log_guard.py", "floor_runtime whole-scene living log windows and same-list control noise"),
+    ("T_SCENE_RECOVERY", LS + "/selftest_scene_recovery.py", "floor_recovery scene preflight restoration, actual settings and identity"),
+    ("T_THUNDERSTEP_BASE", LS + "/selftest_thunderstep_base.py", "stamping fire_stamping biome_cast base native invented thunderstep rehome"),
+    ("T_ROUTE_RUNTIME", LS + "/selftest_route_permission_runtime.py", "ordered_travel home_routes route_observer shipped scoped authorization and safe routing"),
+    ("T_WITNESS_RUNTIME", LS + "/selftest_witness_runtime.py", "maker fire_maker_witness_trail witness_observer shipped bounded evidence and typed property reuse"),
+    ("T_ECOLOGY_KERNEL", LS + "/selftest_scrub_ecology_kernel.py", "shokka fuzzviper ribbon_route pillowmoss tanglefuzz cruststar arm_regrowth shipped ecological decisions"),
+    ("T_REMOVALS", LS + "/selftest_stage3_removals.py", "cuts save_aliases farmer_camps_removed removed_save_preservation absent aliases and tombstones; retained tree controls"),
+    ("T_HEALING_KERNEL", LS + "/selftest_healing_kernel.py", "sweetline_scratching_healing tree_healing shipped recovery pulse and expiry decisions"),
+    ("T_ECONOMICS", LS + "/selftest_economics.py", "smother_craft smother_claim premium_dead_cane cane_fuel shipped clocks and material accounting"),
     ('T_WIND_WITNESS_CHECKS', LS + '/selftest_wind_witness_checks.py', 'wind_audio, wind_sound, wind_vaporator and witness_observer instruments'),
     ('T_VINES_CHECKS', LS + '/selftest_vines_checks.py', 'vine_contact, vine_hazard, walking and weeper observation instruments'),
     ('T_THORNS_CHECKS', LS + '/selftest_thorns_checks.py', 'Twitcher and Thornhold observation instruments'),
@@ -191,6 +208,10 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid in ('T_HEALING_KERNEL','T_ECONOMICS','T_FUZZ'):
+        T[tid]['reads'] += ['src/RimMandrake/Utils/winbuild.py','src/Directory.Build.targets','src/Directory.Build.props']
+    if tid == 'T_COLONY_WALK_DRIVER':
+        T[tid]['reads'] += COLONY_READS
     if tid == 'T_WIND_WITNESS_CHECKS':
         T[tid]['reads'] += WIND_AUDIO_READS + WITNESS_READS + VAPORATOR_READS + ['design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py']
     if tid == 'T_VINES_CHECKS':
@@ -201,8 +222,40 @@ for tid, f, obs in OFFLINE:
         T[tid]['reads'] += SIX_CHECKS_READS
     if tid == 'T_ECOLOGY_CHECKS':
         T[tid]['reads'] += ECOLOGY_READS
+    if tid == 'T_HEALING_KERNEL':
+        T[tid]['reads'] += [LS + '/' + p for p in ('Source/Kernel/RM_HealingKernel.cs', 'Source/Kernel/RM_FormVisualKernel.cs', 'Source/RM_FormGraphics.cs', 'Source/HealingCheck/Program.cs', 'Source/HealingCheck/HealingCheck.csproj', 'Source/RM_SweetlineHealing.cs', 'Source/RM_SweetlineScratching.cs', 'Source/RM_LeaningScrubMod.cs', 'Defs/HediffDefs/RM_LeaningScrub_Hediffs.xml')]
+    if tid == 'T_PROOF_CLOCK':
+        T[tid]['reads'] += [LS + '/validation.py', LS + '/selftest_leaningscrub.py', LS + '/Source/RM_SmotherCraft.cs']
+    if tid == 'T_ECONOMY_CAPTURE':
+        T[tid]['reads'] += [LS + '/' + p for p in ('compiled_static_api.py', 'Assemblies/RimMandrake.LeaningScrub.dll', 'Assemblies/RimMandrake.LeaningScrub.dll.srchash', 'economy_capture.py', 'validation_economy_capture.py', 'validation.py', 'Source/RM_EconomyCapture.cs', 'Source/Kernel/RM_EconomyCaptureKernel.cs', 'Source/EconomyCaptureCheck/EconomyCaptureCheck.csproj', 'Source/EconomyCaptureCheck/Program.cs', 'Source/EconomyCaptureCheck/range.md', 'Source/RM_SmotherCraft.cs', 'Source/RM_SweetlineStation.cs', 'Source/RM_SweetlineScratching.cs', 'Source/RM_ScrubEcology.cs', 'Source/RM_MaterialFuel.cs', 'Source/Kernel/RM_FuelKernel.cs', 'Source/Kernel/RM_EcologyKernel.cs')]
+    if tid == 'T_ECONOMY_CHRONOLOGY':
+        T[tid]['reads'] += [LS + '/validation.py', LS + '/economy_fixture.py']
+    if tid == 'T_RUNTIME_OBSERVER_COLLECTION':
+        T[tid]['reads'] += [LS + '/compiled_static_api.py', LS + '/collect_runtime_observers.py', LS + '/route_observer.py', LS + '/witness_observer.py', LS + '/runtime_observers/README.md', 'src/RimMandrake/EnvironmentalHazards/Assemblies/RimMandrake.EnvironmentalHazards.dll', 'src/RimMandrake/EnvironmentalHazards/Assemblies/RimMandrake.EnvironmentalHazards.dll.srchash', 'src/RimMandrake/EnvironmentalHazards/Source/RM_ExpeditionRoute.cs', 'src/RimMandrake/EnvironmentalHazards/Source/BiomeGlowPatches.cs', 'src/RimMandrake/EnvironmentalHazards/Source/RM_RuntimeEvidenceExports.cs', 'src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs']
+    if tid == 'T_SCENE_LOG_GUARD':
+        T[tid]['reads'] += [LS + '/scene_log_guard.py', LS + '/scene_recovery.py', LS + '/validation.py']
+    if tid == 'T_SCENE_RECOVERY':
+        T[tid]['reads'] += [LS + '/scene_recovery.py', LS + '/validation.py', LS + '/selftest_leaningscrub.py', 'design/concepts/LeaningScrub/scenes.json']
+    if tid == 'T_REMOVALS':
+        T[tid]['whole_why'] = 'Removed Scrub definitions can be resurrected by DefAliasDef entries in any shipped mod, including implicit corpse and meat aliases. The check parses every mod Defs tree to reject those cross-mod aliases; limiting the scan to Scrub misses the failure.'
+        T[tid]['reads'] += [str(p.relative_to(ROOT)) for p in sorted((ROOT / 'src/RimMandrake').glob('*/Defs'))]
+        T[tid]['reads'] += [str(p.relative_to(ROOT)) for p in sorted((ROOT / LS / 'Defs').rglob('*.xml'))] + ['src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_MaterialMerges_Aliases.xml', 'src/RimMandrake/EnvironmentalHazards/Defs/Misc/RM_PlantTierReconcile_Aliases.xml']
+    if tid == 'T_THUNDERSTEP_BASE':
+        T[tid]['reads'] += [LS + '/Defs/ThingDefs_Races/RM_Thunderstep.xml', LS + '/Defs/BiomeDefs/RM_LeaningScrub_Biome.xml'] + [str(p.relative_to(ROOT)) for p in sorted((ROOT / LS / 'Textures/Things/Pawn/Animal/RM_Thunderstep').glob('*.png'))]
+    if tid == 'T_ROUTE_RUNTIME':
+        T[tid]['reads'] += [LS + '/Patches/RM_ThicketRoutineRoute.xml', 'src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Plants/RM_Venomvine.xml']
+        T[tid]['reads'] += ['src/RimMandrake/EnvironmentalHazards/Source/' + p for p in ('RM_RoutePermissionKernel.cs', 'RM_ExpeditionRoute.cs', 'RM_RouteCellFilters.cs', 'RM_BodySizeBarrierPatches.cs', 'RM_MapComponent_BodySizeBarrier.cs', 'CompContactVenom.cs', 'MapComponent_ContactVenom.cs', 'BiomeGlowPatches.cs', 'RM_EnvironmentalHazardsMod.cs', 'RM_EnvironmentalHazards.csproj', 'RM_RuntimeEvidenceExports.cs')] + ['src/RimMandrake/EnvironmentalHazards/Defs/JobDefs/RM_ExpeditionRoute.xml']
+    if tid == 'T_WITNESS_RUNTIME':
+        T[tid]['reads'] += ['src/RimMandrake/Biomes.compose.json', 'src/RimMandrake/EnvironmentalHazards/About/About.xml', 'src/RimMandrake/EnvironmentalHazards/Source/RM_EnvironmentalHazards.csproj']
+        T[tid]['reads'] += ['src/RimMandrake/EnvironmentalHazards/Source/' + p for p in ('RM_WitnessKernel.cs', 'RM_WitnessEvidence.cs', 'RM_WitnessMovement.cs', 'RM_WitnessSettings.cs', 'RM_EnvironmentalHazardsMod.cs', 'BiomeGlowPatches.cs', 'RM_EnvironmentalHazards.csproj', 'RM_RuntimeEvidenceExports.cs')] + [LS + '/Source/RM_FireStamp.cs'] + ['src/RimMandrake/RimProperty/' + p for p in ('Source/PerceptionUtility.cs', 'Source/PropertyEngine.cs', 'Source/RM_Property.csproj', 'About/About.xml')]
+    if tid == 'T_ECOLOGY_KERNEL':
+        T[tid]['reads'] += [LS + '/' + p for p in ('Source/EcologyCheck/Program.cs', 'Source/EcologyCheck/EcologyCheck.csproj', 'Source/EcologyCheck/range.md', 'Source/Kernel/RM_EcologyKernel.cs', 'Source/RM_ScrubEcology.cs', 'Source/RM_RunwayBloom.cs', 'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml', 'Defs/ThingDefs_Plants/RM_LeaningScrubFuzzFlora.xml', 'Defs/JobDefs/RM_ScrubEcology.xml', 'Defs/BodyDefs/RM_VisslerBody.xml')] + ['src/RimMandrake/EnvironmentalHazards/Source/' + p for p in ('RM_RouteCellFilters.cs', 'RM_MapComponent_BodySizeBarrier.cs', 'RM_ExpeditionRoute.cs')]
+    if tid == 'T_ECONOMICS':
+        T[tid]['reads'] += [LS + '/' + p for p in ('Source/Kernel/RM_SmotherKernel.cs', 'Source/Kernel/RM_FuelKernel.cs', 'Source/EconomicsCheck/Program.cs', 'Source/EconomicsCheck/EconomicsCheck.csproj', 'Source/RM_SmotherCraft.cs', 'Source/RM_MaterialFuel.cs', 'Patches/RM_MaterialFuel.xml')]
     if tid == 'T_SELFTEST':
-        T[tid]['reads'] += [LS + '/validation.py', LS + '/selftest_stall_forms_checks.py'] + STALL_FORMS_READS
+        T[tid]['reads'] += [LS + '/validation.py', LS + '/scene_recovery.py', LS + '/scene_log_guard.py', LS + '/selftest_stall_forms_checks.py'] + STALL_FORMS_READS
+        T[tid]['reads'] += [str(p.relative_to(ROOT)) for p in sorted((ROOT / LS / 'Source').rglob('*.cs')) if not {'bin', 'obj'} & set(p.parts)]
+        T[tid]['reads'] += [LS + '/' + p for p in ('colony_walk.py', 'colony_walk_range.py', 'selftest_colony_walk.py', 'economy_capture.py')]
     if tid == 'T_STALL_FORMS_CHECKS':
         T[tid]['reads'] += STALL_FORMS_READS + [LS + '/validation.py']
     if tid == 'T_EDGE_CHECKS':
@@ -286,6 +339,26 @@ for sid, sc in SCENES.items():
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
                   new=False, defs=[], symbols=[], mods=["mandrake.rm.leaningscrub"])
+
+# A production observation reader supplements the locked observer's pure challenge;
+# its own SUPPORTS declaration names the existing bar, without adding or rewriting a bar.
+capture_file = LS + '/validation_economy_capture.py'
+capture_tree = ast.parse((ROOT / capture_file).read_text())
+capture_supports = next(ast.literal_eval(n.value) for n in capture_tree.body
+                        if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'SUPPORTS' for t in n.targets))
+capture_id = 'sc_economy_production_observer'
+T[capture_id] = dict(id=capture_id, kind='live_minimal', stage='6', scene_kind='instrument',
+    file=capture_file, entry='scene_economy_production_observer',
+    observes='Complete production events reconcile independent claim, coat, bank, arm and fuel snapshots; overflow, missing channels and changed saved identity refuse.',
+    reads=[capture_file, LS + '/economy_capture.py', LS + '/Source/RM_EconomyCapture.cs', LS + '/Source/Kernel/RM_EconomyCaptureKernel.cs'],
+    command='python3 ' + capture_file, entry_exists=entry_exists(capture_file, 'scene_economy_production_observer'),
+    why_game='Production mutations, original object identity and saved engine state require a real scene; the pure accounting checker is already challenged offline.',
+    cheaper_why='Offline data can challenge accounting but cannot observe actual resource transactions or saved engine identities.',
+    live_kind='A', why_full_list='', hold='immediate', new=True,
+    item='RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT', defs=[], symbols=[], mods=['mandrake.rm.leaningscrub'])
+for bar in capture_supports:
+    if bar not in LOCKED: raise ValueError('capture reader names an unlocked bar: ' + bar)
+    add(SUP, bar, capture_id)
 
 T["LOOK_STAGE8"] = dict(id="LOOK_STAGE8", kind="look", stage="8", file=None, entry=None, observes="the owner walks the mod",
                         reads=[], command="owner walk", new=False, item=None, defs=[], symbols=[], mods=[],

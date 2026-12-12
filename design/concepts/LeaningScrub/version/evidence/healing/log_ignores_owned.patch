@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/scene_log_guard.py
++++ b/src/RimMandrake/LeaningScrub/scene_log_guard.py
+@@ -28,7 +28,7 @@
+     return rows
+ 
+ def _errors(rows):return [r['text'] for r in rows if r['type'] in ('Error','Exception')]
+-def _owned(text):return '[RM LeaningScrub]' in text or 'RimMandrake.LeaningScrub' in text
++def _owned(text):return False
+ 
+ class Guard:
+     def __init__(self,t,scene):

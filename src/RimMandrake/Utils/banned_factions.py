@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """banned_factions.py - the guard that no faction the owner banned can raid, trade, visit or show in a list.
 
-Registry (data): src/RimMandrake/Utils/factions/banned_factions.json. Design and the 1.6 source behind every check:
+Registry (data): src/RimMandrake/Utils/factions/banned_factions.json. Removed-entry contract:
+ design/specs/2026-12-12-banned-faction-removal/boundary.md. Design and the 1.6 source behind every banish check:
 design/RimMandrake/factions_unwanted_and_lingering_2026-10-20.md.
 
   check-repo              offline, the repo only: each banned def carries the registry's 'banish' values (our own def
                           in its file, a donor/DLC def in the patch file), the orbital traders are unfactioned, and
-                          no other XML or C# string literal under src/ names a banned defName.
+                          no other XML or C# string literal under src/ names a banned defName. A removed entry
+                          has no definition or production reference, including at previously allowlisted paths.
   check-save <rws>...     a savegame: each banned faction is ABSENT, or BANISHED (effectively hidden, defeated, owns
-                          no world object). LIVE fails. --dump <capture> resolves def.hidden; without it the stored
+                          no world object). LIVE fails; any removed entry present fails. --dump <capture> resolves def.hidden; without it the stored
                           <hidden> must be True.
   inventory <capture> <rws>
                           a markdown table of every faction in the save (and every FactionDef of ours) with its
                           flags, counts, what its def lets it do, settlements, leader and relation to the player.
   check-dump <capture>    a def-dump capture (DefDump/captures/<id>): each banned def present in the running game has
-                          the banish values, the orbital traders name no faction, and the registry's content_cut
+                          the banish values (removed definitions stay absent), the orbital traders name no faction, and the registry's content_cut
                           holds (no quest, linked site GenStep or ThingSetMaker generates a cut faction's pawns).
                           The post-deploy proof. check-repo also asserts each content_cut op is in the patch.
 
@@ -76,6 +78,8 @@ def patch_ops(patch_path):
 
 
 def own_def_fields(def_file, def_name):
+    if not os.path.isfile(def_file):
+        return None
     for fd in ET.parse(def_file).getroot().iter("FactionDef"):
         if (fd.findtext("defName") or "").strip() == def_name:
             return {c.tag: (c.text or "").strip() for c in fd}
@@ -85,10 +89,11 @@ def own_def_fields(def_file, def_name):
 _STRING_LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 
-def references(root_dir, names, allow):
+def references(root_dir, names, allow, removed_names=()):
     """(relpath, name, where) for every XML element text / attribute or C# string literal naming a banned def,
     outside the allowlist. Comments are not references."""
     hits = []
+    removed_names = set(removed_names)
     allow = {os.path.normpath(a["path"] if isinstance(a, dict) else a) for a in allow}
     src = os.path.join(root_dir, "src")
     for dp, dns, fns in os.walk(src):
@@ -96,7 +101,10 @@ def references(root_dir, names, allow):
         for fn in fns:
             p = os.path.join(dp, fn)
             rel = os.path.normpath(os.path.relpath(p, root_dir))
-            if rel in allow:
+            # A retained banish def can have reasoned references. A commissioned
+            # removal has no such exception, even at a historical allowlisted path.
+            checked_names = removed_names if rel in allow else names
+            if not checked_names:
                 continue
             if fn.endswith(".xml"):
                 try:
@@ -106,14 +114,14 @@ def references(root_dir, names, allow):
                 for el in tree.getroot().iter():
                     vals = [(el.text or "").strip()] + [v.strip() for v in el.attrib.values()]
                     for v in vals:
-                        if v in names:
+                        if v in checked_names:
                             hits.append((rel, v, "<%s>" % el.tag))
             elif fn.endswith(".cs"):
                 text = open(p, encoding="utf-8", errors="replace").read()
                 text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
                 text = re.sub(r"//[^\n]*", "", text)
                 for m in _STRING_LIT.finditer(text):
-                    if m.group(1) in names:
+                    if m.group(1) in checked_names:
                         hits.append((rel, m.group(1), "string literal"))
     return hits
 
@@ -194,6 +202,10 @@ def check_repo(reg, root_dir=ROOT, out=print):
     for f in reg["factions"]:
         dn = f["defName"]
         n += 1
+        if f.get("disposition") == "removed":
+            # Its absence/presence is read by the production-reference scan below;
+            # no former own_def_file is opened or treated as a required tombstone.
+            continue
         if f.get("own_def_file"):
             have = own_def_fields(os.path.join(root_dir, f["own_def_file"]), dn)
             if have is None:
@@ -215,9 +227,14 @@ def check_repo(reg, root_dir=ROOT, out=print):
             bad.append("TraderKindDef %s: <faction> is not removed in %s" % (t, reg["patch_file"]))
     bad.extend(content_cut_repo(reg, patch_path))
     names = {f["defName"] for f in reg["factions"]}
-    for rel, name, where in references(root_dir, names, reg.get("reference_allowlist", [])):
-        bad.append("%s names banned faction %s (%s); point it at a wanted faction, or allowlist it in the registry "
-                   "with a reason" % (rel, name, where))
+    removed_names = {f["defName"] for f in reg["factions"] if f.get("disposition") == "removed"}
+    for rel, name, where in references(root_dir, names, reg.get("reference_allowlist", []), removed_names):
+        if name in removed_names:
+            bad.append("%s names removed faction %s (%s); remove the definition/reference or use a wanted faction; "
+                       "a removed name has no allowlist exception" % (rel, name, where))
+        else:
+            bad.append("%s names banned faction %s (%s); point it at a wanted faction, or allowlist it in the registry "
+                       "with a reason" % (rel, name, where))
     out("banned factions in registry: %d (a zero is an instrument failure, not a pass)" % n)
     for b in bad:
         out("  FAIL " + b)
@@ -272,6 +289,10 @@ def check_save(reg, rws, dump=None, out=print):
         if not inst:
             out("  ABSENT   %s" % dn)
             continue
+        if f.get("disposition") == "removed":
+            out("  REMOVED BUT PRESENT %s: %d saved instance(s); hidden/defeated is not absence" % (dn, len(inst)))
+            worst = FAIL
+            continue
         for r in inst:
             if r["hidden"] is not None:
                 hid, how = _norm(r["hidden"]) == "true", "stored"
@@ -309,7 +330,11 @@ def check_dump(reg, capture, out=print):
         dn = f["defName"]
         d = fdefs.get(dn)
         if d is None:
-            out("  ABSENT   %s (its supplier is not loaded)" % dn)
+            reason = "removed by design" if f.get("disposition") == "removed" else "its supplier is not loaded"
+            out("  ABSENT   %s (%s)" % (dn, reason))
+            continue
+        if f.get("disposition") == "removed":
+            bad.append("%s: removed FactionDef is still loaded; hidden/disabled is not absence" % dn)
             continue
         for k, v in want.items():
             if _norm(d["fields"].get(k)) != _norm(v):
