@@ -495,6 +495,9 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
         chk(lambda: L.run_can_repair(truncated) == cause and result == (cause, repair.format(item=iid))
             and L.same_run_refusal(iid, truncated),
             "a named refusal keeps its repair after the body keyword is truncated: " + cause)
+    legacy = "close refused (an owed criterion): close: A has not earned its close: guard this fix died 1 time(s)"
+    chk(lambda: L.run_can_repair(legacy) == "a guard" and "cli.py guard " + iid in L.same_run_refusal(iid, legacy),
+        "a readable specific guard cause outranks a legacy generic criterion heading")
     for reading in ("mod", "unreadable"):
         def takes(_it):
             if reading == "unreadable":

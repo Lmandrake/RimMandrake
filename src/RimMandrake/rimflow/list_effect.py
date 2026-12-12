@@ -474,12 +474,15 @@ def _refusal_text(said):
 
 def _close_cause(text):
     head = _refusal_head(text)
-    if head is not None:
-        return next(((cause, brief, repair) for cause, _, brief, repair in CLOSE_CAUSES if cause == head), None)
+    if head is not None and head not in RUN_REPAIRS:
+        return None
     # The wrap and the close gate's boilerplate both mention repairs that might have nothing to do with this refusal.
     body = re.sub(r"^close refused \(.+?\):\s*", "", text)
     body = re.split(r"\bA criterion passes with\b|;\s*repair:", body, maxsplit=1)[0]
-    return next(((cause, brief, repair) for cause, rx, brief, repair in CLOSE_CAUSES if rx.search(body)), None)
+    # Preserve a readable specific cause under a legacy generic heading, and the named
+    # cause when its body was truncated. Both use the existing specific-first ordering.
+    return next(((cause, brief, repair) for cause, rx, brief, repair in CLOSE_CAUSES
+                 if cause == head or rx.search(body)), None)
 
 
 def close_repair(iid, said):
@@ -503,8 +506,8 @@ def _refusal_head(why):
 
 def run_can_repair(why):
     """-> the cause of a refused close's line (refusal_line) when a run can do its repair (RUN_REPAIRS), else None."""
-    head = _refusal_head(why)
-    return head if head in RUN_REPAIRS else None
+    match = _close_cause(_refusal_text(why))
+    return match[0] if match else None
 
 
 def same_run_refusal(iid, said):
