@@ -94,6 +94,7 @@ def grass(lo=0, hi=40):
 def t_bare_cell_first():
     cells = grass()
     cells[(11, 10)] = []
+    cells[(22, 22)] = []
     s = Sess(cells)
     r = validity.canary(s, (10, 10))
     ok(r["ok"] and s.spawned == [(11, 10)] and "jawa/list_things" not in s.calls,
