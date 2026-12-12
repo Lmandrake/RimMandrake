@@ -24,7 +24,7 @@ def settings_path(path):
     if not isinstance(path, (str, bytes, os.PathLike)):
         return path
     source = Path(os.fsdecode(path))
-    if source.name not in SETTINGS_NAMES or not test_process.under_test():   # looked up per call: a test's patch must end
+    if source.name not in SETTINGS_NAMES or not test_process.is_test_process():  # unpatched test check: survives under_test=False patches
         return path
     source = source.resolve()
     if not source.is_relative_to(SOURCE):

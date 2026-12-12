@@ -133,18 +133,24 @@ def probe_guard_problems():
 
 
 def late_binding_problems():
-    """A test that patches test_process.under_test to False must not leave a settings reader routed to the live files
-    once the patch ends: settings_source (and conductor_log_guard) imported for the first time inside such a patch
-    kept the mock, and selftest_gemini_lane read the live list_dispatch.json under the door (2026-12-12)."""
+    """A test that patches test_process.under_test to False must not route settings_path to live fleet files during or
+    after the patch: settings_source imported inside the patch kept the mock (selftest_gemini_lane red under the door),
+    and calling patched test_process.under_test directly opened live list_dispatch.json during the patch
+    (selftest_router_sim red under the door). conductor_log_guard also looks up test_process.under_test per call."""
     probe = (
-        "import sys; from unittest.mock import patch; import test_process\n"
+        "import sys; from pathlib import Path; from unittest.mock import patch; import test_process\n"
+        "bad = []\n"
         "with patch.object(test_process, 'under_test', return_value=False):\n"
         "    import settings_source, conductor_log_guard\n"
-        "from pathlib import Path\n"
-        "live = settings_source.SOURCE / 'rimflow/list_dispatch.json'\n"
-        "bad = []\n"
-        "fixture = settings_source.PIPELINE_FIXTURE / 'rimflow/list_dispatch.json'\n"
+        "    live = settings_source.SOURCE / 'rimflow/list_dispatch.json'\n"
+        "    fixture = settings_source.PIPELINE_FIXTURE / 'rimflow/list_dispatch.json'\n"
+        "    if Path(settings_source.settings_path(live)) != fixture: bad.append('settings_source_during_patch')\n"
         "if Path(settings_source.settings_path(live)) != fixture: bad.append('settings_source')\n"
+        "sandbox = Path('/tmp/selftest_settings_source_sandbox/list_dispatch.json')\n"
+        "if Path(settings_source.settings_path(sandbox)) != sandbox: bad.append('settings_source_sandbox')\n"
+        "with patch.object(test_process, 'is_test_process', return_value=False):\n"
+        "    if Path(settings_source.settings_path(live)) != live: bad.append('settings_source_non_test')\n"
+        "if Path(settings_source.settings_path(live)) != fixture: bad.append('settings_source_after_non_test')\n"
         "try:\n"
         "    conductor_log_guard.refuse_if_test(conductor_log_guard.LIVE)\n"
         "    bad.append('conductor_log_guard')\n"
@@ -152,10 +158,10 @@ def late_binding_problems():
         "    pass\n"
         "print(','.join(bad))\n")
     run = subprocess.run([sys.executable, "-c", probe], cwd=ROOT / "src/RimMandrake/rimflow", capture_output=True,
-                         text=True, timeout=60, env=dict(os.environ, RM_UNDER_SELFTEST="1"))
+                         text=True, timeout=TB.CALL_S, env=dict(os.environ, RM_UNDER_SELFTEST="1"))
     if run.returncode:
         return [f"late-binding probe could not run: {(run.stderr.strip().splitlines() or ['?'])[-1]}"]
-    return [f"{name} keeps a patched under_test after the patch ends" for name in run.stdout.strip().split(",") if name.strip()]
+    return [f"{name} failed under_test/is_test_process routing check" for name in run.stdout.strip().split(",") if name.strip()]
 
 
 def main():

@@ -82,6 +82,11 @@ def under_test():
     return False
 
 
+# Unpatched alias for settings_source: a test that patches test_process.under_test to False to exercise a non-test
+# branch in another module still runs in a test process and must read frozen settings fixtures, never live fleet files.
+is_test_process = under_test
+
+
 def refuse_live_read(what):
     """Raise TestReadLiveState under the door's flag. `what` names the live state the caller was about to read."""
     if os.environ.get(DOOR_MARK):
