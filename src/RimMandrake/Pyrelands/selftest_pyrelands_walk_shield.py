@@ -17,6 +17,7 @@ Run: python3 <this file>   (PYRE_WALK_VALIDATION=<path to another validation.py>
 import importlib.util
 import inspect
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -211,8 +212,9 @@ check("burn line: can-fail: a mental state is never taken (a manhunter, a coloni
       BH is not None and not BH(BERSERK) and not BH(PANIC))
 check("burn line: can-fail: an arrival or a critical subject is not taken",
       BH is not None and not BH(SAURID) and not BH(trig("downed", "x", 1, critical=True)))
+# by structure, not by indentation: 05fb42bcc2 nested the shield in _r6_small_chunks and the old literal went red
 check("burn line: the days run inside the shield",
-      "with _wildlife_shield(t):\n        _r6_burn_line(t)" in open(V.__file__, encoding="utf-8").read())
+      re.search(r"with _wildlife_shield\(t\):\n\s+_r6_burn_line\(t\)", open(V.__file__, encoding="utf-8").read()) is not None)
 
 check("a wild animal's 'info' death riding with a wild downing reads ok",
       ok_of([WILD], NUNA, [trig("death", "died: Burn", 75687, "info")]) is True)

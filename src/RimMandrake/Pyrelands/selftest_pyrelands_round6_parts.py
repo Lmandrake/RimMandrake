@@ -52,12 +52,11 @@ SCENES = (
     ("sc_heat_dome", "heat_dome", False,
      ("bodyGraphic", "domeTexPath", "domeArt", "ppc=", "Burn", "DOME_HOLD_TICKS")),
     ("sc_burn_line_walks", "burn_line", False,
-     ("ProbeOpeningFront", "R6_FRONT_HOURS", "_ten_hour(", "ppc=", "burn_line_walking", "rimworld/save_game",
-      "front_walks(", "burnLineEnabled", "_r6_guard(",
-      # RIMMANDRAKE_MEASURE_PYRE_BURNED_SHARE_FLOOD_ALSO_MOVES: the burned share of open plantable ground at each day end
-      # over R6_SHARE_DAYS, and the same start save reloaded with RM_IgnitionSettings.movingFireEnabled off as the flood control
-      "CountBurnedOutside", "open_ground_outside(", "R6_SHARE_DAYS", "R6_SHARE_SAVE", "_load_site_save(",
-      "_set_ignition(", "movingFireEnabled", "burned_share_verdict(")),
+     # Conductor's call 2 (2026-12-11, RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL): the fire clock's Burn
+     # watched R6_FRONT_HOURS against pyre_burn_rain_sim; the run on a fake bridge is selftest_pyrelands_burn_watch.py
+     ("ForceFrontForTest", "ProbeScheduledFront", "R6_FRONT_HOURS", "_ten_hour(", "ppc=", "burn_line_walking",
+      "rimworld/save_game", "watch_reads(", "watch_verdict(", "model_watch", "jawa/map_comp_read", "windStrength",
+      "burnLineEnabled", "_r6_guard(", "_extinguish(t)")),
     ("sc_burn_compounds", "fresh_burn_bonus", False,
      ("_r6_guard(", "_r6_incidents(", "RM_FE_BlackRain", "freshBurnBonusEnabled", "R6_COMPOUND_DAYS", "_probe(",
       "RoofConstructed")),
@@ -139,34 +138,6 @@ def pure_checks():
         gap = walk[:5] + [{"hour": 5, "fires": 0, "cx": None, "cz": None}] + walk[6:]
         out.append(("front_walks: an hour with no fire does not", V.front_walks(gap)[0] is False))
         out.append(("front_walks: no reads is not judged", V.front_walks([])[0] is None))
-        # burned_share_verdict(on, off): day-0..N shares of open plantable ground, wind on and the same save wind off
-        line = [0.01, 0.01, 0.02, 0.03, 0.05]
-        flood = [0.01, 0.15, 0.40, 0.60, 0.81]          # T_BURN_ECOLOGY's model, 250 map, bearing 90, seed 0
-        out.append(("burned_share: a line against a flooding control passes", V.burned_share_verdict(line, flood)[0] is True))
-        out.append(("burned_share: wind on taking most of the map fails",
-                    V.burned_share_verdict([0.01, 0.2, 0.4, 0.55, 0.7], flood)[0] is False))
-        out.append(("burned_share: a clear flood on ONE day end fails",
-                    V.burned_share_verdict([0.01, 0.2, 0.7, 0.6, 0.6], flood)[0] is False))
-        # owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit" (two_readings.RULE_TEXT): a share between the
-        # start and the wind-off flood is UNDECIDED, and its why names the judge's look
-        out.append(("burned_share: 0.51 against a flood of 0.81 is not a FAIL by itself: UNDECIDED",
-                    V.burned_share_verdict([0.01, 0.2, 0.51, 0.51, 0.51], flood)[0] == V.UNDECIDED))
-        out.append(("burned_share: half the map against a flood of 0.81 is not a PASS by itself: UNDECIDED",
-                    V.burned_share_verdict([0.01, 0.1, 0.3, 0.5, 0.5], flood)[0] == V.UNDECIDED))
-        c3 = V.burned_share_verdict([0.19, 0.4725, 0.4725, 0.4731, 0.4731], [0.19, 0.323, 0.518, 0.777, 0.861])
-        out.append(("burned_share: burn_line_c3 (start 0.19, worst 0.473, control 0.86) is UNDECIDED and names the "
-                    "judge's look", c3[0] == V.UNDECIDED and c3[1].startswith("UNDECIDED") and "judge" in c3[1]))
-        out.append(("burned_share: a short trail from a burned start passes",
-                    V.burned_share_verdict([0.19, 0.22, 0.25, 0.28, 0.3], [0.19, 0.32, 0.52, 0.78, 0.86])[0] is True))
-        out.append(("burned_share: a control that never floods is not judged",
-                    V.burned_share_verdict(line, [0.01, 0.1, 0.2, 0.3, 0.45])[0] is None))
-        out.append(("burned_share: a flood both ways fails, never 'the control floods'",
-                    V.burned_share_verdict(flood, flood)[0] is False))
-        out.append(("burned_share: a trail that never grows fails",
-                    V.burned_share_verdict([0.02, 0.02, 0.02, 0.02, 0.02], flood)[0] is False))
-        out.append(("burned_share: an unread day is not judged", V.burned_share_verdict([0.01, None, 0.02, 0.03, 0.05], flood)[0] is None))
-        out.append(("burned_share: arms of different lengths are not judged", V.burned_share_verdict(line, flood[:3])[0] is None))
-        out.append(("burned_share: no reads is not judged", V.burned_share_verdict([], [])[0] is None))
         cells = {(x, z): ("RM_FE_Ground_DeepAsh" if x < 8 else "WaterShallow") for x in range(10) for z in range(10)}
         cells[(0, 0)] = "Granite_Rough"
         fert = {"RM_FE_Ground_DeepAsh": 0.7, "WaterShallow": 0.0, "Granite_Rough": 0.0}
@@ -178,189 +149,6 @@ def pure_checks():
         out.append(("pure helpers crashed: %r" % ex, False))
     return out
 
-
-class _FakeGame(object):
-    """A scripted Pyrelands for _r6_burn_line: a clock, the two settings, saves, and a burned share that grows by day as
-    `on_curve` with the wind carrying fire and as `off_curve` without (index = whole days since the start save)."""
-    DAY = 60000
-
-    def __init__(self, V, on_curve, off_curve, cut_hour=None):
-        self.V, self.on_curve, self.off_curve, self.cut_hour = V, on_curve, off_curve, cut_hour
-        self.tick, self.t0, self.saves = 1000, None, {}
-        self.settings = {"burnLineEnabled": True}
-        self.ign_settings = {"movingFireEnabled": True}
-        self.screenshots = []
-        self.share_reads, self.wind_at_reads, self.loads = [], [], []
-        self.cells = dict(((x, z), "RM_FE_Ground_DeepAsh") for x in range(100) for z in range(100))
-        self.ground = V.open_ground_outside(self.cells, {"RM_FE_Ground_DeepAsh": 0.7}, V.FIRE_PADS, V.R6_SHARE_PAD_RADIUS)
-
-    def share(self):
-        if self.t0 is None:
-            return 0.01
-        d = min((self.tick - self.t0) // self.DAY, len(self.on_curve) - 1)
-        return (self.on_curve if self.ign_settings["movingFireEnabled"] else self.off_curve)[d]
-
-    def call(self, tool, **kw):
-        if tool == "rimworld/save_game":
-            if kw.get("saveName") == self.V.R6_SHARE_SAVE:
-                self.t0 = self.tick
-            self.saves[kw.get("saveName")] = self.tick
-            return {"success": True}
-        if tool == "rimworld/load_game":
-            self.loads.append(kw.get("saveName"))
-            self.tick = self.saves[kw.get("saveName")]
-            return {"success": True}
-        if tool == "jawa/static_call" and kw.get("method") == "CountBurnedOutside":
-            self.share_reads.append(self.tick - (self.t0 or self.tick))
-            self.wind_at_reads.append(self.ign_settings["movingFireEnabled"])
-            return {"success": True, "result": str(int(round(self.share() * self.ground)))}
-        if tool == "jawa/get_terrain_batch":
-            return {"success": True, "ops": "RM_FE_Ground_DeepAsh:0,0,100,100"}
-        if tool == "jawa/get_defs":
-            return {"success": True, "defs": [{"defName": "RM_FE_Ground_DeepAsh", "fields": {"fertility": 0.7}}]}
-        if tool == "jawa/map_info":
-            return {"success": True, "sizeX": 100, "sizeZ": 100, "mapBiome": "RM_Pyrelands"}
-        if tool == "jawa/static_call" and kw.get("method") == "RearmOpeningFront":
-            return {"success": True, "result": "1"}
-        if tool == "jawa/map_comp_set":   # _stage_quiet puts the quiet counter near its end
-            return {"success": True, "after": kw.get("value")}
-        if tool == "jawa/mod_settings_field" and kw.get("action") == "get":   # the off-control reads what it holds
-            return {"success": True, "value": str(self.settings.get(kw.get("field"), True))}
-        return {"success": True}
-
-
-def run_fake_burn_line(V, game, real_fires=False):
-    """_r6_burn_line against `game` with the harness around it stubbed -> {component: verdict}, the share note. With
-    `real_fires` the fires are read by validation.py's own reader from `game`'s jawa/list_things rows (and the opening
-    front from its ProbeOpeningFront), not by the stub: the stub hid a reader that dropped every row (visit 2)."""
-    import contextlib
-    res, notes = {}, {}
-
-    class T(object):
-        upstream_failed = False
-        components = []
-
-        class session(object):
-            @staticmethod
-            def _ticks():
-                return game.tick
-
-        def bridge_call(self, tool, **kw):
-            return game.call(tool, **kw)
-
-        def screenshot(self, name=None, rect=None, ppc=None, padding=1):
-            game.screenshots.append(name)
-            return "%s.png" % name
-
-        def _record(self, *a):
-            pass
-
-    @contextlib.contextmanager
-    def comp(t, name, **kw):
-        try:
-            yield t
-            res[name] = "PASS"
-        except V._Unmeasured as ex:
-            res[name] = "UNMEASURED"
-            res[name + ":why"] = str(ex)
-        except V.ExpectationFailed:
-            res[name] = "FAIL"
-        t.upstream_failed = False
-
-    def wait(t, n, fast=None):
-        game.tick += n
-
-    def fires(t):
-        h = (game.tick - (game.t0 or game.tick)) // 2500
-        if game.cut_hour is not None and h == game.cut_hour:
-            raise V.ExpectationFailed("scripted: the hourly watch is cut at hour %d" % h)
-        return [(10 + h, 10)] if game.settings["burnLineEnabled"] else []
-
-    def set_(t, values):
-        game.settings.update(values)
-
-    def set_ign_(t, values):
-        game.ign_settings.update(values)
-
-    stubs = {"_comp": comp, "_independent": lambda t: None, "_on_site": lambda t: None, "_wait": wait, "_set": set_,
-             "_set_ignition": set_ign_,
-             "_ten_static": lambda t, ty, m, args=None: "done=True;lit=4;litTick=%d" % game.tick,
-             "_ten_hour": lambda t: (game.tick / 2500.0) % 24,
-             "_r6_guard": lambda t: {}, "_r6_guard_changes": lambda a, b: [], "_r6_fires": fires,
-             "_r6_shelter": lambda t: None,   # the colony's shelter is site staging (selftest_pyrelands_site checks it)
-             "_r6_natural_weather": lambda t: None,   # the weather handback is site staging (selftest_pyrelands_site)
-             "_note": lambda t, label, data: notes.__setitem__(label, data)}
-    if real_fires:
-        for k in ("_r6_fires", "_ten_static"):
-            del stubs[k]
-    saved = dict((k, getattr(V, k)) for k in stubs)
-    try:
-        for k, v in stubs.items():
-            setattr(V, k, v)
-        V._GEN.pop("burn_share", None)
-        V._r6_burn_line(T())
-    finally:
-        for k, v in saved.items():
-            setattr(V, k, v)
-    share = next((v for k, v in notes.items() if k.startswith("burned share")), None)
-    return res, share
-
-
-def chain_checks():
-    """The share read wired into the chain (RIMMANDRAKE_MEASURE_PYRE_BURNED_SHARE_FLOOD_ALSO_MOVES), on a scripted game."""
-    out = []
-    try:
-        V = load_validation()
-        line, flood = [0.01, 0.01, 0.02, 0.03, 0.05], [0.01, 0.15, 0.40, 0.60, 0.81]
-        day = _FakeGame.DAY
-        g = _FakeGame(V, line, flood)
-        res, note = run_fake_burn_line(V, g)
-        out.append(("chain: a line with a flooding control passes burn_line_burned_share",
-                    res.get("burn_line_burned_share") == "PASS"))
-        out.append(("chain: each arm is read at the start's clock + 1..%d days" % V.R6_SHARE_DAYS,
-                    g.share_reads == [0] + [d * day for d in range(1, V.R6_SHARE_DAYS + 1)] * 2))
-        out.append(("chain: the wind-off arm is the start save reloaded, movingFireEnabled off at its reads, back on after",
-                    g.loads == [V.R6_SHARE_SAVE] and g.wind_at_reads == [True] * (V.R6_SHARE_DAYS + 1) + [False] * V.R6_SHARE_DAYS
-                    and g.ign_settings["movingFireEnabled"] is True and "windCarriesFireEnabled" not in g.settings))
-        out.append(("chain: the note prints worst, the two readings it tells apart and cases read",
-                    bool(note) and abs((note.get("worstOn") or 0) - max(line)) < 1.0 / g.ground
-                    and abs(note.get("readings", {}).get("works", -1) - line[0]) < 1.0 / g.ground
-                    and abs(note.get("readings", {}).get("fails", -1) - flood[-1]) < 1.0 / g.ground
-                    and note.get("casesRead") == 2 * V.R6_SHARE_DAYS + 2))
-        out.append(("chain: the front and burn-line-off rows still run",
-                    res.get("burn_line_walks_hourly") == "PASS" and res.get("burn_line_off_control") == "PASS"))
-        res, _ = run_fake_burn_line(V, _FakeGame(V, [0.01, 0.2, 0.4, 0.62, 0.8], flood))
-        out.append(("chain: a wind-on flood FAILS burn_line_burned_share", res.get("burn_line_burned_share") == "FAIL"))
-        g = _FakeGame(V, [0.01, 0.2, 0.45, 0.51, 0.51], flood)
-        res, note = run_fake_burn_line(V, g)
-        front = {"burn_line_hour_%02d" % i for i in range(V.R6_FRONT_HOURS)}
-        days = {arm: ["burn_share_%s_day_%d" % (arm, d) for d in range(1, V.R6_SHARE_DAYS + 1)]
-                for arm in ("on", "off")}
-        expected = front.union(*days.values())
-        out.append(("chain: the undecided run takes the hourly front and both arms' day-end captures",
-                    expected <= set(g.screenshots) and (note or {}).get("captures") ==
-                    {arm: [name + ".png" for name in names] for arm, names in days.items()}))
-        out.append(("chain: a share between the start and the flood reads UNMEASURED with UNDECIDED and its look, never "
-                    "PASS or FAIL", res.get("burn_line_burned_share") == "UNMEASURED"
-                    and str(res.get("burn_line_burned_share:why")).startswith("UNDECIDED")
-                    and "judge" in str(res.get("burn_line_burned_share:why"))))
-        res, _ = run_fake_burn_line(V, _FakeGame(V, line, [0.01, 0.05, 0.1, 0.2, 0.3]))
-        out.append(("chain: a control that never floods is UNMEASURED, never PASS",
-                    res.get("burn_line_burned_share") == "UNMEASURED"))
-        g = _FakeGame(V, line, flood)
-        g.ign_settings["movingFireEnabled"] = False
-        res, _ = run_fake_burn_line(V, g)
-        out.append(("chain: even when moving fire starts off, the start and first arm use it and the control disables it",
-                    res.get("burn_line_burned_share") == "PASS"
-                    and g.wind_at_reads == [True] * (V.R6_SHARE_DAYS + 1) + [False] * V.R6_SHARE_DAYS))
-        g = _FakeGame(V, line, flood, cut_hour=5)
-        res, _ = run_fake_burn_line(V, g)
-        out.append(("chain: an hourly watch cut short still reads the full window",
-                    res.get("burn_line_walks_hourly") == "FAIL" and res.get("burn_line_burned_share") == "PASS"
-                    and g.share_reads[V.R6_SHARE_DAYS] == V.R6_SHARE_DAYS * day))
-    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
-        out.append(("chain checks crashed: %r" % ex, False))
-    return out
 
 CS_ROWS = os.path.join(HERE, "..", "bridgetools", "JawaBench.BridgeTools", "JawaBenchTerrainTools.cs")
 
@@ -395,53 +183,6 @@ def blind_reader(rows):
     return out
 
 
-class _WalkGame(_FakeGame):
-    """_FakeGame with fires a reader must find: jawa/list_things answers rows in the bridge's shape. Nothing burns until
-    RearmOpeningFront (fire clock on) lights the opening front on the next watch interval; it walks one cell east an hour
-    and burns until the map is extinguished. mode: "walk" (as shipped), "still" (a front that does not move), "dark"
-    (no fire at hour 6), "unlit" (the re-arm lights nothing), "noxz" (rows with no cell), "offleak" (fire with
-    burnLineEnabled off after an extinguish: the off control must see it)."""
-
-    def __init__(self, V, keys, mode="walk"):
-        _FakeGame.__init__(self, V, [0.01, 0.01, 0.02, 0.03, 0.05], [0.01, 0.15, 0.40, 0.60, 0.81])
-        self.keys, self.mode = keys, mode
-        self.settings["fireClockEnabled"] = False
-        self.lit_tick, self.rearm_tick, self.lit_reads = -1, None, []
-        self.reseed = [(50 + i, 60) for i in range(12)]   # burn_line_present's reseeded line, still burning
-
-    def fire_cells(self):
-        if self.mode == "offleak" and not self.settings["burnLineEnabled"]:
-            return [(5, 5)]
-        if self.lit_tick < 0 or self.tick < self.lit_tick:
-            return list(self.reseed)
-        h = (self.tick - self.lit_tick) // 2500
-        if self.mode == "dark" and h == 6:
-            return []
-        x = 10 if self.mode == "still" else 10 + h
-        return list(self.reseed) + [(x, 10 + k) for k in range(4)]
-
-    def call(self, tool, **kw):
-        if tool == "jawa/map_fire" and kw.get("action") == "extinguish":
-            self.reseed, self.lit_tick = [], -1
-            return {"success": True}
-        if tool == "jawa/static_call" and kw.get("method") == "RearmOpeningFront":
-            self.rearm_tick = self.tick
-            if self.settings["fireClockEnabled"] and self.mode != "unlit":
-                self.lit_tick = self.tick + 60
-            return {"success": True, "result": "1"}
-        if tool == "jawa/static_call" and kw.get("method") == "ProbeOpeningFront":
-            lit = self.lit_tick >= 0 and self.tick >= self.lit_tick
-            self.lit_reads.append(lit)
-            return {"success": True, "result": "done=%s;lit=%d;litTick=%d;mapAge=900000;now=%d"
-                    % (lit, 5 if lit else 0, self.lit_tick if lit else 620039, self.tick)}
-        if tool == "jawa/list_things" and kw.get("defName") == "Fire":
-            cells = self.fire_cells()
-            if self.mode == "noxz":
-                return {"success": True, "things": [{"id": "Fire1", "def": "Fire"}] if cells else []}
-            return {"success": True, "things": [bridge_fire_row(self.keys, i, x, z) for i, (x, z) in enumerate(cells)]}
-        return _FakeGame.call(self, tool, **kw)
-
-
 def fire_reader_checks():
     """RIMMANDRAKE_REORDER_PYRE_BURN_WALK_BEFORE_ITS_FRONT_DIES: visit 2's walk read 0 fires at all 24 hours, 2 of 2 runs,
     while burn_line_present had just counted 12 through the same tool. The reader looked for `position`; the bridge's row
@@ -465,43 +206,8 @@ def fire_reader_checks():
         out.append(("fire_cells: a row with no cell is returned as unplaced, never dropped", c == [(2, 3)] and len(bad) == 1))
     except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
         out.append(("fire reader checks crashed: %r" % ex, False))
-    try:
-        V = load_validation()
-        keys = list_things_row_keys()
-
-        def walk(mode):
-            g = _WalkGame(V, keys or ["x", "z"], mode)
-            res, _ = run_fake_burn_line(V, g, real_fires=True)
-            return g, res
-        g, res = walk("walk")
-        out.append(("walk, real reader: the re-armed opening front is found and walks (PASS)",
-                    res.get("burn_line_walks_hourly") == "PASS" and g.rearm_tick is not None
-                    and g.settings["fireClockEnabled"] is True))
-        out.append(("walk, real reader: burn_line_present's reseed is put out before the re-arm (the watch reads the front)",
-                    g.reseed == []))
-        out.append(("walk, real reader: the burn-line-off control reads a cleared map (PASS)",
-                    res.get("burn_line_off_control") == "PASS"))
-        out.append(("walk, real reader: a front that does not move FAILS", walk("still")[1].get("burn_line_walks_hourly") == "FAIL"))
-        out.append(("walk, real reader: an hour with no fire FAILS", walk("dark")[1].get("burn_line_walks_hourly") == "FAIL"))
-        g, res = walk("unlit")
-        out.append(("walk, real reader: a re-arm that lights nothing is UNMEASURED before the day is spent",
-                    res.get("burn_line_walks_hourly") == "UNMEASURED"
-                    and g.tick - g.rearm_tick == V.OPENING_WAIT_TICKS + 2 * V.BURN_WATCH_TICKS
-                    + V.OFF_CONTROL_SPARK_SETTLE_TICKS + V.OFF_CONTROL_WAIT_TICKS))   # the off control's waits only (sparks land, then the staged quiet and four reseed retries)
-        out.append(("walk, real reader: rows with no cell are UNMEASURED, never 0 fires",
-                    walk("noxz")[1].get("burn_line_walks_hourly") == "UNMEASURED"))
-        out.append(("off control, real reader: fire with burnLineEnabled off FAILS",
-                    walk("offleak")[1].get("burn_line_off_control") == "FAIL"))
-        saved = V._r6_fires
-        try:
-            V._r6_fires = lambda t: blind_reader(V._things(t, "Fire", limit=2000))
-            g, res = walk("walk")
-        finally:
-            V._r6_fires = saved
-        out.append(("PLANTED FAULT the position-first reader FAILS the same walking front",
-                    res.get("burn_line_walks_hourly") == "FAIL"))
-    except Exception as ex:   # noqa: BLE001 - a crash is a FAIL
-        out.append(("walk checks crashed: %r" % ex, False))
+    # the walk on the real reader (the front found, a front out, rows with no cell, the planted position-first reader)
+    # moved with the watch to selftest_pyrelands_burn_watch.py (Conductor's call 2)
     return out
 
 
@@ -638,7 +344,7 @@ def burn_letter_checks():
 def main():
     text = open(VALIDATION, encoding="utf-8").read()
     rewards = open(REWARDS, encoding="utf-8").read()
-    res = checks(text, rewards) + pure_checks() + chain_checks() + fire_reader_checks() + dry_roll_checks() + chunk_checks() + burn_letter_checks()
+    res = checks(text, rewards) + pure_checks() + fire_reader_checks() + dry_roll_checks() + chunk_checks() + burn_letter_checks()
     for what, ok in res:
         print("%s %s" % ("PASS" if ok else "FAIL", what))
     bad = sum(1 for _, ok in res if not ok)

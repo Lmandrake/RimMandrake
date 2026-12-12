@@ -186,6 +186,7 @@
     ],
     "sc_burn_line_walks": [
       "src/RimMandrake/Pyrelands/Source/MapComponent_BurnLine.cs",
+      "src/RimMandrake/Pyrelands/Source/PyrelandsBurnRain.cs",
       "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
       "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::Patch_FireTick_AshAndScorchFruit",
       "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::WindCarriedFire,Patch_FireTick_WindCarries,Patch_FireTrySpread_WindInstead",

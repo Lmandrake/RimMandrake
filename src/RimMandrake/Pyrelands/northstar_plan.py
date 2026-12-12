@@ -7,9 +7,10 @@ The deploy of the composed mod is gated by preflight_pyrelands.py gate A (rows 3
 Wall time (MEASURED 2026-10-12, 250x250 site, 23-mod tier): waits <= 5000 ticks step ~60 ticks/s, longer ones run
 Ultrafast at ~200 ticks/s. embergrass_regrow waits 420,000 ticks (~36 min) on the real clock; burn_line waits 120,360 (~10 min) for the standing-burn reseed; scorchfruit_spoils waits up to 270,000 (~22 min). Split the run so neither shell
 timeout eats the other half; the driver rewrites --out after every chain (`partial: true`) either way:
-  ... run --mod Pyrelands --plan <this> --skip-chains embergrass_regrow,burn_line,fresh_burn_bonus --out Transient/northstar/Pyrelands_main.json
-  ... run --mod Pyrelands --plan <this> --chains embergrass_regrow,burn_line,fresh_burn_bonus --out Transient/northstar/Pyrelands_regrow.json
+  ... run --mod Pyrelands --plan <this> --skip-chains embergrass_regrow,burn_line,fresh_burn_bonus,burn_rain_ends --out Transient/northstar/Pyrelands_main.json
+  ... run --mod Pyrelands --plan <this> --chains embergrass_regrow,burn_line,fresh_burn_bonus,burn_rain_ends --out Transient/northstar/Pyrelands_regrow.json
 fresh_burn_bonus (PYRE_ASH_BUILD_EVERY_SCAR_A_SEEDBED) waits ~102,500 ticks (burn 5000, +1 day, ~15 h of Black Rain).
+burn_rain_ends plays one Burn until its rain puts it out (the model: under 8 game hours; stops at 48), once a version.
 Bar -> chain: pyre_ground_deep_ash -> ground_deep_ash, pyre_ash_fertile_when_watered -> ash_fertility_watered,
 pyre_fresh_burn_feeds_the_field -> fresh_burn_bonus (all STATE reads of FertilityAt via jawa/static_call
 MapComponent_PyrelandsAshField.ProbeCell); ambient_ash_drift checks AshDrift is the commonest weather.

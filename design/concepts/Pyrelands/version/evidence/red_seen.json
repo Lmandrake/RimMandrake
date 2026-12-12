@@ -288,17 +288,17 @@
   "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
  },
  "T_SITE": {
-  "at": "2026-12-11T02:55:40Z",
+  "at": "2026-12-12T00:37:39Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
-  "patch": "diff --git a/src/RimMandrake/Pyrelands/validation.py b/src/RimMandrake/Pyrelands/validation.py\nindex df1ab164456..5caa5e16f97 100644\n--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -6581,7 +6581,6 @@ def _r6_burn_line(t, share=True):\n     Control: the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire.\"\"\"\n     _independent(t)\n     with _comp(t, \"burn_line_walks_hourly\"):\n-        _r6_shelter(t)\n         _set(t, {\"burnLineEnabled\": True, \"fireClockEnabled\": True})\n         _set_ignition(t, {\"movingFireEnabled\": True})\n         _extinguish(t)\n",
+  "patch": "--- a/src/RimMandrake/Pyrelands/validation.py\n+++ b/src/RimMandrake/Pyrelands/validation.py\n@@ -6911,7 +6911,6 @@\n     Control (control=True): the same day with burnLineEnabled off and the map extinguished lights no free-standing Fire.\"\"\"\n     _independent(t)\n     with _comp(t, \"burn_line_walks_hourly\"):\n-        _r6_shelter(t)\n         _set(t, {\"burnLineEnabled\": True, \"fireClockEnabled\": True})\n         _set_ignition(t, {\"movingFireEnabled\": True})\n         # SITE (visit 1 of 0.3.0, 2026-12-11, burn_line_g1): burn_line_present's 1,351-fire burn drew black rain, and a front\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/validation.py"
   ],
-  "patch_sha": "a392a06c7143dad1",
+  "patch_sha": "832000d1aecccda1",
   "rc": 1,
-  "test_blob": "0620622d407d7f689dd0555a584ab46741954f85"
+  "test_blob": "2141f2f272ab20fa337f6ab51352fce5830768e5"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",

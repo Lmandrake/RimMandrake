@@ -7,25 +7,25 @@
     "burn_line_walks"
    ],
    "staged_by": "script",
-   "entry_point": "src/RimMandrake/Pyrelands/validation.py::burn_line",
+   "entry_point": "src/RimMandrake/Pyrelands/validation.py::burn_line (and ::burn_rain_ends, once for the mod version)",
    "start": [
-    "fresh Pyrelands map in ordinary play, opening front lit (asserted: ProbeOpeningFront done, lit > 0)",
-    "colony vitals and pending incidents recorded",
-    "the burned share of open plantable ground (burn-stamped cells outside the suite's fire pads over fertile ground outside them) read, and the start saved (burn_line_share_start)"
+    "a Pyrelands map in ordinary play with the colonists sealed in the shelter, the map put out, the sky held Clear for the watch (the Burn's rain is not due inside three hours: the model draws it at 3.8 h or later)",
+    "the fire clock's Burn lit by its own arrival path (PyrelandsFireFront.TryStartFront through ForceFrontForTest; asserted: ProbeScheduledFront status Lit), Ignition's wind strength and bearing read at the light",
+    "colony vitals and pending incidents recorded"
    ],
-   "action": "watch the front for eight game hours, capturing the front and its black trail at play zoom each hour (capture hour asserted from the game clock at each capture); save the game once while the front walks (burn_line_walking); play on to the end of day four from the start, reading the burned share and a whole-map capture at each day end; then reload burn_line_share_start with the wind setting (windCarriesFireEnabled) off and play the same four days, read the same way; then put the fire out and stage the burn line's quiet counter one step before its end, so the smoulder window ends at once",
-   "expect": "burning ground whose centre moves, a growing scorched trail, and a relight in open grass after it dies; 8 hourly captures, each at its asserted hour, show grass fire moving across the map with the black trail behind it, and a judge shown them and the whole-map day-end captures confirms a natural grass fire that moves, not a flood over the whole map and not a fire that stands still; the burned share of open plantable ground grows over the four days and is never most of the map (at most half) at any day end",
+   "action": "watch the Burn for three game hours, capturing the front at play zoom each hour (capture hour asserted from the game clock) and reading the head's distance downwind of the lit cell, the front's width across the wind and the fire count; save the game once while the front walks (burn_line_walking); put the fire out (no hours 4 to 8); then put the map out and stage the burn line's quiet counter one step before its end, so the smoulder window ends at once. Once for the mod version (chain burn_rain_ends): on the biome's own sky, rolled until dry, light one Burn the same way and play until the fire count reads zero or 48 hours, reading the hours to the Burn's rain, the hours to no fire and the burned share added",
+   "expect": "the relight and the Burn against the model: a smoulder relights in open grass after the burn line dies; the fire clock's Burn, lit by its own arrival path, is watched for three game hours (one capture an hour at play zoom, each at its asserted hour), and its head's distance downwind of the lit cell, its width across the wind and its fire count each stand within 0.80 to 1.25 of the model's value for that hour (pyre_burn_rain_sim on the game's Ignition wind at the light, the envelope over 8 maps); a reading outside that band is UNDECIDED 'the model is stale', never a FAIL of the mod, and an hour with no fire FAILS; then the fire is put out. Once for the mod version, on the biome's own dry sky, the Burn's black rain ends one Burn: the hours to the rain, the hours to no fire and the share of the open plantable ground it added are recorded and stand within 0.80 to 1.25 of the model's summary (outside: UNDECIDED, the model is stale); a Burn still burning after 48 hours FAILS. The flood and 'never out for long' are decided offline by T_BURN_ECOLOGY (Conductor's call 2, 2026-12-11)",
    "control": {
-    "case": "the same start save (burn_line_share_start) with the wind setting (windCarriesFireEnabled) off, played the same four days; and the same seed with the burn line switch (burnLineEnabled) off",
-    "expect": "with the wind off, vanilla's even spread takes most of the map: its burned share passes half by the fourth day end, a clearly larger share than the wind-on run's (a control that does not flood leaves the read unmeasured, never passed); with the burn line off no front walks and no relight comes in the same window",
-    "rules_out": "a share read blind to a flood passing one for the line, and a vanilla wildfire incident or a test-lit fire passing for the burn line"
+    "case": "the same Burn's model with the Burn's rain off (T_BURN_ECOLOGY's red control); the planted states: the front put out after the first capture (PYRE_PLANT_FRONT_OUT), the Burn's rain switched off (PYRE_PLANT_BURN_RAIN_OFF); and the same seed with the burn line switch (burnLineEnabled) off",
+    "expect": "the front put out reads FAIL; with the Burn's rain off the Burn still burns at 48 hours and reads FAIL; with the burn line off no relight comes in the same window",
+    "rules_out": "a watch blind to a front that went out, a rain that never ends a Burn passing for one that does, and a vanilla wildfire incident or a test-lit fire passing for the burn line"
    },
-   "restore": "put back the pad terrain, plants, filth and things from the snapshot taken at scene-begin, extinguish every fire the scene lit, restore the burn line and wind settings and the weather; the walking-front savegame (burn_line_walking) is kept for his review, then the disposable quicktest map is destroyed",
+   "restore": "extinguish every fire the scene lit, unlock the weather, restore the burn line, fire clock, Burn's rain and wind settings; the walking-front savegame (burn_line_walking) is kept for his review, then the disposable quicktest map is destroyed",
    "hold": "immediate",
    "entry_point_item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "owed_parts_item": "RIMMANDRAKE_BUILD_PYRELANDS_ROUND_SIX_PARTS_AFTER_THE_TEN",
    "live_run": "UNRUN",
-   "live_command": "modcheck run Pyrelands --chains burn_line"
+   "live_command": "modcheck run Pyrelands --chains burn_line,burn_rain_ends"
   },
   {
    "id": "sc_fire_walks_with_wind",

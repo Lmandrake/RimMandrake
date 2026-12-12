@@ -900,15 +900,14 @@ def test_burn_line_shelter_sealed_2026_12_10():
           all(abs(cx - v.PAD_SLEEP[0]) <= v.R6_SHARE_PAD_RADIUS and abs(cz - v.PAD_SLEEP[1]) <= v.R6_SHARE_PAD_RADIUS
               for cx in (x - 4, x + w + 3) for cz in (z - 4, z + h + 3)) and v.PAD_SLEEP in v.FIRE_PADS)
     src = open(os.path.join(HERE, "validation.py")).read()
-    body = src[src.index("def _r6_burn_line("):src.index("PLANT_FRONT_OUT_ENV = ")]
-    check("burn_line shelters the colony before the front is re-armed",
-          body.index("_r6_shelter(t)") < body.index("method=\"RearmOpeningFront\""))
-    share = src[src.index('with _comp(t, "burn_line_burned_share")'):src.index("    _burn_line_off_control(t)\n\n\nPLANT_FRONT_OUT_ENV")]
-    check("burn_line: the wind-on arm's days run on the biome's own weather, unless the planted state holds Clear",
-          share.index("_r6_natural_weather(t)") < share.index('_r6_share_days(t, ground, "on"')
-          and share.index("if planted:") < share.index("_r6_natural_weather(t)"))
-    check("burn_line: the wind-off control reloads the start save (made under the site's held Clear) before its days",
-          share.index("_load_site_save(t, R6_SHARE_SAVE)") < share.index('_r6_share_days(t, ground, "off"'))
+    body = src[src.index("def _r6_burn_line("):src.index("def _r6_burn_rain_ends(")]
+    check("burn_line shelters the colony before the Burn is lit",
+          body.index("_r6_shelter(t)") < body.index("_r6_light_burn(t)"))
+    rain = src[src.index("def _r6_burn_rain_ends("):src.index("PLANT_FRONT_OUT_ENV = ")]
+    check("burn_rain_ends: the colony sheltered, then the sky handed back to the biome, then the Burn lit",
+          rain.index("_r6_shelter(t)") < rain.index("_r6_natural_weather(t)") < rain.index("_r6_light_burn(t)"))
+    check("burn_rain_ends: the planted state turns the Burn's rain off, nothing else",
+          "_set(t, {R6_BURN_RAIN_SWITCH: not planted})" in rain and "lockWeather" not in rain)
     calls = []
 
     class _T(object):

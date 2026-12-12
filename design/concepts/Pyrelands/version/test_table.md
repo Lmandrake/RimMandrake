@@ -92,7 +92,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `T_CUT_STAYS_CUT` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_cut_stays_cut.py` | PASS 1.1s |
 | `T_ULLAI_HERD_MIGRATES` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_ullai_herd_migration.py` | PASS 8.2s |
 | `T_ASH_PROBE_OFFLINE` | offline | 4-5 | `src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py` | PASS 1.6s |
-| `sc_burn_line_walks` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: burn_line | live: this run is offline only; entry exists in validation.py |
+| `sc_burn_line_walks` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: burn_line, burn_rain_ends (once a version) | live: this run is offline only; entry exists in validation.py |
 | `sc_ash_watered` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ash_fertility_watered | live: this run is offline only; entry exists in validation.py |
 | `sc_burn_compounds` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: fresh_burn_bonus | live: this run is offline only; entry exists in validation.py |
 | `sc_grass_regreens` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: embergrass_regrow | live: this run is offline only; entry exists in validation.py |

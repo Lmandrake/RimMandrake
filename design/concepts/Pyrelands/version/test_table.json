@@ -592,29 +592,32 @@
    "stage": "6",
    "file": "src/RimMandrake/Pyrelands/validation.py",
    "entry": "burn_line",
-   "observes": "burning ground whose centre moves, a growing scorched trail, and a relight in open grass after it dies; 8 hourly captures, each at its asserted hour, show grass fire moving across the map with the black trail behind it, and a judge shown them and the whole-map day-end captures confirms a natural grass fire that moves, not a flood over the whole map and not a fire that stands still; the burned share of open plantable ground grows over the four days, and its worst day end stands clearly nearer the start's share than the wind-off control's flood on the same seed (two_readings: within the third of the way nearest the start passes, within the third nearest the flood fails; a share between them reads UNDECIDED and the judge's look at the captures decides it)",
+   "observes": "the relight and the Burn against the model: a smoulder relights in open grass after the burn line dies; the fire clock's Burn, lit by its own arrival path, is watched for three game hours (one capture an hour at play zoom, each at its asserted hour), and its head's distance downwind of the lit cell, its width across the wind and its fire count each stand within 0.80 to 1.25 of the model's value for that hour (pyre_burn_rain_sim on the game's Ignition wind at the light, the envelope over 8 maps); a reading outside that band is UNDECIDED 'the model is stale', never a FAIL of the mod, and an hour with no fire FAILS; then the fire is put out. Once for the mod version, on the biome's own dry sky, the Burn's black rain ends one Burn: the hours to the rain, the hours to no fire and the share of the open plantable ground it added are recorded and stand within 0.80 to 1.25 of the model's summary (outside: UNDECIDED, the model is stale); a Burn still burning after 48 hours FAILS. The flood and 'never out for long' are decided offline by T_BURN_ECOLOGY (Conductor's call 2, 2026-12-11)",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json",
+    "src/RimMandrake/Pyrelands/pyre_burn_rain_sim.py",
+    "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs",
     "src/RimMandrake/Pyrelands/Source/PyrelandsBurnRain.cs",
     "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
     "src/RimMandrake/Pyrelands/Patches/RM_Pyrelands_BiomeTraits.xml"
    ],
-   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line,burn_rain_ends",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
-   "command_note": "minimal list + mandrake.rm.biomes",
-   "cheaper_why": "only the burned share plays days, four with the wind on and four with it off: what the fire spreads over a few days is the claim, and no bridge call stages a spread the fire did not make. The relight, the eight-hour walk and the switch control are staged and need about 43,000 ticks (chains burn_line_walk and burn_line_off_control, in burn_line too).",
+   "command_note": "minimal list + mandrake.rm.biomes; burn_rain_ends runs once for the mod version: a rerun of the watch alone is --chains burn_line",
+   "cheaper_why": "the model (T_BURN_ECOLOGY) decides the flood and 'never out for long' offline; what it cannot decide is whether the live Burn spreads as the model says, which only the running game's fire on its own map shows. Three game hours of one Burn (about 7,500 ticks, with the relight and the switch control about 23,000) is the shortest read of the model's spread; the rain-ends-a-Burn reading plays until the fire is out (the model: under 8 hours), once for the version",
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
    },
-   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition.",
+   "changed_in_0_3_0": "0.3.0: runs on joint list with Ignition. Conductor's call 2 (2026-12-11, RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL): the eight-hour walk and the four-day burned share (and its wind-off control) are gone; the live part is the three-hour watch against pyre_burn_rain_sim and one rain-ends-a-Burn reading; harness test selftest_pyrelands_burn_watch.py",
    "testq": {
     "chains": [
-     "burn_line"
+     "burn_line",
+     "burn_rain_ends"
     ],
     "by": "testq_blocks.py"
    }
@@ -3401,7 +3404,8 @@
  "unlisted_suites": {
   "selftest_pyrelands_round6_parts.py": "proof-harness completeness: asserts the round-6 scenes have their parts in validation.py and firehawk_rewards_live.py, not a mod behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_pyrelands_ten_scenes_parts.py": "proof-harness completeness: asserts the ten gap scenes have their parts in validation.py, not a mod behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_pyrelands_walk_digest.py": "proof-harness: asserts validation.walk_digest compares only state that survives a reload, not a mod behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)"
+  "selftest_pyrelands_walk_digest.py": "proof-harness: asserts validation.walk_digest compares only state that survives a reload, not a mod behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_pyrelands_burn_watch.py": "proof-harness: the live part of sc_burn_line_walks (the three-hour watch and the rain-ends-a-Burn reading) on a fake bridge whose fire is the model's own Burn, with its planted states, not a mod behaviour (RIMMANDRAKE_WATCH_PYRE_BURN_THREE_HOURS_AGAINST_THE_MODEL)"
  },
  "opened_0_2_0": {
   "at": "2026-11-26",
