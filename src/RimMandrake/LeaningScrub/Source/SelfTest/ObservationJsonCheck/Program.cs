@@ -20,7 +20,7 @@ class Program
    foreach(float pivot in new[]{0.05f,0.95f,4.05f,0.8f,0.65f,1f})
    {number(pivot,pivot);number(MathF.BitDecrement(pivot),MathF.BitDecrement(pivot));number(MathF.BitIncrement(pivot),MathF.BitIncrement(pivot));}
    for(int i=1;i<=32;i++){float f=i;number(f,f);number(MathF.BitDecrement(f),MathF.BitDecrement(f));number(MathF.BitIncrement(f),MathF.BitIncrement(f));}
-   foreach(object value in new object[]{sbyte.MinValue,byte.MaxValue,short.MinValue,ushort.MaxValue,int.MinValue,uint.MaxValue,long.MinValue,long.MaxValue,ulong.MaxValue,decimal.MaxValue,decimal.MinValue})
+   foreach(object value in new object[]{sbyte.MinValue,byte.MaxValue,short.MinValue,ushort.MaxValue,int.MinValue,uint.MaxValue,long.MinValue,long.MaxValue,ulong.MaxValue,decimal.MaxValue,decimal.MinValue,1.5m,-0.05m,12345678901234567890.123456789m})
     output.WriteLine("exact\t"+Convert.ToString(value,CultureInfo.InvariantCulture)+"\t"+RM_StallFormsObservation.Json(value));
    foreach(object value in new object[]{float.NaN,float.NegativeInfinity,float.PositiveInfinity,double.NaN,double.NegativeInfinity,double.PositiveInfinity,DateTime.UnixEpoch,'x',DayOfWeek.Monday})
    {bool refused=false;try{RM_StallFormsObservation.Json(value);}catch(FormatException){refused=true;}output.WriteLine("refusal\t"+(refused?"yes":"no"));}

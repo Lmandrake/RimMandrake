@@ -66,6 +66,7 @@ static class CrownCaller
    if(rows.TryGetValue("MapComponentTick",out var tick))
    {
     int holds=tick.FindIndex(i=>i.Op.OperandType==OperandType.InlineMethod&&Member(r,i.Token)==(kernel,"Holds"));
+    int canSend=tick.FindIndex(i=>i.Op.OperandType==OperandType.InlineMethod&&Member(r,i.Token)==(kernel,"CanSend"));
     int send=tick.FindIndex(i=>i.Op.OperandType==OperandType.InlineMethod&&Member(r,i.Token).Item2=="TrySendToStand");cases++;
     if(holds<0||send<0||holds>=send||holds+1>=tick.Count||tick[holds+1].Op.FlowControl!=FlowControl.Cond_Branch)faults++;
     else
@@ -74,7 +75,15 @@ static class CrownCaller
      // A false resident/transit membership must bypass the counted increment;
      // count gate is before dispatch, rather than an unused linked call.
      if(branch.Branch<=branch.End||branch.Branch>=tick[send].At||!tick.Any(i=>i.At>=branch.End&&i.At<branch.Branch&&i.Op==OpCodes.Add))faults++;
+     // The Holds call must consume live in-flight Goto job and target facts,
+     // not hardcoded false constants that omit en-route mobbers from held.
+     var beforeHolds=tick.Take(holds).Where(i=>i.Op.OperandType==OperandType.InlineMethod||i.Op.OperandType==OperandType.InlineField).Select(i=>Member(r,i.Token).Item2).ToHashSet();
+     cases++;
+     if(!beforeHolds.Contains("get_CurJobDef")||!beforeHolds.Contains("Goto")||!beforeHolds.Contains("targetA")||!beforeHolds.Contains("get_IsValid")||!beforeHolds.Contains("get_Cell"))faults++;
     }
+    cases++;
+    // A false CanSend result must conditionally skip TrySendToStand.
+    if(canSend<0||send<0||canSend>=send||canSend+1>=tick.Count||tick[canSend+1].Op.FlowControl!=FlowControl.Cond_Branch||tick[canSend+1].Branch<=tick[send].At)faults++;
    }
    if(rows.TryGetValue("IsIdle",out var idle))
    {

@@ -56,7 +56,7 @@ namespace RimMandrake.LeaningScrub
   const string Id="mandrake.rm.leaningscrub.production-timing";
   static readonly RM_ProductionTimingLedger ledger=new RM_ProductionTimingLedger();
   static readonly Dictionary<string,Type> types=new Dictionary<string,Type>();
-  static Map target;static Game game;static int mapId=-1,gameDepth,patched,candidates;static string ended;
+  static Map target;static Game game;static bool armed;static int mapId=-1,gameDepth,patched,candidates;static string ended;
   static readonly List<string> failures=new List<string>();
   static RM_ProductionTimingObservation()
   {
@@ -67,25 +67,26 @@ namespace RimMandrake.LeaningScrub
   }
   static void Watch()
   {
-   if(!ledger.Active)return;
+   if(!ledger.Active&&!armed)return;
    try
    {
+    if(!ledger.Active){End(ledger.Overflow?"overflow":"fault");return;}
     if(Current.Game!=game||target==null||!Find.Maps.Contains(target)){ledger.Fail("original sampled game/map left");End("identity_changed");return;}
     if(ledger.Failure!=null){End("fault");return;}
-    if(ledger.Expired(Find.TickManager.TicksGame,Stopwatch.GetTimestamp()))End(Find.TickManager.TicksGame-ledger.StartTick>=ledger.TickBound?"tick_bound":"real_time_bound");
+    if(ledger.Expired(Find.TickManager.TicksGame,Stopwatch.GetTimestamp()))End(ledger.Failure!=null?"fault":Find.TickManager.TicksGame-ledger.StartTick>=ledger.TickBound?"tick_bound":"real_time_bound");
    }
    catch(Exception error){ledger.Fail("watch: "+error.GetType().Name);End("watch_fault");}
   }
   public static string BeginTiming(string argument)
   {
-   if(ledger.Active)throw new InvalidOperationException("production timing already active");
+   if(ledger.Active||armed)throw new InvalidOperationException("production timing already active");
    string[] p=(argument??"").Split(';');
    if(p.Length!=3||!int.TryParse(p[0],out int map)||!int.TryParse(p[1],out int ticks)||!int.TryParse(p[2],out int seconds)||ticks<=0||seconds<=0)throw new ArgumentException("use originalMapId;positiveNativeTicks;positiveRealSeconds");
-   target=Find.Maps.SingleOrDefault(m=>m.uniqueID==map);game=Current.Game;
-   if(target==null||game==null)throw new InvalidOperationException("original loaded game/map absent");
-   mapId=map;ended=null;patched=candidates=gameDepth=0;types.Clear();failures.Clear();
-   int rows=checked(ticks*target.components.Count);long real=checked((long)seconds*Stopwatch.Frequency);
+   Map found=Find.Maps.SingleOrDefault(m=>m.uniqueID==map);Game current=Current.Game;
+   if(found==null||current==null)throw new InvalidOperationException("original loaded game/map absent");
+   int rows=checked(ticks*found.components.Count);long real=checked((long)seconds*Stopwatch.Frequency);
    if(!ledger.Begin(Find.TickManager.TicksGame,Stopwatch.GetTimestamp(),ticks,rows,real,Thread.CurrentThread.ManagedThreadId))throw new InvalidOperationException(ledger.Failure);
+   target=found;game=current;armed=true;mapId=map;ended=null;patched=candidates=gameDepth=0;types.Clear();failures.Clear();
    try
    {
     var h=new Harmony(Id);var methods=new HashSet<MethodInfo>();
@@ -133,12 +134,12 @@ namespace RimMandrake.LeaningScrub
   }
   static void End(string why)
   {
-   ledger.Stop();ended=why;
+   ledger.Stop();armed=false;ended=why;
    try{new Harmony(Id).UnpatchAll(Id);}
    catch(Exception error){ledger.Fail("native timer cleanup: "+error.GetType().Name);}
    target=null;game=null;gameDepth=0;
   }
-  public static string StopTiming(){if(ledger.Active)End("caller_stop");return ReadTiming();}
+  public static string StopTiming(){if(ledger.Active||armed)End(ledger.Active?"caller_stop":ledger.Overflow?"overflow":"fault");return ReadTiming();}
   public static string ReadTiming()
   {
    Watch();var packages=new Dictionary<Assembly,string>();
