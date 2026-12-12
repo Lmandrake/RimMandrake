@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **waiting_disk_guard_applies_to_all_providers.** A closed disk gate refuses Codex, Gemini and Claude, independently of judge host preference.
+
 - **check_loads_probes_only_missing_remote_readings.** Check-loads starts an SSH reachability probe only when SteveDesktop lacks a finite load or line; complete readings need no extra probe. A reachable unread host still fails and an unreachable one stays excluded.
 
 - **codex_idle_names_reserved_and_ordered_work.** The idle explanation acknowledges Codex work placed by provider orders and reservations. Empty and Claude-only queues keep their existing explanations.

@@ -4,7 +4,7 @@
       "verdict": "fixed",
       "sha": "5e3dfa612a66e9ff9ddd2f54e3dbef31c74eee25",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_collection_reads_only_the_callers_sources",
-      "evidence": "Red: plan called burn_mode once (expected zero). Green: same route rows; burn_mode, allowance, outside_tickets, codex_runs, gemini_runs, fleet_runs each zero for plan, no offer_rows on start, no account_rows on check-loads."
+      "evidence": "Red: plan called page-only burn_mode once; green: unchanged route rows and six page-only sources called zero times."
     },
     "climb-gemini-claude-pool-and-bridge": {
       "verdict": "not_reproduced",
@@ -26,13 +26,25 @@
       "verdict": "fixed",
       "sha": "7eef625d88b6709a928af46e10a865b70b17e609",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_all_blind_readers_stay_separate_and_use_judge_routes",
-      "evidence": "Red: blind reader and builder collapsed to one bundle (expected two); green: both blind/fresh_reader flags stay separate, select Claude Opus and carry the blind marker; ordinary work still bundles."
+      "evidence": "Red: blind reader and builder merged to one bundle instead of two. Green: blind/fresh_reader flags stay separate and select judge routes; ordinary work still bundles."
     },
     "waiting-policy-breaks-judge-load-only-move": {
       "verdict": "fixed",
       "sha": "38ff1793bdc4fb83ed509af75ee5d2b5137695eb",
       "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_judge_moves_only_for_a_measured_load_line",
-      "evidence": "Red: unread Archmagi load moved judge to SteveDesktop. Green: unread load/line or disk refusal waits, measured overload moves, healthy preferred host admits."
+      "evidence": "Red: unread Archmagi load moved judge to SteveDesktop. Green: missing load/line and disk wait; measured overload moves; healthy preferred host admits. Follow-up regression coverage: t_waiting_disk_guard_applies_to_all_providers."
+    },
+    "merge-bundle-drops-mod-and-reservation": {
+      "verdict": "fixed",
+      "sha": "4c042b9b6b25f445dd3aa6b4b120a5d0e40a9a22",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_bundles_preserve_mod_room_and_reservations",
+      "evidence": "Red: bundle admitted Claude on full mod disk, then explicit Codex reservation routed to Claude. Green: mod disk holds, all four reservation forms use Codex, healthy mod work still routes to Claude."
+    },
+    "page-runs-plan-twice": {
+      "verdict": "fixed",
+      "sha": "5ffd5effd17fc3741426b5eda699cb987c9f6404",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_page_evaluates_its_plan_once",
+      "evidence": "Red: 2 plan evaluations per page. Green: 1 evaluation; identical rendered output and recorded provider."
     }
   }
 }

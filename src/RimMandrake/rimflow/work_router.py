@@ -1334,7 +1334,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                          load_why=h.get("load_why") or "machine load line",
                          gemini_why=h.get("gemini_why") or "machine load line")
             if h.get("disk_open") is False:
-                h.update(gemini_load_open=False, gemini_why=h.get("disk_why") or "disk floor")
+                h.update(load_open=False, gemini_load_open=False, gemini_why=h.get("disk_why") or "disk floor")
             guarded[name] = h
         snapshot = dict(snapshot, machines=guarded)
     machines, accounts = snapshot["machines"], snapshot["accounts"]
@@ -1704,7 +1704,8 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
                     if judge_prefer and name != judge_prefer:
                         # the other machine is read only when the preferred machine stands closed for its load line alone
                         pref_host = machines.get(judge_prefer) or {}
-                        if not claude_detail_waits or claude_detail_waits[0] != _load_wait_text(judge_prefer, pref_host):
+                        if (pref_host.get("disk_open") is False or not claude_detail_waits
+                                or claude_detail_waits[0] != _load_wait_text(judge_prefer, pref_host)):
                             break
                         moved_from = judge_prefer
                         if host.get("load_open") is not True:      # a look is never moved onto a load it could not read

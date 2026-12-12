@@ -1711,8 +1711,19 @@ def t_check_loads_probes_only_missing_remote_readings():
             check.assertEqual(R.main(["check-loads"]), 0)
 
 
+def t_waiting_disk_guard_applies_to_all_providers():
+    for provider in ("codex", "gemini", "claude"):
+        s = snapshot()
+        s["waiting_policy"] = {"enabled": True}
+        for h in s["machines"].values():
+            h.update(load=1, load_line=10, disk_open=False, disk_why="disk floor")
+        row = R._route_offer(dict(item="DISK", provider_order=provider), s, marks=[], reservations=[])
+        check.assertIsNone(row["provider"], (provider, row))
+
+
 def main():
     tests = (
+        t_waiting_disk_guard_applies_to_all_providers,
         t_check_loads_probes_only_missing_remote_readings,
         t_codex_idle_names_reserved_and_ordered_work,
         t_antigravity_fallback_reads_once_and_keeps_failure_cause,
