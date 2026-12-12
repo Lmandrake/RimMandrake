@@ -217,7 +217,8 @@ def tile_in_band(s, band, avoid=()):
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             try:
-                tid, lat, lon = int(row["index"]), math.radians(float(row["latitude"])), math.radians(float(row["longitude"]))
+                # jawa/world_tile_export's columns: tile, lat, long (read live on Steve2, DirectSun visit 1, 2026-12-11)
+                tid, lat, lon = int(row["tile"]), math.radians(float(row["lat"])), math.radians(float(row["long"]))
             except (KeyError, ValueError):
                 continue
             if tid in avoid or "ocean" in str(row.get("biome", "")).lower() or "lake" in str(row.get("biome", "")).lower():

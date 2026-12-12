@@ -30,7 +30,8 @@ BREAK = ""
 pk = json.load(open(os.path.join(R, "design", "concepts", "DirectSun", "version", "small_list.json")))["packages"]
 csvp = os.path.join(tempfile.mkdtemp(prefix="ds_tiles_"), "tiles.csv")
 with open(csvp, "w") as f:
-    f.write("index,latitude,longitude,biome\n")
+    # the columns jawa/world_tile_export writes (read live on Steve2, 2026-12-11: tile, lat, long, biome, ...)
+    f.write("tile,lat,long,biome\n")
     for i in range(180):
         f.write("%d,%f,%f,Desert\n" % (i, 0.0, i - 90))
 
