@@ -1,0 +1,58 @@
+{
+  "file": "src/RimMandrake/rimflow/model.py",
+  "plan": "Handle findings in scan order, reproduce behavioral faults and count waste, publish each independent fix with its selftest, record every disposition, then run acceptance and a sealed fresh read.",
+  "findings": {
+    "spill-prose-counts-chars-and-orphans-sidefiles": {
+      "verdict": "not_worth_it",
+      "why": "needs src/RimMandrake/rimflow/fulltext.py: expose a pure preview plus deferred content-addressed write API; fulltext.fit() calls keep() immediately and keep() owns content-addressed naming. Scope forbids changing that program. Isolated append probes (explicit temp ledger and RM_FULLTEXT_DIR) reproduced: 10 criteria of 140 emoji failed at 6110 bytes with no spill; 15 unique criteria of 200 emoji failed at 6165 bytes after writing 15 unreferenced sidefiles (12020 bytes). No ledger file was created. Leaving this rare oversize input costs 12020 bytes per distinct batch in the measured case; ordinary existing ASCII-spill and fitting-criteria tests pass. Deleting newly written shared content-addressed files on refusal could remove another writer’s referenced text, so cleanup alone is unsafe."
+    },
+    "possible-dead-helpers-and-retired-family": {
+      "verdict": "not_reproduced",
+      "why": "Reference search and direct caller inspection disproved the blanket unused-helper claim: src/RimMandrake/rimflow/cli.py:1483 calls model._complete(i) for the thin-item diagnostic. Existing selftest_model cases why_reports_a_thin_item_as_information_not_a_reason and why_does_not_reinstate_the_completeness_gate_in_words pass. Three path imports and invalidate_sections have no local runtime call; the machine family is one of five mint-time regexes, not a replay-time loop. No measured recurring harm or safe whole-interface deletion was established, so no code was changed for this speculative finding."
+    },
+    "append-ignores-rimflow-ledger": {
+      "verdict": "fixed",
+      "sha": "836458c255b22962b3b94ae605f1917abb409586",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_append_honors_environment_ledger",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    }
+  },
+  "evidence": {
+    "log": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log",
+    "summary": "Each fixed finding was reproduced before its change. Saved per-unit versions permit separate landings while the first publisher waits for disk and the shared push lock. Final model suite: 86/86 passed.",
+    "checkout_replay": {
+      "command": "read checkout events once; replay with model before f1d95c32a3 and with fixed model; compare errors and state/held/deaths/open_deaths/settled_deaths/this_deployment",
+      "bytes": 66366223,
+      "events": 113943,
+      "items": 13011,
+      "before_refusals": 254,
+      "after_refusals": 254,
+      "newly_refused_events": [],
+      "no_longer_refused_events": [],
+      "projection_changes": [],
+      "before_seconds": 2.645,
+      "after_seconds": 2.579,
+      "timing_scope": "one read-only replay each; not a throughput benchmark"
+    },
+    "adjacent_suites": [
+      "selftest_close_gate.py",
+      "selftest_built.py",
+      "selftest_lease.py",
+      "selftest_bridge_gate.py",
+      "selftest_repeat_guard.py",
+      "selftest_true_reading_ring.py",
+      "selftest_concurrency.py",
+      "selftest_ledger_state.py"
+    ],
+    "candidate_check_cost": {
+      "input": "read-only checkout projection, 13011 items; one accepted note candidate",
+      "before_cpu_seconds": 4.052792,
+      "fixed_cpu_seconds": 0.001739,
+      "before_traced_peak_bytes": 93399736,
+      "fixed_traced_peak_bytes": 439368,
+      "source_world_unchanged": true,
+      "scope": "one candidate check each, tracemalloc enabled; traced allocations are not RSS and no daily invocation count was measured"
+    }
+  }
+}

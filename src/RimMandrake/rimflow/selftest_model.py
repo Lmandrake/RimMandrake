@@ -1477,6 +1477,24 @@ def t_append_honors_environment_ledger():
             assert model.read()[0]["id"] == "REBOUND_LEDGER_REDIRECT_1"
 
 
+def t_refused_true_reading_close_preserves_deaths():
+    for refusal in ("unchecked", "fail", "terminal"):
+        w = model.replay([filed("TRUE_READING_REFUSAL_1")])
+        it = w.items["TRUE_READING_REFUSAL_1"]
+        it.state = "done" if refusal == "terminal" else "built"
+        it.deaths = it.open_deaths = 1
+        it.ring_clear = True
+        if refusal != "unchecked":
+            it.runs.append(model.Run(it.id, 1, "test", "fail" if refusal == "fail" else "pass",
+                                     "test", "abc1234", "2026-12-12T00:00:00Z", 1, level="L0"))
+        close = ev(seat="BUILD", event="close", id=it.id, sha="abc1234", ringClass="true-reading",
+                   ts="2026-12-12T00:00:00Z")
+        model._fold([close], w, False, None, 0)
+        assert len(w.errors) == 1, (refusal, w.errors)
+        assert (it.deaths, it.open_deaths, it.settled_deaths) == (1, 1, 0), refusal
+        assert model.guard_owed(it), refusal
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

@@ -3046,9 +3046,10 @@ def _apply_item_verb(ev, index, item, seat, world):
             why = ring_unclear(item)
             if why:
                 raise TransitionError(why)
-            _take_back_true_rings(item)
-        _fold_close_gate(ev, item)
+        _fold_close_gate(ev, as_true_reading(item) if ring == "true-reading" else item)
         to("done")
+        if ring == "true-reading":
+            _take_back_true_rings(item)
         item.open_deaths = 0
         # A lane's unclassed no-code close on a clear reading preserves the alarm's settlement.
         item.reading_settled = ring == "true-reading" or (
