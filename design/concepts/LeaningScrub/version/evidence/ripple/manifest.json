@@ -27,7 +27,7 @@
     "design/concepts/LeaningScrub/version/evidence/ripple/targeting_red.txt",
     "design/concepts/LeaningScrub/version/evidence/ripple/manifest.json"
   ],
-  "state": "integrated in shipping Source; central fault certificates and actual original live observations remain owed",
+  "state": "integrated in shipping Source; three central fault certificates recorded; actual original live observations remain owed",
   "runtime_moves": {
     "ObserverDraft/RM_RippleTargetingKernel.cs": "Source/Kernel/RM_RippleTargetingKernel.cs",
     "ObserverDraft/RM_RippleTargeting.cs": "Source/RM_RippleTargeting.cs",
@@ -37,17 +37,26 @@
     {
       "id": "T_RIPPLE_RANGE",
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
-      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_range.patch"
+      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_range.patch",
+      "red_at": "2026-12-12T21:15:04Z",
+      "test_blob": "17364efce21e26bc1596bd1de5f6f40ba5e9c2a2",
+      "red_exit": 1
     },
     {
       "id": "T_RIPPLE_TARGETING",
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py",
-      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_targeting.patch"
+      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_targeting.patch",
+      "red_at": "2026-12-12T21:16:45Z",
+      "test_blob": "ad3747c3757c61a45e61a676d1d7c9741ac55e99",
+      "red_exit": 1
     },
     {
       "id": "T_RIPPLE_NATIVE_API",
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
-      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_native_api.patch"
+      "patch": "design/concepts/LeaningScrub/version/evidence/ripple/fault_native_api.patch",
+      "red_at": "2026-12-12T21:16:20Z",
+      "test_blob": "fa85cfbad06879ddf81c78f3fc2a8d038bebc394",
+      "red_exit": 1
     }
   ],
   "api": {
@@ -92,9 +101,9 @@
     "src/RimMandrake/Utils/scene.py",
     "src/RimMandrake/Utils/stage_map.py",
     "src/RimMandrake/LeaningScrub/Defs/HediffDefs/RM_LeaningScrub_Ripple.xml",
-    "src/RimMandrake/LeaningScrub/ObserverDraft/RM_RippleTargetingKernel.cs",
-    "src/RimMandrake/LeaningScrub/ObserverDraft/RM_RippleTargeting.cs",
-    "src/RimMandrake/LeaningScrub/ObserverDraft/RM_RippleObservation.cs"
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_RippleTargeting.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_RippleObservation.cs"
   ],
   "outside_outputs": []
 }

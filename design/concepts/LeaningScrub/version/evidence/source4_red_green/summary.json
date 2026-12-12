@@ -1,0 +1,65 @@
+[
+  {
+    "test": "T_VINE_ROOMS_RANGE",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+    "exit": 0,
+    "seconds": 0.285,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_VINE_ROOMS_RANGE.txt.gz"
+  },
+  {
+    "test": "T_VINE_STARTUP",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
+    "exit": 0,
+    "seconds": 0.104,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_VINE_STARTUP.txt.gz"
+  },
+  {
+    "test": "T_VINE_CROWN_OWNER",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
+    "exit": 0,
+    "seconds": 0.07,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_VINE_CROWN_OWNER.txt.gz"
+  },
+  {
+    "test": "T_NATIVE_PROGRESS_SCOPE",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_progress_scope.py",
+    "exit": 0,
+    "seconds": 1.869,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_NATIVE_PROGRESS_SCOPE.txt.gz"
+  },
+  {
+    "test": "T_VINE_NATIVE_API",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
+    "exit": 0,
+    "seconds": 18.638,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_VINE_NATIVE_API.txt.gz"
+  },
+  {
+    "test": "T_RIPPLE_RANGE",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
+    "exit": 0,
+    "seconds": 0.122,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_RIPPLE_RANGE.txt.gz"
+  },
+  {
+    "test": "T_RIPPLE_TARGETING",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py",
+    "exit": 0,
+    "seconds": 3.777,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_RIPPLE_TARGETING.txt.gz"
+  },
+  {
+    "test": "T_RIPPLE_NATIVE_API",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
+    "exit": 0,
+    "seconds": 7.842,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_RIPPLE_NATIVE_API.txt.gz"
+  },
+  {
+    "test": "T_OBSERVER_ABI",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_observer_packaging.py",
+    "exit": 0,
+    "seconds": 71.765,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_red_green/T_OBSERVER_ABI.txt.gz"
+  }
+]

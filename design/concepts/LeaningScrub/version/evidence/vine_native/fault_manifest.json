@@ -2,7 +2,7 @@
   "schema": 1,
   "mod": "LeaningScrub",
   "created": "2026-12-12T12:19:36.070001-08:00",
-  "scope": "New offline vine deciders only; final shipping paths. No mutation applied and no red-seen executed by this preparation.",
+  "scope": "Final shipping paths. Every listed fault was applied, observed red and reversed by maturation.py red-seen; no game ran.",
   "entries": [
     {
       "test": "T_VINE_ROOMS_RANGE",
@@ -13,8 +13,11 @@
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
       "invariant": "A body exactly equal to the loaded block threshold must still thread. The fault changes the shipped Python native-reading decision to block equality.",
       "expected_red": "test_loaded_bands_do_not_require_impossible_body_fixtures",
-      "state": "PREPARED_NOT_APPLIED",
-      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_ROOMS_RANGE --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/body_size_equality.patch"
+      "state": "RED_SEEN",
+      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_ROOMS_RANGE --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/body_size_equality.patch",
+      "red_at": "2026-12-12T21:13:57Z",
+      "test_blob": "7ead38bd7ea1752f6743e428a8359d9c64ae27e1",
+      "red_exit": 1
     },
     {
       "test": "T_VINE_STARTUP",
@@ -25,8 +28,11 @@
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
       "invariant": "A nonempty OS start token is not a fresh process. The fault admits the unchanged original PID/start tuple; the stale-process negative must fail while the reused-PID/new-start positive remains meaningful.",
       "expected_red": "test_restart_uses_exact_original_process_and_save_without_deploy_or_cast (fault=pid)",
-      "state": "PREPARED_NOT_APPLIED",
-      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_STARTUP --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/stale_process_accepted.patch"
+      "state": "RED_SEEN",
+      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_STARTUP --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/stale_process_accepted.patch",
+      "red_at": "2026-12-12T21:14:14Z",
+      "test_blob": "f2ae42b8fdd34f27490cd1f60465db54dcb56f4b",
+      "red_exit": 1
     },
     {
       "test": "T_VINE_CROWN_OWNER",
@@ -37,8 +43,11 @@
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
       "invariant": "Residents and already-directed in-transit actors share one native capacity. The fault omits transit from both per-frame and pre-send counts, admitting the third in-transit actor in the instrument challenge.",
       "expected_red": "test_cap_transit_busy_originals_and_actual_launch_cannot_be_fixture_labels",
-      "state": "PREPARED_NOT_APPLIED",
-      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_CROWN_OWNER --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/transit_omitted.patch"
+      "state": "RED_SEEN",
+      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_CROWN_OWNER --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/transit_omitted.patch",
+      "red_at": "2026-12-12T21:14:19Z",
+      "test_blob": "7b14c22cf0c741286f292c1ef3ff7b16620dc14b",
+      "red_exit": 1
     },
     {
       "test": "T_NATIVE_PROGRESS_SCOPE",
@@ -49,8 +58,11 @@
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_progress_scope.py",
       "invariant": "Factor one must preserve the actual native growth rate exactly. The fault adds that native rate a second time, so the shipped pure kernel violates identity and overproduces growth.",
       "expected_red": "ProgressCheck native growth scaling / factor-one identity",
-      "state": "PREPARED_NOT_APPLIED",
-      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_NATIVE_PROGRESS_SCOPE --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/native_rate_double_counted.patch"
+      "state": "RED_SEEN",
+      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_NATIVE_PROGRESS_SCOPE --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/native_rate_double_counted.patch",
+      "red_at": "2026-12-12T21:14:35Z",
+      "test_blob": "983d881c0580b32e0be39471f9fc24bfd4d58112",
+      "red_exit": 1
     },
     {
       "test": "T_VINE_NATIVE_API",
@@ -61,8 +73,11 @@
       "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
       "invariant": "An observation-owned lookup error must be recorded without escaping into ResearchPerformed. The fault removes the actual ResearchAfter catch boundary while retaining its real native reads and valid C# syntax; compiled callback metadata must refuse it. No Verse/Find callback is executed offline.",
       "expected_red": "compiled own-failure guard for RM_VineFormsObservation.ResearchAfter",
-      "state": "PREPARED_NOT_APPLIED",
-      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_NATIVE_API --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/research_callback_guard_removed.patch"
+      "state": "RED_SEEN",
+      "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_NATIVE_API --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/research_callback_guard_removed.patch",
+      "red_at": "2026-12-12T21:15:49Z",
+      "test_blob": "2e14a515cdf12700067c00e31e68c2894b462a27",
+      "red_exit": 1
     }
   ]
 }

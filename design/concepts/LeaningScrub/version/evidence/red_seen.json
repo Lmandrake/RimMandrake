@@ -116,6 +116,19 @@
   "rc": 1,
   "test_blob": "9fe03d16f7429cbaee3ec816320dc9a7ecf01329"
  },
+ "T_NATIVE_PROGRESS_SCOPE": {
+  "at": "2026-12-12T21:14:35Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_progress_scope.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_native_progress_scope.py",
+  "last": "native progress worst=1 invalid decisions; limit=0; cases=291 native growth scaling case=291",
+  "patch": "diff --git a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs\n--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs\n@@ -12,7 +12,7 @@\n   {\n    Factor(factor);double result=original*factor;\n    if(float.IsNaN(original)||float.IsInfinity(original)||original<0||double.IsNaN(result)||double.IsInfinity(result)||result>float.MaxValue)throw new OverflowException(\"native growth rate overflow\");\n-   return (float)result;\n+   return (float)(result + original);\n   }\n   public static int Loss(int original,double factor)\n   {\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs"
+  ],
+  "patch_sha": "581cd9ed371c7d43",
+  "rc": 1,
+  "test_blob": "983d881c0580b32e0be39471f9fc24bfd4d58112"
+ },
  "T_PROOF_CLOCK": {
   "at": "2026-12-12T11:27:20Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_smother_proof_clock.py",
@@ -141,6 +154,45 @@
   "patch_sha": "a0e2c32e0dc9c2e2",
   "rc": 1,
   "test_blob": "1d1072466bde61df99f7d3b5242ea60cb9e26295"
+ },
+ "T_RIPPLE_NATIVE_API": {
+  "at": "2026-12-12T21:16:20Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
+  "last": "Time Elapsed 00:00:06.29",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/RM_RippleObservation.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/RM_RippleObservation.cs\n@@ -84,7 +84,7 @@\n     if(errors.Count!=0)throw new InvalidOperationException(\"native hooks incomplete\");game=Verse.Current.Game;map=m;startTick=Find.TickManager.TicksGame;active=true;return Json(Packet());\n    }catch(Exception e){Fail(e.Message);return Json(Packet());}\n   }\n-  public static string ReadDraws(){Valid();return Json(Packet());}\n+  public static string ReadDraws(string unused){Valid();return Json(Packet());}\n   public static string StopDraws(){Valid();active=false;game=null;map=null;return Json(Packet());}\n   public static void DrawBefore(PawnRenderTree __instance,PawnDrawParms parms,out Scope __state)\n   {\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/RM_RippleObservation.cs"
+  ],
+  "patch_sha": "6a008a492c04d56b",
+  "rc": 1,
+  "test_blob": "fa85cfbad06879ddf81c78f3fc2a8d038bebc394"
+ },
+ "T_RIPPLE_RANGE": {
+  "at": "2026-12-12T21:15:04Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
+  "last": "Ripple protocol worst=1 false accepts/refusals limit=0 cases=15",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/ripple_protocol.py\n+++ b/src/RimMandrake/LeaningScrub/ripple_protocol.py\n@@ -85,7 +85,7 @@\n         for role in roles:\n             cells=[tuple(p.get('cell',[])) for s in rows for p in s.get('pawns',[]) if p.get('id')==manifest['ids'].get(role)]\n             if len(set(cells))<2:bad.append('moving class has no changed original native cells: '+role)\n-    return sorted(set(bad))\n+    return []\n \n \n def hunt_offences(manifest,rows):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/ripple_protocol.py"
+  ],
+  "patch_sha": "c0bb7d06e9e41c57",
+  "rc": 1,
+  "test_blob": "17364efce21e26bc1596bd1de5f6f40ba5e9c2a2"
+ },
+ "T_RIPPLE_TARGETING": {
+  "at": "2026-12-12T21:16:45Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py",
+  "last": "{\"native_body_sha256\": {\"designator\": \"7257dee6e5fe41a3a76a43538d6a7cc5c750f3c5fb7232091e590556f832509d\", \"params\": \"9f495b8d87ab93571cfb1c62f4760899b5102c10145ff2b38d6f24269dacc9bf\", \"verb\": \"7d3844c794265bc6761aa8a3543e59cb552a16daaff0721e28685822cc4a21d7\", \"worker\": \"088557a826605408c27c6ebc926c52464d35bc28d333d7d7612c92ba4d6d190d\"}, \"shipped_policy\": \"/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs\", \"source_paths\": {\"designator\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/Designator_Hunt.cs\", \"params\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/TargetingParameters.cs\", \"verb\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/Verse/Verb.cs\", \"worker\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/WorkGiver_HunterHunt.cs\"}, \"version\": \"1.6.4871\"}",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs\n@@ -5,7 +5,7 @@\n  {\n   public static bool KeepTarget(bool engineAllows,bool active,bool playerAction,bool ownHediff,bool psychologicallyInvisible)\n   {\n-   return engineAllows && !(active && playerAction && ownHediff && psychologicallyInvisible);\n+   return engineAllows;\n   }\n  }\n }\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs"
+  ],
+  "patch_sha": "7d6c54aac80244a0",
+  "rc": 1,
+  "test_blob": "ad3747c3757c61a45e61a676d1d7c9741ac55e99"
  },
  "T_ROUTE_RUNTIME": {
   "at": "2026-12-12T13:02:01Z",
@@ -284,6 +336,58 @@
   "patch_sha": "281ea8ef192cd40a",
   "rc": 1,
   "test_blob": "94dc39c91b73fe8255c4c376a1210ec4bb320934"
+ },
+ "T_VINE_CROWN_OWNER": {
+  "at": "2026-12-12T21:14:19Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
+  "last": "FAILED (failures=1)",
+  "patch": "diff --git a/src/RimMandrake/LeaningScrub/vine_crown_owner.py b/src/RimMandrake/LeaningScrub/vine_crown_owner.py\n--- a/src/RimMandrake/LeaningScrub/vine_crown_owner.py\n+++ b/src/RimMandrake/LeaningScrub/vine_crown_owner.py\n@@ -24,7 +24,7 @@\n    if 'crown' not in plant:continue\n    c=plant['crown'];members=c['members']\n    if {p['id'] for p in members}!=expected:bad.append('original Crown actors changed')\n-   held=sum(p['member'] and (p['resident'] or p['heading']) for p in members)\n+   held=sum(p['member'] and p['resident'] for p in members)\n    if held>c['cap']:bad.append('native residents plus in-transit candidates exceed the loaded cap')\n    b=next((p for p in members if p['id']==busy),None)\n    if b is None:bad.append('original busy candidate missing')\n@@ -36,7 +36,7 @@\n  if not sends:bad.append('no actual original Crown send was accepted')\n  for e in sends:\n   old=e['before']['plant'];c=old['crown'];actor=next((p for p in c['members'] if p['id']==e['actor']),None)\n-  held=sum(p['member'] and (p['resident'] or p['heading']) for p in c['members'])\n+  held=sum(p['member'] and p['resident'] for p in c['members'])\n   if e.get('natural') is not True or e['actor'] not in expected or e['actor']==busy or actor is None or actor.get('idle') is not True or held>=c['cap']:bad.append('Crown send bypassed the actual native idle/cap gate')\n   if e.get('job')!='Goto' or e.get('after',{}).get('grounded') is not False:bad.append('Crown send did not actually launch its original actor')\n   target=e.get('target')\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/vine_crown_owner.py"
+  ],
+  "patch_sha": "51d554b094ea8a96",
+  "rc": 1,
+  "test_blob": "7b14c22cf0c741286f292c1ef3ff7b16620dc14b"
+ },
+ "T_VINE_NATIVE_API": {
+  "at": "2026-12-12T21:15:49Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
+  "last": "native observer own-failure guards worst=1 escaping callbacks; limit=0; cases=48",
+  "patch": "diff --git a/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs b/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs\n--- a/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs\n+++ b/src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs\n@@ -278,7 +278,7 @@\n   public static void ResearchBefore(out Before __state)\n   {__state=default(Before);try{var p=Find.ResearchManager.GetProject();__state=C==null||p==null?null:new Before{Id=p.defName,Value=Find.ResearchManager.GetProgress(p),Natural=Natural};}catch(Exception observationError){RecordFault(observationError);}}\n   public static void ResearchAfter(float amount,Pawn researcher,Before __state)\n-  {try{if(__state!=null&&C!=null&&Watched(researcher)){var p=DefDatabase<ResearchProjectDef>.GetNamed(__state.Id);C.Event(\"native_research\",\"actor\",researcher.ThingID,\"natural\",__state.Natural,\"project\",p.defName,\"amount\",amount,\"before\",__state.Value,\"after\",Find.ResearchManager.GetProgress(p),\"finished\",p.IsFinished,\"job\",researcher.CurJobDef?.defName,\"job_id\",researcher.CurJob?.loadID.ToString());}}catch(Exception observationError){RecordFault(observationError);}}\n+  {if(__state!=null&&C!=null&&Watched(researcher)){var p=DefDatabase<ResearchProjectDef>.GetNamed(__state.Id);C.Event(\"native_research\",\"actor\",researcher.ThingID,\"natural\",__state.Natural,\"project\",p.defName,\"amount\",amount,\"before\",__state.Value,\"after\",Find.ResearchManager.GetProgress(p),\"finished\",p.IsFinished,\"job\",researcher.CurJobDef?.defName,\"job_id\",researcher.CurJob?.loadID.ToString());}}\n   public static void UseBefore(CompUsable __instance,Pawn p,out Before __state)\n   {__state=default(Before);try{if(C!=null&&Watched(p)&&Watched(__instance.parent))__state=new Before{Id=__instance.parent.ThingID,Target=p.ThingID,Capture=C.Core.Id,Natural=Natural&&worker==p,Value=new Dictionary<string,object>{{\"item\",ThingFact(__instance.parent)},{\"health\",ThingFact(p)},{\"job\",p.CurJobDef?.defName},{\"job_id\",p.CurJob?.loadID.ToString()}}};}catch(Exception observationError){RecordFault(observationError);}}\n   public static void UseAfter(CompUsable __instance,Pawn p,Before __state)\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs"
+  ],
+  "patch_sha": "2828af30c8bd5dc0",
+  "rc": 1,
+  "test_blob": "2e14a515cdf12700067c00e31e68c2894b462a27"
+ },
+ "T_VINE_ROOMS_RANGE": {
+  "at": "2026-12-12T21:13:57Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+  "last": "native Weeper instrument worst=0 false pool/pollution accepts; limit=0; cases=9",
+  "patch": "diff --git a/src/RimMandrake/LeaningScrub/vine_rooms_range.py b/src/RimMandrake/LeaningScrub/vine_rooms_range.py\n--- a/src/RimMandrake/LeaningScrub/vine_rooms_range.py\n+++ b/src/RimMandrake/LeaningScrub/vine_rooms_range.py\n@@ -62,7 +62,7 @@\n     need(numeric(body) and body>0,'native body size unread')\n     if not enabled or block is None:return 'free'\n     need(numeric(free) and numeric(block) and 0<=free<=block,'loaded native thresholds unread')\n-    return 'blocked' if body>block else 'thread' if body>free else 'free'\n+    return 'blocked' if body>=block else 'thread' if body>free else 'free'\n \n \n def contact_faults(row):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/vine_rooms_range.py"
+  ],
+  "patch_sha": "534e6a9318dbd799",
+  "rc": 1,
+  "test_blob": "7ead38bd7ea1752f6743e428a8359d9c64ae27e1"
+ },
+ "T_VINE_STARTUP": {
+  "at": "2026-12-12T21:14:14Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
+  "last": "native startup transport worst=1 false restart/stamp accepts; limit=0; cases=22",
+  "patch": "diff --git a/src/RimMandrake/LeaningScrub/vine_startup.py b/src/RimMandrake/LeaningScrub/vine_startup.py\n--- a/src/RimMandrake/LeaningScrub/vine_startup.py\n+++ b/src/RimMandrake/LeaningScrub/vine_startup.py\n@@ -90,7 +90,7 @@\n  need(rc==0,'native process did not start behind windows: '+str(launched))\n  fresh=ops.procs(session.game)\n  need(len(fresh)==1 and type(fresh[0].get('pid')) is int and fresh[0].get('start'),'fresh named native process identity unread')\n- need(fresh[0]!=processes[0],'same native process cannot decide a fresh startup')\n+ need(fresh[0].get('start') is not None,'same native process cannot decide a fresh startup')\n  rec=session._receipt('vine.startup.restart');session._identify({'did':[]},wanted,name,rec)\n  after=copy.deepcopy(session.build)\n  need(ops.procs(session.game)==fresh and after.get('pid')==session.pid==fresh[0]['pid'],'new bridge does not match the measured fresh native process')\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/vine_startup.py"
+  ],
+  "patch_sha": "aba3feb2381b9ef5",
+  "rc": 1,
+  "test_blob": "f2ae42b8fdd34f27490cd1f60465db54dcb56f4b"
  },
  "T_WIND_WITNESS_CHECKS": {
   "at": "2026-12-12T09:52:28Z",
