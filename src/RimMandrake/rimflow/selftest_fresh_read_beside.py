@@ -1008,7 +1008,20 @@ class ReaderTests(unittest.TestCase):
         with patch.object(self.module,'record_store',return_value=self.store), \
                 patch.object(FR,'covered_elsewhere',return_value=False), \
                 patch.object(FR,'flag_kind',return_value=False):
-            self.assertTrue(FR.current_completed(self.root,'code.py'))
+            unrelated = self.store / self.sha / "unrelated.json"
+            self.module.write_record(unrelated, {
+                "commit": self.sha, "session": "other-reader",
+                "decisions": {"selftest_example.py": {"decision": "PASS"}},
+            })
+            decision, = directory.glob("*.json")
+            index_entry = next((self.store / "by-blob").glob(
+                hashlib.sha256(b"code.py").hexdigest() + "/*.json"))
+            with patch.object(self.module, "read_record", wraps=self.module.read_record) as reads:
+                self.assertTrue(FR.current_completed(self.root, "code.py"))
+            self.assertEqual(
+                [call.args[0] for call in reads.call_args_list if call.args[0].is_file()],
+                [index_entry, decision],
+            )
             self.assertEqual(FR._paths_to_read(self.root,self.store,first,['code.py']),[])
             self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
             # Historical records can be backfilled by their known snapshot,
