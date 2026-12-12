@@ -287,7 +287,8 @@ def _targeted_fix_landed(since, item_id, paths, g):
     head = g("rev-parse", "origin/main")
     if not head:
         return None
-    out = g("log", "-F", "--grep=%s" % item_id, "--format=%H", "%s..%s" % (since, head), "--", *paths)
+    # Path-limited history can omit a named merge whose result matches its second parent.
+    out = g("log", "-F", "--grep=%s" % item_id, "--format=%H", "%s..%s" % (since, head))
     if out is None:
         return None
     commits = [h.strip() for h in out.splitlines() if h.strip()]
@@ -300,7 +301,7 @@ def _targeted_fix_landed(since, item_id, paths, g):
             return None
         if not tok.search(msg):
             continue
-        files = g("diff-tree", "--no-commit-id", "--name-only", "-r", h, "--", *paths)
+        files = g("diff-tree", "--diff-merges=first-parent", "--no-commit-id", "--name-only", "-r", h, "--", *paths)
         if files is None:
             return None
         if any(f.strip() and not inert(f.strip()) for f in files.splitlines()):

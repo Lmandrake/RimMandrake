@@ -15,6 +15,7 @@ import atexit
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -277,6 +278,9 @@ def t_no_rerun_of_a_same_result_selection():
         RG.git = fake_git(["src/RimMandrake/Utils/modcheck/runner.py"])
         held = T.repeat_holds("Scarlands", None, recs, done=True)
         check("chotrix" not in held, "  after a change in the test harness (repeat_guard.HARNESS) it is queued again")
+        RG.git = fake_git(["src/RimMandrake/bridgetools/JawaBench.BridgeTools/Bridge.cs"])
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        check("chotrix" not in held, "  a companion-source-only change releases the DONE hold")
         RG.git = fake_git(["src/RimMandrake/Greentide/Defs/x.xml", "design/notes.md"])
         held = T.repeat_holds("Scarlands", None, recs, done=True)
         check("chotrix" in held, "  a change in another mod or in prose does not release it")
@@ -312,6 +316,44 @@ def t_no_rerun_of_a_same_result_selection():
               "  the filler's ranking excludes the held chain, so the filler does not queue it: %s" % plan.get("text"))
     finally:
         RG.git = real
+
+
+def t_named_merge_commit_releases_merged_red_hold():
+    """A repair made while resolving a merge must count as a named fix."""
+    import repeat_guard as RG
+
+    item = "RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS"
+    path = "src/RimMandrake/Utils/modcheck/runner.py"
+    with tempfile.TemporaryDirectory(dir=TMP) as repo:
+        def git(*args):
+            result = subprocess.run(["git", "-C", repo, "-c", "user.name=Selftest",
+                                     "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgSign=false",
+                                     *args], capture_output=True, text=True)
+            if result.returncode:
+                raise RuntimeError("git %s: %s" % (args[0], result.stderr))
+            return result.stdout.strip()
+
+        git("init", "-b", "main")
+        filename = os.path.join(repo, path)
+        os.makedirs(os.path.dirname(filename))
+
+        def commit(content, message):
+            with open(filename, "w", encoding="utf-8") as f:
+                f.write(content + "\n")
+            git("add", "--", path)
+            git("commit", "-m", message)
+            return git("rev-parse", "HEAD")
+
+        since = commit("base", "failing run source")
+        git("checkout", "-b", "side")
+        side = commit("side", "side change")
+        git("checkout", "main")
+        first = commit("main", "main change")
+        resolved = commit("fixed", "prepare resolved tree")
+        merged = git("commit-tree", resolved + "^{tree}", "-p", first, "-p", side, "-m", item + ": fix runner")
+        git("update-ref", "refs/remotes/origin/main", merged)
+        check(RG._targeted_fix_landed(since, item, [path], git) is True,
+              "  named merge resolution changing the harness releases the merged-red hold")
 
 
 def t_filler_holds_chain_merged_into_open_repair_three_days():
@@ -693,6 +735,7 @@ def main():
     t_steward_reads_worker_held_games_as_no_stall()
     t_no_rerun_of_a_same_result_selection()
     t_filler_holds_chain_merged_into_open_repair_three_days()
+    t_named_merge_commit_releases_merged_red_hold()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
