@@ -2259,6 +2259,47 @@ def t_killed_run_needs_no_hand_step():
           started)
 
 
+def t_killed_run_return_unit_finds_a_big_root_clone():
+    """The `<unit>-return` unit of an escalated kill gives back a clone on the machine's large volume. The escalating
+    process (a timer unit) does not carry RM_BIG_ROOT, so the return unit read the fast root alone and left the clone
+    alone as "not a pool clone this helper made" (SteveDesktop 2026-12-12 3:16 AM PST, two runs). The run's record names
+    the clone; the return unit gets RM_BIG_ROOT from it. Harm guarded: a killed run's clone held for good."""
+    import detached_helper as DH
+    fresh()
+    st = os.path.join(TMP, "dstate-bigroot")
+    os.makedirs(os.path.join(st, "detached"), exist_ok=True)
+    unit = "rm-detached-bench-probe-big-root-return-1"
+    big = os.path.join(TMP, "bigvol")
+    clone = os.path.join(big, "runs", "clones", "RIMMANDRAKE_PROBE_BIG_ROOT_RETURN.det")
+    os.makedirs(clone, exist_ok=True)
+    DH.write_record({"unit": unit, "seat": "BENCH", "item": "RIMMANDRAKE_PROBE_BIG_ROOT_RETURN", "clone": clone,
+                     "model": "opus", "at": time.time() - 60, "state": st, "status": "running",
+                     "clone_how": "made " + clone, "out": os.path.join(st, "detached", unit + ".out.json"),
+                     "err": os.path.join(st, "detached", unit + ".err")}, st)
+    started, real_run = [], subprocess.run
+
+    def run(argv, *k, **kw):
+        if argv and argv[0] in ("systemd-run", "systemctl"):
+            started.append(list(argv))
+            return subprocess.CompletedProcess(argv, 0, "", "")
+        return real_run(argv, *k, **kw)
+    saved = {k: os.environ.pop(k, None) for k in ("RM_BIG_ROOT", "RM_DETACHED_POOL")}
+    os.environ["RM_DISPATCHER_STATE"] = st
+    subprocess.run = run
+    try:
+        C.reap_detached({"unit": unit}, {"id": "ct_probe"}, "escalated")
+    finally:
+        subprocess.run = real_run
+        os.environ.pop("RM_DISPATCHER_STATE", None)
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
+    ret = [x for x in started if x[0] == "systemd-run" and unit + "-return" in x]
+    sets = [x[i + 1] for x in ret[:1] for i, w in enumerate(x) if w == "--setenv"]
+    check(ret and "RM_BIG_ROOT=" + big in sets,
+          "the return unit of a killed run gets RM_BIG_ROOT from the clone its record names", sets)
+
+
 def t_stopped_run_spends_no_trial():
     """A stopped or voided run charges nothing, in the store and in the dispatch books: every stop mode releases the
     run's held trial and voids one already charged; a void gives a charged look back."""
@@ -3782,6 +3823,7 @@ def main():
               t_slice4, t_slices_review, t_his_hold_refuses_launch, t_void_never_moves_a_stage,
               t_reused_name_runs_again, t_end_receipt_outlives_its_clone, t_start_check_runs_the_admitting_code,
               t_stop_reaches_the_agent, t_kill_verified_dead, t_killed_run_needs_no_hand_step,
+              t_killed_run_return_unit_finds_a_big_root_clone,
               t_stopped_run_spends_no_trial, t_probe_never_lies, t_same_command_twice, t_every_change_is_an_act,
               t_why_names_a_list_tickets_row,
               t_permit_never_ghosts, t_before_is_read, t_hold_file_mirrors_the_store,

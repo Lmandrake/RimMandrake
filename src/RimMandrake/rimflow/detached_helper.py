@@ -1076,6 +1076,29 @@ def machine_setenv(skip=()):
     return sum((["--setenv", "%s=%s" % (k, os.environ[k])] for k in MACHINE_ENV if os.environ.get(k) and k not in skip), [])
 
 
+def record_big_root(rec):
+    """-> the large volume's root the run's record names, from its clone's place (<big root>/runs/clones/<ITEM>.det), or None
+    for a clone in the fast pool or anywhere else. A return unit started by a process that carries no RM_BIG_ROOT (the
+    escalation timer unit: SteveDesktop 2026-12-12, two killed runs' clones left alone) finds the clone through this."""
+    clone = rec.get("clone")
+    if not clone or not str(rec.get("clone_how") or "").startswith(("made ", "reused ")):
+        return None
+    folder = os.path.dirname(os.path.dirname(os.path.realpath(clone)))      # <big root>/runs
+    if os.path.basename(os.path.dirname(os.path.realpath(clone))) != "clones" or os.path.basename(folder) != "runs":
+        return None
+    if os.path.realpath(folder) == os.path.realpath(pool_root()):
+        return None
+    return os.path.dirname(folder)
+
+
+def record_setenv(rec):
+    """-> systemd-run --setenv arguments of a return unit started away from the run's own launch: the machine's settings
+    this process carries (machine_setenv), and RM_BIG_ROOT from the record's clone when this process carries none."""
+    out = machine_setenv()
+    big = record_big_root(rec) if not os.environ.get("RM_BIG_ROOT") else None
+    return out + (["--setenv", "RM_BIG_ROOT=" + big] if big else [])
+
+
 def return_argv(rec):
     """The unit's last ExecStopPost: start the return step in a unit of its own and let go (--no-block). ExecStopPost runs
     under the run's TimeoutStopSec=30, and a bundle of a 3.6 GB clone, a landing and a ./sync take longer than that."""

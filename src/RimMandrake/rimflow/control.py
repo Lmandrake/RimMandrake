@@ -3621,6 +3621,7 @@ def reap_detached(run, act, why, order_why=None):
     for k in ("RM_DETACHED_POOL", "RM_CONDUCTOR_LOG", "RM_RUNS_ROOT", "RM_CONTROL_DB", "PATH"):
         if os.environ.get(k):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
+    env += DH.record_setenv(rec)    # the escalation timer unit carries no RM_BIG_ROOT: the record's clone says where it is
     try:
         r = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--no-block", "--unit", unit + "-return",
                             "-p", "RuntimeMaxSec=%d" % DH.RETURN_MAX_S] + env + [py, os.path.abspath(__file__), "reap", unit],
