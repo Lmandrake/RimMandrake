@@ -133,16 +133,33 @@ def t_offline_output_is_lossless_compressed():
     import time
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        expected='observation Ω\n'*10000
-        (root/'check.py').write_text('print('+repr(expected)+',end="")\n')
+        expected_out='observation Ω\n'*10000
+        expected_err='stderr detail line\n'
+        (root/'check.py').write_text(
+            'import sys\n'
+            'print('+repr(expected_out)+',end="")\n'
+            'print('+repr(expected_err)+',end="",file=sys.stderr)\n'
+        )
         ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'build')
         reading=ns['run_offline'](dict(file='check.py',entry=None,command='python3 check.py'))
         path=Path(reading['log'])
         assert path.suffix=='.gz', 'full offline output is stored as uncompressed tracked text'
         with gzip.open(path,'rt',encoding='utf-8') as stream:
-            assert stream.read()==expected, 'compressed evidence lost output'
+            assert stream.read()==expected_out+expected_err, 'compressed evidence lost stdout/stderr output'
         assert reading['rc']==0 and reading['result']=='PASS'
-    print('table evidence worst=0 lost output bytes; limit=0; cases=1')
+        # A current certified uncompressed text log is copied losslessly to gzip when reused, keeping the original text.
+        old_log=root/'logs'/'legacy_certified.txt'
+        old_text='certified prior output Ω\nfinal line\n'
+        old_log.write_text(old_text,encoding='utf-8')
+        stamp=dict(ran=True,rc=0,result='PASS',command='python3 check.py',build='build',log=str(old_log))
+        (root/'test_table.json').write_text(json.dumps({'tests':{'legacy':{'runs_today':stamp}}}),encoding='utf-8')
+        reused=ns['run_offline'](dict(id='legacy',file='check.py',entry=None,command='python3 check.py'))
+        assert reused.get('reused') is True, reused
+        packed=Path(reused['log'])
+        assert packed==Path(str(old_log)+'.gz') and packed.suffix=='.gz', reused
+        assert gzip.decompress(packed.read_bytes()).decode('utf-8')==old_text, 'reused gzip copy lost bytes'
+        assert old_log.is_file() and old_log.read_text(encoding='utf-8')==old_text, 'original text log must remain in place'
+    print('table evidence worst=0 lost output bytes; limit=0; cases=2')
 
 
 def t_certified_runs_are_reused():
