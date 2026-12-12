@@ -1228,6 +1228,42 @@ if Suite is not None:
             inside = [c for c in cells if rx0 - 2 <= c[0] < rx0 + rw + 2 and rz0 - 2 <= c[1] < rz0 + rh + 2]
             need(not inside, "staged cells %s lie in or beside the %s %s" % (inside, nm[:-5], st[nm]))
 
+    def footprint3(c):
+        """A 3 x 3 thing's cells spawned centred on c (a shade tent)."""
+        return {(c[0] + i, c[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+
+    def open_layout(s, st, offs, cells_of, what):
+        """The layout `offs` ({name: (ox, oz)}, arena_cell offsets) shifted until every cell cells_of(layout) names reads
+        open sun (each candidate's cells read once); at a low sun the massif's band ran through the camp's fixed offsets (visit 1,
+        Steve2 2026-12-11; the toy world too). -> {name: cell}, or UNMEASURED SITE naming the unshifted layout's cells."""
+        _, _, aw, ah = st["arena"]
+        rows = {}
+        shifts = sorted(((sx, sz) for sx in range(-28, 17, 4) for sz in range(-28, 17, 4)), key=lambda v: abs(v[0]) + abs(v[1]))
+        first = None
+        for sx, sz in shifts:
+            if any(not (3 <= ox + sx <= aw - 4 and 3 <= oz + sz <= ah - 4) for ox, oz in offs.values()):
+                continue
+            got = {k: arena_cell(st, ox + sx, oz + sz) for k, (ox, oz) in offs.items()}
+            need_cells = list(cells_of(got))
+            new_cells = [c for c in need_cells if c not in rows]
+            if new_cells:
+                rows.update(sun(s, new_cells)[1])
+            bad = [(c, (rows.get(c) or {}).get("cause")) for c in need_cells
+                   if c not in rows or rows[c].get("shade") or rows[c].get("cause")]
+            if not bad:
+                return got
+            first = first or bad
+        need(False, "%s: no shift of the layout lies in open sun (unshifted: %s)" % (what, first))
+
+    def need_open_sun(s, cells, what):
+        """UNMEASURED SITE when a staged cell is already shaded before its casters stand: at a low sun the massif's band
+        reached the camp's tent, tree and wall cells (offsets 50-56, 'mountain shade'; DirectSun visit 1, Steve2
+        2026-12-11), so a tent colonist read low for the band, not the tent."""
+        _, rows = sun(s, list(cells))
+        bad = [(c, (rows.get(c) or {}).get("cause")) for c in cells
+               if c not in rows or (rows[c].get("shade") or rows[c].get("cause"))]
+        need(not bad, "%s: staged cells not in open sun before staging: %s" % (what, bad))
+
     # ---- scene_sun_by_height (sc_sun_by_height) ----
 
     @suite.chain("scene_sun_by_height", tick_cap=80000)
@@ -1633,6 +1669,7 @@ if Suite is not None:
                 open_c = arena_cell(st, 40, 40)
                 band_c = m_pts[0]
                 need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c])
+                need_open_sun(s, [w1, lee1, w2, lee2, tent, tree, open_c], "%s crops" % tag)
                 call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d" % (
                     (caster,) + w1 + (caster,) + w2 + tent + (lee2[0], lee2[1] + 1)), stuff="Steel", faction="player")
                 call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
@@ -1984,7 +2021,9 @@ if Suite is not None:
             c_band = m_pts[1]
             c_open = m_pts[m_len + 2] if m_len + 2 < len(m_pts) else st["m_upsun"]
             ax, az, _, _ = st["arena"]
-            c_tent, c_tree, c_wall = arena_cell(st, 50, 50), arena_cell(st, 56, 50), arena_cell(st, 50, 56)
+            g = open_layout(s, st, {"tent": (50, 50), "tree": (56, 50), "wall": (50, 56)},
+                            lambda g: footprint3(g["tent"]) | {g["tree"], g["wall"]}, "%s camp" % tag)
+            c_tent, c_tree, c_wall = g["tent"], g["tree"], g["wall"]
             need_clear_of_rock(st, [c_tent, c_tree, c_wall])
             step_a = lambda: (call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_band + c_open), growth=0.3, clearFirst=False),
                               call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))

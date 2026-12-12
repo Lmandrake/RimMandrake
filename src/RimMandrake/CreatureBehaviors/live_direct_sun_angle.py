@@ -131,7 +131,10 @@ def advance(s, ticks):
                                        "back: %s" % (home, now, json.dumps(back)[:160]))
         ran = int(r.get("executed") or 0)
         left -= ran
-        if left > 0 and r.get("state") not in ("stopped", "budget", "done") or (ran == 0 and left > 0):
+        # a part that ran ticks goes on, whatever its state reads: the client's tick wrapper can hand back the game's
+        # state (a dict) for the state word, and a 4200-tick settle then stopped at 420 with nothing stopping it
+        # (scene_mountain_band_drawn, DirectSun visit 1, Steve2 2026-12-11); a part that runs none is the stop
+        if ran == 0 and left > 0:
             raise CouldNotLook("safe_advance ran %d of %d ticks: state %s, stopBy %s, refused %s" % (
                 int(ticks) - left, ticks, r.get("state"), r.get("stopBy"), r.get("refused")))
     if left > 0:

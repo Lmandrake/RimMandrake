@@ -508,6 +508,31 @@ def wrong_canopy_species_fails():
         assert rc == expected, output.getvalue()
 
 
+def advance_goes_on_after_a_part():
+    """A part of an advance that ran ticks goes on, whatever its state reads; a part that runs none stops the scene
+    (scene_mountain_band_drawn, visit 1, Steve2 2026-12-11: 420 of 4200 ticks, the state a dict of the game's state)."""
+    class Parts:
+        def __init__(self, runs):
+            self.runs, self.asked = list(runs), []
+
+        def call(self, tool, **kw):
+            if tool == 'jawa/map_info': return {'success': True, 'mapId': 8}
+            if tool == 'jawa/safe_advance':
+                self.asked.append(kw['ticks'])
+                ran = self.runs.pop(0) if self.runs else kw['ticks']
+                return {'success': True, 'executed': ran, 'state': {'programState': 'Playing', 'paused': True}}
+            return {'success': True}
+    s = Parts([420])
+    A.advance(s, 4200)
+    assert s.asked == [4200, 3780], "a partial part did not go on: %s" % s.asked
+    stuck = Parts([420, 0])
+    try:
+        A.advance(stuck, 4200)
+        raise AssertionError("a part that ran 0 ticks did not stop the advance")
+    except A.CouldNotLook as e:
+        assert "420 of 4200" in str(e), str(e)
+
+
 def advance_keeps_map():
     """A.advance puts the current map back when an advance moves the view (visit 1, Steve2 2026-12-11: a 4200-tick
     weather settle on a fresh E 14 map handed the view to the earlier E 35 map, and the scene read the wrong sun)."""
@@ -540,7 +565,7 @@ KNOWN_OPEN = {}
 
 def main():
     bad = []
-    for check in (silent_chain_is_reported, advance_keeps_map, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
+    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
         try:
             check()
         except AssertionError as e:
