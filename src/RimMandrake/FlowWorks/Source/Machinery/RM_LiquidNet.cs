@@ -875,6 +875,85 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 		}
 
+		// ---------------------------------------------------------------- the liquid on a net (inspect line)
+		/// <summary>RIMMANDRAKE_TELL_LIQUID_IN_EACH_FLOWWORKS_PIPE_AND_FOUNTAIN (his walk 2026-12-12): what liquid is on the pipe
+		/// networks <paramref name="t"/> is on, for its inspect pane. Flowing: a committed move in the last cycle (a working pump's
+		/// RecentFlowByLiquid, a Dump tank's outflow, a fountain that jets, a hose under a flow lease); the thing's own pump or
+		/// fountain counts when no pipe joins it. Standing: tank stock and liquid held in hoses. A refused (too large) network
+		/// adds nothing. Read only when the thing is inspected; the components are the revision's cached ones.</summary>
+		public static string NetLiquidLineOf(Thing t)
+		{
+			if (t?.Map == null)
+			{
+				return null;
+			}
+			RM_NetComponents comps = Components(t.Map);
+			var mine = new List<RM_NetComponent>();
+			if (IsPipe(t))
+			{
+				RM_NetComponent pc = comps.ComponentOfNode(t.Position);
+				if (pc != null) mine.Add(pc);
+			}
+			else
+			{
+				mine.AddRange(comps.ComponentsOf(t));
+			}
+			int now = Find.TickManager.TicksGame;
+			var flowing = new List<string>();
+			var standing = new List<string>();
+			bool onNet = false;
+			void Flowing(object m)
+			{
+				if (m is Building_LiquidPump p)
+				{
+					foreach (KeyValuePair<string, int> f in p.RecentFlowByLiquid())
+					{
+						if (f.Value > 0) flowing.Add(LabelOf(f.Key));
+					}
+				}
+				else if (m is Building_RM_Fountain fo && fo.lastSupplyRatio > 0f && fo.activeLiquid != null)
+				{
+					flowing.Add(fo.activeLiquid.label);
+				}
+			}
+			Flowing(t);
+			foreach (RM_NetComponent c in mine)
+			{
+				if (c.Refused)
+				{
+					continue;
+				}
+				onNet = true;
+				foreach (object m in c.Machines)
+				{
+					Flowing(m);
+				}
+				foreach (RM_NetPort port in c.Ports)
+				{
+					(string liquid, int units) d = RecentDumpFlow(port);
+					if (d.units > 0) flowing.Add(LabelOf(d.liquid));
+				}
+				foreach (RM_NetLink l in c.Links)
+				{
+					if (l.Reel is CompHoseReel r)
+					{
+						if (r.flowUntil >= now && r.tintLiquid != null) flowing.Add(r.tintLiquid.label);
+						if (r.heldUnits > 0 && r.heldLiquid != null) standing.Add(r.heldLiquid.label);
+					}
+				}
+				foreach (object o in c.Tanks)
+				{
+					if (o is Building_LiquidTank tank && tank.Spawned && !tank.Empty && tank.storedLiquid != null)
+					{
+						standing.Add(tank.storedLiquid.label);
+					}
+				}
+			}
+			return RM_LineReadoutMath.NetLiquidLine(onNet, flowing, standing);
+		}
+
+		private static string LabelOf(string defName) => DefDatabase<LiquidDef>.GetNamedSilentFail(defName)?.label ?? defName;
+
 		// ---------------------------------------------------------------- tank jobs: the settle (rev 2 §3.2, build step L4)
 		/// <summary>State read (probe, selftests): settles run and tank-to-tank units moved this session.</summary>
 		public static int Settles, SettledUnits;
@@ -1546,6 +1625,37 @@ namespace RimMandrake.FlowWorks.Machinery
 			if (RM_LiquidNet.ChangesTopology(__instance) || RM_LiquidNet.IsOutsideOrigin(__state.Key, __instance))
 			{
 				RM_LiquidNet.BumpAt(__state.Key, __instance, __state.Value);
+			}
+		}
+	}
+}
+
+namespace RimMandrake.FlowWorks.Machinery
+{
+	/// <summary>RIMMANDRAKE_TELL_LIQUID_IN_EACH_FLOWWORKS_PIPE_AND_FOUNTAIN: every pipe, pump, intake, monitor, fountain and fitting
+	/// (RM_LiquidNet.RoleOfKind, the net's own decider) says what liquid is on its pipe network. Building does not override
+	/// GetInspectString, so this one postfix reaches each of them, including the ones whose override calls base. Tanks tell their
+	/// own stock and are skipped. A readout, not a mechanic: no switch of its own; with universal pipes off (Mod Settings) a pipe
+	/// carries nothing and gives no line.</summary>
+	[HarmonyLib.HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetInspectString))]
+	public static class RM_Patch_NetLiquidInspectLine
+	{
+		[HarmonyLib.HarmonyPostfix]
+		public static void Postfix(ThingWithComps __instance, ref string __result)
+		{
+			if (__instance == null || !__instance.Spawned || __instance is Pawn)
+			{
+				return;
+			}
+			RM_NetRole kind = RM_LiquidNet.RoleOfKind(__instance);
+			if (kind == RM_NetRole.None || kind == RM_NetRole.Tank || (kind == RM_NetRole.Pipe && !RM_MachinerySettings.universalPipesEnabled))
+			{
+				return;
+			}
+			string line = RM_LiquidNet.NetLiquidLineOf(__instance);
+			if (!string.IsNullOrEmpty(line))
+			{
+				__result = string.IsNullOrEmpty(__result) ? line : __result + "\n" + line;
 			}
 		}
 	}

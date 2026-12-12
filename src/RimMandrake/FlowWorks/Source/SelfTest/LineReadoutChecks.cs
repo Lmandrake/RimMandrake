@@ -49,6 +49,37 @@ namespace RimMandrake.FlowWorks.SelfTest
 
         public static void Run(Action<string, Action> Case)
         {
+            // RIMMANDRAKE_TELL_LIQUID_IN_EACH_FLOWWORKS_PIPE_AND_FOUNTAIN (his walk 2026-12-12: "pipes, fountain, and pipe network
+            // everywhere should tell you what liquid is flowing in them (or empty), not just the tanks")
+            Case("LiquidOnNet_tells_flowing_standing_and_empty", () =>
+            {
+                string flow = RM_LineReadoutMath.NetLiquidLine(true, new[] { "water" }, new string[0]);
+                string still = RM_LineReadoutMath.NetLiquidLine(true, new string[0], new[] { "chemfuel" });
+                string both = RM_LineReadoutMath.NetLiquidLine(true, new[] { "water", "water" }, new[] { "water", "tar", null, "" });
+                string empty = RM_LineReadoutMath.NetLiquidLine(true, new string[0], new string[0]);
+                string alone = RM_LineReadoutMath.NetLiquidLine(false, new string[0], new string[0]);
+                Assert(flow == "Liquid on this pipe network: water, flowing.", "one flowing liquid: " + flow);
+                Assert(still == "Liquid on this pipe network: chemfuel, standing (nothing moving now).", "one standing liquid: " + still);
+                Assert(both == "Liquids on this pipe network: water (flowing), tar (standing).", "flowing first, a flowing liquid is not also listed standing, blanks dropped: " + both);
+                Assert(empty == "Empty: no liquid on this pipe network.", "empty net: " + empty);
+                Assert(alone == "Empty: not joined to a pipe network.", "no net: " + alone);
+            });
+            Case("LiquidOnNet_every_pipe_and_network_building_calls_the_line", () =>
+            {
+                string net = Src("Machinery", "RM_LiquidNet.cs");
+                string patch = Body(net, "public static void Postfix(ThingWithComps __instance, ref string __result)");
+                Assert(net.Contains("[HarmonyLib.HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetInspectString))]"),
+                    "one postfix on ThingWithComps.GetInspectString reaches every pipe, pump, intake, monitor, fountain and fitting (Building does not override it)");
+                Assert(patch.Contains("RoleOfKind(__instance)") && patch.Contains("RM_NetRole.Tank") && patch.Contains("NetLiquidLineOf(__instance)"),
+                    "the postfix decides membership by RoleOfKind (the net's own decider), skips tanks (they tell their own stock) and writes NetLiquidLineOf");
+                Assert(patch.Contains("RM_MachinerySettings.universalPipesEnabled"), "with universal pipes off in Mod Settings a pipe carries nothing and says nothing");
+                string of = Body(net, "public static string NetLiquidLineOf(Thing t)");
+                Assert(of.Contains("RecentFlowByLiquid") && of.Contains("RecentDumpFlow") && of.Contains("activeLiquid") && of.Contains("flowUntil"),
+                    "flowing reads every committed mover: pumps, Dump tank outflows, a jetting fountain and hoses under a flow lease");
+                Assert(of.Contains("storedLiquid") && of.Contains("heldLiquid"), "standing reads tank stock and liquid held in hoses");
+                Assert(of.Contains("RM_LineReadoutMath.NetLiquidLine("), "the words come from the one pure decider");
+            });
+
             Case("LineReadout_P9_four_cases_read_apart", () =>
             {
                 string deck = RM_LineReadoutMath.CordLine(LineSurface.Deck, false);

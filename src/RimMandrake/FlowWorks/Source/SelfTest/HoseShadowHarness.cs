@@ -66,6 +66,7 @@ namespace RimMandrake.FlowWorks.SelfTest.HoseShadowHarness
         public List<Cell> trail = new();
         public bool laid = true;
         public bool drawnPortHeld;   // RM_MapComponent_Hoses.DrawAll clears it on a wound-in hose
+        public float drawnPortCollarGap = -1f;   // RM_MapComponent_Hoses.DrawAll resets it on a wound-in hose (c37b378236)
         public string layKey = "fixture";
         public HoseDrawKeyMemo drawKeyMemo;
         public double wound;

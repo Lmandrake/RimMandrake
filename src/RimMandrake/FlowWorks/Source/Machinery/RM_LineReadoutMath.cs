@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+
 namespace RimMandrake.FlowWorks.Machinery
 {
 	// PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 7 (design/RimMandrake/flowworks_pipes_across_pits_design_2026-10-20.md §P9):
@@ -63,6 +66,27 @@ namespace RimMandrake.FlowWorks.Machinery
 			string by = ramps > 0 && ladders > 0 ? Count(ramps, "ramp") + " and " + Count(ladders, "ladder")
 				: ramps > 0 ? Count(ramps, "ramp") : Count(ladders, "ladder");
 			return "Changes level " + total + " times, by " + by + ".";
+		}
+
+		/// <summary>RIMMANDRAKE_TELL_LIQUID_IN_EACH_FLOWWORKS_PIPE_AND_FOUNTAIN (his walk 2026-12-12): the line a pipe, fountain or
+		/// other network building gives about the liquid on its pipe network. <paramref name="flowing"/> are the labels of liquids
+		/// a committed move carried in the last cycle; <paramref name="standing"/> are the labels of liquids held on the network
+		/// (tank stock, hose fill). A liquid that flows is not listed again as standing; blank labels are dropped; each list
+		/// keeps its first-seen order. The game side is RM_LiquidNet.NetLiquidLineOf.</summary>
+		public static string NetLiquidLine(bool onNet, IEnumerable<string> flowing, IEnumerable<string> standing)
+		{
+			List<string> f = (flowing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrEmpty(x)).Distinct().ToList();
+			List<string> s = (standing ?? Enumerable.Empty<string>()).Where(x => !string.IsNullOrEmpty(x) && !f.Contains(x)).Distinct().ToList();
+			if (f.Count + s.Count == 0)
+			{
+				return onNet ? "Empty: no liquid on this pipe network." : "Empty: not joined to a pipe network.";
+			}
+			if (f.Count + s.Count == 1)
+			{
+				return f.Count == 1 ? "Liquid on this pipe network: " + f[0] + ", flowing."
+					: "Liquid on this pipe network: " + s[0] + ", standing (nothing moving now).";
+			}
+			return "Liquids on this pipe network: " + string.Join(", ", f.Select(x => x + " (flowing)").Concat(s.Select(x => x + " (standing)"))) + ".";
 		}
 
 		private static string Count(int n, string noun) => n == 1 ? "a " + noun : n + " " + noun + "s";
