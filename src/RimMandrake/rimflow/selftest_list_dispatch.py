@@ -4021,25 +4021,57 @@ def t_scan_failed_bundle_members_wait():
 
 
 def t_scan_pause_reads_once_per_gather():
+    import re
     ld = LD()
-    _, gather = _game_world({'on': True, 'reason': 'fixture pause', 'advancing_mods': []})
-    with patch.object(ld, '_pause_setting', wraps=ld._pause_setting) as review, \
+    rev_id = 'RIMMANDRAKE_READ_FIX_ABCDEF1234_WITH_FRESH_EYES'
+    rev_setting = {'on': True, 'reason': 'fixture review pause', 'id_patterns': list(PAUSE_RX)}
+    _, gather = _game_world(
+        {'on': True, 'reason': 'fixture pause', 'advancing_mods': []},
+        extra={rev_id: ('pipeline:list-dispatch', rev_id, 'cmd:false', '2026-11-27T00:00:00Z')},
+    )
+    compiled, seen_patterns = [], []
+    real_compile = ld.re.compile
+    real_review = ld.review_reading
+
+    def spy_compile(pat, *args, **kwargs):
+        if pat in PAUSE_RX:
+            compiled.append(pat)
+        return real_compile(pat, *args, **kwargs)
+
+    def spy_review(iid, facts, patterns):
+        seen_patterns.append(list(patterns))
+        return real_review(iid, facts, patterns)
+
+    with patch.object(ld, '_pause_setting', side_effect=lambda: dict(rev_setting, id_patterns=list(PAUSE_RX))) as review, \
          patch.object(ld, '_game_pause_setting', wraps=ld._game_pause_setting) as game, \
+         patch.object(ld.re, 'compile', side_effect=spy_compile), \
+         patch.object(ld, 'review_reading', side_effect=spy_review), \
          patch.object(ld, 'host_facts', return_value={}):
         facts = gather()
         counts = (review.call_count, game.call_count)
         chk(lambda: counts == (1, 1), 'one gather reads each pause once; observed %s' % (counts,))
+        chk(lambda: compiled == list(PAUSE_RX) and seen_patterns
+            and all(isinstance(p, re.Pattern) for pats in seen_patterns for p in pats),
+            'review patterns compile once for the shared reading (compiled=%d, calls=%d)' % (len(compiled), len(seen_patterns)))
         chk(lambda: facts['items'][G_LAUNCH]['off'].startswith(ld.GAME_PAUSE_PREFIX)
-            and not facts['items'][G_PIPE].get('off'), 'shared pause keeps game hold and pipeline exemption')
-        review.reset_mock(); game.reset_mock()
+            and facts['items'][rev_id]['off'].startswith(ld.PAUSE_PREFIX)
+            and not facts['items'][G_PIPE].get('off')
+            and (facts.get('pause') or {}).get('held') == 1
+            and (facts.get('game_pause') or {}).get('held', 0) >= 1,
+            'shared pauses keep review/game holds, published counts, and pipeline exemption')
+        review.reset_mock(); game.reset_mock(); compiled.clear(); seen_patterns.clear()
         gather()
-        chk(lambda: (review.call_count, game.call_count) == (1, 1), 'next gather refreshes both pauses')
+        chk(lambda: (review.call_count, game.call_count) == (1, 1) and compiled == list(PAUSE_RX),
+            'next gather refreshes both pauses and recompiles once')
     with patch.object(ld, '_pause_setting', side_effect=ValueError('unreadable')) as review, \
          patch.object(ld, '_game_pause_setting', side_effect=ValueError('unreadable')) as game, \
          patch.object(ld, 'host_facts', return_value={}):
         facts = gather()
         chk(lambda: (review.call_count, game.call_count) == (1, 1), 'unreadable pauses are read once per gather')
-        chk(lambda: facts['items'][G_LAUNCH].get('off_unreadable'), 'unreadable pause still holds work blind')
+        chk(lambda: facts['items'][G_LAUNCH].get('off_unreadable')
+            and (facts.get('pause') or {}).get('could_not_look')
+            and (facts.get('game_pause') or {}).get('could_not_look'),
+            'unreadable pauses still hold work blind and publish could_not_look')
 
 
 def main():
