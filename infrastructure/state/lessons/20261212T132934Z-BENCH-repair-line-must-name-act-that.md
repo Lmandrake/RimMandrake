@@ -1,0 +1,2 @@
+A REPAIR line must name an act that every other gate accepts: selftest_flowworks_source_patterns.py said 'add a glob', a fixer added a whole-folder glob, tests_name_their_part.py went red on origin/main, and because the door's FAIL_RX did not read REFUSED lines it could not prove the red pre-existing and refused every publish for about an hour (2026-12-12).
+item: RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_EIGHT
