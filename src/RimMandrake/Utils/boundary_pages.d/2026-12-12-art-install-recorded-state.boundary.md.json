@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-art-install-recorded-state/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_install_recorded_state.py"
+}

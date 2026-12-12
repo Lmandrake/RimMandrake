@@ -44,7 +44,8 @@ The tests are in `src/RimMandrake/Utils/art/selftest_art_install_authority.py`.
   a mechanical `--reason` is not read for its form.
 - **install-refuses-tracked-slot-missing-on-disk.** An install whose texture file is absent on disk but tracked by git
   (a slim helper clone holds no media) is refused before anything is written, and the refusal names the repair
-  `scratch_clone.py shape . --full`. An install into a path that git does not track still installs.
+  `scratch_clone.py shape . --full`. The exact picture of a latest authorized mechanical retirement may restore;
+  `design/specs/2026-12-12-art-install-recorded-state/boundary.md` states that known-absence exception. An install into a path that git does not track still installs.
 - **art-cli-correct-keep-and-install-help.** `art.py correct-keep` prints each refusal as `REFUSED` and exits 2.
   `art.py install --help` says that `--owner-said` on an install means that the owner chose this picture and that an
   order of the owner to fix a thing goes in `--why`.

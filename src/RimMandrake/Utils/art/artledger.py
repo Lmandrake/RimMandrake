@@ -1221,7 +1221,8 @@ def case_twin_refusal(target: Path, stop: Path) -> str | None:
 
 
 def slim_slot_refusal(target: Path) -> str | None:
-    """`target` is absent on disk but git tracks it: a slim helper clone, which holds no media. Installing there reads
+    """`target` is absent on disk but git tracks it: possible media omission in a slim helper clone.
+    `install` separately recognizes an exact, explicit mechanical retirement. Unknown absence reads
     the slot as empty, records `old: null`, skips the owner-keep guard on the picture it displaces, and the push guard
     refuses the broken chain only at ./publish (BACTA_TANK_ART_1, 2026-12-05). None when the file exists, when git does
     not track it (a new texture), or when the folder is in no git work tree (nothing to compare with)."""
@@ -1510,8 +1511,17 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
     why_twin = case_twin_refusal(target, src_root().resolve().parent)
     if why_twin:
         raise Refused(why_twin)
+    key = (mod_key(mod), rel_key(rel))
+    recorded = idx.live.get(key)
+    retired = idx._retired.get(key)
+    # An explicit mechanical retire is known empty state, unlike media omitted
+    # by a sparse checkout. Restore only its exact archived bytes; owner acts
+    # and unverified retirement tags never open this exception.
+    restore_retired = bool(retired and retired.get("prev") == sha
+                           and not any(retired.get(f) for f in ("said", "by_card", "per_ruling", "ruling_id", "mark"))
+                           and mechanical_refusal(retired.get("reason")) is None)
     why_slim = slim_slot_refusal(target)
-    if why_slim:
+    if why_slim and not restore_retired:
         raise Refused(why_slim)
     ruling = None
     if ruling_id:
@@ -1554,7 +1564,25 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
     conductor_only = conductor_only_authority(owner_said, by_card, per_ruling)
     owner_auth = bool(owner_said or by_card or per_ruling) and not conductor_only
     old_sha = sha256_file(target) if target.is_file() else None
-    if old_sha == sha:
+    restore_live = bool(old_sha is None and recorded and recorded.get("sha") == sha)
+    if recorded and recorded.get("sha") != old_sha and not restore_live:
+        raise Refused(f"{target} holds {old_sha or 'no physical picture'}, but the art ledger records "
+                      f"{recorded.get('sha')} — repair the physical/ledger disagreement before installing; "
+                      "an install never adopts unrecorded drift")
+    if restore_live:
+        # The sparse-slot guard above still binds. An untracked missing copy
+        # can regain exactly its recorded bytes without inventing a transition
+        # or claiming that an owner-kept picture was displaced.
+        if dry_run:
+            return _with_gap({"status": "planned", "path": str(target), "old": sha, "new": sha,
+                              "old_protected": bool(idx.protected(sha))}, mod, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=".art-install-")
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(store_get(sha))
+        os.replace(tmp, target)
+        old_sha = sha
+    if old_sha == sha and recorded:
         if owner_auth and not ruling_id and not dry_run and not idx.protected(sha):
             # his words / card / standing ruling about the picture already in place: record the ruling, write nothing
             w = Writer({e["id"] for e in idx.events})
@@ -1564,7 +1592,12 @@ def install(mod: str, rel: str, sha: str, *, ruling_id: str | None = None,
             w.flush()
             _absorb(added)
             return {"status": "already-live-ruled", "path": str(target), "new": sha, "ruling": rl["id"]}
-        return {"status": "already-live", "path": str(target), "new": sha}
+        return {"status": "restored-live" if restore_live else "already-live", "path": str(target), "new": sha}
+    if old_sha == sha:
+        # Matching bytes alone are not a live record. The authorized first
+        # install starts from the ledger's empty slot, without claiming that
+        # these same bytes displaced themselves.
+        old_sha = None
     old_protected = bool(old_sha and idx.protected(old_sha))
     mark = mark_of_ruling(ruling) if ruling else None
     if mark and old_protected:
