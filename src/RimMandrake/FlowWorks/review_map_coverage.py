@@ -250,6 +250,8 @@ FEATURES = [
     ("set", r"^(pitWaterWetGroundEnabled|pitWaterRippleLightEnabled|pitWaterRippleLight|pitSteppedReliefEnabled|pitFloorCarriesGroundEnabled)$",
      "The pit water look (wet ground, ripple light), the stepped pit relief, a pit floor of its own ground",
      M + "look switches and tuning; the look is on every pit station, no frozen station flips them"),
+    ("set", r"^waterBasedDampOnlyEnabled$", "Only water-based liquids dampen the ground",
+     M + "a look switch; seen at walk station 98 (northstar/walk_map.py row_damp) and decided by the live scene sc_water_based_damp"),
     ("set", r"^(pitLipMeleeDeniedEnabled|pitEdgeStraddleRefusedEnabled)$",
      "Melee across a pit edge needs reach; a body never straddles a pit edge",
      M + "state reads (RM_PitReach, the under-liquid law); nothing of its own to look at"),
