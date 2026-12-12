@@ -146,7 +146,22 @@ def main():
     g_mat = rec("gmat", "RIMMANDRAKE_JUDGE_X_BLIND_CYCLE", at + 50, ended=T_STOP - 2, result="killed: x", returned=T_STOP)
     write(os.path.join(REPO, "design/concepts/ModX/version/stage_record.json"), json.dumps({"boxes": {"b": {"runs": [
         {"unit": g_mat}]}}}))
-    g_closed = rec("gclosed", "ITEM_CLOSED", at + 51, ended=T_STOP - 2, result="killed: x", returned=T_STOP)
+    g_closed = rec("gclosed", "ITEM_CLOSED", at + 51, brief_src=bsrc, ended=T_STOP - 2,
+                   result="killed: x", returned=T_STOP)
+    # The live reading reopened a closed item without moving its prose back.
+    reopened = "ITEM_REOPENED"
+    write(os.path.join(REPO, "infrastructure/state/items/closed", reopened + ".md"), "## spec\nReopened\n")
+    events = [
+        {"event": "file", "for": "BENCH", "title": "Reopened", "kind": "task"},
+        {"event": "verify", "sha": "abcdef1", "level": "L0", "result": "pass", "config": "c", "evidence": "e"},
+        {"event": "close", "sha": "abcdef1", "live": "hook=x.py"},
+        {"event": "live", "seat": "RUNNER", "result": "broken", "detail": "tip check failed"},
+    ]
+    write(os.path.join(REPO, "infrastructure/state/ledger/events.jsonl"),
+          "".join(json.dumps(dict({"ts": "2026-10-31T00:00:%02dZ" % i, "seat": "BENCH", "id": reopened}, **ev))
+                  + "\n" for i, ev in enumerate(events)))
+    g_reopened = rec("greopened", reopened, at + 54, brief_src=bsrc, ended=T_STOP - 2,
+                     result="killed: x", returned=T_STOP)
     g_off = rec("goff", "ITEM_OFF", at + 52, ended=T_STOP - 5000, result="killed: x", returned=T_STOP - 4000)
     g_old = rec("gold", "ITEM_OLD", T_STOP - 200000, ended=T_STOP - 190000, result="killed: x", returned=T_STOP - 189000)
     # T: two runs of one item (a builder and its judge) both killed at the stop: the later one is no relaunch of the first
@@ -213,6 +228,10 @@ def main():
                    (g_old, "stop before the cutoff")):
         it = (DH.read_record(u, STATE) or {}).get("item")
         check("G: %s never relaunched" % why, it not in launched)
+    check("G: a closed item with a saved brief is skipped as closed",
+          by.get(g_closed, {}).get("act") == "skip" and "is closed" in by[g_closed]["why"], str(by.get(g_closed)))
+    check("G: a reopened item with prose still in closed is resumed",
+          reopened in launched and by.get(g_reopened, {}).get("act") == "resumed", str(by.get(g_reopened)))
     words = ("$", "usd", "budget", "spend", "remain", "cap")
     bad = [c["item"] for c in L.calls if any(w in c["brief"].lower() for w in words)]
     check("H: no spend, cap or remainder in any note", not bad, str(bad))

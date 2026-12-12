@@ -186,7 +186,13 @@ def maturation_units(repo):
 
 def item_closed(repo, item):
     items = os.path.join(repo, "infrastructure", "state", "items")
-    return os.path.isfile(os.path.join(items, "closed", item + ".md")) and not os.path.isfile(os.path.join(items, item + ".md"))
+    if os.path.isfile(os.path.join(items, item + ".md")) or not os.path.isfile(os.path.join(items, "closed", item + ".md")):
+        return False
+    # A broken live reading can reopen an item without moving its prose.
+    import model
+    ledger = os.path.join(repo, "infrastructure", "state", "ledger", "events.jsonl")
+    entry = model.replay_clone(ledger).items.get(item)
+    return entry is None or entry.state in model.TERMINAL
 
 
 def first_ts(path, lines=60):
