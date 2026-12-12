@@ -403,7 +403,33 @@ def t_overlay_imports_checks_dotted_modules():
            "overlay_imports_checks_dotted_modules: optional deleted import stays compatible")
 
 
+def t_overlay_imports_checks_relative_init():
+    """Discover relative package callers from disk, hand paths, and incoming commits."""
+    with tempfile.TemporaryDirectory(prefix="vp_relative_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        pkg = "src/RimMandrake/rimflow/pkg/__init__.py"
+        caller = "src/RimMandrake/rimflow/pkg/caller.py"
+        nested = "src/RimMandrake/rimflow/pkg/sub/caller.py"
+        pointer = land({pkg: "stable = 1\n", caller: "from . import stable\n"}, "pointer")
+        head = land({pkg: "stable = 1\nnew_fn = 2\n", caller: "from . import new_fn\n",
+                     nested: "from .. import new_fn\n"}, "head")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        desired = {pkg: "%s %s" % VP._tree_entry(repo, pointer, pkg)}
+        expected = [(c, pkg, "cannot import name 'new_fn'") for c in (caller, nested)]
+        for mode in ("disk", "hand", "incoming"):
+            problems = VP.check_overlay_imports(repo, pointer if mode == "incoming" else head, head,
+                                                desired, {pkg}, [caller, nested] if mode == "hand" else [])
+            ok(problems == sorted(expected),
+               f"overlay_imports_checks_relative_init: {mode} relative callers refused: {problems}")
+        write(os.path.join(repo, caller), "from . import stable\n")
+        write(os.path.join(repo, nested), "from .. import stable\n")
+        ok(VP.check_overlay_imports(repo, head, head, desired, {pkg}) == [],
+           "overlay_imports_checks_relative_init: existing package exports stay compatible")
+
+
 def main():
+    t_overlay_imports_checks_relative_init()
     t_overlay_imports_checks_dotted_modules()
     t_overlay_imports_batches_blobs()
     t_park_hand_batches_tree_reads()

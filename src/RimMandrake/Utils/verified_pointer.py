@@ -934,6 +934,8 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
     watch_py = overlaid_py | deleted_py
     stems = sorted({_stem_of(p) for p in watch_py})
     candidates = (overlaid_py - deleted_py) | (hand_set & all_py) | (diff_py & all_py)
+    watched_packages = {os.path.dirname(p) + "/" for p in watch_py if p.endswith("/__init__.py")}
+    candidates.update(p for p in all_py if any(p.startswith(pkg) for pkg in watched_packages))
     existing_dirs = [d for d in CODE_DIRS if os.path.isdir(os.path.join(repo, d.rstrip("/")))]
     if stems and existing_dirs:
         grep_args = ["grep", "-l", "-F"]
@@ -1001,7 +1003,8 @@ def check_overlay_imports(repo, head_rev, target_rev, overlay_desired, overlaid_
     stem_alt = "|".join(re.escape(s) for s in stems)
     import_hint = re.compile(
         r"(?:^|\n)[ \t]*(?:import|from)[ \t][^\n]*(?:\([^)]*\))?[^\n]*\b(?:" + stem_alt + r")\b"
-        r"|from[ \t]+[^\n]+?[ \t]+import[ \t]*\([^)]*\b(?:" + stem_alt + r")\b",
+        r"|from[ \t]+[^\n]+?[ \t]+import[ \t]*\([^)]*\b(?:" + stem_alt + r")\b"
+        r"|(?:^|\n)[ \t]*from[ \t]+\.+[ \t]+import\b",
         re.DOTALL,
     ) if stems else None
 
