@@ -10532,3 +10532,13 @@ Outcome: CLEAN
 - what: Read updated `design/specs/2026-12-11-dispatch-tick-reads/boundary.md` whole beside `polish.md` and `selftest_tick_reads.py`. Verified all 6 newly cited symbols exist (`open_fix_set`, `walk_owed`, `maturation_autonomy._walk_owed`, `seat_sync._reset_worktree`, `stamp_by_tick`, `deploy_invalidates`). Verified `boundary_check.py` (`11 of 11`), `selftest_tick_reads.py` (`selftest_tick_reads: OK`), and `style_door.py` (`RESULT: GREEN`). The minor `model.ITEM_RE` nit is already recorded on `polish.md`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `9b1cc7da761` (`RESULT: 1 left of 2522 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Fri Dec 11 23:42:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `7fc18932f -> 7adf1656c`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2522 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files / 136 remote branches). Landing PREFLIGHT, then syncing again to check if any new work arrived across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
