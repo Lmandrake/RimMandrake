@@ -368,6 +368,14 @@ def certificate_changed(spec, paths):
     return any(RR.covers(p, path) for p in inputs if not p.startswith(JC.APPEND_ONLY) for path in paths)
 
 
+def runner_inputs():
+    return {shared_lists.PIPELINE_DIR,
+            *(f"src/RimMandrake/rimflow/{name}.py" for name in
+              ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate", "control", "control_settings", "game_names")),
+            *(f"src/RimMandrake/Utils/{name}.py" for name in
+              ("publish", "land_door", "shared_lists", "time_budget"))}
+
+
 def plan(root, mod, base, candidate):
     loc = concept(mod)
     paths = changes(root, base, candidate)
@@ -398,12 +406,7 @@ def plan(root, mod, base, candidate):
     selected = {}
     watch = {*paths, loc + "/checks", loc + "/exam.json",
              loc + "/version/VERSION.json", loc + "/version/stage_record.json",
-             RR.mod_root(mod), shared_lists.PIPELINE_DIR,
-             *(f"src/RimMandrake/rimflow/{name}.py" for name in
-                                    ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate",
-                                     "control", "control_settings", "game_names")),
-             *(f"src/RimMandrake/Utils/{name}.py" for name in
-                                    ("publish", "land_door", "shared_lists", "time_budget"))}
+             RR.mod_root(mod), *runner_inputs()}
     for tid, spec in foreign.items():
         selected[tid] = spec
         watch.update(check_paths(mod, spec))
@@ -548,7 +551,7 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
         # The proof checkout is replanned on its current tip before executing anything.
         # Preserve the payload's parent and the runner; external proof inputs can refresh.
         declared = set().union(*(check_paths(draft.mod, spec) for spec in draft.checks.values()))
-        protected = (draft.watch - declared) | set(draft.paths) | {RR.mod_root(draft.mod)}
+        protected = (draft.watch - declared) | set(draft.paths) | {RR.mod_root(draft.mod)} | runner_inputs()
         for path in moved:
             if any(RR.covers(p, path) for p in protected):
                 raise Refused(f"{path} changed before proof. Sync and rerun the same Tweak")

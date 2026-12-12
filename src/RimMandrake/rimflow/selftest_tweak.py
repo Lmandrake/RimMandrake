@@ -624,6 +624,23 @@ def t_scoped_checker_imports_are_measured_inputs():
         T.check_names = original_names
 
 
+def t_declared_reads_never_cancel_critical_runner_watches():
+    control = 'src/RimMandrake/rimflow/control.py'
+    with fixture() as (root, _):
+        put(root, control, 'VALUE = 1\n')
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['reads'].append(control)
+        put(root, TABLE, table)
+        base = commit(root, 'explicit critical input', control, TABLE)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, control, 'VALUE = 2\n')
+        moved = commit(root, 'critical input update', DEF, control)
+        refuses(lambda: T.check_drift(root, draft, moved, False, False), 'changed')
+
+
 def t_unmeasured_imports_refresh_before_proof():
     helper = 'src/RimMandrake/Utils/proof_helper.py'
     with fixture() as (root, _):
@@ -1311,6 +1328,7 @@ def main():
         t_offline_failure_keeps_full_output,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
+        t_declared_reads_never_cancel_critical_runner_watches,
         t_unmeasured_imports_refresh_before_proof,
         t_setup_main_is_local_to_its_module,
         t_imported_module_setup_calls_are_measured,
