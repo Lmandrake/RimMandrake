@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -990,6 +991,74 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(many, "Fresh read repair: 0.py, 1.py, 2.py (+3 more) for fix %s" % self.sha[:7])
         self.assertEqual(self.module.job_name("Tweak review", ["x/y.py"]), "Tweak review: y.py")
 
+    def test_a_sealed_snapshot_covers_unchanged_file_bytes(self):
+        # The real failure: validation_vines.py was unchanged in the later
+        # reviewed snapshot, so its valid PASS was missed at its last edit SHA.
+        (self.root/'code.py').write_text("print('new fixed bytes')")
+        self.git('add','code.py')
+        self.git('commit','-qm','First code fix','-m','Made-in-session: snapshot-maker')
+        first=self.git('rev-parse','HEAD')
+        (self.root/'selftest_example.py').write_text('assert 1 == 1')
+        self.git('add','selftest_example.py')
+        self.git('commit','-qm','Later complete snapshot','-m','Made-in-session: snapshot-maker')
+        snapshot=self.git('rev-parse','HEAD')
+        self.git('update-ref','refs/remotes/origin/main',snapshot)
+        directory=self.module.read_fix(self.root,self.store,snapshot,self.paths,
+            lambda _:('independent-snapshot-reader',{p:{'decision':'PASS'} for p in self.paths}))
+        with patch.object(self.module,'record_store',return_value=self.store), \
+                patch.object(FR,'covered_elsewhere',return_value=False), \
+                patch.object(FR,'flag_kind',return_value=False):
+            self.assertTrue(FR.current_completed(self.root,'code.py'))
+            self.assertEqual(FR._paths_to_read(self.root,self.store,first,['code.py']),[])
+            self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
+            # Historical records can be backfilled by their known snapshot,
+            # without a second judgment or a scan of all sealed records.
+            shutil.rmtree(self.store/'by-blob')
+            with patch.object(FR,'route_fresh_read',side_effect=AssertionError('duplicate inspection')):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(FR.read_published(self.root,snapshot,self.paths),0)
+            self.assertTrue(FR.current_completed(self.root,'code.py'))
+            shutil.rmtree(self.store/'by-blob')
+            self.assertEqual(FR.unread_fix_commands(self.root,self.store,'snapshot-maker'),[])
+            self.assertTrue(FR.current_completed(self.root,'code.py'))
+            # Identical content under an unread path proves nothing about it.
+            (self.root/'other.py').write_bytes((self.root/'code.py').read_bytes())
+            self.git('add','other.py');self.git('commit','-qm','Unreviewed alias')
+            self.git('update-ref','refs/remotes/origin/main',self.git('rev-parse','HEAD'))
+            self.assertFalse(FR.current_completed(self.root,'other.py'))
+            saved=(self.root/'code.py').read_bytes()
+            (self.root/'code.py').write_text('unpublished dirty bytes')
+            self.assertFalse(FR.current_completed(self.root,'code.py'))
+            (self.root/'code.py').write_bytes(saved)
+            # An index cannot stand in for its original seal.
+            record=next(directory.glob('*.json'))
+            body=json.loads(record.read_text());body['session']='tampered'
+            record.write_text(json.dumps(body))
+            self.assertFalse(FR.current_completed(self.root,'code.py'))
+        print('snapshot coverage worst=0 duplicate reads or false completions; limit=0; cases=7')
+
+    def test_blob_index_never_credits_pre_repair_faulty_bytes(self):
+        original=(self.root/'code.py').read_bytes()
+        def repair(records):
+            (self.root/'code.py').write_text("print('actual repair')")
+            self.git('add','code.py');self.git('commit','-qm','Repair')
+            sha=self.git('rev-parse','HEAD')
+            self.git('update-ref','refs/remotes/origin/main',sha)
+            return sha
+        self.module.read_fix(self.root,self.store,self.sha,['code.py'],
+            lambda _:('independent-reader',{'code.py':{'decision':'FIX','case':'wrong result','repair':'fix result'}}),
+            repair=repair)
+        with patch.object(self.module,'record_store',return_value=self.store), \
+                patch.object(FR,'covered_elsewhere',return_value=False), \
+                patch.object(FR,'flag_kind',return_value=False):
+            self.assertTrue(FR.current_completed(self.root,'code.py'))
+            (self.root/'code.py').write_bytes(original)
+            self.git('add','code.py');self.git('commit','-qm','Rollback to refused bytes')
+            rollback=self.git('rev-parse','HEAD')
+            self.git('update-ref','refs/remotes/origin/main',rollback)
+            self.assertFalse(FR.current_completed(self.root,'code.py'))
+            self.assertEqual(FR._paths_to_read(self.root,self.store,rollback,['code.py']),['code.py'])
+
     def test_the_stop_guard_reports_only_unread_fixes_made_here(self):
         check = "design/concepts/Example/checks/selftest_behavior.py"
         assembly = "src/RimMandrake/Example/Assemblies/Example.dll"
@@ -1260,6 +1329,10 @@ class ReaderTests(unittest.TestCase):
             self.assertEqual(FR.unread_fix_commands(self.root, self.store, "polish-session"), [])
 
 
+def t_a_sealed_snapshot_covers_unchanged_file_bytes():
+    return ReaderTests("test_a_sealed_snapshot_covers_unchanged_file_bytes")
+
+
 def t_the_packet_contains_only_review_inputs():
     return ReaderTests("test_the_packet_contains_only_review_inputs")
 
@@ -1379,6 +1452,8 @@ def t_an_ordered_read_carries_its_order_into_the_repair_session():
 
 def main():
     suite = unittest.TestSuite((
+        t_a_sealed_snapshot_covers_unchanged_file_bytes(),
+        ReaderTests("test_blob_index_never_credits_pre_repair_faulty_bytes"),
         t_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first(),
         t_the_packet_contains_only_review_inputs(),
         ReaderTests("test_the_input_cap_never_drops_a_boundary_page"),

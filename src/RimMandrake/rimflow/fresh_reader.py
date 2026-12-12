@@ -229,6 +229,7 @@ def _paths_to_read(root, store, sha, paths):
     normed = list(dict.fromkeys(beside.clean_rel(path, root) for path in paths))
     with _with_crs_root(root):
         return [path for path in normed if not beside.completed(store, sha, [path])
+                and not beside.blob_read_complete(root, store, sha, path)
                 and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
 
 
@@ -286,6 +287,8 @@ def unread_fix_commands(root, store, session):
             all_code.update(code_paths)
     if not commits:
         return []
+    for sha, _ in commits:
+        beside.index_read_blobs(root, store, sha)
     live_entries = beside.git(root, "-c", "core.quotePath=false", "--literal-pathspecs", "ls-tree", "-rz",
                               "--name-only", "origin/main", "--", *sorted(all_code))
     live_on_main = {p for p in live_entries.split("\0") if p}
@@ -329,7 +332,8 @@ def completed_paths(root, sha, paths):
     full = beside.published_sha(root, sha)
     store = beside.record_store()
     normed = [beside.clean_rel(path, root) for path in paths]
-    return all(beside.completed(store, full, [path]) or covered_elsewhere(root, full, path) for path in normed)
+    return all(beside.completed(store, full, [path]) or beside.blob_read_complete(root, store, full, path)
+               or covered_elsewhere(root, full, path) for path in normed)
 
 
 PROVIDERS = beside.SEALED_PROVIDERS     # the order of asking: Codex first, as before; Gemini when Codex cannot read
@@ -446,6 +450,7 @@ def read_published(root, sha, paths, hand=None, router_fx=None):
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()
+    beside.index_read_blobs(root, store, full, paths)
     owed = _paths_to_read(root, store, full, paths)
     if not owed:
         print("No paths need a fresh read.")

@@ -162,6 +162,60 @@ def completed(store, sha, paths=None):
     return bool(covered) and (want is None or want <= covered)
 
 
+def _indexable_paths(root, store, sha):
+    # A FIX's old bytes were refused. Only PASS/withdrawal bytes and the
+    # separately covered published repair can seed this derived index.
+    paths = set(repair_covered_paths(store, sha))
+    for record_path, record, repaired in decisions_at(store, sha):
+        receipt = read_record(record_path.with_suffix(".repair.json")) if repaired else None
+        withdrawn = (receipt or {}).get("withdrawn") or {}
+        for path, verdict in record["decisions"].items():
+            if verdict["decision"] == "PASS" or (repaired and (isinstance(withdrawn, str) or path in withdrawn)):
+                paths.add(path)
+            elif repaired and SHA.fullmatch((receipt or {}).get("repair_commit") or ""):
+                # A test added elsewhere or a faulty caller can be repaired
+                # without changing the reviewed file. Do not index refused
+                # old bytes when the repair actually changed that file.
+                try:
+                    if git(root, "rev-parse", sha + ":" + path) == git(root, "rev-parse", receipt["repair_commit"] + ":" + path):
+                        paths.add(path)
+                except CouldNotLook:
+                    pass
+    return paths
+
+
+def _blob_directory(store, path):
+    return store / "by-blob" / hashlib.sha256(path.encode("utf-8")).hexdigest()
+
+
+def index_read_blobs(root, store, sha, paths=None):
+    """Index completed reads by path and exact blob; the original seal remains authoritative."""
+    eligible = _indexable_paths(root, store, sha)
+    if paths is not None:
+        eligible.intersection_update(clean_rel(path, root) for path in paths)
+    for path in eligible:
+        blob = git(root, "rev-parse", sha + ":" + path)
+        target = _blob_directory(store, path) / (blob + ".json")
+        old = read_record(target)
+        if old and old.get("commit") == sha and old.get("path") == path and old.get("blob") == blob:
+            continue
+        write_record(target, {"commit": sha, "path": path, "blob": blob})
+
+
+def blob_read_complete(root, store, sha, path):
+    path = clean_rel(path, root)
+    directory = _blob_directory(store, path)
+    if not directory.is_dir():
+        return False
+    blob = git(root, "rev-parse", sha + ":" + path)
+    record = read_record(directory / (blob + ".json"))
+    if not record or record.get("path") != path or record.get("blob") != blob:
+        return False
+    read_sha = record.get("commit")
+    return (SHA.fullmatch(read_sha or "") is not None and path in _indexable_paths(root, store, read_sha)
+            and git(root, "rev-parse", read_sha + ":" + path) == blob)
+
+
 def git(root, *args):
     result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=time_budget.CALL_S)
     if result.returncode:
@@ -397,6 +451,8 @@ def read_fix(root, store, sha, paths, reader, repair=None):
                 receipt["withdrawn"] = withdrawn
             write_record(store / repair_sha / ("covered-" + record["seal_sha256"] + ".json"), receipt)
             write_record(path.with_suffix(".repair.json"), receipt)
+            index_read_blobs(root, store, repair_sha, receipt["paths"])
+        index_read_blobs(root, store, sha, paths)
     return directory
 
 
