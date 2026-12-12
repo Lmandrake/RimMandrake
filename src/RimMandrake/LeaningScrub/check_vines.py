@@ -170,19 +170,15 @@ def weeper(a):
         for p,o in zip(pools,expected):
             fields(p,'tick cell in_bounds walkable draw filth')
             need(all(p[k]==o[k] for k in ('tick','cell','in_bounds','walkable','draw')) and p['filth']=='RM_VenomPool','pool not tied to a natural opportunity')
-        if not active or not a['pollution_enabled'] or counter==a['cap']:
-            need(not pollution,'disabled/capped stand added pollution')
-        seen=set()
-        for p in pollution:
+        # The collection arms use clean cells until the lifetime budget runs out.
+        due=expected[:a['cap']-counter] if a['pollution_enabled'] else []
+        need(len(pollution)==len(due),'pollution output disagrees with clean opportunities and remaining budget')
+        for p,o in zip(pollution,due):
             fields(p,'tick cell was_polluted count')
-            need(p['was_polluted'] is False and any(p['tick']==o['tick'] and p['cell']==o['cell'] for o in expected),'pollution without successful clean opportunity')
-            key=(p['tick'],tuple(p['cell']))
-            need(key not in seen,'duplicate pollution event');seen.add(key)
+            need(p['was_polluted'] is False and p['tick']==o['tick'] and p['cell']==o['cell'],
+                 'pollution did not follow clean successful opportunities in order')
             counter+=1
-            need(counter<=a['cap'] and p['count']==counter,'lifetime pollution cap/count broken')
-        if active and a['pollution_enabled'] and counter<a['cap']:
-            # All opportunities in these arms target known clean cells; each must spend budget.
-            need(len(pollution)==min(len(expected),a['cap']-(a['before'] if not prefix else a['loaded'])),'clean successful opportunities did not pollute')
+            need(p['count']==counter,'lifetime pollution count broken')
         need(counter==(a['saved'] if not prefix else a['after']),'recorded count disagrees with output')
     if active and a['pollution_enabled']:need(a['after']==a['cap'],'cumulative cap not exercised through cleanup/reload')
 

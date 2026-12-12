@@ -230,6 +230,22 @@ class Instruments(unittest.TestCase):
         next(a for a in arms if a['name']=='master_off')['large_blocked']=True
         self.assertTrue(C.offences('weeper',arms))
 
+    def test_weeper_spends_budget_on_first_clean_successes(self):
+        arms = fixture('weeper')
+        active = next(a for a in arms if a['name'] == 'active')
+        first = active['opportunities'][0]
+        extra = dict(first, tick=active['opportunities'][-1]['tick'] + 1)
+        active['opportunities'].append(extra)
+        active['pools'].append(dict(extra, filth='RM_VenomPool'))
+        self.assertEqual(C.offences('weeper', arms), [])
+
+        # If the first clean cell was skipped, it is still clean at the extra opportunity.
+        skipped = active['pollution'].pop(0)
+        active['pollution'].append(dict(skipped, tick=extra['tick']))
+        for count, event in enumerate(active['pollution'], 1):
+            event['count'] = count
+        self.assertTrue(C.offences('weeper', arms), 'accepted a skipped clean opportunity')
+
     def test_weeper_corruptions(self):
         for name,field,value in [('active','pools',[]),('active','loaded',0),('active','after',13),('active','description','Safe passage through this vine.'),
                 ('young','contact_damage',3),('active','contact_damage',0),('active','large_blocked',False),('off','pools',[{}]),
