@@ -409,19 +409,33 @@ def _copy_back(outs, stage, record, staged_in=None):
         dll = p[:-len(".srchash")] if p.endswith(".srchash") else p
         pair = [q for q in (dll, dll + ".srchash") if q in outs]
         return all(q in staged_in and os.path.exists(q) and _sha256(q) == staged_in[q] for q in pair)
+
+    def write_atomic(dst, data):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        # Multiple stages can copy a shared DLL back concurrently; each caller holds the clone output lock.
+        tmp = "%s.winbuild-tmp.%d" % (dst, os.getpid())
+        with open(tmp, "wb") as output:
+            output.write(data)
+        os.replace(tmp, dst)
+
     for p in sorted(outs):
         rel = os.path.relpath(p, stage)
+        dst = os.path.join(ROOT, rel)
         if unchanged(p):
+            # Preserve a peer's newer pair. Only canonicalize the current destination's generated text.
+            if p.endswith(".dll.srchash") and os.path.exists(dst):
+                with open(dst, "rb") as source:
+                    data = source.read()
+                canonical = data.replace(b"\r\n", b"\n")
+                if canonical != data:
+                    write_atomic(dst, canonical)
             record["outputs"].append(rel)
             continue
-        dst = os.path.join(ROOT, rel)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        # unique tmp per process: two parallel stage builds (the sweep) copy back the SAME shared dll, and a fixed
-        # name made the loser's os.replace die FileNotFoundError (SELFTEST_SWEEP_CRASHES_FIX_LOAD_DEPENDENCE)
-        tmp = "%s.winbuild-tmp.%d" % (dst, os.getpid())
-        with open(p, "rb") as f, open(tmp, "wb") as g:
-            g.write(f.read())
-        os.replace(tmp, dst)
+        with open(p, "rb") as source:
+            data = source.read()
+        if p.endswith(".dll.srchash"):
+            data = data.replace(b"\r\n", b"\n")
+        write_atomic(dst, data)
         record["outputs"].append(rel)
 
 

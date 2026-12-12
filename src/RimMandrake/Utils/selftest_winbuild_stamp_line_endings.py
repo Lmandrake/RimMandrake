@@ -1,0 +1,40 @@
+"""Generated metadata is portable text; copied DLLs remain exact binary bytes."""
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
+import winbuild as W
+
+
+def t_copy_text_metadata_canonically():
+    cases=0
+    for newline,unchanged,newer in ((line,u,n) for line in (b'\r\n',b'\n')
+                                   for u,n in ((False,False),(True,False),(True,True))):
+        with tempfile.TemporaryDirectory(prefix='winbuild-stamp-lines-') as directory:
+            root=Path(directory);repo=root/'repo';stage=root/'stage'
+            relative=Path('src/Example/Assemblies/Example.dll')
+            binary=b'MZ\r\n\x00\xff';stamp=newline.join((b'# project: Example/Source/project.csproj',b'# dll: original',b'abc Program.cs',b''))
+            outputs=[]
+            for suffix,data in (('',binary),('.srchash',stamp)):
+                p=stage/str(relative);p=Path(str(p)+suffix);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);outputs.append(str(p))
+            current=b'NEWER\r\n\x00' if newer else binary if unchanged else b'OLD DLL'
+            current_stamp=newline.join((b'# dll: NEWER',b'def Other.cs',b'')) if newer else stamp if unchanged else b'# dll: OLD\n'
+            target=repo/relative;target.parent.mkdir(parents=True);target.write_bytes(current)
+            Path(str(target)+'.srchash').write_bytes(current_stamp)
+            original={p:W._sha256(p) for p in outputs} if unchanged else {}
+            record={'outputs':[]}
+            with patch.object(W,'ROOT',str(repo)):W._copy_back(outputs,str(stage),record,original)
+            assert target.read_bytes()==(current if unchanged else binary),'binary output or newer peer was changed'
+            expected=current_stamp if unchanged else stamp
+            assert Path(str(target)+'.srchash').read_bytes()==expected.replace(b'\r\n',b'\n'),'generated stamp format/value differs'
+            assert len(record['outputs'])==2
+            assert not list(target.parent.glob('*.winbuild-tmp.*')),'atomic temporary output leaked'
+            cases+=1
+    print(f'copy-back metadata worst=0 changed values/binary bytes/newer peers; limit=0; cases={cases}')
+
+
+def main():
+    t_copy_text_metadata_canonically()
+    return 0
+
+
+if __name__=='__main__':raise SystemExit(main())
