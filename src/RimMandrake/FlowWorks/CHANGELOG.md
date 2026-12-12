@@ -4,6 +4,9 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-12-12: damp ground beside a cut draws as damp ground right after a load (it drew as a water film until the first flow
+  pulse, so a paused game showed every full pit as overflowed); a cut whose water stands more than 0.5 m below the ground
+  no longer wets the ground round it.
 - 2026-12-10: a fountain's draw is charged to the rate of the pumps that feed it (one small pump no longer feeds any number of
   fountains; switch "Pump rate and lift" off keeps 1000 dL for each pump); an Outflow hose end can be set to one liquid
   (button on the end, or in the network panel) and lets no other liquid out; the network panel lists fountains and

@@ -115,7 +115,7 @@ namespace RimMandrake.FlowWorks.Sheet
 			prm.CropKillPulses = RM_SheetMath.CropKillPulsesFor(RM_SheetSettings.cropDrownPulses, RimMandrakeFlowWorksSettings.PulseIntervalTicks);
 			prm.SheetCapDl = Math.Max(DlPerCm, RM_SheetSettings.sheetCapCm * DlPerCm);
 			prm.MaxWetCells = Math.Max(1, RM_SheetSettings.maxWetSquares);
-			prm.RetentionDl = Math.Max(1, Mathf.RoundToInt(RM_SheetSettings.retentionCm * DlPerCm));
+			prm.RetentionDl = RetentionFromSettings();
 			prm.MinReceiveDl = Math.Max(1, prm.RetentionDl / 2);
 			prm.SweepsPerPulse = Mathf.Clamp(RM_SheetSettings.sweepsPerPulse, 1, 12);
 			prm.DoorLeakPermille = Mathf.Clamp(RM_SheetSettings.doorLeakPercent, 0, 100) * 10;
@@ -255,11 +255,7 @@ namespace RimMandrake.FlowWorks.Sheet
 				}
 			}
 			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
-			TerrainDef topTerrain = map.terrainGrid.TopTerrainAt(c);
-			bool isSwaleFloor = topTerrain != null && topTerrain.defName == RM_SwaleFloorMath.SwaleTerrainDefName;
-			float soakCm = isSwaleFloor
-				? RM_SwaleFloorMath.SoakCmPerDay(true, RM_SheetSettings.soakCmPerDaySoil)
-				: (map.terrainGrid.UnderTerrainAt(c) != null ? 0f : SoakCmPerDay(baseT));
+			float soakCm = SoakCmAt(c);
 			world.SoakMilliDl[idx] = Mathf.RoundToInt(soakCm * DlPerCm * 1000f / pulsesPerDay);
 			world.EvapMilliDl[idx] = RM_SheetTemp.EvapMilliDl(cellQ, RM_SheetSettings.dryCmPerDayAt20C, EvapMaxFactor,
 				map.roofGrid.Roofed(c) ? RM_SheetSettings.roofedDryPercent / 100f : 1f, DlPerCm, pulsesPerDay);
@@ -971,9 +967,24 @@ namespace RimMandrake.FlowWorks.Sheet
 		}
 
 		/// <summary>The drawer's read: the held moisture and whether the ground soaks (damp shows only on soaking ground).</summary>
-		public int RetentionDl => prm.RetentionDl;
+		// The drawer reads both of these from the setting and the ground, never from the pulse's world and parameters: a
+		// loaded, paused game has run no pulse, and a film square then painted as standing water (walk of 2026-12-12).
+		public int RetentionDl => RetentionFromSettings();
 
-		public bool SoaksAt(IntVec3 c) => world != null && c.InBounds(map) && world.SoakMilliDl[map.cellIndices.CellToIndex(c)] > 0;
+		private static int RetentionFromSettings() => Math.Max(1, Mathf.RoundToInt(RM_SheetSettings.retentionCm * DlPerCm));
+
+		public bool SoaksAt(IntVec3 c) => c.InBounds(map) && SoakCmAt(c) > 0f;
+
+		/// <summary>The soak of the ground on <paramref name="c"/>, cm a day, from the terrain alone.</summary>
+		private float SoakCmAt(IntVec3 c)
+		{
+			TerrainDef top = map.terrainGrid.TopTerrainAt(c);
+			if (top != null && top.defName == RM_SwaleFloorMath.SwaleTerrainDefName)
+			{
+				return RM_SwaleFloorMath.SoakCmPerDay(true, RM_SheetSettings.soakCmPerDaySoil);
+			}
+			return map.terrainGrid.UnderTerrainAt(c) != null ? 0f : SoakCmPerDay(map.terrainGrid.BaseTerrainAt(c));
+		}
 
 		// ── Stage 2 effects (D3 crops and irrigation, pawns, fire): read from the grid, never from a picture (§6 item 2) ──
 

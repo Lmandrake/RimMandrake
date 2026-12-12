@@ -129,6 +129,39 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Assert(FullReachSquares == 2 && worst == 0, "a full canal wets two squares, a part-filled one its bank");
 			});
 
+			Case("Film_water_far_below_the_brim_wets_nothing", () =>
+			{
+				// The owner, walk of 2026-12-12: the ground round the walk's pits read as overflowed. Water standing more than one
+				// notch (0.5 m) below the ground cannot reach the surface, however much of it the cut holds.
+				int bad = 0, n = 0;
+				// (cut capacity dL, water dL, squares wetted): 4 m pit, 1 m canal, 0.5 m canal
+				foreach (var (cap, fill, want) in new (long, long, int)[] {
+					(80000, 80000, 2), (80000, 70000, 2), (80000, 69999, 0), (80000, 60000, 0), (80000, 20000, 0),
+					(20000, 20000, 2), (20000, 10000, 2), (20000, 9999, 0),
+					(10000, 10000, 2), (10000, 4999, 1), (10000, 1, 1) })
+				{
+					n++;
+					if (ReachFor(fill, cap, false) != want) { bad++; Console.WriteLine($"      cap {cap} water {fill}: reach {ReachFor(fill, cap, false)}, want {want}"); }
+				}
+				var deep = new Field(Soil, 20000); deep.Cap = 80000;
+				for (int t = 0; t < 8; t++) deep.Step();
+				Say("fills whose reach is wrong", bad, 0, n);
+				Say("wet cells beside a 4 m pit holding 1 m of water", WetCells(deep.S).Count, 0, deep.S.Dl.Length);
+				Assert(bad == 0 && WetCells(deep.S).Count == 0 && deep.Debited == 0, "a cut whose water stands far below the ground wets nothing and pays nothing");
+			});
+
+			Case("Film_loaded_game_paints_damp_before_its_first_pulse", () =>
+			{
+				// The same walk: a loaded, paused game has no kernel world yet, so a soak read from it painted every film square
+				// with the WATER film tint (walk picture 8: band (93,83,74) on ground (99,77,58)). The picture reads the ground itself.
+				string comp = RiverSwitchFlipChecks.Src(Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+				RiverSwitchFlipChecks.Has(comp, @"bool SoaksAt\(IntVec3 c\) => c\.InBounds\(map\) && SoakCmAt\(c\) > 0f;", "the drawer's soak comes from the terrain, not from the pulse's world");
+				RiverSwitchFlipChecks.Has(comp, @"int RetentionDl => RetentionFromSettings\(\);", "the drawer's held moisture is the setting, not the pulse's parameters");
+				RiverSwitchFlipChecks.Has(comp, @"prm\.RetentionDl = RetentionFromSettings\(\);", "the kernel holds the same moisture");
+				RiverSwitchFlipChecks.Has(comp, @"float soakCm = SoakCmAt\(c\);", "the kernel soaks by the same ground read");
+				Say("wiring pins held", 0, 0, 4);
+			});
+
 			Case("Film_canal_pays_what_ground_takes", () =>
 			{
 				long worst = 0; int n = 0; long paid = 0;

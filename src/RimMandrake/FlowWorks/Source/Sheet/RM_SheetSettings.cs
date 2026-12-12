@@ -159,7 +159,8 @@ namespace RimMandrake.FlowWorks.Sheet
 			list.Label("Canal wetting (on whether or not channels overflow):");
 			list.CheckboxLabeled("  A filled canal keeps the ground beside it damp, and crops there drink from it", ref canalFilmEnabled,
 				"On: a canal of water at least half full keeps the ground two squares out damp (a part-filled one, the square "
-				+ "beside it), on ground that soaks in. The canal pays for every drop the ground soaks, dries or the plants drink. "
+				+ "beside it), on ground that soaks in. Water standing more than 0.5 m below the ground wets nothing. "
+				+ "The canal pays for every drop the ground soaks, dries or the plants drink. "
 				+ "Damp ground is not flooded: no wading, no drowning. Off: canals wet nothing.");
 			list.CheckboxLabeled("  Poured liquids bulge and spread over time at each liquid's own pace", ref pourSpreadEnabled,
 				"On: pouring a liquid starts as a bulge and spreads outward across pulses at that liquid's viscosity (water quick, tar slow). Off: pours flatten at once.");

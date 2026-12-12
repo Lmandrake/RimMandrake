@@ -54,11 +54,16 @@ namespace RimMandrake.FlowWorks
 		/// a standing tier whatever the retention slider says (0.5-5 cm).</summary>
 		public static int TargetDl(Params p) => Math.Max(1, Math.Min(p.RetentionDl, p.SheetDownDl) - 1);
 
-		/// <summary>How far a canal wets: none when empty or frozen; <see cref="FullReachSquares"/> at half full or more;
-		/// one square below that (our own rule: a part-filled canal wets its bank only).</summary>
+		/// <summary>The tallest dry wall a cut may show and still wet the ground round it: one notch (0.5 m). Water lower
+		/// than that does not reach the surface, however much of it the cut holds.</summary>
+		public const long MaxDryWallDl = RM_Volume.UnitsPerLevel;
+
+		/// <summary>How far a canal wets: none when empty, frozen, or its water stands more than
+		/// <see cref="MaxDryWallDl"/> below the ground; else <see cref="FullReachSquares"/> at half full or more and one
+		/// square below that (our own rule: a part-filled canal wets its bank only).</summary>
 		public static int ReachFor(long waterDl, long capDl, bool frozen)
 		{
-			if (frozen || waterDl <= 0 || capDl <= 0) return 0;
+			if (frozen || waterDl <= 0 || capDl <= 0 || capDl - waterDl > MaxDryWallDl) return 0;
 			return waterDl * 2 >= capDl ? FullReachSquares : 1;
 		}
 
