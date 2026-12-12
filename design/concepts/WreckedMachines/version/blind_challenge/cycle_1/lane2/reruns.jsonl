@@ -1,0 +1,2 @@
+{"test": "T_REPAIR_STATE_WALK", "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py", "rc": 0, "result": "PASS"}
+{"test": "T_REPAIR_STATE_WALK", "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py (final rerun after every plant was restored)", "rc": 0, "result": "PASS"}
