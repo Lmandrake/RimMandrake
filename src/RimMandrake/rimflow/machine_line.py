@@ -44,6 +44,13 @@ CFG = _DEFAULT_CFG
 # then only joins the stall. Read 2026-12-12 about 11:15 AM PST on SteveDesktop: io full avg60=68.12 and avg300=68.68, 51
 # tasks blocked on the disk, 24 run units live, and the load without the disk read 0.78 per CPU: "room for 4 more".
 # A working disk reads low: Archmagi read io full avg60=3.62 at the same minute, with tree checks running.
+# The stall counts DISK_WEIGHT times. A jammed disk leaves the CPUs idle (the tasks wait), so the plain share never
+# reached the launch line: SteveDesktop, 12:13 PM PST the same day, read 20% busy with io full avg60=68.01 and a Windows
+# disk queue of 16 to 54, a sum of 16.0 against the line of 22.5, and the Codex lane started four more jobs there
+# between 11:39 and 11:57. With 2.5 a disk stalled half of the last minute reads 1.25 per WSL CPU by itself (the launch
+# line set 2026-12-02); the stalls measured in that jam were 46 to 78. A stall of 26, read at 11:40 while the jam
+# eased, adds 0.65 per CPU and closes the line only with busy CPUs beside it.
+DISK_WEIGHT = 2.5
 WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 WIN_SCRIPT = ("$s=(Get-Counter '\\Processor(_Total)\\% Processor Time','\\System\\Processor Queue Length' "
               "-SampleInterval 1 -MaxSamples 3).CounterSamples; "
@@ -148,8 +155,8 @@ def alarm_line_of(cores, cfg=None):
 
 def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, wsl_io_full_pct=None):
     """-> the whole machine's load: busy CPUs + Windows' ready queue + WSL's CPU pressure (percent of time a task
-    waited) times WSL's CPUs + WSL's disk stall (percent of time every waiting task was stalled on the disk) times
-    WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
+    waited) times WSL's CPUs + DISK_WEIGHT times WSL's disk stall (percent of time every waiting task was stalled on
+    the disk) times WSL's CPUs, or None when the Windows figures are not finite numbers in range. Pure."""
     try:
         b, q, n = float(busy_pct), float(queue), int(win_cpus)
     except (TypeError, ValueError):
@@ -163,7 +170,7 @@ def machine_load(busy_pct, queue, win_cpus, wsl_wait_pct=None, wsl_cpus=None, ws
     if (isinstance(wsl_io_full_pct, (int, float)) and not isinstance(wsl_io_full_pct, bool)
             and math.isfinite(wsl_io_full_pct) and 0 <= wsl_io_full_pct <= 100
             and isinstance(wsl_cpus, int) and wsl_cpus > 0):
-        extra += float(wsl_io_full_pct) / 100.0 * wsl_cpus
+        extra += DISK_WEIGHT * float(wsl_io_full_pct) / 100.0 * wsl_cpus
     return b / 100.0 * n + q + extra
 
 
