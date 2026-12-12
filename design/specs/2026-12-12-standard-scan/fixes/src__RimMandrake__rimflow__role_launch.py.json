@@ -1,0 +1,148 @@
+{
+  "file": "src/RimMandrake/rimflow/role_launch.py",
+  "plan": "Reproduce the findings in scan order; publish independent fixes separately; record measured decisions; run the final selftest, fresh read and fix_status acceptance.",
+  "acceptance_before": "FAIL: no fix record; 13 finding(s) undecided",
+  "findings": {
+    "token-weights-unreferenced-local": {
+      "verdict": "not_worth_it",
+      "why": "Repository search (rg -n --hidden --glob '!.git/**' TOKEN_WEIGHTS .) found the definition, comments and historical document references, with no executable consumer. sys.getsizeof(table) + the sizes of its five keys and Fraction values measured 705 shallow bytes once per module import; there are zero uses in the recurring tick. Removing this public historical table and repairing external document references offers no behavior improvement for that measured cost."
+    },
+    "after-ready-unreachable-return": {
+      "verdict": "not_worth_it",
+      "why": "after_ready was traced through every return: with no keys it returns before the loop; with keys every branch returns on the first key. Source count: zero executed iterations after the first and zero executions of the final return. test_after_ready_covered_slot remains green for done, failed and absent covering runs. Replacing the single-iteration loop would change no decision and remove only one loop setup and one unreachable return; the behavior cost of leaving it is zero."
+    }
+  },
+  "integration_checks": [
+    {
+      "test": "src/RimMandrake/rimflow/selftest_designer_chain.py",
+      "exit": 0,
+      "output": "its files alarms, never a calm 'level'\nok   the blind alarm is said once\nok   a missing role clone is not compared or synced and raises no alarm: compared [], synced [], acts []\nok   a level clone is not synced\nok   a clone that is not a role clone is never synced by the tick: []\nok   cap-quiet-while-role-off: no request and no chain_cap alarm: (None, [])\nok   cap-quiet-while-role-off: the role on again, still capped, rings once: (None, ['role:Designer:chain_cap'])\nselftest_designer_chain: PASS\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_designer_mend.py",
+      "exit": 0,
+      "output": "the mend starts fresh: could not look: Refused: coverage_verdict.json does not parse: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)'])\nok   an unreadable verdict: fresh, said (Arbiter run-now by Dispatcher: chain, budget 100000, 0 used today, unit rm-role-arbiter-1793217720, model opus; the mend starts fresh: could not look: Refused: coverage_verdict.json does not parse: Expecting property name enclosed in double quotes: line 1 column 2 (char 1))\nPASS: 0 failure(s)\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_dispatcher.py",
+      "exit": 0,
+      "output": "tle says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Conductor'\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE Conductor u' (2 plain word(s) in 'ROLE Conductor u': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Conductor'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_mod_owner_hold.py",
+      "exit": 0,
+      "output": "y Pyrelands as a biome mod right now.\" (lift: python3 src/RimMandrake/rimflow/mod_owner_hold.py lift Contagion --said \"<his words>\"); rm-detached-x-1 live on it, allowed to finish\nok   the unheld mods still launch (dry run): {'Pyrelands': 'would_launch', 'PyrelandsMechanics': 'would_launch'}\nok   no held mod in the idle, Needs Conductor, stalled or paused lists\nok   status prints six HELD BY OWNER lines with his words and the lift command\nALL PASS\n'Nope is not held'\nallow-design needs his words\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_pipeline_pause.py",
+      "exit": 0,
+      "output": "decide_and_execute 0.0\nPASS  the status page leads with it\nPASS  --until +90m\nPASS  --until +2h\nPASS  --until yesterday refused\nPASS  --until 2020-01-01T00:00 refused\nPASS  decide_roles launches a chain_stages role's due slot unpaused (it can see: 1)\nPASS  decide_roles under pause: the slot does not launch, a role_hold note says why\nPASS  decide_roles launches a chain_stages role's due resume unpaused\nPASS  decide_roles under pause: the resume does not launch, a role_hold note says why\nALL PASS\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_clone_level.py",
+      "exit": 0,
+      "output": "\nPASS a-parked-repair-gives-the-slot-back (an unrepaired refusal keeps its marks) (done={'2026-11-24 07:30': 'launch', '2026-11-24 19:30': 'covered by 2026-11-24 07:30'})\nall checks passed\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE Producer u6' (2 plain word(s) in 'ROLE Producer u6': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Producer'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py",
+      "exit": 0,
+      "output": "(1 plain word(s) in 'ROLE r U': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE'\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE r U' (1 plain word(s) in 'ROLE r U': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch_reject_routes.py",
+      "exit": 0,
+      "output": "nst it: {'at': 1793953915, 'by': 'Dispatcher', 'mode': 'run', 'concept': '/tmp/concepts/Pyrelands', 'chained_from': 'u0', 'chain_key': '2026-11-06 /tmp/concepts/Pyrelands', 'chain_stage': '4', 'why': 'chain: test, stage 4 ready'}\nok   a run-now from a detached run names its parent: {'by': 'BENCH', 'parent': 'rm-detached-bench-x-1'}\nok   a run-now from a window names none\nok   the launched role carries it: 'rm-detached-bench-x-1'\nok   the unit's env names it for the pre-launch judge\n0 failure(s)\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_resume_account.py",
+      "exit": 0,
+      "output": "h launches no resume and keeps it\nok   execute launches with the session to resume\nok   execute records the chain on the run\nok   a resume systemd-run refused is pending again\nALL PASS\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE Operations U' (2 plain word(s) in 'ROLE Operations U': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Operations'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_run_now.py",
+      "exit": 0,
+      "output": "y\": \"trial\", \"mode\": \"run\"}\ncancelled\n{\n \"pending\": null,\n \"last\": {\n  \"at\": 1797105914.2276175,\n  \"by\": \"BENCH\",\n  \"decided\": 1797105914.2333276,\n  \"mode\": \"run\",\n  \"outcome\": \"cancelled\",\n  \"why\": \"trial\"\n },\n \"running\": []\n}\nselftest_role_run_now: ALL PASS\nREFUSED: a run-now is already pending for Arbiter ({\"at\": 1797105914.2276175, \"by\": \"BENCH\", \"mode\": \"run\", \"why\": \"trial\"}); --cancel it first\nREFUSED: mode 'alarm': a run-now runs one of run/quick/economy that Arbiter has a token cap for\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_tokens.py",
+      "exit": 0,
+      "output": "e busiest day's scheduled runs (10400000)\nPASS W5 Designer: _caps_why names the measured record and carries [A]\nPASS W5 Designer: every per-run cap >= measured x1.25 ([4000000])\nPASS W5 Designer: daily cap 8000000 holds the busiest day's scheduled runs (0)\nPASS W5 DesignerCodex: _caps_why names the measured record and carries [A]\nPASS W5 DesignerCodex: every per-run cap >= measured x1.25 ([4000000])\nPASS W5 DesignerCodex: daily cap 8000000 holds the busiest day's scheduled runs (0)\n0 failure(s)\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_role_transcript_tokens.py",
+      "exit": 0,
+      "output": "says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Operations'\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE Operations U' (2 plain word(s) in 'ROLE Operations U': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Operations'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_stage5_program.py",
+      "exit": 0,
+      "output": "a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Designer'\njob_title: NOTE: role_launch.launch_argv asked for the title 'ROLE Designer u' (2 plain word(s) in 'ROLE Designer u': a title says its intention and a detail in words, never only a prefix with random characters, a hash, a pid or a clock number); the job starts as 'Role launch job: launch argv ROLE Designer'\n"
+    },
+    {
+      "test": "src/RimMandrake/rimflow/selftest_void_counters.py",
+      "exit": 0,
+      "output": " message is not a result)']}\nPASS  a second reclass is refused: 'run rm-role-designer-look is not classed void_system (no void fault names it)'\nPASS  a unit whose only verdict is an earlier unit's is refused and nothing is written: 'run rm-role-designer-look left no unsigned verdict of its own judge in [2026-11-18T17:59:02Z, 2026-11-18T18:14:02Z]: it stays void_system'\nPASS  not handled, as the page says: a void mark that raises leaves the rejection counted and says so once\n\n84 check(s), 0 FAIL\n"
+    }
+  ],
+  "pending_fixed_findings": {
+    "non-concept-resume-double-counts-tokens": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_non_concept_resume_counts_own_tokens",
+      "red_first": true,
+      "evidence": "Red: cumulative 250000 was charged instead of 50000; zero-usage resumed account failure produced a negative charge. Green: own-part, transcript, fresh, unknown and zero-usage cases pass."
+    },
+    "codex-judge-look-false-transport-error": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_codex_judge_look_has_no_transport_failure",
+      "red_first": true,
+      "evidence": "Red: judge look passed a false transport_error. Green: judge look has none; real transport errors remain."
+    },
+    "covered-slot-bypasses-switch-held-alarms": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_covered_slot_preserves_switch_held_alarms",
+      "red_first": true,
+      "evidence": "Red: covering incident marked held alarm seen. Green: free alarm is seen, held alarm remains unseen."
+    },
+    "void-held-spawns-python-every-tick": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_builtin_void_probe_starts_no_python",
+      "red_first": true,
+      "evidence": "Red: one subprocess per built-in probe. Green: zero subprocesses with unchanged exit 0, 1 and 2 readings; external probes still use their bounded subprocess."
+    },
+    "chain-sweep-repeats-concept-scans-per-role": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_tick_shares_concept_reads",
+      "red_first": true,
+      "evidence": "Red: two lanes read the same source stage twice and scan concepts twice. Green: one source read and one scan; successful sync causes a fresh scan."
+    },
+    "chain-sweep-duplicates-hold-and-pause-reads": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_sweep_reads_holds_once",
+      "red_first": true,
+      "evidence": "Red: two capped concepts made 4 owner, 4 pause and 2 role-switch reads. Green: 2, 1 and 1 reads, both cap alarms preserved; held concepts still launch nothing."
+    },
+    "chain-cap-view-discards-cap-reads": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_chain_cap_reads_once_per_decision",
+      "red_first": true,
+      "evidence": "Red: usage and limit were read twice per decision. Green: once each; loop and forward decisions agree between chain_ask and chain_capped."
+    },
+    "alarm-runs-loads-routes-when-no-fresh-alarms": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_quiet_alarm_tick_reads_no_routes",
+      "red_first": true,
+      "evidence": "Red: quiet tick read recovery, route and switch state once each. Green: zero such reads; pruning and fresh-alarm launches preserved."
+    },
+    "read-result-stores-unbounded-err-in-state": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_failed_result_keeps_stderr_excerpt",
+      "red_first": true,
+      "evidence": "Red: all 1048625 stderr bytes retained. Green: an excerpt below 9000 bytes retains first refusal and final error, small logs remain whole, full stderr file is unchanged. Actual deployed roles directory was absent; live stderr sizes were not measured."
+    },
+    "covered-slot-reads-wrong-mode-model": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_covering_run_reads_covered_mode_model",
+      "red_first": true,
+      "evidence": "Red: economy covering run read opus regular-run meter. Green: reads sonnet economy meter and keeps the economy launch mode and allowance."
+    },
+    "selftest-leaks-temp-dirs": {
+      "test": "src/RimMandrake/rimflow/selftest_role_launch.py::test_launch_selftests_remove_temp_dirs",
+      "red_first": true,
+      "evidence": "Red: all 3 test directories leaked. Green: all 3 removed; fake-runner and model lookup assertions remain green."
+    }
+  },
+  "checked_source_sha256": {
+    "src/RimMandrake/rimflow/role_launch.py": "4d010b32c544b55332041878c0fd2c823f4305c74043925ac016525429e4a76f",
+    "src/RimMandrake/rimflow/selftest_role_launch.py": "b9a966290fa4d28336c56b3df0a56120936c582cc0583838c1534857e851fe9b"
+  }
+}
