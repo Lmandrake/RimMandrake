@@ -281,6 +281,7 @@ def main():
     review_cases()
 
     wiring()
+    kick_carries_machine_env()
     print("%d checks failed" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
@@ -496,6 +497,27 @@ def wiring():
         except Exception:  # noqa: BLE001
             ok = False
     check("wiring: a sweep that cannot load never fails the pass", ok)
+
+
+def kick_carries_machine_env():
+    """The sweep unit that kick() starts carries the machine's own settings (detached_helper.MACHINE_ENV): the sweep
+    relaunches a run with machine_setenv() of ITS environment, and a sweep without them sent a resumed SteveDesktop run
+    Archmagi's C:\\ Steam paths and Store-stub python (RIMMANDRAKE_IGNITION_0_2_0_WALK_FAULTS_TAR_SMOKE_FLAT, 2026-12-12)."""
+    from unittest.mock import patch
+    import control as C
+    seen = []
+
+    def launch(argv, spec, **kw):
+        seen.append(list(argv))
+        return R(0, "")
+    with patch.object(SR, "scan", return_value=[{"act": "resume", "unit": "u1"}]), \
+            patch.object(C, "launch_unit", side_effect=launch), \
+            patch.dict(os.environ, {"RM_STEAMAPPS": "/mnt/d/SteamLibrary/steamapps", "RM_BIG_ROOT": "/big"}):
+        SR.kick(runner=systemctl)
+    argv = seen[0] if seen else []
+    head = argv[:argv.index("--")] if "--" in argv else argv
+    check("kick: the sweep unit carries the machine's game paths",
+          "RM_STEAMAPPS=/mnt/d/SteamLibrary/steamapps" in head and "RM_BIG_ROOT=/big" in head, " ".join(head))
 
 
 if __name__ == "__main__":
