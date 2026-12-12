@@ -16,7 +16,7 @@ CHECK = 'gate.py'
 
 def fixture(twin=False):
     d, a, b = S.world()
-    S.write(a, CHECK, "from pathlib import Path\nimport os, sys\nsys.exit(0 if os.environ.get('RM_DOOR_NO_LIVE_READS') == '1' and Path('feature.py').read_text() == 'fixed\\n' else 1)\n")
+    S.write(a, CHECK, "from pathlib import Path\nimport os, sys\nsys.exit(0 if os.environ.get('RM_DOOR_NO_LIVE_READS') == '1' and sys.argv[1:] == ['3'] and Path('feature.py').read_text() == 'fixed\\n' else 1)\n")
     S.write(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [3]}]}))
     S.sh(a, 'add', CHECK, P.TREE_CHECKS)
     S.sh(a, 'commit', '-qm', 'check')
@@ -58,8 +58,8 @@ def commit(a, path, text):
 def controls():
     count = 0
     for fault in ('no-record', 'human-tree', 'foreign', 'no-repair', 'still-red', 'changed-check',
-                  'unregistered-check', 'overlap', 'unrelated-peer', 'marker-replay', 'land', 'prepared-red',
-                  'human-later-revert'):
+                  'unregistered-check', 'changed-check-args', 'overlap', 'unrelated-peer', 'marker-replay', 'land',
+                  'prepared-red', 'human-later-revert'):
         d, a, b, original, revert = fixture()
         try:
             if fault == 'no-record':
@@ -95,6 +95,8 @@ def controls():
                 commit(a, CHECK, 'raise SystemExit(0)\n')
             if fault == 'unregistered-check':
                 commit(a, P.TREE_CHECKS, '{"checks": []}')
+            if fault == 'changed-check-args':
+                commit(a, P.TREE_CHECKS, json.dumps({'checks': [{'test': CHECK, 'args': [4]}]}))
             up = revert
             if fault in ('overlap', 'unrelated-peer'):
                 peer_path = 'feature.py' if fault == 'overlap' else 'peer.txt'
