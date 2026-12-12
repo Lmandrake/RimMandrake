@@ -1644,6 +1644,23 @@ def t_game_down_visits_only_current_deployment_items():
     assert not visits
 
 
+def t_bridge_gate_uses_the_kept_world_without_loading_events():
+    from unittest.mock import patch
+    w = model.World()
+    w.bridge_holder = "BUILD"
+    w.bridge_hosts["stevedesktop"] = {"holder": "BUILD"}
+    with patch.object(model, "game_a_lock_path", return_value=None), \
+            patch.object(model, "read", return_value=[]) as read, \
+            patch.object(model, "replay", return_value=w), \
+            patch.object(model, "replay_clone", return_value=w) as kept:
+        assert model.bridge_gate("BUILD", host=model.DEFAULT_BRIDGE_HOST) is None
+        assert model.bridge_gate("BUILD", host="stevedesktop") is None
+        print("bridge gates event-list reads:", read.call_count)
+        assert read.call_count == 0 and kept.call_count == 2
+        assert "does not hold" in model.bridge_gate("CHECK", host="stevedesktop")
+        assert model.bridge_gate(None) is None
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

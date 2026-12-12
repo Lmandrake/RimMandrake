@@ -3585,9 +3585,6 @@ def bridge_gate(seat, host=None):
     if not seat:
         return None
     hk = bridge_host_key(host)
-    global EVENTS
-    if os.environ.get("RIMFLOW_LEDGER"):                 # same redirect the CLI's _bind_paths makes
-        EVENTS = os.environ["RIMFLOW_LEDGER"]
     machine, _dot, inst = hk.partition(".")
     g = inst or "a"
     if machine == DEFAULT_BRIDGE_HOST and g != "a":      # another game of Archmagi: its lock, when one is readable here
@@ -3610,7 +3607,7 @@ def bridge_gate(seat, host=None):
             return None
     if hk != DEFAULT_BRIDGE_HOST:
         try:
-            ent = replay(read()).bridge_hosts.get(hk) or {}
+            ent = replay_clone().bridge_hosts.get(hk) or {}
         except Exception as e:
             return None if os.environ.get("RIMFLOW_GATE_LENIENT") else "could not read the ledger to check the bridge: %s" % e
         if ent.get("holder") != seat:
@@ -3634,7 +3631,7 @@ def bridge_gate(seat, host=None):
                 pass
     else:                                                # no lock on this machine (the Mac): the ledger's replay
         try:
-            holder = replay(read()).bridge_holder
+            holder = replay_clone().bridge_holder
         except Exception as e:                           # an unreadable ledger must not wedge the owner's tools
             return None if os.environ.get("RIMFLOW_GATE_LENIENT") else "could not read the ledger to check the bridge: %s" % e
     if holder != seat:

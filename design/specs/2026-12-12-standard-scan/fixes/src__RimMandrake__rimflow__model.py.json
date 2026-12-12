@@ -65,6 +65,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_read_releases_raw_lines_as_events_are_parsed",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "game-down-scans-all-items-every-time": {
+      "verdict": "fixed",
+      "sha": "63bbf81c708982aacf3e4c4f272a0b459fc1c98c",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_game_down_visits_only_current_deployment_items",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {
