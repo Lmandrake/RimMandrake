@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-stop-reaches-codex-host-job/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stop_reaches_codex_host_job.py"
+}
