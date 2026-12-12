@@ -243,6 +243,11 @@ check(not unc, "uncovered: %s" % unc[:5])
 check(not COV.check_targets(S, [s["id"] for s in RV.STATIONS]), "rule names no station: %s" % COV.check_targets(
     S, [s["id"] for s in RV.STATIONS])[:3])
 check(COV.classify(items + [("def", "ThingDef/RM_SelftestThing", "x")])[1], "a planted unknown def was covered")
+check(COV.classify([("tex", "RimMandrake/FlowWorks/Fountain/RM_SelftestUnknown.png", "Textures")])[1],
+      "a planted unknown texture in Fountain/ was covered")
+_no_fountain_tex = [r for r in COV.FEATURES if not (r[0] == "tex" and "RM_Fountain_" in r[1])]
+check(len(COV.classify(items, rules=_no_fountain_tex)[1]) >= 18,
+      "can-fail: removing the Fountain texture rule did not catch the Fountain textures")
 check(COV.classify([("def", "UNPARSEABLE/Defs/RM_PipeAdapter_Broken.xml", "x")])[1],
       "an unparseable Defs file was covered by a loose rule matching its path")
 check(COV.check_targets([s for s in S if s["id"] != "pit_ramp"], [s["id"] for s in RV.STATIONS]),
@@ -250,7 +255,12 @@ check(COV.check_targets([s for s in S if s["id"] != "pit_ramp"], [s["id"] for s 
 with tempfile.TemporaryDirectory() as d:
     cv = COV.write(S, path=os.path.join(d, "C.md"), items=items)
     txt = open(cv["path"], encoding="utf-8").read()
+    os.makedirs(os.path.join(d, "Defs"))
+    empty = COV.inventory(mod=d)
+    cv_blind = COV.write(S, path=os.path.join(d, "B.md"), items=empty)
 check(cv["uncovered"] == 0 and "python.exe src/RimMandrake/FlowWorks/review_map.py --build" in txt, "coverage file")
+check(not any(k == "tex" for k, _, _ in empty) and cv_blind["uncovered"] > 0,
+      "inventory on a dir with no Textures/ did not read blind")
 
 # in-save sign books: one per built station, own cell outside every station footprint
 books = R.sign_ops(S)

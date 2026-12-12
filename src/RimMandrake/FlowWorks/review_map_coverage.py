@@ -12,6 +12,7 @@ it. First matching rule wins. An item no rule matches is UNCOVERED and --plan fa
 import glob
 import os
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -301,6 +302,7 @@ FEATURES = [
     ("def", r"^ThingDef/RM_(LiquidTank|UniversalCargoTank|LiquidPump)$", "Tank, cargo tank, pump", "carry_tanks"),
     # ---- pieces added after this map froze (0.2.0 machinery, sheet switches, reel and shore settings)
     ('def', r"^ThingDef/RM_Fountain_", 'Fountains (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
+    ('tex', r"^RimMandrake/FlowWorks/Fountain/RM_Fountain_", 'Fountain art (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
     ('def', r"^ThingDef/RM_(BuriedPipe|PoolIntake|CentralMonitor)$", 'Buried pipe, pool intake, network monitor', AFTER_FREEZE),
     ('set', r"^(buriedPipeEnabled|pipeFollowsPitEnabled|poolIntakeEnabled|tankGaugeEnabled|liquidPickerEnabled|networkMonitorEnabled|fountainEnabled|fountainMotionEnabled|pumpRateEnabled|unifiedDigControlsEnabled)$", '0.2.0 machinery switches', AFTER_FREEZE),
     ('set', r"^(canalFilmEnabled|pourSpreadEnabled|rainCollectionEnabled|cropDrinkCmPerDay)$", '0.2.0 sheet switches (film, pour, rain, crop drink)', AFTER_FREEZE),
@@ -517,8 +519,23 @@ def inventory(mod=HERE):
     for p in sorted(_src_files(".cs", os.path.join(mod, "Source"))):
         for g in grx.findall(open(p, encoding="utf-8", errors="replace").read()):
             add("gizmo", g.strip().rstrip(",").strip(), os.path.relpath(p, mod))
-    for p in sorted(glob.glob(os.path.join(mod, "Textures", "**", "*.png"), recursive=True)):
-        add("tex", os.path.relpath(p, os.path.join(mod, "Textures")).replace(os.sep, "/"), "Textures")
+    tex_root = os.path.join(mod, "Textures")
+    for p in sorted(glob.glob(os.path.join(tex_root, "**", "*.png"), recursive=True)):
+        add("tex", os.path.relpath(p, tex_root).replace(os.sep, "/"), "Textures")
+    # Slim clones exclude *.png via sparse-checkout (skip-worktree 'S' in git ls-files -v); read tracked
+    # skip-worktree PNGs from git so coverage checks the real texture set instead of going blind.
+    if os.path.isdir(os.path.join(mod, "Defs")):
+        try:
+            r = subprocess.run(["git", "-C", mod, "-c", "core.quotepath=false", "ls-files", "-v", "--", "Textures"],
+                               capture_output=True, text=True, check=False)
+            if r.returncode == 0:
+                for line in r.stdout.splitlines():
+                    if line.startswith("S ") and line.endswith(".png"):
+                        rel = line[2:].replace("\\", "/")
+                        if rel.startswith("Textures/"):
+                            add("tex", rel[len("Textures/"):], "Textures")
+        except OSError:
+            pass
     return items
 
 
