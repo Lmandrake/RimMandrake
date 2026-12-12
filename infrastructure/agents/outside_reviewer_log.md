@@ -11222,3 +11222,22 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `c3b53ee77 -> 5ad190eeb`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2552 matched`: `design/specs/2026-12-01-stages-are-report-cards/boundary.md`, `design/specs/2026-12-12-whole-component-read/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-12-whole-component-read.boundary.md.json`, and self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` from `0987b015bf36`, left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then reviewing the unread Kind 3 pipeline files and re-checking Kinds 1 through 5 in order.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+## SCAN_UNREAD_PIPELINE stages-are-report-cards-comp-reads (1 file)   Sat Dec 12 10:16:38 PST 2026
+- files: design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-stages-are-report-cards/boundary.md` whole beside `src/RimMandrake/rimflow/judge_beside.py` (`LiveEvidence.read_state`, `check_scene_contract`, `COMP_READ_DEPTH = 4`) and `src/RimMandrake/rimflow/selftest_report_cards.py` (`t_a_scene_contract_reads_a_map_component_whole`). Verified all 22 cited repo-prefixed paths exist, `comp_reads` validation and `jawa/map_comp_read` cut/unsaid/missing `CouldNotLook` enforcement match promise `a-scene-contract-reads-a-map-component-whole`, `boundary_check.py` covers 151 of 151 promises, `selftest_report_cards.py` passed (`PASS: 0 failed`), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `f23d82997fd`.
+- landed: main (clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE whole-component-read (2 files)   Sat Dec 12 10:16:38 PST 2026
+- files: design/specs/2026-12-12-whole-component-read/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-whole-component-read.boundary.md.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-12-whole-component-read/boundary.md` and its `boundary_pages.d` registration JSON whole beside `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderCore.cs`, `JawaBenchProofHookTools.cs`, `JawaBenchCompanionProbeTools.cs`, `RenderCoreSelfTest/Program.cs`, and `src/RimMandrake/bridgetools/selftest_render_core.py`. Verified all 4 cited repo paths and both JSON registration paths exist, every promise (`DefaultLimit = 12`, `MaxDepth = 4`, `Refusal` before main-thread read, `cut.Any` propagation through nested collections, `KeyValuePair`/`DictionaryEntry`/`Fields` depth walk with `leaf` first, and `ProbeRender`/`MapCompRead` wiring) matches the C# implementation, `boundary_check.py` covers 5 of 5 promises, `selftest_render_core.py` passed (`render core: PASS`, 6/6 tests plus 14/14 planted faults caught and 1 equivalent rewrite green), `code_review_status.py check` read `CLEAN` on `JawaBenchRenderCore.cs` and `JawaBenchProofHookTools.cs`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `f23d82997fd` (`RESULT: 1 left of 2552 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
