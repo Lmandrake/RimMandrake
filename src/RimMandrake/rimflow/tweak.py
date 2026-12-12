@@ -525,13 +525,15 @@ def changed_python_inputs(root, draft, upstream, names, moved):
         seeds = {v for tid, spec in specs for v in (tid, spec.get("entry")) if v}
         own = set().union(*(RR.own_scripts(tid, spec, roots) for tid, spec in specs))
         # Module initialization may call helpers without exporting their names.
+        initialized = set(roots)
         while True:
-            reached = RR.py_reach(readable, seeds, own=own)
-            initialized = RR.py_setup_files(readable, reached, roots)
+            reached = RR.py_reach({p: tab for p, tab in readable.items() if p in initialized}, seeds, own=own)
+            next_initialized = RR.py_setup_files(readable, reached, roots)
             setup_refs = {("@%s.%s" % (Path(p).stem, ref) if ref in readable.get(p, {}) else ref)
-                          for p in initialized for ref in readable.get(p, {}).get("<module>", ("", (), ()))[1]}
-            if setup_refs <= seeds:
+                          for p in next_initialized for ref in readable.get(p, {}).get("<module>", ("", (), ()))[1]}
+            if next_initialized == initialized and setup_refs <= seeds:
                 break
+            initialized = next_initialized
             seeds.update(setup_refs)
         tables.append(table)
         reach.append(reached)

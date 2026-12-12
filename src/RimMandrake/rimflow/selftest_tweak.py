@@ -545,8 +545,8 @@ def t_unexecuted_import_is_not_a_measured_input():
     unused = 'src/RimMandrake/rimflow/tweak_unused_helper.py'
     with fixture() as (root, _):
         put(root, TEST, 'from tweak_import_helper import check\ncheck()\n')
-        put(root, helper, 'def check():\n    return True\ndef unused():\n    import tweak_unused_helper\n    return tweak_unused_helper.VALUE\n')
-        put(root, unused, 'VALUE = 1\n')
+        put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return True\ndef unused():\n    import tweak_unused_helper\n    return tweak_unused_helper.VALUE\n')
+        put(root, unused, 'VALUE = 1\ndef dispatch():\n    return VALUE\n')
         base = commit(root, 'used and unused imports', TEST, helper, unused)
         original = (root / DEF).read_text()
         candidate = tune(root)
@@ -554,13 +554,13 @@ def t_unexecuted_import_is_not_a_measured_input():
         assert unused in T.imported_check_code(root, draft), 'must still materialize conservative closure'
         assert helper in T.imported_check_code(root, draft)
         put(root, DEF, original)
-        put(root, unused, 'VALUE = 2\n')
+        put(root, unused, 'VALUE = 2\ndef dispatch():\n    return VALUE\n')
         moved = commit(root, 'unused import changed', DEF, unused)
         T.check_drift(root, draft, moved)
-        put(root, helper, 'def check():\n    return True\ndef unused():\n    return False\n')
+        put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return True\ndef unused():\n    return False\n')
         moved = commit(root, 'unused function changed', helper)
         T.check_drift(root, draft, moved)
-        put(root, helper, 'def check():\n    return False\n')
+        put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return False\n')
         moved = commit(root, 'used import changed', helper)
         refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
