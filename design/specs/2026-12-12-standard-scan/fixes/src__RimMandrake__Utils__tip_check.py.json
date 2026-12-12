@@ -21,6 +21,12 @@
       "sha": "0aacc2791a90ffb721e5eab4ad77dee1e43f55af",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_ejected_red_starts_no_rescue",
       "evidence": "Red: an ejected red with a saved alarm launched a rescue. Green: saved rescue removed and zero launches on its ejected tip; a later regression still launches once."
+    },
+    "fallback-unfiltered-selection": {
+      "verdict": "fixed",
+      "sha": "95a496301a1d173a5eb6493f0fdf13e6223d3ec4",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_fallback_uses_landing_selection",
+      "evidence": "Red: fallback ran cheap.py, night.py and slow.py and wrote no nightly deferral. Green: setting on runs cheap.py and records slow.py for nightly; setting off runs cheap.py and slow.py; nightly-only row never runs; pointer moves in both cases."
     }
   }
 }

@@ -1704,6 +1704,53 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_shares_ledger_reads():
+    """Share a ledger snapshot only where no intervening ledger write needs a fresher answer."""
+    rf = os.path.join(HERE, "..", "rimflow")
+    sys.path.insert(0, rf)
+    import model as M
+    import incident as INC
+    fresh_root()
+    top = tempfile.mkdtemp(dir=TMP)
+    write(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json"),
+          json.dumps({"alarm": {"parent": "PARENT"}}))
+    names = ["check_%s.py" % n for n in ("a", "b", "c")]
+    world = types.SimpleNamespace(items={TC.fix_item(t): types.SimpleNamespace(
+        state="done", closed_sha="closed", built_sha=None) for t in names})
+    env = dict(os.environ)
+    env.pop("RM_UNDER_SELFTEST", None)
+    with mock.patch.dict(os.environ, env, clear=True), \
+            mock.patch.object(P, "holds_the_door", return_value=True), \
+            mock.patch.object(P, "kept_root", return_value=ROOT), \
+            mock.patch.object(M, "read", return_value=[]), mock.patch.object(M, "replay", return_value=world) as replays, \
+            mock.patch.object(TC, "_strict_ancestor", return_value=False) as ancestry, \
+            mock.patch.object(INC, "signal") as signal, \
+            mock.patch.object(TC.subprocess, "run", return_value=types.SimpleNamespace(returncode=0, stdout="ok", stderr="")) as cli:
+        TC.alarm(top, names[0], "red", None, tip="tip")
+        print("MEASURE alarm/ticket ledger replays=%d ancestry checks=%d" % (replays.call_count, ancestry.call_count))
+        ok(replays.call_count == 1 and ancestry.call_count == 1 and signal.call_count == 1 and cli.call_count == 1,
+           "alarm shares the ticket record and stale decision while signaling and filing: %d %d" %
+           (replays.call_count, ancestry.call_count))
+        replays.reset_mock()
+        state = {"new_reds": dict.fromkeys(names, "red"), "alarmed": {t: TC.fix_item(t) for t in names}}
+        starts = []
+        with mock.patch.object(VP, "sha", return_value="base"):
+            TC._rescue_held(top, ROOT, state, "tip", print, lambda *a, **k: starts.append(a), tip="tip")
+        print("MEASURE three held reds ledger replays=%d rescue starts=%d" % (replays.call_count, len(starts)))
+        ok(replays.call_count == 1 and len(starts) == 3, "three held reds share one ledger read and all start rescue")
+        replays.reset_mock()
+        pending = {t: {"out": "red", "why": "red", "revert": None} for t in names}
+        alarms = []
+        with mock.patch.object(TC, "_red_at", return_value=False), \
+                mock.patch.object(TC, "_eject_new_reds", return_value=set()):
+            new = TC._settle_new_reds(top, ROOT, state, {"revert": {}, "unrecorded": [], "red_on_main": []},
+                                       pending, {t: ("tree check", {"test": t}) for t in names}, "base", "tip", print,
+                                       lambda *a, **k: alarms.append(a), lambda *a, **k: True)
+        print("MEASURE three pre-ejection stale checks ledger replays=%d alarms=%d" % (replays.call_count, len(alarms)))
+        ok(replays.call_count == 1 and len(new) == len(alarms) == 3,
+           "pre-ejection stale checks share one ledger read and preserve all new-red alarms")
+
+
 def t_tip_check_fallback_single_check_keeps_deadline():
     """A fitted singleton keeps its deadline; only a forced first-in-run attempt runs past it."""
     fresh_root()
@@ -3391,7 +3438,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
+             t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

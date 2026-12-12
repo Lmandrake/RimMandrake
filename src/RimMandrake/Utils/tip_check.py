@@ -106,7 +106,7 @@ class TicketNotFiled(RuntimeError):
     """The fix ticket of a red check could not be filed; the next run files it again."""
 
 
-def ticket(top, test, text, say=print, tip=None):
+def ticket(top, test, text, say=print, tip=None, record=None, close_checked=False):
     """The one fix ticket of a red check, a fixed name per check: spawn it, or note the red on it when it exists
     (a closed one is reopened first, unless `tip` strictly predates its closing fix commit). The alarm of a NEW red
     calls it, and so does a red already red on main (tip_check_red_on_main_files_its_fix_ticket), so that no window has
@@ -125,11 +125,12 @@ def ticket(top, test, text, say=print, tip=None):
                            timeout=P.GIT_TIMEOUT_S)
         return r.returncode, r.stdout + r.stderr
     try:
-        st, csha = item_record(item)
+        st, csha = (record or item_record)(item)
         with open(os.path.join(top, "src", "RimMandrake", "Utils", "ops_watch_rules.json")) as fh:
             parent = json.load(fh)["alarm"]["parent"]
         return file_fix(run_cli, item, test, text, parent, state=lambda _iid: st, say=say,
-                        tip=tip, closed_sha=csha, is_ancestor=lambda a, b: _strict_ancestor(top, a, b))
+                        tip=tip, closed_sha=csha,
+                        is_ancestor=None if close_checked else lambda a, b: _strict_ancestor(top, a, b))
     except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
         say("tip_check: the ticket %s could not be filed: %s" % (item, e))
         raise TicketNotFiled(str(e)) from e
@@ -143,7 +144,8 @@ def alarm(top, test, why, revert, say=print, tip=None):
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
         return None
     item = fix_item(test)
-    csha, rwhy = _predates_close(top, item, tip)
+    records = _snapshot_records()
+    csha, rwhy = _predates_close(top, item, tip, record=records)
     if rwhy:
         say("tip_check: %s; proceeding with alarm" % rwhy)
     elif csha:
@@ -158,7 +160,7 @@ def alarm(top, test, why, revert, say=print, tip=None):
     except (OSError, RuntimeError, ValueError) as e:
         return "could not record the tip check incident for %s: %s" % (test, e)
     try:
-        ticket(top, test, text, say=say, tip=tip)
+        ticket(top, test, text, say=say, tip=tip, record=records, close_checked=not rwhy)
     except TicketNotFiled:
         pass        # said by ticket(); the incident is recorded, and the check stays alarmed for the next run
     return None
@@ -167,12 +169,25 @@ def alarm(top, test, why, revert, say=print, tip=None):
 REOPEN_STATES = ("done", "built", "validated")     # a closed fix: a red on it again reopens it (overmeasure's rule)
 
 
+def _snapshot_records():
+    """A lazy ledger reader for one observation, with no intervening ledger writes; never cached across passes."""
+    items = None
+
+    def record(iid):
+        nonlocal items
+        sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
+        import model
+        if items is None:
+            items = model.replay(model.read()).items
+        it = items.get(iid)
+        return (getattr(it, "state", None), model.current_sha(it)) if it else (None, None)
+
+    return record
+
+
 def item_record(iid):
-    """-> (state, fix_sha) of an item in the ledger, or (None, None) when not filed."""
-    sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
-    import model
-    it = model.replay(model.read()).items.get(iid)
-    return (getattr(it, "state", None), model.current_sha(it)) if it else (None, None)
+    """-> (state, fix_sha) of an item in a fresh ledger observation, or (None, None) when not filed."""
+    return _snapshot_records()(iid)
 
 
 def item_state(iid):
@@ -374,13 +389,14 @@ def _rescue_held(top, root, state, newest, say, rescue_fn, tip=None):
     alarmed, on_main = state.get("alarmed") or {}, state.get("reds_on_main") or {}
     check_stale = bool(tip and not os.environ.get("RM_UNDER_SELFTEST")
                        and P.holds_the_door(top) and P.kept_root(top) is not None)
+    records = _snapshot_records()
     for t in list(held):
         if (pointer == newest or t not in alarmed or t in on_main
                 or (tip and ((state.get("ejected") or {}).get(t) or {}).get("tip") == tip)):
             held.pop(t)
             continue
         if check_stale:
-            csha, rwhy = _predates_close(top, fix_item(t), tip)
+            csha, rwhy = _predates_close(top, fix_item(t), tip, record=records)
             if rwhy:
                 say("tip_check: %s; proceeding with rescue" % rwhy)
             elif csha:
@@ -670,10 +686,11 @@ def _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say
             continue
         new.append(t)
     stale = set()
+    records = _snapshot_records()
     if (tip and not os.environ.get("RM_UNDER_SELFTEST")
             and P.holds_the_door(top) and P.kept_root(top) is not None):
         for t in new:
-            csha, rwhy = _predates_close(top, fix_item(t), tip)
+            csha, rwhy = _predates_close(top, fix_item(t), tip, record=records)
             if rwhy:
                 say("tip_check: %s; proceeding with settlement" % rwhy)
             elif csha:
