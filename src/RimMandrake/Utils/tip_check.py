@@ -465,7 +465,7 @@ def _diff(tree, a, b):
     return None if d.returncode else sorted(x for x in d.stdout.split("\0") if x)
 
 
-def _fallback(top, root, state, reading, deadline, known, say, first_in_run):
+def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec=None):
     """Verify the target of state['fallback'] (the parent of the earliest break) and move the pointer there when every
     check it owes reads green or red on main. A new red at the target steps the target back to the commit before its
     break. -> True when the pointer moved."""
@@ -498,7 +498,8 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run):
             carried -= set(alarmed) | set(fb["reds"]) | set(on_main)
             done = set(fb.get("done", ()))
             todo = [t for t in rows if t not in carried and t not in done and os.path.exists(os.path.join(tree, t))]
-            rec = TB.record(top, root)
+            if rec is None:
+                rec = TB.record(top, root)
             typical = rec.typical_s()
             kept, left = (TB.fit(todo, rec, room, workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
                           if todo else ([], []))
@@ -945,6 +946,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         known |= set(P.refresh_reds())
     except P.Refuse:
         pass        # the refresh's reds could not be read: only the tip check's own count as red on main
+    rec = TB.record(top, root) if pointer != tip else None
     fb = state.get("fallback")
     if fb and fb.get("base") != pointer:
         state.pop("fallback", None)         # the pointer moved past it: a new search may follow
@@ -955,7 +957,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     elif fb and fb.get("target") and pointer != tip:
         # tip_check_moves_the_pointer_to_the_commit_before_a_break: a target that waited runs first
         try:
-            if _fallback(top, root, state, reading, deadline, known, say, first_in_run=True):
+            if _fallback(top, root, state, reading, deadline, known, say, first_in_run=True, rec=rec):
                 pointer = VP.sha(root)
         except (P.Refuse, OSError) as e:
             reading.setdefault("fallback", {})["why"] = "the target could not be checked out: %s" % e
@@ -1022,7 +1024,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         if TB.setting(root)[0]:
             keep = (always | prev_new_reds | set(state.get("deadline_cut") or ()) | set(fresh)
                     | set(state.get("new_reds") or ()))
-            kept, _why, to_nightly = TB.landing_selection(rows, TB.record(top, root), changed, keep)
+            kept, _why, to_nightly = TB.landing_selection(rows, rec, changed, keep)
             if to_nightly:
                 rows = {t: rows[t] for t in kept}
                 reading["to_nightly"] = sorted(to_nightly)
@@ -1052,7 +1054,6 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         % (len(carried), prev_tip[:12], prev_tip[:12], tip[:12]))
         reading["selected"] = len(rows)
         todo = [t for t in rows if t not in done]
-        rec = TB.record(top, root)
         typical = rec.typical_s()
         first = [t for t in todo if t in set(changed or ())]
         retry = set(state.get("deadline_cut", ())) & set(todo)
@@ -1202,7 +1203,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     if new_rows and len(new_rows) == len(held):
         try:
             if _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say, found=breaks):
-                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False)
+                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False, rec=rec)
         except (P.Refuse, OSError) as e:
             reading.setdefault("fallback", {})["why"] = "the break could not be searched: %s" % e
 

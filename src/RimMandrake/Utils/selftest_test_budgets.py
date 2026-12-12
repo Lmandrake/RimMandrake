@@ -1704,6 +1704,41 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_reads_timing_record_once():
+    """One unchanged timing snapshot serves selection, scheduling and every fallback target of a pass."""
+    fresh_root()
+    _, clone = tip_fixture()
+    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    tip = land(clone, "green", "timing record read count")
+    with mock.patch.object(TB, "setting", return_value=(True, "fixture")), \
+            mock.patch.object(TB, "record", wraps=TB.record) as reads:
+        reading, _ = run_tip(clone, [])
+    print("MEASURE timing snapshots for one green pass: %d" % reads.call_count)
+    ok(reads.call_count == 1 and reading["moved"] and VP.sha(ROOT) == tip,
+       "one green pass reads timing history once and still advances: %d" % reads.call_count)
+
+    trees = {rev: tempfile.mkdtemp(dir=TMP) for rev in ("one", "two")}
+    for tree in trees.values():
+        write(os.path.join(tree, "check_a.py"), "print('ok')")
+    rows = {"check_a.py": ("tree check", {"test": "check_a.py"})}
+    rec = rec_of({"check_a.py": (1, 1, 1.0)})
+    state = {"fallback": {"base": "base", "target": "one", "reds": ["check_a.py"]}}
+
+    def run(tree, checks, *a, **k):
+        return ({"check_a.py": "FAIL one"} if tree == trees["one"] else {}), set(), []
+
+    with mock.patch.object(P, "full_head_tree", side_effect=lambda top, rev, **k: contextlib.nullcontext(trees[rev])), \
+            mock.patch.object(TC, "_selected", return_value=(rows, {"checks": [rows["check_a.py"][1]]}, None)), \
+            mock.patch.object(TC, "_diff", return_value=[]), mock.patch.object(TC, "_suspects", return_value=["break"]), \
+            mock.patch.object(TC, "_find_break", return_value="break"), \
+            mock.patch.object(TC, "_parent", return_value=("two", None)), \
+            mock.patch.object(TC, "_run", side_effect=run), mock.patch.object(TB, "record", return_value=rec) as reads:
+        moved = TC._fallback(clone, ROOT, state, {}, time.monotonic() + 100, set(), print, False)
+    print("MEASURE timing snapshots for two fallback targets: %d" % reads.call_count)
+    ok(reads.call_count == 1 and moved and VP.sha(ROOT) == "two",
+       "stepping a red target back reuses its record and moves to the green target: %d" % reads.call_count)
+
+
 def t_tip_check_ejected_red_starts_no_rescue():
     """An earlier hold's alarm must not launch a rescue after the red was ejected on this tip."""
     t = "check_a.py"
@@ -3281,6 +3316,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
+             t_tip_check_reads_timing_record_once,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

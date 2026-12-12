@@ -1,0 +1,14 @@
+{
+  "findings": {
+    "stale-tip-red-still-ejects": {
+      "verdict": "fixed",
+      "sha": "7aa7c17020687f0d0cfa159c6e433eec8243e0a0",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_does_not_reopen_for_stale_tip",
+      "evidence": "Red: stale tip attempted ejection once and retained an alarm. Green: no ejection, alarm, reopen or rescue; at/after closing commit still signals and reopens."
+    },
+    "unbounded-tip-record-jsonl": {
+      "verdict": "not_worth_it",
+      "why": "Measured 2026-12-12: /home/mandrake/rm/tip-check/record.jsonl has 9926854 bytes and 1399 lines; read-only byte/line scan 0.003 s (not JSON parse time). Fixture _append_record: 100 empty records = 11200 bytes; 200 = 22400 bytes; TB.read_tip adds zero runs for them. needs test_budget.py: shared retention/summary preserving lifetime catch scores, ever-red membership and exact timing medians for door, tip and nightly readers. A local trim would change required answers. No new retention policy or cross-program changes authorized by this brief. Live daily growth and full parsing cost untested."
+    }
+  }
+}
