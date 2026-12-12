@@ -52,10 +52,13 @@ def main():
     check(stripped == ["Soil"] * 4, "a Soil paint WITH clearOverlays=True reads Soil", stripped)
 
     # 2. the mock's model matches the companion tool: under clearOverlays it removes ANY foundation, not only Substructure
-    src = open(TOOL_CS, encoding="utf-8").read()
-    m = re.search(r"if \(clearOverlays[^\n]*\n\s*\{(.*?)\n\s*\}", src, re.S)
+    with open(TOOL_CS, encoding="utf-8") as tool:
+        src = tool.read()
+    batch = re.search(r"^        public static async Task<object> SetTerrainBatch\(.*?^        \}", src, re.M | re.S)
+    m = re.search(r"if \(clearOverlays[^\n]*\n\s*\{(.*?)\n\s*\}", batch.group() if batch else "", re.S)
     body = m.group(1) if m else ""
-    check("grid.FoundationAt(cell) != null" in body and "grid.RemoveFoundation(cell" in body,
+    check(re.match(r"\s*if\s*\(grid\.FoundationAt\(cell\)\s*!=\s*null\)\s*"
+                   r"grid\.RemoveFoundation\(cell,\s*false\);", body),
           "JawaBenchTerrainTools.SetTerrainBatch strips any foundation under clearOverlays", body[:200])
 
     # 3. the site survives it: L4_site_ready PASS, no abort
