@@ -2703,7 +2703,7 @@ def close_concept(name, rs, cfg, run, res, tok, now, act, obs):
             ok, errs = DS.close_run(run["concept"], run["unit"], repo=DS.REPO,
                                    runner="codex", usage=codex_usage(run, res),
                                    transport_error=(res.get("result") or "no Codex transport result")
-                                   if res.get("is_error") or not res or run.get("state") == "failed" else None)
+                                   if run.get("by") != "judge_look" and (res.get("is_error") or not res or run.get("state") == "failed") else None)
         else:
             ok, errs = (obs.get("stage_close") or stage_close)(run["concept"], run["unit"], tok)
     except Exception as e:  # noqa: BLE001 - said, and owed: the next tick closes it again

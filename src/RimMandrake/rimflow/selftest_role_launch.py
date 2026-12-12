@@ -562,7 +562,31 @@ def test_non_concept_resume_counts_own_tokens():
           "a zero-usage account failure charges zero and retains the earlier session total")
 
 
-TESTS = (test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_codex_judge_look_has_no_transport_failure():
+    from unittest.mock import patch
+    import designer_stage as DS
+    closes, marked, landed = [], [], []
+    run = {"unit": "u", "concept": "/concept", "runner": "codex", "by": "judge_look", "state": "done"}
+    obs = {"stage_judge_look": lambda *a: marked.append(a) or True,
+           "stage_land": lambda *a: landed.append(a)}
+    def close(*a, **kw):
+        closes.append(kw)
+        return False, ["no result.json"]
+    with patch.object(DS, "close_run", close):
+        RL.close_concept("Designer", {}, {}, run, {}, 0, 1793200000, lambda **kw: None, obs)
+    check(len(closes) == 1 and closes[0]["transport_error"] is None,
+          "a Codex judge look never reports a transport failure for a model that never started")
+    check(len(marked) == len(landed) == 1 and "close_owed" not in run,
+          "a judge look still marks and lands its no-result rejection")
+    closes.clear()
+    with patch.object(DS, "close_run", close), patch.object(RL, "void_cause", return_value=None), \
+            patch.object(RL, "route_rejection"):
+        RL.close_concept("Designer", {}, {}, dict(run, by="result", state="failed"),
+                         {"is_error": True, "result": "transport broke"}, 0, 1793200000, lambda **kw: None, obs)
+    check(closes[0]["transport_error"] == "transport broke", "real Codex transport errors still reach close_run")
+
+
+TESTS = (test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
