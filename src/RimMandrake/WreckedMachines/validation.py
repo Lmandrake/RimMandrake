@@ -649,6 +649,19 @@ def _items(t, defname, x, z, count):
     t.bridge_call("jawa/spawn_batch", ops=";".join(ops))
 
 
+def _home_cells_near(t, at, reach=12):
+    """The cells 4 to `reach` cells from `at` toward the map's centre from which a pawn reaches the map's edge (outside
+    every walled bay), nearest first."""
+    info = t.bridge_call("jawa/map_info") or {}
+    cx, cz = int(info.get("sizeX") or 0) // 2, int(info.get("sizeZ") or 0) // 2
+    sx = 1 if cx > at[0] else -1
+    sz = 1 if cz > at[1] else -1
+    cells = [(at[0] + sx * d, at[1] + sz * d) for d in range(4, reach + 1)]
+    r = t.bridge_call("jawa/reach_edge", cells=";".join("%d,%d" % c for c in cells)) or {}
+    return [(row["x"], row["z"]) for row in r.get("cells") or []
+            if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}]
+
+
 def _loaded_maps(reply):
     """The loaded maps of a `jawa/set_current_map mapId=-1` listing: the refusal carries them under `details` (read live,
     2026-12-11: {'success': False, 'message': 'No loaded map has uniqueID -1.', 'details': {'loadedMaps': [...]}})."""
@@ -743,8 +756,21 @@ def _shelf(sizes, width, margin=1):
 
 
 def _job(t, pid):
-    g = t.bridge_call("jawa/pawn_get", pawn=pid) or {}
-    return str(g.get("job") or g.get("curJob") or g)
+    """The pawn's current job's def, "" for no job, or "unread: ..." (jawa/cond_eval pawn.job f=def). jawa/pawn_get
+    carries no job: read through it, every job list of these scenes held the snapshot's first characters (rehearsal
+    2026-12-12)."""
+    r = t.bridge_call("jawa/cond_eval", tree=json.dumps({"cmp": [{"p": "pawn.job", "pawn": str(pid), "f": "def"}, "==", ""]})) or {}
+    values = r.get("values") or []
+    if values and isinstance(values[0], dict) and "pv" in values[0]:
+        return str(values[0].get("pv") or "")
+    return "unread: %s" % str(r)[:80]
+
+
+def _pawn_cell(t, pid):
+    """(x, z) of the pawn when it stands on the current map, else None (jawa/list_pawns lists the current map's pawns)."""
+    rows = (t.bridge_call("jawa/list_pawns", limit=10000) or {}).get("pawns") or []
+    row = next((r for r in rows if isinstance(r, dict) and r.get("id") == pid), None)
+    return (row["x"], row["z"]) if row and row.get("x") is not None else None
 
 
 def _count(t, defname, rect=None):
@@ -3089,17 +3115,28 @@ def scene_caravan_wreck_home(t):
                 if not any(m_.get("tile") == st["home_tile"] for m_ in loaded):
                     continue
                 _go_to_tile(t, st["home_tile"])
-                # the carried wreck is home once the engine accepts its install blueprint here (it is held on this map)
-                placed = t.bridge_call("jawa/install_blueprint", thing=st["mini"], x=x + 13, z=z) or {}
-                if placed.get("success"):
-                    arrived = True
-                    break
+                # The crew is home once a colonist of it stands on this map. The home cell is beside the crew, where it
+                # entered: the range's bays are walled shut, and an install blueprint in this run's bay stood 48 h
+                # with the wreck at the map's edge (rehearsal 2026-12-12).
+                at = _pawn_cell(t, st["crew"][0])
+                if at is None:
+                    continue
+                for home_cell in _home_cells_near(t, at):
+                    placed = t.bridge_call("jawa/install_blueprint", thing=st["mini"], x=home_cell[0], z=home_cell[1]) or {}
+                    if placed.get("success"):
+                        arrived = True
+                        break
+                if not arrived:
+                    raise ExpectationFailed("UNMEASURED: no cell beside the crew at %s took the install blueprint: %s"
+                                            % (at, str(placed)[:200]))
+                break
             if not arrived:
                 raise ExpectationFailed("the caravan did not arrive home with the wreck: %s" % str(placed)[:160])
             stood, seen = [], []
-            for _ in range(INSTALL_WAIT_STEPS):            # the crew walks in from the map's edge, unloads and installs
+            for _ in range(INSTALL_WAIT_STEPS):            # the crew unloads the pack animal and installs
                 t.bridge_call("jawa/safe_advance", ticks=2500)
-                stood = (t.bridge_call("jawa/list_things", rect="%d,%d,6,6" % (x + 11, z - 2), limit=10) or {}).get("things") or []
+                stood = (t.bridge_call("jawa/list_things", rect="%d,%d,6,6" % (home_cell[0] - 2, home_cell[1] - 2),
+                                       limit=10) or {}).get("things") or []
                 if any(_level(t, r_["id"]) == "Wrecked" for r_ in stood):
                     break
                 seen.append(tuple(_job(t, p_)[:40] for p_ in st["crew"]))
