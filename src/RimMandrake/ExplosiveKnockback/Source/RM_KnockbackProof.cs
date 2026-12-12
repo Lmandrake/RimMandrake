@@ -2271,7 +2271,10 @@ namespace RimMandrake.ExplosiveKnockback
                                         sp.pather?.StopDead();
                                     }
                                 }
-                                if (dd >= 55 && dd < 60 && sleeper.Spawned && !sleeper.InBed() && !bed.Destroyed)   // it got up once in 3 runs (visit 1)
+                                // it got up once in 3 runs (visit 1); on 0.3.0's tier Ignition's RM_IgnitionStepAwayFromFire gets it up at
+                                // +61, when the blast's fire starts and before the wave reaches its cell at +63 (Steve2, 2026-12-11), so the
+                                // bed is re-pinned on every tick of the wave's spread, as the carry is
+                                if (dd >= 55 && dd <= 64 && sleeper.Spawned && !sleeper.InBed() && !bed.Destroyed)
                                 {
                                     sleeper.jobs.StartJob(JobMaker.MakeJob(JobDefOf.LayDown, bed), JobCondition.InterruptForced);
                                 }
