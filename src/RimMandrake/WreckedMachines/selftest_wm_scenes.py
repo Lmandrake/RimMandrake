@@ -11,6 +11,9 @@ Item RIMMANDRAKE_SCRIPT_WRECKED_MACHINES_SCENES_EVERY_REPAIR_A_FOIL. Its criteri
   no_crash     on a fake game whose proof type answers, no component ends in a Python error (a harness bug, not a verdict)
   no_stall     on a fake game whose world never changes (no machine is taken apart, no repair delivers), a component that waits
                for such a change reads UNMEASURED, never PASS (a wait that ran out is "could not look", not "found none")
+  upright      a def that is not rotatable (the emanators) is staged and installed facing north, its default placing
+               rotation, as the game places it; a rotatable def keeps the facing the scene asks. Staged facing south, a Graphic_Single picture draws
+               turned 180 degrees (Graphic.AngleFromRot): the upside-down psychic emanator of his early look, 2026-11-30
 Each check is shown red on a planted fault (--plants, default on). No game, no bridge.
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_scenes.py [--no-plants]"""
 import ast
@@ -306,6 +309,7 @@ PLANTS = [
     ("                if standing:       # a wait that ran out", "                if False:       # a wait that ran out", "no_stall"),
     ("                else:              # a cancel at the wrong stage", "                if False:              # a cancel at the wrong stage",
      "no_stall"),
+    ('    return "north" if value is False or str(value).lower() == "false" else rot\n', '    return rot\n', "upright"),
 ]
 
 
@@ -329,9 +333,78 @@ def project_visibility(mod):
         return ["project_visibility: visible projects on %s, off %s, want two then none with both defs still loaded" % (on, off)]
     return []
 
+# The defs the fake game calls not rotatable: the emanator of every grade (RM_WM_EmanatorBase sets rotatable false, as the
+# base game's PsychicEmanator does). The power cells are rotatable (Graphic_Multi, size 1x2) and keep the asked facing. The
+# carry scene stages only rotatable wrecks, so its install path is exercised with the Wrecked cell called fixed (CARRY_FIXED).
+FIXED_FACING = {"PsychicEmanator"} | {"RM_emanator_%s" % g for g in "WKR"}
+CARRY_FIXED = {"RM_powercell_W"}
+
+
+class FacingSession(FakeSession):
+    """A game that answers `rotatable` for each def: false for the defs in `fixed`, true for every other def."""
+
+    def __init__(self, proof, fixed):
+        FakeSession.__init__(self, proof)
+        self.fixed = fixed
+
+    def call(self, tool, **kw):
+        if tool == "jawa/get_defs" and "rotatable" in str(kw.get("fields")):
+            self.calls.append((tool, kw))
+            d = str(kw.get("defs", "")).split("/")[-1]
+            return {"success": True, "defs": [{"defName": d, "fields": {"rotatable": d not in self.fixed}}]}
+        return FakeSession.call(self, tool, **kw)
+
+
+def upright(mod):
+    """Every build_batch op and install_blueprint call of the cell, emanator and carry scenes faces north for a def that is
+    not rotatable, and keeps the asked facing (south) for one that is."""
+    from suite import TestContext
+    bad, seen = [], {"fixed": 0, "turning": 0, "install": 0}
+    mod.START_MARK = lambda t, sid: None
+    chains = dict(mod.suite.chains)
+    for chain, fixed in (("scene_cell_and_emanator", FIXED_FACING), ("scene_carry_wreck_home", CARRY_FIXED)):
+        s = FacingSession(True, fixed)
+        t = TestContext(s)
+        t.feed = False
+        t.wait_ticks = lambda n, **kw: None
+        t.screenshot = lambda *a, **kw: None
+        t.mark_log = lambda: None
+        try:
+            chains[chain](t)
+        except Exception as e:
+            bad.append("upright: %s threw outside its components: %s: %s" % (chain, type(e).__name__, e))
+            continue
+        for tool, kw in s.calls:
+            if tool != "jawa/build_batch":
+                continue
+            for op in str(kw.get("ops", "")).split(";"):
+                d, _, rest = op.partition(":")
+                bits = rest.split(",")
+                if len(bits) < 3:
+                    continue                    # walls, conduits, lamps: no facing asked
+                face = bits[2].strip().lower()
+                if d in fixed:
+                    seen["fixed"] += 1
+                    if face not in ("north", "n", "0"):
+                        bad.append("upright: %s staged %s facing %s (not rotatable: north, or it draws upside down)"
+                                   % (chain, d, face))
+                else:
+                    seen["turning"] += 1
+                    if face != "south":
+                        bad.append("upright: %s staged rotatable %s facing %s, not the asked south" % (chain, d, face))
+        installs = [str(kw.get("rot")).lower() for tool, kw in s.calls if tool == "jawa/install_blueprint"]
+        if chain == "scene_carry_wreck_home":
+            seen["install"] = len(installs)
+            if installs != ["south", "north"]:      # the wrecked smelter turns; the cell, called fixed here, does not
+                bad.append("upright: %s installed the smelter and the cell facing %s, want ['south', 'north']" % (chain, installs))
+    if not seen["fixed"] or not seen["turning"] or seen["install"] != 2:
+        bad.append("upright: the scenes staged %d fixed-facing ops, %d turning ops and %d installs (want each > 0, installs 2): "
+                   "the check saw nothing to judge" % (seen["fixed"], seen["turning"], seen["install"]))
+    return bad
+
 
 def checks(mod):
-    return structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod) + project_visibility(mod)
+    return structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod) + project_visibility(mod) + upright(mod)
 
 
 def main(argv):

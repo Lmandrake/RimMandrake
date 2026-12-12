@@ -552,6 +552,18 @@ def _set_switch(t, field, on):
         raise ExpectationFailed("could not set %s=%s and apply: %s" % (field, on, str(r)[:200]))
 
 
+def _facing(t, defname, rot):
+    """The facing a scene stages DEFNAME at. A def that is not rotatable stands facing north, its default placing rotation
+    (BuildableDef.defaultPlacingRot; no def these scenes stage sets another), as the game itself places one (PrefabUtility,
+    TileMutatorWorker_AncientStructure, RM_WreckPlacer) and as no player can turn one. Staged facing south, a Graphic_Single
+    picture draws turned 180 degrees (Graphic.AngleFromRot adds rot.AsAngle while drawRotated is true): the psychic emanator
+    he saw upside down in his early look of 2026-11-30. A def whose `rotatable` cannot be read keeps the asked facing."""
+    r = t.bridge_call("jawa/get_defs", defs="ThingDef/" + defname, fields="rotatable", limit=2)
+    rows = ((r or {}).get("defs") or []) if isinstance(r, dict) else []
+    value = (rows[0].get("fields") or {}).get("rotatable") if rows else None
+    return "north" if value is False or str(value).lower() == "false" else rot
+
+
 def _build(t, defname, x, z, rot="south", faction="player"):
     """Place one finished building (scene staging, before START_MARK) and return its id, read back from the map. The ground
     of the 7 x 7 cells around it is left as it was: build_batch clears natural rock that stands in the way, and the game then
@@ -559,7 +571,7 @@ def _build(t, defname, x, z, rot="south", faction="player"):
     2026-11-27: a wreck stood on Limestone_RoughHewn and its repair order was rightly unavailable)."""
     rect = "%d,%d,7,7" % (x - 3, z - 3)
     ground = (t.bridge_call("jawa/get_terrain_batch", rects=rect) or {}).get("ops") if _live(t) else None
-    r = t.bridge_call("jawa/build_batch", ops="%s:%d,%d,%s" % (defname, x, z, rot), faction=faction)
+    r = t.bridge_call("jawa/build_batch", ops="%s:%d,%d,%s" % (defname, x, z, _facing(t, defname, rot)), faction=faction)
     if not t._guard():
         return None
     rows = (t.bridge_call("jawa/list_things", defName=defname, rect=rect) or {}).get("things") or []
@@ -1075,8 +1087,9 @@ def scene_carry_wreck_home(t):
     with t.component("start_carry_wreck_home"):
         if _live(t):
             ms = st["ms"] = _start(t, "sc_carry_wreck_home")
-            st["w"] = [_build(t, _line(t, ms, "smelter")["wrecked"], x - 6, z, faction="none"),
-                       _build(t, _line(t, ms, "powercell")["wrecked"], x - 1, z, faction="none")]
+            st["wd"] = [_line(t, ms, "smelter")["wrecked"], _line(t, ms, "powercell")["wrecked"]]
+            st["w"] = [_build(t, st["wd"][0], x - 6, z, faction="none"),
+                       _build(t, st["wd"][1], x - 1, z, faction="none")]
             st["wall"] = _build(t, WALL, x + 3, z)
             _floor(t, PLAIN_FLOOR, x + 14, z - 3, 8, 7)
             st["pid"] = _colonist(t, x, z - 4)
@@ -1099,7 +1112,8 @@ def scene_carry_wreck_home(t):
                         break
                 if not carried:
                     raise ExpectationFailed("wreck %s was not uninstalled into a carried form (jobs seen %s)" % (wid, sorted(seen)))
-                r = t.bridge_call("jawa/install_blueprint", thing=carried["id"], x=x + 15 + 4 * i, z=z, rot="south")
+                r = t.bridge_call("jawa/install_blueprint", thing=carried["id"], x=x + 15 + 4 * i, z=z,
+                                  rot=_facing(t, st["wd"][i], "south"))
                 if not (r or {}).get("success"):
                     raise ExpectationFailed("install blueprint refused for %s: %s" % (carried["id"], str(r)[:200]))
                 _wait_days(t, 0.5)

@@ -1,0 +1,3 @@
+A bridge stager (jawa/build_batch, jawa/install_blueprint) spawns a def that is not rotatable at whatever facing it is given, and a Graphic_Single picture of such a def draws turned by rot.AsAngle (GraphicData.drawRotated defaults true; Graphic.AngleFromRot), so a non-rotatable building staged facing south shows upside down to whoever looks at the save or capture, though no player can ever place it so. Stage a non-rotatable def facing north (its defaultPlacingRot), as the game's own placers do (PrefabUtility, TileMutatorWorker_AncientStructure). Seen: the psychic emanator in the Wrecked Machines early look of 2026-11-30; fix validation.py:_facing.
+item: RIMMANDRAKE_FIX_WRECKEDMACHINES_OPEN_BEFORE_VISIT_ONE_RUN_TWO
+home: skills/rimworld-live-review
