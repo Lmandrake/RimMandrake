@@ -696,6 +696,7 @@ namespace RimMandrake.FlowWorks.Sheet
 		public void EnginePulse()
 		{
 			FilmPass(); // first: a dry map beside a filled canal gets its film too
+			StepRainCollection(RimMandrakeFlowWorksSettings.PulseIntervalTicks);
 			if (state == null)
 			{
 				return;
@@ -896,8 +897,6 @@ namespace RimMandrake.FlowWorks.Sheet
 					RM_PourSpreadMath.StepPourSpread(state, world, prm, (byte)(fi + 1), fd.ticksPerTile, pt, filmCause);
 				}
 			}
-			// rain_fills_open_moat_and_tank (0.2.0): heavy rain and black rain fill open unroofed tanks (and cuts to last space)
-			StepRainCollection(RimMandrakeFlowWorksSettings.PulseIntervalTicks);
 		}
 
 		private readonly Dictionary<int, double> tankRainRemainder = new Dictionary<int, double>();
@@ -1453,7 +1452,9 @@ namespace RimMandrake.FlowWorks.Sheet
 			string what = (s.FluidOf(s.state.Fluid[idx])?.label ?? "liquid").ToLowerInvariant();
 			// canal_film_crops_drink: one read gives the wetness, its source and the plant draw
 			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
-			string line = RM_FilmMath.Inspect(RM_FilmMath.Read(s.state, s.world, s.prm, idx, s.filmCause), what, pulsesPerDay);
+			RM_FilmMath.CellRead wetness = RM_FilmMath.Read(s.state, idx, s.filmCause, s.TierAt(c), s.RetentionDl, s.SoaksAt(c),
+				s.world?.DrinkFluid ?? 0, s.world?.DrinkMilliDl[idx] ?? 0);
+			string line = RM_FilmMath.Inspect(wetness, what, pulsesPerDay);
 			if (line == null)
 			{
 				return null;

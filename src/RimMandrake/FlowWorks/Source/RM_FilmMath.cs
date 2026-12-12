@@ -209,16 +209,20 @@ namespace RimMandrake.FlowWorks
 			public int DrinkMilliDl; // 0 when the plant cannot drink here (no plant, another liquid, ice, dry)
 		}
 
-		public static CellRead Read(State s, World w, Params p, int cell, Cause[] cause)
+		public static CellRead Read(State s, World w, Params p, int cell, Cause[] cause) =>
+			Read(s, cell, cause, s.Tiers[cell], p.RetentionDl, w.SoakMilliDl[cell] > 0, w.DrinkFluid, w.DrinkMilliDl[cell]);
+
+		public static CellRead Read(State s, int cell, Cause[] cause, Tier tier, int retentionDl, bool soaks,
+			byte drinkFluid, int drinkMilliDl)
 		{
-			var r = new CellRead { Dl = s.Dl[cell], Fluid = s.Fluid[cell], Tier = s.Tiers[cell] };
-			r.Look = LookOf(r.Tier, r.Dl, p.RetentionDl);
-			r.Paint = PaintOf(r.Tier, r.Dl, p.RetentionDl, w.SoakMilliDl[cell] > 0);
+			var r = new CellRead { Dl = s.Dl[cell], Fluid = s.Fluid[cell], Tier = tier };
+			r.Look = LookOf(r.Tier, r.Dl, retentionDl);
+			r.Paint = PaintOf(r.Tier, r.Dl, retentionDl, soaks);
 			r.Cause = r.Dl > 0 && cause != null ? cause[cell] : Cause.None;
 			if (r.Cause != Cause.None && s.Dried.Exists(d => d.cell == cell)) r.Cause = Cause.None; // dried since the last pulse: not the canal's water now
 			if (r.Dl > 0 && r.Cause == Cause.None) r.Cause = Cause.Spill;
-			bool drinks = r.Dl > 0 && w.DrinkFluid != 0 && r.Fluid == w.DrinkFluid && r.Tier != Tier.Ice;
-			r.DrinkMilliDl = drinks ? w.DrinkMilliDl[cell] : 0;
+			bool drinks = r.Dl > 0 && drinkFluid != 0 && r.Fluid == drinkFluid && r.Tier != Tier.Ice;
+			r.DrinkMilliDl = drinks ? drinkMilliDl : 0;
 			return r;
 		}
 
@@ -256,10 +260,16 @@ namespace RimMandrake.FlowWorks
 		public static byte[] CauseSave(State s, Cause[] cause)
 		{
 			if (cause == null) return null;
+			HashSet<int> dried = null;
+			if (s.Dried.Count > 0)
+			{
+				dried = new HashSet<int>();
+				foreach (var (cell, _) in s.Dried) dried.Add(cell);
+			}
 			var keep = new List<int>();
 			int n = Math.Min(cause.Length, s.Dl.Length);
 			for (int c = 0; c < n; c++)
-				if (cause[c] != Cause.None && s.Dl[c] > 0) keep.Add(c);
+				if (cause[c] != Cause.None && s.Dl[c] > 0 && !(dried?.Contains(c) ?? false)) keep.Add(c);
 			if (keep.Count == 0) return null;
 			using (var ms = new System.IO.MemoryStream())
 			using (var bw = new System.IO.BinaryWriter(ms))

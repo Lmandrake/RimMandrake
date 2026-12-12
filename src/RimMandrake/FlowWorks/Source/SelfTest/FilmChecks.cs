@@ -159,7 +159,42 @@ namespace RimMandrake.FlowWorks.SelfTest
 				RiverSwitchFlipChecks.Has(comp, @"int RetentionDl => RetentionFromSettings\(\);", "the drawer's held moisture is the setting, not the pulse's parameters");
 				RiverSwitchFlipChecks.Has(comp, @"prm\.RetentionDl = RetentionFromSettings\(\);", "the kernel holds the same moisture");
 				RiverSwitchFlipChecks.Has(comp, @"float soakCm = SoakCmAt\(c\);", "the kernel soaks by the same ground read");
-				Say("wiring pins held", 0, 0, 4);
+				string draw = RiverSwitchFlipChecks.Src(Path.Combine("Sheet", "SectionLayer_RMSheetWater.cs"));
+				RiverSwitchFlipChecks.Has(draw,
+					@"RM_FilmMath\.PaintOf\(tier, s\.DlAt\(c\), s\.RetentionDl, s\.SoaksAt\(c\)\)",
+					"the drawer uses the terrain and settings even before the first pulse");
+				Say("wiring pins held", 0, 0, 5);
+			});
+
+			Case("Film_inspect_works_before_the_first_pulse", () =>
+			{
+				string comp = RiverSwitchFlipChecks.Src(Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+				RiverSwitchFlipChecks.Has(comp,
+					@"RM_FilmMath\.Read\(s\.state, idx, s\.filmCause, s\.TierAt\(c\), s\.RetentionDl, s\.SoaksAt\(c\), s\.world\?\.DrinkFluid \?\? 0, s\.world\?\.DrinkMilliDl\[idx\] \?\? 0\)",
+					"paused inspect uses the drawer's inputs and tolerates an uninitialized pulse world");
+			});
+
+			Case("Film_tank_rain_runs_without_a_film", () =>
+			{
+				string comp = RiverSwitchFlipChecks.Src(Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+				RiverSwitchFlipChecks.Has(comp,
+					@"void EnginePulse\(\) \{ FilmPass\(\);(?: //[^;{}]*)? StepRainCollection\(RimMandrakeFlowWorksSettings\.PulseIntervalTicks\); if \(state == null\)",
+					"each engine pulse collects tank rain even with the film disabled or no sheet state");
+			});
+
+			Case("Film_save_forgets_a_drained_and_reflooded_cells_source", () =>
+			{
+				var f = new Field(Soil, 10000);
+				int cell = f.Idx(5, Field.Row + 1);
+				f.Step();
+				Assert(Read(f.S, f.W, f.P, cell, f.Cause).Cause == Cause.Canal, "the canal wetted the bank");
+				PurgeConnected(f.S, cell, f.S.Dl[cell]);
+				Assert(f.S.Dl[cell] == 0, "the bank dried");
+				ResolveSpills(f.S, f.W, f.P, new[] { new SpillOffer { LipNearestFirst = new[] { cell }, AmountDl = 300, Fluid = Water, From = Source.Flood } });
+				Assert(Read(f.S, f.W, f.P, cell, f.Cause).Cause == Cause.Spill, "the new water reads as spilled");
+				State loaded = Load(Save(f.S));
+				Cause[] causes = CauseLoad(CauseSave(f.S, f.Cause), loaded);
+				Assert(Read(loaded, f.W, f.P, cell, causes).Cause == Cause.Spill, "reloading the new spill cannot revive the canal source");
 			});
 
 			Case("Film_canal_pays_what_ground_takes", () =>
