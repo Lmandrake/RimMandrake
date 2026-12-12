@@ -1,0 +1,3 @@
+A Graffiti gallery staged with one painter shows one signature ink under every signed mark: Filth_Mark.PrintSignature inks a tag from HandChoice(painter id), so a uniform crimson band under a staged gallery is the tag, not a fault; a gallery staged with no maker shows no tag at all. When no game is free, a save's Filth_Mark records (maker, makerFaction, wallSide, pigment) are plain XML <thing> elements: read them with an XML parser under MEASURE_ALLOW_SCAN=1 (design/concepts/Graffiti/version/in_game/visit_2/read_save_signatures.py), never sed or grep the save.
+item: RIMMANDRAKE_TRACE_GRAFFITI_CRIMSON_SMEAR_UNDER_PAINTED_MARKS
+home: skills/rimworld-modding (Graffiti notes) or NONE
