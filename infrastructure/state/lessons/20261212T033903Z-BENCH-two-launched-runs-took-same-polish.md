@@ -1,0 +1,2 @@
+Two launched runs took the same polish.md lines in the same hour (this run and RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM, 20f83cdd3e, both did cli.py close --evidence, implemented ./publish and owed.take_late): the polish rule has no claim on a line, so the second run's polish publish met a conflict and its work was thrown away. Before polishing a line, git fetch and re-read the polish.md on origin/main; land polish as soon as it is done.
+item: RIMMANDRAKE_GUARD_ESTIMATED_CLOCK_TIMES_IN_LEDGER_TEXT
