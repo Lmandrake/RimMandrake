@@ -67,3 +67,5 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 - **setup_main_is_local_to_its_module.** Initialization references to a local symbol are qualified by that module: running one script’s main does not call an idle imported module’s main. `selftest_tweak.py::t_setup_main_is_local_to_its_module` plants that idle edit; the setup-helper regression retains called helpers.
 
 - **unmeasured_imports_refresh_before_proof.** Before the first proof, external helper updates enter the freshly replanned candidate; payload-parent and runner changes still refuse. After proof, the same helper edit refuses. `selftest_tweak.py::t_unmeasured_imports_refresh_before_proof` checks both phases and the payload conflict.
+
+- **offline_failure_keeps_full_output.** A failed check keeps its command, stdout and stderr in the caller’s Transient/tweak_failures directory, outside the discarded proof checkout. Its refusal names the first fault lines and the log, instead of replacing a case failure with a final batch summary. `selftest_tweak.py::t_offline_failure_keeps_full_output` reproduces that summary-masking failure and reads the retained output.

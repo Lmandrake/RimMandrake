@@ -923,7 +923,13 @@ def run_one(root, name, spec, *, red=False, output=None):
         if result.returncode != 1 or not re.search(r"AssertionError|^FAIL\b", result.stdout + result.stderr, re.M):
             raise Refused(f"{name}: the planted fault did not produce a test failure ({last})")
     elif result.returncode:
-        full(f"{name} did not pass offline (exit {result.returncode}: {last})")
+        log = ROOT / "Transient" / "tweak_failures" / (sha256(command.encode()).hexdigest()[:16] + "-" + str(time.time_ns()) + ".log")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(command + "\n\nSTDOUT\n" + result.stdout + "\nSTDERR\n" + result.stderr)
+        faults = [line for line in (result.stdout + "\n" + result.stderr).splitlines()
+                  if re.search(r"^\s*(FAIL|fail|bad|RED|[A-Za-z_.]+(?:Exception|Error)|Unhandled exception)\b|error (CS|MSB)", line)]
+        detail = "; ".join(faults[:4]) if faults else last
+        full(f"{name} did not pass offline (exit {result.returncode}: {detail}). Complete output: {log}")
     print(f"{'RED' if red else 'PASS'} {name}: {last}", flush=True)
     return {"ran": True, "result": "FAIL" if red else "PASS", "rc": result.returncode,
             "last": last, "command": command, "build": JC.test_build(str(root), spec, as_run=True),

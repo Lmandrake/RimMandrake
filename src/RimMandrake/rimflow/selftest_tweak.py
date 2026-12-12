@@ -565,6 +565,16 @@ def t_unexecuted_import_is_not_a_measured_input():
         refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
 
+def t_offline_failure_keeps_full_output():
+    from unittest.mock import patch
+    with fixture() as (root, _), patch.object(T, 'ROOT', root):
+        spec = {'file': TEST, 'command': "python3 -c \"print('FAIL actual case'); print('batch summary'); raise SystemExit(1)\""}
+        refuses(lambda: T.run_one(root, 'failure output', spec), 'did not pass offline')
+        logs = list((root / 'Transient/tweak_failures').glob('*.log'))
+        assert len(logs) == 1, 'the failed check lost its complete output'
+        assert 'FAIL actual case\nbatch summary' in logs[0].read_text()
+
+
 def t_offline_numpy_stays_read_only():
     import site
     if not (Path(site.getusersitepackages()) / 'numpy').is_dir():
@@ -1298,6 +1308,7 @@ def main():
         t_compiled_groups_share_one_build,
         t_offline_python_imports_reach_the_proof,
         t_unexecuted_import_is_not_a_measured_input,
+        t_offline_failure_keeps_full_output,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
         t_unmeasured_imports_refresh_before_proof,
