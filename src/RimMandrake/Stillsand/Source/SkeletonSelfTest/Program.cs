@@ -29,7 +29,7 @@ namespace RimMandrake.Stillsand.SkeletonSelfTest
         }
 
         // DUST_SETTLED_LETTER_1: the plume outlives the announced fire tick through the retry window; a group that never
-        // arrives turns back only AFTER the window; an arrived group never turns back; entries match by def + cell.
+        // arrives turns back only AFTER the window; an arrived group never turns back; entries match by warning ID when available.
         private static void Horizon()
         {
             int fire = 10000;
@@ -42,6 +42,13 @@ namespace RimMandrake.Stillsand.SkeletonSelfTest
             Check(!RM_HorizonMath.Matches("RaidEnemy", 3, 4, "RaidEnemy", 3, 5), "another cell does not match");
             Check(!RM_HorizonMath.Matches("RaidEnemy", 3, 4, "TraderCaravanArrival", 3, 4), "another def does not match");
             Check(!RM_HorizonMath.Matches("", 3, 4, "", 3, 4), "an untracked (older save) entry never matches");
+            bool earlierMatches = RM_HorizonMath.Matches("RaidEnemy", 3, 4, "RaidEnemy", 3, 4, "earlier", "earlier");
+            bool laterMatches = RM_HorizonMath.Matches("RaidEnemy", 3, 4, "RaidEnemy", 3, 4, "later", "earlier");
+            Check(earlierMatches && !laterMatches, "the earlier raid's arrival leaves the later raid's plume standing at the same cell");
+            Check(!RM_HorizonMath.Matches("RaidEnemy", 3, 4, "RaidEnemy", 3, 4, "later"),
+                "an unwarned queued raid cannot end an identified plume at the same cell");
+            Check(!RM_HorizonMath.Matches("RaidEnemy", 3, 4, "RaidEnemy", 3, 4, null, "later"),
+                "arrival of an identified raid cannot end a legacy plume at the same cell");
         }
     }
 }

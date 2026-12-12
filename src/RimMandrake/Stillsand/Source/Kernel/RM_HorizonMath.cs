@@ -14,8 +14,15 @@ namespace RimMandrake.Stillsand
         /// <summary>True once the retry window is over and the group never arrived.</summary>
         public static bool TurnedBack(int now, int fireTick, bool arrived) => !arrived && now > PlumeUntil(fireTick);
 
-        /// <summary>Does a TryFire(queued) result for this entry match an announced one (same def, same entry cell)?</summary>
-        public static bool Matches(string recDef, int recX, int recZ, string def, int x, int z) =>
-            !string.IsNullOrEmpty(recDef) && recDef == def && recX == x && recZ == z;
+        /// <summary>Match the warning ID. For saves that predate IDs, match the incident definition and cell.</summary>
+        public static bool Matches(string recDef, int recX, int recZ, string def, int x, int z,
+            string recordId = null, string arrivalId = null)
+        {
+            if (!string.IsNullOrEmpty(recordId) || !string.IsNullOrEmpty(arrivalId))
+            {
+                return !string.IsNullOrEmpty(recordId) && recordId == arrivalId;
+            }
+            return !string.IsNullOrEmpty(recDef) && recDef == def && recX == x && recZ == z;
+        }
     }
 }

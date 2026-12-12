@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -49,11 +50,12 @@ namespace RimMandrake.Stillsand
             var tryFire = AccessTools.Method(typeof(Storyteller), nameof(Storyteller.TryFire));
             var tryExecute = AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute));
             var entryCell = AccessTools.Method(typeof(RCellFinder), nameof(RCellFinder.TryFindRandomPawnEntryCell));
-            if (tryFire == null || tryExecute == null || entryCell == null)
+            var exposeParms = AccessTools.Method(typeof(IncidentParms), nameof(IncidentParms.ExposeData));
+            if (tryFire == null || tryExecute == null || entryCell == null || exposeParms == null)
             {
                 Log.Error(rule + "a patch target was NOT FOUND (TryFire " + (tryFire != null) + ", TryExecute "
                           + (tryExecute != null) + ", TryFindRandomPawnEntryCell " + (entryCell != null)
-                          + "); horizon warnings are off this session.");
+                          + ", IncidentParms.ExposeData " + (exposeParms != null) + "); horizon warnings are off this session.");
                 return;
             }
             Harmony harmony = new Harmony("mandrake.rm.stillsand.horizon");
@@ -66,6 +68,8 @@ namespace RimMandrake.Stillsand
                     finalizer: new HarmonyMethod(typeof(RM_HorizonWarningPatches), nameof(TryExecuteFinalizer)));
                 harmony.Patch(entryCell,
                     prefix: new HarmonyMethod(typeof(RM_HorizonWarningPatches), nameof(EntryCellPrefix)));
+                harmony.Patch(exposeParms,
+                    postfix: new HarmonyMethod(typeof(RM_HorizonWarningPatches), nameof(ExposeParmsPostfix)));
                 harmony.Patch(tryFire,
                     prefix: new HarmonyMethod(typeof(RM_HorizonWarningPatches), nameof(TryFirePrefix)),
                     postfix: new HarmonyMethod(typeof(RM_HorizonWarningPatches), nameof(TryFirePostfix)));
@@ -74,6 +78,30 @@ namespace RimMandrake.Stillsand
             {
                 harmony.UnpatchAll(harmony.Id);
                 Log.Error(rule + "patching FAILED, all horizon patches removed: " + e);
+            }
+        }
+
+        private sealed class WarningIdentity
+        {
+            public string Id;
+        }
+
+        // The queue retries the same parms. Scribe the ID with those parms so loading a save
+        // reconnects the warning without keeping finished incidents alive.
+        private static readonly ConditionalWeakTable<IncidentParms, WarningIdentity> warningIds =
+            new ConditionalWeakTable<IncidentParms, WarningIdentity>();
+
+        public static void ExposeParmsPostfix(IncidentParms __instance)
+        {
+            if (Scribe.mode != LoadSaveMode.Saving && Scribe.mode != LoadSaveMode.LoadingVars)
+            {
+                return;
+            }
+            string id = warningIds.TryGetValue(__instance, out var identity) ? identity.Id : null;
+            Scribe_Values.Look(ref id, "rmStillsandHorizonWarningId");
+            if (Scribe.mode == LoadSaveMode.LoadingVars && !string.IsNullOrEmpty(id))
+            {
+                warningIds.GetValue(__instance, _ => new WarningIdentity()).Id = id;
             }
         }
 
@@ -163,8 +191,11 @@ namespace RimMandrake.Stillsand
             }
             int delay = Mathf.Max(1, Mathf.RoundToInt(RM_SkeletonSettings.horizonWarningHours * GenDate.TicksPerHour));
             int fireTick = Find.TickManager.TicksGame + delay;
+            string id = Guid.NewGuid().ToString("N");
+            warningIds.GetValue(fi.parms, _ => new WarningIdentity()).Id = id;
             Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerHour);
-            RM_MapComponent_HorizonPlume.For(map)?.Add(fi.parms.spawnCenter, fireTick, fi.def.defName, Bearing(map.Center, fi.parms.spawnCenter));
+            RM_MapComponent_HorizonPlume.For(map)?.Add(fi.parms.spawnCenter, fireTick, fi.def.defName,
+                Bearing(map.Center, fi.parms.spawnCenter), id);
             SendLetter(fi.def, fi.parms, map);
             __result = true;
             return false;
@@ -179,7 +210,8 @@ namespace RimMandrake.Stillsand
             {
                 return;
             }
-            RM_MapComponent_HorizonPlume.For(map)?.Notify_Arrived(fi.def.defName, __state);
+            string id = warningIds.TryGetValue(fi.parms, out var identity) ? identity.Id : null;
+            RM_MapComponent_HorizonPlume.For(map)?.Notify_Arrived(fi.def.defName, __state, id);
         }
 
         /// <summary>Which incidents the horizon shows. Public for the selftest's
@@ -292,6 +324,7 @@ namespace RimMandrake.Stillsand
         private List<int> untilTicks = new List<int>();   // the announced fire tick
         private List<string> defNames = new List<string>();
         private List<string> bearings = new List<string>();
+        private List<string> warningIds = new List<string>();
 
         public RM_MapComponent_HorizonPlume(Map map) : base(map)
         {
@@ -304,12 +337,13 @@ namespace RimMandrake.Stillsand
         /// <summary>Session counter for a dev/bridge read: groups that turned back. Never saved.</summary>
         public static int TurnedBackCount;
 
-        public void Add(IntVec3 cell, int fireTick, string defName = null, string bearing = null)
+        public void Add(IntVec3 cell, int fireTick, string defName = null, string bearing = null, string warningId = null)
         {
             cells.Add(cell);
             untilTicks.Add(fireTick);
             defNames.Add(defName ?? "");
             bearings.Add(bearing ?? "");
+            warningIds.Add(warningId);
         }
 
         private void RemoveAt(int i)
@@ -318,14 +352,16 @@ namespace RimMandrake.Stillsand
             untilTicks.RemoveAt(i);
             defNames.RemoveAt(i);
             bearings.RemoveAt(i);
+            warningIds.RemoveAt(i);
         }
 
         /// <summary>The announced group went through: end its plume.</summary>
-        public void Notify_Arrived(string defName, IntVec3 cell)
+        public void Notify_Arrived(string defName, IntVec3 cell, string warningId = null)
         {
             for (int i = cells.Count - 1; i >= 0; i--)
             {
-                if (RM_HorizonMath.Matches(defNames[i], cells[i].x, cells[i].z, defName, cell.x, cell.z))
+                if (RM_HorizonMath.Matches(defNames[i], cells[i].x, cells[i].z, defName, cell.x, cell.z,
+                    warningIds[i], warningId))
                 {
                     RemoveAt(i);
                     return;
@@ -368,6 +404,7 @@ namespace RimMandrake.Stillsand
             Scribe_Collections.Look(ref untilTicks, "plumeUntil", LookMode.Value);
             Scribe_Collections.Look(ref defNames, "plumeDefs", LookMode.Value);
             Scribe_Collections.Look(ref bearings, "plumeBearings", LookMode.Value);
+            Scribe_Collections.Look(ref warningIds, "plumeWarningIds", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 cells = cells ?? new List<IntVec3>();
@@ -380,6 +417,9 @@ namespace RimMandrake.Stillsand
                 // Saves from before this item carry no def names: pad them as untracked (quiet burn-out).
                 defNames = defNames ?? new List<string>();
                 bearings = bearings ?? new List<string>();
+                warningIds = warningIds ?? new List<string>();
+                while (warningIds.Count < cells.Count) warningIds.Add(null);
+                if (warningIds.Count > cells.Count) warningIds.RemoveRange(cells.Count, warningIds.Count - cells.Count);
                 while (defNames.Count < cells.Count) defNames.Add("");
                 while (bearings.Count < cells.Count) bearings.Add("");
                 if (defNames.Count > cells.Count) defNames.RemoveRange(cells.Count, defNames.Count - cells.Count);
