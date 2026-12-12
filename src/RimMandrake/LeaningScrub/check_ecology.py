@@ -139,6 +139,9 @@ def tree_bank(a):
         require(text(r['id']) and r['job']=='RM_ScratchOnSweetline' and r['completed'] is True and number(r['credit']) and r['credit']>=0,'bank not credited by completed rub')
     require(len({r['id'] for r in a['rubs']})==len(a['rubs']),'duplicate rub credit')
     require(math.isclose(a['bank_initial']+sum(r['credit'] for r in a['rubs']),a['bank_before']),'bank credit not conserved')
+    if n=='success':
+        require(a['bank_initial']<1<=a['bank_before'] and any(r['credit']>0 for r in a['rubs']),
+                'no whole bank unit earned by completed rubs')
     require(a['reload_bank']==a['bank_before'],'bank lost before payout reload')
     success=n in ('success','repeat','zero','off','master_off')
     require(a['harvest']==('success' if success else n) and a['job']=='Harvest','not an actual harvest job')

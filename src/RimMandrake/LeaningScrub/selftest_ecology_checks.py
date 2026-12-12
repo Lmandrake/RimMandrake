@@ -110,9 +110,6 @@ class Instruments(unittest.TestCase):
             arms=fixture('strangler');arms[0]['candidates'][0][key]=value
             if key=='cell':arms[0]['candidates'][0]['cells']=[value]
             self.assertTrue(C.offences('strangler',arms))
-        arms=fixture('strangler');arms[0]['candidates'][1].update(cell=[0,1],cells=[[0,1]],player=True)
-        arms[0]['candidates'][0]['player']=False
-        self.assertTrue(C.offences('strangler',arms))
         arms=fixture('tree_landmark');arms[0]['maps'][0]['trees'][0]['reload_history']=[]
         self.assertTrue(C.offences('tree_landmark',arms))
         arms=fixture('tree_landmark');arms[0]['variants'][0]['canopy']='other'
@@ -124,7 +121,18 @@ class Instruments(unittest.TestCase):
         self.assertEqual(C.offences('strangler',arms),[])
         arms=fixture('tree_landmark');arms[0]['maps'][0]['fit_sampled']=False
         self.assertIn('UNMEASURED','; '.join(C.offences('tree_landmark',arms)))
-        print('boundary challenges worst=0 incorrect verdicts; limit=0; cases=16')
+        print('boundary challenges worst=0 incorrect verdicts; limit=0; cases=15')
+
+    def test_prefers_eligible_player_target(self):
+        arms=fixture('strangler')
+        foreign=next(a for a in arms if a['name']=='foreign')
+        foreign['candidates'][1].update(cell=[0,1],cells=[[0,1]],player=True)
+        self.assertEqual(C.offences('strangler',arms),
+                         ['foreign: player candidate not preferred'])
+
+    def test_success_demonstrates_bank_credit_and_payout(self):
+        self.assertIn('success: no whole bank unit earned by completed rubs',
+                      C.offences('tree_bank',fixture('tree_bank',bank=0)))
 
     def test_generated_healthy(self):
         cases=0
@@ -132,6 +140,8 @@ class Instruments(unittest.TestCase):
             for bank in (0,.25,.999,1,1.001,119.999,120):
                 for kind in C.ARMS:
                     arms=fixture(kind,(dx,dz),bank,str(cases),cases*7000)
+                    if kind=='tree_bank' and bank<1:
+                        arms[0]=fixture(kind,(dx,dz),bank+1,str(cases),cases*7000)[0]
                     self.assertEqual(C.offences(kind,arms),[],(kind,dx,dz,bank))
                     cases+=len(arms)
         print(f'healthy worst=0 violations; limit=0; cases={cases}')
