@@ -24,6 +24,7 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path[:0] = [os.path.join(R, "src", "RimMandrake", "Utils"), os.path.join(R, "src", "RimMandrake", "Utils", "modcheck"), HERE]
 import scene_empty_game as SE  # noqa: E402
 import live_direct_sun_scenes as M  # noqa: E402
+import live_direct_sun_angle as A  # noqa: E402
 from suite import TestContext  # noqa: E402
 
 BREAK = ""
@@ -387,8 +388,30 @@ MUT = {
 }
 
 
+def advance_keeps_map():
+    """A.advance puts the current map back when an advance moves the view (visit 1, Steve2 2026-12-11: a 4200-tick
+    weather settle on a fresh E 14 map handed the view to the earlier E 35 map, and the scene read the wrong sun)."""
+    class Moving:
+        cur, moved, sets = 8, False, []
+        def call(self, tool, **kw):
+            if tool == 'jawa/map_info': return {'success': True, 'mapId': self.cur}
+            if tool == 'jawa/safe_advance':
+                if not self.moved: self.cur, self.moved = 7, True
+                return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
+            if tool == 'jawa/set_current_map': self.sets.append(kw.get('mapId')); self.cur = kw['mapId']; return {'success': True}
+            return {'success': True}
+    s = Moving()
+    with contextlib.redirect_stdout(io.StringIO()):
+        A.advance(s, 4200)
+    assert s.cur == 8 and s.sets == [8], "the advance left the view on map %s (set_current_map calls %s)" % (s.cur, s.sets)
+
+
 def main():
     bad = []
+    try:
+        advance_keeps_map()
+    except AssertionError as e:
+        bad.append("advance that moves the map: %s" % e)
     base = run(Fake)
     cover = "scene_cover_at_two_heights"
     required = {"start_small_list_and_fixed_sun", "cover_high_sun", "foil_parasol_row_off", "cover_low_sun"}

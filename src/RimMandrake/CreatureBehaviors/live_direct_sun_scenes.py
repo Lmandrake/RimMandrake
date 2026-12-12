@@ -164,7 +164,8 @@ def assert_fixed_sun(s, band=None):
          "no fixed sun on this map: sunHeatActive %s, directional %s, E %s" % (
              g.get("sunHeatActive"), sg.get("isDirectional"), sg.get("sunElevationDegrees")))
     if band:
-        need(band[0] <= e <= band[1], "the map's E %.1f is outside %s" % (e, band))
+        need(band[0] <= e <= band[1], "the map's E %.1f is outside %s (shade grid of map tile %s; current map %s)" % (
+            e, band, g.get("mapTile"), json.dumps(call(s, "jawa/map_info"))[:160]))
     return e, (num(sg.get("shadowDirX")) or 0.0, num(sg.get("shadowDirZ")) or 0.0)
 
 

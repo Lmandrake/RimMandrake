@@ -110,12 +110,24 @@ STOP_ON = "modal_stuck,colony_loss,clock_discontinuity"
 
 
 def advance(s, ticks):
-    """Runs exactly `ticks` ticks (in parts when a stop interrupts), or CouldNotLook naming the stop."""
+    """Runs exactly `ticks` ticks (in parts when a stop interrupts), or CouldNotLook naming the stop. The current map
+    is put back after each part: a long advance handed the view back to an earlier test map, and the next read took
+    that map's sun (DirectSun visit 1, Steve2 2026-12-11: a 4200-tick weather settle on a fresh E 14 map, then E 35)."""
     left = int(ticks)
+    home = call(s, "jawa/map_info").get("mapId")
     for _ in range(50):
         if left <= 0:
             return
         r = call(s, "jawa/safe_advance", action="start", ticks=left, stopOn=STOP_ON, budgetTicks=max(left, 30000))
+        if home is not None:
+            now = call(s, "jawa/map_info").get("mapId")
+            if now != home:
+                print("NOTE advance: the current map moved from %s to %s (stopBy %s); put back" % (
+                    home, now, r.get("stopBy")), flush=True)
+                back = call(s, "jawa/set_current_map", mapId=home)
+                if call(s, "jawa/map_info").get("mapId") != home:
+                    raise CouldNotLook("the current map moved from %s to %s during an advance and could not be put "
+                                       "back: %s" % (home, now, json.dumps(back)[:160]))
         ran = int(r.get("executed") or 0)
         left -= ran
         if left > 0 and r.get("state") not in ("stopped", "budget", "done") or (ran == 0 and left > 0):
