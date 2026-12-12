@@ -457,7 +457,7 @@ def plan(root, mod, base, candidate):
     relevant = [b for b in bars if isinstance(b, dict) and set(b.get("offline_decides") or []).intersection(selected)]
     promises = [{k: b[k] for k in ("id", "bar", "claim", "promise", "text") if k in b} for b in relevant]
     draft = Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
-    draft.watch.update(imported_check_code(root, draft))
+    draft.watch.update(executed_check_code(root, draft))
     return draft
 
 
@@ -500,6 +500,24 @@ def imported_check_code(root, draft):
     paths = {spec["file"] for spec in draft.checks.values() if spec.get("file", "").endswith(".py")}
     mods = {draft.mod, "Utils", "rimflow"} | {name.split("::")[0] for name in draft.checks if "::" in name}
     return python_code_closure(root, draft.base, draft.candidate, paths, mods)
+
+
+def executed_check_code(root, draft):
+    """Watch module setup and reachable helpers; still copy the conservative closure."""
+    paths = imported_check_code(root, draft)
+    watched = set()
+    for sha in (draft.base, draft.candidate):
+        tables = {p: RR.py_symbols(blob(root, sha, p).decode("utf-8")) for p in paths
+                  if blob(root, sha, p) is not None}
+        # Unreadable Python remains a whole-file input.
+        watched.update(p for p, tab in tables.items() if tab is None)
+        tables = {p: tab for p, tab in tables.items() if tab is not None}
+        for tid, spec in draft.checks.items():
+            roots = {p for p in check_paths(draft.mod, spec) if p.endswith(".py")}
+            reach = RR.py_reach(tables, {tid, spec.get("entry")}, entry=spec.get("entry"),
+                                entry_path=spec.get("file"), own=RR.own_scripts(tid, spec, roots))
+            watched.update(RR.py_setup_files(tables, reach, roots))
+    return watched
 
 
 def check_drift(root, draft, upstream):

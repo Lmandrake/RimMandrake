@@ -540,6 +540,28 @@ def t_offline_python_imports_reach_the_proof():
         assert helper in draft.watch and leaf in draft.watch
 
 
+def t_unexecuted_import_is_not_a_measured_input():
+    helper = 'src/RimMandrake/Utils/tweak_import_helper.py'
+    unused = 'src/RimMandrake/rimflow/tweak_unused_helper.py'
+    with fixture() as (root, _):
+        put(root, TEST, 'from tweak_import_helper import check\ncheck()\n')
+        put(root, helper, 'def check():\n    return True\ndef unused():\n    import tweak_unused_helper\n    return tweak_unused_helper.VALUE\n')
+        put(root, unused, 'VALUE = 1\n')
+        base = commit(root, 'used and unused imports', TEST, helper, unused)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        assert unused in T.imported_check_code(root, draft), 'must still materialize conservative closure'
+        assert helper in draft.watch and unused not in draft.watch, draft.watch
+        put(root, DEF, original)
+        put(root, unused, 'VALUE = 2\n')
+        moved = commit(root, 'unused import changed', DEF, unused)
+        T.check_drift(root, draft, moved)
+        put(root, helper, 'def check():\n    return False\n')
+        moved = commit(root, 'used import changed', helper)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
 def t_offline_numpy_stays_read_only():
     import site
     if not (Path(site.getusersitepackages()) / 'numpy').is_dir():
@@ -1154,6 +1176,7 @@ def main():
         t_holds_and_parallel_writers_fence_publish,
         t_compiled_groups_share_one_build,
         t_offline_python_imports_reach_the_proof,
+        t_unexecuted_import_is_not_a_measured_input,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
