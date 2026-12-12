@@ -777,7 +777,7 @@ def offer_rows(items, status, state, cfg, now, errors):
                      read_only=read_only or FR.is_reader(it) or NMR.is_review(it) or iid.startswith(OR.TICKET_PREFIX),
                      host_no=view.get("host_no") or {})
         if str(it.effect or "").startswith("cmd:python3 src/RimMandrake/rimflow/visit_fix_reads.py holds "):
-            offer.update(kind="fresh_reader", fresh_reader=True, blind=True, paperwork=True,
+            offer.update(kind="fresh_reader", fresh_reader=True, blind=True, blind_judge=True, paperwork=True,
                          impact={"mod_stage": mwd.get("mod") or "visit fix"})
         if sys_name:
             offer["system"] = sys_name
@@ -807,7 +807,7 @@ AUDIO_RX = re.compile(
 
 
 def _is_blind_judge(offer):
-    if offer.get("blind_judge") or offer.get("judge"):
+    if offer.get("blind_judge") or offer.get("judge") or offer.get("blind") or offer.get("fresh_reader"):
         return True
     role = str(offer.get("role") or "").strip().lower().replace("-", "_")
     return role in BLIND_JUDGE_ROLES
@@ -1360,7 +1360,7 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
         route["game"] = pin_game
     if pin_session:
         route["session"] = pin_session
-    is_blind = bool(_is_blind_judge(offer) or offer.get("blind") or offer.get("fresh_reader"))
+    is_blind = _is_blind_judge(offer)
     maker_sessions = _normalize_sessions(offer.get("maker_session") or offer.get("maker_sessions"))
     if is_blind:
         route["blind"] = True

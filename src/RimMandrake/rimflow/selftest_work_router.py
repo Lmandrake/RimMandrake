@@ -1583,8 +1583,23 @@ def t_bundles_preserve_mod_room_and_reservations():
     check.assertEqual(row["provider"], "Claude", row)
 
 
+def t_all_blind_readers_stay_separate_and_use_judge_routes():
+    for flag in ("blind", "fresh_reader"):
+        offer = dict(item="READ", system="mod:M", needs="offline", read_only=True,
+                     effect="cmd:python3 src/RimMandrake/rimflow/selftest_a.py", **{flag: True})
+        grouped = R.group_offers([offer, dict(item="BUILD", system="mod:M")])
+        check.assertEqual(len(grouped), 2, (flag, grouped))
+        s = snapshot(offers=[offer])
+        s["gemini_first"] = True
+        row, = R.plan(s)
+        check.assertEqual((row["provider"], row["model"]), ("Claude", "opus"), row)
+        check.assertTrue(row["blind"])
+    check.assertEqual(len(R.group_offers([dict(item="A", system="mod:M"), dict(item="B", system="mod:M")])), 1)
+
+
 def main():
     tests = (
+        t_all_blind_readers_stay_separate_and_use_judge_routes,
         t_bundles_preserve_mod_room_and_reservations,
         t_collection_reads_only_the_callers_sources,
         t_stale_readings_are_labeled,

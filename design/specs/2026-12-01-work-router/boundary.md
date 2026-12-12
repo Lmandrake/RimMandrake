@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **all_blind_readers_stay_separate_and_use_judge_routes.** Blind and fresh-reader offers use the shared judge classification for grouping, provider eligibility, model choice and session exclusion.
+
 - **bundles_preserve_mod_room_and_reservations.** A bundle keeps its mod disk gate and explicit provider reservation, including reservation role and job fields.
 
 - **collection_reads_only_the_callers_sources.** Plan and launch collection omit page forecasts and run history while preserving route decisions and live builder evidence. A launch uses its supplied offer; check-loads reads machine loads without account or ticket projection.
