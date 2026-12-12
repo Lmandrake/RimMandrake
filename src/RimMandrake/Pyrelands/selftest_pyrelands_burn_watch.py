@@ -124,6 +124,7 @@ class _RainGame(_Game):
 
     def __init__(self, V, keys, mode="model"):
         _Game.__init__(self, V, keys, mode=mode, hours=V.R6_RAIN_END_CAP_HOURS)
+        self.burned_counts = []
 
     def raining(self):
         return self.settings["burnRainEnabled"] and self.lit_tick is not None and self.burn.draw is not None \
@@ -146,7 +147,9 @@ class _RainGame(_Game):
                     % (last, draws, self.rain_hours, weather, self.tick)}
         if tool == "jawa/static_call" and kw.get("method") == "CountBurnedOutside":
             share = 0.22 + (self.burn.added if self.lit_tick is not None else 0.0)
-            return {"success": True, "result": str(int(round(share * self.GROUND)))}
+            count = int(round(share * self.GROUND))
+            self.burned_counts.append(count)
+            return {"success": True, "result": str(count)}
         if tool == "jawa/get_terrain_batch":
             return {"success": True, "ops": "RM_FE_Ground_DeepAsh:0,0,200,200"}
         if tool == "jawa/get_defs":
@@ -365,6 +368,9 @@ def rain_checks(V):
                 # the light is the next watch interval after the arm (60 ticks here): the clock starts at the arm
                 and abs(live["rain_hour"] - g.burn.draw / float(HOUR)) < 2 * V.BURN_WATCH_TICKS / float(HOUR)
                 and 0 < live["out_hour"] - live["rain_hour"] < 1.5))
+    counts = g.burned_counts
+    out.append(("rain: evidence records the added share after subtracting the initial scar",
+                len(counts) == 2 and live.get("added") == round((counts[1] - counts[0]) / g.GROUND, 4)))
     out.append(("rain: captures at the light, the draw and the end",
                 {"burn_rain_lit", "burn_rain_drawn", "burn_rain_out"} <= set(g.screens)))
     os.environ[V.PLANT_RAIN_OFF_ENV] = "1"

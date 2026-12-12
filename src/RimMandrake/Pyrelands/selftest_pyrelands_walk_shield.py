@@ -54,9 +54,10 @@ HURT = trig("hurt", "health 1 -> 0.8; newest hediff Cut/Torso age 3", 76045, "da
 class FakeSession(object):
     """safe_advance stops once on `stop` (with `triggers`), then finishes; list_pawns lists `alive` ids until vanished."""
 
-    def __init__(self, stop, triggers, alive=("Human77001",), vanish_works=True, list_ok=True):
+    def __init__(self, stop, triggers, alive=("Human77001",), vanish_works=True, list_ok=True, readback_ok=True):
         self.stop, self.triggers, self.alive = stop, triggers, set(alive)
         self.vanish_works, self.list_ok, self.calls, self.n = vanish_works, list_ok, [], 0
+        self.readback_ok, self.vanish_called = readback_ok, False
 
     def call(self, tool, **p):
         self.calls.append((tool, p))
@@ -69,11 +70,12 @@ class FakeSession(object):
         if tool == "jawa/safe_advance":
             return {"success": True, "ticksGame": 1}
         if tool == "jawa/list_pawns":
-            if not self.list_ok:
+            if not self.list_ok or (self.vanish_called and not self.readback_ok):
                 return {"success": False, "message": "bridge busy"}
             return {"success": True, "pawns": [{"id": i, "dead": False, "hostile": True} for i in sorted(self.alive)]
                     + [{"id": "Human76045", "dead": False, "hostile": False}]}
         if tool == "jawa/pawn_force_incapacitate":
+            self.vanish_called = True
             if self.vanish_works:
                 self.alive.discard(p.get("pawn"))
             return {"success": True}
@@ -140,6 +142,15 @@ if callable(shield):
             check("can-fail: %s still stops the walk" % label, False, "the advance finished")
         except CG.GovernorStop:
             check("can-fail: %s still stops the walk" % label, s.n == 1, "safe_advance calls %d" % s.n)
+
+    s = FakeSession(SAURID, [SAURID], readback_ok=False)
+    try:
+        with shield(FakeT(s)):
+            CG.advance_chunk(s, 2000)
+        check("can-fail: a failed readback after the vanish still stops the walk", False, "the advance finished")
+    except CG.GovernorStop:
+        check("can-fail: a failed readback after the vanish still stops the walk",
+              s.vanish_called and not s.alive and s.n == 1, "calls %r" % s.calls)
 
     s = FakeSession(SAURID, [SAURID])
     try:

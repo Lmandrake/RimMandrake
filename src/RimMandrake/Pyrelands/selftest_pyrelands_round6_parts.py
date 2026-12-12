@@ -10,6 +10,7 @@ inputs. The live halves are each scene's `live_command`; this test does not run 
 
   python3 <this file>     exit 0 = every check PASS, 1 = any FAIL
 """
+import contextlib
 import importlib.util
 import os
 import re
@@ -237,6 +238,36 @@ def checks(text, rewards):
     return out
 
 
+def roof_withers_reads():
+    """The registered chain must reach the roof and ember-grass reads."""
+    V = load_validation()
+    calls = []
+
+    class Trial:
+        session = None
+
+        def clear_area(self, **kw):
+            pass
+
+        def bridge_call(self, tool, **kw):
+            calls.append((tool, kw))
+            return {"success": True}
+
+    # Use the declaration path to send reads to the fake without grading plant growth.
+    V._on_site = V._extinguish = V._independent = lambda t: None
+    V._tear_down = V._set = V._ten_roster_set = V._wait = lambda t, *args: None
+    V._ten_gate_on = V._ten_roster_on = lambda t: None
+    V._plants = lambda t, *args: None
+    V._comp = lambda t, name: contextlib.nullcontext()
+    V.suite.chains["roof_withers"](Trial())
+    return [
+        ("roof_withers executes the roof read", any(tool == "jawa/get_roof_batch" for tool, _ in calls)),
+        ("roof_withers executes the ember-grass read",
+         any(tool == "jawa/list_things" and args.get("defName") == "RM_FE_Plant_EmberGrass"
+             for tool, args in calls)),
+    ]
+
+
 def dry_roll_checks():
     """The share's hand-back is the worst case (visit 1 of 0.3.0, burn_line_f1): the decider's own roll, rolled again while it
     lands on rain, until a dry sky; all rain after R6_DRY_ROLL_TRIES is UNMEASURED, never a pass on a wet sky."""
@@ -344,7 +375,8 @@ def burn_letter_checks():
 def main():
     text = open(VALIDATION, encoding="utf-8").read()
     rewards = open(REWARDS, encoding="utf-8").read()
-    res = checks(text, rewards) + pure_checks() + fire_reader_checks() + dry_roll_checks() + chunk_checks() + burn_letter_checks()
+    res = (checks(text, rewards) + pure_checks() + fire_reader_checks() + roof_withers_reads()
+           + dry_roll_checks() + chunk_checks() + burn_letter_checks())
     for what, ok in res:
         print("%s %s" % ("PASS" if ok else "FAIL", what))
     bad = sum(1 for _, ok in res if not ok)

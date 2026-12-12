@@ -173,6 +173,8 @@ class FakeGame(object):
                 v = "False"
             return {"success": True, "field": fld, "value": v}
         if tool == "rimworld/step_game_ticks":
+            if "settle_refused" in f:
+                return {"success": False, "message": "planted settle refusal"}
             n = int(p.get("ticks") or 0)
             first = self.ticks - self.ticks % 1000 + 200
             if first <= self.ticks:
@@ -2551,6 +2553,24 @@ def test_settle_holds_the_opening_front_2026_12_10():
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+def test_settle_restores_clock_on_refusal():
+    g, site, tmp = _fixture_game(("settle_refused",))
+    field = "fireClockEnabled"
+    g.settings[field] = "True"
+    try:
+        error = None
+        try:
+            with quiet():
+                S.reload_fixture(g, "NS_Pyrelands_site_1_abcdef123456", site, sleep=lambda _s: None)
+        except P.Unmeasured as ex:
+            error = str(ex)
+        check("settle reports the refused tick", error and "planted settle refusal" in error, error)
+        check("settle restores the clock after a refused tick",
+              P._norm_val(g.settings[field]) is True, g.settings[field])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_mapgen_log_reads_this_games_log_2026_12_10():
     """P_mapgen_log scans the Player.log game_paths resolves for this game (Logs.a on ArchBig), never LOCALLOW's: on
     2026-12-10 it read UNMEASURED 'no Player.log at ...LocalLow...\\Player.log' on ArchBig and on both SteveDesktop games."""
@@ -2584,7 +2604,7 @@ def main():
               test_registered_site_loads_past_a_missing_mod_2026_11_22,
               test_gate_a_reads_each_games_own_player_log_2026_12_10,
               test_gate_a_dates_this_games_own_start_2026_12_10,
-              test_settle_holds_the_opening_front_2026_12_10,
+              test_settle_holds_the_opening_front_2026_12_10, test_settle_restores_clock_on_refusal,
               test_mapgen_log_reads_this_games_log_2026_12_10,
               test_census_probe_spot_takes_one_of_many_2026_12_10):
         try:
