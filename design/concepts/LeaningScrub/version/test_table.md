@@ -1,14 +1,14 @@
 # LeaningScrub 0.1.0 test table (read view of test_table.json)
 
-Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
+Made by `pilot_throwaway/make_test_table.py`, 2026-12-12T01:47:09Z. A bar passes when every deciding test passes. Every bar-to-test pair is read from the locked files (coverage_verdict.json checklist parts; scenes.json requirement, exercises, coverage_rest, showcases); none is hand-written.
 
 ## Counts
 
 - bars: 123 (locked: 123)
-- tests: 94 (11 built offline, 82 scene tests, 1 look)
-- scene entries present: 48, absent (Stage 3 work): 34
-- built offline green today: 10, red: 1
-- bars with every decider runnable today: 71
+- tests: 95 (12 built offline, 82 scene tests, 1 look)
+- scene entries present: 53, absent (Stage 3 work): 29
+- built offline green today: 12, red: 0
+- bars with every decider runnable today: 78
 - bars with no deciding test: 0
 
 ## Bars
@@ -25,7 +25,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | gale_exposure | live_minimal | 6 | sc_gale_exposure | sc_wind_plain, sc_gale_drawing, sc_wind_audio, sc_scent, T_SELFTEST | - | yes |
 | gale_turbines | not_opened | 6 | sc_working_wind | sc_home_routes, sc_ordered_travel, ix_route_growth, T_SELFTEST | - | yes |
 | gale_raid_weight | not_opened | 6 | sc_raid_weight | T_SELFTEST | - | yes |
-| upwind_scent | not_opened | 6 | sc_scent | sc_wind_plain, sc_gale_drawing, sc_wind_audio, sc_gale_exposure | - | no |
+| upwind_scent | not_opened | 6 | sc_scent | sc_wind_plain, sc_gale_drawing, sc_wind_audio, sc_gale_exposure, T_STAGE3_BATCH | - | yes |
 | downwind_fire | not_opened | 6 | sc_fire_bias, ix_fire_accountability | sc_stamping, sc_maker | - | yes |
 | ripple | not_opened | 6 | sc_concealment | sc_stall_wait, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places, T_SELFTEST, T_FAUNA_BEHAVIOURS | - | yes |
 | windbreak_lee | not_opened | 6 | sc_lee_reveal | sc_stall_wait, sc_concealment, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | yes |
@@ -65,10 +65,10 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | ribbonwhip_wind_concealment | not_opened | 6 | sc_concealment, sc_bloom | sc_stall_wait, sc_lee_reveal, sc_stall_predation, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, sc_rollbug, ix_ecology_places | - | yes |
 | shirrel_glide | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places | - | no |
 | shirrel_flight_art | not_opened | 6 | sc_shirrel_flight | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_rollbug, ix_ecology_places | - | no |
-| rollbug_carrion | not_opened | 6 | sc_rollbug | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, ix_ecology_places | - | no |
-| ruin_injections | later | 6 | sc_ruins | - | - | no |
+| rollbug_carrion | not_opened | 6 | sc_rollbug | sc_stall_wait, sc_concealment, sc_lee_reveal, sc_stall_predation, sc_bloom, sc_arm_regrowth, sc_arm_food, sc_thornhold_quill, sc_thornhold_den, sc_surrik, sc_shokka, sc_fuzzviper, sc_ribbon_route, sc_pillowmoss, sc_tanglefuzz, sc_cruststar, sc_shirrel_flight, ix_ecology_places, T_STAGE3_BATCH | - | yes |
+| ruin_injections | later | 6 | sc_ruins | T_STAGE3_BATCH | - | yes |
 | wind_vaporator | later | 6 | sc_vaporator | - | - | no |
-| scavenger_camps | later | 6 | sc_camps | - | - | no |
+| scavenger_camps | later | 6 | sc_camps | T_STAGE3_BATCH | - | yes |
 | fire_stamping | not_opened | 6 | sc_stamping, ix_fire_accountability | sc_fire_bias, sc_maker | - | yes |
 | calling_pyre | later | 6 | sc_pyre_beliefs, sc_pyre_ritual | - | - | yes |
 | save_aliases | out | 6 | sc_removed_save_preservation | - | - | yes |
@@ -89,7 +89,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | bark_wardens_removed | out | 6 | sc_cuts | - | - | yes |
 | farmer_camps_removed | out | 6 | sc_cuts | - | - | yes |
 | sweetline_scratching_healing | approved | 6 | sc_tree_healing | sc_tree_landmark, sc_tree_shed, sc_tree_scratch, sc_tree_bank, sc_felt_comfort, sc_tree_traces, sc_smother_claim, sc_cane_fuel, ix_materials | - | no |
-| route_observer | offline | 4-5 | sc_route_observer | - | - | no |
+| route_observer | offline | 4-5 | sc_route_observer | T_STAGE3_BATCH | - | yes |
 | witness_observer | offline | 4-5 | sc_witness_observer | - | - | no |
 | economy_observer | offline | 4-5 | sc_economy_observer | - | - | yes |
 | wind_plain | live_minimal | 6 | sc_wind_plain, floor_visual | T_SELFTEST | - | yes |
@@ -97,7 +97,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | wind_audio | live_minimal | 6 | sc_wind_audio | - | - | no |
 | working_wind | live_minimal | 6 | sc_working_wind | T_SELFTEST | - | yes |
 | raid_weight | quicktest | 6 | sc_raid_weight | T_SELFTEST | - | yes |
-| scent | live_minimal | 6 | sc_scent | T_FUZZ | - | no |
+| scent | live_minimal | 6 | sc_scent | T_FUZZ, T_STAGE3_BATCH | - | yes |
 | fire_bias | live_minimal | 6 | sc_fire_bias | - | - | yes |
 | stall_wait | live_minimal | 6 | sc_stall_wait | - | - | no |
 | concealment | live_minimal | 6 | sc_concealment | - | - | yes |
@@ -133,7 +133,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | tanglefuzz | live_minimal | 6 | sc_tanglefuzz | - | - | no |
 | cruststar | live_minimal | 6 | sc_cruststar | T_SELFTEST | - | yes |
 | shirrel_flight | live_minimal | 6 | sc_shirrel_flight | - | - | no |
-| rollbug | live_minimal | 6 | sc_rollbug | T_SELFTEST, T_FAUNA_BEHAVIOURS | - | no |
+| rollbug | live_minimal | 6 | sc_rollbug | T_SELFTEST, T_FAUNA_BEHAVIOURS, T_STAGE3_BATCH | - | yes |
 | stamping | live_minimal | 6 | sc_stamping | - | - | yes |
 | maker | live_minimal | 6 | sc_maker | T_SELFTEST | - | yes |
 | cuts | live_minimal | 6 | sc_cuts, sc_removed_save_preservation, floor_payload, floor_recovery | - | - | yes |
@@ -149,11 +149,12 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | T_SHIRREL_GLIDE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py | PASS | - |
 | T_SITE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py | PASS | - |
 | T_SOUNDSCAPE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py | PASS | - |
-| T_WILDLIFE_ZERO_PATHS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py | FAIL | - |
+| T_WILDLIFE_ZERO_PATHS | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py | PASS | - |
 | T_WIND | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_scrub_wind.py | PASS | - |
 | T_SHED_PROBE | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py | PASS | - |
 | T_FUZZ | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py | PASS | - |
 | T_LINT_DEFS | offline | 4-5 | src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py | PASS | - |
+| T_STAGE3_BATCH | offline | 4-5 | src/RimMandrake/LeaningScrub/selftest_stage3_batch.py | PASS | - |
 | look_existing_home | live_minimal | 6 | src/RimMandrake/LeaningScrub/northstar/venomvine_islands_live.py::stage | entry present | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
 | sc_wind_plain | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_wind_plain | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_gale_drawing | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_gale_drawing | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
@@ -161,7 +162,7 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | sc_working_wind | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_working_wind | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_gale_exposure | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_gale_exposure | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_raid_weight | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_raid_weight | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
-| sc_scent | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_scent | entry absent | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
+| sc_scent | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_scent | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_fire_bias | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_fire_bias | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_stall_wait | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_stall_wait | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_concealment | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_concealment | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
@@ -209,19 +210,19 @@ Made by `pilot_throwaway/make_test_table.py`, 2026-11-16T23:14:38Z. A bar passes
 | sc_tanglefuzz | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_tanglefuzz | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_cruststar | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_cruststar | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
 | sc_shirrel_flight | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_shirrel_flight | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
-| sc_rollbug | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_rollbug | entry absent | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
-| sc_ruins | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_ruins | entry absent | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
+| sc_rollbug | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_rollbug | entry present | SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS |
+| sc_ruins | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_ruins | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | sc_vaporator | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_vaporator | entry absent | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
-| sc_camps | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_camps | entry absent | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
+| sc_camps | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_camps | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | sc_stamping | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_stamping | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_maker | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_maker | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_pyre_beliefs | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_pyre_beliefs | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_pyre_ritual | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_pyre_ritual | entry present | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
 | sc_settings | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_settings | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | sc_cuts | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_cuts | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
-| sc_route_observer | offline | 4-5 | src/RimMandrake/LeaningScrub/validation.py::scene_route_observer | entry absent | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
+| sc_route_observer | offline | 4-5 | src/RimMandrake/LeaningScrub/validation.py::scene_route_observer | PASS | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
 | sc_witness_observer | offline | 4-5 | src/RimMandrake/LeaningScrub/validation.py::scene_witness_observer | entry absent | SCRUB_PROVE_WIND_FIRE_AND_RITUAL |
-| sc_economy_observer | offline | 4-5 | src/RimMandrake/LeaningScrub/validation.py::scene_economy_observer | entry present | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
+| sc_economy_observer | offline | 4-5 | src/RimMandrake/LeaningScrub/validation.py::scene_economy_observer | PASS | SCRUB_PROVE_VINE_FORMS_AND_CRAFT |
 | sc_colony_walk | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_colony_walk | entry present | SCRUB_PROVE_ROUTES_AND_SAVED_JOURNEY |
 | sc_removed_save_preservation | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_removed_save_preservation | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |
 | sc_acoustic_payload | live_minimal | 6 | src/RimMandrake/LeaningScrub/validation.py::scene_acoustic_payload | entry present | SCRUB_PROVE_SETTINGS_AND_COMPATIBILITY |

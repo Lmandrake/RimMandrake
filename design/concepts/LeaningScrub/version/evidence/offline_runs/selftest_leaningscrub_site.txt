@@ -1,0 +1,26 @@
+RM_LeaningScrub saved-site recipe (RM_TestSite_leaningscrub_v3, profile danger), bridge holder, game up on biomes_sprint:
+ 1 main menu if Playing -> start_debug_game_ready ONCE -> poll Playing          (Pyrelands fresh_quicktest_world)
+ 2 world_tile_export + world_neighbors -> first clean 2-ring land patch, |lat|<=45.0, >= 10 steps from the
+   quicktest colony, no landmark                                                 (Pyrelands site_candidates)
+ 3 world_tile_set patch: RM_LeaningScrub, {'temperature': 19.7, 'rainfall': 0.0, 'elevation': 15.0, 'hilliness': 'Flat', 'swampiness': 0.0} -> RAW read-back
+ 4 world_mutators_set clear (centre) -> read-back empty -> world_commit          (Pyrelands strip_mutators)
+ 5 colony_found + world_tile_map_generate 250x250 -> fresh, failedSteps == []   (Pyrelands generate)
+ 6 set_current_map -> 3 colonists -> abandon the quicktest colony (all colonists on the site)
+   -> jawa/name_colony "Northstar Scrub" -> 60 MealSurvivalPack east of centre + needs topped
+ 7 test_site_saves.clean_map(profile=danger) -> plants within 2 cells of every colonist removed
+   (clear_colonist_ground: no colonist is saved standing in a venomvine stand)
+ 8 read-back: check_map(leaningscrub) [size, fog 0, triggers, danger, hostiles, threats, fires, rain, outdoor (0.0, 32.0) C,
+   >= 3 colonists, map biome RM_LeaningScrub] + census: >= 1 living native of RM_Vurra, RM_Chikka, RM_Durrok, RM_Mullgoth, RM_Fuzzrunner, RM_Thornhold, RM_Vissler, RM_Dustflutter, RM_Shirrel, RM_Crustweevil, RM_Rollbug, RM_Tikkit
+ 8b lean: map_comp_read RM_MapComponent_Lean Applies,SunBearingDegrees,HeadingDegrees,Downwind -> Applies True, HeadingDegrees == 90 - sun bearing, Downwind its (cos, sin) (recorded)
+ 9 back up Saves/ -> save_game RM_TestSite_leaningscrub_v3 -> stat (new file, nothing else touched) -> registry test_site_saves.json
+10 load_site(leaningscrub) from the main menu -> quiet profile + calm sky -> check_map + census + probe again -> registry
+   loadVerified. Nothing is saved if 7 or 8 is not clean; nothing is ever overwritten.
+   at 10, map_comp_read RM_MapComponent_Lean Applies,HeadingDegrees -> the SAME heading, within 0.01 deg.
+Then: northstar_driver run --mod LeaningScrub --plan src/RimMandrake/LeaningScrub/northstar_plan.py on the loaded
+site; validation.py's lean chain (walk lines 39-41) reads that map: lean_heading_from_sun, lean_scent_upwind_flees,
+lean_fire_downwind (RM_TheLeanProof).
+
+Build it with: python.exe src/RimMandrake/Utils/modcheck/test_site_saves.py build leaningscrub
+OK selftest_leaningscrub_site
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-f579a05a-1797038210/src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py:47: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  roster = [e.tag for e in (d.find("wildAnimals") or []) if "MayRequire" not in e.attrib]

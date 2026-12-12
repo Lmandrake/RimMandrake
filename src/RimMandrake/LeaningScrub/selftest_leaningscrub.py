@@ -1936,6 +1936,10 @@ def run(broken=()):
     V._stamper_kinds = lambda: {"base": sorted(game.stamper_kinds - {V.STAMPER}), "campaign": [V.STAMPER]}
     results = {}
     for name, fn in V.suite.chains:
+        # New batch has independent scripted bridge models (selftest_stage3_batch.py).
+        # Preserve every original scene and fault; legacy FakeGame has no v2 cast/receipt model.
+        if name in {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"}:
+            continue
         t = TestContext(game, anchor=(100, 100))
         try:
             fn(t)
@@ -2257,13 +2261,20 @@ BREAKS.update({         # batch 8: rearing, quench, proximity_hatch, pillowmoss,
 
 
 def main():
+    # The five v2 batch entries have dedicated bridge models, all exercised once.
+    from selftest_stage3_batch import main as batch_checks
+    if batch_checks():
+        return 1
     bad = []
     healthy = run()
     notpass = dict((k, v) for k, v in healthy.items() if v[0] != "PASS")
     n_comp = len(healthy)
     if notpass:
         bad.append("healthy run: %d of %d components not PASS: %s" % (len(notpass), n_comp, notpass))
-    declared = len(V.suite.components_declared())
+    delegated = {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"}
+    legacy = V.Suite("LeaningScrub legacy scripted model")
+    legacy.chains = [(n, fn) for n, fn in V.suite.chains if n not in delegated]
+    declared = len(legacy.components_declared())
     if declared != n_comp:
         bad.append("declared %d components but the run produced %d" % (declared, n_comp))
     # SITE guard (modcheck4 2026-10-16): every cleared pad must be opened to the sky before any tick, or a mountain

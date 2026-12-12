@@ -1,0 +1,29 @@
+staging src/RimMandrake/LeaningScrub/Source/SelfTest/RimMandrakeLeaningScrub.SelfTest.csproj -> D:\ClaudeWork\rimmandrake\build\LeaningScrubFuzzSelfTest
+  src/RimMandrake/MovingDunes/Source/
+  src/RimMandrake/LeaningScrub/Source/Kernel/
+  src/RimMandrake/LeaningScrub/Source/SelfTest/
++ dotnet.exe build D:\ClaudeWork\rimmandrake\build\LeaningScrubFuzzSelfTest\src\RimMandrake\LeaningScrub\Source\SelfTest\RimMandrakeLeaningScrub.SelfTest.csproj -c Release
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  RimMandrakeLeaningScrub.SelfTest -> D:\ClaudeWork\rimmandrake\build\LeaningScrubFuzzSelfTest\src\RimMandrake\LeaningScrub\Source\SelfTest\bin\Release\net8.0\RimMandrakeLeaningScrub.SelfTest.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.96
+four forms check: ok
+tonight check: ok
+island checks: all pass
+plantlean check: 3788 heading x art cases, one visible lean each map: OK
+LeaningScrubGlideCheck PASS
+fuzz lean: 3000 cases, 0 steps, 0.08s, 0 failures
+fuzz smother: 3000 cases, 120079 steps, 0.17s, 0 failures
+fuzz blaze: 3000 cases, 210130 steps, 0.22s, 0 failures
+fuzz forms: 3000 cases, 202638 steps, 0.27s, 0 failures
+fuzz walk: 4000 cases, 0 steps, 0.29s, 0 failures
+fuzz coat: 3000 cases, 105065 steps, 0.76s, 0 failures
+reached: lean scent threats 1549, fire picks 63000, shed cells 74168; smother matured 265, second starts 5409, passes 12202; blaze found 1802, none 1198, messages 5991
+reached: forms scratches 89392, lashes 6280, quenches 2039, rears 15346, hoard takes 5581
+reached: walk spawns 6862, kills 4265, stands 15979, smothered 1285, capped 1785; coat rubs 90000, felt paid 3381932, blooms 59717, answers 9096
+leaningscrub fuzz: 19000 cases, 637912 steps, 1.78s total -> OK

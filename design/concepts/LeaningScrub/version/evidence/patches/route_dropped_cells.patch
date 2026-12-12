@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/route_observer.py
++++ b/src/RimMandrake/LeaningScrub/route_observer.py
+@@ -9,7 +9,7 @@
+ """
+ import copy
+ 
+-CHANNELS = ('pawn', 'origin', 'steps', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')
++CHANNELS = ('pawn', 'origin', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')
+ 
+ 
+ def offences(trace, reference):

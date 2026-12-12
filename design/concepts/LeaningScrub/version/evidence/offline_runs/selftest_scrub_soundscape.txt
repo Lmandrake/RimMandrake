@@ -1,0 +1,7 @@
+ok    shipped green 
+ok    sanity: vanilla set sees Ambient_Wind_Clear 
+ok    break: non-vanilla bed 
+ok    break: Stall gets a bed 
+ok    break: wind loses its insects 
+ok    break: biome-wide bed 
+0 failure(s)

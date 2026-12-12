@@ -8,7 +8,7 @@ hand-written here: every pair is read from the locked files.
   supports = showcase-bundle scenes exercising it that do not decide it, and built offline tests whose file names
              the bar id or one of its deciding scenes literally
 runs_today is MEASURED: every built offline test is run now (logs under
-D:\\ClaudeWork\\rimmandrake\\leaningscrub_preflight\\runs); a scene's entry function is looked up in its file.
+version/evidence/offline_runs); a scene's entry function is looked up in its file.
 
 Writes design/concepts/LeaningScrub/version/test_table.json and test_table.md.
 """
@@ -34,6 +34,16 @@ LOCKED = json.loads((VER / "locked_bars.json").read_text())["ids"]
 
 T = {}
 
+# Imported Python instruments are real inputs of these deciders, so their changes stale evidence.
+SCENE_READS = {
+    "sc_route_observer": [LS + "/route_observer.py", LS + "/selftest_route_observer.py"],
+    "sc_economy_observer": [LS + "/economy_fixture.py"],
+    "sc_scent": [LS + "/check_scent.py"],
+    "sc_rollbug": [LS + "/check_rollbug.py", LS + "/check_scent.py"],
+    "sc_ruins": [LS + "/check_injections.py"],
+    "sc_camps": [LS + "/check_injections.py"],
+}
+
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
     ("T_SELFTEST", LS + "/selftest_leaningscrub.py", "the mod's main offline selftest"),
@@ -47,6 +57,7 @@ OFFLINE = [
     ("T_SHED_PROBE", LS + "/selftest_sweetline_shed_probe.py", "the sweetline shed probe's verdict logic"),
     ("T_FUZZ", "src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py", "kernel rules by fuzz and mutation"),
     ("T_LINT_DEFS", "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py", "static clauses over the mod's defs"),
+    ("T_STAGE3_BATCH", LS + "/selftest_stage3_batch.py", "assigned entries and independent observation models"),
 ]
 # Not a test here: LS/preflight_leaningscrub.py is the retired biomes_sprint round's readiness check. Its red rows on
 # 2026-11-16 were O-DEPLOY (the deployed composite differs from src: deploy state, not the build spec) and O-MANIFEST
@@ -54,6 +65,10 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == "T_STAGE3_BATCH":
+        T[tid]["reads"] += [LS + "/validation.py"] + [LS + "/" + n for n in (
+            "route_observer.py", "selftest_route_observer.py", "check_injections.py", "selftest_check_injections.py",
+            "check_scent.py", "selftest_check_scent.py", "check_rollbug.py", "selftest_check_rollbug.py")]
 
 
 # ---- one test per scene; its kind from the tiers of the leaves it is required for ----
@@ -122,7 +137,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f], command=("python3 %s %s" % (f, entry)) if kind == "offline" else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" else "bridge: %s %s" % (f, entry),
                   why_game=why, why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
                   new=False, defs=[], symbols=[], mods=["mandrake.rm.leaningscrub"])
@@ -173,9 +188,42 @@ def offline_log_name(t):
     return Path(t["file"]).stem + ("__" + t["entry"] if t.get("entry") else "") + ".txt"
 
 
+def certified_run(t, previous, build_reader):
+    old = previous.get("tests", {}).get(t.get("id"), {}).get("runs_today", {})
+    if (old.get("ran") is True and old.get("rc") == 0 and old.get("result") == "PASS"
+            and old.get("command") == t.get("command") and old.get("build")
+            and old["build"] == build_reader(t)):
+        return dict(old)
+    return None
+
+
+def input_build(t):
+    if not (ROOT / "src/RimMandrake/rimflow/judge_certificate.py").exists():
+        return None       # standalone maker selftest fixture has no pipeline code
+    sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
+    import judge_certificate as JC
+    return JC.test_build(str(ROOT), t, as_run=True)
+
+
+def previous_run(t):
+    path = VER / "test_table.json"
+    if not path.exists():
+        return None
+    previous = json.loads(path.read_text())
+    # No unstamped maker measurement is reusable. The certificate is the build reader.
+    old = previous.get("tests", {}).get(t.get("id"), {}).get("runs_today", {})
+    if not old.get("build"):
+        return None
+    return certified_run(t, previous, input_build)
+
+
 def run_offline(t):
+    kept = previous_run(t)
+    if kept is not None:
+        return kept
     RUNS.mkdir(parents=True, exist_ok=True)
     log = RUNS / offline_log_name(t)
+    build = input_build(t)
     t0 = time.time()
     try:
         p = subprocess.run(offline_argv(t), cwd=ROOT, capture_output=True, text=True, timeout=500)
@@ -184,7 +232,7 @@ def run_offline(t):
         out, rc = (e.stdout or "") if isinstance(e.stdout, str) else "", "timeout"
     log.write_text(out)
     lines = [l for l in out.splitlines() if l.strip()]
-    return {"ran": True, "rc": rc, "seconds": round(time.time() - t0, 1), "last": lines[-1][:200] if lines else "",
+    return {"ran": True, "build": build, "command": t.get("command"), "rc": rc, "seconds": round(time.time() - t0, 1), "last": lines[-1][:200] if lines else "",
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": str(log),
             "result": "PASS" if rc == 0 else "FAIL"}
 

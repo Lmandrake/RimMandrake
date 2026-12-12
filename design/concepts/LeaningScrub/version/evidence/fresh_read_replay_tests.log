@@ -1,0 +1,65 @@
+test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first (__main__.ReaderTests.test_a_packet_over_the_input_cap_leaves_out_supporting_tests_largest_first) ... ok
+test_the_packet_contains_only_review_inputs (__main__.ReaderTests.test_the_packet_contains_only_review_inputs) ... ok
+test_the_input_cap_never_drops_a_boundary_page (__main__.ReaderTests.test_the_input_cap_never_drops_a_boundary_page) ... ok
+test_pages_are_selected_at_the_fix_commit (__main__.ReaderTests.test_pages_are_selected_at_the_fix_commit) ... ok
+test_the_mod_packet_contains_no_result_or_lock_history (__main__.ReaderTests.test_the_mod_packet_contains_no_result_or_lock_history) ... ok
+test_the_command_reads_beside_any_provider (__main__.ReaderTests.test_the_command_reads_beside_any_provider) ... ok
+test_flagged_files_are_skipped (__main__.ReaderTests.test_flagged_files_are_skipped) ... ok
+test_the_order_check_stops_resolved_reaches_the_router (__main__.ReaderTests.test_the_order_check_stops_resolved_reaches_the_router) ... ok
+test_only_a_sealed_decision_counts (__main__.ReaderTests.test_only_a_sealed_decision_counts) ... ok
+test_a_fix_cannot_be_read_in_its_maker_session (__main__.ReaderTests.test_a_fix_cannot_be_read_in_its_maker_session) ... ok
+test_a_second_fix_ends_the_read (__main__.ReaderTests.test_a_second_fix_ends_the_read) ... ok
+test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged (__main__.ReaderTests.test_a_finding_repaired_in_a_shared_file_leaves_its_own_file_unchanged) ... ok
+test_a_finding_repaired_in_a_file_outside_the_findings_ends_the_read (__main__.ReaderTests.test_a_finding_repaired_in_a_file_outside_the_findings_ends_the_read) ... ok
+test_a_flag_of_the_readers_bytes_holds_when_a_peer_landed_first (__main__.ReaderTests.test_a_flag_of_the_readers_bytes_holds_when_a_peer_landed_first) ... ok
+test_a_later_flag_receipt_links_a_repair_landed_after_the_read (__main__.ReaderTests.test_a_later_flag_receipt_links_a_repair_landed_after_the_read) ... ok
+test_repair_coverage_skips_only_covered_paths (__main__.ReaderTests.test_repair_coverage_skips_only_covered_paths) ... ok
+test_repair_receipt_must_match_its_decision (__main__.ReaderTests.test_repair_receipt_must_match_its_decision) ... ok
+test_a_gap_keeps_its_file_unflagged (__main__.ReaderTests.test_a_gap_keeps_its_file_unflagged) ... ok
+test_a_gap_repair_demonstrates_red_before_publishing (__main__.ReaderTests.test_a_gap_repair_demonstrates_red_before_publishing) ... ok
+test_blind_provider_refuses_a_tool_result (__main__.ReaderTests.test_blind_provider_refuses_a_tool_result) ... ok
+test_a_failed_codex_call_names_its_cause (__main__.ReaderTests.test_a_failed_codex_call_names_its_cause)
+2026-12-09 on SteveDesktop: Codex exited 1 at its usage limit; the cause was only in the JSON events on ... ok
+test_a_repair_that_has_not_published_says_so_and_how_to_finish (__main__.ReaderTests.test_a_repair_that_has_not_published_says_so_and_how_to_finish) ... ok
+test_an_answer_without_the_stamp_takes_the_stamped_published_repair (__main__.ReaderTests.test_an_answer_without_the_stamp_takes_the_stamped_published_repair) ... ok
+test_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits (__main__.ReaderTests.test_a_repair_keeps_dirty_caller_bytes_and_skips_landed_commits) ... ok
+test_a_repair_carries_dirty_ledger_past_unpublished_commits (__main__.ReaderTests.test_a_repair_carries_dirty_ledger_past_unpublished_commits) ... ok
+test_a_repair_restores_detached_caller_without_touching_dirty_bytes (__main__.ReaderTests.test_a_repair_restores_detached_caller_without_touching_dirty_bytes) ... ok
+test_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable (__main__.ReaderTests.test_a_true_dirty_overlap_leaves_caller_ref_and_bytes_reachable) ... ok
+test_a_repair_keeps_the_callers_branch_and_unpublished_commit (__main__.ReaderTests.test_a_repair_keeps_the_callers_branch_and_unpublished_commit) ... ok
+test_a_conflicting_replay_restores_the_callers_old_head (__main__.ReaderTests.test_a_conflicting_replay_restores_the_callers_old_head) ... ok
+test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished (__main__.ReaderTests.test_an_unstamped_answer_without_a_stamped_repair_stays_unfinished) ... ok
+test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished (__main__.ReaderTests.test_an_unstamped_answer_with_two_stamped_repairs_stays_unfinished) ... ok
+test_the_stop_guard_reports_only_unread_fixes_made_here (__main__.ReaderTests.test_the_stop_guard_reports_only_unread_fixes_made_here) ... ok
+test_the_read_goes_to_the_other_reader_with_no_wait (__main__.ReaderTests.test_the_read_goes_to_the_other_reader_with_no_wait) ... ok
+test_a_sealed_record_names_the_provider_and_model_that_read (__main__.ReaderTests.test_a_sealed_record_names_the_provider_and_model_that_read) ... ok
+test_the_repair_goes_back_to_the_reader_that_sealed (__main__.ReaderTests.test_the_repair_goes_back_to_the_reader_that_sealed) ... ok
+test_the_gemini_reader_runs_where_agy_is (__main__.ReaderTests.test_the_gemini_reader_runs_where_agy_is) ... ok
+test_every_sealed_caller_gets_the_gemini_route (__main__.ReaderTests.test_every_sealed_caller_gets_the_gemini_route) ... ok
+test_a_withdrawn_finding_ends_the_read_without_a_repair (__main__.ReaderTests.test_a_withdrawn_finding_ends_the_read_without_a_repair) ... ok
+test_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired (__main__.ReaderTests.test_a_withdrawal_names_each_finding_it_drops_and_the_rest_are_repaired) ... ok
+test_a_partial_withdrawal_still_requires_the_remaining_fix_flag (__main__.ReaderTests.test_a_partial_withdrawal_still_requires_the_remaining_fix_flag) ... ok
+test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair (__main__.ReaderTests.test_every_finding_withdrawn_by_its_path_ends_the_read_without_a_repair) ... ok
+test_every_codex_call_carries_a_name_in_words_for_the_fleet_page (__main__.ReaderTests.test_every_codex_call_carries_a_name_in_words_for_the_fleet_page)
+FLEET_NOW drew a fresh read as '01a239dc-70f5-71d0-bdb5-527bb42a67ce' (2026-12-02). Each Codex call that this ... ok
+test_check_stops_and_completed_normalize_dot_slash_and_abs_paths (__main__.ReaderTests.test_check_stops_and_completed_normalize_dot_slash_and_abs_paths) ... ok
+test_an_ordered_fix_passes_the_mod_off_and_none_does_not (__main__.ReaderTests.test_an_ordered_fix_passes_the_mod_off_and_none_does_not) ... NOTE: ordered fix (conductor: Conductor: the owner ordered the guard landed now) passes mod:FlowWorks
+NOTE: ordered fix (conductor: the owner said land it) passes mod:FlowWorks
+ok
+test_an_ordered_fix_passes_broad_stops_and_none_does_not (__main__.ReaderTests.test_an_ordered_fix_passes_broad_stops_and_none_does_not) ... NOTE: ordered fix (conductor: Conductor: land the FlowWorks fix now) passes all
+NOTE: ordered fix (conductor: Conductor: land the FlowWorks fix now) passes family:role
+ok
+test_an_ordered_read_carries_its_order_into_the_repair_session (__main__.ReaderTests.test_an_ordered_read_carries_its_order_into_the_repair_session) ... NOTE: ordered fix (conductor: Conductor: the owner ordered the humanlike guard landed on 2026-12-05) passes mod:FlowWorks
+NOTE: ordered fix (conductor: Conductor: the owner ordered the humanlike guard landed on 2026-12-05) passes mod:FlowWorks
+ok
+test_mod_concept_checks_receive_version_inputs_in_packet (__main__.ReaderTests.test_mod_concept_checks_receive_version_inputs_in_packet) ... ok
+test_flag_kind_respects_supplied_root (__main__.ReaderTests.test_flag_kind_respects_supplied_root) ... ok
+test_a_case_and_repair_given_as_lists_are_read_as_one_text (__main__.ReaderTests.test_a_case_and_repair_given_as_lists_are_read_as_one_text)
+A reader that answers a case or a repair as a list of sentences is a fault of form: the gate joins the ... ok
+test_stop_guard_deduplicates_session_commits_and_skips_deleted_files (__main__.ReaderTests.test_stop_guard_deduplicates_session_commits_and_skips_deleted_files) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 9.251s
+
+OK
+Fresh read already complete: selftest_example.py

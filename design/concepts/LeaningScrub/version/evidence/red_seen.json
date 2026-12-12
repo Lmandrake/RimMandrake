@@ -1,0 +1,28 @@
+{
+ "sc_economy_observer": {
+  "at": "2026-12-12T01:45:31Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
+  "file": "src/RimMandrake/LeaningScrub/validation.py",
+  "last": "scene_economy_observer.economy_observer_rejects_corruption UNMEASURED upstream failed -- this chain's state is meaningless",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/economy_fixture.py\n+++ b/src/RimMandrake/LeaningScrub/economy_fixture.py\n@@ -17,7 +17,7 @@\n     after[\"objects\"][0] = dict(after[\"objects\"][0], owner=\"Colony2\")\n     after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=0.0)\n     after[\"objects\"][2] = dict(after[\"objects\"][2], count=2)\n-    after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.0)\n+    after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.4)\n     after[\"objects\"].append({\"id\": \"W1\", \"def\": \"RM_SweetlineWool\", \"count\": 1, \"owner\": None, \"due\": None,\n                              \"fraction\": None, \"fields\": [\"stackCount\"]})\n     events = [{\"kind\": \"accrue\", \"id\": \"Coat_T1\", \"delta\": 0.15}, {\"kind\": \"accrue\", \"id\": \"Bank_M\", \"delta\": 0.5},\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/economy_fixture.py"
+  ],
+  "patch_sha": "e0f3369098a7aa00",
+  "rc": 1,
+  "test_blob": "9fc660176cca909816322275754dc138b279524f"
+ },
+ "sc_route_observer": {
+  "at": "2026-12-12T01:45:29Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
+  "file": "src/RimMandrake/LeaningScrub/validation.py",
+  "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ('dropped cell', [])",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/route_observer.py\n+++ b/src/RimMandrake/LeaningScrub/route_observer.py\n@@ -9,7 +9,7 @@\n \"\"\"\n import copy\n \n-CHANNELS = ('pawn', 'origin', 'steps', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')\n+CHANNELS = ('pawn', 'origin', 'events', 'recalculations', 'growth', 'damage', 'token', 'reload')\n \n \n def offences(trace, reference):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/route_observer.py"
+  ],
+  "patch_sha": "02558e536d3d6b85",
+  "rc": 1,
+  "test_blob": "9fc660176cca909816322275754dc138b279524f"
+ }
+}

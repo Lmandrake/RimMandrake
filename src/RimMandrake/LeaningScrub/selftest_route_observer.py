@@ -1,0 +1,83 @@
+"""The route instrument must reconstruct good trips and name corrupt evidence."""
+import copy
+import sys
+try:
+    from route_observer import offences, fixtures
+except ImportError as e:
+    print(f'FAIL: route observer absent: {e}')
+    sys.exit(1)
+
+
+def run():
+    from route_observer import from_cast
+    native = [dict(n=0,rec='open',tick=100),
+              dict(n=1,rec='job_start',tick=100,alias='walker',thing=7,job='Haul#12',current=True),
+              dict(n=2,rec='track',tick=100,name='walker.job',st='ok',v='Haul#12'),
+              dict(n=3,rec='track',tick=100,name='walker.pos',st='ok',v='10,20'),
+              dict(n=4,rec='track',tick=101,name='walker.pos',st='ok',v='11,20'),
+              dict(n=5,rec='track',tick=102,name='walker.pos',st='ok',v='12,20'),
+              dict(n=6,rec='job_end',tick=103,alias='walker',thing=7,job='Haul#12',cond='Succeeded'),
+              dict(n=7,rec='close',tick=103,dropped=0,drained=True,rows=7)]
+    supplement = dict(recalculations=[],growth=[],damage=[],token=None,
+                      reload=dict(pawn='Pawn7',job='Haul#12',token=None))
+    observed=from_cast(native,'Pawn7',7,'walker','automatic',supplement,{(10+i,20):dict(hazard=False,task='haul') for i in range(3)})
+    assert observed['steps']==[dict(tick=100+i,cell=[10+i,20],job='Haul#12',hazard=False,task='haul') for i in range(3)]
+    assert not offences(observed,copy.deepcopy(observed))
+    for index in (1,2,3,4,6):
+        broken=copy.deepcopy(native);broken.pop(index)
+        try:
+            got=from_cast(broken,'Pawn7',7,'walker','automatic',supplement,{(10+i,20):dict(hazard=False,task='haul') for i in range(3)})
+            assert offences(got,observed), ('native dropped row',index)
+        except ValueError:
+            pass
+    cases = 6
+    missed = worst = 0
+    for trace, reference in fixtures():
+        original = copy.deepcopy((trace, reference))
+        bad = offences(trace, reference)
+        assert not bad, bad
+        assert (trace, reference) == original, 'observer wrote its inputs'
+        cases += 1
+        def change(edit):
+            t, r = copy.deepcopy((trace, reference))
+            edit(t, r)
+            return t, r
+        corruptions = {
+            'dropped cell': (lambda t,r: t['steps'].pop(1), 'steps'),
+            'swapped job': (lambda t,r: t['steps'][1].update(job='Other#9'), 'steps'),
+            'wrong pawn': (lambda t,r: t.update(pawn='OtherPawn'), 'pawn'),
+            'endpoints only': (lambda t,r: t.update(steps=[t['steps'][0], t['steps'][-1]]), 'steps'),
+            'clock reset': (lambda t,r: t['steps'][1].update(tick=-1), 'steps'),
+            'lost recalculation': (lambda t,r: t.update(recalculations=[]), 'recalculations'),
+            'lost growth': (lambda t,r: t.update(growth=[]), 'growth'),
+            'lost damage': (lambda t,r: t.update(damage=[]), 'damage'),
+            'saved link swap': (lambda t,r: t['reload'].update(job='Other#9'), 'reload'),
+            'duplicate event': (lambda t,r: t['events'].append(dict(t['events'][0])), 'events'),
+            'lost job end': (lambda t,r: t['events'].pop(), 'events'),
+            'wrong token': (lambda t,r: t.update(token={'id':'stale'}), 'token'),
+            'empty independent cells': (lambda t,r: r.update(steps=[]), 'reference'),
+        }
+        for label, (edit, expected) in corruptions.items():
+            t,r = change(edit)
+            got = offences(t,r)
+            caught = any(expected in b for b in got)
+            missed += not caught
+            worst = max(worst, int(not caught))
+            assert caught, (label,got)
+            cases += 1
+    # Stale/overbroad permission is a separate challenge, even if both streams agree.
+    for edit in [lambda x: x['token'].update(expires=-1),
+                 lambda x: x['token'].update(job='Other#9'),
+                 lambda x: x['token'].update(pawn='OtherPawn'),
+                 lambda x: x['token'].update(active=False),
+                 lambda x: x['token'].update(tasks=[]),
+                 lambda x: x['token'].update(destination=[-99,-99])]:
+        t,r = next((a,b) for a,b in fixtures() if a['origin']=='ordered')
+        edit(t); edit(r)
+        assert any('permission' in b for b in offences(t,r)), offences(t,r)
+        cases += 1
+    print(f'route observer worst={worst} undetected corruptions; limit=0; cases={cases}; missed={missed}')
+    return cases
+
+if __name__ == '__main__':
+    run()

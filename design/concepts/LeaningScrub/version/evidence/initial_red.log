@@ -1,0 +1,3 @@
+Same acceptance program against pre-build validation.py from a7df04835a5f4c1119cef90ee98491d2f1474146
+exit=1
+entry coverage worst=5 missing; limit=0; cases=5; absent=['scene_camps', 'scene_rollbug', 'scene_route_observer', 'scene_ruins', 'scene_scent']

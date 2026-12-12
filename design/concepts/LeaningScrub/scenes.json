@@ -263,10 +263,11 @@
       "exercises": [
         "upwind_scent"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_live_not_run",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Entry implemented with scripted healthy and corrupted observation tests. No live behavior is certified.",
+      "live_kind": "B"
     },
     {
       "id": "sc_fire_bias",
@@ -1953,10 +1954,11 @@
       "exercises": [
         "rollbug_carrion"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_live_not_run",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Entry implemented with scripted healthy and corrupted observation tests. No live behavior is certified.",
+      "live_kind": "B"
     },
     {
       "id": "sc_ruins",
@@ -1981,11 +1983,12 @@
       "exercises": [
         "ruin_injections"
       ],
-      "status": "planned_next_version_characterization_not_executed",
+      "status": "built_offline_live_not_run",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Characterization entry only; deferred acceptance implementation belongs to the next Design Version.",
-      "question": "What does the still-shipping built ruins capability currently do, and what must the next Design Version verify under OWNER:1794835478275153823? This is characterization only, never current-version acceptance."
+      "entry_point_status": "Entry implemented with scripted healthy and corrupted observation tests. No live behavior is certified.",
+      "question": "What does the still-shipping built ruins capability currently do, and what must the next Design Version verify under OWNER:1794835478275153823? This is characterization only, never current-version acceptance.",
+      "live_kind": "A"
     },
     {
       "id": "sc_vaporator",
@@ -2040,11 +2043,12 @@
       "exercises": [
         "scavenger_camps"
       ],
-      "status": "planned_next_version_characterization_not_executed",
+      "status": "built_offline_live_not_run",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Characterization entry only; deferred acceptance implementation belongs to the next Design Version.",
-      "question": "What does the still-shipping built camps capability currently do, and what must the next Design Version verify under OWNER:1794835478275153823? This is characterization only, never current-version acceptance."
+      "entry_point_status": "Entry implemented with scripted healthy and corrupted observation tests. No live behavior is certified.",
+      "question": "What does the still-shipping built camps capability currently do, and what must the next Design Version verify under OWNER:1794835478275153823? This is characterization only, never current-version acceptance.",
+      "live_kind": "A"
     },
     {
       "id": "sc_stamping",
@@ -2292,10 +2296,10 @@
         "design/concepts/LeaningScrub/edge_argument_02.md"
       ],
       "exercises": [],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_tested",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Offline route observation instrument implemented and tested, including native cast decoding and corrupted independent streams."
     },
     {
       "id": "sc_witness_observer",

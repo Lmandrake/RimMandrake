@@ -1,0 +1,2 @@
+scene_economy_observer.economy_observer_accounts_once PASS 
+scene_economy_observer.economy_observer_rejects_corruption PASS 

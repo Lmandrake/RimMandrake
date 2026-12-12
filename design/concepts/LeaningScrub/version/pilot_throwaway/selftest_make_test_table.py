@@ -8,8 +8,8 @@ import tempfile
 
 path = Path(__file__).with_name('make_test_table.py')
 tree = ast.parse(path.read_text())
-functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline')]
-ns = {'sys':sys,'Path':Path}
+functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline','certified_run','previous_run','input_build')]
+ns = {'sys':sys,'Path':Path,'json':json}
 exec(compile(ast.Module(body=functions,type_ignores=[]),str(path),'exec'),ns)
 assert 'offline_argv' in ns, 'offline scene entries are never executed by table maker'
 def t_offline_scene_entries_run():
@@ -23,9 +23,10 @@ def t_offline_scene_entries_run():
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
         (root/'check.py').write_text('import sys\nprint(sys.argv[1:])\nsys.exit(int(sys.argv[1]))\n')
-        ns.update(ROOT=root,RUNS=root/'logs',subprocess=subprocess,time=time)
-        good=ns['run_offline'](dict(file='check.py',entry='0'))
-        red=ns['run_offline'](dict(file='check.py',entry='1'))
+        ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'before-command')
+        good=ns['run_offline'](dict(file='check.py',entry='0',command='python3 check.py 0'))
+        red=ns['run_offline'](dict(file='check.py',entry='1',command='python3 check.py 1'))
+        assert good.get('build')=='before-command' and good.get('command')=='python3 check.py 0', good
         assert good['rc']==0 and good['result']=='PASS'
         assert red['rc']==1 and red['result']=='FAIL'
         assert good['log']!=red['log']
@@ -55,6 +56,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_sweetline_shed_probe.py",
             "selftest_leaningscrub_fuzz.py",
             "lint_leaningscrub_defs.py",
+            "selftest_stage3_batch.py",
         ):
             (mod / name).touch()
 
@@ -100,7 +102,21 @@ def t_table_build_records_offline_scene_runs():
         print("table build worst=0 missing or incorrect scene runs; limit=0; cases=2")
 
 
+def t_certified_runs_are_reused():
+    assert 'certified_run' in ns, 'table rebuild discards current certified runs'
+    test=dict(id='scene',command='python3 check.py scene',reads=['check.py'])
+    stamp=dict(ran=True,rc=0,result='PASS',command=test['command'],build='current')
+    table={'tests':{'scene':{'runs_today':stamp}}}
+    assert ns['certified_run'](test,table,lambda t:'current')==stamp
+    assert ns['certified_run'](test,table,lambda t:'changed') is None
+    assert ns['certified_run'](dict(test,command='another command'),table,lambda t:'current') is None
+    stamp['rc']=1
+    assert ns['certified_run'](test,table,lambda t:'current') is None
+    print('certified run reuse worst=0 stale or repeated runs; limit=0; cases=4')
+
+
 def main():
+    t_certified_runs_are_reused()
     t_offline_scene_entries_run()
     t_table_build_records_offline_scene_runs()
     return 0

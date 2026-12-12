@@ -1,0 +1,19 @@
+entry coverage worst=0 missing; limit=0; cases=5; absent=[]
+route observer worst=0 undetected corruptions; limit=0; cases=1356; missed=0
+route observer worst=0 undetected corruptions; limit=0; cases=1356; missed=0
+injections characterization worst=0 writes or false acceptance; limit=0; cases=10
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.024s
+
+OK
+sc_scent instrument worst missed corruptions=0 limit=0 cases=11
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+OK
+rollbug checker worst_missed=0 limit=0 cases=19
+route observer worst=0 undetected corruptions; limit=0; cases=1356; missed=0
+scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS 
+stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders

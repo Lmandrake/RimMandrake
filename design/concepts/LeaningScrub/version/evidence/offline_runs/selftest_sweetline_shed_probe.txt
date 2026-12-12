@@ -1,0 +1,26 @@
+PASS  judge: healthy shed passes []
+PASS  judge: 0 felt fails 
+PASS  judge: 4 felt fails 
+PASS  judge: timer still ready to fall fails 
+PASS  judge: no timer line fails 
+PASS  judge: tree gone fails 
+PASS  judge: short clock fails 
+PASS  judge: unread clock fails 
+PASS  judge: Exception ticking fails 
+tree Plant_RM_SweetlineTree1 at 155,155; felt before=0 after=5; clock +2100 after the +330000 jump; inspect before ['Loose sweetline felt falls in 240000 ticks.'] after ['Loose sweetline felt falls in 299900 ticks.']; Exception ticking lines=0
+PASS  main: healthy fake tree exits 0 
+PASS  main: jumped the clock and destroyed its pad 
+tree Plant_RM_SweetlineTree1 at 155,155; felt before=0 after=0; clock +2100 after the +330000 jump; inspect before ['Loose sweetline felt falls in 240000 ticks.'] after ['Loose sweetline felt falls in 299900 ticks.']; Exception ticking lines=0
+FAIL  shed 0 felt (want >= 5)
+PASS  main: broken shed exits 1 
+tree Plant_RM_SweetlineTree1 at 155,155; felt before=0 after=0; clock +2100 after the +330000 jump; inspect before ['Loose sweetline felt falls in 240000 ticks.'] after ['Loose sweetline felt ready to fall.']; Exception ticking lines=1
+FAIL  shed 0 felt (want >= 5)
+FAIL  timer still 'ready to fall': CompTickLong never ran its shed
+FAIL  'Exception ticking' in the log: Exception ticking Plant_RM_SweetlineTree1
+PASS  main: throwing tick exits 1 (old buffer lines alone do not) 
+tree Plant_RM_SweetlineTree1 at 155,155; felt before=0 after=5; clock +2100 after the +330000 jump; inspect before ['Loose sweetline felt falls in 240000 ticks.'] after ['<tree gone>']; Exception ticking lines=0
+FAIL  tree gone after the wait (died across the jump)
+PASS  main: tree dies across the jump exits 1 
+UNMEASURED the clock moved 0 of 2100 ticks after the jump (stalled or unreadable)
+PASS  main: a stalled clock exits 2 (UNMEASURED), never a verdict 
+0 failure(s)
