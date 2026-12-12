@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 MOD = HERE.parents[1]
@@ -30,7 +30,8 @@ def load(p):
 
 def render(name):
     """A Codex render with its faint alpha dust cut off."""
-    im = load(HERE / "renders" / (name + ".png"))
+    source = HERE / "round_two" / "pipe_descent_kept.png" if name == "fwlook_pipe_descent_A" else HERE / "renders" / (name + ".png")
+    im = load(source)
     im.putalpha(im.getchannel("A").point(lambda v: 0 if v < 24 else v))
     return im
 
@@ -191,6 +192,7 @@ def descent_styles(letter):
         x = cell * i + 62
         pipe_run(out, look, cell, cell * i + 6, x + 4, y)
         out.alpha_composite(piece, (x, round(y - mid)))
+        _collar_coupler(out,look,x+1,y,cell)
     return out
 
 
@@ -207,6 +209,114 @@ def station_92_end():
     b = board([("now: the pipe just stops", pit_pipe("none", None)), ("A: elbow down into a ground collar", pit_pipe("none", "A"))])
     c = board([("A in the four pipe styles (scrapper, industrial, modern, futuristic)", descent_styles("A"))], scale=2.0)
     return stack([b, c])
+
+
+# Round two: wall penetrations are small rock pockets; the accepted surface collar stays intact.
+SURFACE_PIPE_Y = 322
+PIT_DROP_PX = 49             # north rim y93 to floor y142 in station 92's capture
+COLLAR_ENTRY_Y = 371         # accepted collar's ground flange centre after registering its arm at y322
+PIT_PIPE_Y = COLLAR_ENTRY_Y + PIT_DROP_PX
+PIT_RUN = (236, 376)
+PIT_SCENE_PX_PER_CELL = 196
+
+
+def rough_hole_bounds():
+    # The edge-on pockets stay strictly inside the vertical black surface rim at x226..231 and x379..382.
+    return ((233, PIT_PIPE_Y - 14, 251, PIT_PIPE_Y + 15),
+            (361, PIT_PIPE_Y - 14, 379, PIT_PIPE_Y + 15))
+
+
+def _wall_hole(dst, cx, cy, right=False, foreground=False):
+    """Darken the real painterly wall grain into a close-fitting entry pocket. A ragged wall lip occludes the pipe.
+    The aperture is only a few pixels taller than the pipe, and narrow because this wall is nearly edge-on."""
+    box = rough_hole_bounds()[int(right)]
+    w,h = box[2]-box[0], box[3]-box[1]
+    mask = Image.new("L",(w*3,h*3))
+    md = ImageDraw.Draw(mask)
+    if foreground:
+        pts = [(0,1),(3,4),(5,7),(4,11),(6,15),(3,19),(5,23),(2,27),(0,28)]
+    else:
+        pts = [(1,7),(4,3),(8,0),(12,3),(16,6),(17,11),(15,18),(17,22),(12,27),(7,28),(2,24),(0,17)]
+    if right:
+        pts = [(w-1-x,y + (1 if x%3==0 and y<h-1 else 0)) for x,y in pts]
+    md.polygon([(x*3,y*3) for x,y in pts],fill=255)
+    mask = mask.resize((w,h),Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(0.30))
+    if foreground:
+        # Use actual stone from immediately above, not a painted flat rim or a metal band.
+        patch = dst.crop((box[0],box[1]-61,box[2],box[3]-61))
+        patch = shade(patch,0.91)
+    else:
+        patch = shade(dst.crop(box),0.36)
+    dst.paste(patch,box[:2],mask)
+
+
+def _collar_coupler(dst, look, x, cy, cell):
+    """A short cylindrical sleeve makes the accepted elbow arm's join to the current pipe explicit.
+    The sleeve uses that style's real pipe texture and round cross-section, rather than recolouring kept art."""
+    tile = pipe_tile(look,cell)
+    a = np.asarray(tile)[...,3]
+    rows = np.flatnonzero(a[:,cell//4]>128)
+    if not len(rows):
+        return
+    top,bottom = int(rows[0]),int(rows[-1])+1
+    wide = max(5,round(cell*0.075))
+    high = max(5,round((bottom-top)*1.24))
+    strip = tile.crop((cell//4,top,cell//4+wide,bottom)).resize((wide,high),Image.Resampling.LANCZOS)
+    strip = shade(strip,0.79)
+    # Two brighter shoulders share the same cylindrical profile and read as a compression connection.
+    edge = shade(strip.crop((0,0,1,high)),1.22)
+    strip.alpha_composite(edge,(1,0))
+    strip.alpha_composite(edge,(wide-2,0))
+    dst.alpha_composite(strip,(round(x-wide/2),round(cy-high/2)))
+
+
+def pit_round_two(descent=False, look="Scrapper"):
+    """A complete, same-scale walk composite: the buried pipe is one wall depth below the surface collar entry.
+    Both rock pockets are strictly inside the pit rim. Optional collars reuse the owner's accepted drawing."""
+    base = shot(9)
+    im = base.copy()
+    # Erase old sleeves and the high crossing using the capture's floor and wall grain.
+    im.paste(base.crop((232,270,379,305)),(232,305))
+    if look != "Scrapper":
+        for x0,x1 in ((0,70),(538,base.width)):
+            im.paste(base.crop((x0,274,x1,302)),(x0,309))
+            pipe_run(im,look,PIT_SCENE_PX_PER_CELL,x0,x1,SURFACE_PIPE_Y)
+    for x,right in ((242,False),(369,True)):
+        _wall_hole(im,x,PIT_PIPE_Y,right)
+    tile = shade(pipe_tile(look,PIT_SCENE_PX_PER_CELL),0.66)
+    x = PIT_RUN[0]
+    while x<PIT_RUN[1]:
+        width = min(tile.width,PIT_RUN[1]-x)
+        im.alpha_composite(tile.crop((0,0,width,tile.height)),(x,PIT_PIPE_Y-tile.height//2))
+        x += width
+    for x,right in ((242,False),(369,True)):
+        _wall_hole(im,x,PIT_PIPE_Y,right,foreground=True)
+    if descent:
+        i = LOOKS.index(look)
+        piece,mid = piece_of(quad(render("fwlook_pipe_descent_A"),i),21)
+        im.alpha_composite(piece,(38,round(SURFACE_PIPE_Y-mid)))
+        im.alpha_composite(piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT),
+                           (600-piece.width,round(SURFACE_PIPE_Y-mid)))
+        _collar_coupler(im,look,39,SURFACE_PIPE_Y,PIT_SCENE_PX_PER_CELL)
+        _collar_coupler(im,look,599,SURFACE_PIPE_Y,PIT_SCENE_PX_PER_CELL)
+    return im
+
+
+def station_92_round_two():
+    """Close entry pockets and all four complete pipe-style composites."""
+    im = pit_round_two()
+    near = im.crop((218,PIT_PIPE_Y-26,393,PIT_PIPE_Y+27)).resize((1050,318),Image.Resampling.LANCZOS)
+    return stack([board([("Small rough rock pockets inside the pit rim",near)]),
+                  board([("Walk before",shot(9)),("Scrapper: crossing below collar ground entry",im)]),
+                  board([(look,pit_round_two(False,look)) for look in LOOKS[1:]])])
+
+
+def station_92_end_round_two():
+    """All four accepted collar styles, with real join sleeves and the repaired lower crossing in the same scene."""
+    rows = [board([(look+": collar and buried crossing",pit_round_two(True,look)) for look in LOOKS[i:i+2]])
+            for i in (0,2)]
+    rows.append(board([("Accepted collars with joined arms: Scrapper / Industrial / Modern / Futuristic",descent_styles("A"))],scale=2.0))
+    return stack(rows)
 
 
 # ------------------------------------------------------------------------------------------------ the monitor
