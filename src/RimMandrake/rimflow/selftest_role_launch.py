@@ -634,7 +634,45 @@ def test_builtin_void_probe_starts_no_python():
               "external probes retain the bounded subprocess and last-line result")
 
 
-TESTS = (test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_tick_shares_concept_reads():
+    import tempfile
+    import designer_stage as DS
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        source = root / "tick/design/concepts/Mod/stage.json"
+        source.parent.mkdir(parents=True)
+        source.write_text('{"stage": 3, "status": "ready"}')
+        roles = []
+        for name in ("One", "Two"):
+            clone = root / name
+            f = clone / "design/concepts/Mod/stage.json"
+            f.parent.mkdir(parents=True)
+            f.write_bytes(source.read_bytes())
+            roles.append({"name": name, "enabled": False, "chain_stages": True,
+                          "stage_machine": "designer_stage", "clone": str(clone)})
+        real_open, reads = open, []
+        def counted_open(path, *a, **kw):
+            if os.fspath(path) == str(source):
+                reads.append(path)
+            return real_open(path, *a, **kw)
+        obs = {"off": lambda p: None, "stage_concepts": lambda: []}
+        with patch.object(DS, "REPO", str(root / "tick")), \
+                patch.object(RL.role_clones, "is_role_clone", return_value=True), \
+                patch("builtins.open", counted_open), patch.object(RL, "stage_concepts", return_value=[]) as scans:
+            obs.pop("stage_concepts")
+            RL.decide_roles({"roles": roles}, {}, obs, 1793200000, lambda **kw: None, busy=set())
+        check(len(reads) == 1 and scans.call_count == 1,
+              "two unchanged lanes share one source hash and one concept scan (observed %d, %d)" %
+              (len(reads), scans.call_count))
+        # A successful sync can change the inputs: discard the concept snapshot before the next sweep.
+        with patch.object(RL, "level_idle_clone", side_effect=[None, True]), \
+                patch.object(RL, "stage_concepts", return_value=[]) as scans:
+            RL.decide_roles({"roles": roles}, {}, obs, 1793200000, lambda **kw: None, busy=set())
+        check(scans.call_count == 2, "a sync invalidates the shared concept scan")
+
+
+TESTS = (test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,

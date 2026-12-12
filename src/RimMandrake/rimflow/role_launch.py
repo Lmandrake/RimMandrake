@@ -1630,6 +1630,15 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
     rst = st.setdefault("roles", {})
     by_name = roles_by_name(sch)
     reading_cache = {}
+    sweep_cache = {}      # one tick only; a clone sync invalidates the concept snapshot
+
+    def tick_concepts():
+        if "concepts" not in sweep_cache:
+            sweep_cache["concepts"] = list((obs.get("stage_concepts") or stage_concepts)())
+        return sweep_cache["concepts"]
+
+    def tick_behind(clone):
+        return concepts_behind(clone, tick_cache=sweep_cache)
     tick_launch = {}      # role -> the unit decide is launching now, until its role_launch action is built (V7)
 
     def reading(model=None):
@@ -1666,10 +1675,13 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         if role.get("chain_stages") is True and (obs.get("off") or (lambda p: None))(
                 wsl_path(role.get("off_file") or "")) is None:
             # the sweep reads the role clone: level it first when it is idle and behind (level_idle_clone)
-            level_idle_clone(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), act,
-                             obs.get("clone_sync") or role_clones.sync, obs.get("concepts_behind") or concepts_behind)
+            levelled = level_idle_clone(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), act,
+                                       obs.get("clone_sync") or role_clones.sync,
+                                       obs.get("concepts_behind") or tick_behind)
+            if levelled:
+                sweep_cache.pop("concepts", None)
             chain_sweep(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), now, act,
-                        obs.get("stage_concepts") or stage_concepts, obs.get("rejection_parked"),
+                        tick_concepts, obs.get("rejection_parked"),
                         obs.get("owner_parked"))
         if isinstance(rst.get(name), dict):
             chain_pop(rst[name], now)
@@ -3339,7 +3351,7 @@ def stage_concepts(repo=None):
     return out
 
 
-def concepts_behind(clone, repo=None):
+def concepts_behind(clone, repo=None, tick_cache=None):
     """-> {concept name: [sha of the tick clone's stage.json, sha of the role clone's or None]} for every concept whose
     stage.json in the tick's own clone (repo, default designer_stage.REPO, which the dispatcher keeps level with origin/main)
     differs from the role clone's, or that the role clone lacks. A concept only the role clone holds is not behind.
@@ -3350,11 +3362,16 @@ def concepts_behind(clone, repo=None):
     root = os.path.join(repo, "design", "concepts")
     if not os.path.isdir(root):
         raise OSError("tick clone concepts dir missing: %s" % root)
+    source = (tick_cache or {}).get("concept_hashes")
+    if source is None:
+        source = {}
+        for f in sorted(glob.glob(os.path.join(root, "*", "stage.json"))):
+            with open(f, "rb") as a:
+                source[os.path.basename(os.path.dirname(f))] = hashlib.sha256(a.read()).hexdigest()[:16]
+        if tick_cache is not None:
+            tick_cache["concept_hashes"] = source
     out = {}
-    for f in sorted(glob.glob(os.path.join(root, "*", "stage.json"))):
-        mod = os.path.basename(os.path.dirname(f))
-        with open(f, "rb") as a:
-            theirs = hashlib.sha256(a.read()).hexdigest()[:16]
+    for mod, theirs in source.items():
         try:
             with open(os.path.join(clone, "design", "concepts", mod, "stage.json"), "rb") as b:
                 mine = hashlib.sha256(b.read()).hexdigest()[:16]
