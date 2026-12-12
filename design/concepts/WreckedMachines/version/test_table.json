@@ -69,7 +69,8 @@
   "src/RimMandrake/WreckedMachines/selftest_salvage_rule_room.py": "T_SALVAGE_RULE runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod",
   "src/RimMandrake/WreckedMachines/selftest_repair_walk_room.py": "T_REPAIR_STATE_WALK runs in a room of only its declared file and reads, as a judge's room is built; a test of the table row, not of the mod",
   "src/RimMandrake/WreckedMachines/selftest_wm_text_check_room.py": "sc_text_names_no_setting runs in a room of only its declared file and reads, as a judge's room is built, sees a planted level label there, and its canon_names.txt equals the canon library; a test of the table row, not of the mod",
-  "src/RimMandrake/WreckedMachines/selftest_wm_level_label_room.py": "sc_text_names_no_setting, in a room of only its declared reads, is red when a level label says Repaired and green on a lower-case 'repaired' in a description (levels_told_apart, text half); a test of the table row, not of the mod"
+  "src/RimMandrake/WreckedMachines/selftest_wm_level_label_room.py": "sc_text_names_no_setting, in a room of only its declared reads, is red when a level label says Repaired and green on a lower-case 'repaired' in a description (levels_told_apart, text half); a test of the table row, not of the mod",
+  "src/RimMandrake/WreckedMachines/selftest_wm_setting_word_forms.py": "sc_text_names_no_setting, in a room of its declared reads, is red when a description names a ship, god or clan in a plural or compound form ('ships', 'starship', 'gods', 'clans') in a def or in the distillation patch, and green on abstract -ship nouns and the verb 'ships' (no_setting_named, inv_distillation_module); a test of the table row, not of the mod"
  },
  "tests": {
   "T_KERNEL_FUZZ": {

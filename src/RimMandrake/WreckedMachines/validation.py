@@ -2136,14 +2136,38 @@ def scene_all_switches_off(t):
                 _set_line(t, "smelter", False)
 
 
+# A setting word is read in its plural and compound forms too: a whole-word match let "the old ships", "a crashed starship" and
+# "forgotten gods" through (blind_round look of 2026-12-11, refusals no_setting_named and inv_distillation_module;
+# selftest_wm_setting_word_forms.py). A ship is any word ending in "ship" or "ships" except the abstract nouns below, which name
+# no vessel, and the verb "ships" before what is shipped (About.xml: "This mod ships its own art").
+NOT_A_SHIP = frozenset((
+    "apprenticeship", "authorship", "censorship", "championship", "citizenship", "craftsmanship", "dictatorship",
+    "fellowship", "friendship", "guardianship", "hardship", "internship", "kinship", "leadership", "membership",
+    "ownership", "partnership", "readership", "relationship", "scholarship", "sponsorship", "stewardship", "township",
+    "workmanship"))
+SHIP_VERB = re.compile(r"\bships\s+(?:its|with|as|only|no)\b", re.I)
+ANY_SHIP = re.compile(r"\b(\w*ship)s?\b", re.I)
+# A god and a clan by their own forms: gods, goddess, demigod; clans, clansman, clanmates.
+WORD_FORMS = {"god": r"(?:demi)?god(?:s|dess(?:es)?|hood)?", "clan": r"clan(?:s|sm[ae]n|swom[ae]n|mates?)?"}
+
+
+def _setting_word_finder(word):
+    """-> a function(text) -> bool: does `text` name `word` in any of its forms (singular, plural, possessive, compound)."""
+    if word.lower() == "ship":
+        return lambda val: any(m.group(1).lower() not in NOT_A_SHIP for m in ANY_SHIP.finditer(SHIP_VERB.sub(" ", val)))
+    pat = re.compile(r"\b(?:%s)\b" % WORD_FORMS.get(word.lower(), re.escape(word) + r"(?:e?s)?"), re.I)
+    return lambda val: bool(pat.search(val))
+
+
 def _player_text_hits(root, words):
     """Every player-facing text field (label, description, jobString, reportString, letter text, keyed strings) of Defs, Patches,
-    Languages and About.xml, and the C# string literals of Source that reach the screen, that holds one of `words` or names a
-    level Repaired. -> [(file, line, word)]"""
+    Languages and About.xml, and the C# string literals of Source that reach the screen, that holds one of `words` (in any of its
+    forms, _setting_word_finder) or names a level Repaired. -> [(file, line, word)]"""
     hits = []
     fields = re.compile(r"<(label|description|labelShort|jobString|reportString|text|letterText|letterLabel|tooltip|"
                         r"[A-Za-z_.]+)>([^<]*)</", re.S)
-    pats = [(w, re.compile(r"\b%s\b" % re.escape(w), re.I)) for w in words] + [("Repaired", re.compile(r"\bRepaired\b"))]
+    repaired = re.compile(r"\bRepaired\b")
+    pats = [(w, _setting_word_finder(w)) for w in words] + [("Repaired", repaired.search)]
     # A label names the thing, so "repaired" in any case names a level there (rule R_level_names); in a description the lower-case
     # word is a verb ("it can be repaired") and is not a hit.
     label_repaired = re.compile(r"\brepaired\b", re.I)
@@ -2164,8 +2188,8 @@ def _player_text_hits(root, words):
                         continue
                     for w, pat in pats:
                         if w == "Repaired" and tag in ("label", "labelShort"):
-                            pat = label_repaired
-                        if pat.search(val) and not (w == "Repaired" and tag not in ("label", "description", "labelShort")):
+                            pat = label_repaired.search
+                        if pat(val) and not (w == "Repaired" and tag not in ("label", "description", "labelShort")):
                             hits.append((rel, txt[:m.start()].count("\n") + 1, w))
             elif f.endswith(".cs") and "SelfTest" not in rel and "Kernel" not in rel:
                 txt = open(p, encoding="utf-8", errors="replace").read()
@@ -2175,7 +2199,7 @@ def _player_text_hits(root, words):
                     if " " not in val:
                         continue              # an identifier, a def name or a key, not a sentence that reaches the screen
                     for w, pat in pats:
-                        if pat.search(val):
+                        if pat(val):
                             hits.append((rel, txt[:m.start()].count("\n") + 1, w))
     return hits
 
@@ -2201,7 +2225,8 @@ def _star_wars_names():
 def scene_text_names_no_setting(t):
     """sc_text_names_no_setting (no_setting_named), offline: no player-facing text of the mod names the setting, and no level is
     called Repaired. Control, run first so the read is shown able to see before it reports: a planted 'the ship's' in a
-    FlowWorks-only patch and a planted C# string are both found."""
+    FlowWorks-only patch, a planted C# string and planted 'ships', 'starship', 'gods' and 'clans' in defs are all found, and a
+    planted About.xml with the verb 'ships' and abstract -ship nouns is not."""
     import shutil
     import subprocess
     import tempfile
@@ -2226,9 +2251,22 @@ def scene_text_names_no_setting(t):
                             "<value><description>A pipe from the ship's hull.</description></value></match></Operation></Patch>")
                 with open(os.path.join(d, "Source", "Planted.cs"), "w") as f:
                     f.write('class P { string s = Translate("A gift of the god of the clan"); }')
-                got = {h[0].split(os.sep)[0] for h in _player_text_hits(d, st["words"])}
-                if got != {"Patches", "Source"}:
-                    raise ExpectationFailed("the planted texts were not both found: %s" % sorted(got))
+                # plural and compound forms are found, one def each; abstract -ship nouns and the verb "ships" are not
+                forms = (("ships", "Torn from the old ships."), ("starship", "Torn from a crashed starship."),
+                         ("gods", "Blessed by forgotten gods."), ("clans", "Traded between the clans."))
+                os.makedirs(os.path.join(d, "Defs"))
+                with open(os.path.join(d, "Defs", "Forms.xml"), "w") as f:
+                    f.write("<Defs>%s</Defs>" % "".join("<ThingDef><defName>F_%s</defName><description>%s</description></ThingDef>"
+                                                        % (n, s) for n, s in forms))
+                os.makedirs(os.path.join(d, "About"))
+                with open(os.path.join(d, "About", "About.xml"), "w") as f:
+                    f.write("<ModMetaData><description>This mod ships its own art. Its workmanship and its relationship to "
+                            "the line are plain, a hardship to own.</description></ModMetaData>")
+                hits = _player_text_hits(d, st["words"])
+                got = {h[0].split(os.sep)[0] for h in hits}
+                if got != {"Patches", "Source", "Defs"} or len([h for h in hits if h[0].split(os.sep)[0] == "Defs"]) != len(forms):
+                    raise ExpectationFailed("the planted texts were not all found, or a harmless one was: %s"
+                                            % sorted((h[0], h[2]) for h in hits))
             finally:
                 shutil.rmtree(d, ignore_errors=True)
     with t.component("no_text_names_the_setting"):

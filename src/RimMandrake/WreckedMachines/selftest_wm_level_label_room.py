@@ -59,6 +59,11 @@ def declared(spec):
 def build_room(rels):
     room = tempfile.mkdtemp(prefix="wm_label_room_")
     ignore = shutil.ignore_patterns("__pycache__", "obj", "bin")
+    # The command imports modcheck's suite from src/RimMandrake/Utils; a judge's room holds it as a support folder, not as a
+    # declared read, and without it the command stops at "modcheck not importable" on every tree.
+    for rel in ("src/RimMandrake/Utils",):
+        os.makedirs(os.path.dirname(os.path.join(room, rel)), exist_ok=True)
+        os.symlink(os.path.join(REPO, rel), os.path.join(room, rel))
     for rel in rels:
         src, dst = os.path.join(REPO, rel), os.path.join(room, rel)
         if os.path.isdir(src):
