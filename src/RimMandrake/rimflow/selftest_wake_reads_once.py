@@ -104,14 +104,17 @@ def handoff_wake():
 
 
 def t_short_wakes_print_once_in_either_order():
+    word = "OWNER_WORD_MARK keep the short wake readable"
     for session, first, second in (("W-restart", restart_wake, handoff_wake),
                                     ("W-handoff", handoff_wake, restart_wake)):
-        with window(session):
+        with window(session), patch.object(WW.Wake, "word_blocks", return_value=[word]):
             a, b = first(), second()
         check(counts(a) == {"log tail": 0, "owed list": 1, "last reply": 0} and "LIVE_JOB_MARK" in a,
               "first wake prints the compact context", a)
         check(OWED not in b and "LIVE_JOB_MARK" not in b and "wake --seat BENCH --full" in b,
               "second wake only points to the full command", b)
+        check(a.count(word) == 1 and word not in b,
+              f"{first.__name__} first: only the first short wake prints the owner's words exactly once", (a, b))
 
 
 def t_cut_words_print_once():
