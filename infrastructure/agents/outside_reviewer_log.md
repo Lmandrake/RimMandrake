@@ -11512,3 +11512,22 @@ Outcome: CLEAN
 - what: Read all three files whole beside `src/RimMandrake/Utils/selftest_range_check_acceptance.py`, `src/RimMandrake/Utils/scene_range.py` (`record_reading`), `src/RimMandrake/Utils/range_live.py` (`read_gate`), and `src/RimMandrake/rimflow/report_cards.py` (`acceptance_gate`). Verified all 3 promises (`check_uses_its_own_bars`, `whole_fixture_stays_required`, `whole_range_is_unchanged`) match the code, every path in both JSON files exists (2/2 in `boundary_pages.d`, test + 8/8 inputs in `pipeline_tests.d`), and `selftest_range_check_acceptance.py` passes (`saved check acceptance worst=0 faults; limit=0; cases=5` in `0.118s`, within `seconds: 1`). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 3 of 3 promises, `tests_name_their_part.py file` read `1 declaration file(s) read, 0 refused`, `code_review_status.py check` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Logged one polish line on `design/specs/2026-12-12-range-check-acceptance/polish.md` noting that `selftest_range_check_acceptance.py.json` lacks the `Utils.` prefix returned by `shared_lists.row_name` (`DOES NOT SURVIVE: a-hand-renamed-row` on `2026-11-30-shared-lists-one-file-per-row/boundary.md`). Marked all three files clean at `54fb29f78fd` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
 - landed: main (3 clean records, 1 polish note, and this log entry, with the `work-router` clean record)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-tweak-walk-notes-and-evidence-refresh (1 file)   Sat Dec 12 12:11:18 PST 2026
+- files: src/RimMandrake/rimflow/selftest_tweak.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md`. Verified `t_unread_walk_notes_do_not_change_tweak_inputs` checks peer walk-prose edits do not invalidate drift checks unless declared as a read input while version, stage, exam, standalone checks, and candidate paths still refuse, and verified `t_green_evidence_refresh_keeps_measured_inputs` checks passing test-run refreshes preserve inputs while command, red, unmeasured, bar, unreadable, and unrun-to-pass changes refuse. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` passed all 32 tests and caught all 10 planted faults (`TW_TEST_RC=0`), `boundary_check.py` covered 30 of 30 promises, `code_review_status.py check src/RimMandrake/rimflow/tweak.py` read `CLEAN` across all 3 pages, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `d1e95e56f2c`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-check-acceptance-link (1 file)   Sat Dec 12 12:11:18 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `design/specs/2026-12-12-range-check-acceptance/boundary.md` and `src/RimMandrake/Utils/selftest_scene_range.py`. Verified all 23 concrete cited paths exist and that `test_gate_requires_current_saved_rehearsals` accurately cross-references `design/specs/2026-12-12-range-check-acceptance/boundary.md` for check-scoped PASS early rows while keeping global rehearsals INCOMPLETE and default/production gates unchanged. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 12 of 12 promises, `selftest_scene_range.py` passed (`Ran 57 tests in 0.160s OK`, `PASS quiet range boundary and adapter checks`), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `d1e95e56f2c` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
+- landed: main (1 clean record and this log entry, with the `selftest_tweak.py` clean record)
+- machine: nothing
