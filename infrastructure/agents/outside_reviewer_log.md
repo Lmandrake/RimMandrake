@@ -10789,3 +10789,11 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/selftest_stage_host.py` whole beside `design/specs/2026-11-29-stage-host/boundary.md`. `t_a_remote_run_keeps_its_mod_and_stage` now splits `remote_cmd` with `shlex.split` and checks every caller `--env` pair plus `--by-program`. All 11 `t_*` tests stay wired in `main()`. `selftest_stage_host.py` passed under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1` (`ALL PASS`). `boundary_check.py` covered 10 of 10 promises, `style_door.py` read `RESULT: GREEN`, and `code_review_status.py check` read `CLEAN` on `stage_host.py`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `6bdcb0fe081` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE reused-route-and-account-kill-boundary (2 files)   Sat Dec 12 03:56:44 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py, design/specs/2026-12-05-account-kill-carry-on/boundary.md
+- result: CLEAN
+- what: Read updated `selftest_stage_host.py` and `2026-12-05-account-kill-carry-on/boundary.md` whole beside `maturation_dispatch.py`, `stop_resume.py`, `detached_helper.py`, and `selftest_account_kill_carry_on.py`. `selftest_stage_host.py` adds `t_a_reused_route_binds_the_machines_live_login` wired in `main()`, matching `launch_stage` (`not router_route.get("reused")`). All 12 tests passed under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1` (`ALL PASS`). `2026-12-05-account-kill-carry-on/boundary.md` matches `stop_resume.py:460` (stripping `RM_PICKED_ACCOUNT`), `detached_helper.py:1519,3756,3764`, and all 6 checks in `selftest_account_kill_carry_on.py` (`OK: 0 failed`). `boundary_check.py` covered 10 of 10 and 6 of 6 promises. `style_door.py` read `RESULT: GREEN`, and `code_review_status.py check` read `CLEAN` on `stop_resume.py`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both clean at `a56b21a8ca6` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
