@@ -653,6 +653,7 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     {"ran": false, "result": "UNRUN", "why": "command file missing: <path>"} and its id goes in "unrun".
     Tests whose commands differ only in their --only case list run first as one batch (_batches); a green batch stamps
     each with its own command and "batch": the command that ran.
+    Tests with one command run it once and share its result (each keeps its own build and verdict stamp).
     -> {"ran": n, "failed": [ids], "unrun": [ids], "seconds": total, "skipped": kept}; {"ran": 0, "failed": [], "error": why}
     when the table cannot be read. In-game tests are left alone."""
     tt, err = read_table(root, mod)
@@ -712,6 +713,7 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
         if margins is not None:         # a run that never finished read no margin: no key, never []
             t["runs_today"]["margins"] = margins
 
+    results = {}        # command -> its one run: rows that name one command share it (GimmeSomeSlack: 9 and 10 rows)
     done = set()
     for command, members in _batches(todo):
         rc, last, margins, cut, secs = run(command)
@@ -726,10 +728,13 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     for tid, t, build in todo:
         if tid in done:
             continue
-        rc, last, margins, cut, secs = run(t["command"])
+        fresh = t["command"] not in results
+        if fresh:
+            results[t["command"]] = run(t["command"])
+        rc, last, margins, cut, secs = results[t["command"]]
         stamp(t, build, rc, last, margins, cut, secs)
         ran += 1
-        total += secs
+        total += secs if fresh else 0.0     # the seconds of a command are spent once
         if rc != 0:
             failed.append(tid)
         _write_table(root, mod, tt)     # after each test: a run killed part way keeps the stamps it earned

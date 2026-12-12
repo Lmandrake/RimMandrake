@@ -373,6 +373,46 @@ def t_run_offline_batch_red_runs_each_alone():
         shutil.rmtree(d)
 
 
+def shared_fixture(d):
+    base = "python3 %s/selftest_fix_cs.py" % MOD
+    with open(os.path.join(d, MOD, "selftest_fix_cs.py"), "w") as f:
+        f.write("print('ok')")
+    tests = {
+        "T_S1": dict(CS_ROW, kind="offline", command=base),
+        "T_S2": dict(CS_ROW, kind="offline", command=base, reads=CS_ROW["reads"] + [MOD + "/Defs/Things.xml"]),
+        "T_S3": dict(CS_ROW, kind="offline", command=base + " --aerial-only"),
+        "T_S4": dict(CS_ROW, kind="offline", command=base + " --aerial-only"),
+        "T_LONE": dict(PY_ROW, kind="offline", command="python3 %s/selftest_fix_defs.py" % MOD),
+    }
+    return table(d, tests, [{"id": "B1", "proves_at": "2", "offline_decides": list(tests), "decides": list(tests)}])
+
+
+def t_run_offline_runs_a_shared_command_once():
+    """Rows that name one command (no --only to batch) run it once; each row is stamped with its own build and command.
+    Evidence: GimmeSomeSlack's table has 9 rows on one command and 10 on another; its rerun ran each 9 and 10 times
+    (more than 5 min each) and was still running after an hour (2026-12-12)."""
+    d = fixture()
+    try:
+        p = shared_fixture(d)
+        calls = []
+        s = JC.run_offline(d, "Fix", runner=lambda c, **k: (calls.append(c), R(0))[1])
+        tests = json.load(open(p))["tests"]
+        ok(len(calls) == 3 and len(set(calls)) == 3, "each distinct command runs once: %s" % calls)
+        ok(s["ran"] == 5 and not s["failed"], "the summary still counts each test: %s" % s)
+        for tid in ("T_S1", "T_S2", "T_S3", "T_S4", "T_LONE"):
+            st = tests[tid]["runs_today"]
+            ok(st["result"] == "PASS" and st["command"] == tests[tid]["command"]
+               and st["build"] == JC.test_build(d, tests[tid]), "%s is stamped PASS with its own command and build" % tid)
+        calls.clear()
+        r = JC.run_offline(d, "Fix", runner=lambda c, **k: (calls.append(c), R(1))[1])
+        tests = json.load(open(p))["tests"]
+        ok(len(calls) == 3 and sorted(r["failed"]) == sorted(tests), "a red shared command runs once and fails each row: %s %s"
+           % (calls, r["failed"]))
+        ok(all(t["runs_today"]["result"] == "FAIL" for t in tests.values()), "each row is stamped FAIL")
+    finally:
+        shutil.rmtree(d)
+
+
 def t_reads_suffix_two_ticks_unchanged():
     """A row that declares a folder and `reads_suffix` reads one stamp on two ticks when only a file with another ending
     changed in between; a file with a listed ending, or one named in reads, still moves it (the full cases, and the
@@ -409,7 +449,7 @@ def main():
               t_runner_reads_head_bytes,
               t_certify_memo_ends_with_the_call, t_run_offline_stamps_the_build_at_start,
               t_run_offline_batches_only_lists, t_run_offline_batch_stamps_the_build_at_start,
-              t_run_offline_batch_red_runs_each_alone):
+              t_run_offline_batch_red_runs_each_alone, t_run_offline_runs_a_shared_command_once):
         print(t.__name__[2:].replace("_", "-"))
         try:
             t()

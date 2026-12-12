@@ -80,6 +80,10 @@ Python bar deciders declared only their own file. After a production change, the
   FlowWorks' 32 C# rows ran 8,430 s one by one; its whole suite runs in 5-7 min.
 - **run-offline-batch-red-runs-each-alone.** A batch that exits non-zero leaves each member to run alone, so a failure
   is read per test.
+- **run-offline-runs-a-shared-command-once.** Rows that name one command (that no `--only` batch joins) run it once; each
+  row is stamped with its own build and command, and a red run fails each of them. Evidence: GimmeSomeSlack's table has
+  9 rows on `selftest_gimmesomeslack.py` and 10 on the same with `--no-export --aerial-only`; each ran 9 and 10 times,
+  over 5 min each, and its rerun ran more than an hour (2026-12-12).
 
 ## Offline simulation
 
