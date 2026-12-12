@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-shared-reading-helper/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_monitor_read.py"
+}

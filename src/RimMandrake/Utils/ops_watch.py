@@ -361,11 +361,14 @@ def U(why, unit=None):
     return p
 
 
+def read_json_answer(p):
+    import monitor_read as MR
+    return MR.read_json(p, retries=1, missing="could_not_look")
+
+
 def read_json(p):
-    try:
-        return json.loads(retry_read(Path(p).read_text, encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+    ans = read_json_answer(p)
+    return ans.value if ans.ok else None
 
 
 def runway(left_pct, rate_pct_h, hours_to_reset):

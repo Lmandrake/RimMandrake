@@ -86,11 +86,14 @@ def sweep_file():
     return ops_dir() / "live_sweep.json"
 
 
+def _json_answer(p):
+    import monitor_read as MR
+    return MR.read_json(p, retries=1, missing="could_not_look")
+
+
 def _json(p):
-    try:
-        return json.loads(Path(p).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
+    ans = _json_answer(p)
+    return ans.value if ans.ok else None
 
 
 def _iso_epoch(s):
@@ -210,11 +213,13 @@ def units_arm(measurer=None, now=None):
     design/specs/2026-11-22-units-one-folder/boundary.md): -> {"units": None | reason}. A broken arm files the one fixed
     item LIVE_RESTORE_UNITS (its successor once that item is retired: arm_id). The reading (ops_watch/units.json) is rewritten every pass; the item's `live` promise
     watches it. A measurer that raises is a broken arm with its cause, never a clean one."""
+    import monitor_read as MR
     import ops_clocks as OC
-    try:
-        probs = (measurer or OC.units_problems)()
-    except Exception as e:  # noqa: BLE001 - any failure to look is reported, not swallowed
-        probs = ["units: could not look (%s: %s)" % (type(e).__name__, e)]
+    ans = MR.read_with_retry(measurer or OC.units_problems, retries=1, label="units")
+    if ans.ok:
+        probs = list(ans.value)
+    else:
+        probs = ["units: %s" % ans]
     line = ("%d unit text(s) out of their one home: %s" % (len(probs), "; ".join(probs[:3])
                                                           + (" ..." if len(probs) > 3 else ""))) if probs else None
     try:

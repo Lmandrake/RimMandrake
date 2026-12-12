@@ -755,10 +755,11 @@ _NEED_READS = {"holds": "holds, but `rimflow close` refused it (the stop is the 
 
 
 def _need(iid, it, why, smallest):
-    """-> the Needs Conductor parts. The outcome says what the check READ: a check that holds under a refused close is
-    never told as failing (RIMMANDRAKE_FIX_NEEDS_CONDUCTOR_LINE_SAYS_CHECK_FAILS_WHEN_IT_PASSES)."""
+    """-> the Needs Conductor parts. The outcome says what the check READ through monitor_read.live_verdict_phrase:
+    holds, unmeasured, could_not_look, and failed are never told as 'still fails'."""
+    import monitor_read as MR
     if it.get("effect"):
-        reads = _NEED_READS.get(it.get("verdict"), "still fails")
+        reads = MR.live_verdict_phrase(it.get("verdict"), default_missing="still fails")
         outcome = "%s: its outcome check %s %s (%s)" % (iid, it.get("effect"), reads, _one(it.get("out"), 160))
     else:
         outcome = "%s: no program can close it; it has neither an outcome check nor a route" % iid
@@ -1332,6 +1333,11 @@ def park_gate(cfg, iid, it, s, att, run, done, now, *, bound, shape, judge, offe
         return _gate_refusal("unseen", "run %s is neither live nor seen ended in the run records; no second launch"
                              % done[-1].get("unit")), look, work, 0
     refused = run.get("bundle_refused")
+    if refused and work and not solo and not close_fix:     # the old path while the work bundle shadows its refusals
+        import monitor_read as MR
+        latest_work_at = max((a.get("at") or 0 for a in work), default=0)
+        after_at = max(latest_work_at, sat or 0)
+        refused = MR.newest_refusal([dict(refused, outcome="refused")], after=after_at or None)
     if refused and work and not solo and not close_fix:     # the old path while the work bundle shadows its refusals
         if refused.get("classified"):
             return _gate_refusal("stopped", "work bundle %s recorded its refusal: %s" % (
@@ -5526,6 +5532,28 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             apply_bundle_park(row, it, now, fx.get("handoff_park", park_for_bundle))
             continue
         if row.get("need"):
+            import monitor_read as MR
+            from test_process import under_test
+            live_st = it.get("state")
+            live_fn = fx.get("live_state")
+            if live_fn is not None:
+                st_ans = MR.read_with_retry(lambda: live_fn(iid), retries=1, delay_s=0, label="live_state %s" % iid)
+                if st_ans.ok and st_ans.value is not None:
+                    live_st = st_ans.value
+            elif do_need is conductor_need and not under_test() and not os.environ.get("RIMFLOW_LEDGER"):
+                def _live_item_state():
+                    w_live = LE._world()
+                    item_live = w_live.items.get(iid)
+                    return item_live.state if item_live is not None else None
+                st_ans = MR.read_with_retry(_live_item_state, retries=1, label="live_state %s" % iid)
+                if st_ans.ok and st_ans.value is not None:
+                    live_st = st_ans.value
+            if not MR.is_still_open(live_st, CLOSED):
+                row.pop("need", None)
+                row.pop("told_fp", None)
+                row["decision"] = "closed"
+                row["why"] = "the item is %s (live check before alarm)" % live_st
+                continue
             own = []                       # the records these rows wrote: their line is written only while owed
             if row.get("shape_failure"):
                 own.append(_report_shape_failure(row, now))

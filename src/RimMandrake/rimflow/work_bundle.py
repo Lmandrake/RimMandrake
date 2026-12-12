@@ -1223,10 +1223,15 @@ def refresh_remote(bundles, now, read=read_remote, events=None):
 def overlay(runs, ids, bundles, live):
     """Fill runs[member] for the lane: "bundle" (its live bundle's id), "bundle_resume", "bundle_refused", and under
     "ended" each unit of a bundle it was in that has ended (live(unit), or a remote marker's state), so the lane's own
-    run count reads a bundle run as that member's run. A live bundle run shows through "bundle", not under "live"."""
+    run count reads a bundle run as that member's run. A live bundle run shows through "bundle", not under "live".
+    `bundle_refused` is chosen by monitor_read.newest_refusal (newest bundle outcome by timestamp, never an older
+    refusal after newer work moved on)."""
+    import monitor_read as MR
     runs = dict(runs or {})
     want = set(ids)
+    member_outcomes = {}
     for b in bundles.values():
+        b_at = b.get("at")
         for m in b.get("members") or []:
             if m not in want:
                 continue
@@ -1246,10 +1251,22 @@ def overlay(runs, ids, bundles, live):
                 r["bundle"] = b["id"]
             elif b.get("state") == "gated" and (b.get("outcomes") or {}).get(m, {}).get("outcome", "open") == "open":
                 r["bundle_resume"] = b["id"]      # a gate refused its restart: the lane owes it one more run
-            if (b.get("outcomes") or {}).get(m, {}).get("outcome") == "refused":
-                outcome = b["outcomes"][m]
-                r["bundle_refused"] = {"id": b["id"], "why": outcome.get("why"), "classified": bool(outcome.get("reason")),
-                                       "host": b.get("host") or "Archmagi", "unit": outcome.get("refusal_run")}
+            outcome = (b.get("outcomes") or {}).get(m)
+            if isinstance(outcome, dict) and outcome.get("outcome"):
+                entry = {"id": b["id"], "outcome": outcome.get("outcome"), "why": outcome.get("why"),
+                         "classified": bool(outcome.get("reason")), "host": b.get("host") or "Archmagi",
+                         "unit": outcome.get("refusal_run")}
+                if isinstance(b_at, (int, float)) and not isinstance(b_at, bool):
+                    entry["at"] = b_at
+                member_outcomes.setdefault(m, []).append(entry)
+    for m, entries in member_outcomes.items():
+        newest = MR.newest_refusal(entries)
+        if newest is not None:
+            ref = {"id": newest["id"], "why": newest["why"], "classified": newest["classified"],
+                   "host": newest["host"], "unit": newest["unit"]}
+            if "at" in newest:
+                ref["at"] = newest["at"]
+            runs[m]["bundle_refused"] = ref
     return runs
 
 

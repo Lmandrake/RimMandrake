@@ -1996,6 +1996,7 @@ def detached_run_in(c):
 def seat_clones(seat):
     """-> [{path, risks, live_run?}] for the seat's own scratch clones (scratch_clone.py puts them under <scratch>/<SEAT>/),
     or None if they cannot be judged. Read only: nothing here deletes or releases a clone."""
+    import monitor_read as MR
     try:
         import scratch_clone as SC
         base = SC.scratch_root() / seat
@@ -2004,7 +2005,11 @@ def seat_clones(seat):
         out = []
         for c in sorted(base.iterdir()):
             if (c / ".git").exists():
-                risks, _ = SC.clone_unlanded(c)
+                ans = MR.read_with_retry(lambda c=c: SC.clone_unlanded(c)[0], retries=1, label=str(c))
+                if ans.ok:
+                    risks = list(ans.value)
+                else:
+                    risks = ["unreadable: %s" % ans]
                 row = {"path": str(c), "risks": risks}
                 # asked after the read: a run that ends meanwhile rings. An unreadable clone rings whoever sits in it.
                 if risks and not any(r.startswith("unreadable") for r in risks) and detached_run_in(c):
@@ -3898,11 +3903,22 @@ def _wake_helpers(rec):
         print("- %s%s: %s" % (hid, " (%s)" % desc if desc else "", os.path.join(base, "subagents", hid + ".jsonl")))
 
 
-def _wake_clone_rows(rec):
-    """The scratch work carried by this restart, including work still in progress."""
+def _wake_clone_rows(rec, *, check_clone=None):
+    """The scratch work carried by this restart, re-checked live for existing git clones through monitor_read so
+    commits already landed on origin/main are never called unlanded."""
+    import monitor_read as MR
     if rec.get("aborted"):
         return
     for path, risks in sorted((rec.get("clones") or {}).items()):
+        if os.path.isdir(path) and os.path.exists(os.path.join(path, ".git")):
+            ans = MR.check_clone_live(path, check_fn=check_clone, retries=1)
+            if ans.kind == "empty":
+                continue
+            if ans.kind == "value":
+                yield "%s: %s" % (path, ", ".join(ans.value))
+                continue
+            yield "%s: %s (recorded at restart: %s)" % (path, ans, ", ".join(risks))
+            continue
         yield "%s: %s" % (path, ", ".join(risks))
 
 

@@ -39,7 +39,11 @@ import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_RIMFLOW = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+if _RIMFLOW not in sys.path:
+    sys.path.insert(0, _RIMFLOW)
 import door_reads as DR          # noqa: E402
+import monitor_read as MR        # noqa: E402
 import publish as P              # noqa: E402
 import test_budget as TB         # noqa: E402
 import treecheck_slots           # noqa: E402
@@ -98,14 +102,12 @@ def _beat(state_path):
 
 
 def _read_json(path):
-    try:
-        with open(path, encoding="utf-8") as f:
-            doc = json.load(f)
-            return (doc, None) if isinstance(doc, dict) else ({}, "unreadable: expected a JSON object")
-    except FileNotFoundError:
+    ans = MR.read_json(path, retries=1, missing="empty", expect=dict)
+    if ans.kind == "value":
+        return ans.value, None
+    if ans.kind == "empty":
         return {}, "none yet"
-    except (OSError, ValueError) as e:
-        return {}, "unreadable: %s" % e
+    return {}, str(ans)
 
 
 def bounded():
@@ -184,12 +186,21 @@ def wait_for_verifier(vlock, root, wait_s=None, poll_s=0.5):
 
 
 def _fetch(top):
-    """git fetch, tried again only when a peer in the same clone won the ref update. -> the last result."""
-    for n in range(1, FETCH_TRIES + 1):
+    """git fetch, tried again through monitor_read when a peer in the same clone won the ref update. -> the last result."""
+    last = []
+
+    def once():
         r = P.run(top, "fetch", "-q", P.REMOTE, check=False)
-        if not (r.returncode and n < FETCH_TRIES and any(w in (r.stderr or "") for w in FETCH_RACE_WORDS)):
-            return r
-        time.sleep(n)   # a pause, not a limit: lets the other writer finish its ref update
+        last[:] = [r]
+        return r
+
+    ans = MR.read_cmd(once, retries=max(0, FETCH_TRIES - 1), delay_s=1.0, transient_words=FETCH_RACE_WORDS,
+                      sleep=time.sleep, label="git fetch")
+    if ans.ok:
+        return ans.value
+    if last:
+        return last[0]
+    return type("_FetchErr", (), {"returncode": 1, "stdout": "", "stderr": str(ans)})()
 
 
 def _states(store, tests, blobs):

@@ -57,18 +57,18 @@ def pst(t):
 
 def check_ids(clone, mod, repo=REPO):
     """-> the check ids of the mod's test table, from the run's clone, else this repo. CouldNotLook when neither reads."""
+    import monitor_read as MR
     why = []
     for root in [r for r in (clone, repo) if r]:
         p = os.path.join(root, "design", "concepts", mod, "version", "test_table.json")
         if not os.path.isfile(p):
             why.append("%s: absent" % p)
             continue
-        try:
-            with open(p, encoding="utf-8") as fh:
-                tests = json.load(fh).get("tests")
-        except (OSError, ValueError, AttributeError) as e:
-            why.append("%s: %s" % (p, e))
+        ans = MR.read_json(p, retries=1, missing="could_not_look", expect=dict)
+        if not ans.ok:
+            why.append("%s: %s" % (p, ans))
             continue
+        tests = ans.value.get("tests")
         if isinstance(tests, dict) and tests:
             return set(tests)
         why.append("%s: no tests" % p)
@@ -78,29 +78,29 @@ def check_ids(clone, mod, repo=REPO):
 def calls(path):
     """-> ([(epoch, input text)] of the run's own tool calls, oldest first, the count of calls with no readable time).
     CouldNotLook when the file cannot be read."""
+    import monitor_read as MR
     out, undated = [], 0
-    try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            for ln in fh:
-                if '"tool_use"' not in ln:
-                    continue
-                try:
-                    r = json.loads(ln)
-                except ValueError:
-                    continue
-                if not isinstance(r, dict) or r.get("type") != "assistant" or r.get("isSidechain"):
-                    continue
-                content = (r.get("message") or {}).get("content")
-                uses = [c for c in (content if isinstance(content, list) else [])
-                        if isinstance(c, dict) and c.get("type") == "tool_use"]
-                try:
-                    t = ep(r.get("timestamp"))
-                except ValueError:
-                    undated += len(uses)
-                    continue
-                out += [(t, json.dumps(c.get("input"), ensure_ascii=False)) for c in uses]
-    except OSError as e:
-        raise CouldNotLook("transcript: %s" % e)
+    ans = MR.read_text(path, retries=1, missing="could_not_look", encoding="utf-8", errors="replace")
+    if not ans.ok:
+        raise CouldNotLook("transcript: %s" % ans)
+    for ln in ans.value.splitlines():
+        if '"tool_use"' not in ln:
+            continue
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or r.get("type") != "assistant" or r.get("isSidechain"):
+            continue
+        content = (r.get("message") or {}).get("content")
+        uses = [c for c in (content if isinstance(content, list) else [])
+                if isinstance(c, dict) and c.get("type") == "tool_use"]
+        try:
+            t = ep(r.get("timestamp"))
+        except ValueError:
+            undated += len(uses)
+            continue
+        out += [(t, json.dumps(c.get("input"), ensure_ascii=False)) for c in uses]
     out.sort(key=lambda x: x[0])
     return out, undated
 
@@ -110,6 +110,7 @@ def row_ends(clone, mod, unit, since):
     check: a row of `design/concepts/<mod>/version/in_game/early_rows.jsonl` or `in_game/visit_<n>/rows.jsonl` in the
     run's clone, stamped at or after `since` (the run's launch), whose `unit` is the run's when it names one. A missing
     file holds no rows; an unreadable one is the cause, and the rows that were read still count."""
+    import monitor_read as MR
     if not clone or not mod:
         return {}, None
     base = os.path.join(clone, "design", "concepts", mod, "version", "in_game")
@@ -122,15 +123,13 @@ def row_ends(clone, mod, unit, since):
         return {}, "%s: %s" % (base, e)
     ends, why = {}, []
     for p in paths:
-        try:
-            with open(p, encoding="utf-8", errors="replace") as fh:
-                lines = fh.readlines()
-        except FileNotFoundError:
+        ans = MR.read_text(p, retries=1, missing="empty", encoding="utf-8", errors="replace")
+        if ans.kind == "empty":
             continue
-        except OSError as e:
-            why.append("%s: %s" % (p, e))
+        if not ans.ok:
+            why.append("%s: %s" % (p, ans))
             continue
-        for ln in lines:
+        for ln in ans.value.splitlines():
             try:
                 r = json.loads(ln)
                 t = ep(r.get("at"))
@@ -368,15 +367,15 @@ def observe(now, rd, fx=None, tick_dir=None, facts=None):
 
 def live(now=None, reading=None):
     """-> (exit code, text): 0 the tick's reading holds a fresh peek with no peek_error; 1 it does not; 2 unreadable."""
+    import monitor_read as MR
     now = now or time.time()
     if reading is None:
         import maturation_dispatch as MD
         reading = os.path.join(MD.sdir(), "reading.json")
-    try:
-        with open(reading, encoding="utf-8") as fh:
-            rd = json.load(fh)
-    except (OSError, ValueError) as e:
-        return 2, "COULD NOT LOOK: %s: %s" % (reading, e)
+    ans = MR.read_json(reading, retries=1, missing="could_not_look", expect=dict)
+    if not ans.ok:
+        return 2, str(ans)
+    rd = ans.value
     if rd.get("peek_error"):
         return 1, "FAILS: the tick's peek raised: %s" % rd["peek_error"]
     pk = rd.get("peek")

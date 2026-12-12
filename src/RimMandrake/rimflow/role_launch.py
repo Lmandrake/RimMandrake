@@ -3411,18 +3411,21 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=Non
     designer_stage.owner_parked; incident roles-20261210041937)."""
     if cfg.get("chain_stages") is not True:
         return []
-    try:
-        rows = list(concepts())
-    except Exception as e:  # noqa: BLE001 - said once per outage; the harvest chain and a hand run-now still work
-        # One blind tick is not an outage: a 9p read of /mnt/d refuses once with ENOMEM on fragmented memory and reads
-        # clean the next tick (2026-12-03 03:58Z, incident roles-20261203040118). Alarm on the second blind tick in a row.
+    import monitor_read as MR
+    ans = MR.read_with_retry(lambda: list(concepts()), retries=1, label="%s concepts" % name)
+    if not ans.ok:
+        # One blind tick is not an outage: after monitor_read retries once inside the tick, a lasting
+        # 9p read failure (ENOMEM on /mnt/d, 2026-12-03 03:58Z, incident roles-20261203040118) alarms on the
+        # second blind tick in a row, keeping COULD NOT LOOK apart from FAILED.
         n = int(rs.get("sweep_blind_n") or 0) + 1
+        cause = str(ans)
         if n == 2:
             act(do="alarm", kind="role:%s:chain_sweep" % name, ticket=cfg.get("ledger_item"), note=True,
-                why="%s: orphaned ready concepts NOT swept, the concepts cannot be read on two ticks in a row: %s; "
-                "alarmed once per outage" % (name, str(e)))
-        rs["sweep_blind"], rs["sweep_blind_n"] = str(e), n
+                why="%s: orphaned ready concepts NOT swept, the concepts cannot be read on two ticks in a row (%s); "
+                "alarmed once per outage" % (name, cause))
+        rs["sweep_blind"], rs["sweep_blind_n"] = cause, n
         return []
+    rows = ans.value
     rs.pop("sweep_blind", None)
     rs.pop("sweep_blind_n", None)
     grace = cfg.get("chain_sweep_grace_s", CHAIN_SWEEP_GRACE_S)

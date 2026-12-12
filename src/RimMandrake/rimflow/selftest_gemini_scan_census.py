@@ -53,7 +53,7 @@ def write(root, rel, data):
 
 def tree(files, globs=("pipe/*",), records=(), flags=(), untracked=()):
     """-> a temp git tree. files: {rel: bytes} (tracked); records: review record dicts; flags: flag record dicts."""
-    root = tmpdir("gscensus_")
+    root = tmpdir("selftest_gscensus_")
     subprocess.run(["git", "init", "-q", root], check=True, timeout=CALL_S)
     for i, g in enumerate(globs):
         write(root, "%s/row%d.json" % (ROWS, i), json.dumps({"glob": g}))
@@ -174,7 +174,7 @@ def t_could_not_look_is_exit_two():
     rc, out, err = run(root)
     check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: no globs folder", (rc, out, err))
     # not a git tree
-    root = tmpdir("gscensus_nogit_")
+    root = tmpdir("selftest_gscensus_nogit_")
     write(root, ROWS + "/row0.json", json.dumps({"glob": "pipe/*"}))
     rc, out, err = run(root)
     check(rc == 2 and "COULD NOT LOOK:" in out + err, "could-not-look-is-exit-two: git cannot list", (rc, out, err))

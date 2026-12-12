@@ -109,21 +109,26 @@ def host_folder_units(folder_dir=None):
 
 
 def installed_units(d=None, globs=INSTALL_GLOBS):
-    """-> {name: text | MASK} of what is installed, in scope; None when the install dir cannot be read."""
+    """-> {name: text | MASK | OSError} of what is installed, in scope; None when the install dir cannot be read.
+    Reads through monitor_read (retries once on transient OSError)."""
+    _rimflow = str(HERE.parent / "rimflow")
+    if _rimflow not in sys.path:
+        sys.path.insert(0, _rimflow)
+    import monitor_read as MR
     d = Path(d or install_dir())
-    try:
-        found = _units_in(d, globs)
-    except OSError:
+    found_ans = MR.read_with_retry(lambda: _units_in(d, globs), retries=1, label=str(d))
+    if not found_ans.ok:
         return None
     out = {}
-    for n, p in found.items():
+    for n, p in found_ans.value.items():
         if p.is_symlink() and os.path.realpath(p) == "/dev/null":
             out[n] = MASK
             continue
-        try:
-            out[n] = p.read_text(encoding="utf-8")
-        except OSError as e:
-            out[n] = e
+        ans = MR.read_text(p, retries=1, missing="could_not_look", encoding="utf-8")
+        if ans.ok:
+            out[n] = ans.value
+        else:
+            out[n] = OSError(str(ans))
     return out
 
 
