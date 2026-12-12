@@ -61,39 +61,6 @@ namespace RimMandrake.Ignition
             }
         }
 
-        // ---- tar (his words at the second look, 2026-12-05: "tar smoke really should be extremely black at all times";
-        // the fresh judge: tar sat "like dark stains or mould"): a dissolve of two panned noise textures, one cutout
-        // material per layer whose texture alpha is the noise's rank (RM_SmokePaint.TarCut*); the corner vertex alpha sets
-        // the share shown, so the threshold runs smoothly across a cell and every texel shown is tar black; the lobes drift
-        // with the wind on their own pans (their tiles are longer than the flow sheets')
-        private static readonly double[] tarPanX = new double[2], tarPanZ = new double[2];
-        private static readonly Material[] tarCutMat = new Material[2];
-
-        private static Material TarCutMat(int layer)
-        {
-            if (tarCutMat[layer] != null) return tarCutMat[layer];
-            int n = RM_SmokePaint.TarTexSize;
-            double[] alpha = RM_SmokePaint.TarCutAlpha(layer);
-            string name = "RM_IgnitionSmokeTarCut" + layer;
-            RM_SmokePaint.ColorOf(TarKind, out double r, out double g, out double b);
-            var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = name };
-            var px = new Color32[n * n];
-            for (int i = 0; i < px.Length; i++)
-                px[i] = new Color32((byte)Math.Round(255 * r), (byte)Math.Round(255 * g), (byte)Math.Round(255 * b), (byte)Math.Round(255 * alpha[i]));
-            tex.SetPixels32(px);
-            tex.Apply(true, true);
-            var m = new Material(ShaderDatabase.Cutout) { name = name, mainTexture = tex };
-            if (m.HasProperty("_Cutoff")) m.SetFloat("_Cutoff", (float)RM_SmokePaint.TarCutoff);
-            ApplyTarPan(m, layer);
-            return tarCutMat[layer] = m;
-        }
-
-        private static void ApplyTarPan(Material m, int layer)
-        {
-            RM_SmokePaint.TarOffset(tarPanX[layer], tarPanZ[layer], layer, out double ou, out double ov);
-            m.mainTextureOffset = new Vector2((float)ou, (float)ov);
-        }
-
         // ---- the flow (his second look, 2026-12-05: "unchanging"): two soft noise sheets over the smoky cells, panned with
         // the wind every frame by the material's texture offset (RM_SmokePaint.Flow*), so the billows drift and re-form
         // between rebuilds; the cloud quads under them keep the cell's opacity on average (BlobAlphaUnderFlow)
@@ -136,15 +103,13 @@ namespace RimMandrake.Ignition
             {
                 RM_SmokePaint.FlowAdvance(ref panX[j], ref panZ[j], j, wind.Vx, wind.Vy, panTick, dt);
                 if (sheetMat[j] != null) ApplyPan(sheetMat[j], j);
-                RM_SmokePaint.FlowAdvance(ref tarPanX[j], ref tarPanZ[j], j, wind.Vx, wind.Vy, panTick, dt, RM_SmokePaint.TarTileCells[j]);
-                if (tarCutMat[j] != null) ApplyTarPan(tarCutMat[j], j);
             }
             panTick = now;
         }
 
         // per rebuild: the section and its ring, each cell's paint (index (z - minZ + 1) * w + (x - minX + 1))
         private static int[] bufM1 = new int[0], bufM2 = new int[0];
-        private static double[] bufA1 = new double[0], bufA2 = new double[0], bufT = new double[0];
+        private static double[] bufA1 = new double[0], bufA2 = new double[0];
         private static readonly System.Diagnostics.Stopwatch watch = new System.Diagnostics.Stopwatch();
 
         public override void Regenerate()
@@ -156,7 +121,7 @@ namespace RimMandrake.Ignition
             float altitude = AltitudeLayer.Gas.AltitudeFor();
             CellRect own = section.CellRect;
             int w = own.Width + 2, h = own.Height + 2;
-            if (bufM1.Length < w * h) { bufM1 = new int[w * h]; bufM2 = new int[w * h]; bufA1 = new double[w * h]; bufA2 = new double[w * h]; bufT = new double[w * h]; }
+            if (bufM1.Length < w * h) { bufM1 = new int[w * h]; bufM2 = new int[w * h]; bufA1 = new double[w * h]; bufA2 = new double[w * h]; }
             LayerSubMesh sm = GetSubMesh(Mat);
             bool any = false;
             // this section's cells and one ring around it, row by row (the one global order), each cloud clipped here
@@ -164,28 +129,23 @@ namespace RimMandrake.Ignition
                 for (int x = own.minX - 1; x <= own.maxX + 1; x++)
                 {
                     int b = (z - own.minZ + 1) * w + (x - own.minX + 1);
-                    bufM1[b] = bufM2[b] = -1; bufA1[b] = bufA2[b] = bufT[b] = 0;
+                    bufM1[b] = bufM2[b] = -1; bufA1[b] = bufA2[b] = 0;
                     if (!comp.InBounds(x, z)) continue;
                     if (!CellPaint(comp, x, z, out int m1, out double a1, out int m2, out double a2)) continue;
                     any = true;
-                    // tar paints by its masks (below), never by the cloud and sheets of the other smokes
-                    double tarOp = 0.0;
-                    if (m1 == TarKind) { tarOp += a1; a1 = 0.0; }
-                    if (m2 == TarKind && m2 != m1) { tarOp += a2; a2 = 0.0; }
-                    bufM1[b] = m1; bufA1[b] = a1; bufM2[b] = m2; bufA2[b] = a2; bufT[b] = tarOp;
+                    // tar paints as every smoke does, darker (the 0.2.0 walk, 2026-12-11: the black dissolve read "absolutely
+                    // midnight black ... no texture"): the cloud and the two flow sheets give it billows and a thinning edge
+                    bufM1[b] = m1; bufA1[b] = a1; bufM2[b] = m2; bufA2[b] = a2;
                     // the cloud under the sheets keeps the cell's opacity on average (RM_SmokePaint.BlobAlphaUnderFlow)
-                    double op = a1 + a2, floor = (a1 * RM_SmokePaint.FlowFloorOf(m1) + a2 * RM_SmokePaint.FlowFloorOf(m2)) / Math.Max(op, 1e-9);
-                    double keep = op > 0 ? RM_SmokePaint.BlobAlphaUnderFlow(op, floor) / op : 0.0;
+                    double op = a1 + a2;
+                    double keep = op > 0 ? RM_SmokePaint.BlobAlphaUnderFlow(op) / op : 0.0;
                     if (a1 > 0) AddCloud(sm, x, z, own, altitude, ColorOf(m1, a1 * keep));
                     if (a2 > 0) AddCloud(sm, x, z, own, altitude, ColorOf(m2, a2 * keep));
-                    if (!(tarOp > 0)) continue;
-                    double core = RM_SmokePaint.TarCoreAlpha(tarOp);
-                    if (core > 0) AddCloud(sm, x, z, own, altitude, ColorOf(TarKind, core));
                 }
             int blobVerts = sm.verts.Count;
             if (blobVerts > 0) sm.FinalizeMesh(MeshParts.All);
             long blobTicks = watch.ElapsedTicks;
-            int flowVerts = AddTarCut(own, w, altitude);
+            int flowVerts = 0;
             if (any)
                 for (int j = 0; j < 2; j++)
                 {
@@ -256,61 +216,6 @@ namespace RimMandrake.Ignition
                 }
         }
 
-        private static readonly int TarKind = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
-        /// <summary>This section's tar (bufT, with its ring) as one quad a cell in each layer's dissolve material, laid
-        /// RM_SmokePaint.TarCutPasses times (the cutout shader blends a shown texel by the alpha it clipped on, so the
-        /// passes stack it to tar black), each a hair above the last so no depth test drops one. Each corner's vertex alpha
-        /// is the mean share of the four cells meeting there (RM_SmokePaint.TarCutCornerShare, TarCutVertexByte), so the
-        /// lobes thin out smoothly toward the plume's edge with no cut. Texture coordinates in world space
-        /// (RM_SmokePaint.TarUV), panned by the material's offset. Returns the vertices laid.</summary>
-        private int AddTarCut(CellRect own, int w, float altitude)
-        {
-            int verts = 0, passes = RM_SmokePaint.TarCutPasses;
-            var cb = new byte[4];
-            for (int j = 0; j < 2; j++)
-            {
-                LayerSubMesh tm = GetSubMesh(TarCutMat(j));
-                for (int z = own.minZ; z <= own.maxZ; z++)
-                    for (int x = own.minX; x <= own.maxX; x++)
-                    {
-                        bool lit = false;
-                        for (int k = 0; k < 4; k++)
-                        {
-                            int ci = x - own.minX + 1 + (k == 2 || k == 3 ? 1 : 0), ck = z - own.minZ + 1 + (k == 1 || k == 2 ? 1 : 0);   // AddCloud's corner order
-                            cb[k] = RM_SmokePaint.TarCutVertexByte(RM_SmokePaint.TarCutCornerShare(bufT, w, ci, ck));
-                            if (cb[k] > RM_SmokePaint.TarCutClosedByte) lit = true;   // a quad of closed corners shows nothing
-                        }
-                        if (!lit) continue;
-                        for (int p = 0; p < passes; p++)
-                            verts += AddTarQuad(tm, x, z, altitude + p * TarPassLift, j, cb);
-                    }
-                if (tm.verts.Count > 0) tm.FinalizeMesh(MeshParts.All);
-            }
-            return verts;
-        }
-
-        // the lift between tar passes: a thousandth of a cell, far under the gap to the next altitude layer
-        private const float TarPassLift = 0.001f;
-
-        private static int AddTarQuad(LayerSubMesh tm, int x, int z, float altitude, int layer, byte[] cornerAlpha)
-        {
-            int v = tm.verts.Count;
-            tm.verts.Add(new Vector3(x, altitude, z));
-            tm.verts.Add(new Vector3(x, altitude, z + 1));
-            tm.verts.Add(new Vector3(x + 1, altitude, z + 1));
-            tm.verts.Add(new Vector3(x + 1, altitude, z));
-            float u0 = (float)RM_SmokePaint.TarUV(x, layer), u1 = (float)RM_SmokePaint.TarUV(x + 1, layer);
-            float v0 = (float)RM_SmokePaint.TarUV(z, layer), v1 = (float)RM_SmokePaint.TarUV(z + 1, layer);
-            tm.uvs.Add(new Vector3(u0, v0, 0f));
-            tm.uvs.Add(new Vector3(u0, v1, 0f));
-            tm.uvs.Add(new Vector3(u1, v1, 0f));
-            tm.uvs.Add(new Vector3(u1, v0, 0f));
-            for (int c = 0; c < 4; c++) tm.colors.Add(new Color32(255, 255, 255, cornerAlpha[c]));
-            tm.tris.Add(v); tm.tris.Add(v + 1); tm.tris.Add(v + 2);
-            tm.tris.Add(v); tm.tris.Add(v + 2); tm.tris.Add(v + 3);
-            return 4;
-        }
-
         private static Color32 ColorOf(int material, double alpha)
         {
             RM_SmokePaint.ColorOf(material, out double r, out double g, out double b);
@@ -342,24 +247,11 @@ namespace RimMandrake.Ignition
             double thick = s1 * RM_SmokePaint.Thickness(m1) + s2 * RM_SmokePaint.Thickness(m2);
             double maxA = s1 * RM_SmokePaint.MaxAlphaOf(m1) + s2 * RM_SmokePaint.MaxAlphaOf(m2);
             double raw = RM_SmokePaint.Opacity(shown, thick, maxA);
-            bool t1 = m1 == TarKind, t2 = m2 != m1 && m2 == TarKind;
-            if (!t1 && !t2)
-            {
-                // thin smoke paints as sparse wisps (his early look: "diffuse out and sparsify"), the mean kept
-                double wispA = s1 * RM_SmokePaint.WispAlphaOf(m1) + s2 * RM_SmokePaint.WispAlphaOf(m2);
-                double op = RM_SmokePaint.Wisp(raw, x, z, wispA);
-                a1 = op * s1;
-                a2 = m2 != m1 ? op * s2 : 0.0;
-                return a1 > 0 || a2 > 0;
-            }
-            // tar paints its whole opacity through its dissolve, which thins it by fewer, smaller black lobes
-            // (RM_SmokePaint.TarCutLayerShare); the other smoke of the cell keeps its own wisps
-            int other = t1 ? (m2 != m1 ? m2 : -1) : m1;
-            double otherShare = t1 ? (m2 != m1 ? s2 : 0.0) : s1, tarShare = t1 ? s1 : s2;
-            double tarOp = raw * tarShare;
-            double otherOp = other >= 0 && otherShare > 0 ? RM_SmokePaint.Wisp(raw, x, z, RM_SmokePaint.WispAlphaOf(other)) * otherShare : 0.0;
-            a1 = t1 ? tarOp : otherOp;
-            a2 = m2 == m1 ? 0.0 : t2 ? tarOp : otherOp;
+            // thin smoke paints as sparse wisps (his early look: "diffuse out and sparsify"), the mean kept; tar too, so its
+            // edge thins out (the 0.2.0 walk, 2026-12-11)
+            double op = RM_SmokePaint.Wisp(raw, x, z);
+            a1 = op * s1;
+            a2 = m2 != m1 ? op * s2 : 0.0;
             return a1 > 0 || a2 > 0;
         }
 

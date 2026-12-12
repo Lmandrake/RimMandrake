@@ -357,7 +357,8 @@ namespace RimMandrake.Ignition
             if (buried.Count > 0) RM_DunesAdapter.BuryAsh(c, map, buried);
         }
 
-        /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, gone when the ash is.</summary>
+        /// <summary>Ash a player can see: vanilla ash filth on each cell at AshVisibleDepth or more, as thick as the depth
+        /// (RM_AshKernel.FilthThickness: one clump for a dusting, the most at burial depth), gone when the ash is.</summary>
         private void ShowAsh()
         {
             var gone = new List<int>();
@@ -371,10 +372,16 @@ namespace RimMandrake.Ignition
             }
             foreach (int i in ash.AshCells)
             {
-                if (ashDepth[i] < AshVisibleDepth || ashShown.Contains(i)) continue;
-                ashShown.Add(i);
+                if (ashDepth[i] < AshVisibleDepth) continue;
                 IntVec3 c = CellOf(i);
-                if (c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null) FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
+                Thing shown = c.GetFirstThing(map, ThingDefOf.Filth_Ash);
+                if (ashShown.Add(i) && shown == null && FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash))
+                    shown = c.GetFirstThing(map, ThingDefOf.Filth_Ash);
+                // the drawn ash follows the depth both ways (soot keeps its one clump: ThinFilth at 1 would destroy it)
+                if (!(shown is Filth f)) continue;
+                int want = System.Math.Max(1, RM_AshKernel.FilthThickness(ashDepth[i], AshVisibleDepth));
+                while (f.thickness < want && f.CanBeThickened) f.ThickenFilth();
+                while (f.thickness > want) f.ThinFilth();
             }
             var look = new HashSet<int>(ash.AshCells);
             look.UnionWith(ashSurface);

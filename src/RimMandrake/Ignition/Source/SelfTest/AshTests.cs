@@ -37,6 +37,30 @@ namespace RimMandrake.Ignition.SelfTest
 
         public static void Run(TestRunner t)
         {
+            t.RunCase("ash/ash_builds_up_where_it_lies", () =>
+            {
+                // his words at the Ignition 0.2.0 walk, 2026-12-11: "Nothing was ever "buried" just dirtied for awhile". The
+                // ash a player sees was one vanilla ash filth of thickness 1 on each cell at the visible depth, the same over
+                // a dusting and over a drift deep enough to bury a stack. Vanilla draws a filth's thickness as that many ash
+                // clumps (Graphic_Cluster.ScatterCount; at most 5, Filth.MaxThickness): the drawn ash thickens with the depth,
+                // from one clump at the visible depth to the most at burial depth, and thins as it is swept or washed.
+                const double visible = 0.03;
+                int last = 0, steps = 0;
+                for (double d = 0.0; d <= 1.0; d += 0.001)
+                {
+                    int k = RM_AshKernel.FilthThickness(d, visible);
+                    TestRunner.AssertTrue(k >= last && k <= RM_AshKernel.FilthThicknessMost, $"the drawn ash never thins as it deepens: depth {d:F3} draws {k} after {last}");
+                    if (k > last) steps++;
+                    last = k;
+                }
+                Console.WriteLine($"  ash drawn: none under {visible} deep, {RM_AshKernel.FilthThickness(visible, visible)} at it, {RM_AshKernel.FilthThickness(0.5 * (visible + RM_AshKernel.BuryDepth), visible)} half way, {RM_AshKernel.FilthThickness(RM_AshKernel.BuryDepth, visible)} at burial depth {RM_AshKernel.BuryDepth} (the most: {RM_AshKernel.FilthThicknessMost}); {steps} steps");
+                TestRunner.AssertEqual(0, RM_AshKernel.FilthThickness(visible * 0.99, visible), "ash under the visible depth draws nothing");
+                TestRunner.AssertEqual(1, RM_AshKernel.FilthThickness(visible, visible), "ash at the visible depth draws one clump: a dusting");
+                TestRunner.AssertEqual(RM_AshKernel.FilthThicknessMost, RM_AshKernel.FilthThickness(RM_AshKernel.BuryDepth, visible), "a drift deep enough to bury a stack draws the most ash");
+                TestRunner.AssertTrue(RM_AshKernel.FilthThickness(0.5 * (visible + RM_AshKernel.BuryDepth), visible) > 1
+                                      && RM_AshKernel.FilthThickness(0.5 * (visible + RM_AshKernel.BuryDepth), visible) < RM_AshKernel.FilthThicknessMost,
+                                      "half way to burial depth draws a middle thickness: the player sees the drift build");
+            });
             t.RunCase("ash/drifts_downwind", () =>
             {
                 var k = new RM_AshKernel(W, H);

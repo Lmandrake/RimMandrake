@@ -240,6 +240,20 @@ namespace RimMandrake.Ignition
 
         public static bool ShouldReveal(double depth) => depth <= RevealDepth;
 
+        /// <summary>The most ash clumps vanilla draws on one cell (Filth.MaxThickness; Graphic_Cluster draws a filth's
+        /// thickness as that many clumps).</summary>
+        public const int FilthThicknessMost = 5;
+
+        /// <summary>How thick the drawn ash filth on a cell is (his words at the 0.2.0 walk, 2026-12-11: "Nothing was ever
+        /// "buried" just dirtied"): none under the visible depth, one clump at it, then one more for each quarter of the way
+        /// to BuryDepth, the most at burial depth and deeper. It thins again as a sweep or the rain lowers the depth.</summary>
+        public static int FilthThickness(double depth, double visibleDepth)
+        {
+            if (!(depth >= visibleDepth)) return 0;
+            double quarter = Math.Max(1e-9, (BuryDepth - visibleDepth) / (FilthThicknessMost - 1));
+            return Math.Min(FilthThicknessMost, 1 + (int)Math.Floor((depth - visibleDepth) / quarter + 1e-9));
+        }
+
         /// <summary>A plant under this much growth is very small (a seedling: less than a quarter grown, as a player reads it).</summary>
         public const double VerySmallGrowth = 0.25;
 

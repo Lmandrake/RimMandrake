@@ -3,7 +3,8 @@
      A look only: no stage, no stat, no thought. A person or animal caught near a hot blast is smudged black over body and
      head; it wears off in a day or so (Game/Soot.cs sets the span from RM_PawnSootKernel.Span) and washes off in rain or
      water (RM_HediffComp_IgnitionSootWashes). The overlay is drawn as vanilla firefoam is: a PawnOverlayDrawer masked by the
-     body and head textures, with vanilla's firefoam textures tinted soot-black (RM_PawnSootDrawer), on render nodes this
+     body and head textures, with a code-made smudge (a dusting with darker streaks) in a neutral near-black tint
+     (RM_PawnSootKernel.Tint, SmudgeAlpha; RM_PawnSootDrawer), on render nodes this
      hediff carries, as Anomaly's shambler wounds do. SelfTest/SootTests.cs (soot/pawn_soot_harms_nobody) reads this file. -->
 <Defs>
   <HediffDef>

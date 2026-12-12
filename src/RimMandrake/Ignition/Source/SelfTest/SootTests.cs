@@ -271,6 +271,50 @@ namespace RimMandrake.Ignition.SelfTest
                         $"no comp that could harm ({cls})");
                 }
             });
+            t.RunCase("soot/pawn_soot_reads_as_soot_not_mud", () =>
+            {
+                // his words at the Ignition 0.2.0 walk, 2026-12-11: "The sooted effect on the muffalo and Grief person is
+                // horrible. Brown spots, looks like mud not soot." The overlay was vanilla's firefoam bubbles tinted 58/52/49.
+                // Soot is black to dark grey, a smear or a dusting, not round spots: a neutral near-black tint, and a texture
+                // whose dark parts run in streaks (longer one way than the other), with soft edges, lying over most of the
+                // pawn. Read over every texel of the tiled texture (it wraps: the seam is read as any neighbour).
+                double[] c = RM_PawnSootKernel.Tint;
+                double lum = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], warm = Math.Max(Math.Abs(c[0] - c[1]), Math.Max(Math.Abs(c[1] - c[2]), Math.Abs(c[0] - c[2])));
+                double[] a = RM_PawnSootKernel.SmudgeAlpha();
+                int n = RM_PawnSootKernel.SmudgeTexSize;
+                TestRunner.AssertEqual(n * n, a.Length, "one alpha a texel");
+                double maxStep = 0, mean = 0; int dusted = 0, dark = 0;
+                for (int v = 0; v < n; v++)
+                    for (int u = 0; u < n; u++)
+                    {
+                        double x = a[v * n + u];
+                        mean += x;
+                        if (x >= 0.1) dusted++;
+                        if (x >= 0.6) dark++;
+                        maxStep = Math.Max(maxStep, Math.Max(Math.Abs(x - a[v * n + (u + 1) % n]), Math.Abs(x - a[((v + 1) % n) * n + u])));
+                    }
+                mean /= a.Length;
+                double Corr(int du, int dv)
+                {
+                    double num = 0, den = 0;
+                    for (int v = 0; v < n; v++)
+                        for (int u = 0; u < n; u++)
+                        {
+                            double p = a[v * n + u] - mean, q = a[((v + dv) % n) * n + (u + du) % n] - mean;
+                            num += p * q; den += p * p;
+                        }
+                    return den > 0 ? num / den : 1.0;
+                }
+                int Reach(int du, int dv) { for (int l = 1; l < n / 2; l++) if (Corr(du * l, dv * l) < 0.5) return l; return n / 2; }
+                int along = Math.Max(Reach(1, 0), Reach(0, 1)), across = Math.Min(Reach(1, 0), Reach(0, 1));
+                double dustShare = (double)dusted / a.Length, darkShare = (double)dark / a.Length;
+                Console.WriteLine($"  pawn soot look: tint luminance {lum:F3} (at most 0.15), warmth {warm:F3} (at most 0.01); streaks {along} texels along, {across} across (along at least twice across); steepest step {maxStep:F3} (at most 0.2: an edge spread over five texels or more; a round spot steps 1.0); dusted {dustShare:P0} (at least 60%), dark smears {darkShare:P0} (15%..60%); {a.Length} texels");
+                TestRunner.AssertTrue(lum <= 0.15 && warm <= 0.01, $"the soot tint {c[0]:F2} {c[1]:F2} {c[2]:F2} is not a neutral near-black: it reads as mud");
+                TestRunner.AssertTrue(along >= 2 * across, $"the soot's dark parts are as long as they are wide ({along} vs {across}): round spots, not smears");
+                TestRunner.AssertTrue(maxStep <= 0.2, $"the soot has a hard edge (a step of {maxStep:F3} between neighbours): spots, not a dusting");
+                TestRunner.AssertTrue(dustShare >= 0.6, $"soot lies over {dustShare:P0} of the pawn: isolated spots, not a dusting");
+                TestRunner.AssertTrue(darkShare >= 0.15 && darkShare <= 0.6, $"the dark smears cover {darkShare:P0}: a flat coat or nothing");
+            });
             t.RunCase("soot/off_lays_none", () =>
             {
                 var off = new RM_IgnitionSettingsData { SootEnabled = false };

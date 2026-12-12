@@ -65,13 +65,13 @@ switch (args[0])
         {
             var layer = new SectionLayer_RMSmoke(new Section(loadedMap));
             layer.Regenerate();
-            // the room is tar at 0.22: since 2026-12-05 (the owner: tar "extremely black at all times") tar under its
-            // bank (WispAlphaOf(tar)) lays no grey cloud, only black lobes in the tar dissolve sub-meshes, so the paint is
-            // read over every sub-mesh, not the first (the cloud's) alone
+            // the room is tar at 0.22: since the 0.2.0 walk (2026-12-11, the owner: "absolutely midnight black ... no
+            // texture") tar paints as every smoke does, a dark cloud under the two flow sheets; the paint is read over
+            // every sub-mesh
             if (after.smokeHead[0] != 0.22f || !layer.AllFinalized || layer.AllVerts == 0)
                 throw new Exception("Loading a paused smoky room must populate the head field and make its paint meshes buildable before a tick. Head=" + after.smokeHead[0] + ", vertices=" + layer.AllVerts + ", all finalized=" + layer.AllFinalized);
-            if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts != 0)
-                throw new Exception("The thin tar room must lay its black lobes (flow vertices) and no grey cloud (blob vertices): rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
+            if (after.paintRebuilds != 1 || after.paintFlowVerts == 0 || after.paintBlobVerts == 0)
+                throw new Exception("The tar room must lay its dark cloud (blob vertices) under the flow sheets (flow vertices): rebuilds=" + after.paintRebuilds + ", blob vertices=" + after.paintBlobVerts + ", flow vertices=" + after.paintFlowVerts);
             // the sky step runs once at load, after the smoke fields are rebuilt, so a paused loaded save shows the
             // tinted sky and its sign at once (2026-12-05 live run: palDensity and skyRedness read 0 at load)
             if (after.skySteps != 1 || after.skyHeadSeen != 0.22f)

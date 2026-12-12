@@ -247,5 +247,54 @@ namespace RimMandrake.Ignition
 
         /// <summary>Standing in water, or out in rain under no roof, washes the soot off.</summary>
         public static bool Washes(bool inWater, double rainRate, bool roofed) => inWater || (!roofed && rainRate > WashingRain);
+        // ---- the look (his words at the Ignition 0.2.0 walk, 2026-12-11: "The sooted effect on the muffalo and Grief person
+        // is horrible. Brown spots, looks like mud not soot"): vanilla's firefoam bubbles tinted 58/52/49 read as round brown
+        // spots. Soot is a neutral near-black (Tint) laid by a code-made smudge texture (SmudgeAlpha): a light dusting over
+        // the whole pawn with darker streaks that run one way, soft at their edges. No new art: the texture is a noise, as
+        // the smoke's flow sheets are (RM_SmokePaint.FlowNoise).
+
+        /// <summary>The soot's colour: a neutral near-black (luminance 0.10), never warm.</summary>
+        public static readonly double[] Tint = { 0.10, 0.10, 0.10 };
+        /// <summary>The overlay's opacity at a texel of alpha 1: the darkest streak still lets the pawn's shape read.</summary>
+        public const double TintAlpha = 0.85;
+        /// <summary>The smudge texture's side in texels (it tiles 1.4 times across a body, as vanilla's firefoam does).</summary>
+        public const int SmudgeTexSize = 128;
+        /// <summary>The dusting every texel keeps, and the share the fine grain takes off it.</summary>
+        public const double SmudgeDust = 0.18, SmudgeGrain = 0.15;
+        private static double[] smudge;
+
+        /// <summary>The smudge texture: SmudgeTexSize^2 alphas (index v * size + u) that wrap both ways. Two octaves of value
+        /// noise on a lattice four times longer along u than along v (2 x 6 cells, then 4 x 12), sheared one tile over its
+        /// height so the streaks lean; thresholded softly into darker streaks over the dusting, then a fine grain (16 x 16).</summary>
+        public static double[] SmudgeAlpha()
+        {
+            if (smudge != null) return smudge;
+            int n = SmudgeTexSize;
+            var a = new double[n * n];
+            for (int v = 0; v < n; v++)
+                for (int u = 0; u < n; u++)
+                {
+                    double streak = (Lattice(u + v, v, 2, 6, 91) + 0.5 * Lattice(u + v, v, 4, 12, 92)) / 1.5;
+                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.26) / 0.55));
+                    double dark = SmudgeDust + (1.0 - SmudgeDust) * Smooth(t);
+                    a[v * n + u] = Math.Max(0.0, Math.Min(1.0, dark * (1.0 - SmudgeGrain + SmudgeGrain * Lattice(u, v, 16, 16, 77))));
+                }
+            return smudge = a;
+        }
+
+        private static double Smooth(double t) => t * t * (3 - 2 * t);
+
+        /// <summary>Value noise at texel (u, v) (u wraps at SmudgeTexSize) on a cu x cv lattice that wraps with the tile.</summary>
+        private static double Lattice(int u, int v, int cu, int cv, int seed)
+        {
+            int n = SmudgeTexSize;
+            u = ((u % n) + n) % n;
+            double fu = (double)u * cu / n, fv = (double)v * cv / n;
+            int iu = (int)Math.Floor(fu), iv = (int)Math.Floor(fv);
+            double tu = Smooth(fu - iu), tv = Smooth(fv - iv);
+            double p = RM_SmokePaint.Hash01(iu % cu, iv % cv, seed), q = RM_SmokePaint.Hash01((iu + 1) % cu, iv % cv, seed);
+            double r = RM_SmokePaint.Hash01(iu % cu, (iv + 1) % cv, seed), s = RM_SmokePaint.Hash01((iu + 1) % cu, (iv + 1) % cv, seed);
+            return (p * (1 - tu) + q * tu) * (1 - tv) + (r * (1 - tu) + s * tu) * tv;
+        }
     }
 }

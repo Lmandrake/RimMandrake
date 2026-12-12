@@ -10,7 +10,8 @@ the latest forcing wins). Cases:
   no wk_ member places a wind fixture, except wk_incoming_fire's TurnNorth (the walk's own schedule);
   wk_incoming_fire keeps sc_incoming_fire_upwind's size and place in the member order (every 0.1.0 station stays put);
   every fixture a wk_ member places is a generated fixture def (make_fixture_defs.F);
-  a planted member that places a batched trigger after the save is caught.
+  a planted member that places a batched trigger after the save is caught;
+  wk_blast holds each of its pawns facing south (the camera), so the user sees the soot on a face.
 Exit 0 all PASS, 1 a FAIL.
 """
 from contextlib import contextmanager
@@ -162,6 +163,26 @@ def fire_sense_cases():
          len(roof) >= 2 and min(roof) < V.LIGHT_AT and releases and max(roof) <= min(releases), (roof, releases))
 
 
+def blast_cases():
+    """The Ignition 0.2.0 walk of 2026-12-11: "Grief character has no face! He has one on the headshots on top selection per
+    colonist, but standing in the map he does not." The walk save (IGNITION_0.2.0_WALK_REBUILT_20261211_205419) held Grief
+    and the muffalo with no `rot` field: RimWorld's default is North (Verse/Thing.cs ExposeData), so both showed their backs.
+    A Wait job turns its pawn to its target A cell (JobDriver.rotateToFace is A; Pawn_RotationTracker.FaceTarget faces an
+    adjacent cell), and the pawn stays where it stands: each held pawn's Wait targets the cell south of it."""
+    import wk_blast as WB
+    fs = TimedSession()
+    got, _clock = dense.collect_all(fs, [WB], real_run=fs.play, margin=W.MARGIN)
+    case("wk_blast runs with no error", not got[WB.SCENE][2], got[WB.SCENE][2])
+    o = fs.rect[:2]
+    tag = WB.SCENE + "_"
+    cells = {"sooted": WB.SRC.SOOTED, "far": WB.SRC.FAR, "animal": WB.SRC.ANIMAL}
+    waits = {a[0][len(tag):]: k.get("cell") for t, verb, a, k in fs.timed
+             if verb == "job" and len(a) > 1 and a[1] == "Wait" and str(a[0]).startswith(tag)}
+    want = {n: (o[0] + c[0], o[1] + c[1] - 1) for n, c in cells.items()}
+    case("wk_blast holds the sooted colonist, the far colonist and the muffalo facing south (Wait on the cell south)",
+         waits == want, (waits, want))
+
+
 def main():
     members = [importlib.import_module(n) for n in W.MEMBERS]
     fs, got = run(members)
@@ -214,6 +235,7 @@ def main():
     case("a planted member that places a batched trigger after the save is caught", bool(caught), wk_acts(one))
 
     fire_sense_cases()
+    blast_cases()
 
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_v020: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

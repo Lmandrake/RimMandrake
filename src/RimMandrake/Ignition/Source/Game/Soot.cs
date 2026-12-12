@@ -235,20 +235,35 @@ namespace RimMandrake.Ignition
     }
 
     /// <summary>Draws a pawn's soot as vanilla PawnFirefoamDrawer draws foam: a tiled texture masked by the body or head
-    /// texture, so the soot lies on the pawn's own shape. The textures are vanilla's firefoam overlays, tinted soot-black
-    /// (no new art).</summary>
+    /// texture, so the soot lies on the pawn's own shape. The texture is RM_PawnSootKernel's code-made smudge (a dusting
+    /// with darker streaks) in its neutral near-black tint; vanilla's firefoam bubbles read as round brown mud spots (the
+    /// Ignition 0.2.0 walk, 2026-12-11).</summary>
     public class RM_PawnSootDrawer : PawnOverlayDrawer
     {
-        // PawnFirefoamDrawer's own scale, tiling and textures (RimWorld 1.6/1.7 source)
+        // PawnFirefoamDrawer's own scale and tiling (RimWorld 1.6/1.7 source)
         private const float TextureScaleFactor = 2.8f;
         private const float TextureTiles = 1.4f;
-        private static readonly string[] TexturePaths =
+        private static readonly Color SootTint = new Color((float)RM_PawnSootKernel.Tint[0], (float)RM_PawnSootKernel.Tint[1],
+                                                           (float)RM_PawnSootKernel.Tint[2], (float)RM_PawnSootKernel.TintAlpha);
+        private static Texture2D smudgeTex;
+
+        /// <summary>The smudge texture, made once from RM_PawnSootKernel.SmudgeAlpha: white, its alpha the smudge (the tint
+        /// colours it), wrapping, so the tiled overlay has no seam.</summary>
+        private static Texture2D SmudgeTex
         {
-            "Things/Pawn/Overlays/Firefoam/FireFoamOverlayA", "Things/Pawn/Overlays/Firefoam/FireFoamOverlayB",
-            "Things/Pawn/Overlays/Firefoam/FireFoamOverlayC", "Things/Pawn/Overlays/Firefoam/FireFoamOverlayD",
-        };
-        /// <summary>The soot tint: Ignition's charred soot colour (RM_IgnitionSoot_Charred, 58/52/49).</summary>
-        private static readonly Color SootTint = new Color(58f / 255f, 52f / 255f, 49f / 255f, 0.9f);
+            get
+            {
+                if (smudgeTex != null) return smudgeTex;
+                int n = RM_PawnSootKernel.SmudgeTexSize;
+                double[] alpha = RM_PawnSootKernel.SmudgeAlpha();
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = "RM_IgnitionPawnSoot" };
+                var px = new Color32[n * n];
+                for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)System.Math.Round(255 * alpha[i]));
+                tex.SetPixels32(px);
+                tex.Apply(true, true);
+                return smudgeTex = tex;
+            }
+        }
 
         public RM_PawnSootDrawer(Pawn pawn) : base(pawn)
         {
@@ -263,17 +278,15 @@ namespace RimMandrake.Ignition
             try
             {
                 bool flip = (graphic.EastFlipped && rot == Rot4.East) || (graphic.WestFlipped && rot == Rot4.West);
-                int tex = (Rand.Range(0, TexturePaths.Length) + rot.AsInt) % TexturePaths.Length;
-                Material baseMat = MaterialPool.MatFrom(TexturePaths[tex], ShaderDatabase.FirefoamOverlay, SootTint);
                 Mesh mesh = flip ? MeshPool.GridPlaneFlip(Vector2.one * 0.25f) : MeshPool.GridPlane(Vector2.one * 0.25f);
                 Vector3 size = key.bodyMesh.bounds.size;
                 float scale = size.magnitude * TextureScaleFactor;
                 Material mat = MaterialPool.MatFrom(new MaterialRequest
                 {
                     maskTex = (Texture2D)graphic.MatAt(rot).mainTexture,
-                    mainTex = baseMat.mainTexture,
+                    mainTex = SmudgeTex,
                     color = SootTint,
-                    shader = baseMat.shader,
+                    shader = ShaderDatabase.FirefoamOverlay,
                 });
                 Vector3 offset = Rand.InsideUnitCircleVec3 * 2f;
                 Vector3 meshSize = mesh.bounds.size * scale;

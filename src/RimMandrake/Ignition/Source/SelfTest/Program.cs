@@ -58,7 +58,6 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("blast")) BlastTests.Run(runner);
             if (Run("sky")) SkyTests.Run(runner);
             if (Run("smoke_flow")) SmokeFlowTests.Run(runner);
-            if (Run("tar_mask")) TarMaskTests.Run(runner);
             if (Run("breathing_lane")) BreathingLaneTests.Run(runner);
             if (Run("soot")) SootTests.Run(runner);
             if (Run("blast_show")) BlastShowTests.Run(runner);

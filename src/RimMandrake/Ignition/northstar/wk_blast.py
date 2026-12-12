@@ -4,7 +4,7 @@ room with an open doorway, a concrete floor patch, hay in open reach, a granite-
 the blast, a loose muffalo beside it and a colonist held far away), with one hot blast (RM_IgnitionFixture_HotBlastRadiusSix)
 at +570, so the save holds fresh soot and blast smoke 30 ticks old (at +450 the smoke 6 cells downwind read 0.0 by the
 save: walk rebuild of 2026-12-11 14:49 PST). The muffalo is held too (forced Wait): loose, it wandered out of reach before
-the blast and wore no soot in that rebuild. No wind fixture, no later acts (walk_v020.py).
+the blast and wore no soot in that rebuild. Each held pawn faces south (its Wait targets the cell south of it). No wind fixture, no later acts (walk_v020.py).
 """
 import os
 import sys
@@ -37,9 +37,10 @@ def collect(s, rd):
              "animal": dict(kind="Muffalo", at=SRC.ANIMAL)},
        terrain={"floor": dict(rect=SRC.FLOOR_RECT, terrain="Concrete")})
     rd.put("station.origin", K.ok(list(rd.origin)))
-    s.act.job("sooted", "Wait", cell=rd.at(SRC.SOOTED))
-    s.act.job("far", "Wait", cell=rd.at(SRC.FAR))
-    s.act.job("animal", "Wait", cell=rd.at(SRC.ANIMAL))
+    # each is held facing south, the camera: a Wait turns its pawn to its target cell and keeps it where it stands (the
+    # walk of 2026-12-11 saved Grief and the muffalo facing north, the default, and he saw no face; selftest_walk_v020.py)
+    for name, cell in (("sooted", SRC.SOOTED), ("far", SRC.FAR), ("animal", SRC.ANIMAL)):
+        s.act.job(name, "Wait", cell=rd.at((cell[0], cell[1] - 1)))
     c = V.Clock(K, s)
     c.to(BLAST_AT)
     s.act.place("RM_IgnitionFixture_HotBlastRadiusSix", rd.at(SRC.B))
