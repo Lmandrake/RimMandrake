@@ -1,0 +1,22 @@
+[
+ {
+  "id": "arteval_RM_Iliss__diag__diag-a55-r1_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Iliss__diag",
+  "prompt": "RimWorld creature sprite of an iliss, an alien lake-bed eel, painterly vanilla RimWorld style, realistic, on a transparent background. Body plan: a wire-thin eel about the length of a forearm, far thinner than an Earth eel, like a length of living cable with a small head and a whip-fine tail. Colour: black body. A visible spine of conductive mineral runs along the middle of the back from the base of the skull to the tail, hard and segmented, catching the light so that it stands out clearly against the black skin. Keep the palette, the thickness of the body and the look of the mineral spine as in the reference image. Soft painted edges; value and colour contrast carry the silhouette.\n\nThree views of the same animal.\n\nFront view, eyes toward the viewer: the eel swims straight toward the camera. The head is seen head-on and foreshortened, the short snout pointing straight down at the viewer. The skull is symmetrical left to right, with one small eye on each side, both clearly visible, and the mouth centred below the snout tip. The thin body runs back and up from the head in a compact S-bend, with the mineral spine visible along the top of it. The whole animal, down to the finest point of the tail, sits well inside the canvas, with a clear band of transparent space above the tail tip of about a tenth of the canvas height, and clear space on every other side.\n\nSide view: the full length of the eel in profile, one eye visible, the body in a gentle wave, the mineral spine running along the back. The whole animal sits inside the canvas with clear space around it.\n\nRear view, seen from behind and above: the back of the head, the mineral spine running down the centre of the body, and the tail nearest the viewer, eyes hidden. The whole animal sits inside the canvas with clear space around it.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SOUTH_NOT_FRONT, X_CROP",
+  "reference": "",
+  "priority": 40,
+  "source_run": "iliss_redraw_20261212_r1",
+  "drawsize": 0.55,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Iliss/RM_Iliss"
+ }
+]

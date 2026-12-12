@@ -97,6 +97,12 @@ def main():
         check("one_scale_per_sheet: every true-size row of a sheet has the same px per cell",
               len(ppcs) == 2 and len(set(ppcs)) == 1, ppcs)
 
+        named = spec_for("RM_NoSuchBeast", views, root / "named.png")
+        named["rows"][0]["title"] = "Option A: turned steeply"
+        cap = band(FS.build(named, canon_root=canon), "true_size").get("caption") or ""
+        check("true_size_caption_keeps_option_letter: only the first letter of the row title is lowered",
+              "option A: turned steeply" in cap, cap)
+
         out2 = root / "no_canon.png"
         facts2 = FS.build(spec_for("RM_NoSuchBeast", views, out2), canon_root=canon)
         b2 = band(facts2, "canon")
@@ -105,6 +111,8 @@ def main():
             check("canon_row_says_no_canon: the row says 'no canon in the library'",
                   "no canon in the library" in " ".join(b2.get("text_lines", [])), b2.get("text_lines"))
             check("canon_row_says_no_canon: the row holds no picture", not b2.get("images"), b2.get("images"))
+        check("no_canon_heading_names_no_source: an empty canon row does not claim Star Wars source pictures",
+              (b2 or {}).get("heading") == "Canon", (b2 or {}).get("heading"))
         n2 = magenta_px(out2)
         check("canon_row_says_no_canon: the PNG shows no canon picture", n2 == 0, f"magenta px={n2}")
 

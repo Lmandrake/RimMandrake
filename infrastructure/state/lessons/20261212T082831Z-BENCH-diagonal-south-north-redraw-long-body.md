@@ -1,0 +1,1 @@
+A diagonal south/north redraw of a long body at the diagonal_front_back.py default of 30 deg reads to the owner as 'mostly horizontal' (RM_Iliss, 2026-12-11): the side view itself lies at about 33 deg. Draw at --deg 55 or more; at 55 the draw prompt must also say the head is not a side profile (two eyes), or the front shows one eye.

@@ -1,0 +1,9 @@
+{
+ "run_id": "iliss_redraw_20261212_r2",
+ "test": true,
+ "started": "2026-12-12T00:23:50-08:00",
+ "subjects": [
+  "RM_Iliss__diag"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#64d09c+preamble@v4#00e870+regen_prompt_edit@v2#209449+severity@v9#b49e7a+creature@v6#ad07ca"
+}

@@ -227,7 +227,8 @@ def fit(east: Path, south: Path, north: Path, out: Path, plan: str | None = None
     for f, p in (("south", south), ("north", north)):
         im = alpha_clean(Image.open(p))
         bodies[f] = im.crop(solid_box(im))
-    max_height = min(e.height * 0.977, ebox[3])
+    # a body flush with row 0 is refused by the art judge as cut off (Iliss 55 deg), so leave the side margin on top too
+    max_height = min(e.height * 0.977, ebox[3] - max(1, round(e.height * 0.012)))
     base = {f: min(e.width * 0.977 / b.width, max_height / b.height) for f, b in bodies.items()}
     steps = [x / 100 for x in range(100, 29, -2)]
     best = None

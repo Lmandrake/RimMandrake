@@ -242,8 +242,10 @@ def canon_band(spec, canon_root=None):
             lines = [NO_CANON + f": the entry {slug} holds no picture."]
         if c.get("note"):
             lines.append(c["note"])
-        return (text_band("Canon (the Star Wars source pictures, the target of the art)", lines),
-                {"kind": "canon", "title": "Canon", "slug": slug, "images": [], "text_lines": lines, "how": how})
+        # no pictures: the heading names no source (an invented creature has none; the line below says so)
+        return (text_band("Canon", lines),
+                {"kind": "canon", "title": "Canon", "heading": "Canon", "slug": slug, "images": [], "text_lines": lines,
+                 "how": how})
     first = c.get("first") or []
     imgs = sorted(imgs, key=lambda p: (Path(p).name not in first,
                                        first.index(Path(p).name) if Path(p).name in first else 0, Path(p).name))
@@ -324,9 +326,10 @@ def build(spec, canon_root=None):
         facts["bands"].append({"kind": "pictures", "title": row["title"],
                                "images": [t.get("path") for t in row.get("tiles") or []]})
         if row.get("true_size") and ds:
-            r, ppc = true_scale_row(items, ds, f"True size: {row['title'].lower()}, beside a vanilla human", n_slots)
+            caption = f"True size: {row['title'][:1].lower()}{row['title'][1:]}, beside a vanilla human"
+            r, ppc = true_scale_row(items, ds, caption, n_slots)
             parts.append(r)
-            facts["bands"].append({"kind": "true_size", "title": row["title"], "ppc": ppc})
+            facts["bands"].append({"kind": "true_size", "title": row["title"], "caption": caption, "ppc": ppc})
 
     foot = Image.new("RGBA", (W, 70), BG)
     fd = ImageDraw.Draw(foot)

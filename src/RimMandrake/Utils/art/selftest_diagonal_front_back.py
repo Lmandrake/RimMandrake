@@ -135,8 +135,8 @@ def main() -> int:
         fitted = D.fit(high_east, tall_raw, tall_raw, t / "fit_high",
                        truth=lambda *a: {"verdict": "ok"})
         boxes = [D.solid_box(Image.open(fitted["files"][f])) for f in ("south", "north")]
-        check("fit keeps tall redraws above the east bottom row",
-              all(box[3] == 60 and box[1] == 0 for box in boxes), boxes)
+        check("fit keeps tall redraws above the east bottom row, clear of the canvas top edge",
+              all(box[3] == 60 and box[1] >= 1 for box in boxes), boxes)
         import facing_regen as FR
         old_north = t / "old_north.png"
         high.save(old_north)
