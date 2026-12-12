@@ -8921,7 +8921,7 @@
    "leaves": [
     "gravship_keeps_connections"
    ],
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
    "why_game": "a live state read through the bridge on the gimmesomeslack tier",
    "runs_today": {
     "ran": false,

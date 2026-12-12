@@ -142,7 +142,8 @@ def _gss_proof(tid, spec):
 def _gss_gravship(tid, spec):
     e = str(spec.get("entry") or "")
     m = re.search(r"gravship_(on|off)_", e)
-    mode = "off_autolink" if e.startswith("GS3_") else m.group(1) if m else None     # gravship_scene.ROW_IDS
+    # gravship_scene.ROW_IDS; GS2 is the planted control that every flight writes beside its own row: the on flight reads it
+    mode = "off_autolink" if e.startswith("GS3_") else "on" if e.startswith("GS2_") else m.group(1) if m else None
     if not mode:
         return None
     return {"key": "gss_gravship:" + mode, "read": "rowfile", "tier": spec.get("tier") or "gimmesomeslack",

@@ -548,7 +548,7 @@ for rid, leaves in proof_leaves.ROW_LEAVES.items():
         continue
     key = rid[3:] if rid.startswith("MX_") else rid
     where = [p for p, s in PY.items() if key in s and p != G + "northstar/proof_leaves.py"]
-    gs = rid.startswith("GS1_")
+    gs = rid.startswith(("GS1_", "GS2_", "GS3_"))     # gravship_scene.ROW_IDS: rows of a flight, never of proof_all
     tests["P_" + rid] = dict(
         id="P_" + rid, kind="live_minimal", stage="6", file=(where[0] if where else None), entry=rid, entry_exists=bool(where),
         observes="older proof row, evidence for %s (proof_leaves.ROW_LEAVES), not the scene contract" % ", ".join(leaves),

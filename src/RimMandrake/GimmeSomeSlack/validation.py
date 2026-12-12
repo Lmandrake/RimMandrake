@@ -2516,8 +2516,15 @@ def ST6_zero_four_switches_live(B, V, rows):
     # 1. wireWorkIsJob: off -> handlink is instant Up; on -> handlink is Planned
     site = (V.X0, V.Z0, 24, 16)
     B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    # SITE (GSS visit 2, 2026-12-12): a thin rock roof left on (152, 152) made every hand link answer "Roofed", read as a
+    # MOD FAIL; the site is cleared of roof and read back like live_battery's (a roofed mast is refused by design)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d;WaterShallow:%d,%d,8,1" % (site[0], site[1], site[2], site[3], site[0] + 4, site[1] + 8))
     p1, p2 = (site[0] + 2, site[1] + 2), (site[0] + 10, site[1] + 2)
+    roofed = [c for c in (p1, p2) if (B.call("rimworld/get_cell_info", x=c[0], z=c[1]).get("cell") or {}).get("roofDefName")]
+    if roofed:
+        V.row(rows, "ST6_040_staged", "UNMEASURED", "SITE", {"roofedMastCells": roofed})
+        return "UNMEASURED"
     B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
     B.call("jawa/map_commit")
     B.ticks(4)

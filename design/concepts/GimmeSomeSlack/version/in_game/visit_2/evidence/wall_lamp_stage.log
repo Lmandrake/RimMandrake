@@ -1,0 +1,8 @@
+SC_wall_lamp_draws_each_look PASS      {'wrong': [], 'refusedByMod': [], 'siteErrors': [], 'lamps': 10}
+SC_wall_lamp_every_facing    PASS      {'wrong': [], 'rots': {'(39, 169)': 1, '(41, 169)': 3, '(20, 174)': 2}, 'refusedByMod': []}
+SC_wall_lamp_points_out      PASS      {'wrong': [], 'facings': 4, 'refusedByMod': []}
+SC_wall_lamp_each_look_each_facing PASS      {'wrong': [], 'pointsWrong': [], 'lamps': 16, 'refusedByMod': []}
+SCENE_sc_wall_lamp_looks_stage PASS      {'rows': {'SC_wall_lamp_draws_each_look': ['PASS'], 'SC_wall_lamp_every_facing': ['PASS'], 'SC_wall_lamp_points_out': ['PASS'], 'SC_wall_lamp_each_look_each_facing': ['PASS']}}
+scene_wall_lamp_looks: PASS, 5 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_v2\wall_lamp_stage.json
+[bridge split] 2.5 s wall: load 0.0 / ticks 0.3 / reads 0.0 / other 0.6 / outside calls 1.6 s
+[bridge split] WARN 62 calls of jawa/mod_settings_fields (0.3 s): batch them

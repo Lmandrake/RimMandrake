@@ -320,6 +320,14 @@ def t_one_run_serves_all_its_checks():
     r, _ = SC.route("GimmeSomeSlack", "sc_wire_jobs_live", aer, ROOT)
     check(p["sc_wire_jobs_live"][0] == SC.TAKEABLE and p["sc_x"][0] == SC.NO_LOOK and r and "--wire-jobs" in r["steps"][0],
           "one-run-serves-all-its-checks: a 0.4.0 aerial scene goes by its own flag; an entry with no flag is not sent (%s)" % p)
+    # GSS visit 2 (2026-12-12): P_GS2 (the planted control every flight writes) went to proof_all, which never writes it,
+    # and read "the proof wrote no row of this name" on every lane run
+    gsf = "src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py"
+    g2 = {"stage": "6", "kind": "live_minimal", "file": gsf, "entry": "GS2_prelaunch_cords_fail_on_landed_map",
+          "tier": "gimmesomeslack", "command": "python3 " + gsf}
+    r2, why2 = SC.route("GimmeSomeSlack", "P_GS2_prelaunch_cords_fail_on_landed_map", g2, ROOT)
+    check(bool(r2) and "gravship_scene.py" in r2["steps"][0] and r2["read"] == "rowfile",
+          "one-run-serves-all-its-checks: the gravship control row GS2 goes to a gravship flight (%s %s)" % (r2, why2))
     aj = os.path.join(TMP, "a.json")
 
     def aerial(rows, aborted=None):
