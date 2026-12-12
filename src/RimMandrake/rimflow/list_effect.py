@@ -519,13 +519,13 @@ def same_run_refusal(iid, said):
     return FF.refusal("%s: %s: %s" % (item, cause, _refusal_text(said)), repair)
 
 
-def lane_takes(it):
+def lane_takes(it, mods=None):
     """-> True when the Workshop Pipeline's lane works the item (it is no one mod's work by mod_work), False when it is a
     mod's. Raises when that could not be read (the caller rings, as before). Only a lane item's refusal goes to a lane
     run."""
     import model as LM
     import mod_work as MW
-    r = MW.reading(it, MW.mods(), LM.ITEMS)
+    r = MW.reading(it, MW.mods() if mods is None else mods, LM.ITEMS)
     if not isinstance(r, dict) or r.get("unreadable"):
         raise RuntimeError("mod_work could not read it: %s" % (r.get("unreadable") if isinstance(r, dict) else r))
     return not r.get("mod")
@@ -547,17 +547,17 @@ def refusal_cause(why):
     return head if head is not None else " ".join(str(why or "").split())
 
 
-def live_runs_on(iid):
+def live_runs_on(iid, records=None, lane_status=None):
     """Return live detached and Workshop worker units on the item. An unreadable run state raises."""
     import detached_helper as DH
-    units = [rec["unit"] for rec in DH.all_records() if rec.get("item") == iid
+    units = [rec["unit"] for rec in (DH.all_records() if records is None else records) if rec.get("item") == iid
              and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
     if units:
         return units
 
     import codex_lane as CL
     try:
-        lane = CL.saved_status()
+        lane = (lane_status or CL.saved_status)()
     except FileNotFoundError:
         return []
     rec = lane.get("items", {}).get(iid)
@@ -578,10 +578,66 @@ def live_runs_on(iid):
 def live_bundle_of(iid):
     """-> the id of a live work bundle that holds the item as a member, or None. Raises when the store cannot be read."""
     import work_bundle as WB
-    for bid, rec in sorted(WB.all_bundles().items()):
-        if rec.get("state") in WB.LIVE_STATES and iid in (rec.get("members") or []):
-            return bid
-    return None
+    return _bundle_items(WB.all_bundles()).get(iid)
+
+
+def _bundle_items(bundles):
+    import work_bundle as WB
+    grouped = {}
+    for bid, rec in sorted(bundles.items()):
+        if rec.get("state") in WB.LIVE_STATES:
+            for item in rec.get("members") or []:
+                grouped.setdefault(item, bid)
+    return grouped
+
+
+class _BeatReads:
+    """Lazy store snapshots for one beat; a close invalidates holds before the next item is read."""
+
+    def __init__(self):
+        self.holds = {}
+        self.mods = None
+
+    def invalidate(self):
+        self.holds.clear()
+
+    def _kept(self, key, load):
+        if key not in self.holds:
+            self.holds[key] = load()
+        return self.holds[key]
+
+    def live_runs(self, iid):
+        import detached_helper as DH
+        import codex_lane as CL
+
+        def records():
+            grouped = {}
+            for rec in DH.all_records():
+                grouped.setdefault(rec.get("item"), []).append(rec)
+            return grouped
+
+        def lane():
+            try:
+                return CL.saved_status()
+            except FileNotFoundError:
+                return {"items": {}}
+
+        return self._kept(("runs", iid), lambda: live_runs_on(
+            iid, self._kept("records", records).get(iid, []), lambda: self._kept("lane", lane)))
+
+    def bundle_of(self, iid):
+        import work_bundle as WB
+
+        def bundles():
+            return _bundle_items(WB.all_bundles())
+
+        return self._kept("bundles", bundles).get(iid)
+
+    def lane_takes(self, it):
+        import mod_work as MW
+        if self.mods is None:
+            self.mods = MW.mods()
+        return lane_takes(it, self.mods)
 
 
 def run_hold(it, now, ended, units=(), bundle=None):
@@ -712,6 +768,10 @@ def tick(apply=False, publish=True, root=None, fx=None, now=None):
 
 
 def _tick(apply, publish, root, fx, now, d):
+    reads = _BeatReads()
+    fx = dict(fx)
+    for name in ("live_runs", "bundle_of", "lane_takes"):
+        fx.setdefault(name, getattr(reads, name))
     st = _read(os.path.join(d, "state.json"), {}) if apply else {}
     items_st = st.setdefault("items", {})
     w = _world()
@@ -802,6 +862,8 @@ def _tick(apply, publish, root, fx, now, d):
             head, eff, _one(out, OUT_IN_EVENT) or "(none)", epath)
         rc, said = do_close(iid, text, "pipeline act (list_effect tick, %s): the item's outcome check holds" % UNIT,
                             publish)
+        reads.invalidate()
+        ended = None
         row["evidence"] = epath
         if rc in (0, WRITTEN_NOT_LANDED):
             close_handoff(iid, row, now, epath)

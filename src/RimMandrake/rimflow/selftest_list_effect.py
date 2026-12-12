@@ -678,6 +678,56 @@ def t_live_holds_skip_unused_store_reads():
             "an item with no lease needs no end-note scan: %s" % counts)
 
 
+def t_a_beat_shares_store_reads_until_a_close_changes_them():
+    import detached_helper as DH
+    import codex_lane as CL
+    import work_bundle as WB
+    import mod_work as MW
+    L = LE()
+    items = {"RIMMANDRAKE_TEST_LIST_EFFECT_BATCH_%s" % n:
+             SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None) for n in range(3)}
+    fx = {"pause": lambda now: None, "blocked": lambda i: None,
+          "run_many": lambda texts, *a, **k: ({t: ("holds", "ready") for t in texts}, {}),
+          "need": no_hand}
+    with patch.object(L, "_world", return_value=SimpleNamespace(items=items)), \
+            patch.object(DH, "all_records", return_value=[]) as records, \
+            patch.object(CL, "saved_status", return_value={"items": {}}) as lane, \
+            patch.object(WB, "all_bundles", return_value={"WB-live": {"state": "live", "members": list(items)}}) as bundles:
+        rd = L.tick(root=X["root"], fx=fx)
+        counts = [records.call_count, lane.call_count, bundles.call_count]
+        chk(lambda: all(r["decision"] == "run_live" for r in rd["items"].values()) and counts == [1, 1, 1],
+            "three bundled items share detached, lane and bundle store scans: %s" % counts)
+        bundles.return_value = {}
+        records.reset_mock()
+        lane.reset_mock()
+        bundles.reset_mock()
+        with tempfile.TemporaryDirectory(dir=X["state"]) as state, \
+                patch.dict(os.environ, RM_LIST_EFFECT_DIR=state), \
+                patch.object(MW, "mods", return_value=[]) as mods, \
+                patch.object(MW, "reading", return_value={"mod": None}):
+            fx["close"] = lambda *a: (2, L.refusal_line("close: a guard is owed"))
+            rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+            counts = [records.call_count, lane.call_count, bundles.call_count, mods.call_count]
+            chk(lambda: all(r.get("close_repair") for r in rd["items"].values()) and counts == [3, 3, 3, 1],
+                "each close refreshes hold stores while mod discovery is shared: %s" % counts)
+        with tempfile.TemporaryDirectory(dir=X["state"]) as state, \
+                patch.dict(os.environ, RM_LIST_EFFECT_DIR=state), \
+                patch.object(DH, "live_status", return_value="running"), \
+                patch.object(L, "close_handoff", return_value="done"):
+            closed = []
+
+            def close(iid, *a):
+                closed.append(iid)
+                records.return_value = [{"item": i, "status": "running", "unit": "rm-after-close"}
+                                        for i in items if i != iid]
+                return 0, "closed"
+
+            fx["close"] = close
+            rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+            chk(lambda: len(closed) == 1 and sum(r["decision"] == "run_live" for r in rd["items"].values()) == 2,
+                "a close that starts another item's run invalidates the hold snapshot")
+
+
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
     import types
     L = LE()
@@ -883,6 +933,7 @@ def main():
                   t_a_pending_ring_is_delivered_after_the_run_without_resending_close,
                   t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends,
                   t_live_holds_skip_unused_store_reads,
+                  t_a_beat_shares_store_reads_until_a_close_changes_them,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:
