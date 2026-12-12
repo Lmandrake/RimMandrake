@@ -991,12 +991,21 @@ def t_a_rebuild_arms_the_exception_tap_at_its_load():
     def call(tool, **k):
         calls.append((tool, k.get("action"), k.get("saveName")))
         return {}
-    job = {"rebuild": {"steps": [{"ticks": 5}, {"load": "WALK_EARLY"}]}, "save_as": "R", "repo": HERE, "out": HERE}
-    WS._rebuild(job, call, lambda *a: None, lambda s, why, blind=False: calls.append(("FAIL", why, None)))
-    arm = [i for i, c in enumerate(calls) if c[0] == "jawa/first_exception" and c[1] == "arm"]
-    load = [i for i, c in enumerate(calls) if c[0] == "rimworld/load_game_ready" and c[2] == "WALK_EARLY"]
+    def run_scene(argv, **kwargs):
+        calls.append(("scene", os.path.basename(argv[1]), None))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    with tempfile.TemporaryDirectory() as directory:
+        job = {"rebuild": {"steps": [{"run": "scene.py"}, {"ticks": 5}, {"load": "WALK_EARLY"}]},
+               "save_as": "R", "repo": directory, "out": directory}
+        with patch.object(WS.subprocess, "run", side_effect=run_scene):
+            WS._rebuild(job, call, lambda *a: None, lambda s, why, blind=False: calls.append(("FAIL", why, None)))
+    arm = [i for i, c in enumerate(calls) if c[:2] == ("jawa/first_exception", "arm")]
+    load = [i for i, c in enumerate(calls) if c == ("rimworld/load_game_ready", None, "WALK_EARLY")]
+    scene = [i for i, c in enumerate(calls) if c == ("scene", "scene.py", None)]
     check("a_rebuild_arms_the_exception_tap_at_its_load",
-          len(load) == 1 and arm and arm[-1] < load[0] and not [a for a in arm if a > load[0]], str(calls))
+          len(scene) == len(arm) == len(load) == 1 and scene[0] < arm[0] == load[0] - 1
+          and not any(c[0] == "FAIL" for c in calls), str(calls))
 
 
 def main():
