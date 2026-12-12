@@ -231,6 +231,31 @@ def t_a_failed_landing_is_named():
           "a-failed-landing-is-named: a path outside any clone is named, not landed: %s" % buf.getvalue().strip())
 
 
+def t_a_failed_move_source_lookup_stops_landing():
+    clone = seeded("failed_move_lookup")
+    source = os.path.join(clone, ITEMS_REL, ITEM + ".md")
+    destination = os.path.join(clone, ITEMS_REL, "closed", ITEM + ".md")
+    with open(source, "w") as f:
+        f.write("# prose\n")
+    git(clone, "add", "--", os.path.relpath(source, clone))
+    os.rename(source, destination)
+    calls = []
+
+    def runner(argv, **kw):
+        if "ls-files" in argv:
+            return subprocess.CompletedProcess(argv, 128, "", "fatal: index file corrupt\n")
+        if argv[0] == sys.executable:
+            calls.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+        return subprocess.run(argv, **kw)
+
+    buf = io.StringIO()
+    rc = LL.land("close", ITEM, paths=[source, destination], runner=runner, out=buf)
+    check(rc == LL.LANDING_FAILED and not calls and "index file corrupt" in buf.getvalue()
+          and source in buf.getvalue() and os.path.isfile(destination),
+          "a-failed-move-source-lookup-stops-landing: rc=%d calls=%r output=%r" % (rc, calls, buf.getvalue()))
+
+
 def t_a_write_of_nothing_says_so():
     c = seeded("nothing")
     before = origin_sha(c)
@@ -683,6 +708,7 @@ def main(argv):
         t_records_the_item_prose_a_write_made()
         t_a_plain_write_runs_no_git()
         t_a_failed_landing_is_named()
+        t_a_failed_move_source_lookup_stops_landing()
         t_a_write_of_nothing_says_so()
         t_a_refused_verb_lands_nothing()
         t_a_ledger_write_with_a_local_commit_leaves_its_shard_clean()

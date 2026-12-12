@@ -334,6 +334,31 @@ def t_could_not_look_is_unmeasured_not_level():
           "could-not-look-is-unmeasured-not-level", "%s %s" % (got.get("state"), raised or got.get("why")))
 
 
+def t_a_failed_fetch_after_landing_is_unmeasured():
+    from unittest.mock import patch
+
+    RC, RL = mods()
+    clone, peer, origin = fixture()
+    commit(clone, SHARD, '{"n":"published before fetch failure"}', "ledger: fetch failure")
+    real_git = RC._git
+    fetches = []
+
+    def git_with_failed_second_fetch(clone, *args, **kwargs):
+        if args == ("fetch", "-q", "origin"):
+            fetches.append(args)
+            if len(fetches) == 2:
+                return subprocess.CompletedProcess(args, 1, "", "error: cannot lock ref origin/main")
+        return real_git(clone, *args, **kwargs)
+
+    with patch.object(RC, "_git", git_with_failed_second_fetch):
+        got = RC.level(clone)
+    published = git(origin, "rev-parse", "main")
+    check(len(fetches) == 2 and got["state"] == "UNMEASURED" and not got["fix"]
+          and got["landed"] == [published] and "cannot lock ref" in (got["why"] or "")
+          and "published before fetch failure" in origin_file(origin, SHARD),
+          "could-not-look-is-unmeasured-not-level (fetch after publishing)", repr(got))
+
+
 def t_the_launch_refuses_a_stranded_clone_before_systemd_run():
     RC, RL = mods()
     level = getattr(RC, "level", None)
@@ -529,6 +554,7 @@ def main():
     t_a_twin_only_clone_is_moved_never_read_level_while_ahead()
     t_a_twin_held_by_dirt_is_stranded_with_its_fix()
     t_could_not_look_is_unmeasured_not_level()
+    t_a_failed_fetch_after_landing_is_unmeasured()
     t_the_launch_refuses_a_stranded_clone_before_systemd_run()
     t_the_stop_post_land_lands_a_committed_shard()
     t_a_stranded_launch_raises_one_not_running_alarm()

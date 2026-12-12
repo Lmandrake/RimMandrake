@@ -78,6 +78,8 @@ def repo_paths(paths, runner=subprocess.run):
         r = _git(top, "ls-files", "--error-unmatch", "--", rel, runner=runner)
         if r.returncode == 0:
             keep.append(rel)
+        elif r.returncode != 1:
+            raise ValueError("git ls-files for %s exited %d: %s" % (rel, r.returncode, (r.stderr or "").strip()))
     return top, keep
 
 

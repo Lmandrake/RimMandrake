@@ -286,7 +286,9 @@ def level(clone, land_sh=None):
                 out["landed"].append(m.group(1))
                 done.append(row["sha"])
         if out["landed"]:
-            _git(clone, "fetch", "-q", "origin")
+            f = _git(clone, "fetch", "-q", "origin")
+            if f.returncode:
+                return dict(out, state="UNMEASURED", why="git fetch exit %d: %s" % (f.returncode, f.stderr.strip()))
         # Move the clone whenever all it holds ahead is on origin: a twin that ./publish landed while it left the
         # branch unmoved ("LANDED, CLONE NOT MOVED") is not unlanded, so the clone stayed ahead and read "level"
         # (RIMMANDRAKE_TRACE_DESIGNER_TWIN_COMMIT_LAND_SAID_LEVEL, the Designer clone, 2026-11-21).
