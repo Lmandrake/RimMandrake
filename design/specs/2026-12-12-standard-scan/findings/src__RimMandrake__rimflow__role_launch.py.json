@@ -1,0 +1,143 @@
+{
+ "file": "src/RimMandrake/rimflow/role_launch.py",
+ "at": "2026-12-11T23:03:37-0800",
+ "bytes": 284010,
+ "page": "design/specs/2026-11-19-incident-clerk/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_role_launch.py",
+ "left_out": [],
+ "seconds": 433.6,
+ "state": "SCANNED",
+ "lines_read": 4712,
+ "findings": [
+  {
+   "id": "non-concept-resume-double-counts-tokens",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no boundary page attached for account-limit resume accounting (code contract in role_launch.py:1246, 2454-2468)",
+   "lines": "1246, 1469-1477, 2454-2468, 4022",
+   "why": "session_part at role_launch.py:2459 gates on `run.get('concept') and run.get('resume_of')`, skipping non-concept runs resumed by resume_due (role_launch.py:1469-1477) via `claude -p --resume <session>` (role_launch.py:4022) even though line 2456 documents that a resumed claude result reports the whole session so far; when an Operations or Conductor run uses 200,000 tokens before account_death and its resumed leg spends 50,000 more (250,000 cumulative), run 2 records 250,000 tokens instead of 50,000, double-counting prior spend in spent_today (role_launch.py:894-903) and triggering false overbudget/overspend_day alarms; drop `run.get('concept') and` from line 2459 so all `resume_of` runs subtract prior session spend; COULD NOT LOOK: frequency of non-concept account-limit resumes and total overcounted tokens; static read only; needs dispatcher state/journal audit of resume_due runs",
+   "fix": null
+  },
+  {
+   "id": "codex-judge-look-false-transport-error",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no boundary page attached for stage-5 judge_look Codex close (code contract in role_launch.py:1198-1212, 2688-2706, 2741-2743)",
+   "lines": "1198-1212, 2700-2706, 2741-2743",
+   "why": "When a Codex concept run ends at the stage-5 coverage judge before Codex starts, _supervise_one (role_launch.py:1203-1211) sets `by='judge_look'` and calls close_concept with `res={}`, which falls through to the Codex branch at role_launch.py:2700-2705 where `not res` is True and passes `transport_error='no Codex transport result'` to designer_stage.close_run; this writes a false Codex transport failure for a model that never started (the same false reason selftest_role_launch.py:393-394 cites on Cauldron 2026-12-10 for judge_stop) and can prevent stage_judge_look (role_launch.py:2795-2798) from recognizing a pure no-result rejection; pass `transport_error=None` when `run.get('by') == 'judge_look'`; COULD NOT LOOK: whether designer_stage.judge_look_rejection rejects a rejection carrying an extra transport_error reason; designer_stage.py not attached; needs inspection of designer_stage.py",
+   "fix": null
+  },
+  {
+   "id": "covered-slot-bypasses-switch-held-alarms",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no boundary page attached for alarm switch holds on covered slots (code contract in role_launch.py:1736-1737, 1785-1788, 2010-2015)",
+   "lines": "1736-1737, 1788, 1841, 1875-1876, 2010-2015, 3811",
+   "why": "In decide_roles, `switch_held` is initialized to an empty set at role_launch.py:1736 and only populated inside `if role.get('alarm_runs') and not req:` at role_launch.py:1737-1788, whereas `cv` (role_launch.py:1875-1876) is non-None only when `req` is truthy; when an Operations incident run-now covers a scheduled slot while a ticket-switched alarm is open, line 2013 checks `k not in switch_held` against an empty set, records the switch-held alarm in `rs['slot_alarms']`, and finish_slot_alarms (role_launch.py:3811) marks it in `alarms_seen` so it never triggers an alarm run after the switch lifts; compute alarm_switch_holds over the open alarms at line 2013 whenever `slot_alarms` is built instead of reusing the `not req` variable; COULD NOT LOOK: frequency of slot-covering incident runs overlapping ticket-switched alarms; static read only; needs dispatcher journal audit",
+   "fix": null
+  },
+  {
+   "id": "void-held-spawns-python-every-tick",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "dispatcher.decide() 2-minute tick -> decide_roles -> chain_sweep -> chain_ask -> void_held",
+   "lines": "1671, 2528-2542, 2931-2952, 2984-2995, 3225, 3474",
+   "why": "On every 2-minute tick while a concept is at SYSTEM_FAULT_LIMIT void runs with cause `'the unit ended with no claude result of its own'`, chain_sweep (role_launch.py:3474) calls chain_ask -> void_held (role_launch.py:2987) -> read_void_probe (role_launch.py:2945), starting 1 `python3` subprocess per void-held concept that re-imports role_launch.py (and models.json, designer_stage, coverage_judge) solely to run prelaunch_dry (role_launch.py:2528-2542), a read-only function already defined in this file; while the failed step still returns exit 1, that subprocess repeats every tick all day even when neither stage.json nor coverage_verdict.json changed; dispatch the built-in `prelaunch-dry` probe directly to `prelaunch_dry(os.path.abspath(probe[3]))` in-process (or skip re-running when stage.json and coverage_verdict.json mtimes have not changed since `void_probe_reads[concept]['at']`); COULD NOT LOOK: daily subprocess count, CPU seconds, and memory of prelaunch-dry (single sample 0.34s cited at role_launch.py:2925); static read only; needs dispatcher journal count of void-held ticks and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "chain-sweep-repeats-concept-scans-per-role",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "dispatcher.decide() 2-minute tick -> decide_roles -> level_idle_clone & chain_sweep",
+   "lines": "1666-1673, 3308-3359, 3381, 3415, 3436",
+   "why": "On every 2-minute tick, decide_roles (role_launch.py:1666-1673) runs concepts_behind (role_launch.py:3336-3359) reading and SHA-256 hashing all N `stage.json` files in both the tick clone and role clone (2*N reads per chain_stages role) and then runs stage_concepts() (role_launch.py:3308-3333, taking no clone argument and always reading `DS.concepts_root()`), re-reading and JSON-parsing all N `stage.json` files plus `OWNER.jsonl` for every waiting_owner concept once per chain_stages role; with two runner lanes (Designer and DesignerCodex, named at role_launch.py:3436), the tick clone's N `stage.json` files and the entire `DS.concepts_root()` scan are each executed twice per tick even when level_idle_clone performed no sync; cache the tick-clone `stage.json` hashes and `stage_concepts()` result across chain_stages roles within one decide_roles tick (invalidating the latter only if level_idle_clone returns True); COULD NOT LOOK: current concept count N, active chain_stages role count R, bytes read, and seconds per tick; static read only; needs tick_reads.py and /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "chain-sweep-duplicates-hold-and-pause-reads",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "dispatcher.decide() 2-minute tick -> decide_roles -> chain_sweep -> owner_held & chain_ask",
+   "lines": "1671, 3114, 3122, 3146, 3208-3215, 3223, 3233, 3444, 3474",
+   "why": "For every eligible concept in chain_sweep (role_launch.py:3437-3480, including every chain-capped or void-held concept revisited on every 2-minute tick), line 3444 calls owner_held and line 3474 calls chain_ask which immediately calls owner_held a second time at line 3223, executing 2*M calls to `OH.held(concept)` and 2*M calls to concept-independent `PP.state(now)` (role_launch.py:3146), plus `role_switched_off(name, now)` -> `C.switches(now=now)` (role_launch.py:3233) per capped concept even though it depends only on `(name, now)`; on a tick with M ready or capped concepts, the pause store and owner-hold file are read at least twice per concept and `C.switches` once per capped concept; hoist `PP.state(now)` and `role_switched_off(name, now)` out of the per-concept loop and pass a checked flag or pre-read hold state from chain_sweep into chain_ask so owner_held is not repeated at line 3223; COULD NOT LOOK: seconds, I/O operations, and daily totals for OH.held, PP.state, and C.switches (and whether any caches internally); static read only; needs tick_reads.py and runtime profiling",
+   "fix": null
+  },
+  {
+   "id": "chain-cap-view-discards-cap-reads",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "dispatcher.decide() 2-minute tick -> chain_sweep -> chain_ask, and ops_watch stall reader -> chain_capped",
+   "lines": "3169-3184, 3200-3205, 3229-3230",
+   "why": "chain_cap_view (role_launch.py:3180) calls `chain_cap(cfg, concept, counts.get(key, 0))` (executing `PC.used` and `PC.limit` at role_launch.py:3195) and discards `(n, cap)`, forcing both chain_capped (role_launch.py:3204) and chain_ask (role_launch.py:3230) to call `chain_cap` a second time on the immediately following line; every swept or capped concept on every 2-minute tick and every ops_watch stall check executes 4 control-store reads (`PC.used` x2, `PC.limit` x2) instead of 2; return `(counts, stages, forward, n, cap)` from a shared helper called by chain_cap_view, chain_capped, and chain_ask; COULD NOT LOOK: seconds and store reads per PC.used/PC.limit call and daily concept evaluations; static read only; needs tick_reads.py and runtime timing",
+   "fix": null
+  },
+  {
+   "id": "alarm-runs-loads-routes-when-no-fresh-alarms",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "dispatcher.decide() 2-minute tick -> decide_roles -> alarm_runs (Operations)",
+   "lines": "1737-1790, 2121-2143",
+   "why": "In decide_roles (role_launch.py:1737-1790), on every 2-minute tick for an `alarm_runs` role even when `fresh` is empty (no unseen open alarms), line 1773 unconditionally calls `program_answered(reading_cache['s'])` which loads and JSON-parses `alarm_routes.json` via `IN.load_table()` (role_launch.py:2130) and evaluates every open alarm, while lines 1760 and 1784 run 2 additional `_open_alarms` scans purely to filter an empty `fresh` list; on every quiet tick this reads `alarm_routes.json` from disk and scans `status['alarms']` 4 times instead of 1 for guaranteed-empty `pa` and `holds`; guard `recovering_keys`, `program_answered`, `alarm_items`, and `alarm_switch_holds` behind `if fresh:` while keeping the `program_noted` prune at lines 1781-1783 and clearing `alarm_recover_hold` when `not fresh`; COULD NOT LOOK: bytes of alarm_routes.json, seconds per tick, and daily quiet-tick count; static read only; needs tick_reads.py and runtime timing",
+   "fix": null
+  },
+  {
+   "id": "read-result-stores-unbounded-err-in-state",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.7",
+   "page_entry": "dispatcher.decide() -> supervise_roles -> _supervise_one -> read_result (on no-result failed runs)",
+   "lines": "1343, 1357-1358, 4427, 4431-4441",
+   "why": "read_result (role_launch.py:4436-4438) reads the entire `.err` file (which captures `./sync`, `pre_launch` stdout/stderr, and runner stderr) into `run['err_tail']`, keeping it inside dispatcher `state.json` for 2 days (role_launch.py:1358, reloaded and rewritten every 2-minute tick) and copying it verbatim into `role:<name>:failed` alarm text (role_launch.py:1343, 1355), whereas sync_refusal (role_launch.py:4427) reads only the first non-empty line and auth_failed_back (role_launch.py:1496) ignores text over 400 characters; if a failed run emits large stderr output it bloats state.json and ledger notes; store only the first non-empty line plus a bounded tail of `.err` in `run['err_tail']`; COULD NOT LOOK: actual byte size of *.err files on failed runs; static read only; needs size inspection of dispatcher roles/*.err",
+   "fix": null
+  },
+  {
+   "id": "covered-slot-reads-wrong-mode-model",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no boundary page attached for covered-slot model meter selection (code contract in role_launch.py:1875-1881, 1903-1909)",
+   "lines": "1875-1881, 1903-1909, 3768",
+   "why": "When an incident run-now covers a scheduled slot (`cv is not None`, role_launch.py:1875), decide_roles calls `reading(job_model(cfg, job))` at line 1880-1881 while `job['mode']` is still `'run'`, before line 1906-1907 updates `job['mode']` to the covered slot's mode `cm` (such as `'economy'`); if a role configures `model_by_mode['economy']` differently from `model_by_mode['run']`, ops_reading checks the wrong model's `model_week_left_pct` meter compared to the model launch_role (role_launch.py:3768) launches; resolve the covered slot's `cm`/`cc` before calling `reading(job_model(cfg, job))`; COULD NOT LOOK: whether any role in dispatcher_schedule.json maps economy and run to different models; schedule not attached; needs inspection of dispatcher_schedule.json",
+   "fix": null
+  },
+  {
+   "id": "token-weights-unreferenced-local",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK (module constant TOKEN_WEIGHTS)",
+   "lines": "287-289, 756-778",
+   "why": "TOKEN_WEIGHTS at role_launch.py:288 states it is kept for converting weighted_v1 records in `tokens_v2` and nothing else, yet `tokens_v2` (role_launch.py:756-778) uses `_model_usage_tokens` and `model_weights` and never references TOKEN_WEIGHTS, and no other line in role_launch.py or selftest_role_launch.py uses it; delete TOKEN_WEIGHTS if unused; unproved: needs a repository search for TOKEN_WEIGHTS",
+   "fix": null
+  },
+  {
+   "id": "after-ready-unreachable-return",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "dispatcher.decide() -> decide_roles -> after_ready",
+   "lines": "1598-1619",
+   "why": "In after_ready (role_launch.py:1598-1619), line 1599 returns when `keys` is empty and every branch inside `for key in keys:` (role_launch.py:1602-1618) returns on `keys[0]`, making both subsequent loop iterations and line 1619 (`return '%s has no scheduled slots to follow' % after`) unreachable dead code; replace the loop with `key = keys[0]` and remove line 1619; no runtime impact beyond dead control flow",
+   "fix": null
+  },
+  {
+   "id": "selftest-leaks-temp-dirs",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.8",
+   "page_entry": "manual/CI test runs of src/RimMandrake/rimflow/selftest_role_launch.py",
+   "lines": "143, 194, 220",
+   "why": "In selftest_role_launch.py, test_launch_result (line 143) and test_model_id (line 194, also invoked by test_model_id_without_home at line 220) create 3 `tempfile.mkdtemp` directories per run without deleting them on exit; wrap each in `tempfile.TemporaryDirectory()` or `shutil.rmtree` in `finally`; COULD NOT LOOK: accumulated disk bytes in /tmp from selftest runs; static read only; needs filesystem check of /tmp/selftest_role_launch_*",
+   "fix": null
+  }
+ ]
+}

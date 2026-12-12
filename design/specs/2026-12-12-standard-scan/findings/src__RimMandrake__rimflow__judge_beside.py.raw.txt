@@ -1,0 +1,157 @@
+{"file": "src/RimMandrake/rimflow/judge_beside.py", "lines_read": 5558, "findings": [
+  {
+    "id": "copy-source-text-whole-tar-ram",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.7",
+    "page_entry": "caller: maturation_dispatch.launch_card_look -> run_cycle / live_look -> run_look (L2059) -> build_room (L494) -> copy_source_text (L338-369), and expand_after_lane_one (L550), on every look with a test table",
+    "lines": "178-186, 338-369, 494, 550, 3221-3222, 5540",
+    "why": "copy_source_text (L356-368) runs git archive through _git (subprocess.run capture_output=True, L180), buffering the entire uncompressed src/ tar stream in RAM as raw plus io.BytesIO(raw) and per-member read() bytes while the file itself records a 14,555-file / 307 MB support tree on DirectSun (L3221-3222) and an ENOMEM OSError at 8 s on WreckedMachines (L5540); streaming Popen stdout directly into tarfile.open(fileobj=proc.stdout, mode='r|') and writing members in fixed chunks via shutil.copyfileobj keeps memory bounded to one buffer while preserving all filtering and exit checks; COULD NOT LOOK: peak RSS bytes, MemoryMax headroom, and daily memory-pressure count; static read-only review with no execution; measure peak RSS with /usr/bin/time -v and tracemalloc on DirectSun and WreckedMachines",
+    "fix": null
+  },
+  {
+    "id": "read-lane-one-ignores-remote",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: look_route L3785-3789 and look L3847-3850, L3928-3929)",
+    "lines": "3785-3789, 3842-3850, 3887-3888, 3928-3929, 3967-3990",
+    "why": "look() routes blind_round cycle looks off an overloaded host via remote = _remote_machine(routed) (L3847) and passes remote=remote to lane 2 (L3929) in a room under _room_parent(mod, kind) (L3939), yet read_lane_one (L3888, L3967-3990) neither accepts nor forwards remote=remote to _judge_process (L3990) and creates its temporary room in look_store() (L3884, L3976) rather than look_rooms() (L3219-3227, L3724); concretely, a blind cycle look routed to a peer machine runs lane 1 locally on the closed/overloaded host and builds its room on the Windows mount when look_store() is under /mnt; pass remote=remote and _room_parent(mod, kind) into read_lane_one and forward remote=remote to _judge_process on L3990; COULD NOT LOOK: wall seconds and local host load impact per remotely routed blind cycle; static read-only review with no execution; measure remote-routed blind cycle runs on Archmagi/SteveDesktop",
+    "fix": null
+  },
+  {
+    "id": "check-batch-skips-stop2-state",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: run_judge_loop L2736-2744, Stop 2 / CHECK_REPAIRS_BEFORE_STOP / Stop 3)",
+    "lines": "2990-3024, 3079-3089, 3122-3135",
+    "why": "In run_judge_loop, mod_batch records each repaired fault key in repaired_keys, increments check_repairs, and appends to refusal_history (L3079-3089), whereas check_batch for flawed/unattainable criterion refusals (L3122-3135) updates none of those three structures after verify_check_repair succeeds; concretely, if look_fn returns verdict REFUSE with criterion_verdict 'flawed' and the same fault key ('B1', 'case1', 'wrong value') on round 1 and again after check_repair_fn commits on round 2, L3001 sees an empty repaired_keys set so Stop 2 never fires and the loop repeats check_repair_fn and look_fn until a spend cap stops it; record repaired_keys, check_repairs, and refusal_history for each entry in check_batch right after verify_check_repair(rep) on L3133; COULD NOT LOOK: weighted tokens spent on repeated check_batch loops; static read-only review with no execution; measure run-record weighted_v2 tokens on flawed-criterion loops",
+    "fix": null
+  },
+  {
+    "id": "dry-room-wrong-scope-and-double-build",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: main L5512-5530, dry_room_faults L5375-5426, look L3851-3876)",
+    "lines": "3851-3876, 5375-5426, 5512-5530",
+    "why": "main() runs dry_room_or_refuse(root, a.mod, a.kind, commit) on every look (L5513) via dry_room_faults -> _look_owed(..., current_build=None) (L5383) and builds and deletes a throwaway room (L5422-5425) before run_cycle/live_look/look immediately recomputes _look_owed, _bar_words, and build_room (and look() L3851 also runs bar-level look_inputs before overwriting scope and bars for repaired_check at L3867-3875); concretely, a repaired_check look (which judges check IDs, never bar IDs) or a live_game look with --scene S1 is refused at L5513 if any unrelated or already-passed-on-current_build bar in test_table.json has a missing reads/source path, while every valid look pays twice for scope resolution and room creation; scope dry_room_faults to repaired_look_rows for repaired_check and to the selected scene for live_game, skip bar-level look_inputs for repaired_check at L3851, and avoid building a discarded room when the same process is about to build the real room; COULD NOT LOOK: wall seconds and daily count of duplicate dry-room builds; static read-only review with no execution; measure dry_room_or_refuse vs look build_room timing with /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "live-look-omits-finalize-spend",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: _write_unit_spend L4252-4271, card_launch_runner L4333-4439, run_cycle L4848)",
+    "lines": "4252-4271, 4333-4338, 4439, 4848, 5321-5349",
+    "why": "card_launch_runner writes complete=False to <unit>.spend.json on every process step (L4395, L4406, L4414, L4419, L4430) and expects callers to call bounded.finalize_spend() on exit (as run_cycle does at L4848) so maturation_dispatch.gather reads a finished record, but live_look (L5323-5349) never calls bounded.finalize_spend(); concretely, every live_game look launched under an rm-card-look-* unit exits with complete=False (or no .spend.json file if zero model processes ran); call bounded.finalize_spend() in a finally block inside live_look after creating bounded; COULD NOT LOOK: number of live_game units affected per day; static read-only review with no execution; inspect look_store()/*.spend.json records for live_game units",
+    "fix": null
+  },
+  {
+    "id": "polish-verdict-rejected-in-picture-and-complete",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: card_looks_complete L626-676 and picture_look_valid L613-623)",
+    "lines": "613-623, 626-676, 1445-1453",
+    "why": "card_looks_complete accepts sealed verdicts with vword in ('PASS', 'POLISH') (L640) as documented at L628, but for PICTURE_KINDS ('live_game', 'art') it delegates to picture_look_valid (L664) which rejects any verdict with verdict != 'PASS' (L616), and for any kind L647 only falls back to v.get('scope') when vword == 'PASS' even though _validate_non_refusal_verdict (L1445-1453) allows a POLISH verdict with no passed list; concretely, a valid sealed live_game or art POLISH verdict on current_build (or a non-picture POLISH verdict omitting passed) causes card_looks_complete to return (False, owed_items) instead of (True, []); accept normalize_verdict_word(verdict.get('verdict')) in ('PASS', 'POLISH') in picture_look_valid (L616) and fall back to scope for vword in ('PASS', 'POLISH') on L647; no runtime unknowns affect this logic bug",
+    "fix": null
+  },
+  {
+    "id": "cycle-inputs-current-misses-polish-and-later-stage",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: run_look L2288-2299 and cycle_inputs_current L4222-4242)",
+    "lines": "2288-2299, 3315-3318, 4222-4242",
+    "why": "run_look closes and records a blind cycle with cycle_evidence and SUMMARY.md ('Judged commit: <commit>') on LATER STAGE (L2288-2295) as well as PASS and POLISH (L2296-2299), yet cycle_inputs_current (L4238) filters strictly on rec.get('verdict') == 'PASS' and _prior_look_passes (L3317) filters exclude_cycle_pass_at strictly on 'PASS'; concretely, any blind cycle closed by a sealed POLISH or LATER STAGE look at commit == head makes cycle_inputs_current return False even with zero changed files; match normalize_verdict_word(rec.get('verdict')) in ('PASS', 'POLISH', 'LATER STAGE') on L4238 and in ('PASS', 'POLISH') on L3317; no runtime unknowns affect this logic bug",
+    "fix": null
+  },
+  {
+    "id": "duplicate-read-path-cleaner",
+    "class": "problem",
+    "reason": "duplicate-decider",
+    "criterion": "3.3",
+    "page_entry": "caller: build_room (L445), expand_after_lane_one (L531), _item_touched_since (L3425), run_card_remediation.files_for (L4552), and dry_room_faults (L5409) on every look and dry-room check",
+    "lines": "315-325, 445-456, 3425, 4550-4552, 5367-5372, 5408-5414",
+    "why": "_scope_read_paths (L315-325) parses test_table reads/file with p.split('::', 1)[0].strip().lstrip('./') (and no '::' split on file at L324), whereas _read_path (L5367-5372, called by dry_room_faults L5409-5411) uses rerun_relation._clean to strip '::' suffixes and bracketed prose and drops 'none', globs, and parenthesized notes; concretely, on reads=['src/RimMandrake/Foo/Bar.py (note)'] or file='src/RimMandrake/Foo/test.py::case', dry_room_faults passes while _scope_read_paths emits the uncleaned string so build_room (L448) silently skips copying the file and FileHold via files_for (L4552) holds the wrong path, and on reads=['none'] _scope_read_paths passes 'none' to git_ls_tree and RC.git_touched; make _scope_read_paths normalize every reads and file entry through _read_path and omit empty results; COULD NOT LOOK: count of current test_table entries with prose or '::' in file across mods; static read-only review of one file; grep design/concepts/*/version/test_table.json",
+    "fix": null
+  },
+  {
+    "id": "build-room-per-file-git-show",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "caller: maturation_dispatch tick via dry_room_faults (L5422, comments L5417/L5421) and run_cycle / live_look -> run_look (L2059) -> build_room (L395-497), plus expand_after_lane_one (L513) and repair_room (L1838)",
+    "lines": "213-216, 380-392, 420-486, 513-551, 1838-1871",
+    "why": "build_room spawns one git show subprocess per file for every entry in mod_entries (L432-435 -> L389 -> L210), one git ls-tree per path plus one git show per file in _scope_read_paths (L445-456, without skipping files already copied), two git subprocesses per file for lane1 kernels/settings (L421-425) and extra_allowed (L459-465), a second git show for reference (L473 and L476), and an O(N^2) linear _check_not_link_in_tree scan (L383 -> L213-216) after mode was already checked at L433/L453 (with the same pattern in expand_after_lane_one L520-548 and repair_room L1857-1869); on a mod with N source files and M scope-read files across K paths, this spawns at least N + K + M git subprocesses (plus N^2 + M^2 mode checks) even though copy_source_text (L356) shows one git archive extracts a whole file set in a single process; validate modes once using a set of copied paths and extract all commit files via one streaming git archive (or git cat-file --batch) call, reusing reference bytes instead of calling git_show_bytes twice; COULD NOT LOOK: wall seconds, CPU time, and daily totals for per-file git show in build_room; static read-only review with no execution; measure build_room elapsed/CPU time and subprocess count with /usr/bin/time -v on active mods",
+    "fix": null
+  },
+  {
+    "id": "uncached-per-bar-json-git-show",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "caller: maturation_dispatch tick via dry_room_faults (L5383, L5422), maturation.py via prior_blind_passed_bars (L3452), and run_card_remediation / run_judge_loop via _look_owed (L3565), touched (L4745), and files_for (L4550)",
+    "lines": "3361-3406, 3468-3477, 3531-3556, 3583-3587, 4550-4552, 4745-4767",
+    "why": "Every bar in a mod shares the same 1-2 source JSON files (record.json, tree.json, comment L3374) and version/test_table.json, yet _bar_words (L3549-3555) runs _commit_json (git show + full json.loads) once per bar per source, _bar_own_text_touched (L3382-3405, called per bar from _look_owed L3584, prior_blind_passed_bars L3476, and _prior_later_stage_bars L3538) runs 2*(S+1) git show + json.loads calls per bar including re-fetching commit's already-loaded test_table.json, and run_card_remediation.files_for (L4550-4552) plus touched() (L4749, which calls look_inputs only to discard tt and bars) re-fetches and re-parses test_table.json per bar; for 72 bars (comment L567) sharing 2 source files and 1 prior commit, _bar_own_text_touched spawns 432 git show subprocesses and parses instead of 6 (and _bar_words spawns 144 instead of 2); memoize (commit_sha, rel) -> parsed JSON across each bar loop, pass already-parsed tt at commit into _bar_own_text_touched and files_for, and call _look_owed instead of look_inputs in touched(); COULD NOT LOOK: wall seconds, CPU time, and daily totals for repeated git show and JSON parses; static read-only review with no execution; profile dry_room_faults and _look_owed with /usr/bin/time -v and cProfile on ExplosiveKnockback/DirectSun",
+    "fix": null
+  },
+  {
+    "id": "live-look-duplicate-identity-and-state-reads",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.4",
+    "page_entry": "caller: live_look -> run_card_remediation -> run_judge_loop -> inspect (L5327) -> look -> run_look (L2014, L2057) on every live_game look and validation round",
+    "lines": "1643-1663, 2014-2018, 5039-5040, 5165-5167, 5333-5337",
+    "why": "Before the judge even launches in a single live_game look (with the driver lock held continuously and no writes between calls), live.identity() (which runs jawa/running_mods over the WSL-to-Windows relay, GI.procs, LB.loaded, git ls-tree, and SHA-1/SHA-256 hashing of every shippable deployed file on disk) executes 3 times back-to-back at live_look.inspect (L5333), run_look check_loaded_build -> bridge.loaded_build() (L2014 -> L5040, comparing identity() against itself), and gather_live_evidence -> scene_fingerprint() (L1643 -> L5166), and scene_fingerprint() also reads 'map' and every capture rect's list_things right before gather_live_evidence (L1659-1663) re-reads them over the bridge on the same paused tick; this performs 2 redundant full-payload disk hash passes, 2 redundant jawa/running_mods RPCs, and 1 + len(rect_state_reads) duplicate jawa/map_info and jawa/list_things RPCs per live look; reuse the pre-judge identity() result across inspect/loaded_build/fp_start (re-reading only at post-judge fp_end or after commit/contract changes) and build fp_start from the paused-tick state_reads taken once in gather_live_evidence; COULD NOT LOOK: bridge RPC wall seconds, deployed disk bytes hashed, and daily live_game look count; static read-only review with no execution; time inspect and gather_live_evidence on ArchBig/SteveDesktop",
+    "fix": null
+  },
+  {
+    "id": "eager-unused-git-touched-in-item-touched",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.6",
+    "page_entry": "caller: overmeasure._look_relate (docstring L3411), maturation_dispatch tick via dry_room_faults -> _look_owed (L3584), maturation.py via prior_blind_passed_bars (L3476), and run_card_remediation loops",
+    "lines": "3424-3449",
+    "why": "_item_touched_since unconditionally executes coarse = RC.git_touched(root, paths)(p_sha, commit) on L3439 before checking if not ts (L3440) and running RR.relate(...) (L3443), even though for every bar with tests (ts non-empty) coarse is only returned inside except Exception (L3445) and discarded on every normal call; concretely, every normal bar checked by _look_owed, prior_blind_passed_bars, _prior_later_stage_bars, or overmeasure._look_relate spawns 1 wasted git diff subprocess whose output is thrown away; compute RC.git_touched(root, paths)(p_sha, commit) lazily inside if not ts and the except Exception branch; COULD NOT LOOK: CPU/wall seconds and daily invocations of _item_touched_since; static read-only review with no execution; measure _item_touched_since with /usr/bin/time -v and git subprocess counts during _look_owed and overmeasure",
+    "fix": null
+  },
+  {
+    "id": "verdicts-jsonl-unbounded-growth",
+    "class": "problem",
+    "reason": "unbounded-growth",
+    "criterion": "3.8",
+    "page_entry": "caller: seal_verdict (L1708) and record_event (L4518) append on every look/loop; read_sealed_verdicts (L1728) and _prior_look_passes (L3293-3310) read whole on every _look_owed, dry_room_faults, has_sealed_look (fresh_reader.py/fast_add.py), and run_card_remediation",
+    "lines": "1706-1750, 1761, 3293-3310, 4516-4519",
+    "why": "seal_verdict (L1708) and run_card_remediation.record_event (L4518) append full verdict and loop records to design/concepts/<Mod>/version/judge_looks/verdicts.jsonl on every look while read_sealed_verdicts (L1728-1750) reads and JSON-parses the entire file (and all mods when mod=None in has_sealed_look L1761) and _prior_look_passes (L3293-3310) additionally reads every archived version/previous/<v>/judge_looks/verdicts.jsonl whole with SHA-256 valid_seal re-hashing on every record and no index or trim; concretely, each new look and version rollover grows the bytes parsed and re-hashed on every subsequent look, dry-room check, and fresh_reader/fast_add lookup; maintain or cache a compact latest-verdict-per-key/commit index (or read backward for newest-match callers like has_sealed_look and cycle_inputs_current without scanning every mod/version) while keeping the append-only verdicts.jsonl audit log intact; COULD NOT LOOK: current byte sizes of verdicts.jsonl across version and version/previous/<v>, bytes added per day, and read/hash seconds; static read-only review with no execution; measure verdicts.jsonl sizes and daily growth across design/concepts/*",
+    "fix": null
+  },
+  {
+    "id": "filehold-nested-scan-and-stale-locks",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "caller: builder ./publish via FileHold.publication (L2496) and run_judge_loop / run_card_remediation.repair_check via FileHold.hold (L2513, L3057, L4735)",
+    "lines": "2534-2572",
+    "why": "FileHold.check_builder_publish (L2561-2572) calls self.held_by(p) inside a loop over paths, and held_by (L2555) calls self.active() which runs os.scandir(self.store) and opens, non-blocking flocks, and json.loads every .held file on disk (L2540-2551), while never unlinking stale .held files whose non-blocking flock succeeds after a fixer crash; concretely, checking P paths against H .held files performs P * H open/flock/json.load cycles instead of H, and crashed fixers permanently increase H on disk; collect list(self.active()) once at the start of check_builder_publish (and unlink unlocked stale .held files under the .lock fence in active()); COULD NOT LOOK: current .held file count in look_store()/file_holds, daily crash rate, and syscall time; static read-only review with no execution; inspect file_holds directory count and time check_builder_publish during ./publish",
+    "fix": null
+  },
+  {
+    "id": "room-repair-drops-eye-checks",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "no page attached for judge_beside.py (code contract: run_look L2072-2075, L2192-2194, and JUDGE_INSTRUCTIONS L3195)",
+    "lines": "2072-2075, 2129-2133, 2192-2194",
+    "why": "run_look attaches packet['eye_checks'] = eye_context(...) for live_game, art, and walk_brief on the initial build (L2073-2075), but when Check 4 room repair rebuilds packet via build_packet (L2192) it omits packet['eye_checks'] (and _prepare_and_check on L2130 redundantly re-calls eye_context from disk on every check/re-ask/repair instead of reusing packet's snapshot); concretely, after a room repair on a live_game, art, or walk_brief look, the retried judge receives no eye_checks in its packet and cannot issue a valid TO HIS EYE verdict; compute eye_checks once before the room-repair loop, attach it to packet on both initial build and room-repair rebuild (followed by bound_packet), and pass that snapshot into _prepare_and_check; COULD NOT LOOK: disk/CPU time saved by avoiding repeated eye_context calls; static read-only review with no execution; measure eye_context timing on a live_game look with room repair",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261211T225605-bench-code_review-gemini · gemini-4-neon-high · 451.9s · 252056 tokens (59182 thinking) · gemini 5h 88.0% left]

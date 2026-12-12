@@ -1,0 +1,47 @@
+{
+ "file": "src/RimMandrake/rimflow/fresh_reader.py",
+ "at": "2026-12-11T23:45:58-0800",
+ "bytes": 25164,
+ "page": "design/specs/2026-11-26-fresh-reader-ticket/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_fresh_reader.py",
+ "left_out": [],
+ "reader": "codex",
+ "seconds": 121.0,
+ "not_scanned_by": [
+  "Gemini not asked: the run was started with --codex"
+ ],
+ "state": "SCANNED",
+ "lines_read": 529,
+ "findings": [
+  {
+   "id": "historic-check-test-depends-on-live-records",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "existing-reader-checks-still-work: \"The historic effect command accepts the commit and paths, and the lane can still parse the maker, commit and paths from the historic title.\"",
+   "lines": "235-262, 516-517",
+   "why": "src/RimMandrake/rimflow/selftest_fresh_reader.py:55-65 requires the patched holds function to be called, but fresh_reader.py:252-254 correctly skips it when the fixture path already has a sealed read of its current landed content, making the test fail on that ordinary repository state; isolate current_completed in this command-routing test; the actual repository records and test results were not observed.",
+   "fix": null
+  },
+  {
+   "id": "mixed-review-records-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "the-check-holds-on-a-review-record: \"holds exits 0 when each file has a review record: READ-CLEAN on its present bytes, or FLAGGED (by the reader that fixed, on its present bytes; or before a later fix changed it, since nobody reviews a FLAGGED file again and its weekly examination reads it), 1 when one lacks it, 2 when the record could not be read.\"",
+   "lines": "148-185",
+   "why": "All direct holds cases in src/RimMandrake/rimflow/selftest_fresh_reader.py:107-142 supply one path, so a broken implementation returning immediately after the first clean record would escape those assertions while incorrectly accepting a clean path followed by a dirty path; add mixed-path cases covering dirty and unreadable records in both orders; no tests were run.",
+   "fix": null
+  },
+  {
+   "id": "earlier-findings-prohibition-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "the-lane-offers-the-reader-ticket: \"The lane decides launch on a reader ticket whose check fails, and its Work brief carries the reader part: each file with its boundary page and tests, You are not <maker>, and Do NOT read the diff and the earlier findings.\"",
+   "lines": "88-93",
+   "why": "Removing the prohibition on reading earlier findings from fresh_reader.py:92-93 while retaining the diff prohibition would satisfy the supplied brief assertions in src/RimMandrake/rimflow/selftest_fresh_reader.py:85-93, leaving the promised blind-reading instruction untested; add an assertion that detects removal of that prohibition; no tests were run.",
+   "fix": null
+  }
+ ]
+}

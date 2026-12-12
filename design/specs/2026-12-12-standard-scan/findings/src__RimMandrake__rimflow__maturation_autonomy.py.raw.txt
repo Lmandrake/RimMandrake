@@ -1,0 +1,157 @@
+{"file": "src/RimMandrake/rimflow/maturation_autonomy.py", "lines_read": 3592, "findings": [
+  {
+    "id": "whole-job-ignores-wait-refusal",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "WAIT_REFUSAL and wait_refusal (lines 79-113): \"a refusal whose cause ends by itself ... is no system fault and spends no try: the tick waits and launches the same thing again\"",
+    "lines": "3402-3418",
+    "why": "_execute_whole_one at src/RimMandrake/rimflow/maturation_autonomy.py:3402-3418 never calls wait_refusal(full) (unlike _execute_one at lines 3504-3526); when a Codex or Gemini whole-job steward or fixer send is refused by a self-ending wait such as \"OFF (<scope>, act ct_N at ...)\" (cited at lines 87-94), \"REFUSED ... by control:\", \"POOL REFUSED\", or name_refusal, it spends a try, omits entry[\"wait\"] = True, sets decision=\"launch_failed\" and row[\"provider_stop\"], and causes _gate/_retriable (lines 2516-2521) on the next tick to pause the mod as steward_spent/fixer_spent even after the hold clears; check wait = wait_refusal(full) before line 3402, preserve prior tries, set entry[\"wait\"] = True, and set decision=\"launch_wait\" without provider_stop; COULD NOT LOOK: count of affected whole-job refusals in production; static review without tick logs; inspect ticks.jsonl for whole-job launch_failed rows matching WAIT_REFUSAL",
+    "fix": null
+  },
+  {
+    "id": "card-write-failure-skips-rollback",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "_move_and_land (lines 652-653): \"an unlanded move is no move: every changed file is put back byte for byte and every new one removed\"",
+    "lines": "2397-2406, 695-698, 724-725",
+    "why": "In card_and_land.move() at src/RimMandrake/rimflow/maturation_autonomy.py:2397-2406, after advance succeeds and writes the new stage to stage_record.json (and walk_brief at line 2394 for pre_human -> his_walk), a falsy completion c from RC.write_card returns {\"ok\": False, ...} instead of raising, causing _move_and_land lines 695-698 to call _left_stage, see stage_record.json now at to != stage, and raise MovedMeanwhile, which lines 724-725 re-raise past the rollback block (lines 726-741); this leaves the unlanded stage move, journal/ledger writes, and created walk brief dirty on disk while execute() line 3296 misclassifies the failure as decision=\"settling\"; raise RuntimeError(\"the completion was not written: %s\" % state) when to succeeded and not c (matching program_exit_and_land lines 2250-2255); COULD NOT LOOK: conditions under which report_cards.write_card returns falsy after M.advance; report_cards.py not attached; inspect report_cards.write_card",
+    "fix": null
+  },
+  {
+    "id": "releasable-blocks-clear-on-item-none",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "releasable (lines 131-133) and resolve (lines 1246-1247): \"`clear` may release book entry x: it never launched, or it ended outside the open road back\" / \"`maturation_dispatch.py clear MOD --why ...` un-pauses it\"",
+    "lines": "131-143",
+    "why": "Ten pipeline acts in execute() at src/RimMandrake/rimflow/maturation_autonomy.py:3204-3291 (autounblock, autogameonly, autovisit, autodeploy, autoexit, autopreflight, autotableflags, autocard, autorelease, autorepin) record \"item\": None in st[\"mods\"][mod][\"steward\"], and when no road back is open (s.get(\"road_back\") is None so rb.get(\"caused_by\") is None), releasable() line 142 matches v.get(\"item\") == rb.get(\"caused_by\") as None == None; for a landed-but-unmoved act (failed is None, so line 136 is False), opener binds to that act key and line 143 returns False, preventing `maturation_dispatch.py clear MOD` from releasing the entry and un-pausing the mod as promised at lines 1246-1247; guard line 142 with cb = rb.get(\"caused_by\") and search book only when cb is truthy; COULD NOT LOOK: whether maturation_dispatch.py clear has any fallback bypassing releasable(); maturation_dispatch.py not attached; inspect clear() in maturation_dispatch.py",
+    "fix": null
+  },
+  {
+    "id": "wait-refusal-steals-first-try",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "WAIT_REFUSAL and _execute_one (lines 80, 3505): \"spends no try: the tick waits and launches the same thing again\" / \"a wait spends no try: the entry keeps the tries before it\"",
+    "lines": "2507, 2602, 2616",
+    "why": "When a fresh steward or fixer key hits a wait refusal on tick 1, _execute_one (src/RimMandrake/rimflow/maturation_autonomy.py:3505-3507) stores tries=0 with wait=True, but on tick 2 _gate line 2602 evaluates tries = int(x.get(\"tries\") or 1) and passes tries=1 in row[\"retry_of\"] (line 2616), while tries_left line 2507 also evaluates int(tries or 1); as a result a single wait refusal inflates tries from 0 to 1, causing the very first subsequent transient fault to count as try 2 of 3 (exhausting launch_tries one retry early) and making tries_left(cfg, mod, 0) return False whenever launch_tries is limited to 1; replace `or 1` at lines 2507 and 2602 with explicit `is not None` checks so 0 stays 0; COULD NOT LOOK: frequency of launch_wait followed by transient faults on the same key; static review without tick logs; inspect ticks.jsonl",
+    "fix": null
+  },
+  {
+    "id": "acts-retry-duplicate-decider",
+    "class": "problem",
+    "reason": "duplicate-decider",
+    "criterion": "3.3",
+    "page_entry": "maturation_dispatch.tick -> resolve() ACTS gate (line 1223) vs _retriable() (lines 2511-2521)",
+    "lines": "1223, 2511-2521",
+    "why": "resolve() line 1223 re-implements retry eligibility for ACTS inline (checking only failed, transient, and tries_left) instead of calling _retriable(x, cfg, row[\"mod\"]) (lines 2511-2521), even though execute() lines 3298-3306 store \"code\": cfg[\"_code\"] on act exceptions specifically to retry once pipeline code changes; on an act entry with non-transient failed text, unit=None, tries=1, and code != cfg[\"_code\"] (or wait=True), _retriable returns True while line 1223 returns False and keeps the mod paused at launch_failed; clear x[\"unit\"] = None in _preflight_unit_holds line 2182 when marking a failed unit for retry and have line 1223 call _retriable(x, cfg, row[\"mod\"]); COULD NOT LOOK: count of act launch_failed pauses left unretried after code updates; static review without tick logs; inspect ticks.jsonl",
+    "fix": null
+  },
+  {
+    "id": "designer-unit-systemctl-per-unit-and-mod",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.4",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _route -> _designer_lane (line 2469) -> designer_unit",
+    "lines": "274-303, 1204, 2469",
+    "why": "designer_unit() at src/RimMandrake/rimflow/maturation_autonomy.py:283-302 spawns a separate `systemctl --user is-active <unit>.service <unit>.scope` subprocess for each distinct Designer/DesignerCodex unit in the last 600 journal lines, continues querying historical units even after `other` is set (lines 301-302), and is invoked once per Designer-lane mod in resolve() (including before RL.never_opened at line 2484, so every never-opened stage-0 concept scans all U distinct units in the 600-line tail, causing up to M*U subprocess starts per tick in wall waiting time and CPU); build one lazy per-tick Designer-unit map in resolve() using a single batched `systemctl --user is-active` (or `list-units --state=active`) subprocess shared across all mods; COULD NOT LOOK: wall seconds, CPU time, unit count U, mod count M, and daily totals; static review without live Dispatcher journal or tick cadence; measure subprocess count and /usr/bin/time -v on a real tick",
+    "fix": null
+  },
+  {
+    "id": "ticket-runs-rescans-stores-in-loop",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _stop_tickets (line 1335) and _book_live_runs (line 1598)",
+    "lines": "804-824, 1335-1336, 1598-1601",
+    "why": "ticket_runs(item) at src/RimMandrake/rimflow/maturation_autonomy.py:812-823 calls DH.all_records() and WB.all_bundles() and scans both collections on every call, while _stop_tickets (line 1336) and _book_live_runs (line 1601, called via _road_back inside resolve()'s per-mod loop) call ticket_runs once per open ticket, executing sum(K_i) full scans of both stores per tick across all mods with open road-back or stop tickets (affecting I/O, CPU, and allocations); construct one lazy per-tick runs_of lookup in resolve() before line 1138 that loads DH.all_records() and WB.all_bundles() once and indexes them by item id; COULD NOT LOOK: seconds, bytes, daily totals, and whether DH.all_records/WB.all_bundles cache in-process; detached_helper.py, work_bundle.py, and live stores not attached; inspect both functions and measure with tick_reads.py and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "designer-unit-reads-whole-journal",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.7",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _route -> _designer_lane (line 2469) -> designer_unit",
+    "lines": "279, 1204, 2469",
+    "why": "designer_unit() at src/RimMandrake/rimflow/maturation_autonomy.py:279 calls `read_file(..., lambda stream: stream.readlines()[-tail:])`, loading the entire append-only Dispatcher journal.jsonl into a Python list in memory just to slice the last 600 lines and repeating that whole-file read M times per tick (once per Designer-lane mod in resolve(), affecting memory, disk I/O, and CPU as journal.jsonl grows); read only the tail bytes from EOF in chunks (or stream with collections.deque(stream, maxlen=tail)) once per tick in resolve() and share the result across mods; COULD NOT LOOK: journal.jsonl bytes, peak memory bytes, seconds, and daily growth; static review without live Dispatcher state; measure journal.jsonl size, tracemalloc, and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "resolve-reads-designer-state-twice",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _route (line 1975)",
+    "lines": "250-266, 1158, 1204, 1975",
+    "why": "For every mod reaching _route (all non-live/settling/held/WAIT/LAUNCH/passed/his_walk mods), resolve() calls dstate(mod) at src/RimMandrake/rimflow/maturation_autonomy.py:1158 and then passes dstate into _route (line 1204), which calls dstate(mod) a second time at line 1975 with zero writes in between, doubling disk reads and JSON parses of stage.json and record.json plus run_void.sync_stage(st) (2 calls per mod per tick instead of 1, affecting I/O, CPU, and memory); pass the already-loaded dst from line 1158 into _route using a sentinel default so standalone callers still fall back to dstate(mod); COULD NOT LOOK: stage.json/record.json bytes, seconds, and daily totals; static review without live concepts directory or tick cadence; measure with tick_reads.py and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "dispatcher-state-reread-per-mod-and-hook",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _route -> _designer_lane (lines 2470, 2491)",
+    "lines": "312-313, 334-337, 1205-1206, 2470, 2491",
+    "why": "For each Designer-lane mod with no live Designer unit, _designer_lane calls designer_chain(mod, now) (line 2470), which opens and parses Dispatcher state.json (lines 334-335) and calls D.load_schedule() (line 337), and then calls designer_hold(mod) (line 2491), which opens and parses the same state.json again (lines 312-313), with no per-tick caching across the M Designer-lane mods in resolve() (2*M parses of state.json and M schedule loads per tick instead of 1 each, affecting I/O and CPU); load state.json and D.load_schedule() lazily once per resolve() tick and share them across designer_chain and designer_hold; COULD NOT LOOK: state.json/schedule bytes, seconds, and daily totals; static review without live Dispatcher state or tick cadence; measure with tick_reads.py and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "steward-brief-irrelevant-visit-rules",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.5",
+    "page_entry": "maturation_dispatch.tick -> execute() -> _execute_one/_execute_whole_one (lines 3352, 3468) -> steward_brief()",
+    "lines": "2747-2810, 2831-2965",
+    "why": "steward_brief() at src/RimMandrake/rimflow/maturation_autonomy.py:2831-2965 unconditionally includes all 64 lines of STEWARD_RULES (including lines 2775-2790 on visit/cycle fix_reviews.jsonl fresh reading and lines 2795-2805 on judging blind cycles/visits and tests_edited.json), M.WRONG_CHECK_RULE, M.LK.STEWARD_RULE, M.FIX_IN_SITTING_RULE (line 2962), and M.next_step(root, mod) (line 2833) in every steward launch, injecting irrelevant and contradictory visit-judging/code-fixing rules into live_plan, exam_retake, preflight_table, builder_stalled, and chain model contexts; split STEWARD_RULES into core rules vs visit/cycle rules and include the visit/cycle block and M.next_step only for stage/visit/cycle steward kinds; COULD NOT LOOK: exact payload bytes, prompt tokens, and daily weighted_v2 token totals; maturation.py constants and run records not attached; measure assembled brief bytes and run weighted_v2 tokens by steward_kind",
+    "fix": null
+  },
+  {
+    "id": "upstream-wait-called-twice",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.tick -> resolve() loop over rows (line 1138) -> _route -> _designer_lane (lines 2434, 2436)",
+    "lines": "864-878, 2434-2436",
+    "why": "_designer_lane at src/RimMandrake/rimflow/maturation_autonomy.py:2434-2436 calls upstream_wait(root, mod) in the elif condition and immediately calls upstream_wait(root, mod) a second time on line 2436, reading and JSON-parsing both VERSION.json and the upstream mod's stage_record.json twice (4 file reads instead of 2) on every tick while a mod waits on an upstream mod (affecting I/O and CPU); bind uw = root and upstream_wait(root, mod) once before the branch and unpack uw; COULD NOT LOOK: seconds, file bytes, and daily totals; static review without live concepts dir or tick cadence; measure with tick_reads.py and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "whole-job-missing-provider-drops-filed-item",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.1",
+    "page_entry": "execute() (lines 3182-3183) and _execute_whole_one() (lines 3331-3351, 3395-3401)",
+    "lines": "3338-3351, 3395-3401",
+    "why": "When _execute_whole_one at src/RimMandrake/rimflow/maturation_autonomy.py:3338-3351 files a new steward ledger item (filed=True) and MD.send_mod_build then returns a missing-provider refusal (line 3395), lines 3395-3401 return without saving book[key] or adding item to known, losing the filed item id so a later retry files a duplicate steward item; record book[key] with item, filed=True, unit=None, wait=True (preserving prior tries) when filed is True before returning; COULD NOT LOOK: whether check_provider_hosts (line 2633) and send_mod_build can disagree in ordinary operation without a concurrent provider drop; maturation_dispatch.py not attached; inspect check_provider_hosts vs _is_missing_provider",
+    "fix": null
+  },
+  {
+    "id": "widen-owner-hold-key-mismatch",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.1",
+    "page_entry": "widen() (lines 224-233): \"the control store cannot be read: seed nothing ... the owner holds it (mod_owner_hold.py): not seeded\"",
+    "lines": "224-233",
+    "why": "widen() at src/RimMandrake/rimflow/maturation_autonomy.py:228 builds the OH.Unreadable fallback dict keyed by OH.key(m) (`held = {OH.key(m): None ...}`), but line 232 checks `if m in held:` without OH.key(m); if OH.key(m) normalizes mod names (e.g. lowercasing or prefixing so OH.key(\"Pyrelands\") != \"Pyrelands\"), line 232 fails to skip owner-held mods both under OH.load() and under OH.Unreadable and seeds them anyway; check `if OH.key(m) in held:` at line 232; COULD NOT LOOK: mod_owner_hold.key(m) return value and OH.load() key format; mod_owner_hold.py not attached; inspect mod_owner_hold.key and mod_owner_hold.load",
+    "fix": null
+  },
+  {
+    "id": "unused-walk-game-helper-and-param",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.3",
+    "page_entry": "resolve() (line 1208) -> _route() (line 1952) and walk_game() (lines 1899-1907)",
+    "lines": "1208, 1899-1907, 1952",
+    "why": "resolve() passes fx_walk_game=fx.get(\"walk_game\") at src/RimMandrake/rimflow/maturation_autonomy.py:1208 into _route() (line 1952) where fx_walk_game is never read, and walk_game() (lines 1899-1907) has 0 callers in maturation_autonomy.py or selftest_maturation_autonomy.py; delete fx_walk_game and walk_game() once confirmed unused; unproved: needs a repository search for walk_game and fx_walk_game",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261211T224236-bench-code_review-gemini · gemini-4-neon-high · 429.0s · 294727 tokens (54922 thinking) · gemini 5h 88.9% left]

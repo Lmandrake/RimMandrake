@@ -1,0 +1,113 @@
+{
+ "file": "src/RimMandrake/rimflow/build_match.py",
+ "at": "2026-12-11T23:28:39-0800",
+ "bytes": 90059,
+ "page": "design/specs/2026-11-21-rerun-only-related/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_build_match.py",
+ "left_out": [],
+ "seconds": 651.1,
+ "state": "SCANNED",
+ "lines_read": 1746,
+ "findings": [
+  {
+   "id": "homed-composed-stamp-corrupts-biomes",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tick-uses-deploy-build-without-walking: A compose apply replaces the build stamp with the hash of the actual deployed folder, including held or extra files. Dispatch reuses a valid stamp for that installation and folder without enumerating its tree. Missing or invalid stamps, including older installs before their first stamped apply, fall back to the direct read. An explicit build check or advancement still verifies the current tree.",
+   "lines": "136-160, 185-186, 284-301, 473-475, 498-503, 852-860",
+   "why": "For a homed mod whose first home is composed into Baroque Biomes (such as DirectSun via _mod_folder at lines 473-475 and member_folder at lines 498-503, returning <Mods>/RimMandrake.Biomes/Biomes/<Home>), walk_build(..., deploy_stamp=True) at lines 854-860 calls stamp_by_tick (lines 284-301) which places _deploy_stamp(folder) and its .lock file inside RimMandrake.Biomes/Biomes/ (lines 185-186), mutating the deployed Biomes tree so _files (lines 136-160) hashes those dotfiles on every explicit deployed_hash/identity/check for any composed biome (disagreeing with RimMandrake.Biomes's compose stamp) while stamp_composed_deploy/deploy_invalidates on RimMandrake.Biomes never invalidates the nested stamp; smallest fix is to use _stamped_hash/stamp_by_tick in walk_build only when os.path.realpath(os.path.dirname(folder)) == os.path.realpath(mods_dir) and fall back to deployed_hash_why for member subfolders; COULD NOT LOOK: live affected mod count and tick impact; static review; inspect Mods/RimMandrake.Biomes/Biomes on Archmagi and Dispatch logs.",
+   "fix": null
+  },
+  {
+   "id": "stale-walk-missing-relation-counts",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "stale-walk-folder-still-reads-the-source-change: While that deploy is owed, a row made on the folder's own build counts only when the change to the source does not touch its check and can be read.",
+   "lines": "1158-1165, 1166-1170, 1272-1275",
+   "why": "In judge_row at lines 1158-1165, when deploy is non-empty and r['mod_hash'] == walk['mod_hash'], the branch only rejects rel.get('state') in ('touched', 'unreadable') and omits the 'if not rel:' guard that lines 1168-1170 enforce when hashes differ, so if relation is None or visit_relation catches an RR.relate error at lines 1274-1275 returning {'rows': {}, ...}, every row made on the stale walk folder silently falls through and counts as True; smallest fix is to return False when not rel (matching lines 1168-1170) whenever deploy is owed; COULD NOT LOOK: frequency of RR.relate failures while deploy is owed; static review; inspect Stage 6 and Dispatch logs.",
+   "fix": null
+  },
+  {
+   "id": "planned-list-skips-other-install-fallback",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tier-list-of-any-install-here-counts: A row does not name the install it ran on, so a minimal-list row's list is compared with the tier's list on this process's install, then on the machine's other game install. The list as either install gives it counts. A mismatch on both goes to the mod-list relation.; mod-list-only-reruns-related-rows: The tick and the next visit apply the same membership rule when the published small list changes, or the check names a different tier.",
+   "lines": "1112-1120, 1192-1208",
+   "why": "When this process's install refuses a tier (tiers(tier) returns (None, why), as on ArchBig after ColdStorage's packageId changed on 2026-12-10) while another install on the machine (e.g. ArchSmall) builds that tier matching r['active_mods'], judge_row at lines 1193-1199 falls back via home_refused_tier and counts the row, whereas planned_list_owed at lines 1112-1115 duplicates tier resolution without calling home_refused_tier and immediately marks every such check owed ('the new mod list cannot be read: ...'); smallest fix is to call home_refused_tier in planned_list_owed when ref is None (or share one tier-resolution helper with judge_row); COULD NOT LOOK: false rerun count and seconds lost on ticks; static review; inspect tick and visit-brief logs when ArchBig refuses a tier.",
+   "fix": null
+  },
+  {
+   "id": "eager-list-mate-repo-scan",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: Dispatch tick / forecast (maturation_dispatch.py) and Stage 6 exit (maturation.py) via check_visit -> visit_relation (lines 1623, 1277)",
+   "lines": "572-606, 1220-1237, 1261, 1276-1277, 1623",
+   "why": "Unlike lazy mod_list_relation on line 1276, visit_relation on line 1277 eagerly calls list_mate_relation on every check_visit, scanning all 3 src/ tiers (lines 573-576), XML-parsing every repo mod's About/About.xml (lines 579-584), JSON-parsing Biomes.compose.json twice (lines 586, 605), reading exercises.json (line 1232), and computing RR.declared for all checks (lines 1233-1234) even when walk is unreadable (judge_row returns at line 1133) or no row has a stale list_builds entry (stale is {} at line 1144), and when stale entries do exist stale_list_mates_read at line 1261 also re-runs _src_dir per check per stale list-mate; smallest fix is to make list_mate_relation lazy on first non-empty stale dict in stale_list_mates_read and cache _src_dir(root, n) per list-mate name n; COULD NOT LOOK: repo mod count, elapsed seconds, and daily check_visit calls; static review; time list_mate_relation and count daily ticks.",
+   "fix": null
+  },
+  {
+   "id": "visit-rows-double-reads-early-store",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: Dispatch tick / forecast (maturation_dispatch.py), Stage 6 exit (maturation.py), visit brief (maturation.ingame_to_run), ./pipe why, and visit_first.red_deciders via carried_rows / rows_before / check_runs -> _visit_rows (boundary.md earlier-version-rows-carry-by-the-relation; lines 1468-1548, 1619)",
+   "lines": "1380-1392, 1463, 1474-1487, 1511",
+   "why": "Every _visit_rows call invokes _split_early twice\u2014at line 1475 via early_rows/_early_or_none (keeping current and discarding stale) and again at lines 1487 and 1463 via earlier_version_rows (keeping stale and discarding current)\u2014executing 2 whole reads of version/in_game/early_rows.jsonl, 2 calls to CA.feed_rows, 2 whole reads of M.RECORD, and 4 _iso timestamp parses per early row (2 per _split_early at line 1392), while carried_rows at line 1511 also calls M.visit_numbers before _visit_rows calls it again at line 1474; smallest fix is to call _split_early once in _visit_rows with a single-pass partition, pass (stale, was) into earlier_version_rows, and avoid the duplicate M.visit_numbers call in carried_rows; COULD NOT LOOK: early_rows.jsonl bytes, elapsed seconds, and daily invocations; static review; measure _visit_rows with tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "uncached-exception-repeats-mod-list-scan",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: Dispatch tick / forecast (maturation_dispatch.py) and Stage 6 exit (maturation.py) via check_visit -> compare -> judge_row (lines 1179, 1209) and planned_list_owed (line 1121) looping over tests",
+   "lines": "1020-1051, 1064-1073, 1121, 1179, 1209, 1292",
+   "why": "In mod_list_relation, scenes() (line 1020) and common() (line 1028) use functools.cache which does not cache raised exceptions, so when common() raises SL.CouldNotLook (such as an uninstalled patch target at line 1043) or scenes() raises (OSError, ValueError, KeyError), compare_lists catches it at line 1070 and the per-check loop across N checks re-executes SL.needs(folder) and SL.scan() (or re-reads scenes.json) N times instead of 1; smallest fix is to cache both the value and failure outcome of scenes() and common() in mod_list_relation; COULD NOT LOOK: whether SL.scan() caches internally, elapsed seconds, and affected check count; static review without small_list.py; inspect small_list.py and time compare_lists on a CouldNotLook mod.",
+   "fix": null
+  },
+  {
+   "id": "walk-source-spawns-unused-git-log",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "caller: Dispatch tick / forecast (maturation_dispatch.py) and Stage 6 exit (maturation.py) via check_visit -> walk_source (lines 1622, 1579)",
+   "lines": "525-531, 1576-1612, 1622",
+   "why": "walk_source line 1579 unconditionally starts 1 git log -1 --format=%h subprocess via source_sha (line 527) before checking walk.get('standin') (line 1581) or stamps_match (line 1600), so on every healthy check_visit where stamps_match returns 'ok' and line 1622 discards the returned sha ('deploy, _ = walk_source(...)') that git subprocess answer cannot be used; smallest fix is to compute source_sha lazily inside walk_source only when a non-'ok' deploy message needs it or when the caller requests sha (need_sha=False from check_visit); COULD NOT LOOK: seconds per git log -1 subprocess and daily check_visit count; static review; measure source_sha wall time and daily tick counts.",
+   "fix": null
+  },
+  {
+   "id": "digest-file-buffers-whole-file",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.7",
+   "page_entry": "caller: Dispatch tick / forecast (walk_build -> stamp_by_tick, line 860), compose deploy (stamp_composed_deploy, line 224), and live driver launch (identity, line 728) via deployed_hash_why -> _hash_files -> _digest_file",
+   "lines": "110-133, 308-330",
+   "why": "_digest_file at line 122 buffers every 1 MB chunk of a file in a chunks list in RAM solely to avoid mutating h on ENOMEM retry (and repeats os.stat at line 116 after _cache_key already stat'd the file at line 309), holding an entire deployed file in memory when streaming 1 MB chunks into h.copy() and returning the updated hash only after a complete read preserves retry safety at 1 MB peak memory per file; COULD NOT LOOK: largest single deployed file bytes and peak RSS impact; static review; measure max single file size in deployed Mods folders and tracemalloc peak during deployed_hash.",
+   "fix": null
+  },
+  {
+   "id": "repeated-compose-json-reads",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "caller: Dispatch tick / forecast and Stage 6 exit via check_visit (lines 1620, 1622, 1623) and live driver launch via identity (lines 727, 729, 747, 754)",
+   "lines": "382-398, 425-442, 476-477, 727-754, 1579-1600",
+   "why": "_composed_entry (lines 382-398) and composed_into (lines 425-442) duplicate Biomes.compose.json parsing and callers invoke them back-to-back, causing up to 6 whole parses of Biomes.compose.json per check_visit (lines 476, 477, 1579, 1585, 1594, 1600, plus 2 more in list_mate_relation) and up to 7 per identity call (lines 476, 477, 729, 747, 586, 605, 674); smallest fix is to make composed_into delegate to _composed_entry and reuse one lookup inside _mod_folder, walk_source, and identity; COULD NOT LOOK: Biomes.compose.json bytes and parse CPU seconds; static review; measure file size and parse time.",
+   "fix": null
+  },
+  {
+   "id": "hash-cache-never-pruned",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.8",
+   "page_entry": "caller: live driver launch (identity, line 1723), Stage 6 exit / Dispatch (check_visit, line 1615), and walk-reading (line 1703) via deployed_hash_why -> _hash_files -> _keep",
+   "lines": "81, 304-345",
+   "why": "_keep (lines 337-345) writes a new hash_<32hex>.txt file into CACHE_DIR (/mnt/d/ClaudeWork/rimmandrake/build_match) on each changed deployed folder metadata key with no expiry or cleanup in build_match.py; smallest fix is to prune unused hash_*.txt files older than a retention window on cache writes if no external job already cleans CACHE_DIR; COULD NOT LOOK: current CACHE_DIR file count, disk bytes, daily growth, and whether an external cleaner prunes CACHE_DIR; static review of one file; measure CACHE_DIR and search the repository for build_match cache cleanup.",
+   "fix": null
+  }
+ ]
+}

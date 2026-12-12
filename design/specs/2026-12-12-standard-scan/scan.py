@@ -80,10 +80,9 @@ def scan(path):
     full = os.path.join(ROOT, path)
     rec = {"file": path, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "bytes": os.path.getsize(full)}
     rc, why = door()
-    if rc != 0:
-        rec.update(state="UNMEASURED", cause="the Gemini door said no (rc %d): %s" % (rc, why[0]))
-        json.dump(rec, open(out, "w"), indent=1)
-        return "door"
+    gemini_no = None if rc == 0 else "the Gemini door said no (rc %d): %s" % (rc, why[0])
+    if "--codex" in sys.argv:
+        gemini_no = "Gemini not asked: the run was started with --codex"
     attach = [os.path.join(ROOT, "CODE_REVIEW_STANDARD.md"),
               os.path.join(ROOT, "src/RimMandrake/rimflow/roles/code_review.md"), full]
     left_out = []
@@ -102,17 +101,36 @@ def scan(path):
     for a in attach:
         cmd += ["--attach", a]
     t0 = time.time()
-    try:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=DEADLINE_S + 300)
-        text, err, code = r.stdout, r.stderr, r.returncode
-    except subprocess.TimeoutExpired:
-        text, err, code = "", "the consult passed %d s" % (DEADLINE_S + 300), -1
+    got, causes = None, []
+    # The owner's order of 2026-12-11 11:45 PM PST: "If you run out of Gemini to finish the pipeline(s) reviews, finish
+    # the rest on Codex". So a file that Gemini could not scan (its door said no, or its answer held no findings
+    # object) goes to Codex once, through the one Codex door (gpt_consult.py), with the same prompt and files.
+    codex = [sys.executable, os.path.join(ROOT, "src/RimMandrake/Utils/gpt_consult.py"),
+             "--prompt-file", os.path.join(HERE, "prompt.md"), "--timeout", str(DEADLINE_S)]
+    for a in attach:
+        codex += ["-f", a]
+    for reader, call in (("gemini", None if gemini_no else cmd), ("codex", codex)):
+        if call is None:
+            causes.append(gemini_no)
+            continue
+        try:
+            r = subprocess.run(call, cwd=ROOT, capture_output=True, text=True, timeout=DEADLINE_S + 300)
+            text, err, code = r.stdout, r.stderr, r.returncode
+        except subprocess.TimeoutExpired:
+            text, err, code = "", "the consult passed %d s" % (DEADLINE_S + 300), -1
+        open(os.path.join(OUT, name_of(path) + (".raw.txt" if reader == "gemini" else ".codex.raw.txt")), "w",
+             encoding="utf-8").write(text + "\n--- stderr ---\n" + err)
+        got = parse(text) if code == 0 else None
+        if got is not None:
+            rec["reader"] = reader
+            break
+        causes.append("%s consult rc %d; no findings object in its answer (raw kept beside this file); stderr tail: %s"
+                      % (reader, code, err.strip()[-300:]))
     rec["seconds"] = round(time.time() - t0, 1)
-    open(os.path.join(OUT, name_of(path) + ".raw.txt"), "w", encoding="utf-8").write(text + "\n--- stderr ---\n" + err)
-    got = parse(text) if code == 0 else None
+    if causes:
+        rec["not_scanned_by"] = causes
     if got is None:
-        rec.update(state="UNMEASURED", cause="consult rc %d; no findings object in its answer (raw kept beside this file); "
-                   "stderr tail: %s" % (code, err.strip()[-300:]))
+        rec.update(state="UNMEASURED", cause=" | ".join(causes))
     else:
         rec.update(state="SCANNED", lines_read=got.get("lines_read"), findings=got.get("findings") or [])
     json.dump(rec, open(out, "w"), indent=1)
@@ -134,9 +152,6 @@ def main():
             continue
         st = scan(p)
         print("%s %s" % (st, p), flush=True)
-        if st == "door":
-            print("STOPPED: the Gemini door is closed; run again later", flush=True)
-            return 3
         if st != "kept":
             done += 1
             if limit and done >= limit:
