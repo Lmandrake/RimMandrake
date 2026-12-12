@@ -403,10 +403,13 @@ def t_share_is_opt_in():
             w3 = model.replay(evs3)
             check(not world_diff(w3, t_w), "a plain list given to replay is folded as before")
             evs4 = model.read()
-            evs4.append(dict(evs4[-1], ts="2030-01-01T00:00:00Z"))
+            iid = "RIMMANDRAKE_FIX_GROWN_LEDGER_ITEM"
+            evs4.append({"event": "file", "id": iid, "ts": "2030-01-01T00:00:00Z", "seat": "BENCH",
+                         "for": "BENCH", "title": "added by the reader", "kind": "fix"})
+            want = model._replay_fresh(list(evs4), False, None)
             w4 = model.replay(evs4)
-            check(w4 is not None and world_diff(w4, t_w) is not None and
-                  LI.world_of(evs4) is not None, "replay of a kept list a caller grew folds that list itself")
+            check(iid in w4.items and not world_diff(w4, want),
+                  "replay of a kept list a caller grew folds that list itself")
         finally:
             LI.share(False)
 

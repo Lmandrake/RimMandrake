@@ -498,7 +498,7 @@ class Current(object):
 class KeptEvents(list):
     """The events of a kept answer, tagged with the source and files they describe, so model.replay of them is
     answered from the same kept state."""
-    __slots__ = ("source", "listing")
+    __slots__ = ("source", "listing", "original_count")
 
 
 def _delta(rec, listing, source, cache):
@@ -784,6 +784,7 @@ def _current(source, want_events, want_world):
     if events is not None:
         events = KeptEvents(events)
         events.source, events.listing = source, listing
+        events.original_count = len(events)
     LAST.clear()
     LAST.update(how=how, note=None, source=source.key())
     return Current(events, world, how, None, listing)
@@ -804,7 +805,7 @@ def world_of(events):
     """-> the kept World of events a kept answer gave (KeptEvents), when the kept state still describes exactly those
     files; None otherwise (the caller folds them itself)."""
     src = getattr(events, "source", None)
-    if src is None:
+    if src is None or len(events) != events.original_count:
         return None
     cur = current(src, events=False, world=True)
     if cur.listing != events.listing:
