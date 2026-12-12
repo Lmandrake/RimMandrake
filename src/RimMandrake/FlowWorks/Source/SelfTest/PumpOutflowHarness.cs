@@ -532,7 +532,7 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
             {
                 string source = RiverSwitchFlipChecks.SrcPath("RM_PumpMath.cs");
                 string driver = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(source), "..", "northstar", "pump_outflow_live.py"));
-                var start = new System.Diagnostics.ProcessStartInfo("python.exe")
+                var start = new System.Diagnostics.ProcessStartInfo(System.OperatingSystem.IsWindows() ? "python.exe" : "python3")
                 {
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,

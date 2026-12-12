@@ -2406,6 +2406,7 @@
     "src/RimMandrake/FlowWorks/Source/SelfTest/Program.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/PumpChecks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/PumpOutflowHarness.cs",
+    "src/RimMandrake/FlowWorks/northstar/pump_outflow_live.py",
     "src/RimMandrake/FlowWorks/Source/SelfTest/ReviewBatch56Checks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/RewireChecks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/TankDebugChecks.cs",
