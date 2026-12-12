@@ -53,7 +53,8 @@
       "holds": [
         "RM_IgnitionFixture_TarSmoke"
       ],
-      "test_now": "Press play at speed 1 for about 30 seconds. Tell the thin grey smoke of the lit grass patch from the dense dark bank of the tar at the same distance, watch the campfire plume, and follow the smoke as the wind turns north about 15 seconds in. The weather banks stay out of the shut room and drift into the open one."
+      "test_now": "Press play at speed 1 for about 30 seconds. Tell the thin grey smoke of the lit grass patch from the dense dark bank of the tar at the same distance, watch the campfire plume, and follow the smoke as the wind turns north about 15 seconds in. The weather banks stay out of the shut room and drift into the open one.",
+      "question": "Does the tar read as smoke in the air? Today it paints as hard-edged, fully black lobes, built for your words of 2026-12-05 \"tar smoke really should be extremely black at all times\"; a fresh judge read them as a tar spill or holes in the ground. Say which you want: (A) keep the hard black lobes; (B) black lobes with soft outer edges (still islands); (C, recommended) one joined black plume from the source that fades softly as it thins (its thin edge looks dark grey over light ground). Item RIMMANDRAKE_JUDGE_IGNITION_TAR_SMOKE_BLOBS_AND_STRAIGHT_TONE_BANDS; evidence design/concepts/Ignition/version/in_game/visit_1/evidence/tar_look/README.md."
     },
     {
       "name": "Ash",
