@@ -179,7 +179,12 @@ def regenerate(s, biome):
 
 
 def find_site(s, size):
-    """-> (cx, cz) of a cleared square that reads no shade and no cause, or CouldNotLook."""
+    """-> (cx, cz) of a cleared square that reads no shade and no cause, or CouldNotLook. The map's own rock and roof go
+    first, the whole map: rock outside a square cast its mountain band into it (DirectSun visit 1, Steve2 2026-12-11:
+    no open square on the third biome's map)."""
+    whole = "0,0,%d,%d" % (size[0], size[1])
+    call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
+    call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
     for cx in range(40, size[0] - 40, 25):
         for cz in range(40, size[1] - 40, 25):
             rect = "%d,%d,%d,%d" % (cx - HALF, cz - HALF, 2 * HALF + 1, 2 * HALF + 1)

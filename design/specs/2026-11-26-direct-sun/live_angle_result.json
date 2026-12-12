@@ -1,13 +1,13 @@
 {
- "when_ticks": 377662,
+ "when_ticks": 2487662,
  "biomes": {
   "RM_LongShade": {
-   "E": 32.02271,
-   "offsetC": 29.1640434,
+   "E": 34.99854,
+   "offsetC": 31.545553,
    "exposure": {
     "open": 1.0,
     "roof": 0.0,
-    "tent": 0.149999976
+    "tent": 0.14999998
    },
    "cause": {
     "open": null,
@@ -15,21 +15,21 @@
     "tent": "shade tent"
    },
    "pawnOffsetC": {
-    "open": 29.16404,
+    "open": 31.54555,
     "roof": 0.0,
-    "tent": 4.374606,
-    "parasol": 7.291011
+    "tent": 4.731832,
+    "parasol": 7.886388
    },
-   "leeCells": 2,
-   "shadowLengthPerHeight": 1.598924,
+   "leeCells": 1,
+   "shadowLengthPerHeight": 1.428226,
    "cells": {
     "wall": [
      45,
-     62
+     61
     ],
     "open": [
-     48,
-     63
+     47,
+     62
     ],
     "roof": [
      47,
@@ -40,22 +40,24 @@
      72
     ],
     "parasol": [
-     48,
-     65
+     47,
+     64
     ]
    },
-   "tile": 55173,
+   "zenithC": 55.0,
+   "tile": 99572,
    "conditions": [
+    "RM_MoldyEnvironment",
     "WeatherController"
    ]
   },
   "RM_Pyrelands": {
-   "E": 32.02271,
-   "offsetC": 29.1640434,
+   "E": 34.99854,
+   "offsetC": 31.545553,
    "exposure": {
     "open": 1.0,
     "roof": 0.0,
-    "tent": 0.149999976
+    "tent": 0.14999998
    },
    "cause": {
     "open": null,
@@ -63,21 +65,21 @@
     "tent": "shade tent"
    },
    "pawnOffsetC": {
-    "open": 29.16404,
+    "open": 31.54555,
     "roof": 0.0,
-    "tent": 4.374606,
-    "parasol": 7.291011
+    "tent": 4.731832,
+    "parasol": 7.886388
    },
-   "leeCells": 2,
-   "shadowLengthPerHeight": 1.598924,
+   "leeCells": 1,
+   "shadowLengthPerHeight": 1.428226,
    "cells": {
     "wall": [
      45,
-     37
+     36
     ],
     "open": [
-     48,
-     38
+     47,
+     37
     ],
     "roof": [
      47,
@@ -88,22 +90,25 @@
      47
     ],
     "parasol": [
-     48,
-     40
+     47,
+     39
     ]
    },
-   "tile": 55173,
+   "zenithC": 55.0,
+   "tile": 99572,
    "conditions": [
-    "WeatherController"
+    "RM_MoldyEnvironment",
+    "WeatherController",
+    "RM_SmokySky"
    ]
   },
   "RM_TheForge": {
-   "E": 32.02271,
-   "offsetC": 29.1640434,
+   "E": 34.99854,
+   "offsetC": 31.545553,
    "exposure": {
     "open": 1.0,
     "roof": 0.0,
-    "tent": 0.149999976
+    "tent": 0.14999998
    },
    "cause": {
     "open": null,
@@ -111,39 +116,41 @@
     "tent": "shade tent"
    },
    "pawnOffsetC": {
-    "open": 29.16404,
+    "open": 31.54555,
     "roof": 0.0,
-    "tent": 4.374606,
-    "parasol": 7.291011
+    "tent": 4.731832,
+    "parasol": 7.886388
    },
-   "leeCells": 2,
-   "shadowLengthPerHeight": 1.598924,
+   "leeCells": 1,
+   "shadowLengthPerHeight": 1.428226,
    "cells": {
     "wall": [
-     45,
-     37
+     70,
+     36
     ],
     "open": [
-     48,
-     38
+     72,
+     37
     ],
     "roof": [
-     47,
+     72,
      34
     ],
     "tent": [
-     33,
+     58,
      47
     ],
     "parasol": [
-     48,
-     40
+     72,
+     39
     ]
    },
-   "tile": 55173,
+   "zenithC": 55.0,
+   "tile": 99572,
    "conditions": [
     "RM_ForgeAirHeat",
     "RM_ForgePulse",
+    "RM_MoldyEnvironment",
     "WeatherController"
    ]
   }
@@ -152,8 +159,8 @@
   "L1b": {
    "verdict": "PASS",
    "fails": [],
-   "on": 35.64284,
-   "off": 20.7152977,
+   "on": 20.263771,
+   "off": 5.2901697,
    "offsetC": 15.0,
    "exposureOn": 1.0,
    "exposureOff": 1.0
@@ -170,16 +177,16 @@
   "L1c": {
    "verdict": "PASS",
    "elevations": [
-    32.02271,
-    32.02271,
-    32.02271,
-    32.02271
+    34.99854,
+    34.99854,
+    34.99854,
+    34.99854
    ],
    "ticks": [
-    317662,
-    337662,
-    357662,
-    377662
+    2427662,
+    2447662,
+    2467662,
+    2487662
    ],
    "fails": []
   }
