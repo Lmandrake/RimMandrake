@@ -3002,8 +3002,47 @@ def t_scan_requested_target_outside_choices():
     check(n + ": automatic healthy choice retains its forecast", d["to"] in ("steven", "lukas") and d.get("week"), d)
 
 
+def t_scan_launch_gate_uses_fresh_decision():
+    import account_live as AL
+    import account_usage as AU
+    n = "scan_launch_gate_uses_fresh_decision"
+    p = copy.deepcopy(OPEN)
+    pd = {"at": AP.iso(NOW), "account": "lukas", "rev": p["rev"], "store_rev": 7,
+          "do": "normal", "why": "recorded healthy account", "pct_left": 60, "line": 1}
+    rows = {"lukas": R(60, 120)}
+    data = {"decision.json": pd, "notice.json": {"at": AP.iso(NOW), "state": "none"}}
+    expected = AP.can_use(p, F("lukas", rows, published=pd, notice=data["notice.json"], store_rev=7), "lukas")
+    with patch.dict(os.environ), contextlib.ExitStack() as stack:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        stack.enter_context(patch.object(AL, "read", return_value={}))
+        stack.enter_context(patch.object(AL, "status_of", return_value={"live": "lukas"}))
+        stack.enter_context(patch.object(AU, "read_now", return_value={"accounts": rows}))
+        for name, result in (("live_detached_runs", []), ("read_markers", {}), ("switches", []),
+                             ("load_state", {}), ("burn_now", None)):
+            stack.enter_context(patch.object(ACT, name, return_value=result))
+        stack.enter_context(patch.object(AP, "agy_reading", return_value=AP.reading(None, NOW)))
+        reads = stack.enter_context(patch.object(AP, "read_json", side_effect=lambda path, default=None:
+                                                data.get(Path(path).name, default)))
+        store = stack.enter_context(patch.object(AP, "_store_read_plan", return_value={
+            "ok": True, "plan": p, "store_rev": 7}))
+        gather = stack.enter_context(patch.object(AP, "gather", wraps=AP.gather))
+        series = stack.enter_context(patch.object(AP, "series_rows", return_value=[]))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = AP.run(["can-use"])
+        check(n + ": cached answer is unchanged", (rc, out.getvalue().strip()) == expected, out.getvalue())
+        notice_reads = sum(Path(c.args[0]).name == "notice.json" for c in reads.call_args_list)
+        check(n + ": one store snapshot, one notice, no full gather or series", store.call_count == 1
+              and notice_reads == 1 and gather.call_count == 0 and series.call_count == 0,
+              (store.call_count, notice_reads, gather.call_count, series.call_count))
+        # A changed store revision must invalidate the published permission.
+        pd["store_rev"] = 6
+        gather.reset_mock()
+        AP.launch_gate(NOW)
+        check(n + ": stale store revision falls back to a full decision", gather.call_count == 1, gather.call_count)
+
+
 def main():
-    for t in (t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

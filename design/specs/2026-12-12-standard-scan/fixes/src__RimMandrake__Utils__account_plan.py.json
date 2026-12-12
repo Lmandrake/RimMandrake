@@ -11,6 +11,12 @@
       "sha": "a6914bc37a7571aa9b00c6d44698a5956857f565",
       "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_tick_publishes_agy",
       "evidence": "Red: published burn_mode and live-count bm omitted agy while direct burn_mode included agy on; green: both match direct burn_mode including agy. Full selftest: 0 FAIL."
+    },
+    "decide-keyerror-on-requested-target-outside-choices": {
+      "verdict": "fixed",
+      "sha": "809b2ca640e99a56af67aa8c942f1bce33592918",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_requested_target_outside_choices",
+      "evidence": "Red: immediate request below entry line and ordinary request filtered by F4 both raised KeyError(fourth). Green: both switch to fourth without a forecast for that target; automatic healthy selection retains its forecast. Full selftest: 0 FAIL."
     }
   }
 }

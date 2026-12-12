@@ -581,10 +581,10 @@ def _store_read_in_txn(conn, S):
     return {"ok": True, "vals": vals, "plan": _assemble_plan(vals, S)}
 
 
-def load_plan():
+def load_plan(snapshot=None):
     """-> (plan, None), or (None, why): NONE when no account plan rows exist yet, COULD NOT LOOK when the store
     cannot be read, or the validation faults when stored rows are refused."""
-    res = _store_read_plan()
+    res = _store_read_plan() if snapshot is None else snapshot
     if not res["ok"]:
         if res.get("missing"):
             return None, "NONE: no account plan in control store (%s); repair: ./acct init" % res["why"]
@@ -603,11 +603,11 @@ def first_plan() -> dict:
     return p
 
 
-def plan_in_force():
+def plan_in_force(snapshot=None):
     """-> (plan, None) from the control store; when stored rows exist but fail validation, falls back to the last
     revision that history.jsonl accepted. When the store is unreadable or rows are missing, returns (None, why) so no
     default setting is substituted (the timed pass then acts on the code-defined machine-safety brake floors)."""
-    plan, why = load_plan()
+    plan, why = load_plan() if snapshot is None else load_plan(snapshot)
     if plan is not None or why.startswith(("COULD NOT LOOK", "NONE:")):
         return plan, why if plan is None else None
     for h in reversed(history()):
@@ -2142,6 +2142,15 @@ def notice_refusal(n, now, carried=False):
     return None
 
 
+def published_decision(plan, f, account):
+    """The pass's decision when its account, plan revision, store revision and age still match."""
+    pd, now, store_rev = f.get("published"), f["now"], f.get("store_rev")
+    if (fresh_record(pd, now) and not pd.get("shadow") and pd.get("account") == account
+            and pd.get("rev") == plan.get("rev") and (store_rev is None or pd.get("store_rev") == store_rev)):
+        return pd
+    return None
+
+
 def new_run_gate(plan, f, a, carried=False):
     """May a new run start on the Claude account `a` on this machine now? -> (OK | NO | COULD_NOT_LOOK, one line).
     NO when `a` is not the live account here; when the actuator's fresh notice refuses (a stop, a drain); when the
@@ -2159,11 +2168,8 @@ def new_run_gate(plan, f, a, carried=False):
     short_reset = closed_short_window((f.get("rows") or {}).get(a), now)
     if short_reset is not None:
         return NO, "NO: " + short_window_reason(a, short_reset)
-    pd = f.get("published")
-    store_rev = f.get("store_rev")
-    rev_ok = isinstance(pd, dict) and pd.get("rev") == plan.get("rev") and (
-        store_rev is None or pd.get("store_rev") == store_rev)
-    if fresh_record(pd, now) and not pd.get("shadow") and pd.get("account") == a and rev_ok:
+    pd = published_decision(plan, f, a)
+    if pd is not None:
         d, how = pd, "the pass of %s" % pacific(stamp(pd["at"]))
     else:
         d, how = decide(plan, f), "decided now (no pass has published this plan for %s in the last %d min)" % (
@@ -2212,10 +2218,25 @@ def launch_gate(now=None, carried=False):
         C, _S, _SNAP = _rimflow_mods()
         res = _store_read_plan()
         if res["ok"]:
-            plan, why = plan_in_force()
+            plan, why = plan_in_force(res)
             if plan is None:
                 return NO, "NO: account plan in control store unreadable (%s); no new run starts" % why, "decider"
-            f = gather(now)
+            if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
+                f = gather(now)
+            else:
+                import account_live as AL
+                import account_usage as AU
+                import account_actuator as ACT
+                ans = AL.read(exe_path=ACT.CA)
+                live = AL.status_of(ans).get("live")
+                f = {"now": now, "live": live, "live_why": AL.why_of(ans) if not live else "",
+                     "rows": AU.read_now(now).get("accounts") or {}, "notice": n,
+                     "published": read_json(plan_dir() / "decision.json"), "store_rev": res.get("store_rev")}
+                if (live and not notice_refusal(n, now, carried)
+                        and closed_short_window(f["rows"].get(live), now) is None
+                        and published_decision(plan, f, live) is None):
+                    # Recomputing a stale decision needs runs, series, markers and burn inputs.
+                    f = {**gather(now), "notice": n, "published": f["published"], "store_rev": res.get("store_rev")}
             if not f.get("live"):
                 return COULD_NOT_LOOK, "COULD NOT LOOK: the live account of this machine is unknown (%s)" % (
                     f.get("live_why") or "the switcher gave no status"), "decider"
@@ -3591,11 +3612,11 @@ def run(argv) -> int:
         print("DONE rev %s: the plan is as it was before rev %s%s\nundo: ./acct undo %s" % (
             new_rev, rev, " (this also takes back rev %s)" % ", ".join(map(str, later)) if later else "", new_rev))
         return OK
-    plan, why = load_plan()
     if a.cmd == "can-use" and a.account is None:
         rc, text, _role = launch_gate(now, a.carried)
         print(text)
         return rc
+    plan, why = load_plan()
     if plan is None and a.cmd == "can-use":
         plan, why = plan_in_force()
     if plan is None:
