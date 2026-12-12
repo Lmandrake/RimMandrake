@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/Utils/scratch_reap.py",
+ "at": "2026-12-12T02:10:26-0800",
+ "bytes": 177549,
+ "page": "design/specs/2026-11-25-family-clean/boundary.md",
+ "test": "src/RimMandrake/Utils/selftest_scratch_reap.py",
+ "left_out": [],
+ "seconds": 544.4,
+ "state": "SCANNED",
+ "lines_read": 3439,
+ "findings": [
+  {
+   "id": "preserve-unreadable-fallthrough",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "docstring VERDICTS/ARCHIVE and Unreadable (no boundary page for scratch_reap.py attached; attached boundary.md is family_clean.py's): \"A tar-only archive must extract with matching bytes before deletion\" and broken objects are preserved as broken_git.tar.gz without failing the run",
+   "lines": "2278-2311",
+   "why": "In preserve() (src/RimMandrake/Utils/scratch_reap.py:2285-2311), the except Unreadable handler tars the whole clone into broken_git.tar.gz but falls through into lines 2293-2303, so a broken-object clone with untracked/dirty files (as in selftest_scratch_reap.py:642,665) also creates a duplicate dirty.tar.gz making len(made) > 1 and skipping verify_tar_restore at line 2311 while a broken-object clone with tracked or rewritten changes calls make_index_state/make_changed via must() instead of must_read() and raises PreserveFailed (exiting 1); skip lines 2293-2303 once broken_git.tar.gz is created; COULD NOT LOOK: frequency of broken-object clones with dirty or tracked work; static read only; count broken rows in runs.jsonl and archive manifests",
+   "fix": null
+  },
+  {
+   "id": "main-keys-full-history-tree-diffs",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> judge_all()/act() -> judge_clone() -> clone_state() -> unique_commits() -> main_keys()",
+   "lines": "1077-1110, 1184-1190",
+   "why": "On every run where any old clone has even one unpushed commit, unique_commits() (src/RimMandrake/Utils/scratch_reap.py:1187) calls main_keys() (lines 1099-1110), which runs git log --raw -z --diff-merges=first-parent across the entire history of origin/main (line 1081), buffering all raw tree diffs in memory and hashing every commit's file list in Python even though lines 1188-1189 only inspect digests for main commits whose (at, ct, ae, subject) key matches a candidate's unique commits; index main's commit headers without --raw first and lazily call commit_digests(--no-walk=unsorted) only on main SHAs whose header key collides with a candidate commit; COULD NOT LOOK: origin/main commit count, wall/CPU seconds, peak bytes, and daily totals; static read only; measure main_keys() with /usr/bin/time -v and tracemalloc against mirror.git",
+   "fix": null
+  },
+  {
+   "id": "live-proc-redundant-lender-walks",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> Ctx.__init__() and Ctx.refresh() (2x per candidate in act()/pinned_holds(), every 20 s in sweep_fixtures()/sweep_tmp(), and per _tmp_flush() batch)",
+   "lines": "635-640, 659-734, 771-781, 829-835",
+   "why": "On every Live() /proc snapshot (src/RimMandrake/Utils/scratch_reap.py:635-640, 659-734, 771-781, 829-835), _name_token() bypasses _add()'s SYSTEM_PATHS filter at line 835 by unconditionally adding os.path.normpath(raw) to self.named, calls _add(real, pid) at line 834 even when real == norm (duplicating self.paths/self.keys entries and sort work), and _lenders()/_repo_of() walk every ancestor directory up to / and re-read objects/info/alternates with no per-snapshot memoization across sibling paths; remove line 835, skip _add(real, pid) when real == norm, and cache _repo_of per directory and _lenders per repo object dir within each Live instance; COULD NOT LOOK: Live() call count per run, wall/CPU seconds, memory bytes, and daily totals; static read only; profile Live(time.time()) during a real apply run",
+   "fix": null
+  },
+  {
+   "id": "corpus-full-reread-and-old-md",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.8",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> Ctx.refresh() (every CORPUS_REFRESH_S = 60 s) -> ledger_mentions() -> corpus() / _read_corpus() / vocab() / _last_events()",
+   "lines": "1466, 1482-1532, 1580-1599, 1656-1660, 1734-1735",
+   "why": "_read_corpus() (src/RimMandrake/Utils/scratch_reap.py:1505-1523) reads every historical items/closed/*.md and handoffs/*.md file into memory and vocab() (line 1531) tokenizes them all even though mention_blocks() (lines 1639, 1656-1658) never blocks on closed items or handoffs older than MENTION_DAYS (7 days) and _last_events() only reads .jsonl files, and Ctx.refresh() (lines 1734-1735) discards _CORPUS, _VOCAB, _ENDED, and _LAST every 60 s so long apply runs repeatedly re-read, re-tokenize, and re-replay unchanged files in the growing corpus; skip closed items and handoffs with st_mtime older than MENTION_DAYS in _read_corpus() and reload only files whose (st_ino, st_size, st_mtime_ns) changed on refresh; COULD NOT LOOK: current corpus bytes, reload count per run, wall/CPU seconds, RSS bytes, and daily totals; static read only; measure corpus()/vocab()/_last_events() against bench's infrastructure/state",
+   "fix": null
+  },
+  {
+   "id": "sweep-tmp-five-tree-walks",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger on /tmp pressure) -> run() -> sweep_tmp()",
+   "lines": "2769-2817, 2853-2861",
+   "why": "For every old /tmp directory deleted under --apply, sweep_tmp() (src/RimMandrake/Utils/scratch_reap.py:2773, 2777, 2794, 2804, 2855) performs 5 full recursive tree walks (4 computing per-entry SHA-256) by running keeps_work(p) via os.walk() right after Tree(p), calling again = Tree(p) unconditionally at line 2794 even when ctx.refresh() did not run, and running Tree(pin) immediately after os.rename() at line 2804 even though _tmp_flush() already compares Tree(pin).signature() against sig at line 2856 and restores on mismatch; detect git/bare-repo/save presence during the first walk, reuse tree as again when ctx.refresh() did not run, and drop the redundant line 2804 walk to reduce 5 walks to 2; COULD NOT LOOK: count and entry size of deleted /tmp dirs per run and wall/CPU seconds; static read only; measure sweep_tmp phase_s and walk counts on a real apply run",
+   "fix": null
+  },
+  {
+   "id": "measure-fixtures-sessions-redundant-walks",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> sanity_start()/sanity_end() -> measure(), and sweep_fixtures()",
+   "lines": "2611-2639, 2926-2958",
+   "why": "In one apply run, measure() (src/RimMandrake/Utils/scratch_reap.py:2946-2957, run at start and end) and sweep_fixtures() (lines 2631-2639) each walk every fixture directory twice (keeps_work() via os.walk() plus Tree()), call owner_alive() up to 3 times per fixture across lines 2631, 2611, and 2614, and measure() walks every session directory whole in fixture_age_h() at line 2957 without stopping early when any non-upkeep entry is younger than ttl_s() even though it only counts sessions with age >= ttl_s(); combine age and work detection into one walk, reuse the owner_alive result, and short-circuit measure()'s session-staleness check as soon as a young entry is seen; COULD NOT LOOK: fixture and session entry counts, wall/CPU seconds, and daily totals; static read only; measure sanity_start, fixtures, and sanity_end phase_s on a real apply run",
+   "fix": null
+  },
+  {
+   "id": "tree-unconditional-sha256",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> measure() / sweep_fixtures() / sweep_tmp() / judge_all() / preserve() -> Tree.__init__()",
+   "lines": "394-456",
+   "why": "Tree.__init__() (src/RimMandrake/Utils/scratch_reap.py:410-452) computes hashlib.sha256, int.from_bytes, and bignum addition for every entry even at 8 of its 13 call sites that never call .signature() (lines 1229, 1276, 1426, 2286, 2638, 2650, 2773, 2932) and calls os.lstat(cur) at line 413 on every popped subdirectory already stat'd by e.stat(follow_symlinks=False) at line 433; add a need_sig flag to Tree.__init__() so non-signature callers skip per-entry SHA-256 hashing and skip the duplicate os.lstat() on non-root directories; COULD NOT LOOK: total entries walked per run and CPU/wall seconds spent in hashlib.sha256 and lstat; static read only; profile Tree.__init__ on a real apply run",
+   "fix": null
+  },
+  {
+   "id": "canon-save-subprocess-per-file",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> judge_all() and act() -> judge_clone() -> unpreserved_canon() -> mirror_holds()",
+   "lines": "477-495, 1829",
+   "why": "For every old clone (and twice for each deleted or archived clone: judge_all at line 1926/1875 and act at line 2389), unpreserved_canon() -> mirror_holds() (src/RimMandrake/Utils/scratch_reap.py:477-495) reads and SHA-1-hashes every tracked canonical .rws file and spawns 1 to len(origin_mirrors()) separate git cat-file -e subprocesses per save file even though git() (lines 281-283) already attaches all same-format mirrors via GIT_ALTERNATE_OBJECT_DIRECTORIES; check a per-run size-indexed set of mirror .rws blobs first and batch any remaining hashes into one git cat-file --batch-check call on the first mirror; COULD NOT LOOK: canonical .rws count and bytes per clone, old clones per run, and subprocess/hashing seconds; static read only; count git cat-file calls and measure unpreserved_canon wall/CPU seconds on a real run",
+   "fix": null
+  },
+  {
+   "id": "clone-state-repeated-ls-files",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> judge_all() and act() -> judge_clone() -> clone_state()",
+   "lines": "1258, 1283, 1294, 1326, 1408-1448",
+   "why": "clone_state() (src/RimMandrake/Utils/scratch_reap.py:1408, 1410, 1437, 1443, 1448) spawns git ls-files 3 separate times per old clone (4 times when tmp_overcap or orphan_files runs) via filtered_paths (line 1283: ls-files -z), gitlink_files (line 1294: ls-files -s -z), clone_state (line 1437: ls-files -v -z), and tmp_overcap/orphan_files (lines 1326/1258), re-reading .git/index each time and repeating the whole set in act(); run one git ls-files -v -s -z in clone_state() and pass the parsed flags, modes, and paths to those helpers; COULD NOT LOOK: old clones judged per run and git ls-files wall/CPU seconds; static read only; read child_commands timing from last_dry_run.json on a real run",
+   "fix": null
+  },
+  {
+   "id": "candidates-walks-discarded-subtrees",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> judge_all() -> candidates() -> find_clones()",
+   "lines": "311-330, 357-366",
+   "why": "candidates() (src/RimMandrake/Utils/scratch_reap.py:357-366) collects all session directories into seen first but then runs find_clones(r) without pruning seen session dirs or runner/selftest-litter dirs, recursively walking up to depth 8 inside every session and fixture tree only to discard every inner clone at lines 364-365 (invoking inside_selftest_litter() and in_runner_dir() per discarded clone instead of pruning the parent directory once); pass a skip predicate or seen set into find_clones() so it prunes session and runner/litter directories on entry; COULD NOT LOOK: directory count inside sessions and runner dirs and wall/CPU seconds spent in candidates(); static read only; measure candidates() wall/CPU time and scandir calls on a real run",
+   "fix": null
+  },
+  {
+   "id": "preserve-per-item-git-subprocesses",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> apply_rows() -> act() -> preserve()",
+   "lines": "2034-2035, 2132-2142, 2149-2158",
+   "why": "Inside preserve(), make_changed() (src/RimMandrake/Utils/scratch_reap.py:2152-2155) spawns one git show subprocess per commit (up to CHANGED_CAP = 2000), make_bundle() (lines 2034-2035) spawns one git update-ref per tip, and make_index_state() (lines 2132-2142) spawns one git cat-file blob per staged file while git() buffers and decode/re-encodes full binary diffs and blobs in Python strings; batch each loop into a single git invocation (git log --no-walk=unsorted --stdin -p, git update-ref --stdin, and streaming git cat-file --batch); COULD NOT LOOK: typical shas/tips/staged-file counts on ARCHIVE rows, wall/CPU seconds, and peak bytes; static read only; inspect act_s and archive manifests from runs.jsonl",
+   "fix": null
+  },
+  {
+   "id": "make-residual-uncached-proved-objects",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> apply_rows() -> act() -> preserve() -> make_residual()",
+   "lines": "1308, 1322-1323, 2052-2067, 2083",
+   "why": "While tmp_overcap() caches proved_objects() in _PROVED (src/RimMandrake/Utils/scratch_reap.py:1308, 1322-1323, citing 10.8 s for 416,687 objects on 2026-11-06), make_residual() (line 2083) calls proved_objects() directly without caching, re-running git rev-list --objects over every mirror and buffering all object IDs for each over-cap clone in the same run; cache inside proved_objects() via _PROVED and reset _PROVED = None in main(); COULD NOT LOOK: current mirror object count, current wall/CPU seconds, peak memory bytes, and residual clones per run; static read only; measure proved_objects() and count residual entries in runs.jsonl",
+   "fix": null
+  },
+  {
+   "id": "prune-orphan-bundles-ignores-max-seconds",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "docstring CLI --max-seconds N (no boundary page for scratch_reap.py attached; attached boundary.md is family_clean.py's): \"stop starting deletions N seconds after the run began; the next run takes the rest\"",
+   "lines": "16, 3272-3282",
+   "why": "In run() (src/RimMandrake/Utils/scratch_reap.py:3272-3282), sweep_run_tmp() checks (not deadline or time.time() < deadline) at line 3274, but line 3282 launches prune_orphan_bundles() (which executes orphan_bundles.py prune --apply at line 3237) unconditionally on real apply runs even when time.time() has already passed start + a.max_seconds; guard line 3282 with (not deadline or time.time() < deadline); COULD NOT LOOK: frequency of runs exceeding --max-seconds before line 3282 and prune_orphan_bundles() elapsed seconds; static read only; inspect phase_s['orphans'] and seconds vs --max-seconds in runs.jsonl",
+   "fix": null
+  },
+  {
+   "id": "mounted-reparses-mountinfo-per-item",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "rm-scratch-reap.service hourly --apply run (and pressure_check timer trigger) -> run() -> sweep_fixtures() / sweep_tmp() / _tmp_flush() / judge_all() / act() / pinned_holds() -> Ctx.mounted()",
+   "lines": "1690-1693, 1716-1725",
+   "why": "Ctx.mounted() (src/RimMandrake/Utils/scratch_reap.py:1690-1693, 1716-1725) opens /proc/self/mountinfo, regex-unescapes every mount line, and resolves roots() and tmp_root() on every single fixture, /tmp entry, and candidate inside per-item loops (lines 1801, 1871, 2447, 2643, 2764, 2857) instead of sharing one snapshot per Ctx; load mount_points() (or its OSError) and resolved roots once in Ctx.__init__() and reload in Ctx.refresh(); COULD NOT LOOK: mountinfo line count, Ctx.mounted() calls per run, and CPU/wall seconds; static read only; profile Ctx.mounted() on a real apply run",
+   "fix": null
+  },
+  {
+   "id": "unused-lifecycle-reexports",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK",
+   "lines": "1574-1575",
+   "why": "LIFECYCLE = is_live.LIFECYCLE and ENDS = is_live.ENDS (src/RimMandrake/Utils/scratch_reap.py:1574-1575) have zero references in scratch_reap.py or selftest_scratch_reap.py and appear to be leftover aliases from extracting is_live, so delete them if unused externally; unproved: needs a repository search for LIFECYCLE and ENDS",
+   "fix": null
+  }
+ ]
+}
