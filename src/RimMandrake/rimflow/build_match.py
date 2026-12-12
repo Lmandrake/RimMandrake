@@ -467,7 +467,12 @@ def _paths():
 def _mod_folder(root, mod, mods_dir):
     """A mod composed into Biomes is read from the Biomes folder only: a standalone copy left from before it was
     composed is not what the walk loads (second GPT review, 2026-11-17), and with Biomes not deployed the mod is not
-    deployed (third)."""
+    deployed (third). A mod built inside other mods' folders (code_home.json) is read in its first home's deployed
+    folder, the home _mod_src_dir reads in the repo (DirectSun visit 1, 2026-12-11: its first home, Creature Behaviors,
+    is composed into Biomes, so a lookup by its packageId found no folder and every row's mod_hash read None)."""
+    if RR.code_homes(mod, root):
+        pid, folder, _member = member_folder(root, RR.mod_root(mod, root).rstrip("/").rsplit("/", 1)[-1], mods_dir)
+        return pid, folder
     pid = mod_package_id(root, mod)
     comp = composed_into(root, mod)
     if comp == COMPOSE_UNREADABLE:                      # composed or not is unknown: no folder (fourth GPT review)

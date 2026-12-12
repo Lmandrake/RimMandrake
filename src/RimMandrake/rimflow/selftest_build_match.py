@@ -282,6 +282,16 @@ def io_checks(tmp):
           and os.path.isdir(B._mod_src_dir(B.REPO, "DirectSun")),
           "source_sha of a mod built inside other mods' folders (DirectSun, code_home.json) reads its code in its "
           "homes, and its source folder is its first home (%d paths)" % len(homed))
+    # DirectSun visit 1 on Steve2 (2026-12-11): identity read mod_hash None, "no folder whose About.xml names
+    # mandrake.rm.creaturebehaviors", because a homed mod's first home is composed into Biomes; the deployed folder of a
+    # homed mod is its first home's folder in the game, as _mod_src_dir reads its first home in the repo
+    mods3 = os.path.join(tmp, "Mods3")
+    write(os.path.join(mods3, "RimMandrake.Biomes", "About", "About.xml"), ABOUT % "mandrake.rm.biomes")
+    first = B.RR.mod_root("DirectSun", B.REPO).rstrip("/").rsplit("/", 1)[-1]
+    want_pid, want_dep, _m = B.member_folder(B.REPO, first, mods3)
+    got_pid, got_dep = B._mod_folder(B.REPO, "DirectSun", mods3)
+    check(want_dep is not None and (got_pid, got_dep) == (want_pid, want_dep),
+          "a homed mod (DirectSun) is read in its first home's deployed folder (%s): got %s" % (want_dep, got_dep))
     # fourth GPT review (D:\ClaudeWork\rimmandrake\conductor\bm_gpt_review4.log, the job's own probes): a composition
     # file that is there but cannot be read must not send a composed mod to its stale standalone copy
     for bad_json in ("{not json", json.dumps({"compose_wave": 1, "entries": ["Comp"]})):
