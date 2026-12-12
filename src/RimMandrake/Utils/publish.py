@@ -977,6 +977,11 @@ def land(top, *, push_fence=None, prepare=None, priority=False, pinned=None, rec
                 head = out(top, "rev-parse", "HEAD")
                 if pinned is not None and not ref_exists(top, track):
                     head = pinned
+                elif pinned is not None:
+                    # this publish moved the branch itself (the replay, a DLL rebuild commit): the ask follows it, so a
+                    # retry after origin moves does not read its own commit as "HEAD moved after the ask"
+                    # (selftest_publish_own_move_keeps_ask.py; three refusals in a row, FlowWorks landing 2026-12-12)
+                    pinned = head
             except Stranded as s:
                 stranded, head = s, s.tip                # land the replay; only this clone's branch waits
             up = out(top, "rev-parse", track) if ref_exists(top, track) else None
