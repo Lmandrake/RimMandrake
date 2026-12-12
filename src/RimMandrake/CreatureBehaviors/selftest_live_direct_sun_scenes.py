@@ -97,7 +97,9 @@ class Fake:
         if s.on('treeCanopyShadeEnabled') and any(abs(x - a - 1) <= 1 and abs(z - b) <= 1 for a, b in s.trees):
             can = 1.0; sh = max(sh, 1.0); cause = cause or 'tree canopy'
         if s.in_mountain_band(c):
-            sh = max(sh, 1.0); cause = cause or 'mountain shade'
+            # RM_MapComponent_ShadeGrid.ShadeCauseAt names the mountain when its band is as dark as the cast shade (a
+            # rock's lee under the band reads 'mountain shade')
+            sh = max(sh, 1.0); cause = 'mountain shade' if cause in (None, 'lee') else cause
         if s.on('movingShadeEnabled') and any(s.pos.get(h) and z == s.pos[h][1] and 1 <= x - s.pos[h][0] <= 2 for h in s.harroks):
             sh = max(sh, 0.9); cause = cause or 'moving shade'
         ex = 1.0 - sh
@@ -192,10 +194,15 @@ class Fake:
                 else: s.walls.add((x, z))
             return {'success': True}
         if tool == 'jawa/destroy_batch':
-            rx, rz, rw, rh = (int(v) for v in kw['rect'].split(','))
-            for x in range(rx, rx + rw):
-                for z in range(rz, rz + rh): s.rocks.discard((x, z))
+            # the real tool's parameters: rects ('x,z,w,h;...') and categories; it never names a def
+            if 'rects' not in kw or 'rect' in kw or 'defName' in kw:
+                return {'success': False, 'message': 'rects is required'}
+            for r in kw['rects'].split(';'):
+                rx, rz, rw, rh = (int(v) for v in r.split(','))
+                for x in range(rx, rx + rw):
+                    for z in range(rz, rz + rh): s.rocks.discard((x, z))
             return {'success': True}
+        if tool == 'rimworld/set_time_speed': return {'success': True}
         if tool == 'jawa/set_roof_batch':
             for d, (x, z, w, h) in rects(kw['ops']):
                 pts = {(x + i, z + j) for i in range(w) for j in range(h)}

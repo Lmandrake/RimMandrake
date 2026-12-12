@@ -280,6 +280,26 @@ def adult(s, c, apparel_off=True):
     return pid
 
 
+def hold(s, *pids):
+    """Drafts each staged colonist so it stands on its cell: an undrafted colonist wanders off its roof, sand or paving
+    in a long wait (DirectSun visit 1, Steve2 2026-12-11: the roofed colonist read the open one's Heatstroke)."""
+    for pid in pids:
+        r = call(s, "jawa/set_draft", pawnId=pid, drafted=True)
+        need(r.get("success") is not False, "%s could not be drafted: %s" % (pid, json.dumps(r)[:160]))
+
+
+def site(s, size):
+    """A.find_site after clearing rock, chunks and roof from each square it tries: on a mountainous map every square
+    held natural rock or roof (DirectSun visit 1, Steve2 2026-12-11). -> (cx, cz)."""
+    H = A.HALF
+    for cx in range(40, size[0] - 40, 25):
+        for cz in range(40, size[1] - 40, 25):
+            rect = "%d,%d,%d,%d" % (cx - H, cz - H, 2 * H + 1, 2 * H + 1)
+            call(s, "jawa/set_roof_batch", ops="None:" + rect, roofDef="None")
+            call(s, "jawa/destroy_batch", rects=rect, categories="Building,Item,Filth")
+    return looked(A.find_site, s, size)
+
+
 def offset(s, pid):
     return num(looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_SunHeatPatches", "SunOffsetFor", "%s|current" % pid))
 
@@ -349,7 +369,7 @@ def stage_cover(s, e_band):
     looked(A.hold_sky_clear, s, "cover")
     e, sdir = assert_fixed_sun(s, e_band)
     mi = call(s, "jawa/map_info")
-    cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))   # lays Soil: no glare
+    cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))   # lays Soil: no glare
     cells = {"open": (cx - 8, cz - 2), "parasol": (cx - 8, cz + 3), "roof": (cx + 7, cz - 6), "tent": (cx - 1, cz + 7),
              "out": (cx - 3, cz - 6)}
     b = call(s, "jawa/build_batch", ops="Wall:%d,%d" % (cx + 7, cz - 7), stuff="Steel", faction="player")
@@ -501,7 +521,7 @@ if Suite is not None:
         looked(A.hold_sky_clear, s, "camp")
         e, sdir = assert_fixed_sun(s, E_MID)
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
-        cx, cz = looked(A.find_site, s, size)
+        cx, cz = site(s, size)
         dx, dz = sdir
         wall = (int(round(cx - 4 * dx)), int(round(cz - 4 * dz)))
         lee = (int(round(wall[0] + dx)), int(round(wall[1] + dz)))
@@ -742,7 +762,7 @@ if Suite is not None:
         looked(A.hold_sky_clear, s, "dash")
         e, _ = assert_fixed_sun(s, band)
         mi = call(s, "jawa/map_info")
-        cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+        cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
         a, b = (cx - 7, cz), (cx + 7, cz)
         r = call(s, "jawa/build_batch", ops="RM_ShadeTent:%d,%d;RM_ShadeTent:%d,%d" % (a + b), stuff="Cloth", faction="player")
         need(r.get("success"), "the shade tents were not built: %s" % json.dumps(r)[:200])
@@ -829,7 +849,7 @@ if Suite is not None:
         looked(A.hold_sky_clear, s, "paths")
         e, _ = assert_fixed_sun(s, E_HIGH)
         mi = call(s, "jawa/map_info")
-        cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+        cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
         x0, z0 = cx - SPAN // 2, cz - 4
         p0, p1 = (x0, z0), (x0 + SPAN, z0)
         b = call(s, "jawa/build_batch", ops=";".join("Wall:%d,%d" % (x, z0 + 3) for x in range(x0 + 2, x0 + SPAN - 1)),
@@ -995,38 +1015,57 @@ if Suite is not None:
             run += 1
         return run, pts, rows
 
+    def rect_exit(rect, sdir, sign=1):
+        """From the centre of rect (x, z, w, h), stepping along sign x sdir: -> (the last cell inside, the first outside)."""
+        x, z, w, h = rect
+        c = (x + w // 2, z + h // 2)
+        last = c
+        for cell in ray_cells(c, (sign * sdir[0], sign * sdir[1]), w + h + 2):
+            if not (x <= cell[0] < x + w and z <= cell[1] < z + h):
+                return last, cell
+            last = cell
+        return last, last
+
     def stage_massif_and_ridge(s, e_band, biome="Desert"):
-        """On a mountainous map in e_band: a 16x16 RoofRockThick massif, a 3x12 RoofRockThin ridge, and an unroofed
-        Sandstone outcrop, each with cleared open ground down-sun. Asserts the natural roofs via get_roof_batch."""
+        """On a mountainous map in e_band: a 70x70 arena cleared of the map's own rock, roof and plants; in it a 16x16
+        Sandstone massif under RoofRockThick, a 3x12 Sandstone ridge under RoofRockThin, and an unroofed Sandstone
+        outcrop beside a wall, with open ground down-sun of each. Asserts the natural roofs via get_roof_batch.
+        DirectSun visit 1 (Steve2 2026-12-11): the arena kept the map's granite, so the cells past the massif read
+        'indoors', and the edge cell was a corner inside the massif; both left the band unread (length 0)."""
         mi = map_at(s, e_band, biome, hilliness="Mountainous")
         looked(A.hold_sky_clear, s, "mountain")
         e, sdir = assert_fixed_sun(s, e_band)
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
-        # Clear a 70x70 arena in the middle so natural hills never collide with our controlled massif, ridge and plain.
         ax, az = max(10, size[0] // 2 - 35), max(10, size[1] // 2 - 35)
-        call(s, "jawa/set_roof_batch", ops="None:%d,%d,70,70" % (ax, az), roofDef="None")
-        call(s, "jawa/set_plants", ops="CLEAR:%d,%d,70,70" % (ax, az))
-        call(s, "jawa/set_terrain_batch", ops="Soil:%d,%d,70,70" % (ax, az))
-        # Place massif and ridge on the up-sun side of the arena so their bands fall cleanly across the cleared plain.
+        arena = "%d,%d,70,70" % (ax, az)
+        call(s, "jawa/set_roof_batch", ops="None:" + arena, roofDef="None")
+        d = call(s, "jawa/destroy_batch", rects=arena, categories="Building,Item,Filth,Plant")
+        need(d.get("success") is not False, "the arena could not be cleared: %s" % json.dumps(d)[:200])
+        call(s, "jawa/set_terrain_batch", ops="Soil:" + arena)
         dx, dz = sdir
         mx = ax + (6 if dx >= 0 else 48)
         mz = az + (8 if dz >= 0 else 44)
         rx = ax + (6 if dx >= 0 else 56)
         rz = az + (46 if dz >= 0 else 10)
-        # Outcrop: 1x1 Sandstone rock with no roof, separated from both bands.
         ox, oz = ax + 34, az + 34
+        rock = ["Sandstone:%d,%d" % (x, z) for x in range(mx, mx + 16) for z in range(mz, mz + 16)]
+        rock += ["Sandstone:%d,%d" % (x, z) for x in range(rx, rx + 3) for z in range(rz, rz + 12)]
+        b0 = call(s, "jawa/build_batch", ops=";".join(rock))
         r1 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16;RoofRockThin:%d,%d,3,12" % (mx, mz, rx, rz))
         b1 = call(s, "jawa/build_batch", ops="Sandstone:%d,%d;Wall:%d,%d" % (ox, oz, ox, oz + 4), stuff="Steel", faction="player")
-        need(r1.get("success") and b1.get("success"), "mountain staging failed: roof %s build %s" % (r1.get("success"), b1.get("success")))
+        need(b0.get("success") and r1.get("success") and b1.get("success"),
+             "mountain staging failed: rock %s roof %s build %s" % (b0.get("success"), r1.get("success"), b1.get("success")))
         looked(A.advance, s, RECOMPUTE)
-        # Assert natural roofs via get_roof_batch
-        chk = call(s, "jawa/get_roof_batch", rects="%d,%d,70,70" % (ax, az))
+        chk = call(s, "jawa/get_roof_batch", rects=arena)
         ops_str = str(chk.get("ops") or "")
         need("RoofRockThick" in ops_str and "RoofRockThin" in ops_str, "staged mountain roofs not read back: %s" % ops_str[:160])
-        # Edge cells facing down-sun:
-        m_edge = (mx + (15 if dx >= 0 else 0), mz + (15 if dz > 0.3 else 0 if dz < -0.3 else 8))
-        r_edge = (rx + (2 if dx >= 0 else 0), rz + (11 if dz > 0.3 else 0 if dz < -0.3 else 6))
-        m_upsun = (mx + (-2 if dx >= 0 else 17), mz + 8)
+        m_edge, _ = rect_exit((mx, mz, 16, 16), sdir)
+        r_edge, _ = rect_exit((rx, rz, 3, 12), sdir)
+        _, m_upsun = rect_exit((mx, mz, 16, 16), sdir, sign=-1)
+        # the site is asserted: the first cell past each edge is open ground in the band, never 'indoors' or a roof
+        _, past = sun(s, [ray_cells(m_edge, sdir, 1)[0], ray_cells(r_edge, sdir, 1)[0]])
+        bad = [(c, r.get("cause")) for c, r in past.items() if r.get("cause") in ("indoors", "roof")]
+        need(not bad, "the ground past the massif or ridge is not open: %s" % bad)
         return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, 3, 12),
                 "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (ox, oz + 4),
                 "arena": (ax, az, 70, 70)}
@@ -1047,13 +1086,14 @@ if Suite is not None:
                 looked(A.hold_sky_clear, s, tag)
                 e, _ = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")
-                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
                 open_c, roof_c = (cx - 6, cz), (cx + 6, cz)
                 call(s, "jawa/build_batch", ops="Wall:%d,%d" % (cx + 6, cz - 1), stuff="Steel", faction="player")
                 call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % roof_c)
                 looked(A.advance, s, RECOMPUTE)
                 need(open_cells(s, [open_c]), "%s: open cell not open" % tag)
                 p_open, p_roof = adult(s, open_c), adult(s, roof_c)
+                hold(s, p_open, p_roof)
                 o_open, o_roof = offset(s, p_open), offset(s, p_roof)
                 f_open, f_roof = felt_temp(s, p_open), felt_temp(s, p_roof)
                 need(all(v is not None for v in (o_open, o_roof, f_open, f_roof)), "%s: empty reads" % tag)
@@ -1118,7 +1158,7 @@ if Suite is not None:
                 looked(A.hold_sky_clear, s, "lees_" + tag)
                 e, sdir = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")
-                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
                 side = (0, 1) if abs(sdir[0]) >= abs(sdir[1]) else (1, 0)
                 pos = {
                     "wall": (cx - 6 * side[0], cz - 6 * side[1]),
@@ -1180,7 +1220,7 @@ if Suite is not None:
             looked(A.hold_sky_clear, s, "moving_shade")
             e, sdir = assert_fixed_sun(s, E_MID)
             mi = call(s, "jawa/map_info")
-            cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+            cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
             p0, p1 = (cx - 6, cz), (cx + 6, cz)
             need(open_cells(s, [p0, p1]), "strip ends not open")
             sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=p0[0], z=p0[1], faction="player", count=1)
@@ -1291,8 +1331,12 @@ if Suite is not None:
         with t.component("mined_massif_unchanged_and_roofs_cover"):
             need("base_pts" in st, "baseline missing")
             mx, mz, _, _ = st["massif_rect"]
-            d = call(s, "jawa/destroy_batch", rect="%d,%d,4,4" % (mx + 4, mz + 4), defName="Sandstone")
-            need(d.get("success") is not False, "destroy_batch failed")
+            rx, rz, _, _ = st["ridge_rect"]
+            # mining: the rock under the roof goes (a 4x4 room in the massif, the thin-roof colonist's cell in the ridge);
+            # jawa/destroy_batch takes rects and categories (rect and defName were dropped unread: visit 1)
+            d = call(s, "jawa/destroy_batch", rects="%d,%d,4,4;%d,%d,1,1" % (mx + 4, mz + 4, rx + 1, rz + 2),
+                     categories="Building")
+            need(d.get("success") is not False, "destroy_batch failed: %s" % json.dumps(d)[:200])
             looked(A.advance, s, RECOMPUTE)
             _, after_rows = sun(s, st["base_pts"])
             after = {c: (after_rows.get(c, {}).get("shade"), after_rows.get(c, {}).get("cause")) for c in st["base_pts"]}
@@ -1587,7 +1631,7 @@ if Suite is not None:
                 looked(A.hold_sky_clear, s, "glare_" + tag)
                 e, sdir = assert_fixed_sun(s, E_HIGH)
                 mi = call(s, "jawa/map_info")
-                cx, cz = looked(A.find_site, s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
                 # Lay natural Sand and PavedTile floor over Sand
                 call(s, "jawa/set_terrain_batch", ops="Sand:%d,%d,10,10;PavedTile:%d,%d,4,4" % (cx - 5, cz - 5, cx + 1, cz - 5))
                 w_sand, w_pave = (cx - 3, cz + 1), (cx + 2, cz - 3)
@@ -1599,6 +1643,7 @@ if Suite is not None:
                 p_gog = adult(s, (cx - 1, cz - 3))
                 w = call(s, "jawa/pawn_gear", **{"pawn": p_gog, "action": "wear", "def": "RM_SunGogglesGlass"})
                 need(w.get("success"), "%s: goggles could not be worn: %s" % (tag, w.get("message")))
+                hold(s, p_sand, p_pave, p_gog)
                 looked(A.advance, s, 3000)
                 g_s, g_p, g_g = (hediff_sev(s, p, "RM_GlareBlind") for p in (p_sand, p_pave, p_gog))
                 _, rows = sun(s, [lee_sand, lee_pave])
@@ -1616,6 +1661,7 @@ if Suite is not None:
             set_rows(t, sandGlareEnabled=False)
             looked(A.advance, s, RECOMPUTE)
             p_fresh = adult(s, last["sand_c"])
+            hold(s, p_fresh)
             looked(A.advance, s, 1500)
             g_off = hediff_sev(s, p_fresh, "RM_GlareBlind")
             _, rows = sun(s, [last["lee_sand"]])
@@ -1636,8 +1682,10 @@ if Suite is not None:
             assert_small_list(s)
             mt = stage_massif_and_ridge(s, E_MID)
             m_len, m_pts, _ = lee_run(s, mt["m_edge"], mt["dir"], limit=40, cause_substr="mountain")
-            need(m_len >= 4 and len(m_pts) > m_len + 4, "band edge not straddleable (len %d)" % m_len)
-            c_in, c_out = m_pts[1], m_pts[m_len + 2]
+            # the massif is rock, so its own lee (cot E cells, under 2.2 at E 25) lies first behind it: the in-band half
+            # and its 4x4 panel stand past that lee, so the mountain row alone tells the halves apart (visit 1)
+            need(m_len >= 8 and len(m_pts) > m_len + 5, "band edge not straddleable (len %d)" % m_len)
+            c_in, c_out = m_pts[5], m_pts[m_len + 3]
             side = (0, 1) if abs(mt["dir"][0]) >= abs(mt["dir"][1]) else (1, 0)
             p_in_c = (c_in[0] + 4 * side[0], c_in[1] + 4 * side[1])
             p_out_c = (c_out[0] + 4 * side[0], c_out[1] + 4 * side[1])
@@ -1764,7 +1812,12 @@ if Suite is not None:
             with t.component("tick_cost_%s" % tag):
                 if all_off:
                     set_rows(t, **{n: False for n in [r[0] for r in ROWS] + QUIET_ROWS})
-                r = call(s, "jawa/map_comp_timing", ticks=2100)
+                # map_comp_timing samples ticks the game runs at the caller's speed: a paused game gives none (visit 1)
+                call(s, "rimworld/set_time_speed", speed=1)
+                try:
+                    r = call(s, "jawa/map_comp_timing", ticks=2100)
+                finally:
+                    call(s, "rimworld/set_time_speed", speed=0)
                 if all_off:
                     set_rows(t, **{n: True for n in [r[0] for r in ROWS] + QUIET_ROWS})
                 comps = r.get("components") or r.get("rows") or []
