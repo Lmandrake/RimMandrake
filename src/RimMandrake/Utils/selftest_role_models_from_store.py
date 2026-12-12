@@ -297,6 +297,7 @@ def t_a_wrong_value_is_refused_by_name():
     cases = (
         ("judge", "haiku", None, "Danger"),
         ("judge", "sonnet", None, "cheaper tier"),
+        ("rm-judge", "sonnet", None, "cheaper tier"),
         ("gemini-lane", None, "high", "takes no effort"),
         ("gemini-lane", "claude-opus-5-5", None, "reservation"),
         ("art-image", "gpt-6.2-sol", None, "reservation"),
@@ -317,12 +318,15 @@ def t_a_wrong_value_is_refused_by_name():
     rc, out, _ = _run_pipe(db, "model", "judge", "fable")
     check(rc != 0 and "--why" in out, "a-wrong-value-is-refused-by-name: a write with no --why is refused", out)
     import control_settings as CS
-    try:
-        CS.set_values({CS.role_setting("judge", "model"): "sonnet"}, "selftest", p=db)
-        check(False, "a-wrong-value-is-refused-by-name: `./pipe set` past the role guard was taken")
-    except C.Refused as exc:
-        check("role_models.judge.valid" in str(exc) or "rule" in str(exc).lower(),
-              "a-wrong-value-is-refused-by-name: `./pipe set` of a role's row meets the same guard", str(exc))
+    for judge_role in ("judge", "rm-judge"):
+        try:
+            CS.set_values({CS.role_setting(judge_role, "model"): "sonnet"}, "selftest", p=db)
+            check(False, "a-wrong-value-is-refused-by-name: `./pipe set` past the %s guard was taken" % judge_role)
+        except C.Refused as exc:
+            rule_name = "role_models.%s.valid" % judge_role.replace("-", "_")
+            check(rule_name in str(exc) or "rule" in str(exc).lower(),
+                  "a-wrong-value-is-refused-by-name: `./pipe set` of %s's row meets the same guard" % judge_role,
+                  str(exc))
     check(_rev(db) == rev0, "a-wrong-value-is-refused-by-name: no refused write reached the store", (rev0, _rev(db)))
 
 

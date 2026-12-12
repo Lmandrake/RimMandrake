@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """role_models.py - every role's model and effort, held in the control store and read at launch time.
 
-Item RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE; page design/specs/2026-12-09-seat-model-in-store/boundary.md
-(version 0.2.0); tests src/RimMandrake/Utils/selftest_role_models_from_store.py.
+Item RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE; page design/specs/2026-12-11-role-models-in-store/boundary.md;
+tests src/RimMandrake/Utils/selftest_role_models_from_store.py.
 
 The owner, 2026-12-09: "Please capture all model role definitions into the control store along with the conductor one
 so switching models and effort is trivial." One table of the control store (the settings rows) holds each role's
@@ -123,7 +123,8 @@ ROLES = {
     "rm-consult": _role("agent", "claude", ".claude/agents/rm-consult.md"),
     "rm-fixer": _role("agent", "claude", ".claude/agents/rm-fixer.md"),
     "rm-judge": _role("agent", "claude", ".claude/agents/rm-judge.md (the art judge: art_calibration.py)",
-                      calibration=_GATE % "art_calibration.py (row art_judge_brief)"),
+                      calibration=_GATE % "art_calibration.py (row art_judge_brief)",
+                      models_ok=_JUDGES, models_why=_JUDGES_WHY),
     "rm-testpilot": _role("agent", "claude", ".claude/agents/rm-testpilot.md (a Test Pilot sitting)", ("test-pilot",)),
 }
 _ALIASES = {a: name for name, r in ROLES.items() for a in (name, *r["aliases"])}
