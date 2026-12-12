@@ -982,6 +982,11 @@ def t_tweak_starts_no_blind_read():
 
             if kind == "offline_failure":
                 assert git(remote, "rev-parse", "refs/heads/main") == base
+                # a Tweak that did not land frees its proof checkout (it reads as stranded work to the pool alarm)
+                # and keeps the candidate diff in Transient/tweak_proof/
+                assert not (root / ".git" / f"work-{kind}").exists(), "failed Tweak left its proof checkout"
+                saved = root / "Transient" / "tweak_proof" / f"work-{kind}.diff"
+                assert saved.is_file() and b"<rate>3</rate>" in saved.read_bytes(), "candidate diff not saved"
                 continue
             git(root, "fetch", "-q", "origin", "main")
             head = git(root, "rev-parse", "origin/main")

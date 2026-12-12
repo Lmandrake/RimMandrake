@@ -1035,6 +1035,29 @@ def scratch_checkout(mod):
     return Path(result.stdout.strip().splitlines()[-1])
 
 
+def free_failed_proof(root, work):
+    """A Tweak that did not land frees its proof checkout. The checkout holds only a copy of the candidate that the
+    maker's own clone (root) still holds; left behind, its dirty files read as stranded work to the clone-pool alarm
+    (2026-12-12: 8 tweak-FlowWorks clones, ring CLONE_POOL_BREACH). The diff goes to Transient/tweak_proof/ first;
+    any doubt keeps the checkout and names it."""
+    try:
+        subprocess.run(["git", "-C", str(work), "add", "-A", "--", ".", ":!**/__pycache__/**"], check=True,
+                       capture_output=True, timeout=120)
+        diff = subprocess.run(["git", "-C", str(work), "diff", "--cached", "--binary", "HEAD"], check=True,
+                              capture_output=True, timeout=120).stdout
+        unpushed = git(work, "log", "origin/main..HEAD", "--oneline")
+        if unpushed:
+            raise RuntimeError("the checkout holds commits no remote has")
+        out = Path(root) / "Transient" / "tweak_proof"
+        out.mkdir(parents=True, exist_ok=True)
+        patch = out / (Path(work).name + ".diff")
+        patch.write_bytes(diff)
+        shutil.rmtree(work)
+        print(f"Tweak proof checkout freed; its candidate diff: {patch}", file=sys.stderr)
+    except (OSError, RuntimeError, Refused, subprocess.SubprocessError) as exc:
+        print(f"Tweak proof checkout: {work} (kept: {exc})", file=sys.stderr)
+
+
 def copy_candidate_objects(root, work, candidate):
     git(work, "fetch", "-q", str(root), candidate)
 
@@ -1282,7 +1305,7 @@ def run(root, args):
             if landed and not git(work, "status", "--porcelain") and not git(work, "log", "origin/main..HEAD", "--oneline"):
                 shutil.rmtree(work)
             else:
-                print(f"Tweak proof checkout: {work}", file=sys.stderr)
+                free_failed_proof(root, work)
 
 
 def main(argv=None):
