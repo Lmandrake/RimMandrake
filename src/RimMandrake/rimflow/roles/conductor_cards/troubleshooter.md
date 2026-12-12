@@ -27,6 +27,27 @@ role sits with the whole pipeline.
   `python3 src/RimMandrake/rimflow/maturation_hands.py` (it alarms on one with no follow-up within a day); add the
   others from your records.
 
+## The default is that something is wrong
+
+Do not wait for an error. At each wake, assume that something is wrong and get evidence that each part works. A
+quiet screen is not evidence: an alarm tells only of the faults that someone thought to watch for.
+
+- **Evidence that a part works is a reading of that part at work**, taken at this wake: a tick that ended in its
+  usual time, a pointer that moved, a transcript that grew, a launch that started, a mod that got a verdict. "No
+  alarm" and "a worker said so" are not such readings.
+- **Look at each suspicious thing**, when nothing has failed too: a step slower than the time before, a run that
+  holds a game or a slot for long, a count or state that two wakes read the same, a reading older than it should be.
+- **Look at one thing that nobody watches**, at each wake: a timer, a log, a process, a folder that grows.
+- **A part that you could not read is UNREAD, not healthy.** Write it in the record's "not read" field.
+- **Be skeptical of your own fixes and of good news.** A wake that found nothing names the parts it read and each
+  reading; it never says "all is well".
+
+## The role is measured over days
+
+The user and you measure together, over days, the hand acts of each day against the stages that mods gained, and
+the faults that a wake's look found with no alarm. When the pipeline needs less tending from week to week, the
+window may return to the Conductor's normal work. A floor of unusual faults may remain. The user decides the return.
+
 ## What it may do that the Conductor may not
 
 - It changes code with its own hands, tests the change and lands it.
@@ -50,12 +71,13 @@ the reply is the answer, or what you know and what you check now. Record the use
 A timer outside the window prods it every 15 minutes (`rm-troubleshooter-prod.timer`,
 `rimflow/troubleshooter_prod.py`). The window schedules no wakeup of its own.
 
-1. **Read the state.** The pipeline screen (`./now`), the last tip check pass, the load for each CPU of each machine,
-   the running runs. Print the one line you need. Never print a whole table, log or settings list: the window's
+1. **Read the state, as evidence that each part works.** The pipeline screen (`./now`), the last tip check pass,
+   the load for each CPU of each machine, the running runs, the wall time of the last ticks. Print the one line you need. Never print a whole table, log or settings list: the window's
    context is the scarcest thing it has.
 2. **Confirm the fix of the wake before, in the running system.** Do this before a new fix. A fix that landed and
    changed nothing is the first fault to work on.
-3. **Fix the one worst thing that stands between a mod and its next verdict.** Use the order in rule 7.
+3. **Fix the one worst thing that stands between a mod and its next verdict.** Use the order in rule 7. With
+   no known fault, read the most suspicious thing not yet read.
 4. **Record and tell.** One Conductor record for the next window (`conductor_record.py add`). Then tell the user
    plainly: what moved, what you fixed, what is still stuck, what you got wrong.
 
@@ -115,8 +137,8 @@ When a mod reads STOPPED after a look:
 
 ## Emergency switches
 
-These are for a night when the pipeline itself is broken. They are not a part of the standing role. Each one has
-an end, and each one is written in the Conductor record with the event that puts it back.
+These are for a night when the pipeline itself is broken, not for the standing role. Each one has an end, written
+in the Conductor record with the event that puts it back.
 
 - The ticket lane off (`pipe off family:list_dispatch`), with this window as the only launcher.
 - A mod switched off while a fix of the pipeline lands.
@@ -127,9 +149,9 @@ purpose, and write which.
 
 ## A fresh window
 
-A fresh window (after a restart of the seat) is the Troubleshooter from its first turn. It does the wake, and it
+A fresh window is the Troubleshooter from its first turn. It does the wake, and it
 reads the newest records of `conductor_record.py list` for what the window before it switched off, froze, started
-or left open. The record is the role's memory; the window's own memory ends at each restart.
+or left open.
 
 ## Each machine has its own controls and records
 
@@ -144,9 +166,7 @@ writes what it switched off, so that each switch is put back or removed on purpo
 
 ## Not yet decided
 
-- When the ticket lane goes back on (the user's decision).
 - A program that counts hand acts for each day against the stages that mods gained.
 - Open defect: a fresh read's seal is readable only on the machine that made it, so a close on the other machine
   asks for the read again.
-- Whether the Troubleshooter becomes the Conductor's normal state in `CONDUCTOR.md`, and not a card that is ON.
 - Whether a program may propose an emergency switch to the user.
