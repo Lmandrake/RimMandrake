@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797034333.2938504,
+ "last_act_at": 1797039156.1809535,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 949,
+ "rev": 950,
  "schema": 1,
- "sent_at": 1797035087.589761,
- "sent_at_utc": "2026-12-12T00:24:47Z",
+ "sent_at": 1797039588.5916145,
+ "sent_at_utc": "2026-12-12T01:39:48Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -779,16 +779,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000932",
-   "at_pacific": "2026-12-10 08:55:07 PM PST",
-   "date": "2026-12-11",
-   "layer": "control",
-   "said": "Turn off new ticket launching entirely. You are the only launcher.",
-   "scope": "family:list_dispatch",
-   "until": null,
-   "why": "Fixer, on his order of 8:53 PM PST 2026-12-10: new ticket launching is off entirely; this window is the only launcher"
-  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
