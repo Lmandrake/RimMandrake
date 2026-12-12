@@ -40,9 +40,7 @@ def reader_model():
     return (os.environ.get("FRESH_READER_GEMINI_MODEL") or "").strip() or GL.DEFAULT_MODEL
 
 
-def local_agy():
-    return shutil.which("agy") or next((p for p in [os.path.expanduser("~/.local/bin/agy")] if os.path.exists(p)), None)
-
+from agy_transport import local_agy, agy_args
 
 def agy_host():
     """-> the ssh target of the host that holds agy: RM_FRESH_READER_AGY_HOST, else live_line.HOSTS' Archmagi."""
@@ -52,10 +50,6 @@ def agy_host():
     import live_line
     return live_line.HOSTS["archmagi"][1]
 
-
-def agy_args(prompt, model, resume=None):
-    args = ["--print=" + prompt, "--model", model, "--output-format", "json", "--dangerously-skip-permissions"]
-    return args + (["--conversation", resume] if resume else [])
 
 
 def contract_lines(answer):
@@ -68,24 +62,8 @@ def contract_lines(answer):
 
 
 def parse_reply(result, who="Gemini reader (agy)"):
-    """-> (conversation id, response text) of one `agy --print --output-format json` call, or CouldNotLook with its cause."""
-    out, err = (result.stdout or "").strip(), (result.stderr or "").strip()
-    reply = None
-    for line in reversed(out.splitlines()):
-        try:
-            reply = json.loads(line)
-            break
-        except ValueError:
-            continue
-    refused = reply.get("response") if isinstance(reply, dict) and reply.get("status") != "SUCCESS" else None
-    if refused is not None and not isinstance(refused, str):
-        refused = json.dumps(refused)           # an error object, whatever its shape
-    said = "; ".join(x for x in (err, refused) if x)
-    if result.returncode or not isinstance(reply, dict):
-        raise CouldNotLook("%s exited %s: %s" % (who, result.returncode, said or out[-300:] or "no output"))  # cut-ok: error tail
-    if reply.get("status") != "SUCCESS" or not reply.get("conversation_id") or not isinstance(reply.get("response"), str):
-        raise CouldNotLook("%s returned no result (status %s): %s" % (who, reply.get("status"), said or out[-300:]))  # cut-ok: error tail
-    return reply["conversation_id"], reply["response"]
+    from agy_transport import parse_reply as parse
+    return parse(result, who, error_cls=CouldNotLook)
 
 
 def verdict_of(text):

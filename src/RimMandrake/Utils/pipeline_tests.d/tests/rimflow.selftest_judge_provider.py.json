@@ -1,0 +1,19 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_provider.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/judge_provider.py",
+    "src/RimMandrake/rimflow/judge_remote.py",
+    "src/RimMandrake/rimflow/agy_transport.py",
+    "src/RimMandrake/rimflow/fresh_read_gemini.py",
+    "src/RimMandrake/rimflow/harness_transcript.py",
+    "src/RimMandrake/rimflow/effort.py",
+    "src/RimMandrake/rimflow/role_launch.py",
+    "src/RimMandrake/rimflow/spend_watchdog.py",
+    "src/RimMandrake/rimflow/job_title.py",
+    "src/RimMandrake/Utils/dispatch_door.py",
+    "design/specs/2026-12-12-judge-provider-route/boundary.md"
+  ],
+  "_why": "actual provider launch argv, typed native source/usage, no fallback, cold independence and remote streamed mirror"
+}

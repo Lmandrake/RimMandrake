@@ -1,0 +1,82 @@
+{
+  "question": "Conductor: define card accounting compatible with native subscription-pool usage and the standing stage ceiling; no guessed prices, Claude conversion or zero spend. Native builder/reader admission exists, but a weighted judge-card cap currently has no compatible unit for prices:null models.",
+  "limits": [
+    {
+      "kind": "bar",
+      "limit": "standing stage ceiling and account-plan admission"
+    },
+    {
+      "kind": "our own rule",
+      "limit": "weighted-card implementation only accepts list-priced models"
+    }
+  ],
+  "catalog": "/home/mandrake/dev/Lodestar/sync/models.json",
+  "catalog_sha256": "288413035813e7006dcdff4aa1d18e1fdf6e7577a5c165724fc0956abb37c1f0",
+  "actual_entries": {
+    "gpt-6.1-sol": {
+      "provider": "openai",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 400000,
+      "supports_1m": false,
+      "aa_family": null,
+      "prices": null,
+      "note": "Codex/ChatGPT subscription model; no per-token list price in weighted_v2."
+    },
+    "gemini-4-neon-high": {
+      "provider": "google",
+      "tier": "flagship",
+      "status": "active",
+      "banned": false,
+      "context": 1000000,
+      "supports_1m": true,
+      "aa_family": null,
+      "prices": null,
+      "note": "Antigravity CLI default Gemini model."
+    }
+  },
+  "no_launch_counterfactual": [
+    {
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "outcome": "COULD NOT LOOK",
+      "native_processes": 0,
+      "cause": "the routed judge has no weighted_v2 price; no model was started: unknown model 'gpt-6.1-sol' (as 'gpt-6.1-sol'): not in role_launch.MODEL_PRICES; add its list prices from Anthropic's pricing page, there is no fallback weight",
+      "weighted_v2": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-4-neon-high",
+      "outcome": "COULD NOT LOOK",
+      "native_processes": 0,
+      "cause": "the routed judge has no weighted_v2 price; no model was started: unknown model 'gemini-4-neon-high' (as 'gemini-4-neon-high'): not in role_launch.MODEL_PRICES; add its list prices from Anthropic's pricing page, there is no fallback weight",
+      "weighted_v2": null
+    }
+  ],
+  "former_launcher_red": [
+    {
+      "provider": "codex",
+      "observed": "former launcher selected Claude",
+      "native_processes": 0
+    },
+    {
+      "provider": "gemini",
+      "observed": "former launcher selected Claude",
+      "native_processes": 0
+    }
+  ],
+  "former_launcher_source_sha256": "aa1ddf1518c241db340c67a98bee3797b14c13cdee3b6568a3ef0f9a0469d51e",
+  "guards": [
+    "src/RimMandrake/rimflow/judge_beside.py::_judge_process",
+    "src/RimMandrake/rimflow/judge_beside.py::card_launch_runner",
+    "src/RimMandrake/rimflow/judge_beside.py::fork_spend",
+    "src/RimMandrake/rimflow/report_cards.py::run_usage"
+  ],
+  "existing_native_pool_reuse": [
+    "src/RimMandrake/rimflow/codex_lane.py::run_codex -> Utils/agent_runner.py::run/quota_gate: native codex_usage and account_plan leave guard",
+    "src/RimMandrake/rimflow/fresh_read_beside.py::codex_call/read_sealed and fresh_read_gemini.py::read_with_gemini: router/native-pool admission; no capped judge-card weighted conversion"
+  ],
+  "real_model_launches": 0,
+  "game_calls": 0
+}

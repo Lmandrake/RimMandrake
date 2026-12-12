@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-judge-provider-route/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_judge_provider.py"
+}

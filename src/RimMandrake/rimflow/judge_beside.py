@@ -834,6 +834,9 @@ def prepare_argv(session_id, reading_list, model=None, about="the brief and the 
     detail (the mod and kind)."""
     import role_models as RM
     model = model or RM.model("judge")     # the role's model, read from the store at launch
+    native = _provider_launch(os.getcwd(), "prepare", model)
+    if native:
+        return native["argv"]
     return JT.title_args("Judge preparation", about) + [
         "claude", "-p",
         "--model", RL.launch_model(model),
@@ -881,7 +884,7 @@ def _local_machine():
     return WR.STEVE if "steve" in host else WR.ARCH
 
 
-def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=None, maker_session=None,
+def route_judge_look(mod, kind, *, model=None, provider=None, effort=None, game=None, machine=None, maker_session=None,
                      work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
     """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
 
@@ -890,6 +893,14 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
     """
     import work_router as WR
 
+    if not provider and model and not EF.is_known_model(model, "claude"):
+        provider = next((p for p in ("codex", "gemini") if EF.is_known_model(model, p)), None)
+    if provider:
+        import judge_provider as JP
+        try:
+            provider, chosen_model, chosen_effort = JP.provider_model(model, provider, effort)
+        except JP.EvidenceFault as exc:
+            raise Refused(str(exc)) from exc
     is_pipeline = (work == "pipeline")
     makers = _collect_maker_sessions(maker_session)
     if binds is None:
@@ -897,10 +908,10 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
     else:
         on, why = bool(binds), ("on" if binds else "router.binds is off")
     if not on:
-        chosen = model or "opus"
+        chosen = chosen_model if provider else (model or "opus")
         return {
-            "bound": False, "provider": "Claude", "model": chosen,
-            "effort": effort or EF.level(chosen), "machine": machine, "account": None,
+            "bound": False, "provider": provider or "Claude", "model": chosen,
+            "effort": (chosen_effort if provider else (effort or EF.level(chosen))), "machine": machine, "account": None,
             "game": None if is_pipeline else (WR.canonical_game(game) if game else None), "session": None,
             "blind": True, "excluded_sessions": makers, "why": why,
         }
@@ -930,6 +941,8 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         req["judge_prefer"] = gh or _local_machine()
     if work:
         req["work"] = work
+    if provider:
+        req["provider_order"] = [provider]
     if model:
         req["model"] = model
     if effort:
@@ -944,11 +957,30 @@ def route_judge_look(mod, kind, *, model=None, effort=None, game=None, machine=N
         if isinstance(route, dict) and route.get("why") and not ROUTER_FAULT.search(reason):
             raise RouteWait(reason)
         raise Refused(reason)
+    if provider and str(route["provider"]).lower() != provider:
+        raise Refused("router changed the explicit judge provider")
     if route.get("session") and route["session"] in makers:
         raise Refused("blind boundary: router returned maker session %s for judge" % route["session"])
     route.setdefault("excluded_sessions", list(makers))
     route["blind"] = True
     return route
+
+
+def _provider_launch(room, kind, model, *, effort=None, clone=None):
+    """A cold provider launch; no unverified cross-harness fork or role-pin reset."""
+    import judge_provider as JP
+    try:
+        provider, actual, level = JP.provider_model(model, effort=effort)
+    except JP.EvidenceFault as exc:
+        raise Refused(str(exc)) from exc
+    if provider == "claude":
+        return None
+    env = clean_env(room=room, kind=kind)
+    env["RM_JUDGE_PROVIDER"] = provider
+    argv = [provider, "--model", actual, "--effort", level]
+    if clone:
+        argv += ["--add-dir", clone]
+    return {"argv": argv, "env": env, "cwd": room, "mode": "cold", "provider": provider, "model": actual}
 
 
 def judge_launch_spec(room, kind, model=None, fork_session_id=None, base_env=None, *, effort=None, maker_sessions=()):
@@ -958,6 +990,9 @@ def judge_launch_spec(room, kind, model=None, fork_session_id=None, base_env=Non
     makers = set(_collect_maker_sessions(maker_sessions, base_env=None)) if maker_sessions else set()
     if fork_session_id and fork_session_id in makers:
         raise Refused("blind boundary: judge cannot fork the maker's own session %s" % fork_session_id)
+    native = _provider_launch(room, kind, model, effort=effort)
+    if native:
+        return native
     argv = [
         "claude", "-p",
         "--model", RL.launch_model(model, base_env),
@@ -1983,6 +2018,8 @@ def run_look(
     now=None,
     card=None,
     spend_ledger=None,
+    launch_model=None,
+    launch_effort=None,
 ):
     """Execute one look end-to-end:
     1. Validate request (no builder words, exact computed scope).
@@ -2077,11 +2114,11 @@ def run_look(
             # Decide fork vs cold start
             can_fork, fork_why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "no prepared session")
             fork_sid = prep_rec["session_id"] if can_fork else None
-            launch = judge_launch_spec(room, kind, model=((prep_rec or {}).get("model") or _judge_role_model()),
-                                       fork_session_id=fork_sid)
+            launch = judge_launch_spec(room, kind, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()),
+                                       fork_session_id=fork_sid, effort=launch_effort)
 
             res = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
-            sp = fork_spend(res, model=((prep_rec or {}).get("model") or _judge_role_model()))
+            sp = fork_spend(res, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
             spend_tokens = 0 if _is_blind(sp) else sp
             last_spend += spend_tokens
 
@@ -2159,7 +2196,7 @@ def run_look(
             if errs:
                 reasked = True
                 res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
-                sp2 = fork_spend(res2, model=((prep_rec or {}).get("model") or _judge_role_model()))
+                sp2 = fork_spend(res2, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp2):
                     total_reask_spend += sp2
                     last_spend += sp2
@@ -2192,7 +2229,7 @@ def run_look(
                 packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
                 given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
                 res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
-                sp_rep = fork_spend(res_rep, model=((prep_rec or {}).get("model") or _judge_role_model()))
+                sp_rep = fork_spend(res_rep, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp_rep):
                     total_reask_spend += sp_rep
                     last_spend += sp_rep
@@ -2221,6 +2258,7 @@ def run_look(
                 "given_packet": True,
                 "verdict_returned": True,
                 "forked_from": fork_sid,
+                **{key: res[key] for key in ("provider", "model", "transcript", "native_transcript", "native_sha256") if key in res},
             }
             if judge_ctx is not None:
                 judge_session["context_tokens"] = judge_ctx
@@ -2408,6 +2446,8 @@ def session_context_tokens(session_or_res=None, *, transcript=None, session_id=N
     raw = src.get("context_tokens")
     if isinstance(raw, int) and not isinstance(raw, bool):
         return raw
+    if src.get("provider") in ("codex", "gemini"):
+        return None
     sid = session_id or src.get("session_id")
     if isinstance(sid, str) and sid:
         found = DH.find_transcript(sid)
@@ -2432,7 +2472,8 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model=None, base_env=
     Refuses if `fixer_clone` is absent or is inside `room`."""
     import role_models as RM
     model = model or RM.model("judge")     # the role's model, read from the store at launch
-    use_fresh = bool(fresh) or needs_fresh_fixer(context_tokens)
+    native = _provider_launch(room, "fixer", model, clone=fixer_clone)
+    use_fresh = bool(native) or bool(fresh) or needs_fresh_fixer(context_tokens)
     if not use_fresh and not judge_session_id:
         raise Refused("fixer step requires the refusing judge's session id")
     if not fixer_clone:
@@ -2449,7 +2490,7 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model=None, base_env=
         fixer_sid = judge_session_id
         session_args = ["--resume", judge_session_id]
         title = JT.title_args("Judge's fix", os.path.basename(os.path.normpath(room)))
-    argv = [
+    argv = native["argv"] if native else [
         "claude", "-p",
         "--model", RL.launch_model(model, base_env),
         *session_args,
@@ -2460,7 +2501,7 @@ def fixer_launch_spec(judge_session_id, room, fixer_clone, model=None, base_env=
     ] + EF.effort_args(model) + title
     spec = {
         "argv": argv,
-        "env": clean_env(base_env, room, "fixer"),
+        "env": native["env"] if native else clean_env(base_env, room, "fixer"),
         "cwd": room,
         "clone": fixer_clone,
         "mode": "fresh_fixer" if use_fresh else "fixer",
@@ -3710,6 +3751,46 @@ def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
     goes there, the transcript comes back, and everything else the look reads stays here."""
     import detached_helper as DH
 
+    provider = (env or {}).get("RM_JUDGE_PROVIDER") or (argv[0] if argv[0] in ("codex", "gemini") else None)
+    if provider in ("codex", "gemini"):
+        if "--resume" in argv or "--fork-session" in argv:
+            raise CouldNotLook("an unverified provider session cannot be resumed or forked")
+        def option(name, default=None):
+            return argv[argv.index(name)+1] if name in argv else default
+        try:
+            RL.resolve_model(option("--model"))
+        except RL.UnknownModel as exc:
+            raise CouldNotLook("the routed judge has no weighted_v2 price; no model was started: %s" % exc) from exc
+        transport_sid = str(uuid.uuid4())
+        import spend_watchdog as SW
+        call = [sys.executable, os.path.join(HERE, "judge_provider.py"), "--provider", provider,
+                "--model", option("--model"), "--effort", option("--effort"),
+                "--session-id", transport_sid, "--room", cwd,
+                "--transcript", os.path.join(DH.project_dir(cwd), transport_sid + ".jsonl"),
+                "--poll-s", str(SW.POLL_S),
+                "--tools", option("--tools", ""), "--timeout", str(limit or time_budget.CALL_S)]
+        if option("--add-dir"):
+            call += ["--add-dir", option("--add-dir")]
+        if remote:
+            call = [sys.executable, os.path.join(HERE, "judge_remote.py"), "--machine", remote,
+                    "--room", cwd, "--store", look_rooms(), "--kind", (env or {}).get("RM_JUDGE_KIND", ""), "--", *call]
+        reply = runner(call, cwd=cwd, env=env, input=prompt, capture_output=True, text=True,
+                       timeout=limit or time_budget.CALL_S)
+        try:
+            result = json.loads(reply.stdout)
+        except (ValueError, TypeError) as exc:
+            raise CouldNotLook("routed %s judge gave no readable result: %s" % (provider, reply.stderr or "")) from exc
+        if reply.returncode or result.get("provider") != provider or not result.get("native_sha256"):
+            raise CouldNotLook("routed %s judge gave no native source evidence" % provider)
+        if not all(os.path.isfile(result.get(k) or "") for k in ("transcript", "native_transcript")):
+            raise CouldNotLook("routed %s judge gave no transcript" % provider)
+        if sha256_file(result["native_transcript"]) != result["native_sha256"]:
+            raise CouldNotLook("routed %s native transcript hash differs" % provider)
+        if result.get("session_id") in _collect_maker_sessions():
+            raise CouldNotLook("blind boundary: provider reused the maker session")
+        if _is_blind(fork_spend(result, model=option("--model"))):
+            raise CouldNotLook("routed %s judge usage is unmeasured" % provider)
+        return result
     if remote and "--resume" in argv:
         raise CouldNotLook("a prepared judge session is on this machine and cannot start on %s" % remote)
     # The judged room stays outside the repo. Project settings, MCPs and memory may name earlier work.
@@ -3778,7 +3859,24 @@ def _remote_machine(routed):
     return machine if machine and machine != _local_machine() else None
 
 
-def look_route(mod, kind, model, *, game=None, maker_session=None, work=None, rfx=None):
+def judge_route_constraint(root, mod):
+    """An explicit mod instruction, separate from the global judge model pin."""
+    path = os.path.join(root, "design", "concepts", mod, "version", "judge_route.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            record = json.load(f)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError) as exc:
+        raise Refused("the mod's judge provider instruction is unreadable: %s" % path) from exc
+    if (not isinstance(record,dict) or set(record) != {"provider","why"}
+            or record.get("provider") not in ("codex","gemini")
+            or not isinstance(record.get("why"),str) or not record["why"].strip()):
+        raise Refused("the mod's judge_route.json requires provider codex|gemini and its nonempty why")
+    return record["provider"]
+
+
+def look_route(mod, kind, model, *, provider=None, game=None, maker_session=None, work=None, rfx=None):
     """-> the router's route for a judge look: the ONE room question of a look. `look()` asks it before it judges, and the
     tick (maturation_dispatch.launch_card_look) asks it before it starts the unit that runs `look()`, so a tick that sees
     room never starts a loop that sees none. Raises RouteWait (no room, a hold, a stop: ends by itself) or Refused.
@@ -3788,9 +3886,17 @@ def look_route(mod, kind, model, *, game=None, maker_session=None, work=None, rf
     (RIMMANDRAKE_FIX_JUDGE_LOOP_LAUNCHES_THAT_CANNOT_LOOK_PIN_CLOSED, Ignition 2026-12-10: five loops pinned to a closed
     Archmagi while SteveDesktop had room)."""
     rfx = dict(rfx or {})
+    constraint = judge_route_constraint(rfx.get("root",REPO),mod)
+    if constraint:
+        if provider and provider != constraint:
+            raise Refused("the explicit judge provider conflicts with the mod's judge_route.json")
+        provider = constraint
+        # The role's default is not an explicit choice of this provider's model.
+        if EF.is_known_model(model,"claude"):
+            model = None
     binds = rfx.get("router_binds", rfx.get("binds"))
     return route_judge_look(
-        mod, kind, model=model, game=game, machine=rfx.get("machine"), maker_session=maker_session,
+        mod, kind, model=model, provider=provider, game=game, machine=rfx.get("machine"), maker_session=maker_session,
         work=work if work is not None else rfx.get("work"),
         binds=binds() if callable(binds) else binds,
         snapshot=rfx.get("router_snapshot"), holds=rfx.get("holds"), stops=rfx.get("stops"),
@@ -3798,13 +3904,12 @@ def look_route(mod, kind, model, *, game=None, maker_session=None, work=None, rf
     )
 
 
-def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, router_fx=None):
+def prepare(root, mod, kind, commit, model, runner, *, provider=None, game=None, work=None, router_fx=None):
     rfx = dict(router_fx or {})
-    routed = look_route(mod, kind, model, game=game, work=work, rfx=rfx)
-    if routed.get("bound"):
-        model = routed.get("model") or model
-    if _remote_machine(routed):
-        return None     # the look will start its judge on the other machine, cold: a session prepared here would go unused
+    routed = look_route(mod, kind, model, provider=provider, game=game, work=work, rfx=rfx)
+    model = routed.get("model") or model
+    if str(routed.get("provider")).lower() in ("codex", "gemini") or _remote_machine(routed):
+        return None     # the routed provider has no verified prepared fork here: start independently, cold
     store = os.path.join(look_store(), mod, kind)
     os.makedirs(store, mode=0o700, exist_ok=True)
     path = os.path.join(store, "prepared.json")
@@ -3835,17 +3940,17 @@ def prepare(root, mod, kind, commit, model, runner, *, game=None, work=None, rou
 
 
 def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=None, cycle=None,
-         look_options=None, room=None, maker_session=None, router_fx=None, work=None):
+         look_options=None, room=None, maker_session=None, router_fx=None, work=None, provider=None):
     import refusal_contract as RCON
 
     rfx = dict(router_fx or {})
-    routed = look_route(mod, kind, model, game=game, maker_session=maker_session, work=work, rfx=rfx)
-    if routed.get("bound"):
-        model = routed.get("model") or model
+    routed = look_route(mod, kind, model, provider=provider, game=game, maker_session=maker_session, work=work, rfx=rfx)
+    model = routed.get("model") or model
+    if routed.get("bound") or provider:
         if prep and prep.get("session_id") in (routed.get("excluded_sessions") or ()):
             prep = None
     remote = _remote_machine(routed)
-    if remote:
+    if remote or str(routed.get("provider")).lower() in ("codex", "gemini"):
         prep = None     # a prepared fork lives in this machine's transcripts: the judge there starts cold
     options = dict(look_options or {})
     table, scope, bars = look_inputs(root, mod, kind, commit,
@@ -3885,7 +3990,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     os.makedirs(store, mode=0o700, exist_ok=True)
     lane_one = []
     if cycle:
-        lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store)
+        lane_one = read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, remote=remote, effort=routed.get("effort"))
         omitted = set(full_scope) - set(scope)
         if not omitted or omitted <= _prior_later_stage_bars(root, mod, commit, table):
             options["pass_evidence"] = lambda result: verify_cycle_evidence(root, mod, cycle, commit, table, lane_one,
@@ -3923,10 +4028,12 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             raise CouldNotLook("look prompt is %d characters, over the size guard of %d"
                                % (len(prompt), PACKET_MAX_CHARS))
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit" if cycle else "Read,Glob,Grep"]
-        if "--resume" not in argv:
+        if "--resume" not in argv and not launch.get("provider"):
             argv[argv.index("--model") + 1] = RL.launch_model(model)
         result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
                                 limit=time_budget.LAUNCH_S if cycle else None, remote=remote)
+        if result.get("session_id") in (routed.get("excluded_sessions") or ()):
+            raise CouldNotLook("blind boundary: provider reused an excluded maker session")
         answer = _json_answer(result)
         if isinstance(answer, dict):
             answer.setdefault("item", packet["look_id"])
@@ -3938,7 +4045,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     workspace = (contextlib.nullcontext(room) if room
                  else tempfile.TemporaryDirectory(prefix="look-", dir=_room_parent(mod, kind)))
     with workspace as judge_room:
-        return run_look(root, request, judge_room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep,
+        return run_look(root, request, judge_room, scope, "judge.md", bars, judge, test_table=table, prep_rec=prep, launch_model=model, launch_effort=routed.get("effort"),
                         calibration_status=RCON.status(kind), work_markers=["design/concepts/" + mod, commit],
                         **options)
 
@@ -3964,7 +4071,7 @@ def lane_two_text(lane_one, room, room_left):
             "detail, are in the file %s in your room. Read that file before you judge." % LANE1_ROOM_FILE + LANE2_SUFFIX)
 
 
-def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
+def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store, *, remote=None, effort=None):
     import maturation as M
 
     import rerun_relation as RR
@@ -3985,9 +4092,9 @@ def read_lane_one(root, mod, commit, table, scope, bars, model, runner, store):
         if len(prompt) > PACKET_MAX_CHARS:
             raise CouldNotLook("lane-1 prompt is %d characters, over the size guard of %d"
                                % (len(prompt), PACKET_MAX_CHARS))
-        launch = judge_launch_spec(room, "blind_round", model=model)
+        launch = judge_launch_spec(room, "blind_round", model=model, effort=effort)
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Write,Edit,Bash"]
-        reply = _judge_process(argv, room, launch["env"], prompt, runner, limit=time_budget.LAUNCH_S)
+        reply = _judge_process(argv, room, launch["env"], prompt, runner, limit=time_budget.LAUNCH_S, remote=remote)
         outside = check_look_transcript_in_room(reply["transcript"], room)
         if outside:
             raise Refused("lane 1 read outside the allowed room: %s%s (transcript %s)" % (
@@ -4759,6 +4866,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         with tempfile.TemporaryDirectory(prefix="loop-", dir=_room_parent(mod, kind)) as room:
             prep = prepare(root, mod, kind, commit, model, runner, game=game)
             first = inspect(commit, prep, room, None)
+            # The refusing session's actual model also selects its repair backend.
+            model = (first.get("judge_session") or {}).get("model") or model
             round_records.append(first)
             if first.get("verdict") != "REFUSE" or not first.get("starts_fix"):
                 return first
@@ -5485,7 +5594,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
         subp.add_argument("mod")
         subp.add_argument("kind", choices=LOOK_KINDS)
         subp.add_argument("--sha", required=cmd == "look")
-        subp.add_argument("--model", default=None, choices=("opus", "fable"),
+        subp.add_argument("--provider", choices=("codex", "gemini"), help="explicit provider; keeps the judge role pin unchanged")
+        subp.add_argument("--model", default=None,
                           help="default: the role judge of the control store (./pipe model judge)")
     subp.add_argument("--game")
     subp.add_argument("--scene")
@@ -5528,6 +5638,9 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 raise CouldNotLook(str(exc)) from exc
             if denied:
                 raise Refused(denied)
+            if a.provider:
+                routed = look_route(a.mod, a.kind, a.model, provider=a.provider, game=getattr(a, "game", None))
+                a.model = routed["model"]
             if a.model is None:
                 import role_models as RM
                 try:
@@ -5555,7 +5668,7 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))
             if a.cmd == "prepare":
-                print("PREPARED %s %s" % (a.mod, a.kind) if prep else "NOT PREPARED %s %s: its judge starts on the other machine, cold"
+                print("PREPARED %s %s" % (a.mod, a.kind) if prep else "NOT PREPARED %s %s: its routed judge starts cold"
                       % (a.mod, a.kind))
                 return 0
             verdict = look(root, a.mod, a.kind, commit, a.model, runner, prep=prep)
