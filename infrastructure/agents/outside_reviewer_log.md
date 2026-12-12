@@ -10163,3 +10163,11 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/operations_alarm_stop.json` whole. Verified all 5 planted cases came out as planted (`CALIBRATED`, exit 0, hash `7232be3035c7e27c`). Ran `selftest_stop_rule_calibration.py` (`PASS`), `selftest_judge_calibration.py` (`PASS`), `selftest_calibration_rows_current.py` (`ALL PASS`), and `style_door.py` (`RESULT: GREEN`). No broken promise, test gap, or wrong line found. Marked clean at `11bf3fd0243` (`RESULT: 1 left of 2505 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE leaningscrub-offline-entry-runs (1 file)   Fri Dec 11 19:24:02 PST 2026
+- files: design/specs/2026-12-11-leaningscrub-offline-entry-runs/boundary.md
+- result: CLEAN (with Reason 2 test gap fixed)
+- what: Read `boundary.md` whole beside `make_test_table.py`, `selftest_make_test_table.py`, and `polish.md`. Found a Reason 2 test gap in `t_offline_output_is_lossless_compressed`: reusing a certified uncompressed text log and stderr capture were untested. Added both assertions to `selftest_make_test_table.py`. Verified the new test fails on a planted reuse fault (`PLANTED_FAULT_RC=1`) and passes on real code (`REAL_RC=0`). Published the test fix (`2215976a1a4d`), verified `boundary_check.py` (4 of 4) and `style_door.py` (`RESULT: GREEN`), and marked `boundary.md` clean (`RESULT: 1 left of 2505 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer`).
+- landed: main 2215976a1a4d (test gap fix in `selftest_make_test_table.py`); main (1 clean record and this log entry)
+- machine: nothing
