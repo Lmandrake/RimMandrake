@@ -243,7 +243,7 @@ check(not unc, "uncovered: %s" % unc[:5])
 check(not COV.check_targets(S, [s["id"] for s in RV.STATIONS]), "rule names no station: %s" % COV.check_targets(
     S, [s["id"] for s in RV.STATIONS])[:3])
 check(COV.classify(items + [("def", "ThingDef/RM_SelftestThing", "x")])[1], "a planted unknown def was covered")
-check(COV.classify([("tex", "RimMandrake/FlowWorks/Fountain/RM_SelftestUnknown.png", "Textures")])[1],
+check(COV.classify([("tex", "RimMandrake/FlowWorks/Fountain/RM_Fountain_Unknown.png", "Textures")])[1],
       "a planted unknown texture in Fountain/ was covered")
 _no_fountain_tex = [r for r in COV.FEATURES if not (r[0] == "tex" and "RM_Fountain_" in r[1])]
 check(len(COV.classify(items, rules=_no_fountain_tex)[1]) >= 18,

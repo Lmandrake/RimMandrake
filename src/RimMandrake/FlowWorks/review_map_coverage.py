@@ -302,7 +302,7 @@ FEATURES = [
     ("def", r"^ThingDef/RM_(LiquidTank|UniversalCargoTank|LiquidPump)$", "Tank, cargo tank, pump", "carry_tanks"),
     # ---- pieces added after this map froze (0.2.0 machinery, sheet switches, reel and shore settings)
     ('def', r"^ThingDef/RM_Fountain_", 'Fountains (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
-    ('tex', r"^RimMandrake/FlowWorks/Fountain/RM_Fountain_", 'Fountain art (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
+    ('tex', r"^RimMandrake/FlowWorks/Fountain/RM_Fountain_[ABC]_(?:dry|pool|water_f[1-3]|wet)\.png$", 'Fountain art (tiered bowl, spout pillar, cairn spring)', AFTER_FREEZE),
     ('def', r"^ThingDef/RM_(BuriedPipe|PoolIntake|CentralMonitor)$", 'Buried pipe, pool intake, network monitor', AFTER_FREEZE),
     ('set', r"^(buriedPipeEnabled|pipeFollowsPitEnabled|poolIntakeEnabled|tankGaugeEnabled|liquidPickerEnabled|networkMonitorEnabled|fountainEnabled|fountainMotionEnabled|pumpRateEnabled|unifiedDigControlsEnabled)$", '0.2.0 machinery switches', AFTER_FREEZE),
     ('set', r"^(canalFilmEnabled|pourSpreadEnabled|rainCollectionEnabled|cropDrinkCmPerDay)$", '0.2.0 sheet switches (film, pour, rain, crop drink)', AFTER_FREEZE),
