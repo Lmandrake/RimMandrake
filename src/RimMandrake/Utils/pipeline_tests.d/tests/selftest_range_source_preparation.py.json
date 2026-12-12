@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_range_source_preparation.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/range_live.py",
+    "src/RimMandrake/Utils/scene_range.py",
+    "src/RimMandrake/Utils/range_map_driver.py",
+    "src/RimMandrake/Utils/selftest_range_source_preparation.py"
+  ]
+}

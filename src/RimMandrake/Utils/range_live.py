@@ -67,12 +67,37 @@ def local_mod_dirs(root, mod, spec):
     return sorted(folders)
 
 
+def preparation_paths(root,spec):
+    """Exact optional source preparation inputs, before importing its module."""
+    prep=spec.get('preparation')
+    if prep is None:return []
+    if not isinstance(prep,dict) or set(prep)!={'module','inputs'} or not isinstance(prep['inputs'],list):
+        raise R.RangeFault('preparation names its module and explicit repository inputs')
+    root=Path(root).resolve();out=[]
+    for rel in [prep['module'],*prep['inputs']]:
+        if not isinstance(rel,str) or not rel or Path(rel).is_absolute() or '..' in Path(rel).parts:
+            raise R.RangeFault('preparation input must stay in the repository: '+str(rel))
+        path=root/rel
+        try:path.resolve().relative_to(root)
+        except ValueError:raise R.RangeFault('preparation input leaves the repository: '+rel)
+        if not path.is_file():raise R.RangeFault('preparation input is absent: '+rel)
+        out.append(path)
+    if out[0].suffix!='.py':raise R.RangeFault('preparation module must be a Python file')
+    return out
+
+
 def input_hash(root, mod, spec):
     """Hash repository inputs, including patches and assemblies of small-list local mods."""
     import scene
     root = Path(root)
     base = root / 'design' / 'concepts' / mod / 'version'
     paths = {base / name for name in ('range.json', 'live_plan.md', 'locked_bars.json')}
+    prep_paths=preparation_paths(root,spec)
+    paths.update(prep_paths)
+    if prep_paths:
+        imports=scene.scene_imports(str(prep_paths[0]),str(root))
+        if imports[2]:raise R.RangeFault('preparation imports unread: '+'; '.join(imports[2]))
+        paths.update(Path(p) for p in imports[0])
     small = base / 'small_list.json'
     paths.add(small)
     # Def XML and source stamps of the local mods the range loads: a loaded local mod can patch a held def or its
@@ -678,6 +703,20 @@ class _SingleMapDriver:
 
 class LibraryDriver(MapSlotsMixin,_SingleMapDriver):
     """Keep the original one-map path; opt into explicit saved map slots."""
+    def build(self,bays):
+        prep=self.spec.get('preparation')
+        if prep is not None:
+            preparation_paths(ROOT,self.spec)
+            try:
+                module=self.module(dict(name='source_preparation',module=prep['module']))
+                proof=module.prepare(self.s,self.spec)
+                if not isinstance(proof,dict) or not proof:raise ValueError('source preparation returned no native proof')
+                json.dumps(proof,allow_nan=False)
+                self.s.range_preparation=proof
+            except Exception as exc:
+                raise R.RangeFault('source preparation failed before map build: '+type(exc).__name__+': '+str(exc)) from exc
+        return super().build(bays)
+
 
 
 def main(argv=None):
