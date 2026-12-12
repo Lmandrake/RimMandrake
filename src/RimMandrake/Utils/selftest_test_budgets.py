@@ -1013,6 +1013,7 @@ def t_verifier_caps_its_worker_pool():
        "door_reads_refresh defines VERIFIER_MAX_WORKERS <= 3: %r" % getattr(DRR, "VERIFIER_MAX_WORKERS", None))
 
 
+@mock.patch.object(TB, "setting", lambda *a, **k: (False, "fixture: proof carrying independent of admission"))
 def t_tip_check_carries_green_checks_while_red_holds_pointer():
     """tip_check_carries_green_checks_while_red_holds_pointer: when a red holds the pointer, the next tip carries
     forward checks that passed on the previous tip and are untouched by prev_tip..tip, re-running only red/alarmed
@@ -1031,6 +1032,12 @@ def t_tip_check_carries_green_checks_while_red_holds_pointer():
     git(clone, "add", "-A"), git(clone, "commit", "-qm", "three checks"), git(clone, "push", "-q", "origin", "main")
     first = git(clone, "rev-parse", "HEAD")
     VP.write(first, ROOT)
+
+    # These green fixtures have a deliberately slow historical median. Carrying their proof must not
+    # depend on how quickly the host ran them (the landing admission rule is tested separately).
+    write(os.path.join(ROOT, TB.TIP_RECORD_REL), json.dumps({
+        "checks": [{"test": t, "s": 30.0, "rc": 0} for t in ("check_b.py", "check_c.py")],
+        "new_reds": []}) + "\n")
 
     # Commit 1: breaks a.txt, touches b.txt and c.txt (both green).
     write(os.path.join(clone, "a.txt"), "bad\n")

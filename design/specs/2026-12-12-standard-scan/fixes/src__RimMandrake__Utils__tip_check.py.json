@@ -8,7 +8,17 @@
     },
     "unbounded-tip-record-jsonl": {
       "verdict": "not_worth_it",
-      "why": "Measured 2026-12-12: /home/mandrake/rm/tip-check/record.jsonl has 9926854 bytes and 1399 lines; read-only byte/line scan 0.003 s (not JSON parse time). Fixture _append_record: 100 empty records = 11200 bytes; 200 = 22400 bytes; TB.read_tip adds zero runs for them. needs test_budget.py: shared retention/summary preserving lifetime catch scores, ever-red membership and exact timing medians for door, tip and nightly readers. A local trim would change required answers. No new retention policy or cross-program changes authorized by this brief. Live daily growth and full parsing cost untested."
+      "why": "Measured 2026-12-12: /home/mandrake/rm/tip-check/record.jsonl has 9926854 bytes and 1399 lines; read-only byte/line scan 0.003 s (not JSON parse time). Fixture _append_record: 100 empty records = 11200 bytes; 200 = 22400 bytes; TB.read_tip adds zero runs for them. needs test_budget.py: shared retention/summary preserving lifetime catch scores, ever-red membership and exact timing medians for door, tip and nightly readers. A local trim would change required answers. No new retention policy or cross-program changes authorized by this brief. Daily growth untested; the separate parse_measurement records one read-only TB.read_tip run, including exact timing-sample retention.",
+      "parse_measurement": {
+        "scope": "TB.read_tip only; one process, no writes to the production record",
+        "path": "/home/mandrake/rm/tip-check/record.jsonl",
+        "bytes": 9950890,
+        "wall_s": 0.3348,
+        "cpu_s": 0.3294,
+        "runs": 112488,
+        "timing_samples": 112488,
+        "source": "read"
+      }
     },
     "flaky-green-skips-alarm-clear": {
       "verdict": "fixed",
@@ -39,6 +49,44 @@
       "sha": "9ff0ebbe75e2f3ccff22825cb5bfa43b01e61a87",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_fallback_single_check_keeps_deadline",
       "evidence": "Red: fitted singleton received deadline=None and estimate=None. Green: fitted singleton receives deadline=10 and estimate=1; a forced first-in-run attempt still receives no deadline or estimate and can advance."
+    },
+    "unnecessary-read-fix-first-when-not-pinned": {
+      "verdict": "fixed",
+      "sha": "a50bba36cf9f4e8fbbc3074e8e187e35203f8927",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_skips_redundant_fix_first",
+      "evidence": "Red: one unnecessary fix-first probe for a finished pass with no target. Green: zero probes, same newest-tip pointer advance; existing pinned and saved-target landed-fix cases stay green."
+    },
+    "repeated-full-ledger-replays": {
+      "verdict": "fixed",
+      "sha": "2e5e2848e33244ba878ca22c7ec5d85ba1570eb3",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_shares_ledger_reads",
+      "evidence": "Measured red: alarm/ticket replays=2, ancestry checks=2; three held reds replays=3; three pre-ejection stale checks replays=3. Green: each becomes 1, while incident+ticket effects, all three rescue starts and all three new-red alarms remain. Snapshots are local to each unchanged observation; ticket-writing paths keep fresh reads."
+    },
+    "duplicate-revert-offer-in-suspects": {
+      "verdict": "fixed",
+      "sha": "50a1791dbaeb2e302073e1d076ac248d17c9bc52",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_reuses_revert_inputs_for_suspects",
+      "evidence": "Measured red: suspect search repeated one input scan and ran two git log queries after the offer; already-ejected red still searched. Green: pass suspect search uses zero additional input scans and one chronological log with identical suspect and revert offer; standalone search uses one input scan and one log; ejected red searches zero times."
+    },
+    "alone-fallback-ignores-record-order": {
+      "verdict": "fixed",
+      "sha": "a07875a7df29bc9583f8884646d72c30b14d46fc",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_alone_uses_record_order",
+      "evidence": "Red: pass and fallback chose check_a.py in configuration order when neither check fit. Green: pass chooses the edited check_b.py, fallback chooses the higher-score check_b.py, both retain the pending check_a.py and hold the pointer until remaining work is verified."
+    }
+  },
+  "validation": {
+    "selftest": "python3 src/RimMandrake/Utils/selftest_test_budgets.py",
+    "result": "OK: 0 failure(s)",
+    "red_green_log": "/home/mandrake/rm/runs/conductor_jobs/cf550f1191674efcb180ecf9f1841eee/tests.log",
+    "publication_log": "/home/mandrake/rm/runs/conductor_jobs/cf550f1191674efcb180ecf9f1841eee/publish.log",
+    "untested": [
+      "Production incident, rescue and revert pushes; tests use mocked external effects and local bare Git origins.",
+      "Daily timing-log growth and production scheduling seconds."
+    ],
+    "harness_repair": {
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_carries_green_checks_while_red_holds_pointer",
+      "evidence": "Publisher observed a flaky failure on the ticket-command unit: a slow recorded green check was legitimately sent to nightly while the carry fixture expected it to run. Deterministic reproduction seeded 30-second historical green medians for check_b.py and check_c.py: both carry assertions went red. The carry fixture now explicitly disables admission filtering for this independent proof; the same slow medians stay green and the separate admission on/off test remains green."
     }
   }
 }
