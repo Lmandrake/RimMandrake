@@ -105,7 +105,10 @@ class RangeTests(unittest.TestCase):
             with patch.object(range_live, 'HERE', utils):
                 before = range_live.input_hash(root, 'Example', specification)
                 plan.write_text('# Live plan\n- Bar a: wall loses no hit points.\n', encoding='utf-8')
-                self.assertNotEqual(before, range_live.input_hash(root, 'Example', specification))
+                after_plan_edit = range_live.input_hash(root, 'Example', specification)
+                self.assertNotEqual(before, after_plan_edit)
+                module.write_text('SCENE_REVISION = 2\n', encoding='utf-8')
+                self.assertNotEqual(after_plan_edit, range_live.input_hash(root, 'Example', specification))
 
     def test_rehearsal_records_each_bar(self):
         game = Game()
