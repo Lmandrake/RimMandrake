@@ -53,7 +53,8 @@ def write(path, data):
     path.write_text(json.dumps(data) + "\n", encoding="utf-8")
 
 
-def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=False, live=None, pause=None, **visit):
+def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=False, live=None, pause=None, fx=None,
+             **visit):
     write(TMP / "holds.json", {"holds": [{"mod": "FlowWorks", "date": "2026-11-22", "said": "wait"}] if held else []})
     write(VERSION / "stage_record.json", {"stage": "in_game"})
     write(VERSION / "test_table.json", {"tests": {"bridge": {}, "failed": {}, "omitted": {},
@@ -66,7 +67,7 @@ def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=Fals
     rd = MD.tick(str(ROOT), dict(MD.load_cfg(), advancing=["FlowWorks"], ingame_enabled=False), False, now=now,
                  fx={"autonomy": False, "facts": lambda: facts, "account": lambda: (True, ""), "known": set,
                      "releases": lambda: [], "convergence": lambda r, d: d, "code": lambda: "tree",
-                     **({"pause": lambda t: pause} if pause else {})})
+                     **({"pause": lambda t: pause} if pause else {}), **(fx or {})})
     write(READING, rd)
     return rd
 
@@ -526,6 +527,57 @@ def t_remote_driver_is_busy():
     os.remove(DH.record_path(unit))
 
 
+def t_pointer_landing_wait_is_driven():
+    """2026-12-11 9:29 PM PST: ExplosiveKnockback visit 1 owed 12 bridge checks at decision `repairing`: its form repair
+    run rm-detached-bench-rimmandrake-repair-explosiveknockback-fo-1797046878 had ended done, and the tick held the mod
+    until the code it runs holds the fix 1ab9430c639e (landing_wait: "it does once the verified pointer passes it";
+    the pointer stood at 55c637c1e37b behind reds on main). The ended repair unit, named in waits_on, read inactive, and
+    INGAME_VISIT_NO_DRIVER rang "no driver" at 32 min, reopening OPS_INGAME_VISIT_DRIVE_DPOF. A visit the tick holds for
+    the verified pointer is driven: the tip check moves the pointer and the tick launches when its code holds the fix.
+    A pointer that never moves starves the visit, and that stays the no-progress clock's (visit-stuck-clock). A landing
+    the tick could not read (None) names no driver, and the visit still waits."""
+    real = MD.read_state
+    unit = "rm-detached-bench-selftest-repair-flowworks-ended"
+    rec = {"fp": "selftest", "what": "a form refusal of FlowWorks", "text": "refused", "state": "done", "landing": True,
+           "unit": unit, "tip": "b" * 40, "at": NOW - 3600, "ended_at": NOW - 1800}
+
+    def with_landing(p):
+        st = real(p)
+        st.setdefault("mods", {}).setdefault("FlowWorks", {})["form_repairs"] = [dict(rec)]
+        return st
+
+    for got, expected in ((False, "queued"), (None, "waiting")):
+        why = ("the code this tick runs (%s) does not hold %s; it does once the verified pointer passes it" % ("a" * 12,
+               "b" * 12) if got is False else "could not look: git merge-base: boom")
+        with patch.object(MD, "read_state", side_effect=with_landing):
+            rd = dispatch(fx={"repair_landed": lambda w, g=got, y=why: (g, y)})
+        row = rd["mods"]["FlowWorks"]
+        if row.get("decision") != "repairing":
+            check(False, "pointer-landing-wait-is-driven: the tick's row reads %r, not repairing (%s)"
+                  % (row.get("decision"), row.get("why")))
+            continue
+        p = waited(rd, 60)
+        check(p.get("m") == "MEASURED" and state(p) == expected
+              and (expected != "queued" or (p.get("v") == 0 and (p.get("x") or {}).get("queued") == "FlowWorks"))
+              and (expected != "waiting" or p.get("v") == 60),
+              "pointer-landing-wait-is-driven: a repair landing the tick read %r: expected %s, got %s/%s/%r"
+              % (got, expected, state(p) or p.get("m"), p.get("v"), (p.get("x") or {}).get("queued")))
+    with patch.object(MD, "read_state", side_effect=with_landing):
+        rd = dispatch(fx={"repair_landed": lambda w: (False, "the code this tick runs does not hold it")})
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True)
+    s0 = OW.ingame_visit_stuck(NOW, dict(rd, at=OW.iso(NOW)))
+    s = OW.ingame_visit_stuck(NOW + 5 * 3600, dict(rd, at=OW.iso(NOW + 5 * 3600)))
+    check(s0.get("v") == 0 and (s.get("x") or {}).get("state") == "owed" and abs(s.get("v", -1) - 5.0) < 0.01,
+          "pointer-landing-wait-is-driven: the no-progress clock still counts a visit held for the pointer (%s/%s)"
+          % ((s.get("x") or {}).get("state"), s.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="repairing", why="repairing: x (refused for a fault of form)")
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "pointer-landing-wait-is-driven: a repairing row with no landing record still waits (%s/%s)"
+          % (state(p), p.get("v")))
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -545,6 +597,10 @@ def main():
         t_slot_queue_is_driven()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_slot_queue_is_driven raised %s: %s" % (type(e).__name__, e))
+    try:
+        t_pointer_landing_wait_is_driven()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "t_pointer_landing_wait_is_driven raised %s: %s" % (type(e).__name__, e))
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):

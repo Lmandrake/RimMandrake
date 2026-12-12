@@ -8039,8 +8039,8 @@ def reading(cfg, rows, now):
                                                        "non_claude_live", "idle_min", "stage_tokens", "stage_live",
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider", "stopped")
-                                if k not in ("non_claude_live", "stopped") or r.get(k)}
+                                                       "steward_provider", "stopped", "landing")
+                                if k not in ("non_claude_live", "stopped", "landing") or r.get(k)}
                      for r in rows}}
 
 
@@ -8552,6 +8552,8 @@ def landing_wait(row, s, launches, landing, now):
     line = "repairing: %s (repair run %s ended; its fix acts once the code this tick runs holds it: %s)" % (
         w.get("what"), w.get("unit") or "?", why)
     row["repairing"] = line
+    # the wait as data for the reading (ops_watch.ingame_visit_owed): held False is a wait the verified pointer ends
+    row["landing"] = {"held": got, "unit": w.get("unit"), "tip": w.get("tip")}
     if row["mod"] in launches:
         launches = [m for m in launches if m != row["mod"]]
         row.pop("need", None)

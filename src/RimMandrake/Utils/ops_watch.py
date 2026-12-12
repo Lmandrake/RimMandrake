@@ -4139,7 +4139,8 @@ def far_run(unit):
 def ingame_visit_owed(now, rd, last, rules):
     """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
     planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
-    by the tick: with nothing else waiting it reads 0 `queued`. A named unit that runs on another host (`far_run`) is
+    by the tick: with nothing else waiting it reads 0 `queued`, and so does a visit it holds `repairing` until the
+    verified pointer holds its repair's fix (maturation_dispatch.landing_wait). A named unit that runs on another host (`far_run`) is
     a driver."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
@@ -4208,6 +4209,13 @@ def ingame_visit_owed(now, rd, last, rules):
             # the tick holds it for a Claude run slot under the live-run cap and launches it when one frees: the tick is
             # its driver. A visit starved there is ingame_visit_stuck's (GimmeSomeSlack, Pyrelands and UtilityCreatures
             # sat at slots_full on Archmagi's load 2026-12-09, and this alarm reopened OPS_INGAME_VISIT_DRIVE_DPOF again)
+            del waiting[mod]
+            queued.append(mod)
+            continue
+        if row.get("decision") == "repairing" and _obj(row.get("landing")).get("held") is False:
+            # its repair run ended done and the tick launches once the code it runs holds the fix: the tip check moves
+            # the verified pointer, the tick drives the rest. A pointer that never moves starves it: ingame_visit_stuck's
+            # (ExplosiveKnockback visit 1 rang "no driver" at 32 min on 2026-12-11, its pointer behind reds on main)
             del waiting[mod]
             queued.append(mod)
             continue

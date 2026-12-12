@@ -48,6 +48,14 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   GimmeSomeSlack, Pyrelands and UtilityCreatures owed bridge checks at `slots_full` on 2026-12-09 (Archmagi load 20.67
   over its 17.5 launch line, cap 0), and this alarm reopened `OPS_INGAME_VISIT_DRIVE_DPOF` once more, 66 notes deep,
   on a true capacity wait that a Work run cannot move.
+- **pointer-landing-wait-is-driven.** A visit whose dispatch row reads decision `repairing` with a landing record
+  (`landing`, written by `maturation_dispatch.landing_wait`) whose `held` is false has a driver: its form repair run
+  ended done, the tip check moves the verified pointer, and the tick launches once the code it runs holds the fix.
+  With nothing else waiting the point reads measured zero `queued`, naming the mod. A landing the tick could not read
+  (`held` null) or a `repairing` row with no landing record still waits. A pointer that never moves stays the
+  no-progress clock's (`visit-stuck-clock` still counts the visit). Why: ExplosiveKnockback visit 1 owed 12 bridge
+  checks on 2026-12-11 while the tick waited for the pointer (55c637c1e37b, behind reds on main) to pass the repair's
+  fix 1ab9430c639e; the ended repair unit read inactive, and the alarm rang "no driver" at 32 min.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
   when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
   on the sense beat.
