@@ -455,6 +455,17 @@ def t_only_a_migration_step_writes_a_first_row(tmp):
     assert json.loads(export.read_bytes().splitlines()[-1])["by_card"] == "CARD-3"
 
 
+def t_every_setting_has_a_reader(tmp):
+    """The check's planted cases: a setting named only in a docstring, a comment, a test, a fixture or a unit comment is
+    unread; one read by name, short name, key path or family is read. The scan of the real tree is the background row
+    selftest_store_keys_have_readers.py (about 60 s: every tracked .py)."""
+    test = Path(__file__).resolve().parents[1] / "Utils" / "selftest_store_keys_have_readers.py"
+    import time_budget
+    r = subprocess.run([sys.executable, str(test), "--planted"], capture_output=True, text=True,
+                       timeout=time_budget.CALL_S)
+    assert r.returncode == 0 and "PASS  planted" in r.stdout, r.stdout + r.stderr
+
+
 def t_the_census_names_each_unmoved_setting(tmp):
     subprocess.run(["git", "init", "-q", str(tmp)], check=True)
     source = tmp / SOURCE
@@ -2287,6 +2298,7 @@ def main():
         t_no_reader_falls_back_to_a_default,
         t_only_a_migration_step_writes_a_first_row,
         t_the_census_names_each_unmoved_setting,
+        t_every_setting_has_a_reader,
         t_one_command_shows_every_value,
         t_every_act_is_copied_to_git,
         t_the_store_is_restored_from_the_acts_file,

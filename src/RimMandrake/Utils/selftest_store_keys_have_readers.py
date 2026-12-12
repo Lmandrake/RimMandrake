@@ -25,6 +25,7 @@ purpose (a common last part such as "enabled"), passes unread.
 
     python3 src/RimMandrake/Utils/selftest_store_keys_have_readers.py     exit 0: every setting has a reader;
                                                                            1: names each unread setting; 2: could not look
+    python3 src/RimMandrake/Utils/selftest_store_keys_have_readers.py --planted   the planted cases only (a few seconds)
 """
 import ast
 import json
@@ -78,7 +79,8 @@ def _names_in_code(text, filename):
 
 def short_names(root):
     """{store setting: testing_policy.json param name} for the params whose value lives in the store."""
-    raw = json.loads((root / "src/RimMandrake/rimflow/testing_policy.json").read_text(encoding="utf-8"))
+    from settings_source import settings_path       # a test reads the frozen fixture copy, never the live file
+    raw = json.loads(Path(settings_path(root / "src/RimMandrake/rimflow/testing_policy.json")).read_text(encoding="utf-8"))
     return {p["store_setting"]: n for n, p in raw.get("params", {}).items()
             if isinstance(p, dict) and "store_setting" in p}
 
@@ -206,6 +208,8 @@ def planted():
 
 def main():
     ok = planted()
+    if "--planted" in sys.argv[1:]:          # the door's half (selftest_control_settings.py); the tree scan is the row's
+        return 0 if ok else 1
     try:
         names = unread(ROOT, CS.DECLARATIONS, short_names(ROOT))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
