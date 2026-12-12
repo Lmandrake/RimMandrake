@@ -3966,6 +3966,20 @@ def testq_door():
     return testq.pending_refusals
 
 
+def testq_lane_held(q, now):
+    """True when the testq steward reads HELD with no fault, written within 5 min (steward.json beside the pending
+    dir): every Steve game is held outside testq by a live driver (a visit's own guard), so a pending job waits by
+    design and is no stall. The danger it leaves unwatched is a driver that never lets go; that stays watched by the
+    steward's own incident clock and maturation.ingame_visit_stuck_h. A file that is missing, stale or unreadable
+    is not HELD: every pending job counts (rings, never a calm 0)."""
+    try:
+        sj = json.loads((Path(q["pending"]).parent / "steward.json").read_text(encoding="utf-8"))
+        return (sj.get("state") == "HELD" and sj.get("fault") is False
+                and now - float(sj.get("written") or 0) <= 300)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return False
+
+
 def _q_testq(q, now, pcache, cpath):
     """The testq lane: the directory form (_q_dirs), less each pending job that its queueing door refuses now
     (testq.pending_refusals: his hold, the one-mod rule, the host switch). Such a job waits in pending by design and is
@@ -3976,6 +3990,8 @@ def _q_testq(q, now, pcache, cpath):
     plist, alist, marks = _q_dirs(q, now, pcache, cpath)
     if not plist:
         return plist, alist, marks
+    if testq_lane_held(q, now):     # every Steve game is held by a live driver: the lane waits by design
+        return [], alist, marks
     pend, jobs = q["pending"], {}
     for name in os.listdir(pend):
         if not name.endswith(".json"):

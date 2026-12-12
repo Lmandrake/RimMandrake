@@ -123,6 +123,20 @@ OW.TESTQ_DOOR = _door_down
 check("queues/testq: a door that cannot be asked counts every pending job (rings, never a calm 0)",
       59 <= (_ts()["v"] or 0) <= 61, _ts())
 OW.TESTQ_DOOR = None
+# the lane HELD by live drivers (steward.json state HELD, fault false, fresh): a pending job waits by design (2026-12-12
+# 23 min QUEUE_STALLED: Steve1 and Steve2 both held by BENCH visit guards, the visit's own canary pending)
+OW.TESTQ_DOOR = lambda jobs: {}
+_sj = _td / "steward.json"
+_sj.write_text(json.dumps({"state": "HELD", "fault": False, "written": _qn - 60}))
+check("queues/testq: a lane the steward reads HELD (no fault, fresh) is no stall", _ts()["v"] == 0.0, _ts())
+_sj.write_text(json.dumps({"state": "HELD", "fault": False, "written": _qn - 900}))
+check("queues/testq: a stale HELD reading counts the pending job (rings)", 59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sj.write_text(json.dumps({"state": "HELD", "fault": True, "written": _qn - 60}))
+check("queues/testq: a HELD reading with a fault counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sj.write_text("{not json")
+check("queues/testq: an unreadable steward file counts the pending job", 59 <= (_ts()["v"] or 0) <= 61, _ts())
+_sj.unlink()
+OW.TESTQ_DOOR = None
 _path0 = list(sys.path)
 _door = getattr(OW, "testq_door", lambda: None)()
 check("queues/testq: the real door is testq.pending_refusals", getattr(_door, "__name__", "") == "pending_refusals", _door)
