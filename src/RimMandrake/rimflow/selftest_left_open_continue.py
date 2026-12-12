@@ -1696,6 +1696,11 @@ def t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation():
                 notes=lambda r: [])
     check("%s: a context reload it asked for is still continued" % name, p["act"] == "continue"
           and p.get("kind") == "reload", str(p)[:300])
+    p, _ = case("a reload after LEFT OPEN", off, "game-up",
+                notes=lambda r: [run_note(r, NEEDS_LEFT, r["at"] + 400),
+                                 run_note(r, "PROGRESS: state saved, restart me", r["at"] + 500)])
+    check("%s: a newer context reload alongside LEFT OPEN is still continued" % name, p["act"] == "continue"
+          and p.get("kind") == "reload" and len(LAUNCHES) == 1, str(p)[:300])
     lane_brief = LANE_BRIEF + "\n" + off
     p, _ = case("another open lane ticket", lane_brief, "game-up", states=states_for("ready", {LANE[1]: "proposed"}))
     check("%s: another open lane ticket still permits a continuation" % name,
