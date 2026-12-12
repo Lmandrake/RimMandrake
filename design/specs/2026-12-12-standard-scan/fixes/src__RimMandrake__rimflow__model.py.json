@@ -86,6 +86,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_non_iso_lease_stamp_is_a_collected_schema_refusal",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "selftest-canonical-guard-missing-seat": {
+      "verdict": "fixed",
+      "sha": "91fbeded66c0d430ed52959129a6ebfbc236872d",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_canonical_guard_reaches_the_guard_checks_and_fold",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {

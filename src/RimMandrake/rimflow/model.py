@@ -1760,7 +1760,7 @@ def read_clone(head):
 
     def make():
         if _LI.sharing():       # the machine's kept current state (ledger_index.current), when this program opted in
-            return _LI.current(_LI.TreeSource(head, M=_rm_sys.modules[__name__]), events=True, world=False).events
+            return _LI.current(_LI.TreeSource(_events_path(head), M=_rm_sys.modules[__name__]), events=True, world=False).events
         events = []
         for f in files:
             events.extend(_read_one(f))
@@ -3408,7 +3408,7 @@ def replay_clone(head=None):
     import tick_scope as TS
     if _LI.sharing():
         return TS.kept(("world_of",) + tuple(os.path.abspath(f) for f in files), files,
-                       lambda: _LI.current(_LI.TreeSource(head, M=_rm_sys.modules[__name__]), events=False, world=True).world)
+                       lambda: _LI.current(_LI.TreeSource(_events_path(head), M=_rm_sys.modules[__name__]), events=False, world=True).world)
     return TS.kept(("world_of",) + tuple(os.path.abspath(f) for f in files), files, lambda: replay(read_clone(head)))
 
 

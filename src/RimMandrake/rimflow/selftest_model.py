@@ -1475,6 +1475,15 @@ def t_append_honors_environment_ledger():
         with patch.object(model, "EVENTS", rebound):
             model.append(filed("REBOUND_LEDGER_REDIRECT_1"))
             assert model.read()[0]["id"] == "REBOUND_LEDGER_REDIRECT_1"
+        from types import SimpleNamespace
+        heads = []
+        def current(source, **kwargs):
+            heads.append(source.head)
+            return SimpleNamespace(events=[], world=model.World())
+        with patch.object(model._LI, "sharing", return_value=True), patch.object(model._LI, "current", side_effect=current):
+            model.read_clone(None)
+            model.replay_clone()
+        assert heads == [head, head], heads
 
 
 def t_refused_true_reading_close_preserves_deaths():
