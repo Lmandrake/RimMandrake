@@ -78,3 +78,12 @@ His pick decides each picture (his act 2 for a kept picture). Install with `art 
 ## His pick on the Iliss (2026-12-12, about 12:20 AM PST)
 
 - RM_Iliss, south and north. His pick: the diagonal tries of the sheet of 2026-12-03. "New Iliss art: Diagonal Try accepted." Installed. No redraw at a steeper turn existed when he said it; a worker had started one 12 minutes before, on his words of 2026-12-11, and had drawn nothing yet.
+
+## Iliss redraw at a steeper turn (2026-12-12, not installed)
+
+Drawn at 55 degrees (A) and 70 degrees (B) from horizontal, on his words of 2026-12-11. The judge accepts both
+(`infrastructure/state/art_eval/runs/iliss_redraw_20261212_{r1,r2}/`). His accept above is later, so no pick is owed.
+Sheet, on Archmagi and SteveDesktop, for use only if he asks for more turn:
+`D:\ClaudeWork\rimmandrake\showings\iliss_diagonal_redraw_20261212\01_RM_Iliss_A_or_B.png`.
+A steep angle makes the fitted body shorter on the square canvas, because `fit` keeps the side view's bottom row.
+
