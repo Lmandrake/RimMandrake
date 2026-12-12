@@ -660,6 +660,7 @@ def t_a_raced_cert_rerun_publish_starts_again():
     """Pyrelands, 2026-11-22 4:19 PM PST: the rerun ran 17 deciders green, then its publish met a newer test_table.json
     on origin (a testq-blocks commit landed during its 449 s) and stopped on a conflict. The worker drops its own stamp
     commit (the clone has one owner and the table is derived) and the tick starts the rerun again, no try, no repair."""
+    import shutil
     import types
     mod = "FakeFlow"
     rel = "design/concepts/%s/version/test_table.json" % mod
@@ -678,31 +679,34 @@ def t_a_raced_cert_rerun_publish_starts_again():
         return types.SimpleNamespace(returncode=0, stdout="", stderr="")
     d = tempfile.mkdtemp(prefix="rerunrace_")
     old = MD.rerun_dir
-    MD.rerun_dir = lambda: d
     try:
-        res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
-                                   now=lambda: NOW)
-    finally:
-        MD.rerun_dir = old
-    dropped = ["git", "reset", "--hard", "origin/main"] in calls
-    check(res.get("race") and dropped and not res.get("published"),
-          "a-raced-cert-rerun-publish-starts-again: the worker reads a race %s and drops its commit %s" % (
-              res.get("race"), dropped))
-    # A conflict outside the table needs a hand merge, even when the table is also listed.
-    table_conflict = conflict
-    other_path = "src/RimMandrake/rimflow/cli.py"
-    for paths in (other_path, rel + ", " + other_path):
-        conflict = table_conflict.replace(rel, paths)
-        calls.clear()
         MD.rerun_dir = lambda: d
         try:
-            other = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
-                                         now=lambda: NOW)
+            res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
+                                       now=lambda: NOW)
         finally:
             MD.rerun_dir = old
-        check(not other.get("race") and ["git", "reset", "--hard", "origin/main"] not in calls
-              and "publish exit" in str(other.get("error")),
-              "a-raced-cert-rerun-publish-starts-again: conflict in %s drops nothing (%s)" % (paths, other))
+        dropped = ["git", "reset", "--hard", "origin/main"] in calls
+        check(res.get("race") and dropped and not res.get("published"),
+              "a-raced-cert-rerun-publish-starts-again: the worker reads a race %s and drops its commit %s" % (
+                  res.get("race"), dropped))
+        # A conflict outside the table needs a hand merge, even when the table is also listed.
+        table_conflict = conflict
+        other_path = "src/RimMandrake/rimflow/cli.py"
+        for paths in (other_path, rel + ", " + other_path):
+            conflict = table_conflict.replace(rel, paths)
+            calls.clear()
+            MD.rerun_dir = lambda: d
+            try:
+                other = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
+                                             now=lambda: NOW)
+            finally:
+                MD.rerun_dir = old
+            check(not other.get("race") and ["git", "reset", "--hard", "origin/main"] not in calls
+                  and "publish exit" in str(other.get("error")),
+                  "a-raced-cert-rerun-publish-starts-again: conflict in %s drops nothing (%s)" % (paths, other))
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
     key = MD.stale_key(CERT)
     s = {"cert_rerun": {"key": key, "unit": "rm-cert-rerun-x", "at": NOW - 600, "failed": None, "tries": 1}}
     f = {"certificate": CERT, "cert_rerun_result": dict(res, key=key, unit="rm-cert-rerun-x")}
@@ -726,6 +730,7 @@ def t_the_cert_rerun_writes_the_derived_testq_blocks():
     takeable checks and no testq block, and selftest_stage6_checks went red on main; the fifth hand resync of a file a
     tool makes (e06bd5f6e5, 4f0fba6d6a, be36a0c846, a1b784d9b0). The rerun unit already publishes the table, so it
     applies the derived blocks after `certificate --run` and before it looks for a change to publish."""
+    import shutil
     import types
     mod = "FakeFlow"
     rel = "design/concepts/%s/version/test_table.json" % mod
@@ -756,6 +761,7 @@ def t_the_cert_rerun_writes_the_derived_testq_blocks():
             runs[rc] = (res, list(calls))
     finally:
         MD.rerun_dir = old
+        shutil.rmtree(d, ignore_errors=True)
     res, seq = runs[0]
     cert = [i for i, a in enumerate(seq) if "certificate" in a]
     tq = [i for i, a in enumerate(seq) if any(str(x).endswith("testq_blocks.py") for x in a) and "apply" in a]
@@ -828,40 +834,45 @@ def t_a_card_look_waits_for_the_push_of_its_commit():
     origin/main in this clone'), wrote no record, and the tick read 'the automatic cycle ended and wrote no record':
     the visit's one cycle spent by a race. A HEAD that origin/main does not hold yet is a wait (WAIT_MARK, no try); a
     HEAD it holds starts the look."""
+    import shutil
     import subprocess
     import judge_beside as JB
     from unittest import mock
     repo = tempfile.mkdtemp(prefix="cardlook_push_", dir=os.environ.get("TMPDIR") or None)
-    _git(repo, "init", "-q", "-b", "main")
-    with open(os.path.join(repo, "a.txt"), "w") as f:
-        f.write("a\n")
-    _git(repo, "add", "a.txt")
-    _git(repo, "commit", "-q", "-m", "pushed")
-    pushed = _git(repo, "rev-parse", "HEAD")
-    _git(repo, "update-ref", "refs/remotes/origin/main", pushed)
-    with open(os.path.join(repo, "a.txt"), "a") as f:
-        f.write("ledger\n")
-    _git(repo, "commit", "-q", "-am", "ledger: DISPATCHER notes (1)")
-    local = _git(repo, "rev-parse", "HEAD")
-    started = []
+    try:
+        _git(repo, "init", "-q", "-b", "main")
+        with open(os.path.join(repo, "a.txt"), "w") as f:
+            f.write("a\n")
+        _git(repo, "add", "a.txt")
+        _git(repo, "commit", "-q", "-m", "pushed")
+        pushed = _git(repo, "rev-parse", "HEAD")
+        _git(repo, "update-ref", "refs/remotes/origin/main", pushed)
+        with open(os.path.join(repo, "a.txt"), "a") as f:
+            f.write("ledger\n")
+        _git(repo, "commit", "-q", "-am", "ledger: DISPATCHER notes (1)")
+        local = _git(repo, "rev-parse", "HEAD")
+        started = []
 
-    def runner(argv, **kw):
-        started.append(argv)
-        return subprocess.CompletedProcess(argv, 0, "", "")
+        def runner(argv, **kw):
+            started.append(argv)
+            return subprocess.CompletedProcess(argv, 0, "", "")
 
-    with mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None), \
-            mock.patch.object(JB, "dry_room_or_refuse", lambda *a, **k: None):     # this test reads the push wait only
-        rc1, text1, unit1 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
-        n1 = len(started)
-        _git(repo, "update-ref", "refs/remotes/origin/main", local)
-        rc2, text2, unit2 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
-    check(rc1 == 2 and unit1 is None and n1 == 0 and text1.startswith(MD.M.WAIT_MARK) and AUT.wait_refusal(text1)
-          and FF.fault_class(text1) == "wait" and local[:12] in text1,
-          "a-card-look-waits-for-the-push-of-its-commit: an unpushed HEAD starts no unit and returns WAIT_MARK "
-          "(rc=%s, started=%s, class=%s, %s)" % (rc1, n1, FF.fault_class(text1), text1))
-    check(rc2 == 0 and unit2 and unit2.endswith(local[:12]) and len(started) == 1,
-          "a-card-look-waits-for-the-push-of-its-commit: once origin/main holds HEAD the look starts on it "
-          "(rc=%s, unit=%s, started=%s, %s)" % (rc2, unit2, len(started), text2))
+        with mock.patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": os.path.join(repo, "look_store")}), \
+                mock.patch.object(JB, "built_or_refuse", lambda *a, **k: None), \
+                mock.patch.object(JB, "dry_room_or_refuse", lambda *a, **k: None):     # this test reads the push wait only
+            rc1, text1, unit1 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
+            n1 = len(started)
+            _git(repo, "update-ref", "refs/remotes/origin/main", local)
+            rc2, text2, unit2 = MD.launch_card_look(repo, "ExplosiveKnockback", "opus", 1, 1000, NOW, runner=runner)
+        check(rc1 == 2 and unit1 is None and n1 == 0 and text1.startswith(MD.M.WAIT_MARK) and AUT.wait_refusal(text1)
+              and FF.fault_class(text1) == "wait" and local[:12] in text1,
+              "a-card-look-waits-for-the-push-of-its-commit: an unpushed HEAD starts no unit and returns WAIT_MARK "
+              "(rc=%s, started=%s, class=%s, %s)" % (rc1, n1, FF.fault_class(text1), text1))
+        check(rc2 == 0 and unit2 and unit2.endswith(local[:12]) and len(started) == 1,
+              "a-card-look-waits-for-the-push-of-its-commit: once origin/main holds HEAD the look starts on it "
+              "(rc=%s, unit=%s, started=%s, %s)" % (rc2, unit2, len(started), text2))
+    finally:
+        shutil.rmtree(repo, ignore_errors=True)
 
 
 def t_cert_refusal_waits_for_repair_landing():
@@ -1070,7 +1081,7 @@ def t_another_mods_repair_of_the_same_refusal_is_shared():
           "another-mods-repair-of-the-same-refusal-is-shared: once the code holds the shared fix the mod acts (%s, %d)" % (
               la, len(calls)))
 
-    # DirectSun's repair run still live: ExplosiveKnockback's record follows the same unit
+    # DirectSun's repair run still live: ExplosiveKnockback's record follows the same unit and both end together
     st = state(ds(state="running"))
     row, rec = refuse(st)
     la, r2, calls = tick(st, (False, "x"))
@@ -1078,6 +1089,28 @@ def t_another_mods_repair_of_the_same_refusal_is_shared():
           and "rm-detached-repair-ds" in str(r2.get("why")),
           "another-mods-repair-of-the-same-refusal-is-shared: a live repair run of the same refusal is followed "
           "(record %s, next tick %s, repair runs %d)" % ({k: rec.get(k) for k in ("state", "unit")}, la, len(calls)))
+    MD.repair_sync(st, NOW + 120, {"record": lambda u: {"status": "finished"}, "live": lambda r: "running"})
+    ds_end = st["mods"]["DirectSun"]["form_repairs"][-1]
+    check(ds_end.get("state") == "done" and ds_end.get("landing")
+          and rec.get("state") == "done" and rec.get("landing"),
+          "another-mods-repair-of-the-same-refusal-is-shared: a shared running repair ends both records together "
+          "(DirectSun=%s, ExplosiveKnockback=%s)" % (ds_end.get("state"), rec.get("state")))
+
+    # matching slices from the last REFUSED (an earlier REFUSED prefix differs between mods)
+    st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b",
+                  text="REFUSED earlier wrapper for DirectSun; " + DS_REFUSED))
+    row, rec = refuse(st)
+    check(rec.get("state") == "done" and rec.get("shared_from") == "DirectSun",
+          "another-mods-repair-of-the-same-refusal-is-shared: text matches from its last REFUSED (%s, %s)" % (
+              rec.get("state"), rec.get("shared_from")))
+
+    # a text with no REFUSED is never matched across mods
+    st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b",
+                  fp=FF.fingerprint(LOCK_FILE), what=FF.what_of(LOCK_FILE), text=LOCK_FILE))
+    row, rec = refuse(st, LOCK_FILE)
+    check(FF.core(LOCK_FILE) is None and rec.get("state") == "owed" and not rec.get("shared_from"),
+          "another-mods-repair-of-the-same-refusal-is-shared: a text with no REFUSED is never matched across mods "
+          "(core=%r, state=%s, shared_from=%r)" % (FF.core(LOCK_FILE), rec.get("state"), rec.get("shared_from")))
 
     # already in the running code: the fix did not cover this mod, it owes its own repair
     st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b", landed_at=NOW - 300))
