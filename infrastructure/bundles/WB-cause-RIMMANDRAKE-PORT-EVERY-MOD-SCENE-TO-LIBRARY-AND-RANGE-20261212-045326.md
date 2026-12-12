@@ -44,8 +44,22 @@ clean; smelter_comes_home read in 1118 s, 11 of 12 bars read, then INCOMPLETE: `
 (sc_component_gate: "the range clock stopped after 1945 of 2500 tick(s): fault"; the clock's detail is now in the
 message). Record: `design/concepts/WreckedMachines/version/range_rehearsal.json`.
 
+Landed 1ae1f3f366. Fresh read (Codex) of it: one FIX, repaired by the reader at 66f2cc0d16 (a replay that left a
+staged write unconsumed could reach the mark and act live; now UNMEASURED at the mark); the other finding withdrawn.
+Read ended. Filing refusal for the load error resolved `--did-it 1ae1f3f366`.
+
+Rehearsal 4 (`--scene smelter_comes_home`, 22:24-22:40 PST): PARTIAL as a diagnostic, all 12 bars read, the clock
+fault did not recur. FAILs remain; their common sign is a colonist that does not work.
+Experiment (raw bridge, no session, 22:45 PST): load RM_Range_WreckedMachines_DIAGNOSTIC; `jawa/stop_job` on
+Human82328 (sc_carry_wreck_home's colonist; beforeJob Wait); Uninstall designation on the wreck at (130,44), 6 cells
+away; 1000 ticks of `jawa/safe_advance`: the colonist stays at (136,40), no MinifiedThing. Probe script:
+`/mnt/d/ClaudeWork/rimmandrake/scratch/wm_port/workprobe.py` (run with python.exe, RM_GAME_INSTANCE=b).
+
 Next (group 1 continues), in this order:
-1. Rehearse with `--scene smelter_comes_home` and read the clock fault's detail.
+1. Find why a staged colonist stands still after the load: read its stun, job and Construction priority
+   (list_pawns gives stunned/stunTicksLeft; pawn_get gives no job); compare with a colonist spawned after the load.
+   Theories: a Wait pin outlives stop_job; the colonist is stunned or unable to construct; the load leaves the map's
+   pawns unticked off the current map (the green room is current after load).
 2. Suspected instrument faults on the range (HARNESS/SITE until proven MOD): colonists released from `jawa/pen_pin`
    do not work (sc_carry_wreck_home: no uninstall; sc_repair_on_machine: levels stay Wrecked); sc_no_handouts' read
    finds no alloy-forge wreck at its staged cell after the load; sc_marks_agree's start: Refurbished smelter unpowered;
@@ -56,4 +70,4 @@ Next (group 1 continues), in this order:
 Then groups: ExplosiveKnockback (65 checks; check its chains for a start mark), UtilityCreatures (delete
 `_fresh_map`/bay-None staging, rehearse), DirectSun and Ignition when their holders end.
 
-Games: ArchSmall held by this run on wreckedmachines_solo (claimed 21:20 PST, gen 926); release on exit.
+Games: ArchSmall released 22:50 PST, left running on wreckedmachines_solo; RM_Range_WreckedMachines(_DIAGNOSTIC) saves in instance b.
