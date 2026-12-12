@@ -9960,3 +9960,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_accept_step_three.py` whole beside `design/specs/2026-12-07-one-decider/step3_every_start_asks_the_router.md`, `design/specs/2026-12-07-one-decider/tickets.md`, `design/specs/2026-12-07-one-decider/polish.md`, and `src/RimMandrake/rimflow/maturation_dispatch.py` (`version_route_for`, `decide` Stage 3 `build_provider`). Verified all 11 scenarios run in `main` against isolated temp directories with no live state touched, `selftest_accept_step_three.py` passes (11/11 scenarios passed), `selftest_step_three.py` passes (12/12 passed), `boundary_check.py` covers 10 of 10 promises on `step3_every_start_asks_the_router.md`, and `style_door.py` reads `RESULT: GREEN`. Unused imports (`DT`, `json`) and docstring scenario list nit are already tracked in `design/specs/2026-12-07-one-decider/polish.md`. No broken promise, test gap, or wrong test line found. Marked clean at `6276ca3c762` (`RESULT: 3 left of 2476 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE run-speed-record (2 files)   Fri Dec 11 17:01:27 PST 2026
+- files: design/specs/2026-12-11-run-speed-record/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-run-speed-record.boundary.md.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-11-run-speed-record/boundary.md` and `src/RimMandrake/Utils/boundary_pages.d/2026-12-11-run-speed-record.boundary.md.json` whole beside `run_speed.py`, `selftest_run_speed.py`, `work_disk.py`, `detached_helper.py`, and `measurements.md`. All 8 cited repo paths exist (`MISSING: []`). `boundary_check.py` covers 10 of 10 promises, and `code_review_status.py check run_speed.py` reads `CLEAN`. `selftest_run_speed.py` and `selftest_work_disk.py` both read `ALL PASS`. `style_door.py` reads `RESULT: GREEN`. The JSON registration matches the `{"page", "tests"}` schema of all 464 other entries in `boundary_pages.d`. Noted `tree_wait_max_s` omission and `publishes: 0` wording in `design/specs/2026-12-11-run-speed-record/polish.md`. Marked both clean at `9b1dfc982c4` (`RESULT: 1 left of 2476 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (2 clean records, 1 polish file, and this log entry)
+- machine: nothing
