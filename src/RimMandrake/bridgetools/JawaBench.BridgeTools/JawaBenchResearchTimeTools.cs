@@ -340,7 +340,7 @@ namespace JawaBench.BridgeTools
         public static async Task<object> ResearchBulk(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "'finish_all' or 'reset_all'.")]
+            [ToolParameter(Description = "'finish_all', 'reset_all' or 'drop_missing' (drop entries of ResearchProjectDefs missing from the database, now and inside each later save; for fixtures that must load clean).")]
             string mode)
         {
             return await ctx.MainThread.InvokeAsync(() =>
@@ -348,8 +348,24 @@ namespace JawaBench.BridgeTools
                 if (Current.Game == null) return Fail("No game loaded.");
 
                 string m = (mode ?? "").Trim().ToLowerInvariant();
+                if (m == "drop_missing")
+                {
+                    // No ReapplyAllMods and no AnyProjectIsAvailable here: CanStartNow writes the missing key back.
+                    var dropped = JawaBenchResearchPrune.Prune(Find.ResearchManager);
+                    bool armed = JawaBenchResearchPrune.ArmAtSave();
+                    return new
+                    {
+                        success = armed,
+                        message = armed ? dropped.Count + " research entr(ies) of defs missing from the database dropped; dropped again inside each later save"
+                                        : "dropped now, but the save hook is off: " + JawaBenchResearchPrune.InstallError,
+                        mode = m,
+                        dropped,
+                        armedAtSave = armed,
+                        droppedAtSavesSoFar = JawaBenchResearchPrune.SaveDrops,
+                    };
+                }
                 if (m != "finish_all" && m != "reset_all")
-                    return Fail("mode must be 'finish_all' or 'reset_all', got '" + mode + "'.");
+                    return Fail("mode must be 'finish_all', 'reset_all' or 'drop_missing', got '" + mode + "'.");
 
                 int before = DefDatabase<ResearchProjectDef>.AllDefsListForReading.Count(d => d.IsFinished);
 

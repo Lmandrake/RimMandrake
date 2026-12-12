@@ -285,13 +285,29 @@ def read_gate(root, mod, plan=None):
         return dict(state='COULD NOT LOOK', why=['range could not be read: ' + str(exc)], path=command)
 
 
+def _log_rows(messages):
+    return [(row.get('type', ''), row.get('text', ''), row.get('repeats', 1)) for row in messages]
+
+
+def _new_log_rows(old, new):
+    """The rows of the game's log window `new` that were not in `old`. The window keeps its last rows and counts a
+    repeat only when a message follows itself, so the same error logged again later is a new row: rows are told apart
+    by place, never by text. `new` is `old` with some oldest rows dropped, its last row's repeats perhaps raised, and new
+    rows after; the longest such overlap is taken. With no overlap the whole window is new."""
+    for k in range(min(len(old), len(new)), 0, -1):
+        tail, head = old[len(old) - k:], new[:k]
+        if tail[:-1] == head[:-1] and tail[-1][:2] == head[-1][:2] and head[-1][2] >= tail[-1][2]:
+            return ([head[-1]] if head[-1][2] > tail[-1][2] else []) + new[k:]
+    return list(new)
+
+
 class LibraryDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal"):
         self.s, self.spec = session, spec
         self.rehearsal_speed = rehearsal_speed
         self.modules = {}
         self.loaded_defs = None
-        self.log_seen = {}
+        self.log_seen = []
         self.expected_pins = None
         self.active_scene = None
         self._renew_before = 0.0
@@ -308,8 +324,7 @@ class LibraryDriver:
         log = self.call('jawa/drain_log', errorsOnly=True, limit=1000)
         if not isinstance(log.get('messages'), list):
             raise R.RangeFault('baseline error census unread')
-        self.log_seen = {row.get('type', '') + ':' + row.get('text', ''): row.get('repeats', 1)
-                         for row in log['messages']}
+        self.log_seen = _log_rows(log['messages'])
 
     def daylight(self):
         """Set the disposable map's real clock to local noon, with no time pin armed (a pin answers the hour of its arm):
@@ -455,12 +470,10 @@ class LibraryDriver:
         log = self.call('jawa/drain_log', errorsOnly=True, limit=1000)
         if not isinstance(pawns.get('pawns'), list) or not isinstance(log.get('messages'), list):
             raise R.RangeFault('range pawn or error census unread')
-        errors = []
-        for row in log['messages']:
-            key = row.get('type', '') + ':' + row.get('text', '')
-            count = row.get('repeats', 1)
-            if row.get('type') in ('Error', 'Exception') and count > self.log_seen.get(key, 0): errors.append(key)
-            self.log_seen[key] = count
+        rows = _log_rows(log['messages'])
+        errors = [kind + ':' + text for kind, text, _ in _new_log_rows(self.log_seen, rows)
+                  if kind in ('Error', 'Exception')]
+        self.log_seen = rows
         current_weather = weather.get('currentWeather') or weather.get('weather')
         if isinstance(current_weather, dict):
             current_weather = current_weather.get('current')
@@ -486,6 +499,14 @@ class LibraryDriver:
         self.call('jawa/range_environment', action='release')
         try:
             self.daylight()
+            # A research project that a mod cut from the database stays another's prerequisite, and each CanStartNow (the
+            # research alerts, every frame) writes it back into the knowledge table: the saved range then logs 'Could not
+            # load reference' at every load (AdvancedPsychicRituals, rehearsal 11). The bridge drops such entries now and
+            # again inside the save itself.
+            dropped = self.call('jawa/research_bulk', mode='drop_missing')
+            if dropped.get('success') is not True or dropped.get('armedAtSave') is not True:
+                raise R.RangeFault('SITE: research entries of missing defs not dropped before the save '
+                                   '(deploy the bridge companion with research_bulk drop_missing): ' + str(dropped))
             self.call('rimworld/save_game', saveName=save)
         finally:
             self.quiet(self.active_scene)

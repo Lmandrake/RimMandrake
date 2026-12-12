@@ -520,6 +520,65 @@ class RangeTests(unittest.TestCase):
         after = driver.snapshot()
         self.assertIn('new scene exception', ' '.join(after['errors']))
 
+    def test_null_log_names_an_error_that_recurs(self):
+        """The game's log window repeats-counts only a message that follows itself; the same error logged again later is
+        a new row with repeats 1. The census keyed rows by text and kept the highest count, so a load error that the
+        long-lived game had logged before read as old at every later load (rehearsal 11, 2026-12-12: AdvancedPsychicRituals)."""
+        import range_live
+        class Session:
+            messages = [{'type': 'Error', 'text': 'Could not load reference', 'repeats': 1},
+                        {'type': 'Warning', 'text': 'harmless warning', 'repeats': 1}]
+            def _look(self, tool, **args):
+                return {
+                    'jawa/list_things': {'success': True, 'isCompleteList': True, 'things': []},
+                    'jawa/list_pawns': {'success': True, 'pawns': []},
+                    'jawa/weather_get': {'success': True, 'readErrors': [], 'weather': {'current': 'Clear'}},
+                    'jawa/drain_log': {'success': True, 'messages': [dict(m) for m in self.messages]},
+                }[tool]
+        session = Session()
+        driver = range_live.LibraryDriver(session, {})
+        driver._baseline_errors()
+        self.assertEqual(driver.snapshot()['errors'], [])
+        session.messages.append({'type': 'Error', 'text': 'Could not load reference', 'repeats': 1})
+        self.assertIn('Could not load reference', ' '.join(driver.snapshot()['errors']))
+        self.assertEqual(driver.snapshot()['errors'], [], 'a row read once is not new again')
+        session.messages[-1]['repeats'] = 3
+        self.assertIn('Could not load reference', ' '.join(driver.snapshot()['errors']), 'a repeat that rises is new')
+        # The window keeps only its last rows: the oldest falls out while a new error comes in.
+        session.messages.pop(0)
+        session.messages.append({'type': 'Exception', 'text': 'late exception', 'repeats': 1})
+        self.assertEqual([e.split(':', 1)[1] for e in driver.snapshot()['errors']], ['late exception'])
+
+    def test_save_drops_research_entries_of_missing_defs(self):
+        """A project that a mod removes from the database (Cherry Picker cut AdvancedPsychicRituals) stays a
+        prerequisite of others; every CanStartNow (the research alerts, each frame) adds it back to the knowledge table,
+        and a saved range that holds it logs 'Could not load reference' at every load. The save drops those entries
+        first, and a drop that fails stops the save."""
+        import range_live
+        from types import SimpleNamespace
+        events = []
+        answer = {'success': True, 'dropped': ['AdvancedPsychicRituals'], 'armedAtSave': True}
+        class Session:
+            _saves = '/test/saves'
+            id = 'driver'
+            W = SimpleNamespace(stage_made=lambda *args: None)
+            def _look(self, tool, **args):
+                events.append(tool + ':' + args.get('mode', args.get('action', '')))
+                if tool == 'jawa/research_bulk':
+                    return answer
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+            def _fixture_sha(self, save): return 'hash', None
+        driver = range_live.LibraryDriver(Session(), {})
+        driver.quiet = lambda *args: None
+        driver.daylight = lambda: None
+        driver.save('range')
+        self.assertLess(events.index('jawa/research_bulk:drop_missing'), events.index('rimworld/save_game:'))
+        answer.clear(); answer.update({'success': False, 'message': "mode must be 'finish_all' or 'reset_all'"})
+        events.clear()
+        with self.assertRaises(R.RangeFault):
+            driver.save('range')
+        self.assertNotIn('rimworld/save_game:', events)
+
     def test_wall_plan_closes_every_bay_cell(self):
         bay = R.layout(spec()['scenes'])[0]
         x, z, w, h = bay['rect']
@@ -538,7 +597,7 @@ class RangeTests(unittest.TestCase):
             W = SimpleNamespace(stage_made=lambda *args: None)
             def _look(self, tool, **args):
                 events.append(tool + ':' + args.get('action', ''))
-                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True}
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: events.append('quiet')
@@ -560,7 +619,7 @@ class RangeTests(unittest.TestCase):
             W = SimpleNamespace(stage_made=lambda *args: None)
             def _look(self, tool, **args):
                 events.append(tool + ':' + args.get('action', ''))
-                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True}
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: events.append('quiet')
