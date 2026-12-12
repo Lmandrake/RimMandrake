@@ -41,7 +41,7 @@ cx, cz = c - 0.02 * N, c - 0.03 * N
 sh = Image.new("RGBA", (N, N), (0, 0, 0, 0))
 pts = [(cx + 0.04 * N + math.cos(a) * rx * 1.04 * rim(a), cz + 0.07 * N + math.sin(a) * rz * 1.04 * rim(a))
        for a in [i * 2 * math.pi / 90 for i in range(90)]]
-ImageDraw.Draw(sh).polygon(pts, fill=(18, 17, 16, 115))   # under the opaque line: the shadow is ground, not heap
+ImageDraw.Draw(sh).polygon(pts, fill=(18, 17, 16, 70))    # faint, under the opaque line: the shadow is ground, not heap
 img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(N * 0.04)))
 
 # two small bumps on the heap, so the top is uneven (things lie under it)
@@ -60,7 +60,7 @@ def height(x, y):
     r = math.sqrt(u * u + v * v) / rim(a)
     if r >= 1.0:
         return 0.0
-    h = 0.55 * (1.0 - r * r) ** 0.8              # a low heap, flatter than a dome
+    h = 0.45 * (1.0 - r * r) ** 1.4              # a low heap whose sides run out into the drift, not a boulder
     for bx, bz, br, bh in BUMPS:
         d2 = ((x - bx) ** 2 + (y - bz) ** 2) / (br * br)
         if d2 < 1.0:
@@ -80,7 +80,7 @@ for y in range(N):
         lam = max(0.0, (nx * lx + ny * ly + nz * lz) / nn)
         g = 38 + 84 * lam ** 1.1                  # matte: 38 (shaded side) .. about 122 (lit crown): the drift's own grey
         g += rnd.uniform(-7, 7)                   # powdery
-        edge = min(1.0, h * 5.0) * rnd.uniform(0.75, 1.0) if h < 0.2 else 1.0   # a soft, powdery foot
+        edge = min(1.0, (h / 0.16) ** 1.5) * (rnd.uniform(0.55, 1.0) if h < 0.16 else 1.0)   # a wide, powdery foot
         px[x, y] = (int(g), int(g * 0.985), int(g * 0.96), int(255 * edge))
 img.alpha_composite(heap)
 
