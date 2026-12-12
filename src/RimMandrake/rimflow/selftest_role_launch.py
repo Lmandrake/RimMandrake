@@ -557,6 +557,9 @@ def test_non_concept_resume_counts_own_tokens():
           "a transcript already counts this launch and preserves the cumulative session total")
     check(RL.session_part(rs, {}, 123, {}) == 123 and RL.session_part(rs, run, None, {}) is None,
           "fresh and unmeasured runs keep their token readings")
+    failed = {"session": "s", "resume_of": "failed"}
+    check(RL.session_part(rs, failed, 0, {"is_error": True}) == 0 and failed.get("session_tokens") == 260000,
+          "a zero-usage account failure charges zero and retains the earlier session total")
 
 
 TESTS = (test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,

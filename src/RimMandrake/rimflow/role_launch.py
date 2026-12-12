@@ -2463,7 +2463,8 @@ def session_part(rs, run, tok, res):
            for r in rs.get("runs") or [] if r is not run and r.get("session") and r.get("session") == run.get("session")]
     had = [x for x in had if finite(x)]
     this_launch = run.get("token_source") == "transcript" or (
-        isinstance(res, dict) and res.get("stopped_by") == "spend_watchdog")
+        isinstance(res, dict) and (res.get("stopped_by") == "spend_watchdog"
+                                  or (tok == 0 and res.get("is_error"))))
     part, run["session_tokens"] = DH.session_part(tok, max(had) if had else None, this_launch)
     return part
 
@@ -3167,7 +3168,7 @@ def pipeline_held(name, rs, concept, now, act):
 
 
 def chain_cap_view(rs, cfg, concept, stage, now):
-    """(today's chain counts, today's chain stages, forward) for `concept` at `stage`: THE chain-cap rule, shared by
+    """(today's chain counts, today's chain stages, forward, n, cap) for `concept` at `stage`: THE chain-cap rule, shared by
     chain_ask and by ops_watch's stall reader (chain_capped), so the alarm and the hold cannot disagree. The cap brakes
     loops, not progress (RIMMANDRAKE_PASS_FORWARD_STAGES_PAST_DESIGNER_CHAIN_CAP: on 2026-11-15 Graffiti met it at
     stage 3 and the Conductor pressed stages 3, 4 and 5 by hand): a stage this concept has not been chained at today is
