@@ -133,6 +133,18 @@ def fire_sense_cases():
          and min(releases) > max([V.LIGHT_AT] + hungry_at + duty_at) and max(releases) < V.SAVE_AT,
          (releases, hungry_at, duty_at))
     o = fs.rect[:2]
+    jobs = {tag + alias: [] for alias, _ in WF.CAST}
+    for tick, verb, args, kwargs in fs.timed:
+        if verb == "job" and args[0] in jobs:
+            jobs[args[0]].append((tick, args[1], kwargs.get("cell")))
+    held = bool(hungry_at)
+    for alias, (x, z) in WF.CAST:
+        cell = (o[0] + x, o[1] + z)
+        orders = jobs[tag + alias]
+        held = (held and len(orders) == 2 and orders[0] == (0, "Wait", cell)
+                and orders[1][1:] == ("Goto", cell)
+                and max(hungry_at) < orders[1][0] < V.SAVE_AT)
+    case("wk_fire_sense holds each colonist in place from staging until release", held, jobs)
     whole = (o[0], o[1], WF.STATION["size"][0], WF.STATION["size"][1])
     roof = [t for t, tool, k in fs.raws if tool == "jawa/paint_area" and k.get("area") == "roof" and k.get("value") is False
             and k.get("ops") == "%d,%d,%d,%d" % whole]
