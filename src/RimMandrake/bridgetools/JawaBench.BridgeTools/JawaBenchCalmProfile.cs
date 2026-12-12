@@ -40,6 +40,7 @@ namespace JawaBench.BridgeTools
         private static List<Map> _scopeMaps = new List<Map>();
         private static List<int> _scopeMapIds = new List<int>();
         private static int _weatherExceptMapId = -1;
+        private static bool _explicitScope;
         private static string _weatherWant;
         internal static string RearmPolicy;
         private static bool _weatherOff;
@@ -59,16 +60,18 @@ namespace JawaBench.BridgeTools
         {
             var hook = JawaBenchCalm.EnsurePatched();
             if (hook != null) return "REFUSED: the frame hook that ends the lease is not on (" + hook + "): nothing was armed";
+            bool explicitScope = !string.IsNullOrWhiteSpace(mapIds);
             List<Map> scope;
             try
             {
                 var ids=JawaBenchCalmCore.ParseNames(mapIds,null,out _);
-                scope=string.IsNullOrWhiteSpace(mapIds) ? new List<Map>{map} : JawaBenchRangeMapCore.Resolve(
+                scope = !explicitScope ? new List<Map>{map} : JawaBenchRangeMapCore.Resolve(
                     Find.Maps,ids,m=>m.uniqueID.ToString(CultureInfo.InvariantCulture),m=>m.uniqueID.ToString(CultureInfo.InvariantCulture));
                 if(scope.Count==0 || weatherExceptMapId>=0 && !scope.Any(m=>m.uniqueID==weatherExceptMapId))
                     return "REFUSED: empty map scope or weather exception outside its explicit maps";
             }
             catch(Exception error){return "REFUSED: explicit calm map scope: "+error.Message;}
+            _explicitScope = explicitScope;
             _scopeMaps=scope;_scopeMapIds=scope.Select(m=>m.uniqueID).ToList();_weatherExceptMapId=weatherExceptMapId;
             double minutes = p.Minutes;
             PrepareKeeps(p);
@@ -89,8 +92,15 @@ namespace JawaBench.BridgeTools
             if (map == null) return;
             try
             {
-                _scopeMaps=JawaBenchRangeMapCore.Resolve(Find.Maps,_scopeMapIds.Select(id=>id.ToString(CultureInfo.InvariantCulture)),
-                    m=>m.uniqueID.ToString(CultureInfo.InvariantCulture),m=>m.uniqueID.ToString(CultureInfo.InvariantCulture));
+                if (_explicitScope)
+                    _scopeMaps = JawaBenchRangeMapCore.Resolve(Find.Maps, _scopeMapIds.Select(id => id.ToString(CultureInfo.InvariantCulture)),
+                        m => m.uniqueID.ToString(CultureInfo.InvariantCulture), m => m.uniqueID.ToString(CultureInfo.InvariantCulture));
+                else
+                {
+                    _scopeMaps = new List<Map> { map };
+                    _scopeMapIds = new List<int> { map.uniqueID };
+                    if (_weatherExceptMapId >= 0) _weatherExceptMapId = map.uniqueID;
+                }
             }
             catch(Exception error){LastFault="original calm map scope missing after load: "+error.Message;return;}
             string pw, pd;

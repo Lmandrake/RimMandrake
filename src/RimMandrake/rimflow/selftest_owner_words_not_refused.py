@@ -105,15 +105,23 @@ def _code_sha():
 
 
 def t_close_conductor_act():
+    import card_capture
+
     tmp = tempfile.mkdtemp(prefix="owner_words_close_")
     ledger, items = os.path.join(tmp, "events.jsonl"), os.path.join(tmp, "items")
     os.makedirs(os.path.join(items, "closed"))
+
+    card_store = os.path.join(tmp, "cards.jsonl")
+    with open(card_store, "w", encoding="utf-8") as stream:
+        stream.write(json.dumps(CARD) + "\n")
 
     def cli(*args, seat="BENCH", unit=None):
         env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                                  "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
         env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat,
-                   RIMFLOW_GIT_CWD=REPO, CLAUDE_PROJECT_DIR=REPO)
+                   RIMFLOW_GIT_CWD=REPO, CLAUDE_PROJECT_DIR=REPO, RM_CARDS_STORE=card_store,
+                   RM_CARDS_NOW=str(card_capture._epoch(CARD["answered"])))
+        env.pop("RM_CARDS_TRANSCRIPTS", None)
         if unit:
             env["RM_ROLE_UNIT"] = unit
         r = subprocess.run([sys.executable, CLI, *args], cwd=REPO, env=env, capture_output=True, text=True, timeout=120)
@@ -130,7 +138,7 @@ def t_close_conductor_act():
         return
     cli("file", RULING, "--for", "BENCH", "--title", "the ruling, fixture")
     names = {}
-    for k in ("CONDUCTOR", "OWNERSAID", "HELPER", "OTHER", "PLAIN"):
+    for k in ("CONDUCTOR", "OWNERSAID", "BYCARD", "HELPER", "OTHER", "PLAIN"):
         iid = "RIMMANDRAKE_PROBE_CLOSE_%s_FIXTURE" % k
         names[k] = iid
         cli("file", iid, "--for", "BENCH", "--title", "fixture")
@@ -150,6 +158,9 @@ def t_close_conductor_act():
     rc, out = cli("close", names["OWNERSAID"], "--sha", sha, "--owner-said", "close it, it is done")
     check("close-conductor-act: his --owner-said closes with no level-tagged pass",
           rc == 0 and state(names["OWNERSAID"]).state == "done", "%d %s" % (rc, out))
+    rc, out = cli("close", names["BYCARD"], "--sha", sha, "--by-card")
+    check("close-conductor-act: the answered card closes with no level-tagged pass",
+          rc == 0 and state(names["BYCARD"]).state == "done", "%d %s" % (rc, out))
     rc, out = cli("close", names["HELPER"], "--sha", sha, "--per-ruling", RULING, "--why", why, unit="rm-helper-x")
     check("kept: a launched run citing the Conductor's ruling is refused",
           rc != 0 and state(names["HELPER"]).state != "done", "%d %s" % (rc, out))
@@ -161,6 +172,10 @@ def t_close_conductor_act():
     evs = [json.loads(l) for l in open(ledger, encoding="utf-8")] if os.path.exists(ledger) else []
     for fn in (os.listdir(shard_dir) if os.path.isdir(shard_dir) else []):
         evs += [json.loads(l) for l in open(os.path.join(shard_dir, fn), encoding="utf-8") if l.strip()]
+    card_closes = [e for e in evs if e.get("event") == "close" and e.get("id") == names["BYCARD"]]
+    check("close-conductor-act: the close records the answered card and uncheckedLifted",
+          bool(card_closes) and card_closes[-1].get("uncheckedLifted") is True
+          and DESC in card_capture.descriptions(card_closes[-1].get("card")), card_closes)
     closes = [e for e in evs if e.get("event") == "close" and e.get("id") == names["PLAIN"]]
     check("close-conductor-act: a seat's own close goes, recorded uncheckedLifted",
           rc == 0 and state(names["PLAIN"]).state == "done" and closes and closes[-1].get("uncheckedLifted") is True,

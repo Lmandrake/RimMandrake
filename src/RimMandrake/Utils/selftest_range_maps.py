@@ -44,6 +44,13 @@ class MapContracts(unittest.TestCase):
             with self.subTest(mutation=mutate),self.assertRaises((ValueError,R.RangeFault)):
                 M.inputs(bad,env);M.layout(bad)
 
+    def test_non_string_scene_slot_refuses(self):
+        import range_maps as M
+        spec=specification()
+        spec['scenes'][0]['map']=['weather']
+        with self.assertRaisesRegex(ValueError,'existing explicit map slot'):
+            M.declarations(spec)
+
     def test_map_inputs_change_fingerprint(self):
         import range_maps as M
         base=M.inputs(specification(),ENV)
@@ -222,6 +229,28 @@ class LiveMapProtocol(unittest.TestCase):
         with patch.dict(os.environ,ENV),self.assertRaises(R.RangeFault):R.visit(fresh,spec,'same',out)
         self.assertFalse(any(c[0]=='read' for c in session.calls))
 
+    def test_primary_footprint_does_not_release_auxiliary_map_needs(self):
+        import range_maps as M
+        import stage_map
+        session,spec,driver=self.driver()
+        scene=spec['scenes'][1]
+        scene.update(reads_needs=True,allow_map_edge=True)
+        with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
+            driver.build(M.layout(spec))
+        driver._claim_aux(scene,[[0,10,3,3]])
+        auxiliary=session._call('jawa/world_tile_map_generate',tile=789,biome='RM_LeaningScrub',sizeX=100,sizeZ=100)
+        map_id=auxiliary['mapId']
+        name='colony__branch'
+        driver.slot_maps[name]=dict(M.identity(name,session.maps[map_id]),owner_scene='colony')
+        session.pawns[2]=[dict(id='PrimaryEdge',x=0,z=11)]
+        session.pawns[map_id]=[dict(id='BranchEdge',x=0,z=11),dict(id='BranchInterior',x=1,z=11)]
+        driver.quiet(scene)
+        self.assertCountEqual(session.held,['BranchEdge','BranchInterior'])
+        driver._select(driver.slot_maps[name])
+        driver._active_map=name
+        driver._arm_map_controls(scene)
+        self.assertCountEqual(session.held,['PrimaryEdge','BranchEdge'])
+
     def test_inactive_map_interferer_is_not_hidden_by_active_map(self):
         import stage_map
         session,spec,driver=self.driver()
@@ -265,29 +294,34 @@ class LiveMapProtocol(unittest.TestCase):
         mod=Path(__file__).resolve().parents[1]/'LeaningScrub'
         with patch.object(sys,'path',[str(mod)]+sys.path):
             import colony_walk_range,scene_modcheck
-        for transport in ('colony','chain'):
-            for disturbance in ('weather','temperature','time'):
-                session,spec,driver=self.driver()
-                scene=spec['scenes'][1];scene.update(reads_needs=True,disturbs=[disturbance])
-                with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
-                    out=R.rehearse(driver,spec,'same')
-                original=driver.module
-                def read(s,data):
-                    if transport=='colony':colony_walk_range.Port(s,driver.bays['colony']['rect']).reload('branch')
-                    else:scene_modcheck.RangeBridge(s,'live').reload('branch')
-                    self.assertEqual(s.current,2,'internal reload selected a replacement map')
-                    self.assertEqual(s.hand_map,2,'internal reload kept a hand on another map')
-                    self.assertEqual(set(s.pin_ids),{1,2},'internal reload dropped inactive map pins')
-                    self.assertEqual(s.calm_scope,'1,2','internal reload dropped inactive calm scope')
-                    self.assertIn('Human1',s.held,'internal reload released inactive original needs')
-                    self.assertNotIn('Human2',s.held,'internal reload held the active needs reading')
-                    self.assertEqual(s.time_on,disturbance!='time')
-                    self.assertEqual(s.free_temperature,2 if disturbance=='temperature' else None)
-                    self.assertEqual(s.weather_except,2 if disturbance=='weather' else -1)
-                    return {'craft':dict(value='PASS',evidence='scripted internal reload only')}
-                driver.module=lambda row:SimpleNamespace(read=read)
-                driver.quiet(scene);driver.read(scene,out['staged']['colony'])
-                self.assertIsNone(getattr(session,'range_restore_scene',None),'internal reload callback leaked outside read')
+        for active_id in (1,2):
+            for transport in ('colony','chain'):
+                for disturbance in ('weather','temperature','time'):
+                    session,spec,driver=self.driver()
+                    scene=spec['scenes'][active_id-1];scene.update(reads_needs=True,disturbs=[disturbance])
+                    with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map',return_value=None):
+                        out=R.rehearse(driver,spec,'same')
+                    def read(s,data):
+                        if transport=='colony':colony_walk_range.Port(s,driver.bays[scene['name']]['rect']).reload('branch')
+                        else:scene_modcheck.RangeBridge(s,'live').reload('branch')
+                        self.assertEqual(s.current,active_id,'internal reload selected a replacement map')
+                        self.assertEqual(s.hand_map,active_id,'internal reload kept a hand on another map')
+                        self.assertEqual(set(s.pin_ids),{1,2},'internal reload dropped inactive map pins')
+                        self.assertEqual(s.calm_scope,'1,2','internal reload dropped inactive calm scope')
+                        self.assertIn('Human'+str(3-active_id),s.held,'internal reload released inactive original needs')
+                        self.assertNotIn('Human'+str(active_id),s.held,'internal reload held the active needs reading')
+                        self.assertEqual(s.time_on,disturbance!='time')
+                        self.assertEqual(s.free_temperature,active_id if disturbance=='temperature' else None)
+                        self.assertEqual(s.weather_except,active_id if disturbance=='weather' else -1)
+                        binding=next(c for c in reversed(s.calls) if c[0]=='jawa/session' and c[1].get('action')=='bind')
+                        import json
+                        self.assertIn(scene['name'],s.hand.aliases)
+                        self.assertEqual((json.loads(binding[1]['bindings']),binding[2]),
+                                         ({scene['name']:'Human'+str(active_id)},active_id))
+                        return {scene['bars'][0]:dict(value='PASS',evidence='scripted internal reload only')}
+                    driver.module=lambda row:SimpleNamespace(read=read)
+                    driver.quiet(scene);driver.read(scene,out['staged'][scene['name']])
+                    self.assertIsNone(getattr(session,'range_restore_scene',None),'internal reload callback leaked outside read')
 
     def test_generation_save_null_and_reads_use_original_slots(self):
         import stage_map
@@ -342,6 +376,7 @@ class LiveMapProtocol(unittest.TestCase):
 
 def t_explicit_slots_preserve_single_map():
     MapContracts().test_explicit_slots_preserve_single_map()
+    MapContracts().test_non_string_scene_slot_refuses()
     import subprocess,sys
     result=subprocess.run([sys.executable,str(Path(__file__).with_name('selftest_scene_range.py'))],timeout=120)
     if result.returncode:raise AssertionError('existing single-map range regressions failed')
@@ -355,6 +390,7 @@ def t_saved_map_identity_precedes_read():
 def t_inactive_maps_keep_needs():
     MapContracts().test_inactive_maps_keep_needs()
     LiveMapProtocol().test_active_bay_releases_only_its_map_needs()
+    LiveMapProtocol().test_primary_footprint_does_not_release_auxiliary_map_needs()
     LiveMapProtocol().test_native_scope_wiring_is_present()
     LiveMapProtocol().test_partial_calm_arm_is_not_protection()
     import selftest_static_game_state

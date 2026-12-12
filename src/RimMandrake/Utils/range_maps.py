@@ -19,7 +19,8 @@ def declarations(spec):
         size=slot.get('size');require(isinstance(size,list) and len(size)==2 and all(type(n) is int and 3<=n<=250 for n in size),'map slot size must stay within declared250-cell maximum')
         require(isinstance(slot.get('biome'),str) and bool(slot['biome']),'map slot needs its explicit biome defName')
         require(isinstance(slot.get('tile_env'),str) and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',slot['tile_env']),'map slot needs its measured tile environment input')
-    require(all(row.get('map') in names for row in spec['scenes']),'every scene needs an existing explicit map slot')
+    require(all(isinstance(row.get('map'),str) and row['map'] in names for row in spec['scenes']),
+            'every scene needs an existing explicit map slot')
     return maps
 
 

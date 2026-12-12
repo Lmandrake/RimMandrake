@@ -94,13 +94,14 @@ class MapSlotsMixin:
     def _arm_map_controls(self,scene):
         self.active_scene=scene;disturbances=set((scene or {}).get('disturbs',[]))
         populations=self._populations();map_ids=','.join(str(r['mapId']) for r in self.slot_maps.values())
-        release=scene;bays=self.bays
+        release=scene;bays=self.bays;claims=self.auxiliary
         if scene and self._active_map!=scene['map']:
             record=self.slot_maps[self._active_map]
             if record.get('owner_scene')==scene['name']:
                 release=dict(scene,map=self._active_map);bays=dict(bays)
                 bays[scene['name']]=dict(bays[scene['name']],rect=[0,0,*record['size']])
-        try:held=M.held_needs(populations,release,bays,self.auxiliary)
+                claims=None
+        try:held=M.held_needs(populations,release,bays,claims)
         except ValueError as ex:raise R.RangeFault(str(ex)) from ex
         pins=self.call('jawa/range_environment',action='arm',driver=self.s.id,mapIds=map_ids,
                        time='time' not in disturbances,temperature='temperature' not in disturbances)

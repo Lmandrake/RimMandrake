@@ -1108,6 +1108,13 @@ class RangeTests(unittest.TestCase):
             spec_ = dict(scenes=[dict(module='src/RimMandrake/Example/range_scenes.py')])
             with patch.object(range_live, 'HERE', utils), patch('scene.scene_imports', return_value=([], [], [])):
                 first = range_live.input_hash(root, 'Example', spec_)
+                for path in (utils / 'range_maps.py', utils / 'range_map_driver.py',
+                             tools / 'JawaBenchRangeMapCore.cs'):
+                    with self.subTest(range_input=path.name):
+                        original = path.read_text(encoding='utf-8')
+                        path.write_text(original + '\n', encoding='utf-8')
+                        self.assertNotEqual(range_live.input_hash(root, 'Example', spec_), first)
+                        path.write_text(original, encoding='utf-8')
                 defs['Other'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
                 self.assertEqual(range_live.input_hash(root, 'Example', spec_), first)
                 defs['Needed'].write_text('<Defs><ThingDef/></Defs>', encoding='utf-8')
