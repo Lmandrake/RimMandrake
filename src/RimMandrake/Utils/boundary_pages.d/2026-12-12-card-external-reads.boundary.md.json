@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-card-external-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_card_external_reads.py"
+}

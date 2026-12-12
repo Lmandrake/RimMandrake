@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_card_external_reads.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/probe_result.py",
+    "design/specs/2026-12-12-card-external-reads/boundary.md"
+  ],
+  "_why": "real Git/path classification and report-card delta; actual external SDK reproduction without native SDK mutation"
+}

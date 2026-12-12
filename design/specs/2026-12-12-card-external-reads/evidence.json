@@ -1,0 +1,29 @@
+{
+  "scope": "temporary Git and external CompHatcher.cs fixtures; no game/native SDK writes",
+  "red": [
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_card_external_reads.py",
+      "worst": 11,
+      "limit": 0,
+      "cases": 22,
+      "methods": 8,
+      "reading": "outside POSIX source path produced git diff128; native Windows paths/untracked/linked inputs falsely unchanged; external old completion became CNL instead of open; empty readsets accepted unknown refs"
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_card_external_reads.py",
+      "worst": 1,
+      "limit": 0,
+      "cases": 35,
+      "methods": 9,
+      "reading": "different native Windows drives: commonpath ValueError escaped"
+    }
+  ],
+  "green": {
+    "command": "python3 src/RimMandrake/rimflow/selftest_card_external_reads.py",
+    "worst": 0,
+    "limit": 0,
+    "cases": 35,
+    "methods": 9
+  },
+  "unchanged": "same-commit completion fast path remains; no card completion/exit policy invented"
+}

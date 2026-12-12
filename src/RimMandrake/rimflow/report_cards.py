@@ -846,19 +846,56 @@ def published_head(root):
 
 
 def git_touched(root, paths):
-    """-> touched(a, b): True when a file of `paths` changed between commits a and b, False when none did, or
-    probe_result.could_not_look when git could not say (an unknown commit, git failing)."""
+    """Read the real repo delta; outside/unversioned inputs conservatively rerun.
+
+    Validate Git refs even if all inputs are external or the readset is empty.
+    An external SDK source has no versioned bytes to carry from an older card.
+    """
+    import ntpath
+
+    root = os.path.realpath(root)
+    paths = tuple(paths or ())
+
     def touched(a, b):
-        if not paths:
-            return False
+        versioned, external = [], False
+        for raw in paths:
+            if (not isinstance(raw, str) or not raw or "\0" in raw
+                    or (ntpath.isabs(raw) and not os.path.isabs(raw))):
+                external = True
+                continue
+            absolute = os.path.abspath(os.path.join(root, raw))
+            resolved = os.path.realpath(absolute)
+            try:
+                inside = os.path.commonpath((root, resolved)) == root
+            except ValueError:  # distinct native Windows drives have no common path
+                inside = False
+            if not inside or resolved != absolute:
+                # Git versions a link's text, not the input its reader follows.
+                external = True
+                continue
+            versioned.append(os.path.relpath(absolute, root))
         try:
-            p = subprocess.run(["git", "-C", root, "diff", "--name-only", a, b, "--"] + list(paths),
+            p = subprocess.run(["git", "-C", root, "diff", "--name-only", a, b, "--"] + versioned,
                                capture_output=True, text=True, timeout=time_budget.CALL_S)
-        except (OSError, subprocess.SubprocessError) as e:
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
             return PR.could_not_look("git diff failed: %s" % e)
         if p.returncode != 0:
             return PR.could_not_look("git diff exited %s" % p.returncode)
-        return bool(p.stdout.strip())
+        if external:
+            return True
+        if not versioned:
+            return False       # diff without pathspecs validated refs; it read no declared input
+        if p.stdout.strip():
+            return True
+        try:
+            unversioned = subprocess.run(
+                ["git", "-C", root, "status", "--porcelain=v1", "--untracked-files=all", "--ignored=matching", "--"]
+                + versioned, capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except (OSError, subprocess.SubprocessError, ValueError) as e:
+            return PR.could_not_look("git status of declared reads failed: %s" % e)
+        if unversioned.returncode != 0:
+            return PR.could_not_look("git status of declared reads exited %s" % unversioned.returncode)
+        return any(line.startswith(("??", "!!")) for line in unversioned.stdout.splitlines())
     return touched
 
 
