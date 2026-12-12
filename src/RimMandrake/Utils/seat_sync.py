@@ -635,13 +635,28 @@ def landed_twin(g: Git, up: str, c: str, base: str | None = None, *, parents=Non
 
     def pid(text: str) -> str:
         return g.run("patch-id", "--stable", inp=text).split(" ", 1)[0].strip()
-    mine = pid(g.run("diff-tree", "-p", "--binary", "--no-renames", c, "--", *rest))
+    mine = pid("".join(g.run("diff-tree", "-p", "--binary", "--no-renames", "--no-commit-id", c,
+                            "--", *rest[i:i + 500]) for i in range(0, len(rest), 500)))
     if not mine:
         return None
     want = g.entries(c, rest)
     base = base or g.run("merge-base", up, c).strip()
-    patches = g.run("log", "--format=commit %H", "-p", "--binary", "--no-renames", "--no-merges",
-                    f"{base}..{up}", "--", *rest)
+    # Stable patch ids ignore file order, but every file's patch must contribute. Assemble
+    # each commit across path chunks before hashing, rather than comparing chunk ids.
+    by_commit = collections.defaultdict(list)
+    for i in range(0, len(rest), 500):
+        text = g.run("log", "--format=commit %H", "-p", "--binary", "--no-renames", "--no-merges",
+                     f"{base}..{up}", "--", *rest[i:i + 500])
+        current = None
+        chunk = collections.defaultdict(list)
+        for line in text.splitlines(True):
+            if line.startswith("commit ") and len(line.split()) == 2:
+                current = line.split()[1]
+            elif current is not None:
+                chunk[current].append(line)
+        for u, lines in chunk.items():
+            by_commit[u].append("".join(lines).strip("\n"))
+    patches = "".join(f"commit {u}\n" + "\n".join(parts) + "\n" for u, parts in by_commit.items())
     for row in g.run("patch-id", "--stable", inp=patches).splitlines():
         patch, u = row.split()
         if patch == mine and g.entries(u, rest) == want:

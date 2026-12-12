@@ -486,6 +486,59 @@ def sync_ref_writes_retry_lock_contention(td):
             check(False, "displaced commit rescue is reported")
 
 
+def landed_twin_bounds_large_path_argv(td):
+    repo = scan_repo(td, "scan-large-twin")
+    paths = [f"many/p{i:04d}.txt" for i in range(1200)]
+    binary = {paths[i] for i in (499, 500, 999, 1000)}
+    write(repo, ".gitattributes", "*.jsonl merge=union\n")
+    write(repo, "s.jsonl", "seed\n")
+    for p in paths:
+        write(repo, p, "old\0\n" if p in binary else "old\n")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "base")
+    base = git(repo, "rev-parse", "HEAD")
+    for p in paths:
+        write(repo, p, "landed\0\n" if p in binary else "landed\n")
+    write(repo, "s.jsonl", "seed\nours\n")
+    git(repo, "commit", "-qam", "local")
+    local = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", base)
+    write(repo, "s.jsonl", "seed\npeer\n")
+    git(repo, "commit", "-qam", "peer")
+    for p in paths:
+        write(repo, p, "landed\0\n" if p in binary else "landed\n")
+    write(repo, "s.jsonl", "seed\npeer\nours\n")
+    git(repo, "commit", "-qam", "twin")
+    twin = git(repo, "rev-parse", "HEAD")
+    write(repo, paths[0], "later\n")
+    git(repo, "commit", "-qam", "later")
+    up = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", local)
+    with capped_git_argv():
+        try:
+            found = S.landed_twin(S.Git(repo), up, local)
+        except OSError as e:
+            check(False, f"large twin pathspec is bounded: {e}")
+        else:
+            check(found == twin, "large twin pathspec is bounded and preserves whole-commit patch identity")
+
+    git(repo, "reset", "--keep", base)
+    write(repo, paths[-1], "another base\n")
+    write(repo, "s.jsonl", "seed\npeer\n")
+    git(repo, "commit", "-qam", "different prior patch")
+    for p in paths:
+        write(repo, p, "landed\0\n" if p in binary else "landed\n")
+    write(repo, "s.jsonl", "seed\npeer\nours\n")
+    git(repo, "commit", "-qam", "same resulting bytes, different last-path patch")
+    wrong = git(repo, "rev-parse", "HEAD")
+    with capped_git_argv():
+        try:
+            found = S.landed_twin(S.Git(repo), wrong, local)
+        except OSError as e:
+            check(False, f"large twin rejection is bounded: {e}")
+        else:
+            check(found is None, "large twin proof checks the last path's patch as well as resulting bytes")
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -782,6 +835,7 @@ def main() -> int:
         shard_merge_avoids_repeated_splits_and_chunk_copies(td)
         plan_sees_index_only_changes(td)
         sync_ref_writes_retry_lock_contention(td)
+        landed_twin_bounds_large_path_argv(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 
