@@ -122,6 +122,15 @@ namespace RimMandrake.FlowWorks.SelfTest
                                     Need(Math.Abs(a0 - endAlong) <= 0.5 + Eps, $"{tag}: a tower stands off its own end square (along {a0:0.000}, square {endAlong})");
                                     Need(Math.Abs(c0 + c1) < Eps && c0 < -sw && c1 > sw, $"{tag}: the towers are not a pair either side of the deck (across {c0:0.000} / {c1:0.000}, deck edge {sw:0.000})");
                                     Need(Math.Abs(e.head - x.postHeight) < Eps, $"{tag}: tower head {e.head} is not the post height {x.postHeight}");
+                                    if (jetty)
+                                    {
+                                        int expected = jts.Count * (x.doubled ? 2 : 1);
+                                        for (int side = 0; side < 2; side++)
+                                        {
+                                            int actual = e.runs.Count(r => r.k == EndRunKind.JettyCable && r.s == side);
+                                            Need(actual == expected, $"{tag}: side {side} has {actual} jetty cables, expected {expected}");
+                                        }
+                                    }
                                     foreach (EndRun r in e.runs)
                                     {
                                         double fs = Across(e.footX[r.s], e.footZ[r.s]);
@@ -175,6 +184,17 @@ namespace RimMandrake.FlowWorks.SelfTest
                 }
                 Console.WriteLine("        anchor table: " + arts.Count + " arts, " + cases + " ends solved, " + bad + " faults" + (first == null ? "" : "; first: " + first));
                 Assert(bad == 0, "anchor table: " + bad + " faults in " + cases + " cases; first: " + first);
+            });
+
+            Case("DeckEnds_wait_for_both_lanes", () =>
+            {
+                string art = RiverSwitchFlipChecks.Src(Path.Combine("Pits", "Suspension", "RM_DeckArt.cs"));
+                int start = art.IndexOf("public static bool DeckComplete(", StringComparison.Ordinal);
+                int end = art.IndexOf("public static void DirtyEnds(", StringComparison.Ordinal);
+                Assert(start >= 0 && end > start, "DeckComplete not found");
+                string body = art.Substring(start, end - start);
+                Assert(body.Contains("for (int lane = 0; lane < r.width; lane++)") && body.Contains("r.Cell(lane, i)"),
+                    "lane 0 built and lane 1 missing: cables must wait for both lanes");
             });
 
             Case("DeckEnds_print_end_draws_the_shape", () =>

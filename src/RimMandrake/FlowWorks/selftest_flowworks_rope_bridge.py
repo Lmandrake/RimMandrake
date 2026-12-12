@@ -54,6 +54,13 @@ def png(rel):
     return np.asarray(Image.open(p).convert("RGBA")) if os.path.exists(p) else None
 
 
+def netting_replaces_fence(source):
+    rail = source.split("class Building_SuspensionRailing", 1)[-1]
+    rail = re.sub(r"//[^\n]*|/\*[\s\S]*?\*/", "", rail)
+    return bool(re.search(
+        r"if \(RM_DeckArt\.PrintNetting\(layer, this\)\)\s*\{\s*return;\s*\}", rail))
+
+
 def check(canfail=False):
     fails, read = [], {"pieces": 0, "anchors": 0, "squares": 0}
     root = ET.parse(DEFS).getroot()
@@ -135,9 +142,14 @@ def check(canfail=False):
     for what, pat in need.items():
         if not re.search(pat, art):
             fails.append("RM_DeckArt.cs: %s (%s)" % (what, pat))
-    rail = dk[dk.find("class Building_SuspensionRailing"):]
-    if "RM_DeckArt.PrintNetting(layer, this)" not in rail:
-        fails.append("Building_SuspensionRailing.Print draws its fence picture on a rope bridge (no PrintNetting)")
+    if not netting_replaces_fence(dk):
+        fails.append("Building_SuspensionRailing.Print must skip its fence when PrintNetting succeeds")
+    elif canfail:
+        planted = re.sub(
+            r"(if \(RM_DeckArt\.PrintNetting\(layer, this\)\)\s*\{)\s*return;",
+            r"\1", dk, count=1)
+        if netting_replaces_fence(planted):
+            raise AssertionError("the fence fallthrough negative control passed")
     for k in range(6):
         for pitch in (0.25, 0.3, 0.5, 1.0):
             b = net_bays(k, pitch)

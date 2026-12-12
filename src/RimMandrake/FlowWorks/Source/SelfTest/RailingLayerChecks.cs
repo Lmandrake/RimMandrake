@@ -105,7 +105,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 
                 string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");
                 Need(deck.Contains("RM_RailingLayerMath.AltitudeForEdge"), "Building_SuspensionRailing does not split near/far railing altitude");
-                Need(deck.Contains("RM_RailingLayerMath.RailPlaneShift(deckWidth)"), "Building_SuspensionRailing does not seat its rail on the deck edge (RailPlaneShift)");
+                Need(deck.Contains("Vector3 center = baseCenter + edge.FacingCell.ToVector3() * RM_RailingLayerMath.RailPlaneShift(deckWidth);")
+                    && deck.Contains("Printer_Plane.PrintPlane(layer, center, Vector2.one, mat, edge.AsAngle);"), "Building_SuspensionRailing does not seat its rail on the deck edge (RailPlaneShift)");
 
                 string art = Src("Pits", "Suspension", "RM_DeckArt.cs");
                 Need(art.Contains("RM_RailingLayerMath.CableThicknessForLook"), "RM_DeckArt does not apply per-look steel cable thickness");

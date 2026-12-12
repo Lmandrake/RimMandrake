@@ -7,7 +7,7 @@ from the plane's centre. This test holds every railing edge picture (base and th
 opaque rail band's centre lies within 0.05 cells of EdgeRailLine, measured on the PNG. The C# case
 RailingLayer_rail_lands_on_deck_edge holds the shift; together the drawn rail lands within 0.08 cells of the deck edge.
 
-Can-fail: --canfail moves one picture's band 40 px inward in memory and must FAIL.
+Can-fail: --canfail checks two centered but separate bands and moves one picture's band inward.
     python3 src/RimMandrake/FlowWorks/selftest_flowworks_railing_on_deck.py [--canfail]
 """
 from __future__ import annotations
@@ -40,6 +40,30 @@ def band_centre(alpha_rows: list[int], w: int, h: int) -> float | None:
     return 0.5 - (cy + 0.5) / h
 
 
+def has_duplicate_band(alpha):
+    """Find separate opaque components wide enough to be a rail band."""
+    from PIL import ImageDraw
+
+    mask = alpha.point(lambda a: 255 if a > 128 else 0)
+    w, h = mask.size
+    px = mask.load()
+    bands = 0
+    for y in range(h):
+        for x in range(w):
+            if px[x, y] != 255:
+                continue
+            ImageDraw.floodfill(mask, (x, y), 128)
+            component = mask.point(lambda a: 255 if a == 128 else 0)
+            bounds = component.getbbox()
+            if any(sum(px[col, row] == 128 for col in range(bounds[0], bounds[2])) > 0.3 * w
+                   for row in range(bounds[1], bounds[3])):
+                bands += 1
+            mask.paste(0, (0, 0, w, h), component)
+            if bands > 1:
+                return True
+    return False
+
+
 def rows_of(path: str) -> tuple[list[int], int, int]:
     from PIL import Image
     a = Image.open(path).convert("RGBA").split()[3]
@@ -56,6 +80,16 @@ def main() -> int:
         print("UNMEASURED: %d railing edge pictures on disk (want base + 4 looks; a slim clone holds no PNG: "
               "scratch_clone.py shape . --full)" % len(paths))
         return 2
+    from PIL import Image, ImageDraw
+
+    # Two disconnected full-width rails average to the nominal line.
+    if canfail:
+        duplicate = Image.new("L", (100, 100))
+        draw = ImageDraw.Draw(duplicate)
+        draw.line((0, 5, 99, 5), fill=255)
+        draw.line((0, 14, 99, 14), fill=255)
+        if not has_duplicate_band(duplicate):
+            raise AssertionError("the duplicate rail negative control passed")
     fails = []
     for i, p in enumerate(paths):
         rows, w, h = rows_of(p)
@@ -63,7 +97,11 @@ def main() -> int:
             rows = [0] * 40 + rows[:-40]
         c = band_centre(rows, w, h)
         rel = os.path.relpath(p, TEX)
-        if c is None or abs(c - line) > TOL:
+        with Image.open(p) as picture:
+            duplicate = has_duplicate_band(picture.convert("RGBA").getchannel("A"))
+        if duplicate:
+            fails.append("%s: separate opaque rail bands" % rel)
+        elif c is None or abs(c - line) > TOL:
             fails.append("%s: rail band centre %s cells out, EdgeRailLine %.2f (tolerance %.2f)" % (
                 rel, "none" if c is None else "%.3f" % c, line, TOL))
         else:

@@ -292,15 +292,18 @@ namespace RimMandrake.FlowWorks.Pits
 			return PieceMat(path);
 		}
 
-		/// <summary>Every deck square of the record is built and down (lane 0): the cables have something to hold.</summary>
+		/// <summary>Every deck square of the record is built and down: the cables have something to hold.</summary>
 		public static bool DeckComplete(Map map, SuspensionBridgeRecord r)
 		{
-			for (int i = FirstDeck(r); i <= r.LastDeck; i++)
+			for (int lane = 0; lane < r.width; lane++)
 			{
-				IntVec3 c = r.Cell(0, i);
-				if (!c.InBounds(map) || !(c.GetFirstThing<Building_SuspensionDeck>(map) is Building_SuspensionDeck d) || d.leafRaised)
+				for (int i = FirstDeck(r); i <= r.LastDeck; i++)
 				{
-					return false;
+					IntVec3 c = r.Cell(lane, i);
+					if (!c.InBounds(map) || !(c.GetFirstThing<Building_SuspensionDeck>(map) is Building_SuspensionDeck d) || d.leafRaised)
+					{
+						return false;
+					}
 				}
 			}
 			return true;
