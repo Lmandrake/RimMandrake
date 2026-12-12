@@ -8,7 +8,7 @@
 
 Scene modules expose stage(session, bay) and read(session, staged), with separate
 readings for every bar. Live-gate authorizes rehearsal after the offline cards
-and plan; visits additionally require the current COMPLETE saved range.
+and plan; visits additionally require every current original saved fixture and scenario attempt.
 No mod verdict is written by rehearsal.
 """
 import argparse
@@ -283,9 +283,11 @@ def port_path(mod):
             'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % (mod, mod))
 
 
-def read_gate(root, mod, plan=None, *, check=None):
+def read_gate(root, mod, plan=None, *, check=None, purpose='acceptance'):
     command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
     try:
+        if purpose not in ('acceptance','visit') or (purpose=='visit' and check is not None):
+            return dict(state='REFUSED',why=['unknown or incompatible range reading purpose'],path=command)
         try:
             spec = config(root, mod)
         except FileNotFoundError as exc:
@@ -320,14 +322,16 @@ def read_gate(root, mod, plan=None, *, check=None):
                 return dict(state='REFUSED',why=['check has no complete declared bar scope: '+str(check)],path=command)
         current = input_hash(root, mod, spec)
         record = newest_record(root, mod)
-        reading = R.record_reading(record, spec, current, selection=selection)
+        reading = R.record_reading(record, spec, current, selection=selection, purpose=purpose)
         if not record.get('loaded_mods', {}).get('hash'):
             return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
-        if reading['state'] == 'OK':
+        if reading['state'] in ('OK','FIXTURE_READY'):
             try:
                 matches = saved_file_matches(record['saved'])
             except FileNotFoundError:
-                # The save is on the game's machine, not this one; the visit there checks its hash before loading.
+                if purpose=='visit':
+                    return dict(state='REFUSED',why=['original save bytes unavailable here; run the visit on the game host'],path=command)
+                # Acceptance may read the summary on another machine; an actual visit verifies its local save.
                 matches = True
                 reading['save_check'] = 'the save is on %s\'s machine; the visit checks its hash' % record.get('game')
             if not matches:
@@ -783,8 +787,8 @@ def main(argv=None):
             if gate['state'] != report_cards.GATE_OPEN:
                 raise R.RangeFault('live gate: ' + '; '.join(gate['why']))
             if args.verb == 'visit':
-                saved = read_gate(ROOT, args.mod)
-                if saved['state'] != 'OK':
+                saved = read_gate(ROOT, args.mod, purpose='visit')
+                if saved['state'] != 'FIXTURE_READY':
                     raise R.RangeFault('saved range: ' + '; '.join(saved.get('why') or ['not complete'])
                                        + '; path to pass: ' + str(saved.get('path') or port_path(args.mod)))
         import scene

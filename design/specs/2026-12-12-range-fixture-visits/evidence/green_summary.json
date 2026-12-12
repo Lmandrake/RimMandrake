@@ -1,0 +1,47 @@
+[
+  {
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition_range.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_ignition_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_utilitycreatures_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_scene_range.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_scene_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_range_source_preparation.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_range_source_preparation.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_range_fixture_visits.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_range_fixture_visits.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_range_maps.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_range_maps.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_range_check_acceptance.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_range_check_acceptance.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_live_range_order.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_live_range_order.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/rimflow/selftest_report_cards.py",
+    "exit": 0,
+    "log": "design/specs/2026-12-12-range-fixture-visits/evidence/selftest_report_cards.txt.gz"
+  }
+]

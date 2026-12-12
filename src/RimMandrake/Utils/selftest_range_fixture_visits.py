@@ -1,0 +1,122 @@
+"""Original fixture reuse is separate from acceptance; no game/model runs."""
+import contextlib,copy,io,json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+import scene_range as R
+import range_live as L
+import report_cards as RC
+import live_plan as LP
+from selftest_scene_range import Game,spec
+from selftest_range_check_acceptance import CheckAcceptance
+
+READY='FIXTURE_READY'
+
+class FixtureVisits(unittest.TestCase):
+    def incomplete(self):
+        row=CheckAcceptance().incomplete()
+        row['loaded_mods']={'hash':'measured-list'}
+        row['saved'].update(path='native-save',sha256='original-save',defs={'native':'defs'})
+        return row
+    def reading(self,row):return R.record_reading(row,spec(),'same',purpose='visit')
+    def test_fixture_readiness_is_not_acceptance(self):
+        row=self.incomplete();before=copy.deepcopy(row)
+        self.assertEqual(self.reading(row)['state'],READY)
+        self.assertEqual(R.record_reading(row,spec(),'same')['state'],'REFUSED')
+        self.assertEqual(R.record_reading(row,spec(),'same',selection={'burn':['c']})['state'],'REFUSED')
+        self.assertEqual(row,before)
+        row['scenes']['quiet']['readings']={}
+        self.assertEqual(self.reading(row)['state'],READY,'absence of an old observation does not erase the apparatus')
+        self.assertEqual(R.record_reading(row,spec(),'same',purpose='unknown')['state'],'REFUSED')
+        self.assertEqual(R.record_reading(row,spec(),'same',purpose='visit',selection={'quiet':['a']})['state'],'REFUSED')
+    def test_every_original_is_still_required(self):
+        original=self.incomplete();mutations=[]
+        for state in ('SITE','UNRUN','PARTIAL'):mutations.append(lambda r,state=state:r.update(state=state))
+        mutations += [lambda r:r.update(fingerprint='other'),lambda r:r.update(saved={}),lambda r:r.pop('staged'),lambda r:r['staged'].pop('burn'),lambda r:r['scenes'].pop('burn')]
+        for key in ('null','null_before_save','null_before_first_scene','null_after_final_load'):
+            mutations.append(lambda r,key=key:r[key].update(state='SITE'))
+        for value in (None,float('nan'),float('inf'),True,-1):mutations.append(lambda r,value=value:r['scenes']['burn'].update(wall_seconds=value))
+        mutations.append(lambda r:r['scenes']['burn'].update(null_after_load={'state':'SITE'}))
+        for change in mutations:
+            row=copy.deepcopy(original);change(row);self.assertEqual(self.reading(row)['state'],'REFUSED')
+        print('original fixture defects worst=0 false readiness; limit=0; cases='+str(len(mutations)))
+    @patch.dict('os.environ',{'FIXTURE_quiet':'100','FIXTURE_burn':'101'})
+    def test_auxiliary_maps_remain_required_on_every_null(self):
+        configuration=spec();configuration['maps']=[dict(name=n,size=[250,250],biome='fixture',tile_env='FIXTURE_'+n) for n in ('quiet','burn')]
+        for s in configuration['scenes']:s['map']=s['name']
+        row=self.incomplete();maps={n:dict(name=n,mapId=i+1,tile=i+100,size=[250,250],biome='fixture') for i,n in enumerate(('quiet','burn'))}
+        maps['burn__aux']=dict(name='burn__aux',mapId=3,tile=102,size=[250,250],biome='fixture',owner_scene='burn');row['saved']['maps']=maps
+        primary={'quiet':1,'burn':2};all_ids=dict(primary,burn__aux=3)
+        for k in ('null','null_before_save','null_before_first_scene','null_after_final_load'):row[k]['map_ids']=copy.deepcopy(primary if k=='null' else all_ids)
+        for r in row['scenes'].values():r['null_after_load']['map_ids']=copy.deepcopy(all_ids)
+        def read(r):return R.record_reading(r,configuration,'same',purpose='visit')['state']
+        self.assertEqual(read(row),READY)
+        for key in ('null_before_save','null_before_first_scene','null_after_final_load'):
+            bad=copy.deepcopy(row);bad[key]['map_ids'].pop('burn__aux');self.assertEqual(read(bad),'REFUSED')
+        for name in row['scenes']:
+            bad=copy.deepcopy(row);bad['scenes'][name]['null_after_load']['map_ids'].pop('burn__aux');self.assertEqual(read(bad),'REFUSED')
+        bad=copy.deepcopy(row);bad['saved']['maps']['burn__aux']['mapId']=4;self.assertEqual(read(bad),'REFUSED')
+    def test_targeted_visit_never_restages(self):
+        class Saved(Game):
+            def stage(self,*a):raise AssertionError('a visit cannot stage')
+            def build(self,*a):raise AssertionError('a visit cannot build')
+            def read(self,scene,staged):
+                self.calls.append(('read',scene['name']));return {bar:dict(value='UNMEASURED',evidence='actual source channel absent') for bar in scene['bars']}
+        row=self.incomplete();before=copy.deepcopy(row);game=Saved();out=R.visit(game,spec(),'same',row,'quiet')
+        self.assertEqual(out['state'],'INCOMPLETE');self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
+        self.assertEqual(sum(c[0]=='load' for c in game.calls),2);self.assertEqual(row,before)
+        with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'changed',row,'quiet')
+        with self.assertRaises(R.RangeFault):R.visit(Saved(),spec(),'same',row,'unknown')
+    def test_failed_final_restore_remains_a_site_fault(self):
+        class Dirty(Game):
+            def load(self,save):
+                super().load(save)
+                if sum(c[0]=='load' for c in self.calls)==2:self.state['fires']=['unexpected-original-fire']
+        with self.assertRaisesRegex(R.RangeFault,'SITE:.*unexpected-original-fire'):R.visit(Dirty(),spec(),'same',self.incomplete(),'quiet')
+    def gate_fixture(self,root,row):
+        version=root/'design/concepts/Example/version';version.mkdir(parents=True)
+        (version/'live_plan.md').write_text('fixture plan')
+    def test_gate_checks_saved_bytes_and_loaded_list_without_acceptance(self):
+        row=self.incomplete()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.gate_fixture(root,row)
+            with patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True):
+                self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],READY)
+                self.assertEqual(L.read_gate(root,'Example')['state'],'REFUSED')
+                with patch.object(L,'saved_file_matches',return_value=False):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
+                with patch.object(L,'saved_file_matches',side_effect=FileNotFoundError('not on this host')):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
+                with patch.object(L,'newest_record',return_value=dict(row,loaded_mods={})):self.assertEqual(L.read_gate(root,'Example',purpose='visit')['state'],'REFUSED')
+    def test_authorized_visit_uses_original_save_and_rejects_changed_inputs(self):
+        class Reached(RuntimeError):pass
+        for changed in (None,'defs','list'):
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);row=self.incomplete();row['game']='ArchBig';self.gate_fixture(root,row)
+                record=root/'rehearsal.json';record.write_text(json.dumps(row))
+                loaded=row['loaded_mods'] if changed!='list' else {'hash':'other-list'}
+                definitions=row['saved']['defs'] if changed!='defs' else {'different':'defs'}
+                with patch.object(L,'ROOT',root),patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':spec()['scenes']}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=record),patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])),patch.object(L,'newest_record',return_value=row),patch.object(L,'saved_file_matches',return_value=True),patch.object(L,'runtime_mod_list',return_value=loaded),patch.object(L,'runtime_defs',return_value=definitions),patch.object(L,'range_mods',return_value=['fixture.package']),patch('scene.open',side_effect=Reached('after verified original fixture')) as opened,contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(L.main(['visit','Example','--game','ArchBig','--scene','quiet']),2)
+                    if changed:opened.assert_not_called()
+                    else:
+                        opened.assert_called_once();self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])
+
+    def test_live_authority_precedes_fixture_reuse(self):
+        for authority,fixture in ((RC.GATE_REFUSED,READY),(RC.CNL,READY),(RC.GATE_OPEN,'REFUSED'),(RC.GATE_OPEN,'COULD NOT LOOK')):
+            with tempfile.TemporaryDirectory() as tmp,patch.object(L,'ROOT',Path(tmp)),patch.object(L,'config',return_value=spec()),patch.object(L,'input_hash',return_value='same'),patch.object(L,'record_path',return_value=Path(tmp)/'range.json'),patch.object(RC,'live_gate',return_value=dict(state=authority,why=['authority'])) as auth,patch.object(L,'read_gate',return_value=dict(state=fixture,why=['fixture'])) as gate,patch.object(L,'runtime_mod_list',side_effect=AssertionError('game before gates')) as game,contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(L.main(['visit','Example','--game','ArchBig','--scene','quiet']),2);game.assert_not_called()
+                if authority==RC.GATE_OPEN:self.assertEqual(gate.call_args.kwargs,{'purpose':'visit'})
+                else:gate.assert_not_called()
+
+
+def t_fixture_readiness_is_not_acceptance():FixtureVisits().test_fixture_readiness_is_not_acceptance()
+def t_every_original_is_still_required():
+    t=FixtureVisits();t.test_every_original_is_still_required();t.test_auxiliary_maps_remain_required_on_every_null();t.test_gate_checks_saved_bytes_and_loaded_list_without_acceptance()
+def t_targeted_visit_never_restages():
+    t=FixtureVisits();t.test_targeted_visit_never_restages();t.test_failed_final_restore_remains_a_site_fault()
+def t_live_authority_precedes_fixture_reuse():
+    t=FixtureVisits();t.test_live_authority_precedes_fixture_reuse();t.test_authorized_visit_uses_original_save_and_rejects_changed_inputs()
+def main():
+    try:
+        for fn in (t_fixture_readiness_is_not_acceptance,t_every_original_is_still_required,t_targeted_visit_never_restages,t_live_authority_precedes_fixture_reuse):fn()
+    except BaseException:print('fixture visits worst=1 broken promise; limit=0; cases=8');raise
+    print('fixture visits worst=0 broken promises; limit=0; cases=8');return 0
+if __name__=='__main__':raise SystemExit(main())

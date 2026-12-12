@@ -1,0 +1,18 @@
+fixture visits worst=1 broken promise; limit=0; cases=7
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_fixture_visits.py", line 107, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_fixture_visits.py", line 104, in main
+    for fn in (t_fixture_readiness_is_not_acceptance,t_every_original_is_still_required,t_targeted_visit_never_restages,t_live_authority_precedes_fixture_reuse):fn()
+                                                                                                                                                                 ~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_fixture_visits.py", line 96, in t_fixture_readiness_is_not_acceptance
+    def t_fixture_readiness_is_not_acceptance():FixtureVisits().test_fixture_readiness_is_not_acceptance()
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_fixture_visits.py", line 23, in test_fixture_readiness_is_not_acceptance
+    self.assertEqual(self.reading(row)['state'],READY)
+                     ~~~~~~~~~~~~^^^^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_fixture_visits.py", line 20, in reading
+    def reading(self,row):return R.record_reading(row,spec(),'same',purpose='visit')
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: record_reading() got an unexpected keyword argument 'purpose'

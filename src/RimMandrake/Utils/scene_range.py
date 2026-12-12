@@ -245,8 +245,10 @@ def confirmed_save(driver, save):
     return saved
 
 
-def record_reading(record, spec, current, *, selection=None):
+def record_reading(record, spec, current, *, selection=None, purpose='acceptance'):
     why = []
+    if purpose not in ('acceptance','visit') or (purpose=='visit' and selection is not None):
+        return dict(state='REFUSED',why=['unknown or incompatible range reading purpose'])
     if not isinstance(record, dict):
         return dict(state='REFUSED', why=['no rehearsal record'])
     declared={scene['name']:set(scene['bars']) for scene in spec['scenes']}
@@ -260,6 +262,10 @@ def record_reading(record, spec, current, *, selection=None):
             why.append('rehearsal ' + str(record.get('state')))
         if not isinstance(record.get('scenes'),dict) or set(record['scenes'])!=set(declared):
             why.append('check proof requires every original scenario attempt')
+    elif purpose=='visit':
+        if record.get('state') not in ('COMPLETE','INCOMPLETE'):why.append('rehearsal ' + str(record.get('state')))
+        if not isinstance(record.get('scenes'),dict) or set(record['scenes'])!=set(declared):why.append('fixture requires every original scenario attempt')
+        if not isinstance(record.get('staged'),dict) or set(record['staged'])!=set(declared):why.append('fixture requires every original staged scenario')
     elif record.get('state') != 'COMPLETE':
         why.append('rehearsal ' + str(record.get('state')))
     if record.get('fingerprint') != current:
@@ -291,11 +297,11 @@ def record_reading(record, spec, current, *, selection=None):
         elapsed=row.get('wall_seconds')
         if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed < 0:
             why.append(scene['name'] + ': no wall time')
-        for bar in scene['bars'] if selection is None else selection.get(scene['name'],[]):
+        for bar in ([] if purpose=='visit' else scene['bars'] if selection is None else selection.get(scene['name'],[])):
             reading = readings.get(bar, {})
             if not isinstance(reading,dict) or reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence'):
                 why.append(scene['name'] + ': no reading for ' + bar)
-    return dict(state='REFUSED' if why else 'OK', why=why)
+    return dict(state='REFUSED' if why else 'FIXTURE_READY' if purpose=='visit' else 'OK', why=why)
 
 
 def record_dir(mod):
@@ -327,8 +333,8 @@ def restore_range(driver, save, ticks, *, row=None):
 
 def visit(driver, spec, current, record, scene_name=None):
     """Load the rehearsed range and read saved bays. No builder or staging call is reachable."""
-    reading = record_reading(record, spec, current)
-    if reading['state'] != 'OK':
+    reading = record_reading(record, spec, current, purpose='visit')
+    if reading['state'] != 'FIXTURE_READY':
         raise RangeFault('; '.join(reading['why']))
     if scene_name and scene_name not in {s['name'] for s in spec['scenes']}:
         raise RangeFault('unknown range scene: ' + scene_name)
