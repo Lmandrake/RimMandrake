@@ -851,12 +851,16 @@ def walk_build(root, mod, savegame, host=None, mods_dir=None, version_txt=None, 
     out["walk_game"] = walk_letter(savegame)
     _, folder = _mod_folder(root, mod, mods_dir)
     out["deployed_folder"] = folder
-    stamped = _stamped_hash(folder) if deploy_stamp and folder else None
+    # Only top-level Mods folders have stamps invalidated by their deploy writer.
+    # A member stamp would also become a hashed file inside the composed shell.
+    can_stamp = bool(deploy_stamp and folder and
+                     os.path.realpath(os.path.dirname(folder)) == os.path.realpath(mods_dir))
+    stamped = _stamped_hash(folder) if can_stamp else None
     if stamped:
         out["deploy_stamp"] = _deploy_stamp(folder)
     if stamped:
         out["mod_hash"], err = stamped, None
-    elif deploy_stamp and folder:
+    elif can_stamp:
         out["mod_hash"], err = stamp_by_tick(folder, cache_dir)
     else:
         out["mod_hash"], err = deployed_hash_why(folder, cache_dir=cache_dir)

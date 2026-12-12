@@ -932,6 +932,28 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_nested_walk_does_not_stamp():
+    """A homed member's forecast must not add files to the enclosing composed build."""
+    with tempfile.TemporaryDirectory() as tmp:
+        mods = os.path.join(tmp, "Mods")
+        shell = os.path.join(mods, "RimMandrake.Biomes")
+        member = os.path.join(shell, "Biomes", "Home")
+        write(os.path.join(member, "Defs", "x.xml"), "<Defs/>")
+        before = B.deployed_hash(shell)
+        with patch.dict(os.environ, {}, clear=True), patch.object(B, "_foreign_checkout", return_value=False), \
+                patch.object(B, "_mod_folder", return_value=("member", member)):
+            first = B.walk_build(B.REPO, "Homed", None, host=B.WALK_HOST, mods_dir=mods,
+                                 version_txt=os.path.join(tmp, "Version.txt"), deploy_stamp=True)
+            write(os.path.join(member, "Defs", "x.xml"), "<Defs>changed</Defs>")
+            second = B.walk_build(B.REPO, "Homed", None, host=B.WALK_HOST, mods_dir=mods,
+                                  version_txt=os.path.join(tmp, "Version.txt"), deploy_stamp=True)
+        check(not os.path.exists(B._deploy_stamp(member)) and not os.path.exists(B._deploy_stamp(member) + ".lock"),
+              "nested member tick writes zero files into its composed parent")
+        check(first["mod_hash"] != second["mod_hash"], "nested member forecast sees the next deployed bytes")
+        write(os.path.join(member, "Defs", "x.xml"), "<Defs/>")
+        check(B.deployed_hash(shell) == before, "a member forecast preserves the composed folder hash")
+
+
 def _old_last_rows(rows):
     return {r.get("test") or r.get("id"): r for r in rows or [] if r.get("test") or r.get("id")}
 
@@ -1009,6 +1031,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_nested_walk_does_not_stamp()
         io_checks(tmp)
         compare_checks()
         if "--mutant" not in sys.argv:
