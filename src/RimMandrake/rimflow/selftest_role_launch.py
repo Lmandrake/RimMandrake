@@ -701,7 +701,30 @@ def test_sweep_reads_holds_once():
     check(not asked, "an owner hold still prevents every swept request")
 
 
-TESTS = (test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_chain_cap_reads_once_per_decision():
+    from unittest.mock import patch
+    import pipeline_control as PC
+    now, concept = 1793200000, "/concept/Mod"
+    key = "%s %s" % (RL.day_of(now), concept)
+    cfg = dict(RL.ROLE_DEFAULTS, chain_max_per_day=1)
+    for stage, capped in ((3, True), (4, False)):
+        rs = {"chain_day": {key: 1}, "chain_stages_day": {key: ["3"]}}
+        with patch.object(PC, "used", return_value=1) as used, patch.object(PC, "limit", return_value=1) as limit:
+            answer = RL.chain_capped(rs, cfg, concept, stage, now)
+        check(answer == capped, "the shared cap still distinguishes loop from forward progress")
+        check((used.call_count, limit.call_count) == (1, 1),
+              "chain_capped reads usage and limit once (observed %r)" % ((used.call_count, limit.call_count),))
+        with patch.object(PC, "used", return_value=1) as used, patch.object(PC, "limit", return_value=1) as limit, \
+                patch.object(RL, "owner_held", return_value=False), \
+                patch.object(RL, "role_switched_off", return_value=False):
+            request = RL.chain_ask("Designer", rs, cfg, concept, stage, now, lambda **kw: None,
+                                   "old", "ITEM", "run", "test", "after")
+        check(bool(request) == (not capped), "chain_ask agrees with chain_capped on the same snapshot")
+        check((used.call_count, limit.call_count) == (1, 1),
+              "chain_ask reads usage and limit once (observed %r)" % ((used.call_count, limit.call_count),))
+
+
+TESTS = (test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,

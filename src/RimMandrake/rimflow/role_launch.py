@@ -3184,7 +3184,7 @@ def pipeline_held(name, rs, concept, now, act, pause_state=None):
     return True
 
 
-def chain_cap_view(rs, cfg, concept, stage, now):
+def _chain_cap_view(rs, cfg, concept, stage, now):
     """(today's chain counts, today's chain stages, forward, n, cap) for `concept` at `stage`: THE chain-cap rule, shared by
     chain_ask and by ops_watch's stall reader (chain_capped), so the alarm and the hold cannot disagree. The cap brakes
     loops, not progress (RIMMANDRAKE_PASS_FORWARD_STAGES_PAST_DESIGNER_CHAIN_CAP: on 2026-11-15 Graffiti met it at
@@ -3199,7 +3199,12 @@ def chain_cap_view(rs, cfg, concept, stage, now):
     stages = {k: list(v) for k, v in (rs.get("chain_stages_day") or {}).items() if k.startswith(day + " ")}
     forward = (n >= cap and stage is not None and str(stage) not in stages.get(key, [])
                and len(stages.get(key, [])) == counts.get(key, 0) and n < 2 * cap)
-    return counts, stages, forward
+    return counts, stages, forward, n, cap
+
+
+def chain_cap_view(rs, cfg, concept, stage, now):
+    """Compatibility view: today's counts, stages and forward-progress decision."""
+    return _chain_cap_view(rs, cfg, concept, stage, now)[:3]
 
 
 def chain_cap(cfg, concept, n):
@@ -3218,8 +3223,7 @@ def chain_cap(cfg, concept, n):
 def chain_capped(rs, cfg, concept, stage, now):
     """True when chain_ask would HOLD `concept` on the per-concept daily chain cap right now (a deliberate hold that
     raised role:<Role>:chain_cap once, or whose role is switched off, so the stall reader must not count it too)."""
-    counts, _stages, forward = chain_cap_view(rs, cfg, concept, stage, now)
-    n, cap = chain_cap(cfg, concept, counts.get("%s %s" % (day_of(now), concept), 0))
+    _counts, _stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
     return n >= cap and not forward
 
 
@@ -3245,8 +3249,7 @@ def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode,
         return None     # role:<Role>:system_fault was raised once by void_route; the sweep asks nothing either
     day = day_of(now)
     key = "%s %s" % (day, concept)
-    counts, stages, forward = chain_cap_view(rs, cfg, concept, stage, now)
-    n, cap = chain_cap(cfg, concept, counts.get(key, 0))
+    counts, stages, forward, n, cap = _chain_cap_view(rs, cfg, concept, stage, now)
     rs["chain_stages_day"] = stages
     if n >= cap and not forward:
         if (switch_read or role_switched_off)(name, now):
