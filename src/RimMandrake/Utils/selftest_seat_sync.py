@@ -452,6 +452,40 @@ def plan_sees_index_only_changes(td):
           and Path(repo, "s.jsonl").read_text() == "seed\n",
           "index-only third-blob refusal preserves HEAD, index and file")
 
+def sync_ref_writes_retry_lock_contention(td):
+    from unittest.mock import patch
+
+    class Git:
+        def __init__(self):
+            self.calls = []
+
+        def ok(self, *a):
+            return False
+
+        def run(self, *a, **kw):
+            self.calls.append(a)
+            if a[0] in ("branch", "update-ref") and sum(c[0] == a[0] for c in self.calls) == 1:
+                raise S.Refused("cannot lock ref: peer holds a transient lock")
+            return "displaced\n" if a[0] == "rev-parse" else ""
+
+    with patch.object(S.time, "sleep", lambda _: None), patch.object(S, "reset_merging", lambda *a, **kw: ""):
+        g = Git()
+        try:
+            S.apply(g, {"local": [("local", "landed")], "head": "HEAD", "up": "UP", "move": [], "keep": []}, "test")
+        except S.Refused:
+            pass
+        check(sum(a[0] == "branch" for a in g.calls) == 2, "backup branch retries a transient ref lock")
+        g = Git()
+        try:
+            S._check_displaced(g, "old", "target")
+        except S.Refused as e:
+            check("kept at refs/rm-rescued/displaced" in str(e)
+                  and sum(a[0] == "update-ref" for a in g.calls) == 2,
+                  "displaced commit is pinned after a transient ref lock: " + str(e))
+        else:
+            check(False, "displaced commit rescue is reported")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -747,6 +781,7 @@ def main() -> int:
         landed_twin_batches_history(td)
         shard_merge_avoids_repeated_splits_and_chunk_copies(td)
         plan_sees_index_only_changes(td)
+        sync_ref_writes_retry_lock_contention(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

@@ -384,7 +384,7 @@ def _check_displaced(g: Git, head: str, target: str) -> None:
     says what was really replaced: pin it, so it can never be pruned, and say so."""
     orig = g.run("rev-parse", "-q", "--verify", "ORIG_HEAD", check=False).strip()
     if orig and orig != head and orig != target:
-        g.run("update-ref", f"refs/rm-rescued/{orig}", orig)
+        _run_lock_retry(g, "update-ref", f"refs/rm-rescued/{orig}", orig)
         raise Refused(f"a commit landed during the move: {orig[:12]} is no longer on the branch but is kept at "
                       f"refs/rm-rescued/{orig}. Run `git cherry-pick {orig[:12]}`, then re-run.")
 
@@ -1195,7 +1195,7 @@ def apply(g: Git, p: dict, seat: str, *, protected=()) -> str:
     if p["local"]:
         br = f"backup/{seat}-pre-sync-{stamp}-{p['head'][:7]}"
         if not g.ok("rev-parse", "-q", "--verify", f"refs/heads/{br}"):
-            g.run("branch", br, p["head"])
+            _run_lock_retry(g, "branch", br, p["head"])
         notes.append(f"backup branch {br}")
     if p["move"]:
         dest = Path.home() / ".seat-tmp" / seat.upper() / f"sync_{stamp}"
