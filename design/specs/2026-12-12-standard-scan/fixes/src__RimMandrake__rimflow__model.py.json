@@ -79,6 +79,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_bridge_gate_uses_the_kept_world_without_loading_events",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "lease-non-iso-ts-crashes-replay": {
+      "verdict": "fixed",
+      "sha": "fcd9c6a8b6c73636514117400c7c1d8e5f489e8b",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_non_iso_lease_stamp_is_a_collected_schema_refusal",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {

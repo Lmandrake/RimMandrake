@@ -1190,7 +1190,7 @@ CANONICAL = {
     "reclaim":   dict(seat="BUILD", id="A_B_1"),
     "close":     dict(seat="BUILD", id="A_B_1", sha="abc1234"),
     "live":      dict(seat="RUNNER", id="A_B_1", result="broken", detail="gone"),
-    "guard":     dict(id="A_B_1", test="src/selftest_x.py", testHash="h", redExit=1, redTail="FAIL", instance="x"),
+    "guard":     dict(seat="BUILD", id="A_B_1", test="src/selftest_x.py", testHash="h", redExit=1, redTail="FAIL", instance="x"),
     "drop":      dict(seat="BUILD", id="A_B_1", reason="x"),
     "supersede": dict(seat="BUILD", id="A_B_1", by="B_C_1"),
     "note":      dict(seat="BUILD", id="A_B_1", text="x"),
@@ -1677,6 +1677,14 @@ def t_non_iso_lease_stamp_is_a_collected_schema_refusal():
         assert it.lease == before
     assert model.lease_status(it, None) == "lapsed"
     assert model.lease_status(it, model.epoch("2026-12-12T00:01:00Z")) == "live"
+
+
+def t_canonical_guard_reaches_the_guard_checks_and_fold():
+    guard = ev(event="guard", **CANONICAL["guard"])
+    model.validate(guard)
+    w = model.replay([filed("A_B_1"), guard], strict=True)
+    assert w.items["A_B_1"].guard["testHash"] == "h"
+    refuses(lambda: model.validate(dict(guard, testHash=None)), "testHash", "guard with no test hash accepted")
 
 
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
