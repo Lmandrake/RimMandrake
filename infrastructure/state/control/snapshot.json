@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797061874.7889738,
+ "last_act_at": 1797069885.5597818,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 959,
+ "rev": 960,
  "schema": 1,
- "sent_at": 1797062094.1127448,
- "sent_at_utc": "2026-12-12T07:54:54Z",
+ "sent_at": 1797070195.7759151,
+ "sent_at_utc": "2026-12-12T10:09:55Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -838,16 +838,6 @@
  },
  "source_host": "Archmagi",
  "switches": [
-  {
-   "act": "ct_000959",
-   "at_pacific": "2026-12-11 11:51:14 PM PST",
-   "date": "2026-12-12",
-   "layer": "control",
-   "said": "I can do the FlowWorks walk now, I am at the keyboard. I can also review art or question cards now too",
-   "scope": "game:a",
-   "until": null,
-   "why": "the user's walk: FlowWorks 0.2.0"
-  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
