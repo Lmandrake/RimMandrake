@@ -87,10 +87,9 @@ def t_the_lane_offers_the_reader_ticket():
     from unittest.mock import patch
     with patch.object(FR(), "pages", lambda paths, runner=None: real_pages(paths, runner or fake)):
         lane = LD.brief_text("R", it, row)
-    b = lane + FR().brief_block(it, runner=fake)
     assert "FRESH READER" in lane, "the lane's brief has no reader part"
-    assert "design/specs/2026-11-22-list-outcome-checks/boundary.md" in b and "selftest_list_effect.py" in b, b
-    assert "Do NOT read the diff" in b and "You are not %s" % MAKER in b, b
+    assert "design/specs/2026-11-22-list-outcome-checks/boundary.md" in lane and "selftest_list_effect.py" in lane, lane
+    assert "Do NOT read the diff" in lane and "You are not %s" % MAKER in lane, lane
     assert "do not read the findings" in " ".join(lane.lower().split()), \
         "the lane's reader brief lacks the prohibition on reading earlier findings"
     # a window has no unit: `file` then names the maker "a window" (its default), and the brief still names the files
