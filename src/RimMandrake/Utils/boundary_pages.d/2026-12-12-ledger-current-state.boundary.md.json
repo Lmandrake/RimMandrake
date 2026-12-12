@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-ledger-current-state/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ledger_state.py"
+}
