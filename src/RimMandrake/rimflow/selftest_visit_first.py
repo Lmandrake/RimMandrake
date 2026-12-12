@@ -146,6 +146,56 @@ def t_off_path_rides_along_while_an_on_path_fix_is_open():
         fix.state = "done"
         g = VF.gate([old.id, fix.id], st, items, by, prose())
         check("2 when the fix closes the off-path ticket waits again", g["hold"] and list(g["held"]) == [old.id], g)
+        # Each independent route opens the gate; removing one route must be observable.
+        def route(ticket, why, events=(), rb=(), text="", state=None):
+            its = {old.id: old, ticket.id: ticket}
+            evs = {old.id: [], ticket.id: list(events)}
+            got = VF.gate([old.id, ticket.id], state or st, its, evs, prose({ticket.id: text}), rb)
+            check("2 on-path route: " + why, got["on"] == [ticket.id] and not got["hold"]
+                  and not got["held"] and why in got["sides"][ticket.id]["why"], got)
+
+        plain = It("FAKE_CLASSIFY_ONE_TICKET")
+        route(plain, "Conductor", [{"event": "note", "text": "ON PATH: acceptance repair"}])
+        route(plain, "road back", rb={plain.id})
+        route(It("FAKE_FAST_ADD_HIS_IDEA"), "fast add")
+        for field in ("ownerSaid", "byCard"):
+            route(plain, "after his last walk", [{"event": "note", field: "fixture order",
+                                                  "ts": "2026-11-26T12:00:00-08:00"}])
+            for ts in ("2026-11-24T12:00:00-08:00", "2026-11-25T20:16:31-08:00", "bad-date"):
+                sd = VF.side(plain.id, st, {plain.id: plain},
+                             {plain.id: [{"event": "note", field: "old order", "ts": ts}]}, prose())
+                check("2 old or undated %s opens no path (%s)" % (field, ts), sd["side"] == "off", sd)
+        route(It(plain.id, title="repair sc_red before acceptance"), "sc_red")
+        route(plain, "sc_red", text="Acceptance needs sc_red repaired.")
+        for title in ("repair sc_green", "repair sc_red_suffix"):
+            it = It(plain.id, title=title)
+            sd = VF.side(it.id, st, {it.id: it}, {it.id: []}, prose())
+            check("2 a green check or a different test ID opens no path", sd["side"] == "off", sd)
+
+        vdir = os.path.join(root, "design", "concepts", MOD, "version")
+        with open(os.path.join(vdir, "walk_brief", "walk_2_result.md"), "a") as f:
+            f.write("\nFAKE_NEXT_VERSION_IDEA_WAITS\n")
+        next_ticket = It("FAKE_NEXT_VERSION_IDEA_WAITS", caused_by="RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE")
+        both = VF.mod_state(root, MOD)
+        got = VF.gate([next_ticket.id], both, {next_ticket.id: next_ticket}, {next_ticket.id: []}, prose())
+        check("2 next-version work named by a walk and caused by a visit stays off the path",
+              next_ticket.id in both["walk_named"] and next_ticket.id in both["next_named"]
+              and got["off"] == [next_ticket.id] and got["hold"], got)
+        route(next_ticket, "Conductor", [{"event": "note", "text": "ON PATH: explicit override"}], state=both)
+        # With no completed walk, owner authority is compared with the version lock.
+        rec_path = os.path.join(vdir, "stage_record.json")
+        with open(rec_path) as f:
+            rec = json.load(f)
+        rec["moves"] = [m for m in rec["moves"] if m.get("from") != "his_walk"]
+        with open(rec_path, "w") as f:
+            json.dump(rec, f)
+        never_walked = VF.mod_state(root, MOD)
+        for field in ("ownerSaid", "byCard"):
+            route(plain, "after his last walk", [{"event": "file", field: "new order", "ts": "2026-11-14"}],
+                  state=never_walked)
+            sd = VF.side(plain.id, never_walked, {plain.id: plain},
+                         {plain.id: [{"event": "file", field: "old order", "ts": "2026-11-12"}]}, prose())
+            check("2 owner words or card before the lock opens no path", sd["side"] == "off", sd)
     finally:
         shutil.rmtree(root)
 
@@ -900,8 +950,63 @@ def t_waits_shares_global_reads_within_one_tick():
         shutil.rmtree(root)
 
 
+
+SIDE_PLANTS = (
+    ("on-path note", 'if e.get("event") == "note" and str(e.get("text") or "").startswith(ON_PATH_MARK):', 'if False:'),
+    ("next-version exclusion", 'if iid in st.get("next_named", ()):', 'if False:'),
+    ("road back", 'if iid in set(road_back or ()):', 'if False:'),
+    ("fast add", 'if iid in st["fast_adds"]:', 'if False:'),
+    ("owner words and card", 'if e.get("ownerSaid") or e.get("byCard"):', 'if False:'),
+    ("red decider", 'for t, why in sorted(st["red"].items()):', 'for t, why in []:'),
+)
+
+
+def _check_plants(plants, test):
+    """Load source copies without bytecode; a meaningful assertion FAIL catches each branch deletion."""
+    import contextlib
+    import io
+    import types
+    global VF
+    original = VF
+    with open(original.__file__, encoding="utf-8") as f:
+        source = f.read()
+    with tempfile.TemporaryDirectory(prefix="vf_plants_") as root:
+        for label, before, after in (("unmodified control", None, None),) + plants:
+            changed = source
+            if before is not None:
+                assert source.count(before) == 1, "plant no longer applies: " + label
+                changed = source.replace(before, after)
+                assert changed != source
+            path = os.path.join(root, label.replace(" ", "_") + ".py")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(changed)
+            module = types.ModuleType("visit_first_plant")
+            module.__file__ = path
+            exec(compile(changed, path, "exec"), module.__dict__)
+            assert module.__file__ == path
+            start, output, error = len(FAILS), io.StringIO(), None
+            try:
+                VF = module
+                with contextlib.redirect_stdout(output):
+                    test()
+            except Exception as e:  # noqa: BLE001 - a crash is an instrument failure, never a caught plant
+                error = "%s: %s" % (type(e).__name__, e)
+            finally:
+                VF = original
+            failed = FAILS[start:]
+            del FAILS[start:]
+            ok = not error and (bool(failed) if before else not failed)
+            check("classification plant %s" % label, ok, error or "survived" if before else output.getvalue())
+            if before and failed:
+                print("CAUGHT %s: %s" % (label, "; ".join(failed)))
+
+
+def t_side_classification_rules_detect_planted_faults():
+    _check_plants(SIDE_PLANTS, t_off_path_rides_along_while_an_on_path_fix_is_open)
+
+
 def main():
-    for t in [t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
+    for t in [t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
