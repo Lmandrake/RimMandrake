@@ -3,6 +3,22 @@
     "non-bench-python-startup": {
       "verdict": "not_worth_it",
       "why": "needs .claude/settings.json: gate AGENT_SEAT before its explicit python3 invocation (Stop hook command at line 304). A shell shebang or wrapper inside the named .py cannot prevent that interpreter startup. The fix brief permits edits only to this program, its selftest, boundary page and fix record. Measured AGENT_SEAT=FOUNDRY /usr/bin/time -v python3 .claude/hooks/run_end_wake.py: exit 0, no hook output, elapsed 0.01 s, user/system 0.00/0.00 s at timer resolution, peak RSS 9772 KiB, 939 minor faults, zero filesystem inputs/outputs. One Python interpreter per non-BENCH Stop; daily invocation total not measured, so no daily cost asserted."
+    },
+    "unset-project-dir-fallback": {
+      "verdict": "fixed",
+      "sha": "0f38f09fc5eba7105bc1389961dbce9b90d13891",
+      "test": ".claude/hooks/selftest_run_end_wake.py::HookTests.test_hook_finds_its_repo_without_project_dir",
+      "red_before": "python3 .claude/hooks/selftest_run_end_wake.py on the original wrapper: 4 failures in 4 test methods. Nested cwd returned 0 plus a self-import AttributeError instead of the full wake and exit 2; deleted cwd raised FileNotFoundError, exit 1, for BENCH and FOUNDRY. Missing logic also self-imported the wrapper. The explicit-project case passed.",
+      "green_after": "python3 .claude/hooks/selftest_run_end_wake.py: all 4 methods passed. Fixture logic emits a 60022-character wake and exit 2; exact stderr, empty stdout and exit code are checked from repository, nested and deleted cwd, and a distinct explicit project override. Non-BENCH stays silent; missing logic and hook exceptions report a diagnostic and exit 0. Fixtures never import live wake state.",
+      "regression": "python3 src/RimMandrake/rimflow/selftest_run_end_wake_result.py: PASS 69/69. python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-23-wake-carries-result/boundary.md --tests src/RimMandrake/rimflow/selftest_run_end_wake_result.py: promises covered 10 of 10.",
+      "not_seen_live": "No interactive Claude Stop was triggered. Deleted-cwd tests delete the directory after interpreter startup, so Python getpath startup with an already deleted cwd is not tested.",
+      "fresh_read": {
+        "seal": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/0f38f09fc5eba7105bc1389961dbce9b90d13891/1c69d0eeda6543b9addc0a5351e6941e.json",
+        "production_wrapper": "PASS",
+        "test_gap_repair_sha": "116b04135ba550b3771128ecf942a54dc599bf32",
+        "test_gap": "The independent reader added the unset AGENT_SEAT case alongside FOUNDRY; both exit silently with code 0.",
+        "repair_receipt": "/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/0f38f09fc5eba7105bc1389961dbce9b90d13891/1c69d0eeda6543b9addc0a5351e6941e.repair.json"
+      }
     }
   }
 }
