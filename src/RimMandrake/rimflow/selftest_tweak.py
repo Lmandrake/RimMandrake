@@ -568,11 +568,19 @@ def t_unexecuted_import_is_not_a_measured_input():
 def t_offline_failure_keeps_full_output():
     from unittest.mock import patch
     with fixture() as (root, _), patch.object(T, 'ROOT', root):
-        spec = {'file': TEST, 'command': "python3 -c \"print('FAIL actual case'); print('batch summary'); raise SystemExit(1)\""}
-        refuses(lambda: T.run_one(root, 'failure output', spec), 'did not pass offline')
+        spec = {'file': TEST, 'command': "python3 -c \"import sys; print('FAIL actual case'); print('batch summary'); print('stderr trace', file=sys.stderr); raise SystemExit(1)\""}
+        try:
+            T.run_one(root, 'failure output', spec)
+        except T.Refused as exc:
+            message = str(exc)
+        else:
+            raise AssertionError('accepted a failing offline check')
         logs = list((root / 'Transient/tweak_failures').glob('*.log'))
         assert len(logs) == 1, 'the failed check lost its complete output'
-        assert 'FAIL actual case\nbatch summary' in logs[0].read_text()
+        assert 'did not pass offline' in message and 'FAIL actual case' in message, message
+        assert 'batch summary' not in message and str(logs[0]) in message, message
+        text = logs[0].read_text()
+        assert spec['command'] in text and 'FAIL actual case\nbatch summary' in text and 'stderr trace' in text, text
 
 
 def t_offline_numpy_stays_read_only():
@@ -1210,6 +1218,7 @@ def t_tweak_starts_no_blind_read():
             args = argparse.Namespace(mod=MOD, message=f"Fix {kind}", maker="codex", deploy=None, ordered=None,
                                       paths=[str(root / p) for p in edited])
             with patch.dict(T.os.environ, {"RM_CONTROL_DB": db}), \
+                    patch.object(T, "ROOT", root), \
                     patch.object(T, "scratch_checkout", side_effect=make_scratch), \
                     patch.object(T, "pipeline_at", return_value={}), \
                     patch.object(T.P, "pipeline_cfg", return_value={}), \
@@ -1231,6 +1240,8 @@ def t_tweak_starts_no_blind_read():
                 assert not (root / ".git" / f"work-{kind}").exists(), "failed Tweak left its proof checkout"
                 saved = root / "Transient" / "tweak_proof" / f"work-{kind}.diff"
                 assert saved.is_file() and b"<rate>3</rate>" in saved.read_bytes(), "candidate diff not saved"
+                failure_logs = list((root / "Transient" / "tweak_failures").glob("*.log"))
+                assert len(failure_logs) == 1, "offline failure log left the fixture root"
                 continue
             git(root, "fetch", "-q", "origin", "main")
             head = git(root, "rev-parse", "origin/main")
