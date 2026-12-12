@@ -261,7 +261,9 @@ WIRING = [
     ("RM_MapComponent_ShadeGrid.cs", r"if \(canopyShade\[k\] > castShade\[k\]\)", "the crowns fold into the cast layer"),
     ("RM_MapComponent_ShadeGrid.cs", r"DrawnSize\(drawX, p\.visualSizeRange\.min, p\.visualSizeRange\.max, plant\.Growth\)",
      "the drawn size is growth-aware"),
-    ("RM_TreeCrownPatches.cs", r"typeof\(Plant\), nameof\(Plant\.DeSpawn\)", "Plant.DeSpawn is patched"),
+    ("RM_TreeCrownPatches.cs", r"h\.Patch\(AccessTools\.Method\(typeof\(Plant\),\s*nameof\(Plant\.DeSpawn\)\),\s*"
+     r"prefix:\s*new HarmonyMethod\(typeof\(RM_TreeCrownPatches\),\s*nameof\(Prefix_PlantDeSpawn\)\)\)",
+     "Plant.DeSpawn is patched with Prefix_PlantDeSpawn"),
     ("RM_TreeCrownPatches.cs", r"RequestPlantRecompute\(\)", "a shade tree's despawn asks for a recompute"),
     ("RM_TreeCrownPatches.cs", r"grid\.ShadeCauseAt\(c\)", "the readout names the cause"),
     ("RM_Gizmo_SunLoad.cs", r"grid\.ShadeCauseAt\(pawn\.Position\)", "the sun-load line names the cause"),
@@ -324,7 +326,8 @@ def check_wiring(root, rows, fails):
         if not os.path.isfile(_p(root, rel)):
             fails.append("wiring: %s (%s is missing)" % (what, f))
             continue
-        if not re.search(pat, _read(root, rel)):
+        source = re.sub(r"//[^\n]*|/\*.*?\*/", "", _read(root, rel), flags=re.S)
+        if not re.search(pat, source):
             fails.append("wiring: %s (%s lacks /%s/)" % (what, f, pat))
     rows.append("PASS wiring: %d links" % len(WIRING) if not any(f.startswith("wiring") for f in fails) else "FAIL wiring")
 
@@ -378,6 +381,12 @@ PLANTS = [
     ("settings", CB + "/Source/RM_CreatureBehaviorsMod.cs", "public static bool canopyGroundTint = true;",
      "public static bool canopyGroundTint = false;"),
     ("wiring", CB + "/Source/RM_MapComponent_ShadeGrid.cs", "CastCrownOf(tree, width, height);", "// crowns not cast"),
+    ("wiring", CB + "/Source/RM_TreeCrownPatches.cs",
+     'Try("tree despawn clears its shade", () => h.Patch(AccessTools.Method(typeof(Plant), nameof(Plant.DeSpawn)),\n'
+     '                prefix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Prefix_PlantDeSpawn))));',
+     '// Try("tree despawn clears its shade", () => h.Patch(AccessTools.Method(typeof(Plant), nameof(Plant.DeSpawn)),\n'
+     '            //     prefix: new HarmonyMethod(typeof(RM_TreeCrownPatches), nameof(Prefix_PlantDeSpawn))));'),
+
     ("wiring", CB + "/Source/RM_MapComponent_ShadeGrid.cs",
      "CastCrownInto(tree, width, height, workCanopyShade, workCanopyOwner, workCanopyTrees, workRenderedCrowns);",
      "// periodic crowns not cast"),

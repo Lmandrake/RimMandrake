@@ -1649,6 +1649,7 @@ namespace RimMandrake.FlowWorks.Hose
                 // fittings) sits in its own altitude band, ordered by when the reel was built
                 int rank = RankOf(r);
                 float y = y0 + HoseMath.CrossLift(rank);
+                r.drawnPortCollarGap = -1f;
                 if (drawnFittings.TryGetValue(r, out Dictionary<string, DrawnFitting> df)) df.Clear();   // this frame's record only
                 DrawFeed(r, y0);
                 // S4 (design section 6): a carried hose is drawn live along the walked trail to the carrier's hand
@@ -2229,7 +2230,12 @@ namespace RimMandrake.FlowWorks.Hose
                 // collar on the port point and a pipe on beneath the fixture to its centre line, in the hose band (under the
                 // building layer); it replaces the hose's own stub ribbon there. A pipe port keeps the stub path.
                 V2 portAtEdge = pts[n - 1] + dp * 0.5;
-                if (onSpigot) lastSpigotCouplings++;
+                if (onSpigot)
+                {
+                    if (drawnFittings.TryGetValue(r, out var fittings) && fittings.TryGetValue("port_end", out DrawnFitting collar))
+                        r.drawnPortCollarGap = (float)HoseJoints.CollarBoxGap(collar.centre, collar.dir, collar.size, collar.band, spigot);
+                    lastSpigotCouplings++;
+                }
                 else if (!RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.Draw(fe.Port, portAtEdge.X, portAtEdge.Z, fe.PortSide.X, fe.PortSide.Z, y - 0.001f))
                     DrawPortStub(r, fe, hm, vis, y - 0.001f, pts[n - 1], onSaddle ? saddleFace : (V2?)null);
                 // owner 2026-11-23: a line joined to a pump's south covers its drawn cap, inside the bolted rim

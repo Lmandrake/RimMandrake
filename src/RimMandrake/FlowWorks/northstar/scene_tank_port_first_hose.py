@@ -68,14 +68,14 @@ PORTS = drawn_ports()
 
 
 def success_for(i, d, l):
-    ox, oz = station(i)[:2]
+    ox = station(i)[0]
     out = [c.value("hoseA%d" % i, REEL + ".unitsSeen") > 0, c.value("hoseB%d" % i, REEL + ".unitsSeen") > 0,
            c.value("pumpP%d" % i, "Moved") > 0]
     if (d, l) in PORTS:
-        along, inset = PORTS[(d, l)]
-        px, pz = ox + T[0] + along, oz + T[1] + inset
-        # X only: the judge reads at most 64 nodes in one condition; Z is on the same art-table row as X
-        out += [c.value("hoseA%d" % i, REEL + ".drawnPortHeld") == True,                                     # noqa: E712
+        along, _ = PORTS[(d, l)]
+        px = ox + T[0] + along
+        # The draw records the collar's distance to the bore in both axes. 0.05 is HoseJoints.Tolerance.
+        out += [c.value("hoseA%d" % i, REEL + ".drawnPortCollarGap").in_(0, 0.05),
                 c.value("hoseA%d" % i, REEL + ".drawnPortX").in_(px - 0.01, px + 0.01)]
     return out
 
@@ -88,7 +88,7 @@ contract = scene.contract(
     + [c.value("hoseB%d" % REELIN, REEL + ".laid") == True, c.value("hoseA%d" % REELIN, REEL + ".laid") == False],   # noqa: E712
     success=[c.played(TICKS)] + [x for i, (d, l) in enumerate(TANKS) for x in success_for(i, d, l)]
     # station 6: the first hose was wound in, so the second takes the spigot and carries water
-    + [c.value("hoseB%d" % REELIN, REEL + ".drawnPortHeld") == True, c.value("hoseB%d" % REELIN, REEL + ".unitsSeen") > 0,  # noqa: E712
+    + [c.value("hoseB%d" % REELIN, REEL + ".drawnPortCollarGap").in_(0, 0.05), c.value("hoseB%d" % REELIN, REEL + ".unitsSeen") > 0,  # noqa: E712
        c.value("pumpP%d" % REELIN, "Moved") > 0],
     # two hose ends on one spigot on any tick: the second hose was not put behind the first
     # and a hose held on a spigot that the picture does not draw (the two tall v4 tanks)

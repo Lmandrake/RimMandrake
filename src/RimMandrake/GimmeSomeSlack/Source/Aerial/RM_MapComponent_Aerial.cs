@@ -1414,6 +1414,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     {
         internal sealed class Held { public int Index; public MapComponent Comp; }
 
+        // Take these components before default-priority filters (including FlowWorks).
+        [HarmonyPriority(Priority.First - 0)]
         private static void Prefix(Map __instance, out Held __state)
         {
             __state = null;
@@ -1425,6 +1427,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             list.RemoveAt(i);
         }
 
+        // Restore in reverse prefix order so each saved index refers to the same list.
+        [HarmonyPriority(Priority.Last + 0)]
         private static void Finalizer(Map __instance, Held __state)
         {
             if (__state != null)

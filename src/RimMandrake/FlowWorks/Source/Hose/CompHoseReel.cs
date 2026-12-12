@@ -111,6 +111,8 @@ namespace RimMandrake.FlowWorks.Hose
         /// wound in (DrawAll). Not saved.</summary>
         public bool drawnPortHeld;
         public float drawnPortX = -1f, drawnPortZ = -1f;
+        // Last drawn spigot collar's distance from the bore. Negative when no collar was drawn.
+        public float drawnPortCollarGap = -1f;
 
         /// <summary>A successful transfer moved <paramref name="units"/> of <paramref name="liquid"/> through this hose.</summary>
         public void CreditFlow(RimMandrake.FlowWorks.LiquidTypes.LiquidDef liquid, int units, int now, int cadence)
