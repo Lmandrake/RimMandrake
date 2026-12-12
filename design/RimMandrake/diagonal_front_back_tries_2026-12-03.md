@@ -74,3 +74,7 @@ His pick decides each picture (his act 2 for a kept picture). Install with `art 
 - RM_CrimsonOpee, north. His pick: the diagonal try. "CrimsonOpee approved (new view diagonal try)". Installed.
 - RSW_Blarth swimming, south and north. His pick: the diagonal tries. "Blarth Swimming: Approved." Installed.
 - RSW_Klorslug_j, south and north. His pick: the diagonal tries. "Klorslug approved." Installed.
+
+## His pick on the Iliss (2026-12-12, about 12:20 AM PST)
+
+- RM_Iliss, south and north. His pick: the diagonal tries of the sheet of 2026-12-03. "New Iliss art: Diagonal Try accepted." Installed. No redraw at a steeper turn existed when he said it; a worker had started one 12 minutes before, on his words of 2026-12-11, and had drawn nothing yet.
