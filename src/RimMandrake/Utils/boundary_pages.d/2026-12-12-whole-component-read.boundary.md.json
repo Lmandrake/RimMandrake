@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-whole-component-read/boundary.md",
+  "tests": "src/RimMandrake/bridgetools/selftest_render_core.py"
+}

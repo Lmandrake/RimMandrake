@@ -387,6 +387,14 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   the walk station names, each stamped with the loaded build and the game tick; a capture of the builder with
   another build or tick is refused; a named capture that cannot be taken stops the look as COULD NOT LOOK. (The
   cases: the pictures of build A handed in for build B; four of five captures.)
+- **a-scene-contract-reads-a-map-component-whole.**
+  A scene's contract may name `comp_reads` (each one read-only `jawa/map_comp_read` of named fields or properties of one
+  map component of the current map, every entry of each collection, nested to a declared depth of 1 to 4), and every
+  state read the contract names must be one it can take. A reply that names a cut member, that does not say whether it cut
+  (a companion older than the `cut` reply), or that misses a named member stops the look as COULD NOT LOOK; a malformed
+  comp read, or a state read nobody can take, is refused when the contract is read. (The case: GimmeSomeSlack
+  fallen_wire_curves_onto_ground, 2026-12-12, look LOOK-GimmeSomeSlack-live_game-1-57d6d5: the packet held no shock cells
+  and no drawn wire points, so the judge could not look at the bar's last clause.)
 - **a-screen-scene-is-pictured-by-the-games-screen-capture.**
   A scene whose contract says `capture_with: screen` is pictured by the game's own screen capture of each rect
   (`rimworld/screenshot_cell_rect`), copied into the judge's room; any other scene keeps the off-screen artboard

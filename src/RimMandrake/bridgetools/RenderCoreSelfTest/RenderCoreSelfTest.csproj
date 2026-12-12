@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Offline harness for JawaBenchRenderCore.cs, the text that jawa/comp_read, jawa/map_comp_read and jawa/thing_read write of
+    a value (item RIMMANDRAKE_READ_SHOCK_CELLS_INTO_FALLEN_WIRE_LOOK): the PRODUCTION core (or a planted copy, -p:CoreDir=),
+    net8.0, no RimWorld. Run: python3 src/RimMandrake/bridgetools/selftest_render_core.py
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RenderCoreSelfTest</AssemblyName>
+    <RootNamespace>JawaBench.BridgeTools</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CoreDir Condition="'$(CoreDir)' == ''">..\JawaBench.BridgeTools\</CoreDir>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(CoreDir)JawaBenchRenderCore.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+</Project>

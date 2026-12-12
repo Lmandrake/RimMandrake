@@ -5069,6 +5069,16 @@ class LiveEvidence:
             if row.get("truncated") is not False:
                 raise CouldNotLook("the thing read %s was incompletely read" % name)
             return row
+        cr = (self.contract.get("comp_reads") or {}).get(name)
+        if cr is not None:
+            # a read-only reflection read of named fields of one map component, every entry of each collection, nested to
+            # the declared depth: what neither a picture nor a list of things holds, such as the cells a fallen wire shocks
+            row = self.call("jawa/map_comp_read", comp=cr["comp"], members=",".join(cr["members"]),
+                            limit=EVERY_THING, depth=cr.get("depth", 1))
+            if row.get("cut") != [] or row.get("missing"):
+                raise CouldNotLook("the map component read %s was incompletely read (cut %s, missing %s)"
+                                   % (name, row.get("cut", "unsaid"), row.get("missing")))
+            return row
         if name not in self.contract["captures"]:
             raise CouldNotLook("no capture rect named %s in this scene" % name)
         # the tool returns 200 things when the caller names no limit, and a station can hold more (a burning grass bank
@@ -5214,13 +5224,17 @@ def game_path_here(p):
 _CONTRACT_NAME = r"[A-Za-z0-9_-]+"
 _THING_MEMBER = r"[A-Za-z_][A-Za-z0-9_]*"      # one field or property of the thing: never a path or a call
 _THING_DEF = r"[A-Za-z0-9_.]+"
+_COMP_TYPE = r"[A-Za-z0-9_]+"                  # a substring of a map component's type name: never a pattern
+COMP_READ_DEPTH = 4                            # the companion's JawaBenchRenderCore.MaxDepth
 
 
 def check_scene_contract(contract):
     """-> `contract`, a committed scene of version/judge_look_scenes.json, or Refused naming its fault. Its keys:
     bars, captures (name -> [x, z, w, h]), capture_with, ppc, state_reads (map, a capture name or a thing read name),
     thing_reads (name -> {rect: a capture name, members: [field or property names], defName: [defNames]}: one read-only
-    jawa/thing_read over that rect), and states (name -> {captures: [capture names], state_reads: [...]}: an earlier
+    jawa/thing_read over that rect), comp_reads (name -> {comp: a substring of a map component's type name, members: [field or
+    property names], depth: 1 to 4, default 1}: one read-only jawa/map_comp_read of every entry of those members), and states
+    (name -> {captures: [capture names], state_reads: [...]}: an earlier
     state of the scene whose evidence `judge_beside.py capture` seals before the look, for a bar that one frozen look
     cannot show, such as a switch flipped and back)."""
     if not isinstance(contract, dict) or not contract.get("bars") or not isinstance(contract.get("captures"), dict) \
@@ -5245,7 +5259,24 @@ def check_scene_contract(contract):
                                       and all(isinstance(d, str) and re.fullmatch(_THING_DEF, d) for d in defs)))):
             raise Refused("the committed scene has a malformed thing read %r: a name of its own, the rect of one of its "
                           "captures, and members that are field or property names" % (name,))
-    readable = {"map"} | set(contract["captures"]) | set(reads)
+    comps = contract.get("comp_reads") or {}
+    if not isinstance(comps, dict):
+        raise Refused("the committed scene's comp_reads is a map of name to {comp, members, depth}")
+    for name, cr in comps.items():
+        depth = cr.get("depth", 1) if isinstance(cr, dict) else None
+        if not (re.fullmatch(_CONTRACT_NAME, name) and name != "map" and name not in contract["captures"]
+                and name not in reads and isinstance(cr, dict)
+                and isinstance(cr.get("comp"), str) and re.fullmatch(_COMP_TYPE, cr["comp"])
+                and isinstance(cr.get("members"), list) and cr["members"]
+                and all(isinstance(m, str) and re.fullmatch(_THING_MEMBER, m) for m in cr["members"])
+                and type(depth) is int and 1 <= depth <= COMP_READ_DEPTH):
+            raise Refused("the committed scene has a malformed map component read %r: a name of its own, a component type "
+                          "name, members that are field or property names, and a depth of 1 to %d"
+                          % (name, COMP_READ_DEPTH))
+    readable = {"map"} | set(contract["captures"]) | set(reads) | set(comps)
+    unreadable = [r for r in contract.get("state_reads") or () if r not in readable]
+    if unreadable:
+        raise Refused("the committed scene names state reads it cannot take: %s" % ", ".join(map(str, unreadable)))
     states = contract.get("states") or {}
     if not isinstance(states, dict):
         raise Refused("the committed scene's states is a map of name to {captures, state_reads}")

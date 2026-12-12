@@ -58,23 +58,17 @@ namespace JawaBench.BridgeTools
             return null;
         }
 
-        private static string ProbeRender(object v, int depth = 0)
+        // The text of a value is JawaBenchRenderCore's (tested offline: bridgetools/selftest_render_core.py); the game's own
+        // types come in here, as its leaf.
+        private static string ProbeRender(object v) =>
+            JawaBenchRenderCore.Render(v, 0, JawaBenchRenderCore.DefaultLimit, 1, ProbeLeaf, null);
+
+        private static string ProbeLeaf(object v)
         {
-            if (v == null) return "null";
-            if (v is string s) return s;
-            Type t = v.GetType();
-            if (t.IsPrimitive || t.IsEnum || v is decimal) return Convert.ToString(v, CultureInfo.InvariantCulture);
-            if (v is Def d) return t.Name + ":" + d.defName;
+            if (v is Def d) return v.GetType().Name + ":" + d.defName;
             if (v is Thing th) return th.ThingID;
             if (v is IntVec3 c) return c.ToString();
-            if (v is IEnumerable en && depth < 1)
-            {
-                var parts = new List<string>();
-                int n = 0;
-                foreach (object o in en) { if (n++ < 12) parts.Add(ProbeRender(o, depth + 1)); }
-                return "[" + string.Join(", ", parts) + "]" + (n > 12 ? " (" + n + " total)" : "");
-            }
-            return v.ToString();
+            return null;
         }
 
         [Tool(
@@ -142,10 +136,19 @@ namespace JawaBench.BridgeTools
             });
         }
 
-        private static string ProbeRenderOwner(object v)
+        private static string ProbeRenderOwner(object v) =>
+            ProbeRenderOwner(v, JawaBenchRenderCore.DefaultLimit, 1, null);
+
+        /// <summary>A member's value as text: a ThingOwner as its count and first `limit` held things, anything else by
+        /// JawaBenchRenderCore to `depth` levels; cut.Any is set when a collection had more than `limit` entries.</summary>
+        private static string ProbeRenderOwner(object v, int limit, int depth, JawaBenchRenderCore.Cut cut)
         {
-            if (v is ThingOwner o) return "ThingOwner count=" + o.Count + " [" + string.Join(", ", o.Take(12).Select(x => x.ThingID + "x" + x.stackCount)) + "]";
-            return ProbeRender(v);
+            if (v is ThingOwner o)
+            {
+                if (o.Count > limit && cut != null) cut.Any = true;
+                return "ThingOwner count=" + o.Count + " [" + string.Join(", ", o.Take(limit).Select(x => x.ThingID + "x" + x.stackCount)) + "]";
+            }
+            return JawaBenchRenderCore.Render(v, 0, limit, depth, ProbeLeaf, cut);
         }
 
 #if JAWA_GM_TOOLS

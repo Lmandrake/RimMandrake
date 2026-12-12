@@ -29,15 +29,22 @@ namespace JawaBench.BridgeTools
                 "Reflectively read a MapComponent on the CURRENT map, INCLUDING private fields and non-indexer " +
                 "properties (the MapComponent twin of comp_read). comp = a substring of the component's type name " +
                 "(ambiguous substrings are refused with the candidates). members = comma list of field/property names; " +
-                "blank reads EVERY instance field. Collections render as a count plus the first 12 entries. READ-ONLY. " +
-                "A member that does not exist is reported under missing[], never silently dropped.",
-            ResultDescription = "success, compType, values{name:text}, missing[], ticksGame.")]
+                "blank reads EVERY instance field. Collections render as the first `limit` entries (default 12) with the " +
+                "total after a cut; depth 2 to 4 also renders nested collections, key => value pairs and the fields of " +
+                "nested objects (no getter runs below the member). cut[] names every member whose render left entries " +
+                "out. READ-ONLY. A member that does not exist is reported under missing[], never silently dropped.",
+            ResultDescription = "success, compType, values{name:text}, missing[], cut[], limit, depth, ticksGame.")]
         public static async Task<object> MapCompRead(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Substring of the MapComponent type name.")] string comp,
-            [ToolParameter(Description = "Comma list of members; blank = all instance fields.")] string members = null)
+            [ToolParameter(Description = "Comma list of members; blank = all instance fields.")] string members = null,
+            // RIMMANDRAKE_READ_SHOCK_CELLS_INTO_FALLEN_WIRE_LOOK (2026-12-12): a live judge reads a component's whole collection
+            [ToolParameter(Description = "Entries written of each collection (default 12); a cut is named in cut[].", DefaultValue = 12)] int limit = JawaBenchRenderCore.DefaultLimit,
+            [ToolParameter(Description = "Levels of nested collections and objects written (1 to 4, default 1).", DefaultValue = 1)] int depth = 1)
         {
+            string bad = JawaBenchRenderCore.Refusal(limit, depth);
+            if (bad != null) return Fail(bad);
             return await ctx.MainThread.InvokeAsync(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
@@ -51,13 +58,21 @@ namespace JawaBench.BridgeTools
                 const BindingFlags F = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.FlattenHierarchy;
                 var values = new Dictionary<string, string>();
                 var missing = new List<string>();
+                var cutMembers = new List<string>();
+                Func<string, object, string> render = (name, v) =>
+                {
+                    var cut = new JawaBenchRenderCore.Cut();
+                    string text = ProbeRenderOwner(v, limit, depth, cut);
+                    if (cut.Any) cutMembers.Add(name);
+                    return text;
+                };
                 if (string.IsNullOrWhiteSpace(members))
                 {
                     for (Type tt = ct; tt != null && tt != typeof(MapComponent) && tt != typeof(object); tt = tt.BaseType)
                         foreach (FieldInfo fi in tt.GetFields(F | BindingFlags.DeclaredOnly))
                             if (!values.ContainsKey(fi.Name))
                             {
-                                try { values[fi.Name] = ProbeRenderOwner(fi.GetValue(c)); }
+                                try { values[fi.Name] = render(fi.Name, fi.GetValue(c)); }
                                 catch (Exception e) { values[fi.Name] = "ERR " + e.GetType().Name; }
                             }
                 }
@@ -72,14 +87,14 @@ namespace JawaBench.BridgeTools
                         PropertyInfo pi = fi == null ? ct.GetProperty(name, F) : null;
                         try
                         {
-                            if (fi != null) values[name] = ProbeRenderOwner(fi.GetValue(c));
-                            else if (pi != null && pi.GetIndexParameters().Length == 0 && pi.CanRead) values[name] = ProbeRenderOwner(pi.GetValue(c));
+                            if (fi != null) values[name] = render(name, fi.GetValue(c));
+                            else if (pi != null && pi.GetIndexParameters().Length == 0 && pi.CanRead) values[name] = render(name, pi.GetValue(c));
                             else missing.Add(name);
                         }
                         catch (Exception e) { values[name] = "ERR " + (e.InnerException ?? e).GetType().Name + ": " + (e.InnerException ?? e).Message; }
                     }
                 }
-                return (object)new { success = true, compType = ct.FullName, values, missing, ticksGame = TicksGameSafe() };
+                return (object)new { success = true, compType = ct.FullName, values, missing, cut = cutMembers, limit, depth, ticksGame = TicksGameSafe() };
             });
         }
 

@@ -3208,6 +3208,77 @@ def t_a_scene_contract_reads_things_and_earlier_states():
               % (accepted, refused, read_ok, cut, round_trip, unknown_state, stale, missing, attached, outcomes))
 
 
+def t_a_scene_contract_reads_a_map_component_whole():
+    """A live look's contract may name read-only map component reads (jawa/map_comp_read of named fields, whole collections,
+    nested to a declared depth); a reply that the tool cut, or one that cannot say whether it cut, or that misses a named
+    member, stops the look as COULD NOT LOOK. GimmeSomeSlack sc_fallen_wire_curve_look, 2026-12-12 (look
+    LOOK-GimmeSomeSlack-live_game-1-57d6d5): the judge could not decide fallen_wire_curves_onto_ground, because the packet held
+    no shock cells and no drawn wire points (RM_MapComponent_Aerial.shockCells, 38 entries, and its fallen lays). Red before: no
+    comp read in a contract."""
+    rect = [10, 20, 8, 4]
+    good = {"bars": ["B1"], "captures": {"wires": rect},
+            "comp_reads": {"shock": {"comp": "RM_MapComponent_Aerial", "members": ["shockCells", "liveTips"]},
+                           "lays": {"comp": "RM_MapComponent_Aerial", "members": ["lays"], "depth": 4}},
+            "state_reads": ["map", "wires", "shock", "lays"],
+            "states": {"before": {"captures": ["wires"], "state_reads": ["shock"]}}}
+    try:
+        accepted = JB.check_scene_contract(json.loads(json.dumps(good))) == good
+    except JB.Refused as exc:
+        accepted = "refused: %s" % exc
+    bad_cases = {
+        "a comp read with no members": dict(good, comp_reads={"shock": {"comp": "Aerial", "members": []}}),
+        "a member that is a path": dict(good, comp_reads={"shock": {"comp": "Aerial", "members": ["lays.Pts"]}}),
+        "a component that is a pattern": dict(good, comp_reads={"shock": {"comp": "Aer.*", "members": ["lays"]}}),
+        "a depth past four": dict(good, comp_reads={"shock": {"comp": "Aerial", "members": ["lays"], "depth": 5}}),
+        "a depth below one": dict(good, comp_reads={"shock": {"comp": "Aerial", "members": ["lays"], "depth": 0}}),
+        "a comp read named like a rect": dict(good, comp_reads={"wires": {"comp": "Aerial", "members": ["lays"]}}),
+        "a comp read named map": dict(good, comp_reads={"map": {"comp": "Aerial", "members": ["lays"]}}),
+        "a comp read named like a thing read": dict(good, thing_reads={"shock": {"rect": "wires", "members": ["Position"]}}),
+        "a state read nobody can take": dict(good, state_reads=["map", "ghost"]),
+    }
+    refused = {}
+    for what, contract in bad_cases.items():
+        try:
+            JB.check_scene_contract(json.loads(json.dumps(contract)))
+            refused[what] = False
+        except JB.Refused:
+            refused[what] = True
+
+    asked = []
+
+    class Bridge:
+        def __init__(self, cut=(), missing=()):
+            self.cut, self.missing = cut, missing
+
+        def call(self, tool, args):
+            asked.append((tool, dict(args)))
+            if tool != "jawa/map_comp_read":
+                return {"success": True}
+            row = {"success": True, "compType": "RimMandrake.RM_MapComponent_Aerial", "values": {"lays": "[...]"},
+                   "missing": list(self.missing), "operation": {"OperationId": "op_1"}}
+            if self.cut is not None:
+                row["cut"] = list(self.cut)
+            return row
+
+    read = JB.LiveEvidence(_TMP, MOD, "b", good, _TMP, Bridge(), "fixture").read_state("lays")
+    tool, args = asked[-1]
+    read_ok = (tool == "jawa/map_comp_read" and args.get("comp") == "RM_MapComponent_Aerial" and args.get("members") == "lays"
+               and args.get("depth") == 4 and args.get("limit") == JB.EVERY_THING and read.get("values") and "operation" not in read)
+    JB.LiveEvidence(_TMP, MOD, "b", good, _TMP, Bridge(), "fixture").read_state("shock")
+    shallow_ok = asked[-1][1].get("depth") == 1 and asked[-1][1].get("members") == "shockCells,liveTips"
+    stops = {}
+    for label, bridge in (("cut", Bridge(cut=["lays"])), ("unsaid", Bridge(cut=None)), ("missing", Bridge(missing=["lays"]))):
+        try:
+            JB.LiveEvidence(_TMP, MOD, "b", good, _TMP, bridge, "fixture").read_state("lays")
+            stops[label] = "read"
+        except JB.CouldNotLook:
+            stops[label] = "could not look"
+    return ok(accepted is True and all(refused.values()) and read_ok and shallow_ok
+              and stops == {"cut": "could not look", "unsaid": "could not look", "missing": "could not look"},
+              "a scene contract reads a map component whole: accepted %s, malformed refused %s, read asked %s (shallow %s), "
+              "stops %s" % (accepted, refused, asked[-1] if asked else None, shallow_ok, stops))
+
+
 def t_a_screen_scene_is_pictured_by_the_games_screen_capture():
     """A scene whose contract says `capture_with: screen` is pictured by the game's own screen capture
     (rimworld/screenshot_cell_rect), copied into the judge's room; any other scene keeps the off-screen artboard. Seen live
@@ -5640,6 +5711,7 @@ def main(argv=None):
              t_live_look_reads_every_thing_of_a_crowded_station,
              t_live_look_fingerprint_ignores_the_call_envelope,
              t_a_scene_contract_reads_things_and_earlier_states,
+             t_a_scene_contract_reads_a_map_component_whole,
              t_a_screen_scene_is_pictured_by_the_games_screen_capture,
              t_a_screen_scene_with_ppc_is_shot_at_that_measured_zoom,
              t_live_look_refuses_stale_xml_and_accepts_the_loaded_commit,
