@@ -128,6 +128,7 @@ def _run_group(argv, inp=None, **kw):
 class Git:
     def __init__(self, repo: str):
         self.repo = repo
+        self._changes = {}
 
     def run(self, *a, check=True, inp: str | None = None, index: str | None = None) -> str:
         # surrogateescape: a patch is bytes, and a text file may hold a stray non-UTF-8 byte; it must round-trip into
@@ -161,6 +162,22 @@ class Git:
                 out[p] = f"{mode} {sha}"
         return out
 
+    def changes(self, head: str, target: str) -> dict[str, str]:
+        """One diff for immutable object ids; symbolic refs are read anew on every call.
+
+        The cache lasts only as long as this Git instance. Worktree and index reads are never cached:
+        plan is a preview, and reset_merging must still see a save or staged edit made after it.
+        """
+        immutable = all(len(r) == 40 and all(c in "0123456789abcdef" for c in r) for r in (head, target))
+        key = (head, target)
+        if immutable and key in self._changes:
+            return self._changes[key]
+        rows = self.lines("diff", "--name-status", "-z", "--no-renames", head, target)
+        changes = dict(zip(rows[1::2], rows[::2]))
+        if immutable:
+            self._changes[key] = changes
+        return changes
+
     def shard_upstream(self, head: str, up: str, path: str) -> bool:
         """True for a ledger shard whose every line at head is upstream. Shards are union-merged, so a landed one differs
         as a blob for ever while losing nothing."""
@@ -183,7 +200,7 @@ def untracked_upstream(g: Git, head: str, up: str) -> list[str]:
     exist here: the files a stop-tracking commit (`git rm --cached` + ignore) means to leave on disk.
     Judged against UPSTREAM's .gitignore blobs, written into a throwaway dir, because the worktree's
     .gitignore is still the old one until the reset runs."""
-    gone = g.lines("diff", "--name-only", "-z", "--no-renames", "--diff-filter=D", head, up)
+    gone = [p for p, kind in g.changes(head, up).items() if kind == "D"]
     here = [p for p in gone if os.path.lexists(os.path.join(g.repo, p))]
     if not here:
         return []
@@ -227,7 +244,7 @@ def untracked_added(g: Git, head: str, target: str, keep: list[str] | None = Non
     Scoped to git's OWN refusal set (--exclude-standard): an IGNORED file at an added path never stopped
     `reset --keep` — git overwrites it silently (measured 2026-11-17, and origin/main added 2 such paths in its
     last 400 commits) — so it is not this function's business and its behaviour is left exactly as it was."""
-    added = set(g.lines("diff", "--name-only", "-z", "--no-renames", "--diff-filter=A", head, target)) - set(keep or [])
+    added = set([p for p, kind in g.changes(head, target).items() if kind == "A"]) - set(keep or [])
     if not added:
         return [], []
     al, untracked = sorted(added), set()
@@ -406,7 +423,7 @@ def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
     a deletion from a missing working file or remove a peer's new index blob.
     """
     deleted = set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", "--diff-filter=D", head))
-    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, target)) if deleted else set()
+    changing = set(g.changes(head, target)) if deleted else set()
     keep_deleted = sorted(deleted - changing)
     expected = g.entries(head, keep_deleted) if keep_deleted else {}
     snapshot = g.run("write-tree").strip() if keep_deleted else None
@@ -693,7 +710,7 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
     """(items the move must carry itself, the paths that cannot be carried). Reads only; changes nothing. Items are
     every dirty path the move would rewrite, plus every shard it would rewrite, because a clean shard can gain an
     append at any moment and must keep its inode."""
-    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, target)) - set(keep)
+    changing = set(g.changes(head, target)) - set(keep)
     if not changing:
         return [], []
     dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
@@ -1036,7 +1053,7 @@ def _check_protected(g: Git, head: str, target: str, protected, *, changing: set
     if not protected:
         return
     if changing is None:
-        changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, target))
+        changing = set(g.changes(head, target))
     parents = {str(parent) for path in changing for parent in Path(path).parents}
     overlap = sorted(path for path in protected if path in parents or any(
         str(parent) in changing for parent in Path(path).parents))
@@ -1081,7 +1098,7 @@ def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     # 2. files upstream stopped tracking stay on disk (with any local edit), so they never block the move
     p["keep"] = [path for path in untracked_upstream(g, head, up) if path not in protected]
     # 3. dirty tracked paths that the move would rewrite
-    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, up))
+    changing = set(g.changes(head, up))
     _check_protected(g, head, up, protected, changing=changing)
     changing -= set(p["keep"]) | set(protected)
     dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
@@ -1119,14 +1136,6 @@ def apply(g: Git, p: dict, seat: str, *, protected=()) -> str:
             (dest / u).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(os.path.join(g.repo, u), dest / u)
         notes.append(f"{len(p['move'])} identical untracked file(s) moved to {dest}")
-    # a staged delete (`git rm`) is absent from index and tree alike: `git add` refuses its pathspec, and there is
-    # nothing left to stage for it (SEAT_SYNC_FIX_DELETE_MATCHES_UPSTREAM)
-    indexed = set()
-    for i in range(0, len(p["stage"]), 500):
-        indexed.update(g.lines("ls-files", "-z", "--", *p["stage"][i:i + 500]))
-    stage = [s for s in p["stage"] if s in indexed or os.path.lexists(os.path.join(g.repo, s))]
-    for i in range(0, len(stage), 500):
-        g.run("add", "-A", "--", *stage[i:i + 500])
     try:
         note = reset_merging(g, p["head"], p["up"], p["keep"], protected)
     except Refused as e:   # say what already happened (moved files, backup branch) before the refusal

@@ -221,6 +221,43 @@ def argv_cap_detects_unchunked(td):
             check(False, "argv cap catches an unchunked Git.run call")
 
 
+def immutable_diff_is_shared_but_live_bytes_are_fresh(td):
+    repo = scan_repo(td, "scan-diffs")
+    write(repo, ".gitattributes", "*.jsonl merge=union\n")
+    write(repo, "s.jsonl", "seed\n")
+    write(repo, "same", "old\n")
+    git(repo, "add", ".gitattributes", "s.jsonl", "same")
+    git(repo, "commit", "-qm", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    write(repo, "s.jsonl", "seed\nupstream\n")
+    write(repo, "same", "target\n")
+    git(repo, "commit", "-qam", "target")
+    target = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", target)
+    git(repo, "reset", "--keep", head)
+    write(repo, "s.jsonl", "seed\nours\n")
+    write(repo, "same", "target\n")
+    g = S.Git(repo)
+    calls, real = [], g.run
+
+    def traced(*a, **kw):
+        calls.append(a)
+        return real(*a, **kw)
+
+    g.run = traced
+    p = S.plan(g)
+    with open(Path(repo, "s.jsonl"), "a") as f:
+        f.write("late\n")
+    S.apply(g, p, "test")
+    diffs = sum(a[0] == "diff" and head in a and target in a for a in calls)
+    adds = sum(a[0] == "add" for a in calls)
+    check(diffs == 1 and adds == 0,
+          f"one immutable diff and no redundant git add: diffs={diffs}, adds={adds}")
+    check(Path(repo, "s.jsonl").read_text() == "seed\nupstream\nours\nlate\n"
+          and git(repo, "rev-parse", "HEAD") == target and git(repo, "diff", "--cached", "--name-only") == "",
+          "sharing immutable reads preserves late appends, target HEAD and clean index")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -510,6 +547,7 @@ def main() -> int:
         protected_reset_rehashes_no_file_scenario(td)
         plan_untracked_shared_decision(td)
         argv_cap_detects_unchunked(td)
+        immutable_diff_is_shared_but_live_bytes_are_fresh(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

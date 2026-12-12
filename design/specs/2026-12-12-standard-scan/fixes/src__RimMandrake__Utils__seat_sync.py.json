@@ -5,6 +5,12 @@
       "sha": "96d8e070537d4a97588a600c58c588a25d04efb1",
       "test": "src/RimMandrake/Utils/selftest_seat_sync.py::plan_untracked_shared_decision",
       "evidence": "RED: ignored collision raised UntrackedConflict, symlink child was accepted. GREEN: both scenarios plus full selftest."
+    },
+    "selftest-argv-cap-mocks-unused-subprocess-run": {
+      "verdict": "fixed",
+      "sha": "c6c68d2baf8da3f2e391b7cdb682d8ef92e965a4",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::argv_cap_detects_unchunked",
+      "evidence": "RED: a planted 1200-path unchunked Git.run bypassed the old cap. GREEN: Popen cap catches E2BIG, real chunked 1200-file landing passes."
     }
   }
 }
