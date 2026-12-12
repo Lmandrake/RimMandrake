@@ -335,10 +335,10 @@ def fast_add_check(root, mod, check):
     return bool(isinstance(row, dict) and row.get("fast_add"))
 
 
-def rehearsal_read(root, mod, plan):
+def rehearsal_read(root, mod, plan, check=None):
     """Current saved range and rehearsal; never infer completeness from a live verdict."""
     import range_live
-    return range_live.read_gate(root, mod, plan)
+    return range_live.read_gate(root, mod, plan, check=check)
 
 
 def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None):
@@ -375,7 +375,7 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
 
 
 def acceptance_gate(root, mod, **kwargs):
-    """Acceptance needs authorized game work plus a current COMPLETE saved range.
+    """Acceptance needs authorized game work and the original saved proof for its check.
 
     live_gate grants permission to rehearse; requiring rehearsal there would
     require a game before authorizing one. Keep the saved-stage proof here and
@@ -385,7 +385,7 @@ def acceptance_gate(root, mod, **kwargs):
     if gate["state"] != GATE_OPEN:
         return gate
     try:
-        rehearsal = rehearsal_read(root, mod, None)
+        rehearsal = rehearsal_read(root, mod, None, check=kwargs.get("check"))
     except Exception as exc:
         rehearsal = {"state": CNL, "why": ["rehearsal unread: %s" % exc]}
     if rehearsal.get("state") == "OK":
