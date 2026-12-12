@@ -5,11 +5,14 @@ Any other window exits 0 at once and prints nothing; a failure never breaks the 
 import os
 import sys
 
-proj = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
 if (os.environ.get("AGENT_SEAT") or "").strip().upper() != "BENCH":
     sys.exit(0)
-sys.path.insert(0, os.path.join(proj, "src", "RimMandrake", "rimflow"))
 try:
+    from pathlib import Path
+
+    proj = os.environ.get("CLAUDE_PROJECT_DIR") or str(Path(__file__).resolve().parents[2])
+    # Replace the script directory so a missing logic module cannot self-import this wrapper.
+    sys.path[0] = os.path.join(proj, "src", "RimMandrake", "rimflow")
     import run_end_wake
     code = run_end_wake.hook_main()
 except Exception as e:      # noqa: BLE001 -- a hook never breaks the session it runs in

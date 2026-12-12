@@ -1,7 +1,8 @@
 # BOUNDARY: the run-end wake carries the run's whole last message and one state block, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/run_end_wake.py` (`report_of`, `render`, `state_block`, `default_readers`, `wait`) and the
-`owed` field that `detached_helper.wake_conductor` hands to `post`.
+`owed` field that `detached_helper.wake_conductor` hands to `post`, plus the Stop-hook launcher
+`.claude/hooks/run_end_wake.py`.
 Item: `RIMMANDRAKE_CARRY_RESULT_IN_CONDUCTOR_WAKE_408_FILES_OPENED`.
 Each promise has a check of its name in `src/RimMandrake/rimflow/selftest_run_end_wake_result.py`. The item's acceptance
 test is `design/specs/2026-11-23-agent-work-to-code/acceptance/rank5_wake_result_accept.py`.
@@ -31,6 +32,11 @@ wake writes no side file and cuts nothing.
 - **a-result-file.** Claude's result JSON (`<unit>.out.json`): an object with `result`, and `is_error`, `subtype`,
   `result_index`, `session_id` when Claude wrote them. Its run record `<unit>.json` and its stderr `<unit>.err` stand
   beside it, or are absent.
+- The Stop-hook launcher `.claude/hooks/run_end_wake.py` accepts `AGENT_SEAT` (trimmed, case insensitive) and
+  `CLAUDE_PROJECT_DIR`. With no project directory, the launcher uses the repository containing its own file,
+  including when the working directory is nested or has been deleted. A non-BENCH seat exits silently with code 0.
+  Import and hook exceptions print a diagnostic and exit 0. Launcher checks are in
+  `.claude/hooks/selftest_run_end_wake.py`.
 - **a-reader.** A function with no argument that returns text. The readers of the window are `locks`
   (`game_lock.py query all`), `pipe` (`control.py show`) and `accounts` (`account_usage.py now`), each a subprocess in the
   clone of this code.
@@ -69,7 +75,8 @@ wake writes no side file and cuts nothing.
   command that lists them. Every other line of `./pipe show` stays whole, except the game lines that `locks` already
   holds.
 - **the-window-reads-it-whole.** `wait` gives back the rendered text with the state block at its end, and the hook writes
-  that text whole on stderr.
+  that text whole on stderr. The launcher preserves the logic module's exit code and stderr; its subprocess checks
+  in `.claude/hooks/selftest_run_end_wake.py` exercise the project override and the fallback with a whole wake.
 - **a-wake-is-never-lost.** The state block is read before the run ends are consumed, and the hold, the window
   and the owner of the wait are read again after it. A run whose result or record breaks the renderer is still named, with its path and the
   cause.
