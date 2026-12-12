@@ -150,9 +150,9 @@
     "offline_build": {
       "card": "offline_build",
       "by": "program",
-      "commit": "8ebba02ec09bbdb855c526d5b3397fce0f86717f",
-      "at": "2026-12-12T12:39:34Z",
-      "why": "its exit reads met on the mod now",
+      "commit": "6f5bef2d8567f5021f2bb2b63ac908f6d9b17375",
+      "at": "2026-12-12T13:13:13Z",
+      "why": "its exit reads met on the mod now (restamped on a published commit: the completion on 8ebba02ec09b named a local commit; fix b42dc11a64)",
       "version": "0.1.0"
     },
     "blind_challenge": {
