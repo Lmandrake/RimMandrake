@@ -2380,6 +2380,72 @@ def _depth(t, rect):
     return _ash(t, rect).get("depthSum") if _live(t) else None
 
 
+# The wash row's clock instrument (RIMMANDRAKE_TRACE_PYRE_BLACKRAIN_ASH_PATCH_STALLS_THE_CLOCK): on Steve1 the game nearly
+# stopped right after LayAsh under black rain (8 ticks/s; a 500-tick call overran the bridge's 60 s window), so the row
+# never read a verdict. Each leg steps WASH_PROBE_CHUNKS short chunks before and after LayAsh, each timed by the advance's
+# own wallS/stepMs/maxFrameMs (stepMs ~ wallS: the TICKS cost; maxFrameMs high with stepMs low: a FRAME costs), with the
+# named methods' inclusive ms. Evidence only: it decides nothing; its ticks are rain before LayAsh and part of WASH_TICKS
+# after it, the same in both legs.
+WASH_PROBE_CHUNKS, WASH_PROBE_TICKS = 4, 60
+WASH_PROBE_METHODS = ";".join((
+    "Verse.TickManager:DoSingleTick",
+    "Verse.Map:MapPreTick", "Verse.Map:MapPostTick", "Verse.Map:MapUpdate",
+    "Verse.MapDrawer:MapMeshDrawerUpdate_First", "Verse.MapDrawer:WholeMapChanged",
+    "Verse.GlowGrid:GlowGridUpdate_First",
+    "RimWorld.WeatherManager:WeatherManagerTick", "RimWorld.WeatherManager:WeatherManagerUpdate",
+    "RimWorld.SteadyEnvironmentEffects:SteadyEnvironmentEffectsTick",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:MapComponentTick",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:MapComponentUpdate",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickAsh", "RimMandrake.Ignition.RM_IgnitionMapComponent:ShowAsh",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:UpdateAshSurfaceAt",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickSky", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickSoot",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickBlack", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickAir",
+    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickHeat", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickFire",
+    "RimMandrake.Ignition.RM_AshKernel:Step",
+    "RimMandrake.Pyrelands.MapComponent_PyrelandsAshField:MapComponentTick",
+    "RimMandrake.Pyrelands.MapComponent_PyrelandsBurnRain:MapComponentTick",
+    "RimMandrake.Pyrelands.MapComponent_BurnLine:MapComponentTick",
+    "RimMandrake.Pyrelands.MapComponent_RM_RoofWither:MapComponentTick",
+    "RimMandrake.Pyrelands.MapComponent_PyrelandsHerdThirst:MapComponentTick",
+))
+
+
+def wash_probe_summary(chunks, profile, top=8):
+    """Pure. The probe's chunk reads ({"executed","wallS","stepMs","maxFrameMs"} each) and a jawa/health_profile report
+    -> {"ticks", "wallS", "tps", "stepShare", "maxFrameMs", "top": [[method, totalMs, calls], ...]} (top by totalMs).
+    stepShare = stepMs / wall ms: near 1 the ticks cost, near 0 the frames do. None where nothing was read."""
+    ticks = sum(int(c.get("executed") or 0) for c in chunks)
+    wall = sum(float(c.get("wallS") or 0.0) for c in chunks)
+    step = sum(float(c.get("stepMs") or 0.0) for c in chunks)
+    mx = max([float(c.get("maxFrameMs") or 0.0) for c in chunks] or [0.0])
+    rows = [m for m in ((profile or {}).get("methods") or []) if m.get("totalMs") is not None]
+    rows.sort(key=lambda m: -float(m["totalMs"]))
+    return {"ticks": ticks, "wallS": round(wall, 2), "tps": round(ticks / wall, 1) if wall > 0 else None,
+            "stepShare": round(step / (wall * 1000.0), 3) if wall > 0 else None, "maxFrameMs": round(mx, 1),
+            "top": [[m["method"], m["totalMs"], m.get("calls")] for m in rows[:top]],
+            "refused": list((profile or {}).get("refused") or [])[:4]}
+
+
+def _wash_probe(t, label):
+    """Live: WASH_PROBE_CHUNKS waits of WASH_PROBE_TICKS, each read back from jawa/safe_advance status, the profiler
+    restarted for the window; a note after EVERY chunk, so a stall mid-probe still leaves its reading. -> ticks stepped."""
+    if not _live(t):
+        return 0
+    t.bridge_call("jawa/health_profile", action="start", methods=WASH_PROBE_METHODS, minutes=10)
+    chunks, done = [], 0
+    for _ in range(WASH_PROBE_CHUNKS):
+        _wait(t, WASH_PROBE_TICKS)
+        done += WASH_PROBE_TICKS
+        st = t.bridge_call("jawa/safe_advance", action="status", frameSamples=True) or {}
+        adv = (st.get("advance") or {}) if isinstance(st, dict) else {}
+        chunks.append({k: adv.get(k) for k in ("executed", "wallS", "stepMs", "maxFrameMs", "frames", "state")})
+        prof = ((t.bridge_call("jawa/health_profile", action="status") or {}).get("profile")) or {}
+        _note(t, "wash clock probe %s" % label, dict(wash_probe_summary(chunks, prof), chunks=chunks,
+                                                     frameStats=(st.get("frameStats") if isinstance(st, dict) else None)))
+    t.bridge_call("jawa/health_profile", action="stop")
+    return done
+
+
 def _sky_wash(t):
     _independent(t)
     with _comp(t, "blackrain_washes_ash", beyond_toggle=True):
@@ -5681,9 +5747,11 @@ def _ten_cinderfall(t):
             _load_site_save(t, "skies_noon")
             _on_site(t)
             _sky(t, w)
+            _wash_probe(t, "%s before LayAsh" % w)
             t.bridge_call("jawa/static_call", type=ASH_SAND, method="LayAsh", args="%s|%s" % (rect, WASH_DEPTH))
             a = _depth(t, rect)
-            _wait(t, WASH_TICKS)
+            probed = _wash_probe(t, "%s after LayAsh" % w)
+            _wait(t, WASH_TICKS - probed)
             got[w] = (a, _depth(t, rect))
         t.bridge_call("jawa/weather_set", unlock=True)
         if _live(t):

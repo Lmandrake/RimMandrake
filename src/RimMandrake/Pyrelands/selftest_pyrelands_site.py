@@ -2306,6 +2306,17 @@ def test_sky_clauses_2026_11_15():
           v.fires_out_verdict([64] * 8 + [26, 0, 0, 0], [64, 40, 10, 0] + [0] * 8)[0])
     check("fires_out fails on an unread or short series", not v.fires_out_verdict(rf, rf[:-1])[0]
           and not v.fires_out_verdict(rf, rf[:-1] + [None])[0])
+    # the wash row's clock instrument (RIMMANDRAKE_TRACE_PYRE_BLACKRAIN_ASH_PATCH_STALLS_THE_CLOCK)
+    stall = [{"executed": 60, "wallS": 7.5, "stepMs": 7400.0, "maxFrameMs": 900.0}]
+    frame = [{"executed": 60, "wallS": 7.5, "stepMs": 300.0, "maxFrameMs": 6000.0}]
+    prof = {"methods": [{"method": "A:x", "totalMs": 5.0, "calls": 2}, {"method": "B:y", "totalMs": 7000.0, "calls": 120},
+                        {"method": "C:z", "totalMs": None, "calls": 0}]}
+    ps = v.wash_probe_summary(stall, prof)
+    check("wash probe: 8 ticks/s, the ticks cost (stepShare ~1), the costly method first",
+          ps["tps"] == 8.0 and ps["stepShare"] > 0.9 and ps["top"][0][0] == "B:y" and len(ps["top"]) == 2, str(ps))
+    check("wash probe: a frame-bound stall reads stepShare near 0",
+          v.wash_probe_summary(frame, None)["stepShare"] < 0.1)
+    check("wash probe: nothing read is None, never a rate", v.wash_probe_summary([], None)["tps"] is None)
 
 
 def test_lightning_row_counts_strikes_2026_11_21():
