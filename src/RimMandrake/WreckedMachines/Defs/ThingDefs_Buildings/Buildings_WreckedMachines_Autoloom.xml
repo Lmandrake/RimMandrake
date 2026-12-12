@@ -181,6 +181,7 @@
       <li MayRequire="VanillaExpanded.VChemfuelE" Class="PipeSystem.CompProperties_Resource">
         <pipeNet>VCHE_ChemfuelNet</pipeNet>
       </li>
+      <li Class="CompProperties_Breakdownable" />
       <li Class="CompProperties_CompAnalyzableUnlockResearch">
         <compClass>RimMandrake.WreckedMachines.CompMachineStudy</compClass>
         <analysisID>77120042</analysisID>
@@ -311,6 +312,7 @@
       <li MayRequire="VanillaExpanded.VChemfuelE" Class="PipeSystem.CompProperties_Resource">
         <pipeNet>VCHE_ChemfuelNet</pipeNet>
       </li>
+      <li Class="CompProperties_Breakdownable"/>
       <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine"/>
     </comps>
     <minifiedDef>MinifiedThing</minifiedDef>

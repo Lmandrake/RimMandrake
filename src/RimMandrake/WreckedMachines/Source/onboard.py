@@ -24,6 +24,7 @@ VFEFactory_AutomatedSmelter 260 steel, 300 W, heat 14, breakdown 3, MaxHitPoints
                machine comp; the draw-in buildingTag RM_RuinDrawsConduit (donor has a power comp). No RM_RuinDrawsPipes: that tag draws
                FlowWorks liquid pipes in, and no factory donor takes those (a donor's PipeSystem net, such as the chemfuel net, is
                another mod's pipe; FlowWorks/selftest_wrecked_links_draw_in.py refuses the tag on such a wreck).
+  Both levels of a line with a processor comp get one CompProperties_Breakdownable (the original has none; the text says they break down).
   Kludged      the donor's def; cost and WorkToBuild from the row; Beauty x2 (-20); MaxHitPoints x2/3 (300), nearest 10; breakdown
                factor x2 of the donor's (default 1: the stat's own default); VEF_BuildingMaxOverclockFactor 1; power x1.2 (360 W),
                heat x1.4 (14 -> 20); canOverclock false and the overclock gizmo fields gone; the processes of the row; the study comp;
@@ -61,6 +62,7 @@ MACHINE_COMP = "RimMandrake.WreckedMachines.CompProperties_WreckedMachine"
 STUDY_COMP = "CompProperties_CompAnalyzableUnlockResearch"
 STUDY_CLASS = "RimMandrake.WreckedMachines.CompMachineStudy"
 PROCESSOR = "PipeSystem.CompProperties_AdvancedResourceProcessor"
+BREAKDOWNABLE = "CompProperties_Breakdownable"
 POWER = "CompProperties_Power"
 HEAT = "CompProperties_HeatPusher"
 COMPONENT = "RM_WM_AncientComponent"
@@ -609,6 +611,10 @@ def derive(donor, row, level, key, number, tx, procs_kl):
             b.insert(0, lb)             # first in <building>, where the shipped levels hold it
         if COMPONENT not in [(li.text or "").strip() for li in lb.findall("li")]:
             sub(lb, "li", COMPONENT)
+    if has_proc and comp_of(d, BREAKDOWNABLE) is None:
+        # The level's text says it breaks down and VEF_BuildingBreakdownFactor is set above, but the factory mod's original has no
+        # Breakdownable comp, so without this one the level never breaks down (seen live 2026-12-12, sc_marks_agree).
+        comps.append(mk("li", Class=BREAKDOWNABLE))
     if kl:
         comps.append(study_comp(2, number, tx))
     comps.append(machine_comp())

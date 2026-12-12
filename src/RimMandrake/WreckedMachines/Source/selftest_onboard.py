@@ -133,6 +133,12 @@ def main():
         say(not worst and n == 1, "check of the stamped smelter: no gating or own fault", "%d faulty rows, %d lines read" % (len(worst), n), "0 faulty rows, 1 line read")
         rcc, _ = run(["check", "smelter", "--mod", mod, "--vfef", vfef])
         say(rcc == 0, "check exits 0 on the stamped smelter", "exit %d" % rcc, "exit 0")
+        # a processing level breaks down: the stamp gives the Kludged and the Refurbished def one Breakdownable comp, the Wrecked def none
+        lv = {d.findtext("defName").rsplit("_", 1)[1]: [li.get("Class") for li in d.findall("comps/li")]
+              for d in etree.parse(staged(mod, "levels.xml")).getroot() if isinstance(d.tag, str)}
+        counts = {k: v.count("CompProperties_Breakdownable") for k, v in lv.items()}
+        say(counts == {"Wrecked": 0, "Kludged": 1, "Refurbished": 1}, "the stamp gives Kludged and Refurbished one Breakdownable comp each, Wrecked none",
+            "Breakdownable comps %s" % counts, "Wrecked 0, Kludged 1, Refurbished 1")
         say(bool(res["pictures_of_its_own"]) and bool(res["pictures_judged"]), "the picture rows fail, as they must until the art is made and judged",
             "%d + %d faults" % (len(res["pictures_of_its_own"]), len(res["pictures_judged"])), "both above 0")
 

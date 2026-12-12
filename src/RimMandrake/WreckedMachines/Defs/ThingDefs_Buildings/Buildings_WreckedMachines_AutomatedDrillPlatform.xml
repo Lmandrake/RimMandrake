@@ -179,6 +179,7 @@
           <li>VFEFactory_Heatsink</li>
         </linkableFacilities>
       </li>
+      <li Class="CompProperties_Breakdownable" />
       <li Class="CompProperties_CompAnalyzableUnlockResearch">
         <compClass>RimMandrake.WreckedMachines.CompMachineStudy</compClass>
         <analysisID>77120062</analysisID>
@@ -312,6 +313,7 @@
           <li>VFEFactory_Heatsink</li>
         </linkableFacilities>
       </li>
+      <li Class="CompProperties_Breakdownable"/>
       <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine"/>
     </comps>
     <minifiedDef>MinifiedThing</minifiedDef>

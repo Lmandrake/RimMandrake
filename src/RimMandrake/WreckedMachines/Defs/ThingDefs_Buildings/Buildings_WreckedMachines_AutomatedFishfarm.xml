@@ -159,6 +159,7 @@
         <hideSettings>true</hideSettings>
         <canOverclock>false</canOverclock>
       </li>
+      <li Class="CompProperties_Breakdownable" />
       <li Class="CompProperties_CompAnalyzableUnlockResearch">
         <compClass>RimMandrake.WreckedMachines.CompMachineStudy</compClass>
         <analysisID>77120192</analysisID>
@@ -271,6 +272,7 @@
         <hideSettings>true</hideSettings>
         <canOverclock>false</canOverclock>
       </li>
+      <li Class="CompProperties_Breakdownable"/>
       <li Class="RimMandrake.WreckedMachines.CompProperties_WreckedMachine"/>
     </comps>
     <terrainAffordanceNeeded/>
