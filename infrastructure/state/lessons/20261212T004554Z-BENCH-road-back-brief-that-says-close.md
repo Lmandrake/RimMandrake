@@ -1,0 +1,2 @@
+A road-back brief that says 'close the item on its OFFLINE acceptance test' cannot close an item whose ledger carries an owed L2 criterion (rimflow close: 'An owed criterion is a fact that no word lifts'); such an item stays open with needs game-up and a LEFT OPEN note naming the live command, and its UNRUN row goes against a test-table check that observes the effect (2026-12-11, RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES).
+item: RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES
