@@ -187,7 +187,7 @@ SmokeMaterialKind ordinals: Grass 0, Tar 1, OrdinaryFire 2, Blast 3, Weather 4.
 | `RM_WetGround` | JobDef: a pawn wets the target cell's ground fuel with water (the supported water action: firebreak preparation, or suppression of an exposed native grass or wood fire) |
 | `RM_IgnitionFirefoamSprayer` | ThingDef: handheld firefoam sprayer that foams fire along a carrier's path (bar foam_path_through_fire) |
 | `RM_IgnitionStepAwayFromFire` | JobDef: a person steps clear of fire that reached or is about to reach them (bar fire_sense) |
-| `RM_FireStartMark` | ThingDef: selectable scorched mark at the start cell of a large fire naming what lit it (bar fire_start_mark) |
+| `RM_FireStartMark` | ThingDef: selectable scorched mark at the start cell of a large fire naming what lit it; an ember ring of its own drawn at Zone, above the ash (bar fire_start_mark) |
 | `RM_SweepAsh` | JobDef: a pawn sweeps the ash off the target cell (ash only; sand and snow keep their depth) |
 
 ## Test fixtures (dev-only buildables, `Defs/Fixtures/`)

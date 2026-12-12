@@ -544,8 +544,8 @@
       "start": [
         "Stage three separate dry grass patches under steady wind and start each with a distinct cause: lightning, hot blast, and declared device."
       ],
-      "action": "Let each fire spread past LargeFireCells, read fireStartMarksPlaced and each RM_FireStartMark's inspectText, and capture the marks.",
-      "expect": "Three selectable marks appear at the start cells with three distinct inspect texts naming lightning, blast and device.",
+      "action": "Let each fire spread past LargeFireCells, read fireStartMarksPlaced and each RM_FireStartMark's inspectText, and capture the marks. Then play on until no fire burns in the station, read every thing at each start cell with its def.altitudeLayer, and capture the burned-out ground.",
+      "expect": "Three selectable marks appear at the start cells with three distinct inspect texts naming lightning, blast and device. After the fires are out each mark draws above everything left on its start cell, the ash included.",
       "control": {
         "case": "Offline T_FIRE_START_MARK_OFFLINE verifies small fires place no mark, reload keeps origin/cause, and marks fade with the scar.",
         "expect": "Only large fires place marks and each cause text is distinct.",

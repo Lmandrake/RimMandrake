@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- Ignition 0.2.0 (bar fire_start_mark): selectable scorched mark placed at the start cell of a large fire.
-       Placeholder texture (tinted scorched ground spot); dedicated art can replace texPath via `art install`. -->
+       Placeholder texture of its own (an ember ring with a flame, make_fire_start_mark_texture.py), not the dev
+       fixtures' PartySpot; dedicated art can replace texPath via `art install`. It draws at Zone: above the ash its own
+       fire leaves (Filth, drawSize 3) and below plants (LowPlant). selftest_fire_start_mark_visible.py guards both. -->
   <ThingDef>
     <defName>RM_FireStartMark</defName>
     <label>fire-start mark</label>
@@ -9,12 +11,11 @@
     <thingClass>RimMandrake.Ignition.Thing_RM_FireStartMark</thingClass>
     <category>Ethereal</category>
     <graphicData>
-      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <texPath>Things/Misc/RM_FireStartMark</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(0.32, 0.16, 0.08)</color>
       <drawSize>(0.85, 0.85)</drawSize>
     </graphicData>
-    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <altitudeLayer>Zone</altitudeLayer>
     <passability>Standable</passability>
     <useHitPoints>false</useHitPoints>
     <tickerType>Rare</tickerType>
