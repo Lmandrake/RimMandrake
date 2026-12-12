@@ -37,6 +37,12 @@
       "sha": "3d8366b3cf6cc3416102bbfb8d6a1778c4fc6ec8",
       "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_tick_reads_only_needed_fields",
       "evidence": "Red fixture counts: 1 discarded gather, 1 plan_store_rev reread, 2 burn_mode calculations. Green: 0, 0, 1. Both slow probes execute once, frame.json remains written, and published/live-count Burn Mode match including AGY. Full selftest: 0 FAIL."
+    },
+    "history-jsonl-unbounded-growth": {
+      "verdict": "fixed",
+      "sha": "348bfefb209ec224f3c67f8b103b5d6d13ae6c15",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_history_reads_only_owed_or_latest",
+      "evidence": "Red 2896329-byte fixture: no-item and already-sent flushes each read full history; commit parsed 1000 historical records. Green: both no-op flushes read no history; commit parses one newest historical record. Revision advances to 1002 despite store at rev 1; all 1002 records remain ordered for undo. Owed suffix equals full history suffix, its one note is delivered and the unowned revision is marked sent. Reverse block reads need no new index and preserve the archive. The default home and configured isolated job history paths were absent; production history path, growth, CPU and memory were not verified. Full selftest: 0 FAIL."
     }
   }
 }

@@ -885,7 +885,7 @@ def gather(now=None, slow=False) -> dict:
             "draining": draining(ACT),
             "notice": read_json(notice_dir() / "notice.json"), "published": read_json(plan_dir() / "decision.json"),
             "store_rev": plan_store_rev(),
-            "markers": markers, "state": ACT.load_state(), "hold_file": (ACT.OUT / "HOLD").exists(),
+            "markers": markers, "state": ACT.load_state(), "entry": entry, "hold_file": (ACT.OUT / "HOLD").exists(),
             **gather_meters(now, plan, slow=slow)}
 
 

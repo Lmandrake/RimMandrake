@@ -3107,8 +3107,33 @@ def t_scan_history_reads_only_owed_or_latest():
           and "rev 1001" in notes[0][3] and AP.read_json(AP.plan_dir() / "ledger_sent.json")["rev"] == 1002, notes)
 
 
+def t_scan_gather_retains_entry_readings():
+    import account_live as AL
+    import account_usage as AU
+    n = "scan_gather_retains_entry_readings"
+    p = copy.deepcopy(OPEN)
+    p["steps"][AP.find_step(p, "steven")]["leave"] = "entry-10"
+    at = NOW - 1200
+    series = [{"source": "MEASURED", "account": "steven", "measured_at": AP.iso(at), "week_pct_used": 10}]
+    with patch.dict(os.environ), contextlib.ExitStack() as stack:
+        os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        stack.enter_context(patch.object(AP, "load_plan", return_value=(p, None)))
+        stack.enter_context(patch.object(AL, "read", return_value={}))
+        stack.enter_context(patch.object(AL, "status_of", return_value={"live": "lukas"}))
+        stack.enter_context(patch.object(AU, "read_now", return_value={"accounts": FAR}))
+        for name, result in (("live_detached_runs", []), ("read_markers", {}), ("load_state", {}), ("burn_now", None)):
+            stack.enter_context(patch.object(ACT, name, return_value=result))
+        stack.enter_context(patch.object(ACT, "switches", return_value=[{"ts": AP.iso(at), "to": "steven"}]))
+        stack.enter_context(patch.object(AP, "series_rows", return_value=series))
+        stack.enter_context(patch.object(AP, "gather_meters", return_value={}))
+        stack.enter_context(patch.object(AP, "plan_store_rev", return_value=7))
+        frame = AP.gather(NOW)
+    check(n + ": frame carries the entry level used by relative leave lines", frame.get("entry") == {"steven": 90},
+          frame.get("entry"))
+
+
 def main():
-    for t in (t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_gather_retains_entry_readings, t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
