@@ -3472,7 +3472,10 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     unit, led, full = None, None, None
     # a steward, and a fixer whose items need no game, may start on a host while Archmagi is at its load line
     # (stage_host; design/specs/2026-11-29-stage-host/boundary.md); a Test Pilot sitting and a live fixer stay here
-    hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=None) if ok and not (
+    # the game the launcher pins from the item's name (detached_helper.run_game) places the run with that game: placed
+    # elsewhere, the router refused it, "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"
+    # (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
+    hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=MD.DH.run_game(item, {})) if ok and not (
         row.get("pilot") or live) else {}
     if not hkw and ok and (row.get("pilot") or live):
         row["host_why"] = "Archmagi keeps it: %s" % ("it is a Test Pilot sitting" if row.get("pilot") else

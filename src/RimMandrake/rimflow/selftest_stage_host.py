@@ -230,6 +230,31 @@ def t_a_steward_run_goes_to_a_host_too():
     return [x[2] for x in out] == ["SteveDesktop", "SteveDesktop", None], out
 
 
+def t_a_fixer_on_an_in_game_item_stays_with_its_game():
+    """RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN: Pyrelands' road-back fixer took its in-game visit
+    item (not a ledger pilot mod, so its needs were never read), was placed on SteveDesktop, and the launcher pinned game
+    ArchBig by the item's name: REFUSED pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop. The
+    placement reads the game the launcher pins (detached_helper.run_game), so the run stays with its game."""
+    got = []
+
+    def launch_brief(item, text, model, cap, seat="BENCH", env=None, host=None, **kw):
+        got.append(host)
+        return 0, "DETACHED rm-detached-bench-f", "rm-detached-bench-f"
+    out = {}
+    for item in ("RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO", "RIMMANDRAKE_FIX_ONE_THING_BROKE"):
+        got.clear()
+        SH._placed.clear()
+        row = {"mod": MOD, "aut": "fixer", "stage": "in_game", "cap": 10, "why": "x", "fix_item": item,
+               "fix_for": "exit"}
+        with Patch((AUT, "fixer_brief", lambda *a, **k: "# fixer"), (AUT, "open_road_back", lambda *a, **k: {}),
+                   (MD, "pilot_ledger", lambda root, mod: False)):
+            AUT._execute_one(TMP, CFG, {"mods": {MOD: {}}}, row, NOW, lambda *a, **k: (True, "filed"), launch_brief,
+                             set(), lambda item: (True, "pushed"), fx={"stage_host": reading(AT_LINE)})
+        out[item] = (got[0] if got else "no launch", row.get("host_why"))
+    return ([v[0] for v in out.values()] == [None, "SteveDesktop"]
+            and "drives" in str(out["RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_RUN_TWO"][1])), out
+
+
 def t_a_remote_run_keeps_its_mod_and_stage():
     env = {"RM_CONTROL_MOD": MOD, "RM_CONTROL_STAGE": "offline_build", "RM_MODLEDGER_WRITER": "HOLDER.run-1"}
     args = argparse.Namespace(host="SteveDesktop", item="RIMMANDRAKE_AUTOBUILD_EXPLOSIVEKNOCKBACK_ONE_BARS_LEFT",
@@ -392,7 +417,8 @@ def t_a_router_route_places_the_run_with_its_account():
 def main():
     tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
              t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
-             t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too, t_a_remote_run_keeps_its_mod_and_stage,
+             t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too,
+             t_a_fixer_on_an_in_game_item_stays_with_its_game, t_a_remote_run_keeps_its_mod_and_stage,
              t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
              t_a_router_route_places_the_run_with_its_account]
     bad = 0

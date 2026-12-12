@@ -50,7 +50,8 @@ with open(os.path.join(ev, "BENCH.jsonl"), "w", encoding="utf-8") as fh:
               {"event": "file", "id": "RIMMANDRAKE_FIX_LIVE_TWO_B", "caused_by": "ROUTE_X", "needs": "bridge"},
               {"event": "file", "id": "RIMMANDRAKE_FIX_OFF_THREE_C", "caused_by": "ROUTE_Y", "needs": "game-up"},
               {"event": "needs", "id": "RIMMANDRAKE_FIX_OFF_THREE_C", "to": "offline"},
-              {"event": "file", "id": "RIMMANDRAKE_FIX_PLAIN_FOUR_D", "caused_by": "ROUTE_Y"}):
+              {"event": "file", "id": "RIMMANDRAKE_FIX_PLAIN_FOUR_D", "caused_by": "ROUTE_Y"},
+              {"event": "spawn", "name": "RIMMANDRAKE_DRIVE_SPAWNED_IN_GAME_VISIT_ONE", "for": "BENCH", "needs": "game-up"}):
         fh.write(json.dumps(e) + "\n")
 
 got = M.ledger_items_caused_by(root, ["ROUTE_X", "ROUTE_Y"])
@@ -60,6 +61,11 @@ check("open road-back items carry their needs, the latest `needs` event winning"
                "RIMMANDRAKE_FIX_OFF_THREE_C": "offline", "RIMMANDRAKE_FIX_PLAIN_FOUR_D": None}, need)
 check("ledger_needs reads one item's needs", M.ledger_needs(root, ["RIMMANDRAKE_FIX_LIVE_ONE_A"]) ==
       {"RIMMANDRAKE_FIX_LIVE_ONE_A": "game-up"}, M.ledger_needs(root, ["RIMMANDRAKE_FIX_LIVE_ONE_A"]))
+# a spawn event names its item in `name`, never `id` (model.py VERBS spawn): the Dispatch step's in-game visit items are
+# spawned, and their game-up was read as no needs (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
+check("ledger_needs reads a spawned item's needs", M.ledger_needs(root, ["RIMMANDRAKE_DRIVE_SPAWNED_IN_GAME_VISIT_ONE"]) ==
+      {"RIMMANDRAKE_DRIVE_SPAWNED_IN_GAME_VISIT_ONE": "game-up"},
+      M.ledger_needs(root, ["RIMMANDRAKE_DRIVE_SPAWNED_IN_GAME_VISIT_ONE"]))
 check("live_only: every item needs the game", A.live_only([{"needs": "game-up"}, {"needs": "bridge"}]))
 check("live_only: one offline item is not live-only", not A.live_only([{"needs": "game-up"}, {"needs": "offline"}]))
 check("live_only: an unknown needs is not live-only", not A.live_only([{"needs": "game-up"}, {}]))

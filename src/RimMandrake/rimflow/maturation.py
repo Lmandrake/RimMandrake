@@ -7732,11 +7732,14 @@ def ledger_needs(root, ids):
     An item that never had one is absent. needs says which window an item's work needs (model.NEEDS)."""
     want, out, seen = set(ids), {}, []
     for e in _shard_events(root, lambda ln: '"needs"' in ln) if want else ():
-        if e.get("id") not in want:
+        # a spawn event names its item in `name`, never `id` (model.py VERBS): the Dispatch step's in-game visit items
+        # are spawned (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_ELEVEN)
+        i = e.get("name") if e.get("event") == "spawn" else e.get("id")
+        if i not in want:
             continue
         n = e.get("to") if e.get("event") == "needs" else e.get("needs")
         if n and e.get("event") in ("file", "spawn", "needs", "implemented"):
-            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, e["id"], n))
+            seen.append((str(e.get("ts") or ""), e.get("tsn") or 0, i, n))
     for _, _, i, n in sorted(seen, key=lambda x: (x[0], x[1])):     # shards interleave: time order, not file order
         out[i] = n
     return out
