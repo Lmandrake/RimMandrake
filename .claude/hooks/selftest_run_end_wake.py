@@ -54,11 +54,16 @@ class HookTests(unittest.TestCase):
         self.assert_wake(self.run_hook(deleted, deleted=True))
 
     def test_non_bench_is_silent_from_deleted_cwd(self):
-        self.env["AGENT_SEAT"] = "FOUNDRY"
-        deleted = self.root / "deleted"
-        deleted.mkdir()
-        result = self.run_hook(deleted, deleted=True)
-        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        for seat in ("FOUNDRY", None):
+            with self.subTest(seat=seat):
+                if seat is None:
+                    del self.env["AGENT_SEAT"]
+                else:
+                    self.env["AGENT_SEAT"] = seat
+                deleted = self.root / "deleted"
+                deleted.mkdir()
+                result = self.run_hook(deleted, deleted=True)
+                self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
 
     def test_project_dir_override_keeps_whole_wake(self):
         override = self.root / "override"
