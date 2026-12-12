@@ -1667,8 +1667,26 @@ def t_collection_shares_one_codex_lane_reading():
         reads[R.CL, "saved_status"].assert_called_once()
 
 
+def t_antigravity_fallback_reads_once_and_keeps_failure_cause():
+    rows = [dict(pool=pool, window="Weekly", left_pct=left, measured_at=NOW-1, resets_at=NOW+3600)
+            for pool, left in (("Gemini Models", 90), ("Claude and GPT models", 80))]
+    with patch.object(R.AS, "read_antigravity", return_value=rows) as reader:
+        accounts = R.account_rows(None, None, {}, meter(), False, NOW, {})
+        check.assertEqual((accounts["agy"]["left"], accounts["agy claude+gpt"]["left"]), (90, 80))
+        check.assertEqual(reader.call_count, 1)
+    errors = {}
+    with patch.object(R.AS, "read_antigravity", side_effect=PermissionError("fixture quota denied")):
+        accounts = R.account_rows(None, None, {}, meter(), False, NOW, errors)
+    check.assertIn("fixture quota denied", errors["Antigravity meter"])
+    check.assertIsNone(accounts["agy"]["left"])
+    with patch.object(R.AS, "read_antigravity") as reader:
+        R.account_rows(None, None, {}, meter(), False, NOW, errors)
+        reader.assert_not_called()
+
+
 def main():
     tests = (
+        t_antigravity_fallback_reads_once_and_keeps_failure_cause,
         t_collection_shares_one_codex_lane_reading,
         t_page_evaluates_its_plan_once,
         t_plan_history_keeps_needed_rows_and_joins_once,

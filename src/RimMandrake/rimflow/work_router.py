@@ -298,12 +298,12 @@ def agy_readings(now, snapshot_path=None):
     return read_augur_pools(now, snapshot_path=snapshot_path)
 
 
-def antigravity_reading(now, pool=None):
+def antigravity_reading(now, pool=None, *, rows=...):
     """Read fresh Antigravity quota for one pool (`agy` or `agy claude+gpt`) from Augur `fleet.antigravity`."""
     from gemini_lane import AUGUR_POOL_MAP, POOL
 
     target = pool or POOL
-    rows = AS.read_antigravity(now=now)
+    rows = AS.read_antigravity(now=now) if rows is ... else rows
     if not rows:
         return None
     pool_rows = [r for r in rows if AUGUR_POOL_MAP.get(r["pool"].lower()) == target]
@@ -364,11 +364,13 @@ def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None, *, per
         accounts[name] = row
     from gemini_lane import CLAUDE_POOL, POOL, account as agy_budget
 
+    augur_rows = (read_value(errors, "Antigravity meter", lambda: AS.read_antigravity(now=now))
+                  if agy is None and "Antigravity meter" not in errors else None)
     for pool_name, label in ((POOL, "Gemini"), (CLAUDE_POOL, "Claude")):
         policy_row = agy_budget(pool_name)
         source = (agy or {}).get(pool_name)
         if source is None and agy is None:
-            aug_row = antigravity_reading(now, pool=pool_name)
+            aug_row = antigravity_reading(now, pool=pool_name, rows=augur_rows)
             if aug_row is not None:
                 row = dict(account_row(label, aug_row, False),
                            budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])

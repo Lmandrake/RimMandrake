@@ -9,6 +9,30 @@
     "climb-gemini-claude-pool-and-bridge": {
       "verdict": "not_reproduced",
       "why": "Ran effort.parse_route_key and work_router.plan with pending gemini/claude-opus-5-5-high/xhigh for offline and bridge offers. parse_route_key returned None; both rows refused unknown route before the pending Gemini placement. effort.RUNGS contains only native Gemini models. Existing t_agy_pools_stay_separate_in_router_room_and_runs passes the accepted explicit agy Claude bridge case. Extending the shared effort route table is outside this program."
+    },
+    "gemini-runs-full-log-read": {
+      "verdict": "not_worth_it",
+      "why": "Measured checked-out outside_reviewer_log.md: 1,572,734 bytes, 161 dated RIMMANDRAKE entries, four backwards timestamp pairs; gemini_runs(AP.clock()) returned zero current rows in 0.0257 seconds. collect-unscoped-reads removes this entire scan from plan and start. Remaining page cadence is five minutes (rm-work-router-page.timer). Tail-stop at an old entry would lose newer entries before it. needs outside_review_lander.py: date-partitioned publication/index to safely skip historical entries; the shared-store change is outside this program. Live deployed log size and timer execution rate untested."
+    },
+    "codex-runs-full-jobs-dir-scan": {
+      "verdict": "not_worth_it",
+      "why": "Measured codex_runs over 250 old finished fixture directories: 250 Path.stat calls, zero rows, 0.011 seconds. Python 3.14 iterdir caches directory type, so the claimed extra is_dir stat did not reproduce. collect-unscoped-reads eliminates this scan from plan/start. Live jobs directory /mnt/d/ClaudeWork/rimmandrake/dispatcher/list_dispatch/codex_lane/jobs is absent on this host. needs codex_lane.py: a producer-maintained completion index and a batch unit-status reader to remove historical result stats and per-unit CL.unit_alive calls without another liveness decider in work_router.py. Live directory count and liveness latency untested."
+    },
+    "workshop-host-possibly-dead": {
+      "verdict": "not_reproduced",
+      "why": "rg -n workshop_host src --glob *.py found live calls in list_dispatch.py (import and Claude placement at lines 2660/2663) and codex_lane.py (import and Codex build placement at lines 839/841). Kept the shared placement function; deleting it would break both applied lanes."
+    },
+    "fresh-reader-blind-split-decider": {
+      "verdict": "fixed",
+      "sha": "7eef625d88b6709a928af46e10a865b70b17e609",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_all_blind_readers_stay_separate_and_use_judge_routes",
+      "evidence": "Red: blind reader and builder collapsed to one bundle (expected two); green: both blind/fresh_reader flags stay separate, select Claude Opus and carry the blind marker; ordinary work still bundles."
+    },
+    "waiting-policy-breaks-judge-load-only-move": {
+      "verdict": "fixed",
+      "sha": "38ff1793bdc4fb83ed509af75ee5d2b5137695eb",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_judge_moves_only_for_a_measured_load_line",
+      "evidence": "Red: unread Archmagi load moved judge to SteveDesktop. Green: unread load/line or disk refusal waits, measured overload moves, healthy preferred host admits."
     }
   }
 }
