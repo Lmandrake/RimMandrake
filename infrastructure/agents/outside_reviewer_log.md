@@ -10171,3 +10171,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `make_test_table.py`, `selftest_make_test_table.py`, and `polish.md`. Found a Reason 2 test gap in `t_offline_output_is_lossless_compressed`: reusing a certified uncompressed text log and stderr capture were untested. Added both assertions to `selftest_make_test_table.py`. Verified the new test fails on a planted reuse fault (`PLANTED_FAULT_RC=1`) and passes on real code (`REAL_RC=0`). Published the test fix (`2215976a1a4d`), verified `boundary_check.py` (4 of 4) and `style_door.py` (`RESULT: GREEN`), and marked `boundary.md` clean (`RESULT: 1 left of 2505 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer`).
 - landed: main 2215976a1a4d (test gap fix in `selftest_make_test_table.py`); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Fri Dec 11 19:42:37 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `c532a9e56 -> db9fe7291`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 7 left of 2510 matched`: `quiet-range/boundary.md`, 2 `leaningscrub-log-reader` files, 3 `ledger-clock-times` files, plus `2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Landing PREFLIGHT, then reviewing unread Kind 3 files and re-checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
