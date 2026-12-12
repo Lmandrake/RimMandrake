@@ -325,11 +325,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.14,
+    "seconds": 0.08,
     "last": "settings screens selftest: 8/8 ok (mods: ExplosiveKnockback)",
-    "at": "2026-12-11T17:26:28Z",
+    "at": "2026-12-12T14:58:32Z",
     "result": "PASS",
-    "build": "73ea83e233b34ebd12cb",
+    "build": "a2686b02b4f93996df52",
     "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
     "margins": []
    }

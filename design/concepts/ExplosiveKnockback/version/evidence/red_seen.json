@@ -173,7 +173,7 @@
   "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py",
   "file": "src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_blast_show.py",
   "last": "FAIL blast show: 3 of 37 line(s) failing",
-  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n@@ -89,6 +89,7 @@\n         public float rippleDiameter;     // the ring's final width\n         public float rippleSeconds;      // how long the ring runs out (its life at the ripple fleck's fixed growth rate)\n         public float rippleAlpha;        // its strength\n+        public int smokePuffs;           // PLANT: a smoke part put back (the blast's rising column)\n \n         // crater scar (§3.11)\n         public KbScarKind scarKind;\n",
+  "patch": "--- a/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n+++ b/src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs\n@@ -89,6 +89,7 @@\n         public float rippleDiameter;     // the ring's final width\n         public float rippleSeconds;      // how long the ring runs out (its life at the ripple fleck's fixed growth rate)\n         public float rippleAlpha;        // its strength\n+        public int smokePuffs;           // PLANT: a smoke part put back (the blast's rising column)\n \n         // crater scar (\u00a73.11)\n         public KbScarKind scarKind;\n",
   "patch_files": [
    "src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackShowPlan.cs"
   ],
@@ -221,7 +221,7 @@
   "test_blob": "b7960c24245af89d6f3d10a6bfc3eff3f15dfa23"
  },
  "T_SETTINGS_SCREEN": {
-  "at": "2026-12-11T17:31:56Z",
+  "at": "2026-12-12T14:58:33Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod ExplosiveKnockback",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
   "last": "settings screens selftest: 7/8 ok (mods: ExplosiveKnockback)",
@@ -231,7 +231,7 @@
   ],
   "patch_sha": "2ef1e8fb2d7bf78a",
   "rc": 1,
-  "test_blob": "3bf8c97d1412bd86c7bc3f86ed5bb5f1241b48c0"
+  "test_blob": "35384b0527153e683bdc24560c4520dca8307213"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
   "at": "2026-12-11T17:32:01Z",
