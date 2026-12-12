@@ -37,6 +37,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_retired_items_never_finish_a_held_build",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "reclaim-blocks-conductor-on-retired-and-owner-items": {
+      "verdict": "fixed",
+      "sha": "2d5b2d5dd33a794c459254e9788b88806a1f607d",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_conductor_reclaims_owner_and_retired_seat_work",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {

@@ -1544,6 +1544,42 @@ def t_conductor_reclaims_owner_and_retired_seat_work():
             "own", "unrelated seat reclaimed the item")
 
 
+def t_check_copies_only_the_objects_the_event_can_change():
+    import copy
+    copied = []
+    class CountedItem(model.Item):
+        def __deepcopy__(self, memo):
+            copied.append(self.id)
+            out = model.Item(self.id, self.created_index)
+            memo[id(self)] = out
+            for key in model.Item.__slots__:
+                setattr(out, key, copy.deepcopy(getattr(self, key), memo))
+            return out
+    w = model.World()
+    for i in range(100):
+        it = CountedItem("CHECK_COPY_ITEM_%d" % i, i)
+        it.owner = "BUILD"
+        it.history = list(range(100))
+        w.items[it.id] = it
+    target = w.items["CHECK_COPY_ITEM_0"]
+    model.check(ev(seat="BUILD", event="note", id=target.id, text="candidate"), world=w)
+    print("check deepcopy item count:", len(copied), "for", len(w.items), "items")
+    assert copied == [target.id], copied
+    assert target.history == list(range(100)) and not w.last_seen
+    model.check_chain([filed("CHECK_CHAIN_CREATED_1"),
+                       ev(seat="BUILD", event="note", id="CHECK_CHAIN_CREATED_1", text="new")], world=w)
+    assert "CHECK_CHAIN_CREATED_1" not in w.items
+    cap = model.Capability("TEST_SYSTEM")
+    w.capabilities[cap.system] = cap
+    model.check(ev(seat="BUILD", event="capability", system=cap.system, function_rung="implemented"), world=w)
+    assert not cap.history
+    model.check(ev(seat="BUILD", event="capability", system=cap.system, retired=True), world=w)
+    assert w.capabilities[cap.system] is cap
+    target.this_deployment = True
+    model.check(ev(seat="OWNER", event="game", state="DOWN"), world=w)
+    assert target.this_deployment
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

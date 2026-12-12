@@ -3471,6 +3471,30 @@ def _tolerate_unknown_fields(ev, index, world):
     return ev
 
 
+def _check_world(world):
+    """Copy the projection's containers; histories belong only to objects a candidate can change."""
+    w = copy.copy(world)
+    for key, value in vars(world).items():
+        if isinstance(value, (dict, list, set)):
+            setattr(w, key, copy.copy(value))
+    return w
+
+
+def _check_apply(ev, index, world):
+    iid = ev.get("id")
+    if iid in world.items:
+        world.items[iid] = copy.deepcopy(world.items[iid])
+    if ev["event"] == "game" and ev["state"] == "DOWN":
+        for iid, item in world.items.items():
+            if item.this_deployment:
+                world.items[iid] = copy.deepcopy(item)
+    if ev["event"] == "capability":
+        system = str(ev["system"]).strip()
+        if system in world.capabilities:
+            world.capabilities[system] = copy.deepcopy(world.capabilities[system])
+    _apply(ev, index, world, True)
+
+
 def check(ev, world=None, path=None):
     """Would this event be accepted? Raises the naming refusal if not.
 
@@ -3494,7 +3518,7 @@ def check(ev, world=None, path=None):
     # `_check_stamp`) and callers hand this function unstamped dicts.
     stamped = dict(ev, ts=ev.get("ts") or now())
     validate(stamped)
-    _apply(stamped, 0, copy.deepcopy(world), True)
+    _check_apply(stamped, 0, _check_world(world))
     return True
 
 
@@ -3505,11 +3529,11 @@ def check_chain(evs, world=None, path=None):
     if world is None:
         world = replay(path=path)
     del OVERRIDE_NOTICES[:]
-    w = copy.deepcopy(world)
+    w = _check_world(world)
     for i, ev in enumerate(evs):
         stamped = dict(ev, ts=ev.get("ts") or now())
         validate(stamped)
-        _apply(stamped, i, w, True)
+        _check_apply(stamped, i, w)
     del OVERRIDE_NOTICES[:]             # a dry chain stamps no notice on the writes that follow it
     return True
 
