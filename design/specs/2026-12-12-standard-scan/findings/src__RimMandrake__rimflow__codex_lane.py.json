@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/rimflow/codex_lane.py",
+ "at": "2026-12-11T23:59:36-0800",
+ "bytes": 181360,
+ "page": "design/specs/2026-11-27-codex-lane/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_codex_lane.py",
+ "left_out": [],
+ "seconds": 427.5,
+ "state": "SCANNED",
+ "lines_read": 3313,
+ "findings": [
+  {
+   "id": "whole-void-bypasses-retry-and-max-voids",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "PROMISES: \"one try per ticket\" (\"a try that a system failure ended ... is voided and does not count\"), \"two failed launches return the ticket to claude\" (\"stopped at max_voids_per_item\"), and LIFE CYCLES (\"sent -> void: ... or the gate refused. The next tick may send it again (void_seen)\")",
+   "lines": "550-578, 612-634, 786-796, 825-832, 2206-2210, 2897-2900",
+   "why": "In plan() line 612, any non-remote-refused void result on a whole job (whole_first Codex build, gemini, or gemini-review) is converted to whole_returned and continues before the max_voids check (line 616) and without adding the item to out['take']; on a leave-line gate refusal (work() lines 2897-2900 returning state='void', refused=True) a whole_first Codex build permanently becomes whole_returned and burns its one try at line 825, while a Gemini job ending state='void' (e.g. make_clone failure at line 2945 or Gemini error) skips max_voids and immediately satisfies gemini_fit()/gemini_order_fit()/gemini_list_fit() with gemini_failed==0 to re-send on the same tick and every subsequent tick forever, wasting repeated clones and model launches; restrict line 612's void-to-whole_returned transition to units that started and died with no result.json (sent_alive is False without remote_refused) so refused results move to void_seen with 0 strikes and non-refused void results reach the max_voids stopped gate; COULD NOT LOOK: frequency of whole/gemini void endings and wasted tokens/seconds; static review has no run logs; measure void counts and tokens in dispatcher state and route journal.",
+   "fix": null
+  },
+  {
+   "id": "unknown-claim-overwritten-by-send",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "PROMISES: \"a hand send obeys stops orders and claims\" (\"a stopped, parked or leased item, a different provider order, or a duplicate live lane record starts no unit\")",
+   "lines": "465, 1554, 1849, 2458",
+   "why": "While claim_refusal() (line 465) and plan() (lines 539-543) treat state=='unknown' as an active held claim so silence never starts a second run, send() (line 2458) only refuses states ('queued', 'sent', 'built', 'landing') and step()'s exception handler (line 1849) only protects ('queued', 'sent'); for a routed item whose state became 'unknown' at reconcile_routed() line 1554, calling send(iid, ...) overwrites recs[iid] and launches a second concurrent run on the same ticket; share one held-states tuple that includes 'unknown' across claim_refusal(), send() line 2458, and step() line 1849 and add an 'unknown' state case to t_a_hand_send_obeys_stops_orders_and_claims; COULD NOT LOOK: how often send() has been invoked on an unknown item; static review has no runtime logs; check dispatcher state history.",
+   "fix": null
+  },
+  {
+   "id": "end-check-reads-stale-ledger-before-sync",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "end_check() docstring (lines 1615-1618: \"read now, in the dispatch clone after the clone is level with origin/main, or None when it was not read (the item is closed or has no check)\")",
+   "lines": "1615-1632",
+   "why": "end_check() calls hand_facts(iid, now) at line 1623 before level_dispatch_clone(LD.REPO, fx) syncs the dispatch clone at line 1626, and hand_facts() also runs full mod, bundle, detached-helper, and load reads only to extract it.get('effect'); when a whole job ends and work-end runs before a tick syncs LD.REPO, a check-first or list-first job that attached a check on origin/main reads effect=None from the stale clone and returns None without verifying the check, while a job that closed its ticket on origin/main reads open from the stale clone, syncs, and runs the check unnecessarily on a closed ticket instead of returning None; call level_dispatch_clone(LD.REPO, fx) first and then read only SC.read_items().get(iid) to check open state and effect before run_check(); COULD NOT LOOK: how often work-end runs against an unsynced clone and seconds spent in hand_facts/run_check; static review cannot run work-end or inspect logs; measure end_check invocations in work-end journal logs.",
+   "fix": null
+  },
+  {
+   "id": "unknown-alarm-key-mismatch",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "PROMISES: \"a work desktop send whose folder never reached origin is sent again\" and reconcile_routed() contract (lines 1518-1519: \"becomes unknown, keeps its claim, and rings ONE alarm\")",
+   "lines": "964-965, 1503, 1541-1546, 1557-1559, 1574-1576",
+   "why": "reconcile_routed() opens an unknown-run alarm via C.mark_run_unknown(unit, ...) using unit = rec.get('unit') or rec.get('attempt') or iid (lines 1557-1559), but clears it only when rec.get('unit') is truthy and passes rec['unit'] (lines 1544-1546 and 1574-1576); when a remote job goes unknown before any unit name is recorded (marked under rec['attempt']) and either later receives a real unit name via sync_host_results() line 965 (clearing under the wrong key) or ends with no unit such as a Work Desktop no_folder refusal after 30 min (skipping clear_run_unknown entirely), the unknown-run alarm never clears; store the marked key in rec['unknown_unit'] = unit at line 1557 and clear using rec.pop('unknown_unit', None) or rec.get('unit') or rec.get('attempt') or iid at lines 1544-1546, 1574-1576, and 1503; COULD NOT LOOK: whether control.clear_run_unknown also matches alarms by item ID; control.py is not attached; inspect control.clear_run_unknown.",
+   "fix": null
+  },
+  {
+   "id": "host-start-diverges-from-archmagi-admission",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "codex_lane.py host-start (invoked by codex_host.start on remote hosts) vs list_dispatch.py tick -> step() -> mod_facts() / dispatch_queued() on Archmagi",
+   "lines": "1432, 1461-1462, 1828-1830, 2354-2366, 3207-3217",
+   "why": "Archmagi admits direct routed jobs via mod_facts(iid, now, build_mod) (which ignores family:list_dispatch for build_mod Stage 3 builds) and passes model and build_mod to whole_jobs.refusal() and place() (lines 1432, 1461-1462, 1828-1830), whereas remote host_start() (lines 3207-3216) calls hand_facts(iid, now) directly and omits model and build_mod from refusal() and place(); for a direct build_mod job sent to SteveDesktop while family:list_dispatch is off, Archmagi dispatches it and host_start() refuses it with OFF (family:list_dispatch), bouncing the job back to queued; make host_start() call mod_facts(iid, now, packet.get('build_mod')) and pass model=packet.get('model'), host=local_host() to refusal() and model=packet.get('model'), build_mod=packet.get('build_mod') to place(); COULD NOT LOOK: additional model/build_mod checks inside whole_jobs.refusal and whole_jobs.place; whole_jobs.py is not attached; inspect whole_jobs.py.",
+   "fix": null
+  },
+  {
+   "id": "routed-codex-units-uncounted-in-max-live",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "PROMISES: \"one try per ticket\" (\"at most max_live Codex units live at once, and a ticket past them waits for a Codex slot\") and LIMITS: \"max_live (6): Codex build units live at once\"",
+   "lines": "529, 544-547, 604-605, 850-855",
+   "why": "In plan() lines 544-547, sent records carrying r.get('request') (routed whole jobs) continue before live[k] is incremented at line 605, unlike gemini_slots_held() (line 2092) which counts routed Gemini jobs; when router.binds is off and max_live (6) routed Codex build units are already running locally on Archmagi (state=='sent', host is None, request.provider=='codex'), plan() reads live['build']==0 and can launch up to max_live additional Codex build units on Archmagi (12 concurrent builds > 6), breaching the scratch-clone pool cap; increment live[r.get('kind') or 'build'] inside lines 544-547 for local routed Codex jobs (request.provider=='codex' and not r.get('host')); COULD NOT LOOK: how often routed Codex jobs run while router.binds is off; list_dispatch.json and live state are not attached; check router.binds and live state.json.",
+   "fix": null
+  },
+  {
+   "id": "per-queued-item-full-scans",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> mod_facts() / hand_facts() / dispatch_queued() / retire_closed_unpicked()",
+   "lines": "1412-1473, 1475-1496, 1822-1832, 2354-2401",
+   "why": "On every applied 10-min tick with Q queued routed items in cst['items'], step() lines 1822-1832 runs mod_facts()->hand_facts() per queued item (lines 2362-2400: 1x full ledger replay via SC.read_items(), mod scans, WB.all_bundles() with DH.read_record() per bundle, DH.item_held(), and load_now(), or 2x for build_mod items when family:list_dispatch is off), dispatch_queued() re-runs fleet_runs() (line 1434), read_advice() (line 1438, duplicating step() line 1807) or GL.read_augur_pools() (line 1444, duplicated again by gemini_room() line 1910), and C.route_marks() (line 1452) per queued item, and retire_closed_unpicked() replays SC.read_items() per no_receipt item (line 1495), inflating tick wall time, CPU, and disk reads linearly with Q while holding tick.lock; hoist one shared read of ledger items, mods, bundles, fleet_runs, route_marks, share_r, and augur pools before the step() loop and re-evaluate only LD._off(..., families=('detached',)) for build_mod items instead of calling hand_facts() twice; COULD NOT LOOK: typical queue depth Q, wall/CPU seconds, memory bytes, and daily read totals; static review cannot run tick_reads.py; measure with python3 src/RimMandrake/rimflow/tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "triple-read-desktop-claims",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> codex_lane.gemini_room()",
+   "lines": "1935, 1946, 1950, 1959-2074",
+   "why": "On every 10-min tick when Gemini-first is enabled, gemini_room() calls desktop_takes() (line 1935), desktop_landed() (line 1946), and desktop_handed_back() (line 1950), opening and json.loads()-parsing the entire append-only infrastructure/state/gemini_worker/claims.jsonl file 3 separate times in one function (lines 1975-1998, 2057-2072, 2024-2034) with no shared pass; replace the three independent scans with one stat-keyed helper that parses DESKTOP_CLAIMS once per tick and returns takes, landed, and handed_back together, cutting whole-file disk reads and JSON parses from 3 to 1 per tick; COULD NOT LOOK: line count, file bytes, CPU/wall seconds, and daily growth of claims.jsonl; static review cannot inspect the live file; measure stat/wc -l on infrastructure/state/gemini_worker/claims.jsonl and /usr/bin/time -v on gemini_room.",
+   "fix": null
+  },
+  {
+   "id": "patch-check-fetches-and-rebuilds-index-per-patch",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> codex_lane.execute() -> patch_check()",
+   "lines": "1079-1096, 1370-1376",
+   "why": "In execute() lines 1370-1376, for each of K built non-review patches ready to land in one tick (up to max_live=6), patch_check() (lines 1085-1094) runs git fetch --quiet origin main and git read-tree origin/main into a new temporary index (3*K git subprocesses and K network fetches per tick), even though git apply --check --cached does not modify the temporary index; fetch origin/main and build one temporary index once before the out['land'] loop and run only git apply --check --cached per patch (reducing 3*K subprocesses to 2 + K and K fetches to 1); COULD NOT LOOK: distribution of K per tick and wall/CPU seconds of git fetch and read-tree; static review cannot run git or read tick history; measure with /usr/bin/time -v and tick logs.",
+   "fix": null
+  },
+  {
+   "id": "gemini-claude-model-page-contradiction",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "Gemini fresh reads: \"a gemini hand send keeps its pinned model.\" (\"A Claude model is refused.\")",
+   "lines": "2424-2437, 2553-2559",
+   "why": "boundary.md line 238 states 'A Claude model is refused.', but codex_lane.py send() (lines 2425-2428) and queue_routed() (line 2554) explicitly accept any Claude model where GL.is_claude_model(model) and GL.usable_model(model) are True (with refusal messages at lines 2427 and 2436 stating 'agy work requires a gemini- or claude- model listed by agy models'), while t_a_gemini_hand_send_keeps_its_pinned_model (selftest line 1115) only passes 'claude-opus' which fails usable_model(), and lines 2435-2437 form an unreachable elif branch that calls GL.usable_model(model) a second time after line 2431 already returned; either update boundary.md line 238 and the test to reflect that agy-listed Claude models are allowed (and delete unreachable lines 2435-2437) or remove the Claude-model allowance at lines 2425-2428 and 2554; COULD NOT LOOK: which Claude model IDs gemini_lane.usable_model() currently accepts; gemini_lane.py is not attached; inspect gemini_lane.usable_model and git log for line 2425.",
+   "fix": null
+  },
+  {
+   "id": "review-missing-receipt-untested",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "PROMISES: \"review goes by code review brief\" (\"an answer with no receipt id launches no judge\")",
+   "lines": "3129-3132",
+   "why": "t_review_goes_by_code_review_brief (selftest_codex_lane.py lines 531-555) only invokes CL.review() with a consult output containing '[consult] receipt job 20261201-codex-77' and never tests a receipt-less answer (lines 650-658 only test CL.work()), so deleting lines 3129-3131 in CL.review() would launch a Sonnet judge with '--gpt-job None' while every test in selftest_codex_lane.py stays green; add a case to t_review_goes_by_code_review_brief where consult writes findings.jsonl without a receipt line and assert state=='failed' and no judge launch; COULD NOT LOOK: whether another selftest outside selftest_codex_lane.py tests CL.review() without a receipt; single-file static review cannot search the repo; grep for codex_lane.review across tests.",
+   "fix": null
+  },
+  {
+   "id": "journal-end-passes-dict-or-list-as-climb-step",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "codex_lane.py route_journal end recording (lines 585, 599, 1307-1321, 1348)",
+   "lines": "585, 599, 1348",
+   "why": "plan() stores the raw dict r.get('climb') (line 1730) or list r.get('routes_tried') (line 1729) in out['journal_ends'][i]['climb'] (lines 585 and 599) and execute() line 1348 passes climb_step=je.get('climb') or 0 directly to RJ.safe_record_end(), whereas RJ.safe_record_start() at lines 1307-1309 and 1321 extracts an int (climb['step'] or len(routes_tried)); for any climbed job ending via journal_ends (remote host result or dead unit with no result), safe_record_end receives a dict or list instead of an int, either failing and silently dropping the end record at line 1351 or storing a malformed climb_step; extract the integer step with the same helper used at lines 1307-1309 before calling RJ.safe_record_end(); COULD NOT LOOK: whether route_journal.safe_record_end raises or coerces dict/list inputs; route_journal.py is not attached; inspect route_journal.safe_record_end.",
+   "fix": null
+  },
+  {
+   "id": "review-files-rescans-all-pages-per-file",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "list_dispatch.py tick -> codex_lane.py work (review ticket) and codex_lane.py review -> review_files() -> page_of()",
+   "lines": "3044-3055, 3069-3092",
+   "why": "In review_files(rels) lines 3080-3083, for each of K non-page code files in rels, page_of(rel) (lines 3044-3055) globs and reads every design/specs/*/boundary.md file in the repository, performing K * P boundary-page file reads and CRS.code_files() parses instead of P; build a reverse map from code file to boundary pages in one pass over design/specs/*/boundary.md before looping over rels; COULD NOT LOOK: current boundary-page count P, multi-file review frequency, and CPU/wall seconds; static review cannot list design/specs or time review_files; measure count of design/specs/*/boundary.md and /usr/bin/time -v on review_files.",
+   "fix": null
+  },
+  {
+   "id": "boundary-page-wrong-state-path",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "LIFE CYCLES (boundary.md line 168: \"One record per ticket in <list_dispatch state dir>/codex_lane/state.json:\") and ACCEPTS (boundary.md line 42: \"codex_lane.py work <ID>\")",
+   "lines": "449, 1759, 1821, 2411, 2585, 3256-3257",
+   "why": "boundary.md line 168 states that lane records live in '<list_dispatch state dir>/codex_lane/state.json' and line 42 states the CLI invocation is 'codex_lane.py work <ID>', whereas codex_lane.py stores lane state in '<list_dispatch state dir>/state.json' under the 'codex_lane' key (lines 449, 1759, 1821, 2411, 2585; codex_lane/ holds only jobs/, reviews/, and host-jobs/) and main() requires 'codex_lane.py work --job DIR' (lines 3256-3257); update boundary.md lines 42 and 168 to match the actual state file path and CLI interface; COULD NOT LOOK: whether any external document relies on the stale path; static review cannot search the repository.",
+   "fix": null
+  },
+  {
+   "id": "gemini-tries-lookup-inside-loops",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "list_dispatch.py tick (10-min timer) -> codex_lane.step() -> plan() and after_gemini()",
+   "lines": "492-493, 813, 2184, 2210, 2280, 2292-2299",
+   "why": "plan() calls _gemini_tries() (CS.setting('ticket_lane.gemini_tries')) inside its per-item loop at line 813 and in gemini_order_fit()/gemini_fit()/gemini_list_fit() (lines 2184, 2210, 2280), and after_gemini() (line 2298) evaluates CS.setting('ticket_lane.gemini_tries') for every historical record in cst['items'] before checking 'iid in items' or non-zero gemini_failed; hoist tries = _gemini_tries() once per plan() and after_gemini() call and filter by rec.get('gemini_failed') and iid in items first; COULD NOT LOOK: whether control_settings.setting() caches in-process or queries SQLite per call and resulting CPU/wall seconds; control_settings.py is not attached; inspect control_settings.py and measure with /usr/bin/time -v.",
+   "fix": null
+  }
+ ]
+}

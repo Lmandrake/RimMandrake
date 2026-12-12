@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/rimflow/gemini_worker.py",
+ "at": "2026-12-12T00:13:26-0800",
+ "bytes": 293332,
+ "page": "design/specs/2026-12-01-work-desktop-gemini-worker/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_gemini_worker.py",
+ "left_out": [],
+ "seconds": 466.2,
+ "state": "SCANNED",
+ "lines_read": 5981,
+ "findings": [
+  {
+   "id": "run-loop-busy-spin-on-model-unreadable",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "LaunchAgent -> main() -> run_loop() perpetual loop when resolve_model() fails with action='model_unreadable'",
+   "lines": "3895, 4236-4247, 4538",
+   "why": "Both run_one_pass (line 3895) and run_slots_pass (line 4538) return action 'model_unreadable' when resolve_model() raises ValueError, yet run_loop's sleep-triggering action tuple (lines 4236-4239) omits 'model_unreadable' so the loop spins with zero wait and hammers agy models, ./sync, DOOR hear, DOOR snapshot, git control reads, and git show HEAD:STATUS.md continuously (affecting CPU, network, SSH door, and disk I/O); smallest fix is to add 'model_unreadable' to the sleep tuple at lines 4236-4239; COULD NOT LOOK: loop iterations per minute and CPU/network seconds during a model_unreadable outage; static review cannot execute the loop; measure loop iteration rate with a missing role_models.gemini_lane.model fixture",
+   "fix": null
+  },
+  {
+   "id": "slots-drop-reviewer-log-on-leave-breaking-stall-guard",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "two_stalled_sessions_hand_back_the_ticket: 'A ticket left by two consecutive sessions with no landed commit and no new entry in outside_reviewer_log.md is handed back automatically.'",
+   "lines": "2581-2592, 5588-5621, 5662-5676, 5703-5750",
+   "why": "In run_slots_pass (the only pass runner main() invokes for once/run), when a ticket session writes to slot_repo's outside_reviewer_log.md and leaves, times out, stops, or gets an unmeasured fresh read (lines 5588-5621, 5662-5676, 5703-5750), slot_worker records log_lines_delta > 0 from slot_repo (resetting stalled_streak to 0) while publishing only [CLAIMS_REL, STATUS_REL] from coordinator repo and never copying or publishing the new log lines, after which repair_slot_form (lines 2581-2592) wipes slot_repo's dirty log before the next job (untested because selftest_gemini_worker.py:437-462 only exercises run_one_pass), allowing a stuck ticket to lose its log notes and burn unbounded model sessions without tripping the stall guard; smallest fix is to append the new log tail from slot_repo to coordinator repo and include LOG_REL in the published paths whenever log_delta > 0; COULD NOT LOOK: wasted model sessions and tokens; static review cannot inspect live runs; count left claims with log_lines_delta > 0 missing from main's outside_reviewer_log.md",
+   "fix": null
+  },
+  {
+   "id": "stale-pass-start-events-reopens-handed-back-or-stopped-tickets",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "marked_ticket_selector_picks_only_eligible_gemini_offline_work: 'Selecting over ledger events returns only open tickets ... that were not already handed back for their current ledger revision.'",
+   "lines": "4563, 4796, 4946, 5593, 5637, 5690",
+   "why": "run_slots_pass captures events once at pass start (line 4563) and never passes acquire_next_work's freshly synced cur_events (line 4796) out to slot_worker (line 4946), so when a ticket updated or filed after pass start is claimed later in the pass and then stopped or handed back (lines 5593, 5637, 5690), latest_ticket_event_ts(events, it.id) records the stale pre-update timestamp (or None) as ticket_event_ts, causing the next acquire_next_work pass to see ev_ts > last_hand_back_ts/last_stopped_ts and immediately re-claim and launch another agy session on the same ticket revision; smallest fix is to compute ticket_event_ts from cur_events inside acquire_next_work and return it to slot_worker; COULD NOT LOOK: extra model tokens and sessions triggered; static review cannot inspect live claims; scan claims.jsonl for repeated handed_back/stopped records with stale ticket_event_ts",
+   "fix": null
+  },
+  {
+   "id": "kept-quiet-scan-fixes-never-retry-and-polish-fail-poisons-clean",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "publish_failure_keeps_finished_fix_and_retries_without_another_session: 'A subsequent pass tries the kept patch on synced main before starting new work.'",
+   "lines": "3710-3723, 4569-4598, 5125-5154, 5212-5226",
+   "why": "A quiet-scan code fix whose publish fails saves a kept journal with ticket 'quiet_scan:<rel>' (lines 5212-5226), yet run_slots_pass resolves world.items.get('quiet_scan:...') to None (line 4584) and retry_kept_fix returns None immediately at line 3720 without retrying or unlinking pending.json, while a CLEAN quiet scan whose polish_changed publish fails (lines 5125-5134) leaves behind a publish_failed pending.json and still records landed so the next pass appends a spurious publish_failed record after landed and pins the clean file in Waiting for Conductor; smallest fix is to support quiet_scan: keys in retry_kept_fix and avoid creating (or clean up) a kept journal for reverted polish_changed writes; COULD NOT LOOK: count of orphaned quiet_scan pending.json files on Work Desktop; static review cannot inspect live state_dir; inspect <state_dir>/kept/*/pending.json",
+   "fix": null
+  },
+  {
+   "id": "whole-job-refusal-diverges-from-marked-ticket-refusal",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "LaunchAgent -> run_loop() -> run_slots_pass() and select() calling refusal_reason() vs whole_job_refusal_reason()",
+   "lines": "1902-1964, 2596-2652",
+   "why": "refusal_reason (lines 1902-1964) and whole_job_refusal_reason (lines 2596-2652) independently decide whether a ticket is permitted on Work Desktop and diverge on concrete inputs: an item with home 'fix:Stillsand' (or spanning multiple non-advancing mods) when advancing_mods=['FlowWorks'] is refused by refusal_reason via list_dispatch.work_mods (lines 1943-1953) but admitted by whole_job_refusal_reason, a held mod named only in item.home while listed in advancing_mods is refused at line 1935 but admitted by whole_job_refusal_reason, and a read-only hands_off.txt path cited in ticket prose is allowed by refusal_reason (line 1958) but voided by whole_job_refusal_reason (lines 2648-2651); smallest fix is to make whole_job_refusal_reason delegate to refusal_reason (or one shared scope/mod/hold helper); COULD NOT LOOK: count of mis-admitted or falsely voided whole jobs; static review cannot inspect live ledger and claims; replay claims.jsonl against ledger items",
+   "fix": null
+  },
+  {
+   "id": "quiet-scan-fixed-records-pre-fix-sha-and-overflags-fault",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "quiet_scan_files_from_door_are_read_and_marked_clean_when_idle: '...runs one blind fresh read beside any code fix, and records clean/flag marks via code_review_status.py (or records noted with file_sha256 without marking clean).'",
+   "lines": "5228-5242",
+   "why": "In the quiet-scan FIXED branch (line 5229), q_after_sha hashes os.path.join(repo, q_rel) in the unsynced coordinator checkout before publish_bookkeeping calls syn() (line 5256), recording the stale pre-fix SHA-256 in claims.jsonl instead of the landed post-fix bytes, and when fr_out['verdict'] == 'FAULT' line 5233 passes all review_targets to record_fresh_read_status instead of fr_out['fixed_code_files'], flagging code files the fresh reader did not edit; smallest fix is to compute q_after_sha inside _mark_q_fixed after syn() (or from slot_repo) and pass fr_out.get('fixed_code_files') or review_targets on FAULT",
+   "fix": null
+  },
+  {
+   "id": "boundary-and-test-wrong-for-resolve-model-default",
+   "class": "problem",
+   "reason": "page-or-test-wrong",
+   "criterion": "3.1",
+   "page_entry": "loop_runs_fresh_agy_session_with_storage_outside_repo_and_default_model: 'Each ticket runs in one fresh agy session (never --continue) using gemini_lane.DEFAULT_MODEL by default...'",
+   "lines": "2960-2982, 3893, 4536",
+   "why": "boundary.md (lines 19, 58) promises a default of gemini_lane.DEFAULT_MODEL, whereas resolve_model() (lines 2960-2982) never falls back to a constant and instead reads role_models.model('gemini-lane') or git snapshot.json and raises ValueError when absent (and lines 3893 and 4536 call resolve_model() without repo=repo so --repo checkouts read CC.REPO), while selftest_gemini_worker.py:559 asserts GW.resolve_model(env={}) == GL.DEFAULT_MODEL against unisolated live store/repo settings so it turns red whenever ./pipe model gemini-lane changes; smallest fix is to update boundary.md to match role_models/git-copy resolution, pass repo=repo at lines 3893 and 4536, and isolate role_models/control_copy in selftest_gemini_worker.py:559",
+   "fix": null
+  },
+  {
+   "id": "clock-refresh-test-does-not-detect-missing-refresh",
+   "class": "problem",
+   "reason": "promise-untested",
+   "criterion": "3.1",
+   "page_entry": "control_read_uses_refreshed_clock_after_model_and_door_calls: 'Both run_one_pass and run_slots_pass refresh now = now_fn() right before read_control_state (after resolve_model and read_pass_door_messages), and door_fetch_snapshot reads time.time() after _run_door([\"snapshot\"]) returns when now is None...'",
+   "lines": "964-989, 3864-3895, 4507-4538",
+   "why": "Both run_one_pass (lines 3864-3895) and run_slots_pass (lines 4507-4538) call resolve_model() after read_control_state() rather than before it (contrary to boundary.md:129), so t_control_read_uses_refreshed_clock_after_model_and_door_calls (selftest_gemini_worker.py:2370-2442) only advances clock[0] inside resolve_model() after read_control_state() has already returned and would stay green even if now = now_fn() at lines 3865 and 4508 were deleted, and read_control_state (lines 964, 987) still passes a pre-call non-None now_ts into door_fetch_snapshot so a 61-70s DOOR snapshot call fails as 'in the future'; smallest fix is to align boundary.md with call order, advance clock[0] during DOOR hear and snapshot in the test, and sample now after _run_door(['snapshot']) returns inside read_control_state",
+   "fix": null
+  },
+  {
+   "id": "claims-jsonl-unbounded-append-and-whole-reads",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (every 5-minute idle pass and multiple times per slot claim/end)",
+   "lines": "1531-1548, 1551-1645, 1655-1700, 3629-3630, 4607, 4622, 4797, 4911, 4930, 4937",
+   "why": "gemini_worker.py appends records to infrastructure/state/gemini_worker/claims.jsonl on every take, end, hand-back, yield, and orphan release (lines 1655-1700, 3603) with no trimming, compaction, or index, yet read_claims (lines 1531-1548) loads the entire file string plus splitlines list plus parsed dict list into memory simultaneously and replays every historical line at least twice on every idle pass (lines 4607 and 4622 back-to-back with zero writes when orphans is empty) and 5+ times per active slot job (plus git show HEAD:claims.jsonl in publish_kept_record at lines 3629-3630), affecting disk scan, CPU, and memory; smallest fix is to stream read_claims once per snapshot and share cstate, and add periodic compaction or an indexed active/recent state snapshot for closed claims; COULD NOT LOOK: current byte size, line count, memory peak, and daily growth of claims.jsonl; static review cannot inspect live repository files; measure wc -lc and daily appended bytes on infrastructure/state/gemini_worker/claims.jsonl",
+   "fix": null
+  },
+  {
+   "id": "redundant-pass-start-and-per-slot-sync-door-and-replay-amplification",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (every non-idle pass, including every 1-item and quiet-scan pass with DEFAULT_SLOTS=4)",
+   "lines": "4461-4690, 4777-4953",
+   "why": "On every non-idle pass, run_slots_pass runs a full pass-start discovery (./sync, DOOR snapshot, ev_reader, selectors, and DOOR quiet-files for quiet scan at lines 4461-4690) and then immediately spawns all slot_count (default 4) threads that each serialize through publish_lock in acquire_next_work (lines 4777-4953) repeating ./sync, DOOR snapshot (7s measured ping at line 259), ev_reader, and full selection\u2014causing 5 ./sync fetches, 5 DOOR snapshot SSH calls, 5 full ledger reads, and 2 DOOR quiet-files SSH calls for a single queued item or single quiet-scan file (which is capped at 1 slot at line 4880), wasting waiting time, network, SSH, CPU, and disk; smallest fix is to seed the initial claim(s) from the pass-start snapshot (re-syncing only after a claim push conflict or a completed job) and spawn at most min(slot_count, initial_candidates) threads (1 for quiet scan); COULD NOT LOOK: wall seconds and daily totals spent in duplicate ./sync and DOOR SSH calls; static review cannot execute network or SSH commands; time run_slots_pass on a 1-item and quiet-scan pass",
+   "fix": null
+  },
+  {
+   "id": "write-status-rereads-and-replays-whole-ledger-per-call",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (every write_status() call on claims, yields, hand-backs, slot ends, warnings, and stops)",
+   "lines": "1594, 2849-2864, 2871, 2938-2947",
+   "why": "write_status (lines 2938-2947) replays claims_records twice (lines 2941 and 2871) and whenever cstate['publish_failed'] is non-empty calls closed_tickets(repo, failed) (lines 2849-2864) which performs a full disk read and full replay_events of the entire ledger, and because replay_claims only clears publish_failed on outcome=='landed' (line 1594), any historical publish_failed ticket closed on Archmagi forces a full ledger read and replay on every single write_status() call even when the caller already holds the current ledger replay (affecting disk I/O, CPU, and memory); smallest fix is to accept optional precomputed world/closed and cstate in write_status and render_status and pass them from run_slots_pass and run_one_pass; COULD NOT LOOK: ledger bytes, event count, and CPU/wall seconds per write_status; static review cannot read the ledger or run code; measure tick_reads and timing of write_status with a closed publish_failed record",
+   "fix": null
+  },
+  {
+   "id": "quadratic-ledger-scan-in-ticket-selectors",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (every 5-minute pass start and every acquire_next_work() slot iteration)",
+   "lines": "356-370, 2017-2034, 2200-2216, 3963, 4641",
+   "why": "latest_ticket_event_ts(events, ticket_id) (lines 356-370) linearly scans all E ledger events and is called inside the per-ticket loop of select_marked_tickets (lines 2019, 2025, 2031) and select_unmarked_checked_tickets (lines 2201, 2207, 2213) for every open ticket with a prior stop, hand-back, or landed claim (plus per hand-back at lines 3963 and 4641), yielding O(T * E) event scans and ISO parses per selector call instead of a single O(E) pre-pass map like _ticket_filed_ts (lines 2053-2065); smallest fix is to build one {ticket_id: latest_ts} dict in a single O(E) pass over events and look up by it.id in O(1); COULD NOT LOOK: current E, T, and CPU seconds per pass; static review cannot inspect the ledger or run code; measure len(events), count of open prior-ended tickets, and cProfile on select_marked_tickets and select_unmarked_checked_tickets",
+   "fix": null
+  },
+  {
+   "id": "per-job-git-show-subprocesses-in-select-whole-jobs",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (pass start, once per kept whole-job journal, and every acquire_next_work() iteration)",
+   "lines": "2662-2712, 4575, 4631, 4831",
+   "why": "select_whole_jobs spawns 1 git ls-tree subprocess (line 2662) plus 2 separate git show subprocesses per pending job folder (lines 2707 and 2711) inside its directory loop, and run_slots_pass invokes select_whole_jobs over all pending job folders once per kept whole-job journal (line 4575) as well as at pass start (line 4631) and on every slot acquire (line 4831), costing 1 + 2*J git process starts per scan (affecting wall waiting time and CPU); smallest fix is to read all needed HEAD blobs in one git cat-file --batch call and inspect only job_name when retrying a kept whole job; COULD NOT LOOK: typical pending job count J and milliseconds per git show on Work Desktop; static review cannot run git; measure pending job count and /usr/bin/time on select_whole_jobs",
+   "fix": null
+  },
+  {
+   "id": "repeated-same-snapshot-ledger-replays-and-mod-work-parses",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (every 5-minute pass start and every acquire_next_work() iteration)",
+   "lines": "1827, 1947, 1977, 2146, 2223-2238, 2665, 4568, 4626-4689, 4826-4885",
+   "why": "Within a single unchanged snapshot in both run_slots_pass pass start (lines 4568, 4626-4689) and acquire_next_work (lines 4826-4885), the worker runs replay_events(events) 2-3 times on the identical events list (lines 1977, 2146, 2665), runs replay_claims(claims) 3-5 times on the identical claims list (lines 4826, 4831, 4834, 4854, 4885), calls mod_work.of 2 times per marked ticket (lines 1827, 1947) and 3 times per unmarked ticket (lines 2223, 1827, 1947), and reads item prose from disk twice per eligible ticket (inside select_* and again at lines 4864 and 4877), wasting CPU, memory, and disk reads; smallest fix is to compute world, cstate, prose, and mod_work.of once per snapshot and pass them into the selectors and refusal_reason; COULD NOT LOOK: CPU seconds and memory allocations saved per pass; static review cannot run code; profile run_slots_pass selection with cProfile and tracemalloc on the live ledger",
+   "fix": null
+  },
+  {
+   "id": "count-log-lines-reads-entire-log-twice-per-session",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.8",
+   "page_entry": "LaunchAgent -> main() -> run_loop() -> run_slots_pass() (before and after every slot agy session)",
+   "lines": "2812-2826, 5030, 5051, 5071, 5211, 5325, 5503, 5565, 5586, 5607, 5662, 5703",
+   "why": "infrastructure/agents/outside_reviewer_log.md is append-only (lines 2812-2818) and never trimmed as required history, yet count_log_lines (lines 2821-2826) scans the entire file from line 1 twice per session (log_before and log_after across lines 5030-5703) solely to test whether the session appended non-blank lines, causing per-session disk and CPU work to grow linearly with total archive size; smallest fix is to record os.path.getsize before the session and read only the newly appended bytes from that offset afterward; COULD NOT LOOK: current byte size, line count, and daily growth of outside_reviewer_log.md; static review cannot inspect live repository files; measure wc -lc on infrastructure/agents/outside_reviewer_log.md",
+   "fix": null
+  }
+ ]
+}

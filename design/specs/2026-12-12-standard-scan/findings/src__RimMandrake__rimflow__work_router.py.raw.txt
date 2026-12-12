@@ -1,0 +1,147 @@
+{"file": "src/RimMandrake/rimflow/work_router.py", "lines_read": 2769, "findings": [
+  {
+    "id": "collect-unscoped-reads",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "list_dispatch tick (work_router.py plan, line 2169) and every Step-3 launch (route_start, line 1819), plus work_router.py check-loads and agreement (lines 2723-2764)",
+    "lines": "1879, 2183-2289, 2723-2764",
+    "why": "collect() at src/RimMandrake/rimflow/work_router.py:2183-2289 unconditionally executes page-only sources (AP.burn_mode, two-day allowance() periods for every account, outside_tickets, offer_rows with per-ticket prose reads, detached_records with per-active-unit readings and RL.tokens_v2, codex_runs, gemini_runs, and fleet_runs) on every route_start(snapshot=None) call (line 1879, which already holds its single offer and discards offers, errors, burn_mode, periods, whole_jobs, codex_runs, gemini_runs, and non-judge runs), every work_router.py plan tick (lines 2723, 2762-2763, which discards burn_mode, periods, whole_jobs, codex_runs, gemini_runs, and outside_tickets), and check-loads (lines 2723-2736, which uses only Archmagi and SteveDesktop load and load_line); parameterize collect() or add scoped collectors so each caller reads only the fields it uses; COULD NOT LOOK: wall/CPU seconds, bytes read, and daily invocation counts; static review cannot run code or read timer cadence; measure with /usr/bin/time -v and tick_reads.py across plan and route_start runs",
+    "fix": null
+  },
+  {
+    "id": "climb-gemini-claude-pool-and-bridge",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "agy_claude_whole_job_takes_bridge_on_archmagi_only: A whole job sent through the agy lane with a listed claude- model is admitted for needs=bridge work on Archmagi only, books to the agy claude+gpt pool, and stays refused for bridge work on other hosts, gemini- models, or Codex.",
+    "lines": "1428-1457, 1514-1566",
+    "why": "The climb-pending Gemini branch at src/RimMandrake/rimflow/work_router.py:1428-1457 duplicates _place_on_gemini (lines 1514-1566) and diverges on an agy claude-* pending climb route by checking route marks and booking route['account'] to host['gemini_account'] ('agy') instead of agy_pool ('agy claude+gpt') at lines 1438 and 1451 and rejecting needs='bridge' even on Archmagi at line 1435; route climb-pending Gemini placements through the shared _place_on_gemini logic with agy_claude enabled so one decider enforces pool booking and Archmagi-only bridge admission",
+    "fix": null
+  },
+  {
+    "id": "merge-bundle-drops-mod-and-reservation",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "none (2026-12-01-work-router/boundary.md not attached; concrete wrong result shown in source)",
+    "lines": "834-867, 1034-1093, 1185-1186",
+    "why": "merge_bundle_offer() at src/RimMandrake/rimflow/work_router.py:1034-1093 omits 'mod' from out and copies any member dict 'reservation' into out['reserved'] (lines 1050, 1082-1083) while dropping reserved_job/job_class/role, so a bundled mod offer bypasses _claude_wait_reason()'s fast-disk check (offer.get('mod') and host.get('pool_more_mod') == 0 at line 1185) and routes onto a host with pool_more_mod == 0, while a bundled offer with an explicit dict reservation (e.g. {'job': 'custom', 'provider': 'codex'}) or role/job_class/reserved_job fails reservation_for() (lines 839, 851-856) and routes to Claude instead of its reserved provider; preserve 'mod', store dict reservations under out['reservation'], and carry reserved_job/job_class/role in merge_bundle_offer()",
+    "fix": null
+  },
+  {
+    "id": "fresh-reader-blind-split-decider",
+    "class": "problem",
+    "reason": "duplicate-decider",
+    "criterion": "3.3",
+    "page_entry": "list_dispatch tick (work_router.py plan) and page unit (work_router.py page) via collect -> offer_rows -> plan -> group_offers / _route_offer",
+    "lines": "751-753, 781-785, 872, 1108, 1333, 1509, 1848-1852",
+    "why": "offer_rows() at src/RimMandrake/rimflow/work_router.py:751-753 tags visit_fix_reads.py tickets with kind='fresh_reader', fresh_reader=True, blind=True without blind_judge=True (unlike route_start() at lines 1848-1852), while _route_offer() line 1333 includes blind/fresh_reader in is_blind but _is_blind_judge() (lines 781-785), first_choice_model() (line 872), group_offers() (line 1108), and base_unordered_agy (line 1509) do not, causing a visit_fix_reads.py offer with a mod system to be bundled and stripped of blind/fresh_reader by merge_bundle_offer() and even unbundled to route as non-blind for Gemini placement and Claude model choice; check offer.get('blind') or offer.get('fresh_reader') inside _is_blind_judge() (and set blind_judge=True at line 752) so one helper decides blindness everywhere",
+    "fix": null
+  },
+  {
+    "id": "waiting-policy-breaks-judge-load-only-move",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "none (2026-12-01-work-router/boundary.md not attached; concrete wrong result shown in source)",
+    "lines": "1147-1163, 1290-1305, 1670-1679",
+    "why": "When waiting_policy.enabled is True, _route_offer() at src/RimMandrake/rimflow/work_router.py:1294-1303 overwrites load_open=False and load_why with 'COULD NOT LOOK: machine load or machine line' on an unreadable load or with 'disk floor' on disk_open is False, which causes _claude_wait_reason() (lines 1162-1163) to return _load_wait_text(judge_prefer, pref_host) so line 1673 matches and moves a judge_prefer look onto the alternate host for an unreadable load or disk floor rather than only for exceeding the load line; keep unreadable load and disk_open refusals distinct from load-line refusal in _claude_wait_reason() so line 1673 only triggers on a real load-line breach",
+    "fix": null
+  },
+  {
+    "id": "plan-log-unbounded-growth",
+    "class": "problem",
+    "reason": "unbounded-growth",
+    "criterion": "3.8",
+    "page_entry": "page unit (work_router.py page -> record_plan, lines 2627, 2740, 2753) and work_router.py agreement (lines 2594-2622, 2737-2750)",
+    "lines": "2594-2641, 2737-2753",
+    "why": "record_plan() at src/RimMandrake/rimflow/work_router.py:2625-2641 appends one JSON line to RM_ROUTER_PLAN_LOG on every page-unit cycle with no trimming, rotation, or index in work_router.py, while work_router.py agreement (lines 2743-2744, 2594-2622) reads and parses the entire file into memory, sorts every line, and rescans from line 0 for each run (O(|runs| * |log_lines| * |rows|)) only to join today's runs; trim or rotate RM_ROUTER_PLAN_LOG to the needed window and match sorted runs against log lines in one forward pass; COULD NOT LOOK: current byte/line size of RM_ROUTER_PLAN_LOG, daily appended bytes, whether an external unit trims it, and agreement() runtime; static review cannot inspect host files or external systemd units; measure file size, daily line count, and agreement() wall time",
+    "fix": null
+  },
+  {
+    "id": "page-runs-plan-twice",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.6",
+    "page_entry": "page unit (work_router.py page, lines 2627, 2751-2753)",
+    "lines": "2467, 2636, 2751-2753",
+    "why": "Every work_router.py page cycle executes plan(snapshot) twice on the same unchanged snapshot—once in render(snapshot) at src/RimMandrake/rimflow/work_router.py:2467 and again in record_plan(snapshot) at line 2636 (called consecutively at lines 2752-2753)—doubling route evaluation, bundle grouping, and WS.plan work per cycle; compute shadow = plan(snapshot) once in main() and pass it into render(snapshot, shadow=shadow) and record_plan(snapshot, rows=shadow); COULD NOT LOOK: CPU/wall seconds per plan(snapshot) call and daily page-unit runs; static review cannot run code or read timer cadence; measure plan(snapshot) duration on a live snapshot",
+    "fix": null
+  },
+  {
+    "id": "codex-lane-status-read-twice",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "page unit (work_router.py page), list_dispatch tick (work_router.py plan), and Step-3 launches (route_start) via collect()",
+    "lines": "564, 2207, 2209",
+    "why": "collect() reads CL.saved_status() twice in one run with no intervening write—first at src/RimMandrake/rimflow/work_router.py:2207 into state and immediately again inside machines_of() at line 564 (called from line 2209)—doubling Codex lane state reads per collect() and allowing the two reads to observe different snapshots; pass state into machines_of(..., state=state) and fall back to CL.saved_status() only when state is omitted; COULD NOT LOOK: state file bytes, read latency, and daily collect() invocations; static review cannot run code or inspect disk state; measure with tick_reads.py",
+    "fix": null
+  },
+  {
+    "id": "gemini-runs-full-log-read",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "page unit (work_router.py page), list_dispatch tick (work_router.py plan), and Step-3 launches (route_start) via collect()",
+    "lines": "2111-2133, 2237",
+    "why": "On every collect(), gemini_runs(now) at src/RimMandrake/rimflow/work_router.py:2111-2133 reads the entire outside-reviewer log (OR.REPO / OR.LOG) into memory via read_text(), splits all lines and entries, and regex/date-parses every historical entry only to keep entries where finished_today(ended, now) is True, scaling CPU and memory with full log history; read OR.LOG from its tail and stop once entries predate day_start(now) (and skip gemini_runs() for callers that do not display today's runs); COULD NOT LOOK: byte size, entry count, daily growth of OR.LOG, peak memory bytes, and parse seconds; static review cannot read repo files or run code; measure OR.LOG size and gemini_runs() with tracemalloc and /usr/bin/time -v",
+    "fix": null
+  },
+  {
+    "id": "codex-runs-full-jobs-dir-scan",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "page unit (work_router.py page), list_dispatch tick (work_router.py plan), and Step-3 launches (route_start) via collect()",
+    "lines": "2051-2093, 2234",
+    "why": "On every collect(), codex_runs() at src/RimMandrake/rimflow/work_router.py:2051-2093 iterates and sorts every historical folder in codex_lane/jobs and calls is_dir() and (job / 'result.json').stat() per folder just to find currently sent jobs or jobs finished today, and queries CL.unit_alive(rec['unit']) per sent local unit inside the loop (line 2088); restrict directory inspection to tracked items and folders modified today (or an index) and batch unit liveness checks; COULD NOT LOOK: folder count in codex_lane/jobs, whether folders are pruned, sent unit count, and stat/systemd latency; static review cannot inspect runtime directories or codex_lane.py; measure folder count and codex_runs() runtime",
+    "fix": null
+  },
+  {
+    "id": "antigravity-fallback-double-read-unguarded",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.2",
+    "page_entry": "page unit, list_dispatch tick, and Step-3 launches via collect() -> account_rows()",
+    "lines": "300-333, 366-381, 2200-2201",
+    "why": "When agy is None (lines 369-370, 2200-2201), account_rows() calls antigravity_reading(now, pool=pool_name) twice across the two-pool loop—invoking AS.read_antigravity(now=now) twice and outside read_source()—which duplicates the read and can crash collect() if Augur is unreadable; read AS.read_antigravity(now=now) once through read_source() before the loop (or skip when 'Antigravity meter' already failed); unproved whether read_augur_pools() returns None in ordinary operation without reading gemini_lane.py, and COULD NOT LOOK: read latency and bytes; static review cannot run code; measure AS.read_antigravity() cost",
+    "fix": null
+  },
+  {
+    "id": "codex-idle-ignores-reserved-codex",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.1",
+    "page_entry": "none (2026-12-01-work-router/boundary.md not attached; minor display wording defect)",
+    "lines": "2342-2359",
+    "why": "codex_idle() at src/RimMandrake/rimflow/work_router.py:2351 checks o.get('codex_only') or o.get('test_proven') before checking any(row['provider'] == 'Codex' for row in shadow) at line 2353, so a graphics-reserved or provider_order='codex' offer placed on Codex by shadow prints 'Codex idle · no ready Codex ticket' immediately above its own Codex shadow row; check shadow for provider == 'Codex' before concluding there is no ready Codex ticket",
+    "fix": null
+  },
+  {
+    "id": "check-loads-redundant-ssh-probe",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.4",
+    "page_entry": "caller: COULD NOT LOOK (work_router.py check-loads, lines 2723-2736)",
+    "lines": "626-642, 2723-2736",
+    "why": "work_router.py check-loads at src/RimMandrake/rimflow/work_router.py:2726 unconditionally runs _probe_remote_reachable(STEVE) (an extra ssh echo up subprocess, noted at line 635 as 0.31-0.33 s) even when machines_of() already populated finite numeric load and load_line for SteveDesktop; probe SSH reachability only when SteveDesktop is missing load or load_line; COULD NOT LOOK: recurring caller and daily invocation count of check-loads; static review cannot search systemd timers or repo callers; check callers of check-loads",
+    "fix": null
+  },
+  {
+    "id": "workshop-host-possibly-dead",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.3",
+    "page_entry": "caller: COULD NOT LOOK",
+    "lines": "645-654",
+    "why": "workshop_host() at src/RimMandrake/rimflow/work_router.py:645-654 has no caller inside work_router.py and is unproved: needs a repository search for workshop_host; delete it and its tests if no external caller, hook, or test references it",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261211T234801-bench-code_review-gemini · gemini-4-neon-high · 694.8s · 183053 tokens (115370 thinking) · gemini 5h 98.0% left]
