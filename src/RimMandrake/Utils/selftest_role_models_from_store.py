@@ -473,8 +473,24 @@ def t_agent_calibrations_use_published_values():
           "stop calibration sends the published agent effort", run.call_args)
 
 
+def t_a_role_setting_with_no_role_is_named():
+    """A declared role_models.* setting that no role in ROLES reads is a knob that turns nothing (the harm of
+    selftest_store_keys_have_readers.py, for the family that role_models.read() reaches by a built name)."""
+    import control_settings as CS
+    import role_models as RM
+    check(RM.orphan_settings() == [], "role-settings-have-a-role: every declared role setting belongs to a role",
+          RM.orphan_settings())
+    ghost = "role_models.ghost_role.model"
+    with patch.dict(CS.DECLARATIONS, {ghost: next(iter(CS.DECLARATIONS.values()))}):
+        got = RM.orphan_settings()
+        code, lines = RM.check(agents_too=False, json_too=False)
+    check(got == [ghost] and code == 1 and any(ghost in ln for ln in lines),
+          "role-settings-have-a-role: a planted setting with no role is named and the check goes red", (got, code))
+
+
 def main():
     tests = (
+        t_a_role_setting_with_no_role_is_named,
         t_every_role_lives_in_one_table,
         t_listing_after_migration_equals_before,
         t_pipe_model_sets_any_role_fast_no_commit,

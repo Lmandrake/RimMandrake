@@ -619,11 +619,22 @@ def copies(root=None, json_too=True):
     return out
 
 
+def orphan_settings():
+    """-> the declared settings of the role family (`role_models.<role>.model|effort`) that no role in ROLES reads, in
+    name order. The harm: a declared role setting with no role is a knob that turns nothing; `./pipe set` takes a value
+    for it and no launch changes. read() reaches a role's two settings through setting_names(); a name outside those
+    has no reader."""
+    read_by_a_role = {n for canon in ROLES for n in setting_names(canon)}
+    return sorted(n for n in CS.DECLARATIONS if n.startswith("role_models.") and n not in read_by_a_role)
+
+
 def check(root=None, p=None, agents_too=True, json_too=True):
     """-> (exit code, lines): 0 no second copy and every agent file matches the store, 1 a copy or a difference,
     2 could not look."""
     try:
         bad = copies(root, json_too=json_too)
+        bad += ["%s is declared in the control store and no role in ROLES reads it: add the role or delete the "
+                "declaration" % n for n in orphan_settings()]
         if agents_too:
             bad += ["%s differs from the store (%s): role_models.py agents --write" % (os.path.relpath(path, root or
                                                                                                           REPO), why)
