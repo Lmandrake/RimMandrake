@@ -199,9 +199,14 @@ def station_92():
                   for t, s in (("now, close up", "now"), ("pit A, close up", "none"), ("pit B, close up", "flange"))])
     a = board([("now", pit_pipe("now", None)), ("pit A: no sleeves", pit_pipe("none", None)),
                ("pit B: thin wall flange", pit_pipe("flange", None))])
-    b = board([("end A: elbow down into a ground collar", pit_pipe("none", "A"))])
-    c = board([("end A in the four pipe styles", descent_styles("A"))])
-    return stack([near, a, b, c])
+    return stack([near, a])
+
+
+def station_92_end():
+    """Where a surface pipe becomes a buried pipe: the elbow-down end piece, in place and in the four pipe styles."""
+    b = board([("now: the pipe just stops", pit_pipe("none", None)), ("A: elbow down into a ground collar", pit_pipe("none", "A"))])
+    c = board([("A in the four pipe styles (scrapper, industrial, modern, futuristic)", descent_styles("A"))], scale=2.0)
+    return stack([b, c])
 
 
 # ------------------------------------------------------------------------------------------------ the monitor
@@ -255,9 +260,14 @@ def wrecked(kind, name, draw):
     return board(items)
 
 
+# The levels whose facing sets are offered. Kludged is out: its east and west views both put the boiler in front, so they
+# cannot be two sides of the one machine (fresh judge, 2026-12-12); it waits for a redraw of its east view.
+DESAL_SHOWN = (("Wrecked", "Wrecked"), ("Repaired", "Refurbished"))
+
+
 def desal():
     rows = []
-    for level, shown in (("Wrecked", "Wrecked"), ("Kludged", "Kludged"), ("Repaired", "Refurbished")):
+    for level, shown in DESAL_SHOWN:
         south = machine("DesalPlant_" + level)
         now = ground(PX * 17, PX * 4 + 10)
         for i, ang in enumerate((0, 90, 180, -90)):          # the game turns the one picture
@@ -273,8 +283,9 @@ def desal():
 
 
 def works():
-    return stack([board([("WRECKED PUMPING STATION", ground(10, 10))]), wrecked("pumping", "PumpingStation_Wrecked", 3),
-                  board([("WRECKED DETOX WORKS", ground(10, 10))]), wrecked("detox", "DetoxWorks_Wrecked", 3)])
+    title = Image.new("RGBA", (10, 1))                       # a heading row only: no picture under the title
+    return stack([board([("WRECKED PUMPING STATION", title)], pad=8), wrecked("pumping", "PumpingStation_Wrecked", 3),
+                  board([("WRECKED DETOX WORKS", title)], pad=8), wrecked("detox", "DetoxWorks_Wrecked", 3)])
 
 
 def tar():
@@ -506,7 +517,7 @@ def fences():
 def main(argv):
     out = Path(argv[0]) if argv else Path(".")
     out.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("pit_pipe", station_92), ("monitor", monitor), ("works_wrecked", works), ("desal", desal),
+    for name, fn in (("pit_pipe", station_92), ("pit_end", station_92_end), ("monitor", monitor), ("works_wrecked", works), ("desal", desal),
                      ("tar", tar), ("reel", reel), ("jetty", jetty), ("fences", fences)):
         if argv[1:] and name not in argv[1:]:
             continue
