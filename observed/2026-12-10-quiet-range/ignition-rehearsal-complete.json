@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "mod": "Ignition",
+  "state": "COMPLETE",
+  "fingerprint": "654e8f00297a8e39f7a09523a5766a424709c7fc56f60c55280bac7167651e34",
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchSmall --speed Ultrafast",
+  "rehearsal_speed": "Ultrafast",
+  "control_renewals": 5,
+  "save": "RM_Range_Ignition",
+  "saved": {
+    "save": "RM_Range_Ignition",
+    "confirmed": true,
+    "sha256": "fefcded825d692cb3a270f78f45501fd215460f968f28413f47fba33c8b23360",
+    "defs": "1efb4af7756499b33c1d052e0f71ea3adeecf45b934088fe7288a82bee573c94",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_Ignition.rws"
+  },
+  "rehearsal_fixture": {
+    "save": "RM_Range_Ignition",
+    "confirmed": true,
+    "sha256": "1f217d12ba7f809abb0ed3cf3d876eaeeaccf4bc86811156b52c19bac2178ad0",
+    "defs": "1efb4af7756499b33c1d052e0f71ea3adeecf45b934088fe7288a82bee573c94",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_Ignition.rws"
+  },
+  "loaded_mods": {
+    "hash": "eb646b2c9b49dedcbb212880442e29fc152d73a88831df27631ab6b3ba9f594d",
+    "packages": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.gimmesomeslack",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.explosiveknockback",
+      "mandrake.rm.hugethings",
+      "mandrake.rm.ignition",
+      "mandrake.rm.luminouspigment",
+      "mandrake.rm.biomes"
+    ],
+    "loaded_session_hash": "660bc625e97e8363"
+  },
+  "nulls": {
+    "null": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_save": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_first_scene": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_after_final_load": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    }
+  },
+  "scenes": {
+    "dn_calm_air": {
+      "wall_seconds": 886.43,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "cover": "PASS",
+        "breathing": "PASS",
+        "shelter": "PASS",
+        "shimmer": "PASS"
+      }
+    },
+    "dn_steady_works": {
+      "wall_seconds": 194.3,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "hot_wall": "PASS",
+        "fan": "FAIL",
+        "fire_orders": "PASS",
+        "blast": "PASS",
+        "blast_show_smoke": "PASS",
+        "blast_show_soot_on_things": "PASS",
+        "blast_show_soot_on_pawns": "PASS"
+      }
+    },
+    "dn_steady_front": {
+      "wall_seconds": 91.75,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "black": "PASS"
+      }
+    },
+    "dn_fire_weather": {
+      "wall_seconds": 95.26,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "fire_weather": "PASS"
+      }
+    },
+    "dn_turn_north": {
+      "wall_seconds": 264.16,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "plumes": "PASS",
+        "ash": "PASS",
+        "whole_fire": "PASS",
+        "incoming_fire_from_upwind": "PASS"
+      }
+    },
+    "dn_turning_wind": {
+      "wall_seconds": 30.18,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "turning_wind": "PASS"
+      }
+    },
+    "dn_fire_edge": {
+      "wall_seconds": 49.35,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "fire_edge": "PASS"
+      }
+    },
+    "dn_embers": {
+      "wall_seconds": 336.95,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "embers": "PASS"
+      }
+    },
+    "dn_red_sun": {
+      "wall_seconds": 28.75,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "red_sun": "PASS"
+      }
+    },
+    "dn_fire_rules": {
+      "wall_seconds": 137.12,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "foam_path_through_fire": "PASS",
+        "fire_sense": "FAIL",
+        "fire_start_mark": "PASS"
+      }
+    },
+    "dn_ash_storm": {
+      "wall_seconds": 698.0,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "ash_storm": "FAIL"
+      }
+    },
+    "dn_each_effect_once": {
+      "wall_seconds": 13.1,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "each_effect_once": "PASS"
+      }
+    },
+    "sc_settings": {
+      "wall_seconds": 16.87,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "settings": "PASS"
+      }
+    }
+  },
+  "source_record": "/mnt/d/ClaudeWork/rimmandrake/scratch/scene_ranges/Ignition/rehearsal.json"
+}

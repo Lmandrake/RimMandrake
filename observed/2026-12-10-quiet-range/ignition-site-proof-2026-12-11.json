@@ -1,0 +1,217 @@
+{
+  "game": "ArchSmall",
+  "mod": "Ignition",
+  "state": "PASS",
+  "checks": {
+    "fire_scene_rehearsed_and_saved": true,
+    "time_pinned_while_ticks_run": true,
+    "temperature_pinned": true,
+    "saved_range_reloads_quiet": true,
+    "opening_front_is_named_site": true,
+    "pins_do_not_cross_game_reload": true,
+    "declared_disturbance_unpins": true,
+    "saved_range_has_no_forced_weather": true
+  },
+  "rehearsal_state": "COMPLETE",
+  "rehearsal_saved": {
+    "save": "RM_Range_Ignition_SITE_PROOF",
+    "confirmed": true,
+    "sha256": "0670f84d5407249c3ed7c330dbaa6c247fac0ebcdb482125200bd37242ec7ded",
+    "defs": "38210ef63afc9e6c720be8df1ab581eacda6f9aab7e0f9d140be18978e4582e7",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_Ignition_SITE_PROOF.rws"
+  },
+  "pins_saved": {
+    "save": "RM_Range_Ignition_SITE_PROOF_PINS",
+    "confirmed": true,
+    "sha256": "2ac592dbaa7fe5f955347d2ea7f5343284305dab6cce60a6e8e61d4206f328ef",
+    "defs": "38210ef63afc9e6c720be8df1ab581eacda6f9aab7e0f9d140be18978e4582e7",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_Ignition_SITE_PROOF_PINS.rws"
+  },
+  "clock": [
+    {
+      "success": true,
+      "ticksGame": 15482,
+      "ticksAbs": 687862,
+      "ticksSinceSettle": 15482,
+      "startingYear": 5500,
+      "settleTick": 0,
+      "hasSettledNewColony": false,
+      "curTimeSpeed": "Paused",
+      "paused": true,
+      "operation": {
+        "OperationId": "op_5a8f45fc3a9049ac8b994be2f8f9deeb",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 13
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15482
+      }
+    },
+    {
+      "success": true,
+      "ticksGame": 15602,
+      "ticksAbs": 687862,
+      "ticksSinceSettle": 15602,
+      "startingYear": 5500,
+      "settleTick": 0,
+      "hasSettledNewColony": false,
+      "curTimeSpeed": "Paused",
+      "paused": true,
+      "operation": {
+        "OperationId": "op_d24ec588ab8b44b1bf85769c3c7deb4f",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 12
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15602
+      }
+    }
+  ],
+  "temperature": [
+    {
+      "success": true,
+      "cell": {
+        "x": 20,
+        "z": 20
+      },
+      "ok": true,
+      "temperature": 21.0,
+      "outdoorTemp": 21.0,
+      "seasonalTemp": 11.058037,
+      "ticksGame": 15482,
+      "operation": {
+        "OperationId": "op_ac84bd16edc44c0499dc2353a9304a35",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 14
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15482
+      }
+    },
+    {
+      "success": true,
+      "cell": {
+        "x": 20,
+        "z": 20
+      },
+      "ok": true,
+      "temperature": 21.0,
+      "outdoorTemp": 21.0,
+      "seasonalTemp": 11.058037,
+      "ticksGame": 15602,
+      "operation": {
+        "OperationId": "op_814d111a8c7642cca785097415286d40",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 5
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15602
+      }
+    }
+  ],
+  "null_after_load": {
+    "state": "PASS",
+    "ticks": 120,
+    "interferers": []
+  },
+  "planted_null": {
+    "state": "SITE",
+    "ticks": 120,
+    "interferers": [
+      "before fire: ['Fire48299']",
+      "after fire: ['Fire48299']"
+    ]
+  },
+  "reloaded_pins": {
+    "success": true,
+    "timePinned": false,
+    "temperaturePinned": false,
+    "absoluteTick": 688103,
+    "outdoorTemperature": 21.0,
+    "expiresUtc": "2026-12-12T02:40:03.6327690Z",
+    "operation": {
+      "OperationId": "op_880b6b22a87a479d8247bfaa24fd95ad",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 10
+    },
+    "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 15603
+    }
+  },
+  "reloaded_clock": [
+    {
+      "success": true,
+      "ticksGame": 15603,
+      "ticksAbs": 688103,
+      "ticksSinceSettle": 15603,
+      "startingYear": 5500,
+      "settleTick": 0,
+      "hasSettledNewColony": false,
+      "curTimeSpeed": "Paused",
+      "paused": true,
+      "operation": {
+        "OperationId": "op_052b3b4125d0497c9d2e16a16212f004",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 15
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15603
+      }
+    },
+    {
+      "success": true,
+      "ticksGame": 15723,
+      "ticksAbs": 688223,
+      "ticksSinceSettle": 15723,
+      "startingYear": 5500,
+      "settleTick": 0,
+      "hasSettledNewColony": false,
+      "curTimeSpeed": "Paused",
+      "paused": true,
+      "operation": {
+        "OperationId": "op_301282debe9d46f88bc00565d90705f2",
+        "Status": "Completed",
+        "Success": true,
+        "DurationMs": 2
+      },
+      "state": {
+        "programState": "Playing",
+        "hasCurrentGame": true,
+        "paused": true,
+        "timeSpeed": "Paused",
+        "tick": 15723
+      }
+    }
+  ],
+  "source_record": "/home/mandrake/rm/runs/conductor_jobs/0e5262d791754c59ac90703791703957/ignition-site-proof.json"
+}

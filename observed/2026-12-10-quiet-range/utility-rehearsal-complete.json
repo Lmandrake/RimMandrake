@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "mod": "UtilityCreatures",
+  "state": "COMPLETE",
+  "fingerprint": "6a13dad5a52563cc258c033935134bdb109c8c32586eb52201b651bf4570ba66",
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game ArchSmall --speed Ultrafast",
+  "rehearsal_speed": "Ultrafast",
+  "control_renewals": 2,
+  "save": "RM_Range_UtilityCreatures",
+  "saved": {
+    "save": "RM_Range_UtilityCreatures",
+    "confirmed": true,
+    "sha256": "aee1ac770acf7a333414d04c26beb032dd2c14109f61e26d0c242725e2080a79",
+    "defs": "9200da54e1567f28aea47adc69bb944c90a4a6e2aacfd1a145776f3791cfe9cb",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_UtilityCreatures.rws"
+  },
+  "rehearsal_fixture": {
+    "save": "RM_Range_UtilityCreatures",
+    "confirmed": true,
+    "sha256": "5bac3ced7cb6c2452a9ad53da1f8746b4aa318672314de1dac609b22516c2247",
+    "defs": "9200da54e1567f28aea47adc69bb944c90a4a6e2aacfd1a145776f3791cfe9cb",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_UtilityCreatures.rws"
+  },
+  "loaded_mods": {
+    "hash": "f103373d4990b8308ed292ceb9f9586b3489d2ce1faa89eec6d7301c67db8a03",
+    "packages": [
+      "brrainz.harmony",
+      "ludeon.rimworld",
+      "ludeon.rimworld.royalty",
+      "ludeon.rimworld.ideology",
+      "ludeon.rimworld.biotech",
+      "ludeon.rimworld.anomaly",
+      "ludeon.rimworld.odyssey",
+      "brrainz.rimbridgeserver",
+      "owlchemist.cherrypicker",
+      "ray1203.simplecamerasetting",
+      "void.charactereditor",
+      "mandrake.rm.flowworks",
+      "mandrake.rm.utilitycreatures"
+    ],
+    "loaded_session_hash": "c178fab6e85a6aa9"
+  },
+  "nulls": {
+    "null": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_save": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_before_first_scene": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    },
+    "null_after_final_load": {
+      "state": "PASS",
+      "ticks": 250,
+      "interferers": []
+    }
+  },
+  "scenes": {
+    "command_yard": {
+      "wall_seconds": 675.19,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "inv_two_new_species": "PASS",
+        "two_beasts": "PASS",
+        "inv_training_directs": "PASS",
+        "trained_command": "PASS",
+        "inv_drag_command_one_area": "PASS",
+        "inv_cutter_ordered_cut": "PASS",
+        "clear_trees": "PASS",
+        "inv_digger_ordered_pit": "PASS",
+        "dig_pit": "PASS",
+        "inv_exceptional_at_task": "PASS",
+        "inv_refuse_at_click": "PASS",
+        "refused_at_drag": "PASS",
+        "inv_interrupted_dropped": "PASS",
+        "given_up": "PASS"
+      }
+    },
+    "left_to_nature": {
+      "wall_seconds": 234.22,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "inv_digger_own_digging": "PASS",
+        "digger_nature": "PASS",
+        "inv_digger_backfills": "PASS",
+        "inv_cutter_own_behaviour": "PASS",
+        "feller_nature": "PASS",
+        "inv_feller_replants": "PASS",
+        "inv_pen_contains_habit": "PASS",
+        "pen_holds": "PASS"
+      }
+    },
+    "whole_season": {
+      "wall_seconds": 154.9,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "whole_utility": "PASS"
+      }
+    },
+    "settings_page": {
+      "wall_seconds": 1.94,
+      "null_after_load": {
+        "state": "PASS",
+        "ticks": 250,
+        "interferers": []
+      },
+      "readings": {
+        "inv_mod_settings": "PASS",
+        "settings": "PASS"
+      }
+    }
+  },
+  "source_record": "/mnt/d/ClaudeWork/rimmandrake/scratch/scene_ranges/UtilityCreatures/rehearsal.json"
+}

@@ -185,3 +185,16 @@ lease the bridge grants, retaining the pinned absolute tick, and also renews the
 quiet profile without resetting needs. An already expired control refuses; a
 new arm cannot hide the expiry. The session call and clock wrappers are restored
 on exit. Rehearsal records the count of successful control renewals.
+
+`selftest_stage_map_terrain.py::check_provision_clears_green_room_hazards_outside_colonists`
+checks green-room quieting during stage setup: non-colonist pawns are vanished and
+disjoint 100-square clears plus unfog remove Ancient Dangers outside the colonists'
+box so map 0 cannot fire a `ThreatBig` auto-pause during a map 1 scene.
+
+**test_reload_rearms_range_pins_and_quiet_profile_with_driver** and
+**test_read_releases_only_staged_bay_pawns_from_wait** in
+`src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py` check that
+staged bay casts wait under `jawa/pen_pin` across null intervals and other bays'
+runs, only the active bay is released for `read`, and a mid-scene reload leaves
+`calm_profile` before saving and re-arms both range pins and `calm_profile` with
+the open session's driver id.
