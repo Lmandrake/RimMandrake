@@ -454,15 +454,19 @@ def _events_of(data, mode, model):
     return out
 
 
+MODEL_NAMES = ("model", "rimflow.model", "rimflow_model_ro")     # the names a process loads model.py under
+
+
 def _key(ev, model):
     return model._order_key(ev, model.event_key(ev))
 
 
 def _loads(data, model):
-    """-> a kept World, its classes taken from the caller's model module whichever name made it."""
+    """-> a kept World, its classes taken from the caller's model module whichever name made it (model, rimflow.model,
+    role_launch's rimflow_model_ro)."""
     class _U(pickle.Unpickler):
         def find_class(self, mod, name):
-            if mod in ("model", "rimflow.model"):
+            if mod in MODEL_NAMES or mod == model.__name__:
                 return getattr(model, name)
             return pickle.Unpickler.find_class(self, mod, name)
     return _U(io.BytesIO(data)).load()
@@ -663,7 +667,8 @@ def current(source, events=True, world=True):
         return _current(source, events, world)
     except Fallback as e:
         note = str(e)
-    except (OSError, EOFError, ValueError, pickle.PickleError, AttributeError, KeyError, TypeError, IndexError,
+    except (OSError, EOFError, ValueError, ImportError, pickle.PickleError, AttributeError, KeyError, TypeError,
+            IndexError,
             __import__("subprocess").SubprocessError) as e:
         note = "%s: %s" % (type(e).__name__, e)
         _say(note)

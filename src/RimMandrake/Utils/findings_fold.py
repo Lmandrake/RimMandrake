@@ -672,6 +672,9 @@ def decide(a, seat, rules):
 
 
 def main(argv=None):
+    sys.path.insert(0, RIMFLOW)
+    import ledger_index     # the ledger's reads and folds here are the machine's kept current state, equal to a
+    ledger_index.share()    # whole read and fold (design/specs/2026-12-12-ledger-current-state/boundary.md)
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")

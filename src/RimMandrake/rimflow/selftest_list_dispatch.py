@@ -1801,6 +1801,8 @@ def t_the_tick_reads_the_ledger_once():
         model._read_one, model._replay_fresh = one, fold
         d = tempfile.mkdtemp(prefix="ld_once_")
         os.environ["RM_LIST_DISPATCH_DIR"] = d
+        state_was = os.environ.get("RM_LEDGER_STATE")
+        os.environ["RM_LEDGER_STATE"] = "off"   # the tick's own reads, not the machine's kept state (main() shares it)
         try:
             n_files = len(model.ledger_files())
             fx = {"lane_off": lambda: "OFF (family:list_dispatch)"}
@@ -1859,6 +1861,10 @@ def t_the_tick_reads_the_ledger_once():
         finally:
             model._read_one, model._replay_fresh = real_one, real_fold
             model.EVENTS = was
+            if state_was is None:
+                os.environ.pop("RM_LEDGER_STATE", None)
+            else:
+                os.environ["RM_LEDGER_STATE"] = state_was
     chk(lambda: set(rd["items"]) <= {"-onboard"}, "the fixture ledger gives no ticket row (%s)" % list(rd["items"]))
 
 

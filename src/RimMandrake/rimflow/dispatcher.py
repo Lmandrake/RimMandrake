@@ -2952,6 +2952,8 @@ def _sigterm_exit(signum, frame):
 
 
 def main(argv=None):
+    import ledger_index     # the ledger's reads and folds here are the machine's kept current state, equal to a
+    ledger_index.share()    # whole read and fold (design/specs/2026-12-12-ledger-current-state/boundary.md)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick")

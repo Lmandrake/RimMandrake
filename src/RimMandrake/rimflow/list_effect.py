@@ -357,13 +357,22 @@ def pac(t):
 
 
 def _world(observe=None):
+    """-> the World of the ledger, folded with `observe` (replay's observer). An observer marked `world_free` (it reads
+    only the events and their `ok`, as list_dispatch.Openings) is called over the finished fold instead
+    (model.replay_observer), so that the World can be the machine's kept one when this program shares it
+    (ledger_index.share)."""
     import model as LM
     if os.environ.get("RIMFLOW_LEDGER"):        # a throwaway ledger, as cli._bind_paths reads it
         LM.EVENTS = os.environ["RIMFLOW_LEDGER"]
     if os.environ.get("RIMFLOW_ITEMS"):
         LM.ITEMS = os.environ["RIMFLOW_ITEMS"]
         LM.CLOSED = os.path.join(LM.ITEMS, "closed")
-    return LM.replay(observe=observe)
+    if observe is None or not getattr(observe, "world_free", False) or not LM._LI.sharing():
+        return LM.replay(observe=observe)
+    evs = LM.read()
+    world = LM.replay(evs)
+    LM.replay_observer(evs, world, observe)
+    return world
 
 
 def _events():
@@ -870,6 +879,8 @@ def _print(rd):
 
 
 def main(argv=None):
+    import ledger_index     # the ledger's reads and folds here are the machine's kept current state, equal to a
+    ledger_index.share()    # whole read and fold (design/specs/2026-12-12-ledger-current-state/boundary.md)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick")

@@ -94,11 +94,23 @@ def read_ledger(clones: list[Path] = CLONES, *, origin: Path | None = None) -> l
     window mid-append must not blank the widget. With `origin`, read only that clone's local origin/main."""
     model = _model()
     import ledger_index as LI       # on the path model put it on: the machine's kept current state of a ledger
-    if LI.sharing() and (origin is not None or len(clones) == 1):
-        src = (LI.GitSource(origin, M=model) if origin is not None else
-               LI.TreeSource(str(clones[0] / "infrastructure/state/ledger/events.jsonl"), mode="lenient", M=model))
-        return LI.current(src, events=True, world=False).events
+    if LI.sharing():
+        if origin is not None:
+            return LI.current(LI.GitSource(origin, M=model), events=True, world=False).events
+        kept = [LI.current(LI.TreeSource(str(c / "infrastructure/state/ledger/events.jsonl"), mode="lenient", M=model),
+                           events=True, world=False).events for c in clones]
+        if len(kept) == 1:
+            return kept[0]
+        return model.canonical_order([e for evs in kept for e in evs])     # the union, as one whole read orders it
     return read_ledger_whole(clones, origin=origin)
+
+
+def share_ledger_state():
+    """From now on in this process, read_ledger and model's reads and folds are the machine's kept current state of the
+    ledger (ledger_index.share; design/specs/2026-12-12-ledger-current-state/boundary.md)."""
+    _model()
+    import ledger_index
+    ledger_index.share()
 
 
 def read_ledger_whole(clones: list[Path] = CLONES, *, origin: Path | None = None) -> list[dict]:

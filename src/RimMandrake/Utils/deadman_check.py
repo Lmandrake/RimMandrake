@@ -831,6 +831,8 @@ def report_lines(report):
 
 
 def main(argv=None):
+    import ops_ledger as pc     # the ledger's reads and folds here are the machine's kept current state, equal
+    pc.share_ledger_state()     # to a whole read and fold (design/specs/2026-12-12-ledger-current-state/boundary.md)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")

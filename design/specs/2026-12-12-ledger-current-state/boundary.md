@@ -75,7 +75,8 @@ Each kept answer is a fresh copy (unpickled per call): a reader that changes wha
 
 **An observer that does not need the fold.** `model.replay_observer(events, world, observe)` calls an observer as
 `replay(events, observe=)` does, with `ok` and the stripped fields of the finished fold, for an observer that does
-not read the World part way through (list_dispatch's `Openings`). The fold itself comes from the kept state.
+not read the World part way through (list_dispatch's `Openings`, marked `world_free`, through `list_effect._world`). The fold itself
+comes from the kept state.
 
 **Built on what exists.** The new section lives in `ledger_index.py` beside the tick's slim index, reusing its digest
 and its kept-record rules; `model.read_clone`, `replay` and `replay_clone` keep their tick-scope sharing and take the
@@ -119,14 +120,37 @@ Each row: one run of the ledger part of the reader, in its own process (imports 
 `/mnt/d/ClaudeWork/scratch/ledger_readers/probe/passes.py`. A whole read is one open of the head file or one `git
 archive` of the ledger.
 
-| reader | whole reads before → after | CPU s before → after |
+| reader (what one run does with the ledger) | whole reads before → after | CPU s before → after |
 |---|---|---|
 | `ops_watch.py` `c_flow` (git `origin/main`, read and fold) | 1 → 0 | 6.63 → 1.90 |
 | `ops_watch.py` `c_roles` (git `origin/main`, read) | 1 → 0 | 2.86 → 1.00 |
 | `ops_watch.py` `wrapup` (tree, read and fold) | 1 → 0 | 4.67 → 1.58 |
+| `list_dispatch.py tick` (a tick scope: the World with `Openings`, four more reads, the router child's World) | 1 read and 1 observer fold → 0 and 0 | 5.59 → 1.90 |
+| `maturation_dispatch.py tick` (a tick scope: `model.read`, `replay_clone`) | 1 → 0 | 3.99 → 0.77 |
+| `dispatcher.py tick` (`role_launch.read_ledger`: read and fold) | 1 → 0 | 3.99 → 0.75 |
+| `work_router.py page`, `list_effect.py tick` (`model.read`, `replay`) | 1 → 0 | 4.31 → 0.74 |
+| `findings_fold.py run` (read, then a fold with an observer that reads the World part way) | 1 → 0; the fold stays | 4.14 → 3.30 |
+| `ops_core/streams.py collect` (read, then `owner_rulings`' observer fold) | 1 → 0; the fold stays | 4.82 → 3.10 |
+| `deadman_check.py run` (two clones' union, then a fold) | 2 → 0; the union's sort and fold stay | 8.71 → 6.75 (one clone given twice) |
+
+The rows after `ops_watch` were measured by `/mnt/d/ClaudeWork/scratch/ledger_readers/probe/ld_gather.py` and
+`readers.py` the same way. Each program opts in with one `share()` at the top of its `main()`.
 
 The first reader after a change pays the tail update (0.88 s CPU for 30 minutes of new lines, against 4.25 s for a
 whole read and fold); a record made from nothing costs what a whole read and fold costs today.
+
+## Readers not adopted, and why
+
+- `.claude/hooks/queue_lint.py`, `.claude/hooks/conductor_goodbye.py`, `Utils/statusline.py`: a window's hooks are
+  stdlib-only readers of their own (no import of `rimflow`), so a slow or broken rimflow import cannot stop a window's
+  prompt; `statusline.py` reads only when its view is stale. About 90 reads a day each, from the bench window.
+- `Utils/account_plan.py pass`: it reads ledger lines with a scan of its own (a byte read, not `model.read`); the scan
+  is not a fold, and moving it is a change to the account plan's own reader.
+- `findings_fold.py` and `streams.py` keep their observer folds: each observer reads the World part way through the
+  fold (an item's state at each event), which `replay_observer` does not give. A kept observer state is the next step
+  if their cost matters; it was not built here.
+- Commands of windows and helpers (`rimflow/cli.py` and the rest): each is one short process with one read; the CLI's
+  write path checks an event against a strict fold. Not adopted in this job.
 
 ## ACCEPTS (the only inputs this is built for)
 
@@ -185,6 +209,8 @@ whole read and fold); a record made from nothing costs what a whole read and fol
   word for word.
 - **kept-record-of-other-code-is-not-used.** A record of another code hash is made again; fold-code-is-named: a fold in
   a fresh process loads no repository module outside `FOLD_CODE`.
+- **a-base-made-under-another-module-name-is-read.** A base folded by `model.py` loaded as `rimflow_model_ro`
+  (`role_launch.read_ledger`) is read by a process that knows it as `model`, and answers `kept`, equal.
 - **readers-never-wait.** While another process holds the writer's lock, a reader answers at once, equal, and writes
   nothing; the next reader writes the record and the one after reads it.
 - **a-record-that-cannot-be-read-is-made-again.** Records that do not unpickle are made again from the whole ledger.
@@ -194,11 +220,14 @@ whole read and fold); a record made from nothing costs what a whole read and fol
   they give the kept answer, equal; `RM_LEDGER_STATE=off` reads as before; a plain list, or a kept list a caller grew,
   is folded by `replay` itself.
 - **observer-without-fold.** `replay_observer` calls an observer as `replay(observe=)` does, refusals and stripped
-  fields included, and list_dispatch's `Openings` comes out the same.
+  fields included, and list_dispatch's `Openings` comes out the same; with `share()`, `list_effect._world(observe=Openings)` gives the kept World
+  and the same `Openings`.
 - **git-source-equals-read-ledger-origin.** On a throwaway git repository, the git source equals
   `ops_ledger.read_ledger(origin=)` for a first answer, the same ref (`kept`), a moved working tree under an unmoved
   ref (`kept`), and a ref moved by appends (`tail`); with `share()`, `read_ledger(origin=)` is the kept answer; a ref
   that is gone raises today's error, and the reader says the kept state was not used.
+- **a-union-of-clones-equals-read-ledger.** With `share()`, `ops_ledger.read_ledger` of two clones (deadman_check's
+  read) is the canonical order of each clone's kept events, equal to one whole read of both.
 - **the-state-folder-is-reaped.** A gone source's record, a base that no record names and an old writer's leftover are
   deleted; the live record and a base younger than an hour stay, and the live record still answers.
 - **a-tail-update-writes-only-the-recent-record.** Appended lines leave the base files as they were; a line that moves

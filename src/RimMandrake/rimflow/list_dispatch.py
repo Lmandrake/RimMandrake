@@ -3724,7 +3724,7 @@ class Openings(object):
     def observe(self, ev, world, ok):
         if not ok:
             return
-        who = ev.get("id") or ev.get("name")
+        who = ev.get("id") or ev.get("name")    # reads only ev and ok, never world: `world_free` below
         if who and who.startswith("STEVE_LANE_UNSTICK_") and _lane_ticket().CAUSE_ITEM.fullmatch(who):
             rec = {k: ev.get(k) for k in ("event", "ts", "reason", "text", "title") if ev.get(k) is not None}
             self.cause_events.setdefault(who, []).append(rec)
@@ -3757,6 +3757,9 @@ class Openings(object):
             if ev.get("event") == verb and ev.get("state") == state:
                 self.opened[k].append(t)
 
+
+
+Openings.observe.world_free = True     # list_effect._world calls it over a kept fold (model.replay_observer)
 
 def _epoch_of(v):
     """An epoch, or an ISO time -> epoch; None when it cannot be read."""
@@ -6309,6 +6312,8 @@ def _print(rd):
 
 
 def main(argv=None):
+    import ledger_index     # every read and fold of the ledger here is the machine's kept current state (equal to a
+    ledger_index.share()    # whole read and fold; design/specs/2026-12-12-ledger-current-state/boundary.md)
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("tick")

@@ -310,6 +310,23 @@ def t_kept_record_of_other_code_is_not_used():
               % (extra, out.stderr.strip()[-200:]))
 
 
+def t_a_base_made_under_another_module_name_is_read():
+    pairs = fixture()
+    with Ledger() as L:
+        write(L.base, pairs)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("rimflow_model_ro", os.path.join(HERE, "model.py"))
+        ro = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ro)
+        sys.modules["rimflow_model_ro"] = ro        # as role_launch.read_ledger registers it
+        try:
+            ro.EVENTS = L.head
+            LI.current(LI.TreeSource(L.head, M=ro))
+        finally:
+            del sys.modules["rimflow_model_ro"]
+        same("a base made by model.py loaded as rimflow_model_ro (role_launch), read by `model`", "kept")
+
+
 def t_readers_never_wait():
     pairs = fixture()
     with Ledger() as L:
@@ -410,6 +427,15 @@ def t_observer_without_fold():
         model.replay(evs, observe=o1.observe)
         model.replay_observer(evs, w, o2.observe)
         check(vars(o1) == vars(o2), "list_dispatch.Openings is the same without a fold")
+        import list_effect as LE
+        o3 = LD.Openings()
+        LI.share()
+        try:
+            w3 = LE._world(observe=o3.observe)
+        finally:
+            LI.share(False)
+        check(vars(o1) == vars(o3) and not world_diff(w3, w), "with share(), list_effect._world(observe=Openings) gives the kept World and the "
+              "same Openings (list_dispatch.gather)")
 
 
 def t_git_source_equals_read_ledger_origin():
@@ -475,6 +501,28 @@ def t_git_source_equals_read_ledger_origin():
                   % (got,))
         finally:
             LI.share(False)
+
+
+def t_a_union_of_clones_equals_read_ledger():
+    import ops_ledger
+    from pathlib import Path
+    pairs = fixture()
+    with Ledger() as L:
+        a, b = Path(L.tmp) / "a", Path(L.tmp) / "b"
+        for c, part in ((a, pairs), (b, pairs[: len(pairs) * 3 // 4] + [("events/OWNER.jsonl", {
+                "event": "note", "id": "RIMMANDRAKE_FIX_FIXTURE_THING_A", "ts": _ts(1796000000 + 99), "seat": "OWNER",
+                "text": "only in b"})])):
+            base = c / "infrastructure" / "state" / "ledger"
+            os.makedirs(base)
+            write(str(base), part)
+        want = ops_ledger.read_ledger_whole([a, b])
+        LI.share()
+        try:
+            got = [ops_ledger.read_ledger([a, b]) for _ in range(2)]
+        finally:
+            LI.share(False)
+        check(all(list(g) == want for g in got) and LI.LAST.get("how") == "kept",
+              "read_ledger of two clones, from their kept records, equals one whole read of both (%d events)" % len(want))
 
 
 def t_the_state_folder_is_reaped():
@@ -584,12 +632,14 @@ def main(argv=None):
                t_a_planted_wrong_fold_is_seen,
                t_only_appends_are_tailed,
                t_kept_record_of_other_code_is_not_used,
+               t_a_base_made_under_another_module_name_is_read,
                t_readers_never_wait,
                t_a_record_that_cannot_be_read_is_made_again,
                t_cannot_look_is_never_empty,
                t_share_is_opt_in,
                t_observer_without_fold,
                t_git_source_equals_read_ledger_origin,
+               t_a_union_of_clones_equals_read_ledger,
                t_the_state_folder_is_reaped,
                t_a_tail_update_writes_only_the_recent_record):
         print("--", fn.__name__[2:].replace("_", "-"))

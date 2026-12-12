@@ -250,7 +250,8 @@ try:
 
     def same_table(b):
         return FF.semantic(table(snap())) == FF.semantic(table(b))
-    count = ("import os; _r = os.replace; R = []\ndef _rep(a, b): R.append(os.path.basename(b)); _r(a, b)\n"
+    count = ("import os; _r = os.replace; R = []\n"     # the kept ledger state's own records (.pickle) are not its output
+             "def _rep(a, b): R.extend([] if str(b).endswith('.pickle') else [os.path.basename(b)]); _r(a, b)\n"
              "os.replace = _rep; import atexit; atexit.register(lambda: print('RENAMES', R))\n")
     r = run(wrap=count)
     check(r.returncode == 0 and "RENAMES ['findings_fold.md']" in r.stdout and os.listdir(out) == ["findings_fold.md"],

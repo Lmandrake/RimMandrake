@@ -6460,9 +6460,7 @@ def share_ledger_state():
     the machine's kept current state of that ledger, equal to a whole read and fold (ledger_index.current;
     design/specs/2026-12-12-ledger-current-state/boundary.md). RM_LEDGER_STATE=off reads as before."""
     import ops_ledger as pc
-    pc._model()
-    import ledger_index
-    ledger_index.share()
+    pc.share_ledger_state()
 
 
 def main(argv=None):

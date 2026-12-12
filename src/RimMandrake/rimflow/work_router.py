@@ -2643,6 +2643,8 @@ def record_plan(snapshot, path=None):
 
 def main(argv=None):
     from gemini_lane import WORK_DESKTOP
+    import ledger_index     # the ledger's read and fold (page, plan without a given World) are the kept current state
+    ledger_index.share()    # (design/specs/2026-12-12-ledger-current-state/boundary.md)
 
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
