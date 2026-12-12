@@ -172,11 +172,11 @@ def lint(found: dict, allow: dict) -> list[str]:
     for tp, f in sorted(gaps.items()):
         if tp not in entries:
             fails.append(f"TEXTURE GAP: {tp} ({f['class']}; {', '.join(f['defs'][:2])})")
-    measured = any(f["class"] != "UNMEASURED" for f in found.values() if not f["class"] == "OK_SRC") or \
-        not any(f["class"] == "UNMEASURED" for f in found.values())
-    if measured:
-        for tp in sorted(set(entries) - set(gaps)):
-            fails.append(f"STALE ALLOWLIST ENTRY: {tp} is no longer a gap — delete it from {ALLOWLIST.name}")
+    unmeasured = {tp for tp, f in found.items() if f["class"] == "UNMEASURED"}
+    for f in found.values():
+        unmeasured.update(tp for tp, cls in f.get("expansions", {}).items() if cls == "UNMEASURED")
+    for tp in sorted(set(entries) - gaps.keys() - unmeasured):
+        fails.append(f"STALE ALLOWLIST ENTRY: {tp} is no longer a gap — delete it from {ALLOWLIST.name}")
     return fails
 
 

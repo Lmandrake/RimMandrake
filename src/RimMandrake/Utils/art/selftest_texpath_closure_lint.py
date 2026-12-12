@@ -83,6 +83,18 @@ r = run(a_body=thing("swanimals/Mole/Mole", ' MayRequire="mandrake.rsw.b"'))
 check("MayRequire naming the shipper reads GUARDED", r.get("swanimals/Mole/Mole") == "GUARDED", r)
 r = run(a_body=thing("swanimals/Mole/Mole", ' MayRequire="ludeon.rimworld.odyssey"'))
 check("MayRequire naming another mod stays OUT_OF_CLOSURE", r.get("swanimals/Mole/Mole") == C.FAIL_CLASS, r)
+r = run(a_body=thing("swanimals/Mole/Mole", ' MayRequireAnyOf="mandrake.rsw.b,mandrake.rsw.c"'))
+check("MayRequireAnyOf can load without the shipper", r.get("swanimals/Mole/Mole") == C.FAIL_CLASS, r)
+r = run(a_body=thing("swanimals/Mole/Mole", ' MayRequireAnyOf="mandrake.rsw.b"'))
+check("MayRequireAnyOf with one shipper reads GUARDED", r.get("swanimals/Mole/Mole") == "GUARDED", r)
+
+for branch, expected in (("match", "GUARDED"), ("nomatch", C.FAIL_CLASS)):
+    r = run(a_body=(
+        '<Operation Class="PatchOperationFindMod"><mods><li>mandrake.rsw.b</li></mods>'
+        '<{branch} Class="PatchOperationAdd"><xpath>Defs</xpath><value>{body}</value></{branch}></Operation>'
+    ).format(branch=branch, body=thing("swanimals/Mole/Mole")))
+    check(f"PatchOperationFindMod {branch} reads {expected}", r.get("swanimals/Mole/Mole") == expected, r)
+
 r = run(a_body=thing("Things/Pawn/Animal/Iguana/Dessicated_Iguana"),
         vanilla=lambda tp: tp == "Things/Pawn/Animal/Iguana/Dessicated_Iguana")
 check("a base-game path an outside mod also ships reads VANILLA",

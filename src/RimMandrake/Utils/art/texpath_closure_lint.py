@@ -13,8 +13,8 @@ expansion, the first class that matches:
   IN_CLOSURE      a PNG for it (file, facing or Graphic_Random folder) is in the referring mod, a mod composed into
                   the same package, or a mod in the referrer's hard-dependency closure (About.xml modDependencies)
   VANILLA         the base game or a DLC ships it (vanilla_art.which: Assets.zip entry names; all five DLCs assumed)
-  GUARDED         the element sits under MayRequire / a PatchOperationFindMod / a LoadFolders IfModActive folder that
-                  names the mod that ships it
+  GUARDED         a MayRequire / MayRequireAnyOf, PatchOperationFindMod match, or LoadFolders IfModActive condition
+                  guarantees a mod that ships it
   OUT_OF_CLOSURE  only a mod outside that closure ships it                                          -> FAIL
   UNMEASURED      only an outside mod ships it and the base-game archives could not be read          -> exit 2
 Paths no src mod ships at all, and UI/ paths, are texture_gap_lint.py's census, not this one's (not judged, counted).
@@ -56,27 +56,34 @@ def vanilla_lookup():
 
 
 def refs(path: Path, graph):
-    """Yield (texPath, guard package ids) for each texPath-like element of one XML file."""
+    """Yield (texPath, positive guard clauses), where each clause requires any one of its packages."""
     try:
         root = ET.parse(path).getroot()
     except ET.ParseError:
         return
-    lf = {pk for folder, pks in graph.loadfolder_guards(T.find_mod_root(str(path)) or "") for pk in pks
-          if str(path).startswith(folder + os.sep)}
+    lf = tuple(frozenset({pk})
+               for folder, pks in graph.loadfolder_guards(T.find_mod_root(str(path)) or "")
+               if str(path).startswith(folder + os.sep) for pk in pks)
+
+    def packages(value):
+        return frozenset(x.strip().lower() for x in value.split(",") if x.strip())
 
     def walk(el, guards):
-        g = set(guards)
-        for k, v in el.attrib.items():
-            if k == "MayRequire" or k == "MayRequireAnyOf":
-                g.update(x.strip().lower() for x in v.split(",") if x.strip())
-        if (el.get("Class") or "").endswith("PatchOperationFindMod"):
-            for li in el.findall("mods/li"):
-                nm = (li.text or "").strip().lower()
-                g.add(graph.name_pkg.get(nm, nm))
+        guards += tuple(frozenset({pk}) for pk in packages(el.get("MayRequire", "")))
+        any_of = packages(el.get("MayRequireAnyOf", ""))
+        if any_of:
+            guards += (any_of,)
         if isinstance(el.tag, str) and "texpath" in el.tag.lower() and (el.text or "").strip():
-            yield el.text.strip().replace("\\", "/"), frozenset(g)
+            yield el.text.strip().replace("\\", "/"), guards
+
+        match_guard = ()
+        if (el.get("Class") or "").endswith("PatchOperationFindMod"):
+            names = [(li.text or "").strip().lower() for li in el.findall("mods/li")]
+            mods = frozenset(graph.name_pkg.get(nm, nm) for nm in names if nm)
+            if mods:
+                match_guard = (mods,)
         for ch in el:
-            yield from walk(ch, g)
+            yield from walk(ch, guards + match_guard if ch.tag == "match" else guards)
 
     yield from walk(root, lf)
 
@@ -111,6 +118,7 @@ def census(package: str | None = None, files=None, roots=None, graph=None, vanil
                 if not hits:
                     continue
                 owners = {node_of(T.find_mod_root(str(h))) for h in hits}
+                owner_ids = {pkg for owner in owners for pkg in owner if pkg}
                 rel = os.path.relpath(f, PL.REPO)
                 row = {"file": rel, "texPath": lit, "owners": sorted(p or "?" for p, _ in owners)}
                 if any(n == ref_node or n in clo for _, n in owners):
@@ -119,7 +127,7 @@ def census(package: str | None = None, files=None, roots=None, graph=None, vanil
                     row["class"] = "UNMEASURED"
                 elif vanilla(lit):
                     row["class"] = "VANILLA"
-                elif any(p in guards or n in guards for p, n in owners):
+                elif any(clause <= owner_ids for clause in guards):
                     row["class"] = "GUARDED"
                 else:
                     row["class"] = FAIL_CLASS

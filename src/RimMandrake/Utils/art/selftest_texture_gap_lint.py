@@ -18,6 +18,7 @@ _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="s
 _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
 import sys
 import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -66,6 +67,15 @@ def main() -> int:
     check(T.lint(got, ok) == [], "listed gaps pass")
     check(any("TEXTURE GAP" in x for x in T.lint(got, {"frozen": "2026-10-10", "entries": []})), "an unlisted gap fails")
     check(any("STALE" in x for x in T.lint({}, ok)), "a listed texPath that is no longer a gap fails (delete it)")
+    shield = "Other/ShieldBubble"
+    donor = "donor/inactive/art"
+    with patch.object(T, "_BASE", [lambda tp: tp == shield]):
+        mixed = T.census({shield: ["a.xml"], donor: ["p.xml"]}, [], None)
+    check(mixed[shield]["class"] == "OK_ACTIVE" and mixed[donor]["class"] == "UNMEASURED",
+          "vanilla art can resolve without a donor index", mixed)
+    mixed_fails = T.lint(mixed, ok)
+    check(mixed_fails == [f"STALE ALLOWLIST ENTRY: Things/Plant/RM_Nowhere is no longer a gap — delete it from {T.ALLOWLIST.name}"],
+          "a resolved vanilla path does not make an unmeasured donor entry stale", mixed_fails)
     late = {"frozen": "2026-10-10", "entries": [dict(ok["entries"][0], added="2026-10-11"), ok["entries"][1]]}
     check(any("GREW" in x for x in T.lint(got, late)), "an entry added after the freeze fails")
 
