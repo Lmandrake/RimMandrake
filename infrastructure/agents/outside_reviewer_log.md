@@ -10755,3 +10755,12 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/selftest_list_dispatch.py` beside `design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md` and `design/specs/2026-11-23-list-dispatch/boundary.md`. Verified `t_a_passed_wait_that_names_the_conductor_gets_one_take_run` now adds a second newer clear holding only an older pre-date attempt (`u0` at `NOW - 7200`), ensuring a take run in an older clear still spends the offer rather than only inspecting `cleared[-1]`. Verified all 100 `t_*` tests stay wired in `main()`, `boundary_check.py` covers 88 of 88 promises, `style_door.py --files` reads `RESULT: GREEN`, `selftest_conductor_waits_taken.py` reads `PASS`, and `selftest_list_dispatch.py` reads `PASS (0 fail)`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `ab360c5dd3b` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sat Dec 12 03:28:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 0bd0c82e8`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2522 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then syncing again to check whether any new work arrived across Kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
