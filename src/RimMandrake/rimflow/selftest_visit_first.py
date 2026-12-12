@@ -572,19 +572,31 @@ def t_the_replay_reads_each_restart_at_its_time():
         fix = It("FAKE_FIX_OF_VISIT_FAULT", state="done", caused_by="RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE")
         old = It("OLD_TICKET_ONE_HARNESS")
         items = {fix.id: fix, old.id: old}
-        by = {fix.id: [{"id": fix.id, "event": "close", "ts": "2026-11-28T19:30:00Z"}], old.id: []}
-        t_r = NOW - 3600        # 18:37Z, before the fix closed
+        t_r, t_after, t_later = NOW - 3600, NOW + 600, NOW + 7200
         b = {"id": "WB-mod-FakeMod-1", "system": "mod:%s" % MOD, "members": [old.id, fix.id], "at": NOW - 7200,
-             "units": [{"unit": "u1", "at": NOW - 7200, "kind": "launch"}, {"unit": "u2", "at": t_r, "kind": "restart"}]}
-        keep = VF.road_back
-        VF.road_back = lambda m: set()
-        try:
-            r = VF.replay(MOD, settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root, bundle=b)
-        finally:
-            VF.road_back = keep
-        s = (r.get("steps") or [{}])[0]
-        check("11 a member closed after the restart is open at the restart: the restart goes on",
-              s.get("on") == [fix.id] and not s.get("hold") and r.get("cut") is None, r)
+             "units": [{"unit": "u1", "at": NOW - 7200, "kind": "launch"},
+                       {"unit": "u2", "at": t_r, "kind": "restart"},
+                       {"unit": "u3", "at": t_after, "kind": "restart"},
+                       {"unit": "u4", "at": t_later, "kind": "restart"}]}
+        for event in ({"event": "note", "text": "ON PATH: a later acceptance repair"},
+                      {"event": "note", "ownerSaid": "a later owner order"}):
+            by = {fix.id: [{"id": fix.id, "event": "close", "ts": "2026-11-28T19:30:00Z"}],
+                  old.id: [dict(event, id=old.id, ts="2026-11-28T20:30:00Z")]}
+            keep = VF.road_back
+            VF.road_back = lambda m: set()
+            try:
+                r = VF.replay(MOD, settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root, bundle=b)
+            finally:
+                VF.road_back = keep
+            steps = r.get("steps") or []
+            first, second, third = (steps + [{}, {}, {}])[:3]
+            check("11 a member closed after the restart is open there; future authority is excluded",
+                  first.get("on") == [fix.id] and first.get("open") == 2 and not first.get("hold"), r)
+            check("11 a member closed before the second restart is excluded; the bundle cuts there",
+                  second.get("open") == 1 and second.get("on") == [] and second.get("hold") is True
+                  and r.get("cut") == {"at": t_after, "unit": "u3", "open": [old.id]}, r)
+            check("11 authority written later counts at a later restart",
+                  third.get("on") == [old.id] and third.get("open") == 1 and not third.get("hold"), r)
     finally:
         shutil.rmtree(root)
 
@@ -1005,8 +1017,20 @@ def t_side_classification_rules_detect_planted_faults():
     _check_plants(SIDE_PLANTS, t_off_path_rides_along_while_an_on_path_fix_is_open)
 
 
+
+REPLAY_PLANTS = (
+    ("future ledger events", 'then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}', 'then = by'),
+    ("closed members", 'opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]',
+     'opened = list(bundle["members"])'),
+)
+
+
+def t_replay_time_filters_detect_planted_faults():
+    _check_plants(REPLAY_PLANTS, t_the_replay_reads_each_restart_at_its_time)
+
+
 def main():
-    for t in [t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
+    for t in [t_replay_time_filters_detect_planted_faults, t_side_classification_rules_detect_planted_faults, t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
