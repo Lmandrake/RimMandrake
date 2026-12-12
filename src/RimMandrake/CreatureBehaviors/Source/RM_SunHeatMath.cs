@@ -177,6 +177,46 @@ namespace RimMandrake.CreatureBehaviors
             return exposure < cap ? exposure : cap;
         }
 
+        /// <summary>The word a cell readout names its shade by (shade_readable: "a roof, a tent, a tree's canopy, a
+        /// lee, the mountain"): the darkest layer wins, tested in the order roof, canopy, mountain, cast, gear, parasol,
+        /// moving. gearIsLee: the gear layer's darkest value here comes from gear standing in lee mode (a long-shade
+        /// mast), not from a footprint (a tent). A canopy reads "canopy": the caller puts the species' label before it. -> null
+        /// in open sun.</summary>
+        public static string ShadeCauseWord(float roof, float canopy, float mountain, float cast, float gear, bool gearIsLee,
+            float parasol, float moving)
+        {
+            float best = Math.Max(Math.Max(roof, cast), Math.Max(Math.Max(gear, parasol), moving));
+            if (best <= 0.001f)
+            {
+                return null;
+            }
+            if (roof >= best)
+            {
+                return "roof";
+            }
+            if (canopy >= best)
+            {
+                return "canopy";
+            }
+            if (mountain >= best)
+            {
+                return "mountain shade";
+            }
+            if (cast >= best)
+            {
+                return "lee";
+            }
+            if (gear >= best)
+            {
+                return gearIsLee ? "lee" : "shade tent";
+            }
+            if (parasol >= best)
+            {
+                return "parasol";
+            }
+            return "moving shade";
+        }
+
         /// <summary>Writes `depth` into every cell of an inclusive rectangle
         /// (a shade tent's footprint), keeping the max of what is there.</summary>
         public static void FillRect(float[] grid, int width, int height, int minX, int minZ, int maxX, int maxZ, float depth)

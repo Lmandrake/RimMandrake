@@ -161,6 +161,9 @@ namespace RimMandrake.CreatureBehaviors
 		// on, refreshed every ParasolRefreshTicks because its wearer moves.
 		private const int ParasolRefreshTicks = 250;
 		private float[] gearShade;
+		// the lee-mode share of gearShade (a long-shade mast's lee), so the readout names it "lee", not "shade tent"
+		// (DirectSun visit 1, Steve2 2026-12-11: sc_readouts_name_cause read the mast's lee as 'shade tent')
+		private float[] gearLeeShade;
 		private float[] parasolShade;
 		private readonly List<int> parasolTouched = new List<int>();
 		private readonly HashSet<Thing> gearThings = new HashSet<Thing>();
@@ -558,37 +561,15 @@ namespace RimMandrake.CreatureBehaviors
 			float gear = gearShade != null ? gearShade[i] : 0f;
 			float parasol = parasolShade != null ? parasolShade[i] : 0f;
 			float mov = movingShade != null && RM_CreatureBehaviorsSettings.movingShadeEnabled ? movingShade[i] : 0f;
-			float best = Mathf.Max(Mathf.Max(roof, cast), Mathf.Max(Mathf.Max(gear, parasol), mov));
-			if (best <= 0.001f)
-			{
-				return null;
-			}
-			if (roof >= best)
-			{
-				return "roof";
-			}
-			if (canopy >= best)
+			float band = mountainBand != null ? mountainBand[i] : 0f;
+			bool gearIsLee = gear > 0f && gearLeeShade != null && gearLeeShade[i] >= gear;
+			string word = RM_SunHeatMath.ShadeCauseWord(roof, canopy, band, cast, gear, gearIsLee, parasol, mov);
+			if (word == "canopy")
 			{
 				ThingDef sp = CanopySpeciesAt(cell);
 				return sp != null ? sp.label + " canopy" : "canopy";
 			}
-			if (mountainBand != null && mountainBand[i] >= best)
-			{
-				return "mountain shade";
-			}
-			if (cast >= best)
-			{
-				return "lee";
-			}
-			if (gear >= best)
-			{
-				return "shade tent";
-			}
-			if (parasol >= best)
-			{
-				return "parasol";
-			}
-			return "moving shade";
+			return word;
 		}
 
 		/// <summary>LONGSHADE_GPT_ENRICHMENT_1 §2: a living shade caster
@@ -1220,6 +1201,14 @@ namespace RimMandrake.CreatureBehaviors
 		private void BuildGearLayer()
 		{
 			System.Array.Clear(gearShade, 0, gearShade.Length);
+			if (gearLeeShade == null || gearLeeShade.Length != gearShade.Length)
+			{
+				gearLeeShade = new float[gearShade.Length];
+			}
+			else
+			{
+				System.Array.Clear(gearLeeShade, 0, gearLeeShade.Length);
+			}
 			if (gearThings.Count == 0)
 			{
 				return;
@@ -1267,7 +1256,14 @@ namespace RimMandrake.CreatureBehaviors
 				len = Mathf.Max(len, 1f);
 				foreach (IntVec3 c in r)
 				{
-					RM_SunHeatMath.CastInto(gearShade, width, height, c.x, c.z, dx, dz, len, ShadowTipShade, depth);
+					RM_SunHeatMath.CastInto(gearLeeShade, width, height, c.x, c.z, dx, dz, len, ShadowTipShade, depth);
+				}
+			}
+			for (int i = 0; i < gearShade.Length; i++)
+			{
+				if (gearLeeShade[i] > gearShade[i])
+				{
+					gearShade[i] = gearLeeShade[i];
 				}
 			}
 			if (gone != null)

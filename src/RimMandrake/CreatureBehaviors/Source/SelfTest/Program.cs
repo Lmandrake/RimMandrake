@@ -191,6 +191,20 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     "a throttle stamped in a later save silenced the notice after loading an earlier one");
             });
 
+            Case("shade readout: a mast's lee reads lee, a tent's footprint shade tent (sc_readouts_name_cause)", () =>
+            {
+                // DirectSun visit 1 (Steve2 2026-12-11): the cell in a long-shade mast's lee read 'shade tent', because
+                // lee-mode gear is stamped into the gear layer with the tents (RM_MapComponent_ShadeGrid.BuildGearLayer)
+                string mast = RM_SunHeatMath.ShadeCauseWord(0f, 0f, 0f, 0f, 0.9f, true, 0f, 0f);
+                string tent = RM_SunHeatMath.ShadeCauseWord(0f, 0f, 0f, 0f, 0.85f, false, 0f, 0f);
+                string open = RM_SunHeatMath.ShadeCauseWord(0f, 0f, 0f, 0f, 0f, false, 0f, 0f);
+                string wall = RM_SunHeatMath.ShadeCauseWord(0f, 0f, 0f, 1f, 0.9f, true, 0f, 0f);
+                Assert(mast == "lee", "a mast's lee reads '" + mast + "', not 'lee'");
+                Assert(tent == "shade tent", "a tent's footprint reads '" + tent + "'");
+                Assert(open == null, "open sun reads '" + open + "'");
+                Assert(wall == "lee", "a wall's lee under a mast's reads '" + wall + "'");
+            });
+
             Case("direct sun: sun heats, a cast shadow and a roof both protect", () =>
             {
                 float sun = HeatstrokeStep(Felt(true, 0f, 0f), HumanSafeMax);
