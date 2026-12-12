@@ -93,7 +93,7 @@ def t_a_ready_or_skipped_look_holds_nothing():
 
 def t_an_open_fix_ticket_holds_the_counted_pass():
     """An open item filed by the mod's last visit (its driver or its route steward) holds the counted pass; one whose
-    window is `owner` is listed and holds nothing; the visit items themselves, a share, a closed item and another
+    window is `owner` (or the live game: a-game-only-ticket-goes-to-the-visit) is listed and holds nothing; the visit items themselves, a share, a closed item and another
     mod's item are not open fixes."""
     ev = [filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1), filed("RIMMANDRAKE_FIX_WMOD_PIPE_LEAK", ROUTE1, "game-up"),
           filed("RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR", DRIVE1, "owner"), filed("RIMMANDRAKE_FIX_WMOD_DONE_ONE", DRIVE1),
@@ -104,9 +104,25 @@ def t_an_open_fix_ticket_holds_the_counted_pass():
     listed = sorted(x["ref"] for x in f["open_set"]["items"])
     want = sorted(["RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", "RIMMANDRAKE_FIX_WMOD_PIPE_LEAK", "RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR"])
     his = facts(tree(visits=2, events=[filed("RIMMANDRAKE_PICK_WMOD_PIPE_COLOUR", DRIVE1, "owner")]))
-    ok = (f.get("owed") == "fix" and listed == want and sorted(blocks(f)) == want[:2]
+    ok = (f.get("owed") == "fix" and listed == want and sorted(blocks(f)) == want[:1]
           and his.get("owed") == "run" and blocks(his) == [])
     return ok, (f.get("owed"), listed, blocks(f), his.get("owed"))
+
+
+def t_a_game_only_ticket_goes_to_the_visit():
+    """An open item of the mod's visit whose window is the live game (needs game-up or bridge) is listed and holds
+    nothing: the batch fix is an offline run that may not take a game, so only the visit's own driver can close it
+    (AUT._road_back hands it to that driver as game_items). Holding the visit on it held it for good (DirectSun visit 2,
+    2026-12-12: RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE). An offline item beside it still holds."""
+    live = [filed("RIMMANDRAKE_SHOW_WMOD_SCENES_BOTH_WAYS", ROUTE1, "game-up"),
+            filed("RIMMANDRAKE_HUNT_WMOD_FLICKER_LIVE", DRIVE1, "bridge")]
+    alone = facts(tree(visits=2, events=live))
+    mixed = facts(tree(visits=2, events=live + [filed("RIMMANDRAKE_FIX_WMOD_FLOW_ZERO", DRIVE1)]))
+    listed = sorted(x["ref"] for x in alone["open_set"]["items"])
+    ok = (alone.get("owed") == "run" and blocks(alone) == [] and listed == sorted(x["id"] for x in live)
+          and all("live game" in x["what"] for x in alone["open_set"]["items"])
+          and mixed.get("owed") == "fix" and blocks(mixed) == ["RIMMANDRAKE_FIX_WMOD_FLOW_ZERO"])
+    return ok, (alone.get("owed"), blocks(alone), listed, mixed.get("owed"), blocks(mixed))
 
 
 def t_a_cited_old_item_holds():
@@ -341,6 +357,7 @@ def main():
         t_an_unresolved_look_holds_the_counted_pass,
         t_a_ready_or_skipped_look_holds_nothing,
         t_an_open_fix_ticket_holds_the_counted_pass,
+        t_a_game_only_ticket_goes_to_the_visit,
         t_a_cited_old_item_holds,
         t_an_owed_fresh_read_holds_only_the_pass_tag,
         t_an_unreadable_source_holds,

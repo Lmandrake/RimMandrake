@@ -8205,7 +8205,8 @@ def open_fix_set(root, mod, n, ex, version, tt=None, *, deploy_stamp=False):
     - ticket: an open ledger item filed caused by the mod's own in-game work (_visit_cause_re), or cited by a failed
       line of a visit up to n (visit_cited_items), less the visit items themselves, an item placed off the mod (its
       home) and an item a paused or moved scene alone cites. One whose window is `owner` is listed and holds nothing:
-      it waits for his act.
+      it waits for his act. One whose window is the live game (LIVE_NEEDS) is listed and holds nothing: no offline
+      batch fix can close it, and the visit's driver carries it.
     A scene edited since its last green run is not a source here: the visit runs that scene again (ingame_to_run), so
     holding the visit for it would hold it for good. A source that cannot be read goes to unread, and holds the pass
     (could not look is never free)."""
@@ -8247,9 +8248,13 @@ def open_fix_set(root, mod, n, ex, version, tt=None, *, deploy_stamp=False):
             if _VISIT_ITEM_RE.search(i) or _STEWARD_ITEM_RE.search(i) or i in paused or (isinstance(h, str) and h and h not in ("unplaced", homes_ok)):
                 continue
             his = x.get("needs") == "owner"
-            items.append({"source": "ticket", "ref": i, "blocks": not his,
-                          "what": "open item %s (needs %s)%s" % (i, x.get("needs") or "unset",
-                                                                 ": his act, it holds nothing" if his else "")})
+            # a live-game item: the batch fix is offline and may take no game, so only the visit's driver can close it
+            # (AUT._road_back hands it over as game_items); holding the visit on it held the visit for good
+            live = x.get("needs") in LIVE_NEEDS
+            items.append({"source": "ticket", "ref": i, "blocks": not (his or live),
+                          "what": "open item %s (needs %s)%s" % (
+                              i, x.get("needs") or "unset", ": his act, it holds nothing" if his else
+                              ": the live game's, the visit carries it and it holds nothing" if live else "")})
     except Exception as e:      # noqa: BLE001
         unread.append("ticket: the ledger could not be read (%s: %s)" % (type(e).__name__, e))
     return {"items": items, "blocking": [x for x in items if x["blocks"]], "unread": unread}

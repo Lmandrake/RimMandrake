@@ -28,6 +28,9 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
   and holding on it would deadlock (no run could turn it green). `build_match.py check <Mod>` names it to run.
 - **an-owner-only-ticket.** An open item whose need is the owner is listed in the open set but holds nothing: no run
   can close it.
+- **a-game-only-ticket.** An open item whose need is the live game (`game-up` or `bridge`) is listed in the open set
+  but holds nothing: the batch fix is an offline run that may take no game, so it cannot close the item, and the
+  visit's driver carries it (promise a-game-only-ticket-goes-to-the-visit).
 - **an-item-that-names-no-mod.** A ledger item that neither carries the mod's name nor is cited by its rows is not
   in its open set.
 
@@ -37,6 +40,9 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
 - **an-unresolved-look-holds-the-counted-pass.** His early-look words with no resolve after them: owed "fix".
 - **a-ready-or-skipped-look-holds-nothing.** A ready save or a skip adds no blocking item.
 - **an-open-fix-ticket-holds-the-counted-pass.** An open fix item of the mod's own visit holds the pass.
+- **a-game-only-ticket-goes-to-the-visit.** An open item of the mod's visit that needs the live game is listed and
+  holds nothing, and an offline item beside it still holds (DirectSun visit 2, 2026-12-12: the batch fix was
+  launched on a game-up item that only the visit could close).
 - **a-cited-old-item-holds.** An open item that a visit's row cites holds, whatever its name.
 - **an-owed-fresh-read-holds-only-the-pass-tag.** A fix whose fresh read is owed stays visible in the open set but holds only the version pass tag. The next visit runs (lean live visits, Part F).
 - **an-unreadable-source-holds.** A source that cannot be read holds the pass and is named.
