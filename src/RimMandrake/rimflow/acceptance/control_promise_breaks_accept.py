@@ -216,6 +216,12 @@ brk("gates-on-stevedesktop-read-archmagis-copy", "use_snapshot() is never true: 
 brk("show-on-stevedesktop-reads-archmagis-copy", "pipe show reads the local store on SteveDesktop, not the pushed copy",
     ("        on_copy = bool(SNAP and SNAP.use_snapshot())\n        if on_copy:\n            sw, r0, copy_why = _switches_of_copy(now)",
      "        on_copy = False\n        if on_copy:\n            sw, r0, copy_why = _switches_of_copy(now)"))
+brk("archmagis-game-hold-never-binds-on-stevedesktop", "Archmagi's game: switches are not excluded from the copy on SteveDesktop",
+    ('        if sc.startswith(MACHINE_ONLY_SCOPES):\n            continue',
+     '        if False:\n            continue'))
+brk("archmagis-game-hold-never-binds-on-stevedesktop", "SteveDesktop's local game: switches are omitted from LOCAL_SCOPES",
+    ('LOCAL_SCOPES = ("item:", "unit:", "game:")',
+     'LOCAL_SCOPES = ("item:", "unit:")'))
 brk("why-names-a-list-tickets-row", "why() never asks the ticket lane for a row: a ticket id reads as a mod",
     ("    line = LD.ticket_line(mod)\n    if line:", "    line = None\n    if line:"))
 

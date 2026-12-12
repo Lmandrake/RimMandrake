@@ -3551,6 +3551,100 @@ def t_gates_on_stevedesktop_read_archmagis_copy():
     check("HELD BY OWNER" in b, "on Archmagi (no copy) the store's own hold binds", b)
 
 
+def t_archmagis_game_hold_never_binds_on_stevedesktop():
+    """Archmagi's `game:a`/`game:b` (ArchBig/ArchSmall) switches in the pushed snapshot never bind on SteveDesktop
+    (where `game:a`/`game:b` mean Steve1/Steve2), while SteveDesktop's own local `game:` switches still bind
+    (HARNESS_REPAIR_CAUSE_4847DE7F, 2026-12-11)."""
+    fresh()
+    import game_lock as GL
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import game_instance as GI
+    copy = os.path.join(TMP, "snapshot_game_scope.json")
+    now = time.time()
+    doc = {"schema": 1, "rev": 944, "sent_at": now, "sent_at_utc": "x", "source_host": "Archmagi",
+           "settings": {"mod_pipeline.advancing": ["LeaningScrub", "Cauldron"]}, "owner_holds": {},
+           "advancing": ["LeaningScrub", "Cauldron"], "all_switches": [], "last_act_at": now, "mod_switches": {},
+           "switches": [
+               {"scope": "game:a", "layer": "control", "why": "the user's walk: Ignition 0.2.0",
+                "said": None, "date": "2026-12-11", "until": None, "act": "ct_000944",
+                "at_pacific": "2026-12-11 02:22:53 PM PST"},
+               {"scope": "game:b", "layer": "control", "why": "the user's walk: FlowWorks 0.2.0",
+                "said": None, "date": "2026-12-11", "until": None, "act": "ct_000948",
+                "at_pacific": "2026-12-11 03:49:56 PM PST"},
+               {"scope": "mod:Cauldron", "layer": "owner", "why": "his hold", "said": "stop Cauldron",
+                "date": "2026-11-16", "until": None, "act": "ct_000001", "at_pacific": "x"},
+           ]}
+
+    def write(d):
+        with open(copy, "w", encoding="utf-8") as f:
+            json.dump(d, f)
+    write(doc)
+
+    env_patch = {"RM_CONTROL_SNAPSHOT": copy, "RM_HOST": "stevedesktop"}
+    with patch.dict(os.environ, env_patch):
+        check(C.game_held("a") is None, "Archmagi's game:a (ArchBig) does not hold Steve1", C.game_held("a"))
+        check(C.game_held("b") is None, "Archmagi's game:b (ArchSmall) does not hold Steve2", C.game_held("b"))
+        check(C.game_held("Steve1") is None, "game_held('Steve1') is None under Archmagi's game:a", C.game_held("Steve1"))
+        check(GL.pipe_hold("a") == (None, None), "game_lock.pipe_hold('a') on SteveDesktop ignores Archmagi's game:a",
+              GL.pipe_hold("a"))
+        check(GI.hold_refusal("a") is None, "game_instance.hold_refusal('a') on SteveDesktop ignores Archmagi's game:a",
+              GI.hold_refusal("a"))
+        b = C.blocked(spec("gs1", family="detached", mod="LeaningScrub", game="a"))
+        check(b is None, "an in-game run on Steve1 is not blocked by Archmagi's game:a", b)
+        b = C.blocked(spec("gs2", family="detached", mod="Cauldron", game="a")) or ""
+        check("HELD BY OWNER" in b and "stop Cauldron" in b,
+              "non-game switches from Archmagi's copy still block on SteveDesktop", b)
+        js = json.loads(C.show(as_json=True)[0])
+        check([s["scope"] for s in js["switches"]] == ["mod:Cauldron"],
+              "pipe show on SteveDesktop omits Archmagi's game:a and game:b switches", js["switches"])
+
+        # Local SteveDesktop game:a (Steve1) switch binds locally and does not affect Steve2
+        C.switch("game:a", True, "Steve1 is on wrong RimWorld version", p=DB)
+        gh_a = C.game_held("a") or ""
+        check("Steve1 is on wrong RimWorld version" in gh_a and "game:Steve1" in gh_a,
+              "SteveDesktop's own local game:a switch holds Steve1", gh_a)
+        check(C.game_held("b") is None, "SteveDesktop's local game:a does not hold Steve2", C.game_held("b"))
+        b = C.blocked(spec("gs3", family="detached", mod="LeaningScrub", game="a")) or ""
+        check("Steve1 is on wrong RimWorld version" in b,
+              "SteveDesktop's own local game:a blocks a Steve1 run", b)
+        check(C.blocked(spec("gs4", family="detached", mod="LeaningScrub", game="b")) is None,
+              "SteveDesktop's local game:a leaves Steve2 unblocked",
+              C.blocked(spec("gs4", family="detached", mod="LeaningScrub", game="b")))
+        ref = GI.hold_refusal("a") or ""
+        check("Steve1 is on wrong RimWorld version" in ref,
+              "game_instance.hold_refusal('a') refuses SteveDesktop's own local game:a", ref)
+        js2 = json.loads(C.show(as_json=True)[0])
+        game_sw = [s for s in js2["switches"] if s["scope"].startswith("game:")]
+        check(len(game_sw) == 1 and game_sw[0]["scope"] == "game:a"
+              and "Steve1 is on wrong RimWorld version" in game_sw[0]["why"],
+              "pipe show on SteveDesktop shows SteveDesktop's local game:a and not Archmagi's", game_sw)
+
+        # Stale Archmagi copy still stops non-game launches, while local game_held reads local store
+        doc["sent_at"] = now - 86400
+        write(doc)
+        gh_stale = C.game_held("a") or ""
+        check("Steve1 is on wrong RimWorld version" in gh_stale and C.game_held("b") is None,
+              "local game_held still reads SteveDesktop's local store when Archmagi's copy is stale", gh_stale)
+        try:
+            got_stale = C.blocked(spec("gs5", family="detached", mod="LeaningScrub", game="a"))
+            check(False, "a stale copy still refuses a launch naming non-game scopes", got_stale)
+        except C.Unreadable as e:
+            check("stale" in str(e), "a stale copy raises Unreadable naming stale for non-game scopes", str(e))
+
+    # On Archmagi (no snapshot copy), the store's own game:a switch still holds ArchBig
+    with patch.dict(os.environ, {"RM_HOST": "archmagi"}):
+        old_snap = os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+        try:
+            gh_arch = C.game_held("a") or ""
+            check("game:ArchBig" in gh_arch and "Steve1 is on wrong RimWorld version" in gh_arch,
+                  "on Archmagi (no copy), local game:a holds ArchBig as before", gh_arch)
+        finally:
+            if old_snap is not None:
+                os.environ["RM_CONTROL_SNAPSHOT"] = old_snap
+
+
 def t_on_copy_host_and_import_probe():
     """on_copy preserves checkouts without control_snapshot, skips importing control_snapshot on non-Steve hosts,
     and surfaces unreadable host probes, broken control_snapshot imports, or an explicit RM_CONTROL_SNAPSHOT when
@@ -3675,7 +3769,8 @@ def main():
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
-              t_gates_on_stevedesktop_read_archmagis_copy, t_on_copy_host_and_import_probe):
+              t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
+              t_on_copy_host_and_import_probe):
         if only and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

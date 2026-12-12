@@ -606,11 +606,15 @@ def _live(row, now):
     return row["until"] is None or now < float(row["until"])
 
 
-# The scopes that SteveDesktop's own store keeps for its own runs (a stop at an easy spot, `pipe off unit:`): they bind
-# there beside Archmagi's copy. Every other switch there (his holds; mod, all, family, game, stage and role offs) is the
-# copy's. 2026-12-05: SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor lifted it on Archmagi
-# (ct_000630), and the launcher and the fresh reader there refused Graffiti work for it.
-LOCAL_SCOPES = ("item:", "unit:")
+# The scopes that SteveDesktop's own store keeps for its own runs and games (a stop at an easy spot, `pipe off unit:`,
+# `pipe off game:`): they bind there beside Archmagi's copy. A `game:` letter is machine-local (`game:a` on Archmagi
+# is ArchBig; on SteveDesktop it is Steve1), so Archmagi's copy's `game:` switches never bind on SteveDesktop
+# (HARNESS_REPAIR_CAUSE_4847DE7F, 2026-12-11: `pipe off game:ArchBig` act ct_000944 refused Steve1's `rw_game.sh down`).
+# Every other switch there (his holds; mod, all, family, stage and role offs) is the copy's. 2026-12-05: SteveDesktop's
+# store kept his Graffiti hold (ct_000030) after the Conductor lifted it on Archmagi (ct_000630), and the launcher and
+# the fresh reader there refused Graffiti work for it.
+LOCAL_SCOPES = ("item:", "unit:", "game:")
+MACHINE_ONLY_SCOPES = ("game:",)
 
 
 def on_copy(c):
@@ -654,17 +658,24 @@ def on_copy(c):
 
 def blocking(c, scopes, now=None):
     """-> the live switch rows on any of `scopes` (owner first, then control; the narrowest scope last). On SteveDesktop
-    the rows are those of Archmagi's copy, and the local store's own run stops (LOCAL_SCOPES); a copy that cannot be
-    read raises Unreadable, never falls back to the local store."""
+    the rows are those of Archmagi's copy (excluding machine-local scopes such as `game:`, whose letters name Archmagi's
+    games, not SteveDesktop's), and the local store's own scopes (LOCAL_SCOPES); a copy that cannot be read raises
+    Unreadable when any requested scope reads the copy, never falls back to the local store."""
     now = time.time() if now is None else now
     q = "SELECT * FROM switches WHERE scope IN (%s)" % ",".join("?" * len(scopes))
     rows = [r for r in c.execute(q, scopes).fetchall() if _live(r, now)]
     if on_copy(c):
-        sw, _, why = _switches_of_copy(now)
-        if sw is None:
-            raise Unreadable("Archmagi's copy of the switches: %s" % why)
-        rows = [r for r in sw if r["scope"] in scopes] + [
-            r for r in rows if r["layer"] != "owner" and str(r["scope"]).startswith(LOCAL_SCOPES)]
+        local_rows = [r for r in rows if r["layer"] != "owner" and str(r["scope"]).startswith(LOCAL_SCOPES)]
+        copy_scopes = [s for s in scopes if not str(s).startswith(MACHINE_ONLY_SCOPES)]
+        if copy_scopes:
+            sw, _, why = _switches_of_copy(now)
+            if sw is None:
+                raise Unreadable("Archmagi's copy of the switches: %s" % why)
+            copy_rows = [r for r in sw if r["scope"] in copy_scopes]
+            have = {(r["scope"], r["layer"]) for r in copy_rows}
+            rows = copy_rows + [r for r in local_rows if (r["scope"], r["layer"]) not in have]
+        else:
+            rows = local_rows
     return sorted(rows, key=lambda r: (0 if r["layer"] == "owner" else 1, scopes.index(r["scope"])))
 
 
@@ -3887,6 +3898,8 @@ def _switches_of_copy(now):
             continue
         r = {k: s.get(k) for k in ("scope", "layer", "why", "said", "date", "until", "act", "at_pacific")}
         sc = str(r["scope"] or "")
+        if sc.startswith(MACHINE_ONLY_SCOPES):
+            continue
         r["extra"] = json.dumps({"design_ok": True}) if sc.startswith("mod:") and sc[4:] in design else None
         rows.append(r)
     return rows, doc["rev"], None
@@ -3949,10 +3962,12 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
             import control_snapshot as SNAP
         except ImportError:
             SNAP = None
+        local_sw = [r for r in sw if r["layer"] != "owner" and str(r["scope"]).startswith(LOCAL_SCOPES)]
         on_copy = bool(SNAP and SNAP.use_snapshot())
         if on_copy:
             sw, r0, copy_why = _switches_of_copy(now)
-            sw = [] if sw is None else sw
+            have = {(r["scope"], r["layer"]) for r in (sw or ())}
+            sw = list(sw or ()) + [r for r in local_sw if (r["scope"], r["layer"]) not in have]
     import mod_next as MN       # the one reader of the tick's reading
     rd, _, rd_why = MN.tick_reading()
     tickmods = MN.tick_rows(rd)

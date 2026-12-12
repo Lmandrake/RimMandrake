@@ -208,6 +208,15 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   own rows bind as before. Before the fix, SteveDesktop's store kept his Graffiti hold (ct_000030) after the Conductor
   lifted it on Archmagi (ct_000630), and the launcher and the fresh reader there refused Graffiti work (2026-12-05).
   Tested by `t_gates_on_stevedesktop_read_archmagis_copy`.
+- **archmagis-game-hold-never-binds-on-stevedesktop.** A `game:` switch scope carries a machine-local game letter
+  (`game:a` on Archmagi is ArchBig; `game:a` on SteveDesktop is Steve1). On SteveDesktop (`control_snapshot.use_snapshot`),
+  `_switches_of_copy` excludes `game:` rows from Archmagi's copy, so an ArchBig or ArchSmall hold on Archmagi never
+  blocks Steve1 or Steve2 in `blocking`, `game_held`, `game_lock.pipe_hold`, `game_instance.hold_refusal`, or `pipe show`.
+  SteveDesktop's own local `game:` switches (`LOCAL_SCOPES` includes `game:`) still bind on SteveDesktop, even when
+  Archmagi's copy is stale, while non-`game:` scopes still read Archmagi's copy and raise Unreadable when the copy is
+  stale. Before the fix, `pipe off game:ArchBig` (act ct_000944) refused `rw_game.sh down` on Steve1 and ended testq job
+  J20261211T221839Z-28e13b.a1 as INVALID/DEPLOY (2026-12-11, HARNESS_REPAIR_CAUSE_4847DE7F). Tested by
+  `t_archmagis_game_hold_never_binds_on_stevedesktop`.
 - **probe-never-lies.** A failed `systemctl` call, an unreadable store or an unreadable `cgroup.procs` file is
   reported as "could not look". A failed `systemctl` call keeps its whole cause. It never reads as "nothing there".
   `pipe doctor` on a store whose write lock is held says locked and exits 3,
