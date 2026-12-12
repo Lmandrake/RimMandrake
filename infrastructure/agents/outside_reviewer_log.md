@@ -10797,3 +10797,11 @@ Outcome: CLEAN
 - what: Read updated `selftest_stage_host.py` and `2026-12-05-account-kill-carry-on/boundary.md` whole beside `maturation_dispatch.py`, `stop_resume.py`, `detached_helper.py`, and `selftest_account_kill_carry_on.py`. `selftest_stage_host.py` adds `t_a_reused_route_binds_the_machines_live_login` wired in `main()`, matching `launch_stage` (`not router_route.get("reused")`). All 12 tests passed under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1` (`ALL PASS`). `2026-12-05-account-kill-carry-on/boundary.md` matches `stop_resume.py:460` (stripping `RM_PICKED_ACCOUNT`), `detached_helper.py:1519,3756,3764`, and all 6 checks in `selftest_account_kill_carry_on.py` (`OK: 0 failed`). `boundary_check.py` covered 10 of 10 and 6 of 6 promises. `style_door.py` read `RESULT: GREEN`, and `code_review_status.py check` read `CLEAN` on `stop_resume.py`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both clean at `a56b21a8ca6` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE publish-sparse-paths (2 files)   Sat Dec 12 04:08:32 PST 2026
+- files: design/specs/2026-12-12-publish-sparse-paths/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-publish-sparse-paths.boundary.md.json
+- result: CLEAN
+- what: Read both files whole beside `src/RimMandrake/Utils/publish.py` (`commit`, lines 443-470) and `src/RimMandrake/Utils/selftest_publish_sparse_paths.py`. Both cited paths exist and match the registration JSON. `selftest_publish_sparse_paths.py` passed under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1` (`worst=0`, `limit=0`, `cases=12`). `boundary_check.py` covered 1 of 1 promise, `style_door.py` read `RESULT: GREEN`, and `code_review_status.py check` read `CLEAN` on `publish.py` (23 pages). Logged two minor nits on `design/specs/2026-12-12-publish-sparse-paths/polish.md`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both clean at `17f8f7e1765` (`RESULT: 1 left of 2524 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records, polish lines, and this log entry)
+- machine: nothing
