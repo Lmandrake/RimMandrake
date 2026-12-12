@@ -10,9 +10,10 @@ the latest forcing wins). Cases:
   no wk_ member places a wind fixture, except wk_incoming_fire's TurnNorth (the walk's own schedule);
   wk_incoming_fire keeps sc_incoming_fire_upwind's size and place in the member order (every 0.1.0 station stays put);
   every fixture a wk_ member places is a generated fixture def (make_fixture_defs.F);
-  a planted member that places its trigger after the save is caught.
+  a planted member that places a batched trigger after the save is caught.
 Exit 0 all PASS, 1 a FAIL.
 """
+from contextlib import contextmanager
 import importlib
 import os
 import sys
@@ -43,21 +44,26 @@ class TimedSession(T.FakeSession):
     def __init__(self):
         super().__init__()
         self.now, self.timed = 0, []
-        under = self.act
         sess = self
 
         class Acts(object):
+            def __init__(self, under):
+                self.under = under
+
             def __getattr__(self, verb):
-                fn = getattr(under, verb)
+                fn = getattr(self.under, verb)
 
                 def do(*a, **k):
                     sess.timed.append((sess.now, verb, a, k))
                     return fn(*a, **k)
                 return do
 
+            @contextmanager
             def batch(self):
-                return under.batch()
-        self.act = Acts()
+                with self.under.batch() as batch:
+                    yield Acts(batch)
+
+        self.act = Acts(self.act)
 
     def play(self, gap):
         self.now += int(gap)
@@ -124,12 +130,13 @@ def main():
         import common as K
         K.stage(s, rd, station=dict(size=(6, 6), margin=4), things={"g": dict(thing="Plant_Grass", at=(1, 1))})
         V.Clock(K, s).to(V.SAVE_AT + 10)
-        s.act.place("RM_IgnitionFixture_DeclaredIgniter", rd.at((0, 1)))
+        with s.act.batch() as b:
+            b.place("RM_IgnitionFixture_DeclaredIgniter", rd.at((0, 1)))
     planted = types.SimpleNamespace(SCENE="wk_planted_late", collect=late_collect, decide=lambda r: [],
                                     contract=lambda: None, STATION=dict(size=(6, 6), margin=4))
     one, _ = run([planted])
     caught = [x for x in wk_acts(one) if x[0] >= V.SAVE_AT]
-    case("a planted member that places its trigger after the save is caught", bool(caught), wk_acts(one))
+    case("a planted member that places a batched trigger after the save is caught", bool(caught), wk_acts(one))
 
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_v020: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))
