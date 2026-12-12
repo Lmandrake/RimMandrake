@@ -107,6 +107,7 @@ ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.path.dirname(
 STATE = os.path.join(ROOT, "infrastructure", "state")
 LEDGER = os.path.join(STATE, "ledger")
 EVENTS = os.path.join(LEDGER, "events.jsonl")
+DEFAULT_EVENTS = EVENTS
 # The ledger of the checkout this file is in, whatever ROOT or EVENTS were rebound to: a test never appends to it
 # (append; test_process.py).
 REAL_LEDGER = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
@@ -146,6 +147,11 @@ CLOSED = os.path.join(ITEMS, "closed")
 SHARD_DIR = "events"
 
 
+def _events_path(path=None):
+    """Explicit paths and rebound EVENTS win; otherwise honor the process ledger redirect."""
+    return path or (EVENTS if EVENTS != DEFAULT_EVENTS else os.environ.get("RIMFLOW_LEDGER") or EVENTS)
+
+
 def shard_dir(path=None):
     """-> the directory holding the per-seat shards for the ledger IN USE.
 
@@ -154,7 +160,7 @@ def shard_dir(path=None):
     shard path bound to the module constant would let a selftest's appends escape into
     the real repo's ledger — the one file with no undo.
     """
-    return os.path.join(os.path.dirname(path or EVENTS) or ".", SHARD_DIR)
+    return os.path.join(os.path.dirname(_events_path(path)) or ".", SHARD_DIR)
 
 
 def shard_path(seat, path=None):
@@ -172,7 +178,7 @@ def ledger_files(path=None):
     incidental: the frozen `events.jsonl` precedes every shard, and shards sort by
     filename — which, since a shard is named for its seat, means alphabetically by seat.
     """
-    head = path or EVENTS
+    head = _events_path(path)
     out = [head] if os.path.exists(head) else []
     d = shard_dir(head)
     try:

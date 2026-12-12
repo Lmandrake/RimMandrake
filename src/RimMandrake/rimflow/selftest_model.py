@@ -1463,6 +1463,20 @@ def t_replay_keeps_no_historical_override_notice():
         "two replays left %d notice(s) on the module list: %r" % (len(left), left[:3]))
 
 
+def t_append_honors_environment_ledger():
+    """The documented environment redirect takes default writes and reads, before the real-ledger guard."""
+    from unittest.mock import patch
+    head = os.path.join(TMP, "env-ledger", "events.jsonl")
+    rebound = os.path.join(TMP, "rebound-ledger", "events.jsonl")
+    with patch.dict(os.environ, {"RIMFLOW_LEDGER": head}), patch.object(model, "EVENTS", model.DEFAULT_EVENTS if hasattr(model, "DEFAULT_EVENTS") else os.path.join(model.LEDGER, "events.jsonl")):
+        model.append(filed("ENV_LEDGER_REDIRECT_1"))
+        assert model.read()[0]["id"] == "ENV_LEDGER_REDIRECT_1"
+        assert model.ledger_files() == [os.path.join(os.path.dirname(head), "events", "DECIDE.jsonl")]
+        with patch.object(model, "EVENTS", rebound):
+            model.append(filed("REBOUND_LEDGER_REDIRECT_1"))
+            assert model.read()[0]["id"] == "REBOUND_LEDGER_REDIRECT_1"
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":
