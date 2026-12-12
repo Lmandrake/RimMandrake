@@ -1,0 +1,4 @@
+{
+  "provider": "codex",
+  "why": "The user assigned this entire work item to Codex, including its harness and orchestration: 'Rules of this run: you are Codex, and this whole work item is yours'. The user also ordered: 'Never start a Claude run: no claude, no detached_helper.py launch, no rimflow spawn.' This constraint applies to LeaningScrub judge preparation, blind looks, live looks and repairs started for this item; it changes no global model pin."
+}
