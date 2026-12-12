@@ -31,4 +31,4 @@ Return ONLY this, with no text before or after:
   "why": "<one sentence: evidence and location; the concrete case; the smallest fix; the relevant unknowns>",
   "fix": null}
 ]}
-An empty findings list is a valid answer. Order the findings by the harm you can show, largest first. At most 15.
+An empty findings list is a valid answer. Order the findings by the harm you can show, largest first. Report every finding that you can show: there is no limit on the count. Never stop at a round number; when the answer must end before the file is fully reported, write as the last finding one with id "more-not-reported" that names the line ranges you did not report on.
