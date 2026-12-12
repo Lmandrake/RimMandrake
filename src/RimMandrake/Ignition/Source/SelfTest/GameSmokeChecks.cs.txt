@@ -27,6 +27,17 @@ switch (args[0])
         if (!prevailing.Enabled || prevailing.BearingDegrees != 137 || prevailing.Bias != 0.625)
             throw new Exception("Finalization did not register the biome's configured bearing and bias.");
         break;
+    case "ash_filth":
+        before.FinalizeInit();
+        before.CheckAshFilth();
+        break;
+    case "tar_flow":
+        before.FinalizeInit();
+        GameVisualChecks.CheckTarFlow(map, before);
+        break;
+    case "pawn_soot_overlay":
+        GameVisualChecks.CheckPawnSootOverlay();
+        break;
     case "soot_reach":
         before.FinalizeInit();
         before.CheckSootReach();
@@ -285,6 +296,7 @@ namespace Verse
         protected Map Map => section.Map;
         // one sub-mesh per material, as the game keeps them; Mesh is the first (the cloud layer)
         private readonly List<(UnityEngine.Material mat, LayerSubMesh mesh)> subMeshes = new List<(UnityEngine.Material, LayerSubMesh)>();
+        public IReadOnlyList<(UnityEngine.Material mat, LayerSubMesh mesh)> SubMeshes => subMeshes;
         public LayerSubMesh Mesh => subMeshes.Count > 0 ? subMeshes[0].mesh : new LayerSubMesh();
         public int AllVerts { get { int n = 0; foreach (var (_, m) in subMeshes) n += m.verts.Count; return n; } }
         public bool AllFinalized { get { foreach (var (_, m) in subMeshes) if (!m.Finalized && m.verts.Count > 0) return false; return subMeshes.Count > 0; } }
@@ -314,8 +326,8 @@ namespace Verse
     }
     public enum MeshParts { All }
     public static class MapMeshFlagDefOf { public const int Gas = 1; }
-    public static class ShaderDatabase { public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
-    public static class MaterialPool
+    public static class ShaderDatabase { public static readonly UnityEngine.Shader FirefoamOverlay = new UnityEngine.Shader(); public static readonly UnityEngine.Shader TransparentPostLight = new UnityEngine.Shader(), Cutout = new UnityEngine.Shader(); }
+    public static partial class MaterialPool
     {
         public static UnityEngine.Material MatFrom(string texture, object shader, UnityEngine.Color color) => new UnityEngine.Material((UnityEngine.Material)null);
     }
@@ -343,7 +355,8 @@ namespace UnityEngine
     }
     public struct Color
     {
-        public Color(float r, float g, float b, float a) { }
+        public readonly float r, g, b, a;
+        public Color(float r, float g, float b, float a) { this.r = r; this.g = g; this.b = b; this.a = a; }
         public static Color white => default;
     }
     public class Shader { }
@@ -362,6 +375,8 @@ namespace UnityEngine
     public struct Vector2
     {
         public float x, y;
+        public static Vector2 one => new Vector2(1, 1);
+        public static Vector2 operator *(Vector2 v, float f) => new Vector2(v.x * f, v.y * f);
         public Vector2(float x, float y) { this.x = x; this.y = y; }
     }
     public struct Rect
@@ -369,7 +384,14 @@ namespace UnityEngine
         public float y;
         public Rect(float x, float y, float w, float h) { this.y = y; }
     }
-    public struct Vector3 { public Vector3(float x, float y, float z) { } }
+    public struct Vector3
+    {
+        public readonly float x, y, z;
+        public Vector3(float x, float y, float z) { this.x = x; this.y = y; this.z = z; }
+        public static Vector3 one => new Vector3(1, 1, 1);
+        public float magnitude => MathF.Sqrt(x * x + y * y + z * z);
+        public static Vector3 operator *(Vector3 v, float f) => new Vector3(v.x * f, v.y * f, v.z * f);
+    }
     public static class Mathf { public static float Abs(float value) => Math.Abs(value); }
 }
 

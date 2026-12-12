@@ -1,0 +1,255 @@
+using System;
+using System.Collections.Generic;
+using RimMandrake.Ignition;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+internal static class GameVisualChecks
+{
+    // The 0.2.0 walk showed a flat tar bank. Read the generated section meshes and their uploaded texels.
+    internal static void CheckTarFlow(Map map, RM_IgnitionMapComponent comp)
+    {
+        const float density = 5f;
+        int tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
+        Array.Fill(comp.smokeHead, density);
+        Array.Fill(comp.smokeMaterial, tar);
+        var section = new Section(map);
+        var layer = new SectionLayer_RMSmoke(section);
+        layer.Regenerate();
+        if (layer.SubMeshes.Count != 3)
+            throw new Exception("A dense tar patch must have a cloud and two flow sheets.");
+
+        double cloud = RM_SmokePaint.BlobAlphaUnderFlow(RM_SmokePaint.Opacity(density, tar));
+        double low = 1, high = 0;
+        int width = section.CellRect.Width;
+        for (int z = 1; z < section.CellRect.maxZ; z++)
+            for (int x = 1; x < section.CellRect.maxX; x++)
+            {
+                double clear = 1 - cloud;
+                for (int sheet = 1; sheet <= 2; sheet++)
+                {
+                    var (mat, mesh) = layer.SubMeshes[sheet];
+                    var texture = (Texture2D)mat.mainTexture;
+                    int vertex = 4 * (z * width + x);
+                    var a = mesh.uvs[vertex];
+                    var b = mesh.uvs[vertex + 2];
+                    double u = (a.x + b.x) / 2 + mat.mainTextureOffset.x;
+                    double v = (a.y + b.y) / 2 + mat.mainTextureOffset.y;
+                    double alpha = (mesh.colors[vertex].a + mesh.colors[vertex + 2].a) / 510.0;
+                    clear *= 1 - alpha * SampleAlpha(texture, u, v);
+                }
+                low = Math.Min(low, 1 - clear);
+                high = Math.Max(high, 1 - clear);
+            }
+        Console.WriteLine($"dense tar patch opacity: {low:F3} .. {high:F3}");
+        if (high - low < 0.10)
+            throw new Exception("The dense tar patch loses its billows when its rendered opacity varies by less than 0.10.");
+    }
+
+    private static double SampleAlpha(Texture2D tex, double u, double v)
+    {
+        int n = RM_SmokePaint.FlowTexSize;
+        double x = (u - Math.Floor(u)) * n - 0.5, y = (v - Math.Floor(v)) * n - 0.5;
+        int left = (int)Math.Floor(x), bottom = (int)Math.Floor(y);
+        double dx = x - left, dy = y - bottom;
+        double At(int i, int j) => tex.Pixels[((j + n) % n) * n + (i + n) % n].a / 255.0;
+        return (1 - dy) * ((1 - dx) * At(left, bottom) + dx * At(left + 1, bottom))
+             + dy * ((1 - dx) * At(left, bottom + 1) + dx * At(left + 1, bottom + 1));
+    }
+
+    // The walk's sooted pawn wore brown firefoam spots. Inspect the material requested by the shipped drawer.
+    internal static void CheckPawnSootOverlay()
+    {
+        var drawer = new RM_PawnSootDrawer(new Pawn());
+        var material = drawer.DrawBody().overlayMat;
+        var tint = material.color;
+        double[] expected = RM_PawnSootKernel.Tint;
+        if (tint.r != (float)expected[0] || tint.g != (float)expected[1] || tint.b != (float)expected[2]
+            || tint.a != (float)RM_PawnSootKernel.TintAlpha)
+            throw new Exception("The pawn overlay material does not use the soot tint.");
+
+        double[] smudge = RM_PawnSootKernel.SmudgeAlpha();
+        var texture = material.mainTexture as Texture2D;
+        if (texture?.Pixels?.Length != smudge.Length)
+            throw new Exception("The pawn overlay material does not use the generated smudge texture.");
+        for (int i = 0; i < smudge.Length; i++)
+            if (texture.Pixels[i].a != (byte)Math.Round(255 * smudge[i]))
+                throw new Exception($"The pawn overlay texture differs from the soot smudge at texel {i}.");
+    }
+}
+
+namespace RimMandrake.Ignition
+{
+    public partial class RM_IgnitionMapComponent
+    {
+        private const float AshVisibleDepth = 0.03f, SootVisibleDepth = 0.1f;
+        private readonly HashSet<int> ashShown = new(), ashSurface = new();
+        private float[] ashDepth, sootDepth;
+        private RM_AshKernel ash;
+        private void UpdateAshSurfaceAt(int i) { }
+
+        public void CheckAshFilth()
+        {
+            ash = new RM_AshKernel(Width, Height);
+            ashDepth = new float[Width * Height];
+            sootDepth = new float[ashDepth.Length];
+            int index = Idx(1, 1);
+            var cell = CellOf(index);
+            ashDepth[index] = AshVisibleDepth;
+            ash.RebuildCells(ashDepth);
+            ShowAsh();
+            if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth dust || dust.thickness != 1)
+                throw new Exception("Visible ash must start with one clump.");
+
+            ashDepth[index] = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
+            ShowAsh();
+            if (cell.GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth drift
+                || drift.thickness != RM_AshKernel.FilthThicknessMost)
+                throw new Exception("Ash at burial depth must draw the thickest mound.");
+        }
+    }
+}
+
+namespace Verse
+{
+    public partial struct IntVec3
+    {
+        public Thing GetFirstThing(Map map, ThingDef def) => map.Ash.GetValueOrDefault((x, z));
+    }
+
+    public partial class Map
+    {
+        public readonly Dictionary<(int, int), Filth> Ash = new();
+    }
+
+    public partial class Pawn
+    {
+        public int thingIDNumber = 1;
+        public readonly PawnDrawer Drawer = new();
+    }
+
+    public class PawnDrawer
+    {
+        public readonly PawnRenderer renderer = new();
+    }
+
+    public class PawnRenderer
+    {
+        public readonly Graphic BodyGraphic = new(), HeadGraphic = new();
+    }
+
+    public class Graphic
+    {
+        public bool EastFlipped => false;
+        public bool WestFlipped => false;
+        public Material MatAt(Rot4 rot) => new Material(new Shader()) { mainTexture = new Texture2D(1, 1, TextureFormat.RGBA32, false) };
+    }
+
+    public enum Rot4 { East, West }
+
+    public static class Rand
+    {
+        public static void PushState(int seed) { }
+        public static void PopState() { }
+        public static Vector3 InsideUnitCircleVec3 => default;
+    }
+
+    public static class MeshPool
+    {
+        public static Mesh GridPlane(Vector2 size) => new Mesh();
+        public static Mesh GridPlaneFlip(Vector2 size) => new Mesh();
+    }
+
+    public struct MaterialRequest
+    {
+        public Texture2D maskTex, mainTex;
+        public Color color;
+        public Shader shader;
+    }
+
+    public static partial class MaterialPool
+    {
+        public static Material MatFrom(MaterialRequest request) =>
+            new Material(request.shader) { mainTexture = request.mainTex, color = request.color };
+    }
+}
+
+namespace RimWorld
+{
+    public class Filth : Thing
+    {
+        public int thickness = 1;
+        public bool CanBeThickened => thickness < 5;
+        public void ThickenFilth() => thickness++;
+        public void ThinFilth() => thickness--;
+    }
+
+    public static class ThingDefOf
+    {
+        public static readonly ThingDef Filth_Ash = new();
+    }
+
+    public static class FilthMaker
+    {
+        public static bool TryMakeFilth(IntVec3 cell, Map map, ThingDef def) =>
+            map.Ash.TryAdd((cell.x, cell.z), new Filth());
+    }
+
+    public struct PawnDrawParms { }
+
+    public abstract class PawnOverlayDrawer
+    {
+        protected readonly Pawn pawn;
+        protected PawnOverlayDrawer(Pawn pawn) => this.pawn = pawn;
+        protected enum OverlayLayer { Body }
+
+        protected struct CacheKey
+        {
+            public OverlayLayer layer;
+            public Rot4 pawnRot;
+            public Mesh bodyMesh;
+        }
+
+        public struct DrawCall
+        {
+            public Material overlayMat;
+            public Matrix4x4 matrix;
+            public Mesh overlayMesh;
+            public bool displayOverApparel;
+            public Vector4 maskTexScale, mainTexScale, mainTexOffset;
+        }
+
+        protected abstract void WriteCache(CacheKey key, PawnDrawParms parms, List<DrawCall> writeTarget);
+
+        public DrawCall DrawBody()
+        {
+            var draws = new List<DrawCall>();
+            WriteCache(new CacheKey { layer = OverlayLayer.Body, pawnRot = Rot4.East, bodyMesh = new Mesh() }, default, draws);
+            return draws[0];
+        }
+    }
+}
+
+namespace UnityEngine
+{
+    public class Mesh
+    {
+        public Bounds bounds => new Bounds();
+    }
+
+    public struct Bounds
+    {
+        public Vector3 size => Vector3.one;
+    }
+
+    public struct Vector4
+    {
+        public Vector4(float x, float y, float z = 0, float w = 0) { }
+    }
+
+    public struct Matrix4x4
+    {
+        public static Matrix4x4 Scale(Vector3 scale) => default;
+    }
+}

@@ -298,8 +298,24 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
             encoding="utf-8",
         )
         shutil.copyfile(HERE / "Source" / "SelfTest" / "SootReachChecks.cs.txt", folder / "SootReachChecks.cs")
+        ash = (game / "HeatAshSky.cs").read_text(encoding="utf-8")
+        start = ash.index("        private void ShowAsh()")
+        end = ash.index("\n        }", start) + len("\n        }")
+        (folder / "ShowAsh.cs").write_text(
+            "using System.Collections.Generic; using RimWorld; using Verse; namespace RimMandrake.Ignition {"
+            "public partial class RM_IgnitionMapComponent {\n" + ash[start:end] + "\n}}",
+            encoding="utf-8",
+        )
+        start = soot.index("    public class RM_PawnSootDrawer")
+        end = soot.index("\n    }", start) + len("\n    }")
+        (folder / "PawnSootDrawer.cs").write_text(
+            "using System.Collections.Generic; using RimWorld; using UnityEngine; using Verse;"
+            "namespace RimMandrake.Ignition {\n" + soot[start:end] + "\n}",
+            encoding="utf-8",
+        )
+        shutil.copyfile(HERE / "Source" / "SelfTest" / "GameVisualChecks.cs.txt", folder / "GameVisualChecks.cs")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        checks = (only,) if only else ("section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach")
+        checks = (only,) if only else ("section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay")
         results = []
         for check in checks:
             ok, _ = run_step(f"game_smoke:{check}", [dotnet, "run", "--project", project_arg,
@@ -463,7 +479,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
 
-    if args.only in ("hover_wisp", "hover_patch", "soot_reach"):
+    if args.only in ("hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay"):
         return 0 if check_game_smoke(dotnet, args.only) else 1
 
     if args.only:

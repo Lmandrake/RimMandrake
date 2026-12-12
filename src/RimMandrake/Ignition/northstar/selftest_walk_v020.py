@@ -176,11 +176,10 @@ def blast_cases():
     o = fs.rect[:2]
     tag = WB.SCENE + "_"
     cells = {"sooted": WB.SRC.SOOTED, "far": WB.SRC.FAR, "animal": WB.SRC.ANIMAL}
-    waits = {a[0][len(tag):]: k.get("cell") for t, verb, a, k in fs.timed
-             if verb == "job" and len(a) > 1 and a[1] == "Wait" and str(a[0]).startswith(tag)}
-    want = {n: (o[0] + c[0], o[1] + c[1] - 1) for n, c in cells.items()}
-    case("wk_blast holds the sooted colonist, the far colonist and the muffalo facing south (Wait on the cell south)",
-         waits == want, (waits, want))
+    jobs = {a[0][len(tag):]: (a[1], k.get("cell")) for t, verb, a, k in fs.timed
+            if t < V.SAVE_AT and verb == "job" and len(a) > 1 and str(a[0]).startswith(tag)}
+    want = {n: ("Wait", (o[0] + c[0], o[1] + c[1] - 1)) for n, c in cells.items()}
+    case("wk_blast leaves each pawn waiting and facing south before the save", jobs == want, (jobs, want))
 
 
 def main():

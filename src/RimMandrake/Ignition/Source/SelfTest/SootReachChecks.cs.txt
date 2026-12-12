@@ -52,8 +52,11 @@ namespace Verse
         public List<Thing> GetThingList(Map map) => map.Things.TryGetValue((x, z), out var things) ? things : new List<Thing>();
     }
 
-    public class Thing { }
-    public class Pawn : Thing
+    public class Thing
+    {
+        public void Destroy() { }
+    }
+    public partial class Pawn : Thing
     {
         public readonly RaceProperties RaceProps = new RaceProperties();
         public bool Dead, Sooted;
