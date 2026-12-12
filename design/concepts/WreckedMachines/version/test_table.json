@@ -94,11 +94,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 20.14,
-    "last": "wreckedmachines fuzz: 29500 cases, 34648942 steps, 13.09s total -> OK",
-    "at": "2026-12-12T00:29:08Z",
+    "seconds": 8.89,
+    "last": "wreckedmachines fuzz: 29500 cases, 34648942 steps, 6.04s total -> OK",
+    "at": "2026-12-12T09:41:27Z",
     "result": "PASS",
-    "build": "0ce0034ed7fb7094f2bc",
+    "build": "893de5cfbce47f5a6e53",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_fuzz.py",
     "margins": []
    }
@@ -156,11 +156,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 8.13,
-    "last": "salvage rule: OK (fuzz salvage: 3000 cases, 8003 steps, 0.05s, 0 failures; 41 variants executed, 40 red)",
-    "at": "2026-12-12T00:29:16Z",
+    "seconds": 10.5,
+    "last": "salvage rule: OK (fuzz salvage: 3000 cases, 8003 steps, 0.04s, 0 failures; 41 variants executed, 40 red)",
+    "at": "2026-12-12T09:41:37Z",
     "result": "PASS",
-    "build": "9dcd71e4561c2d31e176",
+    "build": "180a037a710e808f16d7",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_salvage_rule.py",
     "margins": []
    }
@@ -295,11 +295,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.2,
+    "seconds": 2.51,
     "last": "T_REPAIR_STATE_WALK: PASS",
-    "at": "2026-12-12T00:29:23Z",
+    "at": "2026-12-12T09:41:40Z",
     "result": "PASS",
-    "build": "7d77401b67825ba48a6a",
+    "build": "b84fdf4e2e8c4847634e",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_repair_walk.py",
     "margins": []
    }
@@ -327,11 +327,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.12,
+    "seconds": 4.94,
     "last": "T_NEIGHBOUR_NAMES: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-12T00:29:28Z",
+    "at": "2026-12-12T09:41:45Z",
     "result": "PASS",
-    "build": "fdf4b5c7d6b400ccbfa3",
+    "build": "9ef0b74e392cffb2cd94",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_neighbour_names.py",
     "margins": []
    }
@@ -355,11 +355,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.05,
     "last": "T_FORGE_GATES_GONE: PASS (5 rows, 0 not PASS)",
-    "at": "2026-12-12T00:29:28Z",
+    "at": "2026-12-12T09:41:45Z",
     "result": "PASS",
-    "build": "8331dc6f805c9ef4d1fd",
+    "build": "2972212fb7a662eca2c1",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_forge_gates_gone.py",
     "margins": []
    }
@@ -387,11 +387,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.03,
+    "seconds": 0.94,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-12T09:14:44Z",
+    "at": "2026-12-12T09:41:46Z",
     "result": "PASS",
-    "build": "fa6bb3ee55c69d8aac2e",
+    "build": "bfcec1250ef124146251",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -475,11 +475,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 98.97,
+    "seconds": 48.84,
     "last": "WreckedMachines lint planted-defect selftest: 21/21 ok",
-    "at": "2026-12-12T06:30:59Z",
+    "at": "2026-12-12T09:42:35Z",
     "result": "PASS",
-    "build": "d04bf3d33ca3ae5303e7",
+    "build": "9fc68f1d67118fa45819",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wreckedmachines_lint.py",
     "margins": []
    }
@@ -510,11 +510,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.11,
     "last": "STATIC: PASS (0 findings)",
-    "at": "2026-12-12T06:30:59Z",
+    "at": "2026-12-12T09:42:35Z",
     "result": "PASS",
-    "build": "c6728b2b6475c3279076",
+    "build": "11afe377d2f52a0003b2",
     "command": "python3 src/RimMandrake/WreckedMachines/validation.py",
     "margins": []
    }
@@ -1232,11 +1232,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.78,
+    "seconds": 0.52,
     "last": "sc_text_names_no_setting: PASS 3 components, 0 not PASS",
-    "at": "2026-12-12T06:31:00Z",
+    "at": "2026-12-12T09:42:35Z",
     "result": "PASS",
-    "build": "6d918283ce2c00a21868",
+    "build": "fab01bd8442aed168917",
     "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
     "margins": []
    }
@@ -1265,11 +1265,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.98,
+    "seconds": 2.09,
     "last": "wrecked_links: 28 wrecked defs judged, 5 owe pipes, 27 owe conduit, 0 problems",
-    "at": "2026-12-12T06:31:02Z",
+    "at": "2026-12-12T09:42:37Z",
     "result": "PASS",
-    "build": "2c1a48fb06e4dbce4095",
+    "build": "d02e7065510a56f82e01",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_wrecked_links_draw_in.py",
     "margins": []
    },
@@ -1672,11 +1672,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.06,
     "last": "T_LATER_STAYS_OUT: PASS",
-    "at": "2026-12-12T00:31:29Z",
+    "at": "2026-12-12T09:42:37Z",
     "result": "PASS",
-    "build": "57e1433c673305486f7a",
+    "build": "5a806a4d50d6d15d9caa",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_later_stays_out.py",
     "margins": []
    }
