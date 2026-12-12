@@ -123,7 +123,58 @@ class RecordedState(unittest.TestCase):
         L.append(L.owner_keep_ruling(self.a,owner_said='keep this original'))
         self.unchanged_refusal(lambda:self.install(self.b))
 
-if __name__=='__main__':
-    r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(RecordedState))
+def t_exact_live_rehydration_keeps_the_record():
+    return unittest.TestSuite([
+        RecordedState('test_exact_recorded_live_rehydrates_untracked_absence'),
+        RecordedState('test_exact_rehydration_preserves_owner_keep_and_existing_refusals')])
+
+
+def t_first_install_records_identical_bytes():
+    return unittest.TestSuite([RecordedState('test_first_install_records_identical_bytes')])
+
+
+def t_recorded_match_stays_idempotent():
+    return unittest.TestSuite([RecordedState('test_recorded_match_idempotent_and_first_dry_run_writes_nothing')])
+
+
+def t_recorded_physical_drift_refuses():
+    return unittest.TestSuite([RecordedState('test_recorded_physical_drift_refuses_even_matching_incoming')])
+
+
+def t_mechanical_retirement_restores_exact_picture():
+    return unittest.TestSuite([RecordedState('test_mechanical_retirement_restores_exact_picture_and_valid_chain')])
+
+
+# This same case checks the real publication guard over the full transition chain.
+t_publication_chain_stays_valid = t_mechanical_retirement_restores_exact_picture
+
+
+def t_unknown_absence_stays_refused():
+    return unittest.TestSuite([
+        RecordedState('test_unknown_sparse_absence_stays_refused'),
+        RecordedState('test_different_restore_and_owner_retirement_stay_refused'),
+        RecordedState('test_invalid_mechanical_retirement_stays_refused'),
+        RecordedState('test_missing_recorded_picture_never_changes_selection_or_bypasses_sparse_guard')])
+
+
+def t_normal_art_guards_remain():
+    return unittest.TestSuite([
+        RecordedState('test_existing_guards_apply_to_identical_first_install'),
+        RecordedState('test_keep_cannot_be_displaced_and_first_event_passes_guard')])
+
+
+def main():
+    suite=unittest.TestSuite([
+        t_exact_live_rehydration_keeps_the_record(),
+        t_first_install_records_identical_bytes(),
+        t_recorded_match_stays_idempotent(),
+        t_recorded_physical_drift_refuses(),
+        t_mechanical_retirement_restores_exact_picture(),
+        t_unknown_absence_stays_refused(),
+        t_normal_art_guards_remain()])
+    r=unittest.TextTestRunner().run(suite)
     print('art recorded-state worst=%d broken promises; limit=0; cases=%d'%(len(r.failures)+len(r.errors),r.testsRun),flush=True)
-    raise SystemExit(not r.wasSuccessful())
+    return 0 if r.wasSuccessful() else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

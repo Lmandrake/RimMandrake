@@ -1,6 +1,7 @@
 # BOUNDARY: art install reads recorded state beside physical bytes
 
-Code: `src/RimMandrake/Utils/art/artledger.py`, `install`.
+Code: `src/RimMandrake/Utils/art/artledger.py` (`install`) and
+`src/RimMandrake/Utils/art/selftest_art_install_recorded_state.py` (explicit promise suites).
 Tests: `src/RimMandrake/Utils/art/selftest_art_install_recorded_state.py`.
 
 ## ACCEPTS
