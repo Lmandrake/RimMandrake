@@ -19,7 +19,7 @@ The continuation's shared switch promise and test are on the [report-card bounda
 
 - **a-finished-run-record.** A record in the detached run dir with `status` finished, `result`, `item`, `at`, `seat`,
   `model`, `out` (claude's result JSON) and, for a continuation, `continued_from` / `continue_kind`.
-- **an-item-read.** `read_item`'s `{state, wait_until, notes}` from the run's clone, or None when it cannot be read.
+- **an-item-read.** `read_item`'s `{state, wait_until, needs, notes}` from the run's clone, or None when it cannot be read.
   A note that a run wrote holds that run's unit in `role_unit`.
 - **a-boot-reading.** `detached_helper.boot_facts`: this machine's boot time (`btime` in `/proc/stat`) and the last
   journal entry of the boot before it (`journalctl --list-boots`), each None with its reason when it cannot be read.
@@ -57,6 +57,9 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-hand-off-on-a-work-bundle-run.** A work bundle's run follows the bundle's rule, which reads no hand-off note.
 - **a-hand-off-on-a-host-with-no-conductor-log.** On a host with no Conductor log (SteveDesktop) no run starts and the
   line that says why is not written; the run's finish step says that the line was not written.
+- **a-no-live-rule-in-other-words.** Only a brief that holds `maturation.NO_LIVE_MARK` (the opening words of
+  `maturation.FIXER_LIVE_RULE`) forbids a live test here. A brief that forbids one in other words, and an item read
+  with no `needs` (a read made before the field), are continued as before.
 
 ## PROMISES (each one is owed a check of the same name)
 
@@ -70,6 +73,19 @@ The continuation's shared switch promise and test are on the [report-card bounda
   refused set-down that the run did not resolve are continued as before.
   Measured 2026-12-04: runs `...1796390058` and `...1796394895` wrote `LEFT FOR THE CONDUCTOR:` and exited 0, and both
   were continued as `owed`.
+- **an-offline-fixer-whose-item-needs-the-game-starts-no-continuation.** A run that ended success, its item open
+  with a `LEFT OPEN:` note, whose brief forbids a live test (it holds `maturation.NO_LIVE_MARK`: the offline
+  road-back fixer's brief, and every continuation of it) and whose item now needs the game (its ledger `needs` is
+  in `maturation.LIVE_NEEDS`), starts no continuation. The why names the item, its need and the Maturation tick:
+  the rest is Stage 6 work, which the tick gives to a run that holds a game (a holder or a Test Pilot sitting).
+  The offline fixer's brief (`maturation_autonomy.offline_close`) tells it to end exactly so. A live brief, an item
+  that needs no game, a run that said nothing (owed), a context reload, another open lane ticket, a refused
+  set-down and a run the spend watchdog stopped are continued as before.
+  Measured 2026-12-11: the road-back fixer `...1797034227` on RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES ended so,
+  and was continued one effort step up as `...1797037100` with the same brief, which could not run the one live
+  criterion left, while the Maturation tick already held the mod's road back. Over both machines' run records, 2
+  continuations of a brief that holds the mark were found: this one, and one work-bundle restart on Archmagi, which
+  follows the bundle's rule and is not changed here.
 - **the-first-line-of-a-relaunch-brief-says-what-the-record-shows.** The first line of every relaunch brief, a blind
   role's included, says what the record of the previous run shows: was interrupted, was stopped, ended with work left,
   or ended with its item still open and nothing said. A run that exited 0 is never called interrupted. The line never

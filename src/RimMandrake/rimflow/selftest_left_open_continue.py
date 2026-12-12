@@ -1649,6 +1649,72 @@ def t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows():
                   "was interrupted") and not SPEND.search(line), repr(line))
 
 
+# ---------------------------------------------------------------- an offline fixer whose item now needs the game
+# RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES (2026-12-11): the road-back fixer ...1797034227 ran under the offline
+# fixer's brief ("Run no live test in this run"), did its offline work, set its item to `needs game-up` and wrote
+# "LEFT OPEN: only criterion A1 (L2, live) is left", as offline_close tells it to. The end continued it with the same
+# brief, one effort step up, and the continuation (...1797037100) could do nothing: the rest needs a game, which its
+# brief forbids, and the Maturation tick already held the mod's road back for a run with the game.
+NEEDS_ITEM = "RIMMANDRAKE_OFFLINE_FIXER_NEEDS_GAME_TEST_ITEM"
+NEEDS_LEFT = ("LEFT OPEN: only criterion A1 (L2, live) is left; the offline test is green. Live command for A1: "
+              "python.exe prove.py --load. needs set to game-up.")
+
+
+def t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation():
+    name = "an-offline-fixer-whose-item-needs-the-game-starts-no-continuation"
+    import maturation_autonomy as AUT
+    off = AUT.fixer_brief(NEEDS_ITEM, "Pyrelands", 0, None, live=False)
+    on = AUT.fixer_brief(NEEDS_ITEM, "Pyrelands", 0, None, live=True)
+    at = T0 + 120000
+
+    def case(what, brief, needs, notes=None, **kw):
+        clear_continuations()
+        N[0] += 1
+        rec = make_run(item="%s_%d" % (NEEDS_ITEM, N[0]), brief=brief, at=at + N[0] * 100, **kw)
+        got = {"state": "ready", "notes": notes(rec) if notes else [run_note(rec, NEEDS_LEFT, rec["at"] + 500)]}
+        if needs is not None:
+            got["needs"] = needs
+        p, _ = go(rec, got, now=rec["at"] + 700)
+        return p, rec
+    for needs in ("game-up", "bridge"):
+        p, rec = case("the offline fixer", off, needs)
+        check("%s: needs %s, none planned" % (name, needs), p["act"] == "none" and not LAUNCHES, str(p)[:300])
+        check("%s: needs %s, the why names the game and the Maturation tick" % (name, needs),
+              needs in p["why"] and rec["item"] in p["why"] and "Maturation tick" in p["why"], p["why"][:300])
+    p, _ = case("a continuation of it", "CONTINUED BY ITSELF: continuation 1\n\n" + off, "game-up")
+    check("%s: a continuation's brief that carries the offline brief is read the same" % name,
+          p["act"] == "none" and not LAUNCHES, str(p)[:300])
+    # work it may still do: carried on as before
+    for what, brief, needs in (("an offline item", off, "offline"), ("no needs read", off, None),
+                               ("a live brief", on, "game-up"), ("a plain builder", "# Fix the probe\n\nRepair.", "game-up")):
+        p, _ = case(what, brief, needs)
+        check("%s: %s is still continued" % (name, what), p["act"] == "continue" and len(LAUNCHES) == 1, str(p)[:300])
+    p, _ = case("nothing said", off, "game-up", notes=lambda r: [])
+    check("%s: an offline fixer that said nothing is still owed its one continuation" % name,
+          p["act"] == "continue" and p.get("kind") == "owed", str(p)[:300])
+    p, _ = case("a reload", off, "game-up", out={"result": "PROGRESS: state saved, restart me", "usage": {}},
+                notes=lambda r: [])
+    check("%s: a context reload it asked for is still continued" % name, p["act"] == "continue"
+          and p.get("kind") == "reload", str(p)[:300])
+    # the item read carries the ledger's needs (detached_helper.READ_ITEM)
+    led = os.path.join(TMP, "needs_ledger.jsonl")
+    with open(led, "w", encoding="utf-8") as f:
+        for ev in ({"event": "file", "id": NEEDS_ITEM, "ts": "2026-12-11T00:00:00Z", "seat": "BENCH", "title": "t",
+                    "for": "BENCH", "kind": "build"},
+                   {"event": "needs", "id": NEEDS_ITEM, "ts": "2026-12-11T00:01:00Z", "seat": "BENCH", "to": "game-up"}):
+            f.write(json.dumps(ev) + "\n")
+    import subprocess
+    prog = DH.READ_ITEM.replace("import model\n", "import model\nmodel.EVENTS = %r\n" % led, 1)
+    r = subprocess.run([sys.executable, "-c", prog, NEEDS_ITEM], cwd=os.path.dirname(os.path.dirname(os.path.dirname(
+        HERE))), capture_output=True, text=True, timeout=120)
+    try:
+        got = json.loads(r.stdout)
+    except ValueError:
+        got = {}
+    check("%s: the item read carries its needs" % name, got.get("needs") == "game-up",
+          "rc %d %s %s" % (r.returncode, str(got)[:200], r.stderr[-300:]))
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
@@ -1677,6 +1743,7 @@ def main():
               t_a_restart_killed_run_whose_item_closed_plans_none, t_an_unreadable_boot_is_a_named_no,
               t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once,
               t_a_run_that_ended_its_own_work_starts_no_continuation,
+              t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation,
               t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows):
         try:
             t()

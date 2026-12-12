@@ -2915,8 +2915,11 @@ LIVE_IN_RUN_RULE = (
 
 # In every offline-closing fixer's brief (maturation_autonomy OFFLINE_CLOSE): a fix is one repair of the batch after a
 # live pass; it runs no live test; the next pass runs the scenarios that the repairs touch (owner, 2026-12-03).
+# NO_LIVE_MARK opens it: left_open_continue reads a brief that holds it as one that may not run the live work it left
+# (live_work_only; design/specs/2026-11-19-run-end-continue/boundary.md).
+NO_LIVE_MARK = "**Run no live test in this run**"
 FIXER_LIVE_RULE = (
-    "- **Run no live test in this run** (owner, 2026-12-03: \"These two processes shouldn't even be coupled.\"). Your fix "
+    "- " + NO_LIVE_MARK + " (owner, 2026-12-03: \"These two processes shouldn't even be coupled.\"). Your fix "
     "is one repair of the offline batch after a live pass. The next live pass runs only the scenarios of the live plan "
     "(`design/concepts/%(mod)s/version/live_plan.md`) whose inputs the repairs touch, after the build and the offline "
     "tests are complete (`python3 src/RimMandrake/rimflow/report_cards.py live-gate %(mod)s`). If your fix adds or "

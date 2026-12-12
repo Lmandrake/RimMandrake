@@ -43,6 +43,12 @@ Conductor's close is left"). The Conductor log gets one line saying so
 (RIMMANDRAKE_FIX_LEFT_OPEN_CONTINUE_RELAUNCHES_FINISHED_RUN_AS_INTERRUPTED: 2026-12-04, a gather run and a review run
 wrote that note, were continued as owed, and the reviewer's brief began "An earlier attempt was interrupted"). The
 first line of every relaunch brief says what the record shows (record_says).
+An offline fixer whose item now needs the game is not continued either (live_work_only): its brief forbids a live
+test (maturation.NO_LIVE_MARK, the offline road-back fixer's brief and every continuation of it), its LEFT OPEN note
+leaves the item with `needs` game-up or bridge (maturation_autonomy.offline_close tells it to end so), and the rest is
+Stage 6 work that the Maturation tick gives to a run that holds a game. On 2026-12-11 the fixer of
+RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES ended so and was continued one effort step up with the same brief,
+which could not run the one live criterion left.
 Boundary: design/specs/2026-11-19-run-end-continue/boundary.md. Never continued:
 any other killed run, a voided (but see above) or failed run, a closed item (a lane with every ticket closed), an owner-held mod, a paused pipeline,
 a `pipe off` switch on its scope; a gate that cannot be read is a named no. A continuation that landed no work commit
@@ -399,6 +405,19 @@ def waiting(got, now):
     return None if p is None else "%s, so a continuation now has nothing to do" % p.why
 
 
+def live_work_only(rec, got):
+    """-> why a run whose brief forbids a live test is not continued, or None. The brief holds maturation.NO_LIVE_MARK
+    (the offline road-back fixer's, which a continuation's brief carries on) and the item read says it now needs the
+    game (`needs` in maturation.LIVE_NEEDS): what is left is Stage 6 work, which the Maturation tick gives to a run that
+    holds a game. A read with no `needs` (made before the field) is None: the run is continued as before."""
+    import maturation as M
+    needs = got.get("needs") if isinstance(got, dict) else None
+    if needs not in M.LIVE_NEEDS or M.NO_LIVE_MARK not in brief_of(rec):
+        return None
+    return ("its brief runs no live test and %s now needs %s: the rest is Stage 6 work, which the Maturation tick "
+            "gives to a run that holds a game; a continuation of this brief may not do it" % (rec.get("item"), needs))
+
+
 # ---------------------------------------------------------------- the stuck-worker ladder
 # Owner by card 2026-11-25: a stuck worker gets "Effort up, then model up"; a Fable run on stuck work uses "High".
 # Page design/specs/2026-11-25-effort-ladder/boundary.md. A run is stuck in two cases. Case one: the ticket filer
@@ -703,6 +722,10 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     kind = None
     newer_reload = reloaded and (not noted or (noted.get("ts") != "its result text" and
                                               DH._epoch(reloaded.get("ts")) >= DH._epoch(noted.get("ts"))))
+    if item_open and noted and not newer_reload and not cap and not [t for t in open_lane if t != item]:
+        left_live = live_work_only(rec, got)
+        if left_live and not refused_why(rec)[0]:
+            return dict(base, act="none", live_left=True, why=left_live)
     if item_open and newer_reload:
         if (rec.get("env") or {}).get("RM_REPORT_CARDS") == "1" and not cap:
             return dict(base, act="none", why="the builder's unit handled its own context reload")

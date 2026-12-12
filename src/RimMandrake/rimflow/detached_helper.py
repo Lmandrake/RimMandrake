@@ -2961,13 +2961,13 @@ try:
 except Exception as e:
     start = {"unreadable": "%s: %s" % (type(e).__name__, e)}
 print(json.dumps({"state": getattr(it, "state", None), "wait_until": getattr(it, "wait_until", None), "rest": rest,
-                  "home": getattr(it, "home", None), "start": start,
+                  "home": getattr(it, "home", None), "needs": getattr(it, "needs", None), "start": start,
                   "notes": [e for e in evs if e.get("id") == item and e.get("event") == "note"]}))
 """
 
 
 def read_item(clone, item):
-    """-> {"state", "wait_until", "home", "start", "notes"} for the item as the run's clone folds its ledger (the run's
+    """-> {"state", "wait_until", "home", "needs", "start", "notes"} for the item as the run's clone folds its ledger (the run's
     own close sits there before any other clone pulls it), or None when that cannot be read. start: start_check.facts,
     the item's park."""
     try:
