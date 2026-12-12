@@ -21,7 +21,8 @@ class SharedMonitorScreens(unittest.TestCase):
     def test_alarm_animation_changes_without_moving_machine(self):
         a=np.array(M.console(1,"warning",0.0)); b=np.array(M.console(1,"warning",0.8))
         changed=np.any(a!=b,axis=2)
-        self.assertTrue(changed.any())
+        x0, y0, x1, y1 = M.SCREEN_RECTS[1][2]
+        self.assertTrue(changed[y0:y1, x0:x1].any(), "The warning alarm must blink")
         inside=np.zeros(changed.shape,bool)
         for x0,y0,x1,y1 in M.SCREEN_RECTS[1]: inside[y0:y1,x0:x1]=True
         self.assertFalse(changed[~inside].any())
