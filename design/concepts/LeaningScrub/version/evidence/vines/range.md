@@ -40,7 +40,10 @@ cap 12 originate in RM_CompProperties_Weeper; Walking step 2, growth .05, tail
 chance .5 and yield 10 originate in RM_CompProperties_Walking and its shipped def.
 Contact thresholds and doses originate in the loaded comps; common block 1.5 and
 half-growth safety come from the locked bar and shipped patch. Float tolerance
-1e-6 permits serialization error only. The 6000-tick phase bound comes from the
+1e-6 permits serialization error only. A float32 challenge reads the actual
+single-precision values of loaded .8/.2 thresholds and bodies. Matrix labels
+round to five decimals, matching the declared 0.00001 boundary sampling; the
+strict band comparison still uses the original observed numbers. The 6000-tick phase bound comes from the
 existing scene contracts, not a gameplay deadline. Random opportunity windows
 are declared before collection; no observed successful opportunity is UNMEASURED,
 never a product PASS. Keep production-clock boundaries in the existing C# kernel
@@ -52,3 +55,15 @@ It excludes actual engine jobs, rendering, RNG distribution, loaded inheritance,
 third-party patches and save serialization; original game evidence and sealed
 fresh looks decide these. Every reader prints worst violated predicates, limit
 zero and count of arms read. Missing channels remain UNMEASURED.
+
+The precision/boundary overlap has two regions. Loaded .8/.2 float32 metadata
+can differ from decimal labels without changing a free or armed state: accept
+that representation. The blocking threshold 1.5 is exactly representable; its
+next float32 neighbor, 1.5000001192092896, is genuinely above it and belongs in
+the blocked region. Rounded matrix labels alone let that neighbor replace the
+equality witness, a false pass reproduced by the separate equality challenge.
+The same substitution also hid the free-threshold equality case when replaced
+by its lower neighbor. One rule covers both: the matrix requires an actual
+exact-loaded-threshold observation for each free- or block-equality label. Original floats still decide bands. This resolves the two
+requirements by separating case labeling from the equality witness, with no
+change to the owner's strict greater-than bar or the serialization tolerance.

@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import tempfile
 import types
@@ -99,6 +100,27 @@ def fixture(kind, origin=100, shift=0):
 
 
 class Instruments(unittest.TestCase):
+    def test_loaded_float_precision_preserves_strict_bands(self):
+        arms=fixture('vine_contact')
+        for a in arms:
+            for key in ('free','block','min_growth','body','growth'):
+                if a[key] is not None:
+                    a[key]=struct.unpack('f',struct.pack('f',a[key]))[0]
+        self.assertEqual(C.offences('vine_contact',arms),[])
+        row=next(a for a in arms if a['form']=='RM_WeeperVenomvine' and a['body']==1.5 and a['name']=='baseline')
+        row['crossed']=False
+        self.assertTrue(C.offences('vine_contact',arms))
+
+    def test_threshold_equality_not_replaced_by_float_neighbor(self):
+        arms=fixture('vine_contact')
+        row=next(a for a in arms if a['form']=='RM_WeeperVenomvine' and a['body']==1.5 and a['name']=='baseline')
+        row.update(body=1.5000001192092896,band='blocked',crossed=False,path_cells=[],travel_ticks=None)
+        self.assertTrue(C.offences('vine_contact',arms))
+        arms=fixture('vine_contact')
+        row=next(a for a in arms if a['form']=='RM_WeeperVenomvine' and a['body']==.8 and a['name']=='baseline')
+        row['body']=.7999999523162842
+        self.assertTrue(C.offences('vine_contact',arms))
+
     def test_locked_form_census(self):
         expected={'RM_VenomvineThicket','RM_DrippingVenomvine','RM_TwitcherVenomvine',
             'RM_HollowVenomvine','RM_CrownVenomvine','RM_RearingVenomvine','RM_WalkingVenomvine',

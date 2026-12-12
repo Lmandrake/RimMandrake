@@ -71,8 +71,8 @@ def contact(a):
     path='none' if form in ('RM_HollowVenomvine','RM_SleeperVenomvine') else 'marked' if form in ('RM_WalkingVenomvine','RM_SwornVenomvine') else 'shared'
     need(a['path']==path,'wrong effective contact component')
     need(a['block'] is None if form=='RM_SleeperVenomvine' else a['block']==1.5,'wrong barrier component/strict block threshold')
-    need(a['free'] is None if form=='RM_SleeperVenomvine' else number(a['free']) and (a['free']>.8 if form=='RM_HollowVenomvine' else a['free']==.8),'wrong effective free band')
-    need(a['min_growth']==(None if path=='none' else .2 if form=='RM_SwornVenomvine' else .5),'wrong arming threshold or absent comp')
+    need(a['free'] is None if form=='RM_SleeperVenomvine' else number(a['free']) and (a['free']>.8 if form=='RM_HollowVenomvine' else close(a['free'],.8)),'wrong effective free band')
+    need(a['min_growth'] is None if path=='none' else close(a['min_growth'],.2 if form=='RM_SwornVenomvine' else .5),'wrong arming threshold or absent comp')
     threshold=a['min_growth'] or .5
     need(0<=a['growth']<=1 and (a['growth']<threshold if n=='young' else a['growth']==threshold if n=='armed' else a['growth']>=threshold),'wrong growth regime')
     flags(a,contact_enabled=n!='contact_off',pass_enabled=n!='pass_off',grounded=n!='airborne',immune=n=='immune',
@@ -199,7 +199,12 @@ def offences(kind,arms):
                 meta=(a['free'],a['block'])
                 if a['form'] in metadata:need(metadata[a['form']]==meta,'inconsistent loaded form thresholds')
                 metadata[a['form']]=meta
-                key=(a['form'],a['body'],a['name']);need(key not in seen,'duplicate form/size/regime');seen.add(key)
+                # Normalize only the requested matrix label; band comparisons retain actual floats.
+                label=round(a['body'],5)
+                for threshold in (a['free'],a['block']):
+                    if threshold is not None and label==round(threshold,5):
+                        need(a['body']==threshold,'threshold equality witness replaced by a neighboring body size')
+                key=(a['form'],label,a['name']);need(key not in seen,'duplicate form/size/regime');seen.add(key)
             if set(metadata)!=set(FORMS):raise Missing('not every loaded form observed')
             for form,(free,block) in metadata.items():required.update((form,s,n) for s in sizes(free,block) for n in CONTACT_REGIMES)
             if seen!=required:raise Missing('missing per-form threshold/regime rows')

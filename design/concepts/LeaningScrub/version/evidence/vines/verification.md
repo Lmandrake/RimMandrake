@@ -5,7 +5,7 @@ Range and exact later live commands are in range.md and live.md beside this page
 
 `python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py` first exited 1
 before check_vines.py existed, printing `worst=3 missing instruments; limit=0;
-cases=3`. The current suite has 15 tests. Its official green output is the
+cases=3`. The current suite has 17 tests. Its official green output is the
 lossless offline_runs/selftest_vines_checks.txt.gz file beside this folder.
 The generator reads 12,870 arms, 4,279 growth-boundary arms, 72 wind headings and
 735 missing-field challenges. Exact bodies at and above 1.5, sixteen form names,
@@ -63,3 +63,12 @@ The maker and its fixture were excluded from another fresh read by their existin
 FLAGGED records. fresh_reader.py holds reports those flags; the standing rule
 prohibits rereading a FLAGGED file. Their current four promise tests still read
 CLEAN. No third inspection was requested for those files.
+
+Float32 representation challenges reproduced false refusals on loaded .8/.2
+thresholds and body labels. The repaired metadata/label handling preserves raw
+floats for band decisions. Separate neighbor challenges then reproduced false
+passes if a rounded label replaced an exact free or block equality witness.
+One equality-witness rule now covers both thresholds. range.md maps the two
+regions; float-red, float-equality-red and float-free-red logs preserve the red
+readings. The current 17-test suite and all 20 runnable offline commands pass,
+and the current test file again has a recorded planted-fault red.
