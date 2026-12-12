@@ -4302,6 +4302,135 @@ def _steel_span_pawn(S):
     S.row('SSP_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
 
 
+# sc_bridges_walked (RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD; his walk 2026-12-12: "Please do more
+# thorough testing of having people actually walk across the bridges and grab some snapshots of how they appear graphically
+# while they're on the bridge"; station 58: one colonist, Nate, brought a steel jetty down). Every bridge and jetty a player
+# builds over a 4 m pit (timber; steel in each look, east-west and north-south; heavy east-west in each look; steel and heavy
+# jetties reaching east in each look), railings on: a colonist walks across (captures at the near end, mid-span and the far
+# end), then two colonists together, then a muffalo carrying a full pack. Each deck must hold every one of them as a floor;
+# the span's load and rating are read while each stands mid-span. Kind A (a pass/fail reading per bridge), no clock past the
+# walks. Rows: one per bridge (BW_<name>), held = the deck squares still standing after all three crossings.
+BW_LOOKS = ('Scrapper', 'Industrial', 'Modern', 'Futuristic')
+BW_PLOT_W, BW_PLOT_H, BW_PER_ROW = 11, 9, 5
+
+
+def _bw_plan():
+    """[(name, kind, tier, look, dir)]: kind bridge|jetty, dir 'ew' or 'ns' (a jetty reaches east)."""
+    plan = [('timber_ew', 'bridge', 'timber', None, 'ew')]
+    plan += [('steel_%s_%s' % (l, d), 'bridge', 'steel', l, d) for d in ('ew', 'ns') for l in BW_LOOKS]
+    plan += [('heavy_%s_ew' % l, 'bridge', 'heavy', l, 'ew') for l in BW_LOOKS]
+    plan += [('%s_jetty_%s' % (t, l), 'jetty', t, l, 'ew') for t in ('steel', 'heavy') for l in BW_LOOKS]
+    return plan
+
+
+def _bw_geometry(kind, d, px, pz):
+    """(pit cells, drag a, drag b, near ground, mid deck, far end, shot rect x, z, w, h) of one plot."""
+    if d == 'ns':
+        pit = [(px + x, pz + z) for x in range(3, 6) for z in range(2, 6)]
+        return pit, (px + 4, pz + 1), (px + 4, pz + 6), (px + 4, pz), (px + 4, pz + 3), (px + 4, pz + 7), px + 1, pz, 7, 9
+    pit = [(px + x, pz + z) for x in range(3, 7) for z in range(2, 5)]
+    if kind == 'jetty':
+        return pit, (px + 2, pz + 3), (px + 4, pz + 3), (px + 1, pz + 3), (px + 3, pz + 3), (px + 4, pz + 3), px, pz + 1, 9, 6
+    return pit, (px + 2, pz + 3), (px + 7, pz + 3), (px + 1, pz + 3), (px + 4, pz + 3), (px + 8, pz + 3), px, pz + 1, 10, 6
+
+
+def _bw_span(S, cell):
+    """ProofSpan at a deck square -> dict (tier load rating state decks) or None when no bridge stands there."""
+    r = S.sc(SPROOF, 'ProofSpan', '%d,%d' % cell)
+    if not r.startswith('SPAN tier='):
+        return None, r
+    d = {k: _num(r, k) for k in ('load', 'rating', 'decks')}
+    d['state'] = r.split('state=')[1].split()[0]
+    return d, r
+
+
+def _bw_walkers(S, ids, to, wait):
+    """Order each walker to `to` (the last one waits); -> [arrived?] from order_pawn's own reading."""
+    got = []
+    for k, pid in enumerate(ids):
+        r = S.call('jawa/order_pawn', pawnId=pid, x=to[0], z=to[1], waitTicks=wait if k == len(ids) - 1 else 1,
+                   draft=True) or {}
+        got.append(bool(((r.get('pawns') or [{}])[0]).get('arrived')))
+    return got
+
+
+def _bw_pack(S, at, pid):
+    """A full pack on a muffalo: two stacks of steel (75 x 0.5 kg each = 75 kg; a muffalo carries 84) put in its inventory.
+    -> the number of stacks it holds."""
+    S.B.call('jawa/spawn_batch', ops='Steel:%d,%d,75;Steel:%d,%d,75' % (at[0], at[1], at[0], at[1]))
+    held = 0
+    for t in (S.B.call('jawa/list_things', defName='Steel', rect='%d,%d,1,1' % at, limit=10) or {}).get('things') or []:
+        r = S.B.call('jawa/inventory_transfer', pawn=pid, mode='add', thing=t['id']) or {}
+        held += 1 if r.get('success') is not False else 0
+    return held
+
+
+def _bridges_walked(S):
+    import validation_core as V
+    tap = V.tap_start(S.B)
+    plan = _bw_plan()
+    ox, oz = O[0] - 40, O[1] - 30
+    rows_n = (len(plan) + BW_PER_ROW - 1) // BW_PER_ROW
+    rect = '%d,%d,%d,%d' % (ox - 1, oz - 1, BW_PER_ROW * BW_PLOT_W + 2, rows_n * BW_PLOT_H + 2)
+    S.clear(rect, 'Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:' + rect)
+    S.call('jawa/set_roof_batch', ops='None:' + rect)
+    S.call('jawa/weather_set', weather='Clear', lockWeather=True)
+    table = []
+    for k, (name, kind, tier, look, d) in enumerate(plan):
+        px, pz = ox + (k % BW_PER_ROW) * BW_PLOT_W, oz + (k // BW_PER_ROW) * BW_PLOT_H
+        pit, a, b, near, mid, far, sx, sz, sw, sh = _bw_geometry(kind, d, px, pz)
+        S.dig(pit, 8)
+        row_look = '-'
+        if kind == 'jetty':
+            built = S.sc(SPROOF, 'ProofJetty', '%d,%d;%d,%d;%s;god;%s' % (a + b + (tier, look)))
+        else:
+            built = S.sc(SPROOF, 'ProofBuild', '%d,%d;%d,%d;%s;god' % (a + b + (tier,)))
+            if look:
+                row_look = S.sc(SPROOF, 'ProofBridgeLook', '%d,%d;%s' % (mid + (look,)))
+        rails = S.sc(SPROOF, 'ProofRails', '%d,%d;on' % mid)
+        span0, raw0 = _bw_span(S, mid)
+        row = {'station': name, 'kind': kind, 'tier': tier, 'look': look or '-', 'dir': d, 'built': built[:80], 'look_set': row_look[:80],
+               'rails': rails, 'decks0': span0 and span0['decks'], 'walks': []}
+        if not span0 or not span0['decks']:
+            row['why'] = 'not built: %s / %s' % (built[:120], raw0[:120])
+            table.append(row)
+            S.row('BW_%s' % name, False, row, unmeasured=True)
+            continue
+        for who, kinds in (('one colonist', ['Colonist']), ('two colonists', ['Colonist', 'Colonist']),
+                           ('a loaded muffalo', ['Muffalo'])):
+            ids = [S.pawn(kd, near, 'player', xeno=(kd == 'Colonist')) for kd in kinds]
+            pack = _bw_pack(S, near, ids[0]) if kinds == ['Muffalo'] else None
+            S.ticks(30)
+            tag = '%s_%s' % (name, who.replace(' ', '_'))
+            if who == 'one colonist':
+                S.shot(tag + '_near', (sx, sz), sw, sh)
+            at_mid = _bw_walkers(S, ids, mid, 900)
+            S.ticks(60)
+            s_mid, raw_mid = _bw_span(S, mid)
+            S.shot(tag + '_mid', (sx, sz), sw, sh)
+            at_far = _bw_walkers(S, ids, far, 900) if kind == 'bridge' else at_mid
+            S.ticks(60)
+            if who == 'one colonist' and kind == 'bridge':
+                S.shot(tag + '_far', (sx, sz), sw, sh)
+            s_end, raw_end = _bw_span(S, mid)
+            held = bool(s_mid and s_end and s_end['decks'] == span0['decks'])
+            row['walks'].append({'who': who, 'held': held, 'arrived_mid': at_mid, 'arrived_far': at_far,
+                                 'load_mid': s_mid and s_mid['load'], 'rating': s_mid and s_mid['rating'],
+                                 'state_mid': s_mid and s_mid['state'], 'pack_stacks': pack,
+                                 'read_mid': raw_mid[:100], 'read_end': raw_end[:100]})
+            for pid in ids:
+                S.call('jawa/pawn_force_incapacitate', pawn=pid, action='vanish')
+            if not held:
+                break        # a fallen deck carries nobody else
+        row['held'] = all(w['held'] for w in row['walks']) and len(row['walks']) == 3
+        table.append(row)
+        walked = all(all(w['arrived_mid']) for w in row['walks'])
+        S.row('BW_%s' % name, row['held'], row, unmeasured=not walked and row['held'])
+    S.r['bridges_walked'] = table
+    errs = [e for e in tap.since() if str(e.get('Level', '')).lower() in ('error', 'exception')]
+    S.row('BW_no_new_error_line', not errs, {'count': len(errs), 'lost': tap.lost}, unmeasured=tap.lost > 0)
+
 # sc_works_rebuild_turn (FlowWorks 0.2.0 bar works_on_approved_footprints): each of the four works wrecked, then rebuilt on the
 # same square as Kludged and then Refurbished; the two rotatable works turned through all four facings. After each grade the
 # scene reads every work the map holds: the footprint it occupies, its inspect name, and its four port squares. The approved
@@ -5720,6 +5849,7 @@ scene_pour_spreads = _run('scene_pour_spreads', _pour_spreads)
 scene_wet_sluice_face = _run('scene_wet_sluice_face', _wet_sluice_face)
 scene_hidden_body_sign = _run('scene_hidden_body_sign', _hidden_body_sign)
 scene_steel_span_pawn = _run('scene_steel_span_pawn', _steel_span_pawn)
+scene_bridges_walked = _run('scene_bridges_walked', _bridges_walked)
 scene_works_rebuild_turn = _run('scene_works_rebuild_turn', _works_rebuild_turn)
 scene_rain_fills_moat = _run('scene_rain_fills_moat', _rain_fills_moat)
 scene_swale_soaks = _run('scene_swale_soaks', _swale_soaks)
@@ -5740,7 +5870,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_sprinkler_pump, scene_faucet_drink, scene_one_network, scene_reel_deployed,
                  scene_drawbridge_shores, scene_canal_film_crops, scene_pump_station_gain, scene_pipe_down_pit_wall,
                  scene_dig_controls, scene_pool_intake_lift, scene_pour_spreads, scene_wet_sluice_face,
-                 scene_hidden_body_sign, scene_steel_span_pawn, scene_works_rebuild_turn, scene_rain_fills_moat,
+                 scene_hidden_body_sign, scene_steel_span_pawn, scene_bridges_walked, scene_works_rebuild_turn, scene_rain_fills_moat,
                  scene_swale_soaks, scene_pit_depth_look, scene_tank_gauges, scene_two_liquids_one_network,
                  scene_network_panel, scene_fountain_loop, scene_fountain_liquids, scene_every_switch_off,
                  scene_raid_finds_its_way)}

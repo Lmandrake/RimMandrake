@@ -7064,6 +7064,47 @@
     "ran": false,
     "why": "UNRUN 2026-12-12: every game was held by another run when this item's run looked (game_lock.py query all: ArchBig BENCH WreckedMachines range rehearsal, ArchSmall CODEX_FLOWWORKS_CARD looks capture, Steve1 BENCH DirectSun visit 2, Steve2 BENCH Ignition ash look); recorded with maturation.py unrun"
    }
+  },
+  "sc_bridges_walked": {
+   "id": "sc_bridges_walked",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_bridges_walked",
+   "entry_exists": true,
+   "new": true,
+   "observes": "every bridge and jetty a player builds over a 4 m pit (timber; steel each look east-west and north-south; heavy each look; steel and heavy jetties each look), railings on, carries one colonist, then two together, then a muffalo with a full pack: the deck squares still stand after each crossing; captures at the near end, mid-span and far end",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_SuspensionMath.cs",
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs",
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_DeckArt.cs",
+    "src/RimMandrake/FlowWorks/Source/Pits/Suspension/Building_SuspensionDeck.cs"
+   ],
+   "why_game": "pawns pathing over a hung deck and the span's load as they stand on it; the look of a pawn on each deck",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_bridges_walked --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "built_in_stage": "direct line RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD (2026-12-12)",
+   "cheaper_why": "walking pawns over every built bridge needs the game; the load rule itself is decided offline by T_BRIDGES",
+   "contract": {
+    "claim": "each built deck carries a colonist, two colonists and a loaded pack animal as a floor",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_bridges_walked on the walk map or a quicktest map",
+    "valid_opportunity": "each bridge reads its deck squares after it is built (a bridge that is not built reads UNMEASURED)",
+    "success": "every BW_ row PASS: decks after each crossing equal decks built",
+    "forbidden_effects": "a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "UNRUN: written 2026-12-12 with its offline fake-bridge run; never the game yet"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
+   }
   }
  },
  "bars": [
@@ -9305,6 +9346,8 @@
   "selftest_wall_faces_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for wall_faces_proof.py (WATER_DEPTH_RESKIN_HE_LOOKS_FIRST L3):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_water_looks_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for water_looks_proof.py:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_water_walks.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the decilitre / level-water reads of water_scenes_walk.py, its mock, annotate_water_scenes.py and the ACCUMULATING index.html of river_scenes_walk.py / objects_sheet.py (WALKS_FIX, 2026-10-17).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_work_bar.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for work_bar.py (WORK_PRIORITY_FIX_ZERO_IGNORED_UNMANUAL):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)"
+  "selftest_work_bar.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for work_bar.py (WORK_PRIORITY_FIX_ZERO_IGNORED_UNMANUAL):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_bridges_walked_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_bridges_walked: a fallen deck reads FAIL, a held deck PASS) (RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD)",
+  "selftest_flowworks_railing_on_deck.py": "art: each look's railing edge picture draws its rail on RM_RailingLayerMath.EdgeRailLine (RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD)"
  }
 }
