@@ -28,6 +28,7 @@ for d in (HERE, UTILS):
 os.environ["RM_HOST"] = "archmagi"
 
 import control as C  # noqa: E402
+import control_settings as CS  # noqa: E402
 import judge_beside as JB  # noqa: E402
 
 RESULTS = []
@@ -40,7 +41,6 @@ def case(name, ok, detail=""):
 
 
 def t_control(db):
-    C.init(db)
     C.switch("game:a", True, "the user's walk", p=db)
     spec = {"family": "card_look", "mod": "Pyrelands", "game": "ArchBig", "stage": None}   # a mod on the advancing list (one_mod_rule)
     case("the game hold refuses a look with no reason", C.blocked(spec, p=db) is not None, C.blocked(spec, p=db))
@@ -59,6 +59,10 @@ def t_control(db):
     got = C.blocked(dict(spec, despite_hold=WHY), p=db)
     case("a reason never passes a mod off", got is not None, got)
     C.switch("mod:Pyrelands", False, "test: on", p=db)
+    C.switch("stage:in_game", True, "stage off", p=db)
+    got = C.blocked(dict(spec, stage="in_game", despite_hold=WHY), p=db)
+    case("a reason never passes a stage off", got is not None and "stage:in_game" in got, got)
+    C.switch("stage:in_game", False, "test: on", p=db)
     C.switch("all", True, "all off", p=db)
     got = C.blocked(dict(spec, despite_hold=WHY), p=db)
     case("a reason never passes `all` off", got is not None, got)
@@ -152,6 +156,8 @@ def main():
     db = os.path.join(tmp, "control.db")
     os.environ["RM_CONTROL_DB"] = db
     try:
+        C.init(db)
+        CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
         for t in (lambda: t_control(db), t_cli, t_cli_live_evidence, t_holder):
             try:
                 t()
