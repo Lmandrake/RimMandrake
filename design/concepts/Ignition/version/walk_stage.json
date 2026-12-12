@@ -170,8 +170,8 @@
       "bars": [
         "fire_start_mark"
       ],
-      "look": "Three dry grass patches set burning before the save by three different causes: lightning (left), a hot blast (middle) and a declared device (right).",
-      "test_now": "Press play at speed 3 for about 30 seconds, until the three fires burn out. On the burned ground of each patch find the fire-start mark where its fire began; select it and read what lit it: lightning, a hot blast, a declared device.",
+      "look": "Three dry grass patches set burning before the save by three different causes: lightning (left), a hot blast (middle) and a declared device (right). Where each fire began, the burned ground carries a fire-start mark: a small orange ring with a flame in it, with the words that say what lit the fire beside it.",
+      "test_now": "Press play at speed 3 for about 30 seconds, until the three fires burn out. Zoom in on each burned patch: at the west end of it (its left edge, middle row) sits a small orange ring with a flame, and the words beside it name the cause: \"Lit by lightning\", \"Lit by a hot blast\", \"Lit by device: …\". Click the ring to read the full account (how many cells it spread across). The device patch gets its ring a little later than the other two.",
       "holds": [
         "RM_FireStartMark"
       ]

@@ -217,6 +217,12 @@ namespace RimMandrake.Ignition
             }
         }
 
+        /// <summary>The short form drawn on the map beside a mark: <see cref="FormatCause"/> without its closing full stop.</summary>
+        public static string FormatCauseLabel(string cause, string actor)
+        {
+            return FormatCause(cause, actor).TrimEnd('.');
+        }
+
         public static string FormatInspect(string cause, string actor, int burnedCells)
         {
             string line = FormatCause(cause, actor);

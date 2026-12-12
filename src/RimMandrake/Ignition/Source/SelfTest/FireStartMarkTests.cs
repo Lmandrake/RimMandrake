@@ -65,6 +65,19 @@ namespace RimMandrake.Ignition.SelfTest
                 Console.WriteLine("  fire_start_mark/all_five_causes_read_plainly_and_distinctly: 6 distinct cause texts verified");
             });
 
+            t.RunCase("fire_start_mark/label_beside_the_mark_names_the_cause_in_a_few_words", () =>
+            {
+                // The user's walk of 2026-12-12: nobody found a mark. The words drawn beside the mark are the cause alone.
+                string lightning = RM_BurnRecordKernel.FormatCauseLabel("lightning", "unknown");
+                string blast = RM_BurnRecordKernel.FormatCauseLabel("blast", "unknown");
+                string device = RM_BurnRecordKernel.FormatCauseLabel("declared_device", "Igniter");
+                TestRunner.AssertEqual("Lit by lightning", lightning, "lightning label");
+                TestRunner.AssertEqual("Lit by a hot blast", blast, "blast label");
+                TestRunner.AssertEqual("Lit by device: Igniter", device, "device label names the device");
+                TestRunner.AssertTrue(!lightning.EndsWith(".") && lightning.Length < 40, "label has no full stop and stays short");
+                Console.WriteLine($"  fire_start_mark/label_beside_the_mark: '{lightning}' | '{blast}' | '{device}'");
+            });
+
             t.RunCase("fire_start_mark/survives_spread_reload_and_extinction_then_fades_with_scar", () =>
             {
                 var k = new RM_BurnRecordKernel();

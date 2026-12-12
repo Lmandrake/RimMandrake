@@ -189,59 +189,84 @@ namespace RimMandrake.Ignition
     [StaticConstructorOnStartup]
     public static class RM_IgnitionDraw
     {
-        /// <summary>The glow of every ember aloft on the current map, drawn each frame from the live flights (plan.md
-        /// §Embers: "Pool draw data and batch visible flight instances. Flight, draw and landing share identity"). Each
-        /// flight is a glowing head at its true position and height plus two fading points where it was a few ticks before,
-        /// so a calm spark reads as a short rise and fall and a gale ember as a long glowing arc. One pooled matrix list per
-        /// brightness, drawn instanced (up to 1023 per call).</summary>
+        /// <summary>Every ember aloft on the current map, drawn each frame from the live flights (plan.md §Embers: "Pool draw
+        /// data and batch visible flight instances. Flight, draw and landing share identity"). Each flight is a bit of fire:
+        /// a round glowing head (white-yellow core, orange halo) at its true position and height, a glowing orange tail
+        /// stretched back along the path it flew in the last <see cref="TailTicks"/> ticks, and a grey smoke streamer behind
+        /// that, so the direction and speed of the ember read at a glance (the user's look of 2026-12-12: embers read as
+        /// green grass seeds; make them "bits of fire with smoke streamers"). One pooled matrix list per picture, drawn
+        /// instanced (up to 1023 per call).</summary>
         public static void EmberGlow(Map map, RM_EmberKernel embers, int t)
         {
             if (embers == null || embers.Flights.Count == 0) return;
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
-            for (int k = 0; k < TrailSteps.Length; k++) glowMatrices[k].Clear();
-            float alt = AltitudeLayer.MoteOverhead.AltitudeFor();
+            for (int k = 0; k < Pictures; k++) glowMatrices[k].Clear();
             foreach (EmberFlight fl in embers.Flights.Values)
             {
-                for (int k = 0; k < TrailSteps.Length; k++)
-                {
-                    int at = t - TrailSteps[k];
-                    if (at < fl.LaunchedTick) break;
-                    EmberPosition p = embers.PositionOf(fl, at);
-                    if (!view.Contains(new IntVec3((int)p.X, 0, (int)p.Y))) continue;
-                    var pos = new Vector3((float)p.X + 0.5f, alt, (float)p.Y + 0.5f + (float)p.Height * HeightToScreen);
-                    float s = TrailSize[k];
-                    glowMatrices[k].Add(Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(s, 1f, s)));
-                }
+                EmberPosition p = embers.PositionOf(fl, t);
+                if (!view.Contains(new IntVec3((int)p.X, 0, (int)p.Y))) continue;
+                Vector3 headAt = DrawPoint(p);
+                Vector3 tailAt = DrawPoint(embers.PositionOf(fl, Math.Max(fl.LaunchedTick, t - TailTicks)));
+                Vector3 smokeAt = DrawPoint(embers.PositionOf(fl, Math.Max(fl.LaunchedTick, t - SmokeTicks)));
+                AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);
+                AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);
+                glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,
+                    new Vector3(HeadSize, 1f, HeadSize)));
             }
-            for (int k = 0; k < TrailSteps.Length; k++)
+            for (int k = 0; k < Pictures; k++)
             {
                 List<Matrix4x4> all = glowMatrices[k];
                 if (!SystemInfo.supportsInstancing)
                 {
                     // a backend with no GPU instancing: the same matrices, one draw each
-                    for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n], GlowMat[k], 0);
+                    for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n], EmberMat[k], 0);
                     continue;
                 }
-                GlowMat[k].enableInstancing = true;   // Unity refuses an instanced draw of a material without it
+                EmberMat[k].enableInstancing = true;   // Unity refuses an instanced draw of a material without it
                 for (int from = 0; from < all.Count; from += 1023)
                 {
                     int n = Math.Min(1023, all.Count - from);
-                    if (from == 0 && n == all.Count) Graphics.DrawMeshInstanced(MeshPool.plane10, 0, GlowMat[k], all);
-                    else Graphics.DrawMeshInstanced(MeshPool.plane10, 0, GlowMat[k], all.GetRange(from, n));
+                    if (from == 0 && n == all.Count) Graphics.DrawMeshInstanced(MeshPool.plane10, 0, EmberMat[k], all);
+                    else Graphics.DrawMeshInstanced(MeshPool.plane10, 0, EmberMat[k], all.GetRange(from, n));
                 }
             }
         }
 
+        /// <summary>Where a flight point draws: its cell centre, lifted up the screen by its height.</summary>
+        private static Vector3 DrawPoint(EmberPosition p) =>
+            new Vector3((float)p.X + 0.5f, 0f, (float)p.Y + 0.5f + (float)p.Height * HeightToScreen);
+
+        /// <summary>A streak picture from <paramref name="tail"/> to <paramref name="head"/>: the picture's bright right end
+        /// sits at the head, its length is the distance flown (never under <paramref name="minLength"/>; a flight that has
+        /// not moved streaks straight down, as a rising spark's tail hangs below it).</summary>
+        private static void AddStreak(List<Matrix4x4> into, Vector3 tail, Vector3 head, float width, float minLength, float alt)
+        {
+            float dx = head.x - tail.x, dz = head.z - tail.z;
+            float len = Mathf.Sqrt(dx * dx + dz * dz);
+            if (len < 0.001f) { dx = 0f; dz = 1f; len = 1f; }
+            float angle = Mathf.Atan2(-dz, dx) * Mathf.Rad2Deg;
+            float length = Mathf.Max(len, minLength);
+            Vector3 centre = head - new Vector3(dx / len, 0f, dz / len) * (length * 0.5f);
+            centre.y = alt;
+            into.Add(Matrix4x4.TRS(centre, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(length, 1f, width)));
+        }
+
         /// <summary>How far up the screen one unit of flight height draws (the flight rises toward the top of the view).</summary>
         private const float HeightToScreen = 0.15f;
-        private static readonly int[] TrailSteps = { 0, 4, 9 };
-        private static readonly float[] TrailSize = { 0.42f, 0.3f, 0.2f };
+        private const int TailTicks = 10, SmokeTicks = 36;
+        private const float HeadSize = 0.42f, TailWidth = 0.26f, SmokeWidth = 0.5f, TailMinLength = 0.55f, SmokeMinLength = 1.1f;
+        private const int SmokePicture = 0, TailPicture = 1, HeadPicture = 2, Pictures = 3;
+        private static readonly float SmokeAlt = AltitudeLayer.MoteOverhead.AltitudeFor();
+        private static readonly float TailAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;
+        private static readonly float HeadAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.02f;
         private static readonly List<Matrix4x4>[] glowMatrices = { new List<Matrix4x4>(), new List<Matrix4x4>(), new List<Matrix4x4>() };
-        private static readonly Material[] GlowMat =
+        /// <summary>The three pictures of an ember (Textures/Things/Mote/, make_ember_textures.py): smoke on the alpha shader,
+        /// tail and head on the glow shader. The colour is white, so the pictures' own orange, yellow and grey show.</summary>
+        private static readonly Material[] EmberMat =
         {
-            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(1f, 0.62f, 0.2f, 1f)),
-            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(1f, 0.45f, 0.12f, 0.6f)),
-            MaterialPool.MatFrom("Things/Mote/MicroSparks", ShaderDatabase.MoteGlow, new Color(0.9f, 0.3f, 0.08f, 0.3f)),
+            MaterialPool.MatFrom("Things/Mote/RM_EmberSmoke", ShaderDatabase.Transparent, Color.white),
+            MaterialPool.MatFrom("Things/Mote/RM_EmberStreak", ShaderDatabase.MoteGlow, Color.white),
+            MaterialPool.MatFrom("Things/Mote/RM_EmberHead", ShaderDatabase.MoteGlow, Color.white),
         };
 
         /// <summary>A fire-weather column (placeholder art: rising dark smoke over the centre, sized by strength).</summary>

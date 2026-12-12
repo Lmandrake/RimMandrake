@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""selftest_ember_reads_as_fire.py -- T_EMBER_READS_AS_FIRE: an ember in flight looks like a bit of fire with a motion streamer.
+
+The danger (the user's look at the Incoming fire station of the Ignition 0.2.0 walk, 2026-12-12): "I see the embers
+flying out of the fire. They read as green, and look more like little grass seeds being thrown around. They need to look
+a lot more like bits of fire with smoke streamers or something to indicate motion." The ember was a vanilla mote picture
+(Things/Mote/MicroSparks) drawn as three unrotated dots, so it had no direction and took whatever colour that picture has.
+
+Each check names what it guards:
+  own art     RM_IgnitionDraw.EmberGlow draws the mod's own three pictures (RM_EmberHead, RM_EmberStreak, RM_EmberSmoke) and
+              no vanilla mote picture; each picture exists in the mod. Guards: a colour that is not ours to set.
+  never green no visible pixel of the head or the tail has a hue outside red-to-yellow (0-60 degrees) and the smoke's
+              visible pixels are grey-brown (red channel >= green >= blue - 12, never green-led). Guards: "read as green".
+  fire colour the head's brightest visible pixels are yellow-white and its body is orange; the tail has orange pixels.
+              Guards: a bit of fire that reads as a dim dot.
+  streamer    the draw turns each streak along the flight's path (an angle from the head-minus-tail vector) and stretches
+              it over the distance flown, with a tail and a smoke streamer separate from the head. Guards: an ember that
+              shows no motion.
+Exit 0 green, 1 red.
+
+    python3 src/RimMandrake/Ignition/selftest_ember_reads_as_fire.py [--root <tree>]
+"""
+from __future__ import annotations
+
+import argparse
+import colorsys
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from selftest_fire_start_mark_visible import read_png_rgba  # noqa: E402
+
+FAILS: list[str] = []
+PICTURES = ("RM_EmberHead", "RM_EmberStreak", "RM_EmberSmoke")
+VISIBLE = 40   # alpha above which a pixel counts as seen
+
+
+def check(ok: bool, what: str) -> None:
+    print("%s  %s" % ("PASS" if ok else "FAIL", what))
+    if not ok:
+        FAILS.append(what)
+
+
+def draw_source(mod: str) -> str:
+    src = open(os.path.join(mod, "Source", "Game", "Comps.cs"), encoding="utf-8").read()
+    a = src.index("public static class RM_IgnitionDraw")
+    b = src.index("public static void Column(", a)
+    return src[a:b]
+
+
+def pixels(mod: str, name: str):
+    path = os.path.join(mod, "Textures", "Things", "Mote", name + ".png")
+    if not os.path.exists(path):
+        return None
+    return [p for p in read_png_rgba(path) if p[3] >= VISIBLE]
+
+
+def check_source(mod: str) -> None:
+    body = draw_source(mod)
+    check("MicroSparks" not in body, "own art: EmberGlow draws no vanilla MicroSparks picture")
+    check(all(('"Things/Mote/%s"' % n) in body for n in PICTURES), "own art: EmberGlow draws %s" % ", ".join(PICTURES))
+    check(re.search(r"Mathf\.Atan2\(", body) is not None and "Quaternion.AngleAxis(" in body,
+          "streamer: each streak is turned along the path (Atan2 of head minus tail -> AngleAxis)")
+    check("TailPicture" in body and "SmokePicture" in body and "HeadPicture" in body,
+          "streamer: a tail and a smoke streamer are drawn apart from the head")
+
+
+def check_pictures(mod: str) -> None:
+    for n in PICTURES:
+        px = pixels(mod, n)
+        check(px is not None and len(px) > 100, "own art: Textures/Things/Mote/%s.png exists with visible pixels" % n)
+    head, tail, smoke = (pixels(mod, n) for n in PICTURES)
+    if not (head and tail and smoke):
+        return
+
+    def hue(p):
+        return colorsys.rgb_to_hsv(p[0] / 255.0, p[1] / 255.0, p[2] / 255.0)[0] * 360.0
+
+    def sat(p):
+        return colorsys.rgb_to_hsv(p[0] / 255.0, p[1] / 255.0, p[2] / 255.0)[1]
+
+    for label, px in (("head", head), ("tail", tail)):
+        bad = [p for p in px if sat(p) > 0.12 and not (0.0 <= hue(p) <= 60.0)]
+        check(not bad, "never green: no visible %s pixel has a hue outside 0-60 degrees (%d of %d do)" % (label, len(bad), len(px)))
+    bad = [p for p in smoke if not (p[0] + 2 >= p[1] and p[1] + 2 >= p[2] - 12)]
+    check(not bad, "never green: the smoke is grey-brown, never green-led (%d of %d are not)" % (len(bad), len(smoke)))
+    bright = sorted(head, key=lambda p: -(p[0] + p[1] + p[2]))[:max(1, len(head) // 50)]
+    check(all(p[0] > 240 and p[1] > 200 for p in bright), "fire colour: the head's brightest pixels are yellow-white")
+    orange = [p for p in head if 15 <= hue(p) <= 35 and sat(p) > 0.8 and p[0] > 200]
+    check(len(orange) > len(head) * 0.15, "fire colour: at least 15%% of the head is orange (%d of %d)" % (len(orange), len(head)))
+    orange_t = [p for p in tail if 10 <= hue(p) <= 40 and sat(p) > 0.7 and p[0] > 180]
+    check(len(orange_t) > len(tail) * 0.2, "fire colour: at least 20%% of the tail is orange (%d of %d)" % (len(orange_t), len(tail)))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.join(HERE, "..", "..", ".."))
+    a = ap.parse_args()
+    mod = os.path.join(os.path.abspath(a.root), "src", "RimMandrake", "Ignition")
+    check_source(mod)
+    check_pictures(mod)
+    print("%s: %d check(s) failed" % ("RED" if FAILS else "GREEN", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

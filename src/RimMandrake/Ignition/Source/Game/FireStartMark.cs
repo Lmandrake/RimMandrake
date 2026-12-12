@@ -2,7 +2,9 @@
 // After a large fire, places a selectable RM_FireStartMark at the start cell whose inspect string reads what lit it.
 // Survives spread, extinction and reload; fades with the burn scar.
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace RimMandrake.Ignition
@@ -33,6 +35,17 @@ namespace RimMandrake.Ignition
                 ? RM_BurnRecordKernel.FormatInspect(cause, actor, burnedCells)
                 : inspectText;
             return string.IsNullOrEmpty(baseText) ? line : baseText + "\n" + line;
+        }
+
+        /// <summary>The short cause a person reads on the ground beside the mark ("Lit by lightning"), the first sentence of the
+        /// inspect text without its full stop.</summary>
+        public string LabelText => RM_BurnRecordKernel.FormatCauseLabel(cause, actor);
+
+        /// <summary>Draws <see cref="LabelText"/> under the mark (called by the map component at play zoom, so a person who
+        /// has never heard of the mark finds it and reads the cause without selecting it).</summary>
+        public void DrawCauseLabel()
+        {
+            GenMapUI.DrawThingLabel(this, LabelText, new Color(1f, 0.82f, 0.55f));
         }
 
         public override void TickRare()
@@ -95,6 +108,40 @@ namespace RimMandrake.Ignition
             burnRecord.NoteSpread(source, target, tick, cause, actor);
         }
 
+        /// <summary>Draws each spawned mark's cause beside it while the camera is at Middle zoom or closer (the labels would
+        /// crowd a far view). The mark's picture is a ring; the words are what tell a person it is the fire's start.</summary>
+        public override void MapComponentOnGUI()
+        {
+            base.MapComponentOnGUI();
+            if (!initialized || Find.CurrentMap != map || Event.current.type != EventType.Repaint) return;
+            if (Find.CameraDriver.CurrentZoom > CameraZoomRange.Middle) return;
+            ThingDef def = FireStartMarkDef;
+            if (def == null) return;
+            List<Thing> marks = map.listerThings.ThingsOfDef(def);
+            if (marks.Count == 0) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect;
+            for (int i = 0; i < marks.Count; i++)
+            {
+                if (marks[i] is Thing_RM_FireStartMark m && m.Spawned && view.Contains(m.Position) && !m.Position.Fogged(map))
+                    m.DrawCauseLabel();
+            }
+        }
+
+        /// <summary>The name a person knows for the thing that lit a fire: a pawn's short name, a thing's label, else the
+        /// recorded id with its serial number cut off (the incident keeps the raw ThingID; a destroyed igniter has no thing).</summary>
+        internal string ActorLabel(string actorId)
+        {
+            if (string.IsNullOrEmpty(actorId) || actorId == "unknown") return actorId;
+            List<Thing> all = map.listerThings.AllThings;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i].ThingID != actorId) continue;
+                return all[i] is Pawn p ? p.LabelShort : all[i].LabelShortCap;
+            }
+            string cut = Regex.Replace(actorId, @"\d+$", "");
+            return cut.Length > 0 ? cut : actorId;
+        }
+
         private void TickFireStartMarks(int t)
         {
             if (t % FireStepTicks != 0 || burnRecord == null || FireStartMarkDef == null) return;
@@ -106,7 +153,7 @@ namespace RimMandrake.Ignition
                 if (!cell.InBounds(map)) continue;
                 if (cell.GetFirstThing(map, FireStartMarkDef) != null) continue;
                 var mark = (Thing_RM_FireStartMark)ThingMaker.MakeThing(FireStartMarkDef);
-                mark.Initialize(inc.Cause, inc.Actor, inc.StartTick, t, inc.BurnedCells);
+                mark.Initialize(inc.Cause, ActorLabel(inc.Actor), inc.StartTick, t, inc.BurnedCells);
                 GenSpawn.Spawn(mark, cell, map);
                 fireStartMarksPlaced++;
             }

@@ -7,7 +7,7 @@
   <ThingDef>
     <defName>RM_FireStartMark</defName>
     <label>fire-start mark</label>
-    <description>The scorched point where a large fire began. Select it to read what lit the fire. Fades as the burn scar heals.</description>
+    <description>The scorched point where a large fire began. Its label says what lit the fire; select it for the full account. Fades as the burn scar heals.</description>
     <thingClass>RimMandrake.Ignition.Thing_RM_FireStartMark</thingClass>
     <category>Ethereal</category>
     <graphicData>
