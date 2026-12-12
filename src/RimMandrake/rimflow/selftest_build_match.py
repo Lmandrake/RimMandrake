@@ -932,6 +932,35 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_check_visit_skips_unused_source_sha():
+    import maturation as M
+    walk = {"mod_hash": "h", "game_build": "g", "active_mods": ["core"], "deployed_folder": "deployed"}
+    with patch.object(B, "carried_rows", return_value={}), patch.object(B, "walk_build", return_value=walk), \
+            patch.object(B, "visit_relation", return_value={"rows": {}}), \
+            patch.object(B, "tier_lister", return_value=lambda t: (["core"], None)), \
+            patch.object(B, "composed_into", return_value=None), \
+            patch.object(B, "_mod_src_dir", return_value="source"), \
+            patch.object(B, "stamps_match", return_value=("ok", "same")) as stamps, \
+            patch.object(B, "source_sha", return_value="abc1234") as source, \
+            patch.object(M, "ingame_tests", return_value=[]):
+        result = B.check_visit("unused", "Mod", 1, {}, None)
+        check(result["deploy"] is None and source.call_count == 0,
+              "healthy visit comparison starts zero unused source git lookups (%d)" % source.call_count)
+        source.reset_mock()
+        check(B.walk_source("unused", "Mod", walk) == (None, "abc1234") and source.call_count == 1,
+              "walk-reading callers still receive the requested source sha")
+        source.reset_mock()
+        stamps.return_value = ("stamp", "differs")
+        result = B.check_visit("unused", "Mod", 1, {}, None)
+        check("abc1234" in result["deploy"] and source.call_count == 1,
+              "a stale deploy message still resolves and names the source sha once")
+        source.reset_mock()
+        walk.update(standin="fixture", source_sha="fixture-sha", deploy=None)
+        result = B.check_visit("unused", "Mod", 1, {}, None)
+        check(result["deploy"] is None and source.call_count == 0,
+              "a stand-in with its own source sha needs no git lookup")
+
+
 def t_mod_list_failure_read_once():
     sys.path.insert(0, B.UTILS)
     import small_list as SL
@@ -1147,6 +1176,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_check_visit_skips_unused_source_sha()
         t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()
         t_list_mate_relation_is_lazy()

@@ -1607,12 +1607,13 @@ def _file_sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def walk_source(root, mod, walk):
+def walk_source(root, mod, walk, *, need_sha=True):
     """-> (deploy, source): deploy None when the deployed walk folder's .srchash files equal the source's at HEAD (or
-    the mod has none), else the one act owed: a deploy, named; source: the source commit the relation reads to."""
-    sha = source_sha(root, mod)
+    the mod has none), else the one act owed: a deploy, named; source: the source commit the relation reads to.
+    need_sha False: skip the source lookup unless the deploy message needs it."""
     if walk.get("standin"):
-        return walk.get("deploy"), walk.get("source_sha") or sha
+        return walk.get("deploy"), walk.get("source_sha") or (source_sha(root, mod) if need_sha else None)
+    sha = source_sha(root, mod) if need_sha else None
     folder = walk.get("deployed_folder")
     if not folder:
         return None, sha
@@ -1632,6 +1633,8 @@ def walk_source(root, mod, walk):
     # the stamps, then the DLL beside each: a deploy onto a running game wrote the new stamp beside the old, locked DLL,
     # and this read met (RIMMANDRAKE_KEEP_STAMP_OFF_A_DLL_THE_DEPLOY_COULD_NOT_WRITE)
     state, why = stamps_match(_mod_src_dir(root, mod), folder)
+    if state != "ok" and not need_sha:
+        sha = source_sha(root, mod)
     if state == "unreadable":
         return ("the walk folder's .srchash cannot be read (%s): deploy %s from the source at %s and read again" % (
             folder, mod, sha)), sha
@@ -1653,7 +1656,7 @@ def check_visit(root, mod, n, tt, savegame, cache_dir=CACHE_DIR, runner=None, *,
     last = carried_rows(root, mod, n)
     walk = walk_build(root, mod, savegame, cache_dir=cache_dir, deploy_stamp=deploy_stamp)
     tests = M.ingame_tests(tt)
-    deploy, _ = walk_source(root, mod, walk) if not walk.get("why") else (None, None)
+    deploy, _ = walk_source(root, mod, walk, need_sha=False) if not walk.get("why") else (None, None)
     rel = visit_relation(root, mod, tests, last, runner)
     return compare(tests, last, walk, tier_lister(walk, cache_dir), relation=rel, deploy=deploy)
 

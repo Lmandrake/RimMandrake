@@ -29,6 +29,12 @@
       "sha": "f00156e9498fa256455b5e213904a6a9881162e2",
       "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_list_mate_relation_is_lazy",
       "evidence": "Fixture with two full-list rows and one unrelated stale list mate: red scan count 1 with no stale row and 2 Other source lookups. Green: zero scans without stale rows, one shared scan on demand, one Other lookup; both rows still count, unreadable mate reruns. 121 selftest checks passed and rerun_relation 250/250 passed."
+    },
+    "visit-rows-double-reads-early-store": {
+      "verdict": "fixed",
+      "sha": "1d13ed1f408baaa0472599e567c7d8a96a8ecb6e",
+      "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_visit_rows_read_early_once",
+      "evidence": "Two early rows on opposite sides of the version opening plus visit row: preserved output and old-version labels; measured early/opening/assertion/timestamp-partition/visit-list counts red (2,2,2,8,2), green (1,1,1,2,1). Strict unreadable-file refusal and lenient visit preservation pass; 125 selftest checks and all 4 cross-version checks green."
     }
   }
 }
