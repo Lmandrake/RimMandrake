@@ -1,0 +1,127 @@
+{
+  "fresh_read": {
+    "verdict": {
+      "at": "2026-12-12T22:40:28Z",
+      "commit": "51ccf45c42dfbc7147989ea2fbdf2656a319fd1a",
+      "decisions": {
+        "src/RimMandrake/Utils/maturation_now.py": {
+          "case": "Run --json, --print, or --print-detail with live reads enabled and an expired no_home cache. The CLI sets readonly, but gather only uses it to bypass maturation_read_cache. live_facts still calls no_home.reading, which refreshes the persistent cache on a miss. This breaks the stdout modes' write-nothing promise.",
+          "decision": "FIX",
+          "repair": "Pass the read-only flag through to the no-home reader. Let it reuse a fresh cache or compute a fresh count in memory on a miss. Keep cache refreshes enabled for page publication."
+        },
+        "src/RimMandrake/Utils/selftest_maturation_now.py": {
+          "case": "t_stdout_modes_write_nothing replaces no_home.reading with a mock that cannot write and checks only the owner-view writer and maturation read-cache saver. A stdout run that refreshes no_home.json on a cache miss passes this check.",
+          "decision": "TEST GAP",
+          "repair": "Exercise the real no-home reader with a disposable owner-view directory, controlled count sources, and a missing cache. Assert that all three stdout modes leave the cache absent and that a published build creates it."
+        }
+      },
+      "packet_sha256": "61a0aafcfe2fec7e59207d5aa5f62fc0f028cefc4ffa97c1ae7cb812a4377ebd",
+      "reader": {
+        "model": "gpt-6.2-sol",
+        "provider": "Codex"
+      },
+      "seal_sha256": "b4a139567bb6dd8680aa1381843a59e410adf86541cbd51ba30a5ea01db661e5",
+      "session": "01a26c6a-0741-7863-a90e-e4b29a21e276"
+    },
+    "repair": {
+      "at": "2026-12-12T22:58:14Z",
+      "decision_seal": "b4a139567bb6dd8680aa1381843a59e410adf86541cbd51ba30a5ea01db661e5",
+      "paths": [
+        "src/RimMandrake/Utils/maturation_now.py",
+        "src/RimMandrake/Utils/no_home.py",
+        "src/RimMandrake/Utils/selftest_maturation_now.py"
+      ],
+      "previous_repair_commit": "418f0289ec648f9debbff16245cd6de43164fb42",
+      "repair_commit": "aac29d70681a016d5a0731f74f0703910ddbcb1f",
+      "seal_sha256": "35d669c77275095bed9f66b471d502e96ab58ec15b51ac1bd158f1b477cb962a"
+    },
+    "scope": "The first repair changed no_home.py; the same sealed reader session reverted its own hunks and used the existing public read-only/counting APIs inside maturation_now.py. no_home.py is byte-identical to its pre-reader version. The ordinary fresh_reader command skipped older flags, so the new-fix read used its core sealed-reader API; fresh_reader holds now reports the current reads complete."
+  },
+  "additional_fixes": [
+    {
+      "id": "switched-off-age-page-clock",
+      "sha": "889b9ee5cc4611639dc05c4b70fcbc2bd6f53150",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_switched_off_ages_use_page_clock",
+      "evidence": "A complete selftest reproduced a pinned-page mismatch: Switched off hold ages changed from 0m to 1m across two reads. The deterministic new test reproduced [0m, 1m] before the fix and [0m, 0m] afterward. _gather now passes its measurement time into offs_page and pipe_off_end.rows; full selftest then printed ALL PASS."
+    }
+  ],
+  "file": "src/RimMandrake/Utils/maturation_now.py",
+  "ticket": "RIMMANDRAKE_FIX_STANDARD_SCAN_FINDINGS_OF_MATURATION_NOW",
+  "counts": {
+    "fixed": 10,
+    "not_reproduced": 1,
+    "not_worth_it": 1
+  },
+  "findings": {
+    "selftest-writes-live-state": {
+      "verdict": "fixed",
+      "sha": "06a13ed4235c45f51a1a59f01b416c163d17bc6f",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_selftest_writes_use_disposable_state",
+      "evidence": "Red: child inherited the shared owner-view path and both inherited sentinel files were overwritten. Green: subprocess and in-process writes use temporary RM_OWNER_VIEW_DIR and RM_DISPATCHER_STATE, inherited sentinels stay unchanged. Full original selftest printed ALL PASS. owner_queue already refuses unconfigured selftest writes, but an inherited explicit override bypasses that guard; the phone manifest also needed isolation."
+    },
+    "print-and-json-write-live-view": {
+      "verdict": "fixed",
+      "sha": "aac29d70681a016d5a0731f74f0703910ddbcb1f",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_stdout_modes_write_nothing",
+      "evidence": "Red: each of --print, --print-detail and --json called write_view once and saved the file-read cache once. Green: both counts are zero for all three modes; ordinary file publication still writes its owner view once. View construction remains in live_facts; only publication persists it. The sealed reader then exposed a third write through no_home.reading on a cache miss and strengthened this test to use the real no-home reader. The final scoped repair reuses no_home.last on a hit or its pure sources/count functions on a miss. All three stdout modes leave a missing no-home cache absent; JSON returns the count and metadata, reuses a fresh cache without recounting, and leaves its bytes unchanged; publication refreshes the cache. no_home.py has its pre-reader bytes."
+    },
+    "phone-overview-blind-says-nothing-waits": {
+      "verdict": "fixed",
+      "sha": "51ccf45c42dfbc7147989ea2fbdf2656a319fd1a",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_unread_owner_queue_stays_unmeasured",
+      "evidence": "Red: phone said Nothing waits on you with an unread ledger; journal questions or --no-live hid the unknown count. Green: panel and phone report UNMEASURED and Could not look, retain known journal questions, and leave a genuinely read empty list measured. The detail Markdown and HTML follow the same rule; their separate red/green regression is in the final follow-up."
+    },
+    "html-paused-mod-labeled-off": {
+      "verdict": "fixed",
+      "sha": "cf43f1a9d5e89bd8d155fbed24ffcac72cdad774",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_folded_mod_labels_agree",
+      "evidence": "Red: paused and PAUSED were labeled off in HTML while Markdown said paused. Green: the shared folded_kind gives held, off and paused consistently in both formats, including uppercase source words."
+    },
+    "versionless-mod-badge-says-could-not-look": {
+      "verdict": "fixed",
+      "sha": "7288a504045ae41e49631cc9bf1f03fe71389554",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_versionless_designer_badge_is_measured",
+      "evidence": "Red: readable versionless Designer records with empty or non-owner explanations displayed could not look. Green: they display waits: the Designer. Existing explicit pauses and owner-answer explanations retain their prior meanings; a red preservation case caught and corrected an overbroad Designer override before landing."
+    },
+    "gather-tick-reads-page-only-mod-fields": {
+      "verdict": "fixed",
+      "sha": "73dba2338c164b7fb304ad63190ef208a9ef3ec5",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_tick_skips_page_readers_without_changing_runs",
+      "evidence": "Red measurement: 44 page-only reader calls across four recorded dispatcher fixture mods. Green: zero such calls, with identical name/runs/boxes projections and the same raw records. The existing tick-gathers-what-it-decides-on contract test also passes. Kept ending_notes/last_words because the boundary promises the same run objects, including last-result fields, rather than removing required results."
+    },
+    "ticks-jsonl-full-rescan": {
+      "verdict": "not_worth_it",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_tick_history_scan_measurement",
+      "why": "needs src/RimMandrake/rimflow/maturation_read_cache.py: an incremental launched-unit cache needs shared offset/inode invalidation, tail parsing, replacement/truncation behavior and cache lifecycle tests. That program is outside this fix brief, which explicitly requires recording cross-program fixes rather than changing them. The program selftest measurement on a 457780-byte, 10000-tick synthetic file observed 20000 JSON parses over two reads, returning the same 10000 units; the instrumented CPU sample read 0.309736 s (synthetic, not live). Live ticks.jsonl was absent at /mnt/d/ClaudeWork/rimmandrake/dispatcher/maturation/ticks.jsonl, so live bytes, line count, growth and runtime remain unmeasured. No new persistent index or cache was introduced."
+    },
+    "build-and-detail-render-identical-blocks-twice": {
+      "verdict": "fixed",
+      "sha": "d5eaaad5f715136f025fa9f5d85af300ad213ce0",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_shared_page_blocks_render_once",
+      "evidence": "Red counts: needs_panel/picture/pipeline_line/summary_rows/top_chips/unread_lines/card/trend/nonmod each 2, concepts_line 4, offs_md 4. Green: shared blocks each 1, concepts_line 2 (one direct rendering and one inside the picture). SHA-256 hashes of the recorded fixture Markdown and HTML for both pages are unchanged."
+    },
+    "runs-for-mods-recomputes-journal-start-in-loop": {
+      "verdict": "fixed",
+      "sha": "b759fdd703796c50db55ae1ae033be4cdf5000cb",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_journal_start_computed_only_when_needed",
+      "evidence": "Red measurement: 90 timestamp calls for 30 records and three journal entries, both with and without recorded stages. Green: zero for staged records, three for unstaged records; returned run objects and placement equal the original fixture results."
+    },
+    "phone-graph-reloads-ttf-per-label": {
+      "verdict": "fixed",
+      "sha": "e6d5f213bbcc7c7b3ee12cfe46cb7323cd8eca36",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_graph_fonts_loaded_once_per_style",
+      "evidence": "Red measurement: twelve TTF loads for twelve graph text primitives at two styles. Green: two loads; saved RGB pixels exactly equal the independently drawn original reference. Font reuse is local to one save, with no persistent cache."
+    },
+    "stale-module-global-readers-cache": {
+      "verdict": "fixed",
+      "sha": "dc4e0a5610ebfc647e5ee24cd729978b91024be4",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_gather_refreshes_mod_next_snapshot",
+      "evidence": "Red: two gather calls reused generation 1, with readers called only once. Green: generation 1 is shared by both mods in the first gather, generation 2 by both in the next. Repository callers include maturation_dispatch.gather and its live-unit read, and maturation.py, so the snapshot now belongs to one gather rather than the process lifetime."
+    },
+    "dead-stages-named": {
+      "verdict": "not_reproduced",
+      "test": "src/RimMandrake/Utils/selftest_maturation_now.py::t_stage_prose_reader_supports_seed",
+      "why": "Repository reference search found supported external calls in src/RimMandrake/rimflow/maturation.py::_since (the current stage and the previous-stage fallback); seed_mod calls _since when creating a missing stage record. The program selftest passes a dated Stage 3 heading through that real caller and gets the exact timestamp and earliest-heading explanation. Deleting stages_named would break that seed path. The function and its existing selftest remain unchanged; no dead-code deletion landed."
+    }
+  }
+}
