@@ -418,17 +418,22 @@ def pipe_off(mod, stage, item=None):
     scopes = ["all", "mod:" + mod, "stage:" + str(stage)] if mod else []
     if item:
         scopes.append("item:" + item)
+    out = None
     for layer in ("owner", "control"):
         for scope in scopes:
             row = switches.get((scope, layer))
             if row:
                 owner = layer == "owner"
-                out = {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
+                match = {"why": C.describe(row), "scope": "hold:" + scope.removeprefix("mod:") if owner else scope,
                        "owner": owner}
                 if owner and C._extra(row).get("design_allowed"):     # his words allowing a design-only pass
-                    out["design_allowed"] = C._extra(row)["design_allowed"]
-                return out
-    return None
+                    match["design_allowed"] = C._extra(row)["design_allowed"]
+                if out is None:
+                    out = match
+                else:
+                    out["control"] = match
+                break
+    return out
 
 
 def ticket_switch(item, mod=None, mods=None, check_item=False):
@@ -692,8 +697,12 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
         pipe = fx["pipe_off"](mod, f.get("stage")) if units else None
         scope = pipe.get("scope") if isinstance(pipe, dict) else "mod:%s" % mod
         owner = isinstance(pipe, dict) and pipe.get("owner")
-        pipe_why = pipe.get("why") if isinstance(pipe, dict) else pipe
-        causes = stop_causes(mod, {} if owner else holds, None if owner else pipe_why,
+        control = pipe.get("control") if owner else None
+        if control:
+            scope = control["scope"]
+        pipe_why = (control["why"] if control else None) if owner else (
+            pipe.get("why") if isinstance(pipe, dict) else pipe)
+        causes = stop_causes(mod, {} if owner else holds, pipe_why,
                              fx["ceiling"](mod) if units else None)
         if owner:
             causes.insert(0, ("hold", pipe["why"]))
@@ -724,7 +733,7 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                 kinds = [k for k, _w in u_causes]
                 # Isolate stop-order scope: pipe_off uses mod:<Mod>, hold/ceiling use hold:<Mod>/ceiling:<Mod>
                 # so `pipe on <Mod>` lifts a mod pipe_off without `pipe on all` clearing holds or spend stops.
-                order_scope = (scope if owner
+                order_scope = (pipe["scope"] if owner and "hold" in kinds
                                else "hold:%s" % mod if "hold" in kinds
                                else "ceiling:%s" % mod if "ceiling" in kinds
                                else scope)

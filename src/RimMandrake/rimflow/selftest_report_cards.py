@@ -1300,6 +1300,26 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_a_design_pass_never_hides_pipe_off():
+    """Owner and control switches coexist; only the owner's hold permits design work."""
+    got = {}
+    for scope in ("all", "mod:" + MOD, "stage:offline_build"):
+        db = os.path.join(tempfile.mkdtemp(dir=_TMP), "control.sqlite")
+        with patch.dict(os.environ, {"RM_CONTROL_DB": db}):
+            _CONTROL.init(db)
+            _CONTROL.hold_owner(MOD, "hold this mod", date="2026-12-12", now=NOW)
+            _CONTROL.allow_design_owner(MOD, "allow design work", "2026-12-12", now=NOW)
+            _CONTROL.switch(scope, True, "stop all work", now=NOW)
+            st, fx = {}, Fx().fx()
+            fx["pipe_off"] = RC.pipe_off
+            facts = {MOD: offline_facts(live_units=["text"], text_units=["text"])}
+            RC.observe(cfg(), st, facts, [], _CONTROL.mod_holds(), NOW, {}, fx)
+            order = st["cards"]["orders"].get("text") or {}
+            got[scope] = (order.get("kinds"), order.get("scope"))
+    return ok(all(k == ["pipe_off"] and s == scope for scope, (k, s) in got.items()),
+              "a-design-pass-never-hides-pipe-off: text runs receive each control stop with its scope (%s)" % got)
+
+
 def t_a_whole_job_placed_by_its_item_id_is_not_stopped():
     """The case: act ct_000907 (2026-12-10T13:04Z). A pipe off on MachineLooks stopped rm-gemini-job-9bd404bf..., a
     Gemini whole job on the pipeline item RIMMANDRAKE_ROUTE_WHOLE_JOBS_TO_ROOMY_MACHINE_STEVEDESKTOP_IDLE, which
@@ -5688,7 +5708,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_only_rejects_unknown_test_names,
+    tests = [t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,
