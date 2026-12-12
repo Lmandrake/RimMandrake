@@ -680,17 +680,24 @@ def t_setup_main_is_local_to_its_module():
     used = 'src/RimMandrake/Utils/used_helper.py'
     idle = 'src/RimMandrake/Utils/idle_helper.py'
     with fixture() as (root, _):
-        put(root, TEST, 'import used_helper\nimport idle_helper\ndef main():\n    return used_helper.check()\nmain()\n')
+        put(root, TEST, 'import used_helper\nimport idle_helper\ndef main():\n    return used_helper.check()\nif __name__ == \"__main__\":\n    main()\n')
         put(root, used, 'def check():\n    return True\n')
-        put(root, idle, 'def main():\n    return 1\n')
+        put(root, idle, 'def main():\n    return 1\nif __name__ == \"__main__\":\n    main()\n')
         base = commit(root, 'separate main functions', TEST, used, idle)
         original = (root / DEF).read_text()
         candidate = tune(root)
         draft = T.plan(root, MOD, base, candidate)
         put(root, DEF, original)
-        put(root, idle, 'def main():\n    return 2\n')
+        put(root, idle, 'def main():\n    return 2\nif __name__ == \"__main__\":\n    main()\n')
         moved = commit(root, 'idle main edit', DEF, idle)
         T.check_drift(root, draft, moved)
+        put(root, idle, 'def main():\n    return 2\nif __name__ == "__main__":\n    raise SystemExit(main())\n')
+        moved = commit(root, 'idle guarded body edit', idle)
+        T.check_drift(root, draft, moved)
+        put(root, TEST, 'import used_helper\nif __name__ == "__main__":\n    raise SystemExit(used_helper.check())\n')
+        moved = commit(root, 'executed script guarded body edit', TEST)
+        refuses(lambda: T.check_drift(root, draft, moved), TEST)
+
 
 
 def t_imported_module_setup_calls_are_measured():

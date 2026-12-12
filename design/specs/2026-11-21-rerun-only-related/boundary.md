@@ -159,6 +159,10 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   touch a check only when the names its entry and id reach (across its declared Python files) include one of them; a
   dict literal relates key by key. A shipped def name (RM_, RSW_, RUT_) is never read as a row id. A top-level call that
   only registers another file's chains relates by itself. A file that does not parse at either commit relates whole.
+  A module's `if __name__ == "__main__"` body is measured when that file is the executed script, not when the file is
+  imported. Import-time setup outside that guard remains measured. The causal regression is
+  `selftest_tweak.py::t_setup_main_is_local_to_its_module`; the import-time neighbour is
+  `selftest_tweak.py::t_imported_module_setup_calls_are_measured`.
 - **python-module-attribute-reaches-only-its-module.** An attribute read through a name an import binds (`M.x` after
   `import m as M`, at the top of the file or inside the symbol) reaches `x` only in the declared file named `m.py`; a
   module outside the declared files reaches none of them. Any other attribute (`self.x`, `B.call`) reaches every

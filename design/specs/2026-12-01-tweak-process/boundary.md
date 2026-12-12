@@ -64,7 +64,7 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 
 - **scoped_checks_refresh_after_offline_proof.** After the offline proofs finish, fetch the tip and refuse any change to their declared inputs or candidate bytes. Recreate the same payload on that tip and run the still-unmeasured census checks there. The final fence protects this newly measured candidate. `selftest_tweak.py::t_scoped_checks_refresh_after_offline_proof` checks the fresh census bytes, unchanged payload and both refusal cases.
 
-- **setup_main_is_local_to_its_module.** Initialization references to a local symbol are qualified by that module: running one script’s main does not call an idle imported module’s main. `selftest_tweak.py::t_setup_main_is_local_to_its_module` plants that idle edit; the setup-helper regression retains called helpers.
+- **setup_main_is_local_to_its_module.** Initialization references to a local symbol are qualified by that module: running one script’s main does not call an idle imported module’s main. An imported module’s `if __name__ == "__main__"` body does not run during import; the script’s own guarded body stays measured. `selftest_tweak.py::t_setup_main_is_local_to_its_module` plants that idle edit; the setup-helper regression retains called helpers.
 
 - **unmeasured_imports_refresh_before_proof.** Before the first proof, external helper updates enter the freshly replanned candidate; payload-parent and runner changes still refuse. After proof, the same helper edit refuses. `selftest_tweak.py::t_unmeasured_imports_refresh_before_proof` checks both phases and the payload conflict.
 

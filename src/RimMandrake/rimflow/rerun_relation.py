@@ -828,6 +828,20 @@ _PARSE_ERR = object()
 _CAPTURE_AST = False
 
 
+def _script_guard(st):
+    """An equality guard with no import-time else body; other conditionals stay opaque setup."""
+    if not isinstance(st, ast.If) or st.orelse:
+        return False
+    test = st.test
+    if not (isinstance(test, ast.Compare) and len(test.ops) == len(test.comparators) == 1
+            and isinstance(test.ops[0], ast.Eq)):
+        return False
+    a, b = test.left, test.comparators[0]
+    return any(isinstance(name, ast.Name) and name.id == "__name__"
+               and isinstance(value, ast.Constant) and value.value == "__main__"
+               for name, value in ((a, b), (b, a)))
+
+
 def py_symbols(text):
     """-> {symbol: (dump, refs, strings)} or None when the text does not parse. Symbols: each top-level def or class by
     name; each assignment to one name by that name, a dict literal of constant keys also key by key ('N[k]') and a
@@ -916,6 +930,12 @@ def py_symbols(text):
             else:
                 refs, strs = _refs_and_strings(v, top)
                 out[tgt.id] = (ast.dump(v), refs, strs)
+        elif _script_guard(st):
+            # Imported modules do not execute their CLI. Own scripts reach every
+            # top-level symbol, including this guarded body and its dependencies.
+            refs, strs = _refs_and_strings(st, top)
+            previous = out.get("<main>", ("", set(), set()))
+            out["<main>"] = (previous[0] + ast.dump(st), previous[1] | refs, previous[2] | strs)
         elif isinstance(st, (ast.Import, ast.ImportFrom)):
             dump = ast.dump(st)
             for a in st.names:
@@ -929,6 +949,11 @@ def py_symbols(text):
                 other.append(st)
     module_refs = set().union(*(_refs(s, top) for s in imports + other))
     out["<module>"] = ("\n".join(ast.dump(s) for s in other), module_refs, set())
+    if "<main>" in out:
+        dump, refs, strs = out["<main>"]
+        # Own scripts already reach their local bindings. Do not export a local
+        # main() name into every imported module's namespace.
+        out["<main>"] = (dump, refs - out.keys(), strs)
     return out
 
 
