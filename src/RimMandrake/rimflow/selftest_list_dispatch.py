@@ -3981,13 +3981,43 @@ def t_scan_judge_word_boundaries():
             'judge still holds an actual missing repo path')
 
 
+def t_scan_failed_bundle_members_wait():
+    import work_bundle as WB
+    ld = LD()
+    def rows():
+        return [{'item': 'A', 'decision': 'launch', 'model': 'opus', 'cap': 12,
+                 'bundle': {'system': 'pipeline:scan', 'members': ['A', 'B']}},
+                {'item': 'B', 'decision': 'bundled'}, {'item': 'OTHER', 'decision': 'bundled'}]
+    records = [(0, {'id': 'WB-ok', 'units': [{'unit': 'u1'}], 'members': ['A', 'B']}, 'launched'),
+               (2, 'already live', 'bundle_live'),
+               (3, {'decision': 'host_wait', 'launch_out': 'host refused'}, 'host_wait'),
+               (1, {'id': 'WB-scan', 'launch_out': 'broken'}, 'launch_failed')]
+    for rc, rec, expected in records:
+        rr = rows()
+        with patch.object(WB, 'launch_bundle', return_value=(rc, rec)):
+            ld.launch_bundle_row(CFG, {}, rr[0], {'A': it(), 'B': it()}, NOW, lambda *a: None, rows=rr)
+        chk(lambda: rr[0]['decision'] == expected and rr[1]['decision'] == ('bundled' if rc == 0 else expected),
+            'failed bundle updates lead and member to %s (%s)' % (expected, rr))
+        chk(lambda: rr[2]['decision'] == 'bundled', 'unrelated bundle member is unchanged')
+    for reason in ('model', 'slots', 'paths'):
+        rr = rows(); rr[0]['decision'] = 'router_send'; rr[0]['why'] = 'planned'
+        route = {'provider': 'Gemini', 'model': 'unused'}
+        with patch.object(ld, '_validate_plan_model', return_value=('unused', 'high', 'bad' if reason == 'model' else None)), \
+             patch.object(ld, 'gemini_slots_full', return_value='full' if reason == 'slots' else None):
+            ld.router_sends(CFG, {}, rr, {'A': route}, NOW,
+                            {'owned_paths': lambda *a: (_ for _ in ()).throw(ValueError('unreadable'))}, True)
+        chk(lambda: rr[0]['decision'] == rr[1]['decision'] == 'router_waits',
+            'router %s refusal updates all bundled members (%s)' % (reason, rr))
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_judge_word_boundaries,
+    for t in (t_scan_failed_bundle_members_wait,
+              t_scan_judge_word_boundaries,
               t_scan_live_lane_cause_reads_work,
               t_scan_onboard_obeys_router,
               t_decide_is_pure_and_says_why_on_every_row,

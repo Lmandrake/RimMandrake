@@ -10,6 +10,18 @@
     "possibly-dead-need-reads-and-mod-of": {
       "verdict": "not_reproduced",
       "why": "git grep -n -E \"\\b(_NEED_READS|mod_of)\\b\" -- src/RimMandrake/rimflow found list_home.py:159 calling LD.mod_of and selftest_list_home.py:264 testing that path. selftest_list_dispatch.py::t_scan_mod_of_has_a_supported_caller ran green on unchanged code: one call places the title-named mod and an unrelated title names none. _NEED_READS alone is a 149-byte two-entry literal with no runtime iteration; legacy acceptance/list_shape_mutants.py contains old anchors. The joint no-caller claim is false; retaining the small literal avoids a change with no deciding runtime harm."
+    },
+    "lane-cause-live-run-reads-blocked": {
+      "verdict": "fixed",
+      "sha": "d3e47175dd57e0d559fa0f666345c5f865a89161",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_live_lane_cause_reads_work",
+      "evidence": "02 t_scan_live_lane_cause_reads_work: RED live/bundle decisions blocked and stage not work; GREEN live/in_bundle, live_run true, stage work, no starts; existing ended-incident cases green."
+    },
+    "judge-path-rx-double-backslash": {
+      "verdict": "fixed",
+      "sha": "3d2379e0af75d79d29fef1d913613288d46ea0b6",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_judge_word_boundaries",
+      "evidence": "03 t_scan_judge_word_boundaries: RED invented design/texture, world/icon.png, src/a.py from four compound words; GREEN zero extracted paths, genuine missing design/missing.md still stale."
     }
   }
 }

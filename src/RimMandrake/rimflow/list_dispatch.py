@@ -1698,6 +1698,14 @@ def gemini_slots_full(cst, machine, fx):
     return "its %d Gemini slots are full" % most if held >= most else None
 
 
+def bundle_wait_rows(lead, rows):
+    """Members still waiting on this lead share its refusal; keep individual live/left-out readings."""
+    members = (lead.get("bundle") or {}).get("members") or ()
+    for row in rows:
+        if row is not lead and row.get("decision") == "bundled" and row["item"] in members:
+            row.update(decision=lead["decision"], why=lead["why"])
+
+
 def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
     """Start each router_send row by the whole-job send (codex_lane.queue_routed, then its pickup in this tick, as
     `work_router.py send` does). A dry tick says what it would send and writes nothing. A multi-member bundle sends
@@ -1720,6 +1728,7 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         if merr:
             print("list_dispatch: %s: %s" % (iid, merr), file=sys.stderr)
             row.update(decision="router_waits", why="the router's plan named an unknown model or effort: %s" % merr)
+            bundle_wait_rows(row, rows)
             continue
         row["model"] = model
         row["effort"] = effort
@@ -1729,6 +1738,7 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         full = gemini_slots_full(cst, route.get("machine"), fx) if provider == "gemini" else None
         if full:
             row.update(decision="router_waits", why="%s; %s on %s" % (row["why"], full, route.get("machine") or "Archmagi"))
+            bundle_wait_rows(row, rows)
             continue
         b = row.get("bundle")
         members = list(b["members"]) if b and len(b.get("members") or ()) > 1 else [iid]
@@ -1741,6 +1751,7 @@ def router_sends(cfg, st, rows, routes, now, fx, apply, items=None):
         except (OSError, ValueError) as e:
             row.update(decision="router_waits", why="%s; COULD NOT LOOK at its owned files: %s" % (
                 row["why"], _one(e, 200)))
+            bundle_wait_rows(row, rows)
             continue
         brief = _routed_bundle_brief(b, items, route) if len(members) > 1 else ""
         rec = CL.queue_routed(cst, iid, provider, model, route.get("machine"), now, brief=brief, paths=paths,
@@ -5769,6 +5780,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     sti = st.setdefault("items", {})
     if rc == 2:
         row.update(decision="bundle_live", why=str(rec))
+        bundle_wait_rows(row, rows)
         return
     for r in rows:
         if r is not row and r["item"] in (rec.get("left_out") or {}):
@@ -5781,6 +5793,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
         own = (rec.get("left_out") or {}).get(row["item"])     # the lead left out too: its own row names the host's reason
         row.update(decision=rec["decision"], why=_one(rec["launch_out"], 300) + (
             "; its own: %s" % own if own else ""))
+        bundle_wait_rows(row, rows)
         return
     if b.get("host"):
         cap = None
@@ -5789,9 +5802,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
     if not unit and POOL_NO in out:     # no room for its clone: a wait for every member, no attempt
         why = "at launch of work bundle %s: %s" % (rec.get("id"), _one(out[out.index(POOL_NO):], 300))
         row.update(decision="pool_full", why=why)
-        for member in rows:
-            if member["decision"] == "bundled" and member["item"] in b["members"]:
-                member.update(decision="pool_full", why=why)
+        bundle_wait_rows(row, rows)
         return
     for m in (rec.get("members") if unit else None) or b["members"]:
         s = sti.setdefault(m, {})
@@ -5811,6 +5822,7 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
                        "; led by %s, as this row's own ticket was left out: %s" % (rec.get("lead"), gone) if gone else ""))
     else:
         row.update(decision="launch_failed", why=_one(rec.get("launch_out"), 300))
+        bundle_wait_rows(row, rows)
 
 
 def _held_by(p, rows, prefix):

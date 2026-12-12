@@ -633,3 +633,5 @@ Later lists beside this page: `polish.md`.
 - **scan-live-lane-cause-reads-work.** A lane-cause Work run or bundle still live after spending its offer remains visible as live Work and starts no second run. Tested by `selftest_list_dispatch.py::t_scan_live_lane_cause_reads_work`.
 
 - **scan-judge-word-boundaries.** A judge ask extracts repository paths only at word boundaries, including Unicode words; compound words such as redesign/texture invent no path. Real missing paths remain stale. Tested by `selftest_list_dispatch.py::t_scan_judge_word_boundaries`.
+
+- **scan-failed-bundle-members-wait.** When a bundle lead waits or fails before starting, its still-bundled members report the same wait or failure; unrelated rows and individual live or left-out readings retain their decisions. Successful starts preserve bundled members. Tested by `selftest_list_dispatch.py::t_scan_failed_bundle_members_wait`.
