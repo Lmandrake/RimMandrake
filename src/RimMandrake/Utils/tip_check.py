@@ -526,18 +526,20 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec
             typical = rec.typical_s()
             kept, left = (TB.fit(todo, rec, room, workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
                           if todo else ([], []))
+            alone = False
             if todo and not kept:
                 if not first_in_run:
                     fb["waits"] = True
                     break
                 kept, left = todo[:1], todo[1:]
+                alone = True
             first_in_run = False
             reds, um = {}, set()
             for what in ("tree check", "pipeline check"):
                 part = [rows[t][1] for t in kept if rows[t][0] == what]
                 if part:
-                    r_, u_, _tm = _run(tree, part, what, P.CHECK_CAP_S, None if len(kept) == 1 else deadline,
-                                       None if len(kept) == 1 else (lambda x: rec.median_s(x, typical)),
+                    r_, u_, _tm = _run(tree, part, what, P.CHECK_CAP_S, None if alone else deadline,
+                                       None if alone else (lambda x: rec.median_s(x, typical)),
                                        max_workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
                     reds.update(r_)
                     um |= u_

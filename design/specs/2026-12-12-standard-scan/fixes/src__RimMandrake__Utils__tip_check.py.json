@@ -15,6 +15,12 @@
       "sha": "f2c7bdf437b08f1864b80eea2ece583e5beec0a9",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_accepts_green_solo_rerun",
       "evidence": "Red: solo green kept alarmed, reds_on_main, new_reds and ejected and failed to move pointer. Green: one clear, all four markers removed, pointer moves; direct-green clear-once case stays green."
+    },
+    "ejected-red-still-rescues": {
+      "verdict": "fixed",
+      "sha": "0aacc2791a90ffb721e5eab4ad77dee1e43f55af",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_ejected_red_starts_no_rescue",
+      "evidence": "Red: an ejected red with a saved alarm launched a rescue. Green: saved rescue removed and zero launches on its ejected tip; a later regression still launches once."
     }
   }
 }
