@@ -17,6 +17,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
+sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
+import judge_certificate as JC
 CON = ROOT / "design/concepts/LeaningScrub"
 VER = CON / "version"
 LS = "src/RimMandrake/LeaningScrub"
@@ -46,7 +48,29 @@ STALL_FORMS_READS = [LS + '/check_stall_forms.py',
     'design/concepts/LeaningScrub/version/judge_look_scenes.json',
     'src/RimMandrake/rimflow/judge_beside.py']
 
+ECOLOGY_READS = [LS + '/' + name for name in (
+    'check_ecology.py', 'validation_ecology.py',
+    'Source/RM_VenomvineFourForms.cs', 'Source/RM_GenStep_SweetlineTrees.cs',
+    'Source/RM_SweetlineStation.cs', 'Source/RM_SweetlineScratching.cs',
+    'Source/RM_Ripple.cs', 'Source/RM_RunwayBloom.cs',
+    'Defs/JobDefs/RM_SweetlineScratching.xml',
+    'Defs/ThingDefs_Plants/RM_SweetlineTree.xml',
+    'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml')] + [
+    'design/concepts/LeaningScrub/scenes.json',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+    'src/RimMandrake/rimflow/judge_beside.py',
+    'src/RimMandrake/BiomesShell/Source/RM_Canopy.cs',
+    'src/RimMandrake/CreatureBehaviors/Source/RM_CompSandSwim.cs',
+    'src/RimMandrake/CreatureBehaviors/Source/RM_SandSwimKernel.cs']
+# Record each tracked texture separately: removed or changed assets stale the certificate.
+ECOLOGY_READS += sorted(p for p in subprocess.check_output(
+    ['git', 'ls-files', '-z', '--'] + [LS + '/Textures/Things/Plant/' + pool for pool in (
+        'RM_SweetlineTree', 'RM_SweetlineTrunk', 'RM_SweetlineCanopy')], cwd=ROOT,
+    text=True).split('\0') if p.endswith('.png'))
+
 SCENE_READS = {
+    **{sid: ECOLOGY_READS for sid in (
+        'sc_strangler', 'sc_tree_landmark', 'sc_tree_bank', 'sc_surrik')},
     **{sid: STALL_FORMS_READS for sid in (
         'sc_stall_wait', 'sc_stall_predation', 'ix_conceal_hunt', 'sc_sleeper', 'sc_smother_claim')},
     'sc_shedding': EDGE_READS,
@@ -67,6 +91,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ("T_ECOLOGY_CHECKS", LS + "/selftest_ecology_checks.py", "strangler, landmark, felt bank and surrik observation instruments"),
     ("T_STALL_FORMS_CHECKS", LS + "/selftest_stall_forms_checks.py", "assigned Stall, Sleeper and Smother observation instruments"),
     ('T_EDGE_CHECKS', LS + '/selftest_edge_checks.py', 'shedding, shokka and shirrel captured-observation instruments'),
     ("T_SELFTEST", LS + "/selftest_leaningscrub.py", "the mod's main offline selftest"),
@@ -88,6 +113,8 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_ECOLOGY_CHECKS':
+        T[tid]['reads'] += ECOLOGY_READS
     if tid == 'T_SELFTEST':
         T[tid]['reads'] += [LS + '/validation.py', LS + '/selftest_stall_forms_checks.py'] + STALL_FORMS_READS
     if tid == 'T_STALL_FORMS_CHECKS':
@@ -168,7 +195,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f == LS + "/validation_edges.py" else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py") else "bridge: %s %s" % (f, entry),
                   why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
@@ -265,10 +292,12 @@ def run_offline(t):
     build = input_build(t)
     t0 = time.time()
     try:
-        p = subprocess.run(offline_argv(t), cwd=ROOT, capture_output=True, text=True, timeout=500)
+        p = subprocess.run(offline_argv(t), cwd=ROOT, capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S)
         out, rc = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as e:
-        out, rc = (e.stdout or "") if isinstance(e.stdout, str) else "", "timeout"
+        def decoded(value):
+            return value.decode('utf-8', errors='replace') if isinstance(value, bytes) else value or ''
+        out, rc = decoded(e.stdout) + decoded(e.stderr), "timeout"
     log.write_bytes(gzip.compress(out.encode("utf-8"), mtime=0))
     lines = [l for l in out.splitlines() if l.strip()]
     return {"ran": True, "build": build, "command": t.get("command"), "rc": rc, "seconds": round(time.time() - t0, 1), "last": lines[-1][:200] if lines else "",

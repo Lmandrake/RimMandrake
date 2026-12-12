@@ -578,6 +578,292 @@
           ]
         }
       }
+    },
+    "sc_strangler": {
+      "bars": [
+        "strangler"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "wrap": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "trim": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_tree_landmark": {
+      "bars": [
+        "sweetline_landmark",
+        "sweetline_canopy",
+        "tree_landmark"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
+      "states": {
+        "generation": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "close": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "colony": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "history": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_tree_bank": {
+      "bars": [
+        "sweetline_felt_bank",
+        "tree_bank"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
+      "states": {
+        "rub": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "harvest": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "failed": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "repeat": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_surrik": {
+      "bars": [
+        "surrik_crustswim",
+        "surrik"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal traces, captures and raw outputs for every regime in version/evidence/ecology_checks/live.md. No direct helper call or synthetic packet establishes behavior.",
+      "states": {
+        "under": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "travel": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "strike": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "bloom_under": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "bloom_up": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "controls": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
     }
   }
 }

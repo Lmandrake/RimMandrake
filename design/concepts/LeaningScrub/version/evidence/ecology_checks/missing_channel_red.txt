@@ -1,0 +1,32 @@
+....F..corruptions worst=0 missed; limit=0; cases=23
+entries worst=0 missing; limit=0; cases=4
+healthy worst=0 violations; limit=0; cases=1568
+omissions worst=0 missed; limit=0; cases=482
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+..
+======================================================================
+FAIL: test_nested_faults (__main__.Instruments.test_nested_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rmbig/scratch/BENCH/cx-rimmandrake-autobuild-leanings-9b8e728b-1797053133/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 170, in test_nested_faults
+    self.assertIn('UNMEASURED','; '.join(C.offences(kind,bad)),(kind,key,subkey));cases+=1
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNMEASURED' not found in "wall: 'id'" : ('strangler', 'candidates', 'id')
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.744s
+
+FAILED (failures=1)
+scene components worst=0 false passes; limit=0; cases=16
+boundary challenges worst=0 incorrect verdicts; limit=0; cases=15

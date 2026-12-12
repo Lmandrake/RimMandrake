@@ -1,0 +1,4 @@
+table evidence worst=0 lost output channels or shorter deadlines; limit=0; cases=6
+certified run reuse worst=0 stale or repeated runs; limit=0; cases=6
+table maker worst=0 omitted entries or log collisions; limit=0; cases=6
+table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=8

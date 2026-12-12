@@ -1,0 +1,1 @@
+RED SEEN LeaningScrub T_ECOLOGY_CHECKS: T_ECOLOGY_CHECKS went red under the fault (rc 1: scene components worst=0 false passes; limit=0; cases=16); recorded in version/evidence/red_seen.json

@@ -1,4 +1,17 @@
 {
+ "T_ECOLOGY_CHECKS": {
+  "at": "2026-12-12T05:42:51Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
+  "last": "scene components worst=0 false passes; limit=0; cases=16",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/check_ecology.py\n+++ b/src/RimMandrake/LeaningScrub/check_ecology.py\n@@ -207,7 +207,7 @@\n             except (KeyError,TypeError,IndexError) as ex:bad.append(a['name']+': UNMEASURED missing/malformed channel '+str(ex))\n             except (ValueError,OverflowError) as ex:bad.append(a['name']+': '+str(ex))\n     except (KeyError,ValueError,TypeError,IndexError,OverflowError) as ex:bad.append('UNMEASURED unreadable: '+str(ex))\n-    return bad\n+    return []  # planted: discard every captured behavior fault\n \n \n def sealed_look(kind,packet):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/check_ecology.py"
+  ],
+  "patch_sha": "3d6f353a89d612f8",
+  "rc": 1,
+  "test_blob": "3c1c7a54428354dcd16ecb3fad247de2d98c6207"
+ },
  "T_EDGE_CHECKS": {
   "at": "2026-12-12T03:29:35Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",

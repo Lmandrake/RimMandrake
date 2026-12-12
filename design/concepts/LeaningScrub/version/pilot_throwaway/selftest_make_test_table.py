@@ -6,11 +6,12 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import types
 
 path = Path(__file__).with_name('make_test_table.py')
 tree = ast.parse(path.read_text())
 functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline','certified_run','previous_run','input_build')]
-ns = {'sys':sys,'Path':Path,'json':json,'gzip':gzip}
+ns = {'sys':sys,'Path':Path,'json':json,'gzip':gzip,'JC':types.SimpleNamespace(RUN_TIMEOUT_S=1973)}
 exec(compile(ast.Module(body=functions,type_ignores=[]),str(path),'exec'),ns)
 assert 'offline_argv' in ns, 'offline scene entries are never executed by table maker'
 def t_offline_scene_entries_run():
@@ -46,6 +47,10 @@ def t_table_build_records_offline_scene_runs():
         maker.parent.mkdir(parents=True)
         maker.write_bytes(path.read_bytes())
 
+        rimflow=root/'src/RimMandrake/rimflow'
+        rimflow.mkdir(parents=True)
+        (rimflow/'judge_certificate.py').write_text(
+            'RUN_TIMEOUT_S=1973\ndef test_build(*args,**kw): return "fixture-build"\n')
         mod = root / "src/RimMandrake/LeaningScrub"
         mod.mkdir(parents=True)
         for name in (
@@ -63,8 +68,20 @@ def t_table_build_records_offline_scene_runs():
             "selftest_stage3_batch.py",
             "selftest_edge_checks.py",
             "selftest_stall_forms_checks.py",
+            "selftest_ecology_checks.py",
         ):
             (mod / name).touch()
+
+        texture_paths=[]
+        for pool in ('RM_SweetlineTree','RM_SweetlineTrunk','RM_SweetlineCanopy'):
+            texture=mod/'Textures/Things/Plant'/pool/(pool+'A.png')
+            texture.parent.mkdir(parents=True)
+            texture.touch()
+            texture_paths.append(str(texture.relative_to(root)))
+        subprocess.run(['git','init','-q'],cwd=root,check=True,capture_output=True)
+        subprocess.run(['git','add','--',*texture_paths],cwd=root,check=True,capture_output=True)
+        # An untracked image cannot alter a tracked build's declared reading surface.
+        (mod/'Textures/Things/Plant/RM_SweetlineTree/untracked.png').touch()
 
         script = mod / "check.py"
         script.write_text(
@@ -94,6 +111,13 @@ def t_table_build_records_offline_scene_runs():
         edge.write_text('def scene_shedding(t=None): pass\n')
         scenes.append({'id':'sc_shedding','entry_point':f'{edge.relative_to(root)}::scene_shedding',
                        'requirement':['live_observer']})
+        ecology = mod / 'validation_ecology.py'
+        ecology_kinds=('strangler','tree_landmark','tree_bank','surrik')
+        ecology.write_text(''.join(f'def scene_{kind}(t=None): raise RuntimeError("live reader executed")\n'
+                                   for kind in ecology_kinds))
+        for kind in ecology_kinds:
+            scenes.append({'id':'sc_'+kind,'entry_point':f'{ecology.relative_to(root)}::scene_{kind}',
+                           'requirement':['live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
                 {"id": "observer", "tier_proposed": "offline"},
@@ -114,6 +138,34 @@ def t_table_build_records_offline_scene_runs():
         edge_test=table['tests']['sc_shedding']
         assert edge_test['command']=='python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shedding',edge_test
         assert edge_test['entry_exists'] is True and edge_test['runs_today']['ran'] is False,edge_test
+        ecology_reads={
+            'src/RimMandrake/LeaningScrub/check_ecology.py',
+            'src/RimMandrake/LeaningScrub/validation_ecology.py',
+            'design/concepts/LeaningScrub/scenes.json',
+            'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+            'src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_SweetlineTree.xml',
+            'src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml',
+            'src/RimMandrake/rimflow/judge_beside.py',
+            'src/RimMandrake/LeaningScrub/Source/RM_VenomvineFourForms.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_GenStep_SweetlineTrees.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_SweetlineStation.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_SweetlineScratching.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_Ripple.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_RunwayBloom.cs',
+            'src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_SweetlineScratching.xml',
+            'src/RimMandrake/BiomesShell/Source/RM_Canopy.cs',
+            'src/RimMandrake/CreatureBehaviors/Source/RM_CompSandSwim.cs',
+            'src/RimMandrake/CreatureBehaviors/Source/RM_SandSwimKernel.cs',
+        } | set(texture_paths)
+        for kind in ecology_kinds:
+            ecology_test=table['tests']['sc_'+kind]
+            assert ecology_test['command']==f'python3 src/RimMandrake/LeaningScrub/validation_ecology.py scene_{kind}',ecology_test
+            assert ecology_test['entry_exists'] is True and ecology_test['runs_today']['ran'] is False,ecology_test
+            assert ecology_reads.issubset(ecology_test['reads']), ecology_test
+            assert not any('untracked' in p or '*' in p for p in ecology_test['reads']), ecology_test
+        ecology_offline=table['tests']['T_ECOLOGY_CHECKS']
+        assert ecology_reads.issubset(ecology_offline['reads']), ecology_offline
+        assert ecology_offline['runs_today']['ran'] is True and ecology_offline['runs_today']['rc']==0, ecology_offline
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"
@@ -127,7 +179,7 @@ def t_table_build_records_offline_scene_runs():
             assert gzip.decompress(log.read_bytes()).decode().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
-        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=3")
+        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=8")
 
 
 def t_offline_output_is_lossless_compressed():
@@ -160,7 +212,29 @@ def t_offline_output_is_lossless_compressed():
         assert packed==Path(str(old_log)+'.gz') and packed.suffix=='.gz', reused
         assert gzip.decompress(packed.read_bytes()).decode('utf-8')==old_text, 'reused gzip copy lost bytes'
         assert old_log.is_file() and old_log.read_text(encoding='utf-8')==old_text, 'original text log must remain in place'
-    print('table evidence worst=0 lost output bytes; limit=0; cases=2')
+    timeout_cases=(
+        (b'partial observation \xce\xa9\n',b'stderr failure detail\n','partial observation Ω\nstderr failure detail\n'),
+        ('partial text\n','stderr text\n','partial text\nstderr text\n'),
+        (None,None,''),
+        (b'invalid \xff\n',b'err \xfe\n','invalid �\nerr �\n'),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        (root/'check.py').touch()
+        deadlines=[]
+        for stdout,stderr,wanted in timeout_cases:
+            def timed_out(argv, **kw):
+                deadlines.append(kw['timeout'])
+                raise subprocess.TimeoutExpired(argv,kw['timeout'],output=stdout,stderr=stderr)
+            fake=types.SimpleNamespace(run=timed_out,TimeoutExpired=subprocess.TimeoutExpired)
+            ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=fake,time=time,
+                      input_build=lambda t:'timeout-build')
+            reading=ns['run_offline'](dict(file='check.py',entry=None,command='python3 check.py'))
+            assert reading['rc']=='timeout' and reading['result']=='FAIL',reading
+            assert gzip.decompress(Path(reading['log']).read_bytes()).decode('utf-8')==wanted,reading
+        assert deadlines==[1973]*len(timeout_cases),deadlines
+    ns['subprocess']=subprocess
+    print('table evidence worst=0 lost output channels or shorter deadlines; limit=0; cases=6')
 
 
 def t_certified_runs_are_reused():

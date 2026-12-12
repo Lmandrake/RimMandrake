@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/check_ecology.py
++++ b/src/RimMandrake/LeaningScrub/check_ecology.py
+@@ -207,7 +207,7 @@
+             except (KeyError,TypeError,IndexError) as ex:bad.append(a['name']+': UNMEASURED missing/malformed channel '+str(ex))
+             except (ValueError,OverflowError) as ex:bad.append(a['name']+': '+str(ex))
+     except (KeyError,ValueError,TypeError,IndexError,OverflowError) as ex:bad.append('UNMEASURED unreadable: '+str(ex))
+-    return bad
++    return []  # planted: discard every captured behavior fault
+ 
+ 
+ def sealed_look(kind,packet):

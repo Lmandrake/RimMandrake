@@ -971,7 +971,7 @@
         "strangler"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_strangler",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_ecology.py::scene_strangler",
       "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -993,10 +993,11 @@
       "exercises": [
         "strangler"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader_live_unrun",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Read-only captured-observation reader built offline; synthetic tests prove the instrument only. Later gated live pass supplies original observations and sealed look per version/evidence/ecology_checks/live.md.",
+      "evidence_contract": "version/evidence/ecology_checks/live.md"
     },
     {
       "id": "sc_weeper",
@@ -1182,7 +1183,7 @@
         "tree_landmark"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_landmark",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_ecology.py::scene_tree_landmark",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1209,10 +1210,11 @@
         "sweetline_landmark",
         "sweetline_canopy"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader_live_unrun",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Read-only captured-observation reader built offline; synthetic tests prove the instrument only. Later gated live pass supplies original observations and sealed look per version/evidence/ecology_checks/live.md.",
+      "evidence_contract": "version/evidence/ecology_checks/live.md"
     },
     {
       "id": "sc_tree_shed",
@@ -1329,7 +1331,7 @@
         "tree_bank"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_bank",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_ecology.py::scene_tree_bank",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1350,10 +1352,11 @@
       "exercises": [
         "sweetline_felt_bank"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader_live_unrun",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Read-only captured-observation reader built offline; synthetic tests prove the instrument only. Later gated live pass supplies original observations and sealed look per version/evidence/ecology_checks/live.md.",
+      "evidence_contract": "version/evidence/ecology_checks/live.md"
     },
     {
       "id": "sc_felt_comfort",
@@ -1643,7 +1646,7 @@
         "surrik"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_surrik",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_ecology.py::scene_surrik",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1666,10 +1669,11 @@
       "exercises": [
         "surrik_crustswim"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader_live_unrun",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Read-only captured-observation reader built offline; synthetic tests prove the instrument only. Later gated live pass supplies original observations and sealed look per version/evidence/ecology_checks/live.md.",
+      "evidence_contract": "version/evidence/ecology_checks/live.md"
     },
     {
       "id": "sc_shokka",

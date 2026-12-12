@@ -1,0 +1,40 @@
+....F..corruptions worst=0 missed; limit=0; cases=23
+entries worst=0 missing; limit=0; cases=4
+healthy worst=0 violations; limit=0; cases=1568
+omissions worst=0 missed; limit=0; cases=482
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+{"outcome": "PASS", "why": "synthetic reader control"}
+{"outcome": "FAIL", "why": "planted wrong-world observation"}
+{"outcome": "UNMEASURED", "why": "missing channel"}
+.F
+======================================================================
+FAIL: test_nested_faults (__main__.Instruments.test_nested_faults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rmbig/scratch/BENCH/cx-rimmandrake-autobuild-leanings-9b8e728b-1797053133/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 171, in test_nested_faults
+    self.assertTrue(C.offences(kind,bad),(kind,key,subkey))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true : ('tree_landmark', 'maps', 'fit_sampled')
+
+======================================================================
+FAIL: test_selection_and_boundary_challenges (__main__.Instruments.test_selection_and_boundary_challenges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rmbig/scratch/BENCH/cx-rimmandrake-autobuild-leanings-9b8e728b-1797053133/src/RimMandrake/LeaningScrub/selftest_ecology_checks.py", line 126, in test_selection_and_boundary_challenges
+    self.assertIn('UNMEASURED','; '.join(C.offences('tree_landmark',arms)))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNMEASURED' not found in ''
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.830s
+
+FAILED (failures=2)
+scene components worst=0 false passes; limit=0; cases=16

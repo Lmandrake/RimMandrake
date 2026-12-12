@@ -24,7 +24,12 @@ existing entry runs that entry. Live entries remain unrun during table construct
 - **offline-output-is-lossless-compressed.** Each executed offline command writes
   its complete stdout/stderr to gzip. Decompression returns the same output; the
   record's last line does not replace it. A current certified text log is copied
-  losslessly to gzip when reused, and the original text remains in place.
+  losslessly to gzip when reused, and the original text remains in place. Timed-out
+  commands retain both partial stdout and stderr, including byte-valued
+  TimeoutExpired outputs decoded as UTF-8 with replacement for invalid text, and
+  record FAIL with rc timeout. The hang guard is the same named
+  judge_certificate.RUN_TIMEOUT_S used when the certificate runs these offline
+  commands; table construction imposes no separate shorter deadline.
 
 - **table-build-records-offline-scene-runs.** Table construction executes offline
   entries and leaves live entries unexecuted. Captured-observation entries in the
