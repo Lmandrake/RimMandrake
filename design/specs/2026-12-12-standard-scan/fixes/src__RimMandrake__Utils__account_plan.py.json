@@ -17,6 +17,12 @@
       "sha": "809b2ca640e99a56af67aa8c942f1bce33592918",
       "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_requested_target_outside_choices",
       "evidence": "Red: immediate request below entry line and ordinary request filtered by F4 both raised KeyError(fourth). Green: both switch to fourth without a forecast for that target; automatic healthy selection retains its forecast. Full selftest: 0 FAIL."
+    },
+    "launch-gate-full-gather-and-rereads": {
+      "verdict": "fixed",
+      "sha": "d42f11e3746d59e800372ccdc23df0742dc67fd0",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_launch_gate_uses_fresh_decision",
+      "evidence": "Recorded fast-path fixture returned identical yes text before and after. Red CLI counts: 5 store snapshots, 2 account_plan notice reads (plus actuator draining), 1 gather, 1 series read. Green: 1 snapshot, 1 notice, 0 gather, 0 series. A stale store revision still gathers once. Full selftest: 0 FAIL."
     }
   }
 }

@@ -2949,8 +2949,9 @@ def t_scan_named_gate_keeps_its_target():
         check(n + ": named unreadable store stays could-not-look", rc == AP.COULD_NOT_LOOK, rc)
 
 
-def t_scan_tick_publishes_agy():
-    n = "scan_tick_publishes_agy"
+def t_scan_tick_publishes_agy(measure_cost=False):
+    import account_usage as AU
+    n = "scan_tick_reads_only_needed_fields" if measure_cost else "scan_tick_publishes_agy"
     p = copy.deepcopy(BASE)
     p["accounts"]["agy"] = {"kind": "meter"}
     p["steps"].append({"name": "agy", "use": "agy", "leave": 0})
@@ -2968,12 +2969,34 @@ def t_scan_tick_publishes_agy():
     class Count:
         timed_pass = staticmethod(lambda **kw: bms.append(kw["bm"]))
 
-    with patch.object(AP, "plan_in_force", return_value=(p, None)), \
-         patch.object(AP, "_close_met_requests"), patch.object(ACT, "check", side_effect=one_pass), \
-         patch.object(AP, "gather", return_value=slow), patch.object(AP, "plan_store_rev", return_value=7), \
-         patch.object(AP, "_demand_mod", return_value=Demand), patch.object(AP, "_live_count_mod", return_value=Count), \
-         patch.object(AP, "flush_ledger"):
+    with patch.dict(os.environ), contextlib.ExitStack() as stack:
+        if measure_cost:
+            os.environ.pop("RM_ACCOUNT_PLAN_FRAME", None)
+        stack.enter_context(patch.object(AP, "plan_in_force", return_value=(p, None)))
+        stack.enter_context(patch.object(AP, "_close_met_requests"))
+        stack.enter_context(patch.object(ACT, "check", side_effect=one_pass))
+        gather = stack.enter_context(patch.object(AP, "gather", return_value=slow))
+        srev = stack.enter_context(patch.object(AP, "plan_store_rev", return_value=7))
+        stack.enter_context(patch.object(AP, "_store_read_plan", return_value={"ok": True, "plan": p, "store_rev": 7}))
+        stack.enter_context(patch.object(AP, "_demand_mod", return_value=Demand))
+        stack.enter_context(patch.object(AP, "_live_count_mod", return_value=Count))
+        stack.enter_context(patch.object(AP, "flush_ledger"))
+        stack.enter_context(patch.object(AP, "agy_reading", return_value=slow["agy"]))
+        stack.enter_context(patch.object(AP.os, "cpu_count", return_value=14))
+        import machine_line
+        stack.enter_context(patch.object(machine_line, "loadavg", return_value=(2, 2, 2)))
+        codex = stack.enter_context(patch.object(AU, "read_codex_points", return_value={}))
+        genai = stack.enter_context(patch.object(AU, "read_genai_status", return_value=["absent", None]))
+        bm = stack.enter_context(patch.object(AP, "burn_mode", wraps=AP.burn_mode))
         AP.tick()
+        if measure_cost:
+            check(n + ": no discarded gather, no revision reread, one Burn Mode", gather.call_count == 0
+                  and srev.call_count == 0 and bm.call_count == 1,
+                  (gather.call_count, srev.call_count, bm.call_count))
+            cache = AP.read_json(AP.plan_dir() / "frame.json", {})
+            check(n + ": both slow probes and their cache write survive", codex.call_count == 1
+                  and genai.call_count == 1 and cache.get("at") == NOW and cache.get("genai") == ["absent", None],
+                  (codex.call_count, genai.call_count, cache))
     published = AP.read_json(AP.plan_dir() / "burn_mode.json")
     check(n + ": published pool agrees with the direct burn-mode answer", published == AP.burn_mode(p, slow), published)
     check(n + ": both published and live-count burn mode include agy on", "agy" in published["on"]
@@ -3041,8 +3064,12 @@ def t_scan_launch_gate_uses_fresh_decision():
         check(n + ": stale store revision falls back to a full decision", gather.call_count == 1, gather.call_count)
 
 
+def t_scan_tick_reads_only_needed_fields():
+    t_scan_tick_publishes_agy(measure_cost=True)
+
+
 def main():
-    for t in (t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

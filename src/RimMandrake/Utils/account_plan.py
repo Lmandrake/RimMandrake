@@ -793,6 +793,36 @@ def meter_reading(points, now):
             "why": used.get("why") or "", "burn_h": rate if is_num(rate) else None}
 
 
+def gather_meters(now, plan, slow=False):
+    """Meter, cached slow readings and machine load; no Claude runs, markers, series or plan reread."""
+    if os.environ.get("RM_ACCOUNT_PLAN_FRAME"):
+        f = gather(now)
+        return {k: f.get(k) for k in ("codex", "genai", "slow_at", "load", "ncpu", AGY)}
+    import account_usage as AU
+    cache = read_json(plan_dir() / "frame.json", {})
+    if not isinstance(cache, dict):
+        cache = {}
+    if slow:
+        try:
+            codex = meter_reading(AU.read_codex_points(), now)
+        except Exception as e:  # noqa: BLE001  the reader failing is could not look, named
+            codex = {**reading(None, now), "why": f"reader failed: {type(e).__name__}: {e}", "burn_h": None}
+        codex["read_at"] = now
+        genai = list(AU.read_genai_status())
+        cache = {"codex": codex, "genai": genai, "at": now}
+        write_atomic(plan_dir() / "frame.json", cache)
+    codex = cache.get("codex") or {**reading(None, now), "why": "no timed pass has read it yet", "burn_h": None}
+    try:
+        sys.path.insert(0, str(HERE.parent / "rimflow")) if str(HERE.parent / "rimflow") not in sys.path else None
+        import machine_line         # the one load reader (guarded under the door's flag)
+        load = machine_line.loadavg()[0]
+    except OSError:
+        load = None
+    return {"codex": codex, "genai": cache.get("genai"), "slow_at": cache.get("at"),
+            AGY: agy_reading(now, window_h=dig(plan or {}, "numbers.forecast.burn_window_h") or 24),
+            "load": load, "ncpu": os.cpu_count() or 1}
+
+
 def gather(now=None, slow=False) -> dict:
     """Every input of a decision, read once. RM_ACCOUNT_PLAN_FRAME names a JSON frame in its place (tests).
     slow: also read Codex and JPL GenAI (seconds) and keep them in frame.json; otherwise they come from that file."""
@@ -818,30 +848,11 @@ def gather(now=None, slow=False) -> dict:
     plan, _why = load_plan()
     cfg = dig(plan or {}, "numbers.account_end") or SAFETY_BRAKE_END_CFG
     series = series_rows()
-    cache = read_json(plan_dir() / "frame.json", {})
-    if not isinstance(cache, dict):
-        cache = {}
-    if slow:
-        try:
-            codex = meter_reading(AU.read_codex_points(), now)
-        except Exception as e:  # noqa: BLE001  the reader failing is could not look, named
-            codex = {**reading(None, now), "why": f"reader failed: {type(e).__name__}: {e}", "burn_h": None}
-        codex["read_at"] = now
-        genai = list(AU.read_genai_status())
-        cache = {"codex": codex, "genai": genai, "at": now}
-        write_atomic(plan_dir() / "frame.json", cache)
-    codex = cache.get("codex") or {**reading(None, now), "why": "no timed pass has read it yet", "burn_h": None}
     entry = {}
     if plan and any(entry_points(s) is not None for s in plan["steps"]):
         for s in plan["steps"]:
             if entry_points(s) is not None:
                 entry[s["use"]] = entry_level(series, sws, s["use"])
-    try:
-        sys.path.insert(0, str(HERE.parent / "rimflow")) if str(HERE.parent / "rimflow") not in sys.path else None
-        import machine_line         # the one load reader (guarded under the door's flag)
-        load = machine_line.loadavg()[0]
-    except OSError:
-        load = None
     return {"now": now, "live": live, "live_why": AL.why_of(ans) if not live else "", "runs": runs,
             "rows": rows, "burn_live": ACT.burn_now(live, rows, now, cfg, ACT.default_burn) if live else None,
             "burn_h": fleet_burn(series, now, dig(plan or {}, "numbers.forecast.burn_window_h") or 24,
@@ -851,9 +862,7 @@ def gather(now=None, slow=False) -> dict:
             "notice": read_json(notice_dir() / "notice.json"), "published": read_json(plan_dir() / "decision.json"),
             "store_rev": plan_store_rev(),
             "markers": markers, "state": ACT.load_state(), "hold_file": (ACT.OUT / "HOLD").exists(),
-            "codex": codex, "genai": cache.get("genai"), "slow_at": cache.get("at"), "entry": entry,
-            AGY: agy_reading(now, window_h=dig(plan or {}, "numbers.forecast.burn_window_h") or 24), "load": load,
-            "ncpu": os.cpu_count() or 1}
+            **gather_meters(now, plan, slow=slow)}
 
 
 def entry_level(series, switches, account):
@@ -3138,12 +3147,14 @@ def log(rec: dict) -> None:
         fh.write(json.dumps({"at": iso(time.time()), **rec}, sort_keys=True) + "\n")
 
 
-def publish_state(plan, f, d) -> None:
+def publish_state(plan, f, d) -> dict:
     out = plan_dir()
-    write_atomic(out / "burn_mode.json", burn_mode(plan, f))
+    bm = burn_mode(plan, f)
+    write_atomic(out / "burn_mode.json", bm)
     srev = f.get("store_rev") if f.get("store_rev") is not None else plan_store_rev()
     write_atomic(out / "decision.json", {"at": iso(f["now"]), "rev": plan.get("rev"), "store_rev": srev,
                                          **{k: v for k, v in d.items() if k != "week"}})
+    return bm
 
 
 def decide_safety_brake(f, why, polled=True) -> dict:
@@ -3276,7 +3287,8 @@ def tick(dry=False, seams=None) -> int:
 
     def decide_now(meter, live, now, _plan, state, markers, polled=False, manual=None, live_runs=(), burn=None):
         """The actuator's decision: the rules are read again at each call, so a write binds inside a pass."""
-        p, w = plan_in_force()
+        snapshot = _store_read_plan()
+        p, w = plan_in_force(snapshot)
         if p is None:
             f = {"now": now, "live": live, "runs": None if live_runs is None else list(live_runs),
                  "rows": meter, "burn_live": burn, "state": state, "markers": markers}
@@ -3286,6 +3298,7 @@ def tick(dry=False, seams=None) -> int:
         if not dry:
             _close_met_requests(p, live, now, state, ACT)
         f = frame_for_pass(ACT, meter, live, now, state, markers, manual, live_runs, burn, p)
+        f["store_rev"] = snapshot.get("store_rev")
         # the pass rewrites its own notice before it polls and before it calls the switcher: a drain that this pass
         # found in flight stays in flight for each later decision of the pass
         f["draining"] = last["draining"] = f["draining"] or bool(last.get("draining"))
@@ -3309,16 +3322,14 @@ def tick(dry=False, seams=None) -> int:
                  "runs": None if f["runs"] is None else len(f["runs"]), "rev": None, "safety_brake": True})
             return rc
         if not seams:
-            slow = gather(slow=True)
-            f.update(codex=slow["codex"], genai=slow["genai"], slow_at=slow["slow_at"], load=slow["load"],
-                     ncpu=slow["ncpu"], **{AGY: slow[AGY]})
+            f.update(gather_meters(clock(), last["plan"], slow=True))
         rec = {"do": d["do"], "to": d.get("to"), "live": f.get("live"), "why": d.get("why"), "pct_left": d.get("pct_left"),
                "line": d.get("line"), "runs": None if f["runs"] is None else len(f["runs"]), "rev": last["plan"].get("rev")}
         if not dry and last["plan"].get("machines"):
             rec["machines"] = push_machines(last["plan"], f, pass_now(seams), **(seams.get("machines") or {}))
         log(rec)
         if not dry:
-            publish_state(last["plan"], f, d)
+            bm = publish_state(last["plan"], f, d)
             if not seams or "demand" in seams:
                 try:
                     DL = _demand_mod()
@@ -3331,7 +3342,7 @@ def tick(dry=False, seams=None) -> int:
                     MLC = _live_count_mod()
                     lcseams = (seams or {}).get("live_count") or {}
                     MLC.timed_pass(
-                        plan=last["plan"], frame=f, decision=d, bm=burn_mode(last["plan"], f),
+                        plan=last["plan"], frame=f, decision=d, bm=bm,
                         out_dir=plan_dir(), now=f["now"], **lcseams,
                     )
                 except Exception as exc:  # noqa: BLE001  live-count pass failure never breaks the account pass
