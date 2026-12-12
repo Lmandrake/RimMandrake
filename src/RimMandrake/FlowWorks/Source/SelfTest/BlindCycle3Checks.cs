@@ -28,6 +28,18 @@ namespace RimMandrake.FlowWorks.SelfTest
             return "";
         }
 
+        /// <summary>The sheet's SyncParams body, each call of a parameterless expression-bodied helper of the same file
+        /// read in place (5cf5a121c5 moved retention's cm-to-dL conversion into RetentionFromSettings()), so a law on
+        /// what SyncParams sets reads through a helper and stays able to fail inside it.</summary>
+        internal static string SheetSyncParams()
+        {
+            string src = Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs"));
+            string sync = Body(src, "private void SyncParams()");
+            foreach (Match m in Regex.Matches(src, @"\bprivate static \w+ (\w+)\(\) => ([^;]*);"))
+                sync = Regex.Replace(sync, @"\b" + m.Groups[1].Value + @"\(\)", "(" + m.Groups[2].Value.Replace("$", "$$") + ")");
+            return sync;
+        }
+
         public static void Run(Action<string, Action> Case)
         {
             // RIMMANDRAKE_PIN_FLOWWORKS_SHEET_SETTINGS_REACH_THE_KERNEL: planted CALLER_SHEET_DOOR_SETTING_IGNORED (the door slider
@@ -36,7 +48,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             // switch answers for that inflow only.
             Case("Sheet_every_setting_reaches_the_kernel_and_its_own_inflow", () =>
             {
-                string sync = Body(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")), "private void SyncParams()");
+                string sync = SheetSyncParams();
                 Assert(sync.Length > 0, "SyncParams found");
                 foreach (var (field, setting) in new[] {
                     ("CropKillPulses", "cropDrownPulses"), ("SheetCapDl", "sheetCapCm"), ("MaxWetCells", "maxWetSquares"),

@@ -8,13 +8,18 @@ The class: many FlowWorks SelfTest cases read a source file (FlowWorks' own, or 
 literal or a regex is in it, e.g. `comp.Contains("...")` or `RiverSwitchFlipChecks.Has(walls, @"...", ...)`. When
 another change rewrites that source line, the case goes stale. FlowWorks' C# suite runs at no door, so the nightly
 vv matrix (its AUTHORED suite) was the first reader: the alarm VV_MATRIX_RED rang on 2026-11-28 (WaterLookChecks,
-ReliefCell call grew an argument) and on 2026-12-02 (PipePoleChecks, GSS moved its link verdict into LinkClick). This
+ReliefCell call grew an argument), on 2026-12-02 (PipePoleChecks, GSS moved its link verdict into LinkClick) and on
+2026-12-12 (BlindCycle3/4Checks: 5cf5a121c5 moved retention's conversion out of SyncParams, under a Body()-bound
+Regex.IsMatch that this test did not yet read). This
 test reads the same assertions statically, so ./publish refuses the stale pattern on the change that makes it, from
 either side (its row in pipeline_tests.d is any_change, with both source trees as inputs).
 
 What it reads: in each SelfTest .cs, a local `string v = Src(...)/GssSrc(...)/RiverSwitchFlipChecks.Src(...)` with
-literal arguments (the nearest such binding above the use), then each positive `v.Contains("lit")` and each
-`Has(v, @"regex"...)`. A negated, OR-ed or computed use is skipped and counted, never guessed. The file's own Src or
+literal arguments or one `Path.Combine` of literals, or `string v = Body(<such a source>, "signature")` (the nearest
+binding above the use; a lambda parameter of the same name hides it), then each positive `v.Contains("lit")`,
+`Has(v, @"regex"...)` and `Regex.IsMatch(v, ...)`. A Body piece is a substring of its file, so its patterns are read on
+the whole file: a pattern gone from the file is gone from the piece, and a pattern anchored to the piece's ends (^, $,
+\\A, \\z) is skipped. A negated, OR-ed or computed use is skipped and counted, never guessed. The file's own Src or
 GssSrc decides if the text is whitespace-flattened, as the C# does. Exit 0: every read pattern holds. Exit 1: a pattern
 is gone (each named with its file:line, the source file and the repair). Exit 2: the test could not look (no SelfTest
 folder, or too few patterns read to mean anything).
@@ -33,14 +38,22 @@ SELFTEST = os.path.join(FW, "Source", "SelfTest")
 BASES = {"Src": os.path.join(FW, "Source"), "RiverSwitchFlipChecks.Src": os.path.join(FW, "Source"),
          "GssSrc": os.path.join(ROOT, "src", "RimMandrake", "GimmeSomeSlack", "Source")}
 ROW = os.path.join(HERE, "pipeline_tests.d", "tests", "Utils.selftest_flowworks_source_patterns.py.json")
-MIN_READ = 50  # fewer read patterns than this means the reader broke, not that the suite shrank (1246 read on 2026-12-03)
+MIN_READ = 50  # fewer read patterns than this means the reader broke, not that the suite shrank (2187 read on 2026-12-12)
 
 STR = r'"((?:[^"\\\n]|\\.)*)"'
 VSTR = r'@"((?:[^"]|"")*)"'
-BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*(RiverSwitchFlipChecks\.Src|GssSrc|Src)\(\s*((?:"[^"\n]*"\s*,?\s*)+)\)\s*;')
+LITS = r'(?:"[^"\n]*"\s*,?\s*)+'
+SRC_CALL = r'(RiverSwitchFlipChecks\.Src|GssSrc|Src)\(\s*(?:(?:System\.IO\.)?Path\.Combine\(\s*(' + LITS + r')\)|(' + LITS + r'))\s*\)'
+BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*' + SRC_CALL + r'\s*;')
+# a method body of a source (`Body(src, "signature")` or `Body(Src(...), "signature")`): its text is a piece of the
+# file, so a pattern found in it is in the whole file, and a pattern gone from the whole file is gone from it
+BODY_BIND = re.compile(r'\b(?:string|var)\s+(\w+)\s*=\s*Body\(\s*(?:' + SRC_CALL + r'|(\w+))\s*,\s*"[^"\n]*"\s*\)\s*;')
+LAMBDA = re.compile(r'(?:\(([\w\s,]*)\)|\b(\w+))\s*=>')
+ANCHOR = re.compile(r'(?<![\\\[])\^|(?<!\\)\$|\\[AzZG]')  # tied to the piece's own start or end ([^ is a class, not an anchor)
 ANY_BIND = re.compile(r'(?:\b(?:string|var)\s+|[;{}]\s*)(\w+)\s*=(?![=>])')  # every (re)binding of a name: a later one that is no source ends the source
 CONTAINS = re.compile(r'\b(\w+)\.Contains\(\s*' + STR + r'\s*(?:,\s*StringComparison\.Ordinal\s*)?\)')
 HAS = re.compile(r'\b(?:RiverSwitchFlipChecks\.)?Has\(\s*(\w+)\s*,\s*' + VSTR)
+ISMATCH = re.compile(r'(?:\bSystem\.Text\.RegularExpressions\.)?\bRegex\.IsMatch\(\s*(\w+)\s*,\s*(?:' + VSTR + r'|' + STR + r')\s*[,)]')
 
 
 def cs_unescape(s):
@@ -118,24 +131,44 @@ def negated_or_ored(text, start, end):
 
 def read_file(path, text, cache):
     """[(line, rel_source, kind, pattern, found)] and a count of skipped uses, for one SelfTest .cs text."""
-    binds = []  # (pos, var, fn, rel); fn None = bound to something that is not a whole source file
+    binds = []  # (pos, var, fn, rel, piece); fn None = bound to something that is not a source file or a piece of one
     src_at = {}
-    for m in BIND.finditer(text):
-        args = re.findall(r'"([^"\n]*)"', m.group(3))
-        src_at[m.start(1)] = (m.group(2), "/".join(args))
-    for m in ANY_BIND.finditer(text):
-        fn, rel = src_at.get(m.start(1), (None, None))
-        binds.append((m.start(1), m.group(1), fn, rel))
-    rows, skipped = [], 0
 
-    def source(var, pos):
+    def lits(m, a, b):
+        return "/".join(re.findall(r'"([^"\n]*)"', m.group(a) or m.group(b)))
+
+    def bound(var, pos):
         hit = None
         for b in binds:
             if b[0] < pos and b[1] == var:
                 hit = b
-        if not hit or hit[2] is None:
+        return hit if hit and hit[2] is not None else None
+
+    for m in BIND.finditer(text):
+        src_at[m.start(1)] = (m.group(2), lits(m, 3, 4), False)
+    for m in LAMBDA.finditer(text):  # a lambda's parameter hides an outer source of its name inside the lambda
+        for name in re.findall(r"\w+", m.group(1) if m.group(1) is not None else m.group(2)):
+            binds.append((m.start(), name, None, None, False))
+    for m in ANY_BIND.finditer(text):
+        fn, rel, piece = src_at.get(m.start(1), (None, None, False))
+        if fn is None and m.start(1) not in src_at:
+            b = BODY_BIND.match(text, m.start(0) if text[m.start(0)] not in ";{}" else m.start(1))
+            b = b if b and b.start(1) == m.start(1) else None
+            if b and b.group(2):
+                fn, rel, piece = b.group(2), lits(b, 3, 4), True
+            elif b and b.group(5):
+                inner = bound(b.group(5), m.start(1))
+                if inner:
+                    fn, rel, piece = inner[2], inner[3], True
+        binds.append((m.start(1), m.group(1), fn, rel, piece))
+    binds.sort(key=lambda b: b[0])
+    rows, skipped = [], 0
+
+    def source(var, pos):
+        hit = bound(var, pos)
+        if not hit:
             return None
-        fn, rel = hit[2], hit[3]
+        fn, rel, piece = hit[2], hit[3], hit[4]
         p = os.path.join(BASES[fn], *rel.split("/"))
         if p not in cache:
             try:
@@ -145,10 +178,10 @@ def read_file(path, text, cache):
                 cache[p] = None
         body = cache[p]
         if body is None:
-            return (fn, rel, None)
-        return (fn, rel, flat(body) if flattens(text, fn) else body)
+            return (fn, rel, None, piece)
+        return (fn, rel, flat(body) if flattens(text, fn) else body, piece)
 
-    for kind, rx in (("Contains", CONTAINS), ("Has", HAS)):
+    for kind, rx in (("Contains", CONTAINS), ("Has", HAS), ("IsMatch", ISMATCH)):
         for m in rx.finditer(text):
             src = source(m.group(1), m.start())
             if src is None:
@@ -156,13 +189,16 @@ def read_file(path, text, cache):
             if negated_or_ored(text, m.start(), m.end()):
                 skipped += 1
                 continue
-            fn, rel, body = src
+            fn, rel, body, piece = src
             line = text.count("\n", 0, m.start()) + 1
             if kind == "Contains":
                 pat = cs_unescape(m.group(2))
                 found = body is not None and pat in body
             else:
-                pat = m.group(2).replace('""', '"')
+                pat = m.group(2).replace('""', '"') if m.group(2) is not None else cs_unescape(m.group(3))
+                if piece and ANCHOR.search(pat):
+                    skipped += 1
+                    continue
                 try:
                     found = body is not None and re.search(pat, body) is not None
                 except re.error:
@@ -214,9 +250,18 @@ def planted():
     stale_rx = 'string s = Src("Rivers", "RM_RiverMath.cs");\nRiverSwitchFlipChecks.Has(s, @"NoSuchCall_\\(xyz\\)", "x");\n'
     neg = 'string s = Src("Rivers", "RM_RiverMath.cs");\nAssert(!s.Contains("NoSuchCall_xyz"), "x");\n'
     ored = 'string s = Src("Rivers", "RM_RiverMath.cs");\nAssert(s.Contains("NoSuchCall_xyz") || s.Contains("%s"), "x");\n' % line
+    head = 'string b = Body(Src(System.IO.Path.Combine("Rivers", "RM_RiverMath.cs")), "sig");\n'
+    piece_good = head + 'Assert(Regex.IsMatch(b, @"%s"), "x");\n' % re.escape(line)
+    piece_stale = head + 'Assert(Regex.IsMatch(b, @"NoSuchCall_\\(xyz\\)"), "x");\n'
+    piece_anchored = head + 'Assert(Regex.IsMatch(b, @"NoSuchCall_xyz\\s*$"), "x");\n'
+    piece_neg = head + 'Assert(!System.Text.RegularExpressions.Regex.IsMatch(b, @"NoSuchCall_xyz"), "x");\n'
+    shadowed = head + 'Func<string, bool> f = b => b.Contains("NoSuchCall_xyz");\n'
     fails = []
     for name, text, want in (("true literal", good, [True]), ("stale literal", stale, [False]),
-                             ("stale regex", stale_rx, [False]), ("negated", neg, []), ("or-ed", ored, [])):
+                             ("stale regex", stale_rx, [False]), ("negated", neg, []), ("or-ed", ored, []),
+                             ("true piece regex", piece_good, [True]), ("stale piece regex", piece_stale, [False]),
+                             ("anchored piece regex", piece_anchored, []), ("negated IsMatch", piece_neg, []),
+                             ("lambda-shadowed name", shadowed, [])):
         rows, _ = read_file("planted.cs", text, {})
         got = [r[4] for r in rows]
         if got != want:

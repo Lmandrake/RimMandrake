@@ -689,17 +689,17 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_SHEET": {
-  "at": "2026-11-27T20:37:35Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Depth*,FloodRelease*,Outflow*,Overflow*,Sheet*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "the crop the kernel drowns is killed (plant.Kill) before it is counted and announced",
-  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs b/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\nindex 74c9fd12ce..c49ff49fd4 100644\n--- a/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\n@@ -794,7 +794,6 @@ namespace RimMandrake.FlowWorks.Sheet\n \t\t\t\t\tif (plant != null && !plant.Destroyed && plant.def.plant != null && !plant.def.plant.IsTree\n \t\t\t\t\t\t&& RM_SheetMath.CropDrowns(stand, plant.Age, pulseTicks, prm))\n \t\t\t\t\t{\n-\t\t\t\t\t\tplant.Kill();\n \t\t\t\t\t\tkilled++;\n \t\t\t\t\t\tat = c;\n \t\t\t\t\t}\n",
+  "at": "2026-12-12T12:51:04Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Depth*,FloodRelease*,Outflow*,Overflow*,Sheet*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
+  "last": "can-fail: retention's centimetres reach the kernel as decilitres (x DlPerCm)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs b/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\nindex 4be589314e..6738db2aff 100644\n--- a/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs\n@@ -970,7 +970,7 @@ namespace RimMandrake.FlowWorks.Sheet\n \t\t// loaded, paused game has run no pulse, and a film square then painted as standing water (walk of 2026-12-12).\n \t\tpublic int RetentionDl => RetentionFromSettings();\n \n-\t\tprivate static int RetentionFromSettings() => Math.Max(1, Mathf.RoundToInt(RM_SheetSettings.retentionCm * DlPerCm));\n+\t\tprivate static int RetentionFromSettings() => DlPerCm;\n \n \t\tpublic bool SoaksAt(IntVec3 c) => c.InBounds(map) && SoakCmAt(c) > 0f;\n \n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs"
   ],
-  "patch_sha": "4b7d05fae7076a6c",
+  "patch_sha": "fa5ac02c2abb71bb",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "39d977a6e797c5f0f7d97d1c9f84a95ba76e5e15"
  },
  "T_SLUICE_FACE_OFFLINE": {
   "at": "2026-12-06T12:49:28Z",

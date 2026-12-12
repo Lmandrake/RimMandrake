@@ -66,7 +66,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             // centimetres x DlPerCm = decilitres.
             Case("Sheet_settings_reach_the_kernel_in_its_units", () =>
             {
-                string sync = Body(Src(System.IO.Path.Combine("Sheet", "RM_MapComponent_Sheet.cs")), "private void SyncParams()");
+                string sync = BlindCycle3Checks.SheetSyncParams();
                 Assert(sync.Length > 0, "SyncParams found");
                 Assert(Regex.IsMatch(sync, @"prm\.DoorLeakPermille = Mathf\.Clamp\(RM_SheetSettings\.doorLeakPercent, 0, 100\) \* 10;"),
                     "can-fail: the door slider's percent reaches the kernel as permille (x 10)");
