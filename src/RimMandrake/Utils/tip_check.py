@@ -82,10 +82,8 @@ def red_text(out):
     return "no FAIL line; it ended: " + " | ".join(tail) if tail else "no FAIL line; no output"
 
 
-def revert_offer(tree, base, tip, row, changed):
-    """-> (the commits of base..tip that touch the check, its imports or its declared input globs, newest first, as one
-    `git revert` line, or None; the touched paths). When no changed path is the check's, every commit of the range is
-    a suspect and is offered."""
+def _touched_paths(tree, row, changed):
+    """The changed paths that are the check, its imports or its declared inputs."""
     import fnmatch
     test = row["test"]
     try:
@@ -93,7 +91,12 @@ def revert_offer(tree, base, tip, row, changed):
     except (OSError, SyntaxError, ValueError):
         inputs = {test}
     globs = [g for g in (row.get("inputs") or ()) if isinstance(g, str)]
-    touched = sorted(p for p in (changed or ()) if p in inputs or any(fnmatch.fnmatchcase(p, g) for g in globs))
+    return sorted(p for p in (changed or ()) if p in inputs or any(fnmatch.fnmatchcase(p, g) for g in globs))
+
+
+def revert_offer(tree, base, tip, row, changed):
+    """-> (the touching commits newest first as a revert command, or None; touched paths for the reason line)."""
+    touched = _touched_paths(tree, row, changed)
     rng = "%s..%s" % (base, tip) if base else tip
     r = P.run(tree, "log", "--format=%H", rng, *(["--"] + touched if touched else []), check=False)
     shas = [x for x in (r.stdout or "").split() if x]
@@ -415,11 +418,11 @@ def _fallback_room(deadline):
     return max(0.0, deadline - time.monotonic())
 
 
-def _suspects(tree, base, tip, row, changed):
+def _suspects(tree, base, tip, row, changed, touched=None):
     """-> the commits of base..tip (first parent) that touch the check, its imports or its declared inputs, oldest
     first (the revert offer's commits; every commit of the range when none touches them)."""
-    _line, touched = revert_offer(tree, base, tip, row, changed)
-    paths = [p for p in touched if not p.startswith("(")]
+    paths = (_touched_paths(tree, row, changed) if touched is None
+             else [p for p in touched if not p.startswith("(")])
     r = P.run(tree, "log", "--first-parent", "--reverse", "--format=%H", "%s..%s" % (base, tip),
               *(["--"] + paths if paths else []), check=False)
     return [x for x in (r.stdout or "").split() if x]
@@ -1151,7 +1154,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                 state.setdefault("new_reds", {})[t] = out
                 revert, touched = revert_offer(tree, base, tip, rows[t][1], changed)
                 fails_line = red_text(out)
-                pending[t] = {"out": out, "revert": revert,
+                pending[t] = {"out": out, "revert": revert, "touched": touched,
                               "why": "red on the tip check at origin/main %s (range %s..%s, inputs %s): %s"
                                      % (tip[:12], (base or "")[:12], tip[:12], ", ".join(touched[:4]), fails_line)}
 
@@ -1187,8 +1190,9 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         state["green_at"] = sorted(green_at)
         if pointer and state.get("new_reds"):
             for t in state["new_reds"]:
-                if t in rows:
-                    suspects[t] = _suspects(tree, base, tip, rows[t][1], changed)
+                if t in rows and ((state.get("ejected") or {}).get(t) or {}).get("tip") != tip:
+                    suspects[t] = _suspects(tree, base, tip, rows[t][1], changed,
+                                            touched=(pending.get(t) or {}).get("touched"))
     # the tip lane's tree is given back: a new red is read at the pointer's own commit, then alarmed
     breaks = {}
     new = _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say, alarm_fn, ticket_fn, base=base,

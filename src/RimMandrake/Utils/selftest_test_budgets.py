@@ -1704,6 +1704,47 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_reuses_revert_inputs_for_suspects():
+    """The suspect search reuses the offer's touched inputs and runs only its required first-parent log."""
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    tip = land(clone, "bad", "break for suspect counts")
+    actual = TC._suspects
+    costs = []
+
+    def suspects(*a, **kw):
+        with mock.patch.object(P, "door_inputs", wraps=P.door_inputs) as inputs, \
+                mock.patch.object(P, "run", wraps=P.run) as commands:
+            got = actual(*a, **kw)
+        logs = [c for c in commands.call_args_list if c.args[1] == "log"]
+        costs.append((inputs.call_count, len(logs), got))
+        return got
+
+    with mock.patch.object(TC, "_suspects", side_effect=suspects), \
+            mock.patch.object(TC, "_settle_new_reds", return_value=[]) as settle, \
+            mock.patch.object(TC, "_plan_fallback", return_value=False):
+        reading, _ = run_tip(clone, [])
+    pending = settle.call_args.args[4]["check_a.py"]
+    print("MEASURE suspect input reads / git logs / commits: %s" % costs)
+    ok(costs == [(0, 1, [tip])] and tip[:12] in pending["revert"] and "a.txt" in pending["why"],
+       "new red reuses offer inputs and one chronological log, preserving offer and suspects: %s" % costs)
+    row = {"test": "check_a.py", "inputs": ["a.txt"]}
+    with mock.patch.object(P, "door_inputs", wraps=P.door_inputs) as inputs, \
+            mock.patch.object(P, "run", wraps=P.run) as commands:
+        got = actual(clone, first, tip, row, ["a.txt"])
+    logs = [c for c in commands.call_args_list if c.args[1] == "log"]
+    ok(got == [tip] and inputs.call_count == len(logs) == 1,
+       "standalone suspect search computes inputs once and only its useful log: %d %d" % (inputs.call_count, len(logs)))
+    write(os.path.join(ROOT, TC.STATE_REL, "state.json"), json.dumps(
+        {"tip": tip, "finished": False, "done": ["check_a.py"], "new_reds": {"check_a.py": "red"},
+         "ejected": {"check_a.py": {"tip": tip}}}))
+    with mock.patch.object(TC, "_suspects", wraps=actual) as searched:
+        run_tip(clone, [])
+    ok(searched.call_count == 0, "an already-ejected red performs no unused suspect search: %d" % searched.call_count)
+
+
 def t_tip_check_shares_ledger_reads():
     """Share a ledger snapshot only where no intervening ledger write needs a fresher answer."""
     rf = os.path.join(HERE, "..", "rimflow")
@@ -3438,7 +3479,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
+             t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

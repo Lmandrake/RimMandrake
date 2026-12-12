@@ -27,6 +27,12 @@
       "sha": "95a496301a1d173a5eb6493f0fdf13e6223d3ec4",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_fallback_uses_landing_selection",
       "evidence": "Red: fallback ran cheap.py, night.py and slow.py and wrote no nightly deferral. Green: setting on runs cheap.py and records slow.py for nightly; setting off runs cheap.py and slow.py; nightly-only row never runs; pointer moves in both cases."
+    },
+    "duplicate-tb-record-reads": {
+      "verdict": "fixed",
+      "sha": "c6fe6bed928310a6a6db394e84414218a8edc934",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_reads_timing_record_once",
+      "evidence": "Measured red: two TB.record calls on one green pass and two across two fallback targets. Green: one call each; pass still advances and a red fallback target still steps back to a green target."
     }
   }
 }
