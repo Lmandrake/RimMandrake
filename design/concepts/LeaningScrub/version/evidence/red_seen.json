@@ -312,7 +312,7 @@
   "test_blob": "1a950222cc592471d7807bf28ba79ada7319933b"
  },
  "sc_economy_observer": {
-  "at": "2026-12-12T13:33:58Z",
+  "at": "2026-12-12T19:58:25Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_economy_observer.economy_observer_rejects_corruption UNMEASURED upstream failed -- this chain's state is meaningless",
@@ -322,10 +322,10 @@
   ],
   "patch_sha": "86f32a569400a4f2",
   "rc": 1,
-  "test_blob": "3868791158f5d0df13e20042e1ab00d2a33acee4"
+  "test_blob": "3c12720447b34ffcea753103288ffb124c6a95b2"
  },
  "sc_route_observer": {
-  "at": "2026-12-12T13:33:34Z",
+  "at": "2026-12-12T19:58:27Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ('dropped cell', [])",
@@ -335,7 +335,7 @@
   ],
   "patch_sha": "74590471c7a0be22",
   "rc": 1,
-  "test_blob": "3868791158f5d0df13e20042e1ab00d2a33acee4"
+  "test_blob": "3c12720447b34ffcea753103288ffb124c6a95b2"
  },
  "sc_witness_observer": {
   "at": "2026-12-12T11:32:17Z",
