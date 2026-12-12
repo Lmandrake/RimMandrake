@@ -59,7 +59,7 @@ def controls():
     count = 0
     for fault in ('no-record', 'human-tree', 'foreign', 'no-repair', 'still-red', 'changed-check',
                   'unregistered-check', 'changed-check-args', 'overlap', 'unrelated-peer', 'marker-replay', 'land',
-                  'prepared-red', 'human-later-revert'):
+                  'prepared-red', 'human-later-revert', 'foreign-common-base'):
         d, a, b, original, revert = fixture()
         try:
             if fault == 'no-record':
@@ -80,6 +80,18 @@ def controls():
                                      'patch_id': E.patch_id(a, original), 'check': CHECK, 'checks': [CHECK]})
                 with patch.object(P, '_RESTORE_EJECTED', bad):
                     refuse(lambda: P.replay(a, bad, S.sh(a, 'rev-parse', 'HEAD'), say=lambda _: None))
+                count += 1
+                continue
+            if fault == 'foreign-common-base':
+                foreign = os.path.join(d, 'foreign')
+                S.sh(d, 'clone', '-q', os.path.join(d, 'bare.git'), foreign)
+                S.sh(foreign, 'checkout', '-qb', 'work', original)
+                commit(foreign, 'feature.py', 'fixed\n')
+                with patch.object(P, '_RESTORE_EJECTED', revert):
+                    def restore_foreign():
+                        candidate, _ = P.replay(foreign, revert, S.sh(foreign, 'rev-parse', 'HEAD'), say=lambda _: None)
+                        P.validate_ejected_repair(foreign, candidate, revert)
+                    refuse(restore_foreign)
                 count += 1
                 continue
             if fault == 'foreign':

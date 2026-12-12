@@ -56,6 +56,14 @@ def restore(P, top, up, head, requested, say=print):
         return up
     row = record(P, top, requested, up)
     original = row['commit']
+    authored = []
+    for line in P.out(top, 'reflog', '--all', '--format=%H%x00%gs').splitlines():
+        sha, separator, event = line.partition('\0')
+        if separator and event.startswith(('commit:', 'commit (')):
+            authored.append(sha)
+    # A fresh clone may retain any upstream ancestor. Only local creation of this patch proves ownership.
+    if original not in authored and not any(E.patch_id(top, sha) == row['patch_id'] for sha in dict.fromkeys(authored)):
+        raise P.Refuse('the ejected patch has no local creation provenance: refusing foreign restoration')
     owned = P.is_ancestor(top, original, head)
     if not owned:
         base = P.out(top, 'merge-base', up, head)
