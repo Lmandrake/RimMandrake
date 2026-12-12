@@ -1,0 +1,22 @@
+waitalive: job ds_cs_red, pid 3661640, output /mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-route-directsun-visit-one-fa-1797053158/ds_cs_red/out
+| PASS moving shade: clearing the old rectangle and casting the new leaves no trail
+| PASS moving shade: the gloomcast is a moving caster, the shadow cools like a rock's
+| PASS tree crowns: the same tree at the same E casts the same footprint in every biome
+| PASS tree crowns: at E 90 the disc lies under the crown; at E 14 it moves hc x cot 14, capped at 16
+| PASS drawn crown shadow: the greatbole's soft disc sits on the cells its crown shades, down-sun, and only with a sun vector
+| PASS tree crowns: a seedling casts by its drawn size, leafless thins it, the dial scales it, off casts only the trunk
+| PASS tree crowns: a synthetic dense Greentide forest is mostly shade, at least 60%
+| PASS tree crowns: a 7x7 clearing is sunlit at its centre once hc x cot E + r falls short of its edge
+| PASS tree crowns: removing a tree and recomputing clears its footprint; growing it widens it
+| PASS tree crowns: a 275x275 raster at Greentide density stays within the cell work of the 15 ms bar
+| PASS tree crowns: a rebuilt grid from the same trees is bit-identical, in any order
+| PASS C_settings_defaults
+| PASS C_no_condition_lengthens
+| PASS C_mountain_fake_map
+| PASS C_band_rebuild_equal
+| PASS C_light_share
+| PASS sun dash: reads weather sun factor and skips gentle or cold sun
+| FAIL shade readout: a mast's lee reads lee, a tent's footprint shade tent (sc_readouts_name_cause): a mast's lee reads 'shade tent', not 'lee'
+| FAIL direct sun: the model takes no biome input (same E, same offset and shade in every biome): RM_SunHeatMath.ShadeCauseWord takes a String (only numbers and grids are geometry)
+| 70/72 passed
+waitalive: FINISHED rc=1 | job ds_cs_red, output /mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-route-directsun-visit-one-fa-1797053158/ds_cs_red/out

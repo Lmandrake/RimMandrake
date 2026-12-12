@@ -1,0 +1,530 @@
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+toy world: 85 components, 52 PASS
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 10.1044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 12.608799999999999 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+roof_leaks           CAUGHT scene_cover_at_two_heights/cover_high_sun
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+parasol_ignored      CAUGHT scene_cover_at_two_heights/cover_high_sun
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+parasol_row_dead     CAUGHT scene_cover_at_two_heights/foil_parasol_row_off
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+decoy_visible        CAUGHT scene_settings_each_off/off_as_shipped_decoy_and_haze
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+mountain_row_dead    CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+mountain_takes_lee   CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+light_row_dead       CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+canopy_row_dead      CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+dash_row_dead        CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+dash_gentle          CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+drafted_detours      CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+no_detour            CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+overcast_ignored     CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+mast_row_dead        CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+moving_row_dead      CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+drawn_row_dead       CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+glare_hits_paved     CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 12.5044 at long -16.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 15.056799999999997 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.1044 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0804 at long -55.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 5.0824 at long -55.0); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 5.8808 at long -76.0); the map may be dark
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6 at long None); the map may be dark
+NOTE tile_in_band (2.0, 10.0): no tile at local day (hour 2.6 at long None); the map may be dark
+tick_cost_spike      CAUGHT scene_settings_each_off/row_off_shadeGridEnabled
+empty game: 0 components read PASS
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 2.6 at long None); the map may be dark
+FAIL toy world: scene_settings_each_off/row_off_shadeGridEnabled reads FAIL: ExpectationFailed: shadeGridEnabled: own part(s) ['heat'] absent with the row on; own part(s) [] still present with it off; other rows' part(s) [] gone
+FAIL toy world: scene_settings_each_off/row_off_directionalShadeEnabled reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/row_off_treeCanopyShadeEnabled reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/row_off_mountainShadeEnabled reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/row_off_shadeTakesLightEnabled reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/row_off_sandGlareEnabled reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/quiet_rows_change_no_part reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_settings_each_off/every_row_off_a_day reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_forest_floor/stand_mostly_crown_shade reads FAIL: ExpectationFailed: only 28 % of the stand's open floor reads crown shade (mostly is over 50 %)
+FAIL toy world: scene_forest_floor/clearing_centre_sunlit reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_forest_floor/walk_crosses_sun_only_in_gaps reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_forest_floor/foil_canopy_row_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_colonist_shade_path/drafted_goes_straight reads FAIL: ExpectationFailed: the drafted colonist left the straight line for 95 % of the way
+FAIL toy world: scene_colonist_shade_path/foil_pathing_row_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_lee_of_solids/lees_high reads FAIL: ExpectationFailed: high: up-sun cell of awning reads shade
+FAIL toy world: scene_lee_of_solids/lees_low reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_lee_of_solids/low_sun_lees_longer reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_lee_of_solids/foil_sun_shield_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_crops_in_shade/crops_high reads FAIL: ExpectationFailed: high Plant_Rice: lee rate 100.0 not strictly between 0 and open 100.0
+FAIL toy world: scene_crops_in_shade/foil_shade_takes_light_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_panels_in_shade/panel_outputs_ordered reads FAIL: ExpectationFailed: panel output order wrong (want 0 < band < part < sun): {'sun': 0.0, 'part': 0.0, 'band': 0.0}
+FAIL toy world: scene_panels_in_shade/foil_shade_takes_light_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_readouts_name_cause/readouts_and_inspect_lines reads FAIL: ExpectationFailed: readout mismatches: moving->''
+FAIL toy world: scene_readouts_name_cause/foil_light_off_clears_crop_line reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_sand_glare/glare_desert reads FAIL: ExpectationFailed: desert: lee exposure wrong (sand 1.00, paved 1.00)
+FAIL toy world: scene_sand_glare/glare_forest reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_sand_glare/foil_sand_glare_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_band_takes_heat_and_light/drawn_heat_and_light_agree reads FAIL: ExpectationFailed: heat/light mismatch across band edge: offset 0.0/31.5 rice 0.0/0.0 panel 0/0
+FAIL toy world: scene_band_takes_heat_and_light/foil_mountain_shade_off reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_whole_mountain_camp/camp_low_hot_and_reload reads FAIL: ExpectationFailed: low_hot: camp rice in band 0.0 vs open 0.0
+FAIL toy world: scene_whole_mountain_camp/camp_mid_hot reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_whole_mountain_camp/camp_cold_tile reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAIL toy world: scene_whole_mountain_camp/foil_second_build_order reads UNMEASURED: upstream failed -- this chain's state is meaningless
+FAILED 33

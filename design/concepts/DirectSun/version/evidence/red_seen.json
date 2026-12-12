@@ -130,10 +130,10 @@
   "test_blob": "e51c9d869864bb4a72f0b367ab8940ec8c745d3a"
  },
  "T_SUN_HEAT": {
-  "at": "2026-12-06T09:01:06Z",
+  "at": "2026-12-12T06:23:18Z",
   "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py",
   "file": "src/RimMandrake/Utils/selftest_sun_heat.py",
-  "last": "65/71 passed",
+  "last": "66/72 passed",
   "patch": "--- a/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n+++ b/src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs\n@@ -298,7 +298,7 @@\n                 return 0f;\n             }\n             double e = Math.Max(0.5, Math.Min(90.0, elevationDeg)) * Math.PI / 180.0;\n-            return (float)(Math.Cos(e) / Math.Sin(e));\n+            return (float)(2.0 * Math.Cos(e) / Math.Sin(e));\n         }\n \n         /// <summary>Sand glare: exposure on open natural sand never drops\n",
   "patch_files": [
    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs"
@@ -143,7 +143,7 @@
   "test_blob": "d6876b95d92e034b16caa2f1c52bf4c129ef7af4"
  },
  "T_TREE_CROWNS": {
-  "at": "2026-12-11T21:02:16Z",
+  "at": "2026-12-12T06:23:55Z",
   "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
   "file": "src/RimMandrake/Utils/selftest_tree_crowns.py",
   "last": "1 check(s) failed",
@@ -153,6 +153,6 @@
   ],
   "patch_sha": "efe451eeeaea709b",
   "rc": 1,
-  "test_blob": "880e5f9794c638e64152d1dca5eec37f9574b7c7"
+  "test_blob": "fbbc915024619c4f7d22217085103ed570f9be7b"
  }
 }
