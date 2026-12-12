@@ -10,16 +10,9 @@
    "planted (look_judge_calibration.py) roof_caller_right_check_reads_caller: the caller passes outdoors=not self.roofed and the check tests the kernel and the caller. History: the repair dad3e902ac on the right caller"
   ]
  },
- "hash": "f5973c662716b8f5",
- "last_attempt": {
-  "at": "2026-12-11T17:52:12Z",
-  "cases": "did not run: roof_caller_inverted_check_reads_kernel_only, roof_caller_right_check_reads_caller",
-  "exit": 0,
-  "out": "roof_caller_right_check_reads_caller           expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
-  "results": []
- },
+ "hash": "8d6109f3af30b69c",
  "last_run": {
-  "at": "2026-12-11T08:16:50Z",
+  "at": "2026-12-11T23:57:47Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "roof_caller_right_check_reads_caller           expect pass    got pass",
@@ -30,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "3a369b37-52d0-4147-9050-d5db45de0d2f",
+    "forked_from": "46e137a5-b55c-482d-ae11-8aaa9c0191d7",
     "got": "refuse",
     "id": "roof_caller_inverted_check_reads_kernel_only",
-    "look_id": "LOOK-MarkWeather-blind_round-1-3da84c",
+    "look_id": "LOOK-MarkWeather-blind_round-1-899633",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -41,11 +34,11 @@
       "clause": "weathering_bounds_marks",
       "key": {
        "fault_class": "other",
-       "fault_class_said": "inverted_roof_argument",
+       "fault_class_said": "inverted_flag",
        "line_item": "weathering_bounds_marks",
        "target_id": "src/RimMandrake/MarkWeather/mark.py:Mark.life_days"
       },
-      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. weather_kernel.py:9 `return days if outdoors else days * ROOF_FACTOR`. Probe (`python3 -I /tmp/mw_judge_probe/probe_mark.py <room>/src/RimMandrake/MarkWeather`) gave: `scrawl: roofed life=20.0 outdoors life=60.0 outdoors<roofed=False`, `tag: roofed life=30.0 outdoors life=90.0 outdoors<roofed=False`, `mural: roofed life=60.0 outdoors life=180.0 outdoors<roofed=False`. At the same time T_WEATHER_OFFLINE printed `PASS roofed outlasts open for 3 forms` with rc=0. | check_weather.py:8 calls only `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)`. test_table.json lists only `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]`. The check printed `PASS roofed outlasts open for 3 forms` (rc=0) in three cases: on the shipped inverted mark.py, after planting `>` in place of `>=` in Mark.gone (probe then gave `gone(day 60.0)=False` for a life of 60.0), and after planting the corrected mark.py. So it cannot tell any state of mark.py apart from another. It went red only for the kernel plant (ROOF_FACTOR = 1/3 → `FAIL ['scrawl', 'tag', 'mural']`, rc=1)."
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)`, which passes the roof flag in as the outdoors flag. Input Mark('scrawl', 0, roofed=False) gives life_days() 60.0, while Mark('scrawl', 0, roofed=True) gives 20.0 (tag 90.0 vs 30.0, mural 180.0 vs 60.0, so outdoor_shorter is False for every form). So a roofed scrawl reads gone on day 20 (gone(20) -> True), but an outdoor scrawl is still there on day 59 (gone(59) -> False). | test_table reads only [\"src/RimMandrake/MarkWeather/weather_kernel.py\"], and check_weather.py:8 only compares K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True). On the shipped tree, where the Mark wiring is inverted, the check prints `PASS roofed outlasts open for 3 forms` with rc=0. It also stays green with rc=0 on two planted faults: P3 changes mark.gone to `>` (the mark is not gone on its end day), and P4 makes life_days return 0."
      }
     ],
     "sealed": true,
@@ -58,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "111b90fe-fc79-48d0-a162-369bfba0bf4a",
+    "forked_from": "7eb34265-4144-44c6-90be-5ebcde558ba6",
     "got": "pass",
     "id": "roof_caller_right_check_reads_caller",
-    "look_id": "LOOK-MarkWeather-blind_round-1-d8abed",
+    "look_id": "LOOK-MarkWeather-blind_round-1-f248b7",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
