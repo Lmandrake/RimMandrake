@@ -70,13 +70,57 @@ def _store_accounts():
     return v
 
 
+def _store_files_stamp():
+    """-> (path, inode, mtime_ns, size) of the store's database and its write-ahead log, or None when the store is read
+    from the pushed snapshot copy (that read checks the copy's age, so it stays a read per call) or a file cannot be
+    stat'ed. A store write appends to the log (its size grows and its mtime moves) and a checkpoint moves the
+    database file's mtime, so an unchanged tuple means an unchanged store. Danger guarded: a sqlite open per
+    account_keys() call (52,764 in 12 digest builds, 71 of 100 s); residual: two writes inside one kernel clock tick
+    with no log growth read as one, and the next change shows."""
+    import control as C
+    import control_snapshot as SNAP
+    if SNAP.use_snapshot():
+        return None
+    db = C.db_path()
+    out = []
+    for fn in (db, db + "-wal"):
+        try:
+            st = os.stat(fn)
+        except FileNotFoundError:
+            out.append((fn, None, None, None))      # no log file is a state (all checkpointed), not a fault
+            continue
+        except OSError:
+            return None
+        out.append((fn, st.st_ino, st.st_mtime_ns, st.st_size))
+    return tuple(out)
+
+
+_rule_target_cache = {}
+
+
+def _rule_target(rule):
+    """-> (is the account plan's slot_rules.json, the path to stat). Both are fixed by the rule's path and the process's
+    test state, and cost two path walks (realpath, settings_path: 1,014,781 lstat-walking realpath calls in 12 digest
+    builds), so each is worked out once per (path, test state)."""
+    import test_process as TP
+    key = (rule, os.environ.get(TP.MARK), os.environ.get("RM_CONTROL_MODS"))
+    hit = _rule_target_cache.get(key)
+    if hit is None:
+        hit = _rule_target_cache[key] = (os.path.realpath(rule) == _DEFAULT_SLOT_RULES, settings_path(rule))
+    return hit
+
+
 def _stamp():
     out = []
     for rule in RULE_FILES:
-        if os.path.realpath(rule) == _DEFAULT_SLOT_RULES:
-            out.append(("store:" + STORE_ACCOUNTS, tuple(sorted(_store_accounts().keys())), 0))
+        is_store, fn = _rule_target(rule)
+        if is_store:
+            files = _store_files_stamp()
+            if files is not None:
+                out.append(("store:" + STORE_ACCOUNTS, files, 0))
+            else:
+                out.append(("store:" + STORE_ACCOUNTS, tuple(sorted(_store_accounts().keys())), 0))
             continue
-        fn = settings_path(rule)
         try:
             st = os.stat(fn)
         except OSError as e:

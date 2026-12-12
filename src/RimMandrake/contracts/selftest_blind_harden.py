@@ -151,6 +151,28 @@ def f2_registry():
     return bool(a) and b and c, "multi-part %s refresh %s fail-closed %s" % (bool(a), b, c)
 
 
+def f2_store_read_once():
+    """A page build asks account_keys() tens of thousands of times (52,764 in 12 builds of selftest_delegated_digest,
+    71 of 100 s, one sqlite open each). The registry reads the control store when the store changed, not per call;
+    a change of the store still shows on the next call."""
+    import control_settings as S
+    real, calls = S.setting, []
+    S.setting = lambda *a, **k: (calls.append(a), real(*a, **k))[1]
+    try:
+        C._names_cache.clear()
+        for _ in range(200):
+            C.account_keys()
+    finally:
+        S.setting = real
+    n = len(calls)
+    before = "zzfreshacct" in C.account_keys()
+    cur = real(C.STORE_ACCOUNTS)
+    S.set_values({C.STORE_ACCOUNTS: dict(cur, zzfreshacct={"kind": "claude"})}, "selftest: a store change shows")
+    after = "zzfreshacct" in C.account_keys()
+    return n <= 4 and not before and after, "store reads for 200 calls %d (want <=4); new account before %s after %s" % (
+        n, before, after)
+
+
 # ---------------------------------------------------------------------------------------------- F3 ------
 def f3_note_sha():
     notes = [{"event": "note", "seat": "BENCH", "ts": "2026-10-27T05:00:00Z",
@@ -706,6 +728,7 @@ CHECKS = [("F1 a figure or key in a name is refused by the strict name grammar",
           ("F1 digest subject and evidence file name pass the strict grammar or drop", f1_digest_subject_path),
           ("F2 account names match across case and camel segmentation", f2_case),
           ("F2 registry: multi-part names, refreshed on change, fail closed when unreadable", f2_registry),
+          ("F2 the registry reads the control store once per store change, not once per call", f2_store_read_once),
           ("F3 a note's sha shows only when it resolves to a real commit", f3_note_sha),
           ("F3 digest: an unresolved or art-ledger sha never shows", f3_digest_shas),
           ("F3 no resolver: no sha shows", f3_no_resolver),
