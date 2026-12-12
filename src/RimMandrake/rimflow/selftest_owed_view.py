@@ -39,7 +39,10 @@ def t_a_wait_that_names_the_conductor_is_in_the_view():
     out = O.view(world(a, b), "BENCH", NOW, show_all=True)
     assert out[0].startswith("OWED 0") and out[0].endswith("2 waits name you"), out[0]
     k = next(n for n, x in enumerate(out) if x.startswith("YOURS BY A WAIT (2)"))
-    assert "B_SOONER" in out[k + 1] and "the Conductor reads the page" in out[k + 1] and "2026-11-25" in out[k + 1]
+    rows = out[k + 1:]
+    assert len(rows) == 2, rows
+    for row, it in zip(rows, (b, a)):
+        assert all(s in row for s in (it.wait_until[:10], it.id, it.title, it.wait_reason)), row
 
 
 def t_only_an_open_wait_of_this_seat_that_names_the_conductor():

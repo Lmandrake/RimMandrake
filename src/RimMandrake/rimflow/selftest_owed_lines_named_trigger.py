@@ -186,6 +186,12 @@ def t_the_cli_refuses_a_run_and_notes_the_conductor():
                       "--wakes", "HIS")
         check(rc == 0 and any(e.get("id") == ids["HIS"] and e.get("wakes") == "HIS" for e in events(tmp)),
               "cli: a class files, and the event carries it (rc %d: %s)" % (rc, out[-300:]))
+        timer = "rm-list-effect.timer"
+        rc, out = run(helper, "file", ids["TIMER"], "--for", "BENCH", "--kind", "owed", "--title", "t",
+                      "--why", "selftest", "--wakes", timer)
+        check(rc == 0 and any(e.get("event") == "file" and e.get("id") == ids["TIMER"] and e.get("wakes") == timer
+                              for e in events(tmp)),
+              "cli: a timer files, and the event carries it (rc %d: %s)" % (rc, out[-300:]))
         rc, out = run(env, "file", ids["COND"], "--for", "BENCH", "--kind", "owed", "--title", "t", "--why", "selftest")
         ev = [e for e in events(tmp) if e.get("id") == ids["COND"] and e.get("event") == "file"]
         check(rc == 0 and ev and any("names no trigger" in n for n in ev[0].get("form_notes", [])),

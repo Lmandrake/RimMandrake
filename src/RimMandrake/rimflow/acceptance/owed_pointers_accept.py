@@ -15,11 +15,14 @@ THE CONTRACT (a validator: it writes nothing; GPT's read, §4)
   `handoff.py --check` (the gate in front of HANDOFF READY) runs it on the handoff it checks
   (src/RimMandrake/Utils/handoff.py holds `check-pointers` or `owed.check_pointers`).
 """
+import contextlib
 import glob
+import io
 import os
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIMFLOW = os.path.dirname(HERE)
@@ -89,8 +92,36 @@ def main():
     rc, out = run([])
     check(rc == 0, "a handoff with no pointers passes (prose naming an item is not a pointer)")
     check(events() == before and os.path.isfile(OWED), "check-pointers writes nothing to the ledger")
-    hp = open(os.path.join(REPO, "src/RimMandrake/Utils/handoff.py"), encoding="utf-8").read()
-    check("check-pointers" in hp or "owed.check_pointers" in hp, "handoff.py --check runs check-pointers")
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import handoff
+    import conversations_land
+
+    handoffs = os.path.join(tmp, "handoffs")
+    os.mkdir(handoffs)
+    candidate = os.path.join(handoffs, "BENCH_REBOOT_HANDOFF_202611150000.md")
+    sections = ["## " + heading + "\n" for heading in handoff.CANONICAL_HEADINGS]
+    half_done = handoff.CANONICAL_HEADINGS.index("What is half-done, and where it stops")
+
+    def handoff_check(pointer):
+        body = sections.copy()
+        body[half_done] += "\n" + pointer + "\n"
+        with open(candidate, "w", encoding="utf-8") as f:
+            f.write("# HANDOFF\n\n" + "\n".join(body))
+        out = io.StringIO()
+        # Isolate unrelated live reboot prerequisites. The content scan and owed validator run normally.
+        with patch.dict(os.environ, base, clear=True), patch.object(sys, "argv", ["handoff.py", "--check"]), \
+                patch.object(handoff, "HANDOFFS", handoffs), patch.object(handoff, "require_worker_seat"), \
+                patch.object(handoff, "previous_handoff", return_value=(None, None)), \
+                patch.object(handoff, "gates", return_value=[]), \
+                patch.object(conversations_land, "pending", return_value=[]), contextlib.redirect_stdout(out):
+            rc = handoff.main()
+        return rc, out.getvalue()
+
+    good_rc, good_out = handoff_check(p2)
+    bad_rc, bad_out = handoff_check(p1)
+    check(good_rc == 0 and bad_rc == 1 and "no owed id" in bad_out,
+          "handoff.py --check accepts the owed pointer and refuses the unowed pointer (%d/%d): %s"
+          % (good_rc, bad_rc, (good_out if good_rc else bad_out).strip()))
     passed = sum(ok for ok, _ in RESULTS)
     for ok, what in RESULTS:
         print("%s  %s" % ("ok  " if ok else "FAIL", what))
