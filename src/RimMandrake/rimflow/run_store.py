@@ -536,6 +536,34 @@ class Effects(object):
             return None, "its git-less tree could not be kept aside: %s" % str(e)
         return out, None
 
+    def origin_held_tags(self, c):
+        """-> the object names of the clone's tags that origin holds under the same name and the same object, [] when
+        origin's tags cannot be read (then every tag counts as the clone's own: never lose work to be tidy).
+        Danger guarded: origin's archive/* tags sit on no remote branch, so each returned clone bundled them
+        (469 MB each, and a false note that the run left work no remote had)."""
+        try:
+            r = self.git(c, "ls-remote", "--tags", "origin", timeout=60)
+            if r.returncode:
+                return []
+            remote = {}
+            for line in r.stdout.splitlines():
+                oid, _, ref = line.partition("\t")
+                if ref.startswith("refs/tags/") and not ref.endswith("^{}"):
+                    remote[ref] = oid
+            if not remote:
+                return []
+            local = self.git(c, "for-each-ref", "--format=%(objectname) %(refname)", "refs/tags")
+            if local.returncode:
+                return []
+            held = []
+            for line in local.stdout.splitlines():
+                oid, _, ref = line.partition(" ")
+                if remote.get(ref) == oid:
+                    held.append(oid)
+            return sorted(set(held))
+        except (OSError, subprocess.SubprocessError):
+            return []
+
     def bundle_clone(self, item, c, *, upstream=None):
         """Everything no remote has, on the store's disk, before a clone goes. -> the bundle dir, None when there is
         nothing. Raises when it cannot be sure: the caller then keeps the clone, and no half-written bundle stays.
@@ -552,6 +580,11 @@ class Effects(object):
         paths = self.changed_paths(c)
         base = ["--not", upstream or "--remotes"]
         commits = self.git_ok(c, "rev-list", "HEAD", "--branches", "--tags", *base).strip()
+        if commits:     # origin's own tags (archive/*) sit on no remote branch: their commits are origin's, not lost work
+            held = self.origin_held_tags(c)
+            if held:
+                base += held
+                commits = self.git_ok(c, "rev-list", "HEAD", "--branches", "--tags", *base).strip()
         stash = self.git_ok(c, "stash", "list", "--format=%H").split()
         ignored = self.ignored_paths(c)
         deleted = [] if unchecked else [p for p in self.git_ok(c, "diff", "--name-only", "-z", "--no-renames",

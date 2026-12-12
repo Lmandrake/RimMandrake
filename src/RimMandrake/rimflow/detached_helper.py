@@ -78,6 +78,7 @@ import re
 import shlex
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import time
@@ -1487,8 +1488,8 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         import run_store as R
         if R.inspect_bundle(bundle)["status"] == "empty":
             return
-        text = ("DETACHED run %s left work no remote had; its clone %s is bundled at %s and goes back to the pool. %s" % (
-            unit, clone, bundle, "If an account switch or a fleet stop killed the run, stop_resume.py carries it on and "
+        text = ("DETACHED run %s left work no remote had; its clone %s is bundled on %s at %s and goes back to the pool. %s" % (
+            unit, clone, socket.gethostname(), bundle, "If an account switch or a fleet stop killed the run, stop_resume.py carries it on and "
             "its brief names this bundle: do not restore it by hand." if carry else "NEXT: restore it from that bundle "
             "(run_store.Effects.restore_bundle) if the work is still wanted."))
         r = run(["python3", os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py"), "note", item, "--text", text,
