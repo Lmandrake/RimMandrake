@@ -23,6 +23,20 @@
       "sha": "d42f11e3746d59e800372ccdc23df0742dc67fd0",
       "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_launch_gate_uses_fresh_decision",
       "evidence": "Recorded fast-path fixture returned identical yes text before and after. Red CLI counts: 5 store snapshots, 2 account_plan notice reads (plus actuator draining), 1 gather, 1 series read. Green: 1 snapshot, 1 notice, 0 gather, 0 series. A stale store revision still gathers once. Full selftest: 0 FAIL."
+    },
+    "frame-for-pass-rereads-series-and-notice": {
+      "verdict": "not_worth_it",
+      "why": "Measured five frame_for_pass callbacks with unittest.mock wraps of series_rows and ACT.read_json on a 540000-byte, 2000-row MEASURED series fixture: 5 series reads, 10 notice reads, 0.4809 wall seconds, 2715391 traced peak bytes. Reproduction: import selftest_account_plan; fill TMP/series.jsonl with the stated repeated MEASURED row, call frame_for_pass five times at NOW+i with BASE, and count the wrapped readers. The full proposed repair requires a new cache with invalidation across polls and writes; roles/code_review.md, Waste and rot, returns work requiring a new cache instead of building it during review. The measured fixture cost does not justify that added state here. Live series size, callback frequency and daily cost remain unmeasured; no production saving claimed."
+    },
+    "unused-imports-fcntl-timezone": {
+      "verdict": "not_worth_it",
+      "why": "AST census found 0 Name references to fcntl and 0 to timezone. Repository search across src, infrastructure and design Python files found no account_plan/AP exports or from-account_plan imports of either name. Measured warm-import statements with timeit over 100000 repetitions: import fcntl 0.013052 s; from datetime import timezone 0.025697 s. These are two unused import bindings with no recurring subprocess, store read or decision; the tiny once-per-import cost does not justify a source-shape regression test or a behavioral change. Cold import cost is unmeasured. No code changed for this polish finding."
+    },
+    "tick-full-gather-for-five-fields": {
+      "verdict": "fixed",
+      "sha": "3d8366b3cf6cc3416102bbfb8d6a1778c4fc6ec8",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_tick_reads_only_needed_fields",
+      "evidence": "Red fixture counts: 1 discarded gather, 1 plan_store_rev reread, 2 burn_mode calculations. Green: 0, 0, 1. Both slow probes execute once, frame.json remains written, and published/live-count Burn Mode match including AGY. Full selftest: 0 FAIL."
     }
   }
 }

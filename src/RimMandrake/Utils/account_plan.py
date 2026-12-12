@@ -627,17 +627,41 @@ def write_atomic(path: Path, obj) -> None:
     os.replace(tmp, path)
 
 
-def history() -> list:
+def reverse_lines(path):
+    """Read an append-only record file newest first, retaining at most a block and one complete line."""
+    with open(path, "rb") as fh:
+        fh.seek(0, 2)
+        pos, pending = fh.tell(), b""
+        while pos:
+            size = min(pos, 65536)  # I/O block size, not a retention limit
+            pos -= size
+            fh.seek(pos)
+            lines = (fh.read(size) + pending).split(b"\n")
+            pending = lines[0]
+            for line in reversed(lines[1:]):
+                yield line.decode("utf-8", "replace")
+        if pending:
+            yield pending.decode("utf-8", "replace")
+
+
+def history(after_rev=None, latest=False) -> list:
+    """History in append order; timer readers stop at their sent revision, writers need only the newest revision.
+    Revisions increase under the store transaction lock. Full history remains available for undo and recovery."""
     out = []
     try:
-        for ln in (plan_dir() / "history.jsonl").read_text().splitlines():
+        for ln in reverse_lines(plan_dir() / "history.jsonl"):
             try:
-                out.append(json.loads(ln))
+                rec = json.loads(ln)
             except ValueError:
                 continue
+            if after_rev is not None and rec.get("rev", 0) <= after_rev:
+                break
+            out.append(rec)
+            if latest:
+                break
     except OSError:
         pass
-    return out
+    return list(reversed(out))
 
 
 def commit(change, meta: dict, base=None):
@@ -670,7 +694,7 @@ def commit(change, meta: dict, base=None):
             bad = problems(new, writing=True)
             if bad:
                 raise Refused("; ".join(bad))
-            new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history()]) + 1
+            new["rev"] = max([int((old or {}).get("rev") or 0)] + [int(h.get("rev") or 0) for h in history(latest=True)]) + 1
             new_vals = S._validate(_plan_to_settings(new, S))
             why_text = (meta.get("why") or meta.get("owner_said") or meta.get("by_card") or meta.get("per_ruling")
                         or ("%s: no reason given" % (meta.get("cmd") or "acct")))
@@ -3411,10 +3435,15 @@ def flush_ledger(plan) -> None:
     """Each owner-authority change that the ledger has not had goes there as one note. Never raises; a failure leaves
     the plan as it is and the note owed."""
     item, d = plan.get("ledger_item"), plan_dir()
+    if not item:
+        return
     mark = read_json(d / "ledger_sent.json", {})
     sent = mark.get("rev", 0) if isinstance(mark, dict) else 0
-    owed = [h for h in history() if h.get("ledger") == "owed" and h.get("rev", 0) > sent]
-    if not owed or not item:
+    if sent >= int(plan.get("rev") or 0):
+        return
+    owed = [h for h in history(after_rev=sent) if h.get("ledger") == "owed"]
+    if not owed:
+        write_atomic(d / "ledger_sent.json", {"rev": plan.get("rev", 0)})
         return
     try:
         import importlib.util
@@ -3429,6 +3458,7 @@ def flush_ledger(plan) -> None:
                 return
             write_atomic(d / "ledger_sent.json", {"rev": h["rev"]})
         print("account_plan: " + str(ing.publish(len(owed), message="ledger: account plan")))
+        write_atomic(d / "ledger_sent.json", {"rev": max(int(plan.get("rev") or 0), owed[-1]["rev"])})
     except Exception as e:  # noqa: BLE001  tried again at the next pass
         print("account_plan: ledger notes not written: %s: %s" % (type(e).__name__, e), file=sys.stderr)
 

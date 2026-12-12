@@ -3068,8 +3068,47 @@ def t_scan_tick_reads_only_needed_fields():
     t_scan_tick_publishes_agy(measure_cost=True)
 
 
+def t_scan_history_reads_only_owed_or_latest():
+    n = "scan_history_reads_only_owed_or_latest"
+    fresh()
+    hp = AP.plan_dir() / "history.jsonl"
+    with hp.open("a") as fh:
+        for rev in range(2, 1002):
+            fh.write(json.dumps({"rev": rev, "probe": "scan-history-cost", "after": {**BASE, "rev": rev},
+                                 "ledger": "owed" if rev == 1001 else "none", "cmd": "fixture",
+                                 "padding": "é" * (70000 if rev == 1001 else 0)}) + "\n")
+        fh.write("invalid trailing record\n")
+    with patch.object(AP, "history", wraps=AP.history) as hist:
+        AP.flush_ledger(BASE)
+        check(n + ": no item means zero history reads", hist.call_count == 0, hist.call_count)
+        AP.write_atomic(AP.plan_dir() / "ledger_sent.json", {"rev": 1001})
+        AP.flush_ledger({**BASE, "rev": 1001, "ledger_item": "fixture"})
+        check(n + ": a fully sent revision means zero history reads", hist.call_count == 0, hist.call_count)
+    size = hp.stat().st_size
+    with patch.object(AP.json, "loads", wraps=json.loads) as loads:
+        rev, p = AP.commit(lambda p: p, {"why": "history cost fixture"})
+        parsed = sum("scan-history-cost" in str(c.args[0]) for c in loads.call_args_list)
+    check(n + ": commit reads only the latest historical revision", parsed == 1, (parsed, size))
+    check(n + ": revision never reuses history ahead of the store", rev == 1002 and p["rev"] == 1002, rev)
+    full = AP.history()
+    check(n + ": history for undo stays complete and ordered", len(full) == 1002
+          and [r["rev"] for r in full] == list(range(1, 1003)), len(full))
+    check(n + ": owed suffix has the same records as full history", AP.history(after_rev=1000) == full[-2:])
+    import importlib.util
+    from types import SimpleNamespace
+    notes = []
+    ing = SimpleNamespace(rimflow=lambda *a: (notes.append(a) or (0, "noted")), publish=lambda *a, **k: "published")
+    spec = SimpleNamespace(loader=SimpleNamespace(exec_module=lambda module: None))
+    AP.write_atomic(AP.plan_dir() / "ledger_sent.json", {"rev": 1000})
+    with patch.object(importlib.util, "spec_from_file_location", return_value=spec), \
+         patch.object(importlib.util, "module_from_spec", return_value=ing):
+        AP.flush_ledger({**p, "ledger_item": "fixture"})
+    check(n + ": owed note survives and unowned revisions are marked sent", len(notes) == 1
+          and "rev 1001" in notes[0][3] and AP.read_json(AP.plan_dir() / "ledger_sent.json")["rev"] == 1002, notes)
+
+
 def main():
-    for t in (t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_history_reads_only_owed_or_latest, t_scan_tick_reads_only_needed_fields, t_scan_launch_gate_uses_fresh_decision, t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,
