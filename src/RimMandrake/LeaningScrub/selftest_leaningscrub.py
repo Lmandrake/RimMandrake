@@ -1925,6 +1925,11 @@ def V_rect(s):
 
 # ------------------------------------------------------------------ the runner
 
+# Dedicated models remain acceptance dependencies of main(); the legacy Fake
+# cannot manufacture sealed live evidence. No original scene or fault is excluded.
+DELEGATED_CHAINS = {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"} | {
+    "scene_" + k for k in ("stall_wait", "stall_predation", "ix_conceal_hunt", "sleeper", "smother_claim")}
+
 ROOF_STRIPS = []    # rects the suite opened to the sky (modcheck4 2026-10-16: unsupported mountain roof crushed actors)
 
 
@@ -1938,7 +1943,7 @@ def run(broken=()):
     for name, fn in V.suite.chains:
         # New batch has independent scripted bridge models (selftest_stage3_batch.py).
         # Preserve every original scene and fault; legacy FakeGame has no v2 cast/receipt model.
-        if name in {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"}:
+        if name in DELEGATED_CHAINS:
             continue
         t = TestContext(game, anchor=(100, 100))
         try:
@@ -2265,13 +2270,16 @@ def main():
     from selftest_stage3_batch import main as batch_checks
     if batch_checks():
         return 1
+    from selftest_stall_forms_checks import main as stall_forms_checks
+    if stall_forms_checks():
+        return 1
     bad = []
     healthy = run()
     notpass = dict((k, v) for k, v in healthy.items() if v[0] != "PASS")
     n_comp = len(healthy)
     if notpass:
         bad.append("healthy run: %d of %d components not PASS: %s" % (len(notpass), n_comp, notpass))
-    delegated = {"scene_route_observer", "scene_scent", "scene_rollbug", "scene_ruins", "scene_camps"}
+    delegated = DELEGATED_CHAINS
     legacy = V.Suite("LeaningScrub legacy scripted model")
     legacy.chains = [(n, fn) for n, fn in V.suite.chains if n not in delegated]
     declared = len(legacy.components_declared())

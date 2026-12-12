@@ -9488,6 +9488,38 @@ def scene_camps(t):
     run(t, _batch_api(), "camps")
 
 
+# Captured-observation deciders: the later gated live pass supplies the packet.
+
+@suite.chain("scene_stall_wait")
+def scene_stall_wait(t):
+    from check_stall_forms import run
+    run(t, _batch_api(), "stall_wait")
+
+
+@suite.chain("scene_stall_predation")
+def scene_stall_predation(t):
+    from check_stall_forms import run
+    run(t, _batch_api(), "stall_predation")
+
+
+@suite.chain("scene_ix_conceal_hunt")
+def scene_ix_conceal_hunt(t):
+    from check_stall_forms import run
+    run(t, _batch_api(), "ix_conceal_hunt")
+
+
+@suite.chain("scene_sleeper")
+def scene_sleeper(t):
+    from check_stall_forms import run
+    run(t, _batch_api(), "sleeper")
+
+
+@suite.chain("scene_smother_claim")
+def scene_smother_claim(t):
+    from check_stall_forms import run
+    run(t, _batch_api(), "smother_claim")
+
+
 def _run_offline(name):
     """`python3 validation.py <offline scene>`: run one offline chain with no game; exit 0 when every row PASSes."""
     from suite import TestContext

@@ -290,6 +290,294 @@
           ]
         }
       }
+    },
+    "sc_stall_wait": {
+      "bars": [
+        "stall_freeze",
+        "stall_wait"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_stall_predation": {
+      "bars": [
+        "stall_hunter",
+        "stall_predation"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "ix_conceal_hunt": {
+      "bars": [
+        "stall_hunter"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_sleeper": {
+      "bars": [
+        "sleeper"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_smother_claim": {
+      "bars": [
+        "smother_craft",
+        "smother_claim"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "why": "Read original temporal observations and captures for each regime in version/evidence/stall_forms_live.md; never infer behavior from a frozen final frame. No flyer flight.",
+      "states": {
+        "before": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "action": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "control": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "reload": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
     }
   }
 }

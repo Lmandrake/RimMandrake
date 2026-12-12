@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/SelfTest/Program.cs
++++ b/src/RimMandrake/LeaningScrub/Source/SelfTest/Program.cs
+@@ -24,7 +24,7 @@
+             bool plantLean = LeaningScrubPlantLeanCheck.Run();
+             bool glide = LeaningScrubGlideCheck.Run();
+             bool galeDust = LeaningScrubGaleDustCheck.Run();
+-            return LeaningScrubFuzz.Run(scale, one, only) && four && tonight && islands && plantLean && glide && galeDust ? 0 : 1;
++            return LeaningScrubFuzz.Run(scale, one, only) && four && tonight && islands && plantLean  && galeDust ? 0 : 1;
+         }
+     }
+ }

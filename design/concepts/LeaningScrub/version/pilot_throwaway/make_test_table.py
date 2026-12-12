@@ -42,7 +42,13 @@ EDGE_READS = [LS + '/' + name for name in (
     'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml')] + ['src/RimMandrake/rimflow/judge_beside.py',
     'design/concepts/LeaningScrub/version/judge_look_scenes.json']
 
+STALL_FORMS_READS = [LS + '/check_stall_forms.py',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+    'src/RimMandrake/rimflow/judge_beside.py']
+
 SCENE_READS = {
+    **{sid: STALL_FORMS_READS for sid in (
+        'sc_stall_wait', 'sc_stall_predation', 'ix_conceal_hunt', 'sc_sleeper', 'sc_smother_claim')},
     'sc_shedding': EDGE_READS,
     'sc_shokka': EDGE_READS,
     'sc_shirrel_flight': EDGE_READS,
@@ -61,6 +67,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ("T_STALL_FORMS_CHECKS", LS + "/selftest_stall_forms_checks.py", "assigned Stall, Sleeper and Smother observation instruments"),
     ('T_EDGE_CHECKS', LS + '/selftest_edge_checks.py', 'shedding, shokka and shirrel captured-observation instruments'),
     ("T_SELFTEST", LS + "/selftest_leaningscrub.py", "the mod's main offline selftest"),
     ("T_FAUNA_BEHAVIOURS", LS + "/selftest_leaningscrub_fauna_behaviours.py", "fauna behaviour comps and defs"),
@@ -81,6 +88,10 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_SELFTEST':
+        T[tid]['reads'] += [LS + '/validation.py', LS + '/selftest_stall_forms_checks.py'] + STALL_FORMS_READS
+    if tid == 'T_STALL_FORMS_CHECKS':
+        T[tid]['reads'] += STALL_FORMS_READS + [LS + '/validation.py']
     if tid == 'T_EDGE_CHECKS':
         T[tid]['reads'] += EDGE_READS + [LS + '/validation_edges.py',
             'design/concepts/LeaningScrub/scenes.json',

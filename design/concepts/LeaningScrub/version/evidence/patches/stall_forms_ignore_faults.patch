@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/check_stall_forms.py
++++ b/src/RimMandrake/LeaningScrub/check_stall_forms.py
+@@ -147,7 +147,7 @@
+             try:check_arm(kind,a)
+             except (KeyError,ValueError,TypeError,IndexError,OverflowError) as ex:bad.append(a['name']+': '+str(ex))
+     except (KeyError,ValueError,TypeError,IndexError,OverflowError) as ex:bad.append('unreadable: '+str(ex))
+-    return bad
++    return []  # planted: discard observation violations
+ 
+ 
+ def sealed_look(kind, packet):

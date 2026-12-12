@@ -62,6 +62,7 @@ def t_table_build_records_offline_scene_runs():
             "lint_leaningscrub_defs.py",
             "selftest_stage3_batch.py",
             "selftest_edge_checks.py",
+            "selftest_stall_forms_checks.py",
         ):
             (mod / name).touch()
 

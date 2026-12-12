@@ -330,10 +330,10 @@
       "exercises": [
         "stall_freeze"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "offline_built_captured_observation",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Registered captured-observation entry, offline instrument verified. The gated live pass collects original observations and matching sealed look; no live result is asserted. Collection and packet schema: version/evidence/stall_forms_live.md."
     },
     {
       "id": "sc_concealment",
@@ -435,10 +435,10 @@
       "exercises": [
         "stall_hunter"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "offline_built_captured_observation",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Registered captured-observation entry, offline instrument verified. The gated live pass collects original observations and matching sealed look; no live result is asserted. Collection and packet schema: version/evidence/stall_forms_live.md."
     },
     {
       "id": "sc_island_land",
@@ -1061,10 +1061,10 @@
       "exercises": [
         "sleeper"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "offline_built_captured_observation",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Registered captured-observation entry, offline instrument verified. The gated live pass collects original observations and matching sealed look; no live result is asserted. Collection and packet schema: version/evidence/stall_forms_live.md."
     },
     {
       "id": "sc_lure",
@@ -1132,10 +1132,10 @@
       "exercises": [
         "smother_craft"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "offline_built_captured_observation",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Registered captured-observation entry, offline instrument verified. The gated live pass collects original observations and matching sealed look; no live result is asserted. Collection and packet schema: version/evidence/stall_forms_live.md."
     },
     {
       "id": "sc_cane_fuel",
@@ -2566,7 +2566,9 @@
       "restore": "Before any preflight mutation call designer_stage.py scene-begin with unique recovery save and digest. Capture actual settings file/static values, storyteller/queued incidents, current world/map/save, weather/lock, ticks, actor health/jobs, terrain/roofs/zones/pollution and fixture/bystander IDs. On success, exception or interrupt restore recovery save plus settings and verify digest/identity census; delete only recorded fixture IDs. DEFAULTS, Clear weather and broad pad/wildlife sweeps are insufficient. Call scene-end only after verified restore; owner_review calls scene-hold with named save/end condition, then later verifies restore. Failed recovery stays open and blocks further runs.",
       "hold": "owner_review",
       "owner_present": true,
-      "time_budget": "At most 6000 observed ticks per declared phase and finite previewed phase count; declared compression, no colony clock jump."
+      "time_budget": "At most 6000 observed ticks per declared phase and finite previewed phase count; declared compression, no colony clock jump.",
+      "status": "offline_built_captured_observation",
+      "entry_point_status": "Registered captured-observation entry, offline instrument verified. The gated live pass collects original observations and matching sealed look; no live result is asserted. Collection and packet schema: version/evidence/stall_forms_live.md."
     },
     {
       "id": "ix_materials",

@@ -267,7 +267,7 @@ def check_build(t):
         if inc not in t["stcsproj"]:
             errs.append("SelfTest csproj misses %s" % inc)
     p = strip_comments(t["program"])
-    if "bool glide = LeaningScrubGlideCheck.Run();" not in p or not re.search(r"&& glide \? 0 : 1", p):
+    if "bool glide = LeaningScrubGlideCheck.Run();" not in p or not re.search(r"return[^;]*&&\s+glide\b(?:\s*&&\s*\w+)*\s*\?\s*0\s*:\s*1", p):
         errs.append("Program.cs does not AND the glide check into the exit code")
     return errs
 
@@ -306,7 +306,7 @@ BREAKS = [
     ("setting", "settings", 'list.CheckboxLabeled("Shirrel: glides on the Gale"', 'list.Label("Shirrel: glides on the Gale"'),
     ("build", "csproj", '<Compile Include="RM_ShirrelGlide.cs" />', ""),
     ("build", "stcsproj", '<Compile Include="LeaningScrubGlideCheck.cs" />', ""),
-    ("build", "program", "&& glide ? 0 : 1", "? 0 : 1"),
+    ("build", "program", "&& glide", ""),
     ("walk", "walk", "JOINT SESSION ONLY", "LIVE"),
 ]
 
