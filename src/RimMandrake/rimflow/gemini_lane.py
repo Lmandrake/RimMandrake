@@ -176,10 +176,14 @@ def _history_lines(path, tail=None):
     return out
 
 
-def _record(path, grouped, now):
+def _record(path, grouped, now, *, rows=None):
     """Append each pool's reading that the history does not hold yet; drop the oldest lines past HISTORY_MAX_BYTES."""
+    if not grouped:
+        return rows
+    if rows is None:
+        rows = _history_lines(path, HISTORY_TAIL_BYTES)
     last = {}
-    for d in _history_lines(path, HISTORY_TAIL_BYTES):
+    for d in rows:
         last[d.get("pool")] = max(last.get(d.get("pool"), 0.0), d["at"])
     new = []
     for pool_key, e in grouped.items():
@@ -190,12 +194,13 @@ def _record(path, grouped, now):
                     "session": e.get("session_pct_left"), "session_resets_at": e.get("session_resets_s"),
                     "via": e.get("via")})
     if not new:
-        return
+        return rows
     path = Path(path)
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8") as f:
             f.write("".join(json.dumps(d) + "\n" for d in new))
+        rows = rows + new
         if path.stat().st_size > HISTORY_MAX_BYTES:
             keep = [d for d in _history_lines(path) if d["at"] >= now - HISTORY_KEEP_S]
             text = "".join(json.dumps(d) + "\n" for d in keep)
@@ -205,12 +210,16 @@ def _record(path, grouped, now):
             tmp = path.with_name(path.name + ".tmp%d" % os.getpid())
             tmp.write_text(text, encoding="utf-8")
             os.replace(tmp, path)
+            rows = keep
     except OSError:
-        return          # a history that cannot be written costs the burn rate only; the reading itself stands
+        pass            # a history that cannot be written costs the burn rate only; the reading itself stands
+    return rows
 
 
-def _last_recorded(path, pool_key):
-    rows = [d for d in _history_lines(path, HISTORY_TAIL_BYTES) if d.get("pool") == pool_key]
+def _last_recorded(path, pool_key, *, rows=None):
+    if rows is None:
+        rows = _history_lines(path, HISTORY_TAIL_BYTES)
+    rows = [d for d in rows if d.get("pool") == pool_key]
     if not rows:
         return None
     d = max(rows, key=lambda x: x["at"])
@@ -329,10 +338,14 @@ def read_augur_pools(now, *, snapshot_path=None, history_path=None):
                     entry["session_resets_s"] = float(resets_at)
     out = {pool_key: _pool_row(entry, now, snap_stale, "") for pool_key, entry in grouped.items()}
     if history_path is not None:
-        _record(history_path, {k: e for k, e in grouped.items() if not snap_stale}, now)
-        for pool_key in (POOL, CLAUDE_POOL):
-            if pool_key not in out or out[pool_key]["week_pct_left"] is None:
-                held = _last_recorded(history_path, pool_key)
+        fresh = grouped if not snap_stale else {}
+        missing = [k for k in (POOL, CLAUDE_POOL) if k not in out or out[k]["week_pct_left"] is None]
+        if fresh or missing:
+            rows = _history_lines(history_path, HISTORY_TAIL_BYTES)
+            if fresh:
+                rows = _record(history_path, fresh, now, rows=rows)
+            for pool_key in missing:
+                held = _last_recorded(history_path, pool_key, rows=rows)
                 if held is not None:
                     out[pool_key] = _pool_row(held, now, False, cause or "no weekly row of this pool")
     return out
