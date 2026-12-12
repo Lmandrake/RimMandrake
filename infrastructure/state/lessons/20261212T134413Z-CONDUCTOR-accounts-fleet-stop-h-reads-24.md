@@ -1,0 +1,2 @@
+accounts.fleet_stop_h reads 24.0 when no stop falls inside fleet_fit.horizon_h (24 h); it does NOT mean the week fits. On 2026-12-12 it read 24.0 on every point for 7 d while the plan's own week_ahead, run at 120 h, put the fleet stop 62 h out (2026-12-15T03:43Z, ~64 h before the first reset). For the economy forecast, call ops_watch.fleet_readings(acc, live, now, rules_with_horizon_120, slot_allocator.slope) instead of reading the point.
+home: skills/rimflow-operations/SKILL.md
