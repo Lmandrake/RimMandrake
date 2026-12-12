@@ -387,11 +387,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.0,
+    "seconds": 0.97,
     "last": "T_DISTILLATION_LOADS: PASS (11 rows, 0 not PASS)",
-    "at": "2026-12-12T00:29:32Z",
+    "at": "2026-12-12T09:06:17Z",
     "result": "PASS",
-    "build": "bada4ef3de50d34a7588",
+    "build": "c1f751e247a605ca9339",
     "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
     "margins": []
    }
@@ -429,6 +429,12 @@
     "tier": "wreckedmachines_old_save_maker",
     "command": "python3 src/RimMandrake/Utils/modset_builder.py --tier wreckedmachines_old_save_maker --apply; restart the game; MODCHECK_KEEP_MODLIST=1 python.exe src/RimMandrake/Utils/modcheck/cli.py run WreckedMachines --chains make_old_save",
     "writes": "the save RM_WM_OLD_SAVE_BEFORE_THE_MOD"
+   },
+   "testq": {
+    "chains": [
+     "scene_old_save"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "T_LINT_DEFS": {
@@ -541,6 +547,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_menu_and_research"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_no_handouts": {
@@ -575,6 +587,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_no_handouts"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_ruin_holds_wrecks": {
@@ -613,6 +631,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_ruin_holds_wrecks"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_rare_wreck_ordinary_map": {
@@ -651,6 +675,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_rare_wreck_ordinary_map"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_carry_wreck_home": {
@@ -683,6 +713,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_carry_wreck_home"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_study_opens_first_project": {
@@ -719,6 +755,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_study_opens_first_project"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_second_study": {
@@ -755,6 +797,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_second_study"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_repair_on_machine": {
@@ -787,6 +835,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_repair_on_machine"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_repair_cancelled": {
@@ -819,6 +873,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_repair_cancelled"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_levels_do_their_work": {
@@ -851,6 +911,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_levels_do_their_work"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_levels_under_settings": {
@@ -881,6 +947,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_levels_under_settings"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_forge_plasteel": {
@@ -911,6 +983,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_forge_plasteel"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_cell_and_emanator": {
@@ -941,6 +1019,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_cell_and_emanator"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_component_gate": {
@@ -973,6 +1057,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_component_gate"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_three_looks_rows": {
@@ -1003,6 +1093,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_three_looks_rows"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_marks_agree": {
@@ -1033,6 +1129,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_marks_agree"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_switch_machine_off": {
@@ -1065,6 +1167,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_switch_machine_off"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_all_switches_off": {
@@ -1095,6 +1203,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_all_switches_off"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_text_names_no_setting": {
@@ -1191,6 +1305,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_whole_journey"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_whole_second_order": {
@@ -1223,6 +1343,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_whole_second_order"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_uninstall_during_repair": {
@@ -1257,6 +1383,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_uninstall_during_repair"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_repair_needs_ground": {
@@ -1293,6 +1425,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_repair_needs_ground"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_study_without_research_reinvented": {
@@ -1326,6 +1464,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_study_without_research_reinvented"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_cannery_tier": {
@@ -1359,6 +1503,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_cannery_tier"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_every_machine_onboarded": {
@@ -1391,6 +1541,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_every_machine_onboarded"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_caravan_wreck_home": {
@@ -1423,6 +1579,12 @@
     "ran": false,
     "entry_exists": true,
     "why": "a scene is run at its stage (Stage 6)"
+   },
+   "testq": {
+    "chains": [
+     "scene_caravan_wreck_home"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "sc_study_spike": {
