@@ -1655,7 +1655,7 @@ def runner_code_lag_reading(now, repo=None, root=None):
     said = ("each runner clone runs old code: the verified pointer %s (%s) does not hold %d code commit(s) of "
             "origin/main, the first %s landed %.0f min ago; `verified_pointer.py show` names the held files, "
             "rm-tip-check.service's journal says why the pointer stays" % (
-                p["sha"][:12], str(p.get("why") or "")[:120], lag["commits"], lag["first"][:12], lag["min"]))
+                p["sha"][:12], str(p.get("why") or "")[:120], lag["commits"], lag["first"][:12], lag["min"]))  # cut-ok: one alarm title line
     return {RUNNER_LAG_KEY: M(lag["min"], unit, said=said, pointer=p["sha"][:12], first=lag["first"][:12],
                               commits=lag["commits"])}
 
