@@ -1480,15 +1480,19 @@
   },
   {
    "id": "inv_grade_changed_signal",
-   "impl": "absent",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/WreckedMachines/Source/RM_MachineRepair.cs"
+   ],
    "proof": "missing",
    "scope": "approved",
-   "search_scope": "src/RimMandrake/WreckedMachines/Source (*.cs) for event, Action, signal and Notify: none",
+   "scope_note": "Text restated 2026-12-11 after the blind judge (look LOOK-WreckedMachines-blind_round-1-aec803) classed it BAR FLAWED: the old text ended 'Not built.', but the mod sends the signal (RM_MachineRepair.cs LevelChangedSignal \"RM_WM_LevelChanged\", sent in the swap) and the bar's own check T_REPAIR_STATE_WALK walks it. The meaning of d_utinni_separate is unchanged; no check, number or code moved.",
+   "search_scope": "src/RimMandrake/WreckedMachines/Source (*.cs) for event, Action, signal and Notify: RM_MachineRepair.cs sends the signal RM_WM_LevelChanged through Find.SignalManager when a machine changes grade",
    "source": [
     "CONDUCTOR:1795106994878118341",
     "infrastructure/state/items/RAKATAN_ARCHOTECH_MACHINES_1.md"
    ],
-   "what": "A neutral signal when a machine changes grade, which a layer above can listen to without this mod knowing who listens. Not built.",
+   "what": "A neutral signal when a machine changes grade, which a layer above can listen to without this mod knowing who listens: each change of grade sends the signal RM_WM_LevelChanged once, naming the machine and its grade before and after.",
    "scope_why": "d_utinni_separate (CONDUCTOR:1795106994878118341): 0.1.0 leaves this one opening for the layer above"
   },
   {

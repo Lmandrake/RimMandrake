@@ -231,3 +231,10 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - `inv_smelter_line` and `inv_more_factory_machines` now state what the player sees, as in `record.json`; `build_state.md` row `inv_smelter_line` follows. Locked pin: `version/bars.md`.
 - Left alone: `no_setting_named`. The neutral fixer's four wording doubts (what a story setting is, what a mark is, ship/faction/god as names or as things, which surfaces a player reads) are answered in the bar's own `meant` (story setting defined; the base game's words excluded) and `range` (surfaces and word list), and its checks (`sc_text_names_no_setting`) are green; a change of `says` is a change of `tree.json`, which voids the Stage 4 exam.
 
+### 2026-12-11, the text of `inv_grade_changed_signal` restated after the blind judge classed it BAR FLAWED
+
+- Authority: the Conductor's brief, per-ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, item `RIMMANDRAKE_RESTATE_WRECKEDMACHINES_FLAWED_BAR_TEXT`; the Conductor's decision, not the user's word. No word of the user names the signal (`owner_rulings.py --grep WreckedMachines` and `--grep signal`); the bar's source stays the Conductor's call `d_utinni_separate` (`CONDUCTOR:1795106994878118341`).
+- Evidence: the sealed look `LOOK-WreckedMachines-blind_round-1-aec803` in `version/judge_looks/verdicts.jsonl`. Measured against the files, the judge's claim holds: `Source/RM_MachineRepair.cs` declares `LevelChangedSignal = "RM_WM_LevelChanged"` and sends it through `Find.SignalManager` in the swap with the arguments `SUBJECT`, `FROM` and `TO`; `version/build_state.md` already read the bar as built.
+- Changed: `record.json` `what` loses "Not built." and says what a listener receives (one signal on each change of grade, naming the machine and its grade before and after); `impl` becomes present with `impl_evidence`, and `search_scope` no longer reads "none". `build_state.md` row `inv_grade_changed_signal` follows. Locked pin: `version/bars.md`. No check, number, scope or code moved.
+- Undo: revert the repair commit and re-pin `record.json` in `version/bars.md` (`maturation.py certificate WreckedMachines --run`).
+
