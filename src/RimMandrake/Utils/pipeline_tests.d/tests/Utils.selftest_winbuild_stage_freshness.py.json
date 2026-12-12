@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_winbuild_stage_freshness.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/winbuild.py",
+    "src/RimMandrake/Utils/selftest_winbuild_stage_freshness.py"
+  ]
+}

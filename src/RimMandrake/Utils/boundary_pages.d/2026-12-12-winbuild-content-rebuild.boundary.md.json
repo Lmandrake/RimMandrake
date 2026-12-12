@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-winbuild-content-rebuild/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_winbuild_stage_freshness.py"
+}

@@ -28,6 +28,7 @@ import argparse
 import contextlib
 import datetime
 import fcntl
+import fnmatch
 import glob
 import hashlib
 import json
@@ -48,6 +49,8 @@ LOCK_DIR = os.environ.get("WINBUILD_LOCK_DIR", os.path.expanduser("~/.cache/rm-w
 DOTNET_USER_GLOB = "/mnt/c/Users/*/.dotnet/dotnet.exe"
 DOTNET_FIXED = ["/mnt/c/Program Files/dotnet/dotnet.exe"]
 RSYNC_EXCLUDES = ["bin/", "obj/", "Textures/", "Sounds/", "*.png", "*.psd", "*.ogg", "*.wav"]
+REBUILD_PENDING = ".winbuild-rebuild.json"
+CONTENT_REBUILD_VERSION = 1
 RSYNC_ENOMEM_WAIT_S = 15    # times the attempt number: 15, 30, 45 s for memory pressure to pass (rsync_retry_wait)
 INTEROP_LAUNCH_FAILED = "UtilAcceptVsock"    # WSL could not start the Windows process: see run_interop
 INTEROP_TRIES = 4           # a full fleet was measured failing 3 launches in a row, the 4th passing (lesson, 2026-11-03)
@@ -260,8 +263,9 @@ def rsync_stage(rels, stage, cwd, excl=()):
     """rsync repo-relative rels into stage, deciding "changed" by CONTENT (--checksum), not mtime+size.
 
     The old --modify-window=2 skipped a same-size edit made within 2 s of the previous copy (mutate-test-restore), so the
-    stage kept stale source and MSBuild ran the stale binary. No -t: staged files carry their copy time, never the clone mtime. Every file rsync rewrites also gets mtime = now so
-    MSBuild sees it newer than obj even when the clone file carries an old mtime (e.g. cp -p restore).
+    stage kept stale source and MSBuild ran the stale binary. No -t: staged files carry their copy time, never the clone
+    mtime. Rewritten files get mtime = now, but coarse drvfs times can still precede the previous compiler output:
+    _stage_build_locked also requests Rebuild for content-changed compiler inputs, independently of their timestamps.
     Returns the CompletedProcess (stdout holds the itemize lines)."""
     r = subprocess.run(["rsync", "-rR", "-c", "-i", "--delete", "--no-perms", "--no-owner", "--no-group",
                         *excl, *rels, stage + "/"], cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -277,6 +281,49 @@ def rsync_stage(rels, stage, cwd, excl=()):
             except OSError:
                 pass
     return r
+
+
+def _changed_compile_inputs(csproj, lines):
+    """Rsync content changes, including deletions; arbitrary declared compiler resources count too."""
+    suffixes = {".cs", ".vb", ".fs", ".csproj", ".vbproj", ".fsproj", ".props", ".targets", ".dll",
+                ".resx", ".resources", ".editorconfig", ".ruleset", ".snk", ".pfx", ".rsp"}
+    tags = {"Compile", "EmbeddedResource", "AdditionalFiles", "Analyzer", "Reference", "HintPath", "Import",
+            "ProjectReference", "ApplicationIcon", "ApplicationManifest", "AssemblyOriginatorKeyFile"}
+    patterns, visited = [], set()
+
+    def declarations(project):
+        if project in visited or not os.path.isfile(project):
+            return
+        visited.add(project)
+        base = os.path.dirname(project)
+        for el in ET.parse(project).iter():
+            tag = strip_ns(el.tag)
+            if tag not in tags:
+                continue
+            values = [el.get("Include"), el.get("Update"), el.get("Project")]
+            if el.text and tag in ("HintPath", "ApplicationIcon", "ApplicationManifest", "AssemblyOriginatorKeyFile"):
+                values.append(el.text.strip())
+            for raw in filter(None, values):
+                for value in raw.split(";"):
+                    value = value.replace("$(MSBuildThisFileDirectory)", base + os.sep).replace("\\", "/")
+                    if "$(" in value:
+                        continue
+                    full = os.path.normpath(os.path.join(base, value))
+                    patterns.append(os.path.relpath(full, ROOT).replace(os.sep, "/"))
+                    if tag in ("Import", "ProjectReference"):
+                        declarations(full)
+
+    declarations(csproj)
+    changed = set()
+    for line in lines:
+        if len(line) <= 12 or not (line.startswith((">f", "cL", "*deleting"))):
+            continue
+        path = line[12:]
+        if (os.path.splitext(path)[1].lower() in suffixes
+                or os.path.basename(path).lower() in {"global.json", "nuget.config", "packages.lock.json"}
+                or any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)):
+            changed.add(path)
+    return changed
 
 
 def rsync_retry_wait(r, attempt):
@@ -403,7 +450,21 @@ def stage_build(csproj, config="Release", extra=(), extra_dirs=(), copy_back_dir
 def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, copy_back_dirs):
     started = time.time()
     rels = [os.path.relpath(d, ROOT) + "/" for d in dirs] + ["src/Directory.Build.targets", "src/Directory.Build.props"]
-    excl = sum((["--exclude", e] for e in RSYNC_EXCLUDES), [])
+    excl = sum((["--exclude", e] for e in RSYNC_EXCLUDES + ["/" + REBUILD_PENDING]), [])
+    pending_path = os.path.join(stage, REBUILD_PENDING)
+    pending = set()
+    if os.path.exists(pending_path):
+        with open(pending_path) as f:
+            pending.update(json.load(f))
+    provenance = os.path.join(stage, "BUILD_SOURCE.json")
+    if os.path.exists(provenance):
+        with open(provenance) as f:
+            previous = json.load(f)
+        if previous.get("content_rebuild_version") != CONTENT_REBUILD_VERSION:
+            pending.add("@legacy stage: compiler-content freshness not certified")
+    elif os.path.exists(os.path.join(stage, rel_proj)):
+        pending.add("@existing stage: no compiler-content provenance")
+    stage_lines = []
     # close evidence (review Z F2/F7): the build reads the STAGE, so the tree it tested is the clone between these two
     # snapshots, scoped to what was staged; the DLLs copied back afterwards never make the record dirty
     record["ev_scope"] = rels
@@ -416,6 +477,15 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
     for attempt in range(4):
         with _flock(_clone_pairs_lock(), shared=True):
             r = rsync_stage(rels, stage, ROOT, excl)
+        # A partial transfer can already have changed a source before it reports failure.
+        # Keep that fact across retries and invocations until compilation and copy-back succeed.
+        lines = (r.stdout or "").splitlines()
+        stage_lines.extend(lines)
+        pending.update(_changed_compile_inputs(csproj, lines))
+        if pending:
+            with open(pending_path + ".tmp", "w") as f:
+                json.dump(sorted(pending), f)
+            os.replace(pending_path + ".tmp", pending_path)
         wait = rsync_retry_wait(r, attempt) if attempt < 3 else None
         if wait is None:
             break
@@ -429,7 +499,7 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
     record["ev_end"] = _ce_snapshot(rels)
     # what rsync wrote into the stage's dll/stamp files: inputs, unless the build changes them (see _copy_back)
     staged_in = {}
-    for line in (r.stdout or "").splitlines():
+    for line in stage_lines:
         if line.startswith(">f") and len(line) > 12 and line[12:].endswith((".dll", ".dll.srchash")):
             q = os.path.join(stage, line[12:])
             try:
@@ -439,10 +509,12 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
     staged_proj = os.path.join(stage, rel_proj)
     sha, dirty = source_sha(dirs + [os.path.join(ROOT, "src", "Directory.Build.targets"), os.path.join(ROOT, "src", "Directory.Build.props")])
     record.update(source_sha=sha, dirty=dirty, clone=ROOT)
+    record["rebuild_inputs"] = sorted(pending)
+    record["content_rebuild_version"] = CONTENT_REBUILD_VERSION
     # No .git on the stage, so hand the SDK the sha it would otherwise read from git:
     # AssemblyInformationalVersion still ends "+<sha>" (bridgetools/build.py reads it back).
     rc = run_dotnet(win(staged_proj), os.path.dirname(staged_proj), config,
-                    ["-p:SourceRevisionId=%s" % sha, *extra])
+                    ["-p:SourceRevisionId=%s" % sha, *(["-t:Rebuild"] if pending else []), *extra])
     if rc:
         print("BUILD FAILED (%d) in %s" % (rc, win(staged_proj)), file=sys.stderr)
         return rc, record
@@ -474,6 +546,8 @@ def _stage_build_locked(csproj, rel_proj, stage, dirs, record, config, extra, co
     record["built_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     with open(os.path.join(stage, "BUILD_SOURCE.json"), "w") as f:
         json.dump(record, f, indent=1)
+    if os.path.exists(pending_path):
+        os.unlink(pending_path)
     return 0, record
 
 
