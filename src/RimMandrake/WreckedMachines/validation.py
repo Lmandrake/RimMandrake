@@ -984,6 +984,8 @@ def scene_no_handouts(t):
 # --------------------------------------------------------------------------- placement
 
 RUINS_MUTATOR = "AncientRuins"   # TileMutatorDef (RimSage, 2026-11-27); AncientRuins_Frozen is its cold twin
+TILE_PAGE = 5000                 # jawa/world_mutators_get reads at most this many tiles a call
+TILE_WANT = 60                   # tiles of each kind: two scenes of RUIN_MAPS ruin maps and of ORDINARY_MAPS, settleable or not
 
 
 def _tiles(t, ruin):
@@ -991,12 +993,21 @@ def _tiles(t, ruin):
     it never paints one (Minimum Force; no worldgen)."""
     cache = getattr(t, "_wm_tiles", None)
     if cache is None:
-        rows = (t.bridge_call("jawa/world_mutators_get", range="0-200000", limit=5000) or {}).get("tiles") or []
+        # The tool reads at most TILE_PAGE tiles a call. One call over the whole world read its first 4% (5000 of 119904
+        # tiles on the quiet range's world, 3 ruin tiles: sc_ruin_holds_wrecks UNMEASURED, 2026-12-12), so the world is read
+        # page by page until each kind has TILE_WANT tiles or the world ends.
         ids = {True: [], False: []}
-        for r in rows:
-            tid = r.get("tile", r.get("id"))
-            if tid is not None:
-                ids[RUINS_MUTATOR in str(r.get("mutators"))].append(tid)
+        start = 0
+        while min(len(ids[True]), len(ids[False])) < TILE_WANT:
+            r = t.bridge_call("jawa/world_mutators_get", range="%d-%d" % (start, start + TILE_PAGE - 1), limit=TILE_PAGE) or {}
+            rows = r.get("tiles") or []
+            for row in rows:
+                tid = row.get("tile", row.get("id"))
+                if tid is not None:
+                    ids[RUINS_MUTATOR in str(row.get("mutators"))].append(tid)
+            start += TILE_PAGE
+            if not rows or (r.get("count") or 0) < TILE_PAGE and not r.get("limitHit"):
+                break
         cache = {}
         for k, v in ids.items():
             ok = t.bridge_call("jawa/tile_settleable", tiles=",".join(str(i) for i in v[:400])) or {}
@@ -1006,11 +1017,58 @@ def _tiles(t, ruin):
     return list(cache.get(ruin) or [])
 
 
-def _gen_map(t, ruin):
-    """A new map of the game's own generation on the next unused tile that holds (or lacks) an ancient ruin. The runner
-    discards the maps (a reset is the harness's job)."""
+NEAR_RINGS = 12                  # rings of world tiles searched around home for a caravan's away tile
+
+
+def _neighbours(t):
+    """{tile: [neighbour tiles]}: the engine's own neighbour list, dumped once by jawa/world_neighbors."""
+    cache = getattr(t, "_wm_nbrs", None)
+    if cache is None:
+        sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+        import rmpaths
+        name = "wm_neighbours_%d.csv" % os.getpid()
+        win = rmpaths.rm_win("scratch", "world_neighbors", name)
+        r = t.bridge_call("jawa/world_neighbors", path=win) or {}
+        cache = {}
+        if r.get("success"):
+            local = win if os.name == "nt" else rmpaths.rm_str("scratch", "world_neighbors", name)
+            with open(local, encoding="utf-8") as f:
+                next(f)
+                for line in f:
+                    cells = [int(c) for c in line.strip().split(",") if c]
+                    cache[cells[0]] = [c for c in cells[1:] if c >= 0]
+            os.remove(local)
+        t._wm_nbrs = cache
+    return cache
+
+
+def _near_tiles(t, home, ruin):
+    """Settleable land tiles that hold (or lack) an ancient ruin, nearest to `home` first (rings of the world grid, up to
+    NEAR_RINGS). A caravan's away map on the first free ruin-free tile in world order lay a world away from the range's
+    home: the caravan of sc_caravan_wreck_home had not come home after 10 days (quiet range, 2026-12-12)."""
+    nb = _neighbours(t)
+    order, seen, ring = [], {home}, [home]
+    for _ in range(NEAR_RINGS):
+        ring = [n for x in ring for n in nb.get(x, ()) if n not in seen and not seen.add(n)]
+        order += ring
+    if not order:
+        return []
+    ids = ",".join(str(x) for x in order)
+    land = {r.get("tile") for r in (t.bridge_call("jawa/world_tile_get", tiles=ids, limit=len(order)) or {}).get("tiles") or []
+            if not r.get("waterCovered")}
+    ruins = {r.get("tile") for r in (t.bridge_call("jawa/world_mutators_get", tiles=ids, onlyWithMutators=True,
+                                                   limit=len(order)) or {}).get("tiles") or []
+             if RUINS_MUTATOR in str(r.get("mutators"))}
+    ok = {r.get("tile") for r in (t.bridge_call("jawa/tile_settleable", tiles=ids) or {}).get("tiles") or []
+          if r.get("settleable")}
+    return [x for x in order if x in land and x in ok and (x in ruins) == ruin]
+
+
+def _gen_map(t, ruin, near=None):
+    """A new map of the game's own generation on the next unused tile that holds (or lacks) an ancient ruin; with `near`
+    (a tile), the nearest such tile to it. The runner discards the maps (a reset is the harness's job)."""
     used = t.__dict__.setdefault("_wm_used", set())
-    free = [x for x in _tiles(t, ruin) if x not in used]
+    free = [x for x in (_near_tiles(t, near, ruin) if near is not None else _tiles(t, ruin)) if x not in used]
     if t._guard() and not free:
         raise ExpectationFailed("UNMEASURED: no unused %s tile left in this world" % ("ruin" if ruin else "ruin-free"))
     tile = free[0] if free else -1
@@ -1332,9 +1390,12 @@ def scene_second_study(t):
             if not pr.get("1") or not pr.get("2"):
                 raise ExpectationFailed("start: the power cell has not two projects: %s" % pr)
             st["p1"], st["p2"] = pr["1"], pr["2"]
+            # "Its first project finished by play in the starting save": research is never in a bay of the quiet range
+            # (each read's start resets it), so the start finishes it, as _finish_first does for every other scene.
+            _finish_first(t, "powercell", "1")
             if not _researched(t, st["p1"]) or _researched(t, st["p2"]):
-                raise ExpectationFailed("start: want the first project finished by play and the second not (a starting save of "
-                                        "play is owed; the scene stages none)")
+                raise ExpectationFailed("start: want the first project finished and the second not: %s finished %s, %s "
+                                        "finished %s" % (st["p1"], _researched(t, st["p1"]), st["p2"], _researched(t, st["p2"])))
             st["k"] = _build(t, pc["kludged"], x - 4, z)
             st["w"] = _build(t, pc["wrecked"], x + 4, z)
             _build(t, BENCH, x, z + 6)
@@ -1504,6 +1565,11 @@ def scene_repair_cancelled(t):
                 cancel(wid)
             t.wait_ticks(500)
             lv = [_level(t, w) for w in st["w"][:3]]
+            # A stack in a colonist's hands, on its way to the fourth repair, is on no cell, and list_things does not see
+            # it (75 steel unaccounted on the quiet range, 2026-12-12): ending the colonists' jobs drops it before the count.
+            for p in (t.bridge_call("jawa/list_pawns", rect=_site(t), limit=50) or {}).get("pawns") or []:
+                if isinstance(p, dict) and p.get("id") and not p.get("dead"):
+                    t.bridge_call("jawa/stop_job", pawnId=p["id"], mode="stopall")
             mat = (_count(t, "Steel"), _count(t, "ComponentIndustrial"))
             if lv != ["Wrecked"] * 3:
                 raise ExpectationFailed("after the cancels the levels are %s" % lv)
@@ -2608,8 +2674,12 @@ def scene_repair_needs_ground(t):
     with t.component("start_repair_needs_ground"):
         if _live(t):
             t._wm_ms = ms = _start(t, "sc_repair_needs_ground")
+            # "The factory mod's first research finished by play in the starting save": research is never in a bay of the
+            # quiet range (each read's start resets it), so the start finishes it, as _finish_first does for this mod's.
+            t.bridge_call("jawa/research_finish_project", project=FACTORY_RESEARCH[0], doCompletionDialog=False,
+                          doCompletionLetter=False)
             if not _researched(t, FACTORY_RESEARCH[0]):
-                raise ExpectationFailed("start: the factory mod's first research is not finished by play (a starting save is owed)")
+                raise ExpectationFailed("start: the factory mod's first research %s did not finish" % FACTORY_RESEARCH[0])
             _finish_first(t, "smelter")
             _finish_first(t, "powercell")
             st["a"] = _ground_wreck(t, "smelter", x - 12, z, terrain=PLAIN_FLOOR)
@@ -2851,7 +2921,7 @@ def scene_caravan_wreck_home(t):
             home = (t.bridge_call("jawa/map_info") or {})
             st["home_tile"] = home.get("tile")
             _floor(t, PLAIN_FLOOR, x + 10, z - 3, 8, 7)
-            _gen_map(t, ruin=False)
+            _gen_map(t, ruin=False, near=st["home_tile"])
             away = t.bridge_call("jawa/map_info") or {}
             if away.get("tile") == st["home_tile"] or st["home_tile"] is None:
                 raise ExpectationFailed("start: no second map on another tile (home %r, now %r)" % (st["home_tile"], away.get("tile")))
