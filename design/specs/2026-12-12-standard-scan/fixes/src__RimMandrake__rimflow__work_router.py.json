@@ -1,0 +1,14 @@
+{
+  "findings": {
+    "collect-unscoped-reads": {
+      "verdict": "fixed",
+      "sha": "5e3dfa612a66e9ff9ddd2f54e3dbef31c74eee25",
+      "test": "src/RimMandrake/rimflow/selftest_work_router.py::t_collection_reads_only_the_callers_sources",
+      "evidence": "Red: plan called burn_mode once (expected zero). Green: same route rows; burn_mode, allowance, outside_tickets, codex_runs, gemini_runs, fleet_runs each zero for plan, no offer_rows on start, no account_rows on check-loads."
+    },
+    "climb-gemini-claude-pool-and-bridge": {
+      "verdict": "not_reproduced",
+      "why": "Ran effort.parse_route_key and work_router.plan with pending gemini/claude-opus-5-5-high/xhigh for offline and bridge offers. parse_route_key returned None; both rows refused unknown route before the pending Gemini placement. effort.RUNGS contains only native Gemini models. Existing t_agy_pools_stay_separate_in_router_room_and_runs passes the accepted explicit agy Claude bridge case. Extending the shared effort route table is outside this program."
+    }
+  }
+}

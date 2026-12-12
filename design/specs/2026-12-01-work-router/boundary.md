@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **plan_history_keeps_needed_rows_and_joins_once.** The plan log keeps today’s samples and the longer window needed by runs in the snapshot, plus the latest earlier row for each open or observed ticket. Agreement consumes sorted samples once and keeps every launch category.
+
 - **judge_moves_only_for_a_measured_load_line.** Under the waiting policy a preferred judge host stays preferred on unread load or a disk refusal. A measured load-line breach permits the alternate host.
 
 - **all_blind_readers_stay_separate_and_use_judge_routes.** Blind and fresh-reader offers use the shared judge classification for grouping, provider eligibility, model choice and session exclusion.

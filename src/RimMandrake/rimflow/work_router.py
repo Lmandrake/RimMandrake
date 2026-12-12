@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -2641,16 +2642,18 @@ def agreement(log, runs):
     agreement). A launch with no start time is counted no_plan_before: it cannot be joined."""
     lines = sorted((line for line in log if number(line.get("at"))), key=lambda line: line["at"])
     out = dict(launches=0, agree=0, provider_differs=0, machine_differs=0, planned_to_wait=0, no_plan_before=0)
-    for run in runs:
+    latest = {}
+    cursor = 0
+    ordered_runs = sorted(runs, key=lambda r: r["at"] if number(r.get("at")) else float("-inf"))
+    for run in ordered_runs:
         out["launches"] += 1
         planned = None
         if number(run.get("at")):
-            for line in lines:
-                if line["at"] > run["at"]:
-                    break
-                for row in line.get("rows") or ():
-                    if row.get("item") == run.get("item"):
-                        planned = row
+            while cursor < len(lines) and lines[cursor]["at"] <= run["at"]:
+                for row in lines[cursor].get("rows") or ():
+                    latest[row.get("item")] = row
+                cursor += 1
+            planned = latest.get(run.get("item"))
         if planned is None:
             out["no_plan_before"] += 1
         elif planned.get("provider") is None:
@@ -2665,7 +2668,7 @@ def agreement(log, runs):
 
 
 def record_plan(snapshot, path=None):
-    """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: append this cycle's plan rows, with the snapshot time, to
+    """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: keep this cycle's plan rows, with the snapshot time, in
     the jsonl named by RM_ROUTER_PLAN_LOG (the page unit sets it; no variable, no log), so a later read can join each
     real placement to the last plan before it. One line per cycle, only the route fields and the plan's own reason (`why`, cut to
     200 characters: without it a launch that the plan placed nowhere cannot be judged right or wrong). A log that cannot be written
@@ -2677,8 +2680,40 @@ def record_plan(snapshot, path=None):
         rows = [dict({k: r.get(k) for k in ("item", "machine", "provider", "account")},
                      why=str(r.get("why") or "")[:200]) for r in plan(snapshot)]    # cut-ok: the plan log's reason is a 200-character line by its own docstring
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"at": snapshot["at"], "rows": rows}, allow_nan=False) + "\n")
+        try:
+            with open(path, encoding="utf-8") as f:
+                previous = [json.loads(line) for line in f if line.strip()]
+        except FileNotFoundError:
+            previous = []
+        # Keep today's samples, or the longer window needed by a run still in this snapshot.
+        cutoff = min([day_start(snapshot["at"]), *[r["at"] for r in snapshot.get("runs") or () if number(r.get("at"))]])
+        relevant = snapshot.get("open_items")
+        relevant = (set(relevant) | {r["item"] for r in snapshot.get("runs") or ()}) if relevant is not None else None
+        baseline = {}
+        recent = []
+        for line in sorted(previous, key=lambda line: line["at"]):
+            if line["at"] >= cutoff:
+                recent.append(line)
+            else:
+                for row in line.get("rows") or ():
+                    if relevant is None or row["item"] in relevant:
+                        baseline[row["item"]] = (line["at"], row)
+        before = defaultdict(list)
+        for at, row in baseline.values():
+            before[at].append(row)
+        kept = [dict(at=at, rows=before[at]) for at in sorted(before)] + recent
+        kept.append(dict(at=snapshot["at"], rows=rows))
+        # Replace one complete log; a failed write leaves the previous complete log available.
+        pending = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(path), delete=False) as f:
+                pending = f.name
+                for line in kept:
+                    f.write(json.dumps(line, allow_nan=False) + "\n")
+            os.replace(pending, path)
+        finally:
+            if pending and os.path.exists(pending):
+                os.unlink(pending)
     except (OSError, ValueError, KeyError) as exc:
         print(f"plan log not written: {exc}", file=sys.stderr)
 

@@ -1615,8 +1615,37 @@ def t_judge_moves_only_for_a_measured_load_line():
         check.assertIn(cause, row["why"], row)
 
 
+def t_plan_history_keeps_needed_rows_and_joins_once():
+    midnight = R.day_start(NOW)
+    historical = [dict(at=midnight-1000+n, rows=[dict(item="T", provider="Codex", machine=R.ARCH),
+                                                dict(item="CLOSED", provider="Claude", machine=R.STEVE)])
+                  for n in range(250)]
+    runs = [dict(item="T", at=midnight+1, provider="Codex", machine=R.ARCH)]
+    s = dict(snapshot(offers=[dict(item="T", codex_only=True)]), open_items=["T"], runs=[])
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "plan.jsonl")
+        path.write_text("".join(json.dumps(line)+"\n" for line in historical))
+        R.record_plan(s, path)
+        kept = [json.loads(line) for line in path.read_text().splitlines()]
+    check.assertEqual(len(kept), 2)
+    check.assertEqual([r["item"] for r in kept[0]["rows"]], ["T"])
+    check.assertEqual(R.agreement(kept, runs), R.agreement(historical, runs))
+    class CountRows(list):
+        visits = 0
+        def __iter__(self):
+            for row in super().__iter__():
+                type(self).visits += 1
+                yield row
+    log = [dict(at=n, rows=CountRows([dict(item="T", provider="Codex", machine=R.ARCH)])) for n in range(250)]
+    many = [dict(item="T", at=300+n, provider="Codex", machine=R.ARCH) for n in range(40)]
+    out = R.agreement(log, many)
+    check.assertEqual(out["agree"], 40)
+    check.assertEqual(CountRows.visits, 250)
+
+
 def main():
     tests = (
+        t_plan_history_keeps_needed_rows_and_joins_once,
         t_judge_moves_only_for_a_measured_load_line,
         t_all_blind_readers_stay_separate_and_use_judge_routes,
         t_bundles_preserve_mod_room_and_reservations,
