@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stop_reaches_codex_host_job.py",
+  "seconds": 40,
+  "inputs": [
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "design/specs/2026-12-03-easy-spot-stop-delivery/boundary.md"
+  ],
+  "_why": "A writing stop reaches the host store read by a Codex job hook; local, missing and unreachable jobs report correctly"
+}

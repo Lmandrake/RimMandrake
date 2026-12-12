@@ -2936,6 +2936,8 @@ def t_deadline_is_wall_clock():
         due = calendar.timegm(time.strptime(cal[0][len("--on-calendar="):-len(" UTC")], "%Y-%m-%d %H:%M:%S"))
         check(t0 + 120 <= due <= t1 + 121, "the timer is due at the stated deadline, rounded up to the second",
               (due - t0, cal))
+    a = C.admit(spec("rm-probe-wall2"))
+    C.condition(a["run"])
     r = C.stop("rm-probe-wall2", "write_now", "wall clock", deadline_s=120, escalator=lambda *x: "timer probe")
     check(bool(r["units"]) and "escalates to --kill at" in r["units"][0]["said"],
           "pipe stop still states the deadline it set", r)
@@ -2968,6 +2970,8 @@ def t_undo_disarms_escalation():
 
     unit = "rm-probe-stop-undo"
     fresh()
+    a = C.admit(spec(unit))
+    C.condition(a["run"])
     schedule = C.schedule_escalation
     armed = set()
     during_arm = False
@@ -2988,6 +2992,8 @@ def t_undo_disarms_escalation():
     # the timer stop fails: undo says so, and the withdrawn order still is not escalated at its deadline
     unit = "rm-probe-stop-undo-fail"
     fresh()
+    a = C.admit(spec(unit))
+    C.condition(a["run"])
     during_arm = False
     with patch.object(C, "schedule_escalation", lambda *args: schedule(*args, runner=arm)), \
             patch.object(C, "_systemctl", lambda args, timeout=10: (1, "Failed to stop: boom")):

@@ -3307,8 +3307,8 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
             # a cooperative order is never written for a run just cancelled before its start: nothing would end it
             unit = scope[5:]
             done = c.execute("SELECT id, state, ended_at FROM runs WHERE unit=?", (unit,)).fetchone()
-            if mode != "kill" and unit.startswith("rm-detached-") and not done:
-                # The host running a detached unit owns its admission and its hook's store. Let cmd_stop relay.
+            if mode != "kill" and not done:
+                # The host running the unit owns its admission and its hook's store. Let cmd_stop relay.
                 return None, cancelled, [], None
             runs = [_stand_in(unit, mode == "kill")]
             if done and done["state"] not in LIVE_STATES:
@@ -4425,17 +4425,19 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None, o
 def _unit_held_here(r):
     """A probe_result answer: value(True) when a unit stop's run is this machine's (it killed something, cancelled an
     unstarted run, or has a detached record here), value(False) when it is not, could_not_look when the record here cannot be
-    read. A detached unit that none of these holds may be a launch cut off here that lives on a host (its kill read only a
-    stand-in row: `nothing was running in it`, 2026-12-09), so the hosts are asked; they are asked too when the record could
-    not be read, never concluding "held here". Any other target is as before."""
+    read. Other units need a local admission record: a stand-in result proves no local run. A unit with no local record
+    may live on a host (its kill read only a stand-in row: `nothing was running in it`, 2026-12-09), so the hosts are
+    asked; they are asked too when the record could not be read, never concluding "held here"."""
     if not r["scope"].startswith("unit:"):
         return P.value(False)
     if r["cancelled"] or any(u.get("dead") for u in r["units"]):
         return P.value(True)
     unit = r["scope"][5:]
-    if not unit.startswith("rm-detached-"):
-        return P.value(bool(r["units"]))
     try:
+        if not unit.startswith("rm-detached-"):
+            # A stand-in result (including a written order) proves no local run. Codex host and whole jobs have
+            # no detached record: their admission in this store is the evidence that they run here.
+            return P.value(run_state(unit) is not None)
         import detached_helper as DH
         return P.value(isinstance(DH.read_record(unit, create=False), dict))
     except Exception as e:  # noqa: BLE001 - could not look: ask the hosts too, never conclude "held here"
