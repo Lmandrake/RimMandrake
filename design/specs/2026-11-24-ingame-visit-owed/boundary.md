@@ -1,6 +1,6 @@
 # BOUNDARY: an in-game visit owed a driver
 
-Code: `ingame_testq` in `src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation`,
+Code: `ingame_testq` and `far_live` in `src/RimMandrake/rimflow/maturation_dispatch.py`, `c_maturation`,
 `far_run` and `ingame_visit_owed` in `src/RimMandrake/Utils/ops_watch.py`, and the target in
 `src/RimMandrake/Utils/ops_watch_rules.json`.
 Item: `RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN`.
@@ -35,6 +35,13 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   sense beat runs no ssh. A record that reads an end (a host's end copied back) or names no host leaves the local probe
   to decide, as in `live-pipeline-visit-is-busy`. Why: FlowWorks visit 3 owed 3 bridge checks on 2026-12-10 while its
   driver ran on SteveDesktop from 7:38 PM PST, and the alarm rang "no driver" at 34 min.
+- **far-whole-job-is-busy.** A Codex or Gemini whole job that the dispatch tick reads live on another host covers its
+  visit: `maturation_dispatch.far_live` writes the row's `far_live` (each live whole-job unit whose codex_lane record
+  or fleet row names a host other than the tick's machine), and the alarm counts each unit in it as a driver with no
+  local probe. A whole job on the tick's own machine, or one whose record names no host (Archmagi), is probed here as
+  in `live-pipeline-visit-is-busy`. Why: GimmeSomeSlack visit 2 owed 20 bridge checks on 2026-12-12 from 3:59 to
+  4:39 AM PST while its Codex job `rm-codex-job-a919193d9bf146b797e1cf65a7e4e583` ran on SteveDesktop; whole jobs
+  keep no detached run record, so `far_run` read nothing, and the alarm rang "no driver" at 36 min.
 - **planned-stop-is-quiet.** A visit whose dispatch row carries a planned stop reads like a held visit: measured zero
   `quiet` when nothing else waits. A planned stop is the pipeline's pause of all or of the mod (`pipeline_paused`,
   klass `planned`) or `pipe off` (klass `held`). Any other stop, an owner card included, still waits. A paused mod
