@@ -1,0 +1,3 @@
+The RimBridge SDK ends every tool call at its 60000 ms operation window unless the tool declares a _rimBridgeTimeoutMs parameter (the companion's argument guard refuses an undeclared one). A jawa tool's own timeoutMs above 60 s is never reached: the caller gets success:false 'The operation did not finish within 60000 ms.' with the bridge's game-state dict in 'state', while the tool's work (a safe_advance) runs on in the game. Keep a tool's wait under about 45 s and poll its status (clockgate._advance does this for jawa/safe_advance since 0972d4429848).
+item: HARNESS_REPAIR_CAUSE_CD195767_2
+home: skills/rimbridge/references/silent-failures.md
