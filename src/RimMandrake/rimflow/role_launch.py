@@ -2452,11 +2452,11 @@ def mend_plan(rs, cfg, job, concept, now, projects=None):
 
 
 def session_part(rs, run, tok, res):
-    """-> the weighted tokens `run` itself spent, when it resumed another run's session (a concept run with resume_of). A
+    """-> the weighted tokens `run` itself spent, when it resumed another run's session (any run with resume_of). A
     claude result of a resumed session is the whole session so far (detached_helper.own_part, 26 of 26); a transcript
     measure and a spend_watchdog stop already count this launch only: the run keeps the session's total (the earlier
     total plus its own part), so a later resume of the same session is charged its own part only. None = UNMEASURED."""
-    if not (run.get("concept") and run.get("resume_of")) or tok is None:
+    if not run.get("resume_of") or tok is None:
         return tok
     import detached_helper as DH
     had = [r.get("session_tokens") if finite(r.get("session_tokens")) else r.get("tokens")

@@ -545,7 +545,21 @@ def test_decide_roles_codex_observer_and_hold():
         RL.codex_reading = orig
 
 
-TESTS = (test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_non_concept_resume_counts_own_tokens():
+    previous = {"session": "s", "tokens": 200000}
+    run = {"session": "s", "resume_of": "old"}
+    rs = {"runs": [previous, run]}
+    check(RL.session_part(rs, run, 250000, {}) == 50000,
+          "a non-concept resume charges 50000, not the cumulative 250000 tokens")
+    run2 = {"session": "s", "resume_of": "next", "token_source": "transcript"}
+    rs["runs"].append(run2)
+    check(RL.session_part(rs, run2, 10000, {}) == 10000 and run2.get("session_tokens") == 260000,
+          "a transcript already counts this launch and preserves the cumulative session total")
+    check(RL.session_part(rs, {}, 123, {}) == 123 and RL.session_part(rs, run, None, {}) is None,
+          "fresh and unmeasured runs keep their token readings")
+
+
+TESTS = (test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
