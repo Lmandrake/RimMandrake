@@ -18,7 +18,7 @@ def run(repo, project, arguments=(), *, no_build=False, stage=None):
         raise SystemExit('Native stage directory is missing (required by --no-build): ' + str(stage))
     context = contextlib.nullcontext(stage) if stage else tempfile.TemporaryDirectory(prefix='flowworks-native-')
     with context as room:
-        tree = Path(room) / 'flowworks-repo'
+        tree = Path(room) / Path(project).stem
         copied = tree / os.path.relpath(project, repo)
         if no_build:
             if not copied.is_file():

@@ -142,6 +142,16 @@ namespace RimMandrake.FlowWorks.SelfTest
                         var plan = RM_PitReliefMath.PlanStep(depth, north, depth, depth, depth, depth, depth, level);
                         Assert(Near(plan.T, RM_UnderLiquid.NorthFaceAt(depth, north, level)), "stepped wall and overlay use the same face law");
                     }
+                    RM_UnderLiquid.Relief = false;
+                    foreach (int depth in new[] { 1, 2, 4, 8, RM_DigDepthMath.MaxDigCeiling })
+                    for (int north = 0; north <= depth + 1; north++)
+                    foreach (float level in new[] { 0f, .25f, .5f, 1f, depth - .25f, (float)depth, depth + .25f })
+                    {
+                        float table = RM_UnderLiquid.NorthFace(RM_UnderLiquid.Exposed(depth, north, level));
+                        Assert(Near(table, RM_UnderLiquid.NorthFaceAt(depth, north, level)), "non-relief wall and overlay use the same face law");
+                    }
+                    Assert(Near((RM_WallFaceMath.NorthByDrop[2] + RM_WallFaceMath.NorthByDrop[3]) / 2f,
+                        RM_UnderLiquid.NorthFaceAt(4, 0, 1.5f)), "non-relief NorthFaceAt reads the table, not stepped relief");
                 }
                 finally { RM_UnderLiquid.Relief = previousRelief; }
 				int depthCheck = eng.IndexOf("a lake square is RM_LiquidStock.StagePond's", StringComparison.Ordinal);

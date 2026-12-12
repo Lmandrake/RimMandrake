@@ -612,7 +612,8 @@ def t_scoped_checker_imports_are_measured_inputs():
     T.check_names = lambda *args: ['flowworks_source_patterns']
     try:
         with fixture() as (root, _):
-            for path, text in ((entry, 'import scoped_helper\n'), (helper, 'import nested_helper\n'),
+            for path, text in ((entry, 'import scoped_helper\nscoped_helper.check()\n'),
+                               (helper, 'import nested_helper\ndef check():\n    return nested_helper.VALUE\n'),
                                (nested, 'VALUE = 1\n'), (unrelated, 'VALUE = 1\n'),
                                (control, 'VALUE = 1\n'), (publish, 'VALUE = 1\n')):
                 put(root, path, text)
@@ -622,12 +623,19 @@ def t_scoped_checker_imports_are_measured_inputs():
             draft = T.plan(root, MOD, base, candidate)
             put(root, DEF, original)
             put(root, unrelated, 'VALUE = 2\n')
-            moved = commit(root, 'unrelated utility', DEF, unrelated)
-            T.check_drift(root, draft, moved)
-            for path in (control, publish, entry, helper, nested):
-                put(root, path, (root / path).read_text() + 'NEW_VALUE = 2\n')
+            clean = commit(root, 'unrelated utility', DEF, unrelated)
+            T.check_drift(root, draft, clean)
+            for path, updated in (
+                (control, 'VALUE = 2\n'),
+                (publish, 'VALUE = 2\n'),
+                (entry, 'import scoped_helper\nscoped_helper.check()\nNEW_VALUE = 2\n'),
+                (helper, 'import nested_helper\ndef check():\n    return nested_helper.VALUE + 1\n'),
+                (nested, 'VALUE = 2\n'),
+            ):
+                git(root, 'checkout', '-q', '--detach', clean)
+                put(root, path, updated)
                 moved = commit(root, 'checker dependency', path)
-                refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+                refuses(lambda m=moved: T.check_drift(root, draft, m), path)
     finally:
         T.check_names = original_names
 

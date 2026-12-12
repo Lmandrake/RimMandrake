@@ -195,8 +195,10 @@ def main():
                  "SelfTest project moved or was never built" % CSPROJ)
 
     if os.environ.get('RM_NATIVE_DOTNET'):
+        import tempfile
         from native_selftest import run
-        result = run(REPO, CSPROJ)
+        with tempfile.TemporaryDirectory(prefix='flowworks-trench-') as stage:
+            result = run(REPO, CSPROJ, stage=stage)
         print(result.stdout, end='')
         print(result.stderr, end='', file=sys.stderr)
         sys.exit(result.returncode)
