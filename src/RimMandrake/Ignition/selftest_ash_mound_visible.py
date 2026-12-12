@@ -15,9 +15,13 @@ Each check below names what it guards:
              read what lies under it, is Ethereal (so ash never buries it and no pawn hauls it), and draws above the
              ash clumps (altitude index > Filth's) and below standing plants (< LowPlant's).
   own art    the mound has its own texture in the mod (not the dev fixtures' texture).
-  stands out at least 15% of its picture's pixels, after the def tint, are opaque pale ash (HSV saturation <= 0.25,
-             value >= 0.70). The ash clumps are dark grey (value about 0.3) and the soil mid brown (value about 0.45),
-             so a pale heap reads against both; a mound drawn in the clumps' own dark grey fails.
+  ash heap   the mound is drawn in the fallen ash's own neutral grey and reads as a heap by its shading, not by being
+             white. Of its opaque pixels (after the def tint): at least 90% are neutral (HSV saturation <= 0.20); the
+             median value lies in ash grey (0.30 .. 0.65); at most 3% are near-white (value >= 0.85); and the shading
+             spans lit crown to shaded side (the 90th minus the 10th percentile of value >= 0.25). The danger: the
+             first mound was a pale glossy dome that a fresh judge of the walk-fault pictures (2026-12-12) read as
+             "three smooth white glossy ovals that read as eggs or snowballs, not things buried in ash", and he had
+             already said the ash "vanished ... nothing was ever buried". A flat grey disc fails the shading check.
   wiring     Ignition's game code spawns RM_AshMound where it buries a stack under ash, and takes it away when that
              cell's ash cache is gone (RM_DunesAdapter.AshCacheAt).
   scene      sc_ash reads the spawned RM_AshMound on each buried stack's cell. decide() passes GOOD, fails a game where
@@ -44,7 +48,7 @@ import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, par
 
 MOUND = "RM_AshMound"
 ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
-PALE_SHARE, PALE_SAT, PALE_VAL, OPAQUE = 0.15, 0.25, 0.70, 0.5
+NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, OPAQUE = 0.90, 0.20, (0.30, 0.65), 0.85, 0.03, 0.25, 0.5
 
 FAILS: list[str] = []
 
@@ -84,16 +88,30 @@ def check_def(ign: str) -> None:
     except ValueError as e:
         check(False, "stands out: the texture could not be read: %s" % e)
         return
-    pale = 0
+    sats, vals = [], []
     for r, g, b, a in px:
         if a / 255.0 < OPAQUE:
             continue
-        _h, s, v = colorsys.rgb_to_hsv(r / 255.0 * tint[0], g / 255.0 * tint[1], b / 255.0 * tint[2])
-        if s <= PALE_SAT and v >= PALE_VAL:
-            pale += 1
-    share = pale / float(len(px))
-    check(share >= PALE_SHARE, "stands out: %.1f%% of the mound's pixels are opaque pale ash after the tint %s (need >= "
-          "%.0f%%)" % (100 * share, tint, 100 * PALE_SHARE))
+        _h, sat, val = colorsys.rgb_to_hsv(r / 255.0 * tint[0], g / 255.0 * tint[1], b / 255.0 * tint[2])
+        sats.append(sat)
+        vals.append(val)
+    check(len(vals) >= len(px) * 0.15, "ash heap: the mound covers at least 15%% of its picture (%d of %d pixels opaque)"
+          % (len(vals), len(px)))
+    if not vals:
+        return
+    vals.sort()
+    n = len(vals)
+    neutral = sum(1 for x in sats if x <= NEUTRAL_SAT) / float(n)
+    median, white = vals[n // 2], sum(1 for x in vals if x >= WHITE_VAL) / float(n)
+    span = vals[int(n * 0.9)] - vals[int(n * 0.1)]
+    check(neutral >= NEUTRAL_SHARE, "ash heap: %.0f%% of the mound's pixels are neutral grey (need >= %.0f%%)"
+          % (100 * neutral, 100 * NEUTRAL_SHARE))
+    check(ASH_MEDIAN[0] <= median <= ASH_MEDIAN[1], "ash heap: the mound's median value %.2f is ash grey (%.2f .. %.2f)"
+          % ((median,) + ASH_MEDIAN))
+    check(white <= WHITE_MAX, "ash heap: %.1f%% of the mound's pixels are near-white (at most %.0f%%: a white dome reads as"
+          " eggs)" % (100 * white, 100 * WHITE_MAX))
+    check(span >= SHADE_SPAN, "ash heap: the shading spans %.2f in value from crown to shaded side (need >= %.2f)"
+          % (span, SHADE_SPAN))
 
 
 def _strip_comments(src: str) -> str:
