@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "bd6a0f147b1d375559bc72fbdad2b15704607cd3546619b00790b0f1c593a10d",
+  "body_sha256": "9d49b2e52c26f90c5144c986cd7afd44250cde296a22e5915312470d773fafca",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
-   "DISPATCH": 63910,
+   "DISPATCH": 64252,
    "HOLDER.run-1794813483": 1382,
    "HOLDER.run-1794824768": 1788,
    "HOLDER.run-1794830532": 2304,
@@ -30,6 +30,7 @@
    "HOLDER.run-1795670288": 5015,
    "HOLDER.run-1795692904": 1320,
    "HOLDER.run-1797058849": 4823,
+   "HOLDER.run-1797074301": 1934,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -789,11 +790,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797058849",
-   "done": "visit 1 (Steve2): 64 of 65 checks PASS, sc_barrage_perf UNMEASURED; 4 repairs shown both ways, looks sealed PASS; walk save EK_V030_VISIT1_WALK_20261212; exit_met false (visit_1/SUMMARY.md)",
-   "next": "sc_barrage_perf on a free Archmagi game; read the walk build on Archmagi; scene ledger counts after RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE",
-   "ruled_out": "no mod-wrong line this visit: each non-PASS row was a check, scene or reader fault",
-   "ts": "2026-12-12T10:15:34Z"
+   "by": "HOLDER.run-1797074301",
+   "done": "visit 1 stewarded: no mod-wrong line; 9 spoiled scene.py lines are scene wrong, repaired by the range port item; build_state.md read of 921fdf38db landed (25a78eaf31); advanced to visit 2",
+   "next": "visit 2: open the live gate (port the live plan to the range, rehearse), then the 9 checks, sc_barrage_perf on Archmagi, the walk build on ArchBig",
+   "ruled_out": "no mod fault in visit 1; the driver check repairs weaken no assertion; a successor port item was a duplicate",
+   "ts": "2026-12-12T11:40:48Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -989,7 +990,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 849,
+  "events": 855,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2628,7 +2629,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-12T11:24:48Z",
+   "last": "2026-12-12T11:40:48Z",
    "lease": "run-1797074301",
    "released": false,
    "token": 38
@@ -2682,6 +2683,7 @@
    "HOLDER.run-1795670288",
    "HOLDER.run-1795692904",
    "HOLDER.run-1797058849",
+   "HOLDER.run-1797074301",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

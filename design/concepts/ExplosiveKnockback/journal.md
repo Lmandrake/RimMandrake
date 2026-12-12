@@ -8,13 +8,13 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 4:20 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-12-12 3:40 AM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
   runnable; 41 have all their offline deciding tests green. All 15 offline tests are built (13 PASS, 2 known red,
   unchanged). In-game scenes: 56, entry exists 50, absent 6. Every in-game scene is UNRUN (Stage 6); commands in the table.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 4:20 PM PST).
+- **Waiting on:** visit 2 on a game: first report_cards.py live-gate ExplosiveKnockback OPEN (the Offline build card's certificate rerun, then the range port RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE rehearsed); then the 9 spoiled checks on the range, sc_barrage_perf on Archmagi, the walk deploy and build read on ArchBig
 - **Open questions:** see "Questions" at the end of the history.
 
 ### The vision (his root paragraph, approved by card 2026-11-11, OWNER:1794468835221748501)
@@ -636,4 +636,13 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Card commit: fce55aad959b349810df679a97bdba6a3ed4ad59
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-06 5:56 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-06 5:56 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-12 3:40 AM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: visit 1 has no mod-wrong line and no undecided bar of its own making: 54 rows count PASS by row; 9 scene.py checks read spoiled (old scene style, every run stamped EXPLORED/SAVE_DIRTY/TUNED, a scene fault), sc_barrage_perf is COULD NOT LOOK (no Archmagi game free all visit) and now touched by source, and the walk build was unread from SteveDesktop. All are game-only; a wrong check or scene never sends a mod to an offline stage, so the road back is the next visit.
+- Checks passed: order, by, version, hold.
+- Steward confirms: read visit_1/SUMMARY.md, rows and maturation.py next: RECORD GAP none; CRITERION FLAW none; scene wrong: 9 spoiled lines (sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_land_on_pawn_sizes, sc_lookup_sources, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches), repaired by the range port RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE, which the live gate names as its path to pass; environment: sc_barrage_perf COULD NOT LOOK, walk build and save on Archmagi; mod wrong: none; driver's check repairs 4fb58f4776, 408279bd7b, 21f03b54d0, 921fdf38db each shown FAIL on a plant and PASS real, no assertion weakened; fix readers owed: none
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-11 4:20 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-11 4:20 PM PST).
 - Record: `version/stage_record.json`.

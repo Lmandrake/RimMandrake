@@ -4,8 +4,8 @@
   "version": "0.3.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-11T16:20:21-08:00",
-  "since_from": "advance by RUNNER",
+  "since": "2026-12-12T03:40:32-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:55:16-08:00",
@@ -100,6 +100,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-12T03:40:32-08:00",
+      "by": "BENCH",
+      "why": "visit 1 has no mod-wrong line and no undecided bar of its own making: 54 rows count PASS by row; 9 scene.py checks read spoiled (old scene style, every run stamped EXPLORED/SAVE_DIRTY/TUNED, a scene fault), sc_barrage_perf is COULD NOT LOOK (no Archmagi game free all visit) and now touched by source, and the walk build was unread from SteveDesktop. All are game-only; a wrong check or scene never sends a mod to an offline stage, so the road back is the next visit.",
+      "unit": "rm-detached-bench-rimmandrake-route-explosiveknockback-vis-1797074762",
+      "item": "RIMMANDRAKE_ROUTE_EXPLOSIVEKNOCKBACK_VISIT_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md, rows and maturation.py next: RECORD GAP none; CRITERION FLAW none; scene wrong: 9 spoiled lines (sc_pawn_arc_carried_thing, sc_pawn_arc_bruise_sizes, sc_pawn_land_on_pawn_sizes, sc_lookup_sources, sc_pawn_arc_sandbag_no_contact, sc_gas_chain_pawn_on_cover, sc_storeroom_mortar_rebound_legs, sc_blast_show, sc_settings_sweep_show_switches), repaired by the range port RIMMANDRAKE_PORT_EXPLOSIVEKNOCKBACK_SCENES_ONTO_QUIET_RANGE, which the live gate names as its path to pass; environment: sc_barrage_perf COULD NOT LOOK, walk build and save on Archmagi; mod wrong: none; driver's check repairs 4fb58f4776, 408279bd7b, 21f03b54d0, 921fdf38db each shown FAIL on a plant and PASS real, no assertion weakened; fix readers owed: none"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],
