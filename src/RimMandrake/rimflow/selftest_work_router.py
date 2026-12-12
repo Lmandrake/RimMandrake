@@ -1643,8 +1643,23 @@ def t_plan_history_keeps_needed_rows_and_joins_once():
     check.assertEqual(CountRows.visits, 250)
 
 
+def t_page_evaluates_its_plan_once():
+    s = snapshot(offers=[dict(item="T", codex_only=True)])
+    expected = R.render(s)
+    with tempfile.TemporaryDirectory() as tmp, patch.object(R, "collect", return_value=s), \
+            patch.dict(os.environ, {"RM_ROUTER_PLAN_LOG": str(Path(tmp, "plan.jsonl"))}), \
+            patch.object(R, "plan", wraps=R.plan) as planner:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            check.assertEqual(R.main(["page"]), 0)
+        check.assertEqual(output.getvalue(), expected)
+        check.assertEqual(json.loads(Path(tmp, "plan.jsonl").read_text())["rows"][0]["provider"], "Codex")
+        check.assertEqual(planner.call_count, 1)
+
+
 def main():
     tests = (
+        t_page_evaluates_its_plan_once,
         t_plan_history_keeps_needed_rows_and_joins_once,
         t_judge_moves_only_for_a_measured_load_line,
         t_all_blind_readers_stay_separate_and_use_judge_routes,

@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **page_evaluates_its_plan_once.** A page cycle renders and records the same single plan evaluation.
+
 - **plan_history_keeps_needed_rows_and_joins_once.** The plan log keeps today’s samples and the longer window needed by runs in the snapshot, plus the latest earlier row for each open or observed ticket. Agreement consumes sorted samples once and keeps every launch category.
 
 - **judge_moves_only_for_a_measured_load_line.** Under the waiting policy a preferred judge host stays preferred on unread load or a disk refusal. A measured load-line breach permits the alternate host.

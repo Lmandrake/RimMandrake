@@ -2467,7 +2467,7 @@ def shadow_line(row):
     return f"- {row['item']} · {place} · {compact(row['why'])}"
 
 
-def render(snapshot):
+def render(snapshot, *, shadow=None):
     now = snapshot["at"]
     today, tomorrow = pac(now, "%a %b %d"), pac(day_start(now, 1), "%a %b %d")
     out = [f"# Work router · {pac(now, '%a %b %d %H:%M %Z')}", "",
@@ -2507,7 +2507,7 @@ def render(snapshot):
             reading = f" · since {since} (MEASURED)" if since != UNMEASURED else f" · since {UNMEASURED}"
             why = f" · {compact(job['why'], 240)}" if job.get("why") else ""
             out.append(f"- {job['item']} · {destination} · {job['status']}{reading}{why}")
-    shadow = plan(snapshot)
+    shadow = plan(snapshot) if shadow is None else shadow
     shown_runs = route_preview(runs)
     route_count = f"{len(runs)} recorded live or ended today"
     if incomplete:
@@ -2667,7 +2667,7 @@ def agreement(log, runs):
     return out
 
 
-def record_plan(snapshot, path=None):
+def record_plan(snapshot, path=None, *, rows=None):
     """RIMMANDRAKE_MEASURE_ROUTER_PLAN_AGAINST_REAL_PLACEMENT: keep this cycle's plan rows, with the snapshot time, in
     the jsonl named by RM_ROUTER_PLAN_LOG (the page unit sets it; no variable, no log), so a later read can join each
     real placement to the last plan before it. One line per cycle, only the route fields and the plan's own reason (`why`, cut to
@@ -2677,8 +2677,9 @@ def record_plan(snapshot, path=None):
     if not path:
         return
     try:
+        rows = plan(snapshot) if rows is None else rows
         rows = [dict({k: r.get(k) for k in ("item", "machine", "provider", "account")},
-                     why=str(r.get("why") or "")[:200]) for r in plan(snapshot)]    # cut-ok: the plan log's reason is a 200-character line by its own docstring
+                     why=str(r.get("why") or "")[:200]) for r in rows]    # cut-ok: the plan log's reason is a 200-character line by its own docstring
         os.makedirs(os.path.dirname(path), exist_ok=True)
         try:
             with open(path, encoding="utf-8") as f:
@@ -2826,8 +2827,9 @@ def main(argv=None):
                          indent=2, allow_nan=False))
         return 0
     if args.command == "page":
-        print(render(snapshot), end="")
-        record_plan(snapshot)
+        shadow = plan(snapshot)
+        print(render(snapshot, shadow=shadow), end="")
+        record_plan(snapshot, rows=shadow)
     else:
         if args.command == "plan" and getattr(args, "bundles", None):
             raw_b = sys.stdin.read() if args.bundles == "-" else Path(args.bundles).read_text(encoding="utf-8")
