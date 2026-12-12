@@ -145,6 +145,16 @@ def fire_sense_cases():
                 and orders[1][1:] == ("Goto", cell)
                 and max(hungry_at) < orders[1][0] < V.SAVE_AT)
     case("wk_fire_sense holds each colonist in place from staging until release", held, jobs)
+    # the walk rebuild of 2026-12-11 20:18 PST (ArchSmall) saved the stepper's one fire already out (diag.save.fire
+    # [false, true, true]); its death did not reproduce in three live experiments on that save. Two lit grass cells beside
+    # the stepper keep the station showing its bar when one flame is lost.
+    sx, sz = WF.SRC.STEPPER
+    near = [f for f in WF.FIRES if abs(f[0] - sx) <= 1 and abs(f[1] - sz) <= 1]
+    igniters = {a[1] for t, verb, a, k in fs.timed if verb == "place" and a and a[0] == "RM_IgnitionFixture_DeclaredIgniter"}
+    lit = [f for f in near if (o[0] + f[0] - 1, o[1] + f[1]) in igniters]
+    grass = WF.FIRES
+    case("wk_fire_sense lights two grass cells beside the stepper, each with its own igniter",
+         len(near) >= 2 and len(lit) == len(near) and len(set(grass)) == len(grass), (near, sorted(igniters)))
     whole = (o[0], o[1], WF.STATION["size"][0], WF.STATION["size"][1])
     roof = [t for t, tool, k in fs.raws if tool == "jawa/paint_area" and k.get("area") == "roof" and k.get("value") is False
             and k.get("ops") == "%d,%d,%d,%d" % whole]

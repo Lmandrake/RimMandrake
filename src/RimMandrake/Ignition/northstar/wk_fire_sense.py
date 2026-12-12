@@ -28,7 +28,10 @@ import walk_v020 as V  # noqa: E402
 BAR, SCENE, FEATURE = "fire_sense", "wk_fire_sense", None
 STATION = SRC.STATION
 HOME_FIRE = (11, 4)
-FIRES = (SRC.STEPPER_FIRE, SRC.WALLED_FIRE, HOME_FIRE)
+# two lit grass cells beside the stepper: the rebuild of 2026-12-11 20:18 PST saved his one fire already out (diag.save.fire
+# [false, true, true]), a loss three live experiments on that save did not reproduce; one lost flame no longer empties it
+STEPPER_FIRE_2 = (SRC.STEPPER_FIRE[0], SRC.STEPPER_FIRE[1] + 1)
+FIRES = (SRC.STEPPER_FIRE, STEPPER_FIRE_2, SRC.WALLED_FIRE, HOME_FIRE)
 CAST = (("stepper", SRC.STEPPER), ("walled", SRC.WALLED), ("hungry", SRC.HUNGRY))
 NOT_HOME = (0, 8, 22, 10)   # station cells of the stepper and the walled room: out of the home area, so no fire duty there
 WHOLE = (0, 0) + tuple(STATION["size"])   # the station: no build-roof area in it, so no roof job pulls a colonist away
