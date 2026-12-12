@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **judge_moves_only_for_a_measured_load_line.** Under the waiting policy a preferred judge host stays preferred on unread load or a disk refusal. A measured load-line breach permits the alternate host.
+
 - **all_blind_readers_stay_separate_and_use_judge_routes.** Blind and fresh-reader offers use the shared judge classification for grouping, provider eligibility, model choice and session exclusion.
 
 - **bundles_preserve_mod_room_and_reservations.** A bundle keeps its mod disk gate and explicit provider reservation, including reservation role and job fields.

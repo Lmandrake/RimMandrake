@@ -1189,9 +1189,11 @@ def _claude_wait_reason(name, host, quota, offer, cmark, builder_units=()):
     acct_label = f"account {account}" if account else "its live Claude account"
     if offer.get("host_no", {}).get(name):
         return f"{name}: {offer['host_no'][name]}"
+    if host.get("disk_open") is False:
+        return f"{name}: {host.get('disk_why') or 'disk floor'}"
     if host.get("load_open") is False:
         return _load_wait_text(name, host)
-    if builder_units and host.get("load_open") is not True:
+    if host.get("load_open") is not True:
         return f"{name}: machine load reading is unreadable"
     closed = (quota.get("session") or {}).get("closed_until")
     if closed is not None:
@@ -1323,14 +1325,13 @@ def _route_offer(offer, snapshot, marks=None, reservations=None):
             h = dict(host)
             if not number(h.get("load")) or not number(h.get("load_line")):
                 why = "COULD NOT LOOK: machine load or machine line"
-                h.update(load_open=False, gemini_load_open=False, load_why=why, gemini_why=why)
+                h.update(load_open=None, gemini_load_open=False, load_why=why, gemini_why=why)
             if number(h.get("load")) and number(h.get("load_line")) and h["load"] >= h["load_line"]:
                 h.update(load_open=False, gemini_load_open=False,
                          load_why=h.get("load_why") or "machine load line",
                          gemini_why=h.get("gemini_why") or "machine load line")
             if h.get("disk_open") is False:
-                h.update(load_open=False, gemini_load_open=False,
-                         load_why=h.get("disk_why") or "disk floor", gemini_why=h.get("disk_why") or "disk floor")
+                h.update(gemini_load_open=False, gemini_why=h.get("disk_why") or "disk floor")
             guarded[name] = h
         snapshot = dict(snapshot, machines=guarded)
     machines, accounts = snapshot["machines"], snapshot["accounts"]

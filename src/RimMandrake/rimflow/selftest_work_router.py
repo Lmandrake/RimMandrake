@@ -1597,8 +1597,27 @@ def t_all_blind_readers_stay_separate_and_use_judge_routes():
     check.assertEqual(len(R.group_offers([dict(item="A", system="mod:M"), dict(item="B", system="mod:M")])), 1)
 
 
+def t_judge_moves_only_for_a_measured_load_line():
+    offer = dict(item="LOOK", kind="judge", provider_order="claude", judge_prefer=R.ARCH, needs="bridge")
+    for change, destination, cause in (
+            ({"load": None}, None, "unreadable"),
+            ({"load_line": None}, None, "unreadable"),
+            ({"disk_open": False, "disk_why": "fast disk floor"}, None, "disk floor"),
+            ({"load": 12, "load_why": "measured load line"}, R.STEVE, "load line"),
+            ({}, R.ARCH, "room")):
+        s = snapshot()
+        s["waiting_policy"] = {"enabled": True}
+        for h in s["machines"].values():
+            h.update(load=1, load_line=10)
+        s["machines"][R.ARCH].update(change)
+        row = R._route_offer(offer, s, marks=[], reservations=[])
+        check.assertEqual(row["machine"], destination, (change, row))
+        check.assertIn(cause, row["why"], row)
+
+
 def main():
     tests = (
+        t_judge_moves_only_for_a_measured_load_line,
         t_all_blind_readers_stay_separate_and_use_judge_routes,
         t_bundles_preserve_mod_room_and_reservations,
         t_collection_reads_only_the_callers_sources,
