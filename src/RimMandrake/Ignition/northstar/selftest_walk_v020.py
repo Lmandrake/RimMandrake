@@ -87,6 +87,59 @@ def wk_acts(fs):
     return out
 
 
+class RawSession(TimedSession):
+    """TimedSession with a raw bridge hand: records (tick, tool, args) and gives each staged pawn an id, as the live stage
+    does (scene_names.Made.id)."""
+
+    def __init__(self):
+        super().__init__()
+        self.raws = []
+
+    def stage(self, station=None, cast=None, things=None, terrain=None):
+        got = super().stage(station=station, cast=cast, things=things, terrain=terrain)
+        for alias in (cast or {}):
+            if alias in got:
+                got[alias].id = "Human_" + alias
+        return got
+
+    def raw(self, tool, **k):
+        self.raws.append((self.now, tool, k))
+        return {"success": True}
+
+
+def fire_sense_cases():
+    """The Fire sense station showed nothing of its bar on the walk save of 2026-12-11 18:17 (fresh judge look
+    LOOK-Ignition-live_game-1-54c45e: COULD NOT LOOK). Live reads on that save (ArchSmall, 2026-12-11 19:50 PST): the stepper
+    was on BeatFire from tick 587 at a fire at (16,70), another station's fire in the dense map's home area (vanilla
+    WorkGiver_FightFires takes any home-area fire on the map); the walled colonist and the starving colonist took BuildRoof
+    jobs at tick 587 on the walled room's build-roof area, which the room took while the dense map's home area covered it,
+    before the starving colonist was made hungry at +590. With fire duty off for the stepper and the walled colonist, the
+    station's build-roof area cleared and the three jobs ended, the stepper stepped away and the starving colonist ate
+    (same save, live)."""
+    import wk_fire_sense as WF
+    fs = RawSession()
+    got, _clock = dense.collect_all(fs, [WF], real_run=fs.play, margin=W.MARGIN)
+    case("wk_fire_sense runs with no error on a session with a raw hand", not got[WF.SCENE][2], got[WF.SCENE][2])
+    tag = WF.SCENE + "_"
+    duty = sorted(k.get("pawnId") for _t, tool, k in fs.raws
+                  if tool == "jawa/set_work_priority" and k.get("workType") == "Firefighter" and k.get("priority") == 0)
+    case("wk_fire_sense turns fire duty off for the stepper and the walled colonist, and only for them",
+         duty == ["Human_%sstepper" % tag, "Human_%swalled" % tag], duty)
+    releases = [t for t, verb, a, k in fs.timed if verb == "job" and len(a) > 1 and a[1] == "Goto"]
+    hungry_at = [t for t, verb, a, k in fs.timed if verb == "place" and a and a[0] == "RM_IgnitionFixture_HungryColonist"]
+    duty_at = [t for t, tool, k in fs.raws if tool == "jawa/set_work_priority"]
+    case("wk_fire_sense lets its three colonists go only after the fires are lit, the hungry colonist starves and fire "
+         "duty is off", len(releases) == 3 and hungry_at and duty_at
+         and min(releases) > max([V.LIGHT_AT] + hungry_at + duty_at) and max(releases) < V.SAVE_AT,
+         (releases, hungry_at, duty_at))
+    o = fs.rect[:2]
+    whole = (o[0], o[1], WF.STATION["size"][0], WF.STATION["size"][1])
+    roof = [t for t, tool, k in fs.raws if tool == "jawa/paint_area" and k.get("area") == "roof" and k.get("value") is False
+            and k.get("ops") == "%d,%d,%d,%d" % whole]
+    case("wk_fire_sense clears the build-roof area over its whole station at staging and again before the release",
+         len(roof) >= 2 and min(roof) < V.LIGHT_AT and releases and max(roof) <= min(releases), (roof, releases))
+
+
 def main():
     members = [importlib.import_module(n) for n in W.MEMBERS]
     fs, got = run(members)
@@ -137,6 +190,8 @@ def main():
     one, _ = run([planted])
     caught = [x for x in wk_acts(one) if x[0] >= V.SAVE_AT]
     case("a planted member that places a batched trigger after the save is caught", bool(caught), wk_acts(one))
+
+    fire_sense_cases()
 
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_v020: %s (%d of %d)" % ("FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))

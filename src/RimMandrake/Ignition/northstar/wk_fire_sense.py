@@ -8,6 +8,13 @@ north part (the stepper and the walled room, z 8..17) is taken out of the home a
 at +585: the dense stage map's home area covered it, so the stepper took fire duty (BeatFire, which fire sense exempts on
 purpose) and never stepped away (judge look LOOK-Ignition-live_game-1-47dbb7, 2026-12-11). The hungry colonist's own
 home area is the HungryColonist fixture's, laid at +590.
+That alone did not show the bar (judge look LOOK-Ignition-live_game-1-54c45e; live reads on the 18:17 save, ArchSmall,
+2026-12-11): vanilla fire duty takes ANY home-area fire on the map, so at +587 the stepper went to beat another station's
+fire at (16,70); and the walled room kept the build-roof area it took while it lay in the home area, so the walled and the
+hungry colonist took BuildRoof at +587, before the hungry colonist was made hungry at +590. So the stepper and the walled
+colonist have fire duty off (a player's work setting; the hungry colonist keeps it, since the bar is that he eats first),
+the station's build-roof area is cleared with its home area, and all three are let go at RELEASE_AT, after the fires are
+lit and the hungry colonist starves, so each one's first free choice is made beside a burning fire.
 """
 import os
 import sys
@@ -24,16 +31,36 @@ HOME_FIRE = (11, 4)
 FIRES = (SRC.STEPPER_FIRE, SRC.WALLED_FIRE, HOME_FIRE)
 CAST = (("stepper", SRC.STEPPER), ("walled", SRC.WALLED), ("hungry", SRC.HUNGRY))
 NOT_HOME = (0, 8, 22, 10)   # station cells of the stepper and the walled room: out of the home area, so no fire duty there
+WHOLE = (0, 0) + tuple(STATION["size"])   # the station: no build-roof area in it, so no roof job pulls a colonist away
+NO_FIRE_DUTY = ("stepper", "walled")      # fire duty off: vanilla sends a firefighter to any home-area fire on the map
+RELEASE_AT = V.LIGHT_AT + 3               # after the fires light (+590) and the hungry colonist starves; before the save
+
+
+def raw_of(s):
+    """-> the session's raw bridge call, or None (a session with no raw call skips the act)."""
+    return getattr(getattr(s, "real", None), "raw", None)
 
 
 def clear_home(s, rd):
-    """Take NOT_HOME out of the map's home area. A session with no raw call (the offline fake) skips it."""
-    real = getattr(s, "real", None)
-    raw = getattr(real, "raw", None)
+    """Take NOT_HOME out of the map's home area and the whole station out of the build-roof area."""
+    raw = raw_of(s)
     if raw is None:
         return None
     x, z, w, h = rd.rect(NOT_HOME)
-    return s.locked(lambda: raw("jawa/paint_area", area="home", ops="%d,%d,%d,%d" % (x, z, w, h), value=False))
+    s.locked(lambda: raw("jawa/paint_area", area="home", ops="%d,%d,%d,%d" % (x, z, w, h), value=False))
+    x, z, w, h = rd.rect(WHOLE)
+    return s.locked(lambda: raw("jawa/paint_area", area="roof", ops="%d,%d,%d,%d" % (x, z, w, h), value=False))
+
+
+def no_fire_duty(s, got):
+    """Fire duty off (Firefighter priority 0) for the NO_FIRE_DUTY colonists, by the ids the stage made."""
+    raw = raw_of(s)
+    if raw is None:
+        return None
+    for a in NO_FIRE_DUTY:
+        pid = getattr((got or {}).get(a), "id", None)
+        if pid is not None:
+            s.locked(lambda pid=pid: raw("jawa/set_work_priority", pawnId=str(pid), workType="Firefighter", priority=0))
 
 
 def contract():
@@ -41,7 +68,7 @@ def contract():
 
 
 def collect(s, rd):
-    K.stage(s, rd, station=STATION, things={
+    got = K.stage(s, rd, station=STATION, things={
         "wall": dict(thing="Wall", stuff="BlocksGranite", at=SRC.WALL),
         "meal": dict(thing="MealSurvivalPack", at=SRC.MEAL),
         "grass": dict(thing="Plant_Grass", at=list(FIRES)),
@@ -49,6 +76,7 @@ def collect(s, rd):
        terrain={"soil": dict(rect=(0, 0, 22, 18), terrain="Soil")})
     rd.put("station.origin", K.ok(list(rd.origin)))
     clear_home(s, rd)
+    no_fire_duty(s, got)
     for a, cell in CAST:
         s.act.job(a, "Wait", cell=rd.at(cell))
     c = V.Clock(K, s)
@@ -56,12 +84,12 @@ def collect(s, rd):
     with s.act.batch() as b:
         for f in FIRES:
             b.place("RM_IgnitionFixture_DeclaredIgniter", rd.at((f[0] - 1, f[1])))
-    c.to(V.LIGHT_AT - 5)
-    clear_home(s, rd)
-    for a, cell in CAST:
-        s.act.job(a, "Goto", cell=rd.at(cell))   # ends at once on its own cell: the forced Wait is gone, he acts freely
     c.to(V.LIGHT_AT)
     s.act.place("RM_IgnitionFixture_HungryColonist", rd.at(SRC.HUNGRY))
+    c.to(RELEASE_AT)
+    clear_home(s, rd)   # again: the HungryColonist fixture marks its own 7 x 7 home area, and a room may take a roof area
+    for a, cell in CAST:
+        s.act.job(a, "Goto", cell=rd.at(cell))   # ends at once on its own cell: the forced Wait is gone, he acts freely
     c.to(V.SAVE_AT)
     rd.cells("diag.save.fire", "fireNow", list(FIRES))
     rd.read("diag.save.food", "hungry", SRC.FOOD)
