@@ -3,7 +3,9 @@
   "seconds": 4,
   "inputs": [
     "infrastructure/state/judge_calibration/blind_round.json",
-    "infrastructure/state/judge_calibration/live_game.json"
+    "infrastructure/state/judge_calibration/live_game.json",
+    "infrastructure/state/judge_calibration/code_fix.json",
+    "infrastructure/state/judge_calibration/repaired_check.json"
   ],
-  "_why": "the blind_round and live_game look judges' rows and their calibration program on the production look"
+  "_why": "the four look judges' rows (blind_round, live_game, code_fix, repaired_check) and their calibration program on the production look"
 }

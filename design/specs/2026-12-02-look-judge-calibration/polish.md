@@ -10,9 +10,6 @@ One line per claim, beside `boundary.md`. Nothing here is owed for Ignition 0.1.
   with an expectation sentence called WRONG.
 - Design §15 asks whether a forked judge catches what a cold judge catches. The same planted cases, run once with
   `prep=None` (a cold look), would give that measure for these two kinds.
-- `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_look_judge_calibration.py.json` lists only
-  `blind_round.json` and `live_game.json` in `inputs`; adding `code_fix.json` and `repaired_check.json` lets `./publish`
-  rerun the calibration selftest when either of those two rows changes alone.
 - `src/RimMandrake/rimflow/selftest_look_judge_calibration.py` can tighten three assertions on its next edit: assert
   `set(LJ.FAMILIES) == {"blind_round", "live_game", "code_fix", "repaired_check"}` instead of looping only over
   `LJ.FAMILIES`; compare the prepared session's `--model` and effort against `"opus"` rather than `LJ.MODEL`; and
