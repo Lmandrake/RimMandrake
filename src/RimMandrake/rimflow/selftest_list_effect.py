@@ -951,7 +951,8 @@ def t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds():
         page("check-close.txt", "READY\n")
         _git("update-ref", "-d", "refs/remotes/origin/main")
         rows = LE().tick(apply=True, publish=False, root=X["root"], fx=fx)["items"]
-        chk(lambda: world().items[blind].open and "could not look" in rows[blind]["why"].lower(),
+        chk(lambda: world().items[blind].open and rows[blind]["decision"] == "blind"
+            and "could not look" in rows[blind]["why"].lower(),
             "a failed origin/main read is could_not_look and closes nothing (got %s)" % rows[blind]["decision"])
         _git("update-ref", "refs/remotes/origin/main", "HEAD^")
         LE().tick(apply=True, publish=False, root=X["root"], fx=fx)
