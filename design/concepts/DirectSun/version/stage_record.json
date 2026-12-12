@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "stage": "in_game",
   "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-11T16:15:06-08:00",
+  "since": "2026-12-11T22:37:14-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -121,6 +121,24 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-12-11T22:37:14-08:00",
+      "by": "BENCH",
+      "why": "delegated: steward of visit 1. Every open line needs the live game: 9 checks repaired offline (toy world 85/85, parent red) that a game must show both ways (owner RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE), sc_mountain_band_drawn spoiled, the walk build read and the savegame. No mod line goes back: the one mod fault (mast lee read 'shade tent') is fixed at b85e76511b with red/green and a sealed fresh read.",
+      "unit": "rm-detached-bench-rimmandrake-route-directsun-visit-one-fa-1797053158",
+      "item": "RIMMANDRAKE_ROUTE_DIRECTSUN_VISIT_ONE_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "Read visit_1 SUMMARY.md, rows.jsonl (94 rows) and evidence: 25 UNRESOLVED rows classed APPARATUS FAULT on evidence; 5 counted repairs completed (class, commit, plant; planted logs read FAIL); 11 open lines classed HARNESS/SITE and repaired at 96466010b1 and 2d946b01bd, 2 of them needless and removed (c5bd94d172); mod fix b85e76511b with fresh reads sealed (reader fixes cb63f38e6d, f5de2254ef, 367fe9c160). Verdict: game-only, next visit."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ],
