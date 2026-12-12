@@ -128,6 +128,21 @@ class RangeTests(unittest.TestCase):
             game.read = lambda scene, staged: unread
             self.assertEqual(R.rehearse(game, spec(), 'hash')['state'], 'INCOMPLETE')
 
+    def test_rehearsal_checks_the_null_interval_between_scenes(self):
+        class BetweenSceneFireGame(Game):
+            def advance(self, ticks):
+                super().advance(ticks)
+                if self.calls[-3:-1] == [('load', 'RM_Range_Example'), ('quiet', None)] and [
+                    call for call in self.calls if call[0] == 'read'
+                ] == [('read', 'quiet')]:
+                    self.state['fires'] = ['between_scene_fire']
+
+        game = BetweenSceneFireGame()
+        record = R.rehearse(game, spec(), 'hash')
+        self.assertEqual(record['state'], 'SITE')
+        self.assertIn('between_scene_fire', record['why'])
+        self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'quiet')])
+
     def test_rehearsal_checks_the_null_interval_after_its_final_save(self):
         class FinalReloadFireGame(Game):
             def advance(self, ticks):
