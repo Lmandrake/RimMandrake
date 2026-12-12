@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **bundles_preserve_mod_room_and_reservations.** A bundle keeps its mod disk gate and explicit provider reservation, including reservation role and job fields.
+
 - **collection_reads_only_the_callers_sources.** Plan and launch collection omit page forecasts and run history while preserving route decisions and live builder evidence. A launch uses its supplied offer; check-loads reads machine loads without account or ticket projection.
 
 - **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room. A fresh Codex frame does not extend the life of its meter sample.

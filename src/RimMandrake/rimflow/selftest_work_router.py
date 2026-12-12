@@ -1561,8 +1561,31 @@ def t_collection_reads_only_the_callers_sources():
             accounts.assert_not_called()
 
 
+def t_bundles_preserve_mod_room_and_reservations():
+    base = dict(item="B", system="mod:M", needs="offline", provider_order="claude", mod="M")
+    merged = R.merge_bundle_offer("mod:M", [base])
+    s = snapshot(offers=[merged])
+    for machine in s["machines"].values():
+        machine.update(pool_more_mod=0, pool_why_mod="fast disk floor")
+    row, = R.plan(s)
+    check.assertIsNone(row["provider"], row)
+    for field, value in (("reservation", {"job": "custom", "provider": "codex"}),
+                         ("reserved_job", "custom"), ("job_class", "custom"), ("role", "custom")):
+        with check.subTest(field=field):
+            offer = dict(item="R", system="pipeline:p", needs="offline", **{field: value})
+            bundled = R.merge_bundle_offer("pipeline:p", [offer])
+            s = snapshot(offers=[bundled])
+            s["reservations"] = [dict(job="custom", provider="codex", evidence="fixture")]
+            row, = R.plan(s)
+            check.assertEqual(row["provider"], "Codex", row)
+    s = snapshot(offers=[R.merge_bundle_offer("mod:M", [base])])
+    row, = R.plan(s)
+    check.assertEqual(row["provider"], "Claude", row)
+
+
 def main():
     tests = (
+        t_bundles_preserve_mod_room_and_reservations,
         t_collection_reads_only_the_callers_sources,
         t_stale_readings_are_labeled,
         t_unread_sources_keep_their_reasons,

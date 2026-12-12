@@ -1075,11 +1075,11 @@ def merge_bundle_offer(system, members, *, lead=None):
     homes = [m.get("home") for m in members if m.get("home")]
     game_home = next((h for h in homes if str(h).startswith("game:")), None)
     mod_work = next((m.get("mod_work") for m in members if m.get("mod_work")), None)
-    reserved = next((m.get("reserved") or m.get("reservation") for m in members if _is_reserved(m)), None)
     kinds = [m.get("codex_kind", "build") for m in members]
     out = dict(
         item=lead_id,
         system=system,
+        mod=next((m["mod"] for m in members if m.get("mod")), None),
         members=[m["item"] for m in members],
         member_offers=[dict(m) for m in members],
         needs=strictest_needs(m.get("needs") for m in members),
@@ -1107,8 +1107,10 @@ def merge_bundle_offer(system, members, *, lead=None):
         out["effort"] = members[0]["effort"]
     if mod_work:
         out["mod_work"] = mod_work
-    if reserved:
-        out["reserved"] = reserved
+    for key in ("reserved", "reservation", "reserved_job", "job_class", "role"):
+        value = next((m[key] for m in members if m.get(key)), None)
+        if value:
+            out[key] = value
     tried = []
     for m in members:
         for rk in m.get("routes_tried") or ():
