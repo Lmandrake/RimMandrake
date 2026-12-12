@@ -19,5 +19,9 @@ Lock commit: `f5fdfdc5cc1db5e1d6f73ff61278fb02a8f29e33`. Written by `maturation.
 
 ## Counts at the lock
 
-- Bars: **80**, the ids in `locked_bars.json`.
+- Bars: **81**, the ids in `locked_bars.json`.
 - A locked file changed after the lock ONLY in test text, check wording or bookkeeping fields is re-pinned here with a journal line; a changed bar is his card (re-pin rule, 2026-11-14).
+
+## Bars added after the lock
+
+- `water_based_liquids_dampen_ground` (added 2026-12-12, his word: OWNER:1797102964798538655, fast add RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND; an inventory row of `design/concepts/FlowWorks/record.json`): A player sees damp, darker ground round a pit of water or of slime and dry ground round a pit of oil or fuel, and each one's inspect text says whether that liquid dampens the ground.

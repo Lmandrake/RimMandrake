@@ -83,7 +83,8 @@
   "no_full_source_after_draw",
   "no_snared_standing",
   "no_impossible_plumbing",
-  "walk_moat_season"
+  "walk_moat_season",
+  "water_based_liquids_dampen_ground"
  ],
  "history": [
   {
@@ -133,6 +134,18 @@
    "added": [],
    "removed": [],
    "count": 80
+  },
+  {
+   "at": "2026-12-12T19:41:20Z",
+   "by": "BENCH",
+   "why": "fast add RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "how": "changed by his card",
+   "source": "OWNER:1797102964798538655",
+   "added": [
+    "water_based_liquids_dampen_ground"
+   ],
+   "removed": [],
+   "count": 81
   }
  ]
 }

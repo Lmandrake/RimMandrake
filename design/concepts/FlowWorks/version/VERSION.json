@@ -37,6 +37,7 @@
   "works_on_approved_footprints",
   "feature_switches_plain_by_conditions",
   "mod_named_earth_and_water",
+  "water_based_liquids_dampen_ground",
   "raiders_find_their_own_way"
  ],
  "order_of_work": "bars_new is the order of work; raiders_find_their_own_way is last, and no other bar or scene reads it, so it can move to a later version alone",
@@ -88,11 +89,11 @@
   "the sculpture range, building in standing water in general, still lakes as dug basins, pit-floor soils, tide marks and waves, the dig rig and droid digging, the melee shove, siege raids, world river colours, joined gravel heaps, drowned electronics": "later (the page)"
  },
  "previous": "version/previous/0.1.0/VERSION.json",
- "bars_total": 80,
+ "bars_total": 81,
  "bars_met": "UNMEASURED",
  "locked_from_commit": "f5fdfdc5cc1db5e1d6f73ff61278fb02a8f29e33",
  "measured_from": {
-  "bars_total": "required ids at locked_from_commit f5fdfdc5cc1d: record.json inventory (53) + tree.json leaves (27) = 80; the 56 bars of 0.1.0 (all kept, MINOR) plus the 24 of bars_new",
+  "bars_total": "the 81 ids of version/locked_bars.json (lock-bars, 2026-12-12T19:41:20Z; was 80)",
   "bars_met": "not measured at the lock: preflight and the stages after it measure it"
  },
  "caveats": [

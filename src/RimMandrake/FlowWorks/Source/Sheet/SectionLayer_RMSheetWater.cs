@@ -104,10 +104,11 @@ namespace RimMandrake.FlowWorks.Sheet
 			foreach (IntVec3 c in section.CellRect)
 			{
 				Tier tier = s.TierAt(c);
-				// canal_film_crops_drink: water held in soaking ground (a canal's film) reads as damp earth, not a sheet
+				// canal_film_crops_drink: water held in soaking ground (a canal's film) reads as damp earth, not a sheet;
+				// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: so does any water-based liquid (a slime), never a fuel or oil
 				RM_FilmMath.Paint paint = RM_FilmMath.PaintOf(tier, s.DlAt(c), s.RetentionDl, s.SoaksAt(c));
 				Material m = tier == Tier.Ice ? Mat(tier)
-					: paint == RM_FilmMath.Paint.Damp && s.FluidAt(c) == RimMandrakeFlowWorks_DefOf.RM_Fluid_Water ? Damp()
+					: paint == RM_FilmMath.Paint.Damp && RM_GroundSoak.Dampens(s.FluidAt(c)) ? Damp()
 					: MatFor(s.FluidAt(c), tier);
 				if (m == null)
 				{

@@ -230,6 +230,13 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             {
                 content += " " + "RM_LiquidTankOverfull".Translate();
             }
+            // RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: whether the stored liquid dampens the ground it reaches (a
+            // liquid with no ground form, no canalFluid, never reaches the ground as itself and has no line)
+            string soak = Empty ? null : RM_GroundSoak.Line(storedLiquid.canalFluid);
+            if (soak != null)
+            {
+                content += "\n" + soak;
+            }
             if (Hose.RM_HoseSettings.tankModesEnabled && Faction == RimWorld.Faction.OfPlayer)
             {
                 content += "\n" + "RMFlow_TankModeInspect".Translate(("RMFlow_TankMode_" + mode).Translate());

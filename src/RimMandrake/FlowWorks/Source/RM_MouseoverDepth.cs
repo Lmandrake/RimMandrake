@@ -103,7 +103,9 @@ namespace RimMandrake.FlowWorks
 				? string.Format(" ({0})", "WalkSpeed".Translate(GenPath.SpeedPercentString(cost)) + fert) : null;
 			// his second 8: a sunk geyser's pool says so
 			string tub = pit != null ? RM_GeyserPit.TubReadoutAt(map, c) : null;
-			return label + walk + (suffix != null ? " — " + suffix : "") + (tub != null ? " · " + tub : "");
+			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: a pit holding a liquid says whether it dampens the ground
+			string soak = pit != null && ex.WetAt(c) ? RM_GroundSoak.Line(ex.FluidAt(c) ?? ex.ActiveFluid) : null;
+			return label + walk + (suffix != null ? " — " + suffix : "") + (tub != null ? " · " + tub : "") + (soak != null ? " · " + soak : "");
 		}
 
 		/// <summary>RIMMANDRAKE_ADD_PIT_LABEL_STATE_READER_MOUSEOVER_HAS_NONE: [proof] "x,z" -> "line=&lt;the readout's terrain line

@@ -1449,17 +1449,21 @@ namespace RimMandrake.FlowWorks.Sheet
 				return null;
 			}
 			int idx = map.cellIndices.CellToIndex(c);
-			string what = (s.FluidOf(s.state.Fluid[idx])?.label ?? "liquid").ToLowerInvariant();
+			FluidDef fluid = s.FluidOf(s.state.Fluid[idx]);
+			string what = (fluid?.label ?? "liquid").ToLowerInvariant();
 			// canal_film_crops_drink: one read gives the wetness, its source and the plant draw
 			float pulsesPerDay = GenDate.TicksPerDay / (float)RimMandrakeFlowWorksSettings.PulseIntervalTicks;
 			RM_FilmMath.CellRead wetness = RM_FilmMath.Read(s.state, idx, s.filmCause, s.TierAt(c), s.RetentionDl, s.SoaksAt(c),
 				s.world?.DrinkFluid ?? 0, s.world?.DrinkMilliDl[idx] ?? 0);
-			string line = RM_FilmMath.Inspect(wetness, what, pulsesPerDay);
+			string line = RM_FilmMath.Inspect(wetness, what, pulsesPerDay, RM_GroundSoak.Dampens(fluid));
 			if (line == null)
 			{
 				return null;
 			}
-			return line + " (" + RM_Volume.FormatLitres(dl / (double)RM_Volume.UnitsPerLitre) + ")" + (s.IsBurning(c) ? ", burning" : "");
+			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: says whether this liquid dampens the ground
+			string soak = RM_GroundSoak.Line(fluid);
+			return line + " (" + RM_Volume.FormatLitres(dl / (double)RM_Volume.UnitsPerLitre) + ")" + (s.IsBurning(c) ? ", burning" : "")
+				+ (soak != null ? " · " + soak : "");
 		}
 
 		public string LedgerLine()

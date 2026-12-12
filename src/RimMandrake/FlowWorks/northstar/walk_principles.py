@@ -206,6 +206,13 @@ PRINCIPLES = (
          see="No bare footing, pad, gate leaves or loose planks show; the pegs and winch read as fixed to the floor. The "
              "timber bridge has its own look and the steel bridge shows each of its four.",
          bars=("drawbridge_clean_shores_and_looks",)),
+    # RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner, walk 2026-12-12, station 25: "Only water-based things.")
+    dict(id="water_based_damp", group="water", title="Only water-based liquids dampen the ground",
+         do="Look at the ground round each of the three full holes: water, green slime, chemfuel. Then put the mouse over "
+            "each hole and read the line at the bottom left.",
+         see="A darker damp band lies round the water and the slime; the ground round the chemfuel stays dry. The line under "
+             "the mouse says \"Dampens the ground\" for water and slime and \"Does not soak into the ground\" for chemfuel.",
+         bars=("water_based_liquids_dampen_ground",)),
 
 )
 

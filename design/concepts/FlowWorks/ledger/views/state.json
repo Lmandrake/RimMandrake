@@ -1,9 +1,9 @@
 {
  "_view": {
-  "body_sha256": "90abe04243108b74818f4222a864a5543f7a562c32408bc0795d46ffbf4fd462",
+  "body_sha256": "8e7f9e81d26d7b3d4fb1e430705e31cc2d27c64caa4682e4f86d557b4a4cef0d",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 905362,
+   "BACKFILL": 905894,
    "DISPATCH": 130055,
    "HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT": 3224,
    "HOLDER.run-1794816885": 928,
@@ -985,6 +985,12 @@
     "ts": "2026-11-16T07:16:23Z",
     "verdict": null
    },
+   "bar:water_based_liquids_dampen_ground": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 5 of 2026-12-12T19:41:20Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-12T19:41:20Z",
+    "verdict": null
+   },
    "bar:water_reaches_shut_sluice_face": {
     "status": "locked",
     "text": "locked for 0.2.0 in version/locked_bars.json (record 4 of 2026-12-01T06:38:01Z): inventory bar, from record.json, proves at stage 6",
@@ -1920,7 +1926,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2309,
+  "events": 2310,
   "exit_claims": [],
   "fenced": [],
   "findings": {

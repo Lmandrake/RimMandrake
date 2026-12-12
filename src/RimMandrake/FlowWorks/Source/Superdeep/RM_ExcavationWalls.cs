@@ -163,9 +163,19 @@ namespace RimMandrake.FlowWorks
 					bool dirt = !RM_FaceMaterial.IsStone(eng.OriginalTerrainAt(c));
 					ScorchFloor(c, d, north, south, west, east, 1f - h, sc, y - 0.0005f, dirt);
 				}
+				// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: the damp band round the liquid only where it dampens the
+				// ground (RM_GroundSoak, the one decider); a dug square with no liquid recorded holds the map's water
+				bool damp = drawNote > 0 && material
+					&& RM_GroundSoak.Dampens(eng.FluidAt(lookCell) ?? RimMandrakeFlowWorks_DefOf.RM_Fluid_Water);
+				eng.NoteDamp(map.cellIndices.CellToIndex(c), drawNote == 0 ? (byte)0 : damp && RM_UnderLiquid.WetAlpha > 0f ? (byte)1 : (byte)2);
+				if (!sheet && damp)
+				{
+					// above the faces (y + 0.001) and the floor shade (y + 0.0012): the band lies on the dry wall over the line
+					OpaqueWetEdges(map, eng, c, d, lvTrue, north, south, west, east, nw, ne, relief, y + 0.0012f);
+				}
 				if (sheet)
 				{
-					WaterSurface(map, eng, c, d, lvTrue, look, north, south, west, east, nw, ne, relief, y - 0.0008f, ground);
+					WaterSurface(map, eng, c, d, lvTrue, look, north, south, west, east, nw, ne, damp, relief, y - 0.0008f, ground);
 					if (RimMandrakeFlowWorksSettings.pitOutlineEnabled)
 					{
 						outlineMat = sheetMatDrawn;
@@ -1110,15 +1120,77 @@ namespace RimMandrake.FlowWorks
 		/// printed opaque (the liquid's terrain has replaced it), then ONE sheet, then the damp band on the dry wall just above the
 		/// line.</summary>
 		private void WaterSurface(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, float lv, RM_LiquidSurfaceLook look,
-			int north, int south, int west, int east, int nw, int ne, bool relief, float y, Material groundFloor)
+			int north, int south, int west, int east, int nw, int ne, bool damp, bool relief, float y, Material groundFloor)
 		{
 			Window(map, eng, c, out float wx0, out float wx1, out float wz0, out float wz1);
+			DryFaces(d, lv, north, south, west, east, nw, ne, relief, out RM_PitReliefMath.StepPlan full, out float ww, out float ew,
+				out float h, out float wnw, out float hnw, out float wne, out float hne);
+			// the floor between the faces, opaque in the dry pit's own ground (the liquid's terrain replaced it)
+			TerrainDef floor = RM_ExcavationDepth.DryTerrainFor((byte)Mathf.Clamp(d, RM_ExcavationDepth.Shallow, 255)) ?? TerrainDefOf.Soil;
+			Material floorMat = groundFloor ?? RM_FaceMaterial.FaceMat(floor);
+			sheetPieces.Clear();
+			if (relief)
+			{
+				// the floor less the faces and the foot wedges (RM_PitReliefMath.FloorPieces, as SheetPieces)
+				RM_PitReliefMath.FloorPieces(full, floorPieces);
+				foreach (float[] p in floorPieces)
+				{
+					Fan(floorMat, Verts(c, p, y), Uniform(p.Length / 2, Opaque), false, c.z);
+					RM_PitReliefMath.AddUnderLine(p, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
+				}
+			}
+			else
+			{
+				int nr = RM_PitReliefMath.FloorRects(ww, ew, h, wnw, hnw, wne, hne, floorRects);
+				for (int i = 0; i < nr; i++)
+				{
+					float x0 = floorRects[4 * i], z0 = floorRects[4 * i + 1], x1 = floorRects[4 * i + 2], z1 = floorRects[4 * i + 3];
+					Quad(floorMat, c.x + x0, c.z + z0, x1 - x0, z1 - z0, y, Opaque, Opaque, UvWorld);
+					RM_PitReliefMath.AddUnderLine(new[] { x0, z0, x0, z1, x1, z1, x1, z0 }, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
+				}
+				RM_PitReliefMath.FloorUnderMitres(ww, ew, h, wnw, hnw, wne, hne, mitreFloor);
+				foreach (float[] p in mitreFloor)
+				{
+					Fan(floorMat, Verts(c, p, y), Uniform(p.Length / 2, Opaque), false, c.z);
+					RM_PitReliefMath.AddUnderLine(p, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
+				}
+			}
+			for (int i = 0; i < facePolys.Count; i++)
+			{
+				RM_PitReliefMath.AddUnderLine(facePolys[i], faceKinds[i], faceCuts[i], wx0, wx1, wz0, wz1, sheetPieces);
+			}
+			if (relief) RM_PitReliefMath.AddCornerFeet(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
+			// ONE sheet: one colour, one alpha, over every piece
+			float levelM = lv * RM_UnderLiquid.Notch;
+			float seen = RM_UnderLiquid.Seen(look.seeThrough, levelM);
+			float wa = RM_UnderLiquid.WetAlpha;
+			float share = RM_PitReliefMath.SheetBodyShare(seen, wa);
+			Color body = RM_SubmergeDraw.BodyColour(look);
+			Color32 sheet = new Color32((byte)(255f * body.r * share + 0.5f), (byte)(255f * body.g * share + 0.5f),
+				(byte)(255f * body.b * share + 0.5f), Alpha(RM_PitReliefMath.SheetAlpha(seen, wa)));
+			sheetMatDrawn = RM_FaceMaterial.SheetMat;
+			for (int i = 0; i < sheetPieces.Count; i++)
+			{
+				Fan(sheetMatDrawn, Verts(c, sheetPieces[i], y + 0.0005f), Uniform(sheetPieces[i].Length / 2, sheet), false, c.z);
+			}
+			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: only a water-based liquid darkens the ground above its line
+			if (damp)
+			{
+				WetEdges(map, eng, c, d, lv, north, south, west, east, wx0, wx1, wz0, wz1, y);
+			}
+		}
+
+		/// <summary>The dry pit's faces at level 0, each with its waterline at <paramref name="lv"/> (the dry part's reach from
+		/// its edge), into facePolys / faceKinds / faceCuts: the faces the clear sheet lies over and the damp band runs along.</summary>
+		private void DryFaces(int d, float lv, int north, int south, int west, int east, int nw, int ne, bool relief,
+			out RM_PitReliefMath.StepPlan full, out float ww, out float ew, out float h, out float wnw, out float hnw, out float wne,
+			out float hne)
+		{
 			// the dry pit's faces at level 0 with each face's waterline (the dry part's reach from its edge at the true level)
 			facePolys.Clear();
 			faceKinds.Clear();
 			faceCuts.Clear();
-			float ww, ew, h, wnw, hnw, wne, hne;
-			RM_PitReliefMath.StepPlan full = default;
+			full = default;
 			if (relief)
 			{
 				full = RM_PitReliefMath.PlanStep(d, north, south, west, east, nw, ne, 0f);
@@ -1168,54 +1240,16 @@ namespace RimMandrake.FlowWorks
 					AddFace((float[])xz.Clone(), RM_PitReliefMath.CutEast, wneDry);
 				}
 			}
-			// the floor between the faces, opaque in the dry pit's own ground (the liquid's terrain replaced it)
-			TerrainDef floor = RM_ExcavationDepth.DryTerrainFor((byte)Mathf.Clamp(d, RM_ExcavationDepth.Shallow, 255)) ?? TerrainDefOf.Soil;
-			Material floorMat = groundFloor ?? RM_FaceMaterial.FaceMat(floor);
-			sheetPieces.Clear();
-			if (relief)
-			{
-				// the floor less the faces and the foot wedges (RM_PitReliefMath.FloorPieces, as SheetPieces)
-				RM_PitReliefMath.FloorPieces(full, floorPieces);
-				foreach (float[] p in floorPieces)
-				{
-					Fan(floorMat, Verts(c, p, y), Uniform(p.Length / 2, Opaque), false, c.z);
-					RM_PitReliefMath.AddUnderLine(p, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
-				}
-			}
-			else
-			{
-				int nr = RM_PitReliefMath.FloorRects(ww, ew, h, wnw, hnw, wne, hne, floorRects);
-				for (int i = 0; i < nr; i++)
-				{
-					float x0 = floorRects[4 * i], z0 = floorRects[4 * i + 1], x1 = floorRects[4 * i + 2], z1 = floorRects[4 * i + 3];
-					Quad(floorMat, c.x + x0, c.z + z0, x1 - x0, z1 - z0, y, Opaque, Opaque, UvWorld);
-					RM_PitReliefMath.AddUnderLine(new[] { x0, z0, x0, z1, x1, z1, x1, z0 }, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
-				}
-				RM_PitReliefMath.FloorUnderMitres(ww, ew, h, wnw, hnw, wne, hne, mitreFloor);
-				foreach (float[] p in mitreFloor)
-				{
-					Fan(floorMat, Verts(c, p, y), Uniform(p.Length / 2, Opaque), false, c.z);
-					RM_PitReliefMath.AddUnderLine(p, -1, 0f, wx0, wx1, wz0, wz1, sheetPieces);
-				}
-			}
-			for (int i = 0; i < facePolys.Count; i++)
-			{
-				RM_PitReliefMath.AddUnderLine(facePolys[i], faceKinds[i], faceCuts[i], wx0, wx1, wz0, wz1, sheetPieces);
-			}
-			if (relief) RM_PitReliefMath.AddCornerFeet(full, d - lv, wx0, wx1, wz0, wz1, sheetPieces);
-			// ONE sheet: one colour, one alpha, over every piece
-			float levelM = lv * RM_UnderLiquid.Notch;
-			float seen = RM_UnderLiquid.Seen(look.seeThrough, levelM);
-			float wa = RM_UnderLiquid.WetAlpha;
-			float share = RM_PitReliefMath.SheetBodyShare(seen, wa);
-			Color body = RM_SubmergeDraw.BodyColour(look);
-			Color32 sheet = new Color32((byte)(255f * body.r * share + 0.5f), (byte)(255f * body.g * share + 0.5f),
-				(byte)(255f * body.b * share + 0.5f), Alpha(RM_PitReliefMath.SheetAlpha(seen, wa)));
-			sheetMatDrawn = RM_FaceMaterial.SheetMat;
-			for (int i = 0; i < sheetPieces.Count; i++)
-			{
-				Fan(sheetMatDrawn, Verts(c, sheetPieces[i], y + 0.0005f), Uniform(sheetPieces[i].Length / 2, sheet), false, c.z);
-			}
+		}
+
+		/// <summary>RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: an opaque liquid that dampens the ground (the slimes,
+		/// blood) draws no sheet, so its damp band is laid here: the same band WetEdges lays round a clear liquid, on the dry wall
+		/// just above its line, or on the bank round a brim-full pit.</summary>
+		private void OpaqueWetEdges(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, float lv, int north, int south, int west,
+			int east, int nw, int ne, bool relief, float y)
+		{
+			Window(map, eng, c, out float wx0, out float wx1, out float wz0, out float wz1);
+			DryFaces(d, lv, north, south, west, east, nw, ne, relief, out _, out _, out _, out _, out _, out _, out _, out _);
 			WetEdges(map, eng, c, d, lv, north, south, west, east, wx0, wx1, wz0, wz1, y);
 		}
 

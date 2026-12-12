@@ -1,0 +1,14 @@
+water-based liquids dampen the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND)
+  FAIL  defs_state_water_based RM_Fluid_AcidWater does not state <dampensGround>; RM_Fluid_Astrofuel does not state <dampensGround>; RM_Fluid_Blood does not state <dampensGround>; RM_Fluid_BoilingWater does not state <dampensGround>; RM_Fluid_Chemfuel does not state <dampensGround>; RM_Fluid_IcyWater does not state <dampensGround>; RM_Fluid_Oil does not state <dampensGround>; RM_Fluid_Poison does not state <dampensGround>; RM_Fluid_Propane does not state <dampensGround>; RM_Fluid_ReactionLiquor does not state <dampensGround>; RM_Fluid_SlimeGreen does not state <dampensGround>; RM_Fluid_SlimeRed does not state <dampensGround>; RM_Fluid_SlimeWhite does not state <dampensGround>; RM_Fluid_SlimeYellow does not state <dampensGround>; RM_Fluid_Tar does not state <dampensGround>; RM_Fluid_Water does not state <dampensGround>
+  FAIL  one_decider_reads_the_field FluidDef has no `public bool? dampensGround;` (an unstated liquid must be told apart from false); ConfigErrors does not refuse a FluidDef with dampensGround unstated; Source/RM_GroundSoak.cs is missing (the one decider)
+  FAIL  pit_band_and_sheet_ask_it Regenerate does not ask RM_GroundSoak.Dampens for the pit's liquid
+  FAIL  inspect_lines_and_switch RM_GroundSoak does not carry the two lines "Dampens the ground" / "Does not soak into the ground"; RM_GroundSoak has no `public static string Line(FluidDef f)`; the pit readout (RM_MouseoverDepth.LineAt) carries no damp line; the wet-square readout (RM_MapComponent_Sheet.ReadoutAt) carries no damp line; a fuel film's readout still says "Damp ground" (ReadoutAt does not pass the decider to RM_FilmMath.Inspect); the tank's inspect text carries no damp line; no Mod Setting waterBasedDampOnlyEnabled defaulting to true; waterBasedDampOnlyEnabled is not saved with default true; waterBasedDampOnlyEnabled has no labelled checkbox in Mod Settings; waterBasedDampOnlyEnabled is not in the "How cuts and liquids look" section's search keys
+planted regressions (each must FAIL its case)
+  ok    planted: chemfuel marked water-based 
+  ok    planted: a slime marked dry 
+  ok    planted: astrofuel unstated 
+  ok    planted: a second decider reads the field 
+  ok    planted: the clear sheet draws the band for every liquid 
+  ok    planted: the sheet keeps the water-only rule 
+  ok    planted: the tank has no line 
+FAIL: 4 of the cases above (defs_state_water_based, one_decider_reads_the_field, pit_band_and_sheet_ask_it, inspect_lines_and_switch)

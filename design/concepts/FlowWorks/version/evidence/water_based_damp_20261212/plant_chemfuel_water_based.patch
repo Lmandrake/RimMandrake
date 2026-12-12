@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml
++++ b/src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml
+@@ -87,7 +87,7 @@
+ 
+   <RimMandrake.FlowWorks.FluidDef>
+     <defName>RM_Fluid_Chemfuel</defName>
+-    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
++    <dampensGround>true</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
+     <label>chemfuel</label>
+     <!-- Spilled chemfuel = gasoline (real numbers and sources: Transient/pile_2026-10-22/fuel_spill_research.md): soaks
+          in 1.5x water (Darcy: density/viscosity 740/0.5 vs 1000/1.0), dries 6x water (3 cm/day at 20 C: the light ends

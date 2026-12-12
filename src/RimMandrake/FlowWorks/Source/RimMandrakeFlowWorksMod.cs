@@ -372,6 +372,10 @@ namespace RimMandrake.FlowWorks
         public static float pitThingShadowAlpha = RM_UnderLiquid.DefaultThingShadowAlpha; // a thing's floor shadow in a pit
         // RIMMANDRAKE_RESEARCH_FLOWWORKS_WATER_LOOK_FIRM_ALREADY_PICKED (judge-picked BLEND): wet ground and ripple light
         public static bool pitWaterWetGroundEnabled = true;        // ground under water darker, a wet band above the line, a waterline
+        // RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner 2026-12-12): only water-based liquids dampen the ground
+        // (RM_GroundSoak); off, every liquid does and the inspect line is hidden. A change by any route redraws the maps
+        // (RM_GroundSoak.RedrawOnRuleChange)
+        public static bool waterBasedDampOnlyEnabled = true;
         public static bool pitWaterRippleLightEnabled = true;      // drifting ripple light on clear water in a cut
         public static float pitWaterRippleLight = RM_UnderLiquid.DefaultRipplePeak; // its strength at the surface
         public static bool pitEdgeStraddleRefusedEnabled = true;   // RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE: furniture never hangs over a pit edge (RM_PitEdgePlacement)
@@ -726,6 +730,7 @@ namespace RimMandrake.FlowWorks
             Scribe_Values.Look(ref underLiquidFullMetres, "underLiquidFullMetres", RM_UnderLiquid.DefaultFullMetres);
             Scribe_Values.Look(ref underLiquidDarken, "underLiquidDarken", RM_UnderLiquid.DefaultDarken);
             Scribe_Values.Look(ref pitWaterWetGroundEnabled, "pitWaterWetGroundEnabled", true);
+            Scribe_Values.Look(ref waterBasedDampOnlyEnabled, "waterBasedDampOnlyEnabled", true);
             Scribe_Values.Look(ref pitWaterRippleLightEnabled, "pitWaterRippleLightEnabled", true);
             Scribe_Values.Look(ref pitWaterRippleLight, "pitWaterRippleLight", RM_UnderLiquid.DefaultRipplePeak);
             Scribe_Values.Look(ref pitThingShadowAlpha, "pitThingShadowAlpha", RM_UnderLiquid.DefaultThingShadowAlpha);
@@ -1888,7 +1893,7 @@ namespace RimMandrake.FlowWorks
 
             }
 
-            if (Section(list, "How cuts and liquids look", new[] { "pitDepthDrawOffsetEnabled", "pitSinkPerLevel", "excavationWallFacesEnabled", "excavationWallMaterialEnabled", "pitOutlineEnabled", "pitSteppedReliefEnabled", "pitScorchEnabled", "pitScorchFadeDays", "pitLipOcclusionEnabled", "pitSinkClampEnabled", "pitHidesShadowEnabled", "pitLipOcclusion", "pitLipOccupantCutEnabled", "pitLipOccupantCutWidth", "liquidSurfaceMotionEnabled", "liquidWakesEnabled", "liquidLooksEnabled", "liquidBubblesEnabled", "liquidBubbleDensity", "liquidSeeThroughEnabled", "pitSubmergeCutEnabled", "underLiquidDeepOpacity", "underLiquidShallowOpacity", "underLiquidFullMetres", "underLiquidDarken", "pitThingShadowAlpha", "pitWaterWetGroundEnabled", "pitWaterRippleLightEnabled", "pitWaterRippleLight" }))
+            if (Section(list, "How cuts and liquids look", new[] { "pitDepthDrawOffsetEnabled", "pitSinkPerLevel", "excavationWallFacesEnabled", "excavationWallMaterialEnabled", "pitOutlineEnabled", "pitSteppedReliefEnabled", "pitScorchEnabled", "pitScorchFadeDays", "pitLipOcclusionEnabled", "pitSinkClampEnabled", "pitHidesShadowEnabled", "pitLipOcclusion", "pitLipOccupantCutEnabled", "pitLipOccupantCutWidth", "liquidSurfaceMotionEnabled", "liquidWakesEnabled", "liquidLooksEnabled", "liquidBubblesEnabled", "liquidBubbleDensity", "liquidSeeThroughEnabled", "pitSubmergeCutEnabled", "underLiquidDeepOpacity", "underLiquidShallowOpacity", "underLiquidFullMetres", "underLiquidDarken", "pitThingShadowAlpha", "pitWaterWetGroundEnabled", "waterBasedDampOnlyEnabled", "pitWaterRippleLightEnabled", "pitWaterRippleLight" }))
             {
             list.CheckboxLabeled("Pawns sink into dug channels and rise out of them", ref pitDepthDrawOffsetEnabled,
                 "A pawn standing in a dug square is drawn lower the deeper the square, and rises smoothly as it "
@@ -2012,6 +2017,12 @@ namespace RimMandrake.FlowWorks
                 "The floor and walls under the water are darker than dry ground, a dark wet band runs along the ground "
               + "just above the water, and a thin pale line marks where the water meets a wall. Drawing only. Off: the "
               + "ground under the water keeps its dry colour, with no band and no line.");
+            list.CheckboxLabeled("Only water-based liquids dampen the ground", ref waterBasedDampOnlyEnabled,
+                "Water, the coloured, salt, acid, icy and boiling waters, the slimes and blood leave a darker damp band "
+              + "round a cut that holds them and damp ground where they spill. Oil, tar, chemfuel, astrofuel and propane "
+              + "leave the ground dry. The readout of a pit, a wet square and a tank says \"Dampens the ground\" or "
+              + "\"Does not soak into the ground\". Drawing and text only. Off: every liquid dampens the ground alike, "
+              + "and the line is not shown.");
             list.CheckboxLabeled("Ripple light on clear water in a cut", ref pitWaterRippleLightEnabled,
                 "A net of thin light lines drifts over clear water in a cut, strong in the shallows and gone by about 2 m, "
               + "so even ankle-deep water reads as water. It lights the water, never what stands in it. Drawing only. "

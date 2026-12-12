@@ -227,10 +227,14 @@ namespace RimMandrake.FlowWorks
 		}
 
 		/// <summary>The inspect line: wetness, its source and the plant draw.</summary>
-		public static string Inspect(CellRead r, string fluidLabel, float pulsesPerDay)
+		public static string Inspect(CellRead r, string fluidLabel, float pulsesPerDay) => Inspect(r, fluidLabel, pulsesPerDay, true);
+
+		/// <summary>The same; <paramref name="dampens"/> false (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: oil, a fuel)
+		/// names the thinnest look a film, never damp ground.</summary>
+		public static string Inspect(CellRead r, string fluidLabel, float pulsesPerDay, bool dampens)
 		{
 			if (r.Look == Look.Dry) return null;
-			string wet = r.Look == Look.Damp ? "Damp ground" : r.Look == Look.Wet ? "Wet ground"
+			string wet = r.Look == Look.Damp ? (dampens ? "Damp ground" : "Thin film") : r.Look == Look.Wet ? "Wet ground"
 				: r.Look == Look.Standing ? "Standing " + fluidLabel : "Frozen " + fluidLabel;
 			string src = r.Cause == Cause.Canal ? "from a canal" : r.Cause == Cause.Rain ? "from rain" : "spilled";
 			string line = wet + ": " + (r.Dl / (float)DlPerCm).ToString("0.0#") + " cm " + fluidLabel + " " + src;

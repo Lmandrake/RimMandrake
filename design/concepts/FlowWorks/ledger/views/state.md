@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905362,"DISPATCH":130055,"HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT":3224,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"HOLDER.run-1796630038":11260,"HOLDER.run-1796662380":951,"HOLDER.run-1796871856":8013,"HOLDER.run-1796932248":3110,"HOLDER.run-1796960054":2253,"HOLDER.run-1796968033":2501,"HOLDER.run-1796977593":1504,"HOLDER.run-1797015734":4388,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"JUDGE.judge-1796584913":49662,"JUDGE.judge-1796608921":3079,"STEWARD":2597} body_sha256=61731d597ac0634cd04a28a53093411b4c58ff4af2c257234d3365b70d4e767c -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":905894,"DISPATCH":130055,"HOLDER.RIMMANDRAKE_FIX_FLOWWORKS_THREE_PROBLEMS_BLIND_CYCLE_TWO_LEFT":3224,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":36314,"HOLDER.run-1795915597":1023,"HOLDER.run-1795916658":11214,"HOLDER.run-1795954221":3372,"HOLDER.run-1796630038":11260,"HOLDER.run-1796662380":951,"HOLDER.run-1796871856":8013,"HOLDER.run-1796932248":3110,"HOLDER.run-1796960054":2253,"HOLDER.run-1796968033":2501,"HOLDER.run-1796977593":1504,"HOLDER.run-1797015734":4388,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"JUDGE.judge-1796584913":49662,"JUDGE.judge-1796608921":3079,"STEWARD":2597} body_sha256=ba0044e1348b85aaf20b7751bb99748064f3fb1a46ec14dea1fb39bca503fed9 -->
 # FlowWorks — mod ledger packet
-version 0.2.0 · stage his_walk · 2309 events in 66 shards · reducer 1
+version 0.2.0 · stage his_walk · 2310 events in 66 shards · reducer 1
 holder lease run-1797015734, token 86, last active 2026-12-11T22:21:21Z
 holder session c9ff6b7c-41d8-43c3-b279-7c712d8d5712, context 453204 of ceiling 400000 — ROTATE DUE
 
@@ -384,7 +384,7 @@ holder session c9ff6b7c-41d8-43c3-b279-7c712d8d5712, context 453204 of ceiling 4
 
 ## Open questions (0)
 
-## Bars (80)
+## Bars (81)
 - bar:bigger_pump_serves_more [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
 - bar:buried_pipe_shows_and_exposes [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
 - bar:canal_film_crops_drink [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
@@ -462,6 +462,7 @@ holder session c9ff6b7c-41d8-43c3-b279-7c712d8d5712, context 453204 of ceiling 4
 - bar:toss_flame_from_rim [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:trench_gives_cover [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:walk_moat_season [locked] verdict none: walk bar from tree.json, proves at stage 6
+- bar:water_based_liquids_dampen_ground [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 5 of 2…
 - bar:water_reaches_shut_sluice_face [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
 - bar:ways_in_and_out [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:works_on_approved_footprints [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 4 of 2…
@@ -478,6 +479,6 @@ spend recorded: USD 78.94, 45401435 tokens
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
 - notes: 11, never printed here (`modledger.py find --mod FlowWorks <words>`)
-- the full history: 2309 events (views/history.md; never read whole)
+- the full history: 2310 events (views/history.md; never read whole)
 
-cursor: t=2026-12-11T23:44:30Z.1797032670582928586 (modledger.py since --mod FlowWorks t=2026-12-11T23:44:30Z.1797032670582928586 prints what changed after this packet)
+cursor: t=2026-12-12T19:41:20Z.1797104480849299789 (modledger.py since --mod FlowWorks t=2026-12-12T19:41:20Z.1797104480849299789 prints what changed after this packet)

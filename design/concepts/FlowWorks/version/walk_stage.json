@@ -643,6 +643,21 @@
       ],
       "look": "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the Scrapper, Industrial, Modern and Futuristic looks, on a pale floor. Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor.",
       "test_now": "NEW in 0.2.0: a drawbridge now stands on the shore floor with no bare footing, pad, gate leaves or loose planks; steel takes its chosen look."
+    },
+    {
+      "number": 98,
+      "name": "Which liquids dampen the ground",
+      "rect": [
+        150,
+        40,
+        13,
+        5
+      ],
+      "bars": [
+        "water_based_liquids_dampen_ground"
+      ],
+      "look": "Three 1 m holes, each full, west to east: water, green slime, chemfuel; a colonist south of them. Look at the ground round each hole, then put the mouse over each hole and read the line at the bottom left.",
+      "test_now": "NEW in 0.2.0 (your word at station 25): only water-based liquids dampen the ground. A darker damp band lies round the water and the slime, none round the chemfuel; the line under the mouse says \"Dampens the ground\" or \"Does not soak into the ground\"."
     }
   ]
 }

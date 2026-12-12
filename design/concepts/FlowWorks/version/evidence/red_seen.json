@@ -805,6 +805,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_WATER_BASED_DAMP_OFFLINE": {
+  "at": "2026-12-12T19:42:06Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
+  "last": "FAIL: 1 of the cases above (defs_state_water_based)",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml\n+++ b/src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml\n@@ -87,7 +87,7 @@\n \n   <RimMandrake.FlowWorks.FluidDef>\n     <defName>RM_Fluid_Chemfuel</defName>\n-    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->\n+    <dampensGround>true</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->\n     <label>chemfuel</label>\n     <!-- Spilled chemfuel = gasoline (real numbers and sources: Transient/pile_2026-10-22/fuel_spill_research.md): soaks\n          in 1.5x water (Darcy: density/viscosity 740/0.5 vs 1000/1.0), dries 6x water (3 cm/day at 20 C: the light ends\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml"
+  ],
+  "patch_sha": "baf2def169b4807a",
+  "rc": 1,
+  "test_blob": "a215012e667f756dbe03ef6fa8fe8c9081525d10"
+ },
  "T_WORKS_FOOTPRINT_OFFLINE": {
   "at": "2026-12-06T21:24:02Z",
   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only WorksFootprint*",

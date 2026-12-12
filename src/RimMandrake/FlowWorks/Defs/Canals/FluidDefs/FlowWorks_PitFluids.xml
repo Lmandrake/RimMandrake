@@ -8,6 +8,7 @@
        Patches/LiquidTypes/RM_FluidSurfaceLooks.xml). -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Oil</defName>
+    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <coats>true</coats>
     <!-- RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLING_HOT_TUB: bathes over a sunk geyser (owner by card 2026-11-12) -->
@@ -34,6 +35,7 @@
 
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Poison</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>poison</label>
     <!-- Toxin keyed to fill: 2.4 ToxicBuildup/day standing in a brimming cell (a pawn reaches
          "extreme" in well under a day; PROVISIONAL). Does not burn. -->
@@ -60,6 +62,7 @@
        Settings ("Liquids that can fill a cut"). -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Blood</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <coats>true</coats>
     <!-- RIMMANDRAKE_SINK_GEYSER_INTO_PIT_BUBBLING_HOT_TUB: bathes over a sunk geyser (owner by card 2026-11-12) -->
@@ -84,6 +87,7 @@
 
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Chemfuel</defName>
+    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>chemfuel</label>
     <!-- Spilled chemfuel = gasoline (real numbers and sources: Transient/pile_2026-10-22/fuel_spill_research.md): soaks
          in 1.5x water (Darcy: density/viscosity 740/0.5 vs 1000/1.0), dries 6x water (3 cm/day at 20 C: the light ends
@@ -108,6 +112,7 @@
 
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Astrofuel</defName>
+    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>astrofuel</label>
     <!-- Spilled astrofuel = jet fuel, Jet A / JP-8 (fuel_spill_research.md): soaks in 0.7x water (800/1.2 vs 1000/1.0),
          dries at half water's rate (kerosene-range, low vapour pressure: a puddle lingers about a week), and when the
@@ -138,6 +143,7 @@
        copied from chemfuel. -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_Propane</defName>
+    <dampensGround>false</dampensGround>   <!-- not water-based: leaves the ground dry (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>liquid propane</label>
     <!-- CANAL_OVERFLOW (all liquids, owner 2026-10-22): spilled propane boils off (fuel_spill_research.md). It boils at
          -42 C on heat from the ground, so the air and a roof do not set the rate: 2 cm per game hour above -42 C (a 2 cm
@@ -165,6 +171,7 @@
   <!-- BOILING_ICY_CANAL_FLUIDS_1: hot/cold feed RM_LiquidHeat (FluidDef.hot/cold). ticksPerTile PROVISIONAL (water-thin, 60). -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_BoilingWater</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>boiling water</label>
     <hot>true</hot>
     <floodTerrain>RM_Fill_BoilingWater_Trace</floodTerrain>
@@ -181,6 +188,7 @@
 
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_IcyWater</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <!-- bar inv_liquid_coating (RM_LiquidCoating) -->
     <washesCoat>true</washesCoat>
     <label>icy water</label>
@@ -200,6 +208,7 @@
   <!-- VEXXITH_USES_1: acid that really flows; Building_RM_FlowDoor burns where it touches. -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_AcidWater</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>acid water</label>
     <floodTerrain>RM_Fill_AcidWater_Trace</floodTerrain>
     <fillTerrainHalf>RM_Fill_AcidWater_Half</fillTerrainHalf>
@@ -216,6 +225,7 @@
   <!-- VEXXITH_USES_1: acid that really flows; Building_RM_FlowDoor burns where it touches. -->
   <RimMandrake.FlowWorks.FluidDef>
     <defName>RM_Fluid_ReactionLiquor</defName>
+    <dampensGround>true</dampensGround>   <!-- water-based: dampens the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND) -->
     <label>reaction liquor</label>
     <floodTerrain>RM_Fill_ReactionLiquor_Trace</floodTerrain>
     <fillTerrainHalf>RM_Fill_ReactionLiquor_Half</fillTerrainHalf>

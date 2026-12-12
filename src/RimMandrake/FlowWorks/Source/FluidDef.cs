@@ -113,6 +113,14 @@ namespace RimMandrake.FlowWorks
 		/// <summary>The same bar: wading into this liquid washes RM_LiquidCoat off. Shipped: water and icy water.</summary>
 		public bool washesCoat;
 
+		/// <summary>RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner, FlowWorks 0.2.0 walk 2026-12-12, station 25: "We
+		/// should indicate which of the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should
+		/// not. Only water-based things."): true for a water-based liquid (water, the waters, the slimes, blood), which leaves the
+		/// darker damp band round a pit that holds it and damp ground where it spills; false for oil, tar and the fuels, which
+		/// leave the ground dry. Every FluidDef states it: unstated (null) is a config error naming the def, never a silent
+		/// default. Read only through RM_GroundSoak.Dampens (the one decider).</summary>
+		public bool? dampensGround;
+
 		/// <summary>LIQUID_HEAT_PUSH_1: this fluid warms (hot) or chills (cold) the room it stands in through vanilla heat
 		/// (RM_LiquidHeat). A FluidDef with neither flag still heats when its LiquidDef (the one naming it as canalFluid)
 		/// is hot or cold. Shipped: RM_Fluid_BoilingWater sets hot, RM_Fluid_IcyWater sets cold (FlowWorks_PitFluids.xml).</summary>
@@ -249,6 +257,12 @@ namespace RimMandrake.FlowWorks
 			foreach (string error in base.ConfigErrors())
 			{
 				yield return error;
+			}
+			if (dampensGround == null)
+			{
+				yield return "dampensGround is not stated: say <dampensGround>true</dampensGround> for a water-based liquid (water, "
+					+ "a slime: it darkens the ground round its pit and where it spills) or false (oil, tar, a fuel: the ground stays "
+					+ "dry). RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND.";
 			}
 			if (floodTerrain == null)
 			{

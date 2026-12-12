@@ -57,6 +57,25 @@ namespace RimMandrake.FlowWorks
 		/// (RM_SubmergeDraw). Drawing state, not saved: a load re-prints every section.</summary>
 		internal readonly Dictionary<int, int> submergeDrawn = new Dictionary<int, int>();
 
+		/// <summary>RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: what the walls layer drew round each dug square the last
+		/// time it meshed it: 0 dry (or never meshed), 1 the damp band round its liquid, 2 a liquid with no damp band. Not saved
+		/// (a load re-meshes); null until a square with liquid is meshed. The live scene reads it by path
+		/// (comp&lt;RM_MapComponent_Excavation&gt;.dampDrawn[x,z]), so the band is read by state, not by a picture.</summary>
+		public byte[] dampDrawn;
+
+		internal void NoteDamp(int index, byte what)
+		{
+			if (dampDrawn == null)
+			{
+				if (what == 0)
+				{
+					return;
+				}
+				dampDrawn = new byte[map.cellIndices.NumGridCells];
+			}
+			dampDrawn[index] = what;
+		}
+
 
 
 		/// <summary>Which liquid this map's excavations carry. One per map this
@@ -2832,6 +2851,8 @@ namespace RimMandrake.FlowWorks
 			RM_PitSunDraw.Update(map, this);
 			// V2_PIT_ROWS_DIAGNOSE_NOBODY_STAYS_IN: with the clock stopped the tick-throttled pocket rebuild never runs.
 			RM_PocketGrid.UpdatePaused(map, this);
+			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: the damp look follows its switch by any route
+			RM_GroundSoak.RedrawOnRuleChange();
 		}
 
 		public override void MapComponentTick()

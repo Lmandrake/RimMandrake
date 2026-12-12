@@ -6840,6 +6840,96 @@
     "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py",
     "margins": []
    }
+  },
+  "T_WATER_BASED_DAMP_OFFLINE": {
+   "id": "T_WATER_BASED_DAMP_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
+   "observes": "every FluidDef states <dampensGround> (water, the waters, blood and the four slimes true; oil, tar, chemfuel, astrofuel and propane false); FluidDef.dampensGround is bool? and ConfigErrors names a def that leaves it unstated; RM_GroundSoak.Decide on its whole truth table (no liquid never; rule on: only a stated true; rule off: all); only RM_GroundSoak reads the field; the pit's damp band (clear sheet and opaque liquid alike) and the spilled sheet's damp paint ask RM_GroundSoak.Dampens and nothing else picks the damp look; the walls layer traces its answer (NoteDamp); the pit readout, the wet-square readout and the tank inspect carry RM_GroundSoak.Line; a fuel film reads 'Thin film', not 'Damp ground'; the switch waterBasedDampOnlyEnabled (default on, saved, labelled, searchable) and its redraw by any route. Red on the code before this item: 4 of 4 cases FAIL; 8 planted regressions each FAIL",
+   "reads": [
+    "src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_Fluids.xml",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml",
+    "src/RimMandrake/FlowWorks/Source/FluidDef.cs::FluidDef,dampensGround",
+    "src/RimMandrake/FlowWorks/Source/FluidDef.cs::FluidDef,ConfigErrors",
+    "src/RimMandrake/FlowWorks/Source/RM_GroundSoak.cs::~",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,Regenerate",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,WaterSurface",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,OpaqueWetEdges",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,DryFaces",
+    "src/RimMandrake/FlowWorks/Source/Sheet/SectionLayer_RMSheetWater.cs::SectionLayer_RMSheetWater,Regenerate",
+    "src/RimMandrake/FlowWorks/Source/RM_MouseoverDepth.cs::RM_Patch_MouseoverDepth,LineAt",
+    "src/RimMandrake/FlowWorks/Source/Sheet/RM_MapComponent_Sheet.cs::RM_MapComponent_Sheet,ReadoutAt",
+    "src/RimMandrake/FlowWorks/Source/LiquidTypes/Building_LiquidTank.cs::Building_LiquidTank,GetInspectString",
+    "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs::RM_MapComponent_Excavation,MapComponentUpdate",
+    "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs::RimMandrakeFlowWorksSettings,waterBasedDampOnlyEnabled",
+    "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs::RimMandrakeFlowWorksSettings,ExposeData",
+    "src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs::RimMandrakeFlowWorksSettings,DoWindowContents"
+   ],
+   "new": true,
+   "fast_add": "RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
+   "built_in_stage": "3",
+   "for_bar": "water_based_liquids_dampen_ground",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 0.19,
+    "last": "4 cases and 8 planted regressions, PASS (2026-12-12)"
+   }
+  },
+  "sc_water_based_damp": {
+   "id": "sc_water_based_damp",
+   "kind": "live_minimal",
+   "stage": "6",
+   "map_kinds": [
+    "settlement",
+    "colony"
+   ],
+   "map_kinds_why": "the scene loads its fixture save, a debug quicktest colony (250 x 250) with its starting colonists",
+   "file": "src/RimMandrake/FlowWorks/northstar/scene_water_based_damp.py",
+   "entry": "main",
+   "entry_exists": true,
+   "new": true,
+   "fast_add": "RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "observes": "on the fixture FLOWWORKS_WATER_BASED_DAMP_FIXTURE (walk station 98 staged by walk_map.row_damp: three full 1 m holes, water, green slime, chemfuel): the walls layer's trace dampDrawn[x,z] on each hole's centre reads 1 (damp band) for water and slime and 2 (liquid, no band) for chemfuel on every tick of 120; the defs' dampensGround and the switch read true, true, false, on (the readout line). Planted: --plant switch_off (the session overlay turns waterBasedDampOnlyEnabled off): the chemfuel trace reads 1, MOD FAILURE",
+   "claims": [
+    "a pit of water or of slime has damp, darker ground round it and a pit of chemfuel has dry ground round it"
+   ],
+   "reads": [
+    "src/RimMandrake/FlowWorks/northstar/scene_water_based_damp.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_water_based_damp_stage.py",
+    "src/RimMandrake/FlowWorks/northstar/walk_map.py",
+    "src/RimMandrake/FlowWorks/Source/RM_GroundSoak.cs::~",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,Regenerate",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,OpaqueWetEdges",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs::SectionLayer_RMExcavationWalls,WetEdges",
+    "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs::RM_MapComponent_Excavation,dampDrawn",
+    "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs::RM_MapComponent_Excavation,NoteDamp",
+    "src/RimMandrake/FlowWorks/Source/RM_MapComponent_Excavation.cs::RM_MapComponent_Excavation,MapComponentUpdate",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_Fluids.xml",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml"
+   ],
+   "why_game": "the damp band is drawn by the walls section layer of a meshed map; only a loaded map meshes it",
+   "cheaper_why": "the offline row T_WATER_BASED_DAMP_OFFLINE decides the rule, the defs and the wiring as text; only a meshed map shows that the walls layer really draws the band round the water and the slime and none round the chemfuel, and that the switch redraws it at once. The scene is the cheapest live form: one fixture load, state reads of the layer's own trace, 120 ticks, one picture for the judge",
+   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_water_based_damp.py  (ArchSmall or any free game, tier flowworks_list, after scene_water_based_damp_stage.py and a restart; planted: --plant switch_off)",
+   "built_in_stage": "3",
+   "for_bar": "water_based_liquids_dampen_ground",
+   "owed_under": "RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "contract": {
+    "kind": "A",
+    "claim": "a pit of water or of slime has damp, darker ground round it and a pit of chemfuel has dry ground round it",
+    "entry_point": "the fixture save FLOWWORKS_WATER_BASED_DAMP_FIXTURE (scene_water_based_damp_stage.py), loaded and meshed; the walls layer's own trace RM_MapComponent_Excavation.dampDrawn read by path",
+    "valid_opportunity": "all three hole centres are meshed holding their liquid (each trace reads 1 or 2); else COULD NOT LOOK",
+    "success": "after 120 ticks: water 1, green slime 1, chemfuel 2; the three defs read dampensGround true, true, false and the switch on",
+    "forbidden_effects": "the chemfuel trace reads 1 on any tick, or the water or slime trace reads 2",
+    "end": "120 ticks (limit 600)"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "UNRUN 2026-12-12: every game was held by another run when this item's run looked (game_lock.py query all: ArchBig BENCH WreckedMachines range rehearsal, ArchSmall CODEX_FLOWWORKS_CARD looks capture, Steve1 BENCH DirectSun visit 2, Steve2 BENCH Ignition ash look); recorded with maturation.py unrun"
+   }
   }
  },
  "bars": [
@@ -8957,6 +9047,27 @@
    "covered_by_leaves": [],
    "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
    "order": "last"
+  },
+  {
+   "id": "water_based_liquids_dampen_ground",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_WATER_BASED_DAMP_OFFLINE",
+    "sc_water_based_damp"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1797102964798538655"
+   ],
+   "offline_decides": [
+    "T_WATER_BASED_DAMP_OFFLINE"
+   ],
+   "offline_green_today": true,
+   "new_in": "0.2.0",
+   "fast_add": "RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND",
+   "covered_by_leaves": []
   }
  ],
  "unlisted_suites": {

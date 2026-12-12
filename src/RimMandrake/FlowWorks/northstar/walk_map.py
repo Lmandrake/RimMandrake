@@ -534,6 +534,30 @@ def row_liquids(s, o):
               short="six liquids side by side", shows="liquids_apart", do="Name each liquid by its look before you read the sign.")
 
 
+DAMP_FLUIDS = (("water", WATER), ("green slime", SLIME), ("chemfuel", "RM_Fluid_Chemfuel"))
+
+
+def row_damp(s, o):
+    """RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND (owner, walk 2026-12-12, station 25: "We should indicate which of
+    the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should not. Only water-based
+    things."): three 1 m holes side by side, each full (brim: the damp band lies on the bank), water, green slime and
+    chemfuel, and a colonist south of them. No step changes a Mod Setting."""
+    ox, oz = o
+    s.say("ROW damp: water, green slime and chemfuel, 1 m each, full; a colonist beside them")
+    for k, (name, fluid) in enumerate(DAMP_FLUIDS):
+        pit = (ox + k * 5, oz + 2)
+        s.pit(pit, 3, 2)
+        for i in range(3):
+            for j in range(3):
+                s.fluid((pit[0] + i, pit[1] + j), 1.0, fluid)
+    s.pawn((ox + 6, oz), "beside the three holes")
+    names = ", ".join(n for n, _ in DAMP_FLUIDS)
+    s.station("damp", (ox, oz, 5 * len(DAMP_FLUIDS) - 2, 5), "Three 1 m holes, each full of one liquid, west to east: %s; a "
+              "colonist south of them." % names, short="which liquids dampen the ground", shows="water_based_damp",
+              do="Look at the ground round each hole. Then put the mouse over each hole and read the line at the bottom left: "
+                 "water and slime dampen the ground, chemfuel does not.")
+
+
 def row_pond(s, o):
     """A dug pond (6x6, 1 m of water), a shut sluice, a dry 1 m canal and a dry 2 m pit at its end."""
     ox, oz = o
@@ -953,6 +977,8 @@ ROWS = [
     ("fountains", (175, 100), row_fountains),
     ("works", (200, 100), row_works),
     ("drawbridges", (215, 140), row_drawbridges),
+    # RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND, added last so that no station number moves
+    ("damp", (150, 40), row_damp),
 ]
 
 
@@ -981,7 +1007,7 @@ def group_of(row):
             "bridges_ns": "bridges", "bridge_walk": "bridges", "sprinklers": "pipes", "hose": "pipes", "fire": "fire",
             "ladder_weight": "pits", "fill": "holes", "tanks": "machines", "network": "machines", "pour": "machines",
             "bodies": "machines", "pipe_pit": "machines", "fountains": "machines", "works": "machines",
-            "drawbridges": "machines"}[row]
+            "drawbridges": "machines", "damp": "water"}[row]
 
 
 def plan(rows=None):

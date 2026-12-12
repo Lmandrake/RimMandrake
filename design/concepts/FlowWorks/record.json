@@ -1353,6 +1353,29 @@
    "proof_note": "offline: T_RAID_CHOICES_OFFLINE (Stage 3 builds it, red first); live: sc_raid_finds_its_way (Stage 6)",
    "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
    "order": "last"
+  },
+  {
+   "id": "water_based_liquids_dampen_ground",
+   "what": "A player sees damp, darker ground round a pit of water or of slime and dry ground round a pit of oil or fuel, and each one's inspect text says whether that liquid dampens the ground.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/FlowWorks/Source/RM_GroundSoak.cs",
+    "src/RimMandrake/FlowWorks/Source/FluidDef.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs",
+    "src/RimMandrake/FlowWorks/Source/Sheet/SectionLayer_RMSheetWater.cs",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_Fluids.xml",
+    "src/RimMandrake/FlowWorks/Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml",
+    "src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py"
+   ],
+   "proof": "live",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1797102964798538655",
+   "source": [
+    "OWNER:1797102964798538655"
+   ],
+   "speaker": "owner 2026-12-12",
+   "quote": "Ooh! I see damp ground around station 25 pit. Nice! We should indicate which of the fluids dampens ground. The slimes should also do so, but oil, chemfuel, astrofuel should not. Only water-based things.",
+   "note": "fast add RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND, his walk of 0.2.0, station 25; walk station 98"
   }
  ],
  "contradictions": [

@@ -1,0 +1,19 @@
+water-based liquids dampen the ground (RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND)
+  ok    defs_state_water_based 
+  ok    one_decider_reads_the_field 
+  ok    pit_band_and_sheet_ask_it 
+  ok    inspect_lines_and_switch 
+planted regressions (each must FAIL its case)
+  ok    planted: chemfuel marked water-based 
+  ok    planted: a slime marked dry 
+  ok    planted: astrofuel unstated 
+  ok    planted: the decider ignores the field 
+  ok    planted: a second decider reads the field 
+  ok    planted: the clear sheet draws the band for every liquid 
+  ok    planted: the sheet keeps the water-only rule 
+  ok    planted: the tank has no line 
+PASS: all cases and every planted regression caught
+
+real	0m0.193s
+user	0m0.080s
+sys	0m0.063s
