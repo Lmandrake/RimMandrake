@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 
 FAILS = []
+CHECKS = 0
 RULING = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"
 CARD_ITEM = "RIMMANDRAKE_PROBE_OWNER_WORDS_CARD_FIXTURE"
 DESC = "Rebuild the pits as superdeep cells, and it needs a live visit before the close."
@@ -39,6 +40,8 @@ CARD = {"answered": "2026-11-20T09:40:00Z", "questions": [{
 
 
 def check(name, ok, detail=""):
+    global CHECKS
+    CHECKS += 1
     print(("PASS " if ok else "FAIL ") + name + (": " + str(detail)[-300:] if detail and not ok else ""))
     if not ok:
         FAILS.append(name)
@@ -109,7 +112,8 @@ def t_close_conductor_act():
     def cli(*args, seat="BENCH", unit=None):
         env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                                  "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
-        env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat)
+        env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat,
+                   RIMFLOW_GIT_CWD=REPO, CLAUDE_PROJECT_DIR=REPO)
         if unit:
             env["RM_ROLE_UNIT"] = unit
         r = subprocess.run([sys.executable, CLI, *args], cwd=REPO, env=env, capture_output=True, text=True, timeout=120)
@@ -163,13 +167,36 @@ def t_close_conductor_act():
           "%d %s" % (rc, out))
 
 
+def t_close_uses_its_own_git_context():
+    """A tree-check process may inherit a different clone's older origin ref."""
+    from pathlib import Path
+    from unittest.mock import patch
+    sha = _code_sha()
+    if not sha:
+        check("close-context: a published code commit exists", False, "UNMEASURED")
+        return
+    objects = Path(_git("rev-parse", "--git-path", "objects"))
+    if not objects.is_absolute():
+        objects = Path(REPO) / objects
+    with tempfile.TemporaryDirectory(prefix="owner_words_foreign_git_") as tmp:
+        subprocess.run(["git", "init", "-q", tmp], check=True, timeout=60)
+        (Path(tmp) / ".git/objects/info/alternates").write_text(str(objects.resolve()) + "\n")
+        subprocess.run(["git", "update-ref", "refs/remotes/origin/main", sha + "~1"], cwd=tmp,
+                       check=True, timeout=60)
+        before = len(FAILS)
+        with patch.dict(os.environ, CLAUDE_PROJECT_DIR=tmp, RIMFLOW_GIT_CWD=tmp):
+            t_close_conductor_act()
+        check("close-context: inherited foreign Git refs cannot refuse the fixture", len(FAILS) == before)
+
+
 def t_his_question_is_recorded():
     tmp = tempfile.mkdtemp(prefix="owner_words_said_")
     ledger, items = os.path.join(tmp, "events.jsonl"), os.path.join(tmp, "items")
     os.makedirs(os.path.join(items, "closed"))
     env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                              "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
-    env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT="BENCH", AGENT_SEAT="BENCH")
+    env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT="BENCH", AGENT_SEAT="BENCH",
+               RIMFLOW_GIT_CWD=REPO, CLAUDE_PROJECT_DIR=REPO)
     q = "Could you make a big excel spreadsheet of all the minerals in the game?"
     for iid, said in (("RIMMANDRAKE_PROBE_SAID_QUESTION_FIXTURE", q), ("RIMMANDRAKE_PROBE_SAID_ASSENT_FIXTURE", "yes")):
         r = subprocess.run([sys.executable, CLI, "file", iid, "--for", "BENCH", "--title", "fixture", "--owner-said", said],
@@ -195,13 +222,14 @@ def t_either_conductor_ruling():
 
 
 def main():
-    for t in (t_launch_adds_card_text, t_note_silent_if_covered, t_close_conductor_act, t_his_question_is_recorded,
+    for t in (t_launch_adds_card_text, t_note_silent_if_covered, t_close_conductor_act, t_close_uses_its_own_git_context, t_his_question_is_recorded,
               t_either_conductor_ruling):
         try:
             t()
         except Exception as e:  # noqa: BLE001
             check(t.__name__ + " raised", False, "%s: %s" % (type(e).__name__, e))
     print("selftest_owner_words_not_refused: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    print("owner close context worst=%d false refusals; limit=0; cases=%d" % (len(FAILS), CHECKS))
     return 1 if FAILS else 0
 
 
