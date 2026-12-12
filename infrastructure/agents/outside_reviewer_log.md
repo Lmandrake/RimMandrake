@@ -10505,3 +10505,12 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/selftest_waiting_starts.py` whole beside `design/specs/2026-12-10-who-starts-next/boundary.md` and `waiting_starts.py`. Verified the added `t_a_unit_that_is_gone_holds_no_freeze_record` covers `unit_gone()` across `ended()` and `maintain()` while keeping records on transient errors. Verified `selftest_waiting_starts.py` (`PASS: 28`), `boundary_check.py` (18 of 18), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `82e28f215d8` (`RESULT: 3 left of 2522 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-dispatch (1 file)   Fri Dec 11 23:23:33 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_dispatch.py` whole beside `design/specs/2026-11-23-list-dispatch/boundary.md` and `polish.md`. Verified `t_the_tick_reads_the_ledger_once` isolates `RM_LEDGER_STATE=off` cleanly and checks single-read, single-fold, and router child World handoff. Verified `selftest_list_dispatch.py` (`PASS (0 fail)`), `boundary_check.py` (`88 of 88`), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `8ff4e88c071` (`RESULT: 3 left of 2522 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
