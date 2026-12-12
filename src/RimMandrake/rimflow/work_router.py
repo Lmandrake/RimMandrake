@@ -2393,10 +2393,10 @@ def codex_idle(snapshot, shadow):
         return f"Codex idle at last tick · {CNL}: ready offers"
     if not snapshot["offers"]:
         why = "no ready ticket"
-    elif not any(o.get("codex_only") or o.get("test_proven") for o in snapshot["offers"]):
-        why = "no ready Codex ticket"
     elif any(row["provider"] == "Codex" for row in shadow):
         why = "ready Codex work in the shadow plan"
+    elif not any(o.get("codex_only") or o.get("test_proven") for o in snapshot["offers"]):
+        why = "no ready Codex ticket"
     else:
         why = "ready work waits for Codex room"
     if meter.get("stale"):

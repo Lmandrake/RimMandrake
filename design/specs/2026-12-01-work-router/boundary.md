@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **codex_idle_names_reserved_and_ordered_work.** The idle explanation acknowledges Codex work placed by provider orders and reservations. Empty and Claude-only queues keep their existing explanations.
+
 - **antigravity_fallback_reads_once_and_keeps_failure_cause.** Both quota pools share one fallback Augur read; a failed read keeps its cause and is not retried within the snapshot.
 
 - **collection_shares_one_codex_lane_reading.** Account and machine projection use the same Codex lane snapshot, including a failed read. Standalone machine projection reads the lane once when no snapshot was supplied.

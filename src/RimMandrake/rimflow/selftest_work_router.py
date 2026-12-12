@@ -1684,8 +1684,19 @@ def t_antigravity_fallback_reads_once_and_keeps_failure_cause():
         reader.assert_not_called()
 
 
+def t_codex_idle_names_reserved_and_ordered_work():
+    for offer in (dict(item="ART", art=True), dict(item="ORDER", provider_order="codex")):
+        s = snapshot(offers=[offer])
+        rows = R.plan(s)
+        check.assertEqual(rows[0]["provider"], "Codex")
+        check.assertIn("ready Codex work in the shadow plan", R.codex_idle(s, rows))
+    check.assertIn("no ready ticket", R.codex_idle(snapshot(), []))
+    check.assertIn("no ready Codex ticket", R.codex_idle(snapshot(offers=[dict(item="CLAUDE", provider_order="claude")]), []))
+
+
 def main():
     tests = (
+        t_codex_idle_names_reserved_and_ordered_work,
         t_antigravity_fallback_reads_once_and_keeps_failure_cause,
         t_collection_shares_one_codex_lane_reading,
         t_page_evaluates_its_plan_once,
