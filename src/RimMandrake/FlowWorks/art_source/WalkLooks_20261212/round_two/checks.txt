@@ -1,28 +1,28 @@
 COMMAND: python3 src/RimMandrake/FlowWorks/art_source/WalkLooks_20261212/selftest_round_two.py
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.037s
+Ran 4 tests in 0.032s
 
 OK
 EXIT: 0
 COMMAND: python3 src/RimMandrake/FlowWorks/art_source/WalkLooks_20261212/selftest_monitor_round_two.py
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 0.140s
+Ran 2 tests in 0.199s
 
 OK
 EXIT: 0
 COMMAND: python3 src/RimMandrake/FlowWorks/art_source/WalkLooks_20261212/selftest_walk_fountain_round_two.py
-.............
+..............
 ----------------------------------------------------------------------
-Ran 13 tests in 5.642s
+Ran 14 tests in 5.061s
 
 OK
 EXIT: 0
 COMMAND: python3 src/RimMandrake/FlowWorks/selftest_flowworks_walk_looks.py
 ....
 ----------------------------------------------------------------------
-Ran 4 tests in 1.177s
+Ran 4 tests in 0.891s
 
 OK
 EXIT: 0

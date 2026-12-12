@@ -53,4 +53,6 @@ The tiered bowl has three carved channels separated by two raised stone sections
 
 The final independent verdicts are `judge_monitor.md`, `judge_pit.md`, and `judge_water.md`; the whole delivered sheet is checked by `judge_sheet.md`. The source keeps the first monitor plate as history; only `pictures/` is the current offered set. No rejected drawing is an option on the sheet.
 
-Verification also found that the earlier tar-footprint selftest used a fully transparent art fixture and old board coordinates/orientation. The test now uses visible neutral art and measures the actual footprint marks independently of layout. No tar art or runtime code changed. The scoped checks are 13 fountain, 4 pit, 2 monitor, and 4 earlier walk-look checks.
+Verification also found that the earlier tar-footprint selftest used a fully transparent art fixture and old board coordinates/orientation. The test now uses visible neutral art and measures the actual footprint marks independently of layout. No tar art or runtime code changed. The final scoped checks are 14 fountain, 4 pit, 2 monitor, and 4 earlier walk-look checks (24 total).
+
+Fresh code reads completed for the landed units. The readers added checks for warning-screen blinking, uninterrupted pit crossing, complete splash bounds, and the presence of every tar proposal row. The readers changed tests; the reviewed picture bytes did not change.
