@@ -47,11 +47,6 @@ def _model():
     return RM.model(CALIBRATED_ROLE)
 
 
-def _effort_args():
-    import role_models as RM
-    return RM.effort_args(CALIBRATED_ROLE)
-
-
 def __getattr__(name):
     """`MODEL`: the calibrated role's model, read from the control store at each access; never a constant."""
     if name == "MODEL":
@@ -125,7 +120,9 @@ def run(runner=None, pins=None, out=print):
     """Judge every case. -> exit code (0: every case was put to a judge or reported did not run; the registry's
     judge_cases decides the status from the rows)."""
     import role_models as RM
-    runner = runner or JC.claude_runner(_model(), TIMEOUT_S, RM.effort(CALIBRATED_ROLE))
+    if runner is None:
+        role = RM.read(CALIBRATED_ROLE)
+        runner = JC.claude_runner(role["model"], TIMEOUT_S, role["effort"])
     rows, missed = [], []
     for c in CASES:
         why = image_problem(c["image"], pins)

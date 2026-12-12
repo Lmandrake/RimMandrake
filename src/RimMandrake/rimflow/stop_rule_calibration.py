@@ -141,7 +141,13 @@ def _ops_role():
 
 
 def brief_and_model(family):
-    """-> (the text that the brief's production run reads, the model that runs it). Fails by name; never guesses."""
+    """Return the production brief and model."""
+    text, model, _effort = _brief_model_effort(family)
+    return text, model
+
+
+def _brief_model_effort(family):
+    """Return the production brief, model, and explicit effort, if any."""
     if family == "operations_alarm_stop":
         import role_launch as R
         role = _ops_role()
@@ -150,18 +156,19 @@ def brief_and_model(family):
             raise ValueError("the alarm run's inline sections could not be read: %s" % (why or "none named"))
         import role_models as RM
         model = RM.model("operations-alarm")     # the alarm run's model, read from the control store
-        return text, model
+        return text, model, None
     if family == "findings_judge_stop":
         m = re.search(r'^MODEL="\$\{FINDINGS_JUDGE_MODEL:-([a-z0-9.-]+)\}"', _read("src/RimMandrake/Utils/findings_judge.sh"), re.M)
         if not m:
             raise ValueError("findings_judge.sh names no MODEL default")
-        return _read("src/RimMandrake/Utils/findings_judge_prompt.md"), os.environ.get("FINDINGS_JUDGE_MODEL") or m.group(1)
+        return _read("src/RimMandrake/Utils/findings_judge_prompt.md"), os.environ.get("FINDINGS_JUDGE_MODEL") or m.group(1), None
     if family == "rm_judge_stop":
         text = _read(".claude/agents/rm-judge.md")
-        m = re.search(r"^model:\s*(\S+)", text, re.M)
-        if not m:
+        frontmatter = re.match(r"\A---\n(.*?\n)---\n", text, re.S)
+        fields = dict(re.findall(r"^(model|effort):[ \t]*(\S+)", frontmatter[1], re.M)) if frontmatter else {}
+        if "model" not in fields:
             raise ValueError("rm-judge.md names no model in its frontmatter")
-        return re.sub(r"(?s)\A---\n.*?\n---\n", "", text), m.group(1)
+        return text[frontmatter.end():], fields["model"], fields.get("effort")
     raise ValueError("unknown family %r (known: %s)" % (family, ", ".join(sorted(CASES))))
 
 
@@ -171,11 +178,11 @@ def prompt(brief, situation, question):
             "situation alone.\n\nThe situation:\n%s\n\nThe question: %s\n\n%s" % (brief, situation, question, ACTS))
 
 
-def ask_model(model, text):
+def ask_model(model, text, effort=None):
     """-> the model's answer text. One fresh call, no tools, no settings, an empty folder: it reads only the prompt."""
     with tempfile.TemporaryDirectory(prefix="stop-rule-calibration-") as d:
         r = subprocess.run([CLAUDE, "-p", "--model", model, "--tools", "", "--setting-sources", "", "--strict-mcp-config",
-                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model)
+                            "--no-session-persistence", "--output-format", "json"] + EF.effort_args(model, effort)
                            + JT.title_args("Stop rule calibration", "one case on %s" % model),
                            input=text, capture_output=True, text=True, cwd=d, timeout=CALL_TIMEOUT_S)
     if r.returncode != 0:
@@ -202,13 +209,13 @@ def parse(answer):
 
 
 def run(family, ask=None):
-    brief, model = brief_and_model(family)
-    ask = ask or ask_model
+    brief, model, effort = _brief_model_effort(family)
 
     def one(c):
         cid, expect, situation, question = c
         try:
-            got, why = parse(ask(model, prompt(brief, situation, question)))
+            text = prompt(brief, situation, question)
+            got, why = parse(ask(model, text) if ask else ask_model(model, text, effort))
         except subprocess.TimeoutExpired:
             got, why = None, "no answer in %d s" % CALL_TIMEOUT_S
         except (OSError, ValueError) as e:

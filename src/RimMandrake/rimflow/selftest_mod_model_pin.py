@@ -155,9 +155,13 @@ def t_unpinned_mod_keeps_the_global_model():
 
 
 def t_judges_and_live_driver_keep_their_models():
+    import role_models as RM
+    p = fresh_store()
+    RM.set_role("builder", model_name="sonnet", why="distinguish builder and judge", p=p)
     cfg0 = MD.load_cfg()
     cfg = shipped(**{PINS_KEY: {PIN: "fable"}})
-    for stage, model, cap in (("blind_challenge", cfg0["model"], cfg0["blind_cap_tokens"]),
+    check(cfg["model"] != cfg["_judge_model"], "the pin test distinguishes builder and judge settings")
+    for stage, model, cap in (("blind_challenge", cfg0["_judge_model"], cfg0["blind_cap_tokens"]),
                               ("in_game", cfg0["ingame_model"], cfg0["ingame_cap_tokens"])):
         got = {}
 
@@ -166,10 +170,12 @@ def t_judges_and_live_driver_keep_their_models():
             return 0, "DETACHED u", "u"
         with Patch((M, "load", lambda root, mod: {"stage": stage}), (MD, "pilot_ledger", lambda root, mod: False)):
             MD.launch_stage(TMP, cfg, {}, PIN, cap, "ITEM", launch=fake)
-        check(got.get("model") == model, "the pinned mod's %s launches on %s, not the pin: %r" % (stage, model, got))
+        check((got.get("model"), got.get("cap")) == (model, RL.weighted_to_list_usd(cap)), "the pinned mod's %s launches on %s, not the pin: %r" % (stage, model, got))
         k = MD.launch_kind(cfg, {"mod": PIN, "stage": stage})
         check(k["model"] == model and k["cap_tokens"] == cap,
               "launch_kind: the pinned mod's %s keeps %s at its own cap %s: %r" % (stage, model, cap, k))
+
+    RM.set_role("builder", model_name="default", why="restore fixture builder", p=p)
 
 
 def t_every_builder_kind_launches_on_the_pin():

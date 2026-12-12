@@ -72,11 +72,6 @@ def _model():
     return RM.model(CALIBRATED_ROLE)
 
 
-def _effort_args():
-    import role_models as RM
-    return RM.effort_args(CALIBRATED_ROLE)
-
-
 def __getattr__(name):
     """`MODEL`: the calibrated role's model, read from the control store at each access; never a constant."""
     if name == "MODEL":
@@ -376,10 +371,10 @@ def default_runner(argv, cwd):
     return p.returncode, p.stdout
 
 
-def _tokens(res):
+def _tokens(res, model):
     try:
         import role_launch
-        return role_launch.run_tokens(res, _model())
+        return role_launch.run_tokens(res, model)
     except Exception as e:  # noqa: BLE001 - spend is reported, never guessed: an unweighable run says why
         return "UNMEASURED: %s: %s" % (type(e).__name__, e)
 
@@ -400,16 +395,29 @@ def _call(argv, d, runner):
 
 def judge(c, d, runner=None):
     """One fresh Opus judge on one staged case, its refusal record checked as production checks it. -> (got, detail)."""
+    import role_models as RM
     runner = runner or default_runner
+    role = RM.read(CALIBRATED_ROLE)
+    model, effort = role["model"], role["effort"]
+    path = os.path.join(REPO, RM.AGENTS_DIR, CALIBRATED_ROLE + ".md")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        matches = RM.agent_text(text, model, effort) == text
+    except (OSError, ValueError) as exc:
+        return None, {"error": "%s agent file cannot be read: %s" % (CALIBRATED_ROLE, exc)}
+    if not matches:
+        return None, {"error": "%s agent file differs from the store. Publish the regenerated agent file before calibrating."
+                               % CALIBRATED_ROLE}
     g = given(d)
-    base = [CLAUDE, "-p", None, "--model", _model(), "--output-format", "json",
+    base = [CLAUDE, "-p", None, "--model", model, "--output-format", "json",
             "--json-schema", json.dumps(SCHEMA, separators=(",", ":")), "--dangerously-skip-permissions",
             "--allowed-tools", "Read",
-            *JT.title_args("Art calibration", "case %s" % c["id"])] + _effort_args()
+            *JT.title_args("Art calibration", "case %s" % c["id"])] + EF.effort_args(model, effort)
     argv = list(base)
     argv[2] = prompt(d, c["id"])
     so, res, err = _call(argv, d, runner)
-    detail = {"cost_usd": [res.get("total_cost_usd")], "weighted_tokens": [_tokens(res)]}
+    detail = {"cost_usd": [res.get("total_cost_usd")], "weighted_tokens": [_tokens(res, model)]}
     if err:
         detail["error"] = err
         return None, detail
@@ -423,7 +431,7 @@ def judge(c, d, runner=None):
                        % "\n".join("- " + e for e in errs[:40]))
             so2, res2, err2 = _call(argv, d, runner)
             detail["cost_usd"].append(res2.get("total_cost_usd"))
-            detail["weighted_tokens"].append(_tokens(res2))
+            detail["weighted_tokens"].append(_tokens(res2, model))
             detail["reasked"] = errs[:12]
             if not err2:
                 so = so2

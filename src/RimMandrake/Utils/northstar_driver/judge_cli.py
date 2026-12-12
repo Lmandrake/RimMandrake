@@ -774,8 +774,9 @@ def main(argv=None):
            % a.results)
         return 2
     import role_models as RM
-    a.model = a.model or RM.model(ROLE)
-    effort = RM.effort_for(ROLE, a.model)    # the role's effort on its own model; another model's from the table
+    role = RM.read(ROLE)
+    a.model = a.model or role["model"]
+    effort = role["effort"] if a.model == role["model"] else None
     full = doc
     if a.only_chain:
         # judge a filtered view; the saved file keeps every chain's components (bar rows are shared, so only claimed ones change)

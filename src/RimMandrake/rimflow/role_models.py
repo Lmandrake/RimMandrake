@@ -435,9 +435,12 @@ def listing(p=None):
     except Exception:       # noqa: BLE001
         copy = False
     try:
-        vals = CS.read_snapshot(flat, p=p)
-        if not copy:
+        if copy:
+            vals = CS.read_snapshot(flat, p=p)
+        else:
             with closing(C.read(p, timeout=CS.READ_WAIT_S)) as conn:
+                conn.execute("BEGIN")
+                vals = {name: CS.setting(name, conn=conn) for name in flat}
                 q = ("SELECT s.name, s.act, s.rev, a.who, a.at_pacific FROM settings s LEFT JOIN acts a ON a.id=s.act AND "
                      "a.rev=s.rev WHERE s.name IN (%s)" % ",".join("?" * len(flat)))
                 prov = {row["name"]: row for row in conn.execute(q, flat)}
@@ -579,7 +582,7 @@ def copies(root=None, json_too=True):
                 text = f.read()
         except FileNotFoundError:
             continue
-        if "MODEL" not in text and rel not in ROLE_CLI:
+        if "model" not in text.lower() and rel not in ROLE_CLI:
             continue
         try:
             tree = ast.parse(text, filename=rel)
@@ -589,10 +592,11 @@ def copies(root=None, json_too=True):
             if isinstance(node, (ast.Assign, ast.AnnAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 val = node.value
-                if (isinstance(val, ast.Constant) and isinstance(val.value, str) and _MODEL_LIT.match(val.value)
-                        and any(isinstance(t, ast.Name) and "MODEL" in t.id for t in targets)):
-                    out.append("%s:%d: %s = %r is a second copy of a role's model; read role_models.model(<role>)"
-                               % (rel, node.lineno, targets[0].id, val.value))
+                if isinstance(val, ast.Constant) and isinstance(val.value, str) and _MODEL_LIT.match(val.value):
+                    for target in targets:
+                        if isinstance(target, ast.Name) and "model" in target.id.lower():
+                            out.append("%s:%d: %s = %r is a second copy of a role's model; read role_models.model(<role>)"
+                                       % (rel, node.lineno, target.id, val.value))
         if rel in ROLE_CLI:
             for node in ast.walk(tree):
                 if (isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "add_argument" and node.args

@@ -347,6 +347,7 @@ def t_no_second_copy_stays():
     check(RM.copies(root) == [], "no-second-copy-stays: a tree with no copy reads clean", RM.copies(root))
     for label, rel, text in (
             ("a module constant", "src/RimMandrake/rimflow/y.py", 'JUDGE_MODEL = "opus"\n'),
+            ("a lowercase model constant", "src/RimMandrake/rimflow/y.py", 'judge_model = "opus"\n'),
             ("a Gemini constant", "src/RimMandrake/Utils/z.py", 'DEFAULT_MODEL = "gemini-4-neon-high"\n'),
             ("a launcher's --model default", "src/RimMandrake/rimflow/judge_beside.py",
              'import argparse\nargparse.ArgumentParser().add_argument("--model", default="opus")\n'),
@@ -384,6 +385,90 @@ def t_agent_files_follow_the_store():
 
 
 
+def t_scene_launches_use_one_model_effort_pair():
+    from northstar_driver import judge_cli as JC
+    import role_models as RM
+    import scene_look_calibration as SL
+
+    db = _fresh_db("scene_pair")
+    _use(db)
+    original = RM.read
+    results = os.path.join(TMP, "scene-results.json")
+    with open(results, "w", encoding="utf-8") as stream:
+        json.dump({"components": [{"name": "probe"}], "judge": {"open_look": {}}, "all_green": False, "summary": {JC.PASS: 0, JC.FAIL: 0, JC.UNMEASURED: 0}}, stream)
+
+    changed = []
+
+    def change_after_first_read(role, p=None):
+        pair = original(role, p)
+        if not changed:
+            changed.append(True)
+            RM.set_role(role, model_name="fable", lvl="xhigh", why="concurrent model switch", p=db)
+        return pair
+
+    def commands():
+        changed.clear()
+        RM.set_role(SL.CALIBRATED_ROLE, model_name="default", lvl="default", why="reset scene role", p=db)
+        return patch.object(RM, "read", side_effect=change_after_first_read)
+
+    with commands(), patch.object(JC, "claude_runner") as runner, patch.object(JC, "judge_doc"), \
+            patch.object(JC.B, "write_results"):
+        JC.main([results, "--no-open-look", "--no-records"])
+    check(runner.call_args.args == ("opus", 180, "high"),
+          "north-star launch keeps the model and effort read together", runner.call_args)
+
+    with commands(), patch.object(JC, "claude_runner") as runner, patch.object(SL, "image_problem", return_value="skip"), \
+            patch.dict(os.environ, {SL.RC.RESULTS_ENV: ""}):
+        SL.run(out=lambda _line: None)
+    check(runner.call_args.args == ("opus", SL.TIMEOUT_S, "high"),
+          "scene calibration keeps the model and effort read together", runner.call_args)
+
+
+def t_listing_provenance_matches_its_values():
+    import control_settings as CS
+    import role_models as RM
+
+    db = _fresh_db("listing_snapshot")
+    before = next(row for row in RM.listing(p=db) if row["role"] == "scene-look-judge")
+    read_snapshot, setting = CS.read_snapshot, CS.setting
+    changed = []
+
+    def change_after(value):
+        if not changed:
+            changed.append(True)
+            RM.set_role("scene-look-judge", model_name="fable", why="concurrent listing write", p=db)
+        return value
+
+    with patch.object(CS, "read_snapshot", side_effect=lambda *a, **k: change_after(read_snapshot(*a, **k))), \
+            patch.object(CS, "setting", side_effect=lambda *a, **k: change_after(setting(*a, **k))):
+        during = next(row for row in RM.listing(p=db) if row["role"] == before["role"])
+    check(bool(changed) and during == before, "role listing keeps provenance with its values across a write",
+          (before, during))
+
+
+def t_agent_calibrations_use_published_values():
+    import art_calibration as AC
+    import role_models as RM
+    import stop_rule_calibration as SC
+
+    db = _fresh_db("agent_calibration")
+    _use(db)
+    RM.set_role("rm-judge", model_name="fable", lvl="xhigh", why="pending agent publish", p=db)
+    with tempfile.TemporaryDirectory(dir=TMP) as staged, patch.object(AC, "prompt", return_value="judge"), \
+            patch.object(AC, "given", return_value={}), patch.object(AC, "_call", return_value=(None, {}, "probe")) as call:
+        got, detail = AC.judge({"id": "pending-agent"}, staged)
+    check(got is None and not call.called and "rm-judge" in detail.get("error", ""),
+          "art calibration skips unpublished agent changes", detail)
+
+    agent = "---\nname: rm-judge\nmodel: opus\neffort: xhigh\n---\nStop rules."
+    reply = subprocess.CompletedProcess([], 0, json.dumps({"result": '{"answer":"no"}'}), "")
+    with patch.object(SC, "_read", return_value=agent), patch.object(SC.subprocess, "run", return_value=reply) as run:
+        SC.run("rm_judge_stop")
+    check(run.call_count == len(SC.CASES["rm_judge_stop"]) and
+          all(_val(c.args[0], "--effort") == "xhigh" for c in run.call_args_list),
+          "stop calibration sends the published agent effort", run.call_args)
+
+
 def main():
     tests = (
         t_every_role_lives_in_one_table,
@@ -394,6 +479,9 @@ def main():
         t_a_wrong_value_is_refused_by_name,
         t_no_second_copy_stays,
         t_agent_files_follow_the_store,
+        t_scene_launches_use_one_model_effort_pair,
+        t_listing_provenance_matches_its_values,
+        t_agent_calibrations_use_published_values,
     )
     try:
         for t in tests:
