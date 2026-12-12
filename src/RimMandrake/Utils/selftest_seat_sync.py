@@ -336,6 +336,49 @@ def untrack_reads_only_ancestor_ignores(td):
     check(kept == ["near/drop.log", "near/raw.root"], "ancestor ignore lookup preserves nested negation and root rules")
 
 
+def landed_twin_batches_history(td):
+    repo = scan_repo(td, "scan-twins")
+    write(repo, ".gitattributes", "*.jsonl merge=union\n")
+    write(repo, "s.jsonl", "seed\n")
+    write(repo, "code", "old\n")
+    git(repo, "add", ".gitattributes", "s.jsonl", "code")
+    git(repo, "commit", "-qm", "base")
+    base = git(repo, "rev-parse", "HEAD")
+    write(repo, "code", "landed\n")
+    write(repo, "s.jsonl", "seed\nours\n")
+    git(repo, "commit", "-qam", "local")
+    local = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", base)
+    write(repo, "s.jsonl", "seed\npeer\n")
+    git(repo, "commit", "-qam", "peer")
+    write(repo, "code", "landed\n")
+    write(repo, "s.jsonl", "seed\npeer\nours\n")
+    git(repo, "commit", "-qam", "twin")
+    twin = git(repo, "rev-parse", "HEAD")
+    for i in range(8):
+        write(repo, "code", f"later{i}\n")
+        git(repo, "commit", "-qam", f"later{i}")
+    up = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", local)
+    g = S.Git(repo)
+    calls, real = [], g.run
+
+    def traced(*a, **kw):
+        calls.append(a)
+        return real(*a, **kw)
+
+    g.run = traced
+    rows = list(S._local_commits(g, local, up))
+    patches = sum(a[0] == "patch-id" for a in calls)
+    metadata = sum(a[0] == "show" and "-s" in a or a[0] == "rev-list" and "--parents" in a for a in calls)
+    check(patches <= 2 and metadata == 0,
+          f"twin inspection batches candidate patch ids and local metadata: patch-id={patches}, metadata={metadata}")
+    check(len(rows) == 1 and rows[0]["how"] == f"landed twin {twin[:10]}",
+          "batched history proves a twin even after upstream edits its file")
+
+
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -628,6 +671,7 @@ def main() -> int:
         immutable_diff_is_shared_but_live_bytes_are_fresh(td)
         dirty_merge_batches_objects_and_hashes(td)
         untrack_reads_only_ancestor_ignores(td)
+        landed_twin_batches_history(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

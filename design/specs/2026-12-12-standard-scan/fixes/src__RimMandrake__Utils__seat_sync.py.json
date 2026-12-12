@@ -17,6 +17,18 @@
       "sha": "820f9adfe562247415523ae347d7e8a207030ef7",
       "test": "src/RimMandrake/Utils/selftest_seat_sync.py::immutable_diff_is_shared_but_live_bytes_are_fresh",
       "evidence": "RED: 6 immutable diff subprocesses and 1 git add; GREEN: 1 diff and 0 git add, late append retained, HEAD and index correct. Fixture before change: one dirty union shard, 35 Git.run calls, 0.217602s. Mutable worktree/index and collision reads deliberately remain fresh between preview and apply; sharing those snapshots would miss later saves/staging. Object reads are batched by the next dependent fix. Cache lifetime is one Git instance; only full immutable ids are cached."
+    },
+    "dirty-merges-per-path-subprocesses": {
+      "verdict": "fixed",
+      "sha": "7c2eb8007598723dd086bd6ad77b5c3e864d3c9c",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::dirty_merge_batches_objects_and_hashes",
+      "evidence": "RED five files: 5 hash-object processes, 18 cat-file processes, 5 eager preview reads. GREEN: 1 hash-object, 1 cat-file, 4 preview reads; already-target file is not read during preview; all five final byte sequences preserved. Immutable blobs cached only for this Git instance; live files remain freshly read during carry."
+    },
+    "untracked-upstream-scans-entire-tree-and-every-gitignore": {
+      "verdict": "fixed",
+      "sha": "7c2eb8007598723dd086bd6ad77b5c3e864d3c9c",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::untrack_reads_only_ancestor_ignores",
+      "evidence": "RED: 1 full-tree ls-tree scan and 3 individual blob reads for 3 ignores. GREEN: 0 full-tree scans and 1 batched blob read, only root and near ancestors fetched; root ignore and nested negation behavior preserved. This dependent fix uses the batch reader added with the preceding finding."
     }
   }
 }

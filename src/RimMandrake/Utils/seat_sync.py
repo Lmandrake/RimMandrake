@@ -603,7 +603,7 @@ def union_paths(g: Git, paths: list[str]) -> set[str]:
     return {f[i] for i in range(0, len(f) - 2, 3) if f[i + 2] == "union"}
 
 
-def landed_twin(g: Git, up: str, c: str, base: str | None = None) -> str | None:
+def landed_twin(g: Git, up: str, c: str, base: str | None = None, *, parents=None, touched=None) -> str | None:
     """The upstream commit that already landed local commit c under another sha, "" when c touches only union shards
     whose added lines are all upstream, or None (not proven landed).
 
@@ -613,10 +613,12 @@ def landed_twin(g: Git, up: str, c: str, base: str | None = None) -> str | None:
     (RIMMANDRAKE_SKIP_LANDED_TWINS_PUBLISH_REPLAY_RESURRECTS_FILES). Proof here: every line c adds to a union path is in
     origin's copy and none it removes is; the rest of its patch has the `patch-id --stable` of an upstream commit since
     the merge base, and that commit left each of those paths with c's exact mode and bytes."""
-    parents = g.run("rev-list", "--parents", "-n1", c).split()[1:]
+    if parents is None:
+        parents = g.run("rev-list", "--parents", "-n1", c).split()[1:]
     if len(parents) != 1:
         return None
-    touched = g.lines("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", "--no-renames", c)
+    if touched is None:
+        touched = g.lines("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", "--no-renames", c)
     if not touched:
         return None
     union = union_paths(g, touched)
@@ -638,9 +640,11 @@ def landed_twin(g: Git, up: str, c: str, base: str | None = None) -> str | None:
         return None
     want = g.entries(c, rest)
     base = base or g.run("merge-base", up, c).strip()
-    for u in g.lines("rev-list", "--no-merges", f"{base}..{up}", "--", *rest):
-        if pid(g.run("diff-tree", "-p", "--binary", "--no-renames", u, "--", *rest)) == mine \
-                and g.entries(u, rest) == want:
+    patches = g.run("log", "--format=commit %H", "-p", "--binary", "--no-renames", "--no-merges",
+                    f"{base}..{up}", "--", *rest)
+    for row in g.run("patch-id", "--stable", inp=patches).splitlines():
+        patch, u = row.split()
+        if patch == mine and g.entries(u, rest) == want:
             return u
     return None
 
@@ -868,6 +872,8 @@ def _overwrite_locked(full: str, fd: int, ours: bytes, merged: bytes, park: Path
     dst.unlink()
 
 
+
+
 def _carry(g: Git, it: dict, park: Path) -> None:
     """Put upstream's change into the working file, keeping whatever is there NOW. Shards: under the lock model.append takes
     on the same file, one O_APPEND write, or (when upstream's order differs from ours) an in-place rewrite to
@@ -1051,16 +1057,17 @@ def _local_commits(g: Git, head: str, up: str, named: set | frozenset = frozense
     it is already upstream (patch-, content-equivalent, a landed twin ...), or is None for a commit NOT on origin/main,
     whose `diff` lists the paths that differ. Yields lazily: plan() stops at the first unlanded one."""
     cherry = {ln[2:].split()[0]: ln[0] for ln in g.lines("cherry", up, head)}
-    for c in g.lines("rev-list", "--reverse", f"{up}..{head}"):
-        row = {"sha": c, "subject": g.run("show", "-s", "--format=%h %s", c).strip(), "parents": [], "touched": [],
-               "how": None, "diff": []}
+    log = g.run("log", "--reverse", "-z", "--format=%H%x00%h %s%x00%P", f"{up}..{head}").split("\0")
+    for i in range(0, len(log) - 2, 3):
+        c, subject, raw_parents = log[i:i + 3]
+        parents = raw_parents.split()
+        row = {"sha": c, "subject": subject, "parents": parents, "touched": [], "how": None, "diff": []}
         if cherry.get(c) == "-":
             yield dict(row, how="patch-equivalent")
             continue
         if c in named:                    # a person's word, not a proof: the backup branch keeps it
             yield dict(row, how="named superseded")
             continue
-        parents = g.run("rev-list", "--parents", "-n1", c).split()[1:]
         touched = (g.lines("diff", "--name-only", "-z", "--no-renames", parents[0], c) if len(parents) > 1
                    else g.lines("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", "--root", c))
         row.update(parents=parents, touched=touched)
@@ -1074,7 +1081,7 @@ def _local_commits(g: Git, head: str, up: str, named: set | frozenset = frozense
             continue
         # Judged by its own patch, not by HEAD's bytes: a twin whose file origin changed later, or a shard commit
         # followed by a still-unlanded line, is landed all the same (RIMMANDRAKE_SKIP_LANDED_TWINS_PUBLISH_REPLAY_RESURRECTS_FILES).
-        twin = landed_twin(g, up, c)
+        twin = landed_twin(g, up, c, parents=parents, touched=touched)
         if twin is not None:
             yield dict(row, how=f"landed twin {twin[:10]}" if twin else "ledger lines upstream")
             continue
