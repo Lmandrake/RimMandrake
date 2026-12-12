@@ -125,9 +125,24 @@ def criteria_cases(AC):
     crit = AC.criteria()
     import re
     text = open(os.path.join(REPO, "design/RimMandrake/art_judge_brief.md"), encoding="utf-8").read()
-    n = len(re.findall(r"^- [A-F]\d+a?\. ", text, re.M))
-    check("criteria: every lettered constraint of the brief", {"A1", "B1a", "C1", "C5a", "C6", "D4", "E3", "F1"} <= set(crit)
-          and len(crit) == n, (n, sorted(crit)))
+    # Count every lettered constraint bullet, including plain-words parenthetical names like `- C3a (no facing is a rotated image).`
+    n = len(re.findall(r"^- [A-F]\d+a?\b", text, re.M))
+    check("criteria: every lettered constraint of the brief",
+          {"A1", "B1a", "C1", "C3a", "C5a", "C6", "D4", "E3", "F1"} <= set(crit) and len(crit) == n,
+          (n, sorted(crit)))
+    check("criteria: C3a parenthetical label is parsed with its rotated-facing rule",
+          "rotated" in crit.get("C3a", "").lower() and "four drawings" in crit.get("C3a", "").lower(),
+          crit.get("C3a"))
+    # Passing C3a in contract.passed against AC.criteria() must not be rejected as missing from the criterion set.
+    with tempfile.TemporaryDirectory() as d:
+        png(os.path.join(d, "north.png"), (200, 40, 40))
+        rec = dict(c1_refusal(), criterion_hash=RC.criterion_hash(crit["C1"]))
+        passed = [{"clause": k, "evidence": ["north.png"]} for k in crit if k != "C1"]
+        if "C3a" not in crit:
+            passed.append({"clause": "C3a", "evidence": ["north.png"]})
+        v = {"item": "x", "family": "art_judge_brief", "sha": "s", "passed": passed, "refusals": [rec]}
+        errs = RC.check(v, {"criteria": crit, "inputs": ["north.png"], "root": d})
+        check("criteria: C3a is accepted by refusal_contract.check without re-ask", errs == [], errs)
     check("criteria: a sub-bullet stays with its constraint", "RM_LadderPortable" in crit.get("D4", ""), crit.get("D4"))
     check("criteria: C1 is the brief's own line", crit.get("C1", "").startswith(
         "North is the creature's rear (no face, no eyes); south looks at the camera"), crit.get("C1"))

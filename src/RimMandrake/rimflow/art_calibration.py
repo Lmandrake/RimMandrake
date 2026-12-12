@@ -100,7 +100,8 @@ def role_of(stem):
     return ROLE.get(stem, "picture")
 
 
-CLAUSE_RE = re.compile(r"^- ([A-F]\d+a?)\. (.*)$")
+# Accepts both `- C1. ...` and a plain-words label like `- C3a (no facing is a rotated image). ...`.
+CLAUSE_RE = re.compile(r"^- ([A-F]\d+a?)(?:\. |\s+(?=\([^)]+\)\. ))(.*)$")
 REAR_RE = re.compile(r"\b(rear|back view|from behind|back of)\b")
 ROTATE_RE = re.compile(r"rotat|180|\bflip")
 # a rotation named only to forbid it ("Do not copy or flip south.png") is not a rotate fix: a ROTATE_RE hit counts unless
