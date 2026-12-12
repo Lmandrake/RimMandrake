@@ -9,8 +9,18 @@ Usage: python3 preflight_leaningscrub_stage2.py [--dump <defs.sqlite>]
   LEANINGSCRUB_PREFLIGHT_PLANT=1  plants one fault per check, expects every check to refuse, writes nothing.
 A deciding test whose code is not written yet is NOT a refusal: it is listed as Stage 3 work (C6).
 """
-import copy, glob, json, os, re, sqlite3, subprocess, sys, time
+import copy, glob, gzip, json, os, re, sqlite3, subprocess, sys, time
 from pathlib import Path
+
+
+def read_log_lines(filename):
+    """Read current gzip evidence and historical plain output without changing C16's verdict."""
+    if not filename or not Path(filename).is_file():
+        return []
+    raw=Path(filename).read_bytes()
+    if str(filename).endswith('.gz'):
+        raw=gzip.decompress(raw)
+    return raw.decode('utf-8',errors='replace').splitlines()
 
 T0 = time.time()
 ROOT = Path(__file__).resolve().parents[5]
@@ -365,7 +375,7 @@ for tid, x in T.items():
     rt = x.get("runs_today", {})
     if rt.get("result") == "PASS":
         continue
-    lines = Path(rt["log"]).read_text(errors="replace").splitlines() if Path(rt.get("log", "")).exists() else []
+    lines = read_log_lines(rt.get("log"))
     fails = [l.strip() for l in lines if re.match(r"^\s*(Z\d+|FAIL|\w+\s+FAIL)", l.strip())]
     ref.append(R("test " + tid, "today %s rc=%s: %s" % (rt.get("result"), rt.get("rc"), (" | ".join(fails[-3:]) or rt.get("last", ""))[:300]),
                  "make it green", "Stage 3"))

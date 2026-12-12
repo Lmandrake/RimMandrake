@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-leaningscrub-log-reader/boundary.md",
+  "tests": "design/concepts/LeaningScrub/version/pilot_throwaway/selftest_preflight_log.py"
+}
