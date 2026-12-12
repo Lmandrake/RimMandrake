@@ -191,6 +191,19 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual(1, back.Count, "cleaning the new soot restores the door's paint");
                 TestRunner.AssertEqual(Prev, back[0].Paint, "the door gets back its original blue paint");
             });
+            t.RunCase("soot/another_blast_before_the_repaint_is_seen_preserves_new_paint", () =>
+            {
+                var book = new RM_SootBook();
+                book.Lay("thing:door", false, Prev, SootLevel.Charred, RM_SootKernel.ThingSootTicks);
+
+                // The colonist repaints just before a weaker blast, with no Weather pass in between.
+                const string green = "Paint_Green";
+                TestRunner.AssertEqual(Smudged, book.Lay("thing:door", false, green, SootLevel.Smudged, RM_SootKernel.ThingSootTicks),
+                    "the second blast lays fresh smudged soot over the green paint");
+                var back = book.Weather(k => new SootLook(true, null, true), RM_SootKernel.WeatherPassTicks, 0.0);
+                TestRunner.AssertEqual(1, back.Count, "cleaning the new soot restores the door's paint");
+                TestRunner.AssertEqual(green, back[0].Paint, "the door gets back the green paint from the repaint");
+            });
             t.RunCase("soot/book_survives_save_load", () =>
             {
                 var a = new RM_SootBook();
