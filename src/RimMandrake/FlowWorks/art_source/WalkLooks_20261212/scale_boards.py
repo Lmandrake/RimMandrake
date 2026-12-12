@@ -61,7 +61,12 @@ def boards(show):
             name += "_v2"
         sheet = S.render(name)
         desal += [("%s %s" % (level[:5], side), S.view_of(sheet, q), 4, 4) for q, side in enumerate(("south", "east", "north", "west"))]
+    tar = []
+    files = S.tar_passed()["Repaired"]                       # one level is enough for size: all are drawn alike
+    for i in (0, 1):
+        tar.append(("Refurb %s" % S.TAR_SIDES[i], S.load(files[i]), S.TAR_DRAW, S.TAR_DRAW))
     return {
+        "tar": both(tar, "tar refinery A, your passed set (drawn %.1f squares across)" % S.TAR_DRAW),
         "fountain": both(fountain, "fountain A, B, C (drawSize 1 x 1.5)"),
         "pit_sleeves": both(sleeves, "pit crossing A, B"),
         "pit_end": both(ends, "buried end A"),

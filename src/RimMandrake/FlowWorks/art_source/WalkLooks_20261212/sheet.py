@@ -3,8 +3,6 @@
 
     python3 scene_options.py SHOW/pieces ; python3 fountain_options.py SHOW/fountain ; python3 sheet.py SHOW
 
-The tar refinery has no row: he passed its set on 2026-11-30, and the set waits to be fitted to its 2 x 4 footprint.
-
 SHOW holds pieces/ and fountain/ (the two renderers' output); the page is written to SHOW.
 """
 from __future__ import annotations
@@ -66,9 +64,6 @@ def page():
         "a vanilla colonist.</p>",
         "<p class=pick>Already fixed, no pick needed (not yet seen in the game): the tar refinery and desalination plant are no longer "
         "stretched; \"Desal plant\" now reads \"Desalination plant\"; the fixed pale-blue panels in the two fountain basins are gone.</p>",
-        "<p class=pick>Tar refinery, no pick: you passed its four facings on 30 November, so this sheet does not ask again. Before it "
-        "goes in, its pictures are fitted to the tar refinery's 2 by 4 footprint: drawn as they are, the machine stands wider than its "
-        "2 squares when it faces south and covers only the middle 2 of its 4 squares when it faces east or west.</p>",
         section("Fountain water", "Pick A, B or C. All three: real falls in place of the sprinkle dots, a broad pour at the lip in place "
                 "of the triangle, a splash and rings at each foot. The jet still rises with its supply and never above its maximum head.",
                 '<div class=moving>%s</div>' % gifs, img("fountain_compare.png", "fountain now, A, B, C"),
@@ -87,6 +82,11 @@ def page():
                 "drawn as that side. The kludged plant is not offered yet: in its new set the east and the west view both put the "
                 "boiler in front, so they cannot be two sides of one machine; its east view is being drawn again.",
                 img("desal.png", "desalination facings"), scale("desal")),
+        section("Tar refinery, four true facings", "Yes or no to A. No new drawing: A is the set you passed on 30 November, "
+                "never installed. Drawn as it is, it fits the 2 by 4 footprint only with the long side to the south (4 wide, 2 deep; "
+                "east and west 2 wide, 4 deep). The refinery turns, so every placement stays possible. Each view stands on its "
+                "footprint outline, all drawn %.1f squares across, nothing stretched." % S.TAR_DRAW,
+                img("tar.png", "tar refinery facings"), scale("tar")),
         section("Hose reel feed (station 83)", "Pick A or B: the pipe's own style, ending in a collar at the middle of the reel's base.",
                 img("reel.png", "reel feed options"), scale("reel")),
         section("Steel jetty (station 75), scrapper style", "Yes or no to A: riveted plate and grating. The other three styles already "
@@ -103,7 +103,7 @@ def main(argv):
     (show / "img").mkdir(parents=True, exist_ok=True)
     fountain_stills(show)
     scale_boards.main([str(show)])
-    for name in ("pit_pipe", "pit_end", "monitor", "works_wrecked", "desal", "reel", "jetty", "fences"):
+    for name in ("pit_pipe", "pit_end", "monitor", "works_wrecked", "desal", "tar", "reel", "jetty", "fences"):
         shutil.copyfile(show / "pieces" / (name + ".png"), show / "img" / (name + ".png"))
     for key in "ABC":
         shutil.copyfile(show / "fountain" / ("fountain_%s_moving.gif" % key), show / "img" / ("fountain_%s_moving.gif" % key))

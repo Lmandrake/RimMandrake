@@ -239,6 +239,11 @@ def monitor():
 PX = 80                  # px a square on the works boards
 
 
+# How the game turns a Graphic_Single picture for south, east, north, west (PIL degrees, counter-clockwise): the picture
+# is drawn as it is facing north and turned clockwise by Rot4.AsAngle, so south is upside down.
+TURNS = (180, -90, 0, 90)
+
+
 def sized(im, cells_w, cells_h):
     return im.resize((round(cells_w * PX), round(cells_h * PX)), Image.LANCZOS)
 
@@ -270,7 +275,7 @@ def desal():
     for level, shown in DESAL_SHOWN:
         south = machine("DesalPlant_" + level)
         now = ground(PX * 17, PX * 4 + 10)
-        for i, ang in enumerate((0, 90, 180, -90)):          # the game turns the one picture
+        for i, ang in enumerate(TURNS):                       # the game turns the one picture
             now.alpha_composite(sized(south, 4, 4).rotate(ang, expand=True), (i * PX * 4 + 14 * i, 5))
         again = "fwlook_desal_%s_facings_v2" % level          # redrawn after the judge refused the first sheet
         sheet = render(again if (HERE / "renders" / (again + ".png")).exists() else "fwlook_desal_%s_facings" % level)
@@ -288,43 +293,67 @@ def works():
                   board([("WRECKED DETOX WORKS", title)], pad=8), wrecked("detox", "DetoxWorks_Wrecked", 3)])
 
 
-def tar():
-    """His passed set of 2026-11-30 (art_source/NextArt_2026-11-30) beside today's art, level by level."""
+TAR_SIDES = ("south", "east", "north", "west")
+TAR_DRAW = 5.3            # squares a picture is drawn across: the one size at which his passed set fits 4 x 2
+
+
+def tar_passed():
+    """His passed set of 2026-11-30 (art_source/NextArt_2026-11-30), level by level, in the order south, east, north, west."""
     nx = HERE.parent / "NextArt_2026-11-30"
     fc, rf = nx / "tar_refinery_facings" / "pictures", nx / "tar_refinery_refine" / "pictures"
-    sides = ("south", "east", "north", "west")
-    passed = {
-        "Wrecked": [rf / ("TarRefinery_WreckedTrial_%s.png" % d) for d in sides],
-        "Kludged": [rf / "TarRefinery_Kludged_south.png"] + [fc / ("TarRefinery_Kludged_%s.png" % d) for d in sides[1:]],
-        "Repaired": [fc / ("TarRefinery_Repaired_%s_lid.png" % d) for d in sides],
+    return {
+        "Wrecked": [rf / ("TarRefinery_WreckedTrial_%s.png" % d) for d in TAR_SIDES],
+        "Kludged": [rf / "TarRefinery_Kludged_south.png"] + [fc / ("TarRefinery_Kludged_%s.png" % d) for d in TAR_SIDES[1:]],
+        "Repaired": [fc / ("TarRefinery_Repaired_%s_lid.png" % d) for d in TAR_SIDES],
     }
+
+
+def tar_fit(im, i):
+    """One passed picture at TAR_DRAW squares, on the footprint turned so the long side faces south (4 x 2; east and west
+    2 x 4). Returns (picture, its offset in squares from the footprint centre to the picture centre, footprint w, h): the
+    picture is centred across the footprint and its foot stands on the footprint's south edge."""
+    wide, deep = (2, 4) if i % 2 else (4, 2)
+    box = im.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+    k = TAR_DRAW / im.width
+    dx = -((box[0] + box[2]) / 2 - im.width / 2) * k            # the art centred across its footprint
+    dz = (box[3] - im.height / 2) * k - deep / 2                  # its lowest pixel on the south edge
+    return im.resize((round(TAR_DRAW * PX), round(TAR_DRAW * PX)), Image.LANCZOS), (dx, dz), wide, deep
+
+
+def outline(dst, left, top, wide, deep):
+    d = ImageDraw.Draw(dst)
+    right, bottom = left + wide * PX - 1, top + deep * PX - 1
+    d.rectangle((left, top, right, bottom), outline=(255, 225, 150, 200), width=2)
+    for c in range(1, wide):
+        d.line((left + c * PX, top, left + c * PX, bottom), fill=(255, 225, 150, 90))
+    for r in range(1, deep):
+        d.line((left, top + r * PX, right, top + r * PX), fill=(255, 225, 150, 90))
+
+
+def tar():
+    """Today's art (one picture turned, drawSize 3 x 3 on the 2 x 4 footprint) beside his passed set fitted to the
+    footprint turned 4 x 2, every view on its footprint outline. No picture is redrawn or stretched."""
+    slot, high = 6 * PX, int(6.4 * PX)
     rows = []
-    for level, files in passed.items():
+    for level, files in tar_passed().items():
         shown = "Refurbished" if level == "Repaired" else level
+        now, new = ground(slot * 4 + 42, high), ground(slot * 4 + 42, high)
+        lines, fits = Image.new("RGBA", now.size), Image.new("RGBA", new.size)
         south = machine("TarRefinery_" + level)
-        now = ground(PX * 17, PX * 4 + 10)
-        for i, ang in enumerate((0, 90, 180, -90)):
-            now.alpha_composite(sized(south, 3, 3).rotate(ang, expand=True), (i * PX * 4 + 14 * i + 40, 45))
-        new = ground(PX * 17, PX * 4 + 10)
-        grid = Image.new("RGBA", new.size)
-        draw = ImageDraw.Draw(grid)
-        for i, f in enumerate(files):
-            x = i * (PX * 4 + 14)
-            new.alpha_composite(sized(load(f), 4, 4), (x, 5))
-            wide, long = (4, 2) if i % 2 else (2, 4)
-            left = x + (4 - wide) * PX // 2
-            top = 5 + (4 - long) * PX // 2
-            right, bottom = left + wide * PX - 1, top + long * PX - 1
-            draw.rectangle((left, top, right, bottom), outline=(255, 225, 150, 178), width=2)
-            for col in range(1, wide):
-                edge = left + col * PX
-                draw.line((edge, top, edge, bottom), fill=(255, 225, 150, 90))
-            for row in range(1, long):
-                edge = top + row * PX
-                draw.line((left, edge, right, edge), fill=(255, 225, 150, 90))
-        new.alpha_composite(grid)
-        rows.append(board([("%s, now (stretch already fixed): one picture turned" % shown, now)]))
-        rows.append(board([("%s, A: the set you passed on 30 November, never installed" % shown, new)]))
+        for i, ang in enumerate(TURNS):
+            cx, cy = i * (slot + 14) + slot // 2, high - int(2.4 * PX)
+            wide, deep = (4, 2) if i % 2 else (2, 4)
+            pic = sized(south, 3, 3).rotate(ang, expand=True)
+            now.alpha_composite(pic, (cx - pic.width // 2, cy - pic.height // 2))
+            outline(lines, cx - wide * PX // 2, cy - deep * PX // 2, wide, deep)
+            pic, (dx, dz), wide, deep = tar_fit(load(files[i]), i)
+            px, py = cx + dx * PX, cy - dz * PX
+            new.alpha_composite(pic, (round(px - pic.width / 2), round(py - pic.height / 2)))
+            outline(fits, cx - wide * PX // 2, cy - deep * PX // 2, wide, deep)
+        now.alpha_composite(lines)
+        new.alpha_composite(fits)
+        rows.append(board([("%s, now: one picture turned (south, east, north, west), on its 2 x 4 footprint" % shown, now)]))
+        rows.append(board([("%s, A: your passed set, long side to the south (4 x 2), drawn %.1f squares across" % (shown, TAR_DRAW), new)]))
     return stack(rows)
 
 
