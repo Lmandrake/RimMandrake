@@ -1618,17 +1618,19 @@ def t_judge_moves_only_for_a_measured_load_line():
 def t_plan_history_keeps_needed_rows_and_joins_once():
     midnight = R.day_start(NOW)
     historical = [dict(at=midnight-1000+n, rows=[dict(item="T", provider="Codex", machine=R.ARCH),
-                                                dict(item="CLOSED", provider="Claude", machine=R.STEVE)])
+                                                dict(item="CLOSED", provider="Claude", machine=R.STEVE),
+                                                dict(item="UNOBSERVED", provider="Claude", machine=R.STEVE)])
                   for n in range(250)]
-    runs = [dict(item="T", at=midnight+1, provider="Codex", machine=R.ARCH)]
-    s = dict(snapshot(offers=[dict(item="T", codex_only=True)]), open_items=["T"], runs=[])
+    runs = [dict(item="T", at=midnight+1, provider="Codex", machine=R.ARCH),
+            dict(item="CLOSED", at=midnight+2, provider="Claude", machine=R.STEVE)]
+    s = dict(snapshot(offers=[dict(item="T", codex_only=True)]), open_items=["T"], runs=runs)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp, "plan.jsonl")
         path.write_text("".join(json.dumps(line)+"\n" for line in historical))
         R.record_plan(s, path)
         kept = [json.loads(line) for line in path.read_text().splitlines()]
     check.assertEqual(len(kept), 2)
-    check.assertEqual([r["item"] for r in kept[0]["rows"]], ["T"])
+    check.assertEqual({r["item"] for r in kept[0]["rows"]}, {"T", "CLOSED"})
     check.assertEqual(R.agreement(kept, runs), R.agreement(historical, runs))
     class CountRows(list):
         visits = 0
