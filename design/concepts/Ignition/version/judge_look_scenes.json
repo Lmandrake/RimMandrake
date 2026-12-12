@@ -550,20 +550,61 @@
       },
       "state_reads": [
         "map",
-        "fire_sense_station"
+        "fire_sense_station",
+        "fire_sense_pawns",
+        "fire_sense_meal"
       ],
       "states": {
         "at_load": {
           "captures": [
             "fire_sense_station"
           ],
-          "state_reads": []
+          "state_reads": [
+            "fire_sense_pawns",
+            "fire_sense_meal"
+          ]
         },
-        "t60": {
+        "t20": {
           "captures": [
             "fire_sense_station"
           ],
-          "state_reads": []
+          "state_reads": [
+            "fire_sense_pawns",
+            "fire_sense_meal"
+          ]
+        },
+        "t120": {
+          "captures": [
+            "fire_sense_station"
+          ],
+          "state_reads": [
+            "fire_sense_pawns",
+            "fire_sense_meal"
+          ]
+        }
+      },
+      "thing_reads": {
+        "fire_sense_pawns": {
+          "rect": "fire_sense_station",
+          "members": [
+            "LabelShort",
+            "CurJobDef",
+            "Downed",
+            "IsBurning"
+          ],
+          "defName": [
+            "Human"
+          ]
+        },
+        "fire_sense_meal": {
+          "rect": "fire_sense_station",
+          "members": [
+            "stackCount"
+          ],
+          "defName": [
+            "MealSurvivalPack",
+            "Fire"
+          ]
         }
       }
     },
