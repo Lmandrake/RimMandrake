@@ -361,7 +361,50 @@ def t_overlay_imports_batches_blobs():
            "overlay_imports_batches_blobs: absent worktree source loads from target")
 
 
+def t_overlay_imports_checks_dotted_modules():
+    """An unaliased dotted import checks the submodule but binds the package name."""
+    with tempfile.TemporaryDirectory(prefix="vp_dotted_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        mod = "src/RimMandrake/rimflow/new_mod.py"
+        pkg = "src/RimMandrake/rimflow/__init__.py"
+        caller = "src/RimMandrake/rimflow/caller.py"
+        head = land({mod: "value = 1\n", pkg: "pkg_fn = 1\n",
+                     caller: "import rimflow.new_mod\nrimflow.pkg_fn\n"}, "dotted import")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        current = VP._file_entry(repo, mod)
+        env = {"RM_UNDER_SELFTEST": "1", "RM_OPS_WATCH_DIR": os.path.join(root, "ops_watch")}
+        with mock.patch.dict(os.environ, env):
+            ov = VP.Overlay(repo, root, head, head, {mod: {"p": None}}, {mod: current},
+                            {mod: current}, [], None)
+            refused = None
+            try:
+                quiet(ov.apply)
+            except VP.OverlayRefused as exc:
+                refused = str(exc)
+            ok(refused is not None and caller in refused and mod in refused and "removed" in refused,
+               f"overlay_imports_checks_dotted_modules: deleted dotted import refused: {refused}")
+        ok(os.path.isfile(os.path.join(repo, mod)),
+           "overlay_imports_checks_dotted_modules: refusal leaves module bytes untouched")
+        # Restore the red fixture if the checker let deletion through.
+        if not os.path.exists(os.path.join(repo, mod)):
+            write(os.path.join(repo, mod), "value = 1\n")
+        bad = land({mod: "def broken(\n"}, "invalid module")
+        git(repo, "fetch", "-q", "origin")
+        desired = {mod: "%s %s" % VP._tree_entry(repo, bad, mod)}
+        problems = VP.check_overlay_imports(repo, head, head, desired, {mod})
+        ok(any(c == caller and m == mod and "cannot parse" in d for c, m, d in problems),
+           f"overlay_imports_checks_dotted_modules: invalid dotted module refused: {problems}")
+        desired = {mod: current, pkg: VP._file_entry(repo, pkg)}
+        ok(VP.check_overlay_imports(repo, head, head, desired, {mod, pkg}) == [],
+           "overlay_imports_checks_dotted_modules: valid dotted import binds top-level package")
+        write(os.path.join(repo, caller), "try:\n    import rimflow.new_mod\nexcept ImportError:\n    pass\n")
+        ok(VP.check_overlay_imports(repo, head, head, {mod: None}, {mod}, [caller]) == [],
+           "overlay_imports_checks_dotted_modules: optional deleted import stays compatible")
+
+
 def main():
+    t_overlay_imports_checks_dotted_modules()
     t_overlay_imports_batches_blobs()
     t_park_hand_batches_tree_reads()
     t_new_file_held_out_of_overlay()

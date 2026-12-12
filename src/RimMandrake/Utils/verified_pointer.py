@@ -725,17 +725,20 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
             if isinstance(n, ast.Import):
                 for a in n.names:
                     local = a.asname or a.name.split(".")[0]
-                    target, is_del = resolve_any(a.name if a.asname else a.name.split(".")[0], 0)
-                    if is_del:
-                        aliases.pop(local, None)
+                    target, is_del = resolve_any(a.name, 0)
+                    if target and not in_import_try:
+                        (deleted_imports if is_del else imported_modules).add(target)
+                    # `import pkg.mod` imports pkg.mod but binds the local name pkg.
+                    bound, bound_del = (resolve_any(a.name.split(".")[0], 0)
+                                        if not a.asname and "." in a.name else (target, is_del))
+                    if bound and not bound_del:
+                        aliases[local] = bound
                         if not in_import_try:
-                            deleted_imports.add(target)
-                    elif target:
-                        aliases[local] = target
-                        if not in_import_try:
-                            imported_modules.add(target)
+                            imported_modules.add(bound)
                     else:
                         aliases.pop(local, None)
+                        if bound_del and not in_import_try:
+                            deleted_imports.add(bound)
             elif isinstance(n, ast.ImportFrom):
                 if n.module is None and n.level > 0:
                     for a in n.names:
