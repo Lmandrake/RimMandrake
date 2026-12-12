@@ -671,6 +671,10 @@ def t_real_run_and_bundle_stores_hold_the_item():
         row = L.tick(root=X["root"], fx=fx)["items"][iid]
         chk(lambda: row["decision"] == "run_live" and "WB-fixture" in row["why"],
             "a real bundle record holds the item without an injected bundle_of function")
+        WB.store_write({"id": "WB-fixture", "state": "finished", "members": [iid]})
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: L.live_bundle_of(iid) is None and row["decision"] == "would_close",
+            "finished real run and bundle records release the item on the next beat")
         with open(WB.store_path("WB-fixture"), "w") as stream:
             stream.write("{torn")
         row = L.tick(root=X["root"], fx=fx)["items"][iid]
