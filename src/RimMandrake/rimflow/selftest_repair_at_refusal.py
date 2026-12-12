@@ -382,6 +382,12 @@ def _check_tick_repair_landing(repo, path, pointer, head):
 
     fx.update(sync_clone=sync_clone, clone=lambda: (0, 0), clone_head=lambda: head)
 
+    code_at_decide = []
+
+    def decide(cfg, *args, **kwargs):
+        code_at_decide.append(cfg.get("_code"))
+        return [{"mod": mod, "decision": "launch", "why": "steward owed"}], [mod]
+
     # Give the tick one act to send, independent of stage logic or the host's live controls.
     with (patch.object(MD, "sdir", return_value=repo),
           patch.object(MD, "REPO", repo),
@@ -392,12 +398,12 @@ def _check_tick_repair_landing(repo, path, pointer, head):
           patch.object(MD.PC, "state", return_value={}),
           patch.object(MD.PC, "off", return_value=None),
           patch.object(MD, "execute") as execute,
-          patch.object(MD, "decide", side_effect=lambda *a, **kw: (
-              [{"mod": mod, "decision": "launch", "why": "steward owed"}], [mod]))):
+          patch.object(MD, "decide", side_effect=decide)):
         behind_rd = forecast()
         behind = behind_rd["mods"][mod]
         applied_rd = MD.tick(repo, cfg, True, fx=fx, now=NOW)
         sent = execute.call_args.args[4]
+        applied_stamp = code_at_decide[-1]
         # the files an applying tick writes (the sealed fresh read of 33d8ea675d37: a tick that set running_code on its
         # returned dict only, or wrote the post-sync HEAD to a file, passed this test)
         with open(os.path.join(repo, "reading.json")) as f:
@@ -416,6 +422,10 @@ def _check_tick_repair_landing(repo, path, pointer, head):
     check(applied_rd.get("running_code") == pointer and applied["decision"] == "repairing" and not sent,
           "the-tick-reads-the-code-it-runs: applying tick still uses the pre-sync pointer (%s, %s, sent %s)" %
           (applied_rd.get("running_code"), applied["decision"], sent))
+    pointer_stamp = _git(repo, "rev-parse", pointer + ":src/RimMandrake/rimflow")
+    check(applied_stamp == pointer_stamp,
+          "the-tick-reads-the-code-it-runs: applying tick gives decide the pre-sync rimflow tree (%s, expected %s)"
+          % (applied_stamp, pointer_stamp))
     check(on_disk.get("running_code") == pointer and last_tick.get("running_code") == pointer[:10],
           "the-tick-reads-the-code-it-runs: reading.json and ticks.jsonl carry the pre-sync pointer (%r, %r)" % (
               on_disk.get("running_code"), last_tick.get("running_code")))
