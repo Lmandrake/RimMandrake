@@ -11551,3 +11551,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`agreement`, `record_plan`, `main`) and `src/RimMandrake/rimflow/selftest_work_router.py`. Verified `page_evaluates_its_plan_once` and `plan_history_keeps_needed_rows_and_joins_once` match the code and tests. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 50 promises passed`). `boundary_check.py` covered 45 of 45 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `936073dc73d` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sat Dec 12 12:28:10 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2843193d8 -> 33417cadd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 9 left of 2575 matched`: 8 reviewable files + self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
+- landed: main (pending publish)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
