@@ -2700,6 +2700,10 @@ def gate_step(root, mod, _reread=False):
                "visit %d's counted pass waits: %s; the run fixes them all, test first, closes each ticket "
                "with its sha and resolves his early look; the visit then runs only the scenes the fix touched "
                "(build_match check %s)" % (item, ing["visit"], ing.get("batch_fix"), mod))
+    elif ing and ing.get("owed") == "no exit block" and (ing.get("exit") or {}).get("no_summary") is True:
+        nxt = ("NEXT (automatic: the Dispatch tick launches its driver when the game is free, unless its own launch for "
+               "this visit already ran, then PAUSED): visit %d's folder %s holds other writers' files and no SUMMARY.md, "
+               "so no driver has run it" % (ing["visit"], ing["exit"]["record"]))
     elif ing and ing.get("owed") == "no exit block":
         nxt = ("NEXT (wait on its live run, else PAUSED): visit %d is recorded without an exit block: its run writes one, "
                "or (nothing live) the mod is PAUSED until someone reads %s/SUMMARY.md" % (ing["visit"], ing["exit"]["record"]))
@@ -4064,6 +4068,10 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
         return 2, "REFUSED: --item is required (a ledger item filed on origin/main)", None
     text, f = brief_text(root, mod, budget_usd, bars=bars)
     ok_owed = ("cycle", "run") + (("no exit block",) if resume else ()) + (("resume",) if resume or fresh_of else ())
+    if f.get("stage") == "in_game" and f.get("owed") == "no exit block" and (f.get("exit") or {}).get("no_summary") is True:
+        # a visit folder with no SUMMARY.md has no driver's record: its driver is owed (read_ingame_exit no_summary;
+        # the Dispatch step's fence against a second launch is its own launch record, decide_ingame)
+        ok_owed += ("no exit block",)
     if fresh_of and f.get("stage") == "blind_challenge":
         head, _, rest = text.partition("\n\n")
         text = "\n".join([head, ""] + fresh_cycle_text(f, fresh_of)) + "\n" + rest
@@ -6615,6 +6623,10 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     out["claimed"] = blk
     if not builder_rows and (not blk or not all(k in blk for k in INGAME_KEYS)):
         out["state"] = "no_exit_block"
+        # no SUMMARY.md at all: no driver opened the record, though other writers (a ticket's visit-row, its scripts/
+        # and evidence/) may have put files here; the Dispatch step owes the visit's driver when it has no launch of
+        # its own for the visit (maturation_dispatch.decide_ingame; Pyrelands visit 2, 2026-12-11)
+        out["no_summary"] = not os.path.exists(os.path.join(d, "SUMMARY.md"))
         out["why"].append("%s/SUMMARY.md has no Exit block with %s%s" % (
             rel(mod, base), ", ".join(INGAME_KEYS), "" if blk is None else " (found: %s)" % (", ".join(sorted(blk))
                                                                                             or "none")))

@@ -1816,15 +1816,53 @@ def ingame_main():
         chk(t_lane_stop, "that driver ended and only the lane's rows stand there: stopped, no second automatic try")
 
         def t_lane_not_alone():
+            reset()
+            lane_rows(lane, **{"SUMMARY.md": "# visit 1\n"})
+            return dec(tick(on)) == "visit_unfinished" and not launches()
+        chk(t_lane_not_alone, "a SUMMARY.md with no exit block beside the lane's rows still reads visit_unfinished: a "
+                              "driver's record is never launched over")
+
+        # RIMMANDRAKE_A_VISIT_FOLDER_THAT_ONLY_A_TICKET_S_VISIT: run RIMMANDRAKE_RUN_PYRE_FIRE_CATCHES_THIRD_ON_RAIN_BUILD
+        # wrote 2 rows into Pyrelands visit_2 with `maturation.py visit-row` (by = its ticket id) and added scripts/ and
+        # evidence/; no driver ran the visit and it paused at visit_unfinished with 42 checks unrun (2026-12-11)
+        ticket = {"test": "sc_x", "verdict": "PASS", "by": "RIMMANDRAKE_RUN_PYRE_FIRE_CATCHES_THIRD_ON_RAIN_BUILD"}
+
+        def ticket_folder():
+            lane_rows(lane, dict(lane, test="sc_four_looks"), ticket, dict(ticket, test="sc_y"))
+            for sub in ("scripts", "evidence"):
+                os.makedirs(os.path.join(vdir, sub))
+                open(os.path.join(vdir, sub, "x.py"), "w").write("# a ticket's file\n")
+
+        def t_ticket_rows_launch():
             out = []
-            for rows, files in (((lane, {"test": "sc_x", "verdict": "PASS"}), {}), ((lane, '{"torn'), {}),
-                                ((lane,), {"SUMMARY.md": "# visit 1\n"}), ((), {})):
+            for rows in ((), (lane, '{"torn'), (lane, {"test": "sc_x", "verdict": "PASS"})):
                 reset()
-                lane_rows(*rows, **files)
-                out.append(dec(tick(on)) == "visit_unfinished" and not launches())
-            return all(out)
-        chk(t_lane_not_alone, "a driver's row, a torn row, a SUMMARY.md or an empty rows file beside the lane's rows still "
-                              "reads visit_unfinished: a record that a run left is never launched over")
+                if rows:
+                    lane_rows(*rows)
+                else:
+                    ticket_folder()
+                out.append((dec(tick(on)), len(launches())))
+            if out != [("launched", 1)] * 3:
+                print("  read: %s" % out)
+            return out == [("launched", 1)] * 3
+        chk(t_ticket_rows_launch, "a visit folder with no SUMMARY.md and no launch of the tick for the visit (lane rows, "
+                                  "two rows of a ticket's visit-row, scripts/, evidence/; a torn row; another writer's "
+                                  "row) and nothing live: the visit's driver launches")
+
+        def t_ticket_rows_once():
+            reset()
+            ticket_folder()
+            first = dec(tick(on))
+            unit = json.load(open(os.path.join(sd, "state.json")))["mods"]["Pyrelands"]["ingame_auto"][0]["unit"]
+            world["runs"]["Pyrelands"] = [{"unit": unit, "item": filed[0][0], "live": False, "at": T0}]
+            world["last_end"]["Pyrelands"] = T0 + 100
+            then = dec(tick(on, at=1200))
+            got = (first, then, len(launches()))
+            if got != ("launched", "visit_unfinished", 1):
+                print("  read: %s" % (got,))
+            return got == ("launched", "visit_unfinished", 1)
+        chk(t_ticket_rows_once, "the driver launched under that rule ends and again leaves no SUMMARY.md: "
+                                "visit_unfinished, never a second launch")
         shutil.rmtree(vdir, ignore_errors=True)
         reset()
 

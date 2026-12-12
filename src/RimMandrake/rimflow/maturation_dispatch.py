@@ -5774,6 +5774,18 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     mine = [x for x in ours if x.get("visit") == n]
     retry = mine[-1] if mine and retriable(cfg, mine[-1], f.get("killed"), mod) else None
     resume = bool(retry and retry.get("unit"))     # a killed driver's half-written visit is resumed, not unfinished
+    if owed == "no exit block" and not resume and not mine and ex.get("no_summary") is True:
+        # a visit folder is a driver's unfinished visit only when a driver ran on it: with no SUMMARY.md and no launch
+        # of this tick for the visit, other writers' files (a ticket's visit-row rows, its scripts/ and evidence/)
+        # are no driver's record, so its driver is owed (RIMMANDRAKE_A_VISIT_FOLDER_THAT_ONLY_A_TICKET_S_VISIT:
+        # Pyrelands visit 2 paused with 42 checks unrun, 2026-12-11). Once this tick launched it, `mine` holds the
+        # launch and a driver that again leaves no SUMMARY.md pauses below: never a second launch. A hand driver that
+        # ran on the visit pauses at hand_run_seen.
+        op = f.get("open_set") or {}
+        owed = "fix" if (op.get("blocking") or op.get("unread")) else "run"
+        if owed == "fix" and not f.get("batch_fix"):
+            f["batch_fix"] = M.batch_fix_text(n, op)
+        row["unrun_visit"] = "%s has no SUMMARY.md and this tick never launched its driver" % ex.get("record")
     if owed == "no exit block" and not resume:
         put("visit_unfinished", "nothing is live and %s has no exit block" % summ,
             "in-game visit %s has a record (%s) with no exit block and nothing live on it; nothing launches: the "
