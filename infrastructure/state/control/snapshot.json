@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797108257.3528225,
+ "last_act_at": 1797115293.8666337,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 971,
+ "rev": 973,
  "schema": 1,
- "sent_at": 1797108902.8472254,
- "sent_at_utc": "2026-12-12T20:55:02Z",
+ "sent_at": 1797116104.63001,
+ "sent_at_utc": "2026-12-12T22:55:04Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -834,19 +834,19 @@
   },
   "ticket_lane.opus_cap_usd": 120.0,
   "ticket_lane.sonnet_cap_usd": 50.0,
-  "ticket_lane.steve_slots": 6
+  "ticket_lane.steve_slots": 0
  },
  "source_host": "Archmagi",
  "switches": [
   {
-   "act": "ct_000971",
-   "at_pacific": "2026-12-12 12:44:17 PM PST",
+   "act": "ct_000972",
+   "at_pacific": "2026-12-12 02:41:12 PM PST",
    "date": "2026-12-12",
    "layer": "control",
-   "said": "You are fully authorized to do what it takes to get control of these machines, get us out of the current problem, diagnose it, fix it, and be done with it. No more of this, please!",
+   "said": "do NOT launch anything else on SteveDesktop",
    "scope": "family:list_dispatch",
    "until": null,
-   "why": "Troubleshooter emergency switch: a publish storm of 16 Codex scan-fix jobs jams both machines (SteveDesktop disk stalled 46 to 89 percent, Archmagi 1.9 per CPU) and the dispatcher's clones run code of 10:30 AM; no new ticket launch until the dispatcher fault is fixed and both machines read under their launch lines for two wakes. This window is the only launcher of ticket work meanwhile."
+   "why": "Conductor 2:42 PM PST 2026-12-12: the ticket lane stays off after its first end (the dispatcher item closed) because the lane launches Codex and Claude jobs on SteveDesktop, and the user ordered no new launch there until its disks are reconfigured. No switch closes one machine yet (worker rm-detached-bench-rimmandrake-reconfigure-stevedesktop-dis-1797115055 builds it). The Conductor puts the lane back on by hand as soon as SteveDesktop is closed by that switch; cost until then: no ticket-lane work on Archmagi"
   },
   {
    "act": "ct_000919",
