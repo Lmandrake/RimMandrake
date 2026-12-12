@@ -1,0 +1,8 @@
+PASS scene_sun_by_height/start_small_list 
+FAIL scene_sun_by_height/sun_offset_hot_high ExpectationFailed: hot_high: open offset 28.37 C differs from 55 x sin(71.0) = 52.02 C
+UNMEASURED scene_sun_by_height/sun_offset_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/sun_offset_cold upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/high_exceeds_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/foil_sun_heat_off upstream failed -- this chain's state is meaningless
+PLANTED directSunZenithC=30 restored 55
+[bridge split] 88.5 s wall: load 0.0 / ticks 72.5 / reads 0.5 / other 10.2 / outside calls 5.2 s

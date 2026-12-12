@@ -1,0 +1,8 @@
+PASS scene_sun_by_height/start_small_list 
+PASS scene_sun_by_height/sun_offset_hot_high 
+PASS scene_sun_by_height/sun_offset_low 
+PASS scene_sun_by_height/sun_offset_cold 
+PASS scene_sun_by_height/high_exceeds_low 
+PASS scene_sun_by_height/foil_sun_heat_off 
+[bridge split] 94.5 s wall: load 0.0 / ticks 80.0 / reads 0.7 / other 8.7 / outside calls 5.1 s
+rc=0

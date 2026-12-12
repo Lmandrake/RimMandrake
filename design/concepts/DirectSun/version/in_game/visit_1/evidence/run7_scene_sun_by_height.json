@@ -1,0 +1,121 @@
+{
+ "scene": "scene_sun_by_height",
+ "at": "2026-12-12T04:08:13Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "packages",
+     "result": 20
+    }
+   ]
+  },
+  {
+   "name": "sun_offset_hot_high",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "hot_high E 71.0 want 52.0 open 52.0 roof 0.0 felt 48.9/-3.1",
+     "result": {
+      "E": 71.049484,
+      "want": 52.01896714894302,
+      "open": 52.01897,
+      "roof": 0.0,
+      "felt": [
+       48.911170959472656,
+       -3.1077957153320312
+      ]
+     }
+    },
+    {
+     "call": "hot Heatstroke open 0.074 roof 0.000",
+     "result": [
+      0.074087925,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sun_offset_low",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "low E 14.0 want 13.3 open 13.3 roof 0.0 felt 8.3/-5.0",
+     "result": {
+      "E": 13.999245,
+      "want": 13.305001036966795,
+      "open": 13.305,
+      "roof": 0.0,
+      "felt": [
+       8.315093994140625,
+       -4.9899067878723145
+      ]
+     }
+    },
+    {
+     "call": "low clear 13.30 overcast 7.98 back 13.30",
+     "result": [
+      13.305,
+      7.983,
+      13.305
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sun_offset_cold",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "cold E 36.7 want 32.9 open 32.9 roof 0.0 felt 17.5/-15.4",
+     "result": {
+      "E": 36.695038,
+      "want": 32.86556396023726,
+      "open": 32.86556,
+      "roof": 0.0,
+      "felt": [
+       17.46074104309082,
+       -15.404821395874023
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "high_exceeds_low",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "foil_sun_heat_off",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'sunHeatEnabled': 'false'})",
+     "result": true
+    },
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'sunHeatEnabled': 'true'})",
+     "result": true
+    },
+    {
+     "call": "sunHeatEnabled off: offset 0.00 felt -14.8/-14.8",
+     "result": [
+      0.0,
+      -14.80896282196045,
+      -14.80896282196045
+     ]
+    }
+   ]
+  }
+ ]
+}
