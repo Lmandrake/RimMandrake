@@ -2942,9 +2942,11 @@ def void_probe_argv(concept, cause):
 
 
 def read_void_probe(argv):
-    """-> (exit code, its last line) of a dry check, run in this clone's root under VOID_PROBE_DEADLINE_S. A hang, or a
-    check that cannot start, is (None, why): could not look."""
+    """-> (exit code, its last line) of a dry check. The built-in read runs here; external probes run in this clone's
+    root under VOID_PROBE_DEADLINE_S. A hang, or a check that cannot start, is (None, why): could not look."""
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+    if len(argv) == 4 and argv[:3] == ["python3", "src/RimMandrake/rimflow/role_launch.py", "prelaunch-dry"]:
+        return prelaunch_dry(os.path.abspath(os.path.join(root, argv[3])))
     try:
         r = subprocess.run(argv, cwd=root, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL,
                            timeout=VOID_PROBE_DEADLINE_S)

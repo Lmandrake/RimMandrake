@@ -616,7 +616,25 @@ def test_covered_slot_preserves_switch_held_alarms():
           "finishing a covering run leaves held alarms unseen for their later release")
 
 
-TESTS = (test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_builtin_void_probe_starts_no_python():
+    from unittest.mock import patch
+    probe = RL.void_probe_argv("relative/concept", "the unit ended with no claude result of its own")
+    for rc in (0, 1, 2):
+        with patch.object(RL, "prelaunch_dry", return_value=(rc, "dry verdict")) as dry, \
+                patch.object(RL.subprocess, "run", return_value=cp(rc, "dry verdict\n")) as child:
+            answer = RL.read_void_probe(probe)
+        check(answer == (rc, "dry verdict"), "the in-process dry probe keeps exit %s and its explanation" % rc)
+        check(child.call_count == 0 and dry.call_count == 1,
+              "built-in void probe starts zero Python subprocesses (observed %d)" % child.call_count)
+        if dry.called:
+            check(dry.call_args.args == (os.path.join(RL.ROLE_REPO, "relative/concept"),),
+                  "a relative probe concept resolves in the tick clone, as in the subprocess")
+    with patch.object(RL.subprocess, "run", return_value=cp(1, "first\nlast\n")) as child:
+        check(RL.read_void_probe(["external-check"]) == (1, "last") and child.call_count == 1,
+              "external probes retain the bounded subprocess and last-line result")
+
+
+TESTS = (test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
