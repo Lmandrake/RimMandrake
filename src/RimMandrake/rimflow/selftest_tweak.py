@@ -188,6 +188,8 @@ def t_native_compiled_checks_stay_offline():
 
 
 def t_related_local_fixes_share_one_tweak():
+    assert T.scalar_shape(b'<size>(2,4)</size>') == T.scalar_shape(b'<size>(4,2)</size>')
+    assert T.scalar_shape(b'<size>(2,4)</size>') != T.scalar_shape(b'<size>(2,4,1)</size>')
     with fixture() as (root, _):
         sources = [SOURCE + '/Source/' + name + '.cs' for name in ('Rail', 'Feed')]
         dll, stamp = SOURCE + '/Assemblies/Example.dll', SOURCE + '/Assemblies/Example.dll.srchash'
@@ -794,6 +796,7 @@ def t_tweak_starts_no_blind_read():
 
             db = str(root / ".git" / "control.db")
             C.init(db)
+            S.seed_fixture_store(db, steps=["mod-pipeline-steering"])
             S.set_values({"mod_pipeline.advancing": [MOD]}, "fixture advancing list", p=db)
             if kind != "cs":
                 put(root, DEF, (root / DEF).read_text().replace(">2<", ">3<"))
@@ -806,7 +809,7 @@ def t_tweak_starts_no_blind_read():
 
             def make_scratch(_mod, r=root, rem=remote):
                 work = r / ".git" / f"work-{kind}"
-                git(r, "clone", "-q", "--shared", str(r), str(work))
+                git(r, "clone", "-q", "--no-local", str(rem), str(work))
                 git(work, "remote", "set-url", "origin", str(rem))
                 git(work, "config", "user.name", "Fixture")
                 git(work, "config", "user.email", "fixture@example.invalid")

@@ -132,7 +132,11 @@ def scalar_shape(data):
         text = (e.text or "").strip()
         if not len(e):
             try:
-                if Decimal(text).is_finite():
+                if text.startswith("(") and text.endswith(")"):
+                    parts = text[1:-1].split(",")
+                    if len(parts) in (2, 3) and all(Decimal(v.strip()).is_finite() for v in parts):
+                        text = "<finite vector %d>" % len(parts)
+                elif Decimal(text).is_finite():
                     text = "<finite scalar>"
             except InvalidOperation:
                 pass
@@ -1197,6 +1201,9 @@ def run(root, args):
         work = scratch_checkout(mod)
         landed = False
         try:
+            # The shared-store checkout does not have this clone's unreferenced
+            # candidate object. Drift checks read that candidate before replay.
+            git(work, "fetch", "-q", str(root), draft.candidate)
             check_drift(work, draft, rev(work, "HEAD"))
             # The checkout can include new unrelated commits. Recreate the same
             # candidate on that exact parent and measure what will actually land.
