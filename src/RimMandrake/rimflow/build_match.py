@@ -112,25 +112,27 @@ def _digest_file(path, h):
     never opened (a pipe would wait for a writer), and a file whose read length is not its size (a /proc file reads
     bytes at size 0) is refused, so every hash the cache keeps was read from bytes its size key describes (third GPT
     review, 2026-11-17). A read that fails with a transient errno is read again from its start; the bytes go into h
-    only after one whole read, so a retry never changes the hash."""
+    only after one whole read, returning a streamed copy so a retry never changes the caller's hash."""
     if not stat.S_ISREG(os.stat(path).st_mode):
         raise OSError("not a plain file: %s" % path)
     for attempt in range(READ_TRIES):
         try:
+            candidate = h.copy()
             with open(path, "rb") as f:
                 size = os.fstat(f.fileno()).st_size
-                chunks = list(iter(lambda: f.read(1 << 20), b""))
-            break
+                candidate.update(b"%d\0" % size)
+                got = 0
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    got += len(chunk)
+                    candidate.update(chunk)
+            if got != size:
+                raise OSError("read %d bytes of a %d-byte file: %s" % (got, size, path))
+            return candidate
         except OSError as e:
             if e.errno not in TRANSIENT_READ or attempt == READ_TRIES - 1:
                 raise
             time.sleep(RETRY_PAUSE_S)
-    got = sum(len(c) for c in chunks)
-    if got != size:
-        raise OSError("read %d bytes of a %d-byte file: %s" % (got, size, path))
-    h.update(b"%d\0" % size)
-    for c in chunks:
-        h.update(c)
+
 
 
 def _files(folder):
@@ -327,7 +329,7 @@ def _hash_files(folder, files, cache_dir):
     h = hashlib.sha256()
     for r, p in files:
         h.update(os.fsencode(r) + b"\0")                 # a name that is not UTF-8 hashes too
-        _digest_file(p, h)
+        h = _digest_file(p, h)
     out = "sha256:" + h.hexdigest()
     if key:
         _keep(key, out)

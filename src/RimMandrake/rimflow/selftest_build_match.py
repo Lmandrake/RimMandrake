@@ -887,6 +887,7 @@ def _any_file_digest(path, h):
         h.update(b"%d\0" % os.fstat(f.fileno()).st_size)
         for chunk in iter(lambda: f.read(1 << 20) or b"", b""):
             h.update(chunk)
+    return h
 
 
 def _path_chain_files(folder):
@@ -930,6 +931,59 @@ def _compose_error_ignored(root, mod):
     except (OSError, ValueError, AttributeError):
         pass
     return None
+
+
+def t_digest_streams_with_retry_safety():
+    import builtins
+    import hashlib
+    import tracemalloc
+    with tempfile.TemporaryDirectory() as root:
+        target = os.path.join(root, "large.bin")
+        chunk = b"x" * (1 << 20)
+        with open(target, "wb") as f:
+            for _ in range(8):
+                f.write(chunk)
+        reference = hashlib.sha256(b"large.bin\0" + b"8388608\0")
+        for _ in range(8):
+            reference.update(chunk)
+        expected = "sha256:" + reference.hexdigest()
+        tracemalloc.start()
+        try:
+            got = B.deployed_hash(root)
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+        check(got == expected, "streamed digest preserves exact path, size and file byte identity")
+        check(peak < 4 * (1 << 20), "8 MiB file uses less than 4 MiB traced temporary allocation: %d bytes" % peak)
+        real_open = builtins.open
+        attempts = []
+
+        class Interrupted:
+            def __init__(self, file, fail):
+                self.file, self.fail, self.reads = file, fail, 0
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.file.close()
+            def fileno(self):
+                return self.file.fileno()
+            def read(self, n):
+                self.reads += 1
+                if self.fail and self.reads == 2:
+                    raise OSError(errno.ENOMEM, "fixture interrupted after first chunk")
+                return self.file.read(n)
+
+        def interrupted(path, mode="r", *args, **kw):
+            file = real_open(path, mode, *args, **kw)
+            if path == target and mode == "rb":
+                attempts.append(path)
+                return Interrupted(file, len(attempts) == 1)
+            return file
+
+        with patch.object(builtins, "open", side_effect=interrupted), patch.object(B, "RETRY_PAUSE_S", 0):
+            got = B.deployed_hash(root)
+        check(got == expected and len(attempts) == 2,
+              "a partial read retry contributes every byte exactly once (%d opens)" % len(attempts))
 
 
 def t_check_visit_skips_unused_source_sha():
@@ -1137,7 +1191,7 @@ MUTANTS = {
     "full_read_as_minimal": lambda: setattr(B, "is_full", lambda test: False),
     "missing_counts": lambda: setattr(B, "REQUIRED", ()),
     "modsconfig_grepped": lambda: setattr(B, "active_mods", _regex_active),
-    "hash_names_only": lambda: setattr(B, "_digest_file", lambda p, h: None),
+    "hash_names_only": lambda: setattr(B, "_digest_file", lambda p, h: h),
     "any_host_walks": lambda: setattr(B, "WALK_HOST", None),
     "walk_stamp_ignored": lambda: setattr(B, "_stamped_hash", lambda folder: None),
     "transient_read_not_retried": lambda: setattr(B, "READ_TRIES", 1),
@@ -1176,6 +1230,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_digest_streams_with_retry_safety()
         t_check_visit_skips_unused_source_sha()
         t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()
