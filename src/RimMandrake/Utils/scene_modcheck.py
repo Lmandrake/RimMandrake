@@ -65,7 +65,11 @@ class RangeBridge(object):
 
 
     def _send(self, tool, args):
-        if tool in ("jawa/mod_settings_field",) and args.get("action") in ("set", "revert"):
+        # Every settings write carries the session's driver: a write without it is a standalone write, whose deviation
+        # record then refuses each later write and restore of the session (NOT_THE_DRIVER; DirectSun rehearsal 2026-12-12,
+        # the Forge's air heat set through mod_settings_fields' setField).
+        if (tool == "jawa/mod_settings_field" and args.get("action") in ("set", "revert")) or (
+                tool == "jawa/mod_settings_fields" and args.get("setField")):
             args = dict(args, driver=self.s.id)
         return self.s._look(tool, **args)
 

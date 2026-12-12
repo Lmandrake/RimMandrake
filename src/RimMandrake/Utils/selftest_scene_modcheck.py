@@ -204,6 +204,24 @@ def test_save_then_load_in_a_scene_rearms_the_range():
     assert ("jawa/range_environment", {"action": "arm", "driver": "drv1", "time": True, "temperature": True}) in s.sent
 
 
+def test_every_settings_write_carries_the_session_driver():
+    """A settings write without the session's driver is a standalone write: the game keeps it as the deviation record of
+    "standalone settings" and then refuses every write and restore of the session (NOT_THE_DRIVER), so a range scene
+    that sets a row after it reads UNMEASURED (DirectSun rehearsal on ArchBig 2026-12-12: the Forge's air heat set through
+    jawa/mod_settings_fields locked out shadeTakesLightEnabled and mountainShadeEnabled)."""
+    s = FakeSession()
+    b = M.RangeBridge(s, "live")
+    b.call("jawa/mod_settings_field", action="set", typeName="T", field="f", value="false")
+    b.call("jawa/mod_settings_field", action="revert")
+    b.call("jawa/mod_settings_fields", typeName="T", setField="f", setValue="true")
+    b.call("jawa/mod_settings_fields", typeName="T", fields="f")
+    b.call("jawa/mod_settings_field", action="get", typeName="T", field="f")
+    sent = [(tool, args.get("driver")) for tool, args in s.sent if tool.startswith("jawa/mod_settings_field")]
+    assert sent == [("jawa/mod_settings_field", "drv1"), ("jawa/mod_settings_field", "drv1"),
+                    ("jawa/mod_settings_fields", "drv1"), ("jawa/mod_settings_fields", None),
+                    ("jawa/mod_settings_field", None)], sent
+
+
 def test_staged_cast_is_confined_to_its_run():
     """A colonist of one run works only in its own sub-bay: on the shared range a free colonist took other bays' work and
     never delivered to its own repair (sc_uninstall_during_repair waited 30000 ticks in staging, rehearsal 2026-12-11)."""

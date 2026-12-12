@@ -1267,6 +1267,13 @@ if Suite is not None:
             first = first or bad
         need(False, "%s: no shift of the layout lies in open sun (unshifted: %s)" % (what, first))
 
+    def need_open_grows(rate, what):
+        """UNMEASURED when the crop in open sun does not grow (rate 0: resting at local night, or the tile too hot or cold
+        for it): a shaded crop cannot then be seen to grow slower than open, so no comparison was made (DirectSun
+        rehearsal on ArchBig 2026-12-12: 'camp rice in band 0.0 vs open 0.0' read FAIL)."""
+        need(rate is not None and rate > 0.0, "%s: the crop in open sun does not grow (rate %s %%): no comparison" % (
+            what, rate))
+
     def need_open_sun(s, cells, what):
         """UNMEASURED SITE when a staged cell is already shaded before its casters stand: at a low sun the massif's band
         reached the camp's tent, tree and wall cells (offsets 50-56, 'mountain shade'; DirectSun visit 1, Steve2
@@ -1615,7 +1622,13 @@ if Suite is not None:
                 st = stage_massif_and_ridge(s, band, biome=biome)
                 call(s, "rimworld/jump_camera_to_cell", x=st["m_edge"][0], z=st["m_edge"][1])
                 cam = call(s, "rimworld/get_camera_state")
-                need(cam.get("success") is not False and cam.get("x") is not None, "%s: camera state unreadable" % tag)
+                # the cell under the camera is mapPosition {x, z} (read live on ArchBig 2026-12-12); a top-level x never
+                # existed, so this read was UNMEASURED on every run (visit 1: COULD NOT LOOK, camera state unreadable)
+                at = cam.get("mapPosition") if isinstance(cam.get("mapPosition"), dict) else {}
+                need(cam.get("success") is not False and num(at.get("x")) is not None and num(at.get("z")) is not None,
+                     "%s: camera state unreadable: %s" % (tag, json.dumps(cam)[:200]))
+                need(max(abs(num(at["x"]) - st["m_edge"][0]), abs(num(at["z"]) - st["m_edge"][1])) <= 2,
+                     "%s: the camera is at %s, not on the band's edge %s" % (tag, at, st["m_edge"]))
                 m_len, m_pts, m_rows = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
                 need(m_len > 1, "%s: grid band empty" % tag)
                 looked(A.advance, s, 5)
@@ -1672,13 +1685,14 @@ if Suite is not None:
                 # mast's (3 x 1, lee height 4.5, one cell of lee at least), read past the mast's footprint.
                 caster = "RM_LongShadeMast" if tag == "high" else "Wall"
                 past = (2 if abs(dx) >= abs(dz) else 1) if tag == "high" else 1
-                w1 = arena_cell(st, 40, 14)
-                lee1 = ray_cells(w1, st["dir"], past)[-1]
-                w2 = arena_cell(st, 40, 24)
-                lee2 = ray_cells(w2, st["dir"], past)[-1]
-                tent = arena_cell(st, 50, 14)
-                tree = arena_cell(st, 50, 24)
-                open_c = arena_cell(st, 40, 40)
+                # The layout shifts until every staged cell reads open sun, as the camp's does: at a low sun the massif's
+                # band reached the fixed cells ((55, 55) 'mountain shade', DirectSun rehearsal on ArchBig 2026-12-12)
+                lee_of = lambda c: ray_cells(c, st["dir"], past)[-1]  # noqa: E731
+                g = open_layout(s, st, {"w1": (40, 14), "w2": (40, 24), "tent": (50, 14), "tree": (50, 24), "open": (40, 40)},
+                                lambda g: [g["w1"], lee_of(g["w1"]), g["w2"], lee_of(g["w2"]), g["tent"], g["tree"],
+                                           g["open"]], "%s crops" % tag)
+                w1, w2, tent, tree, open_c = g["w1"], g["w2"], g["tent"], g["tree"], g["open"]
+                lee1, lee2 = lee_of(w1), lee_of(w2)
                 band_c = m_pts[0]
                 need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c])
                 need_open_sun(s, [w1, lee1, w2, lee2, tent, tree, open_c], "%s crops" % tag)
@@ -1703,6 +1717,7 @@ if Suite is not None:
                     rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
                     need(all(v is not None for v in rates.values()), "%s %s: unreadable growth rates %s" % (tag, crop_def, rates))
                     t._record("%s %s rates %s" % (tag, crop_def, rates), rates)
+                    need_open_grows(rates["open"], "%s %s" % (tag, crop_def))
                     for sh_k in ("lee", "tent", "band"):
                         if not (0.0 < rates[sh_k] < rates["open"]):
                             fail("%s %s: %s rate %.1f not strictly between 0 and open %.1f" % (tag, crop_def, sh_k, rates[sh_k], rates["open"]))
@@ -2001,6 +2016,7 @@ if Suite is not None:
             need(all(v is not None for v in (oi, oo, ri, ro, pi, po)), "interaction reads empty")
             t._record("in vs out: drawn %.2f/%.2f, offset %.1f/%.1f, rice %.1f/%.1f, panel %.0f/%.0f" % (
                 dc.get(st["c_in"], 0), dc.get(st["c_out"], 0), oi, oo, ri, ro, pi, po), [dc, oi, oo, ri, ro, pi, po])
+            need_open_grows(ro, "interaction rice")
             if not (dc.get(st["c_in"], 0) > 0.05 and dc.get(st["c_out"], 0) <= 0.01):
                 fail("drawn band does not cover the shaded half alone: %s" % dc)
             if not (oi <= 0.5 and oo > 0.5 and 0.0 < ri < ro and 0.0 < pi < po):
@@ -2055,6 +2071,7 @@ if Suite is not None:
             need(c_band in crops and c_open in crops, "%s: camp rice missing" % tag)
             rb, ro = growth_rate(s, crops[c_band]), growth_rate(s, crops[c_open])
             need(rb is not None and ro is not None, "%s: rice rates unreadable" % tag)
+            need_open_grows(ro, "%s camp rice" % tag)
             if not (0.0 < rb < ro):
                 fail("%s: camp rice in band %.1f vs open %.1f" % (tag, rb, ro))
             dc = drawn_cells(s, [c_band, c_open])

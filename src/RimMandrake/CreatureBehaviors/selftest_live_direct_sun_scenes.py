@@ -361,7 +361,11 @@ class Fake:
                 return {'success': True, 'ops': ';'.join(ops)}
             z0 = int(kw['rects'].split(',')[1])
             return {'success': True, 'ops': ';'.join('RoofRockThick:95,%d,4,1' % z for z in range(z0, z0 + 40) if 30 <= z <= 90)}
-        if tool == 'rimworld/get_camera_state': return {'success': True, 'x': 50, 'z': 50, 'zoom': 20}
+        if tool == 'rimworld/jump_camera_to_cell': s.cam = (kw['x'], kw['z']); return {'success': True}
+        # the real reply (read live on ArchBig 2026-12-12): the cell under the camera is mapPosition {x, z}, no top-level x
+        if tool == 'rimworld/get_camera_state':
+            x, z = getattr(s, 'cam', (50, 50))
+            return {'success': True, 'mapIndex': 1, 'rootSize': 24.0, 'mapPosition': {'x': x, 'z': z}}
         if tool == 'rimworld/save_game':
             s.saves[kw['saveName']] = (set(s.mroof_thick), set(s.mroof_thin), set(s.tents), set(s.walls))
             return {'success': True}
@@ -554,6 +558,17 @@ class Forge:
         raise AssertionError(tool)
 
 
+def a_resting_open_crop_is_no_comparison():
+    """The crop in open sun at rate 0 (night, or a tile too hot for it) is no chance to compare: UNMEASURED, not FAIL."""
+    M.need_open_grows(12.0, "open")
+    try:
+        M.need_open_grows(0.0, "open")
+    except Exception as e:  # noqa: BLE001
+        assert M._is_expectation(e) and "UNMEASURED" in str(e), e
+    else:
+        raise AssertionError("an open crop at rate 0 passed as a comparison")
+
+
 def air_heat_waits_from_the_tick_it_reads():
     for over in (0, 5):
         row = A.air_heat_row(Forge(over), (5, 5))
@@ -618,7 +633,7 @@ KNOWN_OPEN = {}
 def main():
     bad = []
     for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
-                  air_heat_waits_from_the_tick_it_reads):
+                  air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison):
         try:
             check()
         except AssertionError as e:
