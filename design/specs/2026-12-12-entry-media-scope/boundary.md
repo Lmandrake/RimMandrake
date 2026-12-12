@@ -1,6 +1,6 @@
 # BOUNDARY: media reads follow a proven offline Python entry
 
-Code: `src/RimMandrake/rimflow/judge_certificate.py`. Check: `src/RimMandrake/rimflow/selftest_certificate_media_entry.py`.
+Code: `src/RimMandrake/rimflow/judge_certificate.py` and `src/RimMandrake/rimflow/selftest_certificate_media_entry.py`. Check: `src/RimMandrake/rimflow/selftest_certificate_media_entry.py`.
 
 The media guard continues to refuse explicit media paths in `reads` or `command`. For a Python file which contains media references, it may omit an unrelated top-level function body only after it proves the command selects the declared entry through a supported literal dispatch or the real modcheck offline-chain dispatch shape. It scans selected function bodies, their local helpers, all module initialization and definition-time headers. No test metadata waives a media read. Unknown command/entry/dispatch, dynamic local selection, unsupported registry mutation or parse failure retains the whole-file scan. Non-Python scripts retain the whole-file scan.
 

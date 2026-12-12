@@ -1,6 +1,6 @@
 # BOUNDARY: restore an owned automatic ejection with its repair
 
-Code: `src/RimMandrake/Utils/publish_ejected_repair.py`, the explicit flag and candidate hooks in `publish.py`, and its argument handling in `publish_job.py`.
+Code: `src/RimMandrake/Utils/publish_ejected_repair.py`, `src/RimMandrake/Utils/selftest_publish_ejected_repair.py`, `src/RimMandrake/Utils/publish.py` and `src/RimMandrake/Utils/publish_job.py`.
 
 `./publish --restore-ejected <revert SHA>` asks to restore one recorded automatic tip-check ejection into the replay candidate before replaying this clone's follow-ups. It does not change the general landed-twin skip rule. The canonical ejection record, full commit IDs, exact automatic revert tree and trailer, upstream ancestry, and a retained local original or proved landed twin must all agree. An unknown record, human revert, foreign unit or conflicting restoration refuses. Later upstream edits to any restored path refuse, including a human restore and reversion whose final bytes equal the automatic ejection. The working tree and refs are untouched by candidate construction.
 

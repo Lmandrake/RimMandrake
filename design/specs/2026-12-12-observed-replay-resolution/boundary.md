@@ -1,6 +1,6 @@
 # BOUNDARY: resolve committed replay conflicts against observed blobs
 
-Code: `src/RimMandrake/Utils/publish_replay_resolution.py`, its explicit flag/replay/admission hooks in `publish.py`, and flag argument handling in `publish_job.py`.
+Code: `src/RimMandrake/Utils/publish_replay_resolution.py`, `src/RimMandrake/Utils/selftest_publish_replay_resolution.py`, `src/RimMandrake/Utils/publish.py` and `src/RimMandrake/Utils/publish_job.py`.
 
 `./publish --resolve-replay <manifest.json>` accepts an investigator's already reconciled committed HEAD bytes for explicitly named replay conflicts. The manifest records full origin and HEAD revisions, their exact per-path blob and mode, and a reason. Only actual conflicts in paths changed by the replayed local commit can use those bytes. Missing paths, uncommitted desired bytes, changed origin or HEAD snapshots, malformed manifests and unexpected conflicts refuse. Unrelated remote files are preserved. No working tree, index or ref is changed while constructing the candidate.
 
