@@ -180,6 +180,15 @@ class Instruments(unittest.TestCase):
             for data in (None,{},[],[None],[1],['bad']):self.assertTrue(C.offences(kind,data))
             self.assertEqual(C.evaluate(kind,None)['outcome'],'UNMEASURED')
 
+    def test_unreadable_phase_clock_is_unmeasured(self):
+        for field in ('tick_from', 'tick_to'):
+            with self.subTest(field=field):
+                arms=fixture('twitcher')
+                arms[0][field]=None
+                bad=C.offences('twitcher',arms)
+                self.assertEqual(len(bad),1,bad)
+                self.assertTrue(bad[0].startswith('UNMEASURED cycle:'),bad)
+
     def test_sealed_identity_and_explicit_bar_verdicts(self):
         for kind in KINDS:
             packet=dict(scene='sc_'+kind,build='build1',mod_list_hash='list1',look_id='look1',scene_fp='fp1')
@@ -231,6 +240,20 @@ class Instruments(unittest.TestCase):
             self.assertEqual(set(looks['sc_'+kind]['bars']),set(C.BARS[kind]))
         self.assertIn('T_THORNS_CHECKS',maker)
         self.assertIn('THORNS_READS',maker)
+
+    def test_published_table_wiring(self):
+        con=HERE.parents[2]/'design/concepts/LeaningScrub'
+        tests=json.loads((con/'version/test_table.json').read_text())['tests']
+        reader='src/RimMandrake/LeaningScrub/validation_thorns.py'
+        checker='src/RimMandrake/LeaningScrub/check_thorns.py'
+        for kind in KINDS:
+            with self.subTest(kind=kind):
+                row=tests['sc_'+kind]
+                self.assertEqual(row['command'],f'python3 {reader} scene_{kind}')
+                self.assertEqual(row['file'],reader)
+                self.assertTrue({reader,checker}.issubset(row['reads']))
+        self.assertEqual(tests.get('T_THORNS_CHECKS',{}).get('command'),
+                         'python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py')
 
     def test_entries_run_without_game_and_refuse_absence(self):
         path=HERE/'validation_thorns.py'

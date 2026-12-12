@@ -186,9 +186,9 @@ def offences(kind, arms):
             try:
                 fields(a,'name actor tick_from tick_to phases '+FIELDS[kind])
                 need(text(a['actor']),'missing actor identity')
-                need(type(a['tick_from']) is int and type(a['tick_to']) is int and
-                     0<=a['tick_from']<a['tick_to']<=2147483647,
-                     'unreadable scene phase clock')
+                if type(a['tick_from']) is not int or type(a['tick_to']) is not int:
+                    raise Missing('unreadable scene phase clock')
+                need(0<=a['tick_from']<a['tick_to']<=2147483647,'invalid scene phase clock')
                 need(isinstance(a['phases'],list) and a['phases'],'missing observation phases')
                 cursor=a['tick_from']
                 for phase in a['phases']:

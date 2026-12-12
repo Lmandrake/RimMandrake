@@ -1231,21 +1231,38 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_thorns.py",
    "entry": "scene_twitcher",
    "observes": "At ordinary zoom the player sees one lash, spent/drooping pose and recovery agreeing with saved clock/inspect; no repeated spent lash.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/check_thorns.py",
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
+    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
+    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_twitcher",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_thorns.py scene_twitcher",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "B",
    "why_game_from_leaf": "twitcher",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_observation_reader",
    "hold": "owner_review",
    "new": false,
    "defs": [],
@@ -1255,8 +1272,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_VINE_FORMS_AND_CRAFT)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_hollow": {
@@ -2378,21 +2395,38 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_thorns.py",
    "entry": "scene_thornhold_quill",
    "observes": "The observer sees attributed quill wound/venom through its damage path, distinguishing ordinary hunting setup.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/check_thorns.py",
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
+    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
+    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_thornhold_quill",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_thorns.py scene_thornhold_quill",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "B",
    "why_game_from_leaf": "thornhold_quill",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_observation_reader",
    "hold": "immediate",
    "new": false,
    "defs": [],
@@ -2402,8 +2436,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_thornhold_den": {
@@ -2411,21 +2445,38 @@
    "kind": "live_minimal",
    "stage": "6",
    "scene_kind": "acceptance",
-   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "file": "src/RimMandrake/LeaningScrub/validation_thorns.py",
    "entry": "scene_thornhold_den",
    "observes": "The observer sees den binding and scoped stand against actual attacker with bounded recovery/return; peaceful passing alone causes no attack.",
    "reads": [
-    "src/RimMandrake/LeaningScrub/validation.py"
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/check_thorns.py",
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
+    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
+    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs"
    ],
-   "command": "bridge: src/RimMandrake/LeaningScrub/validation.py scene_thornhold_den",
+   "command": "python3 src/RimMandrake/LeaningScrub/validation_thorns.py scene_thornhold_den",
    "why_game": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
    "cheaper_why": "Actual engine AI/jobs, rendering/audio or saved identity behavior is required; source or direct helper call alone cannot establish this play result.",
-   "live_kind": null,
+   "live_kind": "B",
    "why_game_from_leaf": "thornhold_den",
    "why_full_list": "",
-   "entry_exists": false,
+   "entry_exists": true,
    "item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
-   "scene_status": "planned_missing_complete_entry",
+   "scene_status": "built_observation_reader",
    "hold": "immediate",
    "new": false,
    "defs": [],
@@ -2435,8 +2486,8 @@
    ],
    "runs_today": {
     "ran": false,
-    "entry_exists": false,
-    "why": "entry not written yet: Stage 3 work (SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS)"
+    "entry_exists": true,
+    "why": "entry present; a scene is run at its stage"
    }
   },
   "sc_surrik": {
@@ -3735,6 +3786,52 @@
     "ran": false,
     "why": "Stage 8: the owner's own walk"
    }
+  },
+  "T_THORNS_CHECKS": {
+   "id": "T_THORNS_CHECKS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+   "entry": null,
+   "observes": "Twitcher and Thornhold observation instruments",
+   "reads": [
+    "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "src/RimMandrake/LeaningScrub/check_thorns.py",
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
+    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
+    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs",
+    "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py"
+   ],
+   "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+   "new": false,
+   "item": null,
+   "defs": [],
+   "symbols": [],
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "build": "1f2b594add28af3681bb",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "rc": 0,
+    "seconds": 0.6,
+    "last": "OK",
+    "at": "2026-12-12T07:27:07Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_thorns_checks.txt.gz",
+    "result": "PASS"
+   }
   }
  },
  "bars": [
@@ -4275,12 +4372,13 @@
     "sc_weeper",
     "sc_sleeper",
     "sc_lure",
+    "T_THORNS_CHECKS",
     "T_SELFTEST"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -5002,12 +5100,13 @@
     "sc_cruststar",
     "sc_shirrel_flight",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_THORNS_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -5037,12 +5136,13 @@
     "sc_cruststar",
     "sc_shirrel_flight",
     "sc_rollbug",
-    "ix_ecology_places"
+    "ix_ecology_places",
+    "T_THORNS_CHECKS"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
+   "every_decider_runnable_today": true,
    "any_test_runnable_today": true
   },
   {
@@ -6399,12 +6499,14 @@
    "decides": [
     "sc_thornhold_quill"
    ],
-   "supports": [],
+   "supports": [
+    "T_THORNS_CHECKS"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "thornhold_den",
@@ -6415,12 +6517,14 @@
    "decides": [
     "sc_thornhold_den"
    ],
-   "supports": [],
+   "supports": [
+    "T_THORNS_CHECKS"
+   ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
-   "every_decider_runnable_today": false,
-   "any_test_runnable_today": false
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
   },
   {
    "id": "surrik",
@@ -6611,6 +6715,7 @@
     "sc_maker"
    ],
    "supports": [
+    "T_THORNS_CHECKS",
     "T_SIX_CHECKS",
     "T_EDGE_CHECKS",
     "T_SELFTEST"
