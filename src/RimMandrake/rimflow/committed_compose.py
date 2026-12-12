@@ -94,13 +94,19 @@ def payload(root,commit,mod,holds=(),manifest=None):
     if manifest is None:raise CouldNotCompose('the judged commit does not compose '+mod)
     composed=None;source=None
     try:
-        with tempfile.TemporaryDirectory(prefix='judged-compose-',dir=C.scratch_dir()) as temporary:
-            source=Path(temporary)/'src';source.mkdir()
-            _materialize(root,commit,manifest,source)
-            target,composed,extra=C.build(str(source),D.tree,copy.deepcopy(list(holds)),log=lambda _:None)
-            yield {'folder':composed,'target':target,'pid':manifest['about']['packageId'],'holds':list(holds)+extra}
-    except (OSError,ValueError,KeyError,TypeError,C.ComposeError,subprocess.SubprocessError) as exc:
+        temporary=tempfile.TemporaryDirectory(prefix='judged-compose-',dir=C.scratch_dir())
+    except (OSError,ValueError,TypeError) as exc:
         raise CouldNotCompose('the judged committed host could not be composed: '+str(exc)) from exc
+    try:
+        with temporary as temp_dir:
+            try:
+                source=Path(temp_dir)/'src';source.mkdir()
+                _materialize(root,commit,manifest,source)
+                target,composed,extra=C.build(str(source),D.tree,copy.deepcopy(list(holds)),log=lambda _:None)
+                host={'folder':composed,'target':target,'pid':manifest['about']['packageId'],'holds':list(holds)+extra}
+            except (OSError,ValueError,KeyError,TypeError,C.ComposeError,subprocess.SubprocessError) as exc:
+                raise CouldNotCompose('the judged committed host could not be composed: '+str(exc)) from exc
+            yield host
     finally:
         if source is not None:
             names={e['source'] for e in C.composed_entries(manifest)}|{manifest['shell']['source']}

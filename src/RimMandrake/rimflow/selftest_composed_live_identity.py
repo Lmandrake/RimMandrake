@@ -63,13 +63,13 @@ class Fixture:
         else:p.write_text(data)
         return p
     def git(self,*args):return subprocess.run(['git','-C',str(self.root),'-c','user.name=fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false',*args],capture_output=True,text=True,check=True).stdout
-    def identity(self,receipt=None,holds=None):
+    def identity(self,receipt=None,holds=None,mod='FixtureMember'):
         outer=self
         class Bridge:
             def call(self,tool,args):
                 if tool!='jawa/running_mods':raise AssertionError('no live tool allowed: '+tool)
                 return copy.deepcopy(receipt or outer.receipt)
-        evidence=J.LiveEvidence(str(self.root),'FixtureMember','ArchSmall',{},str(self.home),Bridge(),self.commit)
+        evidence=J.LiveEvidence(str(self.root),mod,'ArchSmall',{},str(self.home),Bridge(),self.commit)
         with patch.object(GI,'game_dir',return_value=str(self.game)),patch.object(GI,'data_dir',return_value=str(self.data)),patch.object(GI,'procs',return_value=[{'pid':12345,'start':self.started}]),patch.object(D,'load_holds',return_value=copy.deepcopy(holds or [])),patch.object(C,'scratch_dir',return_value=str(self.home/'compose')),patch.object(M,'DATA',str(self.home/'empty-data')),patch.object(M,'WORKSHOP',str(self.home/'empty-workshop')):
             return evidence.identity()
 
@@ -119,8 +119,13 @@ class Cases(unittest.TestCase):
     def test_source_holds_translate_and_unheld_files_stay_required(self):
         f=Fixture(self);path=f.folder/'Biomes/Member/proof/held.json';path.write_text('held old bytes')
         holds=[{'pattern':'FixtureMember/proof/*','reason':'fixture held evidence','lineno':1,'hits':0}]
+        dest_holds=[{'pattern':'Fixture.Biomes/Biomes/Member/proof/*','reason':'fixture destination hold','lineno':2,'hits':0}]
         self.assertTrue(f.identity(holds=holds)[0].startswith('sha256:'))
+        self.assertTrue(f.identity(holds=dest_holds)[0].startswith('sha256:'))
         with self.assertRaises(J.Refused):f.identity()
+        next(f.folder.rglob('FixtureSibling.xml')).write_text('<Defs>unheld drift</Defs>')
+        with self.assertRaises(J.Refused):f.identity(holds=holds)
+        with self.assertRaises(J.Refused):f.identity(holds=dest_holds)
     def test_poststart_file_and_directory_writes_still_refuse(self):
         import os
         for directory in (False,True):
@@ -166,9 +171,68 @@ class Cases(unittest.TestCase):
         self.assertEqual(set(D._INV),before_cache)
 
 
-def t_committed_complete_host():return unittest.TestSuite([Cases('test_matching_complete_host_is_identified'),Cases('test_checkout_and_wave_drift_do_not_replace_the_commit'),Cases('test_source_holds_translate_and_unheld_files_stay_required'),Cases('test_unreadable_and_missing_committed_inputs_fail_closed'),Cases('test_materialized_bytes_must_match_the_committed_blob'),Cases('test_temporary_commit_and_compose_inputs_are_removed')])
+    def test_payload_does_not_swallow_caller_exceptions(self):
+        import committed_compose as CC
+        for exc_cls,msg in ((KeyError,'caller-key-error'),(OSError,'deployed-read-error'),(ValueError,'caller-value-error')):
+            with self.subTest(exc=exc_cls.__name__):
+                f=Fixture(self);before_dirs=set((f.home/'compose').iterdir());before_cache=set(D._INV)
+                with patch.object(C,'scratch_dir',return_value=str(f.home/'compose')):
+                    with self.assertRaises(exc_cls) as failure:
+                        with CC.payload(str(f.root),f.commit,'FixtureMember') as host:
+                            self.assertTrue(Path(host['folder']).is_dir())
+                            raise exc_cls(msg)
+                self.assertIn(msg,str(failure.exception))
+                self.assertEqual(set((f.home/'compose').iterdir()),before_dirs)
+                self.assertEqual(set(D._INV),before_cache)
+
+
+    def test_standalone_and_code_home_comparisons_keep_existing_checks(self):
+        import os
+        f=Fixture(self)
+        s_mvid=uuid.UUID(int=4);h_mvid=uuid.UUID(int=5)
+        f.put('src/RimMandrake/FixtureStandalone/About/About.xml','<ModMetaData><name>FixtureStandalone</name><packageId>fixture.standalone</packageId></ModMetaData>')
+        f.put('src/RimMandrake/FixtureStandalone/Assemblies/FixtureStandalone.dll',b'MZ fixture '+s_mvid.bytes_le+b' standalone')
+        f.put('src/RimMandrake/FixtureStandalone/Assemblies/FixtureStandalone.dll.srchash','standalone-source')
+        f.put('src/RimMandrake/FixtureStandalone/Defs/Standalone.xml','<Defs><ThingDef><defName>Standalone</defName></ThingDef></Defs>')
+        f.put('src/RimMandrake/FixtureHome/About/About.xml','<ModMetaData><name>FixtureHome</name><packageId>fixture.home</packageId></ModMetaData>')
+        f.put('src/RimMandrake/FixtureHome/Source/FixtureHome.csproj','<Project/>')
+        f.put('src/RimMandrake/FixtureHome/Assemblies/FixtureHome.dll',b'MZ fixture '+h_mvid.bytes_le+b' home')
+        f.put('src/RimMandrake/FixtureHome/Assemblies/FixtureHome.dll.srchash','home-source')
+        f.put('src/RimMandrake/FixtureHome/Defs/Homed.xml','<Defs><ThingDef><defName>Homed</defName></ThingDef></Defs>')
+        f.put('src/RimMandrake/FixtureHome/Defs/Other.xml','<Defs><ThingDef><defName>Other</defName></ThingDef></Defs>')
+        f.put('design/concepts/FixtureHomed/code_home.json',json.dumps({'homes':[{'folder':'src/RimMandrake/FixtureHome','only':['src/RimMandrake/FixtureHome/Defs/Homed.xml','src/RimMandrake/FixtureHome/Assemblies/FixtureHome.dll']}]}))
+        f.git('add','-A');f.git('commit','-q','-m','add standalone and code-home fixtures');f.commit=f.git('rev-parse','HEAD').strip()
+        s_folder=f.mods/'FixtureStandalone';shutil.copytree(f.root/'src/RimMandrake/FixtureStandalone',s_folder)
+        h_folder=f.mods/'FixtureHome';shutil.copytree(f.root/'src/RimMandrake/FixtureHome',h_folder)
+        ids=f.ids+['fixture.standalone','fixture.home']
+        (f.data/'Config/ModsConfig.xml').write_text('<ModsConfigData><activeMods>'+''.join('<li>'+i+'</li>' for i in ids)+'</activeMods></ModsConfigData>')
+        receipt=copy.deepcopy(f.receipt);receipt['packageIds']=ids;receipt['loaded']['listFingerprint']=L.fingerprint(ids)
+        receipt['loaded']['mods'].extend([
+            {'packageId':'fixture.standalone','state':'LOADED','folder':str(s_folder),'assemblies':[{'name':'FixtureStandalone','location':str(s_folder/'Assemblies/FixtureStandalone.dll'),'mvid':str(s_mvid),'fileHoldsLoadedCode':True}]},
+            {'packageId':'fixture.home','state':'LOADED','folder':str(h_folder),'assemblies':[{'name':'FixtureHome','location':str(h_folder/'Assemblies/FixtureHome.dll'),'mvid':str(h_mvid),'fileHoldsLoadedCode':True}]},
+        ])
+        for mod,row_idx,xml_path in (('FixtureStandalone',1,s_folder/'Defs/Standalone.xml'),('FixtureHomed',2,h_folder/'Defs/Homed.xml')):
+            with self.subTest(mod=mod):
+                build,fp=f.identity(receipt,mod=mod)
+                self.assertTrue(build.startswith('sha256:'));self.assertEqual(fp,L.fingerprint(ids))
+                orig=xml_path.read_bytes()
+                xml_path.write_bytes(orig+b' drift')
+                with self.assertRaises(J.Refused):f.identity(receipt,mod=mod)
+                xml_path.write_bytes(orig);os.utime(xml_path,(f.started-10,f.started-10))
+                stale=copy.deepcopy(receipt);stale['loaded']['mods'][row_idx]['assemblies'][0]['mvid']=str(uuid.UUID(int=999))
+                with self.assertRaises(J.Refused):f.identity(stale,mod=mod)
+                os.utime(xml_path,(f.started+1,f.started+1))
+                with self.assertRaises(J.Refused) as failure:f.identity(receipt,mod=mod)
+                self.assertIn('changed at or after',str(failure.exception))
+                os.utime(xml_path,(f.started-10,f.started-10))
+        (f.root/'src/RimMandrake/Biomes.compose.json').unlink()
+        f.git('add','-A');f.git('commit','-q','-m','remove compose manifest for standalone fallback');f.commit=f.git('rev-parse','HEAD').strip()
+        self.assertTrue(f.identity(receipt,mod='FixtureStandalone')[0].startswith('sha256:'))
+
+
+def t_committed_complete_host():return unittest.TestSuite([Cases('test_matching_complete_host_is_identified'),Cases('test_checkout_and_wave_drift_do_not_replace_the_commit'),Cases('test_source_holds_translate_and_unheld_files_stay_required'),Cases('test_unreadable_and_missing_committed_inputs_fail_closed'),Cases('test_materialized_bytes_must_match_the_committed_blob'),Cases('test_temporary_commit_and_compose_inputs_are_removed'),Cases('test_payload_does_not_swallow_caller_exceptions')])
 def t_all_loaded_host_assemblies():return unittest.TestSuite([Cases('test_all_host_loaded_mvids_are_required'),Cases('test_game_list_process_and_foreign_guards_remain')])
-def t_deploy_freshness_stays_required():return unittest.TestSuite([Cases('test_complete_host_payload_negatives'),Cases('test_poststart_file_and_directory_writes_still_refuse')])
+def t_deploy_freshness_stays_required():return unittest.TestSuite([Cases('test_complete_host_payload_negatives'),Cases('test_poststart_file_and_directory_writes_still_refuse'),Cases('test_standalone_and_code_home_comparisons_keep_existing_checks')])
 def main():
     r=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([t_committed_complete_host(),t_all_loaded_host_assemblies(),t_deploy_freshness_stays_required()]))
     print('composed identity worst=%d limit=0 cases=%d'%(len(r.failures)+len(r.errors),r.testsRun))
