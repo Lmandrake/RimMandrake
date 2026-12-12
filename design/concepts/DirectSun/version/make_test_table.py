@@ -132,15 +132,11 @@ for cid, case in CASE.items():
                   command='python3 %sselftest_sun_heat.py --require "%s"' % (U, case), observes=c["what"],
                   reads=keyed(c["what"], [U + "selftest_sun_heat.py", PROGRAM, CSPROJ]), new=not built,
                   item=None, owed_by=None if built else STEP.get(cid, "restore the C# selftest case"))
-# C_tick_cost is read in the game (floor.json tick_cost: "on the small list, with every row on and with every row off")
-T["C_tick_cost"] = dict(
-    id="C_tick_cost", kind="live_minimal", stage="6", file=SCENES_SCRIPT, entry="check_tick_cost",
-    command="bridge: %s check_tick_cost" % SCENES_SCRIPT, observes=CHECKS["C_tick_cost"]["what"],
-    reads=keyed("mountain light share panel", [SCENES_SCRIPT]), new=not exists(SCENES_SCRIPT), item=SCRIPT_ITEM,
-    entry_written=entry_written(SCENES_SCRIPT, "check_tick_cost"),
-    why_game="the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock "
-             "measures the game's own ticks",
-    cheaper_why="floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line")
+# Removed from the table (polish.md `record:` lines, RIMMANDRAKE_ROUTE_DIRECTSUN_VISIT_ONE_FAILURES_BACK, 2026-12-11):
+# C_tick_cost and sc_same_numbers_every_biome. No bar needs either: C_tick_cost decides no bar (it only supported
+# three), and sc_air_heat_not_cooled, T_DIRECT_SUN, C_no_biome_input and C_no_condition_lengthens decide
+# one_rule_every_map without sc_same_numbers_every_biome. Each read PASS in visit 1, but its repair was not shown red.
+REMOVED = {"C_tick_cost", "sc_same_numbers_every_biome"}
 
 
 def why_game(sc):
@@ -155,8 +151,6 @@ def why_game(sc):
                                "running clock; the offline test proves the geometry on fixed tiles only.",
         "sc_sand_glare": "the glare hediff grows on a live pawn over ticks on a real terrain grid; the offline cases "
                          "prove the numbers, not that the hediff is given.",
-        "sc_same_numbers_every_biome": "the same tile regenerated with each biome is a live map; the offline tests "
-                                       "read the defs, not the grid that a real biome's map builds.",
         "sc_air_heat_not_cooled": "air heat is a vanilla GameCondition on a live map; only the loaded game sums it "
                                   "with the sun's offset.",
     }.get(sc["id"], "")
@@ -164,7 +158,7 @@ def why_game(sc):
 
 # ---- live: one row per scene of scenes.json (an exploration scene is not an acceptance test) ----
 for sc in scenes_doc["scenes"]:
-    if sc.get("kind") == "exploration":
+    if sc.get("kind") == "exploration" or sc["id"] in REMOVED:
         continue
     f, entry = sc["entry_point"].split("::")
     text = json.dumps(sc)
@@ -193,7 +187,7 @@ BARS = [
     ("inv_shade_readable", ["sc_readouts_name_cause"], ["LOOK_STAGE8"]),
     ("inv_drawn_crown_shadow", ["sc_mountain_band_drawn", "sc_greatbole_review"], ["T_TREE_CROWNS"]),
     ("inv_mountain_shade", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed", "C_mountain_fake_map"],
-     ["C_band_rebuild_equal", "C_tick_cost"]),
+     ["C_band_rebuild_equal"]),
     ("inv_air_heat", ["sc_air_heat_not_cooled", "T_DIRECT_SUN"], []),
     ("inv_moving_shade", ["sc_creature_lee_moves"], ["T_SUN_HEAT"]),
     ("inv_shade_hop", ["sc_animals_dash"], ["T_SUN_HEAT"]),
@@ -206,7 +200,7 @@ BARS = [
     ("inv_sky_light", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
     ("inv_settings", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),
     ("inv_legacy_strip", ["T_DIRECT_SUN"], []),
-    ("inv_shade_takes_light", ["sc_crops_in_shade", "sc_panels_in_shade", "C_light_share"], ["C_tick_cost"]),
+    ("inv_shade_takes_light", ["sc_crops_in_shade", "sc_panels_in_shade", "C_light_share"], []),
     ("sun_felt_by_height", ["sc_sun_by_height", "T_SUN_HEAT"], []),
     ("sun_stands_still", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
     ("cover_takes_sun", ["sc_cover_at_two_heights"], ["T_SUN_HEAT", "T_SHADE_LESSONS"]),
@@ -214,18 +208,18 @@ BARS = [
     ("crowns_shade_ground", ["sc_crown_disc_and_felling", "sc_forest_floor", "T_TREE_CROWNS"], []),
     ("mountain_long_shadow", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed",
                               "sc_band_takes_heat_and_light", "C_mountain_fake_map", "C_band_rebuild_equal"],
-     ["C_tick_cost"]),
+     []),
     ("mountain_band_drawn", ["sc_mountain_band_drawn", "sc_band_takes_heat_and_light"], ["LOOK_STAGE8"]),
     ("shade_takes_light", ["sc_crops_in_shade", "sc_panels_in_shade", "sc_band_takes_heat_and_light", "C_light_share"],
-     ["C_tick_cost"]),
+     []),
     ("shade_readable", ["sc_readouts_name_cause"], ["LOOK_STAGE8"]),
     ("animals_dash_shade", ["sc_animals_dash"], ["T_SUN_HEAT"]),
     ("colonists_keep_to_shade", ["sc_colonist_shade_path"], ["T_SUN_HEAT"]),
     ("sand_glare", ["sc_sand_glare", "T_SUN_HEAT"], []),
-    ("one_rule_every_map", ["sc_same_numbers_every_biome", "sc_air_heat_not_cooled", "T_DIRECT_SUN",
+    ("one_rule_every_map", ["sc_air_heat_not_cooled", "T_DIRECT_SUN",
                             "C_no_biome_input", "C_no_condition_lengthens"], []),
     ("switches_off_cleanly", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),
-    ("whole_camp_under_the_mountain", ["sc_whole_mountain_camp"], ["C_tick_cost", "LOOK_STAGE8"]),
+    ("whole_camp_under_the_mountain", ["sc_whole_mountain_camp"], ["LOOK_STAGE8"]),
 ]
 ORDER = {"4-5": 1, "6": 2, "8": 3}
 BARS_BASE = []

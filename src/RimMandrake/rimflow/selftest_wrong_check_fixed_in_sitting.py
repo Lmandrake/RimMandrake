@@ -180,7 +180,9 @@ def t_strange_filed_as_status_item_settles():
     item = "RIMMANDRAKE_FIX_FLOWWORKS_LINE_LOOK_CAST_THROWS"
     cases = [({"seen": "s", "status": "filed", "item": item}, True), ({"what": "w", "filed": item}, True),
              ({"seen": "s", "status": "filed", "item": "yes"}, False), ({"seen": "s", "status": "filed"}, False),
-             ({"seen": "s", "item": item}, False), ({"seen": "s", "status": "explained", "item": item}, False)]
+             ({"seen": "s", "item": item}, False), ({"seen": "s", "status": "explained", "item": item}, False),
+             # the DirectSun visit 1 driver wrote "state" for "status" (strange.jsonl row 3, 2026-12-11)
+             ({"what": "w", "state": "filed", "item": item}, True), ({"what": "w", "state": "filed", "item": "yes"}, False)]
     got = [(c, M._strange_settled(c)) for c, _ in cases]
     label = M._strange_label({"seen": "a pump with no pipe"}) == "a pump with no pipe"
     return label and all(g == want for (_, g), (_, want) in zip(got, cases)), \

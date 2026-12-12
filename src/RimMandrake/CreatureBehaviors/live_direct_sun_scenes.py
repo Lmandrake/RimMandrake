@@ -26,7 +26,8 @@ Scenes here (each scene's row in scenes.json is its contract; the bar it decides
   scene_settings_each_off         switches_off_cleanly, inv_settings, inv_decoy_tarp, inv_mirage, inv_shade_haze
   scene_whole_mountain_camp       whole_camp_under_the_mountain
   scene_band_takes_heat_and_light mountain_long_shadow, shade_takes_light, mountain_band_drawn (interaction)
-  check_tick_cost                 C_tick_cost (supports mountain_long_shadow, shade_takes_light, whole_camp)
+  check_tick_cost                 C_tick_cost: out of the test table since visit 1 (no bar needs it); kept for floor.json
+                                  tick_cost and the shade grid's freeze bar (maxMs < 50)
   scene_low_sun_flood             exploration (terminator mountain-band share; decides no bar)
 
 Outcomes. A component reads PASS, FAIL (the mod did something else than its bar says) or UNMEASURED (the start state
@@ -82,6 +83,10 @@ E_HIGH = (60.0, 89.0)
 E_LOW = (8.0, 20.0)
 E_GENTLE = (2.0, 10.0)
 E_MID = (25.0, 45.0)         # the settings camp: lees two to four cells long behind a wall (cot 25 = 2.1, cot 45 = 1)
+# sand glare's lee readings: a 1.0-high wall's first down-sun cell lies in its full shade only when cot E >= 1.33 (the
+# cast is full to 0.75 of its length, RM_SunHeatMath.CastInto); at E_HIGH a wall throws no lee at all (DirectSun visit 1,
+# Steve2 2026-12-11: lee exposure read 1.00 on sand and on paving at E 74.5)
+E_LEE = (25.0, 35.0)
 
 
 # The class a component's judge knows: `modcheck.suite` and the bare `suite` that `modcheck` imports are two module
@@ -356,7 +361,8 @@ def where(s, pid):
 def walk_trace(s, pid, dest, drafted, ticks=1500, step=6):
     """Orders pid to walk to dest (drafted or not) and samples its cell every `step` ticks (a colonist crosses a cell in
     about 13 ticks at walking speed, so no cell is missed). -> the list of distinct cells walked, in order."""
-    call(s, "jawa/set_draft", pawnId=pid, drafted=bool(drafted))
+    d = call(s, "jawa/set_draft", pawnId=pid, drafted=bool(drafted))
+    need(d.get("success") is not False, "set_draft %s of %s failed: %s" % (bool(drafted), pid, json.dumps(d)[:160]))
     o = call(s, "jawa/order_pawn", pawnId=pid, x=dest[0], z=dest[1], draft=bool(drafted), waitTicks=1)
     need(o.get("success") is not None or o.get("pawns"), "order_pawn gave no answer: %s" % json.dumps(o)[:200])
     cells, left = [], ticks
@@ -597,6 +603,9 @@ if Suite is not None:
         hc, cot = 0.5 * 3.0, 1.0 / math.tan(math.radians(e))     # pine drawn 3 cells, crown height 0.5 x drawn (T1)
         disc = (int(round(tree[0] + dx * min(16.0, hc * cot))), int(round(tree[1] + dz * min(16.0, hc * cot))))
         pid = adult(s, (cx - 8, cz - 8))
+        # held: undrafted, it walked into the lee, the crown or the band between rows, so its heat part went (DirectSun
+        # visit 1, Steve2 2026-12-11: 'heat' gone with mountainShadeEnabled off, and absent with shadeGridEnabled on)
+        hold(s, pid)
         crops = call(s, "jawa/list_things", defName="Plant_Rice", rect="%d,%d,%d,%d" % (cx - 10, cz - 10, 21, 21), limit=10)
         ids = {}
         for th in crops.get("things") or []:
@@ -714,13 +723,42 @@ if Suite is not None:
     CLEAR_HALF = 10  # the clearing is 21 x 21; its inner 5 x 5 lies 8 cells from any edge, past the reach of a crown
                      # under a high sun (r 0.8 x drawn / 2 plus hc x cot E: under 5 cells for a tree drawn under 8 cells)
 
+    CASTER_DRAWN = 1.5   # RM_TreeCrown.CasterDrawnSize: a plant drawn this many cells at full growth casts a crown
+
+    def caster_defs(s, things):
+        """-> the plant defs among `things` that cast a crown, by the mod's own rule (IsShadeTree: drawSize.x x
+        visualSizeRange.max >= 1.5), read from one thing of each def. Greentide's trees are RM_* defs, so a name test
+        (Plant_Tree*) found none of them."""
+        one = {}
+        for th in things:
+            if th.get("def") and th.get("id") and th["def"] not in one:
+                one[th["def"]] = th["id"]
+        names = sorted(one)
+        reads = []
+        for d in names:
+            reads += [{"of": "thing:" + one[d], "path": "def.graphicData.drawSize.x"},
+                      {"of": "thing:" + one[d], "path": "def.plant.visualSizeRange.max"}]
+        if not reads:
+            return set()
+        r = call(s, "jawa/read_paths", reads=json.dumps(reads))
+        vals = r.get("values") or []
+        need(len(vals) == len(reads), "read_paths gave %d of %d plant size reads" % (len(vals), len(reads)))
+        out = set()
+        for k, d in enumerate(names):
+            dx, vm = vals[2 * k], vals[2 * k + 1]
+            a, b = num(dx.get("v")), num(vm.get("v"))
+            need(dx.get("state") == "ok" and vm.get("state") == "ok" and a is not None and b is not None,
+                 "the drawn size of %s is unreadable: %s %s" % (d, dx, vm))
+            if a * b >= CASTER_DRAWN:
+                out.add(d)
+        return out
+
     def stand_window(s, size, half=7):
-        """-> (cx, cz, tree cells) of the 15 x 15 window with the most trees (defs Plant_Tree*), or None."""
+        """-> (cx, cz, tree cells) of the 15 x 15 window with the most crown casters (caster_defs), or None."""
         r = call(s, "jawa/list_things", group="Plant", limit=20000)
-        trees = set()
-        for th in r.get("things") or []:
-            if str(th.get("def") or "").startswith("Plant_Tree") and th.get("x") is not None:
-                trees.add((th["x"], th["z"]))
+        things = [th for th in r.get("things") or [] if th.get("x") is not None]
+        casters = caster_defs(s, things)
+        trees = {(th["x"], th["z"]) for th in things if th.get("def") in casters}
         best = None
         for cx in range(half + 2, size[0] - half - 2, 5):
             for cz in range(half + 2, size[1] - half - 2, 5):
@@ -748,7 +786,10 @@ if Suite is not None:
         st = {}
         with t.component("start_dense_forest_high_sun"):
             assert_small_list(s)
-            mi = map_at(s, E_HIGH, "TropicalRainforest")
+            # the design's own dense forest (tree_shade_model_2026-10-19 T2: a generated Greentide map, census 0.974):
+            # a vanilla rainforest's trees are drawn under 2 cells, so their crowns cover the trunk cell and at most two
+            # more, and the stand read 18 % (DirectSun visit 1, Steve2 2026-12-11)
+            mi = map_at(s, E_HIGH, "RM_Greentide")
             looked(A.hold_sky_clear, s, "forest")
             st["E"], st["dir"] = assert_fixed_sun(s, E_HIGH)
             size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
@@ -763,8 +804,8 @@ if Suite is not None:
             looked(A.advance, s, RECOMPUTE)
             left = call(s, "jawa/list_things", group="Plant", rect="%d,%d,%d,%d" % (ccx - CLEAR_HALF, win[1] - CLEAR_HALF,
                                                                                    2 * CLEAR_HALF + 1, 2 * CLEAR_HALF + 1))
-            need(not [x for x in left.get("things") or [] if str(x.get("def")).startswith("Plant_Tree")],
-                 "the clearing still holds a tree")
+            casters = caster_defs(s, left.get("things") or [])
+            need(not [x for x in left.get("things") or [] if x.get("def") in casters], "the clearing still holds a tree")
             need(isinstance(left.get("things"), list), "list_things gave no plant list for the clearing")
         with t.component("stand_mostly_crown_shade"):
             cx, cz, trunks = st["stand"]
@@ -934,6 +975,10 @@ if Suite is not None:
             st.update(stage_routes(s))
             st["walker"] = adult(s, st["p0"])
             st["drafted"] = adult(s, (st["p0"][0], st["p0"][1] - 2))
+            # scenes.json: "a second colonist drafted". Undrafted through the first walk, it wandered off its row toward
+            # the strip, and its walk was judged from there (DirectSun visit 1, Steve2 2026-12-11: 89, 93 and 25 % off
+            # the line on one build)
+            hold(s, st["drafted"])
         with t.component("undrafted_takes_the_shade"):
             need(st.get("walker"), "the routes were not staged")
             cells = walk_trace(s, st["walker"], st["p1"], drafted=False)
@@ -946,6 +991,9 @@ if Suite is not None:
         with t.component("drafted_goes_straight"):
             need(st.get("drafted"), "the routes were not staged")
             dest = (st["p1"][0], st["p1"][1] - 2)
+            start = where(s, st["drafted"])
+            need(start == (st["p0"][0], dest[1]), "the drafted colonist is not on its start cell: %s, want %s" % (
+                start, (st["p0"][0], dest[1])))
             cells = walk_trace(s, st["drafted"], dest, drafted=True)
             need(cells and cells[-1] == dest, "the drafted colonist did not arrive: %s" % cells[-3:])
             on_line = sum(1 for c in cells if c[1] == dest[1]) / float(len(cells))
@@ -1227,6 +1275,8 @@ if Suite is not None:
 
     # ---- scene_lee_of_solids (sc_lee_of_solids) ----
 
+    FOOT_HALF = {"awning": 1}   # cells from a caster's centre to its footprint's edge (RM_LureAwning size 3 x 3)
+
     @suite.chain("scene_lee_of_solids", tick_cap=80000)
     def scene_lee_of_solids(t):
         s = bind(t)
@@ -1256,8 +1306,10 @@ if Suite is not None:
                 for k, c in pos.items():
                     rlen, pts, _ = lee_run(s, c, sdir, limit=25)
                     got[k] = rlen
-                    # Control: mirror cell up-sun must be open
-                    up = (int(round(c[0] - sdir[0])), int(round(c[1] - sdir[1])))
+                    # Control: the first cell up-sun past the caster's footprint must be open. The awning is 3 x 3 and
+                    # shades its own footprint (RM_LureAwning.xml), so one step up-sun of its centre lies under it
+                    # (DirectSun visit 1, Steve2 2026-12-11: 'up-sun cell of awning reads shade' in five runs)
+                    up = ray_cells(c, (-sdir[0], -sdir[1]), FOOT_HALF.get(k, 0) + 1)[-1]
                     _, urows = sun(s, [up])
                     need(up in urows, "%s: up-sun cell unreadable" % tag)
                     if (urows[up].get("shade") or 0) > 0:
@@ -1581,6 +1633,43 @@ if Suite is not None:
 
     # ---- scene_panels_in_shade (sc_panels_in_shade) ----
 
+    PANEL = [(i, j) for i in range(-1, 3) for j in range(-1, 3)]    # a 4x4 SolarGenerator's footprint from its cell
+
+    def panel_cells(c):
+        return [(c[0] + i, c[1] + j) for i, j in PANEL]
+
+    def panel_side_walls(c, sdir):
+        """The four cells one step up-sun of a panel's up-sun side (along the sun's main axis): their lee covers that
+        side's first rows of the panel, a part of it (cot E 1 to 2.1 at E_MID)."""
+        dx, dz = sdir
+        if abs(dx) >= abs(dz):
+            x = c[0] - 2 if dx > 0 else c[0] + 3
+            return [(x, c[1] + j) for j in range(-1, 3)]
+        z = c[1] - 2 if dz > 0 else c[1] + 3
+        return [(c[0] + i, z) for i in range(-1, 3)]
+
+    def open_panel_sites(s, st, c_band):
+        """-> (c_sun, c_part): two squares of the arena whose panel footprint and side-wall cells read open sun, 8 cells
+        apart at least, and 6 cells from every staged rock, wall and the band panel."""
+        ax, az, aw, ah = st["arena"]
+        keep = [st["massif_rect"], st["ridge_rect"], (st["outcrop"][0], st["outcrop"][1], 1, 1),
+                (st["wall"][0], st["wall"][1], 1, 1), (c_band[0] - 1, c_band[1] - 1, 4, 4)]
+        far = lambda c: all(not (rx - 6 <= c[0] < rx + rw + 6 and rz - 6 <= c[1] < rz + rh + 6)   # noqa: E731
+                            for rx, rz, rw, rh in keep)
+        found = []
+        for gx in range(ax + 6, ax + aw - 6, 6):
+            for gz in range(az + 6, az + ah - 6, 6):
+                c = (gx, gz)
+                if not far(c) or any(max(abs(c[0] - f[0]), abs(c[1] - f[1])) < 8 for f in found):
+                    continue
+                look = panel_cells(c) + panel_side_walls(c, st["dir"])
+                _, rows = sun(s, look)
+                if len(rows) == len(look) and all(not (rows[x].get("shade") or 0) and not rows[x].get("cause") for x in look):
+                    found.append(c)
+                    if len(found) == 2:
+                        return found[0], found[1]
+        need(False, "no two open 4x4 squares for the sun and part panels in the arena (found %s)" % found)
+
     @suite.chain("scene_panels_in_shade", tick_cap=60000)
     def scene_panels_in_shade(t):
         s = bind(t)
@@ -1590,20 +1679,28 @@ if Suite is not None:
             st = stage_massif_and_ridge(s, E_MID)
             m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
             need(m_len >= 5, "mountain band too short for a 4x4 solar panel: %d" % m_len)
-            ax, az, _, _ = st["arena"]
-            c_sun = (ax + 45, az + 45)
-            c_part = (ax + 45, az + 20)
             c_band = m_pts[2]
-            # Wall casting a lee across half of c_part
-            w_part = (int(round(c_part[0] - 2 * st["dir"][0])), int(round(c_part[1] - 2 * st["dir"][1])))
-            call(s, "jawa/build_batch", ops="Wall:%d,%d;SolarGenerator:%d,%d;SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
-                w_part + c_sun + c_part + c_band), stuff="Steel", faction="player")
+            # the sun and part panels stand on squares read open first, away from the staged casters; fixed offsets
+            # put the 'part' panel in the massif's band on some suns, so part read as band (423 = 423, DirectSun
+            # visit 1, Steve2 2026-12-11)
+            c_sun, c_part = open_panel_sites(s, st, c_band)
+            walls = panel_side_walls(c_part, st["dir"])
+            call(s, "jawa/build_batch", ops=";".join(["Wall:%d,%d" % w for w in walls] + [
+                "SolarGenerator:%d,%d" % c for c in (c_sun, c_part, c_band)]), stuff="Steel", faction="player")
             looked(A.advance, s, RECOMPUTE)
             gens = call(s, "jawa/list_things", defName="SolarGenerator", limit=10).get("things") or []
             for label, target in (("sun", c_sun), ("part", c_part), ("band", c_band)):
-                hit = next((g.get("id") for g in gens if abs((g.get("x") or 0) - target[0]) <= 2 and abs((g.get("z") or 0) - target[1]) <= 2), None)
-                need(hit is not None, "SolarGenerator %s not found near %s" % (label, target))
+                hit = next((g.get("id") for g in gens if (g.get("x"), g.get("z")) == tuple(target)), None)
+                need(hit is not None, "SolarGenerator %s not found at %s: %s" % (label, target, json.dumps(gens)[:200]))
                 pids[label] = hit
+            need(len(set(pids.values())) == 3, "the three panels are not three: %s" % pids)
+            cells = {k: panel_cells(c) for k, c in (("sun", c_sun), ("part", c_part), ("band", c_band))}
+            _, rows = sun(s, cells["sun"] + cells["part"] + cells["band"])
+            shaded = {k: sum(1 for c in v if ((rows.get(c) or {}).get("shade") or 0) > 0) for k, v in cells.items()}
+            band_all = all("mountain" in str((rows.get(c) or {}).get("cause") or "") for c in cells["band"])
+            t._record("panel footprints shaded: %s; band all mountain %s" % (shaded, band_all), shaded)
+            need(shaded["sun"] == 0 and 0 < shaded["part"] < 16 and band_all,
+                 "the staging is not sun / part / band: shaded cells %s, band all mountain %s" % (shaded, band_all))
         with t.component("panel_outputs_ordered"):
             need(len(pids) == 3, "panels not staged")
             outs = {k: power_output(s, v) for k, v in pids.items()}
@@ -1634,24 +1731,41 @@ if Suite is not None:
             m_len, m_pts, _ = lee_run(s, mt["m_edge"], mt["dir"], limit=40, cause_substr="mountain")
             need(m_len >= 2, "no mountain band cell")
             ax, az, _, _ = mt["arena"]
-            c_roof = (ax + 40, az + 10)
-            c_tent = (ax + 48, az + 10)
-            c_wall = (ax + 40, az + 20)
+            # the cluster stands in the arena's half away from the massif and its band: stage_massif_and_ridge puts the
+            # massif on the up-sun side, so fixed offsets put the tent and the open cell in or beside the massif on some
+            # suns (DirectSun visit 1 run 5: shade tent->'roof', open->'roof')
+            ddx, ddz = mt["dir"]
+            X = (lambda o: ax + o) if ddx >= 0 else (lambda o: ax + 70 - o)     # noqa: E731
+            Z = (lambda o: az + 70 - o) if ddz >= 0 else (lambda o: az + o)     # noqa: E731
+            c_roof = (X(40), Z(10))
+            c_tent = (X(48), Z(10))
+            c_wall = (X(40), Z(20))
             c_lee = ray_cells(c_wall, mt["dir"], 1)[0]
-            c_mast = (ax + 48, az + 20)
+            c_mast = (X(48), Z(20))
             c_mast_lee = ray_cells(c_mast, mt["dir"], 1)[0]
-            c_tree = (ax + 40, az + 30)
-            c_open = (ax + 56, az + 56)
+            c_tree = (X(40), Z(30))
+            c_open = (X(56), Z(56))
             c_band = m_pts[0]
-            c_harrok = (ax + 48, az + 32)
+            c_harrok = (X(48), Z(32))
+            for nm, rect in (("massif", mt["massif_rect"]), ("ridge", mt["ridge_rect"])):
+                rx0, rz0, rw, rh = rect
+                inside = [c for c in (c_roof, c_tent, c_wall, c_lee, c_mast, c_mast_lee, c_tree, c_open, c_harrok)
+                          if rx0 - 2 <= c[0] < rx0 + rw + 2 and rz0 - 2 <= c[1] < rz0 + rh + 2]
+                need(not inside, "staged cells %s lie in or beside the %s %s" % (inside, nm, rect))
             call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;RM_LongShadeMast:%d,%d;SolarGenerator:%d,%d" % (
                 (c_roof[0], c_roof[1] - 1) + c_wall + c_tent + c_mast + m_pts[1]), stuff="Steel", faction="player")
             call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % c_roof)
             call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_tree + c_lee), growth=0.8, clearFirst=False)
             sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=c_harrok[0], z=c_harrok[1], faction="player", count=1)
             need(sp.get("pawns"), "harrok failed to spawn")
+            harrok = sp["pawns"][0].get("id") or sp["pawns"][0].get("thingId")
             looked(A.advance, s, RECOMPUTE)
-            c_moving = ray_cells(c_harrok, mt["dir"], 1)[0]
+            # the moving cell is read from where the harrok stands now, after one moving-shade refresh (60 ticks): it
+            # wanders, and the cell down-sun of its spawn read '' (DirectSun visit 1, Steve2 2026-12-11)
+            looked(A.advance, s, 90)
+            pos = where(s, harrok)
+            need(pos is not None, "the harrok's cell is unreadable")
+            c_moving = ray_cells(pos, mt["dir"], 1)[0]
             hc, cot = 0.5 * 3.0, 1.0 / math.tan(math.radians(mt["E"]))
             c_canopy = (int(round(c_tree[0] + mt["dir"][0] * min(16.0, hc * cot))),
                         int(round(c_tree[1] + mt["dir"][1] * min(16.0, hc * cot))))
@@ -1708,9 +1822,9 @@ if Suite is not None:
             assert_small_list(s)
         for tag, biome in (("desert", "Desert"), ("forest", "TemperateForest")):
             with t.component("glare_%s" % tag):
-                map_at(s, E_HIGH, biome)
+                map_at(s, E_LEE, biome)
                 looked(A.hold_sky_clear, s, "glare_" + tag)
-                e, sdir = assert_fixed_sun(s, E_HIGH)
+                e, sdir = assert_fixed_sun(s, E_LEE)
                 mi = call(s, "jawa/map_info")
                 cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
                 # Lay natural Sand and PavedTile floor over Sand
@@ -1728,6 +1842,10 @@ if Suite is not None:
                 looked(A.advance, s, 3000)
                 g_s, g_p, g_g = (hediff_sev(s, p, "RM_GlareBlind") for p in (p_sand, p_pave, p_gog))
                 _, rows = sun(s, [lee_sand, lee_pave])
+                for c in (lee_sand, lee_pave):
+                    rc = rows.get(c) or {}
+                    need((rc.get("shade") or 0) >= 0.99 and rc.get("cause") == "lee",
+                         "%s: %s is not in a wall's full lee: %s" % (tag, c, rc))
                 ex_s, ex_p = (rows.get(lee_sand) or {}).get("exposure"), (rows.get(lee_pave) or {}).get("exposure")
                 need(all(v is not None for v in (g_s, g_p, g_g, ex_s, ex_p)), "%s: glare reads empty" % tag)
                 t._record("%s glare: sand %.3f pave %.3f gog %.3f; lee exp sand %.2f pave %.2f" % (tag, g_s, g_p, g_g, ex_s, ex_p),

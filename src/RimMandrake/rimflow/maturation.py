@@ -5868,9 +5868,11 @@ def _strange_settled(x):
         return False
     if ITEM_RE.match(str(x.get("filed") or "").strip()):
         return True
-    if str(x.get("status") or "").strip().lower() == "filed" and ITEM_RE.match(str(x.get("item") or "").strip()):
+    if str(x.get("status") or x.get("state") or "").strip().lower() == "filed" and ITEM_RE.match(
+            str(x.get("item") or "").strip()):
         # the shape drivers wrote in ten FlowWorks and Pyrelands visits: {"seen", "status": "filed", "item": <ID>}
-        # (RIMMANDRAKE_ACCEPT_STRANGE_FILED_AS_ITEM_TEN_VISITS_WROTE); the item must still be a rimflow name
+        # (RIMMANDRAKE_ACCEPT_STRANGE_FILED_AS_ITEM_TEN_VISITS_WROTE); the item must still be a rimflow name. "state" is
+        # read as "status": the DirectSun visit 1 driver wrote {"state": "filed", "item": <ID>} (2026-12-11)
         return True
     text = x.get("explained")
     if not text and str(x.get("status") or "").strip().lower() == "explained":

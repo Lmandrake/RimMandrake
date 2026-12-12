@@ -455,39 +455,6 @@
     "margins": []
    }
   },
-  "C_tick_cost": {
-   "id": "C_tick_cost",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
-   "entry": "check_tick_cost",
-   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py check_tick_cost",
-   "observes": "The mountain layer is built at map load and on a roof change only (never per tick), and the light share adds one grid read per plant per long tick and per panel output: read by the tick_cost floor line on the small list.",
-   "reads": [
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
-    "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
-    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs",
-    "src/RimMandrake/SolarMirrors/Source/RM_MapComponent_MirrorLight.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_LightSharePatches.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MountainShadeMath.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs"
-   ],
-   "new": false,
-   "item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
-   "entry_written": true,
-   "why_game": "the tick cost of a map component is read by jawa/map_comp_timing on a loaded map; no offline clock measures the game's own ticks",
-   "cheaper_why": "floor.json tick_cost is evidence_mode measured: an inferred cost is not accepted for this line",
-   "runs_today": {
-    "ran": false,
-    "entry_written": true,
-    "why": "Stage 6 game test; today only its file and entry are looked for"
-   }
-  },
   "sc_sun_by_height": {
    "id": "sc_sun_by_height",
    "kind": "live_minimal",
@@ -1128,41 +1095,6 @@
     "why": "Stage 6 game test; today only its file and entry are looked for"
    }
   },
-  "sc_same_numbers_every_biome": {
-   "id": "sc_same_numbers_every_biome",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
-   "entry": "same_numbers_row",
-   "command": "bridge: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py same_numbers_row",
-   "observes": "every biome reads the same E, the same exposure, the same lee and the same offset",
-   "reads": [
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_PlanetSunGeometry.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatExtension.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs",
-    "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeClothExtension.cs",
-    "src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeMath.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_Comp_ShadowCaster.cs"
-   ],
-   "new": false,
-   "item": null,
-   "entry_written": true,
-   "hold": "immediate",
-   "why_game": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds.",
-   "cheaper_why": "the same tile regenerated with each biome is a live map; the offline tests read the defs, not the grid that a real biome's map builds.",
-   "runs_today": {
-    "ran": false,
-    "entry_written": true,
-    "why": "Stage 6 game test; today only its file and entry are looked for"
-   }
-  },
   "sc_air_heat_not_cooled": {
    "id": "sc_air_heat_not_cooled",
    "kind": "live_minimal",
@@ -1505,8 +1437,7 @@
     "C_mountain_fake_map"
    ],
    "supports": [
-    "C_band_rebuild_equal",
-    "C_tick_cost"
+    "C_band_rebuild_equal"
    ],
    "offline_decides": [
     "C_mountain_fake_map"
@@ -1742,9 +1673,7 @@
     "sc_panels_in_shade",
     "C_light_share"
    ],
-   "supports": [
-    "C_tick_cost"
-   ],
+   "supports": [],
    "offline_decides": [
     "C_light_share"
    ],
@@ -1857,9 +1786,7 @@
     "C_mountain_fake_map",
     "C_band_rebuild_equal"
    ],
-   "supports": [
-    "C_tick_cost"
-   ],
+   "supports": [],
    "offline_decides": [
     "C_mountain_fake_map",
     "C_band_rebuild_equal"
@@ -1898,9 +1825,7 @@
     "sc_band_takes_heat_and_light",
     "C_light_share"
    ],
-   "supports": [
-    "C_tick_cost"
-   ],
+   "supports": [],
    "offline_decides": [
     "C_light_share"
    ],
@@ -1984,7 +1909,6 @@
    "kind": "offline_first",
    "proves_at": "6",
    "decides": [
-    "sc_same_numbers_every_biome",
     "sc_air_heat_not_cooled",
     "T_DIRECT_SUN",
     "C_no_biome_input",
@@ -2030,7 +1954,6 @@
     "sc_whole_mountain_camp"
    ],
    "supports": [
-    "C_tick_cost",
     "LOOK_STAGE8"
    ],
    "offline_decides": [],

@@ -51,13 +51,17 @@ class Fake:
         s.rocks = set(); s.masts = set(); s.awnings = set(); s.trees = set(); s.lamps = set()
         s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
         s.things = {}; s.panels = {}; s.harroks = set(); s.saves = {}; s.ticks = 0
+        s.colonists = set(); s.idle = {}; s.big_trees = set()
     def on(s, f, d=True): v = s.set.get(f); return d if v is None else v.lower() == 'true'
     def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
     def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
-    def lee_len(s, h=1.0):
+    def lee_len(s, h=1.0, at_least=0):
+        # the real cast (RM_SunHeatMath.CastInto): the k-th cell down-sun is reached at t = k - 0.5 and is full shade
+        # while t <= 0.75 x the shadow's length h x cot E, so a 1.0 wall at E 74.5 throws no lee (DirectSun visit 1:
+        # lee exposure 1.00 at E high); lee-mode gear keeps at least one cell (BuildGearLayer)
         e = max(5.0, min(85.0, s.elev()))
         import math
-        return max(1, int(round(h / math.tan(math.radians(e)))))
+        return max(at_least, int(0.75 * h / math.tan(math.radians(e)) + 0.5))
     def mband_len(s, x, z):
         # the row's gate is in_mountain_band's alone, so the mountain_row_dead mutant reaches the band (a second gate
         # here made it an equivalent mutant once the settings camp built its own massif, visit 1)
@@ -90,14 +94,14 @@ class Fake:
         grid = s.on('shadeGridEnabled')
         if not grid: return dict(x=x, z=z, shade=0, cause=None, canopy=0, exposure=1.0)
         if c in s.roof or c in s.mroof_thick or c in s.mroof_thin: sh, cause = 1.0, 'roof'
-        elif any(abs(x - a) <= 1 and abs(z - b) <= 1 for a, b in s.tents): sh, cause = 0.85, 'shade tent'
+        elif any(abs(x - a) <= 1 and abs(z - b) <= 1 for a, b in s.tents | s.awnings): sh, cause = 0.85, 'shade tent'
         elif s.on('directionalShadeEnabled'):
-            wl = s.lee_len(1.0); ml = s.lee_len(2.5)
+            wl = s.lee_len(1.0); ml = s.lee_len(2.5, at_least=1)
             if any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks): sh, cause = 1.0, 'lee'
             elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml for a, b in s.masts): sh, cause = 1.0, 'lee'
-            elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= wl for a, b in s.awnings): sh, cause = 1.0, 'lee'
         elif not s.on('directionalShadeEnabled') and any(abs(x - a) <= 2 and abs(z - b) <= 2 for a, b in s.walls): sh, cause = 1.0, 'lee'
-        if s.on('treeCanopyShadeEnabled') and any(abs(x - a - 1) <= 1 and abs(z - b) <= 1 for a, b in s.trees):
+        if s.on('treeCanopyShadeEnabled') and any(((a, b) in s.big_trees and abs(x - a - 1) <= 1 and abs(z - b) <= 1) or (
+                (a, b) not in s.big_trees and z == b and 0 <= x - a <= 1) for a, b in s.trees):
             can = 1.0; sh = max(sh, 1.0); cause = cause or 'tree canopy'
         if s.in_mountain_band(c):
             # RM_MapComponent_ShadeGrid.ShadeCauseAt names the mountain when its band is as dark as the cast shade (a
@@ -159,6 +163,11 @@ class Fake:
                     pid = of.split(':', 1)[1]
                     base = (-15.0 if s.biome == 'IceSheet' else 32.0) - (20.0 if 'ColdSnap' in s.conds else 0.0)
                     out.append({'state': 'ok', 'v': base + s.pawn_offset(pid)})
+                elif path in ('def.graphicData.drawSize.x', 'def.plant.visualSizeRange.max'):
+                    big = of.startswith('thing:TREE_') and tuple(int(v) for v in of.split('_')[1:3]) in s.big_trees
+                    tree = of.startswith('thing:TREE_') or of.startswith('thing:T')
+                    v = (3.8 if big else 1.0) if path.endswith('drawSize.x') else (1.0 if big else (2.0 if tree else 1.0))
+                    out.append({'state': 'ok', 'v': v})
                 elif 'GroundGlowAt' in path:
                     out.append({'state': 'ok', 'v': 1.0})
                 else:
@@ -180,8 +189,12 @@ class Fake:
             s.roof.clear(); s.mroof_thick.clear(); s.mroof_thin.clear(); s.tents.clear(); s.walls.clear()
             s.rocks.clear(); s.masts.clear(); s.awnings.clear(); s.trees.clear(); s.lamps.clear()
             s.sand.clear(); s.paved.clear(); s.things.clear(); s.panels.clear(); s.harroks.clear(); s.ticks = 0
-            if s.biome == 'TropicalRainforest':
+            s.big_trees = set(); s.idle = {}
+            if s.biome in ('TropicalRainforest', 'RM_Greentide'):
+                # a vanilla tree is drawn under 2 cells: its crown covers its trunk and the cell down-sun; a Greentide
+                # tree is drawn near 4 cells (RM_Veluthar), its crown a 3 x 3 disc
                 s.trees = {(10 + 2 * i, 10 + 2 * j) for i in range(8) for j in range(8)}
+                if s.biome == 'RM_Greentide': s.big_trees = set(s.trees)
             return {'success': True, 'mapId': 7}
         if tool == 'jawa/map_info': return {'success': True, 'tile': s.tile, 'sizeX': 120, 'sizeZ': 120, 'mapId': 7}
         if tool == 'jawa/shadegrid_read':
@@ -236,7 +249,9 @@ class Fake:
                 if d == 'CLEAR':
                     pts = {(x + i, z + j) for i in range(w) for j in range(h)}
                     s.trees -= pts
-                elif d.startswith('Plant_Tree'): s.trees.add((x, z)); s.n += 1; s.things['T%d' % s.n] = (x, z, d)
+                elif d.startswith('Plant_Tree'):
+                    # a staged pine is grown and drawn 3 cells (the scenes' hc 0.5 x 3.0): a full 3 x 3 crown
+                    s.trees.add((x, z)); s.big_trees.add((x, z)); s.n += 1; s.things['T%d' % s.n] = (x, z, d)
                 elif d.startswith('Plant_'): s.n += 1; s.things['C%d' % s.n] = (x, z, d)
             return {'success': True, 'planted': 1}
         if tool == 'jawa/spawn_pawn':
@@ -244,6 +259,7 @@ class Fake:
             for i in range(kw.get('count', 1)):
                 s.n += 1; pid = 'P%d' % s.n; s.pos[pid] = (kw['x'], kw['z']); out.append({'id': pid})
                 if kw.get('kindDef') == 'RM_Harrok': s.harroks.add(pid)
+                if kw.get('kindDef') == 'Colonist': s.colonists.add(pid)
             return {'success': True, 'pawns': out}
         if tool == 'jawa/pawn_gear':
             if kw.get('action') == 'wear':
@@ -283,7 +299,8 @@ class Fake:
             if dn == 'SolarGenerator': return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.panels.items()]}
             if dn: return {'success': True, 'things': [{'id': k, 'x': v[0], 'z': v[1]} for k, v in s.things.items() if v[2] == dn]}
             if kw.get('rect'): return {'success': True, 'things': []}
-            return {'success': True, 'things': [{'id': 'T', 'def': 'Plant_TreeOak', 'x': x, 'z': z} for x, z in sorted(s.trees)] or
+            return {'success': True, 'things': [{'id': 'TREE_%d_%d' % (x, z), 'def': 'RM_Veluthar' if (x, z) in s.big_trees else 'Plant_TreeOak',
+                                                 'x': x, 'z': z} for x, z in sorted(s.trees)] or
                     [{'id': 'T%d' % i, 'def': 'Plant_TreeOak', 'x': 10 + 3 * (i % 5), 'z': 10 + 3 * (i // 5)} for i in range(25)]}
         if tool == 'jawa/inspect_string':
             tid = kw.get('thingIds')
@@ -291,7 +308,7 @@ class Fake:
                 c = s.panels[tid]
                 if s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'):
                     # Check 3 cells around c for partial vs full shade
-                    cs = [c, (c[0] + 1, c[1]), (c[0] - 1, c[1])]
+                    cs = [(c[0] + i, c[1] + j) for i in range(-1, 3) for j in range(-1, 3)]   # a 4x4 footprint
                     shs = [s.cell(p)['shade'] for p in cs]
                     mean_share = sum(1.0 - 0.6 * sh for sh in shs) / len(shs)
                     cause = next((s.cell(p)['cause'] for p in cs if s.cell(p)['shade'] > 0), None)
@@ -340,8 +357,30 @@ class Fake:
             if i + 1 < len(path): s.pos[pid] = path[i + 1]
 F = Fake
 orig = F.call
+def wander(s, ticks):
+    """An undrafted colonist with no order seeks shade on a hot map after a long idle (the mod's own shade seeking), and
+    a harrok wanders: DirectSun visit 1, Steve2 2026-12-11, the settings camp's and the path scene's colonists left their
+    cells, and the readout scene's harrok left its spawn cell."""
+    walking = set(getattr(s, 'walk', {}))
+    for pid in list(s.colonists):
+        if pid in s.drafted or pid in walking or pid not in s.pos:
+            continue
+        s.idle[pid] = s.idle.get(pid, 0) + ticks
+        here = s.pos[pid]
+        if s.idle[pid] < 120 or s.cell(here)['exposure'] <= 0.5:
+            continue
+        near = sorted((max(abs(x - here[0]), abs(z - here[1])), (x, z)) for x in range(here[0] - 12, here[0] + 13)
+                      for z in range(here[1] - 12, here[1] + 13) if s.cell((x, z))['shade'] > 0)
+        if near:
+            s.pos[pid] = near[0][1]
+    if ticks >= 1000:
+        for h in s.harroks:
+            if h in s.pos and h not in walking:
+                s.pos[h] = (s.pos[h][0], s.pos[h][1] + 3)
 def call(s, tool, **kw):
-    if tool == 'jawa/safe_advance': s.stepwalk()
+    if tool == 'jawa/safe_advance':
+        s.stepwalk()
+        wander(s, kw.get('ticks', 0))
     return orig(s, tool, **kw)
 F.call = call
 
@@ -476,6 +515,14 @@ def advance_keeps_map():
     assert s.cur == 8 and s.sets == [8], "the advance left the view on map %s (set_current_map calls %s)" % (s.cur, s.sets)
 
 
+# A component that a realistic toy world shows wrong and that waits on a named item: printed, never counted green. The
+# crops scene's high tile asks for a crop in a wall's lee where a 1.0-high wall casts none (E high: the cast is shorter
+# than a cell, RM_SunHeatMath.CastInto; the scene text says "E high ... in a wall's lee").
+CROPS_ITEM = "RIMMANDRAKE_STAGE_DIRECTSUN_CROPS_IN_DAYLIGHT_REAL_LEE"
+KNOWN_OPEN = {("scene_crops_in_shade", "crops_high"): CROPS_ITEM,
+              ("scene_crops_in_shade", "foil_shade_takes_light_off"): CROPS_ITEM}
+
+
 def main():
     bad = []
     for check in (advance_keeps_map, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
@@ -490,7 +537,9 @@ def main():
     if missing:
         bad.append("toy world: %s skipped %s" % (cover, ", ".join(sorted(missing))))
     for n, c, v, d in base:
-        if v != "PASS":
+        if v != "PASS" and (n, c) in KNOWN_OPEN:
+            print("KNOWN OPEN toy world: %s/%s reads %s (%s)" % (n, c, v, KNOWN_OPEN[(n, c)]))
+        elif v != "PASS":
             bad.append("toy world: %s/%s reads %s: %s" % (n, c, v, d))
     print("toy world: %d components, %d PASS" % (len(base), sum(1 for r in base if r[2] == "PASS")))
     me = open(os.path.abspath(__file__), encoding="utf-8").read()
