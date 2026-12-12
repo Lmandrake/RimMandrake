@@ -19,11 +19,18 @@
       "cases": 12,
       "worst": 1,
       "limit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "test_reuse_retains_the_original_archived_seal FAIL: None != original sealed record; scope already skipped this exact archived native context",
+      "cases": 13,
+      "worst": 1,
+      "limit": 0
     }
   ],
   "green": {
     "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
-    "cases": 12,
+    "cases": 13,
     "worst": 0,
     "limit": 0
   },

@@ -3413,7 +3413,13 @@ def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
     if len(ids) != 1:
         return None       # do not invent a combined seal from separate looks
     look_id, = ids
-    for record in reversed(read_sealed_verdicts(root, mod)):
+    import overmeasure as OM
+    version_dir = os.path.join(root, "design", "concepts", mod, "version")
+    records = []
+    for version in OM._previous_versions(version_dir, table.get("version")):
+        records.extend(OM._jsonl(os.path.join(version_dir, "previous", version, OM.SEALED_LOOKS_REL)))
+    records.extend(read_sealed_verdicts(root, mod))
+    for record in reversed(records):
         if (record.get("look_id") == look_id and valid_seal(record) and not record.get("void")
                 and record.get("kind") == "live_game"
                 and picture_look_valid(record, current_build, mod_list_hash, scene_input=stamp)):

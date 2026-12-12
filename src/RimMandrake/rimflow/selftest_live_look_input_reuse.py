@@ -71,6 +71,20 @@ class Cases(unittest.TestCase):
                 self.row(Path(t),stamp,'later-refusal','REFUSE')
                 self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
 
+    def test_reuse_retains_the_original_archived_seal(self):
+        native=self.context();contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        class Bridge:
+            def look_input_context(self):return copy.deepcopy(native)
+        with tempfile.TemporaryDirectory() as t:
+            stamp=I.identity('scene-A',contract,native,criteria={'bar':'locked words'})
+            original=self.row(Path(t),stamp,'archived-A')
+            current=Path(t,'design/concepts/InputFixture/version/judge_looks/verdicts.jsonl')
+            archived=Path(t,'design/concepts/InputFixture/version/previous/0.1.0/judge_looks/verdicts.jsonl')
+            archived.parent.mkdir(parents=True);current.rename(archived)
+            with patch.object(J,'_commit_json',return_value={'version':'0.2.0'}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}):
+                result=J.reusable_live_look(t,'InputFixture','b'*40,scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
+                self.assertEqual(result,original);self.assertTrue(J.valid_seal(result))
+
     def test_scope_and_overmeasure_agree(self):
         a=self.stamp();b=self.stamp(actor='original-B');prior={'bar':{'verdict':'PASS','commit':'a'*40,'loaded_build':'same-build','mod_list_hash':'same-list','scene_input':a}}
         for stamp,over in ((a,['bar']),(b,[])):
@@ -150,7 +164,7 @@ class Cases(unittest.TestCase):
 
 
 def t_changed_native_inputs_owe_a_look():return unittest.TestSuite([Cases('test_changed_native_inputs_owe_a_look')])
-def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs')])
+def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_pixel_identity_ignores_filenames_and_png_text'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_returns_the_original_seal_and_rejects_stale_inputs'),Cases('test_reuse_retains_the_original_archived_seal')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
 def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_scene_change_after_scope_refuses_before_model'),Cases('test_ordinary_native_producer_context_contains_pixels_and_reads'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():
