@@ -1830,8 +1830,10 @@ def t_tip_check_does_not_reopen_for_stale_tip():
             stack.enter_context(mock.patch.object(TC.subprocess, "run", side_effect=fake_subproc))
             if fit_override is not None:
                 stack.enter_context(mock.patch.object(TC.TB, "fit", side_effect=fit_override))
+            ejections = stack.enter_context(mock.patch.object(TC, "_eject_new_reds", wraps=TC._eject_new_reds))
             reading, out = quiet(TC.check, clone, root=ROOT, eject_hooks=HOLD,
                                  rescue_fn=lambda *a, **k: rescues.append(a))
+            reading["ejection_attempts"] = ejections.call_count
         return reading, out, signals, cli_calls, rescues
 
     # 1. Exact incident: pinned pass at bad_pinned (strict ancestor of fix_sha) finishes after fix_sha closed the ticket.
@@ -1850,6 +1852,9 @@ def t_tip_check_does_not_reopen_for_stale_tip():
        "stale pinned red before closing fix does not reopen or note the closed ticket: %s" % calls2)
     ok(not sigs2, "stale pinned red before closing fix signals no new incident: %s" % sigs2)
     ok(not rescues2, "stale pinned red before closing fix starts no rescue: %s" % rescues2)
+    ok(r2["ejection_attempts"] == 0, "stale pinned red performs no ejection search: %s" % r2)
+    st = json.load(open(os.path.join(ROOT, TC.STATE_REL, "state.json")))
+    ok(not st.get("alarmed"), "stale pinned red leaves no alarm to clear on the closed ticket: %s" % st)
     ok("skipped" in out2 and bad_pinned[:12] in out2 and fix_sha[:12] in out2,
        "skip message names both stale tip and closing fix: %s" % out2[-400:])
     # Next pass moves to newest (fix_sha), runs check_a green and advances the pointer.

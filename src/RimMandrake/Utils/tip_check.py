@@ -642,11 +642,24 @@ def _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say
                     reading["unrecorded"].append(t)
             continue
         new.append(t)
-    ejected = _eject_new_reds(top, root, state, reading, {t: pending[t] for t in new}, rows, base, tip, suspects or {},
+    stale = set()
+    if (tip and not os.environ.get("RM_UNDER_SELFTEST")
+            and P.holds_the_door(top) and P.kept_root(top) is not None):
+        for t in new:
+            csha, rwhy = _predates_close(top, fix_item(t), tip)
+            if rwhy:
+                say("tip_check: %s; proceeding with settlement" % rwhy)
+            elif csha:
+                stale.add(t)
+                state.setdefault("alarmed", {}).pop(t, None)
+                say("tip_check: skipped ejection and alarm of %s: red at %s predates closing fix %s"
+                    % (fix_item(t), tip[:12], str(csha)[:12]))
+    active = [t for t in new if t not in stale]
+    ejected = _eject_new_reds(top, root, state, reading, {t: pending[t] for t in active}, rows, base, tip, suspects or {},
                               known, breaks if breaks is not None else {}, say, ticket_fn, hooks or {}) \
-        if (pointer and new) else set()
+        if (pointer and active) else set()
     for t in new:
-        if t in ejected:
+        if t in ejected or t in stale:
             continue
         p = pending[t]
         reading["revert"][t] = p["revert"]
