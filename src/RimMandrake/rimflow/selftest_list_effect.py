@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 from unittest.mock import patch
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -644,6 +645,39 @@ def t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends():
         "after the run ends, the next beat closes it (%s, %s)" % (got, rd["items"][iid]["decision"]))
 
 
+def t_live_holds_skip_unused_store_reads():
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_LAZY_HOLD_READS"
+    it = SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None)
+    counts = {"events": 0, "bundles": 0}
+
+    def read_events():
+        counts["events"] += 1
+        return []
+
+    def bundle(_iid):
+        counts["bundles"] += 1
+        return "WB-live"
+
+    fx = {"pause": lambda now: None, "blocked": lambda i: None,
+          "run_many": lambda texts, *a, **k: ({t: ("holds", "ready") for t in texts}, {}),
+          "live_runs": lambda i: ["rm-live"], "bundle_of": bundle, "events": read_events, "close": no_hand}
+    with patch.object(L, "_world", return_value=SimpleNamespace(items={iid: it})):
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "run_live" and counts == {"events": 0, "bundles": 0},
+            "live-unit hold skips unused store reads: %s" % counts)
+        counts.update(events=0, bundles=0)
+        fx["live_runs"] = lambda i: []
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "run_live" and counts == {"events": 0, "bundles": 1},
+            "live-bundle hold skips the unused ledger scan: %s" % counts)
+        counts.update(events=0, bundles=0)
+        fx["bundle_of"] = lambda i: None
+        row = L.tick(root=X["root"], fx=fx)["items"][iid]
+        chk(lambda: row["decision"] == "would_close" and counts["events"] == 0,
+            "an item with no lease needs no end-note scan: %s" % counts)
+
+
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
     import types
     L = LE()
@@ -848,6 +882,7 @@ def main():
                   t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item,
                   t_a_pending_ring_is_delivered_after_the_run_without_resending_close,
                   t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends,
+                  t_live_holds_skip_unused_store_reads,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:

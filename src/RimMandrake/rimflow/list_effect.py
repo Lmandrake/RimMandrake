@@ -775,11 +775,14 @@ def _tick(apply, publish, root, fx, now, d):
             ring_once(iid, s, row, fx, do_need, now)       # a ring that a live run held back
             continue
         try:
-            if ended is None:
-                import work_bundle as WB
+            units = fx.get("live_runs", live_runs_on)(iid)
+            bundle = None if units else fx.get("bundle_of", live_bundle_of)(iid)
+            import model as LM
+            import work_bundle as WB
+            if (ended is None and not units and not bundle and it.state == "doing"
+                    and LM.lease_status(it, now) == "lapsed" and (it.lease or {}).get("role_unit")):
                 ended = WB.ended_runs(fx["events"]() if "events" in fx else _events())
-            held = run_hold(it, now, ended, units=fx.get("live_runs", live_runs_on)(iid),
-                            bundle=fx.get("bundle_of", live_bundle_of)(iid))
+            held = run_hold(it, now, ended or set(), units=units, bundle=bundle)
         except Exception as e:  # noqa: BLE001 - could not look whether a run holds it: never "no run", so no close
             put("blind", "the check holds, but the tick could not look whether a run holds the item (%s: %s), so it "
                          "sends no close" % (type(e).__name__, _one(e, 200)))
