@@ -409,9 +409,14 @@ def t_a_passed_wait_that_names_the_conductor_gets_one_take_run():
     moved = {"items": {"A": {"attempts": [], "cleared": [{"at": NOW - 30, "why": "alarm read clear", "auto": True,
                                                             "attempts": [{"unit": "u1", "at": NOW - 60, "failed": None,
                                                                           "kind": "take"}]}]}}}
-    rows, l, _ = run({"A": it(**cw)}, st=moved, runs={"A": {"live": [], "ended": ["u1"]}})
+    moved["items"]["A"]["cleared"].append({
+        "at": NOW - 15, "why": "alarm read clear again", "auto": True,
+        "attempts": [{"unit": "u0", "at": NOW - 7200, "failed": None}],
+    })
+    rows, l, _ = run({"A": it(**cw)}, st=moved, runs={"A": {"live": [], "ended": ["u0", "u1"]}})
     chk(lambda: not l and rows["A"].get("kind") != "take",
-        "a take run that an alarm clear moved under `cleared` still spends the offer (%s)" % rows["A"])
+        "a take run in an older clear still spends the offer when the newest clear has no run since the date (%s)"
+        % rows["A"])
     old = att({"unit": "u0", "at": NOW - 95000, "failed": None, "next": None},
               {"unit": "u1", "at": NOW - 90000, "failed": None, "next": None})
     rows, l, _ = run({"A": it(**cw)}, st=old, runs={"A": {"live": [], "ended": ["u0", "u1"]}})
