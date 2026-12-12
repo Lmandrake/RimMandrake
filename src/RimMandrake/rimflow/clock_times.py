@@ -38,11 +38,16 @@ def unmarked(text):
     """-> the clock times in text with no marker beside them, each as matched ('about 9:05 PM PST'); [] when none."""
     text = str(text or "")
     out = []
+    claimed = set()
     for m in _TIME.finditer(text):
         nxt = _TIME.search(text, m.end())                   # a marker past the next time belongs to that time
-        after = text[m.end():min(m.end() + AFTER, nxt.start() if nxt else len(text))]
-        before = text[max(0, m.start() - BEFORE):m.start()]
-        if not (_MARK.search(after) or _MARK.search(before)):
+        after_end = min(m.end() + AFTER, nxt.start() if nxt else len(text))
+        before_start = max(0, m.start() - BEFORE)
+        markers = {mark.span() for mark in _MARK.finditer(text, m.end(), after_end)}
+        markers.update(mark.span() for mark in _MARK.finditer(text, before_start, m.start()))
+        if markers - claimed:
+            claimed.update(markers)
+        else:
             out.append(m.group(0).strip())
     return out
 

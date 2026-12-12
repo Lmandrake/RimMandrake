@@ -11,6 +11,7 @@ The cases drive the real CLI (`cli.py note|file`) on a scratch ledger, the way a
 (RM_ROLE_UNIT set), which is refused, and as the Conductor window, which is noted and not refused (principal.form).
 Exit 0 when every check passes; 1 otherwise (each failure named).
 """
+import json
 import os
 import subprocess
 import sys
@@ -41,16 +42,20 @@ class Scratch:
         os.makedirs(os.path.join(self.items, "closed"))
         self.root = tmp
 
-    def cli(self, *args, unit=HELPER_UNIT):
-        """unit: the RM_ROLE_UNIT of a launched run (the default); None is the Conductor window (seat BENCH, no unit)."""
+    def cli(self, *args, unit=HELPER_UNIT, seat="BENCH"):
+        rc, stdout, stderr = self.cli_output(*args, unit=unit, seat=seat)
+        return rc, stdout + stderr
+
+    def cli_output(self, *args, unit=HELPER_UNIT, seat="BENCH"):
+        """Run as a launched helper by default, or pass unit=None for the principal at seat."""
         env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                                  "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
-        env.update(RIMFLOW_LEDGER=self.ledger, RIMFLOW_ITEMS=self.items, RIMFLOW_SEAT="BENCH", AGENT_SEAT="BENCH")
+        env.update(RIMFLOW_LEDGER=self.ledger, RIMFLOW_ITEMS=self.items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat)
         if unit:
             env["RM_ROLE_UNIT"] = unit
         r = subprocess.run([sys.executable, CLI, *args], cwd=REPO, env=env, capture_output=True, text=True,
                            timeout=120)
-        return r.returncode, r.stdout + r.stderr
+        return r.returncode, r.stdout, r.stderr
 
     def written(self):
         text = ""
@@ -73,13 +78,21 @@ def t_estimate_returned_with_repair():
     if rc0 != 0:
         check("estimate-returned: the fixture item files", False, out0)
         return
+    from clock_times import DATE_CMD
+
     planted = "told him at about 9:05 PM PST"
-    rc, out = s.cli("note", ITEM, "--text", planted, "--why", "selftest")
-    check("estimate-returned: the planted note is refused (exit != 0)", rc != 0, out)
-    check("estimate-returned: the refusal has a REPAIR: line that names the date command",
-          "REPAIR: " in out and "date " in out.split("REPAIR: ", 1)[-1], out)
-    check("estimate-returned: the refusal quotes the time it found", "9:05 PM PST" in out, out)
-    check("estimate-returned: the refused note is not in the ledger", planted not in s.written(), s.written()[-400:])
+    before = s.written()
+    for form, text_args in (("flagged", ("--text", planted)), ("positional", (planted,))):
+        rc, out = s.cli("note", ITEM, *text_args, "--why", "selftest")
+        label = "estimate-returned (%s): " % form
+        check(label + "the planted note exits 2", rc == 2, out)
+        check(label + "the form refusal quotes the time",
+              any(line.startswith("REFUSED (form):") and "at about 9:05 PM PST" in line
+                  for line in out.splitlines()), out)
+        check(label + "the repair line names date and the markers",
+              any(line.startswith("REPAIR: ") and all(term in line for term in
+                  (DATE_CMD, "[measured]", "[guess ~N%]", "[planned]")) for line in out.splitlines()), out)
+        check(label + "the ledger is unchanged", s.written() == before, s.written()[-400:])
 
 
 def t_measured_time_passes():
@@ -120,18 +133,24 @@ def t_file_title_and_why_checked():
 
 def t_principal_noted_not_refused():
     """The Conductor window's note with an unmarked time is written, and its event carries the finding in form_notes."""
-    import json
-    s, rc0, out0 = _scratch_with_item()
-    if rc0 != 0:
-        check("principal-noted: the fixture item files", False, out0)
-        return
     planted = "told him at about 9:05 PM PST"
-    rc, out = s.cli("note", ITEM, "--text", planted, "--why", "selftest", unit=None)
-    evs = [json.loads(ln) for ln in s.written().splitlines() if ln.strip()]
-    ev = [e for e in evs if e.get("event") == "note" and e.get("text") == planted]
-    check("principal-noted: the Conductor's note is written (exit 0)", rc == 0 and len(ev) == 1, out)
-    check("principal-noted: its event's form_notes names the unmarked time",
-          bool(ev) and any("9:05 PM PST" in n for n in ev[0].get("form_notes", [])), ev)
+    for seat, caller in (("BENCH", "Conductor"), ("OWNER", "owner")):
+        s, rc0, out0 = _scratch_with_item()
+        label = "principal-noted (%s): " % seat
+        if rc0 != 0:
+            check(label + "the fixture item files", False, out0)
+            continue
+        rc, stdout, stderr = s.cli_output("note", ITEM, "--text", planted, "--why", "selftest",
+                                         unit=None, seat=seat)
+        events = [json.loads(line) for line in s.written().splitlines() if line.strip()]
+        notes = [event for event in events if event.get("event") == "note" and event.get("text") == planted]
+        check(label + "the note is written (exit 0)", rc == 0 and len(notes) == 1, stdout + stderr)
+        check(label + "its event names the unmarked time",
+              bool(notes) and any("9:05 PM PST" in n for n in notes[0].get("form_notes", [])), notes)
+        waiver = [line for line in stderr.splitlines() if line.startswith("NOTE (form, waived for the ")]
+        check(label + "stderr contains one waiver naming the time",
+              len(waiver) == 1 and waiver[0].startswith("NOTE (form, waived for the %s):" % caller)
+              and "9:05 PM PST" in waiver[0], stderr)
 
 
 def t_forms_read():
@@ -153,16 +172,21 @@ def t_forms_read():
     check("forms: each time needs its own marker (the second, unmarked, is found)",
           len(two) == 1 and "9:30" in two[0], two)
 
+    adjacent = CT.unmarked("at 9:05 PM PST [measured], at 9:30 PM PST")
+    check("forms: an adjacent time cannot reuse the previous time's marker",
+          adjacent == ["at 9:30 PM PST"], adjacent)
+
 
 def t_close_fields_read():
     """`close` is checked on --evidence, --reason, --no-code and --why; the args reader names each field."""
     import argparse
     import clock_times as CT
-    a = argparse.Namespace(cmd="close", evidence="green at about 3:10 PM PST", reason=None, no_code=None,
-                           agent_why="ok", owner_said="at about 3 PM PST")
+    a = argparse.Namespace(cmd="close", evidence="green at about 3:10 PM PST", reason="at 3:11 PM PST",
+                           no_code="at 3:12 PM PST", agent_why="at 3:13 PM PST", owner_said="at 3:14 PM PST")
     found = CT.unmarked_in_args(a)
-    check("close-fields: --evidence is read and --owner-said is not",
-          [f for f, _ in found] == ["--evidence"], found)
+    check("close-fields: all four agent fields are read and --owner-said is skipped",
+          dict(found) == {"--evidence": ["at about 3:10 PM PST"], "--reason": ["at 3:11 PM PST"],
+                          "--no-code": ["at 3:12 PM PST"], "--why": ["at 3:13 PM PST"]}, found)
     b = argparse.Namespace(cmd="show", text="at about 3:10 PM PST")
     check("close-fields: a verb outside note/file/close is not read", CT.unmarked_in_args(b) == [],
           CT.unmarked_in_args(b))

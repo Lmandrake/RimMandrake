@@ -299,12 +299,17 @@ class FakeSys:
             hits = [ln for ln in self.origin if needle in ln]
             return subprocess.CompletedProcess(argv, 0 if hits else 1, "\n".join(hits), "")
         if argv and argv[0] == "./publish":
-            for path in argv[3:]:
-                self.origin += self.shards.get(path, [])
+            self.land_shards(argv)
             out = "PUBLISHED 0123456789abcdef"
         if argv[:3] == ["systemctl", "--user", "show"]:
             out = "inactive"
         return subprocess.CompletedProcess(argv, 0, out, "")
+
+    def land_shards(self, argv):
+        # Both boundary pages place --ledger outside the message and shard arguments.
+        args = [arg for arg in argv if arg != "--ledger"]
+        for path in args[3:]:
+            self.origin += self.shards.get(path, [])
 
     def published(self):
         return [c for c in self.calls if c and c[0] == "./publish"]
@@ -361,8 +366,10 @@ def t_replay_launch_publishes_the_ledger_shard():
             rc, text = DH.launch("BENCH", item, "Build.", "sonnet", None, 0, runner=fake, known={item}, clone=clone,
                                  skip_launch_checks="selftest")
         pub = fake.published()
-        check(rc == 0 and pub and "--ledger" in pub[0] and pub[0][-1] == DH.EVENTS_REL + "/OWNER.jsonl"   # any flag order
-          and "publishes" in err.getvalue()
+        shard = DH.EVENTS_REL + "/OWNER.jsonl"
+        command = ["-m", "ledger: %s filed" % item, shard]
+        expected = ([["./publish", "--ledger", *command]], [["./publish", *command, "--ledger"]])
+        check(rc == 0 and pub in expected and "publishes" in err.getvalue()
               and any(c[:1] == ["systemd-run"] for c in fake.calls),
               "launch replay: the Conductor's launch publishes the ledger shard itself, noted, and goes on", (rc, text, pub))
 
@@ -379,8 +386,7 @@ class FakeSysPublishRefuses(FakeSys):
         if argv and argv[0] == "./publish":
             self.calls.append(list(argv))
             if self.landed:
-                for path in argv[3:]:
-                    self.origin += self.shards.get(path, [])
+                self.land_shards(argv)
             return subprocess.CompletedProcess(argv, 1, "", "REFUSED: nothing to publish: HEAD is already on origin/main\n")
         return super().__call__(argv, **kw)
 
