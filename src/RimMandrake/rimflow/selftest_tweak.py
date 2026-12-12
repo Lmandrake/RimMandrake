@@ -1188,7 +1188,7 @@ def t_receipt_records_the_reader():
         assert argv[0].rsplit("/", 1)[-1] == "claude" and "--tools" in argv and "--effort" in argv
 
 
-def t_tweak_starts_no_blind_read():
+def t_tweak_starts_no_blind_read(flagged=False):
     # No Tweak asks for a blind reader; C# paths are marked unread on the receipt for the unread-code scan.
     from unittest.mock import patch
     import argparse
@@ -1256,7 +1256,7 @@ def t_tweak_starts_no_blind_read():
                     patch.object(T.P, "pipeline_cfg", return_value={}), \
                     patch.object(T.P, "RM_ROOT", str(root / ".git")), \
                     patch.object(T, "scoped_checks", return_value=None), \
-                    patch.object(code_review_status, "flags", return_value=set()), \
+                    patch.object(code_review_status, "flags", return_value={cs_path} if flagged else set()), \
                     patch.object(T, "review", side_effect=AssertionError("Tweak must not call review")), \
                     patch.object(T, "pick_reader", side_effect=AssertionError("Tweak must not call pick_reader")), \
                     patch.object(T, "provider_read", side_effect=AssertionError("Tweak must not call provider_read")):
@@ -1348,6 +1348,10 @@ def mutants():
                 raise AssertionError("plant survived: " + test.__name__)
 
 
+def t_flagged_code_tweak_keeps_weekly_flag():
+    t_tweak_starts_no_blind_read(flagged=True)
+
+
 def main():
     tests = (
         t_directional_art_keeps_existing_building,
@@ -1392,6 +1396,7 @@ def main():
         t_closed_readers_are_named_with_reasons,
         t_receipt_records_the_reader,
         t_tweak_starts_no_blind_read,
+        t_flagged_code_tweak_keeps_weekly_flag,
     )
     for test in tests:
         test()

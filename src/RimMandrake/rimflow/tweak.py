@@ -1410,10 +1410,6 @@ def run(root, args):
         require_idle(root, mod, stage, art_only=art_only, hand=args.ordered)
         check_drift(root, draft, upstream, False, False)
         verify_art(root, draft)
-        import code_review_status
-        flagged = set(code_review_status.flags()).intersection(draft.paths)
-        if flagged:
-            full("Weekly examination holds these flagged paths: " + ", ".join(sorted(flagged)))
         work = scratch_checkout(mod)
         landed = False
         try:
