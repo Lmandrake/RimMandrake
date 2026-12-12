@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "WreckedMachines",
   "version": "0.1.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-12-05T22:30:53-08:00",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-12-11T20:35:21-08:00",
   "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
@@ -106,6 +106,30 @@
         "one_round",
         "judge_certificate"
       ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-12-11T20:35:21-08:00",
+      "by": "RUNNER",
+      "why": "Blind challenge complete: blind cycle 1: exit met (the block says exit_met true and every file check agrees (7 offline bars, 8 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: inv_alloy_forge_gates, inv_ancient_component, inv_ancient_component_source, inv_grade_changed_signal, inv_study_the_wreck, inv_wreck_found_in_world, last_repair_needs_component, switch_gives_machine_back)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on 444730d0aa15: blind cycle 1: exit met (the block says exit_met true and every file check agrees (7 offline bars, 8 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: inv_alloy_forge_gates, inv_ancient_component, inv_ancient_component_source, inv_grade_changed_signal, inv_study_the_wreck, inv_wreck_found_in_world, last_repair_needs_component, switch_gives_machine_back)",
+        "card": "blind_challenge",
+        "card_by": "program",
+        "card_commit": "444730d0aa158cf9ad79307ffd030cc6922fd5d5"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
     }
   ],
   "spend": [
@@ -129,6 +153,14 @@
       "commit": "7b7bc9bcc72098118fd390e52ce5d4f0eeb2fc4a",
       "at": "2026-12-12T02:42:30Z",
       "why": "its exit reads met on the mod now",
+      "version": "0.1.0"
+    },
+    "blind_challenge": {
+      "card": "blind_challenge",
+      "by": "program",
+      "commit": "444730d0aa158cf9ad79307ffd030cc6922fd5d5",
+      "at": "2026-12-12T04:32:35Z",
+      "why": "blind cycle 1: exit met (the block says exit_met true and every file check agrees (7 offline bars, 8 deciders rerun PASS); lane-1 not_kernel UNSETTLED row(s) deferred to Stage 6, owed there: inv_alloy_forge_gates, inv_ancient_component, inv_ancient_component_source, inv_grade_changed_signal, inv_study_the_wreck, inv_wreck_found_in_world, last_repair_needs_component, switch_gives_machine_back)",
       "version": "0.1.0"
     }
   }
