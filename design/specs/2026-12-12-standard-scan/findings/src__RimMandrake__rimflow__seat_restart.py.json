@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/rimflow/seat_restart.py",
+ "at": "2026-12-12T01:26:00-0800",
+ "bytes": 256416,
+ "page": "design/specs/2026-11-19-seat-restart-reads/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_seat_restart.py",
+ "left_out": [],
+ "seconds": 470.8,
+ "state": "SCANNED",
+ "lines_read": 4614,
+ "findings": [
+  {
+   "id": "wake-prior-undelivered-duplicated",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no page entry (boundary.md covers only reads; _wake_conductor docstring L3755-3760 and L3802-3808)",
+   "lines": "624, 3802-3828",
+   "why": "In _wake_conductor (L3803-3805), unanswered(tx, 0) already appends undelivered(tx, peers) at L624, yet L3805 unconditionally adds undelivered(tx) again and L3808 never deduplicates msgs while also scanning each prior transcript from byte 0 four times (cursor_scan L3803, scan_records L617, undelivered L624, undelivered L3805) with three _read_schedule() calls; concrete case: when a prior fresh Conductor window died with a valid transcript holding one undelivered queued human prompt, the next wake prints that prompt twice into the fresh window's model context and records owed=2 instead of 1 in BENCH.killed.json; smallest fix: add undelivered(tx, peers) only in the owed is None branch (or merge the four passes over tx into one scan with shared peers) and deduplicate msgs by _msg_key; COULD NOT LOOK: wasted tokens, CPU seconds, and frequency of prior-window crashes; static read-only review; measure on recorded crash transcripts with /usr/bin/time -v and run-record weighted_v2 tokens.",
+   "fix": null
+  },
+  {
+   "id": "duplicate-window-alive-decider",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: seat_loop.sh -> cmd_intile (L4385-4392) -> intile_claim -> _reclaim -> _live_window (L3042); last_dead_window -> window_alive (L3625)",
+   "lines": "3047-3065, 3569-3582",
+   "why": "_live_window (L3058-3064) and window_alive (L3569-3582) independently decide whether a session file's window is still running, and when procStart is absent _live_window calls proc_birth(pid) then compares that same birth against itself in proc_alive(pid, born) (doing 2 /proc reads and never checking boot time); concrete case: on a pre-boot session file without procStart whose low pid was reused after reboot, window_alive returns False via boot_time (L3580-3582) while _live_window returns True and blocks _reclaim (L3042) from relaunching an unanswered wake; smallest fix: have _live_window call window_alive(sf) directly; COULD NOT LOOK: frequency of pre-procStart session files on disk; static read-only review; inspect ~/.claude/sessions/*.json.",
+   "fix": null
+  },
+  {
+   "id": "join-request-stale-sized",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no page entry (boundary.md covers only reads; _join_request docstring L1609-1613 and _pending L2137-2149)",
+   "lines": "2137-2149, 2178, 2229-2230",
+   "why": "In _pending, sized is computed at L2139 before L2148 calls _join_request (which changes rs['source'] from backstop_hard to request and pops 'hard' at L1610-1613), and L2149 recomputes hard but leaves sized True; concrete case: on a doorbell seat tick where a seat's own request joins a pending backstop_hard restart, new work taken after the request fails to cancel at L2178 (triggering a spurious restart_kill that bounces back to pending in recheck_at_kill L2969) and a compacted window with size=None is spuriously held at L2229-2230 as a size restart; smallest fix: recompute sized = rs.get('source') in FORCED after L2148 (or run _join_request before L2139); COULD NOT LOOK: incidence on live doorbell seats; static read-only review; check dispatcher journal.jsonl for backstop_hard joins.",
+   "fix": null
+  },
+  {
+   "id": "duplicate-old-alive-decider",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "caller: seat_loop.sh -> cmd_intile (L4385-4392) on every seat window exit",
+   "lines": "2989-2993, 3007, 4385-4392",
+   "why": "old_alive(rec) (L2989-2993, used by intile_claim L3007 and restart_fallback L2564) verifies pid plus old_start via proc_alive, whereas cmd_intile (L4389) checks doorbell._alive(int(rec['old_pid'])) alone without old_start or aborted; concrete case: when killed.json holds an older or aborted record whose old_pid was reused by an unrelated live process, old_alive returns False while cmd_intile sets dying=True and loops 15 times sleeping 1 s and re-running intile_claim on every tile exit; smallest fix: replace doorbell._alive(int(rec['old_pid'])) at L4389 with not rec.get('aborted') and old_alive(rec) is not False; COULD NOT LOOK: wall seconds lost per day from PID reuse on tile exits; static read-only review; measure tile exit delays in journal logs.",
+   "fix": null
+  },
+  {
+   "id": "pending-reads-discarded-on-goodbye",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "caller: rm-dispatcher.service (120 s timer, L791) and rm-restart-now.service (1 s loop, L4516-4520) -> decide -> _one -> _pending",
+   "lines": "2231-2234, 1297-1299, 2863-2867, 674-686",
+   "why": "In _pending (L2231-2234), ro['pending'](seat, cur) is called unconditionally before checking if not goodbye, which on every Conductor goodbye tick reads sessions/<pid>.json (L284), scans all numeric entries in /proc (background_commands L2712-2755), and JSON-parses the entire transcript from byte 0 to EOF (queue_depth L674-686) only to discard the returned holds; concrete case: any Conductor goodbye restart tick (and every 1 s tick under rm-restart-now while held by helpers, bridge, or PAUSE) executes both full scans for zero effect; smallest fix: gate the call with if not goodbye and callable(ro.get('pending')): at L2231; COULD NOT LOOK: wall seconds, CPU time, and transcript bytes per goodbye tick; static read-only review; measure with /usr/bin/time -v and tick_reads.py on a BENCH goodbye tick.",
+   "fix": null
+  },
+  {
+   "id": "tick-reloads-schedule-and-session-file",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: rm-dispatcher.service (120 s timer, L791) and rm-restart-now.service (1-5 s loop, L4516-4520) -> default_obs / decide / execute",
+   "lines": "1273-1300, 283-287, 487-491, 580-584, 612-616, 742-746, 2889, 2919, 2925",
+   "why": "default_obs(sch, ...) (L1273-1300), recheck_at_kill (L2919, L2925), and final_fence (L2889) already receive the tick's validated schedule sch yet omit peers=peer_names(sch) when calling tx_summary, cursor_scan, last_human, and unanswered (triggering up to 4 full _read_schedule()/dispatcher.load_schedule() reloads in _one/_pending and up to 4 more in execute per tick), while default_obs lambdas also call transcript_for (reading ~/.claude/sessions/<pid>.json at L284) separately up to 5 times in one _pending tick; concrete case: every active pending or kill tick of BENCH repeats schedule parsing and session-file reads across the same snapshot; smallest fix: compute peers = peer_names(sch) once in default_obs, recheck_at_kill, and final_fence and cache transcript_for per (pid, sessionId) within default_obs; COULD NOT LOOK: dispatch read counts, CPU time, and daily totals; static read-only review; measure with python3 src/RimMandrake/rimflow/tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "hard-pending-double-tx-summary",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: rm-dispatcher.service (120 s timer, L791) and rm-restart-now.service (1 s loop, L4516-4520) -> decide -> _one -> _pending",
+   "lines": "1746-1751, 1470-1472, 2127",
+   "why": "When a backstop_hard restart is pending, _one (L1747) unconditionally calls ro['tx'](seat, cur) (reading and JSON-parsing up to 4 MiB of the transcript tail at L471-525) before calling _tell_once even after sc['told_at'] is already set so _tell_once returns immediately at L1471, and then _pending immediately calls ro['tx'](seat, cur) a second time at L2127; concrete case: every tick while a window remains busy or held past backstop_hard_tokens performs 2 full 4 MiB tail reads and JSON parses per tick instead of 1; smallest fix: pass the single tx reading into _pending (or invoke _tell_once inside _pending after L2127 once told_at is checked); COULD NOT LOOK: CPU seconds, bytes read per tick, and daily pending-hard tick count; static read-only review; measure with tick_reads.py and /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "hold-ceiling-unneeded-full-scan",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "caller: rm-dispatcher.service (120 s timer, L791) -> decide -> _one / _pending -> _hold_stands; execute -> recheck_at_kill",
+   "lines": "1548-1568, 1692, 1698, 1519, 1711, 2128, 2924-2926",
+   "why": "_hold_stands (L1566) and recheck_at_kill (L2925) run a full byte-0-to-EOF transcript scan via last_human before hold_past_ceiling (L1553) checks size >= cfg['hold_ceiling_tokens'] (which returns immediately without using last_human_at), and when _hold_stands yields in _one (L1692), _hard_pending (L1519) or the soft backstop (L1711) immediately invokes ro['last_human'] a second time in the same tick; concrete case: a Conductor window in HOLD mode past hold_ceiling_tokens (400k+ tokens) rescans its entire multi-megabyte transcript from byte 0 on every pending tick (L2128) for an unused timestamp and scans it twice on the arming tick; smallest fix: check size >= cfg['hold_ceiling_tokens'] before calling last_human in _hold_stands and recheck_at_kill, and pass/reuse lh from _hold_stands into _hard_pending and the soft backstop; COULD NOT LOOK: transcript bytes, CPU seconds, and ticks spent in HOLD past ceiling; static read-only review; measure with /usr/bin/time -v and transcript sizes on BENCH.",
+   "fix": null
+  },
+  {
+   "id": "work-since-two-copies-and-unused-reads",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.7",
+   "page_entry": "caller: rm-dispatcher.service (120 s timer, L791) and rm-restart-now.service (1 s loop, L4516-4520) -> decide -> _pending; execute -> recheck_at_kill",
+   "lines": "1016-1053, 2176-2178, 2964-2970",
+   "why": "work_since (L1027-1035) loads the entire growing events/<SEAT>.jsonl ledger shard via f.read() and creates a second full copy via data.splitlines() while JSON-parsing every line from byte 0 on every pending tick (L2176) and again in recheck_at_kill (L2964), including for FORCED, READY, and goodbye restarts whose new_work result is never used to cancel (L2178, L2969); concrete case: on every 120 s or 1 s tick while a restart is pending, two full copies of the seat's append-only ledger shard live in memory simultaneously and every historical event is re-parsed; smallest fix: stream line-by-line with for raw in f: in work_since (keeping the unreadable-shard-is-no-reading promise intact) and skip ro['work'] / work_since when new work cannot void the restart (source in UNCLOSED or goodbye); COULD NOT LOOK: shard byte size, daily append growth, peak memory bytes, and CPU seconds; static read-only review; measure events/BENCH.jsonl size and tracemalloc/time on work_since.",
+   "fix": null
+  },
+  {
+   "id": "intile-1s-loop-rescans-dead-transcript",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: seat_loop.sh -> cmd_intile (1 s polling loop up to orphan_wait_s=180 s, L4385-4392)",
+   "lines": "4385-4392, 3068-3081, 603-624, 689-709",
+   "why": "cmd_intile's 1-second loop (L4385-4392) calls orphan_owed on every iteration, which calls unanswered(tx_path, tx_offset) with peers=None (re-reading the schedule and scanning the immutable dead transcript including a full byte-0-to-EOF undelivered pass at L624 up to 180 times), while answered(rec) (L689-709, called via intile_claim -> _reclaim in the same loop plus _wake_conductor and _compact_conductor_wake) scans woken_tx from byte 0 three separate times (scan_records L617, undelivered L624, _turn_ended_since L707); concrete case: when a Conductor window dies with an unanswered message between 120 s Dispatcher ticks, cmd_intile re-parses the entire dead transcript and schedule ~120 times while waiting for restart_orphan; smallest fix: pass peers=peer_names(sch) into orphan_owed and cache its True result per (pid, start, tx_path, tx_offset) across loop iterations, and combine unanswered(path, 0) with _turn_ended_since into a single byte-0 pass; COULD NOT LOOK: CPU seconds, bytes parsed per orphan wait, and orphan frequency; static read-only review; measure with /usr/bin/time -v on cmd_intile.",
+   "fix": null
+  },
+  {
+   "id": "recheck-double-queue-full-scan",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: rm-dispatcher.service / rm-restart-now.service -> execute -> recheck_at_kill (L2622)",
+   "lines": "2950-2952, 2863-2896, 674-686",
+   "why": "On every non-goodbye kill recheck, recheck_at_kill calls conductor_holds/pending_holds at L2951 (running queue_holds -> queue_depth -> _lines_from(path, 0) over the entire transcript) and on the very next line (L2952) calls final_fence, which runs queue_holds(path) a second time back-to-back at L2895 before write_killed (also duplicating any queued-prompt hold text); concrete case: every non-goodbye kill attempt parses the full transcript from byte 0 three times inside execute (L2951, L2952, and the post-write_killed final_fence at L2652) when the L2951 and L2952 queue reads have no write between them; smallest fix: pass a check_queue=False flag from recheck_at_kill into final_fence at L2952 when L2951 already checked the same path (keeping the post-write_killed L2652 fence check intact); COULD NOT LOOK: CPU seconds and transcript bytes per kill recheck; static read-only review; measure recheck_at_kill with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "wake-redundant-dead-window-scans",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: CONDUCTOR_PROMPT (L136-137) on every Conductor restart launch -> cmd_wake -> _compact_conductor_wake / cmd_wake --full; cmd_last_reply",
+   "lines": "3616-3688, 3739-3744, 4005-4022, 4170-4182, 4313, 4342",
+   "why": "_wake_words (L4014) calls last_dead_window (listing all session files with /proc checks, stat-ing all project .jsonl files, scanning up to 60x 2 MiB tails, and reading an 8 MiB last_assistant_text tail) and discards the 8 MiB text, running even in _compact_conductor_wake before the already-printed early return (L4175-4182), while cmd_wake --full (L4313, L4342) and cmd_last_reply (L3739, L3744) then call _wake_last_reply which runs last_dead_window a second time, discards that 8 MiB text whenever rec is newer (L3656-3658) to read another 8 MiB tail, and reads a fourth 8 MiB tail in reply_to_his_last (L3676); concrete case: every Conductor restart launch pays a full last_dead_window scan and discarded 8 MiB read, and every full wake or last-reply pays two last_dead_window scans plus up to four 8 MiB tail reads of the transcript; smallest fix: check _short_wake_cut before _wake_words on repeat wakes, reuse the single (old_tx, text) result from _wake_words in _wake_last_reply, skip last_dead_window when rec['tx_path'] already exists and is newer, and combine last_assistant_text with reply_to_his_last into one tail read; COULD NOT LOOK: wall seconds, CPU seconds, and megabytes read per wake; static read-only review; measure cmd_wake and cmd_last_reply with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "compact-wake-runs-ssh-and-git-after-budget-full",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "caller: CONDUCTOR_PROMPT (L136-137) on every Conductor restart launch -> cmd_wake -> _compact_conductor_wake",
+   "lines": "4090-4122, 4210-4217",
+   "why": "_compact_conductor_wake unconditionally calls _wake_records() (L4210), _live_jobs() (L4214, which runs local systemctl and remote ssh <host>-wsl systemctl with 60 s timeouts sequentially at L4102-4110), and _wake_clone_rows(rec) (L4216, running git checks per scratch clone) even when used + account_bytes has already reached WAKE_BYTES (8192) so add() (L4158-4166) discards every returned line; concrete case: whenever owner words or Conductor log lines fill the 8 KiB compact-wake budget, the fresh Conductor window still blocks waiting on systemctl, remote ssh, and git subprocesses whose output is thrown away, and even with budget remaining waits sequentially for local and remote host queries; smallest fix: skip _wake_records, _live_jobs, and _wake_clone_rows (marking omitted=True) once used + reserve >= WAKE_BYTES, and run the local and remote host commands in _live_jobs concurrently; COULD NOT LOOK: wall seconds per wake and WAKE_BYTES overflow rate; static read-only review; measure _live_jobs and _compact_conductor_wake latencies on live Conductor wakes.",
+   "fix": null
+  },
+  {
+   "id": "request-triple-transcript-scan-and-double-git",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "caller: conductor_goodbye.py and handoff_restart.py hooks / seat close-out -> cmd_request (L1056-1058, L3423)",
+   "lines": "3177, 3327, 3440-3442, 3487-3531",
+   "why": "On a Conductor goodbye request, cmd_request runs unpublished_shard(seat, REPO) at L3440 and then immediately runs it a second time on round 0 of publish_owed_shard (L3177, duplicating 2-3 git subprocesses), and scans the entire transcript from byte 0 three times (last_human L3499, last_goodbye L3512, closeout_check -> human_since_offset(path, 0) L3327) with 4 redundant _read_schedule() calls despite having already loaded sch at L3430 (and for HANDOFF_TICKET scans from byte 0 at L3499 only to discard lh and call os.path.getsize at L3508); concrete case: every Conductor goodbye close-out with a dirty shard parses the entire multi-megabyte session transcript from byte 0 three times and spawns redundant git status/log/show processes; smallest fix: pass the initial unpub status into publish_owed_shard, pass peers=peer_names(sch) to transcript readers, collect human messages once in a single byte-0 pass to derive last_human, last_goodbye, and closeout_check inputs, and skip last_human on HANDOFF_TICKET; COULD NOT LOOK: wall seconds, CPU time, and daily goodbye request count; static read-only review; measure cmd_request with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "wake-log-tail-loads-whole-log",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.7",
+   "page_entry": "caller: handoff.py --wake -> cmd_last_reply (L3749, L4026) and cmd_wake --full / doorbell seat wake (L4320)",
+   "lines": "3277-3285, 3713-3720, 3749, 4320",
+   "why": "append_seat_log (L3277-3285) appends to the growing seat/Conductor log while _wake_log_tail (L3718) reads the entire file into a list of all lines via f.readlines()[-lines:] solely to print the last 40 lines; concrete case: every full wake, doorbell wake, or last-reply call allocates memory proportional to the entire historical log length to display 40 trailing lines; smallest fix: seek backwards from EOF in bounded chunks (like _tail_records) to read only the last `lines` lines without loading or scanning the whole file; COULD NOT LOOK: current log file bytes, daily byte growth, and peak memory bytes; static read-only review; measure conductor/log.md size and _wake_log_tail allocation with tracemalloc.",
+   "fix": null
+  }
+ ]
+}

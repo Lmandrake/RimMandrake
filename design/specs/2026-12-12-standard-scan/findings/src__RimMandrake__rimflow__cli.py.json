@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/rimflow/cli.py",
+ "at": "2026-12-12T01:00:52-0800",
+ "bytes": 343345,
+ "page": "design/specs/2026-11-19-card-stamp-fit/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_cli.py",
+ "left_out": [],
+ "seconds": 547.7,
+ "state": "SCANNED",
+ "lines_read": 6344,
+ "findings": [
+  {
+   "id": "home-bypasses-check-and-card-fit",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "a-card-over-one-line-records. A card whose single question is over a ledger line records with a bare --by-card, as one event when the card has one question, and every ledger line stays under 4096 bytes.",
+   "lines": "219-223, 2568-2579, 5618, 5812",
+   "why": "In cmd_home (L2568-2579), events are stamped via _stamp_owner_and_override (L2574, attaching byCard and card from L219-223) and passed straight to model.append(ev) (L2576) without calling model.check, _split_card, or _fit_card; running `rimflow home <ID> --home ... --group ... --by-card` (allowed via common L5618/L5812) with an answered card over 4096 bytes is refused by model.append and any `home` write bypasses model.check; smallest fix is to validate the batch with model.check_chain once against w and apply _split_card/_fit_card before model.append; unknowns: none for the bypass, though exact model.append rejection wording lives in unattached model.py.",
+   "fix": null
+  },
+  {
+   "id": "bridge-release-drops-conductor-cut",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no page attached; cli.py L4504-4519 _conductor_cut and L4543-4567 _bridge_release_write",
+   "lines": "4332-4354, 4375, 4531-4539, 4548-4567",
+   "why": "In _bridge_release_locked (L4531-4534), the CUT_MARK string returned by _conductor_cut(owner, None, False) is discarded before calling _bridge_release_write (L4539), where live_other (L4548) and crossed (L4554) are both False when holder == seat == 'OWNER' and _his_dead_lock (L4332-4354) returns {} for --per-ruling; when the Conductor cuts an OWNER hold via `rimflow bridge release --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why 'lost: ... undo: ...'`, the ledger records an unattributed OWNER release with no override/CUT_MARK and _driver_release (L4563) runs without force so another process's OWNER driver lock stays on disk while _driver_release_failed (L4375) ignores 'not this process'; smallest fix is to pass cut into _bridge_release_write, stamp ev['override'] = cut, and pass force=cut to _driver_release; unknowns: none.",
+   "fix": null
+  },
+  {
+   "id": "other-host-bridge-bypasses-owner-hold-and-force",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "_bridge_other_host_locked (L4863-4951) vs _bridge_take_locked (L4721-4765) and _bridge_release_locked (L4521-4539); caller: rimflow bridge take|release --host <host>",
+   "lines": "4527-4538, 4732-4733, 4869, 4886-4904, 4927-4951",
+   "why": "Owner-hold and force checks are re-implemented in _bridge_other_host_locked (L4886-4951) separately from _bridge_take_locked (L4732) and _bridge_release_locked (L4527-4538) and diverge on three concrete inputs: a window passing any --per-ruling <id> resolves seat='OWNER' and bypasses OWNER-hold protection on both `take --host` (L4930/L4949) and `release --host` (L4888) because _ruling_only_owner/_conductor_cut are never called, a non-OWNER `release --host` omits _guard_owner_hold and r.get('heartbeat') (L4886-4892) so an unpushed cross-clone OWNER lock on stevedesktop or a live heartbeat on archmagi.b can be released early, and `release --host ... --force` ignores args.force (L4897-4903) contradicting L4869; smallest fix is to share one OWNER-hold check across default and non-default hosts and honor args.force in L4897-4903; unknowns: whether remote host_guard release accepts --force lives in unattached host_guard.py.",
+   "fix": null
+  },
+  {
+   "id": "spawn-by-card-skips-split-and-prose",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "the-whole-card-reaches-the-item-prose. The item's prose holds the whole card (his whole typed answer, the whole question, every picked description), whether the card was split, fitted, or both.",
+   "lines": "292, 299, 375-383, 4082-4096, 5932",
+   "why": "cmd_spawn (L4082-4096, inheriting --by-card at L5932) builds its event with 'event': 'spawn' and 'name': args.name instead of 'id', so _split_card (L292: `not ev.get('id')`) never splits multi-question cards and _write_one (L375: `ev.get('event') in ('file', 'note') and ev.get('id')`) never calls card_capture.append_prose; running `rimflow spawn --from ... --for ... --name NEW_ID --by-card` with an answered card never writes the whole card to items/NEW_ID.md and fails to split multi-question cards over one ledger line; smallest fix is to derive iid from ev.get('id') or (ev.get('name') if ev.get('event') == 'spawn' else None) in _split_card and _write_one (L375-383); unknowns: whether selftest_card_capture.py covers spawn --by-card (not attached).",
+   "fix": null
+  },
+  {
+   "id": "bridge-who-ignores-owner-released-lock",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "_who_lines (L4248), _bridge_holder_now (L4236), _bridge_other_host_locked (L4880) vs _bridge_release_locked (L4527), _lock_view (L4710); caller: rimflow bridge who|take|idle|release",
+   "lines": "4216-4226, 4236, 4248, 4527, 4710, 4880",
+   "why": "lock_holder(r, evs=None) (L4216-4226) only clears a dead-PID OWNER lock that the owner deliberately released when evs is passed, which _lock_view (L4710) and _bridge_release_locked (L4527) pass while _who_lines (L4248), _bridge_holder_now (L4236), and _bridge_other_host_locked (L4880) omit; when the owner releases his hold from another clone (pushed to this clone's ledger) while the dead-PID local driver lock remains on disk, `bridge take` and `bridge idle` see FREE while `bridge who` reports `bridge held by OWNER` and `_bridge_other_host_locked` treats OWNER as holder; smallest fix is to pass evs lazily (loaded only when r.get('seat') == 'OWNER' and not r.get('alive')) into lock_holder at L4236, L4248, and L4880; unknowns: none.",
+   "fix": null
+  },
+  {
+   "id": "next-redundant-replays-and-lock-held-render",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "recurring caller: seats, subagents and launched runs invoking rimflow next (cli.py L1009, L1026, L1038)",
+   "lines": "356, 570, 1005, 1013, 1038-1044",
+   "why": "One non-peek cmd_next executes 4 full ledger reads and replays (L1005 load(), L1039 load() under lease.dispatch_lock(), L1043 _take_lease -> _write_one L356 _replay_now() under the same lock, and L1044 _rerender_queue_views() -> _render.render at L570 still inside dispatch_lock; 6 if sync_game_state writes at L1013), and even when ch['item'] is None (zero writes) L1044 unconditionally re-reads the ledger and rewrites all queue views while holding dispatch_lock, adding CPU, disk I/O, and lock wait for concurrent next/claim callers; smallest fix is to let _write_one reuse the locked world from L1039 and move _rerender_queue_views() outside dispatch_lock guarded by `if held is not None:`; unknowns: COULD NOT LOOK: seconds, lock wait time, bytes read/written, and daily totals; static review cannot execute code; measure non-peek rimflow next with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "locked-batch-writes-replay-per-event",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "recurring caller: launched runs and seats calling rimflow claim (cli.py L1117, L2638); also file --blocked-on/--wait-until and file-set",
+   "lines": "356, 2226-2234, 2308, 2348-2354, 2689-2714",
+   "why": "Multi-event writes under lease.dispatch_lock() invoke _write_one per event, calling _replay_now() (L356) for every event even after already reading or validating under the lock: one `rimflow claim` (_claim L2689-2714) executes 6 full ledger reads/replays (7 with auto-unblock at L2698, 5-6 held inside dispatch_lock including L2713 _rerender_queue_views(), plus L2714 solely to print it.state), `_file` with --blocked-on/--wait-until (L2226-2234) executes 6-7 full reads/replays, and `cmd_file_set` (L2308, L2348-2354) scales as O(K * E) with len(clean)+3 full replays for K tickets despite already running model.check_chain at L2348; smallest fix is to validate each locked batch once via model.check_chain against one locked world, append without re-reading per event, return the post-write world for L2714, and re-render queues after releasing dispatch_lock; unknowns: COULD NOT LOOK: seconds per replay, ledger size in bytes, and daily totals; static review cannot execute code; measure rimflow claim and file-set with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "bridge-unconditional-load-and-repeated-replays",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "recurring caller: ralph_a loop running rimflow bridge release --mine after every pass (cli.py L5090, L6061) and seat bridge take/who/release calls",
+   "lines": "356, 570, 4412, 4432, 4470, 4525, 4699, 4810, 5069, 5095-5144",
+   "why": "cmd_bridge calls load() unconditionally at L5069 even when unused by local `bridge who` (L5134->L4260), `bridge take` (L4694/L4699), `bridge give` (L5140), and `bridge release --mine` returning early at L5100, and a releasing `bridge release --mine` executes 6 full ledger reads/replays with a local lock (L5069, L4432, L4525, L4810, L356, L570) or 8 without one (L5069, L5105, L4432, L5117, L4470, L4810, L356, L570), while `bridge take` executes 5 (L5069, L4699, L4810, L356, L570) with L4810 and L356 back-to-back under _bridge_lock; smallest fix is to move L5069 load() into only the branches that read it, drop the redundant L4470 _bridge_hold when already checked under _bridge_lock at L5117, and share the locked world across _refuse_before_lock and _write_one; unknowns: COULD NOT LOOK: seconds, bytes read, and daily ralph_a pass counts; static review cannot execute code; measure rimflow bridge release --mine and take with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "close-redundant-replays-and-multi-renders",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "recurring caller: rm-list-dispatch.service and rm-list-effect.service timers (cli.py L3665) and closing work runs",
+   "lines": "356, 570, 3068, 3476-3477, 3554-3556, 3589, 3596, 3665, 3689, 3701, 3711",
+   "why": "One plain `rimflow close` executes 4 full ledger reads/replays (L3589 load(), L356 _replay_now(), L570 _rerender_queue_views(), L3068 _announce_unblocks model.replay(model.read())) while keeping L3589's evs/w alive in memory, a refused close adds an unnecessary _replay_now() at L3596 even though nothing was written after L3589, and closes with --evidence (L3476-3477, L3689) or _file_remainder (L3554-3556) call _emit up to 4 times, repeating full queue renders and disk rewrites on each; smallest fix is to reuse w in L3596, pass the post-write world to _announce_unblocks, and write ran/remainder/ev via _write_one with a single _rerender_queue_views() at the end; unknowns: COULD NOT LOOK: seconds, peak memory bytes, disk bytes written, and daily totals; static review cannot execute code; measure rimflow close with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "live-and-simple-writers-unused-load-and-trailing-replay",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "recurring caller: deadman_check.py no-AI sweep calling rimflow live (cli.py L3276, L5841) and work runs calling note/unblock/needs/seat",
+   "lines": "356, 407, 570, 2843-2847, 3026-3035, 3044, 3068, 3275-3286, 4113, 4141, 4159, 4168",
+   "why": "cmd_live (L3275-3286) executes 4 full ledger reads/replays per sweep call because L3277 `_, w = load()` is unused (_emit ignores world per L407) and L3284 calls _replay_now() again just to print it.state/live_repeats, and the same unused load() and/or trailing _replay_now() pattern repeats in _simple_run (L3026, L3035, L3044), cmd_unblock --note (L2843-2847: 6 reads and 2 full queue renders), cmd_needs (L4113), cmd_walk (L4141), cmd_retarget (L4159), and cmd_seat (L4168); smallest fix is to remove the unused pre-write load() calls and return the post-write world from _emit/_write_one so L3284/L3035 need no trailing _replay_now() (and batch unblock+note under one render); unknowns: COULD NOT LOOK: seconds, bytes read, and daily sweep/verb totals; static review cannot execute code; measure rimflow live and note with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "file-replaces-unconditional-replay",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "recurring caller: helper runs (RM_ROLE_UNIT, cli.py L2109/L2377) and seats calling rimflow file",
+   "lines": "1718-1757, 2236-2239, 2249",
+   "why": "_file calls _replaces(args, seat, w) on every filing (L2249), and _replaces runs `items = _replay_now().items` unconditionally at L1718 before checking whether args.replaces (L1719) or args.caused_by (L1755) is set, executing a wasted full ledger read/replay on every ordinary filing without either flag (and L2236-2239 also triggers two full queue renders when suspect is non-empty); smallest fix is to return immediately before L1718 when neither args.replaces nor args.caused_by is set and batch the suspect note with ev under one _rerender_queue_views(); unknowns: COULD NOT LOOK: seconds, bytes read, and daily filing count; static review cannot execute code; measure rimflow file with /usr/bin/time -v and tick_reads.py.",
+   "fix": null
+  },
+  {
+   "id": "split-card-drops-hands-attribution",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no page attached; cli.py L237-247 _stamp_owner_and_override and L298-303 _split_card",
+   "lines": "241-247, 298-303, 357-370",
+   "why": "When _write_one stamps ranBy or owner_interaction.HIS_HANDS at L357 (L241-247) and then _split_card splits a multi-question card over PIPE_BUF - 256 at L298-303, L299 omits 'ranBy' and owner_interaction.HIS_HANDS from the copied fields and L368-370 appends each continuation note without re-stamping, so continuation notes 2..N in OWNER.jsonl lose whose hands ran them; smallest fix is to include 'ranBy' and owner_interaction.HIS_HANDS in the key tuple at L299; unknowns: whether any downstream reader audits ranBy/hisHands on split continuation notes.",
+   "fix": null
+  },
+  {
+   "id": "queue-compact-double-read-and-whole-file-load",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.7",
+   "page_entry": "caller: COULD NOT LOOK (cli.py L432 describes person or agent invoking rimflow queue)",
+   "lines": "454-468, 479, 510",
+   "why": "Default compact `rimflow queue` calls _rerender_queue_views() (L454, full ledger read/replay and disk write of queue/<SEAT>.md, historically 1,380,514 bytes on 2026-11-18 per L479), loads the entire file into memory via fh.read() and text.splitlines(True) (L461, L510), and then calls load() at L467 to read and replay the entire ledger a second time just to emit at most 25 sections; smallest fix is to share one ledger read with rendering or stream the rendered file line-by-line; unknowns: COULD NOT LOOK: current queue bytes, peak memory bytes, seconds, and daily invocation count; static review cannot execute code; measure rimflow queue with /usr/bin/time -v.",
+   "fix": null
+  },
+  {
+   "id": "main-double-resolves-seat-on-clock-times",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.6",
+   "page_entry": "caller: COULD NOT LOOK (cli.py L6324-6335 main() when clock_times.unmarked_in_args(args) matches)",
+   "lines": "6324-6335",
+   "why": "When clock_times.unmarked_in_args(args) is truthy, main() calls _resolve_command_seat(args) at L6328 without saving the result and calls _resolve_command_seat(args) a second time at L6332/L6335, duplicating _check_per_ruling's full load(), _find_card's store/transcript search, and stderr warnings; smallest fix is to bind `seat = _resolve_command_seat(args)` once and reuse it for args.fn(args, seat); unknowns: COULD NOT LOOK: how often unmarked clock times occur on recurring calls; static review cannot execute code; count clock_times form_notes in the ledger.",
+   "fix": null
+  },
+  {
+   "id": "unused-hold-game-needs-constant",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK (zero references in cli.py or selftest_cli.py)",
+   "lines": "1142",
+   "why": "HOLD_GAME_NEEDS (L1142) is never referenced in cli.py or selftest_cli.py (GRANT_DEFAULT_NEEDS at L1145 is used instead); unproved: needs a repository search for HOLD_GAME_NEEDS before deleting L1142; unknowns: whether another module imports cli.HOLD_GAME_NEEDS.",
+   "fix": null
+  }
+ ]
+}

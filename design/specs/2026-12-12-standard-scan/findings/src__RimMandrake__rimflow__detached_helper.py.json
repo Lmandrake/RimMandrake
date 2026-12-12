@@ -1,0 +1,163 @@
+{
+ "file": "src/RimMandrake/rimflow/detached_helper.py",
+ "at": "2026-12-12T00:30:26-0800",
+ "bytes": 281026,
+ "page": "design/specs/2026-11-19-brief-skill-paths/boundary.md",
+ "test": "src/RimMandrake/rimflow/selftest_detached_helper.py",
+ "left_out": [],
+ "seconds": 428.0,
+ "state": "SCANNED",
+ "lines_read": 4924,
+ "findings": [
+  {
+   "id": "effort-before-env-on-hard-agent",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "no boundary page for this part of detached_helper.py; code contract in effort_of (lines 1827-1831: at least high for a Test Pilot sitting) and _launch_locked (line 2665: the record keeps the effort its command states)",
+   "lines": "1824-1831, 1854, 2654-2670, 2848",
+   "why": "In _launch_locked (lines 2654-2670), rec['effort'] = effort_of(rec) runs at line 2665 before rec['env'] = dict(env) at line 2669, so effort_of (line 1830) always reads rec.get('env') as None and sets hard=False; launching --agent rm-testpilot on model fable without --effort therefore records non-hard effort ('low') in the run record and route_journal (line 2848) and passes that recorded effort into launch_argv (line 1854) instead of 'high'; smallest fix is to move rec['effort'] = effort_of(rec) after line 2670 (after rec['env'] and agent_repair); COULD NOT LOOK: whether EF.level overrides an explicit 'low' when hard=True; effort.py is not attached; inspect effort.py",
+   "fix": null
+  },
+  {
+   "id": "detached-records-unbounded-scan",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "launch (every detached run start and 10 s hold_until_returned polls), return (ExecStopPost and return --all sweeps), and finish (ExecStopPost on resumed runs)",
+   "lines": "253, 311-330, 578-594, 611, 650, 760, 1108, 1572, 1601, 1753, 3538, 4283",
+   "why": "Every launch creates a new <unit>.json under <RM_DISPATCHER_STATE>/detached/ (lines 311-330, 4283; line 253 notes 3,983 records by 2026-11-28) with no trimming or indexing in detached_helper.py, while clone_holders (line 650), item_holders (line 611), other_users (line 1108), return_all (lines 1572-1601, O(K*N) across K strays), session_bundle (line 760), session_records (line 1753), and earlier_session_totals (line 3538) scan every record on every launch, return, and resume, driving growing disk, I/O, and CPU costs; smallest fix is an active/unreturned index or archival across shared readers of detached/; COULD NOT LOOK: current record count, directory bytes, daily growth, whether an external job trims detached/, and whether maturation_read_cache avoids disk reads; static single-file review; measure detached/ file count and bytes over 24 h and inspect maturation_read_cache.py",
+   "fix": null
+  },
+  {
+   "id": "session-scans-read-historical-out-files",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "launch --resume (earlier_cap line 4847 and mark_fresh line 2287) and finish (ExecStopPost via own_part -> earlier_session_totals line 3881)",
+   "lines": "327, 1749-1764, 2287, 2671, 3528-3555, 3881, 4847",
+   "why": "session_records (lines 1753-1761) opens and reads the entire r['out'] file (bypassing maturation_read_cache) for every historical record whose r.get('session') is falsy (including every launch_failed, refused, and killed-without-result record), and earlier_session_totals (lines 3538-3553) calls RL.read_result on every historical record lacking the 'session' key, with a --resume launch without --budget-usd running session_records twice (lines 4847 and 2287), wasting disk I/O, CPU, and transient memory; smallest fix is to skip launch_failed/refused records and records where 'session' is already present as a key, and reuse the session_records result between earlier_cap and mark_fresh; COULD NOT LOOK: count of records lacking session, bytes read, and elapsed seconds per resume/finish; static review; count qualifying records in detached/ and time both functions",
+   "fix": null
+  },
+  {
+   "id": "finish-re-reads-result-and-transcript",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "detached_helper.py finish --unit U (first ExecStopPost of every detached systemd unit, lines 1841 and 1889)",
+   "lines": "2868, 3106-3144, 3431, 3497, 3508, 3650, 3817, 3872-3881, 3939, 3942, 3968, 3989, 3995, 4043, 4067",
+   "why": "One finish(unit) execution opens and parses the immutable rec['out'] file up to 9 times (lines 3817, 3497, 3650, 3880, 3939->3139, 3942->3114 even when got['state'] != 'done', 3968, 3989->4067, 3995->4043), re-scans the entire transcript via _turn_finals up to 3 times when result_index >= 1 (lines 3508, 3939, 3942), and calls JR.read_for_end twice on the same res_file and rep_full (lines 3431, 2868), wasting CPU, disk I/O, and memory on every run end; smallest fix is to read result, run_report(rec, result), RW.report_of(...), and JR.read_for_end(...) once each in finish(), compute cost via result_cost(result) when result is a dict, and pass them to child helpers; COULD NOT LOOK: seconds, CPU time, bytes read, and daily run ends; static review; profile finish() with /usr/bin/time -v and count daily detached unit finishes",
+   "fix": null
+  },
+  {
+   "id": "realpath-before-status-filter-in-clone-scans",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "launch (clone_holders at lines 2551, 2554, 2615 and every 10 s in hold_until_returned) and return (ExecStopPost return_clone line 1421, land_borrowed_transcripts line 1374, return_all line 1601)",
+   "lines": "650-656, 1105-1109, 1648-1651",
+   "why": "clone_holders (line 651) executes os.path.realpath(rec.get('clone') or '') != os.path.realpath(dest) before checking rec.get('returned') and recomputes os.path.realpath(dest) on every iteration, and other_users (line 1108) runs same_path (two os.path.realpath calls at line 1651 whenever paths differ) before checking live_status/status, causing 2*N unnecessary filesystem realpath walks across all historical returned/finished records on every launch and return; smallest fix is to hoist real_dest outside each loop, check rec.get('returned') (and ended statuses) first in clone_holders, and check o.get('status') in ('launching', 'running') before same_path in other_users; COULD NOT LOOK: record count N, elapsed seconds, and daily launch/return totals; static review; benchmark clone_holders and other_users on live detached/",
+   "fix": null
+  },
+  {
+   "id": "unconditional-syspath-insert-in-pool-helpers",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.7",
+   "page_entry": "return_all (return --all sweep line 1574), launch (clone_holders lines 653, 663 and 10 s hold_until_returned polls), and return_clone (ExecStopPost line 1417)",
+   "lines": "338-346, 351, 384, 653, 663, 733, 793, 1102, 1114, 1574",
+   "why": "big_pool_root (line 343) unconditionally executes sys.path.insert(0, os.path.join(REPO, 'src', 'RimMandrake', 'Utils')) without a membership guard (likewise lines 733, 793, 1114), and owns_clone -> pool_root_of -> pool_roots -> big_pool_root runs for every unreturned record in return_all (line 1574) and clone_holders (lines 653, 663) when RM_DETACHED_POOL is unset, growing sys.path by one duplicate entry per call and slowing subsequent lazy imports while retaining duplicate list entries; smallest fix is to guard each sys.path.insert(0, p) with if p not in sys.path:; COULD NOT LOOK: unreturned record count per sweep, memory bytes, and import milliseconds in long-lived importers; static review; inspect len(sys.path) after return_all and across tick lifetimes",
+   "fix": null
+  },
+  {
+   "id": "duplicate-journal-kind-decider",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "launch (_journal_detached_start lines 2793, 4287) and finish (ExecStopPost -> _journal_detached_end line 4017)",
+   "lines": "2821-2829, 2880-2882",
+   "why": "_journal_detached_start (lines 2822-2829) and _journal_detached_end (lines 2881-2882) decide route_journal's kind independently and disagree on any hand launch passing --env RM_CONTROL_WORK=pipeline|art|design (with no by_program, continued_from, direct, or RM_WORK_KIND), where start logs kind='pipeline' (or 'art'/'design') because line 2826 checks env.get('RM_CONTROL_WORK') while end omits that check and logs kind='hand_launch'; smallest fix is one shared _journal_kind(rec) helper called by both functions; COULD NOT LOOK: count of mismatched route_journal rows in production; static review; query route_journal for hand launches with RM_CONTROL_WORK",
+   "fix": null
+  },
+  {
+   "id": "duplicate-transcript-locator",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "launch --resume (carry_session line 2673), session_of/run_session (lines 1720, 1736), and finish (ExecStopPost -> _run_seconds line 3072, run_report line 3122)",
+   "lines": "1635-1659, 2992-3005",
+   "why": "find_transcript/project_dir (lines 1635-1659) and _transcript_path (lines 2992-3005) independently locate <sid>.jsonl transcripts and disagree whenever CLAUDE_CONFIG_DIR points outside ~/.claude (find_transcript returns None while _transcript_path finds it) or when a resumed session has copies in multiple project dirs and the raw clone path misses due to symlinks or deletion (find_transcript returns the newest by mtime while _transcript_path returns hits[0] in arbitrary glob order, risking UNMEASURED _run_seconds or stale run_report turns); smallest fix is to have both paths call one locator checking CLAUDE_CONFIG_DIR then ~/.claude, resolving clone realpath, and picking max(hits, key=os.path.getmtime); COULD NOT LOOK: frequency of non-default CLAUDE_CONFIG_DIR or glob-order mismatches in production; static review; inspect live CLAUDE_CONFIG_DIR usage and UNMEASURED seconds_why records",
+   "fix": null
+  },
+  {
+   "id": "repeated-ledger-shard-scans-in-launch",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "launch (every detached run start, lines 462, 480, 2525, 2642, 2660, 2712-2713)",
+   "lines": "408-424, 462, 480, 2238-2267, 2317-2337, 2347, 2357, 2405-2429, 2525, 2642, 2660",
+   "why": "On every normal launch without --skip-launch-checks or --direct, item_text (line 2642) and direct_item (line 2660) each call local_shards(item, clone) to scan all shards under clone/infrastructure/state/ledger/events/ and then reopen and rescan every matching shard (4 reads of the filing shard with zero writes in between, plus redundant json.loads in filed_ids([ln]) at line 2424), while card_repair (line 2525) and card_footer (lines 2347, 2357) both call card_capture.item_cards(item) on REPO/events/ and origin_gate (lines 462, 480) calls local_shards twice on unpublished items, wasting disk I/O and CPU; smallest fix is one clone-shard reader returning both spec and direct title, passing card_repair's cards into card_footer, and reusing origin_check's local_shards result; COULD NOT LOOK: shard byte sizes, elapsed seconds per launch, and daily launch count; static review; measure events/*.jsonl sizes and time _launch_locked",
+   "fix": null
+  },
+  {
+   "id": "duplicate-clone-holder-scans-per-launch",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "launch (every local detached run start, lines 2551, 2554, 2615, 2618)",
+   "lines": "611, 650, 702, 751, 2551, 2554, 2615, 2618",
+   "why": "Inside _launch_locked under clone_lock(dest), clone_holders (line 2615) and item_held -> item_holders (line 2618) perform two consecutive full record_units/all_records scans of detached/ with no intervening writes, and on a --resume launch whose dest is not held by finished runs, resume_fresh_clone (line 2551) and hold_until_returned (line 2554) also call clone_holders(dest) back-to-back 3 lines apart, doubling directory listing and record-iteration CPU/I/O per launch; smallest fix is to check clone holders and remote item holders in one pass under clone_lock and pass resume_fresh_clone's holder reading into hold_until_returned; COULD NOT LOOK: record count, elapsed seconds, and whether maturation_read_cache caches read_json across calls; static review; time _launch and inspect maturation_read_cache.py",
+   "fix": null
+  },
+  {
+   "id": "return-clone-reads-out-before-killed-check",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "detached_helper.py return --unit U (last ExecStopPost of every detached systemd unit, line 1891)",
+   "lines": "1434-1435, 3756-3761",
+   "why": "return_clone (lines 1434-1435) unconditionally calls _RL().read_result on rec['out'] and rec['err'] before passing the result to stop_resume_may_carry (lines 3756-3761), which immediately returns False for every non-killed run (e.g. 'success (exited 0)'), wasting one file open/read and JSON parse on every normal clone return; smallest fix is to gate _RL().read_result behind str(rec.get('result') or '').startswith('killed') and 'pipe stop' not in str(rec.get('result') or ''); COULD NOT LOOK: average out.json bytes, elapsed seconds, and daily return count; static review; measure out.json sizes and daily return_clone runs",
+   "fix": null
+  },
+  {
+   "id": "unreachable-bad-env-branch-in-main",
+   "class": "problem",
+   "reason": "dead",
+   "criterion": "3.3",
+   "page_entry": "detached_helper.py launch (main lines 4770-4773 and 4850-4851)",
+   "lines": "4770-4773, 4850-4851",
+   "why": "In main(), lines 4770-4773 return 2 whenever bad is non-empty and bad is never reassigned before line 4850, making the branch if bad: at lines 4850-4851 strictly unreachable dead code provable from this file alone; smallest fix is to delete lines 4850-4851 and convert the following elif at line 4852 to if; no runtime unknowns affect reachability",
+   "fix": null
+  },
+  {
+   "id": "retired-card-refusal-helper",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.3",
+   "page_entry": "caller: COULD NOT LOOK (no caller in detached_helper.py or selftest_detached_helper.py)",
+   "lines": "2222-2235, 2241-2243, 2525-2526",
+   "why": "card_refusal (lines 2222-2235) serves a refusal rule its own docstring says launch no longer enforces (replaced by card_repair under owner 2026-11-20 RIMMANDRAKE_STOP_GATES_DEMANDING_OWNER_WORDS_HE_ALREADY_SPOKE) and has no local caller, so deleting it would remove stale code, but unproved: needs a repository search for card_refusal; COULD NOT LOOK: external callers across the repository; single-file static review; grep the repository for card_refusal",
+   "fix": null
+  },
+  {
+   "id": "status-queries-systemd-for-failed-refused-runs",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.2",
+   "page_entry": "caller: COULD NOT LOOK (CLI subcommand detached_helper.py status [--all])",
+   "lines": "4130-4156",
+   "why": "status() only skips rec.get('status') == 'finished' when show_all=False (line 4134) and calls RL.unit_state (spawning a systemctl --user show subprocess per record) whenever st != 'finished' (line 4148), so every historical launch_failed and refused record both clutters active-run output and starts a subprocess despite unit_reading (line 509) treating them as ended; smallest fix is to query unit_state only for st in ('launching', 'running') and skip non-live ended records when not show_all; COULD NOT LOOK: whether any timer calls status(), count of launch_failed/refused records, and elapsed seconds; static review; grep callers of detached_helper.status and count non-finished ended records",
+   "fix": null
+  },
+  {
+   "id": "open-direct-mutates-ledger-before-prelaunch-refusals",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "no boundary page for --direct attached; main() lines 4784-4793, 4821-4861",
+   "lines": "4784-4793, 4821-4861",
+   "why": "In main(), open_direct(args) (line 4788) opens and publishes a 'mine' direct line to origin/main (which no lane ever starts, line 4563) before checking required --budget-usd (line 4855), hand_load_hold (line 4849), or route_hand_launch (line 4821), so a Conductor --direct launch missing --budget-usd or refused by a load/router hold leaves an orphaned published 'mine' direct line with no worker; smallest fix is to validate --budget-usd (and non-item-dependent holds like hand_load_hold) before calling open_direct; COULD NOT LOOK: whether design/specs/2026-12-05-direct-launch/boundary.md specifies opening the line even when launch is held; boundary page not attached; read design/specs/2026-12-05-direct-launch/boundary.md",
+   "fix": null
+  }
+ ]
+}

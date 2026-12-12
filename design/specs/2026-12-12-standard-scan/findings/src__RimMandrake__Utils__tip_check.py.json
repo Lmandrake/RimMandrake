@@ -1,0 +1,133 @@
+{
+ "file": "src/RimMandrake/Utils/tip_check.py",
+ "at": "2026-12-12T01:43:27-0800",
+ "bytes": 68430,
+ "page": "design/specs/2026-12-04-test-time-budgets/boundary.md",
+ "test": null,
+ "left_out": [],
+ "seconds": 571.3,
+ "state": "SCANNED",
+ "lines_read": 1225,
+ "findings": [
+  {
+   "id": "stale-tip-red-still-ejects",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tip_check_does_not_reopen_for_stale_tip: When a pinned multi-run pass sees a red at tip and that check's fix ticket is already closed (REOPEN_STATES) at a commit (model.current_sha) strictly after tip, the tip check still holds the pointer at the base commit but skips signaling incident.signal, skips reopening (live --result broken) and noting the closed ticket, and skips launching a rescue unit for it",
+   "lines": "146-152, 645-660, 748-762",
+   "why": "_settle_new_reds (line 645) sends every confirmed new red into _eject_new_reds before alarm() checks _predates_close (line 146) and never checks _predates_close inside _eject_new_reds or _eject, and when alarm() skips a stale tip and returns None (line 152) line 659 still inserts the check into state['alarmed']; on a pinned multi-run pass at T1 whose red check's fix ticket already closed at T2 strictly after T1 with ejection on (default), _eject_new_reds runs unbudgeted break-search and revert-verification checks on T1 and if the revert applies cleanly onto newest pushes a revert of the already-fixed commit onto origin/main and calls TE.reopen (line 754) to reopen the breaking commit's item (and when skipped by alarm(), a later green run posts a spurious clear note on the closed ticket); check _predates_close once in _settle_new_reds (under the same non-selftest holds_the_door/kept_root guard as _rescue_held) before calling _eject_new_reds and alarm_fn so stale-tip reds skip ejection, alarming, and state['alarmed'] while remaining in state['new_reds'] to hold the pointer at base; COULD NOT LOOK: wasted probe/revert seconds and incident frequency; static review without live logs; inspect tip-check/reading.json and ejections.jsonl",
+   "fix": null
+  },
+  {
+   "id": "flaky-green-skips-alarm-clear",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tip_check_clears_its_alarm_on_green: When a check whose fix ticket the tip check filed reads green on a later tip, the tip check writes the clear reading on that ticket once",
+   "lines": "1076-1103",
+   "why": "In _pass/run_batch, the green-alone branch for a check that failed in parallel and then passed solo (lines 1098-1103) adds the check to done, green_at, and reading['green'] but omits on_main.pop, state['new_reds'].pop, state['ejected'].pop, and the clear() call plus state['alarmed'].pop performed by the direct-green branch (lines 1076-1086); when an alarmed or reds_on_main check flakes red in parallel and passes solo on a later tip, the pointer advances and reading['green'] lists the check, yet no ops_watch: cleared at note is written, the check stays in state['alarmed'] (re-running on every pass) and state['reds_on_main'] (so door_skips_red_on_main keeps skipping it at the door); share the green cleanup and clear() helper between lines 1076-1086 and lines 1098-1103; COULD NOT LOOK: frequency of flaky-alone clears and wasted re-run seconds; static review without runtime logs; grep 'FLAKY' in rm-tip-check journal",
+   "fix": null
+  },
+  {
+   "id": "ejected-red-still-rescues",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tip_check_ejects_a_break: An ejected red raises no alarm and starts no rescue",
+   "lines": "371-391, 648-650, 1123, 1179-1180",
+   "why": "_pass line 1180 excludes reds ejected on the current tip from fallback held via ((state.get('ejected') or {}).get(t) or {}).get('tip') != tip, but _rescue_held (lines 371-391) adds every key of state['new_reds'] (populated at line 1123) and only skips entries when pointer == newest or t not in alarmed or t in on_main (line 378); if a red fell back to the hold on an earlier run (adding t to state['alarmed']) and is cleanly ejected on a newer tip T2 (setting state['ejected'][t]['tip'] = T2), _rescue_held still launches a transient rm-tip-rescue-* unit (triggering a list_dispatch fixer run) and writes a TIP CHECK RESCUE line to the Conductor log; exclude and pop t in _rescue_held when ((state.get('ejected') or {}).get(t) or {}).get('tip') == tip; COULD NOT LOOK: weighted_v2 tokens and wall seconds of spurious rescue fixer runs; static review without run records; inspect dispatch run records for rm-tip-rescue-* units",
+   "fix": null
+  },
+  {
+   "id": "unbounded-tip-record-jsonl",
+   "class": "problem",
+   "reason": "unbounded-growth",
+   "criterion": "3.8",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _pass() / _fallback()",
+   "lines": "278-285, 500, 1011, 1041, 1169",
+   "why": "_append_record (lines 278-285, called at line 1169) appends a JSON line of check timings to <RM_ROOT>/tip-check/record.jsonl on every _pass run where pointer != tip (even when timings and new_reds are empty) with no trim, rotation, or index in tip_check.py, while TB.record(top, root) (lines 500, 1011, 1041; boundary.md 'What each part accepts') reads record.jsonl whole on every tip-check, door, and nightly run; disk footprint, full-file read I/O, JSON-parse CPU, memory, and per-run wall time grow linearly with total historical runs across all three callers; coordinate bounded retention or an incremental summary/index for record.jsonl with test_budget.py and skip appending empty checks/new_reds lines at line 1169; COULD NOT LOOK: current bytes of <RM_ROOT>/tip-check/record.jsonl, daily byte/line growth, parse seconds, and whether test_budget.py trims or indexes it; static review of one file without disk access or test_budget.py; measure record.jsonl size, daily line additions, and inspect test_budget.py",
+   "fix": null
+  },
+  {
+   "id": "duplicate-tb-record-reads",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _pass() / _fallback()",
+   "lines": "500, 1011, 1041",
+   "why": "On every rm-tip-check.timer run where TB.setting(root)[0] is on and pointer != tip, _pass calls TB.record(top, root) twice with no intervening log write (line 1011 for TB.landing_selection, discarding the returned record, and line 1041 for TB.fit/TB.order), and _fallback (line 500, reached from line 944 or 1190) calls TB.record(top, root) again on every iteration of its while fb.get('target') loop (line 477), repeating full reads, JSON parsing CPU, memory allocation, and wall time across the three timing logs (door_timing.log_path, tip-check/record.jsonl, nightly_record.jsonl); compute rec = TB.record(top, root) once per _pass (lazily when needed) and reuse it at lines 1011, 1041, and inside _fallback; COULD NOT LOOK: seconds, bytes read, memory bytes, daily total, and whether test_budget.record caches in-process; static review without test_budget.py or runtime logs; inspect test_budget.record and measure with /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "fallback-unfiltered-selection",
+   "class": "problem",
+   "reason": "duplicate-decider",
+   "criterion": "3.3",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _pass() / _fallback()",
+   "lines": "487-492, 986-1018",
+   "why": "_pass (lines 986-1018) and _fallback (lines 487-492) both decide the checks owed by a tip-check range base..rev, but _pass excludes nightly_only rows when adding always (line 998) and filters rows through TB.landing_selection when TB.setting(root)[0] is on (lines 1008-1018), whereas _fallback omits both the nightly_only guard (line 491) and TB.landing_selection; on any base..target range with TB.setting(root)[0] on that selects a never-red check slower than CHEAP_S (not edited and without door_first), _pass defers it to nightly and excludes it from green_at/proofs while _fallback selects it, cannot carry it from proofs, and runs it on target, wasting verifier CPU and wall time and delaying pointer movement while held behind a break; share one range-selection helper between _pass and _fallback that enforces nightly_only and applies TB.landing_selection (calling TB.note_landing_left for deferred checks) when TB.setting(root)[0] is on; COULD NOT LOOK: count and wall/CPU seconds of deferred checks re-run by _fallback; static review without test_budget.py or runtime logs; compare _selected and TB.landing_selection counts on recorded fallback targets",
+   "fix": null
+  },
+  {
+   "id": "unnecessary-read-fix-first-when-not-pinned",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.4",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _pass() -> _read_fix_first()",
+   "lines": "806-834, 913-927, 982, 1054, 1090",
+   "why": "When state.get('finished', True) is True, line 913 already sets tip = newest, yet line 916 still calls _read_fix_first(top, state, pinned, newest, say) whenever pinned != newest and new_reds, alarmed, or deadline_cut is non-empty even when there is no saved fallback target to discard; when a finished pass on T1 leaves a held red with fallback.target == None (e.g. break at first commit after pointer) or an ejected red and commit T2 selects it, _read_fix_first checks out T2 in TIP_LANE (line 821), runs _diff and _selected (lines 815, 823), and runs the red check alone unbudgeted (line 827), and if still red discards the result so _pass checks out T2 a second time (line 982), repeats diff/selection (lines 1024-1031), and executes the check twice more on T2 (batch line 1054 and solo confirmation line 1090), wasting verifier wall time, CPU, and worktree I/O; guard line 916 with and (tip != newest or (state.get('fallback') or {}).get('target')); COULD NOT LOOK: checkout and test seconds and daily total; static review without runtime logs; measure full_head_tree and check durations in tip-check/record.jsonl",
+   "fix": null
+  },
+  {
+   "id": "fallback-single-check-unbudgeted",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tip_check_fits_its_budget: The tip check fits its pass on the workers free now (the fit), and starts no check that cannot finish by its deadline (a_budgeted_check_starts_only_if_it_can_finish); tip_check_moves_the_pointer_to_the_commit_before_a_break: The target's checks fit the run's budget",
+   "lines": "502-518",
+   "why": "_fallback lines 514-515 pass deadline=None and estimate=None to _run whenever len(kept) == 1 instead of only when line 508 forced todo[:1] alone on first_in_run (contrast _pass lines 1054-1055 and 1150-1155); when _fallback runs with first_in_run=False (line 1190) and little time left before deadline and TB.fit returns 1 check that barely fits, passing deadline=None and estimate=None bypasses the pre-start/post-slot estimate check and deadline cut so the check can overrun TIP_BUDGET_S up to CHECK_CAP_S; track an explicit alone boolean set only at line 508 and pass None if alone else deadline and None if alone else (lambda x: rec.median_s(x, typical)) at lines 514-515; COULD NOT LOOK: overrun seconds on single-check fallback batches; static review without runtime logs; inspect fallback run durations in rm-tip-check journal",
+   "fix": null
+  },
+  {
+   "id": "repeated-full-ledger-replays",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.2",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _settle_new_reds() / _rescue_held()",
+   "lines": "128, 146, 170-175, 201, 219, 377-386",
+   "why": "item_record (lines 170-175) runs a full model.replay(model.read()) per call, so for each un-ejected new red alarm() replays the ledger at line 146 (via _predates_close line 201), immediately calls ticket() at line 161 which replays the entire ledger a second time at line 128 with no intervening ledger write (and repeats _strict_ancestor's 3 git subprocesses in file_fix line 219 when st in REOPEN_STATES), and _rescue_held() replays the entire ledger again for each held red in its loop at line 382 on every timer firing while the pointer is held (plus once per red_on_main or no_break ticket at lines 635 and 1114), wasting disk I/O, CPU, memory, and wall time; pass the (st, csha) read by alarm() into ticket() and load model.replay(model.read()) once per loop in _rescue_held() and _settle_new_reds(); COULD NOT LOOK: ledger bytes, replay seconds, memory bytes, and daily total; static review without runtime measurements or ledger size; measure item_record wall/CPU time and ledger size on Archmagi",
+   "fix": null
+  },
+  {
+   "id": "duplicate-revert-offer-in-suspects",
+   "class": "problem",
+   "reason": "wasteful",
+   "criterion": "3.6",
+   "page_entry": "rm-tip-check.timer -> main() -> check() -> _pass() / _fallback() -> _suspects()",
+   "lines": "85-102, 401-408, 545, 1124, 1160-1163",
+   "why": "_suspects (lines 401-408) calls revert_offer (line 404) only for touched and discards _line, running an unused git log --format=%H subprocess (line 98) before immediately running git log --first-parent --reverse --format=%H (line 406), and in _pass every new red already called revert_offer at line 1124 on the same (tree, base, tip, row, changed) so line 1163 repeats P.door_inputs(tree, test) (which reads 550-565 files per rimflow test per boundary.md) a second time and spawns a second discarded and third git log subprocess per new red (and also computes suspects for already-ejected reds ignored at line 1180), wasting CPU, subprocess starts, disk I/O, and wall time; extract _touched_paths(tree, row, changed) from revert_offer, reuse touched computed at line 1124 in _suspects, and skip already-ejected reds at line 1161; COULD NOT LOOK: P.door_inputs and git log seconds and daily total; static review without runtime measurements; time revert_offer and _suspects with /usr/bin/time -v",
+   "fix": null
+  },
+  {
+   "id": "alone-fallback-ignores-record-order",
+   "class": "problem",
+   "reason": "promise-not-kept",
+   "criterion": "3.1",
+   "page_entry": "tip_check_moves_the_pointer_on_green: It runs them in record order inside TIP_BUDGET_S. When no check fits what is left of the budget, the first check runs alone past it, so a check longer than the budget cannot hold the pass for good",
+   "lines": "499, 508, 1040, 1150-1153",
+   "why": "todo at line 1040 (and _fallback line 499) is built in rows config order rather than record order, so when TB.fit returns kept == [] because no remaining check fits left_s, line 1152 (and _fallback line 508) slices todo[:1] directly instead of ordering with TB.order(todo, rec, rem_first)[:1] (unlike line 1134 for retry); when every remaining check exceeds left_s and an edited or high-score check sits later in config order than a low-score check, the low-score check runs alone past the budget instead of the first check in record order; order todo via TB.order(todo, rec, rem_first) before slicing [:1] at line 1152 (and TB.order(todo, rec) at line 508); COULD NOT LOOK: frequency of alone-fallback runs in production; static review without runtime logs; inspect tip-check/reading.json",
+   "fix": null
+  },
+  {
+   "id": "file-fix-ignores-cli-exit-code",
+   "class": "polish",
+   "reason": null,
+   "criterion": "3.1",
+   "page_entry": "tip_check_red_on_main_files_its_fix_ticket: files or notes its one fix ticket (ticket(), the same ticket as a new red), once",
+   "lines": "131-135, 223-234, 635-642, 1114-1119",
+   "why": "not handled: a non-zero exit from rimflow cli.py during ticket spawn, reopen, or note is not detected; file_fix (lines 223-234) never inspects rc after the already/exists check and always returns True, so ticket() (line 131) does not raise TicketNotFiled on a failed spawn, live, or note command and lines 640 and 1117 still add the check to state['alarmed'] so future runs never retry; smallest fix is to raise TicketNotFiled when the final cli() call exits non-zero (matching clear() at line 254); COULD NOT LOOK: frequency of non-zero cli.py exits during ticket filing; static review without runtime logs; grep 'tip_check: ticket' in rm-tip-check journal",
+   "fix": null
+  }
+ ]
+}

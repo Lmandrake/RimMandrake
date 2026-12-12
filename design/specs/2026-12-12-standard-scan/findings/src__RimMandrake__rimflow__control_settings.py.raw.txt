@@ -1,0 +1,117 @@
+{"file": "src/RimMandrake/rimflow/control_settings.py", "lines_read": 3320, "findings": [
+  {
+    "id": "alias-bounds-break-deployed-mirrors",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "a-canonical-write-keeps-derived-rows-for-deployed-readers: 'A canonical presence write updates existing physical alias rows in the same store transaction, including each unit conversion. ... Older deployed readers continue to read the derived mirrors while current readers resolve the canonical value.' (and a-write-is-checked-against-its-declaration: 'The refusal names the setting, the value and the allowed range')",
+    "lines": "67-71, 1079, 1242, 1246, 1518, 2012-2025, 2088-2091, 2995",
+    "why": "SETTING_ALIASES (lines 67-71) maps slot_allocator.presence.bench_min (bounds=(1, 240), line 1242), slot_allocator.conductor_window.open_min (bounds=(0, 240), line 1079), and role_schedule.seat_restart.bench.backstop_human_idle_s (bounds=(60, 86400), line 1518) onto slot_allocator.presence.afk_min (bounds=(1, 480), line 1246), so writing afk_min=300 causes _write (lines 2088-2091) to write 300 into existing bench_min and open_min rows where older deployed readers fail _decode with SettingUnreadable (and _replay_alias_restoration at line 2995 rejects 300), while writing open_min=0 or backstop_human_idle_s=30000 or 90 fails canonical checks at lines 2016-2022 and line 2025 reports the alias's own bounds (for example 'open_min=0 requires int in [0, 240]'); smallest fix: align afk_min and all three alias declarations to the common deployed-reader range (1 to 240 minutes / 60 to 14400 seconds) and preserve the canonical, whole-minute, and conflict error detail in _validate at line 2025; COULD NOT LOOK: current live value of afk_min; static review has no access to live control.db; needed measurement: query settings for slot_allocator.presence.afk_min",
+    "fix": null
+  },
+  {
+    "id": "census-overlay-step-ignores-source",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "the-census-names-each-unmoved-setting: 'control_settings.py census [--step S] reads only the repo. It names each declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step that declares no setting.'",
+    "lines": "2644-2646, 2795-2798, 2807-2810",
+    "why": "_legacy_readers builds step_keys keyed only by d.step without d.source (lines 2644-2646) and adds all keys of that step to every dict taint passed through overlay_step (lines 2795-2798, 2807-2810), so because caps-and-limits declares ('max_live',) on red_dispatch.json (line 1041) and holds-and-pauses declares ('enabled',) on red_dispatch.json and quiet_scan.json (lines 760, 764), a reader of list_dispatch.json or maturation_dispatch.json that calls overlay_step('caps-and-limits', raw, source=...) without overlay_step('ticket-lane-steering', ...) and reads raw['max_live'] is falsely marked overridden and missed by census() with exit 0 instead of 1; smallest fix: key step_keys by (d.step, Path(d.source).name), look up step_keys.get((step_name, t[1]), ()) per taint, and ignore overrides when a literal source= kwarg names a different file; COULD NOT LOOK: whether any current repository reader has such a missed read; static review has only control_settings.py; needed measurement: run control_settings.py census on the full repo after this fix",
+    "fix": null
+  },
+  {
+    "id": "batch-reads-run-2n-sqlite-queries",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "dispatcher.load_schedule (120 s Dispatcher tick, control_settings.py:1306,1584) and tick-level overlay_step/read_snapshot/read_snapshot_and_advancing readers (control_settings.py:848,945,1003,1068,1896)",
+    "lines": "1917-1918, 1955-1965, 2476-2486, 2504-2510, 2534-2537",
+    "why": "Inside a single SQLite BEGIN transaction, overlay_step (lines 2534-2537), read_snapshot (lines 2476-2486), and read_snapshot_and_advancing (lines 2504-2510) invoke _stored(d, db) once per setting, running both _settings_table(db) (SELECT 1 FROM sqlite_master, line 1918) and SELECT value FROM settings WHERE name=? (line 1960) on every pass—2*N SQLite queries (plus 1 extra MAX(rev) query when with_rev=True), totaling 120 queries for role-schedule (60 declarations, lines 1296-1581), 100 for slot-allocator (50 declarations, lines 1079-1293), 82 for account-plan (41 declarations, lines 1663-1897), and 40 for role-caps (20 declarations, lines 1586-1659) per call and repeating identical sqlite_master CPU work on every iteration; smallest fix: add one _stored_many(decls, db) helper that checks _settings_table once and executes one SELECT name, value, rev FROM settings WHERE name IN (...) query (computing max(rev) in memory for with_rev=True) and route read_snapshot, read_snapshot_and_advancing, and overlay_step through it; COULD NOT LOOK: elapsed seconds, CPU time, and daily query totals; static review cannot run code or read unattached callers; needed measurement: measure per-call CPU/wall time with /usr/bin/time -v and count daily calls via tick_reads.py",
+    "fix": null
+  },
+  {
+    "id": "undo-crashes-on-alias-act",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "undo-is-a-new-act: './pipe undo <act> writes a new act that puts back each value before. It passes the same check as a write. The target must still be the latest act on every setting it touched.'",
+    "lines": "2117-2137",
+    "why": "In undo_in_transaction (lines 2124-2125), when an act's after map contains a SETTING_ALIASES key (such as a pre-alias set act or compatibility restoration act like ct_000838 reproduced in selftest_control_settings.py lines 2225-2237) and that act is still the latest act on the physical alias row, _validate({name: after}) returns the canonical key slot_allocator.presence.afk_min rather than name so _validate({name: after})[name] raises an unhandled KeyError (and if the physical row is absent, fetchone()['act'] raises TypeError) instead of writing an undo act or returning C.Refused; smallest fix: check fetchone() for None and resolve SETTING_ALIASES consistently in undo_in_transaction (refusing non-canonical compatibility restorations with C.Refused); COULD NOT LOOK: whether any physical alias row in live control.db currently has a pre-alias or restoration act as its latest act; static review has no access to live control.db; needed measurement: query settings.act for SETTING_ALIASES keys in live control.db",
+    "fix": null
+  },
+  {
+    "id": "boundary-life-cycle-false-census-claim",
+    "class": "problem",
+    "reason": "page-or-test-wrong",
+    "criterion": "3.1",
+    "page_entry": "LIFE CYCLES — a setting: 'retired (its declaration is removed; its row stays, and the census names it as a row with no declaration)'",
+    "lines": "1229, 2949-2979",
+    "why": "03-boundary.md line 299 (and the comment at control_settings.py line 1229) states that the census names retired settings in the store as rows with no declaration, whereas census() (control_settings.py lines 2949-2979) never opens control.db (matching the-census-names-each-unmoved-setting at 03-boundary.md line 131 'reads only the repo' and enforced by selftest_control_settings.py line 484) and settings() (lines 2359-2413) also iterates only over DECLARATIONS; smallest fix: update 03-boundary.md line 299 and control_settings.py line 1229 to state accurately that a retired setting's row stays in control.db unread by setting()/settings() while census checks only the repo",
+    "fix": null
+  },
+  {
+    "id": "read-snapshot-with-rev-reads-copy-twice",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.2",
+    "page_entry": "caller: COULD NOT LOOK",
+    "lines": "2465-2475",
+    "why": "On the SteveDesktop snapshot path (SNAP.use_snapshot()), read_snapshot(..., with_rev=True) calls SNAP.snapshot_settings(canonical) without doc= at line 2469 and then calls SNAP.read_copy() a second time at line 2474 (unlike read_snapshot_and_advancing at lines 2501-2502 which passes doc=doc), performing a redundant snapshot file read and risking a torn (vals, rev) pair if a push lands between the two reads; smallest fix: call doc = SNAP.read_copy() once and pass doc=doc to SNAP.snapshot_settings(canonical, doc=doc); COULD NOT LOOK: caller frequency, bytes, and seconds; static review has neither control_snapshot.py nor callers of read_snapshot(with_rev=True); needed measurement: search callers of read_snapshot with with_rev=True and inspect control_snapshot.snapshot_settings",
+    "fix": null
+  },
+  {
+    "id": "read-snapshot-and-advancing-skips-aliases",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.3",
+    "page_entry": "caller: COULD NOT LOOK",
+    "lines": "2468-2471, 2500-2502, 2506",
+    "why": "read_snapshot_and_advancing resolves SETTING_ALIASES on its SQLite branch via _stored (line 2506) and read_snapshot resolves SETTING_ALIASES before calling SNAP.snapshot_settings (lines 2468-2471), but read_snapshot_and_advancing passes raw names directly to SNAP.snapshot_settings(names, doc=doc) (line 2502), which would fail on a canonical-only snapshot if an alias name is requested and SNAP.snapshot_settings does not map aliases itself; smallest fix: reuse one helper for SETTING_ALIASES mapping on both snapshot paths; COULD NOT LOOK: whether control_snapshot.snapshot_settings maps SETTING_ALIASES or any caller passes an alias to read_snapshot_and_advancing; static review has only control_settings.py; needed measurement: inspect control_snapshot.py and callers of read_snapshot_and_advancing",
+    "fix": null
+  },
+  {
+    "id": "legacy-readers-loop-invariant-and-memory",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.6",
+    "page_entry": "selftest_settings_legacy_readers.py background refresh (selftest_control_settings.py:1030)",
+    "lines": "2649-2683, 2942-2946",
+    "why": "In _legacy_readers, candidates holds the source text of every tracked non-test .py file in memory through AST parsing and all 4 fixed-point passes even though it is never read after line 2677, and lines 2942-2946 re-sort all declarations, recompute Path(d.source).name, and scan accesses (even when accesses is empty) inside the per-file loop; smallest fix: release candidates after line 2682, skip files with empty accesses, and pre-group sorted declarations by Path(d.source).name outside the loop; COULD NOT LOOK: share of the 77 s runtime and peak memory bytes in selftest_settings_legacy_readers.py; static review cannot profile census; needed measurement: run cProfile and tracemalloc on control_settings.py census",
+    "fix": null
+  },
+  {
+    "id": "seed-fixture-store-reparses-and-commits-per-step",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.6",
+    "page_entry": "caller: COULD NOT LOOK",
+    "lines": "2555-2582",
+    "why": "seed_fixture_store resets sources = {} inside the per-step loop (line 2557)—re-reading and re-parsing list_dispatch.json across 8 steps, steering_numbers.seed.json across 7 steps, maturation_dispatch.json across 5 steps, and dispatcher_schedule.json across 4 steps—and opens up to 28 separate SQLite write transactions (with C.txn(p) at line 2576) when seeding all steps; smallest fix: hoist sources = {} above the step loop and write all unseeded steps in one C.txn(p) transaction; COULD NOT LOOK: per-run seconds and selftest invocation counts; static review cannot run tests or read control.py; needed measurement: time seed_fixture_store and count C.init calls during ./publish",
+    "fix": null
+  },
+  {
+    "id": "owner-holds-corrupt-extra-not-setting-unreadable",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.1",
+    "page_entry": "an-unreadable-store-starts-nothing: 'When the store cannot be read (missing, locked over its limit, corrupt), setting() raises SettingUnreadable with the name of the setting and the cause.'",
+    "lines": "1941-1952, 1962-1963, 1984-1988",
+    "why": "not handled: a hand-edited or corrupt JSON value in switches.extra raises ValueError/JSONDecodeError from _owner_holds_from_switches (line 1948) instead of SettingUnreadable because _owner_holds_from_switches bypasses _decode and setting() (lines 1984-1988) catches only C.Unreadable and sqlite3.Error; smallest fix: wrap json.loads in _owner_holds_from_switches to raise SettingUnreadable naming owner_holds.mods",
+    "fix": null
+  },
+  {
+    "id": "replay-holds-two-copies-of-acts-jsonl",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.7",
+    "page_entry": "manual disaster-recovery CLI: control_settings.py restore",
+    "lines": "3153-3162",
+    "why": "_replay (lines 3153-3162) reads the entire acts.jsonl file into memory and splits it into a list of all lines via f.read().split('\\n'), holding two whole-file copies alive while processing one line at a time, whereas iterating with source.open(encoding='utf-8', newline='\\n') streams LF-delimited lines (keeping U+2028 inside lines) in O(1) line memory; COULD NOT LOOK: acts.jsonl byte size and peak RSS; static review cannot access acts.jsonl or run tracemalloc; needed measurement: stat infrastructure/state/control/acts.jsonl and run restore under /usr/bin/time -v",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261212T011822-bench-code_review-gemini · gemini-4-neon-high · 458.2s · 286143 tokens (63833 thinking) · gemini 5h 93.4% left]
