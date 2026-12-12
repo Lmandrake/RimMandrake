@@ -1,0 +1,1 @@
+A test that unsets RIMFLOW_SEAT and reads game_instance.bridge_refusal (selftest_launch_wait_and_deploy.py a-seatless-tick-stops-its-game) reads None when the running process tree holds that game's driver lock (own_take short-circuits): release the game before calling such a red yours.
