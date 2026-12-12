@@ -209,8 +209,7 @@
     },
     "sc_ash_cover": {
       "bars": [
-        "ash",
-        "ash_storm"
+        "ash"
       ],
       "capture_with": "screen",
       "ppc": 48,
