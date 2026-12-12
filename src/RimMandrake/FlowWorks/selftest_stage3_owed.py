@@ -91,8 +91,12 @@ def wetness_probe(cs, xml):
              _any(cs, r"public static string \w*Wetness\w*\(string \w+\)[\s\S]{0,1500}?wetted="))]
 
 
-def toss_flame(cs, xml):
+def toss_flame(cs, xml, project_xml=None):
+    if project_xml is None:
+        project_xml = CSPROJ.read_text(encoding="utf-8")
+    compiled = ET.fromstring(project_xml).find("./ItemGroup/Compile[@Include='RM_TossFlame.cs']")
     return [
+        ("the toss-flame driver is compiled into the mod", compiled is not None),
         ("a JobDef for the toss-flame order", re.search(r"<defName>RM_\w*Toss\w*Flame\w*</defName>", xml)),
         ("its JobDriver walks to the rim and lights the picked square", _any(cs, r"class JobDriver_\w*Toss\w*[\s\S]*?(FireUtility\.TryStartFireIn|TryIgnite)")),
         ("the player can give it: a float-menu or gizmo offers it", _any(cs, r"(FloatMenuOption|Command_Target)[\s\S]{0,400}?Toss")),
@@ -327,7 +331,11 @@ def main():
             bad = xml.replace("<driverClass>RimMandrake.FlowWorks.JobDriver_TossFlame</driverClass>", "<driverClass>JobDriver_Wait</driverClass>")
             if bad == xml or not [w for w, ok in toss_flame(cs, bad) if not ok]:
                 faults.append("toss_flame mutant wrong driver stayed green (blind law)")
-            print("  %d undo mutants checked" % (len(TOSS_MUTANTS) + 1))
+            project = CSPROJ.read_text(encoding="utf-8")
+            omitted = project.replace('<Compile Include="RM_TossFlame.cs" />', '')
+            if omitted == project or dict(toss_flame(cs, xml, omitted))["the toss-flame driver is compiled into the mod"]:
+                faults.append("toss_flame mutant missing Compile item stayed green (blind law)")
+            print("  %d undo mutants checked" % (len(TOSS_MUTANTS) + 2))
         if name == "fetch_fallen" and not [f for f in faults if f.startswith("fetch_fallen:")]:
             for m, (p, old, new) in FETCH_MUTANTS.items():
                 if old not in cs[p]:
