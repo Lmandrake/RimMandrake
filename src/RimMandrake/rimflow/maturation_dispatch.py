@@ -1020,6 +1020,16 @@ def claude_live_units(f):
     return out
 
 
+def far_live(f):
+    """-> the live whole-job units of facts `f` (overlay_whole_jobs) that run on another host than this tick's: that
+    host's systemd holds them, so the in-game alarm takes this reading and probes no unit here (ops_watch
+    ingame_visit_owed; GimmeSomeSlack visit 2 rang "no driver" at 36 min on 2026-12-12 while its Codex job ran on
+    SteveDesktop). A host the record does not name is Archmagi, as in overlay_whole_jobs."""
+    here = _GN.machine()
+    return [e["unit"] for e in f.get("whole_live") or () if isinstance(e, dict) and e.get("unit")
+            and e["unit"] in (f.get("live_units") or ()) and _GN.machine(e.get("host") or "Archmagi") != here]
+
+
 def live_unit_facts(runs, beside=()):
     """-> {"live_units", "lane_units", "id_units", "non_claude_units"} of a mod's placed runs
     (maturation_now.runs_for_mods). live_units: the live runs placed on the mod, but a lane run beside its files.
@@ -2611,6 +2621,9 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None, 
             nc_live = [u for u in f["live_units"] if is_non_claude_unit(u, f)]
             if nc_live:
                 row["non_claude_live"] = nc_live
+            far = far_live(f)
+            if far:
+                row["far_live"] = far
         if f.get("version"):
             row["version"] = f["version"]
         rows.append(row)
@@ -8042,8 +8055,8 @@ def reading(cfg, rows, now):
                                                        "non_claude_live", "idle_min", "stage_tokens", "stage_live",
                                                        "cycle", "visit", "exit", "klass", "stop_lifted", "batch",
                                                        "launch", "pipeline_paused", "build_provider",
-                                                       "steward_provider", "stopped", "landing")
-                                if k not in ("non_claude_live", "stopped", "landing") or r.get(k)}
+                                                       "steward_provider", "stopped", "landing", "far_live")
+                                if k not in ("non_claude_live", "stopped", "landing", "far_live") or r.get(k)}
                      for r in rows}}
 
 

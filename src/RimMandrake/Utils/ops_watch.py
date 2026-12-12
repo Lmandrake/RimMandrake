@@ -4140,8 +4140,8 @@ def ingame_visit_owed(now, rd, last, rules):
     """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
     planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
     by the tick: with nothing else waiting it reads 0 `queued`, and so does a visit it holds `repairing` until the
-    verified pointer holds its repair's fix (maturation_dispatch.landing_wait). A named unit that runs on another host (`far_run`) is
-    a driver."""
+    verified pointer holds its repair's fix (maturation_dispatch.landing_wait). A named unit that runs on another host (`far_run`,
+    or a whole job in the row's far_live: maturation_dispatch.far_live) is a driver."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
     if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
@@ -4228,7 +4228,9 @@ def ingame_visit_owed(now, rd, last, rules):
         if live:
             import role_launch
             import run_alive
-            lives = {name: "active" if far_run(name) else run_alive.unit_fact(role_launch.unit_state(name, runner=probe))
+            far = set(row.get("far_live") or ())
+            lives = {name: "active" if name in far or far_run(name)
+                     else run_alive.unit_fact(role_launch.unit_state(name, runner=probe))
                      for name in live if isinstance(name, str) and name}
             if "active" in lives.values():
                 del waiting[mod]

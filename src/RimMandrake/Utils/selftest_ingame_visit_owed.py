@@ -607,6 +607,43 @@ def t_pointer_landing_wait_is_driven():
           % (state(p), p.get("v")))
 
 
+def t_far_whole_job_is_busy():
+    """2026-12-12 4:00-4:39 AM PST: GimmeSomeSlack visit 2 owed 20 bridge checks at decision `live`: its Codex whole job
+    rm-codex-job-a919193d9bf146b797e1cf65a7e4e583 (RIMMANDRAKE_GREEN_GIMMESOMESLACK_T_WIRE_JOBS_OFFLINE_RED_DECIDER) ran
+    on SteveDesktop (codex_lane record: state sent, host SteveDesktop). The tick read it live from that record; the alarm
+    has no detached run record for a whole job (far_run False), probed Archmagi's systemd, read the unit not found, and
+    INGAME_VISIT_NO_DRIVER rang "no driver" at 36 min, reopening OPS_INGAME_VISIT_DRIVE_DPOF. A whole job the tick reads
+    live on another host is a driver (the row's far_live); one on this host is probed here as before."""
+    run = subprocess.run
+    unit = "rm-codex-job-selftestfarwholejob"
+    iid = "RIMMANDRAKE_GREEN_FLOWWORKS_SELFTEST_FAR_WHOLE_JOB"
+
+    def probe(cmd, **kw):
+        if cmd[0] == "systemctl":
+            return subprocess.CompletedProcess(cmd, 0, "inactive\n", "")
+        if cmd[0] == "ssh":
+            raise AssertionError("the alarm ran ssh in the sense beat")
+        return run(cmd, **kw)
+
+    for how, host, expected in (("lane", "SteveDesktop", "busy"), ("fleet", "stevedesktop", "busy"),
+                                ("lane", "Archmagi", "waiting"), ("lane", None, "waiting"),
+                                ("fleet", "archmagi", "waiting")):
+        rec = dict({"state": "sent", "unit": unit, "direct": True, "whole": True, "mod": "FlowWorks",
+                    "provider": "codex"}, **({"host": host} if host else {}))
+        row = dict({"item": iid, "mod": "FlowWorks", "status": "running", "unit": unit, "provider": "codex",
+                    "at": NOW - 600}, **({"host": host} if host else {}))
+        ws = {"items": {iid: rec}, "fleet": []} if how == "lane" else {"items": {}, "fleet": [row]}
+        rd = dispatch(fx={"whole_state": ws})
+        r = rd["mods"]["FlowWorks"]
+        with patch.object(subprocess, "run", side_effect=probe):
+            p = point()
+        got = state(p) or p.get("m")
+        check(unit in (r.get("live") or []) and got == expected and p.get("m") == "MEASURED"
+              and (expected != "busy" or p.get("v") == 0),
+              "far-whole-job-is-busy: a %s whole job on %s, expected %s, got %s (row %s, live %s, far_live %s)"
+              % (how, host or "no host", expected, got, r.get("decision"), r.get("live"), r.get("far_live")))
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -631,6 +668,10 @@ def main():
         t_pointer_landing_wait_is_driven()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_pointer_landing_wait_is_driven raised %s: %s" % (type(e).__name__, e))
+    try:
+        t_far_whole_job_is_busy()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "t_far_whole_job_is_busy raised %s: %s" % (type(e).__name__, e))
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):
