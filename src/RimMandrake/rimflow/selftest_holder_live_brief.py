@@ -77,7 +77,9 @@ check("the offline fixer brief closes on its offline test and is not the live ho
 check("the live brief takes the bridge, brings the game up and releases it",
       FORBID not in live and TAKE in live and "./game --idle-ok --why" in live and "bridge release" in live, live)
 check("the live brief keeps the live rules: no flyer flight, no fullscreen or focus, no broken game left running",
-      "flyer" in live and "fullscreen" in live and "broken game" in live, live)
+      "flyer" in live and "fullscreen" in live
+      and 'Never leave a broken game running: a game that errors at load, hangs or holds a broken map when you stop '
+          'is closed (`./game --why "<why>" down`).' in live, live)
 check("the live brief names the item's LEFT OPEN note as its live commands", "LEFT OPEN" in live, live)
 
 ok_ready = {"ready": lambda r, m: (True, "PASS 7/7"), "land_ledger": lambda paths: "landed",

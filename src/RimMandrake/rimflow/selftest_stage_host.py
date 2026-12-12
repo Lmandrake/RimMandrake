@@ -6,6 +6,7 @@ here are real (MD.tick) on a fake clock, with Archmagi's load, its cores and the
 No game, no network, no real unit."""
 import json
 import os
+import shlex
 import shutil
 import sys
 import tempfile
@@ -273,12 +274,14 @@ def t_a_remote_run_keeps_its_mod_and_stage():
     runs = MN.runs_for_mods([MOD], [dict(rec, live_state="running")], [], {}, NOW + 60,
                             spend=lambda r: (1.0, None, False))[MOD]
     remote_cmd = seen[0][-1] if seen else ""
+    remote_words = shlex.split(remote_cmd)
+    remote_env = {value for flag, value in zip(remote_words, remote_words[1:]) if flag == "--env"}
     # The router adds attempt and account metadata. This promise guards the steering keys from the caller.
     recorded_env = rec.get("env") or {}
     return (rc == 0 and rec.get("host") == "SteveDesktop"
             and all(recorded_env.get(k) == v for k, v in env.items()) and len(runs) == 1
             and runs[0].get("live") and runs[0].get("stages") == ["3"] and runs[0].get("wall_s") == 60
-            and "--by-program" in remote_cmd and "RM_CONTROL_STAGE=offline_build" in remote_cmd
+            and "--by-program" in remote_words and {f"{k}={v}" for k, v in env.items()} <= remote_env
             ), (rc, rec, runs, remote_cmd[-400:])
 
 
