@@ -104,6 +104,10 @@ or tickets that led to it: judge each file against its page and its tests. Read 
 - A rare input flags no file: an absent ledger, a malformed argument or a missing /proc root that no call site and no
   documented command makes is polish. Flag only when you can name the call site, the command or the failure that
   happened that makes the input; else keep the hardening and `mark-clean`.
+- A form-only repair of a boundary page or selftest wiring flags no file: a heading, promise section, `boundary_pages.d`
+  registration, stray `t_` prefix, retired-era word, `t_*` wrapper, `main()` wiring, `getattr` in `main()`,
+  `# budget: fixture` tag, or renamed-word pin is a fault of form, not instability. Repair the form fault and
+  `mark-clean`; flag Reason 3 only for a false page claim or a substantive test failure.
 Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
 """.format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)") + extra
 

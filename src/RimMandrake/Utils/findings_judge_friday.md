@@ -28,6 +28,13 @@ so."; RIMMANDRAKE_WIRE_FRIDAY_JUDGE_TO_EXAMINE_FLAGGED_FILES_WEEKLY):
    the same way, with `--why "rare input, not instability (standing_rulings.md §Code is clean when its promises are
    tested)"`. Search the callers before you end it. Keep the flag when a call site or documented command makes the
    input, when the failure happened, or when the same fix also corrected a wrong reading in ordinary operation.
+   A flag for page or test-wiring form only is answered already too. Form-only repairs cover a page heading, section
+   placement, bold promise syntax, `boundary_pages.d` registration, a stray `t_` prefix, or a retired-era word. Form-only
+   repairs also cover a `t_*` wrapper, `main()` entry point, `getattr` in `main()`, `# budget: fixture` tag, or a
+   renamed-word pin. End each form-only flag with `unflag <path> --why "page or test-wiring form fault, not instability
+   (standing_rulings.md §Code is clean when its promises are tested)"`. Mark the file clean on unchanged bytes with
+   `mark-clean <path> --reviewer-seat BENCH --reviewer-agent "<the flag's reader>"`. Keep the flag when the fixing
+   commit corrected a false page claim, a substantive test failure on ordinary runs, or broken product code.
 3. A definition answer: file one rule candidate item (title `Rule candidate: ...`) for all the flags that raise the same
    question, and quote those flags. An
    instability answer: leave the flag and write one line in your report. When the examination ends a flag:

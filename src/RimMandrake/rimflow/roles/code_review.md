@@ -42,6 +42,8 @@ The page has these parts. Each entry has a name in words.
 - Treat a weak or tautological assert as a test gap. Treat a leaked temporary folder, or an isolation with no named live write or wrong reading, as polish, and mark the file clean.
 - A rare input is an absent ledger or store, a missing or malformed argument, a malformed config value, or a missing `/proc` or control group root, that no call site in the repo and no documented command makes (§A Problem, "Rare"). Before you run `flag`, name the call site, the documented command or the failure that occurred and made the input.
 - When you can name none of these, the hardening is polish: mark the file clean. A fix that also corrects a wrong reading in ordinary operation still flags the file.
+- A form-only repair of a boundary page or selftest wiring flags no file. Form-only page repairs cover a heading, section placement, bold promise syntax, `boundary_pages.d` registration, a stray `t_` promise prefix, or a retired-era word. Form-only test-wiring repairs cover a `t_*` wrapper, a `main()` entry point, `getattr` in `main()`, a `# budget: fixture` tag, or a renamed-word pin.
+- Repair each form-only fault so `./publish` and `boundary_check.py` pass, then mark the file clean (`mark-clean`). Still flag a Reason 3 repair when a boundary page stated a false claim about code behavior. Still flag a test repair when the test wrote live state, failed under an ordinary host or seat, or mocked broken code.
 
 ## A Problem: a significant finding, for one of three reasons, with the page quoted
 
