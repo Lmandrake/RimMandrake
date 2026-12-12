@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Selftest: scene_modcheck.py, a modcheck chain split at its start mark on a quiet-range bay. No game, no bridge.
+
+Boundary: design/specs/2026-12-10-quiet-range/boundary.md, "Modcheck chains on the range". Each test names its promise.
+Run: python3 src/RimMandrake/Utils/selftest_scene_modcheck.py
+"""
+import sys
+import types
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "modcheck"))
+import scene_modcheck as M  # noqa: E402
+from modcheck import Suite, ExpectationFailed  # noqa: E402
+
+
+class Run(object):
+    def __init__(self, why, tick_from, tick):
+        self.why, self.tick_from, self.tick = why, tick_from, tick
+
+
+class FakeSession(object):
+    """A scene-library session: _look sends a call; run plays the clock."""
+
+    def __init__(self, stop_clock=False):
+        self.id = "drv1"
+        self.sent = []
+        self.tick = 1000
+        self.stop_clock = stop_clock
+        self._insession = True
+        self.contract = None
+        self.loads = []
+
+    def _look(self, tool, **args):
+        self.sent.append((tool, args))
+        if tool == "jawa/build_batch":
+            return {"success": True, "built": args["ops"]}
+        if tool == "jawa/spawn_pawn":
+            return {"success": True, "pawns": [{"id": "Human%d" % len(self.sent)}]}
+        if tool == "jawa/list_things":
+            return {"success": True, "things": [{"id": "Thing_1"}]}
+        if tool == "jawa/range_environment":
+            return {"timePinned": True, "temperaturePinned": True}
+        if tool == "jawa/list_pawns":
+            return {"pawns": [{"id": "Human1"}]}
+        if tool == "jawa/calm_profile":
+            return {"success": True}
+        return {"success": True}
+
+    def run(self, until, limit, speed):
+        start = self.tick
+        self.tick += until // 2 if self.stop_clock else until
+        return Run("stopped" if self.stop_clock else "hit", start, self.tick)
+
+    def _end_hand(self, how, driver):
+        self._insession = False
+
+    def _receipt(self, name):
+        return {}
+
+    def _load(self, p, save, rec):
+        self.loads.append(save)
+
+    def _settle(self, p, save):
+        pass
+
+    def _arm(self, p, contract, rec):
+        self._insession = True
+
+
+def fake_validation(build_args=None):
+    """A validation module with one chain: stage (a build, a spawn, research) before the mark, then acts and reads."""
+    v = types.ModuleType("fake_validation")
+    v.Suite, v.ExpectationFailed = Suite, ExpectationFailed
+    v.suite = Suite("Fake")
+    v.START_MARK = lambda t, sid: None
+    args = build_args or {}
+
+    @v.suite.chain("scene_yard")
+    def scene_yard(t):
+        st = {}
+        with t.component("start_yard"):
+            t.bridge_call("jawa/research_bulk", mode="reset_all")
+            t.bridge_call("jawa/build_batch", ops=args.get("ops", "Wall:%d,%d" % t.anchor))
+            st["pid"] = t.bridge_call("jawa/spawn_pawn", kindDef="Colonist")["pawns"][0]["id"]
+            t.bridge_call("jawa/list_things", rect="0,0,5,5")
+            v.START_MARK(t, "sc_yard")
+        with t.component("acts"):
+            t.bridge_call("jawa/designate_batch", action="add", designation="Haul", rect="1,1,1,1")
+            t.wait_ticks(600)
+            t.bridge_call("jawa/safe_advance", ticks=300)
+            if st["pid"] != v.expect_pid:
+                raise ExpectationFailed("the cast pawn is %s" % st["pid"])
+        with t.component("control_after"):
+            t.bridge_call("jawa/list_things", rect="0,0,5,5")
+    v.expect_pid = None
+    return v
+
+
+def test_stage_records_bay_writes_and_stops_at_the_mark():
+    v = fake_validation()
+    s = FakeSession()
+    staged = M.stage_chain(v, s, "scene_yard", (10, 20))
+    tools = [c[0] for c in s.sent]
+    assert staged["marked"] is True, staged
+    assert [r["tool"] for r in staged["record"]] == ["jawa/build_batch", "jawa/spawn_pawn"], staged["record"]
+    assert "jawa/designate_batch" not in tools, "the stage half ran past the mark: %s" % tools
+    assert staged["record"][0]["args"]["ops"] == "Wall:10,20", "the anchor is the chain's anchor"
+
+
+def test_read_replays_bay_writes_and_sends_the_rest_live():
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    s = FakeSession()
+    out = M.read_chain(v, s, staged)
+    tools = [c[0] for c in s.sent]
+    assert "jawa/build_batch" not in tools and "jawa/spawn_pawn" not in tools, "read sent a staged bay write: %s" % tools
+    assert tools[0] == "jawa/research_bulk", "research is not the bay's: it is sent live (%s)" % tools
+    assert "jawa/designate_batch" in tools, "after the mark the acts are live"
+    verdicts = {c["name"]: c["verdict"] for c in out["components"]}
+    assert verdicts == {"start_yard": "PASS", "acts": "PASS", "control_after": "PASS"}, verdicts
+    assert s.tick == 1000 + 600 + 300, "wait_ticks and safe_advance play the session clock: %s" % s.tick
+
+
+def test_diverged_replay_is_unmeasured_never_fail():
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    staged["record"][0]["args"]["ops"] = "Wall:99,99"           # the read would build elsewhere
+    out = M.read_chain(v, FakeSession(), staged)
+    start = out["components"][0]
+    assert start["verdict"] == "UNMEASURED" and "diverged" in start["detail"], start
+    assert M.run_reading(out["components"])[0] == "UNMEASURED"
+
+
+def test_stopped_clock_is_unmeasured():
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    out = M.read_chain(v, FakeSession(stop_clock=True), staged)
+    acts = [c for c in out["components"] if c["name"] == "acts"][0]
+    assert acts["verdict"] == "UNMEASURED" and "range clock stopped" in acts["detail"], acts
+
+
+def test_refused_call_is_unmeasured_never_fail():
+    class Refusing(FakeSession):
+        def _look(self, tool, **args):
+            if tool == "jawa/designate_batch":
+                raise RuntimeError("SESSION_REFUSED: not in this session's contract")
+            return FakeSession._look(self, tool, **args)
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    v.expect_pid = staged["record"][1]["result"]["pawns"][0]["id"]
+    out = M.read_chain(v, Refusing(), staged)
+    acts = [c for c in out["components"] if c["name"] == "acts"][0]
+    assert acts["verdict"] == "UNMEASURED" and "SESSION_REFUSED" in acts["detail"], acts
+
+
+def test_spoiled_is_not_failed():
+    comps = [dict(name="start", verdict="PASS", detail=""), dict(name="act", verdict="FAIL", detail="no wreck"),
+             dict(name="control", verdict="UNMEASURED", detail="upstream failed")]
+    value, by = M.run_reading(comps)
+    assert (value, by) == ("FAIL", "act"), (value, by)
+    reading = M.bar_reading({"sc_a": comps, "sc_b": [dict(name="start", verdict="PASS", detail="")]})
+    assert reading["value"] == "FAIL" and reading["evidence"]["sc_a"]["spoiled_by"] == "act", reading
+    assert M.bar_reading({})["value"] == "UNMEASURED"
+    assert M.bar_reading({"sc_b": [dict(name="start", verdict="PASS", detail="")]})["value"] == "PASS"
+
+
+def test_save_then_load_in_a_scene_rearms_the_range():
+    s = FakeSession()
+    b = M.RangeBridge(s, "live")
+    b.call("rimworld/save_game", saveName="mid")
+    b.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    tools = [c[0] for c in s.sent]
+    assert s.loads == ["mid"] and b.reloads == 1, s.loads
+    assert "rimworld/load_game_ready" not in tools, "a raw load would drop the session's pins"
+    assert tools.index("jawa/calm_profile") < tools.index("rimworld/save_game"), "the quiet profile leaves before the save"
+    assert ("jawa/range_environment", {"action": "arm", "driver": "drv1", "time": True, "temperature": True}) in s.sent
+
+
+def test_packed_sub_bays_do_not_overlap():
+    sizes = [92, 68, 68, 68, 104, 5, 68]
+    cells, (w, h) = M.pack(sizes)
+    for i, (x, z, s) in enumerate(cells):
+        assert s == sizes[i] and x + s <= w and z + s <= h
+        for x2, z2, s2 in cells[i + 1:]:
+            assert x + s <= x2 or x2 + s2 <= x or z + s <= z2 or z2 + s2 <= z, (cells[i], (x2, z2, s2))
+
+
+def main():
+    tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
+    bad = 0
+    for name, fn in tests:
+        try:
+            fn()
+            print("PASS", name)
+        except Exception as exc:  # noqa: BLE001
+            bad += 1
+            print("FAIL", name, "%s: %s" % (type(exc).__name__, exc))
+    print("%d of %d green" % (len(tests) - bad, len(tests)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

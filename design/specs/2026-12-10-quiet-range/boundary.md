@@ -212,3 +212,55 @@ staged bay casts wait under `jawa/pen_pin` across null intervals and other bays'
 runs, only the active bay is released for `read`, and a mid-scene reload leaves
 `calm_profile` before saving and re-arms both range pins and `calm_profile` with
 the open session's driver id.
+
+## Modcheck chains on the range
+
+Code: `src/RimMandrake/Utils/scene_modcheck.py`. Tests: `src/RimMandrake/Utils/selftest_scene_modcheck.py`.
+A modcheck chain stages, acts and reads in one function. A chain that calls `START_MARK(t, sid)` where its staging
+ends splits into the range's two halves without a rewrite. The stage half runs the chain live up to the mark and
+records each bay write (`REPLAYED`) with its answer. The read half runs the chain again on the loaded range: before
+the mark each bay write is answered from the record and never sent; every other call (reads, research, Mod Settings)
+is live, because another bay's staging or the settings file changed them since. After the mark every call is live.
+
+- **test_stage_records_bay_writes_and_stops_at_the_mark**: the stage half records the bay writes in order, at the
+  chain's anchor, and sends nothing after the mark.
+- **test_read_replays_bay_writes_and_sends_the_rest_live**: the read half sends no bay write that the stage made,
+  sends research live, acts after the mark, and plays `wait_ticks` and `jawa/safe_advance` on the session clock.
+- **test_diverged_replay_is_unmeasured_never_fail**: a read whose bay write differs from the record ends the run
+  UNMEASURED.
+- **test_refused_call_is_unmeasured_never_fail**: a call that the session refuses or breaks ends the component
+  UNMEASURED, never FAIL.
+- **test_stopped_clock_is_unmeasured**: a clock that stops short ends the component UNMEASURED.
+- **test_spoiled_is_not_failed**: a run's FAIL decides it; a later UNMEASURED is `spoiled_by` that FAIL. A bar joins
+  its deciding runs: any FAIL, else any UNMEASURED, else PASS.
+- **test_save_then_load_in_a_scene_rearms_the_range**: a save then a load inside a chain leaves the quiet profile
+  before the save and loads through the session, then re-arms the range pins and the quiet profile.
+- **test_packed_sub_bays_do_not_overlap**: the sub-bays of a scene's runs never overlap and fit the scene's size.
+
+**test_long_stage_renews_pins** in `selftest_scene_range.py`: a stage that outlasts the pin lease renews the range pins
+as a read does, and a stage whose pins expired refuses. A range of many bays (WreckedMachines, 2026-12-11) stages for
+longer than one lease; without the renewal the next bay's interferer census read SITE.
+
+## Wrecked Machines adapter
+
+Code: `src/RimMandrake/WreckedMachines/range_scenes.py`. Tests: `src/RimMandrake/WreckedMachines/selftest_wm_range.py`.
+Each scene of the live plan is one bay; each run of the scene has its own square sub-bay with its chain's anchor at
+the centre. A bar's reading joins the scene's runs that decide it (`test_table.json` `bars[].decides`). A run whose
+start loads a save that the range does not make (a save of play, a save made before the mod) stages nothing and loads
+that save in its read; the scene's restore puts the range back. A run that needs a mod list without a mod that the
+range loads is not read here; its bars' evidence names the list. World maps that a run generates are dropped before
+the next run.
+
+- **test_scenes_and_bars_equal_the_live_plan_and_range_json**: the adapter, `range.json` and the live plan name the
+  same scenes, runs and bars, and each bay's size is the adapter's packing.
+- **test_every_run_is_a_chain_with_a_start_mark**: each run is a chain of `validation.py` that marks its start.
+- **test_sub_bays_fit_the_bay_and_anchor_inside**: each sub-bay lies inside its bay, its anchor at the centre.
+- **test_read_never_calls_stage_and_sends_no_staged_bay_write**: `read` never calls `stage`, every marked run
+  recorded a bay write, and the read sends none of them; each bar of the scene has a reading.
+- **test_world_map_runs_start_off_the_range_and_drop_only_their_maps**: a run that generates world maps places its
+  start in its read; the placement runs start on the green room (their start counts this mod's things on the current
+  map), and after each run the maps it made are dropped and the range map is current again.
+- The stage resets research before the save (asserted in the read test): research is not the bay's, and a staged
+  finish left a knowledge key of a project that Cherry Picker cut, which logged a load error on each restore.
+- **test_other_list_run_is_not_read_here_and_says_where**: the run on another list is skipped in the stage and in
+  the read, and its bars' evidence names the list.

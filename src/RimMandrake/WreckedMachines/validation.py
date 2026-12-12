@@ -32,6 +32,7 @@ Still not proven by this suite:
   1. `RM_WM_AnalyseWreckedSmelter` (the ResearchReinvented Analyse opportunity) is not exercised; its file header records
      it as "NOT VERIFIED AT RUNTIME".
 """
+import json
 import os
 import re
 import sys
@@ -593,7 +594,34 @@ def _designate(t, desig, tid, at=None):
 
 
 def _items(t, defname, x, z, count):
-    t.bridge_call("jawa/spawn_batch", ops="%s:%d,%d,%d" % (defname, x, z, count))
+    """`count` of `defname` in full stacks down the column from (x, z). One stack over the def's stackLimit is truncated
+    to the limit when a save loads (seen on the quiet range, 2026-12-11: Steel 400 read back 75), so a scene that saves
+    and loads would lose the materials it laid."""
+    limit, _ = _def_field(t, "ThingDef/" + defname, "stackLimit")
+    try:
+        limit = max(1, int(float(limit)))
+    except (TypeError, ValueError):
+        limit = count                       # unread: one stack, as before
+    ops, left, k = [], count, 0
+    while left > 0:
+        n = min(left, limit)
+        ops.append("%s:%d,%d,%d" % (defname, x, z - k, n))
+        left, k = left - n, k + 1
+    t.bridge_call("jawa/spawn_batch", ops=";".join(ops))
+
+
+def _loaded_maps(reply):
+    """The loaded maps of a `jawa/set_current_map mapId=-1` listing: the refusal carries them under `details` (read live,
+    2026-12-11: {'success': False, 'message': 'No loaded map has uniqueID -1.', 'details': {'loadedMaps': [...]}})."""
+    reply = reply or {}
+    return reply.get("loadedMaps") or (reply.get("details") or {}).get("loadedMaps") or []
+
+
+def _hour(t):
+    """The map's hour of day, 0-23, or None when unread. jawa/time_clock answers ticks and no hour."""
+    r = t.bridge_call("jawa/cond_eval", tree=json.dumps({"cmp": [{"p": "game.hour"}, ">=", 0]})) or {}
+    values = r.get("values") or []
+    return values[0].get("pv") if values and isinstance(values[0], dict) else None
 
 
 FLOOR_OPS_MAX = 4096    # jawa/set_terrain_batch refuses more cells in one call ("Too many ops: 10000 > 4096", read live 2026-11-27)
@@ -914,7 +942,7 @@ def _gen_map(t, ruin):
 def _go_to_tile(t, tile):
     """Make the loaded map on `tile` the current map (jawa/set_current_map takes a Map.uniqueID; its refusal lists the maps)."""
     listing = t.bridge_call("jawa/set_current_map", mapId=-1) or {}
-    mid = next((m.get("mapId") for m in listing.get("loadedMaps") or [] if m.get("tile") == tile), None)
+    mid = next((m.get("mapId") for m in _loaded_maps(listing) if m.get("tile") == tile), None)
     if t._guard() and mid is None:
         raise ExpectationFailed("UNMEASURED: no loaded map on tile %s: %s" % (tile, str(listing)[:160]))
     t.bridge_call("jawa/set_current_map", mapId=mid)
@@ -1932,7 +1960,7 @@ def scene_three_looks_rows(t):
             if not tex:
                 raise ExpectationFailed("start: the art of the build under test is not identified (TextureIds)")
             t.bridge_call("jawa/weather_set", weather="Clear")
-            hour = (t.bridge_call("jawa/time_clock") or {}).get("hour")
+            hour = _hour(t)
             if hour is None or not 8 <= int(hour) <= 16:
                 raise ExpectationFailed("start: not daylight (hour %r)" % hour)
             rng = random.Random(20261127)
@@ -2767,7 +2795,7 @@ def scene_caravan_wreck_home(t):
             arrived, placed = False, {}
             for _ in range(40):
                 t.bridge_call("jawa/safe_advance", ticks=15000)
-                loaded = (t.bridge_call("jawa/set_current_map", mapId=-1) or {}).get("loadedMaps") or []
+                loaded = _loaded_maps(t.bridge_call("jawa/set_current_map", mapId=-1))
                 if not any(m_.get("tile") == st["home_tile"] for m_ in loaded):
                     continue
                 _go_to_tile(t, st["home_tile"])

@@ -1,0 +1,1 @@
+{"test":"src/RimMandrake/Utils/selftest_scene_modcheck.py","seconds":1,"inputs":["src/RimMandrake/Utils/scene_modcheck.py","src/RimMandrake/Utils/modcheck/suite.py","design/specs/2026-12-10-quiet-range/boundary.md"]}

@@ -1,0 +1,298 @@
+"""Run modcheck chains on a quiet-range bay: the stage half up to the chain's start mark, the read half after the save.
+
+Boundary: design/specs/2026-12-10-quiet-range/boundary.md, "Modcheck chains on the range".
+Tests: src/RimMandrake/Utils/selftest_scene_modcheck.py.
+
+A modcheck chain (modcheck/suite.py) stages, acts and reads in one function. A chain that marks the end of its staging
+(a `START_MARK(t, sid)` call) splits in two without a rewrite:
+
+- stage: the chain runs live up to its mark. Every bay write it makes (REPLAYED) is recorded with its answer. The mark
+  ends the chain. The range saves the bay as it stands.
+- read: the chain runs again on the loaded range. Before the mark, each bay write is answered from the record (its
+  effect is in the saved range) and is never sent again; every other call (a read, research, Mod Settings, the clock) is
+  live, because research and settings are not the bay's: another bay's staging, or the settings file, changed them since.
+  After the mark every call is live.
+
+A read never sends a bay write that the stage made. A replayed call that differs from the recorded call (another tool
+or other arguments) ends the run UNMEASURED: the instrument, not the mod, diverged.
+
+Inside a range session, `jawa/safe_advance` (refused by an open scene session) is the session clock, and a save then a
+load of the same name is a session-aware reload that re-arms the range pins and the quiet profile.
+"""
+import json
+import math
+
+# Bay writes: their effect is in the saved range. The stage records them; the read answers them from the record.
+REPLAYED = frozenset((
+    "jawa/build_batch", "jawa/set_terrain_batch", "jawa/spawn_pawn", "jawa/spawn_batch", "jawa/set_work_priority",
+    "jawa/processor_fill", "jawa/comp_set", "jawa/designate_batch", "jawa/destroy_batch", "jawa/install_blueprint",
+    "jawa/set_draft", "jawa/storage_settings", "jawa/set_terrain_designation",
+))
+MAP_TOOLS = ("jawa/world_tile_map_generate",)
+
+
+class Staged(BaseException):
+    """The chain reached its start mark in the stage half. Subclassed from modcheck's StopAfter at bind time, so a
+    component re-raises it instead of scoring it."""
+
+
+class Diverged(Exception):
+    pass
+
+
+def _norm(args):
+    return json.dumps(args, sort_keys=True, default=str)
+
+
+class RangeBridge(object):
+    """The `session` a modcheck TestContext calls, over a scene-library session."""
+
+    def __init__(self, session, mode, record=None):
+        self.s = session
+        self.mode = mode                  # "stage" | "replay" (read, before the mark) | "live" (read, after the mark)
+        self.record = [] if record is None else list(record)
+        self.replayed = 0
+        self.calls = []                   # every call sent live after the mark: (tool, args), for chains that audit acts
+        self.maps_made = False
+        self.reloads = 0
+        self.fail = Diverged              # context() swaps in the chain's own UNMEASURED expectation
+
+
+    def _send(self, tool, args):
+        if tool in ("jawa/mod_settings_field",) and args.get("action") in ("set", "revert"):
+            args = dict(args, driver=self.s.id)
+        return self.s._look(tool, **args)
+
+    def _ticks(self):
+        out = self.s._look("jawa/time_clock")
+        return out.get("ticksGame") if isinstance(out, dict) else None
+
+    def advance(self, ticks):
+        result = self.s.run(until=int(ticks), limit=int(ticks) + 60, speed="Normal")
+        done = result.why == "hit" and result.tick - result.tick_from == int(ticks)
+        return {"success": done, "state": "done" if done else "stopped", "executed": result.tick - result.tick_from,
+                "tickTo": result.tick, "why": "%s%s" % (result.why, (": %s" % result.detail)
+                                                        if getattr(result, "detail", None) else "")}
+
+    def reload(self, save):
+        """A save made in the scene, loaded back: the range's own load, then its pins and quiet profile again."""
+        s = self.s
+        if s._insession:
+            s._end_hand("close", s.id)
+            s._insession = False
+        s._load({"did": []}, save, s._receipt("range.chain.reload"))
+        s._settle({"did": []}, save)
+        s._arm({"did": []}, s.contract, s._receipt("range.chain.rearm"))
+        pins = s._look("jawa/range_environment", action="arm", driver=s.id, time=True, temperature=True)
+        if pins.get("timePinned") is not True or pins.get("temperaturePinned") is not True:
+            raise self.fail("range pins did not re-arm after the chain's reload")
+        pawns = s._look("jawa/list_pawns", limit=10000).get("pawns")
+        if not isinstance(pawns, list):
+            raise self.fail("cast census unread after the chain's reload")
+        spec = dict(profile="standard", version=1, clear=False, weather="Clear",
+                    holdNeeds=",".join(str(p["id"]) for p in pawns))
+        if s._look("jawa/calm_profile", action="arm", driver=s.id, spec=json.dumps(spec)).get("success") is not True:
+            raise self.fail("quiet profile did not re-arm after the chain's reload")
+        self.reloads += 1
+        return {"success": True, "saveName": save}
+
+    def call(self, tool, **args):
+        try:
+            return self._route(tool, args)
+        except Exception as exc:  # noqa: BLE001 - a refused or broken call says nothing about the mod
+            if type(exc).__name__ == "ExpectationFailed" or isinstance(exc, Diverged):
+                raise
+            raise self.fail("%s: %s: %s" % (tool, type(exc).__name__, str(exc)[:300]))
+
+    def _route(self, tool, args):
+        if self.mode == "replay" and tool in REPLAYED:
+            if self.replayed >= len(self.record):
+                raise self.fail("read made a bay write the stage never made: %s %s" % (tool, _norm(args)[:160]))
+            row = self.record[self.replayed]
+            if row["tool"] != tool or _norm(row["args"]) != _norm(args):
+                raise self.fail("read's bay write %s %s differs from the stage's %s %s"
+                               % (tool, _norm(args)[:120], row["tool"], _norm(row["args"])[:120]))
+            self.replayed += 1
+            return row["result"]
+        if tool == "jawa/safe_advance":
+            return self.advance(args.get("ticks", 0))
+        if tool == "rimworld/save_game":
+            self.s._look("jawa/calm_profile", action="leave", driver=self.s.id)
+            return self._send(tool, args)
+        if tool == "rimworld/load_game_ready":
+            return self.reload(args["saveName"])
+        if tool in MAP_TOOLS:
+            self.maps_made = True
+        result = self._send(tool, args)
+        if self.mode == "stage" and tool in REPLAYED:
+            self.record.append({"tool": tool, "args": args, "result": result})
+        if self.mode == "live":
+            self.calls.append((tool, args))
+        return result
+
+
+def bind(validation):
+    """The modcheck names this module needs, from the module objects that `validation` imported."""
+    import sys
+    suite_mod = sys.modules[validation.Suite.__module__]
+    global Staged
+    if not issubclass(Staged, suite_mod.StopAfter):
+        Staged = type("Staged", (suite_mod.StopAfter,), {"__doc__": Staged.__doc__})
+    return suite_mod
+
+
+def context(validation, bridge, anchor):
+    """A modcheck TestContext on the bridge, with the range's clock and a mark that splits the chain."""
+    suite_mod = bind(validation)
+    bridge.fail = lambda why: validation.ExpectationFailed("UNMEASURED: replay or reload diverged: " + why)
+
+    class RangeContext(suite_mod.TestContext):
+        def wait_ticks(self, n, _chunk=2000):
+            if not self._guard():
+                return None
+            out = bridge.advance(n)
+            self._record("wait_ticks(%d) [range clock] -> %s" % (n, out["executed"]), out)
+            if not out["success"]:
+                raise validation.ExpectationFailed("UNMEASURED: the range clock stopped after %s of %d tick(s): %s"
+                                                   % (out["executed"], n, out["why"]))
+            return out
+
+        def screenshot(self, *a, **kw):
+            try:
+                return suite_mod.TestContext.screenshot(self, *a, **kw)
+            except Exception as exc:  # noqa: BLE001 - a capture is evidence, never a verdict
+                self._record("screenshot failed: %s" % exc, None)
+                return None
+
+        def range_mark(self, sid):
+            if bridge.mode == "stage":
+                raise Staged(sid)
+            bridge.mode = "live"
+
+    t = RangeContext(bridge, anchor=tuple(anchor))
+    t.feed = False          # the quiet profile holds every cast need; feeding would move them
+    return t
+
+
+def run_chain(validation, chain, bridge, anchor):
+    """Run one registered chain on the bridge. -> (marked, [component dicts])."""
+    names = dict(validation.suite.chains)
+    t = context(validation, bridge, anchor)
+    old = validation.START_MARK
+    validation.START_MARK = lambda ctx, sid: ctx.range_mark(sid)
+    marked = False
+    try:
+        names[chain](t)
+    except Staged:
+        marked = True
+    except Diverged as exc:
+        t.components.append(_unmeasured(validation, "(replay)", "UNMEASURED: %s" % exc))
+    finally:
+        validation.START_MARK = old
+    if bridge.mode == "live":
+        marked = True
+    return marked, [dict(name=c.name, verdict=c.verdict, detail=str(c.detail or "")[:400]) for c in t.components]
+
+
+def _unmeasured(validation, name, detail):
+    import sys
+    c = sys.modules[validation.Suite.__module__].Component(name, None, False)
+    c.verdict, c.detail = "UNMEASURED", detail
+    return c
+
+
+def stage_chain(validation, session, chain, anchor):
+    bridge = RangeBridge(session, "stage")
+    marked, components = run_chain(validation, chain, bridge, anchor)
+    return dict(chain=chain, anchor=list(anchor), marked=marked, record=bridge.record,
+                stage_components=[] if marked else components)
+
+
+def read_chain(validation, session, staged, live=False):
+    """live=True: a run whose start is placed in its read (it stages nothing in the range): every call is live."""
+    bridge = RangeBridge(session, "live" if live else "replay", staged["record"])
+    marked, components = run_chain(validation, staged["chain"], bridge, staged["anchor"])
+    if not live and bridge.replayed != len(bridge.record) and marked:
+        components.append(dict(name="(replay)", verdict="UNMEASURED",
+                               detail="read replayed %d of the stage's %d bay writes" % (bridge.replayed, len(bridge.record))))
+    return dict(marked=marked, components=components, maps_made=bridge.maps_made, reloads=bridge.reloads,
+                live_calls=len(bridge.calls))
+
+
+def run_reading(components):
+    """One run's verdict, by the rule "spoiled is not failed": a FAIL decides; an UNMEASURED after it is spoiled_by it."""
+    failed = [c for c in components if c["verdict"] == "FAIL"]
+    if failed:
+        return "FAIL", failed[0]["name"]
+    if not components or any(str(c["verdict"]).startswith("UNMEASURED") or c["verdict"] in (None, "NOT_RUN")
+                             for c in components):
+        return "UNMEASURED", None
+    return "PASS", None
+
+
+def bar_reading(runs):
+    """{run: components} of the runs that decide one bar -> {"value", "evidence"}."""
+    evidence, values = {}, []
+    for run, components in sorted(runs.items()):
+        value, by = run_reading(components)
+        values.append(value)
+        evidence[run] = dict(value=value, components={c["name"]: "%s: %s" % (c["verdict"], c["detail"][:200])
+                                                      if c["verdict"] != "PASS" else "PASS" for c in components})
+        if by:
+            evidence[run]["spoiled_by"] = by
+    if not values:
+        return {"value": "UNMEASURED", "evidence": "no run of this scene decides the bar"}
+    value = "FAIL" if "FAIL" in values else "UNMEASURED" if "UNMEASURED" in values else "PASS"
+    return {"value": value, "evidence": evidence}
+
+
+def pack(sizes):
+    """Square sub-bays of the given sides in rows, in order. -> ([(dx, dz, side)], (width, height))."""
+    total = sum(s * s for s in sizes)
+    limit = max(max(sizes), int(math.ceil(math.sqrt(total) * 1.15)))
+    out, x, z, row = [], 0, 0, 0
+    for side in sizes:
+        if x and x + side > limit:
+            x, z, row = 0, z + row, 0
+        out.append((x, z, side))
+        x += side
+        row = max(row, side)
+    width = max(dx + s for dx, _, s in out)
+    return out, (width, z + row)
+
+
+def loaded_maps(session):
+    """The loaded maps: `jawa/set_current_map mapId=-1` refuses and lists them under `details` (read live, 2026-12-11)."""
+    listing = session._look("jawa/set_current_map", mapId=-1) or {}
+    return listing.get("loadedMaps") or (listing.get("details") or {}).get("loadedMaps") or []
+
+
+def home_map(session):
+    maps = loaded_maps(session)
+    info = session._look("jawa/map_info")
+    home = next((m for m in maps if m.get("tile") == info.get("tile")), None)
+    if home is None:
+        raise Diverged("the range's map is not in the loaded maps: %s" % str(maps)[:200])
+    return home
+
+
+def go_home(session, home, keep):
+    """Back to the range map after a run that generated world maps. Each loaded map whose id is not in `keep` (the maps
+    loaded before the run: the range and the green room) is dropped."""
+    for m in loaded_maps(session):
+        if m.get("tile") != home["tile"] and m.get("mapId") not in keep:
+            session._look("jawa/settlement_remove", mode="map", tile=m["tile"])
+    session._look("jawa/set_current_map", mapId=home["mapId"])
+    if session._look("jawa/map_info").get("tile") != home["tile"]:
+        raise Diverged("could not return to the range map on tile %s" % home["tile"])
+
+
+def go_away(session, home):
+    """To a loaded map other than the range map (the scene library's green room): a run that counts what stands on the
+    current map before it generates its own must not count the range's bays."""
+    other = next((m for m in loaded_maps(session) if m.get("tile") != home["tile"]), None)
+    if other is None:
+        raise Diverged("no loaded map besides the range map")
+    session._look("jawa/set_current_map", mapId=other["mapId"])
+    return other
+

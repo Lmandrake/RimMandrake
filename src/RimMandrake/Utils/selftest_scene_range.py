@@ -743,6 +743,50 @@ class RangeTests(unittest.TestCase):
                     self.assertEqual(session.calm_renewals,session.arms)
             self.assertEqual(session._call,original)
 
+    def test_long_stage_renews_pins(self):
+        # A range of many bays stages for longer than the pin lease (WreckedMachines, 2026-12-11: the pins expired
+        # during staging and the next bay's interferer census read SITE). The stage renews as the read does.
+        import range_live
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from datetime import datetime, timezone
+        now=[0.0]
+        class Session:
+            _aliases={}
+            id='driver'
+            expiry=600.0
+            arms=0
+            def _call(self,tool,**args):
+                if tool=='jawa/range_environment':
+                    active=now[0]<self.expiry
+                    if args['action']=='renew':self.expiry=now[0]+600;self.arms+=1
+                    return dict(success=True,timePinned=active,temperaturePinned=active,absoluteTick=100,
+                        expiresUtc=datetime.fromtimestamp(self.expiry,timezone.utc).isoformat())
+                if tool=='jawa/calm_profile':
+                    return dict(success=True,armed=True)
+                if tool=='jawa/list_things':
+                    return dict(success=True,isCompleteList=True,things=[])
+                return dict(success=True)
+            def _look(self,tool,**args):return self._call(tool,**args)
+        for expired in (False,True):
+            now[0]=0.0;session=Session()
+            driver=range_live.LibraryDriver(session,{})
+            driver.expected_pins=(True,True);driver._renew_before=300
+            original=session._call
+            def stage(s,bay):
+                for t in ([700] if expired else [100,350,650,1000]):
+                    now[0]=t;s._look('jawa/build_batch')
+                return {}
+            driver.module=lambda row:SimpleNamespace(stage=stage)
+            with patch.object(range_live.time,'monotonic',side_effect=lambda:now[0]), \
+                 patch.object(range_live.time,'time',side_effect=lambda:now[0]):
+                if expired:
+                    with self.assertRaisesRegex(R.RangeFault,'expired'):driver.stage({'name':'yard'},dict(name='yard',rect=[0,0,5,5]))
+                else:
+                    driver.stage({'name':'yard'},dict(name='yard',rect=[0,0,5,5]))
+                    self.assertGreaterEqual(session.arms,2)
+            self.assertEqual(session._call,original)
+
     def test_one_long_game_run_renews_during_the_hand_status_polls(self):
         from datetime import datetime, timezone
         from types import SimpleNamespace

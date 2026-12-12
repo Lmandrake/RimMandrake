@@ -1,0 +1,295 @@
+{
+  "mod": "WreckedMachines",
+  "version": "0.1.0",
+  "null_ticks": 250,
+  "defs": [
+    "PawnKindDef/Colonist",
+    "ResearchProjectDef/RM_WM_AutofarmerKludging",
+    "ResearchProjectDef/RM_WM_AutofarmerRestoration",
+    "ResearchProjectDef/RM_WM_AutoloomKludging",
+    "ResearchProjectDef/RM_WM_AutoloomRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedAlloyForgeKludging",
+    "ResearchProjectDef/RM_WM_AutomatedAlloyForgeRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedAmmunitionPressKludging",
+    "ResearchProjectDef/RM_WM_AutomatedAmmunitionPressRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedAssemblerKludging",
+    "ResearchProjectDef/RM_WM_AutomatedAssemblerRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedBiofuelRefineryKludging",
+    "ResearchProjectDef/RM_WM_AutomatedBiofuelRefineryRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedCanneryKludging",
+    "ResearchProjectDef/RM_WM_AutomatedCanneryRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedCrematoriumKludging",
+    "ResearchProjectDef/RM_WM_AutomatedCrematoriumRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedDistilleryKludging",
+    "ResearchProjectDef/RM_WM_AutomatedDistilleryRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedDrillPlatformKludging",
+    "ResearchProjectDef/RM_WM_AutomatedDrillPlatformRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedFishfarmKludging",
+    "ResearchProjectDef/RM_WM_AutomatedFishfarmRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedMachiningBayKludging",
+    "ResearchProjectDef/RM_WM_AutomatedMachiningBayRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedMasonrySawKludging",
+    "ResearchProjectDef/RM_WM_AutomatedMasonrySawRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedMincerKludging",
+    "ResearchProjectDef/RM_WM_AutomatedMincerRestoration",
+    "ResearchProjectDef/RM_WM_AutomatedSmelterKludging",
+    "ResearchProjectDef/RM_WM_AutomatedSmelterRestoration",
+    "ResearchProjectDef/RM_WM_ConveyorOvenKludging",
+    "ResearchProjectDef/RM_WM_ConveyorOvenRestoration",
+    "ResearchProjectDef/RM_WM_EmanatorKludging",
+    "ResearchProjectDef/RM_WM_EmanatorRestoration",
+    "ResearchProjectDef/RM_WM_MedicineGranulatorKludging",
+    "ResearchProjectDef/RM_WM_MedicineGranulatorRestoration",
+    "ResearchProjectDef/RM_WM_NeutroamineSynthesizerKludging",
+    "ResearchProjectDef/RM_WM_NeutroamineSynthesizerRestoration",
+    "ResearchProjectDef/RM_WM_PowerCellKludging",
+    "ResearchProjectDef/RM_WM_PowerCellRestoration",
+    "TerrainDef/VFEF_FactoryFloor",
+    "TerrainDef/WoodPlankFloor",
+    "ThingDef/PowerConduit",
+    "ThingDef/RM_WM_AncientComponent",
+    "ThingDef/RM_WM_Autofarmer_Kludged",
+    "ThingDef/RM_WM_Autofarmer_Refurbished",
+    "ThingDef/RM_WM_Autofarmer_Wrecked",
+    "ThingDef/RM_WM_Autoloom_Kludged",
+    "ThingDef/RM_WM_Autoloom_Refurbished",
+    "ThingDef/RM_WM_Autoloom_Wrecked",
+    "ThingDef/RM_WM_AutomatedAlloyForge_Kludged",
+    "ThingDef/RM_WM_AutomatedAlloyForge_Refurbished",
+    "ThingDef/RM_WM_AutomatedAlloyForge_Wrecked",
+    "ThingDef/RM_WM_AutomatedAmmunitionPress_Kludged",
+    "ThingDef/RM_WM_AutomatedAmmunitionPress_Refurbished",
+    "ThingDef/RM_WM_AutomatedAmmunitionPress_Wrecked",
+    "ThingDef/RM_WM_AutomatedAssembler_Kludged",
+    "ThingDef/RM_WM_AutomatedAssembler_Refurbished",
+    "ThingDef/RM_WM_AutomatedAssembler_Wrecked",
+    "ThingDef/RM_WM_AutomatedBiofuelRefinery_Kludged",
+    "ThingDef/RM_WM_AutomatedBiofuelRefinery_Refurbished",
+    "ThingDef/RM_WM_AutomatedBiofuelRefinery_Wrecked",
+    "ThingDef/RM_WM_AutomatedCannery_Kludged",
+    "ThingDef/RM_WM_AutomatedCannery_Refurbished",
+    "ThingDef/RM_WM_AutomatedCannery_Wrecked",
+    "ThingDef/RM_WM_AutomatedCrematorium_Kludged",
+    "ThingDef/RM_WM_AutomatedCrematorium_Refurbished",
+    "ThingDef/RM_WM_AutomatedCrematorium_Wrecked",
+    "ThingDef/RM_WM_AutomatedDistillery_Kludged",
+    "ThingDef/RM_WM_AutomatedDistillery_Refurbished",
+    "ThingDef/RM_WM_AutomatedDistillery_Wrecked",
+    "ThingDef/RM_WM_AutomatedDrillPlatform_Kludged",
+    "ThingDef/RM_WM_AutomatedDrillPlatform_Refurbished",
+    "ThingDef/RM_WM_AutomatedDrillPlatform_Wrecked",
+    "ThingDef/RM_WM_AutomatedFishfarm_Kludged",
+    "ThingDef/RM_WM_AutomatedFishfarm_Refurbished",
+    "ThingDef/RM_WM_AutomatedFishfarm_Wrecked",
+    "ThingDef/RM_WM_AutomatedMachiningBay_Kludged",
+    "ThingDef/RM_WM_AutomatedMachiningBay_Refurbished",
+    "ThingDef/RM_WM_AutomatedMachiningBay_Wrecked",
+    "ThingDef/RM_WM_AutomatedMasonrySaw_Kludged",
+    "ThingDef/RM_WM_AutomatedMasonrySaw_Refurbished",
+    "ThingDef/RM_WM_AutomatedMasonrySaw_Wrecked",
+    "ThingDef/RM_WM_AutomatedMincer_Kludged",
+    "ThingDef/RM_WM_AutomatedMincer_Refurbished",
+    "ThingDef/RM_WM_AutomatedMincer_Wrecked",
+    "ThingDef/RM_WM_AutomatedSmelter_Kludged",
+    "ThingDef/RM_WM_AutomatedSmelter_Refurbished",
+    "ThingDef/RM_WM_AutomatedSmelter_Wrecked",
+    "ThingDef/RM_WM_ConveyorOven_Kludged",
+    "ThingDef/RM_WM_ConveyorOven_Refurbished",
+    "ThingDef/RM_WM_ConveyorOven_Wrecked",
+    "ThingDef/RM_WM_MedicineGranulator_Kludged",
+    "ThingDef/RM_WM_MedicineGranulator_Refurbished",
+    "ThingDef/RM_WM_MedicineGranulator_Wrecked",
+    "ThingDef/RM_WM_NeutroamineSynthesizer_Kludged",
+    "ThingDef/RM_WM_NeutroamineSynthesizer_Refurbished",
+    "ThingDef/RM_WM_NeutroamineSynthesizer_Wrecked",
+    "ThingDef/RM_WM_PowerCell_Kludged",
+    "ThingDef/RM_WM_PowerCell_Refurbished",
+    "ThingDef/RM_WM_PowerCell_Wrecked",
+    "ThingDef/RM_WM_PsychicEmanator_Kludged",
+    "ThingDef/RM_WM_PsychicEmanator_Refurbished",
+    "ThingDef/RM_WM_PsychicEmanator_Wrecked",
+    "ThingDef/Wall"
+  ],
+  "scenes": [
+    {
+      "name": "smelter_comes_home",
+      "runs": [
+        "sc_no_handouts",
+        "sc_carry_wreck_home",
+        "sc_study_opens_first_project",
+        "sc_second_study",
+        "sc_repair_on_machine",
+        "sc_repair_cancelled",
+        "sc_uninstall_during_repair",
+        "sc_repair_needs_ground",
+        "sc_component_gate",
+        "sc_study_without_research_reinvented"
+      ],
+      "bars": [
+        "inv_ancient_component",
+        "inv_ancient_component_source",
+        "inv_emanator_line",
+        "inv_grade_changed_signal",
+        "inv_grade_ladder",
+        "inv_power_cell_line",
+        "inv_study_the_wreck",
+        "last_repair_needs_component",
+        "only_by_repair",
+        "repair_on_the_machine",
+        "study_opens_research",
+        "wreck_comes_home"
+      ],
+      "module": "src/RimMandrake/WreckedMachines/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        228,
+        228
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "wrecks_in_the_world",
+      "runs": [
+        "sc_ruin_holds_wrecks",
+        "sc_rare_wreck_ordinary_map",
+        "sc_caravan_wreck_home"
+      ],
+      "bars": [
+        "inv_ancient_component_source",
+        "inv_mod_settings",
+        "inv_wreck_found_in_world",
+        "last_repair_needs_component",
+        "wreck_comes_home",
+        "wreck_is_found"
+      ],
+      "module": "src/RimMandrake/WreckedMachines/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        78,
+        68
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "ancient_factory_floor",
+      "runs": [
+        "sc_menu_and_research",
+        "sc_every_machine_onboarded",
+        "sc_levels_do_their_work",
+        "sc_levels_under_settings",
+        "sc_three_looks_rows",
+        "sc_marks_agree",
+        "sc_cell_and_emanator",
+        "sc_cannery_tier"
+      ],
+      "bars": [
+        "inv_donor_smelter_hidden",
+        "inv_emanator_line",
+        "inv_grade_ladder",
+        "inv_mod_settings",
+        "inv_more_factory_machines",
+        "inv_power_cell_line",
+        "inv_smelter_line",
+        "levels_of_function",
+        "levels_told_apart",
+        "only_by_repair",
+        "repair_on_the_machine",
+        "study_opens_research"
+      ],
+      "module": "src/RimMandrake/WreckedMachines/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        204,
+        240
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "switches_off",
+      "runs": [
+        "sc_switch_machine_off",
+        "sc_all_switches_off",
+        "sc_forge_plasteel"
+      ],
+      "bars": [
+        "inv_alloy_forge_gates",
+        "inv_donor_smelter_hidden",
+        "inv_mod_settings",
+        "inv_power_cell_line",
+        "levels_of_function",
+        "switch_gives_machine_back"
+      ],
+      "module": "src/RimMandrake/WreckedMachines/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        136,
+        136
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    },
+    {
+      "name": "from_saves_of_play",
+      "runs": [
+        "sc_whole_journey",
+        "sc_whole_second_order",
+        "sc_old_save"
+      ],
+      "bars": [
+        "study_opens_research",
+        "whole_journey"
+      ],
+      "module": "src/RimMandrake/WreckedMachines/range_scenes.py",
+      "disturbs": [
+        "none"
+      ],
+      "size": [
+        10,
+        10
+      ],
+      "interferers": [
+        "fire",
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": false
+    }
+  ]
+}

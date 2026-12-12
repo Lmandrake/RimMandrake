@@ -508,9 +508,28 @@ class LibraryDriver:
             raise R.RangeFault('range bay thing census truncated')
         return out['things']
 
+    def _renewing_call(self):
+        """Wrap the session's call so that each call renews the range pins when they are due. -> the original."""
+        original_call = getattr(self.s, '_call', None)
+        if original_call is None:
+            return None
+
+        def observed_call(tool, **args):
+            if tool not in ('jawa/range_environment', 'jawa/calm_profile'):
+                self.refresh_environment()
+            return original_call(tool, **args)
+        self.s._call = observed_call
+        return original_call
+
     def stage(self, scene, bay):
         before = set(self.s._aliases)
-        data = self.module(scene).stage(self.s, bay)
+        # A range of many bays stages for longer than the pin lease: the stage renews as the read does.
+        original_call = self._renewing_call()
+        try:
+            data = self.module(scene).stage(self.s, bay)
+        finally:
+            if original_call is not None:
+                self.s._call = original_call
         aliases = {name: value for name, value in self.s._aliases.items() if name not in before}
         rect = bay['rect']
         ids = {value for alias in aliases.values() for value in (alias if isinstance(alias, list) else [alias])}
