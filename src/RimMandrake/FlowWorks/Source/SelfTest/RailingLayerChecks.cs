@@ -75,6 +75,28 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("near/far railing layers, deck-edge foot, pawn offset and cable thicknesses", bad, 0, n, first);
             });
 
+            // RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD (his walk 2026-12-12, stations 61 and 58: "TWO
+            // railings now, one correct and one incorrect ... Railings are too far out"): the rail the picture draws lands on
+            // the deck edge, on every edge, for every deck width a style carries (0.6953 timber .. 0.84 heavy) and the 0.8 a
+            // drawbridge falls back to. Red on the 0.2.0 draw: its plane moved out by (1 - w) / 2 past a rail already at the
+            // edge, landing it ~0.68 cells out (stub of b76bd851ce's Print, seen red 2026-12-12).
+            Case("RailingLayer_rail_lands_on_deck_edge", () =>
+            {
+                int bad = 0, n = 0;
+                string first = null;
+                foreach (float w in new[] { 0.6953f, 0.76f, 0.78f, 0.8f, 0.84f })
+                {
+                    for (int edge = 0; edge < 4; edge++)
+                    {
+                        n++;
+                        float drawn = RM_RailingLayerMath.RailPlaneShift(w) + RM_RailingLayerMath.EdgeRailLine;
+                        if (Math.Abs(drawn - w * 0.5f) > 0.03f)
+                        { bad++; first ??= $"w={w} edge={edge}: rail drawn {drawn:0.000} cells out, deck edge at {w * 0.5f:0.000}"; }
+                    }
+                }
+                Report("railing rail on the deck edge", bad, 0, n, first);
+            });
+
             Case("RailingLayer_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;
@@ -83,7 +105,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 
                 string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");
                 Need(deck.Contains("RM_RailingLayerMath.AltitudeForEdge"), "Building_SuspensionRailing does not split near/far railing altitude");
-                Need(deck.Contains("RM_RailingLayerMath.RailingFootZ"), "Building_SuspensionRailing does not seat railing foot on deck edge");
+                Need(deck.Contains("RM_RailingLayerMath.RailPlaneShift(deckWidth)"), "Building_SuspensionRailing does not seat its rail on the deck edge (RailPlaneShift)");
 
                 string art = Src("Pits", "Suspension", "RM_DeckArt.cs");
                 Need(art.Contains("RM_RailingLayerMath.CableThicknessForLook"), "RM_DeckArt does not apply per-look steel cable thickness");

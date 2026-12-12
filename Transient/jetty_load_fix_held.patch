@@ -1,0 +1,193 @@
+diff --git a/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml b/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml
+index 39b02673e7..9c19163717 100644
+--- a/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml
++++ b/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml
+@@ -642,7 +642,7 @@
+   <ThingDef ParentName="BuildingBase">
+     <defName>RM_SuspensionJetty_Steel</defName>
+     <label>jetty</label>
+-    <description>A short metal platform reaching 1 or 2 squares out from solid ground (or a suspension bridge's anchor) over a hole or water, with no far end. It holds about one person; any more and the whole jetty drops at the root, and whoever is on it falls. Railed on its open sides unless you switch the railings off: then it is a place to push someone from, fish from, or pour from.</description>
++    <description>A short metal platform reaching 1 or 2 squares out from solid ground (or a suspension bridge's anchor) over a hole or water, with no far end. It holds about 500 kg a lane, a file of colonists or a loaded pack animal, and creaks when it nears that; any more and the whole jetty drops at the root, and whoever is on it falls. Railed on its open sides unless you switch the railings off: then it is a place to push someone from, fish from, or pour from.</description>
+     <thingClass>RimMandrake.FlowWorks.Pits.Building_SuspensionDeck</thingClass>
+     <graphicData>
+       <texPath>Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionJetty_Steel</texPath>
+@@ -693,7 +693,7 @@
+   <ThingDef ParentName="BuildingBase">
+     <defName>RM_SuspensionJetty_Heavy</defName>
+     <label>heavy jetty</label>
+-    <description>A short heavy platform reaching 1 or 2 squares out from solid ground (or a suspension bridge's anchor) over a hole or water, with no far end. It holds about one person; any more and the whole jetty drops at the root, and whoever is on it falls. Railed on its open sides unless you switch the railings off: then it is a place to push someone from, fish from, or pour from.</description>
++    <description>A short heavy platform reaching 1 or 2 squares out from solid ground (or a suspension bridge's anchor) over a hole or water, with no far end. It holds about 2,000 kg a lane and creaks when it nears that; any more and the whole jetty drops at the root, and whoever is on it falls. Railed on its open sides unless you switch the railings off: then it is a place to push someone from, fish from, or pour from.</description>
+     <thingClass>RimMandrake.FlowWorks.Pits.Building_SuspensionDeck</thingClass>
+     <graphicData>
+       <texPath>Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionJetty_Heavy</texPath>
+diff --git a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/Designator_SuspensionBridge.cs b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/Designator_SuspensionBridge.cs
+index 4cb3f85676..780c885919 100644
+--- a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/Designator_SuspensionBridge.cs
++++ b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/Designator_SuspensionBridge.cs
+@@ -686,7 +686,8 @@ namespace RimMandrake.FlowWorks.Pits
+ 	/// none-in-v1 recommendation): the jetty button of a type (steel or heavy). Drag from the root (solid ground at the deck's
+ 	/// height, or a suspension bridge's anchor already there) out 1 or 2 squares over a hole or water; no far end. An anchor
+ 	/// goes on the root unless one stands there; railings are on by default (the same switch as a bridge). Its record is a
+-	/// one-span jetty rated at one person's weight; it fails at the root: the whole overhang at once.
++	/// one-span jetty rated at a quarter of a span of its type (a floor: a file of colonists, a loaded pack animal); it fails
++	/// at the root: the whole overhang at once.
+ 	/// </summary>
+ 	public abstract class Designator_SuspensionJetty : Designator_Build
+ 	{
+@@ -699,8 +700,9 @@ namespace RimMandrake.FlowWorks.Pits
+ 		public override bool Visible => RM_SuspensionSettings.suspensionBridgesBuildable && base.Visible;
+ 
+ 		public override string Desc => base.Desc + "\n\nDrag from solid ground (or a suspension bridge's anchor) out over a hole or water, 1 or 2 "
+-			+ "squares; it holds one person (about " + (int)RM_SuspensionMath.JettyRatingKg(RM_SuspensionSettings.suspensionLoadMultiplier)
+-			+ " kg). Railed on its open sides unless you switch the railings off.";
++			+ "squares; it holds about " + (int)RM_SuspensionMath.JettyRatingKg(Tier, 1, RM_SuspensionSettings.suspensionLoadMultiplier)
++			+ " kg a lane (a file of colonists or a loaded pack animal) and creaks before it is full. Railed on its open sides unless you "
++			+ "switch the railings off.";
+ 
+ 		public override AcceptanceReport CanDesignateCell(IntVec3 c)
+ 		{
+diff --git a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs
+index 7c3f5033bf..71f475d8ad 100644
+--- a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs
++++ b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs
+@@ -34,7 +34,7 @@ namespace RimMandrake.FlowWorks.Pits
+ 		}
+ 
+ 		/// <summary>SUSPENSION_JETTY_BUILD_WALK_THE_PLANK: a jetty: index 0 is its root (an anchor), 1..length-1 the overhang;
+-		/// no far end, one span, one person's weight.</summary>
++		/// no far end, one span, a quarter of a span's rating (RM_SuspensionMath.JettyRatingKg).</summary>
+ 		public bool jetty;
+ 
+ 		/// <summary>SUSPENSION_ART_RESKIN_HE_SEES_FIRST: the look picked on the build button (Scrapper, Industrial, Modern,
+@@ -82,7 +82,7 @@ namespace RimMandrake.FlowWorks.Pits
+ 			return RM_SuspensionMath.SegmentCells(span, Supports, length);
+ 		}
+ 
+-		public float RatingKg => jetty ? RM_SuspensionMath.JettyRatingKg(RM_SuspensionSettings.suspensionLoadMultiplier)
++		public float RatingKg => jetty ? RM_SuspensionMath.JettyRatingKg(tier, width, RM_SuspensionSettings.suspensionLoadMultiplier)
+ 			: RM_SuspensionMath.RatingKg(tier, width, RM_SuspensionSettings.suspensionLoadMultiplier);
+ 
+ 		public bool TryIndexOf(IntVec3 c, out int lane, out int i)
+@@ -1467,7 +1467,7 @@ namespace RimMandrake.FlowWorks.Pits
+ 			if (r.jetty)
+ 			{
+ 				lines.Add(RM_SuspensionMath.JettyReadoutLine(r.tier, load, r.RatingKg, r.deckNotches));
+-				lines.Add(RM_SuspensionMath.LoadLine(load, r.RatingKg) + " (one person's weight)");
++				lines.Add(RM_SuspensionMath.LoadLine(load, r.RatingKg) + " (creaks from " + RM_SuspensionMath.Kg(r.RatingKg * RM_SuspensionMath.SagFraction) + " kg)");
+ 				if (RM_SuspensionMath.Classify(load, r.RatingKg) != SpanLoadState.Ok)
+ 				{
+ 					lines.Add("Sagging: any more weight and the whole jetty drops at the root.");
+diff --git a/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs b/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs
+index 0ec14d26a8..ec113be901 100644
+--- a/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs
++++ b/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs
+@@ -209,7 +209,7 @@ namespace RimMandrake.FlowWorks
+ 				+ " / " + Kg(ratingKg) + " kg";
+ 		}
+ 
+-		private static string Kg(float kg)
++		public static string Kg(float kg)
+ 		{
+ 			return ((int)(kg + 0.5f)).ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);
+ 		}
+@@ -768,12 +768,16 @@ namespace RimMandrake.FlowWorks
+ 
+ 		public const int JettyMaxCells = 2;
+ 
+-		/// <summary>One person's weight (proposal), × the load multiplier.</summary>
+-		public const float JettyLoadKg = 120f;
++		/// <summary>RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD (his walk 2026-12-12, station 58: "I just tried
++		/// to have Nate walk out on the Jetty and it collapsed so weight is set incorrectly. Broken."): a jetty is a floor, rated
++		/// at this share of a span of its type (steel 500 kg, heavy 2,000 kg a lane): it carries a file of colonists, a loaded
++		/// pack animal (an elephant with a full pack, about 380 kg) and a colonist carrying a full stack, all under the sag
++		/// warning. It was one person's weight (120 kg), which a colonist in a full kit or carrying anything passed.</summary>
++		public const float JettyShareOfSpan = 0.25f;
+ 
+-		public static float JettyRatingKg(float loadMultiplier)
++		public static float JettyRatingKg(SuspensionTier t, int lanes, float loadMultiplier)
+ 		{
+-			return JettyLoadKg * loadMultiplier;
++			return RatingKg(t, lanes, loadMultiplier) * JettyShareOfSpan;
+ 		}
+ 
+ 		/// <summary>Only steel and heavy reach out as a jetty (as with grates).</summary>
+diff --git a/src/RimMandrake/FlowWorks/Source/SelfTest/SuspensionBridgeChecks.cs b/src/RimMandrake/FlowWorks/Source/SelfTest/SuspensionBridgeChecks.cs
+index d9c58fccc9..7775c60b98 100644
+--- a/src/RimMandrake/FlowWorks/Source/SelfTest/SuspensionBridgeChecks.cs
++++ b/src/RimMandrake/FlowWorks/Source/SelfTest/SuspensionBridgeChecks.cs
+@@ -529,7 +529,7 @@ namespace RimMandrake.FlowWorks.SelfTest
+                 Assert(set.Contains("\"Suspension bridges over rivers and lakes\"") && set.Contains("\"Suspension bridges over the sea\"")
+                     && set.Contains("\"Floods damage light bridges\""), "the three water settings are shown");
+             });
+-            // SUSPENSION_JETTY_BUILD_WALK_THE_PLANK (construction design §3): 1-2 squares, steel/heavy, one person, fails at the root.
++            // SUSPENSION_JETTY_BUILD_WALK_THE_PLANK (construction design §3): 1-2 squares, steel/heavy, its own rating, fails at the root.
+             Case("Jetty_reach_root_type_and_load", () =>
+             {
+                 SuspensionTier st = SuspensionTier.Steel;
+@@ -543,17 +543,61 @@ namespace RimMandrake.FlowWorks.SelfTest
+                 Assert(RM_SuspensionMath.ValidateJetty(Lane("XH"), true, st) == null, "rooted on a bridge's anchor (the root square is that anchor)");
+                 Assert(RM_SuspensionMath.ValidateJetty(Lane("GG"), false, st) != null && RM_SuspensionMath.ValidateJetty(Lane("G"), false, st) != null,
+                     "nothing to reach over, or no reach: refused");
+-                Assert(RM_SuspensionMath.JettyRatingKg(1f) == 120f && RM_SuspensionMath.JettyRatingKg(2f) == 240f, "one person's weight (120 kg) × the load multiplier");
+-                Assert(RM_SuspensionMath.Classify(70f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Ok
+-                    && RM_SuspensionMath.Classify(140f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Over, "verify L2: one 70 kg colonist stands; two drop it");
+-                Assert(RM_SuspensionMath.JettyReadoutLine(st, 70f, 120f, 0) == "Jetty (steel) · deck at surface · load 70 / 120 kg", "the jetty's readout line");
++                // RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD (his walk 2026-12-12, station 58: one colonist,
++                // Nate, brought the steel jetty down: "weight is set incorrectly. Broken."): a jetty is a floor, a quarter of a span
++                // of its type (it was one person, 120 kg; "one 70 kg colonist stands; two drop it").
++                Assert(RM_SuspensionMath.JettyRatingKg(st, 1, 1f) == 500f && RM_SuspensionMath.JettyRatingKg(st, 1, 2f) == 1000f
++                    && RM_SuspensionMath.JettyRatingKg(SuspensionTier.Heavy, 1, 1f) == 2000f && RM_SuspensionMath.JettyRatingKg(st, 2, 1f) == 1000f,
++                    "a jetty's rating: a quarter of its type's span rating, × lanes × the load multiplier");
++                Assert(RM_SuspensionMath.Classify(560f, RM_SuspensionMath.JettyRatingKg(st, 1, 1f)) == SpanLoadState.Over
++                    && RM_SuspensionMath.Classify(460f, RM_SuspensionMath.JettyRatingKg(st, 1, 1f)) == SpanLoadState.Sagging,
++                    "can-fail: a jetty still has a limit, and creaks before it");
++                Assert(RM_SuspensionMath.JettyReadoutLine(st, 70f, 500f, 0) == "Jetty (steel) · deck at surface · load 70 / 500 kg", "the jetty's readout line");
++            });
++
++            // RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: a deck a player can build carries, as a floor, a file
++            // of colonists, a loaded pack animal and a colonist carrying a full stack, with no creak (under SagFraction), at the
++            // default load multiplier (1). The masses are the game's Mass stat (StatPart_BodySize ×
++            // body size, plus gear and inventory): a colonist 60 + a full kit 40 (marine armour and helmet, a rifle, meals);
++            // a muffalo 60 × 2.4 + its pack 84 (35 kg a body size); an elephant 60 × 4 + 140; a full stack of stone blocks 75 kg.
++            // Red on the one-person jetty (120 kg) and green at a quarter of a span.
++            Case("Jetty_carries_people_as_a_floor", () =>
++            {
++                const float colonist = 60f + 40f, muffalo = 60f * 2.4f + 84f, elephant = 60f * 4f + 140f, stack = 75f;
++                var loads = new (string what, float kg)[]
++                {
++                    ("one colonist in a full kit", colonist),
++                    ("a file of three colonists in full kit", 3 * colonist),
++                    ("a loaded muffalo", muffalo),
++                    ("a loaded elephant", elephant),
++                    ("a colonist carrying a full stack of blocks", colonist + stack),
++                    ("two colonists, one carrying a full stack", 2 * colonist + stack),
++                };
++                foreach (SuspensionTier t in new[] { SuspensionTier.Steel, SuspensionTier.Heavy })
++                {
++                    float rating = RM_SuspensionMath.JettyRatingKg(t, 1, 1f);
++                    foreach (var (what, kg) in loads)
++                    {
++                        Assert(RM_SuspensionMath.Classify(kg, rating) == SpanLoadState.Ok,
++                            $"a {t} jetty (rated {rating} kg) carries {what} ({kg} kg) with no creak; reads {RM_SuspensionMath.Classify(kg, rating)}");
++                    }
++                    foreach (int lanes in new[] { 1, 2, 4 })
++                    {
++                        Assert(RM_SuspensionMath.RatingKg(t, lanes, 1f) >= RM_SuspensionMath.JettyRatingKg(t, lanes, 1f),
++                            "a jetty never out-rates a bridge span of its type");
++                    }
++                }
++                string comp = Src("Pits", "Suspension", "RM_MapComponent_SuspensionBridges.cs");
++                Assert(comp.Contains("RM_SuspensionMath.JettyRatingKg(tier, width, RM_SuspensionSettings.suspensionLoadMultiplier)"),
++                    "the record rates a jetty by its type and lanes");
++                Assert(!comp.Contains("one person's weight"), "the inspect pane no longer calls a jetty one person's weight");
+             });
+ 
+             Case("Jetty_wiring_record_designator_defs", () =>
+             {
+                 string comp = Src("Pits", "Suspension", "RM_MapComponent_SuspensionBridges.cs");
+                 Assert(comp.Contains("public int SpanCount => jetty ? 1 : Supports.Count - 1;") && comp.Contains("RM_SuspensionMath.JettyRatingKg("),
+-                    "a jetty is one span rated at one person");
++                    "a jetty is one span with its own rating");
+                 Assert(comp.Contains("b.jetty && b.Cell(0, 0) == c") && comp.Contains("CollapseSpan(jd, \"lost its anchor\");"),
+                     "a jetty fails at the root: losing its anchor drops it whole");
+                 Assert(comp.Contains("if (r.jetty && i == 0 && index.ContainsKey(r.Cell(lane, i)))"), "a jetty on a bridge's anchor leaves the anchor to the bridge");

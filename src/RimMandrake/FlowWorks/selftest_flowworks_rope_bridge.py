@@ -30,6 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, "Textures")
 DEFS = os.path.join(HERE, "Defs", "Pits", "ThingDefs", "RM_SuspensionBridges.xml")
 ART = os.path.join(HERE, "Source", "Pits", "Suspension", "RM_DeckArt.cs")
+# the end posts' and cables' geometry PrintEnd draws (RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD)
+END = os.path.join(HERE, "Source", "Pits", "Suspension", "RM_DeckEndMath.cs")
 DECK = os.path.join(HERE, "Source", "Pits", "Suspension", "Building_SuspensionDeck.cs")
 MATH = os.path.join(HERE, "Source", "RM_DrawbridgeMath.cs")
 FIXTURE = os.path.join(HERE, "art_source", "Drawbridge", "anchor_cable_art.json")
@@ -119,7 +121,7 @@ def check(canfail=False):
         if not m or sorted(float(v) for v in m.groups()) != sorted(r["lateral"] for r in rows):
             fails.append("RM_DrawbridgeCableMath base/Rope/%s is not the measured %s" % (f, [r["lateral"] for r in rows]))
     # 4. the C# draws it
-    art = open(ART, encoding="utf-8").read()
+    art = open(ART, encoding="utf-8").read() + "\n" + open(END, encoding="utf-8").read()
     dk = open(DECK, encoding="utf-8").read()
     need = {
         "For() falls back to the deck def's extension": r"\?\? def\?\.GetModExtension<RM_DeckArtExtension>\(\)",

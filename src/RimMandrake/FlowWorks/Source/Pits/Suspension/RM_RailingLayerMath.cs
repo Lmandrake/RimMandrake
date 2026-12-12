@@ -48,6 +48,26 @@ namespace RimMandrake.FlowWorks.Pits
 			return deckCenterZ;
 		}
 
+		/// <summary>RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: every railing edge picture
+		/// (RM_SuspensionRailing_Edge, base and the four looks) draws its rail this far from its 1-cell plane's centre, toward
+		/// the edge it is turned to (measured 0.397..0.440 cells; selftest_flowworks_railing_on_deck.py holds the pictures to it).</summary>
+		public const float EdgeRailLine = 0.40f;
+
+		/// <summary>How far the railing plane of one edge moves from the square's centre, toward that edge (negative: inward),
+		/// so the picture's rail lands on the deck edge (deckWidth / 2), for every edge (0 N, 1 E, 2 S, 3 W). The walk of
+		/// 2026-12-12 (station 61, 58) saw the 0.2.0 draw (plane moved out by half the deck's margin past a rail already
+		/// at the edge) put the rail ~0.68 cells out, over the open pit, beside the deck's own rail.</summary>
+		public static float RailPlaneShift(float deckWidth)
+		{
+			return Math.Max(0.2f, Math.Min(1.0f, deckWidth)) * 0.5f - EdgeRailLine;
+		}
+
+		/// <summary>Where the rail of one edge is drawn, in cells out from the square's centre toward that edge.</summary>
+		public static float DrawnRailLine(float deckWidth)
+		{
+			return RailPlaneShift(deckWidth) + EdgeRailLine;
+		}
+
 		/// <summary>Vertical (Z) draw offset applied to a pawn crossing a steel bridge deck so feet remain planted on the deck surface.</summary>
 		public static float PawnDeckOffsetZ(float deckWidth, float deckElevation = SteelDeckElevation)
 		{

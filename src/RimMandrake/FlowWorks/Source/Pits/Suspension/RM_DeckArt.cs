@@ -183,8 +183,8 @@ namespace RimMandrake.FlowWorks.Pits
 		private static readonly Material Shade = MaterialPool.MatFrom(BaseContent.WhiteTex, ShaderDatabase.Transparent, new Color(0.04f, 0.03f, 0.02f, 0.32f));
 		/// <summary>The sun offset of a height (cells east and south per cell of height), the generated scenes' SUN.</summary>
 		private const float SunX = 0.42f, SunZ = -0.30f;
-		/// <summary>Where a cable lands on the deck (cells above it), and a hanger's foot.</summary>
-		private const float LandH = 0.02f, HangerFootH = 0.06f;
+		/// <summary>A hanger's foot (cells above the deck): RM_DeckEndMath's.</summary>
+		private const float HangerFootH = (float)RM_DeckEndMath.HangerFootH;
 
 		private static Material Mat(string path)
 		{
@@ -355,22 +355,14 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				return;   // a beam bridge's ends are its abutments (PrintAbutment): no posts, cables or backstays
 			}
-			Vector3 a = r.dir.FacingCell.ToVector3();          // along the deck, from the near end to the far end
-			Vector3 f = near ? a : -a;                          // from this end toward the deck
-			Vector3 side = r.Side.ToVector3();
-			float across = (r.width - 1) * 0.5f;
-			Vector3 c = r.Cell(0, i).ToVector3Shifted() + side * across;
-			c.y = 0f;
-			float sw = across + x.deckWidth * 0.5f;
-			float off = sw + x.postOut;
-			Vector3 foot = c + f * (0.5f - x.postInset);
-			Vector3[] feet = { foot - side * off, foot + side * off };
 			Material post = Mat(x.post);
 			Material cable = Mat(x.cable);
 			bool cables = cable != null && DeckComplete(map, r);
-			// steel_bridge_pawn_planted (FlowWorks 0.2.0): per-look steel cable thickness (Scrapper & Industrial thinner, Futuristic finest, Modern as before).
-			float cableThick = DrawnCableThick(r, x);
+			// RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: the posts and cables are RM_DeckEndMath.Shape's,
+			// the geometry the SelfTest sweep DeckEnds_* solves for every look, direction and length.
+			EndShape e = EndShapeOf(r, x, near, cables);
 			float H = x.postHeight;
+			Vector3[] feet = { new Vector3((float)e.footX[0], 0f, (float)e.footZ[0]), new Vector3((float)e.footX[1], 0f, (float)e.footZ[1]) };
 			// shadows first (on the ground and the deck, under every pawn)
 			float shadowY = AltitudeLayer.Building.AltitudeFor() - Altitudes.AltInc;
 			foreach (Vector3 p in feet)
@@ -379,73 +371,10 @@ namespace RimMandrake.FlowWorks.Pits
 			}
 			var runs = new List<(Vector3 p, float h, Vector3 q, float g, float w, bool over)>();
 			int sideZ = r.Side.z;
-			Vector3 back = c - f * x.backstayBack;
-			for (int s = 0; s < 2; s++)
+			foreach (EndRun run in e.runs)
 			{
-				float sg = s == 0 ? -1f : 1f;
-				runs.Add((feet[s], H, back + side * (off * x.backstayOut * sg), x.backstayFootH, cableThick * 0.8f,
-					RM_SuspensionMath.RopeOverPawns(sideZ, sg)));   // backstay
-			}
-			if (cables)
-			{
-				if (r.jetty)
-				{
-					int n = DeckCount(r);
-					Vector3 root = c + f * 0.5f;
-					foreach (double L in RM_DeckArtMath.JettyTargets(n, x.fan))
-					{
-						for (int s = 0; s < 2; s++)
-						{
-							float sg = s == 0 ? -1f : 1f;
-							Vector3 q = root + a * (float)L + side * (sw * 0.92f * sg);
-							if (x.doubled)
-							{
-								foreach (float o in new[] { -0.35f, 0.35f })
-								{
-									Vector3 d = a * (o * cableThick);
-									runs.Add((feet[s] - d, H, q - d, LandH, cableThick * 0.75f, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
-								}
-							}
-							else
-							{
-								runs.Add((feet[s], H, q, LandH, cableThick, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
-							}
-						}
-					}
-				}
-				else
-				{
-					int n = DeckCount(r);
-					float span = n + 2 * x.postInset;
-					Vector3 nearFoot = (near ? foot : foot - a * span);     // the near end's foot centre, whichever end prints
-					const int K = 24;
-					for (int s = 0; s < 2; s++)
-					{
-						float sg = s == 0 ? -1f : 1f;
-						Vector3 pa = nearFoot + side * (off * sg);
-						for (int k = 0; k < K; k++)
-						{
-							double t0 = (double)k / K, t1 = (double)(k + 1) / K;
-							if ((t1 <= 0.5) != near)
-							{
-								continue;   // each end prints its own half
-							}
-							runs.Add((pa + a * (float)(span * t0), (float)RM_DeckArtMath.CableHeight(t0, H, x.sagLow),
-								pa + a * (float)(span * t1), (float)RM_DeckArtMath.CableHeight(t1, H, x.sagLow), cableThick,
-								RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
-						}
-						foreach (double t in RM_DeckArtMath.HangerTs(n, x.hangerPitch, x.postInset))
-						{
-							if ((t < 0.5) != near)
-							{
-								continue;
-							}
-							Vector3 p = pa + a * (float)(span * t);
-							runs.Add((p, (float)RM_DeckArtMath.CableHeight(t, H, x.sagLow), p - side * (x.postOut * sg), HangerFootH,
-								cableThick * x.hangerFactor, RM_SuspensionMath.RopeOverPawns(sideZ, sg)));
-						}
-					}
-				}
+				runs.Add((new Vector3((float)run.px, 0f, (float)run.pz), (float)run.h, new Vector3((float)run.qx, 0f, (float)run.qz),
+					(float)run.g, (float)run.w, RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f)));
 			}
 			foreach (var run in runs)
 			{
@@ -473,6 +402,29 @@ namespace RimMandrake.FlowWorks.Pits
 					Run(layer, cable, run.p, run.h, run.q, run.g, run.w, RopeY(run.over), false);
 				}
 			}
+		}
+
+		/// <summary>The EndSpec of a picked art in a bridge's look (cable cut for the look: DrawnCableThick).</summary>
+		public static EndSpec SpecOf(SuspensionBridgeRecord r, RM_DeckArtExtension x)
+		{
+			return new EndSpec
+			{
+				deckWidth = x.deckWidth, postHeight = x.postHeight, postOut = x.postOut, postInset = x.postInset,
+				cableThick = DrawnCableThick(r, x), fan = x.fan, doubled = x.doubled, sagLow = x.sagLow,
+				hangerPitch = x.hangerPitch, hangerFactor = x.hangerFactor, backstayOut = x.backstayOut,
+				backstayBack = x.backstayBack, backstayFootH = x.backstayFootH,
+			};
+		}
+
+		/// <summary>The posts and cables of a record's near (root) or far end: RM_DeckEndMath.Shape on the record's geometry.</summary>
+		public static EndShape EndShapeOf(SuspensionBridgeRecord r, RM_DeckArtExtension x, bool near, bool cables)
+		{
+			int n = DeckCount(r);
+			IntVec3 end = r.Cell(0, near ? 0 : r.length - 1);
+			IntVec3 a = r.dir.FacingCell, side = r.Side;
+			return RM_DeckEndMath.Shape(a.x, a.z, side.x, side.z, end.x + 0.5, end.z + 0.5, r.width, n, near, r.jetty, cables,
+				SpecOf(r, x), RM_DeckArtMath.CableHeight, RM_DeckArtMath.HangerTs(n, x.hangerPitch, x.postInset),
+				RM_DeckArtMath.JettyTargets(n, x.fan));
 		}
 
 		/// <summary>RIMMANDRAKE_REDRAW_TIMBER_BRIDGE_FROM_HIS_THREE_PHOTOS: an anchor square of a beam bridge (its art names an

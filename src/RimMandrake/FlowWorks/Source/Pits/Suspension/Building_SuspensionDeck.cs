@@ -527,13 +527,10 @@ namespace RimMandrake.FlowWorks.Pits
 				}
 				// steel_bridge_pawn_planted (FlowWorks 0.2.0): split near (south) and far railing layers so near draws over crossing pawns
 				// with its foot resting on the deck edge, and far draws behind crossing pawns.
-				Vector3 center = baseCenter;
+				// RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: the picture already draws its rail EdgeRailLine
+				// out from the plane's centre; the plane moves only by RailPlaneShift, so the one rail lands on the deck edge.
+				Vector3 center = baseCenter + edge.FacingCell.ToVector3() * RM_RailingLayerMath.RailPlaneShift(deckWidth);
 				center.y = EdgeAltitude(i);
-				float footZ = RM_RailingLayerMath.RailingFootZ(baseCenter.z, deckWidth, i);
-				if (i == 0 || i == 2)
-				{
-					center.z = footZ + (i == 2 ? 0.5f : -0.5f) * (1f - deckWidth);
-				}
 				Printer_Plane.PrintPlane(layer, center, Vector2.one, mat, edge.AsAngle);
 			}
 		}

@@ -2331,6 +2331,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             SluiceFaceChecks.Run(Case);        // FlowWorks 0.2.0 water_reaches_shut_sluice_face: water drawn up to shut sluice panel for each turn (SluiceFaceChecks.cs)
             UnderLiquidSignChecks.Run(Case);   // FlowWorks 0.2.0 hidden_body_shows_still_sign: corpse still sign vs living sign under opaque liquid (UnderLiquidSignChecks.cs)
             RailingLayerChecks.Run(Case);      // FlowWorks 0.2.0 steel_bridge_pawn_planted: near/far railing layers, deck-edge foot, pawn offset, per-look cables (RailingLayerChecks.cs)
+            DeckEndChecks.Run(Case);           // RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: anchor table of every steel/heavy bridge and jetty end (DeckEndChecks.cs)
             WorksFootprintChecks.Run(Case);    // FlowWorks 0.2.0 works_on_approved_footprints: 4 works footprints, ports per rotation, Refurbished naming, EH-free scatter (WorksFootprintChecks.cs)
             RainCollectChecks.Run(Case);       // FlowWorks 0.2.0 rain_fills_open_moat_and_tank: heavy/black rain fills open moats, cuts and tanks, roof blocks, fuel excluded (RainCollectChecks.cs)
             SwaleFloorChecks.Run(Case);        // FlowWorks 0.2.0 swale_soaks_and_enriches: RM_Swale as TerrainDef floor, faster soak, neighbour enrichment (SwaleFloorChecks.cs)
