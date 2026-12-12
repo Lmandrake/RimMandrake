@@ -435,6 +435,8 @@ FACTORY_RESEARCH = ("VFE_BasicFactories", "VFE_ComplexFactories")
 FACTORY_PARTS = ("VFEFactory_Conveyor", "VFEFactory_FactoryHopper", "VFEFactory_Booster", "VFEFactory_Heatsink")
 CONDUIT = "PowerConduit"
 HOPPER = "VFEFactory_FactoryHopper"
+INSTALL_WAIT_STEPS = 48                 # sc_caravan_wreck_home: hours (2500 ticks) the crew has to install the carried wreck at home
+ROWS_PER_BLOCK = 10                     # sc_three_looks_rows: rows of one block (twenty lines -> two blocks)
 LAMPS_PER_NET = 8                       # "more lamps than the Kludged cell can light" (sc_cell_and_emanator)
 TAKE_APART_REPEATS = 3                  # sc_no_handouts: take-aparts of each level, written before the first run
 RR_PACKAGE = "petetimessix.researchreinvented"
@@ -447,6 +449,10 @@ OLD_FORGE_PROJECTS = ("RM_WM_AlloyForgeRestoration", "RM_WM_PlasteelAlloying")
 OLD_FORGE_SETTINGS = ("alloyForgeProgressiveGate", "plasteelAlloyEnabled")
 # Counts the row says the tester writes before the first run (scenes.json: "the number is written in the test table before the
 # first run"). Not tuning numbers of the mod: how much of the game's own randomness one run looks at.
+# The control of sc_no_handouts (the read can see a base-game cell and emanator once their lines are off) passes when one
+# pass of GENERATOR_RUNS produces each, X = 1 of Y = CONTROL_PASSES passes (x_of_y_mark: guard). One pass missed the
+# VanometricPowerCell after two rehearsals where one pass held it (2026-12-12): the cell is a rare output.
+CONTROL_PASSES = 5
 GENERATOR_RUNS = 200                    # runs per generator, sc_no_handouts (the hang guard of jawa/thing_set_sample is 2000)
 RUIN_MAPS = 6                           # ruin maps, sc_ruin_holds_wrecks
 ORDINARY_MAPS, ORDINARY_WANT = 20, 1    # Y ordinary maps and X of them with a wreck, sc_rare_wreck_ordinary_map (kind B)
@@ -971,11 +977,14 @@ def scene_no_handouts(t):
             try:
                 _set_line(t, "powercell", False)
                 _set_line(t, "emanator", False)
-                out = _all_outputs(t, st["sets"], st["traders"])
-                miss = [d for d in (ORIGINAL["powercell"], ORIGINAL["emanator"]) if d not in out]
+                miss, passes = [ORIGINAL["powercell"], ORIGINAL["emanator"]], 0
+                while miss and passes < CONTROL_PASSES:
+                    out = _all_outputs(t, st["sets"], st["traders"])
+                    miss, passes = [d for d in miss if d not in out], passes + 1
+                t._current.detail = "passes of %d runs each until both were produced: %d" % (GENERATOR_RUNS, passes)
                 if miss:
-                    raise ExpectationFailed("with their lines off no generator produced %s in %d runs each: the read cannot see "
-                                            "these machines" % (miss, GENERATOR_RUNS))
+                    raise ExpectationFailed("with their lines off no generator produced %s in %d passes of %d runs each: the "
+                                            "read cannot see these machines" % (miss, passes, GENERATOR_RUNS))
             finally:
                 _set_line(t, "powercell", True)
                 _set_line(t, "emanator", True)
@@ -1284,6 +1293,31 @@ def _finish_first(t, key, step="1"):
             t.bridge_call("jawa/research_finish_project", project=p, doCompletionDialog=False, doCompletionLetter=False)
 
 
+def _powered_bench(t, x, z):
+    """A research bench at (x, z) on a net fed by the base game's power cell (the rows: "a powered research bench"): a conduit
+    row three cells north of the bench and the cell at its east end. WorkGiver_Researcher sends a researcher only to a bench
+    that CanBeResearchedAt with its power read (ignoreResearchBenchPowerStatus false), and an unpowered hi-tech bench took no
+    researcher: the first project stood unfinished for 6 days (sc_study_opens_first_project, rehearsal 2026-12-12)."""
+    _many(t, [(CONDUIT, x + k, z + 3) for k in range(-3, 5)])
+    _build(t, ORIGINAL["powercell"], x + 5, z + 3)
+    bench = _build(t, BENCH, x, z)
+    pn = {}
+    for _ in range(3):
+        pn = t.bridge_call("jawa/power_net", thing=bench) or {}
+        if not _live(t) or _net_feeds(pn):
+            return bench
+        t.wait_ticks(60)                  # the net is rebuilt on the next tick after a build
+    raise ExpectationFailed("staging: the research bench is not on a fed net: %s" % str(pn)[:200])
+
+
+def _choose_project(t, project):
+    """The player's choice of the project to research (the research tab's Start; ResearchManager.SetCurrentProject). Without
+    a current project WorkGiver_Researcher gives no work at any bench. A choice that did not take spoils the run."""
+    r = t.bridge_call("jawa/research_progress", project=project, action="set_current") or {}
+    if _live(t) and r.get("currentProject") != project:
+        raise ExpectationFailed("UNMEASURED: the project %s could not be chosen for research: %s" % (project, str(r)[:160]))
+
+
 def _study_stage(t, sid):
     """The start of the two first-study scenes: a wrecked smelter at home, a wrecked autoloom whose study is never turned on (the
     control), a second wrecked smelter, a bench, a researcher and a colonist who cannot research; nothing studied or finished."""
@@ -1294,7 +1328,7 @@ def _study_stage(t, sid):
     st["w"] = _staged_wreck(t, "smelter", x - 8, z)
     st["ctl"] = _staged_wreck(t, "autoloom", x + 8, z)
     st["w2"] = _staged_wreck(t, "smelter", x - 8, z + 12)
-    _build(t, BENCH, x, z + 6)
+    _powered_bench(t, x, z + 6)
     st["r"], st["nr"] = _colonist(t, x, z - 4, research=True), _colonist(t, x + 2, z - 4, research=False)
     p = [pp for s_, pp in _projects(t, "smelter") if s_ == "1"]
     pc = [pp for s_, pp in _projects(t, "autoloom") if s_ == "1"]
@@ -1341,12 +1375,16 @@ def _study_flow(t, st, second_needs_no_study=True):
             r = _research_row(t, st["p"])
             if not r.get("analyzedThingsRequirementsMet"):
                 raise ExpectationFailed("study complete but the project is still locked: %s" % str(r)[:200])
+            _choose_project(t, st["p"])
+            jobs = []
             for _ in range(STUDY_DAYS * 4):
                 t.wait_ticks(15000)
+                jobs.append(_job(t, st["r"])[:60])
                 if _researched(t, st["p"]):
                     break
             if not _researched(t, st["p"]):
-                raise ExpectationFailed("the researcher did not finish the first project at the bench in %d days" % STUDY_DAYS)
+                raise ExpectationFailed("the researcher did not finish the first project at the bench in %d days: project %s, "
+                                        "researcher's jobs %s" % (STUDY_DAYS, str(_research_row(t, st["p"]))[:200], jobs[-6:]))
             if second_needs_no_study:
                 present, ok, reason, _ = _repair_order(t, st["w2"])
                 if any("study" in g[0].lower() and not g[1] for g in _gizmos(t, st["w2"])) and not ok:
@@ -1398,7 +1436,7 @@ def scene_second_study(t):
                                         "finished %s" % (st["p1"], _researched(t, st["p1"]), st["p2"], _researched(t, st["p2"])))
             st["k"] = _build(t, pc["kludged"], x - 4, z)
             st["w"] = _build(t, pc["wrecked"], x + 4, z)
-            _build(t, BENCH, x, z + 6)
+            _powered_bench(t, x, z + 6)
             st["r"] = _colonist(t, x, z - 4, research=True)
             if _research_row(t, st["p2"]).get("analyzedThingsRequirementsMet") is not False:
                 raise ExpectationFailed("start: the second project is not locked by study")
@@ -1438,6 +1476,21 @@ def scene_second_study(t):
                     break
             if not _research_row(t, st["p2"]).get("analyzedThingsRequirementsMet"):
                 raise ExpectationFailed("the Kludged cell's study did not open the second project")
+
+
+def _order_floor(t, terrain, x, z, w, h):
+    """The player's order to lay `terrain` on the w x h cells at (x, z), for colonists to build: one real blueprint per cell
+    (jawa/blueprint_place, GenConstruct.PlaceBlueprintForBuild, the call the architect's floor designator makes). Returns the
+    refused cells [(x, z, the engine's reason)]. rimworld/apply_architect_designator takes a menu path, not a defName: given
+    the defName it answered "Could not find architect designator" and ordered nothing (sc_repair_needs_ground, rehearsal
+    2026-12-12)."""
+    refused = []
+    for i in range(w):
+        for j in range(h):
+            r = t.bridge_call("jawa/blueprint_place", x=x + i, z=z + j, **{"def": terrain}) or {}
+            if _live(t) and r.get("success") is not True:
+                refused.append((x + i, z + j, str(r.get("message") or r)[:120]))
+    return refused
 
 
 def _ground_wreck(t, key, x, z, terrain=FACTORY_FLOOR, rot="south"):
@@ -1943,7 +1996,7 @@ def scene_cell_and_emanator(t):
             # InHorDistOf, no room test), so at 13 apart a pawn felt its neighbour's emanator. Every emanator draws power
             # (Power needed: 200-260 W, MEASURED 2026-11-27), so each room has its own base-game cell on a conduit row.
             for i, d in enumerate(ems):
-                cx = x - 30 + 20 * i
+                cx = x - 40 + 20 * i      # five rooms centred on the anchor: x - 44 .. x + 44, inside the run's sub-bay
                 ring = [(WALL, wx, wz) for wx in range(cx - 4, cx + 5) for wz in (z + 2, z + 10)]
                 ring += [(WALL, wx, wz) for wz in range(z + 3, z + 10) for wx in (cx - 4, cx + 4)]
                 _many(t, ring)
@@ -2101,8 +2154,15 @@ def scene_three_looks_rows(t):
     st = {}
     x, z = t.anchor
 
+    def cell(row, col):
+        """The cell of a row's machine in column `col`: ROWS_PER_BLOCK rows six apart, the blocks side by side. One column of
+        twenty rows reached 90 cells past the anchor, out of the run's sub-bay and into another run's, and a machine built
+        there did not stand at its read (RM_WM_NeutroamineSynthesizer_Kludged at (390,220), rehearsal 2026-12-12)."""
+        return x - 30 + (row // ROWS_PER_BLOCK) * 28 + col * 8, z - 30 + (row % ROWS_PER_BLOCK) * 6
+
     def capture_row(name, row):
-        path = t.screenshot(name=name, rect=(x - 31, z - 31 + row * 6, 24, 5))
+        cx, cz = cell(row, 0)
+        path = t.screenshot(name=name, rect=(cx - 1, cz - 1, 24, 5))
         if path and os.name != "nt":
             path = win_to_wsl(path)
         if not path or not os.path.isfile(path):
@@ -2123,10 +2183,10 @@ def scene_three_looks_rows(t):
                 order = ["wrecked", "kludged", "refurbished"]
                 rng.shuffle(order)
                 for c, lvl in enumerate(order):
-                    _build(t, m[lvl], x - 30 + c * 8, z - 30 + r * 6)
+                    _build(t, m[lvl], *cell(r, c))
                 st["key"].append({"line": k, "order": order, "row": r})
-            _items(t, SLAG, x + 2, z - 32, 3)
-            _items(t, RUBBLE, x + 4, z - 32, 1)
+            _items(t, SLAG, x + 24, z - 32, 3)       # beside the second block of rows, not under it
+            _items(t, RUBBLE, x + 26, z - 32, 1)
             START_MARK(t, "sc_three_looks_rows")
     screenshot_mode_started = False
     try:
@@ -2150,6 +2210,15 @@ def scene_three_looks_rows(t):
             t.session.call("jawa/screenshot_mode", enabled=False)
 
 
+def _net_feeds(pn):
+    """True when a jawa/power_net reply shows the thing on a net with a power source and no deficit. The reply has no
+    `powerOn` (it answers powerOnBefore/powerOnAfter, and a trader's PowerOn is set by the net's own tick): a read of
+    `powerOn` failed every start of sc_marks_agree on a net gaining 0.011 W per tick (rehearsal 2026-12-12)."""
+    net = (pn or {}).get("net") or {}
+    gain = net.get("currentEnergyGainRate")
+    return bool((pn or {}).get("connected") and net.get("hasPowerSource") and isinstance(gain, (int, float)) and gain >= 0)
+
+
 @suite.chain("scene_marks_agree")
 def scene_marks_agree(t):
     """sc_marks_agree (levels_told_apart): a powered Refurbished smelter and emanator show no no-power mark and read powered; a
@@ -2169,8 +2238,8 @@ def scene_marks_agree(t):
                 st["src"] = _build(t, d, x - 14, z + 4)
             t.bridge_call("jawa/comp_set", thing=st["k"], comp="Breakdownable", member="brokenDownInt", value="true")
             pn = t.bridge_call("jawa/power_net", thing=st["s"]) or {}
-            if not pn.get("powerOn"):
-                raise ExpectationFailed("start: the Refurbished smelter is not powered: %s" % str(pn)[:120])
+            if not _net_feeds(pn):
+                raise ExpectationFailed("start: the Refurbished smelter is not on a net that its source feeds: %s" % str(pn)[:200])
             if "broken" not in str(t.bridge_call("jawa/inspect_string", thingIds=st["k"])).lower():
                 raise ExpectationFailed("start: the Kludged smelter is not broken down")
             START_MARK(t, "sc_marks_agree")
@@ -2463,7 +2532,7 @@ def scene_text_names_no_setting(t):
 WHOLE_START_SAVE = "wm_whole_journey_start"       # made by play at the first visit (the row: nothing placed by hand)
 STATE_TOOLS_ALLOWED = ("jawa/designate_batch", "jawa/install_blueprint", "rimworld/execute_gizmo", "jawa/select_things",
                        "rimworld/clear_selection", "jawa/safe_advance", "rimworld/save_game", "rimworld/load_game_ready",
-                       "jawa/set_terrain_designation", "rimworld/apply_architect_designator", "rimworld/select_architect_designator")
+                       "jawa/set_terrain_designation", "jawa/blueprint_place")
 
 
 def _whole_start(t, sid):
@@ -2497,8 +2566,7 @@ def _journey(t, sid, first, second):
         t.bridge_call("jawa/safe_advance", ticks=30000)
         mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=50) or {}).get("things") or [{}])[0].get("id")
         if key == "smelter":
-            t.bridge_call("rimworld/select_architect_designator", designatorId=FACTORY_FLOOR)
-            t.bridge_call("rimworld/apply_architect_designator", designatorId=FACTORY_FLOOR, x=x - 4, z=z - 4, width=8, height=8)
+            _order_floor(t, FACTORY_FLOOR, x - 4, z - 4, 8, 8)
             t.bridge_call("jawa/safe_advance", ticks=30000)
         t.bridge_call("jawa/install_blueprint", thing=mini, x=x + 8 * i, z=z)
         t.bridge_call("jawa/safe_advance", ticks=30000)
@@ -2688,7 +2756,7 @@ def scene_repair_needs_ground(t):
             st["cell"] = _ground_wreck(t, "powercell", x - 12, z + 12, terrain=PLAIN_FLOOR)
             _floor(t, FACTORY_FLOOR, x - 4, z + 10, 8, 8)
             _items(t, "Steel", x, z - 8, 600)
-            _colonist(t, x, z - 6)
+            st["pid"] = _colonist(t, x, z - 6)
             START_MARK(t, "sc_repair_needs_ground")
     with t.component("plain_floor_refused_factory_floor_open"):
         if _live(t):
@@ -2698,15 +2766,18 @@ def scene_repair_needs_ground(t):
                 raise ExpectationFailed("plain floor order %s, factory floor order %s" % (a[:3], b[:3]))
     with t.component("floor_laid_under_standing_wreck"):
         if _live(t):
-            t.bridge_call("rimworld/select_architect_designator", designatorId=FACTORY_FLOOR)
-            r = t.bridge_call("rimworld/apply_architect_designator", designatorId=FACTORY_FLOOR, x=x - 15, z=z - 3, width=7, height=7) or {}
+            refused = _order_floor(t, FACTORY_FLOOR, x - 15, z - 3, 7, 7)
+            if refused:
+                raise ExpectationFailed("the floor order under the standing wreck was refused at %d cells: %s"
+                                        % (len(refused), refused[:3]))
             for _ in range(24):
                 t.wait_ticks(2500)
                 if _repair_order(t, st["a"])[1]:
                     break
             if _level(t, st["a"]) != "Wrecked" or not _repair_order(t, st["a"])[1]:
-                raise ExpectationFailed("floor under the standing wreck: order %s, level %r (%s)" % (
-                    _repair_order(t, st["a"])[:3], _level(t, st["a"]), str(r)[:100]))
+                ground = (t.bridge_call("jawa/get_terrain_batch", rects="%d,%d,7,7" % (x - 15, z - 3)) or {}).get("distinctTerrains")
+                raise ExpectationFailed("floor under the standing wreck: order %s, level %r, ground now %s, colonist's job %s" % (
+                    _repair_order(t, st["a"])[:3], _level(t, st["a"]), ground, _job(t, st.get("pid"))[:80]))
     with t.component("carried_onto_factory_floor"):
         if _live(t):
             _designate(t, "Uninstall", st["c"])
@@ -2964,10 +3035,20 @@ def scene_caravan_wreck_home(t):
                     break
             if not arrived:
                 raise ExpectationFailed("the caravan did not arrive home with the wreck: %s" % str(placed)[:160])
-            t.bridge_call("jawa/safe_advance", ticks=30000)
-            stood = (t.bridge_call("jawa/list_things", rect="%d,%d,6,6" % (x + 11, z - 2), limit=10) or {}).get("things") or []
+            stood, seen = [], []
+            for _ in range(INSTALL_WAIT_STEPS):            # the crew walks in from the map's edge, unloads and installs
+                t.bridge_call("jawa/safe_advance", ticks=2500)
+                stood = (t.bridge_call("jawa/list_things", rect="%d,%d,6,6" % (x + 11, z - 2), limit=10) or {}).get("things") or []
+                if any(_level(t, r_["id"]) == "Wrecked" for r_ in stood):
+                    break
+                seen.append(tuple(_job(t, p_)[:40] for p_ in st["crew"]))
             if not any(_level(t, r_["id"]) == "Wrecked" for r_ in stood):
-                raise ExpectationFailed("no Wrecked autoloom stands at the home cell after the install")
+                minis = (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or []
+                raise ExpectationFailed("no Wrecked autoloom stands at the home cell %d hours after the install order: at the "
+                                        "cell %s; carried forms on this map %s; the crew's last jobs %s"
+                                        % (INSTALL_WAIT_STEPS, [r_.get("def") for r_ in stood],
+                                           [{k: m_.get(k) for k in ("id", "x", "z", "inner", "holder")} for m_ in minis][:3],
+                                           sorted(set(seen))[-6:]))
     with t.component("control_too_few_carriers_read_over"):
         if _live(t):
             m = st.get("one_carrier") or {}       # read before the caravan formed, on the same carried wreck

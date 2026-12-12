@@ -36,7 +36,8 @@ PLACES_AFTER_START = {"sc_forge_plasteel": "control: the factory mod's own forge
                                          "mod's own cannery (after the research reads)"}
 FORBIDDEN = [
     (r"research_finish_project|_finish_first\(", "finishes research"),
-    (r"research_progress", "moves research progress"),
+    # The player's choice of a project (action set_current) moves no progress; every other research_progress call does.
+    (r"research_progress(?![^\n]*action=\"set_current\")", "moves research progress"),
     (r"research_bulk", "finishes every project"),
     (r"\b(SetLevel|FinishStudy|CompleteRepair)\b", "sets a level or finishes a study by command"),
     (r"_build\(|_staged_wreck\(|_ground_wreck\(|jawa/build_batch", "places a machine"),
@@ -317,6 +318,8 @@ PLANTS = [
     ("                if standing:       # a wait that ran out", "                if False:       # a wait that ran out", "no_stall"),
     ("                else:              # a cancel at the wrong stage", "                if False:              # a cancel at the wrong stage",
      "no_stall"),
+    ('    r = t.bridge_call("jawa/research_progress", project=project, action="set_current") or {}',
+     '    r = t.bridge_call("jawa/research_progress", project=project, action="add", amount=99999) or {}', "no_forbidden"),
     ('    return "north" if value is False or str(value).lower() == "false" else rot\n', '    return rot\n', "upright"),
 ]
 

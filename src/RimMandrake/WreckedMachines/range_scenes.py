@@ -42,9 +42,10 @@ SCENES = {
     "switches_off": ("sc_switch_machine_off", "sc_all_switches_off", "sc_forge_plasteel"),
     "from_saves_of_play": ("sc_whole_journey", "sc_whole_second_order", "sc_old_save"),
 }
-# The chains build within side // 2 - 2 cells of the anchor (validation.py offsets, read 2026-12-11: +-44 in
-# sc_no_handouts, +-50 in sc_every_machine_onboarded, +-32 at most elsewhere).
-RUN_SIDE = {"sc_no_handouts": 92, "sc_every_machine_onboarded": 104}
+# The chains build within side // 2 - 2 cells of the anchor (validation.py offsets: +-44 in sc_no_handouts and
+# sc_cell_and_emanator, +-50 in sc_every_machine_onboarded, +-32 at most elsewhere). selftest_wm_range reads every staged
+# write against its sub-bay (test_every_staged_write_lies_in_its_sub_bay).
+RUN_SIDE = {"sc_no_handouts": 92, "sc_every_machine_onboarded": 104, "sc_cell_and_emanator": 92}
 DEFAULT_SIDE = 68
 NO_BAY = 5          # a run that places nothing in the range keeps a token sub-bay for its anchor
 FOREIGN_START = {"sc_whole_journey": V.WHOLE_START_SAVE, "sc_whole_second_order": V.WHOLE_START_SAVE,
