@@ -1,6 +1,7 @@
 """Quiet range records and rehearsal protocol. See design/specs/2026-12-10-quiet-range/boundary.md."""
 import hashlib
 import json
+import math
 import os
 import time
 from pathlib import Path
@@ -244,11 +245,22 @@ def confirmed_save(driver, save):
     return saved
 
 
-def record_reading(record, spec, current):
+def record_reading(record, spec, current, *, selection=None):
     why = []
     if not isinstance(record, dict):
         return dict(state='REFUSED', why=['no rehearsal record'])
-    if record.get('state') != 'COMPLETE':
+    declared={scene['name']:set(scene['bars']) for scene in spec['scenes']}
+    if selection is not None:
+        if (not isinstance(selection,dict) or not selection
+                or any(name not in declared or not isinstance(bars,list) or not bars
+                       or any(not isinstance(bar,str) or bar not in declared[name] for bar in bars)
+                       for name,bars in selection.items())):
+            return dict(state='REFUSED',why=['invalid check observation scope'])
+        if record.get('state') not in ('COMPLETE','INCOMPLETE'):
+            why.append('rehearsal ' + str(record.get('state')))
+        if not isinstance(record.get('scenes'),dict) or set(record['scenes'])!=set(declared):
+            why.append('check proof requires every original scenario attempt')
+    elif record.get('state') != 'COMPLETE':
         why.append('rehearsal ' + str(record.get('state')))
     if record.get('fingerprint') != current:
         why.append('range fingerprint is stale; rebuild and rehearse')
@@ -276,9 +288,10 @@ def record_reading(record, spec, current):
         readings = row.get('readings', {})
         if row.get('null_after_load', {}).get('state') != 'PASS':
             why.append(scene['name'] + ': no clean null after loading')
-        if not isinstance(row.get('wall_seconds'), (int, float)) or row.get('wall_seconds', -1) < 0:
+        elapsed=row.get('wall_seconds')
+        if type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed < 0:
             why.append(scene['name'] + ': no wall time')
-        for bar in scene['bars']:
+        for bar in scene['bars'] if selection is None else selection.get(scene['name'],[]):
             reading = readings.get(bar, {})
             if not isinstance(reading,dict) or reading.get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence'):
                 why.append(scene['name'] + ': no reading for ' + bar)

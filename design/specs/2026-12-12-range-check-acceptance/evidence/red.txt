@@ -1,0 +1,26 @@
+saved check acceptance worst=1 failing group; limit=0; cases=5
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_check_acceptance.py", line 92, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_check_acceptance.py", line 88, in main
+    t_check_uses_its_own_bars();t_whole_fixture_stays_required();t_whole_range_is_unchanged()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_check_acceptance.py", line 82, in t_check_uses_its_own_bars
+    case=CheckAcceptance();case.test_check_uses_its_own_bars();case.test_actual_gate_keeps_authorization_identity_table_and_cross_scene_bars()
+                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/Utils/selftest_range_check_acceptance.py", line 69, in test_actual_gate_keeps_authorization_identity_table_and_cross_scene_bars
+    self.assertEqual(gate('check_a')['state'],RC.GATE_OPEN)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1291, in assertMultiLineEqual
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 750, in fail
+    raise self.failureException(msg)
+AssertionError: 'REFUSED' != 'OPEN'
+- REFUSED
++ OPEN
+

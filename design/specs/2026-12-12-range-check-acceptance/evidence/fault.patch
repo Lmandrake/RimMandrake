@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/Utils/range_live.py
++++ b/src/RimMandrake/Utils/range_live.py
+@@ -320,7 +320,7 @@
+                 return dict(state='REFUSED',why=['check has no complete declared bar scope: '+str(check)],path=command)
+         current = input_hash(root, mod, spec)
+         record = newest_record(root, mod)
+-        reading = R.record_reading(record, spec, current, selection=selection)
++        reading = R.record_reading(record, spec, current, selection=None)
+         if not record.get('loaded_mods', {}).get('hash'):
+             return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
+         if reading['state'] == 'OK':

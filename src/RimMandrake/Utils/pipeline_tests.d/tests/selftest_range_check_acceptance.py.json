@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_range_check_acceptance.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_range.py",
+    "src/RimMandrake/Utils/range_live.py",
+    "src/RimMandrake/Utils/range_map_driver.py",
+    "src/RimMandrake/Utils/range_maps.py",
+    "src/RimMandrake/Utils/selftest_scene_range.py",
+    "src/RimMandrake/Utils/selftest_range_check_acceptance.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/live_plan.py"
+  ]
+}

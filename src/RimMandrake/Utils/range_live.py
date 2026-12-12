@@ -283,7 +283,7 @@ def port_path(mod):
             'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % (mod, mod))
 
 
-def read_gate(root, mod, plan=None):
+def read_gate(root, mod, plan=None, *, check=None):
     command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
     try:
         try:
@@ -307,9 +307,20 @@ def read_gate(root, mod, plan=None):
             names = set((plan.get('runs') or {}).values())
             if names != {s['name'] for s in spec['scenes']}:
                 return dict(state='REFUSED', why=['range scenes differ from the live plan'], path=command)
+        selection=None
+        if check is not None:
+            registered={name for scene in scenarios for name in scene.get('runs',[])}
+            table=json.loads((Path(root)/'design'/'concepts'/mod/'version'/'test_table.json').read_text(encoding='utf-8'))
+            if check not in registered or check not in table.get('tests',{}):
+                return dict(state='REFUSED',why=['check is absent from the landed live plan or actual table: '+str(check)],path=command)
+            bars={row['id'] for row in table.get('bars',[]) if check in row.get('decides',[])}
+            selection={scene['name']:[bar for bar in scene['bars'] if bar in bars] for scene in spec['scenes']}
+            selection={name:values for name,values in selection.items() if values}
+            if not bars or {bar for values in selection.values() for bar in values}!=bars:
+                return dict(state='REFUSED',why=['check has no complete declared bar scope: '+str(check)],path=command)
         current = input_hash(root, mod, spec)
         record = newest_record(root, mod)
-        reading = R.record_reading(record, spec, current)
+        reading = R.record_reading(record, spec, current, selection=selection)
         if not record.get('loaded_mods', {}).get('hash'):
             return dict(state='REFUSED', why=['no measured loaded mod list; rehearse again'], path=command)
         if reading['state'] == 'OK':
