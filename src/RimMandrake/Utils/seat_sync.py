@@ -397,6 +397,59 @@ def _index_entries(g: Git, paths: list[str]) -> dict[str, str]:
 
 
 def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
+    """Move the tree without forgetting an unrelated already-staged deletion.
+
+    reset --keep and reset --mixed both replace the index. Outside a sparse
+    cone, restoring HEAD's skipped entry erases the only record of a deletion:
+    the absent working file is then just an ordinary sparse omission. Restore
+    only deletions whose committed entry the move leaves unchanged; never infer
+    a deletion from a missing working file or remove a peer's new index blob.
+    """
+    deleted = set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", "--diff-filter=D", head))
+    changing = set(g.lines("diff", "--name-only", "-z", "--no-renames", head, target)) if deleted else set()
+    keep_deleted = sorted(deleted - changing)
+    expected = g.entries(head, keep_deleted) if keep_deleted else {}
+    snapshot = g.run("write-tree").strip() if keep_deleted else None
+    if keep_deleted and g.entries(snapshot, keep_deleted):
+        raise Refused("index changed before staged deletions could be captured; nothing moved")
+    original = None
+    try:
+        _reset_worktree_moved(g, head, target, protected)
+    except BaseException as exc:
+        original = exc
+        raise
+    finally:
+        if keep_deleted:
+            try:
+                now = g.run("rev-parse", "HEAD").strip()
+                tree, index = g.entries(now, keep_deleted), _index_entries(g, keep_deleted)
+                restore = [p for p in keep_deleted if tree.get(p) == expected.get(p) and index.get(p) == expected.get(p)]
+                changed = [p for p in keep_deleted if index.get(p) is not None and p not in restore]
+                if restore:
+                    # Git owns the index lock while validating the patch's old
+                    # binary blobs and applying it. A peer staging a new blob
+                    # after the comparison above must refuse, never be removed.
+                    patch = g.run("diff", "--binary", "--full-index", "--no-renames", head, snapshot, "--", *restore)
+                    _run_lock_retry(g, "apply", "--cached", "--binary", "--whitespace=nowarn", inp=patch)
+                if changed:
+                    raise Refused("staged deletion could not be restored because its HEAD/index entry changed meanwhile: "
+                                  + ", ".join(repr(p) for p in changed))
+            except BaseException as exc:
+                # Preserve the entire captured index intent when a real overlap
+                # prevents restoration after HEAD moved. A tree ref is local;
+                # no file or peer's newly-staged blob is rewritten to resolve it.
+                rescued = f"refs/rm-index-rescued/{snapshot}"
+                try:
+                    _run_lock_retry(g, "update-ref", rescued, snapshot)
+                    recovery = f"captured staged tree kept at {rescued}"
+                except Refused as rescue_error:
+                    recovery = f"captured staged tree {snapshot}; rescue ref failed: {rescue_error}"
+                if original is None:
+                    raise Refused(f"{exc} ({recovery})") from exc
+                original.args = (f"{original} (staged deletion restore also failed: {exc}; {recovery})",)
+
+
+def _reset_worktree_moved(g: Git, head: str, target: str, protected) -> None:
     if not protected:
         _run_lock_retry(g, "reset", "-q", "--keep", target)
         return

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_seat_sync_sparse_deletions.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/seat_sync.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/verified_pointer.py",
+    "src/RimMandrake/Utils/selftest_seat_sync_sparse_deletions.py"
+  ]
+}
