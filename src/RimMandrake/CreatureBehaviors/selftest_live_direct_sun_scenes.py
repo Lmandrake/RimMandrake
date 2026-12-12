@@ -52,6 +52,9 @@ class Fake:
         s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
         s.things = {}; s.panels = {}; s.harroks = set(); s.saves = {}; s.ticks = 0
         s.colonists = set(); s.idle = {}; s.big_trees = set()
+        # the clock: test maps were generated at local night in visit 1 (hour 2.6); vanilla's sky glow follows it
+        s.clock = 500000; s.hour = 2.6
+    def day(s): return 6.0 <= s.hour <= 18.0
     def on(s, f, d=True): v = s.set.get(f); return d if v is None else v.lower() == 'true'
     def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
     def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
@@ -98,7 +101,7 @@ class Fake:
         elif s.on('directionalShadeEnabled'):
             wl = s.lee_len(1.0); ml = s.lee_len(2.5, at_least=1)
             if any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks): sh, cause = 1.0, 'lee'
-            elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml for a, b in s.masts): sh, cause = 1.0, 'lee'
+            elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml + 1 for a, b in s.masts): sh, cause = 1.0, 'lee'
         elif not s.on('directionalShadeEnabled') and any(abs(x - a) <= 2 and abs(z - b) <= 2 for a, b in s.walls): sh, cause = 1.0, 'lee'
         if s.on('treeCanopyShadeEnabled') and any(((a, b) in s.big_trees and abs(x - a - 1) <= 1 and abs(z - b) <= 1) or (
                 (a, b) not in s.big_trees and z == b and 0 <= x - a <= 1) for a, b in s.trees):
@@ -178,8 +181,13 @@ class Fake:
             out = []
             for tok in str(kw.get('cells') or '').split(';'):
                 x, z = (int(v) for v in tok.split(','))
-                out.append({'x': x, 'z': z, 'groundGlow': 1.0})   # cast shade leaves vanilla's glow grid alone
-            return {'success': True, 'cells': out}
+                out.append({'x': x, 'z': z, 'groundGlow': 1.0 if s.day() else 0.0})   # cast shade leaves vanilla's glow grid alone
+            return {'success': True, 'cells': out, 'hour': s.hour, 'skyGlow': 1.0 if s.day() else 0.0}
+        if tool == 'jawa/time_clock': return {'success': True, 'ticksGame': s.clock}
+        if tool == 'jawa/time_set_ticks':
+            if not kw.get('timeException') and s.colonists: return {'success': False, 'message': 'REFUSED: populated'}
+            s.hour = (s.hour + (kw['ticks'] - s.clock) / 2500.0) % 24.0; s.clock = kw['ticks']
+            return {'success': True, 'ticksGameAfter': s.clock}
         if tool == 'jawa/map_drop':
             had = 2 if s.tile is not None else 1
             s.tile = None
@@ -207,7 +215,9 @@ class Fake:
         if tool == 'jawa/game_condition':
             (s.conds.add if kw.get('action') == 'start' else s.conds.discard)(kw.get('condition')); return {'success': True}
         if tool == 'jawa/weather_set': s.weather = kw.get('weather', 'Clear'); return {'success': True}
-        if tool == 'jawa/safe_advance': s.ticks += kw.get('ticks', 0); return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
+        if tool == 'jawa/safe_advance':
+            s.ticks += kw.get('ticks', 0); s.clock += kw.get('ticks', 0); s.hour = (s.hour + kw.get('ticks', 0) / 2500.0) % 24.0
+            return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
         if tool == 'jawa/build_batch':
             for d, (x, z, w, h) in rects(kw['ops']):
                 if d == 'RM_ShadeTent': s.tents.add((x, z))
@@ -314,7 +324,7 @@ class Fake:
                     cause = next((s.cell(p)['cause'] for p in cs if s.cell(p)['shade'] > 0), None)
                 else:
                     mean_share, cause = 1.0, None
-                lines = ['Power output: %.0f W' % (1700.0 * mean_share)]
+                lines = ['Power output: %.0f W' % (1700.0 * mean_share if s.day() else 0.0)]
                 if mean_share < 0.999 and cause:
                     lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cause, 100 * mean_share))
                 return {'success': True, 'things': [{'inspect': lines}]}
@@ -325,6 +335,7 @@ class Fake:
                 lamp_near = any(abs(c[0] - lx) <= 2 and abs(c[1] - lz) <= 2 for lx, lz in s.lamps)
                 sh = 0.0 if own_tree else cell['shade']
                 share = 1.0 if (lamp_near or not (s.on('shadeTakesLightEnabled') and s.on('shadeGridEnabled'))) else (1.0 - 0.6 * sh)
+                if not s.day() and not lamp_near: share = 0.0     # resting: vanilla's sky glow is 0 at local night
                 lines = ['Growth: 30%', 'Growth rate: %.0f%% (temperature growth multiplier 95%%)' % (100.0 * share)]
                 if share < 0.999 and cell['cause'] and not own_tree:
                     lines.append('Shaded (%s): gets %.0f%% of the sun\'s light' % (cell['cause'], 100 * share))
@@ -428,7 +439,7 @@ MUT = {
  'drafted_detours': ("if not kw.get('draft') and s.on('sunPathingEnabled') and z1 == z0", "if s.on('sunPathingEnabled') and z1 == z0"),
  'no_detour': ("if not kw.get('draft') and s.on('sunPathingEnabled') and z1 == z0", "if False"),
  'overcast_ignored': ("def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0", "def weather_factor(s): return 1.0"),
- 'mast_row_dead': ("elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml for a, b in s.masts):", "elif any(z == b and 1 <= x - a <= ml for a, b in s.masts):"),
+ 'mast_row_dead': ("elif s.on('sunShieldEnabled') and any(z == b and 1 <= x - a <= ml + 1 for a, b in s.masts):", "elif any(z == b and 1 <= x - a <= ml + 1 for a, b in s.masts):"),
  'moving_row_dead': ("if s.on('movingShadeEnabled') and any(s.pos.get(h)", "if any(s.pos.get(h)"),
  'drawn_row_dead': ("a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0",
                     "a = 1.0 if s.in_mountain_band((x, z)) else 0.0"),
@@ -515,12 +526,8 @@ def advance_keeps_map():
     assert s.cur == 8 and s.sets == [8], "the advance left the view on map %s (set_current_map calls %s)" % (s.cur, s.sets)
 
 
-# A component that a realistic toy world shows wrong and that waits on a named item: printed, never counted green. The
-# crops scene's high tile asks for a crop in a wall's lee where a 1.0-high wall casts none (E high: the cast is shorter
-# than a cell, RM_SunHeatMath.CastInto; the scene text says "E high ... in a wall's lee").
-CROPS_ITEM = "RIMMANDRAKE_STAGE_DIRECTSUN_CROPS_IN_DAYLIGHT_REAL_LEE"
-KNOWN_OPEN = {("scene_crops_in_shade", "crops_high"): CROPS_ITEM,
-              ("scene_crops_in_shade", "foil_shade_takes_light_off"): CROPS_ITEM}
+# A component that a realistic toy world shows wrong and that waits on a named item: printed, never counted green.
+KNOWN_OPEN = {}
 
 
 def main():

@@ -340,6 +340,32 @@ def site(s, size):
     return looked(A.find_site, s, size)
 
 
+DAY = (9.0, 14.0)    # a map's local hours when vanilla's sky glow is full: crops grow, panels run
+
+
+def at_local_day(s):
+    """Moves the clock forward to the current map's local hour 10 when the map stands outside DAY, and reads the hour
+    back. The fixed sun does not move with the clock, but vanilla's sky glow follows each tile's local clock, so a map at
+    local night is dark: rice rests and panels give nothing (DirectSun visit 1, Steve2 2026-12-11: 'missing sown
+    plants', 'camp rice missing', panel outputs all 0.0; no land tile was at local day). A declared clock jump
+    (jawa/time_set_ticks with timeException): nothing is simulated over the skipped hours. -> the local hour."""
+    g = call(s, "jawa/glow_at", cells="0,0")
+    h = num(g.get("hour"))
+    need(h is not None, "the map's local hour is unreadable: %s" % json.dumps(g)[:160])
+    if DAY[0] <= h <= DAY[1]:
+        return h
+    t0 = num(call(s, "jawa/time_clock").get("ticksGame"))
+    need(t0 is not None, "the game's tick count is unreadable")
+    ahead = int(round(((10.0 - h) % 24.0) * 2500))
+    r = call(s, "jawa/time_set_ticks", ticks=int(t0) + ahead, timeException=True,
+             why="DirectSun scene: the test map stands at local night (hour %.1f); the light scenes read crops and "
+                 "panels at local day" % h)
+    need(r.get("success"), "the clock could not be moved to local day: %s" % json.dumps(r)[:200])
+    h = num(call(s, "jawa/glow_at", cells="0,0").get("hour"))
+    need(h is not None and DAY[0] <= h <= DAY[1], "the map is not at local day after the clock moved: hour %s" % h)
+    return h
+
+
 def offset(s, pid):
     return num(looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_SunHeatPatches", "SunOffsetFor", "%s|current" % pid))
 
@@ -571,6 +597,7 @@ if Suite is not None:
         disc, a crop in the lee and one in the open, a sand cell in the lee, and a cell beside a massif."""
         mi = map_at(s, E_MID, "Desert", hilliness="Mountainous")
         looked(A.hold_sky_clear, s, "camp")
+        at_local_day(s)
         e, sdir = assert_fixed_sun(s, E_MID)
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
         cx, cz = site(s, size)
@@ -616,6 +643,9 @@ if Suite is not None:
                 "E": e, "dir": sdir}
 
     def parts(s, camp):
+        # the rows' advances (about 2,000 ticks each, and a day) carry the camp past its local day: the crops are read
+        # at day, or the light part reads the night, not the row
+        at_local_day(s)
         cells = [camp["lee"], camp["upsun"], camp["sand"], camp["disc"]] + ([camp["band"]] if camp["band"] else [])
         _, rows = sun(s, cells)
         o = offset(s, camp["pid"])
@@ -1141,6 +1171,7 @@ if Suite is not None:
         'indoors', and the edge cell was a corner inside the massif; both left the band unread (length 0)."""
         mi = map_at(s, e_band, biome, hilliness="Mountainous")
         looked(A.hold_sky_clear, s, "mountain")
+        at_local_day(s)
         e, sdir = assert_fixed_sun(s, e_band)
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
         ax, az = max(10, size[0] // 2 - 35), max(10, size[1] // 2 - 35)
@@ -1181,6 +1212,21 @@ if Suite is not None:
         return {"E": e, "dir": sdir, "massif_rect": (mx, mz, 16, 16), "ridge_rect": (rx, rz, 3, 12),
                 "m_edge": m_edge, "r_edge": r_edge, "m_upsun": m_upsun, "outcrop": (ox, oz), "wall": (ox, oz + 4),
                 "arena": (ax, az, 70, 70)}
+
+    def arena_cell(st, ox, oz):
+        """The arena cell at offset (ox, oz) in the arena's half away from the staged massif and its band. The massif
+        stands on the arena's up-sun side, so a fixed offset lands in or beside it on some suns (DirectSun visit 1 run 5:
+        a shade tent and the open cell read 'roof'); x mirrors when the sun's x is negative, z when its z is not."""
+        ax, az, aw, ah = st["arena"]
+        dx, dz = st["dir"]
+        return (ax + ox if dx >= 0 else ax + aw - ox, az + ah - oz if dz >= 0 else az + oz)
+
+    def need_clear_of_rock(st, cells):
+        """UNMEASURED when a staged cell lies in or within two cells of the massif or the ridge (the staging, not the mod)."""
+        for nm in ("massif_rect", "ridge_rect"):
+            rx0, rz0, rw, rh = st[nm]
+            inside = [c for c in cells if rx0 - 2 <= c[0] < rx0 + rw + 2 and rz0 - 2 <= c[1] < rz0 + rh + 2]
+            need(not inside, "staged cells %s lie in or beside the %s %s" % (inside, nm[:-5], st[nm]))
 
     # ---- scene_sun_by_height (sc_sun_by_height) ----
 
@@ -1572,17 +1618,23 @@ if Suite is not None:
                 need(m_len >= 1, "%s: no mountain band cell" % tag)
                 ax, az, _, _ = st["arena"]
                 dx, dz = st["dir"]
-                # Stage a wall, a shade tent, a grown pine (own crown), and a powered sun lamp in a second wall's lee
-                w1 = (ax + 40, az + 14)
-                lee1 = ray_cells(w1, st["dir"], 1)[0]
-                w2 = (ax + 40, az + 24)
-                lee2 = ray_cells(w2, st["dir"], 1)[0]
-                tent = (ax + 50, az + 14)
-                tree = (ax + 50, az + 24)
-                open_c = (ax + 40, az + 40)
+                # Stage a wall, a shade tent, a grown pine (own crown), and a powered sun lamp in a second wall's lee.
+                # Under a high sun a wall (1.0 high) throws no lee: its cast is shorter than a cell (RM_SunHeatMath.
+                # CastInto; the toy world's realistic cast read the lee crop's rate = open). There the lee is a long-shade
+                # mast's (3 x 1, lee height 4.5, one cell of lee at least), read past the mast's footprint.
+                caster = "RM_LongShadeMast" if tag == "high" else "Wall"
+                past = (2 if abs(dx) >= abs(dz) else 1) if tag == "high" else 1
+                w1 = arena_cell(st, 40, 14)
+                lee1 = ray_cells(w1, st["dir"], past)[-1]
+                w2 = arena_cell(st, 40, 24)
+                lee2 = ray_cells(w2, st["dir"], past)[-1]
+                tent = arena_cell(st, 50, 14)
+                tree = arena_cell(st, 50, 24)
+                open_c = arena_cell(st, 40, 40)
                 band_c = m_pts[0]
-                call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d" % (
-                    w1 + w2 + tent + (lee2[0], lee2[1] + 1)), stuff="Steel", faction="player")
+                need_clear_of_rock(st, [w1, lee1, w2, lee2, tent, tree, open_c])
+                call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d;SunLamp:%d,%d" % (
+                    (caster,) + w1 + (caster,) + w2 + tent + (lee2[0], lee2[1] + 1)), stuff="Steel", faction="player")
                 call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
                 looked(A.advance, s, RECOMPUTE)
                 # Verify glow grid is untouched by cast shade (R_glow_untouched)
@@ -1734,24 +1786,17 @@ if Suite is not None:
             # the cluster stands in the arena's half away from the massif and its band: stage_massif_and_ridge puts the
             # massif on the up-sun side, so fixed offsets put the tent and the open cell in or beside the massif on some
             # suns (DirectSun visit 1 run 5: shade tent->'roof', open->'roof')
-            ddx, ddz = mt["dir"]
-            X = (lambda o: ax + o) if ddx >= 0 else (lambda o: ax + 70 - o)     # noqa: E731
-            Z = (lambda o: az + 70 - o) if ddz >= 0 else (lambda o: az + o)     # noqa: E731
-            c_roof = (X(40), Z(10))
-            c_tent = (X(48), Z(10))
-            c_wall = (X(40), Z(20))
+            c_roof = arena_cell(mt, 40, 10)
+            c_tent = arena_cell(mt, 48, 10)
+            c_wall = arena_cell(mt, 40, 20)
             c_lee = ray_cells(c_wall, mt["dir"], 1)[0]
-            c_mast = (X(48), Z(20))
+            c_mast = arena_cell(mt, 48, 20)
             c_mast_lee = ray_cells(c_mast, mt["dir"], 1)[0]
-            c_tree = (X(40), Z(30))
-            c_open = (X(56), Z(56))
+            c_tree = arena_cell(mt, 40, 30)
+            c_open = arena_cell(mt, 56, 56)
             c_band = m_pts[0]
-            c_harrok = (X(48), Z(32))
-            for nm, rect in (("massif", mt["massif_rect"]), ("ridge", mt["ridge_rect"])):
-                rx0, rz0, rw, rh = rect
-                inside = [c for c in (c_roof, c_tent, c_wall, c_lee, c_mast, c_mast_lee, c_tree, c_open, c_harrok)
-                          if rx0 - 2 <= c[0] < rx0 + rw + 2 and rz0 - 2 <= c[1] < rz0 + rh + 2]
-                need(not inside, "staged cells %s lie in or beside the %s %s" % (inside, nm, rect))
+            c_harrok = arena_cell(mt, 48, 32)
+            need_clear_of_rock(mt, [c_roof, c_tent, c_wall, c_lee, c_mast, c_mast_lee, c_tree, c_open, c_harrok])
             call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;RM_LongShadeMast:%d,%d;SolarGenerator:%d,%d" % (
                 (c_roof[0], c_roof[1] - 1) + c_wall + c_tent + c_mast + m_pts[1]), stuff="Steel", faction="player")
             call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % c_roof)
@@ -1939,7 +1984,8 @@ if Suite is not None:
             c_band = m_pts[1]
             c_open = m_pts[m_len + 2] if m_len + 2 < len(m_pts) else st["m_upsun"]
             ax, az, _, _ = st["arena"]
-            c_tent, c_tree, c_wall = (ax + 50, az + 50), (ax + 56, az + 50), (ax + 50, az + 56)
+            c_tent, c_tree, c_wall = arena_cell(st, 50, 50), arena_cell(st, 56, 50), arena_cell(st, 50, 56)
+            need_clear_of_rock(st, [c_tent, c_tree, c_wall])
             step_a = lambda: (call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_band + c_open), growth=0.3, clearFirst=False),
                               call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))
             step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
