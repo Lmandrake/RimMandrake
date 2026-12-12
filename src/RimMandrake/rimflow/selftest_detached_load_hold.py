@@ -61,16 +61,18 @@ def t_a_hand_launch_over_the_line_is_held_with_its_path_to_pass():
     for name, rd in (("the 5 minute load", reading(1, LINE + 3)), ("the 1 minute load", reading(LINE + 3, 1)),
                      ("exactly the line", reading(LINE, 1))):
         rc, text, calls = cli([], rd)
-        check(rc == 2 and not calls and text.startswith("HELD:") and "--despite-load" in text and ("%g" % LINE) in text,
-              "held: %s at or over the line of %g holds the hand launch, names --despite-load (rc %s, %d starts, %r)"
+        check(rc == 2 and not calls and text.startswith("HELD:") and ("%g" % LINE) in text
+              and all(path in text for path in ("later", "--host", "--despite-load")),
+              "held: %s at or over the line of %g holds the hand launch and names all paths to pass (rc %s, %d starts, %r)"
               % (name, LINE, rc, len(calls), text[:200]))
 
 
 def t_a_named_reason_starts_it_and_the_record_keeps_it():
-    rc, text, calls = cli(["--despite-load", "a broken publish blocks every run"], reading(LINE + 5, LINE + 5))
+    rd = reading(LINE + 4, LINE + 5)
+    rc, text, calls = cli(["--despite-load", "a broken publish blocks every run"], rd)
     ex = (calls[0].get("extra") or {}) if calls else {}
     check(rc == 0 and len(calls) == 1 and ex.get("despite_load") == "a broken publish blocks every run"
-          and (ex.get("load_at_launch") or {}).get("load5") == LINE + 5 and "--despite-load" in text,
+          and ex.get("load_at_launch") == rd() and "--despite-load" in text,
           "reason: --despite-load WHY starts it; the record fields carry WHY and the reading (rc %s, %r, %r)"
           % (rc, ex, text[-200:]))
     rc, text, calls = cli(["--despite-load", "  "], reading(LINE + 5, LINE + 5))
