@@ -10,6 +10,7 @@ Offline, on temp roots: a scratch bare origin, the real land.sh and seat_sync.py
 landing."""
 import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -168,6 +169,43 @@ def t_land_expect_refuses_a_path_origin_changed():
         r4.stderr[-200:])
 
 
+def _push_race(rewind):
+    origin, root = world()
+    old = git(origin, "rev-parse", "main")
+    run_lands_next_move(origin)
+    new = git(origin, "rev-parse", "main")
+    before, after = (new, old) if rewind else (old, new)
+    git(origin, "update-ref", "refs/heads/main", before)
+    blob = git(origin, "rev-parse", before + ":" + REL)
+    with open(os.path.join(root, REL), "a") as f:
+        f.write("\n")
+    move = shlex.join(["git", "--git-dir", origin, "update-ref", "refs/heads/main", after, before])
+    if rewind:
+        # Rewind before receive-pack advertises its tip, where a plain push can still fast-forward.
+        script = os.path.join(root, ".git", "receive-race")
+        with open(script, "w") as f:
+            f.write("#!/bin/sh\nset -eu\n" + move + '\nexec git-receive-pack "$@"\n')
+        os.chmod(script, 0o755)
+        git(root, "config", "remote.origin.receivepack", script)
+    else:
+        script = os.path.join(root, ".git", "hooks", "pre-push")
+        with open(script, "w") as f:
+            f.write('#!/bin/sh\nset -eu\nrm -- "$0"\n' + move + "\n")
+        os.chmod(script, 0o755)
+    r = _land(root, [REL], expect="%s %s" % (blob, REL))
+    tip = git(origin, "rev-parse", "main")
+    return (r.returncode == 2 and "REFUSED" in r.stderr and "changed '%s' since" % REL in r.stderr and tip == after,
+            (r.returncode, r.stdout, r.stderr[-400:], tip, after))
+
+
+def t_land_expect_refuses_a_rewind_before_push():
+    return _push_race(rewind=True)
+
+
+def t_land_expect_checks_the_base_again_after_a_push_race():
+    return _push_race(rewind=False)
+
+
 def t_a_landing_without_expect_lands_as_today():
     """With no LAND_EXPECT, land.sh -m lands the working-tree bytes on origin's tip, as before."""
     origin, root = world()
@@ -183,7 +221,8 @@ def t_a_landing_without_expect_lands_as_today():
 def main():
     fails = 0
     tests = [t_an_act_on_a_stale_clone_never_overwrites_origins_record, t_an_act_on_a_level_clone_lands_as_today,
-             t_land_expect_refuses_a_path_origin_changed, t_a_landing_without_expect_lands_as_today]
+             t_land_expect_refuses_a_path_origin_changed, t_land_expect_refuses_a_rewind_before_push,
+             t_land_expect_checks_the_base_again_after_a_push_race, t_a_landing_without_expect_lands_as_today]
     for t in tests:
         try:
             ok, got = t()

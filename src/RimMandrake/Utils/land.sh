@@ -130,15 +130,25 @@ build() {
   fi
 }
 
+# For a guarded landing, even a rewind to an ancestor must rebuild and check that tip's bytes.
+# N is a child of UP, so a push with this explicit lease is still fast-forward.
+push_landing() {
+  if [ -n "${LAND_EXPECT:-}" ]; then
+    git push -q --force-with-lease="refs/heads/$BR:$UP" "$REM" "$N:refs/heads/$BR"
+  else
+    git push -q "$REM" "$N:refs/heads/$BR"
+  fi
+}
+
 TRY=0
 while :; do
   build "$@"
   door
-  git push -q "$REM" "$N:refs/heads/$BR" 2>"$TMPB.push" && break
+  push_landing 2>"$TMPB.push" && break
   # the race also comes in a pre-push hook's words (the ledger lint's NOT_APPEND against the newer tip): any refusal
   # while origin moved off UP is the race, whatever it says; a refusal with origin standing still is a verdict
   NOW=$(git ls-remote "$REM" "refs/heads/$BR" 2>/dev/null | cut -f1)
-  if ! grep -q -e rejected -e non-fast-forward -e "fetch first" "$TMPB.push" && { [ -z "$NOW" ] || [ "$NOW" = "$UP" ]; }; then
+  if ! grep -q -e rejected -e non-fast-forward -e "fetch first" -e "stale info" "$TMPB.push" && { [ -z "$NOW" ] || [ "$NOW" = "$UP" ]; }; then
     cat "$TMPB.push" >&2; die "push failed"
   fi
   TRY=$((TRY + 1)); [ "$TRY" -lt 5 ] || { cat "$TMPB.push" >&2; die "push rejected $TRY times: origin keeps moving"; }

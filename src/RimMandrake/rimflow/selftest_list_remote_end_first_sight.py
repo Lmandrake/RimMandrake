@@ -52,11 +52,13 @@ def t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight():
 def t_a_remote_run_killed_on_its_host_stays_a_system_end():
     """Stays green: a host end that is a kill (no result of the agent's own) is still a system end that voids the
     attempt, at first sight."""
-    unit = "rm-detached-bench-selftest-remote-killed"
-    plant(unit, {"unit": unit, "status": "finished", "result": "killed: no result JSON", "ended": NOW - 30})
-    run, att = first_sight(unit, None)
-    sys_ = (run.get("system") or {}).get(unit) or ""
-    return sys_.startswith("KILLED") and bool(att.get("void")), (sys_, att.get("void"))
+    got = []
+    for i, cache in enumerate((None, {})):
+        unit = "rm-detached-bench-selftest-remote-killed-%d" % i
+        plant(unit, {"unit": unit, "status": "finished", "result": "killed: no result JSON", "ended": NOW - 30})
+        run, att = first_sight(unit, cache)
+        got.append((unit in run.get("ended", []), (run.get("system") or {}).get(unit) or "", att.get("void")))
+    return all(ended and cause.startswith("KILLED") and void == cause for ended, cause, void in got), got
 
 
 
