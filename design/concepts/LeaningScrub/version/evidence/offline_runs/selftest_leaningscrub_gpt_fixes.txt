@@ -1,21 +1,9 @@
-ok    sanity: crown mob tick found
-ok    SCRUB_CROWNMOB_FIX_CAP_THIRTY_IS_SIXTY: in-flight mobbers counted into held before dispatch
-ok    SCRUB_GALE_FIX_LATCH_SLEEPS_THROUGH_STORM: Gale latch updated inside the mod-off branch
-ok    SCRUB_THORN_FIX_COOLDOWN_PAID_FOR_NOTHING: Scratch reports whether damage was dealt
-ok    SCRUB_THORN_FIX_COOLDOWN_PAID_FOR_NOTHING: nextThornTick set only after a landed Scratch
-ok    SCRUB_THORN_FIX_COOLDOWN_PAID_FOR_NOTHING: nextLitterTick set only after a landed Scratch
-ok    SCRUB_BLOOM_FIX_ERUPTOR_FLEES_GROUNDED: an already-fleeing eruptor still launches
-ok    SCRUB_BLOOM_FIX_MANHUNTER_GETS_SHY: Answer skips a mental-state animal
-ok    SCRUB_BLOOM_FIX_MANHUNTER_GETS_SHY: Bloom skips a mental-state animal
-ok    SCRUB_SMOTHER_FIX_BLANKET_IGNORES_OFF: job fails when smother-craft is switched off
-ok    SCRUB_REGISTRY_FIX_GHOST_MAP_TENANTS: Deregister drops an emptied map entry
-ok    SCRUB_PYRE_FIX_FIVE_FIRES_FIVE_ISLANDS: 'too little caught' asks FindBlaze (via ThinLine), not the fire count
-ok    SCRUB_GENSTEP_FIX_TIDIES_THEN_QUITS: occupied cell refused before anything is destroyed
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: ProofStamp snapshots fires and clears only new ones
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: ProofPyre snapshots fires before Ignite and clears only new ones
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: Stand despawns a bystander plant instead of destroying it
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: ProofForm restores displaced plants after cleanup
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: hoard proof counts and destroys only steel it made
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: sworn proof sweeps only its own two colonists
-ok    SCRUB_PROOF_FIX_TIDIES_EVERYONES_STEEL: FindSpot rejects a disc holding items
-all ok
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
+  "build": "8c8d33be54e65e484524",
+  "at": "2026-12-12T02:09:41Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "all ok"
+}

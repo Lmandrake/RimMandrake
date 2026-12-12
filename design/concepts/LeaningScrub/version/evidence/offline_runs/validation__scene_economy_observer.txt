@@ -1,2 +1,9 @@
-scene_economy_observer.economy_observer_accounts_once PASS 
-scene_economy_observer.economy_observer_rejects_corruption PASS 
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
+  "build": "7d551a4e450fc1181224",
+  "at": "2026-12-12T02:09:57Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "scene_economy_observer.economy_observer_rejects_corruption PASS"
+}

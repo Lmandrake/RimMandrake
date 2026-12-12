@@ -1,0 +1,166 @@
+{
+  "checks": {
+    "T_SELFTEST": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 208.17,
+      "last": "selftest LeaningScrub: 371 components healthy-PASS 371/371; 272 breaks each turn exactly their component red",
+      "at": "2026-12-12T02:09:41Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
+      "margins": []
+    },
+    "T_FAUNA_BEHAVIOURS": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.06,
+      "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
+      "at": "2026-12-12T02:09:41Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
+      "margins": []
+    },
+    "T_GPT_FIXES": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.02,
+      "last": "all ok",
+      "at": "2026-12-12T02:09:41Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
+      "margins": []
+    },
+    "T_SHIRREL_GLIDE": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.48,
+      "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 23 planted breaks)",
+      "at": "2026-12-12T02:09:42Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
+      "margins": []
+    },
+    "T_SITE": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.19,
+      "last": "OK selftest_leaningscrub_site",
+      "at": "2026-12-12T02:09:42Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
+      "margins": []
+    },
+    "T_SOUNDSCAPE": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 3.8,
+      "last": "0 failure(s)",
+      "at": "2026-12-12T02:09:46Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
+      "margins": []
+    },
+    "T_WILDLIFE_ZERO_PATHS": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 4.87,
+      "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
+      "at": "2026-12-12T02:09:50Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
+      "margins": []
+    },
+    "T_WIND": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 1.96,
+      "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
+      "at": "2026-12-12T02:09:52Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
+      "margins": []
+    },
+    "T_SHED_PROBE": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.02,
+      "last": "0 failure(s)",
+      "at": "2026-12-12T02:09:52Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
+      "margins": []
+    },
+    "T_FUZZ": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 3.44,
+      "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.75s total -> OK",
+      "at": "2026-12-12T02:09:56Z",
+      "result": "PASS",
+      "build": "8c8d33be54e65e484524",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
+      "margins": []
+    },
+    "T_LINT_DEFS": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 5.01,
+      "last": "leaningscrub lint: 51 defs + 9 patch files, 119 classes, 131 class/def refs, 92 field checks, 3 drivers, 82 settings, 0 ERROR, 0 WARN",
+      "at": "2026-12-12T01:40:17Z",
+      "result": "PASS",
+      "build": "0135a4f0c853f2644e58",
+      "command": "python3 src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py",
+      "margins": [],
+      "reused": true
+    },
+    "T_STAGE3_BATCH": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.68,
+      "last": "stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders",
+      "at": "2026-12-12T02:09:57Z",
+      "result": "PASS",
+      "build": "cf5d3f2a52dc4069be41",
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_batch.py",
+      "margins": []
+    },
+    "sc_route_observer": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.19,
+      "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS",
+      "at": "2026-12-12T02:09:57Z",
+      "result": "PASS",
+      "build": "682cdd624a1c26a9b805",
+      "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
+      "margins": []
+    },
+    "sc_economy_observer": {
+      "ran": true,
+      "rc": 0,
+      "seconds": 0.13,
+      "last": "scene_economy_observer.economy_observer_rejects_corruption PASS",
+      "at": "2026-12-12T02:09:57Z",
+      "result": "PASS",
+      "build": "7d551a4e450fc1181224",
+      "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
+      "margins": []
+    }
+  },
+  "cache_verification": {
+    "cases": 14,
+    "retained": 14,
+    "rerun": 0,
+    "worst": 0,
+    "limit": 0
+  }
+}

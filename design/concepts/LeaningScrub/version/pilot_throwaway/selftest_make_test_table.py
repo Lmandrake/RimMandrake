@@ -137,7 +137,8 @@ def t_certified_runs_are_reused():
         (root/'test_table.json').write_text(json.dumps(table))
         ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'current')
         reused=ns['run_offline'](test)
-        assert reused==stamp and not (root/'executed.mark').exists(), (reused, (root/'executed.mark').exists())
+        assert {k:reused.get(k) for k in stamp}==stamp and reused.get('reused') is True, reused
+        assert not (root/'executed.mark').exists(), 'a certified unchanged command executed again'
         ns['input_build']=lambda t:'changed'
         rerun=ns['run_offline'](test)
         assert (root/'executed.mark').exists() and rerun.get('build')=='changed' and rerun['result']=='PASS', rerun

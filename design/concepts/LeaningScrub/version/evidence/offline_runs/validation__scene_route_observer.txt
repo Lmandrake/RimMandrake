@@ -1,2 +1,9 @@
-route observer worst=0 undetected corruptions; limit=0; cases=1356; missed=0
-scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS 
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
+  "build": "682cdd624a1c26a9b805",
+  "at": "2026-12-12T02:09:57Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS"
+}

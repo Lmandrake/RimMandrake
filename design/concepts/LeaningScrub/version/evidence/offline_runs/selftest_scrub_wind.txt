@@ -1,1 +1,9 @@
-selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
+  "build": "8c8d33be54e65e484524",
+  "at": "2026-12-12T02:09:52Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK"
+}

@@ -1,7 +1,9 @@
-ok    shipped green 
-ok    sanity: vanilla set sees Ambient_Wind_Clear 
-ok    break: non-vanilla bed 
-ok    break: Stall gets a bed 
-ok    break: wind loses its insects 
-ok    break: biome-wide bed 
-0 failure(s)
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
+  "build": "8c8d33be54e65e484524",
+  "at": "2026-12-12T02:09:46Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "0 failure(s)"
+}

@@ -1,49 +1,9 @@
-ok   real tree: thornhold 
-ok   real tree: surrik 
-ok   real tree: hooks 
-ok   real tree: ribbonwhip 
-ok   real tree: thornholdden 
-ok   real tree: rollbug 
-ok   real tree: stubs 
-ok   planted break caught: thornhold (<hediff>RM_VenomvineVenom</hediff> -> <hediff>ToxicBuildup</hediff>) 
-ok   planted break caught: thornhold (<li>RM_ThornholdQuillLash</li> -> <li>Scratch</li>) 
-ok   planted break caught: surrik (<submergedHediff>RM_SurrikInCrust</subme -> <submergedHediff>RM_SandSubmer) 
-ok   planted break caught: surrik (<visibleToPlayer>false</visibleToPlayer> -> <visibleToPlayer>true</visible) 
-ok   planted break caught: surrik (<li>SoilRich</li> -> ) 
-ok   planted break caught: hooks (ForceSurface(); -> GetHashCode();) 
-ok   planted break caught: hooks (&& !IsCrustSwimmer(p.def) -> ) 
-ok   planted break caught: hooks (if (wasUnder && ext.exitFilth != null) -> if (ext.exitFilth != null)) 
-ok   planted break caught: hooks (p.jobs.EndCurrentJob(JobCondition.Succee -> p.jobs.GetHashCode();) 
-ok   planted break caught: rollbug (pawn.TryGetComp<RM_CompCarrionLarder>()? -> ) 
-ok   planted break caught: rollbug (if (ball != null) -> if (false)) 
-ok   planted break caught: rollbug (Scribe_References.Look(ref ball, "rmLard -> ) 
-ok   planted break caught: hooks (public void ForceSurface() -> internal void ForceSurface()) 
-ok   planted break caught: ribbonwhip (rippleMaxBodySize = 0.6f -> rippleMaxBodySize = 0.2f) 
-ok   planted break caught: thornholdden (<standState>RM_ThornholdStand</standStat -> <standState>Manhunter</standSt) 
-ok   planted break caught: thornholdden (<li>RM_Venomvine</li> -> <li>RM_Venomvin</li>) 
-ok   planted break caught: thornholdden (<li Class="RimMandrake.EnvironmentalHaza -> ) 
-ok   planted break caught: thornholdden (damage.ExternalViolenceFor(pawn) -> damage.Equals(pawn)) 
-ok   planted break caught: thornholdden (otherPawn: attacker -> otherPawn: null) 
-ok   planted break caught: thornholdden (thornholdStandEnabled = true -> thornholdStandEnabled = false) 
-ok   planted break caught: thornholdden (ReleaseDen(); -> ) 
-ok   planted break caught: thornholdden (SetHome(preDenHome.IsValid ? preDenHome  -> SetHome(den)) 
-ok   planted break caught: thornholdden (Scribe_Values.Look(ref preDenHome, "rmVi -> ) 
-ok   planted break caught: thornholdden (preDenHome = IntVec3.Invalid; -> ) 
-ok   planted break caught: thornholdden (Scribe_Values.Look(ref denMapId, "rmVine -> ) 
-ok   planted break caught: thornholdden (home = IntVec3.Invalid;   // carried -> // carried) 
-ok   planted break caught: thornholdden (homeMapId = parent.MapHeld?.uniqueID ??  -> ) 
-ok   planted break caught: thornholdden (Scribe_Values.Look(ref homeMapId, "rmTet -> ) 
-ok   planted break caught: rollbug (ball.Strip(false);
-            }
-        -> }
-            Pawn inner) 
-ok   planted break caught: rollbug (ball.Strip(false);
-                    } -> }
-                }
-          ) 
-ok   planted break caught: rollbug (pawn.carryTracker.TryDropCarriedThing(pa -> pawn.carryTracker.GetHashCode() 
-ok   planted break caught: rollbug (rollbugTakesColonyCorpses = true -> rollbugTakesColonyCorpses = fa) 
-ok   planted break caught: rollbug (<insertTag>Animal_PreWander</insertTag> -> <insertTag>Humanlike_PreMain</) 
-ok   planted break caught: rollbug (RimMandrake.LeaningScrub.RM_CompProperti -> RimMandrake.LeaningScrub.RM_Co) 
-ok   planted break caught: stubs (SCRUBAMBUSHERS_BUILD_EDGE_RUN_CANOPY; pl -> ROLLBUG_DECIDE_CARRION_BALL; p) 
-PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
+  "build": "8c8d33be54e65e484524",
+  "at": "2026-12-12T02:09:41Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)"
+}

@@ -15,8 +15,8 @@
       "test": "sc_route_observer",
       "clause": "ran_on_this_build",
       "status": "PASS",
-      "observed": "ran on build 280ad14879f3962dbd1b at 2026-12-12T01:40:18Z",
-      "would_pass": "runs_today.build == 280ad14879f3962dbd1b (the content of sc_route_observer's reads and file now)",
+      "observed": "ran on build 682cdd624a1c26a9b805 at 2026-12-12T02:09:57Z",
+      "would_pass": "runs_today.build == 682cdd624a1c26a9b805 (the content of sc_route_observer's reads and file now)",
       "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
     },
     {
@@ -33,7 +33,7 @@
       "test": "sc_route_observer",
       "clause": "red_seen",
       "status": "PASS",
-      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T01:35:47Z, against src/RimMandrake/LeaningScrub/validation.py",
+      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T02:05:34Z, against src/RimMandrake/LeaningScrub/validation.py",
       "would_pass": "a recorded red run of sc_route_observer as it is now",
       "smallest_fix": null
     },
@@ -50,9 +50,9 @@
       "bar": "witness_observer",
       "test": "sc_witness_observer",
       "clause": "ran_on_this_build",
-      "status": "PASS",
-      "observed": "ran on build e0eaebca4067b740aa9d at 2026-12-12T01:40:18Z",
-      "would_pass": "runs_today.build == e0eaebca4067b740aa9d (the content of sc_witness_observer's reads and file now)",
+      "status": "REFUSED",
+      "observed": "no recorded run (runs_today {\"ran\": false, \"entry_exists\": false, \"why\": \"entry not written yet: Stage 3 wor)",
+      "would_pass": "runs_today.build == 6f9cc888b72395e9844f (the content of sc_witness_observer's reads and file now)",
       "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
     },
     {
@@ -60,9 +60,9 @@
       "test": "sc_witness_observer",
       "clause": "green",
       "status": "REFUSED",
-      "observed": "rc 2, result FAIL; last line: no offline chain 'scene_witness_observer' (offline: ['scene_economy_observer', 'scene_route_observer'])",
+      "observed": "no recorded run, so no rc",
       "would_pass": "rc 0, result PASS, no known_red",
-      "smallest_fix": "fix the mod or the test so `python3 src/RimMandrake/LeaningScrub/validation.py scene_witness_observer` exits 0, then rerun (python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens))"
+      "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
     },
     {
       "bar": "witness_observer",
@@ -73,7 +73,7 @@
       "would_pass": "a planted fault recorded turning sc_witness_observer red against its file as it is now",
       "smallest_fix": "plant a fault the test must catch and prove it: python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub sc_witness_observer --patch <fault.patch> (applied, run, reversed; recorded only when the test goes red)",
       "proof_at": null,
-      "test_blob": "e86bd64325cb1add9f30fa0bdde50bbddacb597b"
+      "test_blob": "acbee774b6b661768b46d305c73cb86be797953c"
     },
     {
       "bar": "economy_observer",
@@ -89,8 +89,8 @@
       "test": "sc_economy_observer",
       "clause": "ran_on_this_build",
       "status": "PASS",
-      "observed": "ran on build 0cf161dc8d3c0dcde2f7 at 2026-12-12T01:40:18Z",
-      "would_pass": "runs_today.build == 0cf161dc8d3c0dcde2f7 (the content of sc_economy_observer's reads and file now)",
+      "observed": "ran on build 7d551a4e450fc1181224 at 2026-12-12T02:09:57Z",
+      "would_pass": "runs_today.build == 7d551a4e450fc1181224 (the content of sc_economy_observer's reads and file now)",
       "smallest_fix": "python3 src/RimMandrake/rimflow/maturation.py certificate LeaningScrub --run (reruns only the offline deciders that are stale, red or unstamped, and stamps each with its build; no tokens)"
     },
     {
@@ -107,7 +107,7 @@
       "test": "sc_economy_observer",
       "clause": "red_seen",
       "status": "PASS",
-      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T01:35:48Z, against src/RimMandrake/LeaningScrub/validation.py",
+      "observed": "seen red (rc 1) under a planted fault at 2026-12-12T02:05:35Z, against src/RimMandrake/LeaningScrub/validation.py",
       "would_pass": "a recorded red run of sc_economy_observer as it is now",
       "smallest_fix": null
     }
@@ -120,36 +120,5 @@
     "files": [],
     "line": ""
   },
-  "run": {
-    "ran": 15,
-    "failed": [
-      "T_STAGE3_BATCH",
-      "sc_witness_observer"
-    ],
-    "unrun": [],
-    "seconds": 259.68,
-    "skipped": 0,
-    "wall_s": 259.9,
-    "margins": {
-      "thinnest_first": [],
-      "not_printed": [
-        "T_FAUNA_BEHAVIOURS",
-        "T_FUZZ",
-        "T_GPT_FIXES",
-        "T_LINT_DEFS",
-        "T_SELFTEST",
-        "T_SHED_PROBE",
-        "T_SHIRREL_GLIDE",
-        "T_SITE",
-        "T_SOUNDSCAPE",
-        "T_STAGE3_BATCH",
-        "T_WILDLIFE_ZERO_PATHS",
-        "T_WIND",
-        "sc_economy_observer",
-        "sc_route_observer",
-        "sc_witness_observer"
-      ],
-      "unmeasured": []
-    }
-  }
+  "run": null
 }

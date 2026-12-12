@@ -8,8 +8,9 @@ modcheck loader from outside the mod directory. No game is used by these checks.
 
 The earlier legacy test run in the slim checkout had 371/371 healthy components but
 missed the Gale placeholder fault because owned textures were absent. The full checkout
-restored both shipped textures. `offline_runs/selftest_leaningscrub.txt` records the
-complete healthy and planted-fault run with the correct media. No check was weakened.
+restored both shipped textures. `offline_runs/selftest_leaningscrub.txt` retains the final certificate receipt: command,
+input hash, exit code and last reading. The certificate does not retain full stdout.
+The complete healthy and planted-fault command passed with the correct media. No check was weakened.
 The original diagnostic is `/tmp/leaningscrub-legacy.txt`.
 
 The table-maker repair first failed its entry-execution regression; the independent
@@ -30,3 +31,21 @@ out-of-batch production gaps keep the whole-mod build card and live gate open. N
 live pass, deploy, ModsConfig write, game acquisition, raid or flight was performed.
 Ruins/camps remain deferred read-only characterization; their presence never certifies
 acceptance. Prepared exact commands and pre-run readings are in batch_live_scenarios.md.
+
+The sealed read of c009b8789023268e03c42c09653851691c2d0dfb found and repaired
+false-pass cases in range discrimination, canceled permission, held corpses and new
+payout quantities, plus unreadable characterization replies and missing entry wiring
+assertions. Repair 30125afcacf0ba88d5f2af99894a5cd538bc9e53 contains the red-first
+regressions and corrections, including a missing Sweetline token control. Final route
+coverage is 1,357 cases and rollbug corruption coverage is 20 cases. The sealed record
+is `/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/c009b8789023268e03c42c09653851691c2d0dfb/ff03f2e1c3c740958f7b53fa78b2d0df.json`.
+
+The metadata read is sealed at
+`/mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/e41480992a528397272cccedbd0e6f37b90ca88c/5282654689b042b29c0b66b371fb62e5.json`.
+Its live-scene-exclusion regression landed in 5f2a33b94ecbb3864cb61033b49d526df37f93a3.
+One check of that repair found a test assertion rejecting the correct `reused=True`
+provenance field. The assertion now compares all original receipt fields, requires the
+reuse marker, and verifies that the command did not execute. The test file is FLAGGED
+under the one-check-of-a-repair rule. All table-maker promises pass.
+The final table reconstruction retained all 14 current green receipts with unchanged
+command, input hash and timestamp; no test ran again to reconstruct the table.

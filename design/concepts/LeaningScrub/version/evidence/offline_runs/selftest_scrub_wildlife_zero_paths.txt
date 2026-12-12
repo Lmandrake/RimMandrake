@@ -1,2 +1,9 @@
-{"animalDensity": 1.8, "code_files": 19, "native_band_patches": 71, "patch_hits": 0, "patch_xpaths_on_scrub": 8, "rows": 19, "season": {"at_temp": 5.033, "min_acceptable": 9, "natives_with_band": 9, "points": 3, "range": [5.03, 34.37]}}
-PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
+  "build": "8c8d33be54e65e484524",
+  "at": "2026-12-12T02:09:50Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)"
+}

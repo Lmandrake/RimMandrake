@@ -1,1 +1,9 @@
-leaningscrub lint: 51 defs + 9 patch files, 119 classes, 131 class/def refs, 92 field checks, 3 drivers, 82 settings, 0 ERROR, 0 WARN
+CERTIFICATE RECEIPT (full stdout is not retained by the certificate)
+{
+  "command": "python3 src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py",
+  "build": "0135a4f0c853f2644e58",
+  "at": "2026-12-12T01:40:17Z",
+  "rc": 0,
+  "result": "PASS",
+  "last": "leaningscrub lint: 51 defs + 9 patch files, 119 classes, 131 class/def refs, 92 field checks, 3 drivers, 82 settings, 0 ERROR, 0 WARN"
+}
