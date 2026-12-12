@@ -718,7 +718,7 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=
             if LAND_BASE_MOVED in p.stderr:
                 raise _OriginMoved("%s of %s is no move: origin/main changed a file it writes since this clone read "
                                    "it (%s); the files are put back, and the next tick plans from origin's record"
-                                   % (what, mod, p.stderr.strip()[-300:]))
+                                   % (what, mod, p.stderr.strip()))
             raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
         return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
     except MovedMeanwhile:
