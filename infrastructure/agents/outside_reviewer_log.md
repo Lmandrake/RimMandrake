@@ -11154,3 +11154,13 @@ Outcome: CLEAN
 - what: Read updated `src/RimMandrake/rimflow/selftest_tweak.py` whole beside `design/specs/2026-12-01-tweak-process/boundary.md` and `src/RimMandrake/rimflow/tweak.py`. Verified `t_related_local_fixes_share_one_tweak` exercises two local C# edits (`Rail.cs`, `Feed.cs`) with rebuilt assembly and `.srchash` stamp covered by `RATE` in `T.plan`, confirming removal of the arbitrary implementation-file count cap while preserving per-file `path_kind`, offline-check coverage, and bar immutability checks. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_tweak.py --mutants` (RC=0), `code_review_status.py check` (`CLEAN`, 23 of 23 promises covered), and `style_door.py --files` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `23bff3e014d` (`RESULT: 1 left of 2550 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-ordered-permission (1 file)   Sat Dec 12 09:13:07 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `selftest_live_range_order.py`, `report_cards.py`, `range_live.py`, and `maturation.py`. All 19 cited paths exist. The documented split between `report_cards.live_gate` and `acceptance_gate` matches the code in `range_live.py` and `maturation.py`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_live_range_order.py` passed (`cases=8`, `worst=0`). `selftest_scene_range.py` passed (55 tests, OK). `code_review_status.py check` read `CLEAN` on `range_live.py`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `8a51c785a06` (`RESULT: 1 left of 2550 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
