@@ -184,6 +184,7 @@ def _walk_arm(p,m,name,baseline):
             before=p.native()
             if name=='cap':
                 actual_cap=sum(v['def']==WALK for v in before['plants'])
+                # restore-check: ok the enclosing p.settings(walkingMaxCellsPerMap=cap) holds this field's prior and writes it back in its finally
                 p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='walkingMaxCellsPerMap',value=str(actual_cap))
                 before=p.native()
             protected=_facts(p,arm['guard']);weather='Clear' if name=='no_onset' else 'RM_Gale';_phase(p,weather)

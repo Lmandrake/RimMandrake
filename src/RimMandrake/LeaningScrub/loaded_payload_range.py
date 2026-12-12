@@ -518,21 +518,24 @@ def recovery(port,manifest,baseline):
         checkpoint=R.Checkpoint(context,'payload_recovery_probe',V.CONCEPT,lambda *a:records.append(a),SETTINGS,'immediate')
         checkpoint.log_guard=Guard(context,'payload_recovery_probe')
         before=R._digest(bridge);old=port.get(SETTINGS,V.RECOVERY_SETTING);changed=13. if float(old)!=13. else 14.
-        port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(changed))
-        need(float(port.get(SETTINGS,V.RECOVERY_SETTING))==changed,'actual recovery mutation was not observed')
-        pawn=manifest['ids']['payload_ack'];x,z=manifest['rect'][:2]
-        port.call('jawa/ordered_job',pawnId=pawn,jobDef='Goto',targetAX=x+55,targetAZ=z+107,waitTicks=0);port.advance(5)
-        mutated=R._digest(bridge);need(mutated!=before,'actual recovery probe changed no captured game state')
-        checkpoint.finish_observation();bridge.fail_next=fail
-        restored=checkpoint.restore();first_records=copy.deepcopy(records);first_error=checkpoint.error
-        if fail:
-            need(restored is False and first_error and not any(r[0]=='scene-end' for r in first_records),'failed actual restore was closed or silently accepted')
-            repaired=checkpoint.restore();need(repaired is True,'controlled failed recovery could not restore actual original save')
-        else:
-            repaired=restored;need(restored is True,'ordinary actual recovery failed: '+str(checkpoint.error))
-        after=R._digest(bridge);need(after==before and any(r[0]=='scene-end' for r in records),'actual exact identity/settings/clock did not return')
-        results.append(dict(failure_injected=fail,save=checkpoint.name,before=before,mutated=mutated,after=after,first_restored=restored,first_records=first_records,first_error=first_error,repaired=repaired,records=records,notes=notes,
-                            bystanders=[manifest['ids']['recovery_inside'],manifest['ids']['recovery_outside']]))
+        try:
+            port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(changed))
+            need(float(port.get(SETTINGS,V.RECOVERY_SETTING))==changed,'actual recovery mutation was not observed')
+            pawn=manifest['ids']['payload_ack'];x,z=manifest['rect'][:2]
+            port.call('jawa/ordered_job',pawnId=pawn,jobDef='Goto',targetAX=x+55,targetAZ=z+107,waitTicks=0);port.advance(5)
+            mutated=R._digest(bridge);need(mutated!=before,'actual recovery probe changed no captured game state')
+            checkpoint.finish_observation();bridge.fail_next=fail
+            restored=checkpoint.restore();first_records=copy.deepcopy(records);first_error=checkpoint.error
+            if fail:
+                need(restored is False and first_error and not any(r[0]=='scene-end' for r in first_records),'failed actual restore was closed or silently accepted')
+                repaired=checkpoint.restore();need(repaired is True,'controlled failed recovery could not restore actual original save')
+            else:
+                repaired=restored;need(restored is True,'ordinary actual recovery failed: '+str(checkpoint.error))
+            after=R._digest(bridge);need(after==before and any(r[0]=='scene-end' for r in records),'actual exact identity/settings/clock did not return')
+            results.append(dict(failure_injected=fail,save=checkpoint.name,before=before,mutated=mutated,after=after,first_restored=restored,first_records=first_records,first_error=first_error,repaired=repaired,records=records,notes=notes,
+                                bystanders=[manifest['ids']['recovery_inside'],manifest['ids']['recovery_outside']]))
+        finally:
+            port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(old))
     return dict(probes=results,faults=[])
 
 
