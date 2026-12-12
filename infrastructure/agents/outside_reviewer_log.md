@@ -10821,3 +10821,12 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/live_game.json` whole. It keeps valid `CALIBRATED` state (`hash` `8d6109f3af30b69c`, 2 of 2 planted cases matching `expect`) beside its load-deferred `last_attempt`. `selftest_calibration_rows_current.py` (`ALL PASS`), `selftest_judge_calibration.py` (`PASS`), and `style_door.py` (`RESULT: GREEN`) all passed. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `94763f62d24` (`RESULT: 1 left of 2524 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sat Dec 12 04:28:15 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `d2da11e8d -> 02123efab`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2524 matched`: `design/specs/2026-12-10-quiet-range/boundary.md` and self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` from `0987b015bf3`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then taking `design/specs/2026-12-10-quiet-range/boundary.md` under Kind 3 and re-checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
