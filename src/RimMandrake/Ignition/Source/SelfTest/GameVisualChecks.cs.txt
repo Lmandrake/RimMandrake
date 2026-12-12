@@ -150,6 +150,9 @@ namespace RimMandrake.Ignition
             if (!cover.HasPaintedSheet("RM_IgnitionAshCover")
                 || !cover.Mesh.tris.Exists(i => cover.Mesh.colors[i].a > 0))
                 throw new Exception("Ash at burial depth must produce finalized cover triangles with visible alpha.");
+            foreach (var (material, mesh) in cover.SubMeshes)
+                if (mesh.Finalized && mesh.tris.Count > 0 && material.renderQueue != RM_AshCoverLook.RenderQueue)
+                    throw new Exception($"The finalized ash cover uses render queue {material.renderQueue}, expected {RM_AshCoverLook.RenderQueue}.");
 
             // grass with a show-through depth of 0.2 hides under 0.3 of ash and shows again when the rain takes it to 0.1
             ashDepth[grass] = 0.3f;

@@ -109,7 +109,17 @@ namespace RimMandrake.Ignition.SelfTest
                 byte[] px = RM_AshCoverLook.Pixels();
                 int n = RM_AshCoverLook.TexSize;
                 double sum = 0, minA = 1, seam = 0, inner = 0;
-                for (int i = 0; i < n * n; i++) { sum += px[i * 4 + 1] / 255.0; minA = Math.Min(minA, px[i * 4 + 3] / 255.0); }
+                int largestChannelDifference = 0;
+                for (int i = 0; i < px.Length; i += 4)
+                {
+                    int r = px[i], g = px[i + 1], b = px[i + 2];
+                    sum += g / 255.0;
+                    minA = Math.Min(minA, px[i + 3] / 255.0);
+                    largestChannelDifference = Math.Max(largestChannelDifference, Math.Max(Math.Abs(r - g), Math.Abs(b - g)));
+                }
+                int warmDifference = (int)Math.Ceiling(255 * RM_AshCoverLook.Warm);
+                TestRunner.AssertTrue(largestChannelDifference <= warmDifference,
+                    $"the powder stays grey with a slight warm tint (maximum channel difference {largestChannelDifference}, want <= {warmDifference})");
                 for (int y = 0; y < n; y++)
                 {
                     seam += Math.Abs(px[(y * n + n - 1) * 4 + 3] - px[(y * n) * 4 + 3]);

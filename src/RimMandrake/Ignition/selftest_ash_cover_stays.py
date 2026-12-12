@@ -21,7 +21,7 @@ Each check names what it guards:
              borders where a neighbouring section's clumps drew under the cover; the cover's render queue lies below
              every transparent layer, and clumps hide wherever the cover draws (they read as soot speckle over
              the grey), with one Things redraw at the change).
-  mesh       the game layer finalizes visible cover at burial depth and uncovers the center of a swept cell.
+  mesh       the game layer finalizes visible cover in the ash render queue and uncovers the center of a swept cell.
   print      the shipped prefix suppresses spawned clumps under any cover and draws the clumps soot keeps on bare
              ground.
   layer      the game draws the cover: a SectionLayer in Source/Game reads the map's ash depth through
@@ -29,22 +29,30 @@ Each check names what it guards:
              in Defs declares; AshShowWorld.CoverChanged marks that flag; the layer's file is compiled; the layer's
              material takes RM_AshCoverLook.RenderQueue; a Harmony prefix on Thing.Print skips Filth_Ash where
              AshClumpsHiddenAt says the cover hides the clumps.
+  game print (--game-print) RimWorld 1.7's Things section calls the actual Harmony-patched print path headlessly.
+             Supply the directory containing Assembly-CSharp.dll and UnityStubs.dll and the path to 1.7's 0Harmony.dll.
+             This check requires the .NET 10 SDK. The default offline checks require no game installation.
 Exit 0 green, 1 red.
 
     python3 src/RimMandrake/Ignition/selftest_ash_cover_stays.py
 """
 from __future__ import annotations
 
+import argparse
 import glob
 import os
 import re
+import shutil
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from selftest_ignition import _run_csharp_harness, check_game_smoke, find_dotnet  # noqa: E402
+from selftest_ignition import (  # noqa: E402
+    _run_csharp_harness, _stage_root, _wsl_to_win, check_game_smoke, find_dotnet, run_step,
+)
 
 CASES = ("ash/cover_whole_at_burial_depth", "ash/cover_stays_after_fall_ends", "ash/cover_redrawn_only_on_change",
          "ash/cover_under_filth_and_hides_clumps")
@@ -73,7 +81,8 @@ def check_kernel() -> None:
     ok, out = _run_csharp_harness(dotnet, "ash")
     check(ok, "kernel: the C# ash suite passes (%s)" % (out.strip().splitlines()[-1] if out.strip() else "no output"))
     check(check_game_smoke(dotnet, "ash_filth"),
-          "mesh and print: a sweep uncovers the cell center and the print prefix hides clumps under the cover")
+          "mesh and print: the finalized cover uses the ash queue, a sweep uncovers the cell center, "
+          "and the print prefix hides clumps under the cover")
 
 
 def check_layer() -> None:
@@ -115,9 +124,58 @@ def check_layer() -> None:
     check(prefix, "layer: a Thing.Print prefix hides Filth_Ash where AshClumpsHiddenAt says the cover hides the clumps")
 
 
+def check_game_print(game_root: Path, harmony: Path) -> None:
+    dotnet = find_dotnet()
+    if dotnet is None:
+        check(False, "game print: the .NET 10 SDK is required")
+        return
+    assemblies = [game_root / (name + ".dll")
+                  for name in ("Assembly-CSharp", "UnityStubs", "Brutal.Core.Logging")] + [harmony]
+    missing = [str(path) for path in assemblies if not path.is_file()]
+    if missing:
+        check(False, "game print: missing " + ", ".join(missing))
+        return
+
+    stage = _stage_root() if dotnet.lower().endswith(".exe") else None
+    if stage is not None:
+        stage.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="ignition-ash-print-", dir=stage) as tmp:
+        folder = Path(tmp)
+        source = Path(HERE) / "Source"
+        shutil.copyfile(source / "SelfTest" / "AshPrintGameCheck.cs.txt", folder / "Program.cs")
+        patches = (source / "Game" / "Patches.cs").read_text(encoding="utf-8")
+        declaration = patches.index("public static class Patch_Thing_Print_AshCoverHidesClumps")
+        line = patches.rindex("\n", 0, declaration)
+        start = patches.rindex("\n", 0, line)
+        end = patches.index("\n    }", declaration) + len("\n    }")
+        (folder / "AshClumpPrint.cs").write_text(
+            "using HarmonyLib; using RimWorld; using Verse; namespace RimMandrake.Ignition {\n"
+            + patches[start:end] + "\n}", encoding="utf-8",
+        )
+        project = folder / "AshPrintGameCheck.csproj"
+        root = ET.Element("Project", Sdk="Microsoft.NET.Sdk")
+        properties = ET.SubElement(root, "PropertyGroup")
+        ET.SubElement(properties, "OutputType").text = "Exe"
+        ET.SubElement(properties, "TargetFramework").text = "net10.0"
+        references = ET.SubElement(root, "ItemGroup")
+        for assembly in assemblies:
+            hint = _wsl_to_win(assembly) if stage is not None else str(assembly.resolve())
+            ET.SubElement(ET.SubElement(references, "Reference", Include=assembly.stem), "HintPath").text = hint
+        ET.ElementTree(root).write(project, encoding="utf-8")
+        project_arg = _wsl_to_win(project) if stage is not None else str(project)
+        ok, _ = run_step("ash_game_print", [dotnet, "run", "--project", project_arg, "-c", "Release"])
+        check(ok, "game print: the Things section hides covered clumps and prints bare clumps")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--game-print", nargs=2, metavar=("GAME_ROOT", "HARMONY_DLL"),
+                        help="also check the print path with the installed RimWorld 1.7 and Harmony assemblies")
+    args = parser.parse_args()
     check_kernel()
     check_layer()
+    if args.game_print:
+        check_game_print(*(Path(path) for path in args.game_print))
     print("%s: %d failing" % ("RED" if FAILS else "GREEN", len(FAILS)))
     return 1 if FAILS else 0
 

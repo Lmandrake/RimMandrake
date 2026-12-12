@@ -1,0 +1,66 @@
+// Headless RimWorld 1.7 check. Run the actual Things section print dispatch with Harmony installed.
+// The graphic records each request to print clump geometry, so no renderer or save is needed.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using RimMandrake.Ignition;
+using RimWorld;
+using Verse;
+
+var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+AccessTools.Field(typeof(Game), "maps").SetValue(game, new List<Map> { map });
+AccessTools.Field(typeof(Current), "gameInt").SetValue(null, game);
+RM_IgnitionMapComponent.Fixture.Map = map;
+
+ThingDefOf.Filth_Ash = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+ThingDefOf.Filth_Ash.drawerType = DrawerType.MapMeshOnly;
+var coveredGraphic = new ClumpGraphic();
+var bareGraphic = new ClumpGraphic();
+var covered = SpawnClump(new IntVec3(1, 0, 1), coveredGraphic);
+var bare = SpawnClump(new IntVec3(2, 0, 1), bareGraphic);
+RM_IgnitionMapComponent.Fixture.Covered = covered.Position;
+
+var layer = (SectionLayer_ThingsGeneral)RuntimeHelpers.GetUninitializedObject(typeof(SectionLayer_ThingsGeneral));
+var print = AccessTools.Method(typeof(SectionLayer_ThingsGeneral), "TakePrintFrom")
+    .CreateDelegate<Action<Thing>>(layer);
+new Harmony("mandrake.rm.ignition.ash-print-test").PatchAll(Assembly.GetExecutingAssembly());
+print(covered);
+print(bare);
+if (coveredGraphic.Prints != 0 || bareGraphic.Prints != 1)
+    throw new Exception($"Ash clump print requests: covered {coveredGraphic.Prints}, bare {bareGraphic.Prints}, expected 0 and 1.");
+Console.WriteLine("The Things section hides covered clumps and prints bare clumps.");
+
+static Filth SpawnClump(IntVec3 cell, ClumpGraphic graphic)
+{
+    var filth = new ProbeFilth(graphic) { def = ThingDefOf.Filth_Ash, Position = cell };
+    // Map index zero is the first map. Skip SpawnSetup, which requires the rest of a live map.
+    AccessTools.Field(typeof(Thing), "mapIndexOrState").SetValue(filth, (sbyte)0);
+    return filth;
+}
+
+sealed class ProbeFilth(ClumpGraphic graphic) : Filth
+{
+    public override Graphic Graphic => graphic;
+}
+
+sealed class ClumpGraphic : Graphic
+{
+    public int Prints;
+    public override void Print(SectionLayer layer, Thing thing, float extraRotation) => Prints++;
+}
+
+namespace RimMandrake.Ignition
+{
+    // The offline ash_filth test covers the actual cover state. Here the two cells isolate print dispatch.
+    public sealed class RM_IgnitionMapComponent
+    {
+        public static readonly RM_IgnitionMapComponent Fixture = new();
+        public Map Map;
+        public IntVec3 Covered;
+        public static RM_IgnitionMapComponent OfFast(Map map) => map == Fixture.Map ? Fixture : null;
+        public bool AshClumpsHiddenAt(IntVec3 cell) => cell == Covered;
+    }
+}
