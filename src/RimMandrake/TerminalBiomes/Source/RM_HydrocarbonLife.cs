@@ -179,47 +179,4 @@ namespace RimMandrake.TerminalBiomes
             }
         }
     }
-
-    // RIMMANDRAKE_PRUNE_JELLY_FROM_OLD_DRUG_POLICIES: saves made before 379b8cb7707 keep RM_RimeNoduleEuphoric inside
-    // each DrugPolicy. Vanilla DrugPolicy.ExposeData prunes only null entries at PostLoadInit and then calls
-    // InitializeIfNeeded(false), which sorts entries by e.drug.GetCompProperties<CompProperties_Drug>().listOrder.
-    // Because RM_RimeNoduleEuphoric lost both <ingestible> and CompProperties_Drug, SortBy throws a
-    // NullReferenceException inside ExposeData, preventing any Harmony Postfix from running and leaving the entry in
-    // place so Pawn_DrugPolicyTracker logs "RM_RimeNoduleEuphoric is not ingestible." on every drug check. Pruning in
-    // a Prefix at PostLoadInit removes it before InitializeIfNeeded runs.
-    [HarmonyPatch(typeof(DrugPolicy), nameof(DrugPolicy.ExposeData))]
-    public static class RM_Patch_HydrocarbonDrugPolicyPrune
-    {
-        private static readonly AccessTools.FieldRef<DrugPolicy, List<DrugPolicyEntry>> EntriesRef =
-            AccessTools.FieldRefAccess<DrugPolicy, List<DrugPolicyEntry>>("entriesInt");
-
-        [HarmonyPrefix]
-        public static void Prefix(DrugPolicy __instance)
-        {
-            if (Scribe.mode != LoadSaveMode.PostLoadInit || __instance == null)
-            {
-                return;
-            }
-            List<DrugPolicyEntry> entries = EntriesRef(__instance);
-            if (entries == null)
-            {
-                return;
-            }
-            for (int i = entries.Count - 1; i >= 0; i--)
-            {
-                ThingDef drug = entries[i]?.drug;
-                if (!RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(
-                        drug != null,
-                        drug != null && drug.HasModExtension<RM_HydrocarbonLife>(),
-                        drug != null && drug.IsDrug,
-                        drug != null && drug.GetCompProperties<CompProperties_Drug>() != null))
-                {
-                    continue;
-                }
-                entries.RemoveAt(i);
-                Log.Message("[RM TerminalBiomes] pruned inedible hydrocarbon item " + drug.defName
-                    + " from saved drug policy '" + __instance.label + "'.");
-            }
-        }
-    }
 }

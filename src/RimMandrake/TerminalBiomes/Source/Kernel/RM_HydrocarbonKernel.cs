@@ -16,14 +16,5 @@ namespace RimMandrake.TerminalBiomes
         }
 
         public static bool MayEat(bool foodIsHydrocarbon, bool eaterIsHydrocarbon) { return !foodIsHydrocarbon || eaterIsHydrocarbon; }
-
-        // A saved DrugPolicy entry must be pruned before DrugPolicy.InitializeIfNeeded sorts entries by
-        // CompProperties_Drug.listOrder: a hydrocarbon def that lost <ingestible> and CompProperties_Drug
-        // (RM_RimeNoduleEuphoric after 379b8cb7707) otherwise NREs inside SortBy and then logs
-        // "<defName> is not ingestible." on every pawn drug check.
-        public static bool ShouldPruneDrugPolicyEntry(bool entryHasDef, bool isHydrocarbon, bool isDrug, bool hasDrugComp)
-        {
-            return entryHasDef && isHydrocarbon && (!isDrug || !hasDrugComp);
-        }
     }
 }

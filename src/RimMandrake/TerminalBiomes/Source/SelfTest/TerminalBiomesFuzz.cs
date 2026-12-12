@@ -683,7 +683,7 @@ namespace RimMandrake.TerminalBiomes.SelfTest
         // ════════════════════════ shell ════════════════════════
         // Owner, 2026-12-05: the Oddu shows ONE open and ONE closed picture by its state ("it closes when the aurora
         // fades"), and "hydrocarbon-based life is inedible to us, it would be like drinking propane".
-        public static long ShellOpens, ShellCloses, HcRefused, HcAllowed, DrugPruned, DrugKept;
+        public static long ShellOpens, ShellCloses, HcRefused, HcAllowed;
 
         private static string RunShell(int seed)
         {
@@ -701,17 +701,6 @@ namespace RimMandrake.TerminalBiomes.SelfTest
                 Check(may == (!food || eater), "MayEat truth table");
                 if (!may) HcRefused++; else HcAllowed++;
             }
-            for (int m = 0; m < 16; m++)
-            {
-                bool hasDef = (m & 1) != 0, hc = (m & 2) != 0, isDrug = (m & 4) != 0, hasComp = (m & 8) != 0;
-                bool prune = RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(hasDef, hc, isDrug, hasComp);
-                Check(prune == (hasDef && hc && (!isDrug || !hasComp)), "ShouldPruneDrugPolicyEntry truth table");
-                if (prune) DrugPruned++; else DrugKept++;
-            }
-            Check(RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(true, true, false, false), "RM_RimeNoduleEuphoric must be pruned");
-            Check(!RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(true, false, true, true), "valid non-hydrocarbon drug must stay");
-            Check(!RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(true, false, false, true), "non-hydrocarbon cut drug stays for MandrakePatches");
-            Check(!RM_HydrocarbonKernel.ShouldPruneDrugPolicyEntry(false, false, false, false), "null drug entry stays for vanilla null-prune");
             // A walk of the drowned aurora (0..1, ramped 0.04 per 30-tick rescan as RM_MapComponent_ChillDrownedAurora
             // does): the shell flips exactly when the intensity crosses zero, and never while alive and lit.
             float cur = 0f, target = 0f; bool last = RM_HydrocarbonKernel.ShellClosed(false, false, true, cur);
@@ -766,13 +755,13 @@ namespace RimMandrake.TerminalBiomes.SelfTest
             if (Cases == 0) { Console.WriteLine("FAIL no cases ran (--fuzz-scale too small?); a fuzz that checked nothing is not a pass"); return false; }
             Console.WriteLine($"reached: wells closed {WellsClosed}, warnings {WellWarnings}, gardener closes {GardenerCloses} / advances {GardenerAdvances}, pending waited for a site {PendingWaited}, waning visuals {WaningVisuals}; sphere mature {SphereMature}, husked {SphereHusked}, seeded {SphereSeeded}, seeds consumed {SphereConsumed}");
             Console.WriteLine($"reached: channel steps {ChanSteps} ({ChanSurgeSteps} in surge), sinks {ChanSinks}, stops {ChanStops}, grabs {ChanGrabs}, harness pawns {ChanHarness}; crust doors {CrustDoors}, rimes {CrustRimes}, patches {CrustPatches}, rewinds {CrustRewinds} ({CrustFloors} at the floor)");
-            Console.WriteLine($"reached: lamp watches {LampWatches}, scrapes {LampScrapes}, answers {LampAnswers}, resets {LampResets}; misc wax fires {WaxFires} / waits {WaxWaits}, veil sheds {VeilSheds} / decks {VeilDecks}, scars due {ScarsDue}; shell opens {ShellOpens} / closes {ShellCloses}, hydrocarbon meals refused {HcRefused} / allowed {HcAllowed}, drug policy pruned {DrugPruned} / kept {DrugKept}");
+            Console.WriteLine($"reached: lamp watches {LampWatches}, scrapes {LampScrapes}, answers {LampAnswers}, resets {LampResets}; misc wax fires {WaxFires} / waits {WaxWaits}, veil sheds {VeilSheds} / decks {VeilDecks}, scars due {ScarsDue}; shell opens {ShellOpens} / closes {ShellCloses}, hydrocarbon meals refused {HcRefused} / allowed {HcAllowed}");
             if (!oneSeed.HasValue && scale >= 1 && only == null)
             {
                 if (WellsClosed == 0 || WellWarnings == 0 || GardenerCloses == 0 || GardenerAdvances == 0 || PendingWaited == 0 || WaningVisuals == 0 || SphereMature == 0 || SphereHusked == 0 || SphereSeeded == 0 || SphereConsumed == 0
                     || ChanSteps == 0 || ChanSurgeSteps == 0 || ChanSinks == 0 || ChanStops == 0 || ChanGrabs == 0 || ChanHarness == 0 || CrustDoors == 0 || CrustRimes == 0 || CrustPatches == 0 || CrustRewinds == 0 || CrustFloors == 0
                     || LampWatches == 0 || LampScrapes == 0 || LampAnswers == 0 || LampResets == 0 || WaxFires == 0 || WaxWaits == 0 || VeilSheds == 0 || VeilDecks == 0 || ScarsDue == 0
-                    || ShellOpens == 0 || ShellCloses == 0 || HcRefused == 0 || HcAllowed == 0 || DrugPruned == 0 || DrugKept == 0)
+                    || ShellOpens == 0 || ShellCloses == 0 || HcRefused == 0 || HcAllowed == 0)
                 { Console.WriteLine("FAIL a fuzz family never reached one of its key transitions (blind)"); ok = false; }
             }
             Console.WriteLine($"terminalbiomes fuzz: {Cases} cases, {Steps} steps, {sw.Elapsed.TotalSeconds:F2}s total -> {(ok ? "OK" : "FAILED")}");
