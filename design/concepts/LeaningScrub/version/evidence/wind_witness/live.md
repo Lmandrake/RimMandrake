@@ -43,7 +43,9 @@ truncated, tampered or unjudged recordings are UNMEASURED. Nonzero PCM is only
 capture integrity, never the audibility verdict. The listener receives the
 original WAVs and metadata, not the builder's verdict. Use judge_beside.run_look's
 evidence_files/evidence_roots interface to copy recordings into its sealed room;
-its stock screenshot-only CLI does not by itself supply sound. A picture-only
+the driver passes pass_evidence returning audio_manifest_sha256 computed by
+check_wind_audio.manifest_sha256(packet), so the native seal binds the exact
+recordings and intervals. Its stock screenshot-only CLI does not by itself supply sound. A picture-only
 look cannot satisfy this listening contract. A provider without audio playback
 cannot supply the required listening verdict; retain the recordings for a
 capable listener/owner-attended sitting rather than claiming a screenshot pass.

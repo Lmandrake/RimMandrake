@@ -1,0 +1,29 @@
+test_audio_identical_quiet_controls_are_valid (__main__.Tests.test_audio_identical_quiet_controls_are_valid) ... ok
+test_audio_missing_or_silent_is_not_pass (__main__.Tests.test_audio_missing_or_silent_is_not_pass) ... ok
+test_audio_rejects_tamper_missing_regime_and_reused_recording (__main__.Tests.test_audio_rejects_tamper_missing_regime_and_reused_recording) ... ok
+test_audio_requires_real_listening_seal (__main__.Tests.test_audio_requires_real_listening_seal) ... ok
+test_audio_valid_pcm_variations (__main__.Tests.test_audio_valid_pcm_variations) ... ok
+test_entries_and_no_packet_cli (__main__.Tests.test_entries_and_no_packet_cli) ... ok
+test_listening_seal_binds_original_audio_manifest (__main__.Tests.test_listening_seal_binds_original_audio_manifest) ... FAIL
+test_vaporator_present_absent_and_wreck_are_characterization (__main__.Tests.test_vaporator_present_absent_and_wreck_are_characterization) ... ok
+test_vaporator_unreadable_or_truncated_is_not_characterized (__main__.Tests.test_vaporator_unreadable_or_truncated_is_not_characterized) ... ok
+test_witness_observer (__main__.Tests.test_witness_observer) ... witness_observer worst=0 rejected valid or missed corrupt streams; limit=0; cases=918
+ok
+
+======================================================================
+FAIL: test_listening_seal_binds_original_audio_manifest (__main__.Tests.test_listening_seal_binds_original_audio_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-cb95ec08-1797067694/src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py", line 131, in test_listening_seal_binds_original_audio_manifest
+    self.assertEqual(A.evaluate(path)['outcome'],'UNMEASURED','picture-only seal accepted as listening evidence')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PASS' != 'UNMEASURED'
+- PASS
++ UNMEASURED
+ : picture-only seal accepted as listening evidence
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.150s
+
+FAILED (failures=1)
+wind_witness worst=1 failed instrument promises; limit=0; cases=10

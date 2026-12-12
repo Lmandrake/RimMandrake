@@ -106,9 +106,9 @@ class Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path,p=packet(Path(tmp))
             good=dict(kind='live_game',scene='sc_wind_audio',look_id='look1',scene_fp='scene1',
-                      scope=['wind_audio','wind_sound'],passed=['wind_audio','wind_sound'])
+                      scope=['wind_audio','wind_sound'],passed=['wind_audio','wind_sound'],audio_manifest_sha256=A.manifest_sha256(p))
             mutations=[{},dict(void=True),dict(kind='art'),dict(scene='other'),dict(look_id='other'),
-                       dict(scene_fp='other'),dict(scope=['wind_audio']),dict(passed=[]),dict(passed=['wind_audio'])]
+                       dict(scene_fp='other'),dict(scope=['wind_audio']),dict(passed=[]),dict(passed=['wind_audio']),dict(audio_manifest_sha256='other')]
             for i,change in enumerate(mutations):
                 with patch.object(J,'read_sealed_verdicts',return_value=[dict(good,**change)]), \
                      patch.object(J,'valid_seal',return_value=True), \
@@ -119,6 +119,16 @@ class Tests(unittest.TestCase):
             for seal,identity in ((False,True),(True,False)):
                 with patch.object(J,'read_sealed_verdicts',return_value=[good]),patch.object(J,'valid_seal',return_value=seal),patch.object(J,'picture_look_valid',return_value=identity):
                     self.assertEqual(A.evaluate(path)['outcome'],'UNMEASURED')
+
+    def test_listening_seal_binds_original_audio_manifest(self):
+        sys.path.insert(0,str(HERE.parent/'rimflow'))
+        import judge_beside as J
+        with tempfile.TemporaryDirectory() as tmp:
+            path,p=packet(Path(tmp))
+            row=dict(kind='live_game',scene='sc_wind_audio',look_id='look1',scene_fp='scene1',
+                     scope=['wind_audio','wind_sound'],passed=['wind_audio','wind_sound'])
+            with patch.object(J,'read_sealed_verdicts',return_value=[row]),patch.object(J,'valid_seal',return_value=True),patch.object(J,'picture_look_valid',return_value=True):
+                self.assertEqual(A.evaluate(path)['outcome'],'UNMEASURED','picture-only seal accepted as listening evidence')
 
     def test_vaporator_present_absent_and_wreck_are_characterization(self):
         for things in ([],[dict(id='Wreck1',def_='unused',**{'def':'RM_WindVaporatorWreck'})],[{'id':'Vaporator1','def':'RM_WindVaporator'}]):

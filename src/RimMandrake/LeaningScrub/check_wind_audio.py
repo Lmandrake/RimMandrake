@@ -18,6 +18,16 @@ def require(ok, why):
     if not ok:raise ValueError(why)
 
 
+def manifest_sha256(packet):
+    """Bind the program's sealed listening record to exact clips and time intervals.
+
+    The pass driver supplies this through run_look(pass_evidence=...) after copying
+    the original WAVs into evidence_files. The seal covers this additional field.
+    """
+    raw=json.dumps(sorted(packet['clips'],key=lambda c:c['arm']),sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
 def sealed(packet):
     path=str(ROOT/'src/RimMandrake/rimflow')
     if path not in sys.path:sys.path.insert(0,path)
@@ -25,6 +35,7 @@ def sealed(packet):
     for r in J.read_sealed_verdicts(str(ROOT),'LeaningScrub'):
         passed={p.get('clause') if isinstance(p,dict) else p for p in r.get('passed',[])}
         if (J.valid_seal(r) and not r.get('void') and r.get('kind')=='live_game' and r.get('scene')=='sc_wind_audio'
+            and r.get('audio_manifest_sha256')==manifest_sha256(packet)
             and r.get('look_id')==packet['look_id'] and r.get('scene_fp')==packet['scene_fp']
             and {'wind_audio','wind_sound'}.issubset(r.get('scope') or [])
             and {'wind_audio','wind_sound'}.issubset(passed)
