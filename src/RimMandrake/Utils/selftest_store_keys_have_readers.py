@@ -16,8 +16,9 @@ a line of it which is not a # comment holds (`./pipe settings x.y`). A setting i
   - every part of its key path in its old file, for a setting a migration step overlays on that file's shape
     (overlay_step: rules["presence"]["afk_min"]); the parts may sit in different files (the dispatcher reads
     sch["account_pick"], account_pick.py reads rule["rank"]);
-  - a prefix of its name that ends at a dot or an underscore (a family read: name.startswith(prefix)) and the word after
-    its last dot (list_dispatch.py reads "ticket_lane.kind_bundles.", kind_bundles.py reads "N_INSTALL").
+  - a prefix of its name that ends at a dot or an underscore, given to a .startswith() call (a family read:
+    name.startswith(prefix)), and the word after its last dot (list_dispatch.py reads
+    "ticket_lane.kind_bundles.", kind_bundles.py reads "N_INSTALL"). A prefix held only as a plain string is no read.
 An alias (control_settings.SETTING_ALIASES) is read when its canonical setting is: a set of the alias writes the
 canonical one. A setting in EXEMPT is unread by a recorded decision.
 fooled_by: the check reads names, not data flow. A setting whose words some file only writes, or holds for another
@@ -60,7 +61,8 @@ def is_production(path):
 
 
 def _names_in_code(text, filename):
-    """-> (string constants, attribute names) of a module's code; docstrings are not code."""
+    """-> (string constants, attribute names, startswith prefixes) of a module's code; docstrings are not code. A
+    startswith prefix is a string given to a .startswith() call: a family read (names.startswith("a.b."))."""
     tree = ast.parse(text, filename=filename)
     docs = set()
     for node in ast.walk(tree):
@@ -68,13 +70,19 @@ def _names_in_code(text, filename):
             first = node.body[0]
             if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
                 docs.add(id(first.value))
-    strings, attrs = set(), set()
+    strings, attrs, starts = set(), set(), set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docs:
             strings.add(node.value)
         elif isinstance(node, ast.Attribute):
             attrs.add(node.attr)
-    return strings, attrs
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "startswith"
+              and node.args):
+            arg = node.args[0]
+            for c in (arg.elts if isinstance(arg, ast.Tuple) else [arg]):
+                if isinstance(c, ast.Constant) and isinstance(c.value, str):
+                    starts.add(c.value)
+    return strings, attrs, starts
 
 
 def short_names(root):
@@ -106,8 +114,8 @@ def _family_prefixes(name):
 
 def unread(root, decls, shorts, exempt=None):
     """-> the names of decls that no production file of root reads, in name order. A setting is read when a file holds
-    its full name or its testing_policy.json short name; when a file holds a prefix of its name that ends at a dot or
-    an underscore (a family read: names.startswith(prefix)) and some file holds the word after its last dot; or when
+    its full name or its testing_policy.json short name; when a file gives a .startswith() call a prefix of its name
+    that ends at a dot or an underscore (a family read) and some file holds the word after its last dot; or when
     every part of its key path in its old file (an overlaid step: rules["presence"]["afk_min"]) is held by some file.
     An alias (control_settings.SETTING_ALIASES) is read when its canonical setting is: a set of the alias writes it."""
     exempt = EXEMPT if exempt is None else exempt
@@ -115,6 +123,7 @@ def unread(root, decls, shorts, exempt=None):
     for d in decls.values():
         words |= {d.name, shorts.get(d.name, d.name), d.name.rsplit(".", 1)[-1]} | set(d.key) | _family_prefixes(d.name)
     seen = set()          # every string and attribute name of the production code that is one of the words
+    started = set()       # every prefix that the production code gives to a .startswith() call
     for path in tracked(root):
         if not is_production(path) or not (path.endswith(".py") or path.endswith(TEXT_SUFFIXES)):
             continue
@@ -127,10 +136,11 @@ def unread(root, decls, shorts, exempt=None):
             continue
         if path.endswith(".py"):
             try:
-                strings, attrs = _names_in_code(text, path)
+                strings, attrs, starts = _names_in_code(text, path)
             except SyntaxError:
                 continue
             seen |= present & (strings | attrs)
+            started |= present & starts
         else:                                           # a shell line or a unit names a setting in full;
             code = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))   # comments are not
             seen |= {w for w in present if "." in w and w in code}
@@ -138,7 +148,7 @@ def unread(root, decls, shorts, exempt=None):
     def read(d):
         if d.name in seen or shorts.get(d.name) in seen or all(part in seen for part in d.key):
             return True
-        return bool(seen & _family_prefixes(d.name)) and d.name.rsplit(".", 1)[-1] in seen
+        return bool(started & _family_prefixes(d.name)) and d.name.rsplit(".", 1)[-1] in seen
 
     left = []
     for name, d in decls.items():
@@ -169,6 +179,7 @@ def planted():
             "src/RimMandrake/rimflow/tp_reader.py": 'import testing_policy as TP\nN = TP.param("pl.short")\n',
             "src/RimMandrake/rimflow/overlay_reader.py": 'r = load()\nn = r["plant_shape"]["leaf"]\n',
             "src/RimMandrake/rimflow/family_reader.py": 'n = [k for k in NAMES if k.startswith("plant.family.")]\n',
+            "src/RimMandrake/rimflow/not_a_family.py": 'GROUP = "loose."\nWORKERS = "workers"\n',
             "src/RimMandrake/rimflow/root_family.py": 'n = [k for k in NAMES if k.startswith("plant.")]\nLIMIT = "limit"\n',
             "src/RimMandrake/rimflow/family_leaf.py": 'LIMIT = "fam_leaf"\n',
             "src/RimMandrake/rimflow/doc_only.py": '"""plant.only_in_docstring"""\n# plant.only_in_comment\n',
@@ -196,13 +207,14 @@ def planted():
             ("plant.only_in_a_fixture", ("plant.only_in_a_fixture",)),
             ("plant.overlaid_half", ("plant_shape", "absent_leaf")),
             ("plant.limit", ("plant.limit",)),
+            ("loose.workers", ("loose.workers",)),
             ("plant.family.fam_leaf", ("plant.family.fam_leaf",)),
             ("plant.family.other_leaf", ("plant.family.other_leaf",)),
             ("plant.exempt", ("plant.exempt",)),
             ("plant.only_in_a_unit_comment", ("plant.only_in_a_unit_comment",)),
         )}
         got = unread(root, decls, short_names(root), exempt={"plant.exempt": "planted"})
-        want = ["plant.family.other_leaf", "plant.only_in_a_fixture", "plant.only_in_a_test", "plant.only_in_comment",
+        want = ["loose.workers", "plant.family.other_leaf", "plant.only_in_a_fixture", "plant.only_in_a_test", "plant.only_in_comment",
                 "plant.only_in_a_unit_comment", "plant.only_in_docstring", "plant.overlaid_half"]
         ok &= check(got == sorted(want), "planted: the unread settings are named, the read ones are not (got %s)" % got)
     return ok
