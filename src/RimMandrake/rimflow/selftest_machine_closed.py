@@ -236,6 +236,9 @@ def t_closing_and_lifting_are_one_line_commands():
         assert rc == 0 and STEVE in out and REASON in out and ENDS in out and HIS in out and "open SteveDesktop" in out, out
         rc, out = run("close", "Archmagi", "--reason", REASON, "--ends-when", ENDS, "--said", HIS)
         assert rc == 1 and "REFUSED" in out, "only SteveDesktop closes: " + out
+        rc, out = run("open", STEVE)
+        assert rc == 1 and "REFUSED" in out and "--said" in out, (rc, out)
+        assert STEVE in MC.closed_texts(), "open without authority must leave SteveDesktop closed"
         rc, out = run("open", STEVE, "--said", "the disks are done")
         assert rc == 0 and "OPENED" in out, (rc, out)
         rc, out = run("open", STEVE, "--said", "again")
@@ -246,6 +249,15 @@ def t_closing_and_lifting_are_one_line_commands():
         db.close()
         assert REASON in acts[0][0] and REASON not in acts[0][1], "the lift keeps the closed row in the act record"
         assert REASON in acts[1][1], "the close wrote its row"
+        # First close on a store with no machine_closed.machines row writes the setting's first row itself
+        first_db = DB.with_name("first_close_without_row.db")
+        C.init(p=first_db, seed_settings=False)
+        fake_root = DB.parent / "first_close_root"
+        (fake_root / "src" / "RimMandrake" / "rimflow").mkdir(parents=True, exist_ok=True)
+        (fake_root / "src" / "RimMandrake" / "rimflow" / "list_dispatch.json").write_text("{}\n", encoding="utf-8")
+        with patch.object(S, "REPO", str(fake_root)):
+            first_row = MC.close(STEVE, reason=REASON, ends_when=ENDS, said=HIS, p=first_db)
+        assert first_row["machine"] == STEVE and STEVE in MC.closed_texts(p=first_db), first_row
     finally:
         _clean()
 
@@ -272,7 +284,7 @@ def t_a_store_that_cannot_be_read_closes_it():
     """An unreadable store closes SteveDesktop with a COULD NOT LOOK wording; a store with no row yet closes nothing."""
     _clean()
     fresh = DB.with_name("fresh_without_row.db")
-    C.init(p=fresh)
+    C.init(p=fresh, seed_settings=False)
     assert MC.closed_texts(p=fresh) == {}, "no row yet is no hold"
     with patch.object(S, "setting", side_effect=S.SettingUnreadable("machine_closed.machines: the store is locked")):
         got = MC.closed_texts()
