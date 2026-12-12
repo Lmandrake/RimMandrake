@@ -10,6 +10,10 @@ import io
 import os
 import sys
 from contextlib import redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -31,6 +35,32 @@ def _gate(answer, override=None):
     return ok, out.getvalue()
 
 
+def _apply_gate(other):
+    before = b"<ModsConfigData><activeMods><li>holder.list</li></activeMods></ModsConfigData>"
+    out = io.StringIO()
+    with TemporaryDirectory() as tmp:
+        config = Path(tmp) / "ModsConfig.xml"
+        config.write_bytes(before)
+        with patch.multiple(
+            MB, CONFIG=str(config), BACKUPS=os.path.join(tmp, "backups"),
+            CONFIG_LOCK=os.path.join(tmp, "lock"), scan=lambda: {MB.ZOOM: {"name": "Zoom"}},
+            bridge_ok=lambda override: True, game_running=lambda: False,
+            resolve_tier=lambda tier, installed: ([MB.ZOOM], [], []),
+            full_mod_count=lambda: 0, game_version=lambda: None, journal=lambda *a, **kw: None,
+        ), patch.multiple(
+            game_lock, current_game=lambda: "a",
+            query=lambda game: dict(other, game=game), mine=lambda game: (1, ""),
+        ), patch.object(sys, "argv", ["modset_builder.py", "--tier", "bridge", "--apply"]), patch.object(
+            sys, "path", sys.path[:],
+        ), patch.dict(sys.modules, {"telemetry_emit": SimpleNamespace(emit_change=lambda *a, **kw: None)}), redirect_stdout(out):
+            rc = MB.main()
+        if config.read_bytes() != before:
+            return "--apply overwrote the holder's ModsConfig.xml"
+        if rc != 1 or other["purpose"] not in out.getvalue():
+            return "--apply did not report the driver refusal (exit %s): %s" % (rc, out.getvalue())
+    return None
+
+
 def main():
     bad = []
     other = {"state": "HELD", "seat": "BENCH", "purpose": "full WM range rehearsal", "alive": True, "mine": False}
@@ -49,7 +79,12 @@ def main():
         elif not want and "full WM range rehearsal" not in said:
             bad.append("%s: the refusal does not name the holder's purpose: %s" % (name, said.strip()[:200]))
         print("%s %s" % ("PASS" if ok is want else "FAIL", name))
-    print("%d of %d green" % (len(cases) - len(bad), len(cases)))
+    failure = _apply_gate(other)
+    if failure:
+        bad.append(failure)
+    print("%s --apply leaves the holder's list intact" % ("FAIL" if failure else "PASS"))
+    total = len(cases) + 1
+    print("%d of %d green" % (total - len(bad), total))
     for b in bad:
         print("FAIL " + b)
     return 1 if bad else 0

@@ -72,6 +72,8 @@ def plants(text=None):
         run, _, row = part.partition(":")
         if not run.startswith("sc_") or not row:
             raise ValueError("%s: %r is not <run>:<settings row>" % (PLANT_ENV, part))
+        if row == "keep_tree" and run != "sc_crown_disc_and_felling":
+            raise ValueError("%s: keep_tree only applies to sc_crown_disc_and_felling" % PLANT_ENV)
         out.setdefault(run, []).append(row)
     return out
 

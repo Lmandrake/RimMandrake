@@ -53,6 +53,8 @@ class Fake(object):
         if tool == "jawa/settlement_remove":
             self.dropped.append(args["tile"])
             self.maps = [m for m in self.maps if m["tile"] != args["tile"]]
+            if all(m["mapId"] != self.current for m in self.maps):
+                self.current = self.maps[0]["mapId"]
             return {"success": True}
         raise AssertionError("unexpected call %s %s" % (tool, args))
 
@@ -71,7 +73,8 @@ def _patched(fake, verdicts=None, seen=None, rows=None):
         assert validation is S and live is True and confine_to is None, (validation, live, confine_to)
         if seen is not None:
             seen.append((run, set(S.KEEP_TILES), S.CROWNS_KEEP_TREE, dict(rows or {})))
-        fake.maps.append({"mapId": 100 + len(fake.maps), "tile": 100 + len(fake.maps)})
+        fake.current = 100 + len(fake.maps)
+        fake.maps.append({"mapId": fake.current, "tile": fake.current})
         v = (verdicts or {}).get(run, "PASS")
         return dict(marked=True, components=[dict(name="c", verdict=v, detail="")], maps_made=True, reloads=0, live_calls=1)
 
@@ -123,6 +126,13 @@ def test_read_never_calls_stage_and_keeps_the_range_tiles():
     staged = json.loads(json.dumps(RS.stage(Fake(), _bay("ds_sun_cover_and_casters"))))
     fake, seen = Fake(), []
     real, stage = _patched(fake, seen=seen), RS.stage
+    read_chain = RS.M.read_chain
+
+    def read_from_range(validation, session, staged, **kwargs):
+        assert fake.current == 1, ("range is not current before", staged["chain"], fake.current)
+        return read_chain(validation, session, staged, **kwargs)
+
+    RS.M.read_chain = read_from_range
     RS.stage = lambda *a: (_ for _ in ()).throw(AssertionError("read called stage"))
     try:
         out = RS.read(fake, staged)
@@ -205,7 +215,7 @@ def test_keep_tree_plant_and_bad_words():
         del os.environ[RS.PLANT_ENV]
     assert [(r, k) for r, _, k, _ in seen] == [("sc_crown_disc_and_felling", True), ("sc_animals_dash", False)], seen
     assert S.CROWNS_KEEP_TREE is False
-    for bad in ("lee_of_solids:x", "sc_lee_of_solids", "sc_x:"):
+    for bad in ("lee_of_solids:x", "sc_lee_of_solids", "sc_x:", "sc_lee_of_solids:keep_tree"):
         try:
             RS.plants(bad)
         except ValueError:
