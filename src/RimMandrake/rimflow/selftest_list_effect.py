@@ -818,6 +818,38 @@ def t_live_wait_keeps_no_unreferenced_evidence():
                     "pending close rc %s retries with no abandoned evidence: %s files, %s bytes" % (rc, len(files), size))
 
 
+def t_a_beat_prunes_closed_and_empty_item_state():
+    L = LE()
+    items = {"CLOSED_%s" % n: SimpleNamespace(state=L.CLOSED[n % len(L.CLOSED)], effect="cmd:false")
+             for n in range(100)}
+    items["ACTIVE"] = SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None)
+    items["EMPTY"] = SimpleNamespace(state="open", effect="cmd:false", history=[], lease=None)
+    keep = {"refused": {"fp": ["cmd:false", 0], "why": "the retained refusal"}}
+    state = {"items": {iid: {"refused": {"why": "closed externally"}} for iid in items}}
+    state["items"].update(ACTIVE=keep, EMPTY={})
+    fx = {"pause": lambda now: None, "blocked": lambda i: None,
+          "run_many": lambda texts, *a, **k: ({t: ("fails", "not ready") for t in texts}, {})}
+    with tempfile.TemporaryDirectory(dir=X["state"]) as directory, \
+            patch.dict(os.environ, RM_LIST_EFFECT_DIR=directory), \
+            patch.object(L, "_world", return_value=SimpleNamespace(items=items)):
+        path = os.path.join(directory, "state.json")
+        L._write(path, state)
+        before = os.path.getsize(path)
+        L.tick(root=X["root"], fx=fx)
+        chk(lambda: L._read(path, {}) == state, "a dry beat preserves all stored state bytes")
+        L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+        stored = L._read(path, {})["items"]
+        after = os.path.getsize(path)
+        chk(lambda: stored == {"ACTIVE": keep} and after < before,
+            "the beat retains active refusal state and prunes closed/empty entries: %s to %s entries, %s to %s bytes"
+            % (len(state["items"]), len(stored), before, after))
+        fx.update(run_many=lambda texts, *a, **k: ({t: ("holds", "ready") for t in texts}, {}),
+                  close=lambda *a: (0, "closed"), live_runs=lambda i: [], bundle_of=lambda i: None)
+        with patch.object(L, "close_handoff", return_value="done"):
+            L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+        chk(lambda: "EMPTY" not in L._read(path, {})["items"], "a successful close leaves no empty per-item record")
+
+
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
     import types
     L = LE()
@@ -1029,6 +1061,7 @@ def main():
                   t_real_run_and_bundle_stores_hold_the_item,
                   t_a_beat_shares_store_reads_until_a_close_changes_them,
                   t_live_wait_keeps_no_unreferenced_evidence,
+                  t_a_beat_prunes_closed_and_empty_item_state,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:

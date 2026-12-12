@@ -910,6 +910,9 @@ def _tick(apply, publish, root, fx, now, d):
         counts[r["decision"]] = counts.get(r["decision"], 0) + 1
     rd = {"schema": 1, "at": now, "at_pac": pac(now), "root": root, "head": head, "apply": apply, "counts": counts,
           "checks": cstats, "items": rows}
+    for iid in list(items_st):
+        if not items_st[iid] or (iid in w.items and w.items[iid].state in CLOSED):
+            del items_st[iid]
     if apply:
         _write(os.path.join(d, "state.json"), st)
         _write(os.path.join(d, "reading.json"), rd)
