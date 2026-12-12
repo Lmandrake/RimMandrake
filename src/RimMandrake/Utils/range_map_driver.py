@@ -77,6 +77,8 @@ class MapSlotsMixin:
         for slot in slots:
             result=self.call('jawa/world_tile_map_generate',tile=slot['tile'],biome=slot['biome'],
                              sizeX=slot['size'][0],sizeZ=slot['size'][1],_rimBridgeTimeoutMs=600000)
+            if result.get('wasAlreadyGenerated') is not False:
+                raise R.RangeFault('range slot requires a fresh map; existing or unread generation refused: '+slot['name'])
             if type(result.get('mapId')) is not int:raise R.RangeFault('generated map identity unread: '+slot['name'])
             record={k:slot[k] for k in ('name','tile','size','biome')};record['mapId']=result['mapId']
             self._select(record);self.slot_maps[slot['name']]=record;self._active_map=slot['name']
@@ -179,6 +181,8 @@ class MapSlotsMixin:
                 out=original(tool,**args)
                 if out.get('success') is True:
                     if tool=='jawa/world_tile_map_generate':
+                        if out.get('wasAlreadyGenerated') is not False:
+                            raise R.RangeFault('auxiliary range map must be fresh; existing or unread generation refused')
                         if type(out.get('mapId')) is not int:raise R.RangeFault('staged auxiliary map identity unread')
                         self._pending_maps.add(out['mapId'])
                     else:self._pending_maps.discard((out.get('removedMap') or {}).get('mapId'))

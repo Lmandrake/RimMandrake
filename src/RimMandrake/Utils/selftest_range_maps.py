@@ -323,6 +323,38 @@ class LiveMapProtocol(unittest.TestCase):
                     driver.quiet(scene);driver.read(scene,out['staged'][scene['name']])
                     self.assertIsNone(getattr(session,'range_restore_scene',None),'internal reload callback leaked outside read')
 
+    def test_preexisting_or_unread_maps_never_become_owned_range_slots(self):
+        import stage_map,range_maps as M
+        for value in (True,None):
+            session,spec,driver=self.driver();original=session._call
+            def call(tool,**args):
+                out=original(tool,**args)
+                if tool=='jawa/world_tile_map_generate':
+                    if value is None:out.pop('wasAlreadyGenerated')
+                    else:out['wasAlreadyGenerated']=value
+                return out
+            session._call=call
+            with patch.dict(os.environ,ENV),patch.object(stage_map,'empty_map') as empty:
+                with self.assertRaisesRegex(R.RangeFault,'fresh|already|existing'):
+                    driver.build(M.layout(spec))
+                empty.assert_not_called()
+            self.assertEqual(driver.slot_maps,{})
+            self.assertFalse(any(c[0]=='jawa/set_current_map' for c in session.calls))
+        # Auxiliary generation is intercepted before adapter code can select or mutate an existing map.
+        for value in (True,None):
+            session,spec,driver=self.driver();original=session._call
+            def call(tool,**args):
+                out=original(tool,**args)
+                if tool=='jawa/world_tile_map_generate':
+                    if value is None:out.pop('wasAlreadyGenerated')
+                    else:out['wasAlreadyGenerated']=value
+                return out
+            session._call=call
+            with driver._map_calls(staging=True):
+                with self.assertRaisesRegex(R.RangeFault,'fresh|already|existing'):
+                    session._look('jawa/world_tile_map_generate',tile=789,biome='RM_LeaningScrub',sizeX=100,sizeZ=100)
+            self.assertFalse(driver._pending_maps)
+
     def test_generation_save_null_and_reads_use_original_slots(self):
         import stage_map
         session,spec,driver=self.driver()
@@ -383,6 +415,7 @@ def t_explicit_slots_preserve_single_map():
 def t_map_inputs_change_fingerprint():MapContracts().test_map_inputs_change_fingerprint()
 def t_saved_map_identity_precedes_read():
     MapContracts().test_saved_map_identity_precedes_read()
+    LiveMapProtocol().test_preexisting_or_unread_maps_never_become_owned_range_slots()
     LiveMapProtocol().test_adapter_reload_keeps_original_scene_and_all_map_controls()
     LiveMapProtocol().test_generation_save_null_and_reads_use_original_slots()
     LiveMapProtocol().test_auxiliary_originals_are_saved_and_read_cannot_generate()

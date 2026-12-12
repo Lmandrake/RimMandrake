@@ -103,3 +103,5 @@ plus all24fault plants pass. Actual1.7 companion compilation with the Windows
 `f5d7edf3f29a5ffd`. This is build/protocol evidence; no live behavior is claimed.
 
 Before the internal-reload repair: vary the active scene across both original slots and every weather/temperature/time disturbance. A reader branch loading its own original save must return to that scene map, rebind original IDs, and restore all-map quiet scope and the exact active exception before any clock advance. The same policy applies to colony/home ports and RangeBridge reloads. A default one-map adapter keeps its previous reload path. This extends saved_map_identity_precedes_read and inactive_maps_keep_needs; no new promise is added.
+
+Before the fresh-map ownership repair: vary generation receipts across explicit fresh=false, pre-existing=true and absent freshness facts, for both primary slots and adapter-created auxiliary maps. Only wasAlreadyGenerated=false establishes a new range-owned map. A pre-existing or unread receipt refuses before selection, emptying, fixture writes or an ownership record. This extends saved_map_identity_precedes_read; no new promise is added.
