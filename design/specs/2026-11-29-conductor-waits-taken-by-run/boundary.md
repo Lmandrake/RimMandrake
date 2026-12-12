@@ -55,7 +55,8 @@ The live outcome check (`take_check.py`) reads the real ledger and the lane's re
   whose reason names the Conductor, with no `WINDOW ACT:` note since the wait was set, launches one Work run of kind
   `take` (opus). The run starts with or without an outcome check, on an old item that would read `reshape`, and on an
   item with an open Conductor route. An open block, an open predecessor, a hold, an `off` and every gate still stop it.
-  A lane run launched since the date spends the offer.
+  A lane run launched since the date spends the offer, also one that an alarm clear moved under the item's `cleared`
+  record: a done alarm item keeps its old passed wait, and a ring reopens it.
 - **a-window-act-note-keeps-the-wait-for-the-window.** A `WINDOW ACT:` note written at or after the wait was set stops
   the take run. In the owed view's `YOURS BY A WAIT` block, that wait's line ends `[WINDOW ACT]`, and the block's head
   counts the window acts: they are the one card for the window. Every other line ends `[a run takes it]`.

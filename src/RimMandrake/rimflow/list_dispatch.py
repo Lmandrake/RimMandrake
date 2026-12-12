@@ -1187,14 +1187,17 @@ def void_by_system(att, run, now, *, copy=False):
     return out
 
 
-def conductor_take(it, done, claimed, now):
+def conductor_take(it, done, claimed, now, s=None):
     """-> (take, date): a passed wait whose reason names the Conductor gets one take run, unless a WINDOW ACT: note keeps
     it for the window or a lane run launched since the date was that take (boundary
-    2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run)."""
+    2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run). A run that an
+    alarm clear moved under `cleared` (s) counts too: a done alarm item keeps its old passed wait, and each ring that
+    reopens it launched one more take run of that wait (OPS_SEAT_CLONE_DIRT_RESTORE_VTLF: 12-02, 12-10, 12-12)."""
     cwu = SC.passed_wait(it, now)       # the date of a passed wait: the shared check owns the reading
+    moved = spent([a for c in (s or {}).get("cleared") or [] if isinstance(c, dict) for a in c.get("attempts") or []])
     take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None
             and not claimed and (it.get("route") or {}).get("who") != "judge"
-            and not any((a.get("at") or 0) >= cwu for a in done))
+            and not any((a.get("at") or 0) >= cwu for a in list(done) + moved))
     return take, cwu
 
 
@@ -1480,7 +1483,7 @@ def ready_bundles(cfg, st, facts, now, *, takes=None, codex_held=None):
         kind = it.get("kind_bundle")
         kind_intake = bool(kind and not it.get("effect"))
         shape = judge = offer = False
-        take, _cwu = conductor_take(it, done, claimed, now)
+        take, _cwu = conductor_take(it, done, claimed, now, s)
         take = take or dline
         lword, _lwhy = lane_offer(it, done, claimed)
         if lword == "offer":
@@ -2277,7 +2280,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         # a passed wait whose reason names the Conductor: one take run under the Evidence-for-Ask rule, unless a WINDOW
         # ACT: note keeps it for the window or a lane run launched since the date (boundary
         # 2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run)
-        take, cwu = conductor_take(it, done, claimed, now)
+        take, cwu = conductor_take(it, done, claimed, now, s)
         take = take or dline     # like a take run, an open direct line launches with no check, past every gate below
         lc = it.get("lane_cause")       # a lane-cause ticket the steward holds blocked (lane_ticket.py): it has no check
         word, lwhy = lane_offer(it, done, claimed)

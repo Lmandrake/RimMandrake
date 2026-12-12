@@ -403,6 +403,15 @@ def t_a_passed_wait_that_names_the_conductor_gets_one_take_run():
     since = att({"unit": "u1", "at": NOW - 60, "failed": None, "next": None, "kind": "take"})
     rows, l, _ = run({"A": it(**cw)}, st=since, runs={"A": {"live": [], "ended": ["u1"]}})
     chk(lambda: not l and rows["A"].get("kind") != "take", "a lane run since the date spends the offer (%s)" % rows["A"])
+    # OPS_SEAT_CLONE_DIRT_RESTORE_VTLF, 2026-12-12: an alarm item's clear moves its attempts under `cleared`; the next
+    # ring reopens the item with the same passed wait, and the take run of that wait must stay spent (3 take runs on one
+    # 2026-12-02 wait: 12-02, 12-10, 12-12)
+    moved = {"items": {"A": {"attempts": [], "cleared": [{"at": NOW - 30, "why": "alarm read clear", "auto": True,
+                                                            "attempts": [{"unit": "u1", "at": NOW - 60, "failed": None,
+                                                                          "kind": "take"}]}]}}}
+    rows, l, _ = run({"A": it(**cw)}, st=moved, runs={"A": {"live": [], "ended": ["u1"]}})
+    chk(lambda: not l and rows["A"].get("kind") != "take",
+        "a take run that an alarm clear moved under `cleared` still spends the offer (%s)" % rows["A"])
     old = att({"unit": "u0", "at": NOW - 95000, "failed": None, "next": None},
               {"unit": "u1", "at": NOW - 90000, "failed": None, "next": None})
     rows, l, _ = run({"A": it(**cw)}, st=old, runs={"A": {"live": [], "ended": ["u0", "u1"]}})
