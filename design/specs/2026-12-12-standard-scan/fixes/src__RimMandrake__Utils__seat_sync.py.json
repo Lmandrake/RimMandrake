@@ -1,0 +1,10 @@
+{
+  "findings": {
+    "plan-untracked-diverges-from-untracked-added": {
+      "verdict": "fixed",
+      "sha": "96d8e070537d4a97588a600c58c588a25d04efb1",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::plan_untracked_shared_decision",
+      "evidence": "RED: ignored collision raised UntrackedConflict, symlink child was accepted. GREEN: both scenarios plus full selftest."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Selftest for seat_sync.py: throwaway bare origin + seat clone + peer clone, every refusal and every sync path."""
 import os
+import contextlib
 import shlex
 import time
 import subprocess
@@ -186,6 +187,40 @@ def plan_untracked_shared_decision(td):
         check(False, "plan refuses an unhashable directory child")
 
 
+@contextlib.contextmanager
+def capped_git_argv():
+    """Inject E2BIG at the process boundary used by both direct helpers and Git.run."""
+    real_run, real_popen = S.subprocess.run, S.subprocess.Popen
+
+    def cap(cmd, *a, **kw):
+        if isinstance(cmd, list) and len(cmd) > 1000:
+            raise OSError(7, "Argument list too long")
+        return real_run(cmd, *a, **kw)
+
+    def cap_popen(cmd, *a, **kw):
+        if isinstance(cmd, list) and len(cmd) > 1000:
+            raise OSError(7, "Argument list too long")
+        return real_popen(cmd, *a, **kw)
+
+    S.subprocess.run, S.subprocess.Popen = cap, cap_popen
+    try:
+        yield
+    finally:
+        S.subprocess.run, S.subprocess.Popen = real_run, real_popen
+
+
+def argv_cap_detects_unchunked(td):
+    repo = scan_repo(td, "scan-argv")
+    with capped_git_argv():
+        try:
+            # The realistic planted fault: omit the 500-path slices on a per-path Git.run call.
+            S.Git(repo).lines("ls-files", "-z", "--", *[f"p{i}" for i in range(1200)])
+        except OSError as e:
+            check(e.errno == 7, "argv cap catches an unchunked Git.run call")
+        else:
+            check(False, "argv cap catches an unchunked Git.run call")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -351,18 +386,11 @@ def main() -> int:
         many = {f"M/f{i:04d}.txt": f"{i}\n" for i in range(1200)}
         peer_push(peer, many, "many")
 
-        def argv_cap(cmd, *a, **kw):
-            if isinstance(cmd, list) and len(cmd) > 1000:
-                raise OSError(7, "Argument list too long")
-            return real_run(cmd, *a, **kw)
-        S.subprocess.run = argv_cap
-        try:
+        with capped_git_argv():
             try:
                 rc, out = run(seat)
             except OSError as e:
                 rc, out = -1, f"crashed: {e}"
-        finally:
-            S.subprocess.run = real_run
         check(rc == 0 and "SYNCED" in out and Path(seat, "M/f1199.txt").is_file(),
               f"a landing of 1200 added files syncs with per-call argv capped ({out.strip()[-80:]})")
 
@@ -481,6 +509,7 @@ def main() -> int:
         landed_twin_scenario(td)
         protected_reset_rehashes_no_file_scenario(td)
         plan_untracked_shared_decision(td)
+        argv_cap_detects_unchunked(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 
