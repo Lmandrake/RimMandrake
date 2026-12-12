@@ -509,11 +509,13 @@ namespace RimMandrake.Ignition
             public bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown)
             { hideDepth = 0; tree = false; growth = 0; sown = false; return false; }
             public void HideChanged(int i) { }
+            public void CoverChanged(int i) { }
         }
         private static ThingDef ashMoundDef;
         private static bool ashMoundDefLooked;
         public void BuryForTest(IntVec3 cell) => BuryAt(cell);
         private void ClearGoneAshMounds() { }   // Game/AshMound.cs: the mound goes with its opened cache
+        private void FlushAshCover() { }        // Game/AshCover.cs: the cover redraw marks sections only
         public float AshDepthAt(IntVec3 cell) => ashDepth[Idx(cell)];
     }
 }

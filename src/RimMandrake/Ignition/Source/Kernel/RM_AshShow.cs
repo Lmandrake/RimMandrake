@@ -1,5 +1,5 @@
 // The drawn ash's book (Verse-free; SelfTest/AshShowTests.cs runs it). The game side (Game/HeatAshSky.cs) shows the ash
-// depth as vanilla ash filth, as path cost and as plants hidden under it. Before this book it asked the world about EVERY
+// depth as a grey cover (Game/AshCover.cs), as vanilla ash filth, as path cost and as plants hidden under it. Before this book it asked the world about EVERY
 // ash cell on every air step: on a burnt 250x250 Pyrelands map (59,000 ash cells) that was 150-175 ms in one tick under a
 // clear sky and 284-440 ms under black rain, and the game fell to 8-28 ticks/s (testq J20261212T054643Z-e73d87 and
 // J20261212T065258Z-926472, RIMMANDRAKE_TRACE_PYRE_BLACKRAIN_ASH_PATCH_STALLS_THE_CLOCK). The book keeps what it last drew
@@ -28,6 +28,8 @@ namespace RimMandrake.Ignition
         /// <summary>The plant on cell i; false when there is none.</summary>
         bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown);
         void HideChanged(int i);
+        /// <summary>The ash cover's step on cell i changed (RM_AshKernel.CoverLevel): redraw the cover there.</summary>
+        void CoverChanged(int i);
     }
 
     public sealed class RM_AshShow
@@ -44,6 +46,7 @@ namespace RimMandrake.Ignition
         private readonly int n;
         private readonly double visible;
         private readonly byte[] drawn;
+        private readonly byte[] cover;
         private readonly byte[] plant;
         private readonly byte[] plantBits;
         private readonly float[] plantHide;
@@ -56,6 +59,7 @@ namespace RimMandrake.Ignition
             n = cells;
             visible = visibleDepth;
             drawn = new byte[cells];
+            cover = new byte[cells];
             plant = new byte[cells];
             plantBits = new byte[cells];
             plantHide = new float[cells];
@@ -64,6 +68,9 @@ namespace RimMandrake.Ignition
         /// <summary>The clumps the book last drew on cell i (0: none).</summary>
         public int Drawn(int i) => drawn[i];
 
+        /// <summary>The cover step the book last drew on cell i (0: none; RM_AshKernel.CoverLevel).</summary>
+        public int Cover(int i) => cover[i];
+
         /// <summary>After a load: the ash drawn is the ash the depth draws; every plant is unread, so the first visit of each
         /// ash cell reads its plant and sets its filth to the depth.</summary>
         public void Load(float[] depth)
@@ -71,6 +78,7 @@ namespace RimMandrake.Ignition
             for (int i = 0; i < n; i++)
             {
                 drawn[i] = (byte)RM_AshKernel.FilthThickness(depth[i], visible);
+                cover[i] = (byte)RM_AshKernel.CoverLevel(depth[i], visible);   // a load draws every section from the depth
                 plant[i] = drawn[i] > 0 ? PlantUnreadAfterLoad : PlantUnread;
             }
         }
@@ -89,7 +97,7 @@ namespace RimMandrake.Ignition
         public void Visit(int i, int round, bool full, float[] depth, int[] pathCost, bool[] hides, IAshShowWorld w)
         {
             float d = depth[i];
-            if (!full && d <= 0f && drawn[i] == 0 && pathCost[i] == 0 && !hides[i]) return;   // bare ground
+            if (!full && d <= 0f && drawn[i] == 0 && cover[i] == 0 && pathCost[i] == 0 && !hides[i]) return;   // bare ground
             Visits++;
             bool loaded = plant[i] == PlantUnreadAfterLoad;
             if (loaded) plant[i] = PlantUnread;
@@ -98,6 +106,14 @@ namespace RimMandrake.Ignition
             int had = drawn[i];
             int want = RM_AshKernel.FilthThickness(d, visible);
             if (want != had || (refresh && want > 0)) DrawFilth(i, had, want, loaded, w);
+
+            // the grey cover follows the depth alone, never the clumps: a pawn cleaning the clumps leaves it as it is
+            int level = RM_AshKernel.CoverLevel(d, visible);
+            if (level != cover[i])
+            {
+                cover[i] = (byte)level;
+                w.CoverChanged(i);
+            }
 
             int cost = w.PathCost(d);
             if (cost != pathCost[i])

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The fallen ash's grey cover redraws on this flag (Source/Game/AshCover.cs, SectionLayer_RMAshCover): Ignition marks
+       it only where the cover's step changed (HeatAshSky.FlushAshCover), so no vanilla layer rebuilds for it. -->
+  <MapMeshFlagDef>
+    <defName>RM_AshCover</defName>
+  </MapMeshFlagDef>
+</Defs>

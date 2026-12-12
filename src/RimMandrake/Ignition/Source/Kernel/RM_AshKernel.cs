@@ -254,6 +254,31 @@ namespace RimMandrake.Ignition
             return Math.Min(FilthThicknessMost, 1 + (int)Math.Floor((depth - visibleDepth) / quarter + 1e-9));
         }
 
+        /// <summary>The opacity of the grey ash cover at its thinnest visible depth: a dusting greys the ground faintly.</summary>
+        public const double CoverDustingOpacity = 0.25;
+        /// <summary>Steps of cover opacity the drawn layer keeps (RM_AshShow redraws a cell only when its step changes).
+        /// Danger it guards: a redraw on every small rise of the depth would rebuild every map section on every tick of
+        /// a map-wide fall; 12 steps keep each step under a tenth of the full cover, below what a player tells apart.</summary>
+        public const int CoverLevels = 12;
+
+        /// <summary>How opaque the drawn ash cover is on a cell (his words at the 0.2.0 walk, 2026-12-12: "WAY more ash
+        /// needs to stack up on the map and cover things"): none under the visible depth, CoverDustingOpacity at it, rising
+        /// with the square root of the depth (thin ash greys the ground soon), whole cover at burial depth and deeper. The
+        /// cover follows the depth alone: it stays as long as the ash does (a sweep or the rain lowers it).</summary>
+        public static double CoverOpacity(double depth, double visibleDepth)
+        {
+            if (!(depth >= visibleDepth)) return 0.0;
+            double u = Math.Sqrt(Math.Min(1.0, depth / BuryDepth));
+            return Math.Max(CoverDustingOpacity, Math.Min(1.0, u));
+        }
+
+        /// <summary>The cover's drawn step on a cell: 0 (none) .. CoverLevels (whole).</summary>
+        public static int CoverLevel(double depth, double visibleDepth)
+        {
+            double a = CoverOpacity(depth, visibleDepth);
+            return a <= 0.0 ? 0 : Math.Max(1, (int)Math.Round(a * CoverLevels));
+        }
+
         /// <summary>A plant under this much growth is very small (a seedling: less than a quarter grown, as a player reads it).</summary>
         public const double VerySmallGrowth = 0.25;
 

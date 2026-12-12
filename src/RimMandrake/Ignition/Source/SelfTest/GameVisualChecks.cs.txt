@@ -125,6 +125,12 @@ namespace RimMandrake.Ignition
                 throw new Exception("Ash at burial depth must draw the thickest mound.");
             if (ashPathCost[index] != 4 || map.pathing.Recalculated.Count != 1)
                 throw new Exception($"Ash of burial depth must cost what thin snow costs (4), recalculated once; got {ashPathCost[index]}, {map.pathing.Recalculated.Count} recalculations.");
+            // the grey cover (Game/AshCover.cs): a deepening cell is queued, and the air step marks its section once
+            if (!ashCoverDirty.Contains(index) || map.mapDrawer.CoverDirty.Count != 0)
+                throw new Exception("Ash that deepens must queue its cover's redraw for the air step, not mark it at once.");
+            FlushAshCover();
+            if (!map.mapDrawer.CoverDirty.Contains((1, 1)) || ashCoverDirty.Count != 0)
+                throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
 
             // grass with a show-through depth of 0.2 hides under 0.3 of ash and shows again when the rain takes it to 0.1
             ashDepth[grass] = 0.3f;
@@ -162,6 +168,8 @@ namespace RimMandrake.Ignition
                 || CellOf(grass).GetFirstThing(map, ThingDefOf.Filth_Ash) is not Filth)
                 throw new Exception("The swept cell must start with ash filth, a path cost and a hidden plant.");
             map.mapDrawer.Dirty.Clear();
+            FlushAshCover();
+            map.mapDrawer.CoverDirty.Clear();
             int beforeSweep = map.pathing.Recalculated.Count;
             ashDepth[grass] = 0f;
             OnAshCleared(CellOf(grass));
@@ -169,6 +177,8 @@ namespace RimMandrake.Ignition
                 || ashPathCost[grass] != 0 || map.pathing.Recalculated.Count != beforeSweep + 1
                 || ashHidesPlant[grass] || !map.mapDrawer.Dirty.Contains((3, 2)))
                 throw new Exception("Sweeping must remove ash filth, restore travel and show the plant before the next tick.");
+            if (!map.mapDrawer.CoverDirty.Contains((3, 2)))
+                throw new Exception("Sweeping must redraw the cell's grey cover at once (bare ground), not at the next air step.");
         }
     }
 }

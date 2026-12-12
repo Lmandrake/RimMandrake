@@ -25,7 +25,8 @@ namespace RimMandrake.Ignition.SelfTest
             public int[] Filth;
             public bool[] SootOn, HasPlant, Tree, Sown;
             public double[] HideDepth, Growth;
-            public long Reads, Changes, TickCalls;
+            public long Reads, Changes, TickCalls, CoverCalls;
+            public int[] CoverRedraws;
 
             public int FilthAt(int i) { Reads++; TickCalls++; return Filth[i]; }
             public bool MakeFilth(int i) { Changes++; TickCalls++; if (Filth[i] > 0) return false; Filth[i] = 1; return true; }
@@ -41,6 +42,8 @@ namespace RimMandrake.Ignition.SelfTest
                 return HasPlant[i];
             }
             public void HideChanged(int i) { Changes++; TickCalls++; }
+            // the game only queues the cell for the next air step's mesh mark (HeatAshSky.FlushAshCover): not a world read
+            public void CoverChanged(int i) { CoverCalls++; if (CoverRedraws != null) CoverRedraws[i]++; }
         }
 
         /// <summary>The rule ShowAsh kept before the book (one full pass over every cell each air step), on plain arrays.</summary>
@@ -68,8 +71,146 @@ namespace RimMandrake.Ignition.SelfTest
             }
         }
 
+        private static World NewWorld(int n) => new World
+        {
+            Filth = new int[n], SootOn = new bool[n], HasPlant = new bool[n], Tree = new bool[n], Sown = new bool[n],
+            HideDepth = new double[n], Growth = new double[n], CoverRedraws = new int[n],
+        };
+
+        /// <summary>One air step of the book: every tick of it, so each cell is visited once.</summary>
+        private static void AirStep(RM_AshShow book, ref int tick, float[] depth, int[] cost, bool[] hides, World w)
+        {
+            for (int k = 0; k < Air; k++, tick++) book.Tick(tick, Air, depth, cost, hides, w);
+        }
+
         public static void Run(TestRunner t)
         {
+            // His look at the 0.2.0 walk (ArchBig, 2026-12-12): "the ash on the ground is so sparse ... The ash FALL still
+            // adds ash that is then rapidly also removed ... WAY more ash needs to stack up on the map and cover things".
+            // The depth stayed; only five clumps a cell were drawn. The cover draws the depth itself.
+            t.RunCase("ash/cover_whole_at_burial_depth", () =>
+            {
+                TestRunner.AssertTrue(RM_AshKernel.CoverOpacity(Visible * 0.99, Visible) == 0.0, "no cover under the visible depth");
+                double dust = RM_AshKernel.CoverOpacity(Visible, Visible);
+                TestRunner.AssertTrue(dust >= 0.2 && dust <= 0.35, $"a dusting greys the ground faintly (opacity {dust:F2}, want 0.20..0.35)");
+                double bury = RM_AshKernel.CoverOpacity(RM_AshKernel.BuryDepth, Visible);
+                TestRunner.AssertTrue(bury >= 0.99, $"burial-depth ash is whole cover (opacity {bury:F2})");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevels, RM_AshKernel.CoverLevel(2.0, Visible), "deep ash draws the last cover step");
+                double half = RM_AshKernel.CoverOpacity(RM_AshKernel.BuryDepth / 3, Visible);
+                TestRunner.AssertTrue(half >= 0.5, $"a third of burial depth already reads as heavy cover (opacity {half:F2}, want >= 0.5)");
+                double last = 0;
+                for (double d = 0; d <= 1.0; d += 0.005)
+                {
+                    double a = RM_AshKernel.CoverOpacity(d, Visible);
+                    TestRunner.AssertTrue(a >= last - 1e-12, $"cover never thins as the ash deepens (depth {d:F3})");
+                    last = a;
+                }
+                // the texture: the ash grey, opaque enough to be cover, and it tiles (its wrap seam is no harder than its rows)
+                byte[] px = RM_AshCoverLook.Pixels();
+                int n = RM_AshCoverLook.TexSize;
+                double sum = 0, minA = 1, seam = 0, inner = 0;
+                for (int i = 0; i < n * n; i++) { sum += px[i * 4 + 1] / 255.0; minA = Math.Min(minA, px[i * 4 + 3] / 255.0); }
+                for (int y = 0; y < n; y++)
+                {
+                    seam += Math.Abs(px[(y * n + n - 1) * 4 + 3] - px[(y * n) * 4 + 3]);
+                    inner += Math.Abs(px[(y * n + n / 2) * 4 + 3] - px[(y * n + n / 2 - 1) * 4 + 3]);
+                }
+                double mean = sum / (n * n);
+                TestRunner.AssertTrue(Math.Abs(mean - RM_AshCoverLook.Grey) < 0.05, $"the cover texture's mean grey {mean:F2} is the ash grey {RM_AshCoverLook.Grey:F2}");
+                TestRunner.AssertTrue(minA >= 0.75, $"the cover texture is cover everywhere (least alpha {minA:F2})");
+                TestRunner.AssertTrue(seam <= 3 * inner + n, $"the cover texture tiles: its wrap seam differs by {seam} against {inner} inside");
+                double lone = RM_AshCoverLook.CornerOpacity(1, 0, 0, 0);
+                TestRunner.AssertTrue(lone > 0.5 && lone < 1.0, $"a lone covered cell's corner fades into the bare ground ({lone:F2})");
+                TestRunner.AssertNear(1.0, RM_AshCoverLook.CornerOpacity(1, 1, 1, 1), 1e-12, "whole cover meets whole cover");
+            });
+
+            t.RunCase("ash/cover_stays_after_fall_ends", () =>
+            {
+                const int side = 40;
+                int n = side * side;
+                var depth = new float[n];
+                var cost = new int[n];
+                var hides = new bool[n];
+                var w = NewWorld(n);
+                var kernel = new RM_AshKernel(side, side);
+                var book = new RM_AshShow(n, Visible);
+                var east = new WindSample(1.0, 90.0);
+                int tick = 0;
+                // the Ash station's point fall: 100 air steps (sc_ash: +0..+6000), then the airborne ash lands
+                for (int s = 0; s < 130; s++)
+                {
+                    if (s < 100) kernel.Emit(12, 20, 0.1);
+                    kernel.Step(depth, (x, y) => true, (x, y) => east, true, 0.0);
+                    AirStep(book, ref tick, depth, cost, hides, w);
+                }
+                TestRunner.AssertTrue(kernel.AirborneMass < 1e-3, $"the fall has landed ({kernel.AirborneMass:F4} aloft)");
+                var after = new int[n];
+                int covered = 0, heavy = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    after[i] = book.Cover(i);
+                    if (after[i] > 0) covered++;
+                    if (after[i] >= RM_AshKernel.CoverLevels / 2) heavy++;
+                    TestRunner.AssertEqual(RM_AshKernel.CoverLevel(depth[i], Visible), after[i], $"cell {i}: the drawn cover is the depth's");
+                }
+                TestRunner.AssertTrue(heavy >= 5, $"the fall leaves heavy cover around its column ({heavy} cells at half cover or more)");
+                // no rain, no sweep, no fall: about 33 game hours (2000 air steps)
+                var redraws = (int[])w.CoverRedraws.Clone();
+                for (int s = 0; s < 2000; s++)
+                {
+                    kernel.Step(depth, (x, y) => true, (x, y) => east, true, 0.0);
+                    AirStep(book, ref tick, depth, cost, hides, w);
+                    if (s == 7)
+                        for (int i = 0; i < n; i++) w.Filth[i] = 0;   // a pawn cleans every clump: the cover is the depth's, it stays
+                }
+                for (int i = 0; i < n; i++)
+                {
+                    TestRunner.AssertEqual(after[i], book.Cover(i), $"cell {i}: the cover stays after the fall ends");
+                    TestRunner.AssertEqual(redraws[i], w.CoverRedraws[i], $"cell {i}: an unchanged cover is never redrawn");
+                }
+                Console.WriteLine($"  ash cover: {covered} cells covered after the point fall, {heavy} at half cover or more; all kept 2000 air steps with no rain or sweep");
+                // a sweep clears its cell at once (the game's OnAshCleared visits the cell in full)
+                int deepest = 0;
+                for (int i = 0; i < n; i++) if (depth[i] > depth[deepest]) deepest = i;
+                kernel.Sweep(depth, deepest % side, deepest / side);
+                book.Visit(deepest, tick / Air, true, depth, cost, hides, w);
+                TestRunner.AssertEqual(0, book.Cover(deepest), "a swept cell has no cover");
+                // the rain washes the cover down
+                for (int s = 0; s < 200; s++)
+                {
+                    kernel.Step(depth, (x, y) => true, (x, y) => east, true, 1.0);
+                    AirStep(book, ref tick, depth, cost, hides, w);
+                }
+                int left = 0;
+                for (int i = 0; i < n; i++) if (book.Cover(i) > 0 && depth[i] < Visible) left++;
+                TestRunner.AssertEqual(0, left, "the rain's washed cells draw no cover");
+                int lower = 0;
+                for (int i = 0; i < n; i++) if (after[i] > 0 && book.Cover(i) < after[i]) lower++;
+                TestRunner.AssertTrue(lower == covered, $"the rain thins every covered cell ({lower} of {covered})");
+            });
+
+            t.RunCase("ash/cover_redrawn_only_on_change", () =>
+            {
+                var depth = new float[1];
+                var w = NewWorld(1);
+                var book = new RM_AshShow(1, Visible);
+                int tick = 0, changes = 0, last = 0;
+                for (int s = 0; s < 80; s++)
+                {
+                    depth[0] = (float)(s * 0.01);
+                    AirStep(book, ref tick, depth, new int[1], new bool[1], w);
+                    int lv = RM_AshKernel.CoverLevel(depth[0], Visible);
+                    if (lv != last) { changes++; last = lv; }
+                    TestRunner.AssertEqual(lv, book.Cover(0), $"step {s}: the drawn cover step");
+                }
+                TestRunner.AssertEqual(changes, w.CoverRedraws[0], "one redraw for each change of the cover step");
+                TestRunner.AssertTrue(changes <= RM_AshKernel.CoverLevels, $"a rising cell redraws at most once a step ({changes})");
+                w.Filth[0] = 0;   // a pawn cleaned the clumps
+                AirStep(book, ref tick, depth, new int[1], new bool[1], w);
+                TestRunner.AssertEqual(changes, w.CoverRedraws[0], "cleaning the clumps does not redraw the cover");
+                TestRunner.AssertEqual(RM_AshKernel.CoverLevels, book.Cover(0), "the cover stays whole over cleaned clumps");
+            });
+
             t.RunCase("ash/show_restores_missing_filth_on_load", () =>
             {
                 var depth = new[] { 0.4f };

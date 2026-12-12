@@ -218,6 +218,8 @@ namespace RimMandrake.Ignition
         public static string D(double value) => value.ToString("R", System.Globalization.CultureInfo.InvariantCulture);
         public static double P(string value) => double.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
     }
+    // Game/AshCover.cs: the cover's own map-mesh flag (a MapMeshFlagDef in the game)
+    public static class SectionLayer_RMAshCover { public static ulong Flag => 1UL << 40; }
 }
 
 namespace Verse
@@ -260,6 +262,8 @@ namespace Verse
     {
         public readonly HashSet<(int, int)> Dirty = new HashSet<(int, int)>();
         public void MapMeshDirty(IntVec3 cell, int flag) => Dirty.Add((cell.x, cell.z));
+        public readonly HashSet<(int, int)> CoverDirty = new HashSet<(int, int)>();
+        public void MapMeshDirty(IntVec3 cell, ulong flag, bool adjacentCells, bool adjacentSections) => CoverDirty.Add((cell.x, cell.z));
     }
     public static class Find
     {

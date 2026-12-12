@@ -2,98 +2,105 @@
 """make_ash_mound_texture.py -- writes the placeholder picture of RM_AshMound (bar ash: "... sees a mound where supplies
 are buried ...").
 
-A heap of the fallen ash seen from above: a soft dark base shadow, then a low, lumpy heap with an irregular outline in
-the ash's own neutral grey, matte, lit from the upper left (lighter grey crown, dark grey shaded side), with light and
-dark grains, in the value range of the fallen ash drift around it as the game draws it (measured on Steve1, 2026-12-12:
-drift value 0.13-0.27, a crown at texture value 0.74 drew at 0.65 and read as a pale stone). It reads as ash piled over
-something by its shape and shading, not by colour: the first version, a pale
-glossy dome, read to a fresh judge as "white glossy ovals that read as eggs or snowballs" (2026-12-12).
-selftest_ash_mound_visible.py reads its grey, its near-white share and its shading span. Dedicated art can replace it
-through `art install`.
+A heap of fallen ash seen from above, slumped as loose ash lies: low and wide, a broad flat top that runs down in soft
+lobes into the ash cover around it, its edge fading over a wide powdery foot, in the cover's own grey
+(RM_AshCoverLook.Grey, read from the C# so the two never part) with soft shading only (a little lighter toward the upper
+left, a little darker on the lower right) and the cover's grains. His words at the 0.2.0 walk (ArchBig, 2026-12-12): "Ash
+heaps read a bit more like conical boulders need to look more like slumped ash". The heap before this one had a lit crown
+and a dark shaded side with a hard outline and a ground shadow: the shading made the boulder. selftest_ash_mound_visible.py
+reads its grey, its soft shading, its soft foot and its width. Dedicated art can replace it through `art install`.
 
     python3 src/RimMandrake/Ignition/make_ash_mound_texture.py <out.png>
     python3 src/RimMandrake/Utils/art/art.py install Ignition Things/Misc/RM_AshMound.png --file <out.png> \
         --reason script:src/RimMandrake/Ignition/make_ash_mound_texture.py --why "..."
 """
 import math
+import os
 import random
+import re
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def ash_grey():
+    """RM_AshCoverLook.Grey and Warm from the C# kernel (the cover's grey)."""
+    src = open(os.path.join(HERE, "Source", "Kernel", "RM_AshCoverLook.cs"), encoding="utf-8").read()
+    g = float(re.search(r"const double Grey = ([0-9.]+);", src).group(1))
+    w = float(re.search(r"const double Warm = ([0-9.]+);", src).group(1))
+    return g, w
+
 
 N = 128
-c = N / 2
-rnd = random.Random(11)
-img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+GREY, WARM = ash_grey()
+rnd = random.Random(23)
 
-# the outline: an ellipse whose radius wanders by a few low harmonics, so the heap is lumpy, not an egg
-HARM = [(k, rnd.uniform(0.03, 0.09) / k ** 0.5, rnd.uniform(0, 2 * math.pi)) for k in (2, 3, 5, 7)]
+# the heap: a few overlapping low lobes, wider than deep, so its outline wanders and its top is broad
+LOBES = [(0.50, 0.52, 0.26, 0.19, 1.00), (0.31, 0.49, 0.17, 0.14, 0.85), (0.69, 0.58, 0.18, 0.13, 0.80),
+         (0.44, 0.66, 0.15, 0.10, 0.65), (0.60, 0.38, 0.16, 0.10, 0.60), (0.22, 0.58, 0.10, 0.08, 0.45),
+         (0.79, 0.46, 0.10, 0.08, 0.45), (0.36, 0.34, 0.11, 0.08, 0.40)]
+
+# rough loose ash: periodic value noise on two scales, added to the height (small slumps and runnels) and to the edge
+LAT = [[rnd.random() for _ in range(10 * 10)], [rnd.random() for _ in range(14 * 14)]]
 
 
-def rim(a):
-    return 1.0 + sum(amp * math.cos(k * a + ph) for k, amp, ph in HARM)
+def noise(lat, cells, u, v):
+    fx, fy = u * cells, v * cells
+    x0, y0 = int(math.floor(fx)) % cells, int(math.floor(fy)) % cells
+    tx, ty = fx - math.floor(fx), fy - math.floor(fy)
+    tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+    x1, y1 = (x0 + 1) % cells, (y0 + 1) % cells
+    a, b, c, d = lat[y0 * cells + x0], lat[y0 * cells + x1], lat[y1 * cells + x0], lat[y1 * cells + x1]
+    return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
 
 
-rx, rz = 0.44 * N, 0.36 * N
-cx, cz = c - 0.02 * N, c - 0.03 * N
-
-# base shadow, offset down and right, blurred
-sh = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-pts = [(cx + 0.04 * N + math.cos(a) * rx * 1.04 * rim(a), cz + 0.07 * N + math.sin(a) * rz * 1.04 * rim(a))
-       for a in [i * 2 * math.pi / 90 for i in range(90)]]
-ImageDraw.Draw(sh).polygon(pts, fill=(18, 17, 16, 70))    # faint, under the opaque line: the shadow is ground, not heap
-img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(N * 0.04)))
-
-# two small bumps on the heap, so the top is uneven (things lie under it)
-BUMPS = [(cx - 0.14 * N, cz - 0.02 * N, 0.22 * N, 0.22), (cx + 0.13 * N, cz + 0.05 * N, 0.18 * N, 0.18)]
-
-heap = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-px = heap.load()
-lx, ly, lz = -0.5, -0.6, 0.62
-ln = math.sqrt(lx * lx + ly * ly + lz * lz)
-lx, ly, lz = lx / ln, ly / ln, lz / ln
+def lobe(u, v, cx, cz, rx, rz, w):
+    r2 = ((u - cx) / rx) ** 2 + ((v - cz) / rz) ** 2
+    return w * math.exp(-1.6 * r2)
 
 
 def height(x, y):
-    u, v = (x - cx) / rx, (y - cz) / rz
-    a = math.atan2(v, u)
-    r = math.sqrt(u * u + v * v) / rim(a)
-    if r >= 1.0:
-        return 0.0
-    h = 0.45 * (1.0 - r * r) ** 1.4              # a low heap whose sides run out into the drift, not a boulder
-    for bx, bz, br, bh in BUMPS:
-        d2 = ((x - bx) ** 2 + (y - bz) ** 2) / (br * br)
-        if d2 < 1.0:
-            h += bh * 0.3 * (1.0 - d2) ** 2
-    return h
+    u, v = x / N, y / N
+    s = sum(lobe(u, v, *L) for L in LOBES)
+    s *= 0.70 + 0.6 * noise(LAT[0], 10, u, v)                # a wandering, lobed outline
+    # slumped: the top flattens (loose ash slides off a crest), the sides run out long and low
+    h = 0.32 * (1.0 - math.exp(-1.1 * s))
+    return h * (0.95 + 0.10 * noise(LAT[1], 14, u, v))       # a few soft slumps on its face
 
 
+H = [[height(x + 0.5, y + 0.5) for x in range(N)] for y in range(N)]
+TOP = max(max(r) for r in H)
+lx, ly, lz = -0.45, -0.55, 0.70           # light from the upper left, high: soft shading only
+ln = math.sqrt(lx * lx + ly * ly + lz * lz)
+lx, ly, lz = lx / ln, ly / ln, lz / ln
+FLAT = lz                                   # the light a flat cover takes: the heap is the cover's grey where it lies flat
+
+img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+px = img.load()
 for y in range(N):
     for x in range(N):
-        h = height(x + 0.5, y + 0.5)
-        if h <= 0.0:
+        h = H[y][x]
+        foot = h / TOP
+        if foot < 0.06:
             continue
-        dx = (height(x + 1.5, y + 0.5) - height(x - 0.5, y + 0.5)) * N * 0.5
-        dy = (height(x + 0.5, y + 1.5) - height(x + 0.5, y - 0.5)) * N * 0.5
-        nx, ny, nz = -dx * 1.1, -dy * 1.1, 1.0
+        dx = (H[y][min(N - 1, x + 1)] - H[y][max(0, x - 1)]) * N * 0.5
+        dy = (H[min(N - 1, y + 1)][x] - H[max(0, y - 1)][x]) * N * 0.5
+        nx, ny, nz = -0.35 * dx, -0.35 * dy, 1.0      # a low heap: gentle slopes
         nn = math.sqrt(nx * nx + ny * ny + nz * nz)
-        lam = max(0.0, (nx * lx + ny * ly + nz * lz) / nn)
-        g = 38 + 84 * lam ** 1.1                  # matte: 38 (shaded side) .. about 122 (lit crown): the drift's own grey
-        g += rnd.uniform(-7, 7)                   # powdery
-        edge = min(1.0, (h / 0.16) ** 1.5) * (rnd.uniform(0.55, 1.0) if h < 0.16 else 1.0)   # a wide, powdery foot
-        px[x, y] = (int(g), int(g * 0.985), int(g * 0.96), int(255 * edge))
-img.alpha_composite(heap)
+        lam = (nx * lx + ny * ly + nz * lz) / nn
+        g = GREY + 0.45 * (lam - FLAT)            # soft: a few hundredths either way of the cover's grey
+        g += rnd.uniform(-0.03, 0.03)             # powder
+        grain = rnd.random()
+        if grain < 0.03:
+            g -= 0.16                              # cinders, as in the cover
+        elif grain > 0.988:
+            g += 0.10
+        # the edge fades over a wide foot into the cover (no outline): alpha rises with the heap's height
+        a = min(1.0, max(0.0, (foot - 0.06) / 0.55)) ** 1.3
+        a *= rnd.uniform(0.85, 1.0) if a < 0.8 else 1.0
+        c = lambda v: max(0, min(255, int(round(255 * v))))
+        px[x, y] = (c(g + WARM), c(g), c(g - WARM), c(a))
 
-# grains: dark specks of the same ash as Filth_Ash, and a few light flecks, inside the heap (on their own layer, so a
-# grain blends over the heap and never cuts a hole through it)
-grains = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-d = ImageDraw.Draw(grains)
-for _ in range(90):
-    a, r = rnd.uniform(0, 2 * math.pi), math.sqrt(rnd.uniform(0, 1)) * 0.9
-    x, y = cx + math.cos(a) * r * rx * rim(a), cz + math.sin(a) * r * rz * rim(a)
-    k = rnd.choice([rnd.randint(25, 45), rnd.randint(25, 45), rnd.randint(95, 125)])
-    s_ = rnd.uniform(0.4, 0.8)
-    d.ellipse([x - s_, y - s_, x + s_, y + s_], fill=(k, k, k - 3, 150))
-
-img.alpha_composite(grains)
 img.save(sys.argv[1])

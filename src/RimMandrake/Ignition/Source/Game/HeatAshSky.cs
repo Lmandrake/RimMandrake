@@ -258,6 +258,7 @@ namespace RimMandrake.Ignition
             // the drawn ash follows the depth: each tick the cells of its phase, so each cell once in each air step
             ShowAsh(t);
             if (t % IgnitionMath.AirStepTicks != 0) return;
+            FlushAshCover();
             if (on) EmitAsh(t);
             List<int> crossed = ash.Step(ashDepth, AshExposed, PuffWind, on, map.weatherManager.RainRate);
             SyncAshMounds();
@@ -375,6 +376,20 @@ namespace RimMandrake.Ignition
             ashShow.Tick(t, IgnitionMath.AirStepTicks, ashDepth, ashPathCost, ashHidesPlant, ashShowWorld);
         }
 
+        /// <summary>Cells whose drawn ash cover changed since the last air step (RM_AshShow, through CoverChanged).</summary>
+        private readonly System.Collections.Generic.HashSet<int> ashCoverDirty = new System.Collections.Generic.HashSet<int>();
+
+        /// <summary>Mark the sections of the cells whose cover changed, once each air step: a map-wide fall changes the
+        /// cover of cells all over the map on every tick, and a mark on every tick would rebuild every section every
+        /// frame. A cell's corners read its neighbours, so the sections beside it are marked too.</summary>
+        private void FlushAshCover()
+        {
+            if (ashCoverDirty.Count == 0) return;
+            ulong f = SectionLayer_RMAshCover.Flag;
+            foreach (int i in ashCoverDirty) map.mapDrawer.MapMeshDirty(CellOf(i), f, true, false);
+            ashCoverDirty.Clear();
+        }
+
         public int AshPathCostAt(IntVec3 c) => ashPathCost != null && c.InBounds(map) ? ashPathCost[Idx(c)] : 0;
         public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
 
@@ -422,6 +437,9 @@ namespace RimMandrake.Ignition
             }
 
             public void HideChanged(int i) => c.map.mapDrawer.MapMeshDirty(c.CellOf(i), MapMeshFlagDefOf.Things);
+
+            /// <summary>The cover is redrawn at the next air step (FlushAshCover), or at once after a sweep (OnAshCleared).</summary>
+            public void CoverChanged(int i) => c.ashCoverDirty.Add(i);
         }
 
         private void ExposeAsh()
@@ -466,6 +484,7 @@ namespace RimMandrake.Ignition
             ClearGoneAshMounds();
             ashShow.Visit(Idx(c), Find.TickManager.TicksGame / IgnitionMath.AirStepTicks, true, ashDepth, ashPathCost,
                           ashHidesPlant, ashShowWorld);
+            FlushAshCover();   // the swept cell shows bare at once
         }
 
         // ------------------------------------------------------------ Direct Sun, red sun and shimmer

@@ -16,14 +16,17 @@ Each check below names what it guards:
              ash clumps (altitude index > Filth's) and below standing plants (< LowPlant's).
   own art    the mound has its own texture in the mod (not the dev fixtures' texture).
   generator  the placeholder generator itself produces a visible mound, even when the installed art is still good.
-  ash heap   the mound is drawn in the fallen ash's own neutral grey and reads as a heap by its shading, not by being
-             white. Of its opaque pixels (after the def tint): at least 90% are neutral (HSV saturation <= 0.20); the
-             median value lies in ash grey (0.18 .. 0.55: the drift draws at 0.13 .. 0.27, lit soil at 0.40); at most 3% are near-white (value >= 0.85); and the shading
-             spans lit crown to shaded side (the 90th minus the 10th percentile of value >= 0.25), with the lit crown (the
-             90th percentile) at most 0.55. The danger: the
-             first mound was a pale glossy dome that a fresh judge of the walk-fault pictures (2026-12-12) read as
-             "three smooth white glossy ovals that read as eggs or snowballs, not things buried in ash", and he had
-             already said the ash "vanished ... nothing was ever buried". A flat grey disc fails the shading check.
+  ash heap   the mound is a slumped heap of the same ash as the grey cover around it. Of its opaque pixels (after the def
+             tint): at least 90% are neutral (HSV saturation <= 0.20); the median value lies within 0.07 of the cover's
+             grey (RM_AshCoverLook.Grey); at most 3% are near-white (value >= 0.85); the shading is soft (the 90th minus
+             the 10th percentile of value between 0.05 and 0.24) with the lit top (90th percentile) at most 0.15 over the
+             cover's grey; its edge fades over a wide foot (at least 25% of its drawn pixels are partly clear, alpha
+             0.05 .. 0.9); it is low and wide (its opaque part at least 1.25 times as wide as deep) and drawn wider
+             than its cell (drawSize at least 1.8). The dangers: the first mound was a pale glossy dome that a fresh
+             judge (2026-12-12) read as "eggs or snowballs"; the next, with a lit crown, a dark shaded side, a hard
+             outline and a ground shadow (span 0.25 or more, then required here), the user read at the walk as "conical
+             boulders need to look more like slumped ash" (ArchBig, 2026-12-12). A flat disc fails the span floor; a
+             lit, hard-edged boulder fails the span ceiling and the foot.
   wiring     Ignition's game code spawns RM_AshMound where it buries a stack under ash, and takes it away when that
              cell's ash cache is gone (RM_DunesAdapter.AshCacheAt). The compiled burial check exercises the real
              placement method: a no-op can leave the source wiring intact while showing the player no mound.
@@ -58,7 +61,13 @@ MOUND = "RM_AshMound"
 MIN_OPAQUE_SHARE = 0.15
 ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
 NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, CROWN_MAX, OPAQUE = (
-    0.90, 0.20, (0.18, 0.55), 0.85, 0.03, 0.25, 0.55, 0.5)
+    0.90, 0.20, 0.07, 0.85, 0.03, (0.05, 0.24), 0.15, 0.5)
+FOOT_SHARE, WIDE, DRAW_MIN = 0.25, 1.25, 1.8
+
+
+def cover_grey(ign: str) -> float:
+    src = open(os.path.join(ign, "Source", "Kernel", "RM_AshCoverLook.cs"), encoding="utf-8").read()
+    return float(re.search(r"const double Grey = ([0-9.]+);", src).group(1))
 
 FAILS: list[str] = []
 
@@ -98,6 +107,20 @@ def check_def(ign: str) -> None:
     except ValueError as e:
         check(False, "stands out: the texture could not be read: %s" % e)
         return
+    grey = cover_grey(ign)
+    ds = re.findall(r"[0-9.]+", td.findtext("graphicData/drawSize") or "1")
+    check(bool(ds) and min(float(x) for x in ds) >= DRAW_MIN,
+          "ash heap: the mound is drawn wider than its cell (drawSize %s, at least %.1f)" % (ds, DRAW_MIN))
+    side = int(round(len(px) ** 0.5))
+    drawn = [a / 255.0 for _r, _g, _b, a in px if a / 255.0 > 0.05]
+    soft = sum(1 for a in drawn if a < 0.9) / float(max(1, len(drawn)))
+    check(soft >= FOOT_SHARE, "ash heap: %.0f%% of the drawn pixels are partly clear, a soft foot into the cover (need >= %.0f%%)"
+          % (100 * soft, 100 * FOOT_SHARE))
+    xs = [k % side for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
+    ys = [k // side for k, p in enumerate(px) if p[3] / 255.0 >= OPAQUE]
+    if xs:
+        wide = (max(xs) - min(xs) + 1) / float(max(ys) - min(ys) + 1)
+        check(wide >= WIDE, "ash heap: the heap is low and wide (%.2f times as wide as deep, need >= %.2f)" % (wide, WIDE))
     sats, vals = [], []
     for r, g, b, a in px:
         if a / 255.0 < OPAQUE:
@@ -116,15 +139,15 @@ def check_def(ign: str) -> None:
     span = vals[int(n * 0.9)] - vals[int(n * 0.1)]
     check(neutral >= NEUTRAL_SHARE, "ash heap: %.0f%% of the mound's pixels are neutral grey (need >= %.0f%%)"
           % (100 * neutral, 100 * NEUTRAL_SHARE))
-    check(ASH_MEDIAN[0] <= median <= ASH_MEDIAN[1], "ash heap: the mound's median value %.2f is ash grey (%.2f .. %.2f)"
-          % ((median,) + ASH_MEDIAN))
+    check(abs(median - grey) <= ASH_MEDIAN, "ash heap: the mound's median value %.2f is the cover's grey %.2f (within %.2f)"
+          % (median, grey, ASH_MEDIAN))
     check(white <= WHITE_MAX, "ash heap: %.1f%% of the mound's pixels are near-white (at most %.0f%%: a white dome reads as"
           " eggs)" % (100 * white, 100 * WHITE_MAX))
     crown = vals[int(n * 0.9)]
-    check(crown <= CROWN_MAX, "ash heap: the lit crown (90th percentile of value) is %.2f, at most %.2f: a crown at 0.74 "
-          "drew as a pale stone on the dark drift (Steve1, 2026-12-12)" % (crown, CROWN_MAX))
-    check(span >= SHADE_SPAN, "ash heap: the shading spans %.2f in value from crown to shaded side (need >= %.2f)"
-          % (span, SHADE_SPAN))
+    check(crown <= grey + CROWN_MAX, "ash heap: the lit top (90th percentile of value) is %.2f, at most %.2f over the "
+          "cover's grey: a lit crown drew as a pale stone (Steve1, 2026-12-12)" % (crown, CROWN_MAX))
+    check(SHADE_SPAN[0] <= span <= SHADE_SPAN[1], "ash heap: the shading spans %.2f in value, soft (%.2f .. %.2f): a hard lit "
+          "crown over a dark side read as a boulder" % ((span,) + SHADE_SPAN))
 
 
 def check_generator(ign: str) -> None:

@@ -37,6 +37,7 @@
     <Compile Include="..\..\_Shared\SettingsKit\SettingsKitDrawer.cs" Link="Shared\SettingsKitDrawer.cs" />
     <Compile Include="Kernel\RM_AshKernel.cs" />
     <Compile Include="Kernel\RM_AshShow.cs" />
+    <Compile Include="Kernel\RM_AshCoverLook.cs" />
     <Compile Include="Kernel\RM_BurnRecordKernel.cs" />
     <Compile Include="Kernel\RM_SmokePaint.cs" />
     <Compile Include="Kernel\RM_BlastKernel.cs" />
@@ -55,6 +56,7 @@
     <Compile Include="Kernel\RM_SootKernel.cs" />
     <Compile Include="Kernel\RM_WindKernel.cs" />
     <Compile Include="Game\Air.cs" />
+    <Compile Include="Game\AshCover.cs" />
     <Compile Include="Game\AshMound.cs" />
     <Compile Include="Game\BurnRead.cs" />
     <Compile Include="Game\SmokePaint.cs" />
