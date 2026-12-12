@@ -32,7 +32,8 @@ reading (RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT, 11:02-16:
 
     seat_dirt.py report [--clone DIR]        one JSON reading
     seat_dirt.py tidy [--clone DIR] --apply  land the safe classes, then print the reading
-    seat_dirt.py tidy --all --apply          the same for every clone (clones()); exit 1 when any clone's tidy failed
+    seat_dirt.py tidy --all --apply          the same for every clone (clones(), and the scratch clones the stranded
+                                             reader last named: stranded_clones()); exit 1 when any clone's tidy failed
 """
 import argparse
 import contextlib
@@ -47,6 +48,10 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEAT_CLONE = os.environ.get("RM_SEAT_CLONE", "/home/mandrake/rm/bench")
 ROLE_CLONE_ROOT = os.environ.get("RM_ROLE_CLONE_ROOT", "/home/mandrake/rm/roles")     # = role_clones.ROOT
+# scratch_clone.scratch_stranded's record: the scratch clones idle an hour, not in use, owner not live (written each
+# ops_watch disk pass). `tidy --all` lands their safe classes too (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL).
+STRANDED_STATE = os.path.join(os.environ.get("RM_OBJSTORE_STATE") or os.path.join(
+    os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "rm-objstore"), "scratch_stranded.json")
 STALE_MIN = 60           # older than this and not landable -> dirt (the alarm)
 SETTLE_MIN = 10          # a safe-class file is landed only once it has not changed for this long
 # A settled safe-class path still dirty this long after its last change is dirt: the tidy left it. The tidy unit runs
@@ -245,6 +250,16 @@ def clones(seat=None, role_root=None):
     return [seat] + [os.path.join(role_root, n) for n in names if os.path.isdir(os.path.join(role_root, n, ".git"))]
 
 
+def stranded_clones(path=None):
+    """-> the clones the stranded reader last named that still hold a .git; [] when its record cannot be read."""
+    try:
+        with open(path or STRANDED_STATE, encoding="utf-8") as fh:
+            named = json.load(fh).get("stranded") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [p for p in named if isinstance(p, str) and os.path.isdir(os.path.join(p, ".git"))]
+
+
 def classify(clone, now=None, settle_min=SETTLE_MIN):
     """-> {"landable": [paths], "fresh": [paths], "stale": [paths], "closed_copies": [paths]} over the clone's dirt.
     settle_min 0: the writer is known to have stopped (role_clones.land at the end of a role run's unit). A closed_copies
@@ -412,12 +427,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=("report", "tidy"))
     ap.add_argument("--clone", default=SEAT_CLONE)
-    ap.add_argument("--all", action="store_true", help="tidy: every clone (clones()), one failure costs only its clone")
+    ap.add_argument("--all", action="store_true", help="tidy: every clone (clones() and stranded_clones()), one failure costs only its clone")
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "tidy" and a.all:
         failed = 0
-        for clone in clones():
+        every = clones()
+        every += [c for c in stranded_clones() if c not in every]   # a hand-made scratch clone left holding safe dirt
+        for clone in every:
             if not a.apply:
                 print("%s: %s" % (clone, " ".join(classify(clone)["landable"]) or "nothing to land"))
                 continue

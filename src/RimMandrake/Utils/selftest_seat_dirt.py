@@ -85,6 +85,36 @@ def fetch_cost():
             seat_dirt.git = real
 
 
+def stranded_scratch():
+    """OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL (2026-12-11/12): four disk.pool_breach rings in 30 h were hand-made
+    clones under rm/scratch/UNKNOWN (uc_cmd_drop_pilot, fw_walk_stage_0_2_0, rewalk_flowworks) holding only safe-class
+    dirt (appended ledger lines, a judge_loop row in a concept folder) that `seat_dirt.py tidy --clone` landed at once,
+    but the rm-seat-tidy timer's `tidy --all` never visited them. `tidy --all` takes every clone the stranded reader
+    last named (scratch_stranded.json: idle an hour, not in use, owner not live), and nothing else of scratch."""
+    with tempfile.TemporaryDirectory() as td:
+        seat, roles = os.path.join(td, "bench"), os.path.join(td, "roles")
+        strand, gone = os.path.join(td, "scratch", "UNKNOWN", "left"), os.path.join(td, "scratch", "UNKNOWN", "gone")
+        for d in (seat, roles, strand):
+            os.makedirs(os.path.join(d, ".git") if d != roles else d)
+        state = os.path.join(td, "scratch_stranded.json")
+        with open(state, "w") as f:
+            f.write('{"stranded": ["%s", "%s"], "rows": []}' % (strand, gone))
+        seen, real = [], (seat_dirt.clones, seat_dirt.tidy, seat_dirt.STRANDED_STATE)
+        seat_dirt.clones = lambda *a, **kw: real[0](seat=seat, role_root=roles)
+        seat_dirt.tidy = lambda clone, *a, **kw: seen.append(clone) or "nothing to land"
+        seat_dirt.STRANDED_STATE = state
+        try:
+            rc = seat_dirt.main(["tidy", "--all", "--apply"])
+        finally:
+            seat_dirt.clones, seat_dirt.tidy, seat_dirt.STRANDED_STATE = real
+        check(rc == 0 and strand in seen and seat in seen,
+              "tidy --all visits the clone the stranded reader named (%s)" % seen)
+        check(gone not in seen, "a named path that is no clone is not visited (%s)" % seen)
+        with open(state, "w") as f:
+            f.write("not json")
+        check(seat_dirt.stranded_clones(state) == [], "an unreadable stranded state names no clone")
+
+
 def main():
     old = 2 * 3600
     with tempfile.TemporaryDirectory() as td:
@@ -318,6 +348,7 @@ def main():
                          "infrastructure/state/queue/CLAUDE_ARCHMAGI_OFFLINE3.md.tmp.1779942.1796151463294228714"])
     check(ig.returncode == 0, "an orphaned queue-view tmp file is git-ignored (check-ignore exit %d)" % ig.returncode)
     fetch_cost()
+    stranded_scratch()
     if FAILS:
         print("FAIL %d" % len(FAILS))
         return 1
