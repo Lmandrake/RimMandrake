@@ -10231,3 +10231,12 @@ Outcome: CLEAN
 - what: Read both files whole beside `src/RimMandrake/Utils/testq/repeat_guard.py` (`merged_red_hold`) and `src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py`. Every cited repo path and test input exists (`missing_inputs: []`, `missing_page: []`). `boundary_check.py` covered 7 of 7 promises (`BC_RC=0`). `selftest_fill_game_work_pause.py` passed (`0 failure(s)`, `ST_RC=0`), exercising every clause of `filler-holds-chain-merged-into-open-repair-three-days`. `selftest_shared_lists.py` passed (`ALL PASS`), and `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked both clean at `e341ab850d5` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE code-review-cal-and-host-launch-gate (2 files)   Fri Dec 11 19:56:42 PST 2026
+- files: infrastructure/state/judge_calibration/code_review.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_host_launch_origin_gate.py.json
+- result: CLEAN
+- what: Read both JSON files whole beside `src/RimMandrake/rimflow/selftest_host_launch_origin_gate.py`. `code_review.json` reads `CALIBRATED` at hash `a26e1cfc1ea44c87` with pass mark met (2/2 agreed real, 0/8 agreed polish, 31/35 exact). `selftest_code_review_calibration.py`, `selftest_judge_calibration.py`, and `selftest_calibration_rows_current.py` all passed (`RC=0`). `selftest_host_launch_origin_gate.py` passed (`PASS (0 fail)`, `HLOG_RC=0`), and its test registration matches `pipeline_tests.d/tests/`. `selftest_shared_lists.py` passed (`ALL PASS`), and `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked both clean at `ec6c7729f10` (`RESULT: 1 left of 2511 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
