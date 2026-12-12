@@ -10180,3 +10180,28 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `c532a9e56 -> db9fe7291`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 7 left of 2510 matched`: `quiet-range/boundary.md`, 2 `leaningscrub-log-reader` files, 3 `ledger-clock-times` files, plus `2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files / 341 bullets), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Landing PREFLIGHT, then reviewing unread Kind 3 files and re-checking Kinds 1 through 5 in order.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range (1 file)   Fri Dec 11 19:45:20 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `src/RimMandrake/UtilityCreatures/range_scenes.py` and `src/RimMandrake/UtilityCreatures/selftest_utilitycreatures_range.py`. Verified all 14 cited code/test paths and all 40 named test functions exist (`MISSING: []`), `boundary_check.py` covers 7 of 7 promises (`BC_RC=0`), `selftest_scene_range.py` passes (43 tests OK, `SR_RC=0`), `selftest_utilitycreatures_range.py` passes (8 tests OK, `UC_RC=0`, including `test_reload_rearms_range_pins_and_quiet_profile_with_driver` and `test_read_releases_only_staged_bay_pawns_from_wait`), `selftest_ignition_range.py` passes (26 tests OK, `IG_RC=0`), `selftest_stage_map_terrain.py` passes (10 of 10, `SM_RC=0`), `code_review_status.py check` reads `CLEAN` on `scene_range.py`, `range_live.py`, `prove_quiet_range.py`, and `stage_map.py`, and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked clean at `0f927ec7532`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE leaningscrub-log-reader (2 files)   Fri Dec 11 19:45:20 PST 2026
+- files: design/specs/2026-12-11-leaningscrub-log-reader/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-leaningscrub-log-reader.boundary.md.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-11-leaningscrub-log-reader/boundary.md` and `src/RimMandrake/Utils/boundary_pages.d/2026-12-11-leaningscrub-log-reader.boundary.md.json` whole beside `design/concepts/LeaningScrub/version/pilot_throwaway/preflight_leaningscrub_stage2.py` (`read_log_lines`, `C16_built_offline_green`) and `design/concepts/LeaningScrub/version/pilot_throwaway/selftest_preflight_log.py`. Verified `boundary_check.py` covers 1 of 1 promise (`LS_BC_RC=0`), `selftest_preflight_log.py` passes all 6 cases (plain, gzip, `None`, `""`, absent file, directory; `LS_ST_RC=0`), `code_review_status.py check preflight_leaningscrub_stage2.py` reads `CLEAN` (`LS_CRS_RC=0`), `selftest_shared_lists.py` passes (`ALL PASS`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked both files clean at `0f927ec7532`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE ledger-clock-times (3 files)   Fri Dec 11 19:45:20 PST 2026
+- files: design/specs/2026-12-11-ledger-clock-times/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-ledger-clock-times.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ledger_clock_times.py.json
+- result: CLEAN
+- what: Read `design/specs/2026-12-11-ledger-clock-times/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-11-ledger-clock-times.boundary.md.json`, and `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ledger_clock_times.py.json` whole beside `src/RimMandrake/rimflow/clock_times.py`, `src/RimMandrake/rimflow/cli.py` (`main`, `_write_one`, `_CLOCK_NOTES`, and `build_parser` dest matching across all 8 `FIELDS` flags of `note`, `file`, and `close`), and `src/RimMandrake/rimflow/selftest_ledger_clock_times.py`. Verified `boundary_check.py` covers 7 of 7 promises (`CT_BC_RC=0`), `selftest_ledger_clock_times.py` passes (`PASS (0 failed)`, `CT_ST_RC=0`), `code_review_status.py check clock_times.py` reads `CLEAN` (`CT_CRS_RC=0`), `selftest_shared_lists.py` passes (`ALL PASS`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all three files clean at `0f927ec7532` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
