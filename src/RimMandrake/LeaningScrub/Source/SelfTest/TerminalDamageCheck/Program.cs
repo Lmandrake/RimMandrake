@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_terminal_damage_native.py builds this generated native fixture.
 // Run shipped pure decisions and inspect native callback links without executing Find or Unity.
 using System;
 using System.IO;

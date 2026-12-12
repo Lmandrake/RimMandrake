@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_forms_timing.py builds this generated native fixture.
 // Controlled edge objects only. INSERT markers receive exact production bodies.
 using System;
 using System.Collections.Generic;

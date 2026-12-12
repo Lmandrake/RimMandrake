@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_terminal_damage_native.py builds this generated native fixture.
 // Controlled native edge facts only; callback bodies are inserted from shipped Source.
 // No engine, Unity, Find getter, loaded def or copied damage decision runs here.
 using System;

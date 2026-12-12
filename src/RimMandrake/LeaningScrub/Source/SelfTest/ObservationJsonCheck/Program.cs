@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_observation_json.py builds this generated native fixture.
 using System;
 using System.IO;
 using System.Globalization;

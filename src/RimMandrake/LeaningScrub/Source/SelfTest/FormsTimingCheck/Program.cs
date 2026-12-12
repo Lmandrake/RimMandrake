@@ -1,3 +1,4 @@
+// deliberately NOT in the adjacent csproj; selftest_forms_timing.py builds this generated native fixture.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
