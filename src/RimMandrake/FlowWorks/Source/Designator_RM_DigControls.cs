@@ -30,7 +30,7 @@ namespace RimMandrake.FlowWorks
 		private readonly List<IntVec3> refusedCache = new List<IntVec3>();
 		private readonly List<RM_DigCellState> stateBuf = new List<RM_DigCellState>();
 		private RM_DigSelectionPreview lastPreview;
-		private int lastPreviewKey = int.MinValue;
+		private int lastPreviewFrame = -1;
 
 		public Designator_RM_DigControls()
 		{
@@ -170,26 +170,15 @@ namespace RimMandrake.FlowWorks
 
 		private void RefreshPreview(Map map)
 		{
+			// The draw callbacks share one preview per frame. Cell state can change under a stationary cursor.
+			if (lastPreviewFrame == Time.frameCount) return;
+			lastPreviewFrame = Time.frameCount;
 			EnsureValidOrder();
 			DesignationDragger dragger = Find.DesignatorManager?.Dragger;
 			List<IntVec3> cells = dragger != null && dragger.Dragging && dragger.DragCells.Count > 0
 				? dragger.DragCells
 				: null;
 			IntVec3 mouse = UI.MouseCell();
-			int count = cells != null ? cells.Count : (mouse.InBounds(map) ? 1 : 0);
-			int key = Gen.HashCombineInt((int)activeOrder, ClampedDepth);
-			key = Gen.HashCombineInt(key, count);
-			if (cells != null && cells.Count > 0)
-			{
-				key = Gen.HashCombineInt(key, cells[0].GetHashCode());
-				key = Gen.HashCombineInt(key, cells[cells.Count - 1].GetHashCode());
-			}
-			else
-			{
-				key = Gen.HashCombineInt(key, mouse.GetHashCode());
-			}
-			if (key == lastPreviewKey) return;
-			lastPreviewKey = key;
 
 			acceptedCache.Clear();
 			refusedCache.Clear();
@@ -344,7 +333,7 @@ namespace RimMandrake.FlowWorks
 			if (Widgets.ButtonText(r, label))
 			{
 				onClick();
-				lastPreviewKey = int.MinValue;
+				lastPreviewFrame = -1;
 			}
 			GUI.color = prev;
 		}
@@ -365,6 +354,7 @@ namespace RimMandrake.FlowWorks
 				DesignationCategoryDef ordersCat = DefDatabase<DesignationCategoryDef>.GetNamedSilentFail("Orders");
 				if (ordersCat == null) return "REFUSED: no Orders category";
 				var vis = new List<string>();
+				Designator_RM_DigControls unified = null;
 				foreach (Designator d in ordersCat.ResolvedAllowedDesignators)
 				{
 					if (d == null || !d.Visible) continue;
@@ -373,14 +363,32 @@ namespace RimMandrake.FlowWorks
 						|| tn == "Designator_FillInCanal" || tn == "Designator_RestoreGround" || tn == "Designator_RM_RepairBreach")
 					{
 						vis.Add(tn);
+						if (d is Designator_RM_DigControls controls) unified = controls;
 					}
 				}
 				int[] depths = RM_DigControlsMath.SupportedDepths(RM_ExcavationDepth.MaxDigDepth,
 					RimMandrakeFlowWorksSettings.machineDigEnabled, RM_DigLabor.DesignationCap, RimMandrakeFlowWorksSettings.digToDepthEnabled);
 				List<RM_DigOrderKind> avail = RM_DigControlsMath.AvailableOrders(RimMandrakeFlowWorksSettings.unifiedDigControlsEnabled,
 					RimMandrakeFlowWorksSettings.digToDepthEnabled, RimMandrakeFlowWorksSettings.fillInEnabled, RM_LadderParitySettings.breachRepairEnabled);
+				int stableLabels = 0;
+				if (unified != null)
+				{
+					RM_DigOrderKind previousOrder = activeOrder;
+					try
+					{
+						foreach (RM_DigOrderKind order in avail)
+						{
+							activeOrder = order;
+							if (unified.Label == "Dig / Fill") stableLabels++;
+						}
+					}
+					finally
+					{
+						activeOrder = previousOrder;
+					}
+				}
 				return "ORDERS visible=" + (vis.Count > 0 ? string.Join(",", vis) : "none")
-					+ " modes=" + avail.Count + " depths=" + depths.Length + " min=" + (depths.Length > 0 ? depths[0] : 0)
+					+ " modes=" + avail.Count + " stableLabels=" + stableLabels + " depths=" + depths.Length + " min=" + (depths.Length > 0 ? depths[0] : 0)
 					+ " max=" + (depths.Length > 0 ? depths[depths.Length - 1] : 0);
 			}
 			if ((verb == "preview" || verb == "order") && parts.Length == 4)

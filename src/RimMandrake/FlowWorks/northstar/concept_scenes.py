@@ -3886,6 +3886,10 @@ def _dig_controls(S):
            'limit': 'visible=Designator_RM_DigControls, modes>=5, depths>=4, 1..depths'},
           unmeasured=blind_ord)
 
+    stable_labels = _num(ord_txt, 'stableLabels')
+    S.row('DC_orders_label_stays_dig_fill', stable_labels == modes == 5,
+          {'raw': ord_txt, 'want': 'Dig / Fill in all five modes'}, unmeasured=stable_labels is None)
+
     # 2) Preview vs designated cells and work on a 2x2 Soil patch at depth 2 notches (1.0 m)
     soil_rect = '%d,%d,2,2' % (ox + 2, oz + 2)
     pv_d, pv_txt = read_ctrl('preview;DigToDepth;2;' + soil_rect)

@@ -35,6 +35,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using RimMandrake.FlowWorks;
 
 namespace RimMandrake.FlowWorks.SelfTest
@@ -217,8 +218,22 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.RepairBreach, 4) == "Repair breach", "RepairBreach mode name");
                 // production wiring: the designator's Label is the button label, and the mouse line uses the mode name
                 string src = File.ReadAllText(Path.Combine(ModRoot, "Source", "Designator_RM_DigControls.cs"));
-                Assert(src.Contains("RM_DigControlsMath.ButtonLabel(activeOrder)"), "Designator Label must come from ButtonLabel");
+                Assert(Regex.IsMatch(src, @"(?m)^\s*public override string Label\s*=>\s*RM_DigControlsMath\.ButtonLabel\(activeOrder\);[ \t\r]*$"),
+                    "Designator Label must return ButtonLabel directly for every active order");
                 Assert(src.Contains("line = ModeName + \": \""), "mouse line must name the active mode, not the button");
+            });
+
+            Case("DigControls_refreshes_stationary_fill_preview", () =>
+            {
+                // A pawn can enter a hovered excavation between frames without changing the selection.
+                // Both draw callbacks may share a read only within the current frame.
+                string src = Src("Designator_RM_DigControls.cs");
+                string refresh = src.Substring(src.IndexOf("private void RefreshPreview(", StringComparison.Ordinal));
+                refresh = refresh.Substring(0, refresh.IndexOf("public override void SelectedUpdate()", StringComparison.Ordinal));
+                Assert(Regex.Matches(refresh, @"\breturn\s*;").Count == 1
+                    && Regex.IsMatch(refresh, @"if \(lastPreviewFrame == Time\.frameCount\) return;\s*lastPreviewFrame = Time\.frameCount;")
+                    && refresh.Contains("ReadCellState(map, mouse)"),
+                    "A stationary fill preview must reread the hovered cell on a new frame");
             });
 
             Case("DigControls_every_supported_depth_offered", () =>
