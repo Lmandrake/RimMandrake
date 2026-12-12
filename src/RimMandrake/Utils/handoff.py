@@ -92,7 +92,8 @@ JUDGEMENT_SECTIONS = [
      "seat change, and a pointer without a NEXT: measured ~0% pickup. An item in "
      "`doing` with no line here is a trap for the next seat. The Conductor's "
      "pointers each cite an open owed id too: file the act first (`rimflow file "
-     "<ID> --for BENCH --kind owed --caused-by <item>`), then cite it on the line; "
+     "<ID> --for BENCH --kind owed --caused-by <item>` with what wakes it: "
+     "--wait-until, --effect or --wakes <unit>.timer|SHOW|HIS), then cite it on the line; "
      "--check runs `owed.py check-pointers`."),
     ("Traps learned",
      "Instruments that lied, silent failures, commands that ate their own input. "

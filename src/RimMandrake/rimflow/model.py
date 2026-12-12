@@ -515,7 +515,7 @@ VERBS = {
     # Informational: nothing replays them. An older reader strips them (_tolerate_unknown_fields).
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
                   "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now",
-                          "independent", "set", "provider", "test_scope", "mark")
+                          "independent", "set", "provider", "test_scope", "mark", "wakes")
                   + PREFLIGHT_FIELDS},   # mark: a direct line's mine|open (boundary 2026-12-05-direct-line)   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
     # test_scope: the fault of an acceptance test that names a whole suite or no test (tests_name_their_part.ticket_fault;
     # design/specs/2026-12-04-tests-name-their-part/boundary.md): the mark that the item packet shows to the work run.
@@ -1930,7 +1930,7 @@ class Item(object):
 
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
-                 "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "started_at",
+                 "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "wakes", "started_at",
                  "provider", "provider_reason",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
@@ -1957,6 +1957,7 @@ class Item(object):
         self.provider = self.provider_reason = None  # the order "this runs on <provider>" (start_check: PROVIDERS)
         self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
         self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
+        self.wakes = None           # an owed line's timer or class: `file --wakes`, then the newest WAKES: note (owed.py)
         # the direct line (boundary 2026-12-05-direct-line): (ts, text, mark, unit). mark "mine" (the Conductor works it;
         # no lane starts it), "open" (one free worker may start it on the short path), "taken" (a run started an open
         # line: it holds it to its end, `unit`). Set by a `file` of kind direct and by a note "DIRECT LINE: [mine|open]";
@@ -2397,6 +2398,7 @@ def _apply_file(ev, index, world):
     item.effect, item.effect_seen = ev.get("effect") or None, ev.get("effectSeen")
     item.file_set = ev.get("set") or None
     item.provider = ev.get("provider") or None
+    item.wakes = ev.get("wakes") or None    # an owed line's timer or class (owed.filing_fault)
     if item.kind == DIRECT_KIND:
         item.direct = (ev["ts"], item.title, ev.get("mark") if ev.get("mark") in DIRECT_MARKS else "mine", None)
     # 🔑 THE FILING IS THE ITEM'S FIRST HISTORY ENTRY — the same reason `spawn` records
@@ -3111,6 +3113,8 @@ def _apply_item_verb(ev, index, item, seat, world):
         _fold_direct_note(item, ev)
         if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
             item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
+        if str(ev.get("text") or "").lstrip().startswith("WAKES:"):          # owed.WAKES_NOTE: the line's timer or
+            item.wakes = str(ev["text"]).strip()                            # class, read by owed.wakes_of
     elif verb == "reconcile":
         item.reconciles.append({"ts": ev["ts"], "seat": seat, "verdict": ev["verdict"],
                                 "shas": str(ev["sha"]).split(),

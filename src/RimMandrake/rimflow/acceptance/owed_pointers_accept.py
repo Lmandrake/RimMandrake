@@ -38,7 +38,9 @@ def main():
     tmp = tempfile.mkdtemp(prefix="owed_pointers_")
     items = os.path.join(tmp, "items")
     os.makedirs(items)
-    base = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_")}
+    # RM_ROLE_UNIT dropped, as owed_view_accept.py does: the sandbox's owed lines name no trigger, which `file` refuses
+    # to a launched run and notes for the Conductor window (owed.filing_fault); the sandbox stands for the window
+    base = {k: v for k, v in os.environ.items() if not k.startswith("RIMFLOW_") and k != "RM_ROLE_UNIT"}
     base.update(RIMFLOW_LEDGER=os.path.join(tmp, "events.jsonl"), RIMFLOW_ITEMS=items, RIMFLOW_SEAT="BENCH",
                 RIMFLOW_PROBE="no-reading", PYTHONDONTWRITEBYTECODE="1")
 

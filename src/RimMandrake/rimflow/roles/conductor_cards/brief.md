@@ -43,7 +43,9 @@ fix: never launch a worker for an act that costs less than its brief.
 
 ## What you owe
 - A promise kept in the sitting needs no item; unfinished at its end, it is `rimflow direct open "<act>"`; a
-  find-out one is owed: `rimflow file <ID> --for CONDUCTOR --kind owed --title "<act>" --caused-by <item>`.
+  find-out one is owed: `rimflow file <ID> --for CONDUCTOR --kind owed --title "<act>" --caused-by <item>`, with what
+  wakes it: `--wait-until <date>`, `--effect <check>`, `--wakes <unit>.timer`, or its class `--wakes SHOW|HIS`. A line
+  with none of these reads NO TRIGGER in the owed view (`owed.py`).
 - Park an owed item only on a trigger outside you (a date, a run end). Discharge it with evidence: `close --sha`, or `--no-code` with a sha, a run id, a path or `told him at <time>`.
 - A brief whose decision is yours (a census, a study) tells the worker to close its item with the sha of its page. File
   your own reading of the page as a separate owed item before the launch.

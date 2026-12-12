@@ -315,10 +315,19 @@ class Tree:
         if self._items is None:
             d = os.path.join(self.top, "infrastructure", "state", "ledger", "events")
             ids = set()
+            # only a `file` (its "id") or a `spawn` (its "name") makes an item (model._apply_file, _apply_spawn): an id
+            # that some note names, a typo among them, is no item
+            born = re.compile(r'"event":\s*"(file|spawn)"')
+            name = {"file": re.compile(r'"id":\s*"(RIMM(?:ANDRAKE|ASTER)_[A-Z0-9_]+)"'),
+                    "spawn": re.compile(r'"name":\s*"(RIMM(?:ANDRAKE|ASTER)_[A-Z0-9_]+)"')}
             for f in sorted(os.listdir(d)) if os.path.isdir(d) else ():
                 if f.endswith(".jsonl"):
                     with open(os.path.join(d, f), encoding="utf-8", errors="replace") as fh:
-                        ids.update(re.findall(r"RIMM(?:ANDRAKE|ASTER)_[A-Z0-9_]+", fh.read()))
+                        for line in fh:
+                            m = born.search(line)
+                            n = m and name[m.group(1)].search(line)
+                            if n:
+                                ids.add(n.group(1))
             self._items = ids
         return (i in self._items) if self._items else None
 
@@ -719,7 +728,7 @@ def _cli(argv):
 
 
 def list_id(path, term):
-    """The ledger name of one question: RIMMANDRAKE_DEFINE_<TERM>_IN_<FILE>_MEANING_NOT_FOUND, at most 64 characters (9 words)."""
+    """The ledger name of one question: RIMMANDRAKE_DEFINE_<TERM>_IN_<FILE>_NOT_FOUND, at most 64 characters (9 words)."""
     def w(t, n, k):
         return "_".join(re.findall(r"[A-Z0-9]+", t.upper())[:k])[:n].strip("_") or "TERM"
     stem = os.path.basename(os.path.dirname(path)) if os.path.basename(path) == "SKILL.md" else os.path.splitext(os.path.basename(path))[0]
@@ -735,7 +744,9 @@ def unfindable(path, line, term, question, runner=_cli, tree=None):
     if (tree or Tree(TOP)).item(i):
         argv = ["note", i, "--text", text]
     else:
-        argv = ["file", i, "--for", "BENCH", "--kind", "owed", "--needs", "offline", "--title", text, "--caused-by", ITEM_OF_THIS_CHECK]
+        # a ticket, not an owed line: the Workshop lane shapes it and a worker fixes the prose or routes the question; an
+        # owed line names a trigger or class, and none wakes a question (owed.filing_fault)
+        argv = ["file", i, "--for", "BENCH", "--needs", "offline", "--title", text, "--caused-by", ITEM_OF_THIS_CHECK]
     rc, out = runner(argv + ["--seat", seat, "--why", "guiding_prose.py unfindable", "--publish"])
     return rc, "%s: %s" % (i, out.splitlines()[-1] if out else "")
 

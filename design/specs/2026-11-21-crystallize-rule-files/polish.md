@@ -1,8 +1,7 @@
 # Polish list (a record; no ticket)
 
 - `.claude/hooks/block_agent_over_slots.py` writes its 90 s slot reservation before the agent-type hook refuses the same spawn. Five refused spawns held all five slots for 90 s. Seen once in this run.
-- `src/RimMandrake/rimflow/roles/operations.md` §The running check: the findings counts (131, 78 signatures, 26 residue) and the ~10.2 s VictoriaMetrics stall with its candidate fixes read as a snapshot of one day. Suspected stale, not measured, so they stay (roles_operations_rescue).
-- `src/RimMandrake/rimflow/roles/operations.md` §Alarm runs Q4 lists five of the six evidence kinds of `standing_rulings.md` §Touching code has a cost, but defers to "the section". Left as is, by the conflict rule (roles_operations_rescue).
+- `src/RimMandrake/rimflow/roles/operations.md` §The running check: the VictoriaMetrics stall line and its candidate fixes were read once and not measured since; risk: a run that trusts it tunes `telemetry/store.py _get` for a stall that may be gone (roles_operations_rescue).
 - `src/RimMandrake/rimflow/roles/conductor_restart.md` §Goodbye: "It ends with a note on the item and a line in this log." Which log is "this log" is unclear (the Conductor log is the likely one). Left as is: no home names it.
 - `src/RimMandrake/rimflow/roles/conductor.md` §Split of work "Never give him a number from memory" is a near-duplicate of §FIRST RULE "never answer from memory". Not merged: the FIRST RULE line adds "read now", and the Split line ties it to the MEASURED word.
 - `src/RimMandrake/rimflow/roles/designer_lock.md` still lints at 3.65 violations per 100 words (19 sentences over 20 words). Most are the judge-read paragraphs kept word for word (the step 3 blind boundary, the re-judge paragraph, the certify paragraph). Left so (roles_judges).

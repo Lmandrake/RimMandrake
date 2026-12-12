@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-owed-lines-name-their-trigger/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_owed_lines_named_trigger.py"
+}

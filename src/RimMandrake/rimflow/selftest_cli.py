@@ -349,6 +349,16 @@ def t_close_no_code_records_where_head_stood():
         "a close with no commit behind it is a claim, not a close: %s" % out)
 
 
+def t_close_evidence_warns_on_a_dead_path_as_verify_does():
+    code = ("import inspect, sys; sys.path.insert(0, %r); import cli; "
+            "cli._warn_dead_evidence('graded from design/specs/none-such/missing_log.md'); "
+            "print(all('_warn_dead_evidence(' in inspect.getsource(f) for f in (cli._close_evidence, cli.cmd_verify)))"
+            % os.path.dirname(CLI))
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=scratch_env(env()), cwd=REPO)
+    assert "DOES NOT RESOLVE" in r.stderr and "missing_log.md" in r.stderr, "no dead-path warning: %s" % r.stderr[-400:]
+    assert r.stdout.strip() == "True", "close --evidence and verify do not share the warning: %s %s" % (r.stdout, r.stderr[-300:])
+
+
 def t_replaces_moves_the_parents_prose_like_any_terminal_verb():
     fresh()
     ok("file", "REPLACED_PARENT_PROBE_FIXTURE", "--for", "BUILD", "--title", "t")

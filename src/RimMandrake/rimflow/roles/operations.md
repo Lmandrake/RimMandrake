@@ -88,7 +88,7 @@ How the caps bind in the code (`role_launch.py`):
   - What is the fix?
 - For the first question: an alarm is real only if the instrument can see. Check the point's mark and `why`. Check a RUNWAY_LOW on an ESTIMATE runway against the meter first.
 - For the fourth question: apply the two tests of `standing_rulings.md` §Touching code has a cost. Test 1: would someone care about the fix (a failure that happened, a significant finding that ordinary operation reaches, a failing test)? A real chance to void a run always passes test 1. Test 2: if yes, you make the fix in this run, test first.
-- File an item for a fix that passes test 1 only with the evidence that §Touching code has a cost lists. That evidence is: no tools or access, the fix is unknown, one of the user's six acts (`CLAUDE.md` §Only six acts stay with the user), a north-star bar, or files that another live run holds. Write that evidence on the item.
+- File an item for a fix that passes test 1 only with the evidence that §Touching code has a cost lists. That evidence is: a verdict that must stay independent of the work, no tools or access, the fix is unknown, one of the user's six acts (`CLAUDE.md` §Only six acts stay with the user), a north-star bar, or files that another live run holds. Write that evidence on the item.
 - A real alarm whose fix fails test 1 files no item. Note `not worth the touch: <why>` on the alarm item.
 - One cause seen by several alarms is one item.
 - Note each alarm item. Note an Operations-only alarm (`alarm:<aid>`) on your own item.
@@ -193,7 +193,7 @@ How the caps bind in the code (`role_launch.py`):
 - The Dispatcher is a program. The Dispatcher picks the account for new work.
 - For every account, Codex included, give the runway, the slope of the week, what spent it, any surprising bleed or trend, and a **forecast against the goals**.
 - The forecast takes the work of the goals in `infrastructure/state/CONDUCTOR_GOALS.md`. The forecast runs at the measured burn, to the reset of each account.
-- When the forecast says that a goal's work does not fit before a date, say so in your note on your own item. Then file one item for the Conductor with `rimflow file <ID> --for CONDUCTOR --kind owed`.
+- When the forecast says that a goal's work does not fit before a date, say so in your note on your own item. Then file one item for the Conductor with `rimflow file <ID> --for CONDUCTOR --kind owed --wakes rm-dispatcher.timer` (the Dispatcher's next Operations run reads it again).
 - The title of the `owed` item names the work that will not fit, and the date. The title holds no account, token or budget figure.
 - While an item of yours about the same work and date is open, put a note on that item. File no second item.
 - The figures stay in your note on your own item.

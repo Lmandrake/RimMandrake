@@ -485,6 +485,21 @@ class Ledger:
         return i in self.ids
 
 
+def t_an_item_exists_only_when_filed():
+    import tempfile
+    top = tempfile.mkdtemp(prefix="gp-tree-")
+    d = os.path.join(top, "infrastructure", "state", "ledger", "events")
+    os.makedirs(d)
+    with open(os.path.join(d, "BENCH.jsonl"), "w") as f:
+        f.write('{"seat":"BENCH","event":"file","id":"RIMMANDRAKE_FILE_REAL_ITEM_HERE","for":"BENCH","title":"t","kind":"task"}\n')
+        f.write('{"seat":"BENCH","event":"spawn","from":"RIMMANDRAKE_FILE_REAL_ITEM_HERE","name":"RIMMANDRAKE_SPAWN_CHILD_ITEM_HERE"}\n')
+        f.write('{"seat":"BENCH","event":"note","id":"RIMMANDRAKE_FILE_REAL_ITEM_HERE","text":"see RIMMANDRAKE_TYPO_ONLY_IN_NOTE"}\n')
+    t = G.Tree(top)
+    check(t.item("RIMMANDRAKE_FILE_REAL_ITEM_HERE") is True and t.item("RIMMANDRAKE_SPAWN_CHILD_ITEM_HERE") is True,
+          "tree: a filed or spawned item exists")
+    check(t.item("RIMMANDRAKE_TYPO_ONLY_IN_NOTE") is False, "tree: an id that only a note names is no item")
+
+
 def t_one_list_for_a_meaning_nobody_finds():
     calls = []
 
@@ -583,6 +598,7 @@ def main():
     t_a_principal_gets_a_note()
     t_the_check_verb_exits_for_a_caller()
     t_one_list_for_a_meaning_nobody_finds()
+    t_an_item_exists_only_when_filed()
     t_the_recheck_sees_a_dead_check()
     t_the_launch_recheck_reads_no_live_router()
     t_the_lint_is_found_in_its_home_repo()

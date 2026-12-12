@@ -120,6 +120,11 @@ def t_take_check_reads_red_on_a_passed_conductor_wait():
     voided = item("VOIDED", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
     st_void = {"VOIDED": [{"at": t_took, "unit": "u_void", "failed": None, "void": "killed"}]}
     assert [i.id for i in O.take_late(world(voided), st_void, "BENCH", NOW)] == ["VOIDED"], "voided attempt spends nothing"
+    other = item("OTHER_SEAT_LATE", owner="OWNER", wait_until="2026-11-23T08:00:00Z")
+    assert sorted(i.id for i in O.take_late(world(other, late), {}, None, NOW)) == ["LATE", "OTHER_SEAT_LATE"], \
+        "the take check (seat None) reads every seat's wait, as the lane's take row does"
+    import inspect
+    assert inspect.signature(O.take_check_main).parameters["seat"].default is None, "take_check.py reads every seat"
     saved_led, saved_ev = os.environ.get("RIMFLOW_LEDGER"), O.model.EVENTS
     try:
         os.environ["RIMFLOW_LEDGER"] = os.path.join(tmp, "no_ledger_here", "events.jsonl")

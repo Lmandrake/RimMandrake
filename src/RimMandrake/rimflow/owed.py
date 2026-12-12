@@ -51,6 +51,120 @@ EVIDENCE = (("a commit sha (7+ hex)", re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{7,40
 SHAPES = "; ".join(n for n, _ in EVIDENCE)
 
 
+# What wakes an owed line (RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM; boundary
+# design/specs/2026-11-24-owed-view-named-waits/boundary.md §Each owed line names what wakes it). No program works an
+# owed line (list_shape.filer_owns), so a line names a trigger a program reads (a dated wait, an outcome check, a timer)
+# or its class: SHOW (a look the owner owes) or HIS (only the owner decides). On 2026-12-10 34 lines named none of these
+# and sat, 19 of them 7 to 24 days late.
+CLASSES = ("SHOW", "HIS")
+TIMER = re.compile(r"^[A-Za-z0-9@_.:-]+\.timer$")
+WAKES_NOTE = "WAKES:"           # a later note that names the line's timer or class (model.Item.wakes reads it)
+TRIGGER_REPAIR = ("REPAIR: name what wakes the line, one of: --wait-until <YYYY-MM-DD> --wait-reason \"<who acts next "
+                  "and on what>\" (a dated wait); --effect cmd:<check> (an outcome check, exit 0 when done); --wakes "
+                  "<unit>.timer (the timer whose program acts); --wakes SHOW or --wakes HIS (a look he owes, or his "
+                  "decision). Work that a worker can do is a ticket, not an owed line: file it without --kind owed.")
+# A hold named in a wait or block reason: "his FeverWood hold", "the hold on Contagion", "held Stillsand". A negation
+# just before it ("no owner hold remains on FeverWood") names no live hold. Ids (UPPER_SNAKE) never match: `_` is a word
+# character, so "HELD_FEVER_WOOD" has no word boundary.
+_NEG_BEFORE = re.compile(r"\b(?:no|not|never|none|without)\b[^.;:()]{0,24}$", re.I)
+
+
+def wakes_of(text):
+    """-> the timer or class that `text` names first ("HIS: his act 2" -> "HIS"), else None. Pure."""
+    t = str(text or "").strip()
+    if t.upper().startswith(WAKES_NOTE):
+        t = t[len(WAKES_NOTE):].strip()
+    word = re.split(r"[\s:;,]+", t, maxsplit=1)[0] if t else ""
+    if word.upper() in CLASSES:
+        return word.upper()
+    return word if TIMER.match(word) else None
+
+
+def filing_fault(wait_until=None, effect=None, wakes=None):
+    """-> None when an owed filing names its trigger or class, else (what, repair). Pure."""
+    if wakes is not None and not wakes_of(wakes):
+        return ("--wakes %r is neither a timer (<unit>.timer) nor a class (%s)" % (wakes, ", ".join(CLASSES)),
+                TRIGGER_REPAIR)
+    if wait_until or effect or wakes:
+        return None
+    return ("the owed line names no trigger a program reads (no dated wait, outcome check or timer) and no class "
+            "(SHOW, HIS): no program works an owed line, so nothing would wake it", TRIGGER_REPAIR)
+
+
+def trigger_text(it, now):
+    """-> what wakes an owed item, as the view says it, or None. A wait whose date has passed woke the line already and
+    wakes nothing more. Pure."""
+    w = wakes_of(getattr(it, "wakes", None))
+    if w:
+        return "[%s]" % w if w in CLASSES else "wakes %s" % w
+    if getattr(it, "effect", None):
+        return "check"
+    e = model.iso_epoch(str(getattr(it, "wait_until", None) or "")) if getattr(it, "wait_until", None) else None
+    if e is not None and e > now:       # its date, whatever the state: a proposed line filed with --wait-until too
+        return "wait"
+    return None
+
+
+def _mod_rx(mod):
+    """FeverWood -> a pattern that also takes "Fever Wood"."""
+    parts = re.findall(r"[A-Z][a-z0-9]*|[a-z0-9]+|[A-Z]+(?![a-z])", mod) or [mod]
+    return r"\s*".join(re.escape(p) for p in parts)
+
+
+def named_holds(text, mods):
+    """-> [mod]: the mods whose hold `text` names, in `mods` spelling, not negated. Pure."""
+    out, t = [], str(text or "")
+    for m in mods:
+        p = _mod_rx(m)
+        for rx in (r"\b(?:%s)(?:'s)?\s+(?:owner(?:'s)?\s+)?hold\b" % p,
+                   r"\bhold(?:s)?\s+(?:on|of)\s+(?:the\s+)?(?:%s)\b" % p,
+                   r"\bheld\s+(?:%s)\b|\b(?:%s)\s+(?:is\s+|stays\s+|remains\s+)?held\b" % (p, p)):
+            hit = next((h for h in re.finditer(rx, t, re.I) if not _NEG_BEFORE.search(t[:h.start()])), None)
+            if hit:
+                out.append(m)
+                break
+    return out
+
+
+def stale_holds(it, rows, mods):
+    """-> ["<mod> (<what the store says>)"]: holds that the item's wait or block names and the store lists as no owner
+    hold. rows: {mod: row} from mod_owner_hold.load() (a `control` row is a `pipe off`, not his hold). Pure."""
+    text = " ".join(str(x) for x in ((getattr(it, "wait_reason", None) if getattr(it, "wait_until", None) else None),
+                                     (getattr(it, "blocked_reason", None) if getattr(it, "blocked", False) else None))
+                    if x)
+    keyed = {re.sub(r"\s+", "", k).lower(): r for k, r in (rows or {}).items()}
+    out = []
+    for m in named_holds(text, mods):
+        row = keyed.get(m.lower())
+        if row and not row.get("control"):
+            continue
+        out.append("%s (%s)" % (m, "OFF by pipe act %s, no owner hold" % (row.get("act") or "?") if row
+                                else "the store lists no hold"))
+    return out
+
+
+def read_holds():
+    """-> (rows, cause): rows {mod: row} of the control store's holds, or (None, cause) when it could not be read."""
+    try:
+        try:
+            from . import mod_owner_hold as MH
+        except ImportError:
+            import mod_owner_hold as MH
+        return MH.load(), None
+    except Exception as e:      # any failure to read is a could-not-look, named; never a calm "no holds"
+        return None, "%s: %s" % (type(e).__name__, e)
+
+
+def known_mods(repo=None, rows=None):
+    """-> [mod]: the concept folders of design/concepts and the store's held mods (the names a hold can be on)."""
+    d = os.path.join(repo or os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "design", "concepts")
+    try:
+        names = [n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)) and not n.startswith((".", "_"))]
+    except OSError:
+        names = []
+    return sorted(set(names) | set(rows or {}), key=lambda n: (-len(n), n))   # longest first: PyrelandsMechanics
+
+
 def is_owed(it):
     return getattr(it, "kind", None) == KIND
 
@@ -138,10 +252,11 @@ def take_late(world, attempts, seat="BENCH", now=None):
 
 def named_waits(world, seat="BENCH", now=None):
     """-> [item], the soonest date first: the seat's open items that are not owed items and whose dated wait names the
-    Conductor. Nothing else starts such an item: the Workshop Pipeline reads a wait as Waiting, and no owed item exists. Pure."""
-    seat = model.canonical(seat)
+    Conductor. Nothing else starts such an item: the Workshop Pipeline reads a wait as Waiting, and no owed item exists.
+    seat None: every seat's (the take check, as the lane's take row reads every open item). Pure."""
+    seat = model.canonical(seat) if seat else None
     return sorted((i for i in world.items.values()
-                   if i.owner == seat and i.open and i.kind not in (KIND, "standing") and i.wait_until
+                   if (seat is None or i.owner == seat) and i.open and i.kind not in (KIND, "standing") and i.wait_until
                    and names_conductor(i.wait_reason)), key=lambda i: (str(i.wait_until), i.id))
 
 
@@ -167,12 +282,28 @@ def _blind(cause):
     return c if c.startswith("could not look") else "could not look (%s)" % (c or "no cause given")
 
 
-def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None):
+def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None, holds=None, mods=()):
     """-> [line]: the owed view, at most MAX_LINES unless `show_all`. Pure.
-    stops, asks: (rows, cause) from conductor_stops.load and conductor_stops.asks (None: not read, no block)."""
+    stops, asks: (rows, cause) from conductor_stops.load and conductor_stops.asks (None: not read, no block).
+    holds: (rows, cause) from read_holds (None: not read); mods: the names a hold can be on (known_mods). An item line
+    whose wait or block names a hold that the store lists as no owner hold ends `STALE HOLD: <mod> (<store>)`; an owed
+    line that names no trigger ends `NO TRIGGER`."""
     now = model.epoch_now() if now is None else now
     act, wait = split(world, seat, now)
     body = []
+    hold_rows = holds[0] if holds is not None else None
+    if holds is not None and hold_rows is None:
+        body.append((None, "HOLDS: " + _blind(holds[1]) + "; no hold named below is checked against the store"))
+
+    def marks(i, owed_line=False):
+        out = ""
+        if owed_line:
+            t = trigger_text(i, now)
+            out += "  NO TRIGGER" if t is None else ("  " + t if t not in ("wait", "check") else "")
+        if hold_rows is not None:
+            s = stale_holds(i, hold_rows, mods)
+            out += ("  STALE HOLD: " + ", ".join(s)) if s else ""
+        return out
     if stops is not None:       # the stops no program ends: the Conductor is told first (conductor_stops.py)
         rows, cause = stops
         if rows is None:
@@ -195,7 +326,7 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None):
         late = "LATE" if s is not None and s > LATE_S else "    "
         extra = ("  for %s" % i.caused_by if i.caused_by else "") + \
                 ("  (blocked: %s)" % (i.blocked_reason or "unexplained") if i.blocked else "")
-        body.append((i, "  %-6s %s  %s  %s%s" % (age, late, i.id, _title(i), extra)))
+        body.append((i, "  %-6s %s  %s  %s%s%s" % (age, late, i.id, _title(i), extra, marks(i, owed_line=True))))
     named = named_waits(world, seat, now)
     if named:
         nwin = sum(1 for i in named if window_act(i))
@@ -204,14 +335,15 @@ def view(world, seat="BENCH", now=None, show_all=False, stops=None, asks=None):
                      % (len(named), nwin, "" if nwin == 1 else "s")))
         for i in named:
             e = model.iso_epoch(str(i.wait_until))
-            body.append((i, "  %s%s  %s  %s: %s  [%s]" % ("PASSED " if e is not None and e <= now else "until ",
-                                                         str(i.wait_until)[:10], i.id, _title(i), i.wait_reason,
-                                                         "WINDOW ACT" if window_act(i) else "a run takes it")))
+            body.append((i, "  %s%s  %s  %s: %s  [%s]%s" % ("PASSED " if e is not None and e <= now else "until ",
+                                                           str(i.wait_until)[:10], i.id, _title(i), i.wait_reason,
+                                                           "WINDOW ACT" if window_act(i) else "a run takes it", marks(i))))
     if wait:
         body.append((None, "WAITING (%d):" % len(wait)))
         for i in wait:
-            body.append((i, "  %-6s %s  %s  until %s: %s" % (_age(i.created_at, now)[1], i.id, _title(i),
-                                                             (i.wait_until or "?")[:10], i.wait_reason or "?")))
+            body.append((i, "  %-6s %s  %s  until %s: %s%s" % (_age(i.created_at, now)[1], i.id, _title(i),
+                                                               (i.wait_until or "?")[:10], i.wait_reason or "?",
+                                                               marks(i))))
     head = banner(world, seat, now)
     if show_all or 1 + len(body) <= MAX_LINES:
         return [head] + [ln for _, ln in body]
@@ -362,7 +494,7 @@ def _lane_attempts(lane_dir=None):
     return {k: (v or {}).get("attempts") or [] for k, v in (st.get("items") or {}).items()}
 
 
-def take_check_main(world=None, lane_dir=None, now=None, seat="BENCH"):
+def take_check_main(world=None, lane_dir=None, now=None, seat=None):
     """`take_check.py` (the item's outcome check): 0 no wait that names the Conductor sits past its date untaken (a lane run since the date,
     or a `WINDOW ACT:` note since the wait), 1 one or more do (one line each), 2 could not look (the ledger or the
     lane's state.json unreadable; nothing was judged)."""

@@ -436,7 +436,9 @@ def cmd_queue(args, seat):
             from . import conductor_stops as _cs
         except ImportError:
             import conductor_stops as _cs
-        print("\n".join(_owed().view(w, which, show_all=args.all, stops=_cs.load(), asks=_cs.asks(evs, w))))
+        holds = _owed().read_holds()        # the store's holds: a wait or block naming one it lacks reads STALE HOLD
+        print("\n".join(_owed().view(w, which, show_all=args.all, stops=_cs.load(), asks=_cs.asks(evs, w), holds=holds,
+                                      mods=_owed().known_mods(None, holds[0]))))
         return 0
     try:
         from . import render as _render
@@ -2202,6 +2204,7 @@ def _file(args, seat, w, pf, evs=()):
               % (fw, args.id, fw, args.for_))
         args.for_ = fw
     ev["for"] = args.for_
+    _owed_trigger_gate(args, seat, ev)       # before any write: an owed line names what wakes it (owed.filing_fault)
     order = _filing_order(args, seat, w)     # checked before any write: a refused order writes nothing at all
     independent = (getattr(args, "independent", None) or "").strip()
     if independent:
@@ -2381,6 +2384,28 @@ def _order_suspected(args, seat, w, evs, ev):
         print(text + "\nThe return is recorded; this run must file it before it ends.")
         sys.exit(6)
     return sigs
+
+
+def _owed_trigger_gate(args, seat, ev):
+    """An owed line names a trigger a program reads (a dated wait, an outcome check, a timer) or a class (SHOW, HIS):
+    no program works an owed line (list_shape.filer_owns), so on 2026-12-10 34 lines sat, 19 of them 7 to 24 days late
+    (RIMMANDRAKE_CLASS_EACH_OWED_LINE_OR_NAME_ITS_WAKING_PROGRAM). A launched run is refused with the REPAIR line; the
+    owner and the Conductor window go on with a form note (principal.py), and the owed view marks the line NO TRIGGER."""
+    import principal
+    wakes = getattr(args, "wakes", None)
+    if args.kind != _owed().KIND:
+        if wakes is not None:       # a principal goes on without the field; anyone else is refused
+            principal.form("--wakes dropped: it names what wakes an owed line, and %s is of kind %s" % (args.id, args.kind),
+                           refusal="REFUSED (form): --wakes goes with --kind owed. Nothing was written.\n"
+                                   "REPAIR: add --kind owed, or drop --wakes.", event=ev, seat=seat, die=die)
+        return
+    fault = _owed().filing_fault(getattr(args, "wait_until", None), getattr(args, "effect", None), wakes)
+    if fault:
+        principal.form(fault[0], refusal="REFUSED (form): %s %s. Nothing was written.\n%s" % (args.id, fault[0], fault[1]),
+                       event=ev, seat=seat, die=die)
+    w = _owed().wakes_of(wakes) if wakes is not None else None
+    if w:
+        ev["wakes"] = w
 
 
 def _say_order(w, iid, written):
@@ -3442,6 +3467,7 @@ def _close_evidence(args, seat, evs, sha):
     -> (the verify event or None, the world as it reads with that pass). Nothing is written here."""
     ev = {"seat": seat, "event": "verify", "id": args.id, "result": "pass", "config": args.config or "close",
           "evidence": args.evidence.strip(), "sha": sha, "level": args.level or "L0"}
+    _warn_dead_evidence(args.evidence)
     try:
         model.check(ev, _replay_now())
         w2 = model.replay(evs + [dict(ev, ts=model.now(), tsn=time.time_ns())])
@@ -3856,7 +3882,7 @@ def cmd_implemented(args, seat):
     if pub is None:
         die("implemented: %s is not an ancestor of %s (or does not resolve here).\n\n"
             "`built` means PUBLISHED — a local or unpushed commit is not built.\n"
-            "  push it:   git pull --rebase origin main && git push origin HEAD:main\n"
+            "  land it:   ./publish -m \"<what>\" <paths>   (a commit reaches origin/main only through ./publish)\n"
             "  or fetch:  git fetch origin   (this clone's %s may be stale)\n"
             "then run this again." % (sha, gitindex_ref(), gitindex_ref()))
     full, ref = pub
@@ -3934,9 +3960,9 @@ def _move_prose_back(iid):
     return os.path.relpath(old, model.ROOT), os.path.relpath(new, model.ROOT)
 
 
-def cmd_verify(args, seat):
-    _, w = load()
-    dead = _dead_evidence(args.evidence)
+def _warn_dead_evidence(evidence):
+    """The warning that `verify` and `close --evidence` give for an evidence path that is not on disk (recorded anyway)."""
+    dead = _dead_evidence(evidence)
     if dead:
         sys.stderr.write(
             "\u26a0\ufe0f  EVIDENCE THAT DOES NOT RESOLVE — recorded anyway, but say so:\n"
@@ -3945,6 +3971,11 @@ def cmd_verify(args, seat):
               "the file NOW while\n   you still have it — Player.log rotates on the next "
               "launch and is then gone for\n   good. If it truly cannot be kept, put the "
               "numbers themselves in --evidence so\n   they survive without it.\n")
+
+
+def cmd_verify(args, seat):
+    _, w = load()
+    _warn_dead_evidence(args.evidence)
     before = w.items.get(args.id)
     # A criterion run defaults its sha to the BUILT sha — the artifact under test — not
     # to this clone's HEAD, which may be anything (addendum rec. 4).
@@ -4910,7 +4941,8 @@ def _bridge_other_host_locked(args, seat, w, hk):
             die("--idle-ok and --force exclude each other: --idle-ok is the delegated take of a FREE bridge")
         if refusal:
             die(refusal)
-    why, refusal = _take_decision(holder, seat, holder_idle, args.force, args.purpose, owner=owner)
+    # the holder's purpose, as the local take reads it (the taker's own --for printed as the holder's until 2026-12-11)
+    why, refusal = _take_decision(holder, seat, holder_idle, args.force, ent.get("purpose"), owner=owner)
     if refusal:
         die(refusal.replace("rimflow bridge take", "rimflow bridge take --host %s" % hn))
     take = ["take", "--seat", seat, "--for", args.purpose or "(no purpose given)", "--identity-json", ident]
@@ -5739,6 +5771,10 @@ def build_parser():
                    help="file it with a dated wait, in the same act and publish (YYYY-MM-DD or ISO time, ahead of now); "
                         "takes --wait-reason")
     s.add_argument("--wait-reason", dest="wait_reason", help="with --wait-until: who acts next and on what")
+    s.add_argument("--wakes", metavar="TIMER|SHOW|HIS",
+                   help="with --kind owed: what wakes the line when no dated wait or outcome check does: a timer "
+                        "(<unit>.timer) whose program acts, SHOW (a look he owes) or HIS (his decision). An owed line "
+                        "names one of these four (owed.filing_fault); a later `note --text \"WAKES: <...>\"` sets it")
     s.add_argument("--independent", metavar="WHY",
                    help="no order is needed: why (a filing whose facts suspect an order, and states none, is returned "
                         "until it gives --blocked-on or this; order_signals.py)")
