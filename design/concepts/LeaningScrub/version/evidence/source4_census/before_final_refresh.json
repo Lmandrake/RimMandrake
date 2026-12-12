@@ -1,0 +1,21 @@
+{
+ "state": "NOT BUILT",
+ "faults": [
+  {
+   "what": "version/build_state.md (last changed in 75178fc3c9) is older than the change a610452ea3 under src/RimMandrake/LeaningScrub (Source but its test projects, Defs or Patches)",
+   "path": "a run that did not write the code reads the change since the page (`git diff 75178fc3c9 a610452ea3 -- src/RimMandrake/LeaningScrub/Source src/RimMandrake/LeaningScrub/Defs src/RimMandrake/LeaningScrub/Patches ':(exclude)src/RimMandrake/LeaningScrub/Source/SelfTest' ':(exclude)src/RimMandrake/LeaningScrub/Source/EcologyCheck' ':(exclude)src/RimMandrake/LeaningScrub/Source/EconomicsCheck' ':(exclude)src/RimMandrake/LeaningScrub/Source/EconomyCaptureCheck' ':(exclude)src/RimMandrake/LeaningScrub/Source/HealingCheck'`) against the rows, brings design/concepts/LeaningScrub/version/build_state.md up to date and commits it"
+  },
+  {
+   "what": "row plan_property_proof: EVIDENCE_HOOK is not a word in src/RimMandrake/LeaningScrub/validation.py or anywhere in the mod's Source or Defs",
+   "path": "correct the where of row plan_property_proof to the symbol that does the effect, or build it"
+  }
+ ],
+ "notes": [],
+ "rev": "869e427648e1b8027637887e5f64a4583cccbdd9",
+ "counts": {
+  "built": 194,
+  "UNREAD": 42,
+  "partial": 2
+ },
+ "why": "2 fault(s): version/build_state.md (last changed in 75178fc3c9) is older than the change a610452ea3 under src/RimMandrake/LeaningScrub (Source but its test projects, Defs or Patches); row plan_property_proof: EVIDENCE_HOOK is not a word in src/RimMandrake/LeaningScrub/validation.py or anywhere in the mod's Source or Defs"
+}

@@ -1,0 +1,267 @@
+{
+  "reader": "/root/source4_census",
+  "at": "2026-12-12T20:25:37.192170+00:00",
+  "prior_census": "75178fc3c93a85a8bde8178a7ba55dd86cd26e03",
+  "source_anchor": "869e427648e1b8027637887e5f64a4583cccbdd9",
+  "scope": "independent delta source census; no test or live verdict",
+  "row_inventory": {
+    "locked_bars": 123,
+    "contracts": 71,
+    "plan_effects": 44,
+    "total": 238
+  },
+  "xml_files": 62,
+  "xml_parse_faults": 0,
+  "read_production_delta": [
+    {
+      "path": "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+      "sha256": "9e462ffa715eb1afa93695019605d7e850328bb4a49efd025696dcf04a35467a",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_CrownMobKernel.cs",
+      "sha256": "0fc3c69181b2807bdd2ef2a365e587e04b0bb47212a7ffa57ec9b94b30214d49",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_DamageObservationKernel.cs",
+      "sha256": "d8c543d63b31a9d410d654cd4c9da708dab8fb87d2bf38e2fa11ddc8b315edd6",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_EcologyKernel.cs",
+      "sha256": "e8f528a3c80c39a00dd87ad1c18e708033a512d761e0291c11ed10953906cbb9",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+      "sha256": "f45b00249b1d2196c87f45de977beb311e93d0e9a93542dbe6bf27134d2b41c0",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_ObservationJsonKernel.cs",
+      "sha256": "b9dc75b83953a73e1da81ba738bddaa51c6e42a6e54bca7e6e0cfb7f9ef19e5d",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_ProgressScopeKernel.cs",
+      "sha256": "80566d357fb2a552973c9bac9a05c2cfe5dcc31cdd881e6d379db58119f4b520",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs",
+      "sha256": "d72a23b528214be3d3b5628469dd316aaf104427f23a15471ffa61a153e2213a",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_EcologyObservation.cs",
+      "sha256": "c6d6600a68868cf0c4863004639b3cf650709124a42b6feb8df6fb40741e5891",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_EconomyCapture.cs",
+      "sha256": "3572037adf52bbe7c1ab7320d8a6b37317183dcd64b08b21eaba8f47de215cc5",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_FireObservation.cs",
+      "sha256": "1070c8f3a16745e2ca429a31b9c839401b5b9c58aad06bfdd02c5947a7d157ca",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_FireStamp.cs",
+      "sha256": "b4429e98c47860e95d1898cfc489d4df0ad612072343120628d93f68aeda5ffe",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_FormGraphics.cs",
+      "sha256": "7ee92af6c48f95175ef19a70a87be20732007ea0555e7f576154a40baa44f5e0",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_HomeRoutesObservation.cs",
+      "sha256": "6bf6fa5f861277a7be939223364f079539f04e292b6540713a0b3c4d8cef2aba",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_HomeWalkTap.cs",
+      "sha256": "0834810174226c5e763f670645946c0a0c7c0e689cf1e59c5cd0619c21aa02e9",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrub.csproj",
+      "sha256": "5450932b3b75605cb7d09081058927e6a274fd54c9e0b297cdc40de443696f36",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+      "sha256": "61a69ee4564767019baf4ee274d4d29968fe1171df01cf545bf5a97b5457ce9f",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_LoadedMapFlights.cs",
+      "sha256": "c1c5d1ce3f3abca3e2c55346ab9646f25c4bca31f68d28270a4c19bae129257a",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_MaterialFuel.cs",
+      "sha256": "04c0e336b46f3721498dcfaf9fb19893ac9769a83bf70b8164b927450087df7b",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_NativeProgressScope.cs",
+      "sha256": "62365e533181c989bd80442ef41342118fc60c9da65e3989397c8d228ce9ee9c",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_ProductionRetentionObservation.cs",
+      "sha256": "ace5fb62e3d46578cea5ab882caecf1d1fc02bb221964be7f0e080f7e83e94e8",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_ProductionTimingObservation.cs",
+      "sha256": "204673e5c0aa64e4a1a7fa2fbecaafec3c25613f94e46858b22195ad0f70e224",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_Ripple.cs",
+      "sha256": "0aca776c93f07fe64fbed7e54b54a17a24a1eac6f41d9d0befe1aa4998d3f2b4",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_RippleObservation.cs",
+      "sha256": "6c33463cbea9d91afc5125b6ddbcb957474821b3bf4e6488827bfe9fd7f14d08",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_RippleTargeting.cs",
+      "sha256": "680564f53929de85d2de775cab60df78ab6476cc975ff1a9dd23712d8835e279",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_ScrubEcology.cs",
+      "sha256": "95dbfb8d16f086655a61dcb1ec6fcf7452fcc9e35de98e084ed642082162aa81",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_StallFormsObservation.cs",
+      "sha256": "a79686c733a9c48d073c0ef0a4e53e5c068e5bab7758f554fe10653b8567c296",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_SweetlineObservation.cs",
+      "sha256": "839e792ac98cc5a1cbcc328fbfa056d3e6c3898913db240f1b7c6f84cd75ef72",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_SweetlineScratching.cs",
+      "sha256": "a73b11b9c240d47eedb51538f69ca3879220ef91d9bdfa04fe53f41e76d1f753",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+      "sha256": "843a4d6ac02750623559aa5460750c25421856e46ab7bdfa6c5647e266ac5c1f",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_VenomvineForms.cs",
+      "sha256": "1205d058e16a8e6672e86d4e65f6ad4f5acb9f1eebf6f9da4d6e78b55bf385e0",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_VenomvineFourForms.cs",
+      "sha256": "cb84e568adc8a31925c4a90796faa7a216c9db8d818784d73658fbe3a55d0b79",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_VenomvineRooms.cs",
+      "sha256": "b53550bd0d06ca9786aab2bff364b2555977a9163708afce4b579dd07c1645e6",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_VineFormsObservation.cs",
+      "sha256": "71ec7e72cb14c5dbd4a4a57356ef23fd3f0ebb01326dc98b6253ecdbab2bc43b",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_VineRoomsObservation.cs",
+      "sha256": "5795a95ae04452a5d1bc648fa4d218a3ff61458918d60df798ace77185e0c929",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    },
+    {
+      "path": "src/RimMandrake/LeaningScrub/Source/RM_WeatherObservation.cs",
+      "sha256": "554fd1376a7e48acb31de10432e31702af53fc1ee567f441f6363fe2294a6767",
+      "state": "independently read; compare exact committed bytes at the Source anchor before final census"
+    }
+  ],
+  "findings": [
+    {
+      "row": "plan_property_proof",
+      "fact": "The seven native TakingEvent arms, actual property spine, saved adapter/table binding and original-scene capture hook are committed.",
+      "state": "built; implementation presence, no live acceptance"
+    },
+    {
+      "row": "plan_scene_catalog",
+      "fact": "Original-station readers are dispatched by the committed saved range under capture/handoff hooks, and the actual table names that adapter.",
+      "state": "built; implementation presence, no live acceptance"
+    }
+  ],
+  "publication": "final independent census prepared; publish explicit census paths, then check actual PUBLISHED object",
+  "working_where_reference_check": {
+    "files": 92,
+    "unresolved": [
+      [
+        "plan_property_proof",
+        "validation.py",
+        "EVIDENCE_HOOK"
+      ]
+    ],
+    "source_wide_fallbacks": []
+  },
+  "draft_page": "design/concepts/LeaningScrub/version/build_state.md",
+  "draft_at": "2026-12-12T21:06:31.969618+00:00",
+  "draft_counts": {
+    "built": 194,
+    "UNREAD": 42,
+    "partial": 2,
+    "not built": 0
+  },
+  "committed_where_check": {
+    "anchor": "b3cd4dc0b6b470f7aa7943bf1437d422694288af",
+    "files": 116,
+    "faults": []
+  },
+  "remaining": [],
+  "final_anchor": "869e427648e1b8027637887e5f64a4583cccbdd9",
+  "restoration_commit": "2b7c207cd8c2bf08ae1feb595877db84489c2282",
+  "final_read_at": "2026-12-12T22:13:02.307997+00:00",
+  "final_counts": {
+    "built": 196,
+    "UNREAD": 42,
+    "partial": 0,
+    "not built": 0
+  },
+  "final_reference_check": {
+    "anchor": "869e427648e1b8027637887e5f64a4583cccbdd9",
+    "files": 121,
+    "faults": []
+  },
+  "final_xml_check": {
+    "files": 62,
+    "faults": 0
+  },
+  "native_delta_from_source4": [],
+  "committed_catalog_bindings": {
+    "sc_maker": "fire_accountability",
+    "sc_stall_wait": "runway_ecology",
+    "sc_stall_predation": "runway_ecology",
+    "ix_conceal_hunt": "runway_ecology",
+    "sc_sleeper": "runway_ecology",
+    "sc_smother_claim": "loaded_colony"
+  },
+  "upgraded_binding_rows": [
+    "plan_scene_catalog",
+    "plan_property_proof"
+  ],
+  "conditional_followup": "If the later Source4 formal reader changes production code, read that committed delta and refresh this census; no future repair is presumed here."
+}
