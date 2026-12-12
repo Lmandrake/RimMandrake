@@ -193,7 +193,10 @@ def t_a_plain_write_runs_no_git():
     C.ledger_landing.land = lambda *a, **k: calls.append(a) or 0
     try:
         env = cli_env(c)
-        old = {k: os.environ.get(k) for k in env}
+        drop = ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID", "RM_ROLE_UNIT")
+        old = {k: os.environ.get(k) for k in (*env, *drop)}
+        for k in drop:
+            os.environ.pop(k, None)
         os.environ.update(env)
         try:
             C.main(["note", ITEM, "--text", "in process", "--seat", "BENCH", "--why", "t"])
