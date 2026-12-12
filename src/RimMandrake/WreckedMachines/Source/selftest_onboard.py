@@ -380,6 +380,30 @@ def main():
             say(got == {"Kludged": 1, "Refurbished": 1}, "a donor with %s: the Kludged and the Refurbished level each keep one <processes> element"
                 % ("an empty process list" if donor_has_element else "a processor and no <processes> element"), "exit %d, %s" % (rc, got), "1 on both")
 
+        # ---- Breakdownable: a donor that already holds CompProperties_Breakdownable keeps one on Kludged and Refurbished and
+        # none on Wrecked (never duplicated), and removing Breakdownable from a stamped processing level fails donor_fidelity.
+        def bd_counts(m_):
+            return {d.findtext("defName").rsplit("_", 1)[1]: [li.get("Class") for li in d.findall("comps/li")].count("CompProperties_Breakdownable")
+                    for d in etree.parse(staged(m_, "levels.xml")).getroot() if isinstance(d.tag, str)}
+
+        m, v = fresh()
+        edit(os.path.join(v, "1.6", "Defs", "ThingDefs_Buildings", "Buildings_Factories.xml"),
+             lambda r: r.find("ThingDef/comps").append(etree.fromstring('<li Class="CompProperties_Breakdownable"/>')))
+        rc, _ = run(["stamp", "smelter", "--mod", m, "--vfef", v])
+        got = bd_counts(m) if rc == 0 else {}
+        say(rc == 0 and got == {"Wrecked": 0, "Kludged": 1, "Refurbished": 1},
+            "a donor that already holds Breakdownable keeps one on Kludged and Refurbished, none on Wrecked",
+            "exit %d, %s" % (rc, got), "exit 0, Wrecked 0, Kludged 1, Refurbished 1")
+
+        m, v = fresh()
+        run(["stamp", "smelter", "--mod", m, "--vfef", v])
+        edit(staged(m, "levels.xml"), lambda r: [li.getparent().remove(li) for li in r.findall("ThingDef")[1].findall("comps/li")
+                                                 if li.get("Class") == "CompProperties_Breakdownable"])
+        res, _ = faults(m, v)
+        say(any("Breakdownable" in f for f in res["donor_fidelity"]),
+            "PLANT Breakdownable dropped from the Kludged level: check faults donor_fidelity",
+            "%d faults" % len(res["donor_fidelity"]), "at least 1 that names Breakdownable")
+
         # ---- land
         m, v = fresh()
         run(["stamp", "smelter", "--mod", m, "--vfef", v])

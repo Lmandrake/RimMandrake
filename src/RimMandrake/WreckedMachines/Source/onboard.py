@@ -834,6 +834,9 @@ def own_checks(mod, key, vfef, other_ids):
         for nm, d in (("Kludged", k), ("Refurbished", r)):
             if text(comp_of(d, PROCESSOR), "canOverclock") != "false":
                 bad["donor_fidelity"].append("%s can be overclocked" % nm)
+            n_bd = sum(1 for c in d.findall("comps/li") if c.get("Class") == BREAKDOWNABLE)
+            if n_bd != 1:
+                bad["donor_fidelity"].append("%s has %d %s comps (want 1)" % (nm, n_bd, BREAKDOWNABLE))
     if text(r, "graphicData/texPath") != text(donor, "graphicData/texPath"):
         bad["donor_fidelity"].append("Refurbished draws %s, not the donor's own %s" % (text(r, "graphicData/texPath"), text(donor, "graphicData/texPath")))
     # study ids: the formula, and no other staged line uses one

@@ -79,8 +79,12 @@ def checks(mod):
     out.append(("toward_centre_mixed", bool(got) and got[0] == (191, 9), "got %s" % got[:2]))
 
     try:
-        a, b = near(Fake(reach=set(), info=False), (100, 100)), near(Fake(reach=set(), edge=False), (100, 100))
-        out.append(("nothing_is_empty", a == [] and b == [], "got %s and %s" % (a, b)))
+        ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
+        a = near(ti, (100, 100))
+        b = near(Fake(reach={(100 + d, 100 + d) for d in range(4, 13)}, edge=False), (100, 100))
+        edge_calls = [tool for tool, _ in ti.calls if tool == "jawa/reach_edge"]
+        out.append(("nothing_is_empty", a == [] and not edge_calls and b == [],
+                    "got %s (reach_edge calls %d) and %s" % (a, len(edge_calls), b)))
     except Exception as exc:  # noqa: BLE001
         out.append(("nothing_is_empty", False, "raised %s: %s" % (type(exc).__name__, exc)))
     return out
@@ -92,6 +96,8 @@ PLANTS = [
     ("the ring starts at the crew's feet", "for d in range(4, reach + 1)", "for d in range(0, reach + 1)"),
     ("the ring steps away from the centre", "sx = 1 if cx > at[0] else -1", "sx = -1 if cx > at[0] else 1"),
     ("the ring is cut short", "for d in range(4, reach + 1)", "for d in range(4, 6)"),
+    ("an unanswered map_info still queries reach_edge",
+     '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),
 ]
 
 

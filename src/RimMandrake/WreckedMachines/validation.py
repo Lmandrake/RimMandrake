@@ -653,6 +653,8 @@ def _home_cells_near(t, at, reach=12):
     """The cells 4 to `reach` cells from `at` toward the map's centre from which a pawn reaches the map's edge (outside
     every walled bay), nearest first."""
     info = t.bridge_call("jawa/map_info") or {}
+    if not info.get("sizeX") or not info.get("sizeZ"):
+        return []
     cx, cz = int(info.get("sizeX") or 0) // 2, int(info.get("sizeZ") or 0) // 2
     sx = 1 if cx > at[0] else -1
     sz = 1 if cz > at[1] else -1
