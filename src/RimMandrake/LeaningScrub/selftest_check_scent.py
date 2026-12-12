@@ -6,8 +6,10 @@ import check_scent as C
 
 def arm(name):
     positive = name.startswith('upwind_')
-    range_ = int(name.split('_')[-1]) if positive else 16
-    person = ((20 - range_/2,20) if positive else
+    range_ = int(name.split('_')[-1]) if positive or name == 'beyond_4' else 16
+    distance = {4: 2, 16: 8, 30: 23}.get(range_, 8)
+    person = ((20 - distance,20) if positive else
+              (12,20) if name == 'beyond_4' else
               (24,20) if name == 'downwind' else (0,20) if name == 'beyond' else (16,20))
     rows = [dict(rec='open'), dict(rec='track', name='animal.pos', st='ok', v='20,20', tick=0)]
     if name != 'no_person':
@@ -142,7 +144,8 @@ class Bridge:
                 person = next((p for p in self.pawns if p['id'] == self.bindings.get('person')), None)
                 scent = (person and self.settings['leanScentEnabled'] and animal['kind'] != 'RM_Fuzzviper'
                          and animal['faction'] == 'none' and person['x'] < animal['x']
-                         and animal['x'] - person['x'] <= float(self.settings['leanScentRange']))
+                         and animal['x'] - person['x'] <= (16 if self.corruption == 'fixed_range'
+                                                       else float(self.settings['leanScentRange'])))
                 self.trace = [dict(rec='open'), dict(rec='track', name='animal.pos', st='ok',v='100,100',tick=0)]
                 if person:
                     self.trace.append(dict(rec='track',name='person.pos',st='ok',v='%d,%d' % (person['x'],person['z']),tick=0))
@@ -208,6 +211,16 @@ class FullEntry(unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, 'forced'):
                 C.run(t,b.V())
         self.assertEqual(b.scene_records, ['scene-begin','scene-end'])
+
+    def test_fixed_default_range_never_passes_the_entry(self):
+        b = Bridge('fixed_range')
+        t = types.SimpleNamespace(session=b, anchor=(100, 100), bridge_call=b.call)
+        with patch('scene_world.RealWorld', return_value=types.SimpleNamespace(read_trace=lambda *_a: b.trace)):
+            with self.assertRaises(AssertionError) as failure:
+                C.run(t, b.V())
+        self.assertIn('upwind_30: no autonomous scent flee', str(failure.exception))
+        self.assertIn('beyond_4: excluded scent arm started a flee', str(failure.exception))
+        self.assertEqual(b.scene_records, ['scene-begin', 'scene-end'])
 
     def test_failed_restore_keeps_recovery_open(self):
         b = Bridge('recovery')

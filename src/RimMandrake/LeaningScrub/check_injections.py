@@ -8,6 +8,9 @@ what was read, without asserting deployed/source equality. The pass driver check
 """
 
 
+import re
+
+
 def characterize(call,kind):
     if kind not in ('ruins','camps'):
         raise ValueError(kind)
@@ -25,10 +28,19 @@ def characterize(call,kind):
     if kind=='camps':
         camps=call('jawa/map_comp_read',comp='RM_MapComponent_ScrubCamps',members='Count')
         result['camp_observation']=camps
-        if not isinstance(camps,dict) or camps.get('success') is not True or not isinstance(camps.get('values',{}).get('Count'),(int,float)):
+        values = camps.get('values') if isinstance(camps, dict) and camps.get('success') is True else None
+        count = values.get('Count') if isinstance(values, dict) else None
+        if isinstance(count, str) and re.fullmatch(r'[0-9]+', count.strip()):
+            try:
+                count = int(count)
+            except ValueError:
+                count = None
+        if type(count) is float and count.is_integer():
+            count = int(count)
+        if type(count) is not int or count < 0:
             result['why']='existing camp count unreadable'
             return result
-        result['camp_count']=camps['values']['Count']
+        result['camp_count'] = count
     result.update(outcome='CHARACTERIZED',why='deferred exploration; presence and absence are observations, never current-version acceptance')
     return result
 

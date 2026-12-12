@@ -41,14 +41,21 @@ def offences(trace, reference):
             bad.append('reference: missing lifecycle endpoints')
         if len({(e['tick'],e['kind'],e['job']) for e in events}) != len(events):
             bad.append('events: duplicate lifecycle event')
-        jobs = {e['job'] for e in events if e['kind'] == 'start'}
-        if any(s['job'] not in jobs for s in steps):
-            bad.append('reference: cell belongs to unobserved job')
+        starts = {e['job']: e['tick'] for e in events if e['kind'] == 'start'}
+        ends = {}
+        for event in events:
+            if event['kind'] in ('finish', 'cancel'):
+                job, tick = event['job'], event['tick']
+                ends[job] = min(ends.get(job, tick), tick)
         for step in steps:
+            job, tick = step['job'], step['tick']
+            in_lifetime = job in starts and starts[job] <= tick and (job not in ends or tick < ends[job])
+            if not in_lifetime:
+                bad.append('reference: cell lies outside the observed job lifetime')
             if not step['hazard']:
                 continue
             token = reference['token']
-            valid = (reference['origin'] == 'ordered' and isinstance(token,dict)
+            valid = (in_lifetime and reference['origin'] == 'ordered' and isinstance(token,dict)
                      and token.get('active') is True and token.get('pawn') == reference['pawn']
                      and token.get('job') == step['job'] and token.get('issued', step['tick']+1) <= step['tick']
                      <= token.get('expires',-1) and step['task'] in token.get('tasks',[])
@@ -56,7 +63,7 @@ def offences(trace, reference):
             if not valid:
                 bad.append('permission: hazard cell has stale, foreign or absent chain token')
         saved = reference['reload']
-        if saved['pawn'] != reference['pawn'] or saved['job'] not in jobs or saved['token'] != reference['token']:
+        if saved['pawn'] != reference['pawn'] or saved['job'] not in starts or saved['token'] != reference['token']:
             bad.append('reload: saved pawn/job/token does not match active chain')
     except (KeyError, TypeError, ValueError):
         bad.append('reference: malformed observation (no inferred defaults)')

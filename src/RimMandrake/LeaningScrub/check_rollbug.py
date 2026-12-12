@@ -42,7 +42,8 @@ def offences(data, complete=True):
                 out.append('corpse did not arrive at the saved larder')
             if sorted(r.get('gear_ground', []))!=sorted(gear):out.append('stripped gear identity/count not conserved')
         if phase=='finished':
-            if r.get('corpse_spawned'):out.append('finished corpse still exists')
+            if r.get('corpse_spawned') or r.get('carried') == corpse:
+                out.append('finished corpse still exists on the ground or in the carry slot')
             if sorted(r.get('gear_ground',[]))!=sorted(gear):out.append('gear lost after final consumption')
     bites=[r for r in rows if r.get('phase')=='biting']
     if complete and (len({r.get('bites') for r in bites})<2 or any(r.get('bites',0)<=0 for r in bites)):
@@ -296,6 +297,8 @@ def run(t,V):
                     for _ in range(fixture['part_count']):
                         row,_=_observe(t,V,fixture,'biting',lambda r:r['bites']>previous or not r['corpse_spawned'])
                         if not row['corpse_spawned']:
+                            if row['carried'] == fixture['corpse']:
+                                V._fail('corpse disappeared from the ground but remains in the carry slot')
                             row['phase']='finished';result['rows'].append(row);break
                         result['rows'].append(row);previous=row['bites']
                     finished=any(r.get('phase')=='finished' for r in result['rows'])

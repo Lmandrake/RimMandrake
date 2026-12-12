@@ -47,6 +47,7 @@ class RollbugCheck(unittest.TestCase):
             'no feeding':lambda d:[r.update(food=.4) for r in d['rows']],
             'premature destruction':lambda d:d['rows'][5].update(corpse_spawned=False),
             'corpse survives finish':lambda d:d['rows'][-1].update(corpse_spawned=True),
+            'corpse still held at finish':lambda d:d['rows'][-1].update(carried=d['corpse']),
             'control collected':lambda d:d['controls']['carrion_off'][0].update(carried=d['corpse']),
             'unreachable collected':lambda d:d['controls']['unreachable'][0].update(job='RM_RollCarrion'),
             'colony exclusion collected':lambda d:d['controls']['colony_off'][0].update(corpse_spawned=False),

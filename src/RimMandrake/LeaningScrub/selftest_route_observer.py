@@ -76,6 +76,10 @@ def run():
         edit(t); edit(r)
         assert any('permission' in b for b in offences(t,r)), offences(t,r)
         cases += 1
+    _, canceled = next((t, r) for t, r in fixtures() if r['origin'] == 'ordered' and len(r['steps']) == 4)
+    canceled['events'][-1].update(tick=canceled['steps'][1]['tick'], kind='cancel')
+    assert any('permission' in b for b in offences(copy.deepcopy(canceled), canceled)), canceled
+    cases += 1
     print(f'route observer worst={worst} undetected corruptions; limit=0; cases={cases}; missed={missed}')
     return cases
 

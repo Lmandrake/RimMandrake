@@ -5800,9 +5800,14 @@ def _economy_offences(before, after, events, reload=False):
         if lost:
             out.append("%s dropped saved field(s) %s" % (i, lost))
     produced = set(e.get("id") for e in events if e.get("kind") in ("produce", "pay"))
-    for i in sorted(set(a) - set(b)):
-        if i not in produced:
-            out.append("%s (%s) appeared with no production event (a replacement hides a loss)" % (i, a[i].get("def")))
+    for i in sorted((set(a) | set(flow)) - set(b)):
+        observed = a.get(i)
+        if observed is not None and i not in produced:
+            out.append("%s (%s) appeared with no production event (a replacement hides a loss)" % (i, observed.get("def")))
+        count = float(observed.get("count", 0)) if observed is not None else 0.0
+        want = flow.get(i, 0)
+        if abs(count - want) > 1e-6:
+            out.append("%s count %g, accounted %g" % (i, count, want))
     if reload and after.get("tick") != before.get("tick"):
         out.append("the clock moved across a save and reload: %s -> %s" % (before.get("tick"), after.get("tick")))
     if not reload and (after.get("tick") or 0) < (before.get("tick") or 0):
@@ -5845,6 +5850,11 @@ def scene_economy_observer(t):
                  "fraction written, not accrued": ((before, edit(3, fraction=3.4), events, False), "fraction moved"),
                  "clock moved across reload": ((before, dict(before, tick=before["tick"] + 1), [], True), "across a save"),
                  "lost fraction": ((before, edit(1, fraction=None), events, False), "lost its saved fraction")}
+        for label, count in (("missing payout", 0), ("oversized payout", 2)):
+            objects = [dict(o) for o in after["objects"] if o["id"] != "W1"]
+            if count:
+                objects.append(dict(after["objects"][-1], count=count))
+            cases[label] = ((before, dict(after, objects=objects), events, False), "W1")
         blind = []
         for name, (args, token) in sorted(cases.items()):
             got = _economy_offences(*args)

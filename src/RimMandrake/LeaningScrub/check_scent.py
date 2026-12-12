@@ -15,7 +15,7 @@ PHASE_TICKS = 6000  # scenes.json: maximum observed ticks of a declared job phas
 READ_ALL = (1 << 31) - 1  # bridge limit is a signed .NET Int32; no experiment-specific census cap
 RANGES = (4, 16, 30)  # shipped slider endpoints and default, RM_LeaningScrubMod.cs
 ARM_NAMES = tuple('upwind_%d' % r for r in RANGES) + (
-    'no_person', 'off', 'downwind', 'beyond', 'predator', 'tame')
+    'no_person', 'off', 'downwind', 'beyond', 'beyond_4', 'predator', 'tame')
 SETTINGS = ('modEnabled', 'leanEnabled', 'leanScentEnabled', 'leanScentRange',
             'stallFreezeEnabled', 'runwayBloomEnabled')
 
@@ -85,7 +85,7 @@ def offences(arms):
         # A reset lane that wanders into the opposite regime is a SITE reading, not a mod fault.
         # Kernel fact: RM_LeanKernel.ScentAlignment is 0.7; test original boundaries in the shipped kernel suite.
         region_lost = False
-        if name.startswith('upwind_') or name in ('downwind', 'beyond'):
+        if name.startswith('upwind_') or name in ('downwind', 'beyond', 'beyond_4'):
             person, wind, range_ = arm.get('person'), arm.get('wind'), arm.get('range')
             if (not isinstance(person, (list, tuple)) or not isinstance(wind, (list, tuple))
                     or not isinstance(range_, (int, float)) or not math.isfinite(range_) or range_ <= 0
@@ -255,12 +255,15 @@ def run(t, V):
                     V._unmeasured(t, 'scent fixture has fire or active conditions; unrelated flee cannot decide scent')
                 for name in ARM_NAMES:
                     V._ok(V._scene_load(t, save), 'reset scent lane')
-                    range_ = int(name.split('_')[-1]) if name.startswith('upwind_') else 16
-                    distance = range_ / 2 if name.startswith('upwind_') else 8
-                    if name == 'beyond':
-                        distance = range_ + 4
+                    range_ = int(name.split('_')[-1]) if name.startswith('upwind_') or name == 'beyond_4' else 16
+                    distance = {'upwind_4': 2, 'upwind_30': 23, 'beyond': 20}.get(name, 8)
                     sign = 1 if name == 'downwind' else -1
                     px, pz = x + round(sign * distance * wind[0]), z + round(sign * distance * wind[1])
+                    staged_distance = math.hypot(px - x, pz - z)
+                    if ((name == 'upwind_30' and not 16 < staged_distance <= 30)
+                            or (name == 'beyond_4' and not 4 < staged_distance <= 16)):
+                        V._unmeasured(t, '%s: rounded lane distance %.2f cannot distinguish this range from 16'
+                                      % (name, staged_distance))
                     settings = dict(modEnabled=True, leanEnabled=True, leanScentEnabled=name != 'off',
                                     leanScentRange=range_, stallFreezeEnabled=False, runwayBloomEnabled=False)
                     animal = V._spawn(t, 'RM_Fuzzviper' if name == 'predator' else 'RM_Fuzzrunner', x, z,

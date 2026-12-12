@@ -10,7 +10,14 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-SCENES = {'scene_rollbug','scene_ruins','scene_camps','scene_route_observer','scene_scent'}
+COMPONENTS = {
+    'scene_rollbug': 'rollbug_autonomous_carrion_identity_and_consumption',
+    'scene_ruins': 'ruins_characterization_only',
+    'scene_camps': 'camps_characterization_only',
+    'scene_route_observer': 'route_observer_reconstructs_and_rejects_corruption',
+    'scene_scent': 'scent_autonomous_direction_and_controls',
+}
+SCENES = COMPONENTS.keys()
 
 
 def main():
@@ -27,11 +34,22 @@ def main():
     # Use the real loader from outside the mod directory: CLI-only sibling imports
     # can pass every standalone check yet make the landed bridge entries unrunnable.
     utils=HERE.parent/'Utils'
-    probe = ("import sys; sys.path[:0]=[%r,%r]; "
-             "from runner import load_validation; from suite import TestContext; "
-             "s=load_validation(%r); "
-             "[(n, f(TestContext(None,anchor=(0,0)))) for n,f in s.chains if n in %r]" %
-             (str(utils),str(utils/'modcheck'),str(HERE),sorted(SCENES)))
+    expected = {name: [component] for name, component in COMPONENTS.items()}
+    probe = f"""
+import sys
+sys.path[:0] = {[str(utils), str(utils/'modcheck')]!r}
+from runner import load_validation
+from suite import TestContext
+
+expected = {expected!r}
+actual = {{}}
+for name, fn in load_validation({str(HERE)!r}).chains:
+    if name in expected:
+        context = TestContext(None, anchor=(0, 0))
+        fn(context)
+        actual[name] = [component.name for component in context.components]
+assert actual == expected, (actual, expected)
+"""
     with tempfile.TemporaryDirectory(prefix='leaningscrub-loader-') as tmp:
         p=subprocess.run([sys.executable,'-c',probe],cwd=tmp)
     if p.returncode:return 1
