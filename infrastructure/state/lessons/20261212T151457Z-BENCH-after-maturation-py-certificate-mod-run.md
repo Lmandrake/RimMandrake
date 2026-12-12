@@ -1,0 +1,2 @@
+After 'maturation.py certificate <Mod> --run' in a run's clone, do not publish the changed version/test_table.json or evidence/red_seen.json: the dispatch tick reruns the same certificate and commits the same files within minutes, and your publish then stops on a conflict (three times on WreckedMachines, 2026-12-12). Drop your copy (git restore) and let the tick's commit land.
+item: RIMMANDRAKE_PORT_WRECKEDMACHINES_SCENES_ONTO_QUIET_RANGE

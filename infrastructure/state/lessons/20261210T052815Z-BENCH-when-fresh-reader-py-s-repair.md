@@ -1,1 +1,3 @@
 When fresh_reader.py's repair publish stops on a conflict because a peer (the outside reviewer) landed the same test gap first, the reader's commit stays on the clone's HEAD and the working tree is left reverted: keep a backup branch, git reset --soft HEAD~1, write origin's file plus only the reader's new case, ./publish it, then rerun the read; the reader withdraws what is already landed and seals.
+
+A fresh reader commits its repair in the fixing run's own clone. After a ./publish conflict, read 'git log -1' before you undo a local commit: a reader's repair commit can sit on top of yours, and 'git reset --soft HEAD~1' then takes the reader's commit (WreckedMachines port, 2026-12-12; put back with git reset --soft <sha> from the reflog).
