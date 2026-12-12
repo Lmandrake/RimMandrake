@@ -11783,3 +11783,20 @@ Outcome: CLEAN
 - what: Read both boundary pages whole at `ecbfaf873a` beside `judge_certificate.py` (`_media_protocol_literals`, `_probe_reads_media`, `test_reads_media`), `selftest_certificate_media_entry.py`, `publish_replay_resolution.py`, and `selftest_publish_replay_resolution.py`. Verified every cited path and claim on both pages matches code and tests (including data-only protocol capture names in unmodified `unittest.TestCase` assertions and exact observed blob/mode validation on replay and retries). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_certificate_media_entry.py` passed (`Ran 8 tests in 0.512s OK`, 40 cases, 0.58s), `selftest_publish_replay_resolution.py` passed (`PASS observed-resolution cases=18 worst_lost_paths=0 limit=0`, 3.28s), `boundary_check.py` covered 1 of 1 promise on each page, and `style_door.py --files` read GREEN on both. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `ecbfaf873a` (`RESULT: 1 left of 2618 matched`, only self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE no_home (1 file)   Sat Dec 12 14:51:43 PST 2026
+- files: src/RimMandrake/Utils/no_home.py
+- result: CLEAN
+- what: Read `no_home.py` whole at `82556e7215` beside `design/specs/2026-11-23-owner-one-view/boundary.md`, `selftest_owner_one_view.py`, `maturation_now.py` (`readonly=readonly` caller), and `selftest_maturation_now.py` (verifying `readonly=True` computes cache misses in memory without creating `owner_view` or writing `no_home.json`, while non-readonly runs refuse test writes via `owner_queue.test_refusal` or cache atomically). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_owner_one_view.py` passed (`ALL PASS (22)` in 2.79s), `selftest_maturation_now.py` passed (`ALL PASS` in 107.22s), `code_review_status.py check src/RimMandrake/Utils/no_home.py` read CLEAN (21 of 21 promises), and `style_door.py --files` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `82556e7215`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE range-check-acceptance & range-fixture-visits (4 files)   Sat Dec 12 14:51:43 PST 2026
+- files: design/specs/2026-12-12-range-check-acceptance/boundary.md, design/specs/2026-12-12-range-fixture-visits/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-range-fixture-visits.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/selftest_range_fixture_visits.py.json
+- result: CLEAN
+- what: Read all four files whole at `82556e7215` beside `scene_range.py`, `range_live.py`, `selftest_range_check_acceptance.py`, and `selftest_range_fixture_visits.py`. Verified every cited path exists (10/10 in `selftest_range_fixture_visits.py.json`, 2/2 in `boundary_pages.d`, all cited code/test paths in both pages), `shared_lists.read_boundary_pages` (510) and `read_pipeline_tests` (533) load cleanly, and `tests_name_their_part.py file` read `1 declaration file(s) read, 0 refused`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_range_check_acceptance.py` passed (0.11s, 5 cases, `worst=0`), `selftest_range_fixture_visits.py` passed (0.14s within `seconds: 1`, 18 original-defect + 8 visit cases, `worst=0`), `boundary_check.py` covered 3/3 and 4/4 promises, and `style_door.py --files` read GREEN. Logged one polish line on `design/specs/2026-11-30-shared-lists-one-file-per-row/polish.md` noting `selftest_range_fixture_visits.py.json` omits the `Utils.` prefix returned by `shared_lists.row_name` (`DOES NOT SURVIVE: a-hand-renamed-row`). Marked all four files clean at `82556e7215` (`RESULT: 1 left of 2621 matched`, only self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (4 clean records, 1 polish note, and this log entry)
+- machine: nothing
