@@ -3,6 +3,7 @@
 - For a file inside a mod, the page is the mod's locked bars: the bars in `design/concepts/<Mod>/version/locked_bars.json`. A mod with no locked bars has no page.
 - Do not edit a bar. Write down the bar change you propose, with its evidence.
 - The page is the whole bar for all code, pipeline machinery included.
+- The measure is `CODE_REVIEW_STANDARD.md` at the repo root: its eight criteria say what to look for and what evidence each needs. This file is the method; where the two differ, this file decides.
 - Ask two questions of each file. "Does it keep its page?" (§A Problem). "Does it do its job without waste or rot?" (§Waste and rot). Do not ask "how could it be better?": a finding of taste is polish.
 - Count code as clean when each promise on its page has a test of the same name and those tests pass. In a mod, the tests of a bar are the rows of `design/concepts/<Mod>/version/test_table.json` that decide the bar.
 - Fix each significant finding yourself. One blind reread checks the fix.
