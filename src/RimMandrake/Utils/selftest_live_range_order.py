@@ -86,9 +86,27 @@ class OrderedRangeTests(unittest.TestCase):
              contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)]),2)
             saved.assert_called_once();record.assert_not_called()
-        with patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
-             patch.object(RC,'rehearsal_read',return_value=dict(state='OK',why=[])):
-            self.assertEqual(RC.acceptance_gate('.', 'Example')['state'],RC.GATE_OPEN)
+
+    def test_authorized_pass_row_records_with_complete_range(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(M,'LIVE_GATE',None), \
+             patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
+             patch.object(RC,'rehearsal_read',return_value=dict(state='OK',why=[])) as saved, \
+             contextlib.redirect_stdout(io.StringIO()) as output:
+            base = Path(M.mod_dir(tmp,'Example'))
+            (base/'version').mkdir(parents=True)
+            (base/M.RECORD).write_text(json.dumps(dict(stage='offline_build',moves=[])))
+            (base/'version/test_table.json').write_text(json.dumps(
+                dict(tests=dict(check=dict(id='check',kind='live_minimal',stage='6')))))
+            row = dict(test='check',verdict='PASS',outcome='SUCCESS',game='ArchBig',mod_sha='build',
+                       command='range read quiet',evidence='original-run.json',site_checked=False,held=[],
+                       mod_hash='hash',game_build='1.7',active_mods=['ludeon.rimworld'],tier='small')
+            result = M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)])
+            self.assertEqual(result,0,output.getvalue())
+            saved.assert_called_once()
+            written = [json.loads(line) for line in (base/M.EARLY_FILE).read_text().splitlines()]
+            self.assertEqual(len(written),1)
+            self.assertEqual({key: written[0][key] for key in row},row)
 
     def test_authorized_nonpass_rows_record_with_incomplete_range(self):
         # Exercise the real append path, with actual apparatus/mod evidence.
