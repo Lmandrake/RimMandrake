@@ -4,6 +4,7 @@ is one promise, by name). Offline: a fixture fix, fake facts for the lane, a fak
 Red on the base: fresh_reader.py absent, no reader rule in fixer_rule.py or the footer.
 
     python3 src/RimMandrake/rimflow/selftest_fresh_reader.py
+    python3 src/RimMandrake/rimflow/selftest_fresh_reader.py --mutants
 """
 import json
 import os
@@ -118,6 +119,28 @@ def t_the_check_holds_on_a_review_record():
     assert f.holds(SHA, [PATH], ok, unreadable) == 0, "a READ-CLEAN record holds without the flags"
     crash = lambda argv: types.SimpleNamespace(returncode=1, stdout="")
     assert f.holds(SHA, [PATH], crash, none) == 2, "a check that printed nothing (rc 1, a crash) is could not look"
+    # Each file must contribute to the aggregate result, regardless of order.
+    records = {"clean": (ok, none), "dirty": (dirty, none), "unreadable": (boom, none),
+               "flags-unreadable": (dirty, unreadable), "flagged": (dirty, lambda rel: "present")}
+    cases = [("clean", "dirty", 1), ("clean", "clean", 0), ("clean", "unreadable", 2),
+             ("clean", "flags-unreadable", 2), ("clean", "flagged", 0), ("dirty", "unreadable", 2)]
+    for first, second, expected in cases:
+        for kinds in ((first, second), (second, first)):
+            paths = ["src/first.py", "src/second.py"]
+            by_path = dict(zip(paths, kinds))
+            seen = []
+
+            def mixed(argv):
+                seen.append(argv[-1])
+                return records[by_path[argv[-1]]][0](argv)
+
+            def mixed_flags(rel):
+                return records[by_path[rel]][1](rel)
+
+            actual = f.holds(SHA, paths, mixed, mixed_flags)
+            assert actual == expected, "mixed records %s: expected %s, got %s" % (kinds, expected, actual)
+            assert seen == paths, "holds skipped a review record: %s" % seen
+
     # the real flag reader, on a moved root: a flag counts only on the bytes it was made on
     import code_review_status as CRS
     old_root = CRS.ROOT
@@ -154,6 +177,38 @@ def t_the_rule_is_in_every_brief():
     assert fixer_rule.READER_RULE in DH.FOOTER, "the footer every brief gets lacks the reader rule"
 
 
+def mutation_checks():
+    """Retain the scan's plausible faults; each must fail its promise assertion, never crash."""
+    import contextlib
+    import inspect
+    import io
+    from unittest.mock import patch
+
+    plants = [
+        ("holds", "for p in paths:", "for p in paths[:1]:", t_the_check_holds_on_a_review_record),
+    ]
+    failed = 0
+    for name, before, after, check in plants:
+        original = getattr(FR(), name)
+        source = inspect.getsource(original)
+        assert source.count(before) == 1, "mutation anchor changed: " + name
+        namespace = dict(vars(FR()))
+        exec(compile(source.replace(before, after), "<fresh-reader mutant: " + name + ">", "exec"), namespace)
+        with contextlib.redirect_stdout(io.StringIO()):
+            check()  # A broken control is an instrument failure, not a caught mutant.
+        mutant = types.FunctionType(namespace[name].__code__, vars(FR()), name, original.__defaults__)
+        with patch.object(FR(), name, mutant):
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    check()
+            except AssertionError as error:
+                print("CAUGHT", name, str(error))
+            else:
+                print("SURVIVED", name)
+                failed += 1
+    return 1 if failed else 0
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
@@ -170,4 +225,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(mutation_checks() if "--mutants" in sys.argv else main())
