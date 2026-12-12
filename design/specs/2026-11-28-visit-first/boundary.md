@@ -11,7 +11,7 @@ Code: `src/RimMandrake/rimflow/visit_first.py` (all of it); the road back's and 
 (`maturation_autonomy.cannot_start_reader`, `_road_back`; `maturation_dispatch.pilot_holders`); the walk-prep step
 (`maturation_autonomy.walk_prep_tickets`, `_walk_prep`, its call in `_route` at `pre_human`); the bundle's restart gate in `work_bundle.loc_plan`; the
 `walk_wait` row of `list_dispatch` (`gather` reads `visit_first.Waits`, `_decide` puts the row) and its readers
-(`list_pipeline._NOT_RUN`, `maturation_nonmod.GROUP_OF` and its group `walk`, `list_dispatch._mod_fields`); the
+(`list_pipeline._NOT_RUN`, `maturation_nonmod.page_class` and `OLD_MOD_ROWS`, `list_dispatch._mod_fields`); the
 visit-launch reading in `maturation_dispatch.gather` (`visit_writers`, `add_visit_writers`) and `decide_ingame`; the
 read-only declaration `detached_helper.py launch --read-only` (`env_of`); the in-game headline and the helper-launch
 split in `src/RimMandrake/Utils/maturation_now.py` (`launch_job`, `launches_line`, `visit_head`, `conductor_needs`,
@@ -128,7 +128,8 @@ read-only.
   restart, and its reason says that they wait for the walk (lines 1 and 2).
 - **a-waiting-ticket-says-why.** `list_dispatch` gives such a ticket the decision `walk_wait`, a state of its own, with
   the words "waits for the walk of <Mod> <version>: it decides no bar of the locked version" and the on-path command;
-  the page's open-ticket groups show it in a group of its own, `walk` ("waiting for its mod's walk") (line 4).
+  the page assigns it to its mod through `maturation_nonmod.page_class`. A historical `walk_wait` row for a
+  ticket now in the non-mod block is placed by its current stage (`OLD_MOD_ROWS`), such as `waiting` (line 4).
 - **a-ticket-it-cannot-class-waits-and-holds-no-visit.** A ticket whose events or prose cannot be read is `unread`:
   `gate` holds it and names the cause; the visit reading does not count it.
 - **a-writer-on-the-mod-holds-the-visit.** At `in_game`, a live run with no mod in its launch record holds the visit

@@ -1,0 +1,16 @@
+{
+  "findings": {
+    "waits-replays-and-rereads-ledger": {
+      "verdict": "not_reproduced",
+      "why": "Current list_dispatch.gather:4498 injects ledger_fn=lambda: (w.items, VF.events_by_id(LM.read())). The tick shares LM.read through tick_scope. An honest execution of that exact callback through Waits.of on two tickets in one window mod read model.read 1 time, model.replay 0 times, default visit_first.ledger 0 times; both tickets kept their walk wait. The full selftest passed. The default ledger still folds, but no current production caller of Waits uses it; the claimed unconditional discarded replay on the gather tick is absent. No code changed for this finding."
+    }
+  },
+  "evidence": {
+    "baseline": "python3 src/RimMandrake/rimflow/selftest_visit_first.py: PASS (0 failed)",
+    "acceptance_before": "FAIL: no fix record; 7 findings undecided",
+    "page-wrong-on-walk-wait-group": {
+      "red": "t_a_waiting_ticket_says_why: the page-promised walk group reads waiting; FAIL (1 failed).",
+      "green": "Corrected the false page claim and the contract probe to current stage waiting; runtime page_class and OLD_MOD_ROWS stay covered. No wording pin added."
+    }
+  }
+}

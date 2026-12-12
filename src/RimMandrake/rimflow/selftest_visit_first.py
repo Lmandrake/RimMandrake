@@ -244,6 +244,9 @@ def t_a_waiting_ticket_says_why():
           and "walk_wait" in MNM.OLD_MOD_ROWS
           and MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}) == "waiting",
           MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}))
+    check("5 boundary contract: a historical walk_wait row uses the ticket's current stage",
+          MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}) == "waiting",
+          MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}))
     check("5 the lane's verdict reader counts it as not run", "walk_wait" in LP._NOT_RUN)
     check("5 the row names its mod", LD._mod_fields(facts["items"]["T_WAITS"], by["T_WAITS"]).get("mod") == MOD)
     check("5 a waiting ticket with no outcome check still gets its row",
