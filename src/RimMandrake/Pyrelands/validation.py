@@ -2388,29 +2388,30 @@ def _depth(t, rect):
 # after it, the same in both legs.
 WASH_PROBE_CHUNKS, WASH_PROBE_TICKS = 4, 60
 WASH_PROBE_METHODS = ";".join((
-    "Verse.TickManager:DoSingleTick",
-    "Verse.Map:MapPreTick", "Verse.Map:MapPostTick", "Verse.Map:MapUpdate",
-    "Verse.MapDrawer:MapMeshDrawerUpdate_First", "Verse.MapDrawer:WholeMapChanged",
-    "Verse.GlowGrid:GlowGridUpdate_First",
-    "RimWorld.WeatherManager:WeatherManagerTick", "RimWorld.WeatherManager:WeatherManagerUpdate",
+    # probe 1 (testq J20261212T054643Z-e73d87): ShowAsh cost 1.7-4.0 s per air step under black rain, 0.05 s under
+    # Clear, and the rest of the tick stayed cheap; these are ShowAsh's callees, so the call counts name the churn
+    "Verse.TickManager:DoSingleTick", "Verse.Map:MapUpdate", "Verse.MapDrawer:MapMeshDrawerUpdate_First",
     "RimWorld.SteadyEnvironmentEffects:SteadyEnvironmentEffectsTick",
     "RimMandrake.Ignition.RM_IgnitionMapComponent:MapComponentTick",
-    "RimMandrake.Ignition.RM_IgnitionMapComponent:MapComponentUpdate",
     "RimMandrake.Ignition.RM_IgnitionMapComponent:TickAsh", "RimMandrake.Ignition.RM_IgnitionMapComponent:ShowAsh",
     "RimMandrake.Ignition.RM_IgnitionMapComponent:UpdateAshSurfaceAt",
-    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickSky", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickSoot",
-    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickBlack", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickAir",
-    "RimMandrake.Ignition.RM_IgnitionMapComponent:TickHeat", "RimMandrake.Ignition.RM_IgnitionMapComponent:TickFire",
-    "RimMandrake.Ignition.RM_AshKernel:Step",
+    "RimMandrake.Ignition.RM_AshKernel:Step", "RimMandrake.Ignition.RM_AshKernel:HidesPlant",
+    "RimWorld.FilthMaker:CanMakeFilth", "RimWorld.Filth:SpawnSetup", "RimWorld.Filth:DeSpawn",
+    "RimWorld.Filth:ThinFilth", "RimWorld.Filth:ThickenFilth", "Verse.Thing:Destroy",
+    "Verse.GridsUtility:GetFirstThing", "Verse.GridsUtility:GetPlant",
+    "Verse.AI.Pathing:RecalculatePerceivedPathCostAt", "Verse.WeatherBuildupUtility:MovementTicksAddOn",
+    "Verse.WeatherBuildupUtility:GetBuildupCategory",
     "RimMandrake.Pyrelands.MapComponent_PyrelandsAshField:MapComponentTick",
-    "RimMandrake.Pyrelands.MapComponent_PyrelandsBurnRain:MapComponentTick",
-    "RimMandrake.Pyrelands.MapComponent_BurnLine:MapComponentTick",
-    "RimMandrake.Pyrelands.MapComponent_RM_RoofWither:MapComponentTick",
-    "RimMandrake.Pyrelands.MapComponent_PyrelandsHerdThirst:MapComponentTick",
 ))
 
 
-def wash_probe_summary(chunks, profile, top=8):
+def _short_method(name):
+    """Pure. 'Ns.Sub.Type:Method' -> 'Type:Method' (the note's echo is cut at 1500 characters)."""
+    t, _, m = str(name or "").partition(":")
+    return t.rsplit(".", 1)[-1] + ":" + m
+
+
+def wash_probe_summary(chunks, profile, top=4):
     """Pure. The probe's chunk reads ({"executed","wallS","stepMs","maxFrameMs"} each) and a jawa/health_profile report
     -> {"ticks", "wallS", "tps", "stepShare", "maxFrameMs", "top": [[method, totalMs, calls], ...]} (top by totalMs).
     stepShare = stepMs / wall ms: near 1 the ticks cost, near 0 the frames do. None where nothing was read."""
@@ -2422,8 +2423,9 @@ def wash_probe_summary(chunks, profile, top=8):
     rows.sort(key=lambda m: -float(m["totalMs"]))
     return {"ticks": ticks, "wallS": round(wall, 2), "tps": round(ticks / wall, 1) if wall > 0 else None,
             "stepShare": round(step / (wall * 1000.0), 3) if wall > 0 else None, "maxFrameMs": round(mx, 1),
-            "top": [[m["method"], m["totalMs"], m.get("calls")] for m in rows[:top]],
-            "refused": list((profile or {}).get("refused") or [])[:4]}
+            "top": [[_short_method(m["method"]), m["totalMs"], m.get("calls")] for m in rows[:top]],
+            "calls": {_short_method(m.get("method")): m.get("calls") for m in ((profile or {}).get("methods") or [])},
+            "refused": [str(r)[:60] for r in ((profile or {}).get("refused") or [])[:3]]}
 
 
 def _wash_probe(t, label):
@@ -2436,12 +2438,11 @@ def _wash_probe(t, label):
     for _ in range(WASH_PROBE_CHUNKS):
         _wait(t, WASH_PROBE_TICKS)
         done += WASH_PROBE_TICKS
-        st = t.bridge_call("jawa/safe_advance", action="status", frameSamples=True) or {}
+        st = t.bridge_call("jawa/safe_advance", action="status") or {}
         adv = (st.get("advance") or {}) if isinstance(st, dict) else {}
         chunks.append({k: adv.get(k) for k in ("executed", "wallS", "stepMs", "maxFrameMs", "frames", "state")})
         prof = ((t.bridge_call("jawa/health_profile", action="status") or {}).get("profile")) or {}
-        _note(t, "wash clock probe %s" % label, dict(wash_probe_summary(chunks, prof), chunks=chunks,
-                                                     frameStats=(st.get("frameStats") if isinstance(st, dict) else None)))
+        _note(t, "wash clock probe %s" % label, wash_probe_summary(chunks, prof))
     t.bridge_call("jawa/health_profile", action="stop")
     return done
 

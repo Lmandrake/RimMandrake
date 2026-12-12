@@ -2310,10 +2310,12 @@ def test_sky_clauses_2026_11_15():
     stall = [{"executed": 60, "wallS": 7.5, "stepMs": 7400.0, "maxFrameMs": 900.0}]
     frame = [{"executed": 60, "wallS": 7.5, "stepMs": 300.0, "maxFrameMs": 6000.0}]
     prof = {"methods": [{"method": "A:x", "totalMs": 5.0, "calls": 2}, {"method": "B:y", "totalMs": 7000.0, "calls": 120},
-                        {"method": "C:z", "totalMs": None, "calls": 0}]}
+                        {"method": "Ns.C:z", "totalMs": None, "calls": 0}]}
     ps = v.wash_probe_summary(stall, prof)
     check("wash probe: 8 ticks/s, the ticks cost (stepShare ~1), the costly method first",
-          ps["tps"] == 8.0 and ps["stepShare"] > 0.9 and ps["top"][0][0] == "B:y" and len(ps["top"]) == 2, str(ps))
+          ps["tps"] == 8.0 and ps["stepShare"] > 0.9 and ps["top"][0][0] == "B:y" and len(ps["top"]) == 2
+          and ps["calls"] == {"A:x": 2, "B:y": 120, "C:z": 0}, str(ps))
+    check("wash probe: a method keeps its type and name only", v._short_method("Verse.AI.Pathing:Recalc") == "Pathing:Recalc")
     check("wash probe: a frame-bound stall reads stepShare near 0",
           v.wash_probe_summary(frame, None)["stepShare"] < 0.1)
     check("wash probe: nothing read is None, never a rate", v.wash_probe_summary([], None)["tps"] is None)
