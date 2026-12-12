@@ -1057,6 +1057,17 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         retry = set(state.get("deadline_cut", ())) & set(todo)
         timings, pending = [], {}
 
+        def mark_green(t):
+            done.add(t)
+            green_at.add(t)
+            on_main.pop(t, None)
+            (state.get("new_reds") or {}).pop(t, None)
+            (state.get("ejected") or {}).pop(t, None)
+            reading["green"].append(t)
+            if t in state.get("alarmed", {}):
+                if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
+                    state["alarmed"].pop(t, None)
+
         def run_batch(kept, alone, run_workers):
             fails, unmeasured, batch_tm = {}, set(), []
             for what in ("tree check", "pipeline check"):
@@ -1087,15 +1098,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                 if t in unmeasured:
                     continue
                 if t not in fails:
-                    done.add(t)
-                    green_at.add(t)
-                    on_main.pop(t, None)
-                    (state.get("new_reds") or {}).pop(t, None)
-                    (state.get("ejected") or {}).pop(t, None)
-                    reading["green"].append(t)
-                    if t in state.get("alarmed", {}):       # tip_check_clears_its_alarm_on_green
-                        if not clear(top, t, "%s read green on the tip check at origin/main %s" % (t, tip[:12]), say):
-                            state["alarmed"].pop(t, None)
+                    mark_green(t)
                     continue
                 # tip_check_confirms_every_red_of_a_pass: a red is confirmed alone in the same run, past the budget as the
                 # alarm is (a confirmation bound by the deadline declared one new red per run: three reds on one tip took
@@ -1109,9 +1112,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
                         state["deadline_cut"] = sorted(retry)
                     continue
                 if t not in again:
-                    done.add(t)
-                    green_at.add(t)
-                    reading["green"].append(t)
+                    mark_green(t)
                     say("tip_check: FLAKY %s: red with the others, green alone" % t)
                     continue
                 out = again[t].replace(tree.rstrip("/") + "/", "")

@@ -1905,7 +1905,8 @@ def t_tip_check_does_not_reopen_for_stale_tip():
 def t_tip_check_accepts_green_solo_rerun():
     fresh_root()
     _, clone = tip_fixture()
-    VP.write(git(clone, "rev-parse", "HEAD"), ROOT)
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
     runs = os.path.join(ROOT, "flaky-runs")
     write(os.path.join(clone, "check_a.py"),
           "from pathlib import Path\n"
@@ -1916,8 +1917,19 @@ def t_tip_check_accepts_green_solo_rerun():
           "print('FAIL first invocation' if first else 'ok')\n"
           "raise SystemExit(int(first))\n" % runs)
     tip = land(clone, "changed input", "check fails once")
-    alarms = []
-    _, out = run_tip(clone, alarms)
+    state_path = os.path.join(ROOT, TC.STATE_REL, "state.json")
+    write(state_path, json.dumps({"tip": tip, "finished": False, "new_reds": {"check_a.py": "old red"},
+                                  "reds_on_main": {"check_a.py": "old red"},
+                                  "ejected": {"check_a.py": {"tip": first}},
+                                  "alarmed": {"check_a.py": TC.fix_item("check_a.py")}}))
+    alarms, cleared = [], []
+    with mock.patch.object(TC, "clear", side_effect=lambda top, t, *a, **k: cleared.append(t)), \
+            mock.patch.object(TC, "_plan_fallback", return_value=False):
+        _, out = run_tip(clone, alarms)
+    state = json.load(open(state_path))
+    ok(cleared == ["check_a.py"] and all("check_a.py" not in state.get(k, {})
+       for k in ("alarmed", "reds_on_main", "new_reds", "ejected")),
+       "solo green clears the ticket once and removes every red marker: %s %s" % (cleared, state))
     ok(read(runs).splitlines() == ["run", "run"] and VP.sha(ROOT) == tip and not alarms,
        "a red that passes its solo rerun advances the pointer without an alarm: %s %s" % (alarms, out[-400:]))
 
