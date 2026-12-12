@@ -309,7 +309,12 @@ def _changed_compile_inputs(csproj, lines):
                     if "$(" in value:
                         continue
                     full = os.path.normpath(os.path.join(base, value))
-                    patterns.append(os.path.relpath(full, ROOT).replace(os.sep, "/"))
+                    pattern = os.path.relpath(full, ROOT).replace(os.sep, "/")
+                    # MSBuild's recursive directory wildcard includes zero directories.
+                    parts = re.split(r"(?<![^/])\*\*/", pattern)
+                    translated = [fnmatch.translate(part).removesuffix(r"\Z").removesuffix(r"\z")
+                                  for part in parts]
+                    patterns.append(re.compile(r"(?:[^/]+/)*".join(translated)))
                     if tag in ("Import", "ProjectReference"):
                         declarations(full)
 
@@ -321,7 +326,7 @@ def _changed_compile_inputs(csproj, lines):
         path = line[12:]
         if (os.path.splitext(path)[1].lower() in suffixes
                 or os.path.basename(path).lower() in {"global.json", "nuget.config", "packages.lock.json"}
-                or any(fnmatch.fnmatchcase(path, pattern) for pattern in patterns)):
+                or any(pattern.fullmatch(path) for pattern in patterns)):
             changed.add(path)
     return changed
 

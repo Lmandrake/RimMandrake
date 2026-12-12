@@ -78,19 +78,22 @@ class Freshness(unittest.TestCase):
                   (results, sum(a != b for a, b in zip(results, (1, 2, 2, 1, 1)))))
             self.assertEqual(results, [1, 2, 2, 1, 1])
 
-    def protocol(self, batches, compiler_results, rounds=1, legacy=False):
+    def protocol(self, batches, compiler_results, rounds=1, cache=None):
         """Real stage orchestration; only transport/compiler results are supplied."""
         with tempfile.TemporaryDirectory() as repo:
             root = Path(repo)
             source = root / "src/Probe"
             source.mkdir(parents=True)
             project = source / "Probe.csproj"
-            project.write_text('<Project><ItemGroup><EmbeddedResource Include="schema.txt" />'
+            project.write_text('<Project><ItemGroup><EmbeddedResource Include="schema.txt;Assets/**/*.txt" />'
                                '</ItemGroup></Project>')
-            if legacy:
+            if cache:
                 stage = root / "build/Probe"
                 stage.mkdir(parents=True)
-                (stage / "BUILD_SOURCE.json").write_text('{"source_sha":"legacy"}')
+                (stage / "src/Probe").mkdir(parents=True)
+                (stage / "src/Probe/Probe.csproj").write_text(project.read_text())
+                if cache == "legacy":
+                    (stage / "BUILD_SOURCE.json").write_text('{"source_sha":"legacy"}')
             calls, records = [], []
             batches = iter(batches)
             compiler_results = iter(compiler_results)
@@ -118,7 +121,8 @@ class Freshness(unittest.TestCase):
 
     def test_compile_input_changes_force_rebuild(self):
         for change in ("Program.cs", "Probe.csproj", "Directory.Build.targets", "lib.dll",
-                       "schema.txt", "*deleting   src/Probe/Removed.cs"):
+                       "schema.txt", "Assets/schema.txt", "Assets/nested/schema.txt",
+                       "*deleting   src/Probe/Removed.cs"):
             with self.subTest(change=change):
                 line = change if change.startswith("*deleting") else ">f+++++++++ src/Probe/" + change
                 calls, _ = self.protocol([(0, line + "\n")], [0])
@@ -142,8 +146,10 @@ class Freshness(unittest.TestCase):
 
 
     def test_legacy_cache_rebuilds_once(self):
-        calls, records = self.protocol([(0, ""), (0, "")], [0, 0], rounds=2, legacy=True)
-        self.assertEqual(["-t:Rebuild" in call for call in calls], [True, False])
+        for cache in ("legacy", "missing provenance"):
+            with self.subTest(cache=cache):
+                calls, _ = self.protocol([(0, ""), (0, "")], [0, 0], rounds=2, cache=cache)
+                self.assertEqual(["-t:Rebuild" in call for call in calls], [True, False])
 
 
 def t_native_same_second_change_restore():
