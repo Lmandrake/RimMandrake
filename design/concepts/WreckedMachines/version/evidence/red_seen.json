@@ -156,7 +156,7 @@
   "test_blob": "016e5f3869e1442c6c7743b5aff128a21e2d47e2"
  },
  "sc_text_names_no_setting": {
-  "at": "2026-12-12T16:36:06Z",
+  "at": "2026-12-12T17:10:44Z",
   "command": "python3 -c \"import sys; sys.path[:0]=['src/RimMandrake/WreckedMachines','src/RimMandrake/Utils','src/RimMandrake/Utils/modcheck']; import validation as V; from suite import TestContext; t=TestContext(None); t.session=None; dict(V.suite.chains)['scene_text_names_no_setting'](t); rows=[(c.name,c.verdict,str(c.detail)[:300]) for c in t.components]; [print(*r) for r in rows]; bad=[r for r in rows if r[1]!='PASS']; print('sc_text_names_no_setting:', 'PASS' if rows and not bad else 'FAIL', len(rows), 'components,', len(bad), 'not PASS'); sys.exit(0 if rows and not bad else 1)\"",
   "file": "src/RimMandrake/WreckedMachines/validation.py",
   "last": "sc_text_names_no_setting: FAIL 3 components, 1 not PASS",
@@ -166,7 +166,7 @@
   ],
   "patch_sha": "33ce2284ecb76c6d",
   "rc": 1,
-  "test_blob": "f1cc87fa982f0007c384b802adb760041ff047ca"
+  "test_blob": "da93350cda0e1e3d9e1cd106a661445d1951416c"
  },
  "sc_wreck_link_tags": {
   "at": "2026-12-10T19:10:44Z",
