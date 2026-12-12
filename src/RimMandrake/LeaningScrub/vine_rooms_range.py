@@ -984,8 +984,7 @@ def _lash_run(p,room,mode):
         for l in room['lanes']:
             for cohort,offset in (('resident',36),('immune',43)):
                 p.go(l['actors'][cohort],[room['rect'][0]+offset,l['cell'][1]+4],'clear other original lash residents')
-        with capture(p,'vine_lash_'+mode,[plant,actor]):
-            p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='twitcherLashEnabled',value=str(mode!='off'))
+        with capture(p,'vine_lash_'+mode,[plant,actor]),p.settings(twitcherLashEnabled=mode!='off'):
             raw['before']=forms(p);start=raw['before']['counts']['lash'];p.go(actor,[lane['cell'][0]-1,lane['cell'][1]],'enter actual lash adjacency')
             if mode=='active':
                 p.until('first native lash',c.value('static:'+FORM_EDGE,'LashCount')>start);raw['spent']=forms(p)
@@ -1055,8 +1054,7 @@ def _rearing_run(p,room,mode):
                     p.go(l['actors'][cohort],[room['rect'][0]+offset,l['cell'][1]+4],'clear other original Rearing residents')
             weather='RM_Stall' if mode=='stall' else 'RM_Gale' if mode=='gale' else 'Clear'
             p.call('jawa/weather_set',weather=weather,lockWeather=True)
-            with capture(p,'vine_rearing_'+mode,[plant,actor]):
-                p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='rearingEnabled',value=str(mode!='off'))
+            with capture(p,'vine_rearing_'+mode,[plant,actor]),p.settings(rearingEnabled=mode!='off'):
                 row['before']=forms(p);count=row['before']['counts']['rear']
                 need(row['before']['weather']==weather,'actual Rearing weather differs')
                 p.go(actor,lane['cell'],'original body pushes into Rearing stand')
@@ -1132,37 +1130,37 @@ def _quench_run(p,room,mode):
                 row['before']=forms(p);need(not row['before']['fires'],'an unrelated fire is already in the native Quench map')
                 need(row['before']['tick']<=2147483647-3*6000,'two full native Quench cooldowns and their observed phases cannot be represented')
                 row['fire'],row['lit'],reply=_ignite(p,cell,row['before']);row['inputs'].append(reply)
-                p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='quenchEnabled',value=str(mode!='off'))
-                if mode!='active':p.advance(60);row['after']=forms(p)
-                else:
-                    count=row['before']['counts']['quench']
-                    p.until('first original native Quench burst',c.value('static:'+FORM_EDGE,'QuenchCount')>count)
-                    p.until('first actual original fire extinguished',c.value('static:'+FORM_EDGE,'FireCount')==0)
-                    p.advance(60);row['spent']=forms(p)
-                    row['foam']=[t['id'] for t in row['spent']['things'] if t.get('def')=='Filth_FireFoam' and t.get('at')==lane['cell']]
-                    need(row['foam'],'actual first Quench left no trigger-cell foam to clean')
-                    forms(p,'Watch',','.join(row['foam']))
-                    clean_count=row['spent']['counts']['clean'];p.advance(600) # Actual native workgiver's minimum age.
-                    p.call('jawa/pen_release',pawns=worker,includeHumanlike=True)
-                    p.until('original cleaner completes native foam cleaning',c.value('static:'+FORM_EDGE,'CleanCount')>clean_count)
-                    p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
-                    row['cleaned']=forms(p);ready=one(row['spent'],'plants',plant)['state']['quench']['ready_tick']
-                    need(row['cleaned']['tick']+60<ready,'natural cleaner did not leave a real spent-fire interval')
-                    row['spent_fire'],row['spent_lit'],reply=_ignite(p,lane['cell'],row['cleaned']);row['inputs'].append(reply)
-                    p.advance(60);row['held']=forms(p);row['saved']=copy.deepcopy(row['held'])
-                    name='LS_vine_quench_spent';p.save(name);p.reload(name);row['loaded']=forms(p)
-                    need(row['loaded']['tick']==row['saved']['tick'] and row['loaded']['map']==row['saved']['map'],'native Quench reload changed clock/map')
-                    answer=p.session._look('jawa/ordered_job',pawnId=worker,jobDef='BeatFire',targetAId=row['spent_fire'],waitTicks=0)
-                    row['beat_order']=answer;need(isinstance(answer,dict) and answer.get('accepted') is True,'original worker could not accept real BeatFire')
-                    p.until('original worker beats spent-control fire',c.value('static:'+FORM_EDGE,'FireCount')==0)
-                    p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
-                    # The remaining delay is native time. Nothing writes the due
-                    # clock; both saved ready and spent poses remain observable.
-                    p.until('original Quench reaches full frozen recovery',c.game.tick>=ready);row['ready']=forms(p)
-                    row['recovered_fire'],row['recovered_lit'],reply=_ignite(p,lane['cell'],row['ready']);row['inputs'].append(reply)
-                    p.until('recovered original Quench bursts again',c.value('static:'+FORM_EDGE,'QuenchCount')>row['spent']['counts']['quench'])
-                    p.until('recovered native burst extinguishes third fire',c.value('static:'+FORM_EDGE,'FireCount')==0)
-                    p.advance(60);row['again']=forms(p)
+                with p.settings(quenchEnabled=mode!='off'):
+                    if mode!='active':p.advance(60);row['after']=forms(p)
+                    else:
+                        count=row['before']['counts']['quench']
+                        p.until('first original native Quench burst',c.value('static:'+FORM_EDGE,'QuenchCount')>count)
+                        p.until('first actual original fire extinguished',c.value('static:'+FORM_EDGE,'FireCount')==0)
+                        p.advance(60);row['spent']=forms(p)
+                        row['foam']=[t['id'] for t in row['spent']['things'] if t.get('def')=='Filth_FireFoam' and t.get('at')==lane['cell']]
+                        need(row['foam'],'actual first Quench left no trigger-cell foam to clean')
+                        forms(p,'Watch',','.join(row['foam']))
+                        clean_count=row['spent']['counts']['clean'];p.advance(600) # Actual native workgiver's minimum age.
+                        p.call('jawa/pen_release',pawns=worker,includeHumanlike=True)
+                        p.until('original cleaner completes native foam cleaning',c.value('static:'+FORM_EDGE,'CleanCount')>clean_count)
+                        p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
+                        row['cleaned']=forms(p);ready=one(row['spent'],'plants',plant)['state']['quench']['ready_tick']
+                        need(row['cleaned']['tick']+60<ready,'natural cleaner did not leave a real spent-fire interval')
+                        row['spent_fire'],row['spent_lit'],reply=_ignite(p,lane['cell'],row['cleaned']);row['inputs'].append(reply)
+                        p.advance(60);row['held']=forms(p);row['saved']=copy.deepcopy(row['held'])
+                        name='LS_vine_quench_spent';p.save(name);p.reload(name);row['loaded']=forms(p)
+                        need(row['loaded']['tick']==row['saved']['tick'] and row['loaded']['map']==row['saved']['map'],'native Quench reload changed clock/map')
+                        answer=p.session._look('jawa/ordered_job',pawnId=worker,jobDef='BeatFire',targetAId=row['spent_fire'],waitTicks=0)
+                        row['beat_order']=answer;need(isinstance(answer,dict) and answer.get('accepted') is True,'original worker could not accept real BeatFire')
+                        p.until('original worker beats spent-control fire',c.value('static:'+FORM_EDGE,'FireCount')==0)
+                        p.call('jawa/pen_pin',pawns=worker,includeHumanlike=True,restore=False,ticks=600000)
+                        # The remaining delay is native time. Nothing writes the due
+                        # clock; both saved ready and spent poses remain observable.
+                        p.until('original Quench reaches full frozen recovery',c.game.tick>=ready);row['ready']=forms(p)
+                        row['recovered_fire'],row['recovered_lit'],reply=_ignite(p,lane['cell'],row['ready']);row['inputs'].append(reply)
+                        p.until('recovered original Quench bursts again',c.value('static:'+FORM_EDGE,'QuenchCount')>row['spent']['counts']['quench'])
+                        p.until('recovered native burst extinguishes third fire',c.value('static:'+FORM_EDGE,'FireCount')==0)
+                        p.advance(60);row['again']=forms(p)
             row['packet']=observation(p,'Events')
         return row,quench_faults(row)
     except Unmeasured as error:
@@ -1243,7 +1241,7 @@ def write_dripping(p,enabled,master=True):
     import loaded_payload_range as L
     lp=L.Port(p.session,p.rect);fields=L.validation()._cs_settings()[0]
     for key,value in (('modEnabled',master),('drippingRegrowEnabled',enabled)):
-        p.call('jawa/mod_settings_field',typeName=L.SETTINGS,field=key,action='set',value=str(value))
+        need(L.boolean(lp.get(L.SETTINGS,key)) is value,'Dripping UI requires its restoring runtime settings scope: '+key)
     proof=L.settings_file_roundtrip(lp,fields)
     need(not proof['faults'],'actual settings UI did not retain the requested Dripping mode')
     return proof
@@ -1265,50 +1263,51 @@ def _dripping_run(p,room,index,enabled,apply_ui=True):
     row=dict(plant=plant,actor=actor,enabled=enabled,destination=fixture['destination'],ui=None)
     label='vine_dripping_'+str(index);items_label=label+'_items';started=False
     try:
-        if apply_ui:row['ui']=write_dripping(p,enabled)
-        switches=dict(SPECIAL,hoardEnabled=False,quenchEnabled=False)
-        with p.settings(modEnabled=True,**switches),p.hazards(contactVenomEnabled=False):
-            with capture(p,label,[plant,actor]):
-                need(E.read(p.call,'Read').get('active') is False,'another production item observer is active')
-                try:
-                    started=True;E.begin(p.call,items_label,100000,100000,[actor],['items'])
-                    row['before']=forms(p);before=one(row['before'],'plants',plant)
-                    need((before['harvest_after']>0) is enabled,'real UI WriteSettings did not apply native Dripping def')
-                    def harvest():
-                        frame=forms(p);count=frame['counts']['harvest']
-                        reply=p.call('jawa/ordered_job',pawnId=actor,jobDef='Harvest',targetAId=plant,waitTicks=0)
-                        need(reply.get('accepted') is True,'actual original worker refused Harvest')
-                        p.until('original worker completes native Dripping Harvest',c.value('static:'+FORM_EDGE,'HarvestCount')>count)
-                        return forms(p)
-                    row['collected']=harvest()
-                    if enabled:
-                        cut=one(row['collected'],'plants',plant)
-                        p.until('uncompressed native Dripping regrowth',c.value('thing:'+plant,'Growth')>cut['growth'])
-                        row['natural']=forms(p);row['saved']=copy.deepcopy(row['natural']);name='LS_vine_dripping_'+str(index)
-                        p.save(name);p.reload(name);row['loaded']=forms(p)
-                        original=one(row['loaded'],'plants',plant);rate=original.get('growth_per_tick')
-                        need(numeric(rate) and rate>0,'native uncompressed Dripping growth rate is not positive')
-                        factor=max(1.,(original['harvest_min']-original['growth'])/(rate*2000)+1.)
-                        row['compression_basis']=dict(remaining_growth=original['harvest_min']-original['growth'],native_rate=rate,native_interval=2000,factor=factor)
-                        try:
-                            row['scope']=progress(p,'Begin',label+'|growth='+repr(factor)+':'+plant)
-                            p.until('same original naturally reaches next harvestability',c.value('thing:'+plant,'HarvestableNow')==True)
-                        finally:row['scope_stop']=progress(p,'Stop')
-                        row['mature']=forms(p);row['second']=harvest()
-                    stock_frame=forms(p);stocks=[t for t in stock_frame['things'] if t.get('def')=='RM_RawVenom' and t.get('spawned') is True and t.get('count',0)>0]
-                    produced={e.get('id') for e in E.read(p.call,'Read')['events'] if e.get('kind')=='produce'}
-                    stocks=[t for t in stocks if t['id'] in produced]
-                    need(stocks,'actual Harvest produced no original native venom stack')
-                    haul_count=stock_frame['counts']['haul']
-                    for stock in stocks:
-                        reply=p.call('jawa/ordered_job',pawnId=actor,jobDef='HaulToCell',targetAId=stock['id'],targetBX=row['destination'][0],targetBZ=row['destination'][1],count=stock['count'],waitTicks=0)
-                        need(reply.get('accepted') is True,'actual harvest output haul was refused')
-                        p.until('actual original venom haul completes',c.value('static:'+FORM_EDGE,'HaulCount')>haul_count);haul_count+=1
-                    row['delivered']=[t for t in forms(p)['things'] if t.get('def')=='RM_RawVenom' and t.get('spawned') is True and t.get('at')==row['destination'] and t.get('count',0)>0]
-                finally:
-                    if started:row['production']=E.collect(p.call,items_label)
-            row['packet']=observation(p,'Events')
-        return row,dripping_faults(row)
+        with p.settings(modEnabled=True,drippingRegrowEnabled=enabled):
+            if apply_ui:row['ui']=write_dripping(p,enabled)
+            switches=dict(SPECIAL,hoardEnabled=False,quenchEnabled=False)
+            with p.settings(modEnabled=True,**switches),p.hazards(contactVenomEnabled=False):
+                with capture(p,label,[plant,actor]):
+                    need(E.read(p.call,'Read').get('active') is False,'another production item observer is active')
+                    try:
+                        started=True;E.begin(p.call,items_label,100000,100000,[actor],['items'])
+                        row['before']=forms(p);before=one(row['before'],'plants',plant)
+                        need((before['harvest_after']>0) is enabled,'real UI WriteSettings did not apply native Dripping def')
+                        def harvest():
+                            frame=forms(p);count=frame['counts']['harvest']
+                            reply=p.call('jawa/ordered_job',pawnId=actor,jobDef='Harvest',targetAId=plant,waitTicks=0)
+                            need(reply.get('accepted') is True,'actual original worker refused Harvest')
+                            p.until('original worker completes native Dripping Harvest',c.value('static:'+FORM_EDGE,'HarvestCount')>count)
+                            return forms(p)
+                        row['collected']=harvest()
+                        if enabled:
+                            cut=one(row['collected'],'plants',plant)
+                            p.until('uncompressed native Dripping regrowth',c.value('thing:'+plant,'Growth')>cut['growth'])
+                            row['natural']=forms(p);row['saved']=copy.deepcopy(row['natural']);name='LS_vine_dripping_'+str(index)
+                            p.save(name);p.reload(name);row['loaded']=forms(p)
+                            original=one(row['loaded'],'plants',plant);rate=original.get('growth_per_tick')
+                            need(numeric(rate) and rate>0,'native uncompressed Dripping growth rate is not positive')
+                            factor=max(1.,(original['harvest_min']-original['growth'])/(rate*2000)+1.)
+                            row['compression_basis']=dict(remaining_growth=original['harvest_min']-original['growth'],native_rate=rate,native_interval=2000,factor=factor)
+                            try:
+                                row['scope']=progress(p,'Begin',label+'|growth='+repr(factor)+':'+plant)
+                                p.until('same original naturally reaches next harvestability',c.value('thing:'+plant,'HarvestableNow')==True)
+                            finally:row['scope_stop']=progress(p,'Stop')
+                            row['mature']=forms(p);row['second']=harvest()
+                        stock_frame=forms(p);stocks=[t for t in stock_frame['things'] if t.get('def')=='RM_RawVenom' and t.get('spawned') is True and t.get('count',0)>0]
+                        produced={e.get('id') for e in E.read(p.call,'Read')['events'] if e.get('kind')=='produce'}
+                        stocks=[t for t in stocks if t['id'] in produced]
+                        need(stocks,'actual Harvest produced no original native venom stack')
+                        haul_count=stock_frame['counts']['haul']
+                        for stock in stocks:
+                            reply=p.call('jawa/ordered_job',pawnId=actor,jobDef='HaulToCell',targetAId=stock['id'],targetBX=row['destination'][0],targetBZ=row['destination'][1],count=stock['count'],waitTicks=0)
+                            need(reply.get('accepted') is True,'actual harvest output haul was refused')
+                            p.until('actual original venom haul completes',c.value('static:'+FORM_EDGE,'HaulCount')>haul_count);haul_count+=1
+                        row['delivered']=[t for t in forms(p)['things'] if t.get('def')=='RM_RawVenom' and t.get('spawned') is True and t.get('at')==row['destination'] and t.get('count',0)>0]
+                    finally:
+                        if started:row['production']=E.collect(p.call,items_label)
+                row['packet']=observation(p,'Events')
+            return row,dripping_faults(row)
     except (Unmeasured,ValueError) as error:
         if not isinstance(error,Unmeasured):error=Unmeasured(str(error))
         error.native_partial=row;raise error
@@ -1336,7 +1335,8 @@ def _dripping_family(p,room,baseline):
         # UI write in that new process. Native file host agreement was proved
         # by settings_file_roundtrip; install only its actual UI-produced bytes.
         for enabled in (False,True):
-            p.reload(baseline);profile=write_dripping(p,enabled)
+            p.reload(baseline)
+            with p.settings(modEnabled=True,drippingRegrowEnabled=enabled):profile=write_dripping(p,enabled)
             if file_backup is None:file_backup=profile['backup']
             target=Path(profile['backup']['local_path']);written=Path(profile['written_bytes_path'])
             need(written.is_file() and S.digest(written)==profile['written_sha256'],'actual UI startup profile bytes absent/changed')

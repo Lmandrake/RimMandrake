@@ -1,0 +1,4 @@
+saved loaded payload finite phase preview {"cuts": {"count": 1, "ticks": 6000}, "hatch": {"branches": 4, "early": 1500, "later": 300, "phase_limit": 6000}, "recovery": {"count": 2, "ticks": 5}, "runtime_idle": {"count": 1, "ticks": 1200}, "settings_off": {"count": 1, "ticks": 6000}, "settings_restore": {"count": 1, "ticks": 120}, "visual_ack": {"count": 1, "ticks": 5}}
+scene log worst=0 owned errors; limit=0; cases=0
+scene log worst=0 owned errors; limit=0; cases=0
+loaded payload protocol worst=0 false accepts/refusals limit=0 cases=13

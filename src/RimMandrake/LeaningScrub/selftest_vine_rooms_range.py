@@ -85,6 +85,34 @@ class StageProtocol:
 
 
 class NativeContact(unittest.TestCase):
+    def test_actual_settings_are_restored_when_first_dripping_ui_operation_throws(self):
+        import loaded_payload_range as L
+        class Cancel(RuntimeError):pass
+        class Port:
+            rect=[0,0,52,52];session=SimpleNamespace()
+            settings=V.BasePort.settings
+            def __init__(self):self.values=dict(modEnabled=False,drippingRegrowEnabled=False)
+            def get(self,field):return self.values[field]
+            def call(self,tool,**args):
+                self_outer.assertEqual(tool,'jawa/mod_settings_field')
+                self.values[args['field']]=str(args['value']).lower()=='true'
+                return dict(success=True)
+        self_outer=self;p=Port();original=dict(p.values)
+        def ui(port,fields):
+            self.assertEqual(p.values,dict(modEnabled=True,drippingRegrowEnabled=True))
+            raise Cancel('actual UI failed before producing any profile')
+        lp=SimpleNamespace(get=lambda type_,field:p.values[field])
+        with patch.object(L,'Port',return_value=lp),patch.object(L,'validation',return_value=SimpleNamespace(_cs_settings=lambda:(dict(p.values),None))),patch.object(L,'settings_file_roundtrip',side_effect=ui):
+            with self.assertRaises(Cancel):V._dripping_run(p,dict(dripping_inputs=dict(plants=['original'],worker='worker',destination=[20,20])),0,True)
+        self.assertEqual(p.values,original)
+        print('native settings cancellation worst=0 leaked original values; limit=0; cases=2')
+
+    def test_native_proof_settings_have_no_unguarded_raw_write_paths(self):
+        import proof_restore_check as P
+        hits=P.check_py('src/RimMandrake/LeaningScrub/vine_rooms_range.py',Path(V.__file__).read_text(),True,True)
+        self.assertEqual(hits,[])
+        print('native settings structural guard worst='+str(len(hits))+' unrestored writes; limit=0; cases=1')
+
     def test_dripping_family_reads_actual_scene_assembly_identity_before_startup_harvest(self):
         import scene
         import loaded_payload_range as L
@@ -108,6 +136,8 @@ class NativeContact(unittest.TestCase):
                 class Port:
                     rect=[0,0,52,52]
                     def __init__(self):self.session=session
+                    settings=V.BasePort.settings
+                    def get(self,field):return values[field]
                     def reload(self,name):calls.append(('reload',name))
                     def call(self,tool,**a):
                         if tool=='jawa/mod_settings_field':values[a['field']]=str(a['value']).lower()=='true';return dict(success=True)

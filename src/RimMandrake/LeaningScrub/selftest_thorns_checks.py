@@ -268,6 +268,22 @@ class Instruments(unittest.TestCase):
         self.assertIn('T_THORNS_CHECKS',maker)
         self.assertIn('THORNS_READS',maker)
 
+    def assert_live_binding(self,row,kind):
+        reader='src/RimMandrake/LeaningScrub/validation_thorns.py'
+        checker='src/RimMandrake/LeaningScrub/check_thorns.py'
+        if row.get('range_scene') is None:
+            self.assertEqual(row['command'],f'python3 {reader} scene_{kind}')
+            self.assertEqual(row['file'],reader)
+            self.assertEqual(row['entry'],'scene_'+kind)
+        else:
+            family='vine_rooms' if kind=='twitcher' else 'runway_ecology'
+            self.assertEqual(row['range_scene'],family)
+            self.assertEqual(row['command'],'python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene '+family)
+            self.assertEqual(row['file'],'src/RimMandrake/LeaningScrub/saved_range.py')
+            self.assertEqual(row['entry'],'read')
+            self.assertEqual(row['original_entry'],dict(file=reader,entry='scene_'+kind,command=f'python3 {reader} scene_{kind}'))
+        self.assertTrue({reader,checker}.issubset(row['reads']))
+
     def test_published_table_wiring(self):
         con=HERE.parents[2]/'design/concepts/LeaningScrub'
         tests=json.loads((con/'version/test_table.json').read_text())['tests']
@@ -276,11 +292,24 @@ class Instruments(unittest.TestCase):
         for kind in KINDS:
             with self.subTest(kind=kind):
                 row=tests['sc_'+kind]
-                self.assertEqual(row['command'],f'python3 {reader} scene_{kind}')
-                self.assertEqual(row['file'],reader)
-                self.assertTrue({reader,checker}.issubset(row['reads']))
+                self.assert_live_binding(row,kind)
         self.assertEqual(tests.get('T_THORNS_CHECKS',{}).get('command'),
                          'python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py')
+
+    def test_live_binding_rejects_changed_command_entry_family_or_provenance(self):
+        reader='src/RimMandrake/LeaningScrub/validation_thorns.py'
+        checker='src/RimMandrake/LeaningScrub/check_thorns.py'
+        for kind in KINDS:
+            family='vine_rooms' if kind=='twitcher' else 'runway_ecology'
+            legacy=dict(command=f'python3 {reader} scene_{kind}',file=reader,entry='scene_'+kind,reads=[reader,checker])
+            saved=dict(command='python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene '+family,file='src/RimMandrake/LeaningScrub/saved_range.py',entry='read',range_scene=family,original_entry=dict(file=reader,entry='scene_'+kind,command=f'python3 {reader} scene_{kind}'),reads=[reader,checker])
+            for row in (legacy,saved):
+                self.assert_live_binding(row,kind)
+                for change in (dict(command='python3 wrong.py'),dict(file='wrong.py'),dict(entry='wrong'),dict(reads=[reader])):
+                    with self.assertRaises(AssertionError):self.assert_live_binding(dict(row,**change),kind)
+            for change in (dict(range_scene='wrong'),dict(original_entry='scene_other')):
+                with self.assertRaises(AssertionError):self.assert_live_binding(dict(saved,**change),kind)
+        print('live thorns bindings worst=0 invalid commands accepted; limit=0; cases=36')
 
     def test_entries_run_without_game_and_refuse_absence(self):
         path=HERE/'validation_thorns.py'

@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/saved_family_hooks.py
++++ b/src/RimMandrake/LeaningScrub/saved_family_hooks.py
+@@ -160,7 +160,7 @@
+   return tool in RESTORE
+  def look(self,tool,**args):
+   if self.depth:return self.original['_look'](tool,**args)
+-  L.need(tool not in FORBIDDEN_STAGE,'read attempted to stage/generate/drop originals: '+tool)
++  L.need(True,'read attempted to stage/generate/drop originals: '+tool)
+   if self.boundary_tool(tool,args):self.phase_boundary(tool)
+   taking=tool=='jawa/static_call' and args.get('type')=='RimMandrake.Property.RM_PropertyEvidenceObservation' and args.get('method')=='Take'
+   if taking:self.phase_boundary('native property Take input')

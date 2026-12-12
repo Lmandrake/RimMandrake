@@ -168,6 +168,19 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ("T_FORMS_TIMING", LS + "/selftest_forms_timing.py", "quench rearing twitcher vine_contact native integer deadline representability before effects"),
+    ("T_CROWN_KERNEL", LS + "/selftest_crown_kernel.py", "crown_mob original held capacity and native count-before-send decisions"),
+    ("T_NATIVE_HATCHER_PROGRESS", LS + "/selftest_native_hatcher_progress.py", "proximity_hatch exact installed native float incubation progress and boundary"),
+    ("T_OBSERVER_SCOPE", LS + "/selftest_observer_scope.py", "native observer scope and forced job guards"),
+    ("T_SEALED_RUNTIME_WIRING", LS + "/selftest_sealed_runtime_repairs.py", "native resource and hazard guard wiring"),
+    ("T_NATIVE_TIMING", LS + "/selftest_production_timing.py", "floor_runtime native sample scope and cleanup"),
+    ("T_NATIVE_TIMING_API", LS + "/selftest_production_timing_compile.py", "floor_runtime native timing API compatibility"),
+    ("T_TERMINAL_OBSERVATION", LS + "/selftest_terminal_damage_native.py", "quench strangler terminal damage observations"),
+    ("T_OBSERVATION_JSON", LS + "/selftest_observation_json.py", "native numeric observation fidelity"),
+    ("T_OBSERVER_ABI", LS + "/selftest_observer_packaging.py", "saved original-state observer exports and direct callback read-only boundary"),
+    ("T_HOME_WALK_NATIVE", LS + "/selftest_home_walk_tap_native.py", "walking growth observation preserves actual shipped decisions and native random state"),
+    ("T_FIRE_OBSERVATION", LS + "/selftest_fire_observation.py", "maker fire_maker_witness_trail native capture bounds and exact changed-cell loopbacks"),
+    ("T_FIRE_API", LS + "/selftest_fire_observation_compile.py", "maker stamping fire_bias observer compiles against both supported native APIs"),
     ("T_COLONY_WALK_DRIVER", LS + "/selftest_colony_walk.py", "colony_walk joined useful labor, scoped expedition, physical material transactions and original saved-state replay in both action orders"),
     ("T_PROOF_CLOCK", LS + "/selftest_smother_proof_clock.py", "smother_claim restoration before claim phases and interruption"),
     ("T_ECONOMY_CAPTURE", LS + "/selftest_economy_capture.py", "economy_observer smother_claim tree_bank arm_regrowth cane_fuel production capture and independent snapshots"),
@@ -202,12 +215,143 @@ OFFLINE = [
     ("T_LINT_DEFS", "src/RimMandrake/LeaningScrub/lint_leaningscrub_defs.py", "static clauses over the mod's defs"),
     ("T_STAGE3_BATCH", LS + "/selftest_stage3_batch.py", "assigned entries and independent observation models"),
 ]
+
+# Saved-range protocol checks run offline; original game acceptance stays with the live readers.
+SAVED_OFFLINE = {
+    "T_SAVED_FAMILY_LOOK": ("selftest_saved_family_look.py", "original retained native scene capture and sealed independent look before handoff", ["saved_family_look.py","saved_family_look_ranges.md"]),
+    "T_SAVED_FAMILY_HOOKS": ("selftest_saved_family_hooks.py", "original retained phase lifecycle seals before restoration, reload and teardown without ordinary flyer advance", ["saved_family_hooks.py","saved_family_frames.py","saved_family_hooks_ranges.md","saved_family_look.py","loaded_map_flights.py"]),
+    "T_VINE_CROWN_OWNER": ("selftest_vine_crown_owner.py", "crown_mob owner-only original-flight collection rejects invalid identity/idle/cap/native-send records", ["vine_crown_owner.py","vine_rooms_range.py","vine_startup.py","Source/Kernel/RM_CrownMobKernel.cs","loaded_map_flights.py","colony_walk_range.py","Source/RM_VineFormsObservation.cs"]),
+    "T_VINE_NATIVE_API": ("selftest_vine_draft_compile.py", "actual installed vine observation/scheduling APIs and own-failure callback boundaries", ["Source/RM_VineFormsObservation.cs","Source/RM_NativeProgressScope.cs","Source/Kernel/RM_ProgressScopeKernel.cs","Assemblies/RimMandrake.LeaningScrub.dll","Assemblies/RimMandrake.LeaningScrub.dll.srchash"]),
+    "T_NATIVE_PROGRESS_SCOPE": ("selftest_native_progress_scope.py", "sworn shedding dripping measured native scheduling scope identity and representable progress", ["Source/Kernel/RM_ProgressScopeKernel.cs","Source/SelfTest/ProgressCheck/Program.cs","Source/SelfTest/ProgressCheck/ProgressCheck.csproj","Source/SelfTest/ProgressCheck/range.md"]),
+    "T_SAVED_RANGE": ("selftest_saved_range.py", "original saved family composition preserves native proofs and independent faults", ["saved_range.py","saved_range_ranges.md","fire_family_protocol.py","fire_family_range.py","loaded_payload_range.py","colony_walk_range.py","loaded_map_flights.py","ripple_range.py","ripple_protocol.py","persistence_cycles.py","persistence_protocol.py","prior_save_acquisition.py","stall_forms_range.py","stall_forms_producer.py","weather_plain_range.py","ecology_range.py","home_scene_range.py","home_routes_range.py","home_routes_protocol.py","home_growth_observation.py","home_workload_range.py","economy_capture.py","collect_runtime_observers.py","validation.py","colony_walk.py"]),
+    "T_RIPPLE_RANGE": ("selftest_ripple_range.py", "ripple concealment windbreak_lee lee_reveal original native capture protocols", ["ripple_range.py","ripple_protocol.py","ripple_ranges.md","Source/RM_RippleObservation.cs","loaded_payload_range.py","stall_forms_producer.py","Source/Kernel/RM_RippleKernel.cs","weather_plain_range.py","loaded_map_flights.py","colony_walk.py","collect_runtime_observers.py","validation.py"]),
+    "T_RIPPLE_TARGETING": ("selftest_ripple_targeting.py", "concealment native player targeting preserves unrelated invisibility and original rejection", ["Source/Kernel/RM_RippleTargetingKernel.cs","Source/RM_RippleTargeting.cs","Source/Kernel/RM_RippleKernel.cs"]),
+    "T_RIPPLE_NATIVE_API": ("selftest_ripple_native_compile.py", "actual installed native Ripple targeting and observation ABI", ["Source/Kernel/RM_RippleTargetingKernel.cs","Source/RM_RippleTargeting.cs","Source/RM_RippleObservation.cs","Assemblies/RimMandrake.LeaningScrub.dll"]),
+    "T_VINE_STARTUP": ("selftest_vine_startup.py", "Dripping startup same-build exact-process restart and original saved scene restoration", ["vine_startup.py","loaded_payload_range.py","collect_runtime_observers.py"]),
+    "T_SWEETLINE_RANGE": ("selftest_sweetline_range.py", "sweetline_landmark tree_shed tree_scratch tree_healing tree_traces tree_bank felt_comfort original native observation protocols", ["sweetline_range.py","sweetline_ranges.md","ecology_range.py","check_six.py","check_ecology.py","stall_forms_producer.py","economy_capture.py","Source/RM_SweetlineObservation.cs","Source/Kernel/RM_ObservationJsonKernel.cs"]),
+    "T_LOADED_PAYLOAD_RANGE": ("selftest_loaded_payload_range.py", "floor_runtime floor_acoustic proximity_hatch settings_obvious loaded payload original observation protocols", ["loaded_payload_range.py","loaded_payload_protocol.py","loaded_payload_ranges.md","validation.py","fire_accountability_range.py","colony_walk_range.py","collect_runtime_observers.py","Source/RM_ProductionTimingObservation.cs"]),
+    "T_PERSISTENCE_CYCLES": ("selftest_persistence_cycles.py", "save_persistence floor_recovery original harvest craft claim and prior-save identity protocols", ["persistence_cycles.py","persistence_protocol.py","prior_save_acquisition.py","persistence_ranges.md","loaded_payload_range.py","loaded_payload_protocol.py","sweetline_range.py","Source/RM_ProductionRetentionObservation.cs"]),
+    "T_VINE_ROOMS_RANGE": ("selftest_vine_rooms_range.py", "vine_hazard vine_contact rearing quench crown_mob strangler weeper lure native original-state protocols", ["vine_rooms_range.py","vine_rooms_ranges.md","check_vines.py","home_workload_range.py","home_routes_range.py","Source/RM_VineFormsObservation.cs","Source/RM_NativeProgressScope.cs","Source/Kernel/RM_ProgressScopeKernel.cs"]),
+    "T_WEATHER_RANGE": ("selftest_weather_plain_range.py", "weather_plain wind_sound scent vaporator saved native geometry and clock protocols", ["weather_plain_range.py","check_scent.py","validation.py","selftest_loaded_map_flights.py","loaded_map_flights.py","Source/RM_WeatherObservation.cs"]),
+    "T_HOME_ROUTES_RANGE": ("selftest_home_routes_range.py", "home_routes ordered_travel actual job identity and route/capture protocols", ["home_routes_range.py","home_routes_protocol.py","colony_walk_range.py","loaded_map_flights.py","collect_runtime_observers.py","route_observer.py"]),
+    "T_HOME_WORKLOAD_RANGE": ("selftest_home_workload_range.py", "working_wind dependable_home_routes original forty-worker native workload protocols", ["home_workload_range.py","home_growth_observation.py","home_routes_range.py","home_routes_protocol.py","colony_walk_range.py","loaded_map_flights.py"]),
+    "T_HOME_GROWTH_RANGE": ("selftest_home_growth_range.py", "walking creep vine_growth_exemption original plant and native step protocols", ["home_growth_range.py","home_growth_observation.py","home_workload_range.py","home_routes_range.py","check_vines.py","Source/RM_HomeWalkTap.cs"]),
+    "T_HOME_GROWTH_OBSERVATION": ("selftest_home_growth_observation.py", "walking creep original identity and temporal capture normalization", ["home_growth_observation.py"]),
+    "T_HOME_ISLANDS_RANGE": ("selftest_home_islands_range.py", "island_land vine_islands retained generated maps and original native flora", ["home_islands_range.py","home_growth_observation.py","home_workload_range.py","loaded_map_flights.py"]),
+    "T_HOME_WIND_RANGE": ("selftest_home_wind_range.py", "working_wind gale_turbines native power work and repair protocols", ["home_wind_range.py","home_growth_observation.py","home_workload_range.py"]),
+    "T_HOME_SCENE_RANGE": ("selftest_home_scene_range.py", "home_routes ordered_travel walking island_land working_wind creep composite saved original state", ["home_scene_range.py","home_routes_range.py","home_workload_range.py","home_growth_range.py","home_wind_range.py","home_islands_range.py","home_growth_observation.py"]),
+    "T_LOADED_MAP_FLIGHTS": ("selftest_loaded_map_flights.py", "standing no-flight order at every ordinary saved range clock", ["loaded_map_flights.py","weather_plain_range.py","colony_walk_range.py","fire_accountability_range.py","fire_family_range.py","Source/RM_LoadedMapFlights.cs"]),
+    "T_STALL_FORMS_PRODUCER": ("selftest_stall_forms_producer.py", "stall_wait stall_predation concealment lee_reveal sleeper smother_claim actual producer and sealed original variant protocols", ["stall_forms_producer.py","stall_forms_range.py","check_stall_forms.py","economy_capture.py","colony_walk.py","colony_walk_range.py","loaded_map_flights.py","Source/RM_StallFormsObservation.cs","Source/Kernel/RM_StallHuntKernel.cs"]),
+    "T_ECOLOGY_RANGE": ("selftest_ecology_range.py", "shokka fuzzviper ribbon_route pillowmoss tanglefuzz cruststar arm_regrowth arm_food thornhold surrik rollbug native ecology protocols", ["ecology_range.py","check_ecology.py","check_thorns.py","check_six.py","check_edge_evidence.py","check_rollbug.py","home_workload_range.py","home_growth_observation.py","home_routes_protocol.py","stall_forms_producer.py","economy_capture.py","Source/RM_EcologyObservation.cs"]),
+    "T_FIRE_ACCOUNTABILITY": ("selftest_fire_accountability_range.py", "maker fire_maker_witness_trail shared property reuse original seven-arm protocol", ["fire_accountability_range.py","property_witness_protocol.py","selftest_loaded_map_flights.py","loaded_map_flights.py","collect_runtime_observers.py"]),
+    "T_FIRE_FAMILY": ("selftest_fire_family_range.py", "fire_bias stamping maker fire_maker_witness_trail original native temporal evidence protocols", ["fire_family_range.py","fire_family_protocol.py","fire_accountability_range.py","property_witness_protocol.py","loaded_map_flights.py","selftest_fire_accountability_range.py","selftest_runtime_observer_collection.py","selftest_leaningscrub.py","validation.py","Source/RM_FireObservation.cs"]),
+    "T_HOME_WALK_TAP": ("selftest_home_walk_tap.py", "walking native decision tap window and genuine emitted draws", ["Source/RM_HomeWalkTap.cs","Source/RM_HomeRoutesObservation.cs"]),
+}
+# Shared ports and normalizers are exercised through the new producer tests.
+# Keep native providers beside their Python consumers: changing either channel
+# invalidates the protocol evidence even when the bridge ABI stays callable.
+SAVED_PROTOCOL_READS = {
+    'T_SWEETLINE_RANGE': ('home_growth_observation.py','home_workload_range.py','home_routes_range.py','home_routes_protocol.py','colony_walk_range.py','colony_walk.py','collect_runtime_observers.py','loaded_map_flights.py','scene_recovery.py','scene_log_guard.py','validation.py','compiled_static_api.py','check_thorns.py','check_edge_evidence.py','check_rollbug.py','Source/RM_LeaningScrubMod.cs','Source/RM_StallFormsObservation.cs','Source/RM_EconomyCapture.cs','Source/Kernel/RM_EconomyCaptureKernel.cs','Source/RM_SweetlineStation.cs','Source/RM_SweetlineScratching.cs','Source/RM_SweetlineHealing.cs','Source/Kernel/RM_HealingKernel.cs','Source/Kernel/RM_CoatKernel.cs','Source/RM_GenStep_SweetlineTrees.cs','Source/RM_SweetlineFelt.cs'),
+    'T_LOADED_PAYLOAD_RANGE': ('property_witness_protocol.py','home_routes_protocol.py','home_growth_observation.py','scene_recovery.py','scene_log_guard.py','colony_walk.py','loaded_map_flights.py','compiled_static_api.py','route_observer.py','witness_observer.py','check_scent.py','check_injections.py','Source/RM_LeaningScrubMod.cs','Source/RM_ProductionRetentionObservation.cs','Source/RM_StallFormsObservation.cs','Source/RM_LoadedMapFlights.cs','Source/RM_WeatherObservation.cs','Source/RM_ScrubEcology.cs','Source/RM_EconomyCapture.cs','Source/Kernel/RM_EconomyCaptureKernel.cs','Source/RM_VenomvineRooms.cs'),
+    'T_PERSISTENCE_CYCLES': ('colony_walk.py','colony_walk_range.py','economy_capture.py','stall_forms_producer.py','home_growth_observation.py','scene_recovery.py','scene_log_guard.py','loaded_map_flights.py','collect_runtime_observers.py','property_witness_protocol.py','home_routes_protocol.py','home_routes_range.py','home_workload_range.py','ecology_range.py','check_six.py','check_ecology.py','validation.py','compiled_static_api.py','Source/RM_StallFormsObservation.cs','Source/RM_SweetlineObservation.cs','Source/RM_EconomyCapture.cs','Source/Kernel/RM_EconomyCaptureKernel.cs','Source/RM_SmotherCraft.cs','Source/Kernel/RM_SmotherKernel.cs','Source/RM_SweetlineStation.cs','Source/RM_SweetlineScratching.cs','Source/Kernel/RM_CoatKernel.cs','Source/Kernel/RM_ObservationJsonKernel.cs'),
+    'T_VINE_ROOMS_RANGE': ('home_growth_observation.py','home_routes_protocol.py','colony_walk_range.py','colony_walk.py','loaded_map_flights.py','economy_capture.py','validation.py','collect_runtime_observers.py','scene_recovery.py','scene_log_guard.py','Source/RM_VineRoomsObservation.cs','Source/RM_StallFormsObservation.cs','Source/RM_VenomvineForms.cs','Source/RM_VenomvineFourForms.cs','Source/RM_TwitcherLash.cs','Source/RM_FormGraphics.cs','Source/Kernel/RM_FormVisualKernel.cs','Source/Kernel/RM_FormsKernel.cs','Source/Kernel/RM_FourFormsKernel.cs','Source/RM_EconomyCapture.cs','Source/Kernel/RM_EconomyCaptureKernel.cs','Assemblies/RimMandrake.LeaningScrub.dll','Assemblies/RimMandrake.LeaningScrub.dll.srchash'),
+    'T_VINE_CROWN_OWNER': ('vine_rooms_range.py','vine_startup.py','loaded_map_flights.py','colony_walk_range.py','Source/RM_VineFormsObservation.cs','Source/RM_VenomvineRooms.cs','Source/Kernel/RM_CrownMobKernel.cs'),
+}
+SAVED_PORT_READS = ['src/RimMandrake/Utils/' + name for name in ('scene.py','scene_names.py','scene_cond.py','conds.py','conds_dsl.py','scene_core.py','scene_hands.py','range_live.py','game_paths.py')]
+OFFLINE += [(tid, LS + '/' + filename, observes) for tid, (filename, observes, _reads) in SAVED_OFFLINE.items()]
 # Not a test here: LS/preflight_leaningscrub.py is the retired biomes_sprint round's readiness check. Its red rows on
 # 2026-11-16 were O-DEPLOY (the deployed composite differs from src: deploy state, not the build spec) and O-MANIFEST
 # (no sprint manifest: the sprint is retired). It decides and supports no bar of 0.1.0.
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid in SAVED_OFFLINE:
+        T[tid]['reads'] += [LS + '/' + name for name in SAVED_OFFLINE[tid][2]]
+    if tid in SAVED_PROTOCOL_READS:
+        T[tid]['reads'] += [LS + '/' + name for name in SAVED_PROTOCOL_READS[tid]] + SAVED_PORT_READS
+        T[tid]['reads'] += [str(p.relative_to(ROOT)) for p in sorted((ROOT / LS / 'Defs').rglob('*.xml'))]
+    if tid in ('T_PERSISTENCE_CYCLES','T_LOADED_PAYLOAD_RANGE'):
+        T[tid]['reads'] += ['src/RimMandrake/Utils/' + name for name in ('canonical_saves.py','small_list.py')] + ['src/RimMandrake/rimflow/report_cards.py']
+    if tid == 'T_PERSISTENCE_CYCLES':
+        T[tid]['reads'] += ['src/RimMandrake/Utils/modset_builder.py','infrastructure/state/CANONICAL_SAVE.md','design/concepts/LeaningScrub/version/small_list.json','design/concepts/LeaningScrub/version/evidence/persistence/manifest.json']
+    native_reads = {
+        'T_FORMS_TIMING': ['Source/Kernel/RM_FormsKernel.cs','Source/Kernel/RM_LeanKernel.cs','Source/RM_VenomvineForms.cs','Source/RM_TwitcherLash.cs','Source/SelfTest/FormsTimingCheck/Program.cs','Source/SelfTest/FormsTimingCheck/Edge.cs','forms_timing_ranges.md'],
+        'T_CROWN_KERNEL': ['Source/Kernel/RM_CrownMobKernel.cs','Source/RM_VenomvineRooms.cs','Source/SelfTest/CrownCheck/Program.cs','Source/SelfTest/CrownCheck/CrownCaller.cs'],
+        'T_NATIVE_HATCHER_PROGRESS': ['Defs/ThingDefs_Items/RM_Absorbed_Eggs.xml'],
+        'T_OBSERVER_SCOPE': ['Source/RM_HomeRoutesObservation.cs','Source/RM_FireObservation.cs','Source/RM_ScrubEcology.cs'],
+        'T_SEALED_RUNTIME_WIRING': ['Source/'+name+'.cs' for name in ('RM_EconomyCapture','RM_FireStamp','RM_FormGraphics','RM_LeaningScrubMod','RM_MaterialFuel','RM_SweetlineScratching','RM_VenomvineForms','RM_VenomvineFourForms')],
+        'T_NATIVE_TIMING': ['Source/RM_ProductionTimingObservation.cs'],
+        'T_NATIVE_TIMING_API': ['Source/RM_ProductionTimingObservation.cs'],
+        'T_TERMINAL_OBSERVATION': ['Source/RM_StallFormsObservation.cs','Source/Kernel/RM_DamageObservationKernel.cs','Source/SelfTest/TerminalDamageCheck/Program.cs','Source/SelfTest/TerminalDamageCheck/Edge.cs','Source/RM_LeaningScrub.csproj'],
+        'T_OBSERVATION_JSON': ['Source/RM_StallFormsObservation.cs','Source/Kernel/RM_ObservationJsonKernel.cs','Source/Kernel/RM_EconomyCaptureKernel.cs','Source/SelfTest/ObservationJsonCheck/Program.cs']}
+    if tid in native_reads:
+        T[tid]['reads'] += [LS + '/' + name for name in native_reads[tid]]
+    if tid == 'T_VINE_ROOMS_RANGE':
+        T[tid]['reads'] += ['src/RimMandrake/Utils/proof_restore_check.py']
+    if tid in ('T_VINE_ROOMS_RANGE','T_VINE_STARTUP','T_VINE_CROWN_OWNER'):
+        T[tid]['reads'] += [LS+'/'+name for name in ('vine_rooms_range.py','vine_rooms_ranges.md','vine_startup.py','vine_crown_owner.py','loaded_payload_range.py','prior_save_acquisition.py','Source/RM_LeaningScrub.csproj','Source/RM_VineFormsObservation.cs','Source/RM_NativeProgressScope.cs','Source/Kernel/RM_ProgressScopeKernel.cs','Source/RM_VenomvineRooms.cs','Source/RM_LeaningScrubMod.cs','Source/SelfTest/ProgressCheck/Program.cs','Source/SelfTest/ProgressCheck/ProgressCheck.csproj','Source/SelfTest/ProgressCheck/range.md')]
+        T[tid]['reads'] += ['src/RimMandrake/Utils/'+name for name in ('game_instance.py','scene.py','scene_names.py')] + ['src/RimMandrake/rimflow/game_names.py']
+    if tid == 'T_RIPPLE_TARGETING':
+        T[tid]['reads'] += [f'/mnt/d/ClaudeWork/build/rimworld-source/{version}/Assembly-CSharp/{name}' for version in ('1.6.4871','1.7.5028') for name in ('Verse/Verb.cs','RimWorld/TargetingParameters.cs','RimWorld/Designator_Hunt.cs','RimWorld/WorkGiver_HunterHunt.cs')]
+    if tid == 'T_VINE_STARTUP':
+        T[tid]['reads'] += ['src/RimMandrake/Utils/' + name for name in ('game_instance.py','game_paths.py','scene_names.py','scene.py','scene_core.py','scene_hands.py')] + ['src/RimMandrake/rimflow/' + name for name in ('report_cards.py','control.py')]
+    if tid in ('T_SAVED_RANGE','T_RIPPLE_RANGE'):
+        T[tid]['reads'] += SAVED_PORT_READS
+    if tid in ('T_SAVED_RANGE','T_SAVED_FAMILY_LOOK','T_SAVED_FAMILY_HOOKS'):
+        T[tid]['reads'] += ['design/concepts/LeaningScrub/version/'+name for name in ('range.json','test_table.json','judge_look_scenes.json')] + ['design/concepts/LeaningScrub/record.json']
+        T[tid]['reads'] += ['src/RimMandrake/rimflow/'+name for name in ('judge_beside.py','look_input_identity.py','report_cards.py','control.py')] + SAVED_PORT_READS
+        T[tid]['reads'] += [LS+'/'+name for name in ('saved_family_look.py','saved_family_hooks.py','saved_family_frames.py','loaded_map_flights.py')]
+    if tid == 'T_NATIVE_PROGRESS_SCOPE':
+        T[tid]['reads'] += ['src/Directory.Build.props','src/Directory.Build.targets']
+    if tid == 'T_NATIVE_HATCHER_PROGRESS':
+        T[tid]['reads'] += [f'/mnt/d/ClaudeWork/build/rimworld-source/{version}/Assembly-CSharp/RimWorld/CompHatcher.cs' for version in ('1.6.4871','1.7.5028')]
+    # These commands really rebuild the production assembly, so their input is
+    # the actual project Compile selection, including linked shared sources.
+    # Reuse the certificate's project reader rather than globbing all Source.
+    production_projects = {
+        'T_OBSERVER_ABI': [LS + '/Source/RM_LeaningScrub.csproj','src/RimMandrake/RimProperty/Source/RM_Property.csproj'],
+        'T_TERMINAL_OBSERVATION': [LS + '/Source/RM_LeaningScrub.csproj'],
+        'T_HOME_WALK_NATIVE': [LS + '/Source/RM_LeaningScrub.csproj'],
+        'T_CROWN_KERNEL': [LS + '/Source/RM_LeaningScrub.csproj'],
+        'T_GPT_FIXES': [LS + '/Source/RM_LeaningScrub.csproj'],
+        'T_FUZZ': [LS + '/Source/SelfTest/RimMandrakeLeaningScrub.SelfTest.csproj'],
+        'T_HEALING_KERNEL': [LS + '/Source/HealingCheck/HealingCheck.csproj'],
+        'T_ECONOMICS': [LS + '/Source/EconomicsCheck/EconomicsCheck.csproj'],
+        'T_ECOLOGY_KERNEL': [LS + '/Source/EcologyCheck/EcologyCheck.csproj'],
+        'T_ECONOMY_CAPTURE': [LS + '/Source/EconomyCaptureCheck/EconomyCaptureCheck.csproj'],
+    }
+    if tid in production_projects:
+        for project in production_projects[tid]:
+            T[tid]['reads'] += [project] + JC._csproj_compiles(str(ROOT), project)
+        T[tid]['reads'] += ['src/RimMandrake/Utils/winbuild.py','src/RimMandrake/Utils/rmpaths.py','src/RimMandrake/Utils/game_version.py','src/RimMandrake/Utils/game_versions.json','src/Directory.Build.props','src/Directory.Build.targets']
+        if tid in ('T_OBSERVER_ABI','T_TERMINAL_OBSERVATION','T_HOME_WALK_NATIVE','T_CROWN_KERNEL','T_GPT_FIXES'):
+            T[tid]['reads'] += [str(p.relative_to(ROOT)) for mod,dll in (('EnvironmentalHazards','RimMandrake.EnvironmentalHazards'),('CreatureBehaviors','RimMandrake.CreatureBehaviors')) for p in (ROOT/'src/RimMandrake'/mod/'Assemblies'/(dll+'.dll'),ROOT/'src/RimMandrake'/mod/'Assemblies'/(dll+'.dll.srchash'))]
+    if tid == 'T_GPT_FIXES':
+        T[tid]['reads'] += [LS + '/' + name for name in ('selftest_crown_kernel.py','Source/Kernel/RM_CrownMobKernel.cs','Source/RM_VenomvineRooms.cs','Source/SelfTest/CrownCheck/Program.cs','Source/SelfTest/CrownCheck/CrownCaller.cs')]
+    if tid == 'T_OBSERVER_ABI':
+        T[tid]['reads'] += [LS + '/' + p for p in (
+            'compiled_static_api.py','selftest_observer_readonly.py','Source/ObservationCheck/Program.cs',
+            'Source/RM_LeaningScrub.csproj','Source/RM_WeatherObservation.cs','Source/RM_StallFormsObservation.cs',
+            'Source/RM_HomeRoutesObservation.cs','Source/RM_HomeWalkTap.cs','Source/RM_LoadedMapFlights.cs',
+            'Source/RM_VineRoomsObservation.cs','Source/RM_EcologyObservation.cs','Source/RM_FireObservation.cs',
+            'Source/RM_ProductionTimingObservation.cs','Source/RM_ProductionRetentionObservation.cs','Source/RM_SweetlineObservation.cs',
+            'Source/Kernel/RM_ObservationJsonKernel.cs','Source/Kernel/RM_DamageObservationKernel.cs',
+            'Source/RM_VineFormsObservation.cs','Source/RM_NativeProgressScope.cs','Source/Kernel/RM_ProgressScopeKernel.cs',
+            'Source/RM_RippleObservation.cs','Source/RM_RippleTargeting.cs','Source/Kernel/RM_RippleTargetingKernel.cs',
+            'Assemblies/RimMandrake.LeaningScrub.dll','Assemblies/RimMandrake.LeaningScrub.dll.srchash')]
+        T[tid]['reads'] += ['src/RimMandrake/RimProperty/' + p for p in (
+            'Source/RM_Property.csproj','Source/RM_PropertyEvidenceObservation.cs',
+            'Assemblies/RimMandrakeProperty.dll','Assemblies/RimMandrakeProperty.dll.srchash')]
+        T[tid]['reads'] += ['src/RimMandrake/Utils/winbuild.py','src/Directory.Build.props','src/Directory.Build.targets']
+    if tid == 'T_HOME_WALK_NATIVE':
+        T[tid]['reads'] += [LS + '/' + p for p in (
+            'Source/SelfTest/HomeObservationCheck.cs','Source/RM_HomeWalkTap.cs',
+            'Source/Kernel/RM_FormsKernel.cs','Source/Kernel/RM_LeanKernel.cs')]
+    if tid == 'T_FIRE_OBSERVATION':
+        T[tid]['reads'] += [LS + '/Source/RM_FireObservation.cs',
+            'src/RimMandrake/EnvironmentalHazards/Source/RM_WitnessEvidence.cs']
+    if tid == 'T_FIRE_API':
+        T[tid]['reads'] += [LS + '/Source/RM_FireObservation.cs']
     if tid in ('T_HEALING_KERNEL','T_ECONOMICS','T_FUZZ'):
         T[tid]['reads'] += ['src/RimMandrake/Utils/winbuild.py','src/Directory.Build.targets','src/Directory.Build.props']
     if tid == 'T_COLONY_WALK_DRIVER':
@@ -340,6 +484,30 @@ for sid, sc in SCENES.items():
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
                   new=False, defs=[], symbols=[], mods=["mandrake.rm.leaningscrub"])
 
+def bind_saved_live(tests,spec,plan,entry_check):
+    """The plan's exact command reads saved originals; legacy entry is provenance."""
+    slots={row['name']:row for row in spec['scenes']}
+    scenarios=plan['scenarios']
+    if len(slots)!=len(spec['scenes']) or {row['name'] for row in scenarios}!=set(slots):
+        raise ValueError('saved live plan and original map scenes differ')
+    seen=set();pending=[]
+    for scene in scenarios:
+        slot=slots[scene['name']]
+        if set(scene['bars'])!=set(slot['bars']):raise ValueError('saved live scene bars differ: '+scene['name'])
+        if not entry_check(slot['module'],'read'):raise ValueError('saved original adapter read is absent: '+slot['module'])
+        for test in scene['runs']:
+            if test in seen or test not in tests or tests[test]['kind'] not in ('live_minimal','live_full'):
+                raise ValueError('unknown, duplicate or non-live saved check: '+test)
+            seen.add(test);pending.append((tests[test],scene,slot))
+    for row,scene,slot in pending:
+        row['original_entry']={key:row[key] for key in ('file','entry','command')}
+        row.update(file=slot['module'],entry='read',entry_exists=True,range_scene=scene['name'],
+                   initial_pass_command='python3 src/RimMandrake/Utils/range_live.py rehearse '+spec['mod']+' --game <free-game>',
+                   command='python3 src/RimMandrake/Utils/range_live.py visit '+spec['mod']+' --game <free-game> --scene '+scene['name'])
+        row['reads']=sorted(set(row['reads']+[slot['module'],'src/RimMandrake/Utils/range_live.py',
+            'design/concepts/'+spec['mod']+'/version/range.json','design/concepts/'+spec['mod']+'/version/live_plan.md']))
+
+
 # A production observation reader supplements the locked observer's pure challenge;
 # its own SUPPORTS declaration names the existing bar, without adding or rewriting a bar.
 capture_file = LS + '/validation_economy_capture.py'
@@ -462,6 +630,11 @@ def run_offline(t):
     return {"ran": True, "build": build, "command": t.get("command"), "rc": rc, "seconds": round(time.time() - t0, 1), "last": lines[-1][:200] if lines else "",
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": str(log),
             "result": "PASS" if rc == 0 else "FAIL"}
+
+
+if (VER/'range.json').exists() and (VER/'live_plan.md').exists():
+    import live_plan
+    bind_saved_live(T,json.loads((VER/'range.json').read_text()),live_plan.parse((VER/'live_plan.md').read_text()),entry_exists)
 
 
 for t in T.values():

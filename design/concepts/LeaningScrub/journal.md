@@ -164,3 +164,7 @@ The corrected validated six-family tree/sheet passed the independent Claude Opus
 ### 2026-12-12 01:18 PM PST, native fault certificates (by BENCH)
 
 - RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT recorded eight central planted-fault red runs for the shipped vine protocols, original process restart, combined Crown capacity, native progress identity, callback containment and Ripple protocols/targeting/ABI; every patch was reversed. The restored-source green logs are in version/evidence/source4_red_green. The maker now registers the saved-family capture and lifecycle checks with their actual contract inputs; final integration, table, independent census and gated live acceptance remain in this run. No game, flight, locked bar, Design Version or stage changed.
+
+### 2026-12-12 01:33 PM PST, proof cancellation repair (by BENCH)
+
+- RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT repaired the Source4 cancellation fault after the automated tip check reverted b3cd4dc0b6b4 in 92ab4d1da8d. A real UI-failure fixture first showed both Dripping runtime switches leaked; restoring settings scopes now cover the UI/harvest and matched lash/rearing/quench mode writes. Two further home-cap/recovery cancellation paths are repaired. The 41 vine tests and the whole proof-restoration guard pass; exact red and green evidence is under version/evidence/source4_restore_repair and version/evidence/proof_restore_range_repairs. Republication uses the official ejection/repair path; no live game or flight ran.

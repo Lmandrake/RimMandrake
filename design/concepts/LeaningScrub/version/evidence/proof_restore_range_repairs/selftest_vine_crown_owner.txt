@@ -1,0 +1,6 @@
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+native owner Crown instrument worst=0 false cap/flight accepts; limit=0; cases=8

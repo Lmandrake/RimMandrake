@@ -1,0 +1,97 @@
+ok    KineticArms pre-fix: pokes flagged (>= 5)
+ok    KineticArms pre-fix: strength 0 unrestored on throw
+ok    KineticArms fixed: clean
+ok    Knockback pre-fix: flagged (>= 4)
+ok    Knockback pre-fix: hard-coded restore (=60 / =true) flagged
+ok    Knockback pre-fix: restore delegate never run on a throw
+ok    Knockback fixed: clean
+ok    C#: poke followed by a call before the try is a leak
+ok    C#: poke inside the try is clean
+ok    C#: a private helper whose every caller restores in a finally is clean
+ok    C#: a private helper with one caller outside the guarding try leaks
+ok    C#: an unguarded class-qualified call to a private helper leaks
+ok    C#: a public helper leaks (callers in other files are not read)
+ok    py: raw write outside any try is unrestored
+ok    py: write inside try whose finally restores the captured prior is clean
+ok    py: a finally that writes DEFAULTS[...] restores a fixed value
+ok    py: a local bound to DEFAULTS is still a fixed restore
+ok    py: `prior if prior is not None else DEFAULT` restores the prior
+ok    py: a prior that starts as None and is then read is not fixed
+ok    py: setter wrapper call sites are the pokes
+ok    py: a setter-wrapper poke restored by a setter-wrapper call in the finally is clean; without the finally it is a hit
+ok    py: a setter wrapper called in a finally with a POSITIONAL literal restores a fixed value (repro_crown_mob shape)
+ok    py: the same finally with a positional captured prior is clean; a keyword literal is still a hit
+ok    py: a setter wrapper of any name (put) is judged at its call sites: guarded calls restoring the prior are clean
+ok    py: the same put with no finally is a hit at each call site, not inside put
+ok    py: put called in the finally with a literal restores a fixed value
+ok    py: a function of any name that guards its own write in its own try is not a wrapper: its calls are clean
+ok    py: a wrapper of any name never called by name is judged where it writes
+ok    py: a wrapper over a wrapper (setting -> put, the settings sweep scene) is judged at its own call sites
+ok    py: a wrapper of any name whose write carries a reviewed waiver keeps it: its callers are not judged
+ok    py: a method that shares a setter's name is judged on its own (concept_scenes.py shape)
+ok    py: a closure's poke is judged at its call sites: every call inside the guarded try is clean (Pyrelands wind_burn_live.py shape, RIMMANDRAKE_TEACH_RESTORE_CHECK_CLOSURES_PYRELANDS_TRIPPED_EK)
+ok    py: the same closure called once after the try is still a hit, at the poke inside it
+ok    py: a closure never called is still judged where it pokes
+ok    py: the mailbox field `request` is not a setting
+ok    py: Settings("reset") outside any guard loses the player's values
+ok    py: static_call Settings with variable args outside any try is unrestored
+ok    py: reset in a suite chain without remember_settings is flagged
+ok    py: reset after t.remember_settings in a suite chain is clean
+ok    py: a settings write through t in a suite chain is restored by the harness
+ok    py: ... and is a leak when the harness does not track it
+ok    py: a static-call Settings("f=v") through t is invisible to the harness: still flagged
+ok    py: harness set_setting is guarded only when suite.py restores
+ok    py: a `restore-check: ok` waiver on the line above silences one hit
+ok    suite.py source: restore in chain's finally + tracking session
+ok    suite: every field the chain touched is back at the player's value
+ok    suite: the context's session is the caller's again
+ok    suite: nothing touched, nothing written
+ok    repo: the scanner sees proofs (sanity: >= 40 C#, >= 100 py)
+ok    repo: no restore-leak outside the filed baseline
+ok    repo: no stale baseline entry (a fixed hit lowers or removes its count)
+ok    baseline: a filed key hides only as many hits as it had when filed
+ok    crown repro: every touched field back at its prior, on every prior and exit path
+ok    stall repro: leanScentEnabled back at its prior, on every prior and exit path
+ok    RM_TheLeanProof: every Arm call inside a try whose finally writes the captured savedFire
+ok    RM_LuminousFamilySettingsProbe: every SetAllOnExcept inside the try that reloads the file and writes snapshot
+ok    RM_SettlementVerbsProof: 4 same-field lambdas reach only ToggleOff, whose finally does set(was)
+ok    waivers in repro_crown_mob.py are the audited ones
+ok    waivers in repro_stall_move.py are the audited ones
+ok    waivers in RM_TheLeanProof.cs are the audited ones
+ok    waivers in RM_LuminousFamilySettingsProbe.cs are the audited ones
+ok    waivers in RM_SettlementVerbsProof.cs are the audited ones
+ok    the blind check's stall restore line is where the mutants expect it
+ok    mutant crown: finally restore -> pass goes red
+ok    mutant crown: finally restore -> setting(f, True) goes red
+ok    mutant crown: finally restore -> setting(f, False) goes red
+ok    mutant crown: restore runs only when no arm threw goes red
+ok    mutant crown: stallFreezeEnabled dropped from TOUCHED goes red
+ok    mutant crown: weather left locked goes red
+ok    mutant stall: finally restore -> pass goes red
+ok    mutant stall: finally restore -> value='True' goes red
+ok    mutant stall: restore runs only when no arm threw goes red
+ok    mutant Lean: the finally's savedFire write deleted goes red
+ok    mutant Lean: the finally's write commented out goes red
+ok    mutant Lean: the finally writes true goes red
+ok    mutant Lean: savedFire captured from the wrong field goes red
+ok    mutant Lean: an Arm call before the try goes red
+ok    mutant Luminous: the finally's snapshot write deleted goes red
+ok    mutant Luminous: the file is not put back goes red
+ok    mutant Luminous: the settings are not re-read goes red
+ok    mutant Luminous: a SetAllOnExcept after the finally goes red
+ok    mutant Verbs: ToggleOff's finally does nothing goes red
+ok    mutant Verbs: ToggleOff's finally writes true goes red
+ok    mutant Verbs: a getter reads another field goes red
+ok    mutant Verbs: a setter lambda outside ToggleOff goes red
+ok    mutant a copied waiver in RM_TheLeanProof.cs goes red
+ok    a waiver moved off its write is caught
+ok    mutant the blind check's same-line second write under the Lean waiver goes red
+ok    mutant a call tacked onto the Luminous waived write goes red
+ok    mutant a second write tacked onto a Verbs waived ToggleOff goes red
+ok    mutant a second statement tacked onto the crown waived line goes red
+ok    mutant a second statement tacked onto the stall waived write goes red
+ok    mutant the Lean waiver riding on the end of a write goes red
+ok    storeroom_pit_proof's settings waiver holds when run
+ok    mutant storeroom: a failed write swallowed goes red
+ok    mutant storeroom: an unreadable field skipped goes red
+selftest_proof_restore_check: PASS (0 failure(s))

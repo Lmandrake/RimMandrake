@@ -1,0 +1,386 @@
+{
+  "mod": "LeaningScrub",
+  "version": "0.1.0",
+  "base": "RM_LeaningScrub_prior_addition",
+  "null_ticks": 250,
+  "tile_inputs": [
+    "LSCRUB_WIND_TILES",
+    "LSCRUB_ISLAND_TILES",
+    "LSCRUB_SWEETLINE_TILES",
+    "LSCRUB_CAST_TILES",
+    "LSCRUB_STALL_TILE",
+    "LSCRUB_RIPPLE_TILE"
+  ],
+  "defs": [
+    "BiomeDef/RM_LeaningScrub",
+    "ThingDef/RM_Fuzz",
+    "ThingDef/RM_VenomvineThicket",
+    "ThingDef/RM_SweetlineTree",
+    "ThingDef/RM_DeadVenomvine",
+    "ThingDef/RM_SmotherBlanket",
+    "ThingDef/RM_SweetlineWool",
+    "ThingDef/RM_FuzzFiber",
+    "ThingDef/WindTurbine",
+    "ThingDef/Human",
+    "PawnKindDef/Colonist",
+    "RecipeDef/RM_Make_SmotherBlanket"
+  ],
+  "maps": [
+    {
+      "name": "weather_plain",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_WEATHER_PLAIN_TILE"
+    },
+    {
+      "name": "home_routes_expedition",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_HOME_ROUTES_EXPEDITION_TILE"
+    },
+    {
+      "name": "vine_rooms",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_VINE_ROOMS_TILE"
+    },
+    {
+      "name": "sweetline_economy",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_SWEETLINE_ECONOMY_TILE"
+    },
+    {
+      "name": "fire_accountability",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_FIRE_ACCOUNTABILITY_TILE"
+    },
+    {
+      "name": "loaded_colony",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_LOADED_COLONY_TILE"
+    },
+    {
+      "name": "runway_ecology",
+      "size": [
+        250,
+        250
+      ],
+      "biome": "RM_LeaningScrub",
+      "tile_env": "LSCRUB_RUNWAY_ECOLOGY_TILE"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "weather_plain",
+      "map": "weather_plain",
+      "size": [
+        160,
+        180
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "fire"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "weather_calendar",
+        "wind_sound",
+        "lean_heading",
+        "plant_lean",
+        "gale_dust",
+        "gale_exposure",
+        "gale_raid_weight",
+        "upwind_scent",
+        "wind_vaporator",
+        "wind_plain",
+        "gale_drawing",
+        "wind_audio",
+        "raid_weight",
+        "scent"
+      ],
+      "allow_map_edge": true
+    },
+    {
+      "name": "home_routes_expedition",
+      "map": "home_routes_expedition",
+      "size": [
+        160,
+        192
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "fire"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "gale_turbines",
+        "vine_islands",
+        "vine_creep",
+        "vine_growth_exemption",
+        "walking",
+        "dependable_home_routes",
+        "ordered_crossing_policy",
+        "working_wind",
+        "island_land",
+        "creep",
+        "home_routes",
+        "ordered_travel"
+      ],
+      "allow_map_edge": true
+    },
+    {
+      "name": "vine_rooms",
+      "map": "vine_rooms",
+      "size": [
+        224,
+        224
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind",
+        "time",
+        "fire"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "vine_hazard",
+        "dripping_harvest",
+        "twitcher",
+        "hollow_passage",
+        "crown_mob",
+        "rearing",
+        "hoard",
+        "quench",
+        "sworn",
+        "shedding",
+        "strangler",
+        "weeper",
+        "lure",
+        "vine_contact",
+        "dripping",
+        "hollow",
+        "crown"
+      ],
+      "allow_map_edge": true
+    },
+    {
+      "name": "sweetline_economy",
+      "map": "sweetline_economy",
+      "size": [
+        224,
+        224
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind",
+        "time"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "fire"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "sweetline_landmark",
+        "sweetline_canopy",
+        "sweetline_shed",
+        "sweetline_scratching",
+        "sweetline_felt_bank",
+        "felt_comfort",
+        "sweetline_visits",
+        "sweetline_scratching_healing",
+        "tree_landmark",
+        "tree_shed",
+        "tree_scratch",
+        "tree_healing",
+        "tree_bank",
+        "tree_traces"
+      ]
+    },
+    {
+      "name": "fire_accountability",
+      "map": "fire_accountability",
+      "size": [
+        192,
+        192
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "fire"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "weather"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "downwind_fire",
+        "fire_stamping",
+        "calling_pyre",
+        "fire_maker_witness_trail",
+        "fire_bias",
+        "stamping",
+        "maker"
+      ]
+    },
+    {
+      "name": "loaded_colony",
+      "map": "loaded_colony",
+      "size": [
+        224,
+        128
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "wind"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "fire",
+        "weather"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "biome_cast",
+        "gale_turbines",
+        "sweetline_felt_bank",
+        "ruin_injections",
+        "scavenger_camps",
+        "save_aliases",
+        "acoustic_payload",
+        "proximity_hatch",
+        "settings",
+        "dependable_home_routes",
+        "ordered_crossing_policy",
+        "bark_wardens_removed",
+        "farmer_camps_removed",
+        "native_cast",
+        "cuts",
+        "colony_walk",
+        "smother_craft",
+        "dead_cane_fuel",
+        "premium_dead_cane",
+        "smother_claim",
+        "cane_fuel"
+      ]
+    },
+    {
+      "name": "runway_ecology",
+      "map": "runway_ecology",
+      "size": [
+        224,
+        224
+      ],
+      "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+      "disturbs": [
+        "weather",
+        "wind",
+        "time"
+      ],
+      "interferers": [
+        "hostile",
+        "downed",
+        "error",
+        "fire"
+      ],
+      "reads_needs": true,
+      "bars": [
+        "stall_freeze",
+        "ripple",
+        "windbreak_lee",
+        "stall_hunter",
+        "runway_bloom",
+        "vissler_arm_food",
+        "thornhold_quills",
+        "thornhold_den_stand",
+        "surrik_crustswim",
+        "ribbonwhip_wind_concealment",
+        "shirrel_glide",
+        "shirrel_flight_art",
+        "rollbug_carrion",
+        "shokka_ambush",
+        "fuzzviper_ambush",
+        "ribbonwhip_canopy_route",
+        "pillowmoss_wet_spot",
+        "tanglefuzz_den_ecology",
+        "cruststar_grazing_ecology",
+        "vissler_finite_arm_regrowth",
+        "stall_wait",
+        "concealment",
+        "lee_reveal",
+        "stall_predation",
+        "bloom",
+        "arm_regrowth",
+        "arm_food",
+        "thornhold_quill",
+        "thornhold_den",
+        "surrik",
+        "shokka",
+        "fuzzviper",
+        "ribbon_route",
+        "pillowmoss",
+        "tanglefuzz",
+        "cruststar",
+        "shirrel_flight",
+        "rollbug",
+        "sleeper",
+        "smother_craft",
+        "smother_claim"
+      ]
+    }
+  ],
+  "preparation": {
+    "module": "src/RimMandrake/LeaningScrub/saved_range.py",
+    "inputs": [
+      "design/concepts/LeaningScrub/version/evidence/persistence/prior_source.json"
+    ]
+  }
+}

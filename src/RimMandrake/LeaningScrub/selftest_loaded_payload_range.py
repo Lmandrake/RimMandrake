@@ -174,6 +174,65 @@ class PayloadProtocol(unittest.TestCase):
         with self.assertRaises(ValueError):R.read(Forbidden(),{})
 
 
+    def recovery_port(self,cancel=None,restore_fails=False):
+        from selftest_scene_recovery import Session
+        from types import SimpleNamespace
+        import scene_recovery
+        native=Session();native.settings={'probe':'8.0'};native.saves['baseline']=copy.deepcopy(native.state)
+        class Port:
+            def __init__(self):self.native=native;self.cancelled=False;self.restore_attempts=0
+            def interrupt(self,where):
+                if cancel==where and not self.cancelled:self.cancelled=True;raise KeyboardInterrupt('original '+where)
+            def get(self,type_,field):
+                if native.settings[field]!='8.0':self.interrupt('readback')
+                return native.settings[field]
+            def call(self,tool,**kw):
+                if tool=='jawa/mod_settings_field' and kw['action']=='set' and kw['value']=='8.0':
+                    self.restore_attempts+=1
+                    if restore_fails and self.cancelled:return dict(success=False,message='native original-setting restore refused')
+                if tool=='jawa/ordered_job':self.interrupt('ordered_job');return dict(success=True,accepted=True)
+                out=native.call(tool,**kw)
+                if tool=='jawa/mod_settings_field' and kw['action']=='set' and kw['value']!='8.0':self.interrupt('set')
+                if tool=='jawa/static_call' and str(kw.get('args','')).endswith('_END'):self.interrupt('finish')
+                return out
+            def reload(self,name):return native.call('rimworld/load_game_ready',saveName=name)
+            def advance(self,ticks):native.state['tick']+=ticks;self.interrupt('advance')
+        return Port(),SimpleNamespace(RECOVERY_SETTING='probe',CONCEPT='protocol_fixture')
+
+    def test_recovery_raw_mutation_restores_on_every_actual_cancellation_without_closing_checkpoint(self):
+        import loaded_payload_range as L
+        import scene_recovery as R
+        from unittest.mock import patch
+        original=R.Checkpoint
+        for cancel in ('set','readback','ordered_job','advance','finish'):
+            with self.subTest(cancel=cancel):
+                port,v=self.recovery_port(cancel);checkpoints=[]
+                def create(t,scene,concept,record,*a,**kw):
+                    t._test_records=[]
+                    def tracked(*row):t._test_records.append(row);record(*row)
+                    cp=original(t,scene,concept,tracked,*a,**kw);checkpoints.append(cp);return cp
+                with patch.object(L,'validation',return_value=v),patch.object(R,'Checkpoint',side_effect=create):
+                    with self.assertRaisesRegex(KeyboardInterrupt,'original '+cancel):L.recovery(port,dict(rect=[1,1,112,112],ids=dict(payload_ack='Pawn1',recovery_inside='OriginalInside',recovery_outside='OriginalOutside')),'baseline')
+                self.assertEqual(port.native.settings,{'probe':'8.0'});self.assertGreater(port.restore_attempts,0)
+                self.assertEqual(len(checkpoints),1);self.assertNotIn('scene-end',[a[0] for a in checkpoints[0].t._test_records])
+                self.assertEqual(len([tool for tool,a in port.native.calls if tool=='rimworld/load_game_ready']),1,'cancellation must not manufacture a closed recovery reload')
+
+    def test_recovery_first_failed_restore_remains_open_until_real_retry(self):
+        import loaded_payload_range as L
+        from unittest.mock import patch
+        port,v=self.recovery_port()
+        with patch.object(L,'validation',return_value=v):data=L.recovery(port,dict(rect=[1,1,112,112],ids=dict(payload_ack='Pawn1',recovery_inside='OriginalInside',recovery_outside='OriginalOutside')),'baseline')
+        self.assertEqual(len(data['probes']),2);failed=data['probes'][1];self.assertFalse(failed['first_restored']);self.assertTrue(failed['first_error']);self.assertNotIn('scene-end',[r[0] for r in failed['first_records']]);self.assertTrue(failed['repaired']);self.assertIn('scene-end',[r[0] for r in failed['records']]);self.assertEqual(port.native.settings,{'probe':'8.0'})
+
+    def test_recovery_failed_cancel_restore_preserves_original_cancellation_and_open_record(self):
+        import loaded_payload_range as L
+        from unittest.mock import patch
+        port,v=self.recovery_port('advance',restore_fails=True)
+        with patch.object(L,'validation',return_value=v):
+            with self.assertRaisesRegex(KeyboardInterrupt,'original advance') as caught:L.recovery(port,dict(rect=[1,1,112,112],ids=dict(payload_ack='Pawn1',recovery_inside='OriginalInside',recovery_outside='OriginalOutside')),'baseline')
+        self.assertTrue(any('restore' in note for note in getattr(caught.exception,'__notes__',[])));self.assertNotEqual(port.native.settings,{'probe':'8.0'});self.assertGreater(port.restore_attempts,0)
+
+
 def t_actual_native_payload_readings():
     t=PayloadProtocol();t.test_acoustic_actual_pulse_requires_new_native_letter_and_original_target()
     t.test_hatch_uses_original_eggs_native_growth_and_new_output_ids()
@@ -193,7 +252,7 @@ def t_native_clock_scope_and_cleanup():
 def t_saved_identity_and_cancellation():
     t=PayloadProtocol();t.test_missing_original_manifest_refuses_before_any_bridge_or_staging()
     t.test_collector_restores_actual_original_after_cancel_and_preserves_restore_fault()
-    t.test_three_reloads_preserve_originals_but_do_not_accept_missing_lifecycle_or_prior_save()
+    t.test_three_reloads_preserve_originals_but_do_not_accept_missing_lifecycle_or_prior_save();t.test_recovery_raw_mutation_restores_on_every_actual_cancellation_without_closing_checkpoint();t.test_recovery_first_failed_restore_remains_open_until_real_retry();t.test_recovery_failed_cancel_restore_preserves_original_cancellation_and_open_record()
 
 
 def main():
@@ -201,8 +260,8 @@ def main():
         for test in (t_actual_native_payload_readings,t_settings_file_exact_recovery,t_native_clock_scope_and_cleanup,t_saved_identity_and_cancellation):test()
     except BaseException:
         import traceback;traceback.print_exc()
-        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=10');return 1
-    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=10');return 0
+        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=13');return 1
+    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=13');return 0
 
 
 if __name__=='__main__':raise SystemExit(main())

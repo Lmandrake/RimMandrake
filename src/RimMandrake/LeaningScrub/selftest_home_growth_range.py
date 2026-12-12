@@ -93,6 +93,52 @@ class Growth(unittest.TestCase):
                 for r in arm['regions']:
                     self.assertTrue(10<=r[0] and r[0]+r[2]<=106 and 10<=r[1] and r[1]+r[3]<=106)
 
+    def test_dynamic_native_cap_restores_prior_on_every_actual_interruption(self):
+        """Native protocol range: two measured onsets2/5, cancelled write/read/onset1/onset2; no game behavior modeled."""
+        import copy
+        from unittest.mock import patch
+        from home_workload_range import Port as RealPort
+        M=self.M
+        for cancel in (None,'cap_write','cap_read','onset1','onset2'):
+            with self.subTest(cancel=cancel):
+                class Port:
+                    settings=RealPort.settings
+                    def __init__(self):
+                        self.values=dict(modEnabled=False,walkingEnabled=False,venomvineCreepEnabled=True,walkingMaxCellsPerMap=17,smotherCraftEnabled=False);self.original=copy.deepcopy(self.values);self.count=2;self.tick=10;self.caps=[];self.clears=0;self.capwrites=0;self.cancelled=False;self.phases=[];self.events=[]
+                    def interrupt(self,where):
+                        if cancel==where and not self.cancelled:self.cancelled=True;raise KeyboardInterrupt('original '+where)
+                    def reload(self,name):pass
+                    def get(self,field):return self.values[field]
+                    def call(self,tool,**kw):
+                        assert tool=='jawa/mod_settings_field'
+                        if kw['field']=='walkingMaxCellsPerMap':
+                            self.capwrites+=1
+                            if self.capwrites==2:self.values[kw['field']]=int(kw['value']);self.interrupt('cap_write')
+                        self.values[kw['field']]=type(self.values[kw['field']])(kw['value']=='True') if type(self.values[kw['field']]) is bool else int(kw['value'])
+                        return dict(success=True)
+                    def native(self):
+                        if self.capwrites==2:self.interrupt('cap_read')
+                        return dict(map=7,tick=self.tick,plants=[dict(id='original'+str(i),**{'def':M.WALK}) for i in range(self.count)])
+                    def phase(self,weather):
+                        if weather=='Clear':
+                            self.clears+=1
+                            if self.clears==2:self.count=5
+                            return
+                        before=self.native();self.caps.append((self.values['walkingMaxCellsPerMap'],self.count));self.tick+=1;self.events=[dict(kind='walking',tick=self.tick,data=dict(before=before,cap=self.values['walkingMaxCellsPerMap']))];self.interrupt('onset'+str(len(self.caps)))
+                port=Port();manifest=dict(map=7,arms=dict(cap=dict(front='original0',guard=[])),wind=[1,0])
+                with patch.object(M,'_hold_growth_needs'),patch.object(M,'_phase',side_effect=lambda p,w:p.phase(w)),patch.object(M,'_capture'),patch.object(M,'_finish',return_value={}),patch.object(M,'_facts',return_value={}),patch.object(M,'_scope',return_value={'original0'}),patch.object(M.G,'edge',side_effect=lambda p,method:dict(events=p.events)),patch.object(M.G,'walking_step',side_effect=lambda event,scope:dict(before=1,after=1,spawns=[],smothered_ids=[])):
+                    if cancel is None:M._walk_arm(port,manifest,'cap','original_saved_fixture');self.assertEqual(port.caps,[(2,2),(5,5)])
+                    else:
+                        with self.assertRaisesRegex(KeyboardInterrupt,'original '+cancel):M._walk_arm(port,manifest,'cap','original_saved_fixture')
+                self.assertEqual(port.values,port.original)
+
+    def test_native_cap_has_locally_visible_restoration_contract(self):
+        import sys
+        sys.path.insert(0,str(self.M.HERE.parent/'Utils'))
+        import proof_restore_check as P
+        source=self.M.__loader__.get_source(self.M.__name__)
+        self.assertEqual(P.check_py('home_growth_range.py',source,False,False),[])
+
 if __name__=='__main__':
     r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Growth))
     print('home growth producer worst=%d missing/unsafe protocols; limit=0; cases=%d'%(len(r.failures)+len(r.errors),r.testsRun),flush=True)

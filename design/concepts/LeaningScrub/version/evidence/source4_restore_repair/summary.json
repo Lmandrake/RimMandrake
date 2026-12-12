@@ -1,0 +1,22 @@
+[
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_restore_repair/selftest_vine_rooms_range.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_restore_repair/selftest_vine_startup.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_restore_repair/selftest_vine_crown_owner.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/Utils/selftest_proof_restore_check.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/source4_restore_repair/selftest_proof_restore_check.txt.gz"
+  }
+]

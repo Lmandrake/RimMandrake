@@ -287,11 +287,11 @@ def family_flight_check(staged):
 
 
 def family_hooks(session,staged):
+    owned=family_maps(session,staged)
     import saved_family_hooks as H
     root=HERE.parents[2];sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
     published=H.L.J.published_commit(str(root),sha)
     need(isinstance(session.game,str) and session.game,'actual named Scene game absent')
-    owned=family_maps(session,staged)
     folder=Path(session.run_dir)/'saved_family_looks'/staged['scene']/uuid.uuid4().hex
     return H.SavedFamilyHooks(session,root,'LeaningScrub',published,session.game,staged['scene'],staged,folder,owned,flight_check=family_flight_check(staged))
 

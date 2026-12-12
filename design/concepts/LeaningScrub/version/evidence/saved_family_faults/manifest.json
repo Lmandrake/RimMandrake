@@ -1,0 +1,43 @@
+[
+  {
+    "test": "T_SAVED_FAMILY_LOOK",
+    "patch": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_FAMILY_LOOK.patch",
+    "invariant": "A builder verdict, expectation or diagnosis cannot enter the raw native packet supplied to a blind judge.",
+    "state": "RED_SEEN",
+    "command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_SAVED_FAMILY_LOOK --patch design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_FAMILY_LOOK.patch",
+    "earlier_control": "Omitting the redundant process check retained another independent scene-identity refusal and did not create incorrect behavior; no red was claimed.",
+    "red_at": "2026-12-12T21:43:48Z",
+    "test_blob": "f5942bc4a7b1376ef86fad8149af736ad69a0bb6",
+    "red_exit": 1
+  },
+  {
+    "test": "T_SAVED_FAMILY_HOOKS",
+    "patch": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_FAMILY_HOOKS.patch",
+    "invariant": "A saved reader must refuse restaging before forwarding a native mutation.",
+    "state": "RED_SEEN",
+    "command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_SAVED_FAMILY_HOOKS --patch design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_FAMILY_HOOKS.patch",
+    "red_at": "2026-12-12T21:43:49Z",
+    "test_blob": "4fe1fc376fce130002ff61b0e3557632c6e98a41",
+    "red_exit": 1
+  },
+  {
+    "test": "T_SAVED_RANGE",
+    "patch": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_RANGE.patch",
+    "invariant": "Independent native failures must survive a successful overlapping reader.",
+    "state": "RED_SEEN",
+    "command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_SAVED_RANGE --patch design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_SAVED_RANGE.patch",
+    "red_at": "2026-12-12T21:43:51Z",
+    "test_blob": "bd427f433a5957026f9fffe00ce0fe2956fa5cea",
+    "red_exit": 1
+  },
+  {
+    "test": "T_LOADED_PAYLOAD_RANGE",
+    "patch": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_LOADED_PAYLOAD_RANGE.patch",
+    "invariant": "Every cancellation restores the original captured setting, never the mutated value.",
+    "state": "RED_SEEN",
+    "command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_LOADED_PAYLOAD_RANGE --patch design/concepts/LeaningScrub/version/evidence/saved_family_faults/T_LOADED_PAYLOAD_RANGE.patch",
+    "red_at": "2026-12-12T21:43:52Z",
+    "test_blob": "17b32fcdfda80808538cb8fc52f814fff59fb324",
+    "red_exit": 1
+  }
+]

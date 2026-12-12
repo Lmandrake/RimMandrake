@@ -1,0 +1,10 @@
+{
+  "cause": "The metadata check pinned every live command to the former destructive legacy entry after the actual table switched to retained original-family visits.",
+  "owner_bar_changed": false,
+  "production_checker_changed": false,
+  "preserved": "Exact legacy command, file, entry and checker reads remain tested for a legacy row.",
+  "added": "Exact saved visit command, file, entry, family, complete original entry provenance and checker reads; 36 positive and adversarial cases.",
+  "red": "thorns_legacy_binding_red.txt.gz",
+  "green": "thorns_saved_binding_green.txt.gz",
+  "exit": 0
+}

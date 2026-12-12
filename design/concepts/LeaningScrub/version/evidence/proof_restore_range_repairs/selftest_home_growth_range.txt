@@ -1,0 +1,6 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.119s
+
+OK
+home growth producer worst=0 missing/unsafe protocols; limit=0; cases=9

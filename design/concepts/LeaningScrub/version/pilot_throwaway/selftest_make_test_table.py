@@ -10,10 +10,34 @@ import types
 
 path = Path(__file__).with_name('make_test_table.py')
 tree = ast.parse(path.read_text())
-functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline','certified_run','previous_run','input_build')]
+functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline','certified_run','previous_run','input_build','bind_saved_live')]
 ns = {'sys':sys,'Path':Path,'json':json,'gzip':gzip,'JC':types.SimpleNamespace(RUN_TIMEOUT_S=1973)}
 exec(compile(ast.Module(body=functions,type_ignores=[]),str(path),'exec'),ns)
 assert 'offline_argv' in ns, 'offline scene entries are never executed by table maker'
+def t_saved_live_commands_use_original_range_readers():
+    import copy
+    tests={'native':dict(kind='live_minimal',file='legacy.py',entry='scene_restages',command='bridge: legacy.py scene_restages',reads=['legacy.py'],entry_exists=True),'offline':dict(kind='offline',command='python3 pure.py'),'optional':dict(kind='live_minimal',command='original optional exploration')}
+    spec=dict(mod='LeaningScrub',scenes=[dict(name='original',module='saved.py',bars=['a'])])
+    plan=dict(scenarios=[dict(name='original',runs=['native'],bars=['a'])])
+    before=copy.deepcopy(tests);ns['bind_saved_live'](tests,spec,plan,lambda file,entry:(file,entry)==('saved.py','read'))
+    row=tests['native'];assert (row['file'],row['entry'])==('saved.py','read'),row
+    assert row['command']=='python3 src/RimMandrake/Utils/range_live.py visit LeaningScrub --game <free-game> --scene original',row
+    assert row['range_scene']=='original' and row['entry_exists'] is True,row
+    assert row['initial_pass_command']=='python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game <free-game>',row
+    assert row['original_entry']==dict(file='legacy.py',entry='scene_restages',command='bridge: legacy.py scene_restages'),row
+    assert tests['offline']==before['offline'] and tests['optional']==before['optional']
+    for mutate in ('unknown','duplicate','offline','bar_mismatch','missing_adapter'):
+        bad=copy.deepcopy(plan);exists=lambda *args:True
+        if mutate=='unknown':bad['scenarios'][0]['runs']=['unknown']
+        if mutate=='duplicate':bad['scenarios'][0]['runs']=['native','native']
+        if mutate=='offline':bad['scenarios'][0]['runs']=['offline']
+        if mutate=='bar_mismatch':bad['scenarios'][0]['bars']=['wrong']
+        if mutate=='missing_adapter':exists=lambda *args:False
+        try:ns['bind_saved_live'](copy.deepcopy(before),spec,bad,exists)
+        except ValueError:pass
+        else:raise AssertionError('accepted invalid saved-live binding: '+mutate)
+    print('saved live commands worst=0 legacy replays or malformed bindings; limit=0; cases=6')
+
 def t_offline_scene_entries_run():
     plain = {'file':'check.py','entry':None}
     a = dict(plain,entry='scene_a')
@@ -50,10 +74,53 @@ def t_table_build_records_offline_scene_runs():
         rimflow=root/'src/RimMandrake/rimflow'
         rimflow.mkdir(parents=True)
         (rimflow/'judge_certificate.py').write_text(
-            'RUN_TIMEOUT_S=1973\ndef test_build(*args,**kw): return "fixture-build"\n')
+            'RUN_TIMEOUT_S=1973\ndef test_build(*args,**kw): return "fixture-build"\n'
+            'def _csproj_compiles(root,project): return [project,project.removesuffix(".csproj")+".fixture.cs","src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs"]\n')
         mod = root / "src/RimMandrake/LeaningScrub"
         mod.mkdir(parents=True)
+        definitions=mod/'Defs/Fixture.xml';definitions.parent.mkdir();definitions.write_text('<Defs/>')
         for name in (
+            'selftest_vine_crown_owner.py',
+            'selftest_vine_draft_compile.py',
+            'selftest_native_progress_scope.py',
+            'selftest_saved_range.py',
+            'selftest_saved_family_look.py',
+            'selftest_saved_family_hooks.py',
+            'selftest_ripple_range.py',
+            'selftest_ripple_targeting.py',
+            'selftest_ripple_native_compile.py',
+            'selftest_vine_startup.py',
+            'selftest_forms_timing.py',
+            'selftest_crown_kernel.py',
+            'selftest_sweetline_range.py',
+            'selftest_loaded_payload_range.py',
+            'selftest_native_hatcher_progress.py',
+            'selftest_persistence_cycles.py',
+            'selftest_vine_rooms_range.py',
+            "selftest_weather_plain_range.py",
+"selftest_home_routes_range.py",
+"selftest_home_workload_range.py",
+"selftest_home_growth_range.py",
+"selftest_home_growth_observation.py",
+"selftest_home_islands_range.py",
+"selftest_home_wind_range.py",
+"selftest_home_scene_range.py",
+"selftest_loaded_map_flights.py",
+"selftest_stall_forms_producer.py",
+"selftest_ecology_range.py",
+"selftest_fire_accountability_range.py",
+"selftest_fire_family_range.py",
+"selftest_home_walk_tap.py",
+            'selftest_observer_scope.py',
+            'selftest_sealed_runtime_repairs.py',
+            'selftest_production_timing.py',
+            'selftest_production_timing_compile.py',
+            'selftest_terminal_damage_native.py',
+            'selftest_observation_json.py',
+            "selftest_observer_packaging.py",
+            "selftest_home_walk_tap_native.py",
+            "selftest_fire_observation.py",
+            "selftest_fire_observation_compile.py",
             "selftest_colony_walk.py",
             "selftest_smother_proof_clock.py",
             "selftest_economy_capture.py",
@@ -185,6 +252,68 @@ def t_table_build_records_offline_scene_runs():
         completed = subprocess.run([sys.executable, str(maker)], cwd=root, capture_output=True, text=True)
         assert completed.returncode == 0, completed.stdout + completed.stderr
         table = json.loads((version / "test_table.json").read_text())
+        native_tests={
+            'T_OBSERVER_ABI': ('selftest_observer_packaging.py','Source/RM_StallFormsObservation.cs'),
+            'T_HOME_WALK_NATIVE': ('selftest_home_walk_tap_native.py','Source/RM_HomeWalkTap.cs'),
+            'T_FIRE_OBSERVATION': ('selftest_fire_observation.py','Source/RM_FireObservation.cs'),
+            'T_FIRE_API': ('selftest_fire_observation_compile.py','Source/RM_FireObservation.cs'),
+        }
+        for tid,(filename,production) in native_tests.items():
+            native=table['tests'][tid]
+            assert native['command']=='python3 src/RimMandrake/LeaningScrub/'+filename,native
+            assert 'src/RimMandrake/LeaningScrub/'+production in native['reads'],native
+            assert native['runs_today']['ran'] is True and native['runs_today']['rc']==0,native
+        expected_saved={'T_WEATHER_RANGE': 'selftest_weather_plain_range.py', 'T_HOME_ROUTES_RANGE': 'selftest_home_routes_range.py', 'T_HOME_WORKLOAD_RANGE': 'selftest_home_workload_range.py', 'T_HOME_GROWTH_RANGE': 'selftest_home_growth_range.py', 'T_HOME_GROWTH_OBSERVATION': 'selftest_home_growth_observation.py', 'T_HOME_ISLANDS_RANGE': 'selftest_home_islands_range.py', 'T_HOME_WIND_RANGE': 'selftest_home_wind_range.py', 'T_HOME_SCENE_RANGE': 'selftest_home_scene_range.py', 'T_LOADED_MAP_FLIGHTS': 'selftest_loaded_map_flights.py', 'T_STALL_FORMS_PRODUCER': 'selftest_stall_forms_producer.py', 'T_ECOLOGY_RANGE': 'selftest_ecology_range.py', 'T_FIRE_ACCOUNTABILITY': 'selftest_fire_accountability_range.py', 'T_FIRE_FAMILY': 'selftest_fire_family_range.py', 'T_HOME_WALK_TAP': 'selftest_home_walk_tap.py'}
+        for tid,filename in expected_saved.items():
+            saved=table['tests'][tid]
+            assert saved['command']=='python3 src/RimMandrake/LeaningScrub/'+filename,saved
+            assert len(saved['reads'])>1 and saved['runs_today']['rc']==0,saved
+        abi=table['tests']['T_OBSERVER_ABI']
+        assert 'src/RimMandrake/LeaningScrub/selftest_observer_readonly.py' in abi['reads'],abi
+        assert 'src/RimMandrake/RimProperty/Source/RM_PropertyEvidenceObservation.cs' in abi['reads'],abi
+        new_offline={
+            'T_VINE_CROWN_OWNER': ('selftest_vine_crown_owner.py', {'vine_crown_owner.py','vine_rooms_range.py','vine_startup.py','Source/Kernel/RM_CrownMobKernel.cs'}),
+            'T_VINE_NATIVE_API': ('selftest_vine_draft_compile.py', {'Source/RM_VineFormsObservation.cs','Source/RM_NativeProgressScope.cs','Source/Kernel/RM_ProgressScopeKernel.cs'}),
+            'T_NATIVE_PROGRESS_SCOPE': ('selftest_native_progress_scope.py', {'Source/Kernel/RM_ProgressScopeKernel.cs','Source/SelfTest/ProgressCheck/Program.cs','Source/SelfTest/ProgressCheck/ProgressCheck.csproj'}),
+            'T_SAVED_FAMILY_LOOK': ('selftest_saved_family_look.py', {'saved_family_look.py','saved_family_look_ranges.md'}),
+            'T_SAVED_FAMILY_HOOKS': ('selftest_saved_family_hooks.py', {'saved_family_hooks.py','saved_family_frames.py','saved_family_hooks_ranges.md','saved_family_look.py','loaded_map_flights.py'}),
+            'T_SAVED_RANGE': ('selftest_saved_range.py', {'saved_range.py','saved_range_ranges.md','fire_family_protocol.py','fire_family_range.py','loaded_payload_range.py','colony_walk_range.py','loaded_map_flights.py','ripple_range.py'}),
+            'T_RIPPLE_RANGE': ('selftest_ripple_range.py', {'ripple_range.py','ripple_protocol.py','ripple_ranges.md','Source/RM_RippleObservation.cs','loaded_payload_range.py','stall_forms_producer.py','Source/Kernel/RM_RippleKernel.cs'}),
+            'T_RIPPLE_TARGETING': ('selftest_ripple_targeting.py', {'Source/Kernel/RM_RippleTargetingKernel.cs','Source/RM_RippleTargeting.cs','Source/Kernel/RM_RippleKernel.cs'}),
+            'T_RIPPLE_NATIVE_API': ('selftest_ripple_native_compile.py', {'Source/Kernel/RM_RippleTargetingKernel.cs','Source/RM_RippleTargeting.cs','Source/RM_RippleObservation.cs','Assemblies/RimMandrake.LeaningScrub.dll'}),
+            'T_VINE_STARTUP': ('selftest_vine_startup.py', {'vine_startup.py','loaded_payload_range.py','collect_runtime_observers.py'}),
+            'T_FORMS_TIMING': ('selftest_forms_timing.py', {'Source/Kernel/RM_FormsKernel.cs','Source/RM_VenomvineForms.cs','Source/RM_TwitcherLash.cs','Source/SelfTest/FormsTimingCheck/Program.cs','Source/SelfTest/FormsTimingCheck/Edge.cs','forms_timing_ranges.md'}),
+            'T_CROWN_KERNEL': ('selftest_crown_kernel.py', {'Source/Kernel/RM_CrownMobKernel.cs','Source/RM_VenomvineRooms.cs','Source/SelfTest/CrownCheck/Program.cs','Source/SelfTest/CrownCheck/CrownCaller.cs'}),
+            'T_SWEETLINE_RANGE': ('selftest_sweetline_range.py', {'sweetline_range.py','sweetline_ranges.md','ecology_range.py','check_six.py','check_ecology.py','stall_forms_producer.py','economy_capture.py','Source/RM_SweetlineObservation.cs','Source/Kernel/RM_ObservationJsonKernel.cs'}),
+            'T_LOADED_PAYLOAD_RANGE': ('selftest_loaded_payload_range.py', {'loaded_payload_range.py','loaded_payload_protocol.py','loaded_payload_ranges.md','validation.py','fire_accountability_range.py','colony_walk_range.py','collect_runtime_observers.py','Source/RM_ProductionTimingObservation.cs'}),
+            'T_NATIVE_HATCHER_PROGRESS': ('selftest_native_hatcher_progress.py', {'Defs/ThingDefs_Items/RM_Absorbed_Eggs.xml'}),
+            'T_PERSISTENCE_CYCLES': ('selftest_persistence_cycles.py', {'persistence_cycles.py','persistence_protocol.py','prior_save_acquisition.py','persistence_ranges.md','loaded_payload_range.py','loaded_payload_protocol.py','sweetline_range.py','Source/RM_ProductionRetentionObservation.cs'}),
+            'T_VINE_ROOMS_RANGE': ('selftest_vine_rooms_range.py', {'vine_rooms_range.py','vine_rooms_ranges.md','check_vines.py','home_workload_range.py','home_routes_range.py','Source/RM_VineFormsObservation.cs','Source/RM_NativeProgressScope.cs','Source/Kernel/RM_ProgressScopeKernel.cs'}),
+        }
+        for tid,(filename,reads) in new_offline.items():
+            row=table['tests'][tid]
+            assert row['command']=='python3 src/RimMandrake/LeaningScrub/'+filename,row
+            assert {'src/RimMandrake/LeaningScrub/'+name for name in reads}.issubset(row['reads']), 'missing native/transitive input: '+tid
+            assert row['runs_today']['ran'] is True and row['runs_today']['rc']==0,row
+            assert all('*' not in p and '?' not in p for p in row['reads']), 'unexpanded read: '+tid
+            if tid in ('T_SWEETLINE_RANGE','T_LOADED_PAYLOAD_RANGE','T_PERSISTENCE_CYCLES','T_VINE_ROOMS_RANGE'):
+                assert str(definitions.relative_to(root)) in row['reads'],'native loaded-definition surface omitted: '+tid
+        for tid in ('T_SAVED_RANGE','T_SAVED_FAMILY_LOOK','T_SAVED_FAMILY_HOOKS'):
+            required={'design/concepts/LeaningScrub/version/range.json','design/concepts/LeaningScrub/record.json','design/concepts/LeaningScrub/version/test_table.json','design/concepts/LeaningScrub/version/judge_look_scenes.json','src/RimMandrake/rimflow/judge_beside.py','src/RimMandrake/rimflow/look_input_identity.py','src/RimMandrake/rimflow/report_cards.py'}
+            assert required.issubset(table['tests'][tid]['reads']), 'saved-family actual contract inputs omitted: '+tid
+        assert {'src/Directory.Build.props','src/Directory.Build.targets'}.issubset(table['tests']['T_NATIVE_PROGRESS_SCOPE']['reads']), 'native scope build properties omitted'
+        assert 'src/RimMandrake/Utils/proof_restore_check.py' in table['tests']['T_VINE_ROOMS_RANGE']['reads'], 'actual settings-restore checker omitted'
+        rebuilt=('T_OBSERVER_ABI','T_TERMINAL_OBSERVATION','T_HOME_WALK_NATIVE','T_CROWN_KERNEL','T_GPT_FIXES')
+        native_fixture='src/RimMandrake/LeaningScrub/Source/RM_LeaningScrub.fixture.cs'
+        for tid in rebuilt:
+            reads=table['tests'][tid]['reads']
+            assert native_fixture in reads and 'src/RimMandrake/_Shared/SettingsKit/SettingsKitCore.cs' in reads, 'entire compiled input selection missing: '+tid
+        for source in ('Source/RM_ProductionTimingObservation.cs','Source/RM_ProductionRetentionObservation.cs','Source/RM_SweetlineObservation.cs','Source/Kernel/RM_ObservationJsonKernel.cs','Source/Kernel/RM_DamageObservationKernel.cs','Source/RM_VineFormsObservation.cs','Source/RM_NativeProgressScope.cs','Source/Kernel/RM_ProgressScopeKernel.cs'):
+            assert 'src/RimMandrake/LeaningScrub/'+source in abi['reads'], 'ABI read missing: '+source
+        for version in ('1.6.4871','1.7.5028'):
+            assert f'/mnt/d/ClaudeWork/build/rimworld-source/{version}/Assembly-CSharp/RimWorld/CompHatcher.cs' in table['tests']['T_NATIVE_HATCHER_PROGRESS']['reads'], 'actual native incubation source not stamped'
+        assert 'src/RimMandrake/LeaningScrub/selftest_crown_kernel.py' in table['tests']['T_GPT_FIXES']['reads'],'GPT check imports Crown without declaring it'
+        print('offline registration worst=0 absent or incomplete native input sets; limit=0; cases='+str(len(new_offline)+len(rebuilt)+3))
         compiler_reads={'src/RimMandrake/Utils/winbuild.py','src/Directory.Build.targets','src/Directory.Build.props'}
         for tid in ('T_HEALING_KERNEL','T_ECONOMICS','T_FUZZ'):
             assert compiler_reads.issubset(table['tests'][tid]['reads']), 'compiled evidence omits build tool inputs: '+tid
@@ -398,6 +527,7 @@ def main():
     t_offline_output_is_lossless_compressed()
     t_certified_runs_are_reused()
     t_offline_scene_entries_run()
+    t_saved_live_commands_use_original_range_readers()
     t_table_build_records_offline_scene_runs()
     return 0
 

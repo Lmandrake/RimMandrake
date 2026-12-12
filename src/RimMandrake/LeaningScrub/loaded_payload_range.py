@@ -518,6 +518,7 @@ def recovery(port,manifest,baseline):
         checkpoint=R.Checkpoint(context,'payload_recovery_probe',V.CONCEPT,lambda *a:records.append(a),SETTINGS,'immediate')
         checkpoint.log_guard=Guard(context,'payload_recovery_probe')
         before=R._digest(bridge);old=port.get(SETTINGS,V.RECOVERY_SETTING);changed=13. if float(old)!=13. else 14.
+        original_error=None
         try:
             port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(changed))
             need(float(port.get(SETTINGS,V.RECOVERY_SETTING))==changed,'actual recovery mutation was not observed')
@@ -534,8 +535,15 @@ def recovery(port,manifest,baseline):
             after=R._digest(bridge);need(after==before and any(r[0]=='scene-end' for r in records),'actual exact identity/settings/clock did not return')
             results.append(dict(failure_injected=fail,save=checkpoint.name,before=before,mutated=mutated,after=after,first_restored=restored,first_records=first_records,first_error=first_error,repaired=repaired,records=records,notes=notes,
                                 bystanders=[manifest['ids']['recovery_inside'],manifest['ids']['recovery_outside']]))
+        except BaseException as error:
+            original_error=error;raise
         finally:
-            port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(old))
+            try:
+                port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(old))
+                need(str(port.get(SETTINGS,V.RECOVERY_SETTING))==str(old),'actual recovery probe setting did not restore its captured prior')
+            except BaseException as error:
+                if original_error is not None:original_error.add_note('recovery probe setting restore failed: '+str(error))
+                else:raise
     return dict(probes=results,faults=[])
 
 

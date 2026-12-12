@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/home_growth_range.py
++++ b/src/RimMandrake/LeaningScrub/home_growth_range.py
+@@ -20,7 +20,7 @@
+ 
+ 
+ def cadence(p):
+-    for ticks in (6000,6000,3000):p.advance(ticks)
++    for ticks in (6000,6000):p.advance(ticks)
+ 
+ 
+ def edge_geometry(size,wind):

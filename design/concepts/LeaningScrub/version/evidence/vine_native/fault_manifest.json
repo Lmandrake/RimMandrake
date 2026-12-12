@@ -15,8 +15,8 @@
       "expected_red": "test_loaded_bands_do_not_require_impossible_body_fixtures",
       "state": "RED_SEEN",
       "red_seen_command": "python3 src/RimMandrake/rimflow/maturation.py red-seen LeaningScrub T_VINE_ROOMS_RANGE --patch design/concepts/LeaningScrub/version/evidence/vine_native/faults/body_size_equality.patch",
-      "red_at": "2026-12-12T21:13:57Z",
-      "test_blob": "7ead38bd7ea1752f6743e428a8359d9c64ae27e1",
+      "red_at": "2026-12-12T21:27:11Z",
+      "test_blob": "c77073d018455f3ede4bd308273b4bf3876a629c",
       "red_exit": 1
     },
     {

@@ -116,6 +116,32 @@
   "rc": 1,
   "test_blob": "9fe03d16f7429cbaee3ec816320dc9a7ecf01329"
  },
+ "T_HOME_GROWTH_RANGE": {
+  "at": "2026-12-12T21:43:56Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
+  "last": "home growth producer worst=1 missing/unsafe protocols; limit=0; cases=9",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/home_growth_range.py\n+++ b/src/RimMandrake/LeaningScrub/home_growth_range.py\n@@ -20,7 +20,7 @@\n \n \n def cadence(p):\n-    for ticks in (6000,6000,3000):p.advance(ticks)\n+    for ticks in (6000,6000):p.advance(ticks)\n \n \n def edge_geometry(size,wind):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/home_growth_range.py"
+  ],
+  "patch_sha": "98ad1051734d917c",
+  "rc": 1,
+  "test_blob": "6a36ea50d8d6fa939cc0e22c0c03f67b978e90b1"
+ },
+ "T_LOADED_PAYLOAD_RANGE": {
+  "at": "2026-12-12T21:43:52Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+  "last": "loaded payload protocol worst=1 false accepts/refusals limit=0 cases=13",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/loaded_payload_range.py\n+++ b/src/RimMandrake/LeaningScrub/loaded_payload_range.py\n@@ -539,7 +539,7 @@\n             original_error=error;raise\n         finally:\n             try:\n-                port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(old))\n+                port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(changed))\n                 need(str(port.get(SETTINGS,V.RECOVERY_SETTING))==str(old),'actual recovery probe setting did not restore its captured prior')\n             except BaseException as error:\n                 if original_error is not None:original_error.add_note('recovery probe setting restore failed: '+str(error))\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/loaded_payload_range.py"
+  ],
+  "patch_sha": "985009b2ace2d5bc",
+  "rc": 1,
+  "test_blob": "17b32fcdfda80808538cb8fc52f814fff59fb324"
+ },
  "T_NATIVE_PROGRESS_SCOPE": {
   "at": "2026-12-12T21:14:35Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_progress_scope.py",
@@ -220,6 +246,45 @@
   "rc": 1,
   "test_blob": "6222b51ae0e51cfea32d2df960ebeccd6f16d09b"
  },
+ "T_SAVED_FAMILY_HOOKS": {
+  "at": "2026-12-12T21:43:49Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
+  "last": "family hooks worst=1 limit=0 cases=18",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/saved_family_hooks.py\n+++ b/src/RimMandrake/LeaningScrub/saved_family_hooks.py\n@@ -160,7 +160,7 @@\n   return tool in RESTORE\n  def look(self,tool,**args):\n   if self.depth:return self.original['_look'](tool,**args)\n-  L.need(tool not in FORBIDDEN_STAGE,'read attempted to stage/generate/drop originals: '+tool)\n+  L.need(True,'read attempted to stage/generate/drop originals: '+tool)\n   if self.boundary_tool(tool,args):self.phase_boundary(tool)\n   taking=tool=='jawa/static_call' and args.get('type')=='RimMandrake.Property.RM_PropertyEvidenceObservation' and args.get('method')=='Take'\n   if taking:self.phase_boundary('native property Take input')\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/saved_family_hooks.py"
+  ],
+  "patch_sha": "be6b0fca420afcb7",
+  "rc": 1,
+  "test_blob": "4fe1fc376fce130002ff61b0e3557632c6e98a41"
+ },
+ "T_SAVED_FAMILY_LOOK": {
+  "at": "2026-12-12T21:43:48Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
+  "last": "saved family look worst=1 transport faults limit=0 cases=16",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/saved_family_look.py\n+++ b/src/RimMandrake/LeaningScrub/saved_family_look.py\n@@ -30,6 +30,7 @@\n \n \n def raw_only(value):\n+    return # planted: admit builder judgments as raw native evidence\n     if isinstance(value,dict):\n         need(not(set(value)&set(('verdict','outcome','faults','expected','diagnosis','leaning','would_pass','criterion_verdict','refusals','passed'))),'builder verdict/expectation/diagnosis is not native evidence')\n         for v in value.values():raw_only(v)\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/saved_family_look.py"
+  ],
+  "patch_sha": "e311694bd17f23a5",
+  "rc": 1,
+  "test_blob": "f5942bc4a7b1376ef86fad8149af736ad69a0bb6"
+ },
+ "T_SAVED_RANGE": {
+  "at": "2026-12-12T21:43:51Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_saved_range.py",
+  "last": "saved range composition worst=1 faults; limit=0; cases=21",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/saved_range.py\n+++ b/src/RimMandrake/LeaningScrub/saved_range.py\n@@ -30,7 +30,7 @@\n         for bar,row in part.items():\n             need(isinstance(row,dict) and row.get('value') in VALUES and row.get('evidence'),'unread native family result: '+bar)\n             if bar in out:\n-                old=out[bar];out[bar]=dict(value=max((old['value'],row['value']),key=VALUES.index),evidence=[old['evidence'],row['evidence']])\n+                old=out[bar];out[bar]=dict(value=min((old['value'],row['value']),key=VALUES.index),evidence=[old['evidence'],row['evidence']])\n             else:out[bar]=dict(row)\n     return out\n \n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/saved_range.py"
+  ],
+  "patch_sha": "d744aeb4f97250fb",
+  "rc": 1,
+  "test_blob": "bd427f433a5957026f9fffe00ce0fe2956fa5cea"
+ },
  "T_SCENE_LOG_GUARD": {
   "at": "2026-12-12T11:27:21Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_log_guard.py",
@@ -299,17 +364,17 @@
   "test_blob": "b58233def79beaf8e8e2e9e3b5ff0aeb3cacfc34"
  },
  "T_THORNS_CHECKS": {
-  "at": "2026-12-12T07:31:38Z",
+  "at": "2026-12-12T21:43:54Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
-  "last": "generated worst=0 violations; limit=0; cases=243",
+  "last": "live thorns bindings worst=0 invalid commands accepted; limit=0; cases=36",
   "patch": "--- a/src/RimMandrake/LeaningScrub/check_thorns.py\n+++ b/src/RimMandrake/LeaningScrub/check_thorns.py\n@@ -91,7 +91,7 @@\n              hit['damage_def']=='RM_VenomvineScratch','unattributed lash damage')\n         need(close(hit['amount'],8*a['damage_factor']),'wrong lash amount')\n     ready=first['tick']+duration\n-    need(ready<=second['tick'] and second['tick']-ready<=30,'recovery did not bound the next observed opportunity')\n+    need(second['tick']-ready<=30,'recovery did not bound the next observed opportunity')\n     need(a['saved_ready']==a['loaded_ready']==ready and a['ready_after']==second['tick']+duration,\n          'saved/reloaded recovery clock changed')\n     need(type(a['reload_tick']) is int and first['tick']<a['reload_tick']<ready,'reload outside spent interval')\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/check_thorns.py"
   ],
   "patch_sha": "6c6fe827477d3fa9",
   "rc": 1,
-  "test_blob": "de9f70d4bdd1169b06621d1f859230e781be68f7"
+  "test_blob": "566d742c4f1e116ed666ac171094fe189b418103"
  },
  "T_THUNDERSTEP_BASE": {
   "at": "2026-12-12T11:32:16Z",
@@ -364,7 +429,7 @@
   "test_blob": "2e14a515cdf12700067c00e31e68c2894b462a27"
  },
  "T_VINE_ROOMS_RANGE": {
-  "at": "2026-12-12T21:13:57Z",
+  "at": "2026-12-12T21:27:11Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
   "file": "src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
   "last": "native Weeper instrument worst=0 false pool/pollution accepts; limit=0; cases=9",
@@ -374,7 +439,7 @@
   ],
   "patch_sha": "534e6a9318dbd799",
   "rc": 1,
-  "test_blob": "7ead38bd7ea1752f6743e428a8359d9c64ae27e1"
+  "test_blob": "c77073d018455f3ede4bd308273b4bf3876a629c"
  },
  "T_VINE_STARTUP": {
   "at": "2026-12-12T21:14:14Z",
@@ -416,7 +481,7 @@
   "test_blob": "1a950222cc592471d7807bf28ba79ada7319933b"
  },
  "sc_economy_observer": {
-  "at": "2026-12-12T19:58:25Z",
+  "at": "2026-12-12T21:43:59Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_economy_observer.economy_observer_rejects_corruption UNMEASURED upstream failed -- this chain's state is meaningless",
@@ -429,7 +494,7 @@
   "test_blob": "3c12720447b34ffcea753103288ffb124c6a95b2"
  },
  "sc_route_observer": {
-  "at": "2026-12-12T19:58:27Z",
+  "at": "2026-12-12T21:43:57Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: ('dropped cell', [])",

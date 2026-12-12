@@ -1,0 +1,62 @@
+{
+  "source_files": [
+    "src/RimMandrake/LeaningScrub/home_growth_range.py",
+    "src/RimMandrake/LeaningScrub/loaded_payload_range.py"
+  ],
+  "red": [
+    "home_red.txt",
+    "payload_red.txt"
+  ],
+  "results": [
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_home_growth_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_scene_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_home_scene_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_loaded_payload_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_persistence_cycles.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_vine_crown_owner.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_saved_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_ripple_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_vine_startup.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/selftest_vine_rooms_range.txt"
+    },
+    {
+      "command": "python3 src/RimMandrake/Utils/selftest_proof_restore_check.py",
+      "exit": 0,
+      "path": "design/concepts/LeaningScrub/version/evidence/proof_restore_range_repairs/whole_proof_restore_guard.txt"
+    }
+  ]
+}

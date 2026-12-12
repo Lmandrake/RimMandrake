@@ -242,6 +242,12 @@ class SavedRange(unittest.TestCase):
             self.assertEqual(R.family_hooks(session,staged),'actual-context')
         self.assertEqual(git.call_args.args[0],['git','rev-parse','HEAD']);self.assertEqual(published.call_args.args,(str(R.HERE.parents[2]),sha));self.assertEqual(context.call_args.args[3:7],(sha,session.game,'weather_plain',staged));self.assertEqual(context.call_args.args[-1],native);self.assertTrue(callable(context.call_args.kwargs['flight_check']))
 
+    def test_actual_public_empty_reader_refuses_missing_fixture_before_process_or_output(self):
+        from types import SimpleNamespace
+        session=SimpleNamespace(game=None)
+        with patch.object(R.subprocess,'check_output',side_effect=AssertionError('empty reader must not start a process')):
+            with self.assertRaisesRegex(ValueError,'original primary map'):R.read(session,dict(scene='weather_plain'))
+
     def test_all_six_actual_native_hunt_predicates_pass_the_same_strict_hook_gate(self):
         import stall_forms_range as N
         import scene_cond as c
@@ -273,7 +279,7 @@ class SavedRange(unittest.TestCase):
 def t_composition_readings():
     t=SavedRange();t.test_merge_keeps_every_independent_fault_and_missing_evidence();t.test_fire_native_parts_cannot_hide_behind_whole_family_pass();t.test_actual_plan_has_no_unbound_family_bar();t.test_missing_reading_never_becomes_an_acceptance();t.test_loaded_subparts_preserve_unmeasured_and_faults_independently();t.test_payload_floors_and_raw_native_readings_survive_bar_binding()
 def t_original_map_and_lifecycle():
-    t=SavedRange();t.test_original_map_registry_rejects_substitution_before_cleanup();t.test_source_preparation_uses_one_unchanged_install_before_real_addition();t.test_workload_timer_wraps_one_real_native_phase_before_any_reload();t.test_runway_stages_ripple_before_globally_last_sealed_stall();t.test_runway_reads_original_ripple_and_keeps_its_independent_fault();t.test_loaded_exception_restores_original_session_inputs();t.test_original_family_map_registry_requires_saved_native_ids_and_auxiliaries();t.test_factory_resolves_current_published_sha_actual_game_and_original_registry();t.test_saved_read_enters_real_fresh_hook_before_native_work_and_teardown()
+    t=SavedRange();t.test_original_map_registry_rejects_substitution_before_cleanup();t.test_source_preparation_uses_one_unchanged_install_before_real_addition();t.test_workload_timer_wraps_one_real_native_phase_before_any_reload();t.test_runway_stages_ripple_before_globally_last_sealed_stall();t.test_runway_reads_original_ripple_and_keeps_its_independent_fault();t.test_loaded_exception_restores_original_session_inputs();t.test_original_family_map_registry_requires_saved_native_ids_and_auxiliaries();t.test_factory_resolves_current_published_sha_actual_game_and_original_registry();t.test_actual_public_empty_reader_refuses_missing_fixture_before_process_or_output();t.test_saved_read_enters_real_fresh_hook_before_native_work_and_teardown()
 def t_grounded_native_bound():
     t=SavedRange();t.test_guarded_original_hunter_preflight_uses_native_bound_and_all_maps();t.test_all_six_actual_native_hunt_predicates_pass_the_same_strict_hook_gate()
 def t_no_owner_flight_acceptance():

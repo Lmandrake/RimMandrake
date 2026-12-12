@@ -1,0 +1,26 @@
+......F..
+======================================================================
+FAIL: test_native_cap_has_locally_visible_restoration_contract (__main__.Growth.test_native_cap_has_locally_visible_restoration_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/selftest_home_growth_range.py", line 140, in test_native_cap_has_locally_visible_restoration_contract
+    self.assertEqual(P.check_py('home_growth_range.py',source,False,False),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'home_growth_range.py', 'line': [218 chars]))"}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'path': 'home_growth_range.py', 'line': 197, 'kind': 'unrestored-on-throw', 'target': 'raw', 'text': "p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='walkingMaxCellsPerMap',value=str(actual_cap))"}
+
++ []
+- [{'kind': 'unrestored-on-throw',
+-   'line': 197,
+-   'path': 'home_growth_range.py',
+-   'target': 'raw',
+-   'text': "p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='walkingMaxCellsPerMap',value=str(actual_cap))"}]
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.107s
+
+FAILED (failures=1)
+home growth producer worst=1 missing/unsafe protocols; limit=0; cases=9

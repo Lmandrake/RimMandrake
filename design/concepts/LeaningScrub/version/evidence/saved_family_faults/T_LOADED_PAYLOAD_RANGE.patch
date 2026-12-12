@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/loaded_payload_range.py
++++ b/src/RimMandrake/LeaningScrub/loaded_payload_range.py
+@@ -539,7 +539,7 @@
+             original_error=error;raise
+         finally:
+             try:
+-                port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(old))
++                port.call('jawa/mod_settings_field',typeName=SETTINGS,field=V.RECOVERY_SETTING,action='set',value=str(changed))
+                 need(str(port.get(SETTINGS,V.RECOVERY_SETTING))==str(old),'actual recovery probe setting did not restore its captured prior')
+             except BaseException as error:
+                 if original_error is not None:original_error.add_note('recovery probe setting restore failed: '+str(error))

@@ -1,0 +1,10 @@
+--- a/src/RimMandrake/LeaningScrub/saved_family_look.py
++++ b/src/RimMandrake/LeaningScrub/saved_family_look.py
+@@ -30,6 +30,7 @@
+ 
+ 
+ def raw_only(value):
++    return # planted: admit builder judgments as raw native evidence
+     if isinstance(value,dict):
+         need(not(set(value)&set(('verdict','outcome','faults','expected','diagnosis','leaning','would_pass','criterion_verdict','refusals','passed'))),'builder verdict/expectation/diagnosis is not native evidence')
+         for v in value.values():raw_only(v)

@@ -1,0 +1,6 @@
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.230s
+
+OK
+native startup transport worst=0 false restart/stamp accepts; limit=0; cases=22

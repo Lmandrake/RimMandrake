@@ -1,5 +1,6 @@
 """Original saved growth station. Natural ticks and native events decide each arm."""
 import json
+import contextlib
 from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
@@ -192,13 +193,13 @@ def _walk_arm(p,m,name,baseline):
                 _phase(p,'Clear')
                 if name in ('natural','connected','edge'):_mature_actual_runner(p,steps[0]['spawns'])
             before=p.native()
-            if name=='cap':
-                actual_cap=sum(v['def']==WALK for v in before['plants'])
-                # restore-check: ok the enclosing p.settings(walkingMaxCellsPerMap=cap) holds this field's prior and writes it back in its finally
-                p.call('jawa/mod_settings_field',typeName='RimMandrake.LeaningScrub.RM_LeaningScrubSettings',action='set',field='walkingMaxCellsPerMap',value=str(actual_cap))
-                before=p.native()
-            protected=_facts(p,arm['guard']);weather='Clear' if name=='no_onset' else 'RM_Gale';_phase(p,weather)
-            after=p.native();raw=G.edge(p,'Read');events=[e for e in raw['events'] if e['tick']>before['tick'] and e['kind']=='walking'];captures.append(dict(before=before,after=after,protected_before=protected,protected_after=_facts(p,arm['guard'])))
+            with contextlib.ExitStack() as onset_settings:
+                if name=='cap':
+                    actual_cap=sum(v['def']==WALK for v in before['plants'])
+                    onset_settings.enter_context(p.settings(walkingMaxCellsPerMap=actual_cap))
+                    before=p.native()
+                protected=_facts(p,arm['guard']);weather='Clear' if name=='no_onset' else 'RM_Gale';_phase(p,weather)
+                after=p.native();raw=G.edge(p,'Read');events=[e for e in raw['events'] if e['tick']>before['tick'] and e['kind']=='walking'];captures.append(dict(before=before,after=after,protected_before=protected,protected_after=_facts(p,arm['guard'])))
             if name in ('off','master_off','no_onset'):
                 G.need(not events,'disabled/no-onset arm entered native Walking kernel');step=_no_step(before,after,protected,_scope(before,arm),weather)
             else:

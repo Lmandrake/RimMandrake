@@ -1,0 +1,47 @@
+[
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_saved_family_look_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_saved_family_hooks_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_saved_range_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_loaded_payload_range_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_thorns_checks_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_home_growth_range_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/selftest_vine_rooms_range_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/scene_route_observer_restored_green.txt.gz"
+  },
+  {
+    "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
+    "exit": 0,
+    "log": "design/concepts/LeaningScrub/version/evidence/saved_family_faults/scene_economy_observer_restored_green.txt.gz"
+  }
+]

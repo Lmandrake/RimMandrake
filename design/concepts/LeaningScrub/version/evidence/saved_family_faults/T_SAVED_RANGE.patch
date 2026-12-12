@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/saved_range.py
++++ b/src/RimMandrake/LeaningScrub/saved_range.py
+@@ -30,7 +30,7 @@
+         for bar,row in part.items():
+             need(isinstance(row,dict) and row.get('value') in VALUES and row.get('evidence'),'unread native family result: '+bar)
+             if bar in out:
+-                old=out[bar];out[bar]=dict(value=max((old['value'],row['value']),key=VALUES.index),evidence=[old['evidence'],row['evidence']])
++                old=out[bar];out[bar]=dict(value=min((old['value'],row['value']),key=VALUES.index),evidence=[old['evidence'],row['evidence']])
+             else:out[bar]=dict(row)
+     return out
+ 
