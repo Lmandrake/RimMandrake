@@ -12,7 +12,7 @@ version/evidence/offline_runs); a scene's entry function is looked up in its fil
 
 Writes design/concepts/LeaningScrub/version/test_table.json and test_table.md.
 """
-import json, os, re, subprocess, sys, time
+import gzip, json, os, re, subprocess, sys, time
 from collections import defaultdict
 from pathlib import Path
 
@@ -35,7 +35,17 @@ LOCKED = json.loads((VER / "locked_bars.json").read_text())["ids"]
 T = {}
 
 # Imported Python instruments are real inputs of these deciders, so their changes stale evidence.
+EDGE_READS = [LS + '/' + name for name in (
+    'check_edge_evidence.py',
+    'Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml',
+    'Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml',
+    'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml')] + ['src/RimMandrake/rimflow/judge_beside.py',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json']
+
 SCENE_READS = {
+    'sc_shedding': EDGE_READS,
+    'sc_shokka': EDGE_READS,
+    'sc_shirrel_flight': EDGE_READS,
     "sc_route_observer": [LS + "/route_observer.py", LS + "/selftest_route_observer.py"],
     "sc_economy_observer": [LS + "/economy_fixture.py"],
     "sc_scent": [LS + "/check_scent.py", LS + "/Source/RM_TheLean.cs",
@@ -51,6 +61,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ('T_EDGE_CHECKS', LS + '/selftest_edge_checks.py', 'shedding, shokka and shirrel captured-observation instruments'),
     ("T_SELFTEST", LS + "/selftest_leaningscrub.py", "the mod's main offline selftest"),
     ("T_FAUNA_BEHAVIOURS", LS + "/selftest_leaningscrub_fauna_behaviours.py", "fauna behaviour comps and defs"),
     ("T_GPT_FIXES", LS + "/selftest_leaningscrub_gpt_fixes.py", "regressions of the GPT review fixes"),
@@ -70,6 +81,10 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_EDGE_CHECKS':
+        T[tid]['reads'] += EDGE_READS + [LS + '/validation_edges.py',
+            'design/concepts/LeaningScrub/scenes.json',
+            'design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py']
     if tid == "T_STAGE3_BATCH":
         T[tid]["reads"] += [LS + "/validation.py"] + [LS + "/" + n for n in (
             "route_observer.py", "selftest_route_observer.py", "check_injections.py", "selftest_check_injections.py",
@@ -142,7 +157,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f == LS + "/validation_edges.py" else "bridge: %s %s" % (f, entry),
                   why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
@@ -191,7 +206,7 @@ def offline_argv(t):
 
 
 def offline_log_name(t):
-    return Path(t["file"]).stem + ("__" + t["entry"] if t.get("entry") else "") + ".txt"
+    return Path(t["file"]).stem + ("__" + t["entry"] if t.get("entry") else "") + ".txt.gz"
 
 
 def certified_run(t, previous, build_reader):
@@ -226,6 +241,13 @@ def previous_run(t):
 def run_offline(t):
     kept = previous_run(t)
     if kept is not None:
+        # A current certificate can predate compressed logs. Preserve its exact output,
+        # keep the historical text file, and point this rebuilt table at the gzip copy.
+        old_log = Path(kept.get('log') or '')
+        if old_log.is_file() and old_log.suffix != '.gz':
+            packed = Path(str(old_log) + '.gz')
+            packed.write_bytes(gzip.compress(old_log.read_bytes(), mtime=0))
+            kept['log'] = str(packed)
         return dict(kept, reused=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     log = RUNS / offline_log_name(t)
@@ -236,7 +258,7 @@ def run_offline(t):
         out, rc = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as e:
         out, rc = (e.stdout or "") if isinstance(e.stdout, str) else "", "timeout"
-    log.write_text(out)
+    log.write_bytes(gzip.compress(out.encode("utf-8"), mtime=0))
     lines = [l for l in out.splitlines() if l.strip()]
     return {"ran": True, "build": build, "command": t.get("command"), "rc": rc, "seconds": round(time.time() - t0, 1), "last": lines[-1][:200] if lines else "",
             "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": str(log),

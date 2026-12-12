@@ -21,6 +21,19 @@ existing entry runs that entry. Live entries remain unrun during table construct
 - **certified-runs-are-reused.** A table rebuild keeps a green certified run only when
   its command and current input build match. Changed inputs, commands and red runs execute again.
 
+- **offline-output-is-lossless-compressed.** Each executed offline command writes
+  its complete stdout/stderr to gzip. Decompression returns the same output; the
+  record's last line does not replace it. A current certified text log is copied
+  losslessly to gzip when reused, and the original text remains in place.
+
+- **table-build-records-offline-scene-runs.** Table construction executes offline
+  entries and leaves live entries unexecuted. Captured-observation entries in the
+  separate suite get executable Python commands.
+
+The main selftest produced about 16 MB and 191,000 lines of raw output during the
+2026-12-11 Stage 3 batch. Lossless compression preserves every byte without adding
+an evidence limit or repeatedly committing that raw text.
+
 ## Does not survive
 
 These runs measure the current files. The certificate stamps and verifies build identity.

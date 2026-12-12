@@ -1,5 +1,6 @@
 """Offline scene entries must actually execute and have distinct evidence logs."""
 import ast
+import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +10,7 @@ import tempfile
 path = Path(__file__).with_name('make_test_table.py')
 tree = ast.parse(path.read_text())
 functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('offline_argv','offline_log_name','run_offline','certified_run','previous_run','input_build')]
-ns = {'sys':sys,'Path':Path,'json':json}
+ns = {'sys':sys,'Path':Path,'json':json,'gzip':gzip}
 exec(compile(ast.Module(body=functions,type_ignores=[]),str(path),'exec'),ns)
 assert 'offline_argv' in ns, 'offline scene entries are never executed by table maker'
 def t_offline_scene_entries_run():
@@ -60,6 +61,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_leaningscrub_fuzz.py",
             "lint_leaningscrub_defs.py",
             "selftest_stage3_batch.py",
+            "selftest_edge_checks.py",
         ):
             (mod / name).touch()
 
@@ -87,6 +89,10 @@ def t_table_build_records_offline_scene_runs():
             "entry_point": f"{script.relative_to(root)}::scene_live",
             "requirement": ["live_observer"],
         })
+        edge = mod / 'validation_edges.py'
+        edge.write_text('def scene_shedding(t=None): pass\n')
+        scenes.append({'id':'sc_shedding','entry_point':f'{edge.relative_to(root)}::scene_shedding',
+                       'requirement':['live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
                 {"id": "observer", "tier_proposed": "offline"},
@@ -104,6 +110,9 @@ def t_table_build_records_offline_scene_runs():
 
         subprocess.run([sys.executable, str(maker)], cwd=root, check=True, capture_output=True)
         table = json.loads((version / "test_table.json").read_text())
+        edge_test=table['tests']['sc_shedding']
+        assert edge_test['command']=='python3 src/RimMandrake/LeaningScrub/validation_edges.py scene_shedding',edge_test
+        assert edge_test['entry_exists'] is True and edge_test['runs_today']['ran'] is False,edge_test
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"
@@ -114,10 +123,26 @@ def t_table_build_records_offline_scene_runs():
             assert run["ran"] is True, f"{entry} was not executed during table construction"
             assert (run["rc"], run["result"]) == (rc, result), run
             log = Path(run["log"])
-            assert log.read_text().strip() == f"{entry} ran", run
+            assert gzip.decompress(log.read_bytes()).decode().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
         print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=3")
+
+
+def t_offline_output_is_lossless_compressed():
+    import time
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        expected='observation Ω\n'*10000
+        (root/'check.py').write_text('print('+repr(expected)+',end="")\n')
+        ns.update(ROOT=root,VER=root,RUNS=root/'logs',subprocess=subprocess,time=time,input_build=lambda t:'build')
+        reading=ns['run_offline'](dict(file='check.py',entry=None,command='python3 check.py'))
+        path=Path(reading['log'])
+        assert path.suffix=='.gz', 'full offline output is stored as uncompressed tracked text'
+        with gzip.open(path,'rt',encoding='utf-8') as stream:
+            assert stream.read()==expected, 'compressed evidence lost output'
+        assert reading['rc']==0 and reading['result']=='PASS'
+    print('table evidence worst=0 lost output bytes; limit=0; cases=1')
 
 
 def t_certified_runs_are_reused():
@@ -146,6 +171,7 @@ def t_certified_runs_are_reused():
 
 
 def main():
+    t_offline_output_is_lossless_compressed()
     t_certified_runs_are_reused()
     t_offline_scene_entries_run()
     t_table_build_records_offline_scene_runs()

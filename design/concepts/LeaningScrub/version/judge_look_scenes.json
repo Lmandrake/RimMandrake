@@ -1,0 +1,295 @@
+{
+  "mod": "LeaningScrub",
+  "version": "0.1.0",
+  "why": "Offline-built contracts for the six assigned bars. The live pass stages its dense Gale/litter and owner-attended edge-ecology scenarios in the observation lane, the central 50-cell fifth of site_spec.MAP_SIZE=250. Capture earlier states with judge_beside capture; keep original temporal traces and frame captures beside the observation packet. A final frozen picture alone cannot establish deposition, ambush or flight. No flight is driven by these contracts or by the observation readers. Screen scale is measured by the live pass; no unmeasured pixels-per-cell value is claimed.",
+  "scenes": {
+    "sc_shedding": {
+      "bars": [
+        "shedding"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "onset": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "continued": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "off": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "immature": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "damage_off": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "before_expiry": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "expired": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_shokka": {
+      "bars": [
+        "shokka",
+        "shokka_ambush"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "hold": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "crossing": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "attack": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "off_edge": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "no_cover": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    },
+    "sc_shirrel_flight": {
+      "bars": [
+        "shirrel_glide",
+        "shirrel_flight_art",
+        "shirrel_flight"
+      ],
+      "captures": {
+        "observation_lane": [
+          100,
+          100,
+          50,
+          50
+        ]
+      },
+      "capture_with": "screen",
+      "state_reads": [
+        "map",
+        "observation_lane"
+      ],
+      "states": {
+        "takeoff": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "landing": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "return_home": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "other_tree": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "off": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "no_gale": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "busy": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "cooldown": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "no_tree": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "frame_1": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "frame_2": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "frame_3": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        },
+        "frame_4": {
+          "captures": [
+            "observation_lane"
+          ],
+          "state_reads": [
+            "map",
+            "observation_lane"
+          ]
+        }
+      }
+    }
+  }
+}

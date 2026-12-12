@@ -936,7 +936,7 @@
         "shedding"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_shedding",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_edges.py::scene_shedding",
       "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -958,10 +958,11 @@
       "exercises": [
         "shedding"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_observation_checker",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation checker built; requires original captures, all contract arms and sealed live-game visual PASS. No current live result is implied.",
+      "live_kind": "A"
     },
     {
       "id": "sc_strangler",
@@ -1677,7 +1678,7 @@
         "shokka"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_shokka",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_edges.py::scene_shokka",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1700,10 +1701,11 @@
       "exercises": [
         "shokka_ambush"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_observation_checker",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation checker built; requires original captures, all contract arms and sealed live-game visual PASS. No current live result is implied.",
+      "live_kind": "A"
     },
     {
       "id": "sc_fuzzviper",
@@ -1893,7 +1895,7 @@
         "shirrel_flight"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_shirrel_flight",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_edges.py::scene_shirrel_flight",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1919,10 +1921,11 @@
         "shirrel_glide",
         "shirrel_flight_art"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_offline_observation_checker",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Captured-observation checker built; requires original captures, all contract arms and sealed live-game visual PASS. No current live result is implied.",
+      "live_kind": "A"
     },
     {
       "id": "sc_rollbug",
