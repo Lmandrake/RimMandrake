@@ -1612,8 +1612,40 @@ def t_tick_skips_page_readers_without_changing_runs():
                   "%d calls across %d recorded mods" % (count, len(before)))
 
 
+
+def scan_render_outputs():
+    from contextlib import ExitStack
+    M = MN()
+    m = scan_mod(M)
+    d = scan_data(); d.update(mods=[m], trend={"state": "fixture"}, nonmod={"state": "fixture"})
+    names = ("needs_panel", "picture", "pipeline_line", "concepts_line", "summary_rows", "offs_md",
+             "top_chips", "unread_lines", "card")
+    with patch.object(M, "switch_line", return_value="Machines: fixture"), \
+         patch.object(M, "offs_md", return_value=["## Switched off (1)", "", "- fixture", ""]), \
+         patch.object(M.MT, "block", return_value="trend fixture") as trend, \
+         patch.object(M.MNM, "panel", return_value="work fixture") as panel, \
+         patch.object(M, "nonmod_md", return_value=[]), patch.object(M, "nonmod_html", return_value=""), ExitStack() as stack:
+        spies = {n: stack.enter_context(patch.object(M, n, wraps=getattr(M, n))) for n in names}
+        now = dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc)
+        outputs = M.build(d, now) + M.build_detail(d, now)
+        counts = {n: p.call_count for n, p in spies.items()}
+        counts.update(trend=trend.call_count, nonmod=panel.call_count)
+    return outputs, counts
+
+
+def t_shared_page_blocks_render_once():
+    import hashlib
+    outputs, counts = scan_render_outputs()
+    hashes = [hashlib.sha256(s.encode()).hexdigest() for s in outputs]
+    check("scan page rendering preserves recorded Markdown and HTML", hashes == ['e1b82f860d1d025b22a818622a1630d0963dbaf94eec59eb5b08c5130e3f7023', '4952f7e44b18c8940b0c81daae948464f31fb3c68e4e5557fad63579a57751e9', '1f2f46a06052d88f5fa1125677c65c9c2feab02bdff8c23d8841472e2100a81e', '5834d380f0c99102fb2c97fc63325c386dc197c24dc2df250aee8f81abdfed4f'], repr(hashes))
+    expected = {"needs_panel": 1, "picture": 1, "pipeline_line": 1, "concepts_line": 2, "summary_rows": 1,
+                "offs_md": 1, "top_chips": 1, "unread_lines": 1, "card": 1, "trend": 1, "nonmod": 1}
+    check("scan shared page blocks render once per build", counts == expected, repr(counts))
+
+
 @selftest_state()
 def main():
+    t_shared_page_blocks_render_once()
     t_tick_skips_page_readers_without_changing_runs()
     t_versionless_designer_badge_is_measured()
     t_folded_mod_labels_agree()

@@ -2715,10 +2715,10 @@ def folded_kind(m):
     return match.group(1).lower() if match else "held"
 
 
-def one_line_md(d):
+def one_line_md(d, rows=None):
     """Markdown for the per-mod summary: one compact block per advancing mod, no cut text (Typora sizes table columns by
     the longest cell, so a table here is narrow and tall). Held and off mods are one short list."""
-    out, rows = [], summary_rows(d)
+    out, rows = [], summary_rows(d) if rows is None else rows
     off = []
     for m, r in zip(d["mods"], rows):
         badge, label, _ver, where, _w, needs, last = r
@@ -2839,34 +2839,42 @@ def build(d, now):
     tail = "Everything behind these numbers: `%s\\%s.html`." % (NATIVE_OUT, DETAIL)
     sw = switch_line()
     rs = d.get("restricted") or MR.off_section("the page was built with no Restricted now reading")
+    needs = needs_panel(d)
+    trend_block = MT.block(tr) if tr else None
+    nonmod_block = MNM.panel(nm) if nm else None
+    offs = offs_md(d)
+    pipeline = pipeline_line(d)
+    concepts = concepts_line(d)
+    graphic = picture(d)
+    rows = summary_rows(d)
     parts_md = (["# " + title, "", measured, "", PX.crossref_md("maturation"), ""] + MR.md_lines(rs)
-                + ["**%s**" % sw, "", door_time_text(d), "", needs_panel(d), ""])
+                + ["**%s**" % sw, "", door_time_text(d), "", needs, ""])
     if tr:
-        parts_md += ["## " + MT.TITLE, "", MT.block(tr), ""]
+        parts_md += ["## " + MT.TITLE, "", trend_block, ""]
     if nm:
-        parts_md += ["## " + MNM.PANEL_TITLE, "", MNM.panel(nm), ""]
+        parts_md += ["## " + MNM.PANEL_TITLE, "", nonmod_block, ""]
     parts_md += [waiting_line, ""]
     parts_md += bundles_md(d)
-    parts_md += offs_md(d)
+    parts_md += offs
     parts_md += monitor_md(d)
-    parts_md += ["## The mod pipeline", "", pipeline_line(d), "", concepts_line(d), "", "<div>" + picture(d) + "</div>", ""]
-    parts_md += ["## Every mod, one line", ""] + one_line_md(d)
+    parts_md += ["## The mod pipeline", "", pipeline, "", concepts, "", "<div>" + graphic + "</div>", ""]
+    parts_md += ["## Every mod, one line", ""] + one_line_md(d, rows)
     parts_md += ["---", ""] + ([note, ""] if note else []) + [tail, ""]
     md = "\n".join(parts_md)
     body = [PX.crossref_html("maturation"), MR.html_block(rs), "<p class='m'><b>%s</b></p>" % esc(sw),
-            "<p class='m'>%s</p>" % esc(door_time_text(d)), needs_panel(d)]
+            "<p class='m'>%s</p>" % esc(door_time_text(d)), needs]
     if tr:
-        body += ["<h2>%s</h2>" % esc(MT.TITLE), MT.block(tr)]
+        body += ["<h2>%s</h2>" % esc(MT.TITLE), trend_block]
     if nm:
-        body += ["<h2>%s</h2>" % esc(MNM.PANEL_TITLE), MNM.panel(nm)]
+        body += ["<h2>%s</h2>" % esc(MNM.PANEL_TITLE), nonmod_block]
     body.append("<p class='m'>" + esc(waiting_line) + "</p>")
     body.append(bundles_html(d))
-    if offs_md(d):      # the "Switched off" block, as plain lines
-        body.append("<h2>%s</h2>%s" % (esc(offs_md(d)[0][3:]), "".join("<div>%s</div>" % esc(x[2:]) for x in offs_md(d)[2:] if x)))
+    if offs:      # the "Switched off" block, as plain lines
+        body.append("<h2>%s</h2>%s" % (esc(offs[0][3:]), "".join("<div>%s</div>" % esc(x[2:]) for x in offs[2:] if x)))
     body.append(monitor_html(d))
-    body += ["<h2>The mod pipeline</h2><p class='m'>%s</p>" % esc(pipeline_line(d)),
-             "<p class='m'>%s</p>" % esc(concepts_line(d).replace("`", "")), picture(d)]
-    adv_pairs = [(m, r) for m, r in zip(d["mods"], summary_rows(d)) if not folded(m)]
+    body += ["<h2>The mod pipeline</h2><p class='m'>%s</p>" % esc(pipeline),
+             "<p class='m'>%s</p>" % esc(concepts.replace("`", "")), graphic]
+    adv_pairs = [(m, r) for m, r in zip(d["mods"], rows) if not folded(m)]
     off = ['<span title="%s">%s</span> %s (%s, %s)' % (
            esc(level_hover(m.get("level"))), esc(level_badge(m.get("level"))), esc(m["label"]),
            esc(where_word(m)), folded_kind(m))
@@ -2899,27 +2907,30 @@ def build_detail(d, now):
     lead = ("The lists behind MATURATION_NOW. "
             "The map is the spec's (`%s\\design\\specs\\2026-11-13-maturation-pipeline.md`)." % NATIVE_REPO)
     rs = d.get("restricted") or MR.off_section("the page was built with no Restricted now reading")
-    md = ["# " + title, "", measured, "", PX.crossref_md("detail"), ""] + MR.md_lines(rs, full=True) + needs_md(d) + nonmod_md(d) + bundles_md(d) + [top_chips(d), "", lead, ""]
+    chips = top_chips(d)
+    unread = unread_lines(d)
+    cards = [card(m) for m in d["mods"]]
+    md = ["# " + title, "", measured, "", PX.crossref_md("detail"), ""] + MR.md_lines(rs, full=True) + needs_md(d) + nonmod_md(d) + bundles_md(d) + [chips, "", lead, ""]
     md += convergence_md(d) + ["## Each mod", ""]
-    for m in d["mods"]:
-        md += [card(m), ""]
+    for rendered in cards:
+        md += [rendered, ""]
     if d["others"]:
         md += ["## Concept folders with no Design Version", ""]
         for o in d["others"]:
             md.append("- `%s` (%s): no `version/VERSION.json`, so not placed on the map." % (
                 o["name"], ", ".join(o["files"][:6]) + (", …" if len(o["files"]) > 6 else "")))
         md.append("")
-    md += ["## What this page cannot say", ""] + ["- " + x for x in unread_lines(d)] + [""]
+    md += ["## What this page cannot say", ""] + ["- " + x for x in unread] + [""]
     md += ["---", "", "Regenerate: `python3 src/RimMandrake/Utils/maturation_now.py` (in a RimMandrake clone). "
            "Selftest: `python3 src/RimMandrake/Utils/selftest_maturation_now.py`. The summary: "
            "`%s\\MATURATION_NOW.html`." % NATIVE_OUT, ""]
     others = "".join("<li><code>%s</code>: no <code>version/VERSION.json</code>, so not placed on the map.</li>"
                      % esc(o["name"]) for o in d["others"])
-    cant = "".join("<li>%s</li>" % inline_md(x) for x in unread_lines(d))
+    cant = "".join("<li>%s</li>" % inline_md(x) for x in unread)
     body = ["<p class='m'><a href='MATURATION_NOW.html'>The summary</a></p>", PX.crossref_html("detail"),
             MR.html_block(rs, full=True), needs_html(d), nonmod_html(d), bundles_html(d),
-            "<p>%s</p>" % top_chips(d), "<p class='m'>%s</p>" % inline_md(lead), convergence_html(d),
-            "<h2>Each mod</h2>"] + [card(m) for m in d["mods"]]
+            "<p>%s</p>" % chips, "<p class='m'>%s</p>" % inline_md(lead), convergence_html(d),
+            "<h2>Each mod</h2>"] + cards
     if others:
         body += ["<h2>Concept folders with no Design Version</h2><ul>%s</ul>" % others]
     body += ["<h2>What this page cannot say</h2><ul>%s</ul>" % cant]
