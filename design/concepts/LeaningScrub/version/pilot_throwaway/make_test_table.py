@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[5]
 CON = ROOT / "design/concepts/LeaningScrub"
 VER = CON / "version"
 LS = "src/RimMandrake/LeaningScrub"
-RUNS = Path("/mnt/d/ClaudeWork/rimmandrake/leaningscrub_preflight/runs")
+RUNS = VER / "evidence" / "offline_runs"
 HELD = [("design/RimMandrake/validation_holding/owner_look_defects_2026-11-12.md", 26)]
 
 tree = json.loads((CON / "tree.json").read_text())
@@ -165,12 +165,20 @@ def held_rows():
 
 
 # ---- measure runs_today ----
+def offline_argv(t):
+    return [sys.executable, t["file"]] + ([t["entry"]] if t.get("entry") else [])
+
+
+def offline_log_name(t):
+    return Path(t["file"]).stem + ("__" + t["entry"] if t.get("entry") else "") + ".txt"
+
+
 def run_offline(t):
     RUNS.mkdir(parents=True, exist_ok=True)
-    log = RUNS / (Path(t["file"]).stem + ".txt")
+    log = RUNS / offline_log_name(t)
     t0 = time.time()
     try:
-        p = subprocess.run(["python3", t["file"]], cwd=ROOT, capture_output=True, text=True, timeout=500)
+        p = subprocess.run(offline_argv(t), cwd=ROOT, capture_output=True, text=True, timeout=500)
         out, rc = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as e:
         out, rc = (e.stdout or "") if isinstance(e.stdout, str) else "", "timeout"
@@ -182,7 +190,7 @@ def run_offline(t):
 
 
 for t in T.values():
-    if t["kind"] == "offline" and not t.get("entry"):
+    if t["kind"] == "offline" and (not t.get("entry") or t["entry_exists"]):
         t["runs_today"] = run_offline(t)
         print("ran", t["id"], t["runs_today"]["result"], t["runs_today"]["seconds"], "s", flush=True)
     elif t.get("entry"):
