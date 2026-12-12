@@ -14,13 +14,15 @@ its tick's ingest publish refusing "ledger_lint refuses HEAD ... over d9d006f762
      moved origin/main, so a peer's newer line is not read as removed (OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW,
      2026-12-10).
 
-    python3 src/RimMandrake/Utils/selftest_dispatch_clone_unstick.py
+    python3 src/RimMandrake/Utils/selftest_dispatch_clone_unstick.py [--at REV]
 """
+import argparse
 import json
 import os
 import shutil
 import subprocess
 import sys
+import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -51,7 +53,27 @@ def seed(a, b):
     SP.sh(b, "pull", "-q", "--rebase")
 
 
+_INGEST_MOD = None
+
+
+def replay_ingest_at(rev):
+    """-> testq/ingest as it was at commit `rev`, with __file__ the real path so sibling imports resolve."""
+    rel = "src/RimMandrake/Utils/testq/ingest.py"
+    src = subprocess.run(
+        ["git", "-C", REPO, "show", "%s:%s" % (rev, rel)],
+        capture_output=True, text=True, check=True, timeout=60, stdin=subprocess.DEVNULL,
+    ).stdout
+    mod = types.ModuleType("ingest")
+    mod.__file__ = os.path.join(REPO, rel)
+    sys.modules["ingest"] = mod
+    exec(compile(src, "%s@%s" % (rel, rev), "exec"), mod.__dict__)
+    return mod
+
+
 def ingest_at(a):
+    if _INGEST_MOD is not None:
+        _INGEST_MOD.REPO = a
+        return _INGEST_MOD
     import ingest
     ingest.REPO = a
     return ingest
@@ -145,7 +167,13 @@ def t_repo_marks_mod_ledgers_union_and_views_derived(a, b):
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 
-def main():
+def main(argv=None):
+    global _INGEST_MOD
+    ap = argparse.ArgumentParser(description="Selftest for unattended dispatch clone publish and sync.")
+    ap.add_argument("--at", dest="at_rev", default=None,
+                    help="Replay src/RimMandrake/Utils/testq/ingest.py as committed at REV.")
+    args = ap.parse_args(argv)
+    _INGEST_MOD = replay_ingest_at(args.at_rev) if args.at_rev else None
     ok = 0
     for t in TESTS:
         d, a, b = SP.world()
