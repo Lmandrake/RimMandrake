@@ -1704,6 +1704,23 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_skips_redundant_fix_first():
+    """A finished pass with no saved fallback target already reads newest in its ordinary pass."""
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    tip = land(clone, "still good", "next ordinary pass")
+    write(os.path.join(ROOT, TC.STATE_REL, "state.json"), json.dumps(
+        {"tip": first, "finished": True, "new_reds": {"check_a.py": "old red"},
+         "fallback": {"base": first, "target": None, "reds": ["check_a.py"]}}))
+    with mock.patch.object(TC, "_read_fix_first", wraps=TC._read_fix_first) as probes:
+        reading, _ = run_tip(clone, [])
+    print("MEASURE fix-first probes without a pin or fallback target: %d" % probes.call_count)
+    ok(probes.call_count == 0 and reading["moved"] and reading["tip"] == tip and VP.sha(ROOT) == tip,
+       "ordinary newest pass advances without an extra fix-first checkout: %d" % probes.call_count)
+
+
 def t_tip_check_fallback_uses_landing_selection():
     """The fallback obeys the landing's nightly-only and EVER RED OR CHEAP rules."""
     fresh_root()
@@ -3348,7 +3365,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
+             t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

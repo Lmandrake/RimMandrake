@@ -951,7 +951,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     tip = pinned if (pinned and pinned != newest and not state.get("finished", True) and
                      P.run(top, "merge-base", "--is-ancestor", pinned, newest, check=False).returncode == 0) else newest
     fresh = set()
-    if pinned and pinned != newest and pointer and (
+    if pinned and pinned != newest and pointer and (tip != newest or (state.get("fallback") or {}).get("target")) and (
             state.get("new_reds") or state.get("alarmed") or state.get("deadline_cut")):
         # A finished red pass can also leave a fallback target; read its landed fix before that old work too.
         try:
