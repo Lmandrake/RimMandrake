@@ -23,6 +23,12 @@
       "sha": "df5c7d001f0f58183d16e8a537538b6817e44b04",
       "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_planned_list_uses_other_install",
       "evidence": "Before: matching other-install list incorrectly owed and no other-install refusal reported (2 red assertions). After: matching row counts consistently with judge_row; all-install refusal retains reason, 0 of 116 checks failed."
+    },
+    "eager-list-mate-repo-scan": {
+      "verdict": "fixed",
+      "sha": "f00156e9498fa256455b5e213904a6a9881162e2",
+      "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_list_mate_relation_is_lazy",
+      "evidence": "Fixture with two full-list rows and one unrelated stale list mate: red scan count 1 with no stale row and 2 Other source lookups. Green: zero scans without stale rows, one shared scan on demand, one Other lookup; both rows still count, unreadable mate reruns. 121 selftest checks passed and rerun_relation 250/250 passed."
     }
   }
 }

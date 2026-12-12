@@ -932,6 +932,42 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_visit_rows_read_early_once():
+    import maturation as M
+    import conductor_assert as CA
+    with tempfile.TemporaryDirectory() as root:
+        mod = "Rows"
+        base = M.mod_dir(root, mod)
+        old = {"test": "old", "at": "2026-11-29T00:00:00+00:00", "before_visit": 1}
+        cur = {"test": "new", "at": "2026-12-01T00:00:00+00:00", "before_visit": 1}
+        write(os.path.join(base, M.EARLY_FILE), json.dumps(old) + "\n" + json.dumps(cur) + "\n")
+        write(os.path.join(base, M.RECORD), json.dumps({"seeded": {"by": "maturation.py next-version",
+              "at": "2026-11-30T00:00:00+00:00", "from_version": "0.1.0"}}))
+        write(os.path.join(base, M.INGAME_DIR, "visit_1", "rows.jsonl"), json.dumps({"test": "visit"}) + "\n")
+        with patch.object(B, "_early_file", wraps=B._early_file) as early, \
+                patch.object(B, "version_opened", wraps=B.version_opened) as opened, \
+                patch.object(B, "_before_open", wraps=B._before_open) as before, \
+                patch.object(CA, "feed_rows", return_value=[]) as assertions, \
+                patch.object(M, "visit_numbers", wraps=M.visit_numbers) as visits:
+            got = B.carried_rows(root, mod)
+        check(set(got) == {"old", "new", "visit"} and got["old"]["_visit"] == 0 and
+              got["old"]["_version"] == "0.1.0" and got["new"]["_visit"] == 1,
+              "the single early partition preserves old, current and visit rows")
+        counts = (early.call_count, opened.call_count, assertions.call_count, before.call_count, visits.call_count)
+        check(counts == (1, 1, 1, 2, 1),
+              "one early file, opening, assertions feed, partition per row and visit listing: %s" % (counts,))
+        read = M._jsonl
+        with patch.object(CA, "feed_rows", return_value=[]), patch.object(M, "_jsonl", side_effect=
+                lambda p: None if p.endswith("early_rows.jsonl") else read(p)):
+            check("visit" in B.carried_rows(root, mod), "lenient rows preserve visit rows beside an unreadable early file")
+            try:
+                B.check_runs(root, mod)
+            except ValueError:
+                check(True, "strict rows still reject an unreadable early file")
+            else:
+                check(False, "strict rows still reject an unreadable early file")
+
+
 def t_list_mate_relation_is_lazy():
     with tempfile.TemporaryDirectory() as root:
         for mod in ("Main", "Other"):
@@ -1077,6 +1113,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_visit_rows_read_early_once()
         t_list_mate_relation_is_lazy()
         t_planned_list_uses_other_install()
         t_nested_walk_does_not_stamp()

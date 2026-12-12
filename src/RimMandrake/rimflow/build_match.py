@@ -1403,7 +1403,10 @@ def _split_early(root, mod, strict):
         rows = []
     rows = with_asserted(rows, root, mod)
     opened, was = version_opened(root, mod)
-    return [r for r in rows if not _before_open(r, opened)], [r for r in rows if _before_open(r, opened)], was
+    current, stale = [], []
+    for r in rows:
+        (stale if _before_open(r, opened) else current).append(r)
+    return current, stale, was
 
 
 def with_asserted(rows, root, mod):
@@ -1442,7 +1445,7 @@ def _semver_key(name):
                                                                                                           False, name)
 
 
-def earlier_version_rows(root, mod, strict=False):
+def earlier_version_rows(root, mod, strict=False, *, early_split=None):
     """-> [row] of the in-game checks of the mod's earlier Design Versions, oldest first: for each version set aside in
     version/previous/<v>/ (maturation.py next-version), oldest version first, its visits in order with each visit's
     early rows before its own; then the early rows made before the current version opened. Each row carries `_visit` 0
@@ -1474,19 +1477,22 @@ def earlier_version_rows(root, mod, strict=False):
                     raise ValueError("%s/visit_%d/rows.jsonl is there and cannot be read" % (label, k))
                 rows += got or []
             out += [dict(r, _visit=0, _version=v) for r in rows if isinstance(r, dict) and (r.get("test") or r.get("id"))]
-    _, stale, was = _split_early(root, mod, strict)
+    if early_split is None:
+        _, stale, was = _split_early(root, mod, strict)
+    else:
+        stale, was = early_split
     out += [dict(r, _visit=0, _version=str(was or "earlier")) for r in stale if r.get("test") or r.get("id")]
     return out
 
 
-def _visit_rows(root, mod, n, *, strict):
+def _visit_rows(root, mod, n, *, strict, have=None):
     """-> [(visit, row)] in the order they were made: first the rows of the mod's earlier Design Versions as visit 0
     (earlier_version_rows), then for each visit k up to n (n None: every visit on disk and every early row), the early
     rows of visit k, then visit k's rows.jsonl. strict: a rows.jsonl there that cannot be read raises ValueError; else it
     reads as no rows."""
     import maturation as M
-    have = M.visit_numbers(root, mod)
-    early = early_rows(root, mod) if strict else _early_or_none(root, mod)
+    have = M.visit_numbers(root, mod) if have is None else have
+    early, stale, was = _split_early(root, mod, strict)
     top = n if n is not None else max(have + [r["before_visit"] for r in early] + [0])
     newest = n is not None and n >= max(have + [0])
     if newest and M.visit_open(root, mod, n):
@@ -1498,7 +1504,7 @@ def _visit_rows(root, mod, n, *, strict):
     # the walk for an asserted check on the build it names; conductor_assert.py)
     early = [r for r in early if r["before_visit"] <= top or (newest and r.get("asserted"))]
     ks = sorted({v for v in have if v <= top} | {r["before_visit"] for r in early})
-    out = [(0, r) for r in earlier_version_rows(root, mod, strict=strict)]
+    out = [(0, r) for r in earlier_version_rows(root, mod, strict=strict, early_split=(stale, was))]
     for k in ks:
         out += [(k, dict(r, _early=True)) for r in early if r["before_visit"] == k]
         p = os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, "visit_%d" % k, "rows.jsonl")
@@ -1511,10 +1517,6 @@ def _visit_rows(root, mod, n, *, strict):
     return out
 
 
-def _early_or_none(root, mod):
-    return _split_early(root, mod, False)[0]
-
-
 def carried_rows(root, mod, n=None):
     """{check id: its deciding row}: visit n's last row for each check it ran, else the last row of the latest earlier
     visit that ran it (a row is carried with `_visit` naming its visit). A spoiled run speaks for nobody, so its row never
@@ -1525,7 +1527,7 @@ def carried_rows(root, mod, n=None):
     have = M.visit_numbers(root, mod)
     last = n if n is not None else (have[-1] if have else 1)
     out = {}
-    for k, r in _visit_rows(root, mod, n, strict=False):
+    for k, r in _visit_rows(root, mod, n, strict=False, have=have):
         t = r.get("test") or r.get("id")
         if t:
             out[t] = LK.later(out.get(t), dict(r, _visit=k))
