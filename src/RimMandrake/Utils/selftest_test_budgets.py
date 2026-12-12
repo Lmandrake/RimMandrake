@@ -1704,6 +1704,24 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_ejected_red_starts_no_rescue():
+    """An earlier hold's alarm must not launch a rescue after the red was ejected on this tip."""
+    t = "check_a.py"
+    state = {"new_reds": {t: "red"}, "alarmed": {t: TC.fix_item(t)},
+             "ejected": {t: {"tip": "tip"}}, "rescue": {t: {"pointer": "base"}}}
+    started = []
+    with mock.patch.object(VP, "sha", return_value="base"):
+        TC._rescue_held("/fixture", ROOT, state, "tip", print,
+                        lambda *a, **k: started.append(a), tip="tip")
+    ok(not started and not state["rescue"], "ejected red removes the saved rescue and starts none: %s" % started)
+    started.clear()
+    # A later regression remains eligible for rescue: the old ejection is not a permanent exemption.
+    with mock.patch.object(VP, "sha", return_value="base"):
+        TC._rescue_held("/fixture", ROOT, state, "later", print,
+                        lambda *a, **k: started.append(a), tip="later")
+    ok(len(started) == 1, "a red on a later tip still starts its rescue")
+
+
 def t_tip_check_runs_under_the_door_bypass():
     fresh_root()
     origin, clone = tip_fixture()
@@ -3263,7 +3281,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_accepts_green_solo_rerun,
+             t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
              t_runner_displaced_move_keeps_overlay_recorded,

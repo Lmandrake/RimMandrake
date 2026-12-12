@@ -375,7 +375,8 @@ def _rescue_held(top, root, state, newest, say, rescue_fn, tip=None):
     check_stale = bool(tip and not os.environ.get("RM_UNDER_SELFTEST")
                        and P.holds_the_door(top) and P.kept_root(top) is not None)
     for t in list(held):
-        if pointer == newest or t not in alarmed or t in on_main:
+        if (pointer == newest or t not in alarmed or t in on_main
+                or (tip and ((state.get("ejected") or {}).get(t) or {}).get("tip") == tip)):
             held.pop(t)
             continue
         if check_stale:
