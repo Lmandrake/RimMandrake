@@ -11,11 +11,12 @@ namespace RimMandrake.LeaningScrub
     // MatLoader.LoadMat reads Unity Resources only (never hand it a mod path: a null material throws in the type
     // initializer and blacks the map), so the overlay copies vanilla's fog material and swaps in our textures.
     //
-    // 🔴 PLACEHOLDER UNTIL THE ART IS REVIEWED. The owned textures are Weather/RM_GaleDust_A and _B, queued to the artpipe
-    // (infrastructure/artpipe/art_lists/scrub_gale_dust_2026-10-20.json) and NOT installed: unreviewed art never ships.
-    // While they are absent this draws vanilla's fog sheet, tinted dust-brown and panned fast downwind, and says so:
-    // ArtState reads "PLACEHOLDER (vanilla fog sheet)" and the proof hook reports it. When reviewed art is installed at
-    // those paths it is picked up with no code change.
+    // The art: the owned textures Weather/RM_GaleDust_A (-> _MainTex) and _B (-> _MainTex2) are installed, reviewed and
+    // picked by the owner (card 2026-10-23 "Install dust art, then look"), as dust in the alpha channel.
+    // selftest_scrub_wind.py fails when either is missing or opaque. ArtState reads "owned (AB)". The fallback stays:
+    // with neither texture found this draws vanilla's fog sheet, tinted dust-brown and panned fast downwind, and says
+    // so (ArtState "PLACEHOLDER (vanilla fog sheet)", reported by the proof hook); with one missing, that layer keeps
+    // vanilla fog.
     //
     // The sheet streams along the map's Lean heading (RM_MapComponent_Lean.Downwind) on a leaning map, else east.
     // The overlay instance lives on the WeatherDef (one per def, shared by every map), so the direction is re-read each
