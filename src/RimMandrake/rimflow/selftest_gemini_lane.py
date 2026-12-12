@@ -84,6 +84,29 @@ def t_a_fresh_read_returns_one_verified_record():
         assert result["outcome"] == "fails", result
 
 
+def t_unpublished_head_fails_while_unread_git_spends_no_try():
+    """Git exit 1 proves unpublished work; an actual Git error stays unread."""
+    from unittest.mock import patch
+    import codex_lane as CL
+
+    for bad_step, code, output, expected in (
+            ("merge-base", 1, "", "fails"),
+            ("merge-base", 128, "", "could_not_look"),
+            ("fetch", 1, "", "could_not_look"),
+            ("status", 0, " M proof.py\n", "fails"),
+            (None, 0, "", "holds")):
+        def git(argv, **kwargs):
+            step = argv[1]
+            return CompletedProcess(argv, code if step == bad_step else 0,
+                                    output if step == bad_step else "", "")
+
+        with patch.object(GL.subprocess, "run", side_effect=git), \
+                patch.object(CL, "run_check", return_value=("holds", "published proof")) as check:
+            outcome, why = GL.published_check("cmd:proof", "/unused")
+        assert outcome == expected, (bad_step, code, outcome, why)
+        assert check.call_count == (1 if bad_step is None else 0), check.call_count
+
+
 def t_a_gemini_session_is_not_cut_by_the_git_limit():
     """2026-12-07: a Gemini try of a mod ticket was cut at 3,600 s and voided: gemini_lane.run passed codex_lane's
     GIT_TIMEOUT_S (a git call's limit) as the agy session's. A Claude run has no wall limit; a Codex try has 7,200 s."""
@@ -1533,6 +1556,7 @@ def t_a_work_desktop_job_with_no_receipt_waits_for_a_worker_pass_before_ringing_
 def main():
     tests = (t_a_gemini_run_requires_a_gemini_model, t_live_model_list_controls_admission,
              t_a_fresh_read_returns_one_verified_record,
+             t_unpublished_head_fails_while_unread_git_spends_no_try,
              t_a_gemini_session_is_not_cut_by_the_git_limit,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool,

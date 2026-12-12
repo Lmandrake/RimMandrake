@@ -547,6 +547,8 @@ def published_check(effect, clone):
                  ("status", "--porcelain", "--untracked-files=all")):
         result = subprocess.run(["git", *args], cwd=clone, check=False, stdin=subprocess.DEVNULL,
                                 capture_output=True, text=True, timeout=time_budget.CALL_S)
+        if args[0] == "merge-base" and result.returncode == 1:
+            return "fails", "HEAD is not published on origin/main"
         if result.returncode:
             return "could_not_look", result.stderr.strip() or "publication could not be verified"
         if args[0] == "status" and result.stdout:
