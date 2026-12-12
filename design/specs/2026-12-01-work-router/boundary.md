@@ -32,6 +32,8 @@ Workshop's ready rows, which apply the same rule. Tested by
 
 ## PROMISES
 
+- **collection_reads_only_the_callers_sources.** Plan and launch collection omit page forecasts and run history while preserving route decisions and live builder evidence. A launch uses its supplied offer; check-loads reads machine loads without account or ticket projection.
+
 - **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room. A fresh Codex frame does not extend the life of its meter sample.
 - **unread_sources_keep_their_reasons.** Failed reads have COULD NOT LOOK with a cause and no invented count.
 - **unread_inputs_do_not_look_empty_on_the_page.** Unread meter, plan facts and host notices keep their source causes. Routes and spend show when the view is incomplete and keep the readable rows. An unread Workshop lane leaves the wait reading unavailable in JSON and on the page.

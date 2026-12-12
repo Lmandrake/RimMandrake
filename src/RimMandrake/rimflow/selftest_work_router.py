@@ -1528,8 +1528,42 @@ def t_reachable_machine_without_load_fails_check():
         check.assertEqual(R.main(["check-loads"]), 0)
 
 
+def t_collection_reads_only_the_callers_sources():
+    import whole_jobs as WJ
+    offer = dict(item="T", codex_only=True, needs="offline")
+    with fixture_collection(), contextlib.ExitStack() as stack:
+        calls = {name: stack.enter_context(patch.object(obj, name, return_value=value))
+                 for obj, name, value in (
+                     (R.AP, "burn_mode", {}), (R, "allowance", []),
+                     (R, "outside_tickets", []), (R, "codex_runs", []),
+                     (R, "gemini_runs", []), (WJ, "fleet_runs", ([], {})),
+                     (R, "agy_readings", {}), (R.WS, "policy", {"enabled": False}),
+                 )}
+        with patch.object(R, "offer_rows", return_value=[offer]) as offers:
+            full = R.collect()
+            expected = R.plan(full)
+            for call in calls.values():
+                call.reset_mock()
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                check.assertEqual(R.main(["plan"]), 0)
+            check.assertEqual(json.loads(output.getvalue())["rows"], expected)
+            for name in ("burn_mode", "allowance", "outside_tickets", "codex_runs", "gemini_runs", "fleet_runs"):
+                check.assertEqual(calls[name].call_count, 0, name)
+            offers.reset_mock()
+            start = R.route_start(offer, binds=True, holds={}, stops={}, reservations=[])
+            check.assertEqual(start["provider"], expected[0]["provider"])
+            offers.assert_not_called()
+            check.assertEqual(calls["fleet_runs"].call_count, 0)
+        with patch.object(R, "account_rows") as accounts:
+            with contextlib.redirect_stdout(io.StringIO()):
+                R.main(["check-loads"])
+            accounts.assert_not_called()
+
+
 def main():
     tests = (
+        t_collection_reads_only_the_callers_sources,
         t_stale_readings_are_labeled,
         t_unread_sources_keep_their_reasons,
         t_unread_inputs_do_not_look_empty_on_the_page,

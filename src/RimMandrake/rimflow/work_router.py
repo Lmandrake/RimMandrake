@@ -333,7 +333,7 @@ def antigravity_reading(now, pool=None):
     }
 
 
-def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
+def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None, *, periods=True):
     names = AP.claude_accounts(policy) if policy else AP.claude_accounts(AP.first_plan())
     meters = {name: AP.reading(raw.get(name) if raw is not None else None, now) for name in names}
     meters["codex"] = codex
@@ -359,7 +359,7 @@ def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
         if policy and name in policy["accounts"]:
             rule = allowance_rule(policy, name, plan_env(meters, entry, now))
             row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
-                       periods=allowance(policy, meters, entry, name, now))
+                       periods=allowance(policy, meters, entry, name, now) if periods else [])
         accounts[name] = row
     from gemini_lane import CLAUDE_POOL, POOL, account as agy_budget
 
@@ -376,7 +376,7 @@ def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
                     meters[pool_name] = aug_row
                     rule = allowance_rule(policy, pool_name, plan_env(meters, entry, now))
                     row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
-                               periods=allowance(policy, meters, entry, pool_name, now))
+                               periods=allowance(policy, meters, entry, pool_name, now) if periods else [])
                 accounts[pool_name] = row
                 continue
         if source is None and raw is not None:
@@ -394,7 +394,7 @@ def account_rows(policy, frame, raw, codex, stale, now, errors, agy=None):
             meters[pool_name] = dict(reading, left=None) if stale_pool else reading
             rule = allowance_rule(policy, pool_name, plan_env(meters, entry, now))
             row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
-                       periods=allowance(policy, meters, entry, pool_name, now))
+                       periods=allowance(policy, meters, entry, pool_name, now) if periods else [])
         accounts[pool_name] = row
     return accounts
 
@@ -464,7 +464,7 @@ def _gemini_desktop_max_live():
     return CS.setting("ticket_lane.gemini_desktop_max_live")
 
 
-def machines_of(dispatch, cfg, frame, policy, now, errors):
+def machines_of(dispatch, cfg, frame, policy, now, errors, *, loads_only=False):
     import machine_line as ML
     from gemini_lane import WORK_DESKTOP, desktop_room
     from test_process import under_test
@@ -474,6 +474,23 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
     published = (dispatch or {}).get("machines") or {}
     arch_load = LD.load_now()
     steve_load = None if under_test() else LD.host_load(STEVE)
+    if loads_only:
+        for name in (ARCH, STEVE):
+            row = published.get(name) or {}
+            reading = arch_load if name == ARCH else steve_load
+            if reading is not None:
+                load = reading.value if name == ARCH and reading.ok else (reading.value.get("load") if reading.ok else None)
+                cores = os.cpu_count() if name == ARCH else (reading.value.get("cores") if reading.ok else None)
+                if not reading.ok:
+                    errors[f"{name} load"] = f"{CNL}: {reading.cause}"
+            else:
+                cx = row.get("codex") or {}
+                load = row.get("load") if number(row.get("load")) else cx.get("load")
+                cores = row.get("cores") or cx.get("cores")
+            line, _, _ = ML.line_of(cores, cfg or {})
+            machines[name] = dict(load=load, load_line=line if number(line) else row.get("machine_line"),
+                                  live=row.get("live"), gate=row.get("gate"), load_why=row.get("load_why"))
+        return machines
     local = {"account": frame.get("live"), "at": now} if frame is not None else None
     remote = read_value(errors, f"{STEVE} account notice", object_file,
                         AP.plan_dir() / "machine.stevedesktop.json")
@@ -1887,7 +1904,7 @@ def route_start(request, *, snapshot=None, marks=None, reservations=None, binds=
         res = _route_offer(offer, empty_snap, marks=marks or [], reservations=reservations or [])
         return dict(res, bound=True)
 
-    snap = snapshot if snapshot is not None else collect()
+    snap = snapshot if snapshot is not None else collect(scope="start")
     p = snap.get("waiting_policy") or WS.policy()
     route = lambda o, ss: _route_offer(o, ss, marks=marks, reservations=reservations)
     if p.get("enabled"):
@@ -2014,7 +2031,7 @@ def finished_today(ended, now):
     return number(ended) and day_start(now) <= ended <= now
 
 
-def run_rows(records, reasons, now, errors):
+def run_rows(records, reasons, now, errors, *, spend=True):
     import machine_route as MR
     from whole_jobs import local_host
 
@@ -2033,7 +2050,7 @@ def run_rows(records, reasons, now, errors):
         elif not finished_today(ended, now):
             continue
         try:
-            tokens, basis = RL.tokens_v2(record)
+            tokens, basis = RL.tokens_v2(record) if spend else (None, UNMEASURED)
         except (ValueError, TypeError, KeyError, RL.UnknownModel):
             tokens, basis = None, UNMEASURED
         env = record.get("env") or {}
@@ -2191,11 +2208,17 @@ def given_world():
     return world if hasattr(world, "items") else None
 
 
-def collect():
+def collect(*, scope="page"):
     from whole_jobs import fleet_runs
 
     now = AP.clock()
     errors = {}
+    page = scope == "page"
+    history = page or scope == "agreement"
+    if scope == "check-loads":
+        dispatch = read_value(errors, "Claude lane", LD.saved_status)
+        cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
+        return dict(machines=machines_of(dispatch, cfg, None, None, now, errors, loads_only=True), errors=errors)
     loaded = read_value(errors, "Account plan", AP.plan_in_force)
     policy, plan_note = loaded if loaded is not None else (None, None)
     if policy is None and plan_note:
@@ -2209,9 +2232,9 @@ def collect():
     if frame is not None:
         frame = dict(frame, now=now, rows=raw, codex=codex)
     agy = read_value(errors, "Antigravity meter", agy_readings, now)
-    accounts = account_rows(policy, frame, raw, codex, stale, now, errors, agy=agy)
+    accounts = account_rows(policy, frame, raw, codex, stale, now, errors, agy=agy, periods=page)
     burn = (read_value(errors, "Burn Mode", AP.burn_mode, policy, frame)
-            if policy and frame is not None and raw is not None else None)
+            if page and policy and frame is not None and raw is not None else None)
     planned_switch = (read_value(errors, "Planned Claude switch", planned_claude_switch, policy, frame, now)
                       if policy and frame is not None and raw is not None else None)
     dispatch = read_value(errors, "Claude lane", LD.saved_status)
@@ -2219,15 +2242,15 @@ def collect():
     cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
     machines = machines_of(dispatch, cfg, frame, policy, now, errors)
     cl_state = read_value(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
-    world = read_value(errors, "Ticket ledger (checkout)", given_world)    # the lane's own World, when it passed one
-    if world is None:
+    world = read_value(errors, "Ticket ledger (checkout)", given_world) if scope != "start" else None    # the lane's own World, when it passed one
+    if world is None and scope != "start":
         evs = read_value(errors, "Ticket ledger (checkout)", model.read)
         world = read_value(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
     items = world.items if world is not None else None
-    outside = outside_tickets(items) if items is not None else None
+    outside = outside_tickets(items) if page and items is not None else None
     offers = (read_value(errors, "Ready offers", offer_rows, items, dispatch, state, cfg, now, errors)
-              if items is not None and cl_state is not None else None)
-    if offers is None:
+              if scope in ("page", "plan") and items is not None and cl_state is not None else None)
+    if offers is None and scope in ("page", "plan"):
         errors.setdefault("Ready offers", f"{CNL}: needs both the ticket ledger and a full Claude lane reading")
     lane_rows = dispatch["items"] if cl_state is not None else None
     reasons = {r["unit"]: r["why"] for r in (lane_rows.values() if lane_rows is not None else ())
@@ -2235,20 +2258,24 @@ def collect():
     records = read_value(errors, "Detached records", detached_records, errors)
     runs = []
     if records is not None:
+        if not history:
+            records = [r for r in records if r.get("status") in ACTIVE
+                       and (r.get("env") or {}).get("RM_CONTROL_STAGE") in ("offline_build", "in_game")]
         for rec in records:
             if rec.get("status") in ACTIVE:
                 rec["observed"] = DH.unit_reading(rec, now=now)
-        detached = read_source(errors, "Detached records", run_rows, records, reasons, now, errors)
+        detached = read_source(errors, "Detached records", lambda: run_rows(records, reasons, now, errors, spend=history))
         if detached.ok:
             runs.extend(detached.value)
-    if state is not None:
+    if history and state is not None:
         codex_records = read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors)
         if codex_records.ok:
             runs.extend(codex_records.value)
-    gemini_records = read_source(errors, "Outside reviewer log", gemini_runs, now)
-    if gemini_records.ok:
-        runs.extend(gemini_records.value)
-    whole = read_value(errors, "Whole jobs", fleet_runs, day_start(now))
+    if history:
+        gemini_records = read_source(errors, "Outside reviewer log", gemini_runs, now)
+        if gemini_records.ok:
+            runs.extend(gemini_records.value)
+    whole = read_value(errors, "Whole jobs", fleet_runs, day_start(now)) if page else None
     if whole is not None:
         records, unread = whole
         errors.update({f"{machine} whole jobs": f"{CNL}: {why}" for machine, why in unread.items()})
@@ -2294,8 +2321,9 @@ def collect():
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors,
                 waiting_policy=waiting_policy, waiting=waiting, readiness_blocks=readiness_blocks, stages_left=stages_left,
-                open_items=[i for i,it in (items or {}).items() if it.state not in ("done","dropped","superseded")],
-                whole_jobs=whole_job_rows(state, records), route_marks=route_marks or [],
+                open_items=([i for i,it in items.items() if it.state not in ("done","dropped","superseded")]
+                            if items is not None else None),
+                whole_jobs=whole_job_rows(state, records) if page else [], route_marks=route_marks or [],
                 reservations=reservations if reservations is not None else default_reservations(),
                 gemini_first=gf_on, planned_claude_switch=planned_switch)
 
@@ -2731,7 +2759,7 @@ def main(argv=None):
     if args.command == "replay":
         print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
         return 0
-    snapshot = collect()
+    snapshot = collect(scope=args.command if args.command in ("plan", "agreement", "check-loads") else "page")
     if args.command == "check-loads":
         from test_process import under_test
         reach = None if under_test() else {ARCH: True, STEVE: _probe_remote_reachable(STEVE).ok}
