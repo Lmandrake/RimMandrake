@@ -748,7 +748,15 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                 if "ceiling" in o["kinds"]:
                     lines.append("NEEDS CONDUCTOR %s: the spend line of its card is passed while %s is live: %s; "
                                  "the run has its stop order" % (mod, u, why))
-            acts = fx["acts"](u)
+            op = open_set(row)
+            w = watch.get(u) or {}
+            sid = fx["session"](u)
+            new_segment = bool(w.get("session") and sid and sid != w["session"] and not o and u not in by_id)
+            hw = w.get("hour")
+            hour_due = bool(not o and hw and now - hw.get("at", now) >= HOUR_S
+                            and sorted(hw.get("open") or []) == sorted(op))
+            needs_acts = bool(o and active is True and not o.get("cut")) or new_segment or hour_due
+            acts = fx["acts"](u) if needs_acts else []
             acts_ok = isinstance(acts, (list, tuple))
             if o and active is True and acts_ok and cut_due(o, acts, True):
                 said = fx["kill"](u)
@@ -761,10 +769,7 @@ def observe(cfg, st, facts, rows, holds, now, rd, fx):
                              "the act in flight is void" % (mod, u, acts_after(acts, o["at"]), said))
             if not acts_ok:
                 continue        # could not look: no hour or segment reading is made on a blind read
-            op = open_set(row)
-            w = watch.get(u) or {}
-            sid = fx["session"](u)
-            if w.get("session") and sid and sid != w["session"] and not o and u not in by_id:
+            if new_segment:
                 stop, why = segment_reading({"open": w.get("seg_open") or [], "fp": w.get("seg_fp"),
                                              "fp_now": row.get("bar_fp"), "stage": w.get("seg_stage"),
                                              "stage_now": row.get("stage"), "at": w.get("seg_at"),

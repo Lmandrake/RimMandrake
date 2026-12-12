@@ -1300,6 +1300,36 @@ def t_a_design_pass_on_his_hold_leaves_a_text_run_alone():
               "four are stopped (%s)" % got)
 
 
+def t_ordinary_ticks_read_no_acts():
+    """Count reads on the recorded hour/segment fixture, preserving its orders and hour lines."""
+    st, fake = {}, Fx(session_of={"rm-b1": "s1"})
+    fx = fake.fx()
+    reads = []
+    fx["acts"] = lambda u: (reads.append(u) or [])
+    facts = live_facts(stage="blind_challenge")
+    rows = [{"mod": MOD, "stage": "blind_challenge", "refused_ids": []}]
+    for dt in (0, 1, 60):
+        RC.observe(cfg(), st, facts, rows, {}, NOW + dt, {}, fx)
+    ordinary = len(reads)
+    rd = {}
+    RC.observe(cfg(), st, facts, rows, {}, NOW + 3601, rd, fx)
+    hour_ok = len(reads) == ordinary + 1 and len(rd.get("needs_conductor", [])) == 1
+    fake.session_of["rm-b1"] = "s2"
+    fx["acts"] = lambda u: (reads.append(u) or None)
+    RC.observe(cfg(), st, facts, rows, {}, NOW + 3602, {}, fx)
+    blind_ok = not fake.orders and st["cards"]["watch"]["rm-b1"]["session"] == "s1"
+    fx["acts"] = lambda u: (reads.append(u) or [NOW + 3602])
+    RC.observe(cfg(), st, facts, rows, {}, NOW + 3603, {}, fx)
+    acted_ok = not fake.orders
+    RC.observe(cfg(), st, facts, rows, {MOD: {"said": "hold"}}, NOW + 3604, {}, fx)
+    stop_ok = len(fake.orders) == 1 and not fake.kills
+    fx["acts"] = lambda u: (reads.append(u) or [NOW + 3605, NOW + 3606])
+    RC.observe(cfg(), st, facts, rows, {}, NOW + 3607, {}, fx)
+    return ok(ordinary == 0 and hour_ok and blind_ok and acted_ok and stop_ok and fake.kills == ["rm-b1"],
+              "ordinary-ticks-read-no-acts: 3 ordinary ticks read %d; hour, reload, stop and cut retain effects (%s)" % (
+                  ordinary, (hour_ok, blind_ok, acted_ok, stop_ok, fake.kills)))
+
+
 def t_later_card_segments_use_acts_with_empty_refusals():
     got = []
     for stage in ("blind_challenge", "in_game", "pre_human"):
@@ -5728,7 +5758,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,

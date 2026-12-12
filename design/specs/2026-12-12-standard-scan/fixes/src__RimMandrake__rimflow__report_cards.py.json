@@ -8,6 +8,13 @@
       "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_a_design_pass_never_hides_pipe_off",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/93660586f47642cfbf7749111c11782a/evidence.log"
+    },
+    "segment-reading-misapplies-progressed-outside-offline-build": {
+      "verdict": "fixed",
+      "sha": "5f347b9793c95f8787825d9e8eab561fa28f4113",
+      "test": "src/RimMandrake/rimflow/selftest_report_cards.py::t_later_card_segments_use_acts_with_empty_refusals",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/93660586f47642cfbf7749111c11782a/evidence.log"
     }
   }
 }
