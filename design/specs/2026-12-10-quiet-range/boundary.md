@@ -37,11 +37,14 @@ protocol, never an observation of RimWorld.
   control. Cancellation still propagates after the restoration attempt.
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
-- **test_gate_requires_current_saved_rehearsals**: the saved-range gate for a
-  production visit or PASS live row opens only when every scenario has a complete
-  rehearsal on the current saved range. UNRUN names its exact command and never
-  satisfies that gate. Unreadable records never satisfy it. Game authorization is
-  separate and precedes rehearsal, as specified below.
+- **test_gate_requires_current_saved_rehearsals**: the default saved-range gate and
+  a production visit require every scenario's complete rehearsal on the current
+  saved range. A PASS early row for one explicit check reads its actual deciding
+  bars, including all scenes those bars exercise; an unrelated unread bar leaves
+  the global rehearsal INCOMPLETE. That row still requires every original scenario
+  attempt, current saved identity and all whole-range nulls, as declared in
+  `../2026-12-12-range-check-acceptance/boundary.md`. UNRUN and unreadable original
+  fixtures never satisfy either gate. Game authorization precedes rehearsal.
 - **test_interferer_refuses_before_stage**: scene.open checks a declared list before
   the scene stages, without clearing an interferer. An unknown interferer refuses.
 - **test_absent_range_names_the_port**: a mod with a live plan and no `range.json`,
