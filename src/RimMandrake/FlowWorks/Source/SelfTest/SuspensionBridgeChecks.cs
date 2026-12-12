@@ -543,9 +543,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_SuspensionMath.ValidateJetty(Lane("XH"), true, st) == null, "rooted on a bridge's anchor (the root square is that anchor)");
                 Assert(RM_SuspensionMath.ValidateJetty(Lane("GG"), false, st) != null && RM_SuspensionMath.ValidateJetty(Lane("G"), false, st) != null,
                     "nothing to reach over, or no reach: refused");
-                Assert(RM_SuspensionMath.JettyRatingKg(1f) == 120f && RM_SuspensionMath.JettyRatingKg(2f) == 240f, "one person's weight (120 kg) × the load multiplier");
-                Assert(RM_SuspensionMath.Classify(70f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Ok
-                    && RM_SuspensionMath.Classify(140f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Over, "verify L2: one 70 kg colonist stands; two drop it");
+                Assert(RM_SuspensionMath.JettyRatingKg(1f) == 500f && RM_SuspensionMath.JettyRatingKg(2f) == 1000f, "several people's weight (500 kg) × the load multiplier");
+                Assert(RM_SuspensionMath.Classify(210f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Ok
+                    && RM_SuspensionMath.Classify(560f, RM_SuspensionMath.JettyRatingKg(1f)) == SpanLoadState.Over, "verify L2: three 70 kg colonists stand; eight drop it");
                 Assert(RM_SuspensionMath.JettyReadoutLine(st, 70f, 120f, 0) == "Jetty (steel) · deck at surface · load 70 / 120 kg", "the jetty's readout line");
             });
 

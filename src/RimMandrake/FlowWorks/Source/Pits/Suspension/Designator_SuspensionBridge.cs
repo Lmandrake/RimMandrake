@@ -699,7 +699,7 @@ namespace RimMandrake.FlowWorks.Pits
 		public override bool Visible => RM_SuspensionSettings.suspensionBridgesBuildable && base.Visible;
 
 		public override string Desc => base.Desc + "\n\nDrag from solid ground (or a suspension bridge's anchor) out over a hole or water, 1 or 2 "
-			+ "squares; it holds one person (about " + (int)RM_SuspensionMath.JettyRatingKg(RM_SuspensionSettings.suspensionLoadMultiplier)
+			+ "squares; it holds several people (about " + (int)RM_SuspensionMath.JettyRatingKg(RM_SuspensionSettings.suspensionLoadMultiplier)
 			+ " kg). Railed on its open sides unless you switch the railings off.";
 
 		public override AcceptanceReport CanDesignateCell(IntVec3 c)

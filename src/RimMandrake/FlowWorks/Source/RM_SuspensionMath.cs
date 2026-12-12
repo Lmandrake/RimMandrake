@@ -769,7 +769,7 @@ namespace RimMandrake.FlowWorks
 		public const int JettyMaxCells = 2;
 
 		/// <summary>One person's weight (proposal), × the load multiplier.</summary>
-		public const float JettyLoadKg = 120f;
+		public const float JettyLoadKg = 500f;
 
 		public static float JettyRatingKg(float loadMultiplier)
 		{

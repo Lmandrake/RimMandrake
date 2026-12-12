@@ -1467,7 +1467,7 @@ namespace RimMandrake.FlowWorks.Pits
 			if (r.jetty)
 			{
 				lines.Add(RM_SuspensionMath.JettyReadoutLine(r.tier, load, r.RatingKg, r.deckNotches));
-				lines.Add(RM_SuspensionMath.LoadLine(load, r.RatingKg) + " (one person's weight)");
+				lines.Add(RM_SuspensionMath.LoadLine(load, r.RatingKg) + "");
 				if (RM_SuspensionMath.Classify(load, r.RatingKg) != SpanLoadState.Ok)
 				{
 					lines.Add("Sagging: any more weight and the whole jetty drops at the root.");
