@@ -250,6 +250,8 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertEqual("false", def.SelectSingleNode("isBad")?.InnerText, "it is not a bad condition");
                 TestRunner.AssertEqual("false", def.SelectSingleNode("makesSickThought")?.InnerText, "it makes no sick thought");
                 TestRunner.AssertTrue(def.SelectSingleNode("comps/li[@Class='HediffCompProperties_Disappears']") != null, "it wears off by itself");
+                TestRunner.AssertTrue(def.SelectSingleNode("comps/li[@Class='RimMandrake.Ignition.RM_HediffCompProperties_IgnitionSootWashes']") != null,
+                    "the shipped soot washes off sooner in rain or water");
                 // Game/Soot.cs only ever raises the comp's span to RM_PawnSootKernel.Span, so the shipped range is the longest the
                 // soot stays (judge look LOOK-Ignition-blind_round-1: 6000000~9000000 passed; selftest_soot_pawn_span_pinned.py)
                 string span = def.SelectSingleNode("comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks")?.InnerText?.Trim() ?? "";
