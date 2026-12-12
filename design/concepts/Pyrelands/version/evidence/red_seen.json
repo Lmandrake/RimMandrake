@@ -65,7 +65,7 @@
   "test_blob": "90299be5409804127fa1ae038f8c2066fdacf0da"
  },
  "T_CONDITIONS_NOT_BIOME_OFFLINE": {
-  "at": "2026-12-06T23:34:55Z",
+  "at": "2026-12-12T06:31:47Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
   "last": "FAIL",
@@ -75,7 +75,7 @@
   ],
   "patch_sha": "fb067d2947964846",
   "rc": 1,
-  "test_blob": "f0f7249f91d2b1d6268e980912c1d86e5bd2efbd"
+  "test_blob": "f76d837e7de6033afbfce5c70b7a420412229e03"
  },
  "T_CRESTFEATHER_OWN_ART_OFFLINE": {
   "at": "2026-11-27T03:03:27Z",
@@ -184,17 +184,17 @@
   "test_blob": "44c951574bc1816fe3f0c942807ed206e7e5b9e6"
  },
  "T_LINT": {
-  "at": "2026-12-06T17:08:07Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_pyrelands_lint.py",
-  "file": "src/RimMandrake/Utils/selftest_pyrelands_lint.py",
-  "last": "Pyrelands lint planted-defect selftest: 26/30 ok",
+  "at": "2026-12-12T06:33:25Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_lint.py",
+  "last": "Pyrelands lint planted-defect selftest: 27/31 ok",
   "patch": "--- a/src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml\n+++ b/src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml\n@@ -92,7 +92,7 @@\n              owner 2026-08-15), so it is left as is. Raise baseScore to\n              make the biome win more tiles, lower it to win fewer \u2014 re-verify\n              this arithmetic after any change, it does not move intuitively. -->\n-        <baseScore>30</baseScore>\n+        <baseScore>1</baseScore>\n         <degreeWeight>2.6</degreeWeight>\n         <rainfallDivisor>120</rainfallDivisor>\n       </li>\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml"
   ],
   "patch_sha": "e0df9fc700f8e270",
   "rc": 1,
-  "test_blob": "18afd3c8926cad52bc42ef9e3b144dc88d68bb08"
+  "test_blob": "85902cf467cc110432d0b59739fb050a7385dd21"
  },
  "T_PREINIT_ENDJOB_OFFLINE": {
   "at": "2026-11-29T20:39:19Z",
@@ -262,20 +262,20 @@
   "test_blob": "e6944721861b142773dbe8eaf09cca211a8a14ca"
  },
  "T_SETTINGS_SCREENS": {
-  "at": "2026-12-06T17:08:08Z",
+  "at": "2026-12-12T06:33:26Z",
   "command": "python3 src/RimMandrake/Utils/selftest_settings_screens.py --mod Pyrelands",
   "file": "src/RimMandrake/Utils/selftest_settings_screens.py",
-  "last": "settings screens selftest: 13/14 ok (mods: Pyrelands)",
+  "last": "settings screens selftest: 14/15 ok (mods: Pyrelands)",
   "patch": "--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n+++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs\n@@ -503,7 +503,7 @@\n                 list.GapLine();\n             }\n \n-            if (Group(list, \"Burrowers\", RimMandrake.Shared.SettingScope.Now, new[] { \"burrowOnFireEnabled\", \"burrowDomeOnHeatHit\" }))\n+            if (Group(list, \"BrokenGroupName\", RimMandrake.Shared.SettingScope.Now, new[] { \"burrowOnFireEnabled\", \"burrowDomeOnHeatHit\" }))\n             {\n             using (Dependent(list, \"burrowOnFireEnabled\"))\n             {\n",
   "patch_files": [
    "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs"
   ],
   "patch_sha": "227fdc0129dc5e0d",
   "rc": 1,
-  "test_blob": "0a0314f1e4ce200a82b3f17ec77180c745fb10ed"
+  "test_blob": "3bf8c97d1412bd86c7bc3f86ed5bb5f1241b48c0"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
-  "at": "2026-12-06T23:35:07Z",
+  "at": "2026-12-12T06:33:35Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
   "last": "FAIL: the unchanged copy is not green",
@@ -285,10 +285,10 @@
   ],
   "patch_sha": "85bcfa79e9544f4e",
   "rc": 1,
-  "test_blob": "eb96e71fecc239ee7d533ce57bbd430f2618cd24"
+  "test_blob": "f7beb8db34e5a5bcb33412850a6d56b6d56e748c"
  },
  "T_SITE": {
-  "at": "2026-12-12T00:51:29Z",
+  "at": "2026-12-12T06:33:54Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
@@ -298,7 +298,7 @@
   ],
   "patch_sha": "832000d1aecccda1",
   "rc": 1,
-  "test_blob": "b24869e9e289f6b469583a8eb8310c4f0ddbdb1a"
+  "test_blob": "5196495522c487edb523a33bf7d373480ffd8781"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
