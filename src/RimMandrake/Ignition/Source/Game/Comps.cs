@@ -195,7 +195,7 @@ namespace RimMandrake.Ignition
         /// stretched back along the path it flew in the last <see cref="TailTicks"/> ticks, and a grey smoke streamer behind
         /// that, so the direction and speed of the ember read at a glance (the user's look of 2026-12-12: embers read as
         /// green grass seeds; make them "bits of fire with smoke streamers"). One pooled matrix list per picture, drawn
-        /// instanced (up to 1023 per call).</summary>
+        /// one Graphics.DrawMesh each.</summary>
         public static void EmberGlow(Map map, RM_EmberKernel embers, int t)
         {
             if (embers == null || embers.Flights.Count == 0) return;
@@ -213,22 +213,12 @@ namespace RimMandrake.Ignition
                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,
                     new Vector3(HeadSize, 1f, HeadSize)));
             }
+            // One DrawMesh for each piece, as vanilla draws a mote: the glow shader (MoteGlow) has no GPU-instancing variant,
+            // and an instanced draw of it showed each ember red and green (live look, Steve2, 2026-12-12).
             for (int k = 0; k < Pictures; k++)
             {
                 List<Matrix4x4> all = glowMatrices[k];
-                if (!SystemInfo.supportsInstancing)
-                {
-                    // a backend with no GPU instancing: the same matrices, one draw each
-                    for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n], EmberMat[k], 0);
-                    continue;
-                }
-                EmberMat[k].enableInstancing = true;   // Unity refuses an instanced draw of a material without it
-                for (int from = 0; from < all.Count; from += 1023)
-                {
-                    int n = Math.Min(1023, all.Count - from);
-                    if (from == 0 && n == all.Count) Graphics.DrawMeshInstanced(MeshPool.plane10, 0, EmberMat[k], all);
-                    else Graphics.DrawMeshInstanced(MeshPool.plane10, 0, EmberMat[k], all.GetRange(from, n));
-                }
+                for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n], EmberMat[k], 0);
             }
         }
 

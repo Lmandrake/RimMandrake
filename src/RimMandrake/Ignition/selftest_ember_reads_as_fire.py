@@ -67,6 +67,13 @@ def check_source(mod: str) -> None:
           "streamer: each streak is turned along the path (Atan2 of head minus tail -> AngleAxis)")
     check("TailPicture" in body and "SmokePicture" in body and "HeadPicture" in body,
           "streamer: a tail and a smoke streamer are drawn apart from the head")
+    # Danger guarded: the glow shader (ShaderDatabase.MoteGlow) has no GPU-instancing variant, and an instanced draw of it
+    # shows each ember red and green, not the picture's orange (live look, Steve2, 2026-12-12: dozens of red heads and green
+    # tails over a burning patch, with this code's pictures all orange: no green pixel). Vanilla draws a mote with one
+    # DrawMesh each. Each ember is drawn with Graphics.DrawMesh.
+    check("DrawMeshInstanced" not in body and "enableInstancing" not in body,
+          "own colours: EmberGlow draws no instanced mesh (the glow shader has no instancing variant)")
+    check("Graphics.DrawMesh(" in body, "own colours: EmberGlow draws each ember with Graphics.DrawMesh")
 
 
 STREAK_PROBE = r"""
