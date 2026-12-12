@@ -209,6 +209,23 @@ def t_related_local_fixes_share_one_tweak():
         assert [draft.kinds[p] for p in sources] == ['csharp', 'csharp']
 
 
+def t_planned_support_check_keeps_its_owed_work():
+    with fixture() as (root, _):
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['FUTURE'] = {'kind': 'offline', 'file': '(specified, Stage 3)', 'reads': [DEF],
+                                    'owed_under': 'RIMMANDRAKE_BUILD_FUTURE_CHECK', 'runs_today': {'ran': False}}
+        put(root, TABLE, table)
+        base = commit(root, 'planned support', TABLE)
+        candidate = tune(root)
+        assert set(T.plan(root, MOD, base, candidate).checks) == {'RATE'}
+        table['bars'] = [{'id': 'real_bar', 'offline_decides': ['FUTURE']}]
+        put(root, TABLE, table)
+        put(root, DEF, '<Defs><ThingDef><defName>Example</defName><rate>2</rate></ThingDef></Defs>')
+        base = commit(root, 'a decider must run', TABLE, DEF)
+        candidate = tune(root)
+        refuses(lambda: T.plan(root, MOD, base, candidate), 'no runnable offline command')
+
+
 def t_live_delta_does_not_reopen_walk():
     with fixture(live_paths=[DEF]) as (root, base):
         new = tune(root)
@@ -825,12 +842,23 @@ def t_tweak_starts_no_blind_read():
                 assert rec.get("unread") == [cs_path], rec
             else:
                 assert "unread" not in rec, rec
+                rate = tbl["tests"]["RATE"]
+                build = T.JC.test_build(str(root), rate, as_run=True)
+                reading = rec["offline"].get("RATE")
+                assert reading is not None, "published receipt lost RATE"
+                assert (reading["ran"], reading["rc"], reading["result"]) == (True, 0, "PASS"), reading
+                assert (reading["command"], reading["build"]) == (rate["command"], build), reading
 
 
 def mutants():
     from unittest.mock import patch
 
     land, deploy = T.land, T.deploy
+
+    def land_without_rate(root, work, draft, row, message, hand=None):
+        offline = dict(row["offline"])
+        offline.pop("RATE", None)
+        return land(root, work, draft, dict(row, offline=offline), message, hand=hand)
 
     def land_without_checks(*args):
         with patch.object(T, "scoped_checks"):
@@ -866,6 +894,7 @@ def mutants():
         (t_closed_readers_are_named_with_reasons, patch.object(T, "pick_reader", pick_without_reasons)),
         (t_tweak_starts_no_blind_read, patch.object(T, "unread_csharp_paths", lambda _paths: [])),
         (t_tweak_starts_no_blind_read, patch.object(T, "proof_runs", return_value={})),
+        (t_tweak_starts_no_blind_read, patch.object(T, "land", land_without_rate)),
     ):
         with plant:
             try:
@@ -883,6 +912,7 @@ def main():
         t_flowworks_source_guard_runs_at_tweak_door,
         t_native_compiled_checks_stay_offline,
         t_related_local_fixes_share_one_tweak,
+        t_planned_support_check_keeps_its_owed_work,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,

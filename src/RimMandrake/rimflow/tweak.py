@@ -416,6 +416,10 @@ def plan(root, mod, base, candidate):
         if not touched and not certificate_changed(spec, paths):
             continue
         if not spec.get("command"):
+            # A specified support check remains work on its named ticket. It is
+            # no passing evidence, and cannot stand in for a runnable decider.
+            if tid not in deciders and spec.get("owed_under") and (spec.get("runs_today") or {}).get("ran") is False:
+                continue
             full(f"{tid} has no runnable offline command")
         deps = check_paths(mod, spec)
         if any(p in deps and kinds[p] == "fix" and p == spec.get("file") for p in paths):
