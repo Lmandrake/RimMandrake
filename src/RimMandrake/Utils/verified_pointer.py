@@ -230,6 +230,24 @@ def _tree_entry(repo, rev, path):
     return (meta[0], meta[2]) if len(meta) == 3 and meta[1] == "blob" else (None, None)
 
 
+def _tree_entries(repo, rev, paths):
+    """Read literal paths at one revision in one process; absent/non-blob paths have no entry."""
+    if not paths:
+        return {}
+    r = _git(repo, "ls-tree", "-z", rev, "--", *sorted(paths), check=False)
+    if r.returncode:
+        return {}
+    entries = {}
+    for record in r.stdout.split("\0"):
+        if not record:
+            continue
+        meta, path = record.split("\t", 1)
+        mode, kind, blob = meta.split()
+        if kind == "blob":
+            entries[path] = (mode, blob)
+    return entries
+
+
 def _write_blob(repo, path, blob, mode):
     data = _git(repo, "cat-file", "blob", blob, binary=True).stdout
     full = os.path.join(repo, path)
@@ -453,17 +471,23 @@ def park_hand_paths(repo, head, target, root=None, say=print):
     if failure and failure != "none yet":
         raise RuntimeError(f"could not read the runner overlay: {failure}")
     previous = _owned_entries(doc)
+    currents = {p: _file_entry(repo, p) for p in dirty}
+    remaining = {p for p, current in currents.items()
+                 if current != "other" and not _matches(current, previous.get(p, ()))}
+    if not remaining:
+        return []
     revs = [r for r in dict.fromkeys((head, target, sha(root or rm_root()))) if _has_commit(repo, r)]
+    trees = {r: _tree_entries(repo, r, remaining) for r in revs}
+    head_tree = trees.get(head, {})
     hand = []
-    for p in dirty:
-        current = _file_entry(repo, p)
-        if current == "other" or _tree_entry(repo, head, p)[1] is None:
-            continue        # a non-file, or a path HEAD lacks: plan_overlay names it a hand path and leaves it
+    for p in sorted(remaining):
+        if p not in head_tree:
+            continue        # plan_overlay leaves paths HEAD lacks alone
         known = set()
-        for rev in revs:
-            mode, blob = _tree_entry(repo, rev, p)
+        for tree in trees.values():
+            mode, blob = tree.get(p, (None, None))
             known.add(f"{mode} {blob}" if blob else None)
-        if current not in known and not _matches(current, previous.get(p, ())):
+        if currents[p] not in known:
             hand.append(p)
     if not hand:
         return []

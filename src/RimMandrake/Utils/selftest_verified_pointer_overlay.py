@@ -296,7 +296,43 @@ def t_stale_clone_names_sync_cause():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def t_park_hand_batches_tree_reads():
+    """Steady overlays need no tree reads; new hand bytes are parked and restored with bounded reads."""
+    with tempfile.TemporaryDirectory(prefix="vp_park_batch_") as tmp:
+        _, _, runner, root, land = make_fixture(tmp)
+        paths = [f"src/RimMandrake/rimflow/held_{i}.py" for i in range(8)]
+        pointer = land({p: "value = 'pointer'\n" for p in paths}, "pointer")
+        head = land({p: "value = 'head'\n" for p in paths}, "head")
+        git(runner, "fetch", "-q", "origin")
+        git(runner, "checkout", "-q", head)
+        VP.write(pointer, root)
+        entries = {}
+        for p in paths:
+            mode, blob = VP._tree_entry(runner, pointer, p)
+            entries[p] = {"mode": mode, "p": blob}
+            write(os.path.join(runner, p), "value = 'pointer'\n")
+        VP._write_json(VP._overlay_path(runner), {"pointer": pointer, "paths": entries})
+        with mock.patch.object(VP, "_git", wraps=VP._git) as calls:
+            parked = VP.park_hand_paths(runner, head, head, root, say=lambda _: None)
+        trees = sum(c.args[1] == "ls-tree" for c in calls.call_args_list)
+        ok(parked == [] and all(read(os.path.join(runner, p)) == "value = 'pointer'\n" for p in paths),
+           "park_hand_batches_tree_reads: steady overlay bytes preserved")
+        ok(trees == 0, f"park_hand_batches_tree_reads: steady ls-tree calls={trees}, expected 0")
+        for p in paths:
+            write(os.path.join(runner, p), "value = 'hand'\n")
+        with mock.patch.object(VP, "_git", wraps=VP._git) as calls:
+            parked = VP.park_hand_paths(runner, head, head, root, say=lambda _: None)
+        trees = sum(c.args[1] == "ls-tree" for c in calls.call_args_list)
+        parks = [p for p in os.listdir(VP._gitdir(runner)) if p.startswith(VP.HAND_PARK)]
+        ok(set(parked) == set(paths) and len(parks) == 1
+           and all(read(os.path.join(runner, p)) == "value = 'head'\n" for p in paths)
+           and all(read(os.path.join(VP._gitdir(runner), parks[0], p)) == "value = 'hand'\n" for p in paths),
+           "park_hand_batches_tree_reads: all hand bytes saved and HEAD restored")
+        ok(trees <= 2, f"park_hand_batches_tree_reads: hand ls-tree calls={trees}, expected <=2 distinct revisions")
+
+
 def main():
+    t_park_hand_batches_tree_reads()
     t_new_file_held_out_of_overlay()
     t_verified_pointer_show_names_overlaid_paths()
     t_stale_clone_names_sync_cause()
