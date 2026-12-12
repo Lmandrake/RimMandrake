@@ -1,0 +1,263 @@
+"""Offline instruments only: sc_sworn, sc_tree_shed, sc_tree_scratch,
+sc_tree_healing, sc_tree_traces, sc_tanglefuzz. No fixture is live evidence.
+Bars: sworn sweetline_shed sweetline_scratching sweetline_visits
+sweetline_scratching_healing tanglefuzz.
+"""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+try:
+    import check_six as C
+except ImportError:
+    print('worst=6 missing readers; limit=0; cases=6')
+    sys.exit(1)
+
+
+def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
+    def arm(n, **kw):
+        return dict(name=n, actor='actor'+suffix, origin='natural', tick_from=tick,
+                    tick_to=tick+6000, **kw)
+    if kind=='sworn':
+        chain=[dict(kind=k,actor='worker'+suffix,target='hedge'+suffix,tick=tick+i*100,
+                    completed=True,forced=False) for i,k in enumerate(('research','sow','craft','use'))]
+        return [arm(n, enabled=n!='off', faction='owner' if n.endswith('owner') else 'foreign',
+            marked=n.startswith('marked') or n=='off', expired=n.startswith('expired'),
+            crossed=True, hedge='hedge'+suffix, chain=copy.deepcopy(chain), pre_sow=False,
+            interrupted_research=False, interrupted_sow=False, mark_origin='use_job',
+            damage=[] if n.startswith('marked') else [dict(source='hedge'+suffix,target='actor'+suffix,injury=1,venom=.1)],
+            expiry_before=True,expiry_after=False) for n in C.ARMS[kind]]
+    if kind=='tree_shed':
+        out=[]
+        for n in C.ARMS[kind]:
+            active=n=='lifecycle'
+            rows=[]
+            for i,phase in enumerate(('mature','harvested','reloaded')):
+                rows.append(dict(phase=phase,tree='actor'+suffix,growth=1 if i==0 and n!='sapling' else .05,
+                    ever_mature=n!='sapling',tick=tick+i*2000,due=tick+i*2000,
+                    next_due=tick+i*2000+1000,before=[],after=[dict(id='felt'+suffix+str(i),source='actor'+suffix,def_name='RM_SweetlineWool',count=5)] if active else [],
+                    premature=[],bank=0,harvest_job='Harvest' if i else '',harvest_completed=bool(i),
+                    reload_tree='actor'+suffix,reload_ever=n!='sapling',reload_due=tick+i*2000+1000))
+            out.append(arm(n,enabled=n!='off',master=n!='master_off',scratch_count=0,rows=rows))
+        return out
+    if kind=='tree_scratch':
+        out=[]
+        for n in C.ARMS[kind]:
+            positive=n in ('wild','tame','pen_inside','pen_outside')
+            amount=10;ground=round(amount*(1-share));felt=amount*share
+            out.append(arm(n,enabled=n!='off',stations=n!='station_off',master=n!='master_off',
+                wild=n=='wild',shearable=n!='non_shearable',roped=n=='roped',allowed=n!='area',reachable=n!='unreachable',
+                ready=.8,coat_initial=.2,coat_ready=.9 if n!='below' else .799,coat_after=0 if positive else .9 if n!='below' else .799,
+                growth_origin='engine_ticks',job='RM_ScratchOnSweetline' if positive else '',forced=False,
+                completed=positive,tree='tree'+suffix,path=['start','trunk'] if positive else [],
+                wool_def='WoolSheep',amount=amount if positive else 0,share=share,
+                ground=[dict(id='wool'+suffix,def_name='WoolSheep',source='actor'+suffix,count=ground)] if positive and ground else [],
+                felt=felt if positive else 0,bank_before=0,bank_after=felt*.25 if positive else 0,
+                per_unit=.25,cap=120,pen_observed=n.startswith('pen_')))
+        return out
+    if kind=='tree_healing':
+        manifest=[dict(def_name='parasite',family='parasite',adapter='severity'),dict(def_name='infection',family='infectious',adapter='severity')]
+        result=[]
+        for n in C.ARMS[kind]:
+            active=n in ('treated','healthy')
+            conditions=[]
+            for d in manifest:
+                conditions.append(dict(**d,initial=severity,mid=severity/2 if active else severity,final=0 if active else severity,
+                    removed=active,control_initial=severity,control_final=severity,immunity_before=.2,immunity_after=.2))
+            result.append(arm(n,enabled=n!='off',rate=0 if n=='zero' else .01,
+                rub_completed=n not in ('no_rub','interrupted','unreachable','roped'),
+                rub_forced=False,grant_origin='completed_rub' if active else 'none',
+                healing_count=1 if active else 0,readable=active,dead=False,medicine=[],
+                loaded_manifest=copy.deepcopy(manifest),manifest=copy.deepcopy(manifest),conditions=[] if n=='healthy' else conditions,
+                pulse_ticks=[tick+250,tick+500,tick+750],
+                reload_actor='actor'+suffix,age_before=500,age_after=500,remaining_before=1000,remaining_after=1000,
+                strength_before=1,strength_refresh=1,count_refresh=1 if active else 0,
+                refresh_remaining=1500,expired_count=0,post_expiry_change=0,
+                permanent_before=['missing_part'],permanent_after=['missing_part']))
+        return result
+    if kind=='tree_traces':
+        result=[]
+        for n in C.ARMS[kind]:
+            active=n in ('camp','pilgrim','saturated');branch='camp' if n=='camp' else 'pilgrim'
+            history=['named'];entry=('a road-party camped a night under it.' if branch=='camp' else 'a pilgrim stopped here and left a token at the trunk.') if active else '';after=history+([entry] if active else [])
+            traces=[dict(id='trace'+suffix,source='actor'+suffix,def_name='Filth_Ash' if branch=='camp' else 'RM_SweetlineToken',count=1)] if active and n!='saturated' else []
+            result.append(arm(n,enabled=n!='off',stations=n!='station_off',master=n!='master_off',home=n!='nonhome',
+                ever_mature=n!='sapling',due=tick+100,tick=tick+100,next_due=tick+200,
+                branch=branch,token_count=3 if n=='saturated' else 0,token_cap=3,
+                traces=traces,pawns_before=['bystander'],pawns_after=['bystander'],
+                history_before=history,history_after=after,reload_history=after,history_entry=entry,
+                visits_before=0,visits_after=1 if active else 0,reload_visits=1 if active else 0,
+                reload_actor='actor'+suffix,reload_due=tick+200,abstract=True))
+        return result
+    species=['RM_Fuzzrunner','RM_Vissler','RM_Tikkit']
+    result=[]
+    for n in C.ARMS[kind]:
+        active=n in species
+        rows=[dict(tick=tick+i*1000,actor='actor'+suffix,anchor='root'+suffix if active else None,
+                job='den_use' if active and i in (0,2) else 'forage',at_anchor=active and i in (0,2),forced=False)
+              for i in range(3)]
+        result.append(arm(n,enabled=n!='off',reachable=n!='unreachable',anchor_exists=n!='absent',
+            species=n if active else species[0],loaded_adapters=species,adapters=species,rows=rows,
+            saved_anchor='root'+suffix if active else None,reload_anchor='root'+suffix if active else None,
+            reload_actor='actor'+suffix,removed_anchor='root'+suffix if active else None,
+            binding_after=None,return_after_removal=False))
+    return result
+
+
+class Instruments(unittest.TestCase):
+    def test_sworn(self):
+        arms=fixture('sworn');arms[0]['chain'][2]['completed']=False
+        self.assertTrue(C.offences('sworn',arms))
+        print('sworn worst=0 missed incomplete sap chains; limit=0; cases=1')
+
+    def test_sweetline_shed(self):
+        arms=fixture('tree_shed');arms[0]['rows'][2]['after']=[]
+        self.assertTrue(C.offences('tree_shed',arms))
+        print('sweetline_shed worst=0 missed post-reload failures; limit=0; cases=1')
+
+    def test_sweetline_scratching(self):
+        arms=fixture('tree_scratch');arms[0]['coat_after']=.9
+        self.assertTrue(C.offences('tree_scratch',arms))
+        print('sweetline_scratching worst=0 missed coat debit failures; limit=0; cases=1')
+
+    def test_sweetline_visits(self):
+        arms=fixture('tree_traces');arms[0]['reload_history']=[]
+        self.assertTrue(C.offences('tree_traces',arms))
+        print('sweetline_visits worst=0 missed saved trace failures; limit=0; cases=1')
+
+    def test_sweetline_scratching_healing(self):
+        arms=fixture('tree_healing');arms[0]['conditions'][0]['removed']=False
+        self.assertTrue(C.offences('tree_healing',arms))
+        print('sweetline_scratching_healing worst=0 missed retained parasites; limit=0; cases=1')
+
+    def test_tanglefuzz(self):
+        arms=fixture('tanglefuzz');arms[0]['rows'][2]['at_anchor']=False
+        self.assertTrue(C.offences('tanglefuzz',arms))
+        print('tanglefuzz worst=0 missed absent den returns; limit=0; cases=1')
+
+    def test_shipped_trace_and_pen_observation(self):
+        import xml.etree.ElementTree as ET
+        tree=ET.parse(Path(__file__).parent/'Defs/ThingDefs_Plants/RM_SweetlineTree.xml')
+        token=tree.findtext('.//tokenThing')
+        arms=fixture('tree_traces')
+        next(a for a in arms if a['name']=='pilgrim')['traces'][0]['def_name']=token
+        self.assertEqual(C.offences('tree_traces',arms),[])
+        arms=fixture('tree_scratch')
+        pen=next(a for a in arms if a['name']=='pen_outside')
+        pen.update(completed=False,job='',path=[],coat_after=pen['coat_ready'],ground=[],amount=0,felt=0,bank_after=0)
+        self.assertEqual(C.offences('tree_scratch',arms),[])
+        print('shipped token and pen observation worst=0 incorrect refusals; limit=0; cases=2')
+
+    def test_reduced_growth_is_not_an_extra_tuning_limit(self):
+        arms=fixture('tree_shed');arms[0]['rows'][1]['growth']=.9
+        self.assertEqual(C.offences('tree_shed',arms),[])
+        print('reduced growth worst=0 incorrect refusals; limit=0; cases=1')
+
+    def test_generated_healthy(self):
+        cases=0
+        for tick in (0,100,1000000):
+            for share in (0,.001,.5,.999,1):
+                for severity in (.001,.03,1):
+                    for kind in C.ARMS:
+                        arms=fixture(kind,tick,str(cases),share,severity)
+                        self.assertEqual(C.offences(kind,arms),[],(kind,tick,share,severity));cases+=len(arms)
+        print(f'healthy worst=0 violations; limit=0; cases={cases}')
+
+    def test_missing_channels(self):
+        cases=0
+        def locations(value,path=()):
+            if isinstance(value,dict):
+                for k,v in value.items():
+                    yield path,k
+                    yield from locations(v,path+(k,))
+            elif isinstance(value,list):
+                for i,v in enumerate(value):yield from locations(v,path+(i,))
+        for kind in C.ARMS:
+            arms=fixture(kind)
+            for path,key in locations(arms):
+                bad=copy.deepcopy(arms);obj=bad
+                for step in path:obj=obj[step]
+                del obj[key]
+                self.assertTrue(C.offences(kind,bad),(kind,path,key));cases+=1
+        print(f'omissions worst=0 missed; limit=0; cases={cases}')
+
+    def test_wrong_world(self):
+        faults={
+            'sworn':[('marked_owner','damage',[dict(source='hedge1',target='actor1',injury=1,venom=.1)]),('unmarked_owner','damage',[]),('off','damage',[]),('marked_foreign','mark_origin','debug'),('marked_owner','pre_sow',True)],
+            'tree_shed':[('lifecycle','scratch_count',1)],
+            'tree_scratch':[('wild','growth_origin','filled'),('tame','coat_after',.9),('roped','completed',True),('area','job','RM_ScratchOnSweetline'),('wild','bank_after',0)],
+            'tree_healing':[('treated','healing_count',0),('treated','grant_origin','debug'),('treated','strength_refresh',2),('treated','reload_actor','other'),('treated','expired_count',1),('treated','medicine',['dose']),('treated','permanent_after',[])],
+            'tree_traces':[('camp','traces',[]),('camp','pawns_after',['visitor']),('camp','abstract',False),('camp','reload_actor','other')],
+            'tanglefuzz':[('RM_Fuzzrunner','saved_anchor',None),('RM_Tikkit','binding_after','root1'),('RM_Vissler','return_after_removal',True),('absent','reload_anchor','root1')]}
+        cases=0
+        for kind,mutations in faults.items():
+            for name,key,value in mutations:
+                bad=fixture(kind);next(a for a in bad if a['name']==name)[key]=value
+                self.assertTrue(C.offences(kind,bad),(kind,name,key));cases+=1
+        print(f'wrong-world worst=0 missed; limit=0; cases={cases}')
+
+    def test_nested_behavior(self):
+        changes={
+            'sworn':lambda a:a['chain'][1].update(completed=False),
+            'tree_shed':lambda a:a['rows'][2].update(reload_tree='replacement'),
+            'tree_scratch':lambda a:a['ground'][0].update(def_name='WrongWool'),
+            'tree_healing':lambda a:a['conditions'][0].update(final=.03,removed=False),
+            'tree_traces':lambda a:a.update(reload_history=[]),
+            'tanglefuzz':lambda a:a['rows'][2].update(at_anchor=False)}
+        for kind,change in changes.items():
+            arms=fixture(kind);change(arms[0]);self.assertTrue(C.offences(kind,arms),kind)
+        arms=fixture('tree_healing');arms[0]['conditions'].pop();self.assertTrue(C.offences('tree_healing',arms))
+        print('nested behavior worst=0 missed; limit=0; cases=7')
+
+    def test_malformed(self):
+        cases=0
+        for kind in C.ARMS:
+            for value in (None,{},[],[None],['bad']):self.assertTrue(C.offences(kind,value));cases+=1
+            for value in (True,float('nan'),float('inf'),-1):
+                arms=fixture(kind);arms[0]['tick_to']=value
+                self.assertTrue(C.offences(kind,arms));cases+=1
+            arms=fixture(kind);arms[-1]=arms[0];self.assertTrue(C.offences(kind,arms));cases+=1
+        print(f'malformed worst=0 missed; limit=0; cases={cases}')
+
+    def test_entries_and_cli(self):
+        import validation_six as V
+        self.assertEqual({n for n,_ in V.suite.chains},{'scene_'+k for k in C.ARMS})
+        for kind in C.ARMS:
+            p=subprocess.run([sys.executable,V.__file__,'scene_'+kind],capture_output=True,text=True,env={})
+            self.assertEqual(p.returncode,1,p.stderr);self.assertEqual(json.loads(p.stdout)['outcome'],'UNMEASURED')
+        print('entry commands worst=0 false passes; limit=0; cases=6')
+
+    def test_packets_and_seals(self):
+        for kind in C.ARMS:
+            packet=dict(scene='sc_'+kind,build='b',mod_list_hash='m',look_id='look',scene_fp='fp')
+            record=dict(look_id='look',kind='live_game',scene='sc_'+kind,scene_fp='fp',scope=C.BARS[kind],passed=C.BARS[kind])
+            records=[record]
+            judge=types.SimpleNamespace(valid_seal=lambda r:r.get('seal_ok',True),picture_look_valid=lambda r,b,m:b=='b' and m=='m',read_sealed_verdicts=lambda *a:records)
+            with patch.dict(sys.modules,judge_beside=judge):
+                self.assertTrue(C.sealed_look(kind,packet))
+                for key,value in dict(look_id='bad',kind='offline',scene='other',scene_fp='other',scope=[],passed=[],void=True,seal_ok=False).items():
+                    records[:]=[dict(record,**{key:value})];self.assertFalse(C.sealed_look(kind,packet),(kind,key))
+                records[:]=[record]
+                self.assertFalse(C.sealed_look(kind,dict(packet,build='other')))
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);raw=root/'raw.json';p=root/'packet.json'
+                raw.write_text(json.dumps(fixture(kind)));packet.update(observations=raw.name,sha256=hashlib.sha256(raw.read_bytes()).hexdigest());p.write_text(json.dumps(packet))
+                with patch.object(C,'sealed_look',return_value=True):self.assertEqual(C.evaluate(kind,p)['outcome'],'PASS')
+                with patch.object(C,'sealed_look',return_value=False):self.assertEqual(C.evaluate(kind,p)['outcome'],'UNMEASURED')
+                raw.write_text('[]')
+                with patch.object(C,'sealed_look',return_value=True):self.assertEqual(C.evaluate(kind,p)['outcome'],'UNMEASURED')
+        print('packet identity worst=0 false passes; limit=0; cases=78')
+
+
+def main():
+    result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Instruments))
+    return 0 if result.wasSuccessful() else 1
+
+if __name__=='__main__':sys.exit(main())

@@ -901,7 +901,7 @@
         "sworn"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_sworn",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_sworn",
       "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -924,10 +924,11 @@
       "exercises": [
         "sworn"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_shedding",
@@ -1112,10 +1113,10 @@
       "entry_point_item": "SCRUB_PROVE_VINE_FORMS_AND_CRAFT",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
-        "Actual fiber harvest, felt supply, tailoring bench, 40 fiber/15 felt recipe, two identified blankets and reachable stand; current-schema 120-day default, normal range 120–600 and per-claim frozen duration/due fields. No legacy settings/claim import fixture."
+        "Actual fiber harvest, felt supply, tailoring bench, 40 fiber/15 felt recipe, two identified blankets and reachable stand; current-schema 120-day default, normal range 120\u2013600 and per-claim frozen duration/due fields. No legacy settings/claim import fixture."
       ],
       "action": "Harvest/craft, order use, interrupt before consume/retry, reload mid-claim, change tuning, disable while due then enable.",
-      "expect": "The observer sees one finished job consume one blanket for one saved countdown. Fresh default 120 engine days is two 60-day years; ordinary range 120–600 days. Per-claim duration is frozen. Off refuses new jobs/holds due claims; re-enable pays once. Compression proves boundaries without a years-long live run.",
+      "expect": "The observer sees one finished job consume one blanket for one saved countdown. Fresh default 120 engine days is two 60-day years; ordinary range 120\u2013600 days. Per-claim duration is frozen. Off refuses new jobs/holds due claims; re-enable pays once. Compression proves boundaries without a years-long live run.",
       "control": {
         "case": "Insufficient materials, interruption before consumption, duplicate order, feature off for new job, current-schema tuning change before/after claim creation, endpoints 120 and 600, just-before/at due boundary, held due claim and corrupt/overflow duration fields.",
         "expect": "No fabricated or double-consumed blanket or duplicate claim. Current-schema active claims keep their saved duration/due after tuning changes and reload; only later claims use new tuning. Off refuses new jobs and holds due payouts; re-enable pays once. Invalid fields are diagnosed without an import/conversion path.",
@@ -1223,7 +1224,7 @@
         "tree_shed"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_shed",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_tree_shed",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1246,10 +1247,11 @@
       "exercises": [
         "sweetline_shed"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_tree_scratch",
@@ -1258,7 +1260,7 @@
         "tree_scratch"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_scratch",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_tree_scratch",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1282,10 +1284,11 @@
       "exercises": [
         "sweetline_scratching"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_tree_healing",
@@ -1294,7 +1297,7 @@
         "tree_healing"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_healing",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_tree_healing",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1319,10 +1322,11 @@
       "exercises": [
         "sweetline_scratching_healing"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_tree_bank",
@@ -1400,7 +1404,7 @@
         "tree_traces"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tree_traces",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_tree_traces",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1421,10 +1425,11 @@
       "exercises": [
         "sweetline_visits"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": true,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_native_cast",
@@ -1825,7 +1830,7 @@
         "tanglefuzz"
       ],
       "staged_by": "script",
-      "entry_point": "src/RimMandrake/LeaningScrub/validation.py::scene_tanglefuzz",
+      "entry_point": "src/RimMandrake/LeaningScrub/validation_six.py::scene_tanglefuzz",
       "entry_point_item": "SCRUB_PROVE_ECOLOGY_AND_TREE_PRODUCTS",
       "start": [
         "Assert assembly/source identity and actual running package list; minimal supported composed RM base with all DLC unless an explicit integration arm requires otherwise. No current result is implied.",
@@ -1850,10 +1855,11 @@
       "exercises": [
         "tanglefuzz_den_ecology"
       ],
-      "status": "planned_missing_complete_entry",
+      "status": "built_captured_observation_reader",
       "time_budget": "At most 6000 observed ticks per declared predicate/job phase, with finite phase count previewed before run, after asserted precondition; compress declared long timers and test original production boundaries offline. No long populated-colony clock warp. Missing preconditions are UNMEASURED.",
       "owner_present": false,
-      "entry_point_status": "Complete acceptance entry is missing. Existing chain/hook support is partial. Implement filed contract before scheduling acceptance."
+      "entry_point_status": "Built read-only reader; requires original temporal observations and matching sealed live-game PASS. Synthetic tests establish instrument behavior only.",
+      "live_kind": "B"
     },
     {
       "id": "sc_cruststar",
@@ -3053,6 +3059,6 @@
     "run": "rm-role-designercodex-1794840775",
     "authority": "OWNER:1794835478275153823",
     "unchecked": [],
-    "note": "g1–g11 corrected as advisory design work; g12 neutral criteria repair remains external. Planned, never executed."
+    "note": "g1\u2013g11 corrected as advisory design work; g12 neutral criteria repair remains external. Planned, never executed."
   }
 }

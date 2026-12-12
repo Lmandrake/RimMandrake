@@ -68,7 +68,28 @@ ECOLOGY_READS += sorted(p for p in subprocess.check_output(
         'RM_SweetlineTree', 'RM_SweetlineTrunk', 'RM_SweetlineCanopy')], cwd=ROOT,
     text=True).split('\0') if p.endswith('.png'))
 
+SIX_CHECKS_READS = [LS + '/' + name for name in (
+    'check_six.py', 'validation_six.py',
+    'Source/RM_VenomvineForms.cs', 'Source/RM_SweetlineStation.cs',
+    'Source/RM_SweetlineScratching.cs', 'Source/Kernel/RM_CoatKernel.cs',
+    'Source/RM_LeaningScrubMod.cs',
+    'Defs/ThingDefs_Plants/RM_SweetlineTree.xml',
+    'Defs/ThingDefs_Plants/RM_LeaningScrubFuzzFlora.xml',
+    'Defs/ThingDefs_Plants/RM_VenomvineSixForms.xml',
+    'Defs/ThingDefs_Items/RM_VenomvineFormSupport.xml',
+    'Defs/ThingDefs_Items/RM_SweetlineTree_Items.xml',
+    'Defs/JobDefs/RM_SweetlineScratching.xml',
+    'Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml')] + [
+    'src/RimMandrake/EnvironmentalHazards/Source/MapComponent_ContactVenom.cs',
+    'design/concepts/LeaningScrub/plan.md',
+    'design/concepts/LeaningScrub/scenes.json',
+    'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+    'design/concepts/LeaningScrub/version/evidence/six_checks/live.md',
+    'src/RimMandrake/rimflow/judge_beside.py']
+
 SCENE_READS = {
+    **{sid: SIX_CHECKS_READS for sid in (
+        "sc_sworn", "sc_tree_shed", "sc_tree_scratch", "sc_tree_healing", "sc_tree_traces", "sc_tanglefuzz")},
     **{sid: ECOLOGY_READS for sid in (
         'sc_strangler', 'sc_tree_landmark', 'sc_tree_bank', 'sc_surrik')},
     **{sid: STALL_FORMS_READS for sid in (
@@ -91,6 +112,7 @@ SCENE_READS = {
 
 # ---- built offline tests (all exist today; each is run below) ----
 OFFLINE = [
+    ("T_SIX_CHECKS", LS + "/selftest_six_checks.py", "Sworn, Sweetline shed/scratch/healing/traces and Tanglefuzz observation instruments"),
     ("T_ECOLOGY_CHECKS", LS + "/selftest_ecology_checks.py", "strangler, landmark, felt bank and surrik observation instruments"),
     ("T_STALL_FORMS_CHECKS", LS + "/selftest_stall_forms_checks.py", "assigned Stall, Sleeper and Smother observation instruments"),
     ('T_EDGE_CHECKS', LS + '/selftest_edge_checks.py', 'shedding, shokka and shirrel captured-observation instruments'),
@@ -113,6 +135,8 @@ OFFLINE = [
 for tid, f, obs in OFFLINE:
     T[tid] = dict(id=tid, kind="offline", stage="4-5", file=f, entry=None, observes=obs, reads=[f],
                   command="python3 " + f, new=False, item=None, defs=[], symbols=[], mods=[])
+    if tid == 'T_SIX_CHECKS':
+        T[tid]['reads'] += SIX_CHECKS_READS
     if tid == 'T_ECOLOGY_CHECKS':
         T[tid]['reads'] += ECOLOGY_READS
     if tid == 'T_SELFTEST':
@@ -195,7 +219,7 @@ for sid, sc in SCENES.items():
     exp = sc.get("expect", "")
     T[sid] = dict(id=sid, kind=kind, stage="4-5" if kind == "offline" else "6", scene_kind=sc.get("kind"),
                   file=f, entry=entry, observes=("; ".join(exp) if isinstance(exp, list) else str(exp))[:400],
-                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py") else "bridge: %s %s" % (f, entry),
+                  reads=[f] + SCENE_READS.get(sid, []), command=("python3 %s %s" % (f, entry)) if kind == "offline" or f in (LS + "/validation_edges.py", LS + "/validation_ecology.py", LS + "/validation_six.py") else "bridge: %s %s" % (f, entry),
                   why_game=why, cheaper_why=why, live_kind=sc.get("live_kind"),
                   why_game_from_leaf=leaf, why_full_list="", entry_exists=entry_exists(f, entry),
                   item=sc.get("entry_point_item") or None, scene_status=sc.get("status"), hold=sc.get("hold"),
