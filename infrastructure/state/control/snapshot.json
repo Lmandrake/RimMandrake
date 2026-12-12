@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797086269.1448538,
+ "last_act_at": 1797092509.2345192,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_000919",
@@ -90,10 +90,10 @@
    "store": true
   }
  },
- "rev": 966,
+ "rev": 967,
  "schema": 1,
- "sent_at": 1797086398.1130002,
- "sent_at_utc": "2026-12-12T14:39:58Z",
+ "sent_at": 1797092699.587219,
+ "sent_at_utc": "2026-12-12T16:24:59Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -838,6 +838,16 @@
  },
  "source_host": "Archmagi",
  "switches": [
+  {
+   "act": "ct_000967",
+   "at_pacific": "2026-12-12 08:21:49 AM PST",
+   "date": "2026-12-12",
+   "layer": "control",
+   "said": null,
+   "scope": "game:a",
+   "until": null,
+   "why": "the user's walk: Ignition 0.2.0 second look, save IGNITION_0.2.0_WALK_REBUILT_20261212_071901; he is at the keyboard"
+  },
   {
    "act": "ct_000919",
    "at_pacific": "2026-12-10 11:35:59 AM PST",
