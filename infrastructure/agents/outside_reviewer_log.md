@@ -11531,3 +11531,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `design/specs/2026-12-12-range-check-acceptance/boundary.md` and `src/RimMandrake/Utils/selftest_scene_range.py`. Verified all 23 concrete cited paths exist and that `test_gate_requires_current_saved_rehearsals` accurately cross-references `design/specs/2026-12-12-range-check-acceptance/boundary.md` for check-scoped PASS early rows while keeping global rehearsals INCOMPLETE and default/production gates unchanged. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 12 of 12 promises, `selftest_scene_range.py` passed (`Ran 57 tests in 0.160s OK`, `PASS quiet range boundary and adapter checks`), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `d1e95e56f2c` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry, with the `selftest_tweak.py` clean record)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-fresh-reader-sealed-isolation (1 file)   Sat Dec 12 12:13:33 PST 2026
+- files: src/RimMandrake/rimflow/selftest_fresh_reader.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_fresh_reader.py` whole beside `design/specs/2026-11-26-fresh-reader-ticket/boundary.md`. Verified `t_existing_reader_checks_still_work` patches `current_completed` for both `False` and `True` without reading the checkout's sealed-read store. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_fresh_reader.py` printed `ALL PASS (4)`. `boundary_check.py` covered 4 of 4 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `79a488c9777` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
