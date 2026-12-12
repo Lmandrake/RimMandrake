@@ -60,7 +60,11 @@
       "verdict": "fixed",
       "sha": "2e5e2848e33244ba878ca22c7ec5d85ba1570eb3",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_shares_ledger_reads",
-      "evidence": "Measured red: alarm/ticket replays=2, ancestry checks=2; three held reds replays=3; three pre-ejection stale checks replays=3. Green: each becomes 1, while incident+ticket effects, all three rescue starts and all three new-red alarms remain. Snapshots are local to each unchanged observation; ticket-writing paths keep fresh reads."
+      "evidence": "Measured red: alarm/ticket replays=2, ancestry checks=2; three held reds replays=3; three pre-ejection stale checks replays=3. Green: each becomes 1, while incident+ticket effects, all three rescue starts and all three new-red alarms remain. Snapshots are local to each unchanged observation; ticket-writing paths keep fresh reads.",
+      "memory_follow_up": {
+        "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_shares_ledger_reads",
+        "evidence": "A weak reference test went red when the shared reader retained an unrelated ledger object through incident.signal. Green: the unrelated object is released before external effects; snapshots retain only requested state/SHA pairs, while all replay counts and ticket, alarm and rescue effects remain green. Actual production peak memory was not measured."
+      }
     },
     "duplicate-revert-offer-in-suspects": {
       "verdict": "fixed",
@@ -73,6 +77,12 @@
       "sha": "a07875a7df29bc9583f8884646d72c30b14d46fc",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_alone_uses_record_order",
       "evidence": "Red: pass and fallback chose check_a.py in configuration order when neither check fit. Green: pass chooses the edited check_b.py, fallback chooses the higher-score check_b.py, both retain the pending check_a.py and hold the pointer until remaining work is verified."
+    },
+    "file-fix-ignores-cli-exit-code": {
+      "verdict": "fixed",
+      "sha": "d30b385807ae487dbbd1c9261a286bbbcbf00d9e",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_retries_failed_ticket_commands",
+      "evidence": "Red: spawn, reopen and note failures all returned success; failed reopen was hidden by a later successful note. Green: each failed command raises TicketNotFiled; failed reopen performs no later note; successful new, open and closed ticket paths keep their exact required CLI effects."
     }
   },
   "validation": {
@@ -88,5 +98,10 @@
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_carries_green_checks_while_red_holds_pointer",
       "evidence": "Publisher observed a flaky failure on the ticket-command unit: a slow recorded green check was legitimately sent to nightly while the carry fixture expected it to run. Deterministic reproduction seeded 30-second historical green medians for check_b.py and check_c.py: both carry assertions went red. The carry fixture now explicitly disables admission filtering for this independent proof; the same slow medians stay green and the separate admission on/off test remains green."
     }
+  },
+  "counts": {
+    "fixed": 11,
+    "not_worth_it": 1,
+    "not_reproduced": 0
   }
 }

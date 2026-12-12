@@ -147,7 +147,7 @@ def alarm(top, test, why, revert, say=print, tip=None):
     if os.environ.get("RM_UNDER_SELFTEST") or not P.holds_the_door(top) or P.kept_root(top) is None:
         return None
     item = fix_item(test)
-    records = _snapshot_records()
+    records = _snapshot_records([item])
     csha, rwhy = _predates_close(top, item, tip, record=records)
     if rwhy:
         say("tip_check: %s; proceeding with alarm" % rwhy)
@@ -172,25 +172,29 @@ def alarm(top, test, why, revert, say=print, tip=None):
 REOPEN_STATES = ("done", "built", "validated")     # a closed fix: a red on it again reopens it (overmeasure's rule)
 
 
-def _snapshot_records():
-    """A lazy ledger reader for one observation, with no intervening ledger writes; never cached across passes."""
-    items = None
+def _snapshot_records(wanted):
+    """One lazy ledger observation, retaining only requested (state, fix_sha) pairs across external effects."""
+    wanted = set(wanted)
+    records = None
 
     def record(iid):
-        nonlocal items
+        nonlocal records
         sys.path.insert(0, os.path.join(HERE, "..", "rimflow"))
         import model
-        if items is None:
+        if records is None:
             items = model.replay(model.read()).items
-        it = items.get(iid)
-        return (getattr(it, "state", None), model.current_sha(it)) if it else (None, None)
+            records = {}
+            for key in wanted:
+                it = items.get(key)
+                records[key] = (getattr(it, "state", None), model.current_sha(it)) if it else (None, None)
+        return records.get(iid, (None, None))
 
     return record
 
 
 def item_record(iid):
     """-> (state, fix_sha) of an item in a fresh ledger observation, or (None, None) when not filed."""
-    return _snapshot_records()(iid)
+    return _snapshot_records([iid])(iid)
 
 
 def item_state(iid):
@@ -397,7 +401,7 @@ def _rescue_held(top, root, state, newest, say, rescue_fn, tip=None):
     alarmed, on_main = state.get("alarmed") or {}, state.get("reds_on_main") or {}
     check_stale = bool(tip and not os.environ.get("RM_UNDER_SELFTEST")
                        and P.holds_the_door(top) and P.kept_root(top) is not None)
-    records = _snapshot_records()
+    records = _snapshot_records(fix_item(t) for t in held)
     for t in list(held):
         if (pointer == newest or t not in alarmed or t in on_main
                 or (tip and ((state.get("ejected") or {}).get(t) or {}).get("tip") == tip)):
@@ -695,7 +699,7 @@ def _settle_new_reds(top, root, state, reading, pending, rows, pointer, tip, say
             continue
         new.append(t)
     stale = set()
-    records = _snapshot_records()
+    records = _snapshot_records(fix_item(t) for t in new)
     if (tip and not os.environ.get("RM_UNDER_SELFTEST")
             and P.holds_the_door(top) and P.kept_root(top) is not None):
         for t in new:

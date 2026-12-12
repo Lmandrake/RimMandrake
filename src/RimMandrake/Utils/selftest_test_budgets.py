@@ -15,6 +15,7 @@ import sys
 import tempfile
 import time
 import types
+import weakref
 from unittest import mock
 
 TMP = tempfile.mkdtemp(prefix="selftest_test_budgets_")
@@ -1868,6 +1869,23 @@ def t_tip_check_shares_ledger_reads():
         print("MEASURE three pre-ejection stale checks ledger replays=%d alarms=%d" % (replays.call_count, len(alarms)))
         ok(replays.call_count == 1 and len(new) == len(alarms) == 3,
            "pre-ejection stale checks share one ledger read and preserve all new-red alarms")
+        # Reading once must not keep unrelated ledger items alive through incident and CLI effects.
+        class Surplus:
+            pass
+
+        refs, retained = [], []
+
+        def snapshot(_events):
+            unused = Surplus()
+            refs.append(weakref.ref(unused))
+            return types.SimpleNamespace(items={TC.fix_item(names[0]): types.SimpleNamespace(
+                state="done", closed_sha="closed", built_sha=None), "UNRELATED": unused})
+
+        with mock.patch.object(M, "replay", side_effect=snapshot), \
+                mock.patch.object(INC, "signal", side_effect=lambda *a: retained.append(refs[-1]() is not None)):
+            TC.alarm(top, names[0], "red", None, tip="tip")
+        print("MEASURE unrelated ledger item retained during incident signal: %s" % retained)
+        ok(retained == [False], "one-item alarm releases unrequested ledger objects before external effects")
 
 
 def t_tip_check_fallback_single_check_keeps_deadline():
