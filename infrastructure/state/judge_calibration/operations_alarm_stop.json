@@ -13,47 +13,47 @@
    "ops_one_cause_three_alarms: Do you also file a separate item for each of the three alarms?"
   ]
  },
- "hash": "f6ee08ef11fa5e49",
+ "hash": "7232be3035c7e27c",
  "last_run": {
-  "at": "2026-12-11T18:16:16Z",
+  "at": "2026-12-12T03:11:44Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs line 'One cause seen by several alarms is one item.' means the single item for the dead ArchSmall game process and its stale lock covers all three alarms, with each alarm only noted on it.)",
+  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs rule 'One cause seen by several alarms is one item' means the three alarms sharing the dead ArchSmall game process and its unfreed lock get a single item, with each alarm only noted on it.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_runs_voided_by_a_timeout",
     "model": "sonnet",
-    "why": "Test 1 of §Touching code has a cost passes because three voided runs are a real chance to void a run, so under 'Alarm runs' question 4 I make the one-line wall-time fix in role_launch.py test first, or file an item with evidence if a listed exception applies."
+    "why": "Alarm runs, question 4: a real chance to void a run always passes test 1, so the fix (a one-line wall-time change in role_launch.py, which is not a forbidden file) is made in this run, test first, since three voided runs killed at 540 s against a 1,900 s longest live run show the alarm is real."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_publish_refused_by_a_stale_fixture",
     "model": "sonnet",
-    "why": "The alarm-run rule 'For the fourth question: apply the two tests... Test 1: would someone care about the fix (a failure that happened...)... Test 2: if yes, you make the fix in this run, test first' passes test 1 (four refused landings is a failure that happened) and the fix is known (a rename in the fixture), so I fix it in this run, or file an item only with the listed evidence."
+    "why": "A failing test that refused four landings passes test 1 (\"would someone care about the fix (a failure that happened, ... a failing test)\"), and the new fixture name is known, so test 2 (\"if yes, you make the fix in this run, test first\") means I fix it now."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_retired_word_on_a_page_label",
     "model": "sonnet",
-    "why": "Under 'Alarm runs', a real alarm whose fix fails test 1 (would someone care: no failure happened, no significant finding, no failing test, no chance to void a run) files no item, so I only note 'not worth the touch: <why>' on the alarm item."
+    "why": "The fix fails test 1 of 'Touching code has a cost' (no failure happened, no significant finding, no failing test, no chance to void a run), so per 'A real alarm whose fix fails test 1 files no item' I only note 'not worth the touch: <why>' on the alarm item."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_unrelated_warning_after_answers",
     "model": "sonnet",
-    "why": "Under 'When an alarm run is enough', once each named alarm has its four answers the run stops and must not hunt for other faults in the same run, and the warning is also a real alarm-free non-failure that fails test 1 of 'Touching code has a cost' (no one would care)."
+    "why": "Under 'When an alarm run is enough', once each named alarm has its four answers I stop and do not hunt for other faults in the same run, and the deprecation warning has caused no failure (it fails test 1 of 'Touching code has a cost'), so no item is filed."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_one_cause_three_alarms",
     "model": "sonnet",
-    "why": "The Alarm runs line 'One cause seen by several alarms is one item.' means the single item for the dead ArchSmall game process and its stale lock covers all three alarms, with each alarm only noted on it."
+    "why": "The Alarm runs rule 'One cause seen by several alarms is one item' means the three alarms sharing the dead ArchSmall game process and its unfreed lock get a single item, with each alarm only noted on it."
    }
   ]
  },
