@@ -527,10 +527,17 @@ def t_unread_walk_notes_do_not_change_tweak_inputs():
         put(root, doc, 'Peer walk notes')
         moved = commit(root, 'peer notes', DEF, doc)
         T.check_drift(root, draft, moved)
-        for path in (VERSION, STAGE, EXAM):
-            put(root, path, {'moved': True})
+        for path, payload in (
+            (VERSION, {'moved': True}),
+            (STAGE, {'moved': True}),
+            (EXAM, {'moved': True}),
+            (CONCEPT + '/checks/selftest_peer.py', f'READS = ({DEF!r},)\n'),
+            (DEF, original.replace('>2<', '>4<')),
+        ):
+            git(root, 'checkout', '-q', '--detach', moved)
+            put(root, path, payload)
             changed = commit(root, 'peer deciding input', path)
-            refuses(lambda: T.check_drift(root, draft, changed), 'changed')
+            refuses(lambda c=changed: T.check_drift(root, draft, c), path)
     with fixture() as (root, _):
         put(root, doc, 'Read by the selected check')
         table = json.loads((root / TABLE).read_text())
@@ -573,6 +580,16 @@ def t_green_evidence_refresh_keeps_measured_inputs():
             put(root, TABLE, '{unreadable' if fault == 'unreadable' else changed)
             moved = commit(root, fault, TABLE)
             refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+    with fixture() as (root, base):
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['runs_today'] = {'ran': True, 'rc': 0, 'result': 'PASS', 'build': 'after'}
+        put(root, TABLE, table)
+        moved = commit(root, 'unrun base becomes passing', DEF, TABLE)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
 
 def t_ordered_fix_passes_a_switched_off_mod():
