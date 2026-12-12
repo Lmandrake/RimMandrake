@@ -1694,8 +1694,26 @@ def t_codex_idle_names_reserved_and_ordered_work():
     check.assertIn("no ready Codex ticket", R.codex_idle(snapshot(offers=[dict(item="CLAUDE", provider_order="claude")]), []))
 
 
+def t_check_loads_probes_only_missing_remote_readings():
+    import test_process as TP
+    s = snapshot()
+    for h in s["machines"].values():
+        h.update(load=1, load_line=10)
+    with patch.object(R, "collect", return_value=s), patch.object(TP, "under_test", return_value=False), \
+            patch.object(R, "_probe_remote_reachable", return_value=R.PR.value(True)) as probe:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            check.assertEqual(R.main(["check-loads"]), 0)
+            probe.assert_not_called()
+            s["machines"][R.STEVE]["load"] = None
+            check.assertEqual(R.main(["check-loads"]), 1)
+            probe.assert_called_once_with(R.STEVE)
+            probe.return_value = R.PR.could_not_look("fixture offline")
+            check.assertEqual(R.main(["check-loads"]), 0)
+
+
 def main():
     tests = (
+        t_check_loads_probes_only_missing_remote_readings,
         t_codex_idle_names_reserved_and_ordered_work,
         t_antigravity_fallback_reads_once_and_keeps_failure_cause,
         t_collection_shares_one_codex_lane_reading,

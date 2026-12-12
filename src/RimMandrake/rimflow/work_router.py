@@ -2803,7 +2803,9 @@ def main(argv=None):
     snapshot = collect(scope=args.command if args.command in ("plan", "agreement", "check-loads") else "page")
     if args.command == "check-loads":
         from test_process import under_test
-        reach = None if under_test() else {ARCH: True, STEVE: _probe_remote_reachable(STEVE).ok}
+        remote = snapshot.get("machines", {}).get(STEVE) or {}
+        measured = number(remote.get("load")) and number(remote.get("load_line"))
+        reach = None if under_test() else {ARCH: True, STEVE: measured or _probe_remote_reachable(STEVE).ok}
         failures = machine_load_check(snapshot, reachable=reach)
         if failures:
             for line in failures:
