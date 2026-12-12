@@ -158,11 +158,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 16.09,
+    "seconds": 42.34,
     "last": "ALL PASS",
-    "at": "2026-12-12T08:31:57Z",
+    "at": "2026-12-12T09:42:02Z",
     "result": "PASS",
-    "build": "5837a0e7c95e8069bd84",
+    "build": "d701fda7f29822f23793",
     "command": "python3 src/RimMandrake/Utils/selftest_tree_crowns.py",
     "margins": []
    }
@@ -374,11 +374,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 9.34,
+    "seconds": 33.8,
     "last": "72/72 passed",
-    "at": "2026-12-12T08:32:47Z",
+    "at": "2026-12-12T09:42:35Z",
     "result": "PASS",
-    "build": "612158a22886cb932734",
+    "build": "b6750dcb3a68d470cedb",
     "command": "python3 src/RimMandrake/Utils/selftest_sun_heat.py --require \"C_light_share\"",
     "margins": []
    }
