@@ -220,6 +220,13 @@ def main():
     else:
         print("skip  Assembly-CSharp.dll not readable (UNMEASURED)")
 
+    # 7. The live prover's own cases (prove_jelly_policy_live.py): each broken clause reads FAIL or UNMEASURED, the sound
+    #    cases PASS on the game's own 1.7 log lines, and its --load path names only tools of the live bridge census.
+    #    Until 2026-12-11 no registered test ran them, and the prover could not measure on any game.
+    sys.path.insert(0, HERE)
+    import prove_jelly_policy_live as prover
+    check("live prover selftest (prove_jelly_policy_live.py --selftest)", prover.selftest() == 0)
+
     print("\n%s" % ("ALL OK" if not FAILS else "FAILED (%d): %s" % (len(FAILS), FAILS)))
     return 1 if FAILS else 0
 
