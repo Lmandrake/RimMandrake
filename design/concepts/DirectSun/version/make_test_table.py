@@ -136,7 +136,10 @@ for cid, case in CASE.items():
 # C_tick_cost and sc_same_numbers_every_biome. No bar needs either: C_tick_cost decides no bar (it only supported
 # three), and sc_air_heat_not_cooled, T_DIRECT_SUN, C_no_biome_input and C_no_condition_lengthens decide
 # one_rule_every_map without sc_same_numbers_every_biome. Each read PASS in visit 1, but its repair was not shown red.
-REMOVED = {"C_tick_cost", "sc_same_numbers_every_biome"}
+# Also removed after the steward classed visit 1's rows: sc_forest_floor (a SITE line; sc_crown_disc_and_felling and
+# T_TREE_CROWNS decide inv_tree_crowns and crowns_shade_ground) and sc_mountain_mined_and_unroofed (a HARNESS line;
+# sc_mountain_bulk_and_height and C_mountain_fake_map decide inv_mountain_shade and mountain_long_shadow).
+REMOVED = {"C_tick_cost", "sc_same_numbers_every_biome", "sc_forest_floor", "sc_mountain_mined_and_unroofed"}
 
 
 def why_game(sc):
@@ -183,10 +186,10 @@ BARS = [
     ("inv_cover", ["sc_cover_at_two_heights"], ["T_SUN_HEAT"]),
     ("inv_wall_lee", ["sc_lee_of_solids", "C_cast_length"], ["T_SUN_HEAT"]),
     ("inv_standing_lee_casters", ["sc_lee_of_solids"], []),
-    ("inv_tree_crowns", ["sc_crown_disc_and_felling", "sc_forest_floor", "T_TREE_CROWNS"], []),
+    ("inv_tree_crowns", ["sc_crown_disc_and_felling", "T_TREE_CROWNS"], []),
     ("inv_shade_readable", ["sc_readouts_name_cause"], ["LOOK_STAGE8"]),
     ("inv_drawn_crown_shadow", ["sc_mountain_band_drawn", "sc_greatbole_review"], ["T_TREE_CROWNS"]),
-    ("inv_mountain_shade", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed", "C_mountain_fake_map"],
+    ("inv_mountain_shade", ["sc_mountain_bulk_and_height", "C_mountain_fake_map"],
      ["C_band_rebuild_equal"]),
     ("inv_air_heat", ["sc_air_heat_not_cooled", "T_DIRECT_SUN"], []),
     ("inv_moving_shade", ["sc_creature_lee_moves"], ["T_SUN_HEAT"]),
@@ -205,8 +208,8 @@ BARS = [
     ("sun_stands_still", ["sc_sun_stands_still", "T_PLANET_FIXED_SUN"], []),
     ("cover_takes_sun", ["sc_cover_at_two_heights"], ["T_SUN_HEAT", "T_SHADE_LESSONS"]),
     ("solid_things_cast_lee", ["sc_lee_of_solids", "sc_creature_lee_moves", "C_cast_length"], []),
-    ("crowns_shade_ground", ["sc_crown_disc_and_felling", "sc_forest_floor", "T_TREE_CROWNS"], []),
-    ("mountain_long_shadow", ["sc_mountain_bulk_and_height", "sc_mountain_mined_and_unroofed",
+    ("crowns_shade_ground", ["sc_crown_disc_and_felling", "T_TREE_CROWNS"], []),
+    ("mountain_long_shadow", ["sc_mountain_bulk_and_height",
                               "sc_band_takes_heat_and_light", "C_mountain_fake_map", "C_band_rebuild_equal"],
      []),
     ("mountain_band_drawn", ["sc_mountain_band_drawn", "sc_band_takes_heat_and_light"], ["LOOK_STAGE8"]),

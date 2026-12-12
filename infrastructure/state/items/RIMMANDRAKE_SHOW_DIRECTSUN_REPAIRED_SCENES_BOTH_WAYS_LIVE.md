@@ -4,7 +4,7 @@ DirectSun 0.1.0, Stage 6 work, game-only (needs game-up). Caused by RIMMANDRAKE_
 
 ## What is owed
 
-In-game visit 1 ended with eleven lines not counted. The steward run classed each line as a wrong check
+In-game visit 1 ended with eleven lines not counted; two of them (sc_forest_floor, sc_mountain_mined_and_unroofed) then left the test table as needless (polish.md `record:` lines), so nine are owned here. The steward run classed each line as a wrong check
 (HARNESS) or a wrong scene (SITE) and repaired it offline. No game was free to the steward, so no repair
 was shown both ways live. A repaired check counts only after it reads FAIL on a planted fault and PASS on
 the real build in the same sitting. This item owns those lines until the next in-game visit shows them.
@@ -33,11 +33,9 @@ each plant with the visit's planter (`design/concepts/DirectSun/version/in_game/
 | sc_colonist_shade_path | HARNESS | the drafted colonist is drafted and held before its walk | sunPathingEnabled off (the undrafted colonist walks straight) |
 | sc_settings_each_off | HARNESS | the camp colonist is held, so the heat part stays | mountainShadeEnabled off for the whole scene (its own part reads absent with the row on) |
 | sc_readouts_name_cause | HARNESS + MOD | the moving-shade cell is read from the harrok's place after the advance; the mod fix above | the parent DLL of b85e76511b deployed (the mast reads 'shade tent') |
-| sc_forest_floor | SITE | the stand is RM_Greentide; casters are read by drawn size | treeCanopyShadeEnabled off |
 | sc_panels_in_shade | SITE | panels on squares read open first; the part panel has a wall row up-sun | shadeTakesLightEnabled off |
 | sc_crops_in_shade | SITE | the map is put at local day; the high tile's lee is a long-shade mast | shadeTakesLightEnabled off |
 | sc_whole_mountain_camp | SITE | the map is put at local day; the camp cells are cleared of rock | mountainShadeEnabled off |
-| sc_mountain_mined_and_unroofed | HARNESS | the repaired scene read PASS 4 of 4 in visit 1 | the row off reads UNMEASURED: find a state known bad (a mined cell left roofed) or keep it not counted with the reason |
 | sc_band_takes_heat_and_light | HARNESS | the repaired scene read PASS 3 of 3 in visit 1 | the row off reads UNMEASURED: as above |
 
 `sc_mountain_band_drawn` was spoiled (COULD NOT LOOK) and reruns as usual.
