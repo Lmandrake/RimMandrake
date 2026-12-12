@@ -22,7 +22,7 @@ Counted PASS (8): sun_by_height, cover_at_two_heights, mountain_bulk_and_height,
 PASS but not counted (repair not shown red; their planted switch reads UNMEASURED by design): mountain_mined_and_unroofed, band_takes_heat_and_light, C_tick_cost, same_numbers_every_biome (L1a tightened by the fresh reader, a7ce7f4131).
 
 Open, UNRESOLVED (not traced to a cause): lee_of_solids (the awning's up-sun cell reads shade), panels_in_shade (band == part output), sand_glare (lee exposure 1.00 on sand and paving), readouts_name_cause (mast reads 'shade tent', moving reads ''), forest_floor (18 % crown shade), colonist_shade_path (the drafted colonist leaves the line 25 %), settings_each_off (the mountain row's part is not read on the camp's built massif).
-Open, SITE (dark map at local night; see strange row 4): crops_in_shade, whole_mountain_camp. COULD NOT LOOK: mountain_band_drawn (camera state unreadable).
+Open, SITE (dark map at local night; strange row 4, explained): crops_in_shade, whole_mountain_camp. COULD NOT LOOK: mountain_band_drawn (camera state unreadable).
 
 Harness repairs (all published, selftest red on the parent where a selftest case exists): map drop and reuse, tile columns, felt and hediff reads, held colonists, whole-map rock clear, built massifs, cool-air and Cold Snap controls, advance keeps the current map, test settlements named, growth-rate parse, glow through jawa/glow_at, daylight tile choice, tuple-keyed result write, crowns wait 95 ticks and --fresh-map, angle find_site. Fresh read of the scene files: 7840b60903, repaired by the reader in a7ce7f4131. build_match homed-mod fix: 76701c1f77.
 
@@ -30,6 +30,6 @@ Owed by the next run: red-seen records for every live decider of live_direct_sun
 
 ## Exit
 ingame_rows: {C_tick_cost: unmeasured, sc_air_heat_not_cooled: pass, sc_animals_dash: pass, sc_band_takes_heat_and_light: unmeasured, sc_colonist_shade_path: unmeasured, sc_cover_at_two_heights: pass, sc_creature_lee_moves: pass, sc_crops_in_shade: unmeasured, sc_crown_disc_and_felling: pass, sc_forest_floor: unmeasured, sc_lee_of_solids: unmeasured, sc_mountain_band_drawn: unmeasured, sc_mountain_bulk_and_height: pass, sc_mountain_mined_and_unroofed: unmeasured, sc_panels_in_shade: unmeasured, sc_readouts_name_cause: unmeasured, sc_same_numbers_every_biome: unmeasured, sc_sand_glare: unmeasured, sc_settings_each_off: unmeasured, sc_sun_by_height: pass, sc_sun_stands_still: pass, sc_whole_mountain_camp: unmeasured}
-strange_open: 1
+strange_open: 0
 savegame: none (owed; the walk save belongs on ArchBig or ArchSmall and the exit is not met)
 exit_met: false
