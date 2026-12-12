@@ -2980,8 +2980,30 @@ def t_scan_tick_publishes_agy():
           and bms == [published], (published, bms))
 
 
+def t_scan_requested_target_outside_choices():
+    n = "scan_requested_target_outside_choices"
+    p = copy.deepcopy(OPEN)
+    p["numbers"]["entry_margin_pct"] = 2
+    p["accounts"]["fourth"] = {"kind": "claude"}
+    p["steps"].append({"name": "fourth", "use": "fourth", "leave": 5})
+    rows = {"steven": R(80, 100), "system": R(0.5, 110), "lukas": R(80, 120), "fourth": R(6, 130)}
+    for immediate, left in ((True, 6), (False, 12)):
+        p["requests"] = [{"to": "fourth", "at": AP.iso(NOW - 60), "ends": AP.iso(NOW + 3600), "now": immediate}]
+        f = F("system", {**rows, "fourth": R(left, 130)}, burn_h=10)
+        try:
+            d = AP.decide(p, f)
+        except KeyError as exc:
+            check(n + ": requested fourth account is obeyed (%s)" % immediate, False, repr(exc))
+        else:
+            check(n + ": requested fourth account is obeyed (%s)" % immediate,
+                  d["do"] == "switch" and d["to"] == "fourth" and d.get("week") is None, d)
+    p["requests"] = []
+    d = AP.decide(p, F("system", rows))
+    check(n + ": automatic healthy choice retains its forecast", d["to"] in ("steven", "lukas") and d.get("week"), d)
+
+
 def main():
-    for t in (t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_requested_target_outside_choices, t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

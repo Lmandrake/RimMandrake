@@ -1819,7 +1819,7 @@ def decide(plan, f, polled=True) -> dict:
                 "%s at %s%% is at its %s%% line" % (live, g(pl), g(line)) if under else
                 "the step %s ends: %s" % (rl["step"], rl["until"]))
             why = "%s. Next: %s (%s%% left)" % (how, nxt, g(rd[nxt]["left"]))
-            if ch:
+            if nxt in ch:
                 alt = [a for a in ch if a != nxt]
                 why += ". Week ahead: %s" % say(ch[nxt]) + "".join(
                     "; with %s next: %s" % (a, say(ch[a])) for a in alt[:1])
