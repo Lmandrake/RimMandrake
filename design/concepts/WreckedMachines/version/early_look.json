@@ -4,5 +4,11 @@
   "at": "2026-12-01T05:27:54Z",
   "by": "CONDUCTOR",
   "said": "I looked at the Wrecked Machines walk. I recalled that Repaired isn't what one of the levels is supposed to be called: it's Refurbished. Wrecked, Kludged, Refurbished, Pristine. And we need Refurbished as well as Pristine for the Archotech battery and Psychic Emitter objects. Strangely the Psychic Emitter is upside down, not sure why. [His second message, about 9:23 PM PST 2026-11-30:] The Smelter art should be redone as well, based on the pristine Smelter. I'd like to see what our modern graphics pipeline can do for it instead of my old CODEX based experiments. Base it on the pristine VFE Smelter for inspiration (and it needs better art on top of it... so I guess the order of operations would be to regenerate the VFE smelter at the very top pristine, THEN go back and generate the others like we did for the refinery)."
+ },
+ "resolved": {
+  "at": "2026-12-12T06:33:37Z",
+  "by": "CONDUCTOR",
+  "why": "Names: no player-facing label or text says repaired; the four grades read Wrecked, Kludged, Refurbished and the base game's machine as Pristine (sc_text_names_no_setting decides the words, green). Refurbished as well as Pristine for the power cell and the emanator: RM_WM_VanometricPowerCell_Refurbished and RM_WM_PsychicEmanator_Refurbished exist beside the base game's VanometricPowerCell and PsychicEmanator, which stand at the top of each line as its Pristine (MachineLines_WreckedMachines.xml). Emanator upside down: a staging fault, fixed at 774cfd39d6: the scenes built every machine facing south, and a Graphic_Single picture of a def that is not rotatable then draws turned 180 degrees (Graphic.AngleFromRot, drawRotated true by default); validation.py _facing now stages such a def facing north, its defaultPlacingRot, as the game places it; check upright of selftest_wm_scenes.py red before, green after; the mod and its pictures are unchanged and upright. Smelter art: regenerated from the Pristine VFE smelter down through the grades, approved by him 2026-12-01 ('I approve the redone smelter art. Fantastic.') and installed at b711810ab0 (selftest_wm_smelter_cold_art green).",
+  "sha": "774cfd39d6a76e08bd2703eba0ce641a243a542b"
  }
 }
