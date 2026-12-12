@@ -629,3 +629,5 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
 Later lists beside this page: `polish.md`.
 
 - **scan-onboard-obeys-router.** A bound router permits old tickets to attach to an existing Claude lead; an old home without a Claude lead starts no independent Claude bundle. Same-tick Gemini and Codex sends take no duplicate Claude run. Without router binding standalone onboarding remains available. Tested by `selftest_list_dispatch.py::t_scan_onboard_obeys_router`.
+
+- **scan-live-lane-cause-reads-work.** A lane-cause Work run or bundle still live after spending its offer remains visible as live Work and starts no second run. Tested by `selftest_list_dispatch.py::t_scan_live_lane_cause_reads_work`.

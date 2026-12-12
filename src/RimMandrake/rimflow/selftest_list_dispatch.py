@@ -3961,6 +3961,19 @@ def t_scan_onboard_obeys_router():
     chk(lambda: starts == ['OLD'], 'unbound router preserves standalone onboarding')
 
 
+def t_scan_live_lane_cause_reads_work():
+    lc = _lt().incidents(_incident(1, 0) + _incident(2, 1000))
+    ticket = it(state='ready', blocked=True, effect=None, verdict=None, lane_cause=lc,
+                blocked_reason=WAITTXT)
+    for busy, expected in (({'live': ['u1']}, 'live'), ({'bundle': 'WB-scan'}, 'in_bundle')):
+        rows, starts, _ = run({'A': ticket}, st={'items': {'A': {'attempts': [
+            {'at': NOW - 10, 'unit': 'u1', 'kind': 'lane_cause'}]}}}, runs={'A': busy})
+        r = rows['A']
+        chk(lambda: r['decision'] == expected and r.get('live_run') and not starts,
+            'offered lane-cause run stays visible as %s (%s)' % (expected, r))
+        chk(lambda: LD().row_stage(ticket, r, NOW) == 'work', 'live lane-cause stage is work')
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)

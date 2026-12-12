@@ -2290,7 +2290,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("blind", "the incident record of its lane cause could not be read (%s); nothing launches it" % lwhy)
             continue
         elif word is not None:
-            put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
+            busy = busy_word(run, None)
+            if busy:
+                row["live_run"] = True
+                put(busy, "its lane-cause Work run is still live: %s" % (
+                    run.get("bundle") or ", ".join(run.get("live") or [])))
+            else:
+                put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
             continue
         if not it.get("effect") and not offer and not take and not close_handoff:
             acc = it.get("accept")
