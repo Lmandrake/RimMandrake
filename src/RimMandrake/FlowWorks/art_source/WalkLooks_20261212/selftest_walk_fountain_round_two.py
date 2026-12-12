@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Geometry checks prevent false water placement; a separate judge decides the pictures."""
 import unittest
+from unittest.mock import patch
+
 import numpy as np
 import fountain_options as F
 
@@ -119,6 +121,20 @@ class FountainRoundTwoChecks(unittest.TestCase):
         sizes = [look.frame('A', s, .35, w).size for s, w in ((.1,0),(1,0),(4,0),(1,2))]
         self.assertEqual(len(set(sizes)), 1)
         self.assertEqual(sizes[0], ((right-left)*F.S,(bottom-top)*F.S))
+
+
+    def test_strong_wind_splash_fits_before_right_edge(self):
+        left, top, right, bottom = F.ROUND_TWO_BOUNDS
+        width = (right - left) * F.S
+        frame = F.RoundTwoLook().frame('A', 1, .35, 2)
+        with patch.object(F, 'ROUND_TWO_BOUNDS', (left, top, right + 64, bottom)):
+            reference = F.RoundTwoLook()
+            wet = np.asarray(reference.frame('A', 1, .35, 2))
+            dry = np.asarray(reference.frame('A', 0, .35, 2))
+
+        overflow = np.count_nonzero(np.any(wet[:, width:] != dry[:, width:], axis=2))
+        self.assertEqual(overflow, 0, 'strong wind puts water beyond the frame')
+        np.testing.assert_array_equal(np.asarray(frame), wet[:, :width])
 
 
 if __name__ == '__main__':

@@ -35,7 +35,9 @@ class WalkLooksChecks(unittest.TestCase):
                 patch.object(scene, "board", side_effect=lambda items: items[0][1]), \
                 patch.object(scene, "stack", side_effect=lambda rows: rows):
             rows = scene.tar()
-        for proposed in rows[1::2]:
+        proposals = rows[1::2]
+        self.assertEqual(len(proposals), 3)
+        for proposed in proposals:
             pixels = np.asarray(proposed).astype(int)
             marks = (pixels[..., 0] > pixels[..., 1]+6) & (pixels[..., 1] > pixels[..., 2]+14)
             occupied = np.flatnonzero(marks.any(axis=0))
