@@ -1,0 +1,137 @@
+{
+  "findings": {
+    "unchanged-beat-drops-close-repair": {
+      "verdict": "fixed",
+      "sha": "9831c30c4d08e077b7a2f3f9f0df58a8ceca24bb",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_refused_close_a_run_can_repair_rings_no_one",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "Unchanged second beat omitted close_repair and the list_dispatch explanation.",
+      "green": "Second beat retains identical repair and why; one close only."
+    },
+    "vacuous-regex-refuses-echo-pipelines": {
+      "verdict": "fixed",
+      "sha": "b127e0ab5b8894047bb66294570d7ebf8657ad0b",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_check_that_already_holds_is_refused_at_attach_unless_seen_failing_at_filing",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "Six failing echo/printf pipeline, chain and substitution checks were refused as vacuous.",
+      "green": "All six failing checks attach; simple vacuous commands remain refused."
+    },
+    "duplicate-cause-decider-drops-close-repair-after-truncation": {
+      "verdict": "fixed",
+      "sha": "6c49098f26c5d4bb48bdd9e398f813595ef220be",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_refused_close_a_run_can_repair_rings_no_one",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "All six named causes lost close_repair after their body keyword was truncated. Integration also exposed legacy generic criterion headings whose body names a specific guard; the new own-selftest case failed before the compatibility correction.",
+      "green": "All six named causes retain the cause-specific same-run repair. run_can_repair and close_repair now use the same ordered cause resolver; readable specific guard repairs retain precedence over generic headings. selftest_close_repaired_in_run.py passes."
+    },
+    "eager-ledger-and-bundle-reads-in-run-hold": {
+      "verdict": "fixed",
+      "sha": "78e9293fb152c439fc95a8cadc65de84afc6ab04",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_live_holds_skip_unused_store_reads",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "Live-unit hold: events=1, bundles=1; bundle hold: events=1; unleased item: events=1.",
+      "green": "Unused event/bundle reads are zero; lease/end-note behavior remains covered."
+    },
+    "per-item-whole-store-scans-in-tick": {
+      "verdict": "fixed",
+      "sha": "23e56d26832cac0050b2bae9fd513797032c656e",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_beat_shares_store_reads_until_a_close_changes_them",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "Three bundled items: detached/lane/bundle store scans=[3,3,3]; three refused closes: mod discovery=3.",
+      "green": "Bundled items scan [1,1,1]; refused closes scan [3,3,3] after close invalidation and discover mods once; a close-started run holds subsequent items."
+    },
+    "abandoned-evidence-files-on-live-wait-and-blind": {
+      "verdict": "fixed",
+      "sha": "8458c3ccd2fa14a0cdd26ae81d585b8bb036d8a7",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_live_wait_keeps_no_unreferenced_evidence",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "Three retries for each of LIVE_WAIT and LIVE_BLIND retained 3 files / 882 bytes.",
+      "green": "Both pending result codes retry three times with 0 evidence files / 0 bytes."
+    },
+    "live-runs-on-and-live-bundle-of-mocked-out-in-selftest": {
+      "verdict": "fixed",
+      "sha": "6d5ac5c3491eabc96a0336fb988a46e1ef879d2f",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_real_run_and_bundle_stores_hold_the_item",
+      "red_first": true,
+      "red_kind": "planted fault",
+      "red": "Planted absent live_runs_on and live_bundle_of readers: three fixture assertions failed.",
+      "green": "Real temporary detached and bundle stores hold, release and report unreadable directories/stores as blind; unit liveness alone is fixture supplied."
+    },
+    "run-repairable-refusal-untested-close-repair-and-unreadable-mod": {
+      "verdict": "fixed",
+      "sha": "5df7bf6264365c23148b7f47321ebda33d3080fd",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_refused_close_a_run_can_repair_rings_no_one",
+      "red_first": true,
+      "red_kind": "planted fault",
+      "red": "Planted missing same_run_refusal and suppressed ring_once: repair and both mod-reading assertions failed.",
+      "green": "Concrete same-run repair survives repeated beats; mod-owned and unreadable-mod cases each notify the matching item."
+    },
+    "closed-unreadable-ledger-test-accepts-exit-1": {
+      "verdict": "fixed",
+      "sha": "0e0eb38a3c1e307673d21f30353b0017488e357f",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_closed_reads_item_states_for_a_check",
+      "red_first": true,
+      "red_kind": "planted fault",
+      "red": "Planted unreadable-ledger exit 1: exact exit-2 assertion failed.",
+      "green": "Unreadable ledger returns exactly 2; open/unknown items still return 1."
+    },
+    "unreadable-git-live-gate-test-omits-blind-decision-check": {
+      "verdict": "fixed",
+      "sha": "c17561546a268b7d010e38a0bd8fa9a0324ce755",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds",
+      "red_first": true,
+      "red_kind": "planted fault",
+      "red": "Planted LIVE_BLIND decision close_refused: decision assertion failed.",
+      "green": "Unreadable git leaves the item open with decision blind."
+    },
+    "tick-close-test-omits-seat-and-head-sha-checks": {
+      "verdict": "fixed",
+      "sha": "90445e848a238ee1a26661f3410c48bad426effc",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_the_tick_closes_a_passing_item_as_the_pipelines_act_with_the_output",
+      "red_first": true,
+      "red_kind": "planted fault",
+      "red": "Planted seat OWNER and separately missing head: each new event assertion failed.",
+      "green": "Real fixture git head is in noCode and seat is BENCH; check output and unit remain present."
+    },
+    "already-done-match-lacks-id-boundary": {
+      "verdict": "fixed",
+      "sha": "fa231579ff89c26ddf8131249cbf7c9134ea12d1",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_close_of_an_item_already_done_is_not_a_refusal",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "OTHER_A_DONE_ITEM was treated as A_DONE_ITEM already done.",
+      "green": "Suffix-matching other ID is refused; exact done ID succeeds and dropped remains refused."
+    },
+    "state-json-never-prunes-closed-items": {
+      "verdict": "fixed",
+      "sha": "c059643ab3c703cafc06d01d4c3b4e88397a96af",
+      "test": "src/RimMandrake/rimflow/selftest_list_effect.py::t_a_beat_prunes_closed_and_empty_item_state",
+      "red_first": true,
+      "red_kind": "behavior or measured cost",
+      "red": "102 entries / 7540 bytes survived unchanged; a successful close left an empty record.",
+      "green": "102 entries / 7540 bytes reduce to 1 active entry / 135 bytes; dry beat leaves the state unchanged and successful close leaves no empty record."
+    },
+    "unused-item-constant": {
+      "verdict": "not_worth_it",
+      "why": "Measured one fixed module constant: 71 UTF-8 declaration bytes and a 102-byte Python string (sys.getsizeof(list_effect.ITEM)), allocated once per import. Leaving this bounded declaration performs no per-beat I/O and retains no growing data. Removing the declaration has no observable behavior to justify an implementation-shape test; no deletion or complete alias-consumer census is claimed."
+    }
+  },
+  "validation": {
+    "command": "python3 src/RimMandrake/rimflow/selftest_list_effect.py",
+    "result": "ALL PASS on the final code; each fixed finding has a preceding red reading. Coverage findings use planted faults and green real-code controls.",
+    "scope": "Offline temporary ledgers, git repositories, run/bundle/control stores and evidence directories. Live service timing, daily costs and production store sizes were not measured.",
+    "counts": {
+      "fixed": 13,
+      "not_reproduced": 0,
+      "not_worth_it": 1
+    },
+    "form_repair": "The new git-head test uses time_budget.CALL_S after the publish style door rejected a new literal timeout.",
+    "integration": "selftest_close_repaired_in_run.py, selftest_codex_host_outcome_hold.py, selftest_check_once.py, selftest_handoff_record_close.py and selftest_true_reading_ring.py passed on the final source."
+  }
+}
