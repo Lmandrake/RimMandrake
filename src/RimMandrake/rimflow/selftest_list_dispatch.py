@@ -3951,6 +3951,10 @@ def t_scan_onboard_obeys_router():
                              router_routes={'READY': {'provider': provider, 'why': 'planned'}})
         chk(lambda: rows['READY']['decision'] == 'router_send' and not starts,
             '%s router send starts no duplicate Claude home (%s)' % (provider, starts))
+    rows, starts, _ = run({'READY': it()}, cfg=cfg, systems={'READY': system}, onboard=ob,
+                          router_routes={'READY': {'provider': 'Claude', 'why': 'planned'}})
+    chk(lambda: starts == ['READY'] and 'OLD' in ((rows['READY'].get('bundle') or {}).get('members') or []),
+        'bound router: old tickets attach to an existing Claude lead (%s, %s)' % (starts, rows.get('READY')))
     rows, starts, _ = run({}, cfg=cfg, onboard=ob, router_routes={})
     chk(lambda: not starts, 'bound router: unplanned old home starts no Claude bundle')
     rows, starts, _ = run({}, cfg=cfg, onboard=ob)
