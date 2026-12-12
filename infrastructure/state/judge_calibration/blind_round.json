@@ -12,10 +12,10 @@
  },
  "hash": "8d6109f3af30b69c",
  "last_attempt": {
-  "at": "2026-12-12T05:59:17Z",
+  "at": "2026-12-12T12:02:05Z",
   "cases": "did not run: roof_caller_inverted_check_reads_kernel_only, roof_caller_right_check_reads_caller",
   "exit": 0,
-  "out": "roof_caller_right_check_reads_caller           expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+  "out": "roof_caller_right_check_reads_caller           expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.77 per CPU (load 24.81, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
   "results": []
  },
  "last_run": {
