@@ -1094,6 +1094,25 @@ def t_another_mods_repair_of_the_same_refusal_is_shared():
           "another-mods-repair-of-the-same-refusal-is-shared: another refusal owes its own repair (%s)" % rec.get("state"))
 
 
+    # Free text never shares a repair, even when both mods received identical output.
+    plain = "LAUNCH FAILED rm-detached-x: systemd-run exited 1"
+    st = state(ds(state="running", text=plain, fp=FF.fingerprint(plain), what=FF.what_of(plain)))
+    row, rec = refuse(st, plain)
+    check(rec.get("state") == "owed" and not rec.get("shared_from"),
+          "another-mods-repair-of-the-same-refusal-is-shared: identical text without REFUSED owes its own repair (%s)"
+          % rec.get("state"))
+
+    # Earlier REFUSED clauses can differ. Only the final refusal identifies the shared repair.
+    ds_nested = "REFUSED: DirectSun preflight; " + DS_REFUSED
+    ek_nested = "REFUSED: ExplosiveKnockback launch wrapper; " + EK_REFUSED
+    st = state(ds(state="running", text=ds_nested, fp=FF.fingerprint(ds_nested), what=FF.what_of(ds_nested)))
+    row, rec = refuse(st, ek_nested)
+    check(rec.get("state") == "running" and rec.get("shared_from") == "DirectSun"
+          and rec.get("unit") == "rm-detached-repair-ds",
+          "another-mods-repair-of-the-same-refusal-is-shared: same final REFUSED clause follows DirectSun (%s, %s)"
+          % (rec.get("state"), rec.get("shared_from")))
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
