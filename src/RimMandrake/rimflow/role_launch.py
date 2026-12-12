@@ -3123,7 +3123,7 @@ def chain_next(name, rs, cfg, run, now, act, status):
                      "after run %s" % run["unit"])
 
 
-def owner_held(name, rs, concept, now, act):
+def owner_held(name, rs, concept, now, act, pause_state=None):
     """True when the owner holds `concept`'s mod (mod_owner_hold.json; item RIMMANDRAKE_HOLD_SIX_BIOME_MODS_ONLY_PYRELANDS_
     STAYS): nothing is chained or launched on it. Said once a day per concept as a role_hold note, never an alarm. An
     unreadable hold file holds every concept (nothing can be proved unheld), alarmed once per outage."""
@@ -3137,7 +3137,7 @@ def owner_held(name, rs, concept, now, act):
         rs["hold_blind"] = str(e)
         return True
     rs.pop("hold_blind", None)
-    if pipeline_held(name, rs, concept, now, act):
+    if pipeline_held(name, rs, concept, now, act, pause_state=pause_state):
         return True
     import control as C
     if h and h.get("control") and h.get("design_ok") and name in C.DESIGNER_ROLES:
@@ -3154,14 +3154,14 @@ def owner_held(name, rs, concept, now, act):
     return True
 
 
-def pipeline_held(name, rs, concept, now, act):
+def pipeline_held(name, rs, concept, now, act, pause_state=None):
     """True when the pipeline's pause (pipeline_pause.py; item RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED) stands on
     `concept`'s mod, or on the whole pipeline (concept None: pause all only): nothing is chained, resumed or launched.
     A planned stop: said once a day per scope as a role_hold note, never an alarm. An unreadable pause store holds
     everything (a pause that cannot be proved lifted is never read as running), alarmed once per outage."""
     import pipeline_pause as PP
     import control as C
-    pst = PP.state(now)
+    pst = PP.state(now) if pause_state is None else pause_state
     why = PP.reason(pst, concept)
     if (why and concept and name in C.DESIGNER_ROLES and not pst.get("error") and not pst.get("all")
             and ((pst.get("mods") or {}).get(PP.key(concept)) or {}).get("design_ok")):
@@ -3233,12 +3233,13 @@ def role_switched_off(name, now):
         return False
 
 
-def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode, cause, after, reasons=None):
+def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode, cause, after, reasons=None,
+              *, owner_checked=False, switch_read=None):
     """Ask (or queue behind the taken slot) one run-now for `concept`, under the per-concept daily cap. -> the request
     or None. Shared by the harvest's chain_next and the decide tick's chain_sweep. `reasons` (a rejected close's, every
     one in full) ride on the request into the launch message (run_now_job, prompt). A concept the owner holds is never
     asked (owner_held)."""
-    if owner_held(name, rs, concept, now, act):
+    if not owner_checked and owner_held(name, rs, concept, now, act):
         return None
     if void_held(rs, concept, now):
         return None     # role:<Role>:system_fault was raised once by void_route; the sweep asks nothing either
@@ -3248,7 +3249,7 @@ def chain_ask(name, rs, cfg, concept, stage, now, act, chained_from, item, mode,
     n, cap = chain_cap(cfg, concept, counts.get(key, 0))
     rs["chain_stages_day"] = stages
     if n >= cap and not forward:
-        if role_switched_off(name, now):
+        if (switch_read or role_switched_off)(name, now):
             rs["chain_day"] = counts
             return None                           # nothing of a switched-off role can loop; not marked as said
         said = [k for k in rs.get("chain_cap_said") or [] if str(k).startswith(day + " ")]
@@ -3457,6 +3458,14 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=Non
     asked = []
     still_parked = set()
     lane = cfg.get("sweeps_runner")     # a runner lane (Designer: claude, DesignerCodex: codex) sweeps only its own
+    pause_state = None
+    switch_state = {}
+
+    def sweep_switch(role, at):
+        if "off" not in switch_state:
+            switch_state["off"] = role_switched_off(role, at)
+        return switch_state["off"]
+
     for concept, st, since in rows:
         if since is None or not isinstance(st, dict) or st.get("running") or concept in held or now - since < grace:
             continue
@@ -3464,7 +3473,10 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=Non
             continue                    # a new concept: only a hand run-now starts it (never_opened)
         if lane and (st.get("runner") or "claude") != lane:
             continue
-        if owner_held(name, rs, concept, now, act):
+        if pause_state is None:
+            import pipeline_pause as PP
+            pause_state = PP.state(now)
+        if owner_held(name, rs, concept, now, act, pause_state):
             continue                    # held by the owner: not swept, not parked, no alarm (mod_owner_hold.py)
         if owner_parked is None:
             import designer_stage as DS
@@ -3497,7 +3509,8 @@ def chain_sweep(name, rs, cfg, now, act, concepts, parked=None, owner_parked=Non
         req = chain_ask(name, rs, selected, concept, st.get("stage"), now, act, "orphan-sweep", cfg.get("ledger_item"),
                         "run", "orphan sweep, %s %d min with nothing chained%s" % (
                             st.get("status"), mins, ", its rejection's cause gone" if reasons is not None else ""),
-                        "for %d min with no run chained (orphan sweep)" % mins, reasons=reasons)
+                        "for %d min with no run chained (orphan sweep)" % mins, reasons=reasons,
+                        owner_checked=True, switch_read=sweep_switch)
         if req:
             held.add(concept)
             asked.append(req)

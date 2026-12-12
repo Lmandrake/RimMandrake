@@ -672,7 +672,36 @@ def test_tick_shares_concept_reads():
         check(scans.call_count == 2, "a sync invalidates the shared concept scan")
 
 
-TESTS = (test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_sweep_reads_holds_once():
+    from unittest.mock import patch
+    import mod_owner_hold as OH
+    import pipeline_pause as PP
+    import control as C
+    now = 1793200000
+    state = {"status": "ready", "stage": 3, "history": [{"what": "opened"}], "results": [{"outcome": "done"}]}
+    rows = [("/concept/One", state, now - 1000), ("/concept/Two", state, now - 1000)]
+    cfg = dict(RL.ROLE_DEFAULTS, chain_stages=True, chain_max_per_day=1)
+    rs, acts = {}, []
+    with patch.object(OH, "held", return_value=None) as holds, \
+            patch.object(PP, "state", return_value={"all": None, "mods": {}}) as pauses, \
+            patch.object(C, "switches", return_value=[]) as switches, \
+            patch.object(RL, "chain_cap", return_value=(10, 1)):
+        asked = RL.chain_sweep("Designer", rs, cfg, now, lambda **kw: acts.append(kw), lambda: rows,
+                               owner_parked=lambda *a: None)
+    check(not asked and sum(a.get("kind") == "role:Designer:chain_cap" for a in acts) == 2,
+          "both capped concepts still raise their own loop alarms and ask no runs")
+    check((holds.call_count, pauses.call_count, switches.call_count) == (2, 1, 1),
+          "two concepts read owner holds twice, pause once and role switch once (observed %r)" %
+          ((holds.call_count, pauses.call_count, switches.call_count),))
+    with patch.object(OH, "held", return_value={"why": "owner hold"}), \
+            patch.object(PP, "state", return_value={"all": None, "mods": {}}), \
+            patch.object(OH, "status", return_value="owner hold"):
+        asked = RL.chain_sweep("Designer", {}, cfg, now, lambda **kw: None, lambda: rows,
+                               owner_parked=lambda *a: None)
+    check(not asked, "an owner hold still prevents every swept request")
+
+
+TESTS = (test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
