@@ -68,9 +68,25 @@ def main():
     ap.add_argument("--hf", type=float, default=0.5, help="its crown height factor (0.5 unless RM_TreeCrownExtension)")
     ap.add_argument("--keep-tree", action="store_true", help="planted fault: skip the felling, so the disc must still "
                     "read shade and the check must read FAIL (the repair guard's red reading)")
+    ap.add_argument("--fresh-map", action="store_true", help="first drop the earlier test maps and generate a flat "
+                    "TemperateForest map at mid sun (live_direct_sun_scenes.map_at), with the sky held clear: a map "
+                    "an earlier scene left may be mountainous or smaller than the cell grid (DirectSun visit 1)")
     a = ap.parse_args()
     from northstar_driver.session import FastSession
     with FastSession(strict=False, focus=False) as s:
+        if a.fresh_map:
+            sys.path.insert(0, HERE)
+            import live_direct_sun_angle as A
+            import live_direct_sun_scenes as S
+            from modcheck import TestContext
+            S.drop_maps(s)
+            S.bind(TestContext(s))
+            mi = S.map_at(s, S.E_MID, "TemperateForest")
+            A.hold_sky_clear(s, "crowns")
+            size = min(int(mi.get("sizeX") or 120), int(mi.get("sizeZ") or 120))
+            if a.cell == grid:
+                a.cell = ";".join("%d,%d" % (x, z) for x in range(35, size - 30, 25) for z in range(35, size - 30, 25))
+            print("fresh map: tile %s, size %s" % (mi.get("tile"), size), flush=True)
         g0, _ = read(s, [])
         if not g0.get("present"):
             print("COULD NOT LOOK: no shade grid: %s" % json.dumps(g0)[:300])
