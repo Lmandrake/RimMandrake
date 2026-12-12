@@ -66,12 +66,15 @@ def t_table_build_records_offline_scene_runs():
         script = mod / "check.py"
         script.write_text(
             "import sys\n"
+            "from pathlib import Path\n"
             "def scene_good():\n"
             "    print('scene_good ran')\n"
             "    return 0\n"
             "def scene_bad():\n"
             "    print('scene_bad ran')\n"
             "    return 1\n"
+            "def scene_live():\n"
+            "    Path('live-ran.mark').touch()\n"
             "sys.exit(globals()[sys.argv[1]]())\n"
         )
         scenes = [
@@ -79,12 +82,20 @@ def t_table_build_records_offline_scene_runs():
              "requirement": ["observer"]}
             for entry in ("scene_good", "scene_bad")
         ]
+        scenes.append({
+            "id": "scene_live",
+            "entry_point": f"{script.relative_to(root)}::scene_live",
+            "requirement": ["live_observer"],
+        })
         for file, data in (
-            (concept / "tree.json", {"leaves": [{"id": "observer", "tier_proposed": "offline"}]}),
+            (concept / "tree.json", {"leaves": [
+                {"id": "observer", "tier_proposed": "offline"},
+                {"id": "live_observer", "tier_proposed": "live_minimal"},
+            ]}),
             (concept / "record.json", {"inventory": []}),
             (concept / "scenes.json", {"scenes": scenes}),
             (concept / "coverage_verdict.json", {"checklist": []}),
-            (version / "locked_bars.json", {"ids": ["observer"]}),
+            (version / "locked_bars.json", {"ids": ["observer", "live_observer"]}),
         ):
             file.write_text(json.dumps(data))
         held = root / "design/RimMandrake/validation_holding/owner_look_defects_2026-11-12.md"
@@ -93,6 +104,10 @@ def t_table_build_records_offline_scene_runs():
 
         subprocess.run([sys.executable, str(maker)], cwd=root, check=True, capture_output=True)
         table = json.loads((version / "test_table.json").read_text())
+        live = table["tests"]["scene_live"]
+        assert live["kind"] == "live_minimal", live
+        assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"
+        assert live["runs_today"]["ran"] is False, live
         logs = []
         for entry, rc, result in (("scene_good", 0, "PASS"), ("scene_bad", 1, "FAIL")):
             run = table["tests"][entry]["runs_today"]
@@ -102,7 +117,7 @@ def t_table_build_records_offline_scene_runs():
             assert log.read_text().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
-        print("table build worst=0 missing or incorrect scene runs; limit=0; cases=2")
+        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=3")
 
 
 def t_certified_runs_are_reused():
