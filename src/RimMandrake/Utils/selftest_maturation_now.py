@@ -1669,8 +1669,31 @@ def t_journal_start_computed_only_when_needed():
               "%d timestamp calls for %d records and %d history entries" % (len(calls), len(records), len(journal["history"])))
 
 
+
+def t_graph_fonts_loaded_once_per_style():
+    from PIL import Image, ImageDraw, ImageFont
+    M = MN()
+    with tempfile.TemporaryDirectory() as root:
+        p = M.Phone(fonts={})
+        # The graph's actual text primitive shape, repeated labels at its two styles.
+        p.ops = [("g", 0, ("t", 10, 30 + i * 25, "label %d" % i, 12, M.TEXT, bool(i % 2), "start")) for i in range(12)]
+        p.y = 400
+        ref = Image.new("RGB", (M.PH_W, M.PH_W * 5 // 4), M.BG)
+        draw = ImageDraw.Draw(ref)
+        for _, y, q in p.ops:
+            ft = ImageFont.truetype(M.PH_FONTS["b" if q[6] else "r"], int(q[4]))
+            draw.text((M.PH_M + q[1], y + q[2]), q[3], font=ft, fill=q[5], anchor="ls")
+        with patch.object(ImageFont, "truetype", wraps=ImageFont.truetype) as load:
+            p.save(os.path.join(root, "graph.png"))
+        with Image.open(os.path.join(root, "graph.png")) as actual:
+            check("scan graph font sharing preserves rendered pixels", actual.tobytes() == ref.tobytes())
+        check("scan graph fonts load once per size and style", load.call_count == 2,
+              "%d TTF loads for 12 text primitives, 2 styles" % load.call_count)
+
+
 @selftest_state()
 def main():
+    t_graph_fonts_loaded_once_per_style()
     t_journal_start_computed_only_when_needed()
     t_shared_page_blocks_render_once()
     t_tick_skips_page_readers_without_changing_runs()

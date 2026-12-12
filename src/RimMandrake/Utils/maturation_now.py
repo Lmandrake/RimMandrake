@@ -3103,6 +3103,7 @@ class Phone:
                 return size
         im = Image.new("RGB", (PH_W, h), BG)
         g = ImageDraw.Draw(im)
+        graph_fonts = {}
         for op in self.ops:
             if op[0] == "t":
                 g.text((op[1], op[2]), op[3], font=op[4], fill=op[5])
@@ -3131,8 +3132,10 @@ class Phone:
                     pts = [(PH_M + a, y0 + b) for a, b in q[1]]
                     g.line(pts, fill=q[2], width=max(1, int(round(q[3]))), joint="curve")
                 else:
-                    from PIL import ImageFont
-                    ft = ImageFont.truetype(PH_FONTS["b" if q[6] else "r"], int(q[4]))
+                    key = bool(q[6]), int(q[4])
+                    if key not in graph_fonts:
+                        graph_fonts[key] = ImageFont.truetype(PH_FONTS["b" if key[0] else "r"], key[1])
+                    ft = graph_fonts[key]
                     g.text((PH_M + q[1], y0 + q[2]), q[3], font=ft, fill=q[5], anchor={"start": "ls", "end": "rs"}[q[7]])
             elif op[0] == "a":     # the yellow arrow, pointing right, with its count
                 cx, y, n, f = op[1], op[2], op[3], op[4]
