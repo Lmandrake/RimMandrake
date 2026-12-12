@@ -10603,3 +10603,20 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `6a837d157 -> 8d1a1f8ad`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2522 matched`: `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` authored by `outside-reviewer` in `0987b015bf3` and left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main / 136 remote branches). Landing PREFLIGHT, then syncing again to check if any new work arrived across Kinds 1 through 5.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE wake-reads-once (2 files)   Sat Dec 12 00:48:04 PST 2026
+- files: src/RimMandrake/rimflow/selftest_wake_reads_once.py, design/specs/2026-11-26-wake-reads-once/boundary.md
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_wake_reads_once.py` and `design/specs/2026-11-26-wake-reads-once/boundary.md` whole beside `src/RimMandrake/rimflow/seat_restart.py` (`reply_to_his_last`, `_wake_last_reply`, `_wake_log_tail`, `cmd_last_reply`, `cmd_wake`) and `src/RimMandrake/Utils/handoff.py` (`wake`, `show_last_reply`, `owed_shown`). Verified every cited symbol exists, all 5 promises (including `his-reply-shows-when-a-machine-reply-covers-it` covering covered multi-text reply, machine-reply "Do not copy it" ordering, single-block fallbacks, and read-failure fallback) match the implementation and named tests (`boundary_check.py`: `promises covered 5 of 5`, `selftest_wake_reads_once.py`: `ALL PASS: 0 of 25 failed`, `code_review_status.py check src/RimMandrake/rimflow/seat_restart.py`: `CLEAN`, `style_door.py --files`: `RESULT: GREEN`), with no live writes. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `5ccf2e3fd5e` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE stage-six-checks-to-steve-boundary (1 file)   Sat Dec 12 00:48:04 PST 2026
+- files: design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md` whole beside `polish.md`, `src/RimMandrake/Utils/testq/selftest_stage6_checks.py`, `src/RimMandrake/Utils/testq/selftest_guard_relation.py`, and `src/RimMandrake/rimflow/maturation.py` (`lane_rows_only`). Verified all 13 cited code/test/acceptance paths exist, all 16 promises (including `the-verdict-is-the-checks-own-row` shared-command batch and self-site clauses and `a-lane-row-never-opens-a-visit` with `early_look_grid_key.md` and `fix_reviews.jsonl`) hold and are covered (`boundary_check.py`: `promises covered 16 of 16`, `selftest_stage6_checks.py`: RC=0, `selftest_guard_relation.py`: `PASS`, `code_review_status.py check src/RimMandrake/Utils/testq/stage6_checks.py`: `CLEAN`, `style_door.py --files`: `RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `5ccf2e3fd5e` (`RESULT: 1 left of 2522 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
