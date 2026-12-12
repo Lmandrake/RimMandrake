@@ -12,9 +12,8 @@ namespace RimMandrake.LeaningScrub
     //
     // Mechanism (no new engine): the vanilla HediffComp_Invisibility on RM_RippleHidden with visibleToPlayer=true.
     // Read from the decompiled 1.6 source (RimSage):
-    //   Native psychological invisibility governs hostile acquisition. Native player targeting can still accept
-    //   neutral wildlife; RM_RippleTargeting guards harmful ranged targeting and Hunt only while this mod's own
-    //   active, undisrupted Ripple comp hides that original pawn. Native refusals and unrelated invisibility remain.
+    //   InvisibilityUtility.IsPsychologicallyInvisible -> a pawn with that hediff is not targetable (Verb, hunting,
+    //     predators: FoodUtility skips invisible prey, turrets: GenHostility).
     //   PawnRenderer: an invisible pawn is drawn through InvisibilityMatPool (the distortion shimmer);
     //   HediffComp_Invisibility.GetAlpha returns 1 when visibleToPlayer, so the player sees a full-strength shimmer
     //   instead of nothing. That is the "faint shimmer over the hidden ones"; it is feedback, not a warning meter.

@@ -861,7 +861,6 @@ namespace RimMandrake.LeaningScrub
 
         public override void WriteSettings()
         {
-            RM_DrippingStartupObservation.SettingsWrite();
             base.WriteSettings();
             RM_RegrowingHarvest.Apply();
             RM_PlantLean.RedrawMaps();   // the lean toggle shows at once instead of as sections happen to redraw

@@ -1,1 +1,0 @@
-Ripple protocol worst=0 false accepts/refusals limit=0 cases=15
