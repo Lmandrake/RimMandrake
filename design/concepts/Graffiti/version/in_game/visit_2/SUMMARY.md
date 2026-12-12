@@ -25,7 +25,7 @@ One pass of 28 chains, each on its own fresh quicktest map (14:38 to 15:27 PST),
 
 ## Not seen by any check
 
-- On the walk save's gallery, at about 38 px per cell, a crimson smear sat under each lower-row mark; on the staged gallery at 64 px no smear shows. The staged marks have no painter (no craft); the walk save's were painted by hands. Not traced.
+- On the walk save's gallery, at about 38 px per cell, a crimson smear sat under each lower-row mark; on the staged gallery at 64 px no smear shows. Traced 2026-12-11 (RIMMANDRAKE_TRACE_GRAFFITI_CRIMSON_SMEAR_UNDER_PAINTED_MARKS): each smear is the painter's own tag (Filth_Mark.PrintSignature) at the foot of a signed mark, in that painter's one ink; one colonist painted the whole gallery and the ink is crimson; the staged marks have no maker, so no tag. By design; the cause is in `strange.jsonl`.
 
 ## Exit
 ```
@@ -40,5 +40,4 @@ visit's run ended without this block. 29 checks PASS. sc_gallery FAIL: the seale
 four marks (warn_2, paste_flyer_0, paste_flyer_1, guilty_0); their redraw is
 RIMMANDRAKE_REDRAW_GRAFFITI_FOUR_MARKS_LOST_AT_PLAY_ZOOM. The owner passed reads_at_play_zoom at the Gallery by his own
 look at about 1:00 PM PST the same day, before this look; whether his pass stands over the look's refusal of the four
-marks is his call. The crimson smear under "Not seen by any check" is not traced; it is not counted as strange_open
-because no check read it.
+marks is his call. The crimson smear under "Not seen by any check" is traced and explained in `strange.jsonl`.
