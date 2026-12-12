@@ -323,7 +323,16 @@ def main():
         raise AssertionError("another fixer took a held file")
     except JB.Refused as e:
         assert "held by fixer fixer-1" in str(e), e
+    # A competing writer cannot claim a file protected solely by the folder hold.
+    sibling = "src/M/scenes/other.py"
+    try:
+        other.hold("sibling", "fixer-2", [sibling])
+        raise AssertionError("another fixer took a file inside a held folder")
+    except JB.Refused as e:
+        assert "held by fixer fixer-1 on each_effect_once" in str(e), e
     fh.release("each_effect_once")
+    other.hold("sibling", "fixer-2", [sibling])
+    other.release("sibling")
     try:
         other.hold("third", "fixer-2", ["src/M/scenes/dense.py"])
         raise AssertionError("another fixer took a file still held by ash_storm")
