@@ -1105,7 +1105,7 @@ def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titl
     for e in notes:
         if e.get("role_unit"):
             by_unit.setdefault(str(e["role_unit"]), []).append(e)
-    cache = {}
+    cache, starts = {}, {}
     for rec in records or []:
         item = str(rec.get("item") or "")
         if MNM.lane_launched(rec):      # the lane never launches a mod's work: the word its launch recorded is no mod's run
@@ -1119,14 +1119,15 @@ def runs_for_mods(folders, records, notes, journals, now, spend=read_spend, titl
         r = run_view(rec, now, spend)
         r["by"] = BY_LAUNCH if said else BY_ITEM_ID
         col = RECORD_COL.get((rec.get("env") or {}).get("RM_CONTROL_STAGE"))
-        hist = journals.get(f, {}).get("history") or []
-        start = min((t.timestamp() for t, _ in hist), default=None)
         if col:
             r["stages"], r["placed"] = [col], "its launch record"
-        elif r["at"] is not None and start is not None and r["at"] < start - 900:
-            r["placed"] = "before the pipeline"
         else:
-            r["placed"] = "no stage recorded at launch"
+            if f not in starts:
+                hist = journals.get(f, {}).get("history") or []
+                starts[f] = min((t.timestamp() for t, _ in hist), default=None)
+            start = starts[f]
+            r["placed"] = ("before the pipeline" if r["at"] is not None and start is not None
+                           and r["at"] < start - 900 else "no stage recorded at launch")
         r["notes"] = [str(e.get("text") or "") for e in by_unit.get(r["unit"], [])]
         out[f].append(r)
     for f in out:

@@ -1643,8 +1643,35 @@ def t_shared_page_blocks_render_once():
     check("scan shared page blocks render once per build", counts == expected, repr(counts))
 
 
+
+def t_journal_start_computed_only_when_needed():
+    M = MN()
+    now = 1_800_000_000.0
+    journal = M.parse_journal(fake_journal(now))
+    calls = []
+    class Timestamp:
+        def __init__(self, value): self.value = value
+        def timestamp(self):
+            calls.append(self.value)
+            return self.value.timestamp()
+    counted = {"history": [(Timestamp(t), h) for t, h in journal["history"]]}
+    for staged in (True, False):
+        records = [dict(r, unit="u%d" % i, env={"RM_CONTROL_MOD": "FooMod", **(
+                   {"RM_CONTROL_STAGE": "offline_build"} if staged else {})})
+                   for i, r in enumerate(fake_recs(now) * 10)]
+        spend = lambda r: ("UNMEASURED", None, "UNMEASURED")
+        expected = M.runs_for_mods(["FooMod"], records, [], {"FooMod": journal}, now, spend=spend)
+        calls.clear()
+        result = M.runs_for_mods(["FooMod"], records, [], {"FooMod": counted}, now, spend=spend)
+        check("scan journal-start optimization preserves recorded run placement (%s)" % staged, result == expected)
+        check("scan journal timestamps read once only for unplaced records (%s)" % staged,
+              len(calls) == (0 if staged else len(journal["history"])),
+              "%d timestamp calls for %d records and %d history entries" % (len(calls), len(records), len(journal["history"])))
+
+
 @selftest_state()
 def main():
+    t_journal_start_computed_only_when_needed()
     t_shared_page_blocks_render_once()
     t_tick_skips_page_readers_without_changing_runs()
     t_versionless_designer_badge_is_measured()
