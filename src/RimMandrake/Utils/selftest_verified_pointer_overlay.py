@@ -459,8 +459,10 @@ def t_collect_import_refs_scopes_guards_once():
     ok(refs == [(mod, "new", "attr")],
        f"collect_import_refs_scopes_guards_once: sibling access keeps its required export: {refs}")
     source = ("import callee as M\n"
-              "if not hasattr(M, 'new'):\n    pass\nelse:\n    M.new()\n"
-              "hasattr(M, 'new')\nM.new()\n")
+              "if not hasattr(M, 'new'):\n    pass\nelse:\n    M.new()\n")
+    _, refs, _ = VP._collect_import_refs(caller, source, {mod}, {"callee": [mod]}, set(), {})
+    ok(refs == [], "collect_import_refs_scopes_guards_once: guarded else access is optional")
+    source += "hasattr(M, 'new')\nM.new()\n"
     _, refs, _ = VP._collect_import_refs(caller, source, {mod}, {"callee": [mod]}, set(), {})
     ok(refs == [(mod, "new", "attr")],
        "collect_import_refs_scopes_guards_once: only the guarded branch suppresses the reference")
