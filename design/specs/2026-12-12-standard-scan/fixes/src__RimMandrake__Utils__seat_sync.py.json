@@ -29,6 +29,12 @@
       "sha": "7c2eb8007598723dd086bd6ad77b5c3e864d3c9c",
       "test": "src/RimMandrake/Utils/selftest_seat_sync.py::untrack_reads_only_ancestor_ignores",
       "evidence": "RED: 1 full-tree ls-tree scan and 3 individual blob reads for 3 ignores. GREEN: 0 full-tree scans and 1 batched blob read, only root and near ancestors fetched; root ignore and nested negation behavior preserved. This dependent fix uses the batch reader added with the preceding finding."
+    },
+    "landed-twin-per-commit-subprocesses-and-duplicate-inspect": {
+      "verdict": "fixed",
+      "sha": "50c6ec551063290eb0d0f08a0a859e7e2c7e3fce",
+      "test": "src/RimMandrake/Utils/selftest_seat_sync.py::landed_twin_batches_history",
+      "evidence": "RED: 10 patch-id processes and 3 per-commit metadata reads on one twin behind 8 subsequent edits. GREEN: 2 patch-id processes and 0 per-commit metadata reads; same twin identified after later upstream changes. Existing non-UTF-8 add/edit/delete and false-twin tests also passed."
     }
   }
 }

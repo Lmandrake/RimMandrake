@@ -751,7 +751,8 @@ def dirty_merges(g: Git, head: str, target: str, keep: list[str]) -> tuple[list[
     changing = set(g.changes(head, target)) - set(keep)
     if not changing:
         return [], []
-    dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
+    dirty = (set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD"))
+             | set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head))) & changing
     union = union_paths(g, sorted(changing))
     derived = derived_paths(g, sorted(dirty))
     paths = sorted(dirty | union)
@@ -1166,7 +1167,8 @@ def plan(g: Git, superseded: tuple = (), *, protected=()) -> dict:
     changing = set(g.changes(head, up))
     _check_protected(g, head, up, protected, changing=changing)
     changing -= set(p["keep"]) | set(protected)
-    dirty = set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD")) & changing
+    dirty = (set(g.lines("diff", "--name-only", "-z", "--no-renames", "HEAD"))
+             | set(g.lines("diff", "--cached", "--name-only", "-z", "--no-renames", head))) & changing
     if dirty:
         dl = sorted(dirty)
         ub, wt = g.blobs(up, dl), g.wt_hashes(dl)

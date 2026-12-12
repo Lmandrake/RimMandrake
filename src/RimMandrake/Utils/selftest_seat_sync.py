@@ -419,6 +419,39 @@ def shard_merge_avoids_repeated_splits_and_chunk_copies(td):
           "large-shard carry and undo preserve the inode and late append")
 
 
+def plan_sees_index_only_changes(td):
+    repo = scan_repo(td, "scan-index")
+    write(repo, ".gitattributes", "*.jsonl merge=union\n")
+    write(repo, "s.jsonl", "seed\n")
+    git(repo, "add", ".gitattributes", "s.jsonl")
+    git(repo, "commit", "-qm", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    write(repo, "s.jsonl", "seed\npeer\n")
+    git(repo, "commit", "-qam", "target")
+    target = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", target)
+    git(repo, "reset", "--keep", head)
+    git(repo, "rm", "--cached", "s.jsonl")
+    index = git(repo, "write-tree")
+    rc, out = run(repo, "--no-fetch", "--dry-run")
+    check(rc == 1 and "s.jsonl" in out and "WOULD SYNC" not in out,
+          "dry-run refuses an index-only shard deletion: " + out.strip())
+    check(git(repo, "rev-parse", "HEAD") == head and git(repo, "write-tree") == index
+          and Path(repo, "s.jsonl").read_text() == "seed\n",
+          "index-only refusal preserves HEAD, staged deletion and file")
+
+    git(repo, "reset", "-q", "HEAD", "--", "s.jsonl")
+    write(repo, "s.jsonl", "index-only third version\n")
+    git(repo, "add", "s.jsonl")
+    write(repo, "s.jsonl", "seed\n")
+    index = git(repo, "write-tree")
+    rc, out = run(repo, "--no-fetch", "--dry-run")
+    check(rc == 1 and "s.jsonl" in out and "WOULD SYNC" not in out,
+          "dry-run refuses an index-only third blob: " + out.strip())
+    check(git(repo, "rev-parse", "HEAD") == head and git(repo, "write-tree") == index
+          and Path(repo, "s.jsonl").read_text() == "seed\n",
+          "index-only third-blob refusal preserves HEAD, index and file")
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -713,6 +746,7 @@ def main() -> int:
         untrack_reads_only_ancestor_ignores(td)
         landed_twin_batches_history(td)
         shard_merge_avoids_repeated_splits_and_chunk_copies(td)
+        plan_sees_index_only_changes(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 
