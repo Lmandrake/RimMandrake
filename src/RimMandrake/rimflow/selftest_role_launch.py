@@ -586,7 +586,37 @@ def test_codex_judge_look_has_no_transport_failure():
     check(closes[0]["transport_error"] == "transport broke", "real Codex transport errors still reach close_run")
 
 
-TESTS = (test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def scan_alarm_case(*, covered=False, alarms=None, seen=(), role_extra=None):
+    import selftest_dispatcher as SD
+    now = SD.at_local("13:00")
+    role = SD.operations(runs_local=["14:00"], economy_pass_local="14:00", economy_token_cap=100000,
+                         **(role_extra or {}))
+    rs = {"runs": [], "done": {}, "alarms_seen": list(seen)}
+    if covered:
+        rs["run_now"] = {"at": now, "by": "Dispatcher", "why": "incident", "mode": "run", "covers_slot": True}
+    st, acts = {"roles": {"Operations": rs}}, []
+    obs = SD.robs(SD.ops_status(now, alarms=alarms))
+    RL.decide_roles({"roles": [role]}, st, obs, now, lambda **kw: acts.append(kw), busy=set())
+    return rs, acts
+
+
+def test_covered_slot_preserves_switch_held_alarms():
+    from unittest.mock import patch
+    alarms = {"a": {"state": "OPEN", "item": "HELD_ITEM"}, "b": {"state": "OPEN", "item": "FREE_ITEM"}}
+    with patch.object(RL, "alarm_switch_holds", side_effect=lambda items: {
+            x: "ticket switched off" for x in items if x == "HELD_ITEM"}):
+        rs, acts = scan_alarm_case(covered=True, alarms=alarms)
+    launches = [a for a in acts if a["do"] == "role_launch"]
+    check(len(launches) == 1, "the covering incident still launches")
+    check((rs.get("slot_alarms") or {}).get("keys") == ["FREE_ITEM"],
+          "a covered slot diagnoses only alarms whose tickets are not switched off")
+    if launches:
+        RL.finish_slot_alarms(rs, {"unit": launches[0]["unit"], "state": "done"})
+    check("HELD_ITEM" not in rs.get("alarms_seen", []) and "FREE_ITEM" in rs.get("alarms_seen", []),
+          "finishing a covering run leaves held alarms unseen for their later release")
+
+
+TESTS = (test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,

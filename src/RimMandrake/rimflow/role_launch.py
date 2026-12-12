@@ -2010,7 +2010,10 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         if (job.get("slot") or cv is not None) and role.get("alarm_runs") and reading()["state"] == "MEASURED":
             # (a run covering a slot diagnoses that slot's alarms too: unmarked, they would buy another run, g2r3)
             # finish_slot_alarms: what this scheduled run diagnoses, marked when it finishes done
-            keys = [k for k in (alarm_reading((reading_cache["s"] or {}).get("alarms")) or ()) if k not in switch_held]
+            alarms = (reading_cache["s"] or {}).get("alarms")
+            alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(alarms)}
+            holds = alarm_switch_holds(alarm_items.values())
+            keys = [k for k, item in alarm_items.items() if item not in holds]
             if keys:
                 rs["slot_alarms"] = {"unit": unit, "keys": keys}
         if job["mode"] == "alarm":
