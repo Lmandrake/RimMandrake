@@ -41,6 +41,11 @@ check(near(M.machine_load(50, 0, 14, 10.0, 14), 7.0 + 1.4), "WSL's CPU pressure 
 # tasks blocked on the disk; the launch count gave it room for 4 more runs
 check(near(M.machine_load(50, 0, 14, 10.0, 14, 50.0), 7.0 + 1.4 + 7.0),
       "WSL's disk stall (io full) adds its share of WSL's CPUs: CPUs that no task can use")
+check(near(M.machine_load(50, 0, 14, 10.0, 7, 50.0), 7.0 + 0.7 + 3.5),
+      "WSL's CPU pressure and disk stall scale by WSL's CPUs, not Windows' CPUs")
+check(near(M.machine_load(50, 0, 14, 0.0, 7, 50.0), 7.0 + 3.5)
+      and near(M.machine_load(50, 0, 14, None, 7, 50.0), 7.0 + 3.5),
+      "WSL's disk stall still adds its share when WSL CPU wait is zero or absent")
 check(M.machine_load(77.67, 0, 18, 3.3, 18, 68.12) > 22.5,
       "SteveDesktop's jam of 2026-12-12 reads over its launch line of 22.5")
 check(near(M.machine_load(50, 0, 14, 10.0, 14, None), 8.4) and near(M.machine_load(50, 0, 14, 10.0, 14, 140.0), 8.4),
@@ -63,6 +68,10 @@ check(near(r_io["load1"], 46.1 / 100 * 18 + 0.33 + 1.8 + 0.6812 * 18) and r_io.g
       "a reading with the disk line adds the disk stall and keeps its percent")
 check("io_full_pct" not in r, "a host that prints no disk line reads as before")
 check("/proc/pressure/io" in M.REMOTE_CMD, "the remote command reads the disk pressure")
+r_split = M.parse("%s\n46.10 0.33 18\n%s\n7\n%s\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE, IO_FULL))
+check(r_split.get("cores") == 18 and near(r_split["load1"], 46.1 / 100 * 18 + 0.33 + 0.10 * 7 + 0.6812 * 7)
+      and r_split.get("io_full_pct") == 68.12,
+      "parse scales WSL CPU pressure and disk stall by WSL's nproc while keeping Windows' core count")
 
 # Windows could not be read on the host: WSL's averages, and the reading says so
 r2 = M.parse("%s\n%s\n18\n%s\n" % (M.WIN_MARK, LOADAVG, PRESSURE))
@@ -137,6 +146,13 @@ check(all(near(v, 16.4) for v in jammed) and io_rec.get("wsl_io_full") == 50.0,
       f"a 50% disk stall lifts the first local averages from 9.4 to 16.4, and the cache keeps it (got {jammed!r})")
 check(len(pressured) == 3 and all(near(v, 9.4) for v in pressured),
       f"10% WSL CPU pressure lifts the first local averages from 8.0 to 9.4 (got {pressured!r})")
+with patch.object(M, "_wsl_wait_pct", return_value=PR.value(10.0)), patch.object(M.os, "cpu_count", return_value=7), \
+        patch.object(M, "_wsl_io_full_pct", return_value=PR.value(50.0)):
+    with tempfile.TemporaryDirectory() as split_dir:
+        split_jammed = M.machine_loadavg(now=1000.0, read_windows=win_ok,
+                                         path=os.path.join(split_dir, "machine_load.json"))
+check(len(split_jammed) == 3 and all(near(v, 12.2) for v in split_jammed),
+      f"local reading scales WSL CPU pressure and disk stall by os.cpu_count() (7), not Windows' 14 (got {split_jammed!r})")
 
 # a test's own load still passes straight through loadavg()
 real_get = os.getloadavg
