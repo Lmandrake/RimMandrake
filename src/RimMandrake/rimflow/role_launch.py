@@ -2026,7 +2026,9 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             alarms = (reading_cache["s"] or {}).get("alarms")
             alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(alarms)}
             holds = alarm_switch_holds(alarm_items.values())
-            keys = [k for k, item in alarm_items.items() if item not in holds]
+            # In-band program answers must stay eligible for a run when the reading leaves the band.
+            answered = program_answered(reading_cache["s"]) if alarm_items else {}
+            keys = [k for k, item in alarm_items.items() if item not in holds and k not in answered]
             if keys:
                 rs["slot_alarms"] = {"unit": unit, "keys": keys}
         if job["mode"] == "alarm":

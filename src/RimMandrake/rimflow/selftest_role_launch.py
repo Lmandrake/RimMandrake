@@ -620,6 +620,39 @@ def test_covered_slot_preserves_switch_held_alarms():
           "finishing a covering run leaves held alarms unseen for their later release")
 
 
+def test_program_answered_alarm_survives_slot_completion():
+    """A scheduled check must leave in-band debris eligible for an alarm run when it crosses its band."""
+    from unittest.mock import patch
+    import selftest_dispatcher as SD
+
+    now = SD.at_local("13:00")
+    metric = "wrapup.debris_standing"
+    item = "OPS_DEBRIS_ITEM"
+    role = SD.operations(runs_local=["13:00"])
+    rs = {}
+    st = {"roles": {"Operations": rs}}
+
+    def tick(at, value):
+        status = SD.ops_status(at, alarms={"WRAPUP_DEBRIS:" + metric: {"state": "OPEN", "item": item}})
+        status["points"][metric] = {"m": "MEASURED", "v": value}
+        acts = []
+        RL.decide_roles({"roles": [role]}, st, SD.robs(status), at, lambda **kw: acts.append(kw), busy=set())
+        return acts, [a for a in acts if a["do"] == "role_launch"]
+
+    with patch.object(RL, "alarm_switch_holds", return_value={}):
+        acts, launches = tick(now, 12)
+        check(any("program answer" in a.get("why", "") for a in acts),
+              "in-band debris gets its program note before the scheduled run")
+        check(len(launches) == 1 and launches[0]["mode"] == "run", "the scheduled check launches once")
+        if len(launches) != 1:
+            return
+        RL.finish_slot_alarms(rs, {"unit": launches[0]["unit"], "state": "done"})
+        _, launches = tick(now + 120, 13)
+        check([a["mode"] for a in launches] == ["alarm"], "leaving the band after the scheduled check launches one alarm run")
+        _, launches = tick(now + 240, 13)
+        check(not launches, "the same crossing launches no second alarm run")
+
+
 def test_builtin_void_probe_starts_no_python():
     from unittest.mock import patch
     probe = RL.void_probe_argv("relative/concept", "the unit ended with no claude result of its own")
@@ -813,7 +846,7 @@ def test_launch_selftests_remove_temp_dirs():
             shutil.rmtree(p, ignore_errors=True)
 
 
-TESTS = (test_launch_selftests_remove_temp_dirs, test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+TESTS = (test_program_answered_alarm_survives_slot_completion, test_launch_selftests_remove_temp_dirs, test_covering_run_reads_covered_mode_model, test_failed_result_keeps_stderr_excerpt, test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
