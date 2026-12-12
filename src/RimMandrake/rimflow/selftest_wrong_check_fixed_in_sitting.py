@@ -297,7 +297,7 @@ TTB = {"version": "0.1.0", "tests": {"t1": {"command": "python3 t1.py"}},
 
 
 def cycle(name, against="check", plant="t1 run on a copy with the flow set to 0", touched=("tests/t1.py",),
-          unit="rm-blind-judge-wmod-1", reviews=None, judge_true=True):
+          unit="rm-blind-judge-wmod-1", reviews=None, judge_true=True, red_rc=1, green_rc=0):
     root = os.path.join(TMP, name)
     shutil.rmtree(root, ignore_errors=True)
     c = "design/concepts/%s/" % MOD
@@ -316,8 +316,8 @@ def cycle(name, against="check", plant="t1 run on a copy with the flow set to 0"
     if against:
         fault["against"] = against
     put(root, cy + "lane2/faults.json", {"faults": [fault]})
-    fx = {"fault": "CHK_A", "sha": "abc1234", "red": {"cmd": "python3 t1.py --plant zero", "rc": [1]},
-          "green": {"cmd": "python3 t1.py", "rc": [0]}}
+    fx = {"fault": "CHK_A", "sha": "abc1234", "red": {"cmd": "python3 t1.py --plant zero", "rc": [red_rc]},
+          "green": {"cmd": "python3 t1.py", "rc": [green_rc]}}
     if plant:
         fx["plant"] = plant
     if unit:
@@ -353,6 +353,15 @@ def t_blind_check_repair_owes_no_judge():
     owed.append("COULD NOT LOOK" in str(blindgit["checks"].get("mod_fixes_why", {}).get("CHK_A")))
     return (good["state"] == "met" and good["checks"].get("check_repairs") == ["CHK_A"] and all(owed)), (
         good["why"], [x["why"][:1] for x in (as_mod, unset, noplant, touched)])
+
+
+def t_blind_check_repair_requires_red_and_green():
+    cases = (blind("b_plant_passes", red_rc=0), blind("b_real_fails", green_rc=1))
+    return all(
+        ex["state"] == "not_met"
+        and any("FIXED Problem CHK_A" in why and "shown red" in why for why in ex["why"])
+        for ex in cases
+    ), [(ex["state"], ex["why"]) for ex in cases]
 
 
 BLIND_REVIEW = [{"fault": "CHK_A", "reader": "rm-steward-wmod-cycle-one-2", "verdict": "sound",
@@ -534,7 +543,7 @@ def main():
              t_repair_in_two_commits_counts, t_strange_explained_as_status_settles, t_strange_filed_as_status_item_settles, t_needless_check_is_removed, t_held_statement_check_is_not_needless, t_not_counted_needs_owner, t_mod_fixed_in_sitting_counts,
              t_one_build_is_the_last_rows, t_scene_wrong_same_as_check, t_unclassed_not_silent,
              t_wrong_unhandled_not_silent, t_mix_reads_each_line, t_blind_check_repair_owes_no_judge,
-             t_blind_mod_fix_owes_one_fresh_reader, t_briefs_carry_the_rule, t_a_blind_build_match_is_named_at_the_exit,
+             t_blind_check_repair_requires_red_and_green, t_blind_mod_fix_owes_one_fresh_reader, t_briefs_carry_the_rule, t_a_blind_build_match_is_named_at_the_exit,
              t_exit_not_met_sends_back_only_unknown_causes_and_undecided_bars, t_the_driver_brief_states_the_three_duties,
              t_the_steward_brief_states_the_three_duties]
     fails = run(tests)

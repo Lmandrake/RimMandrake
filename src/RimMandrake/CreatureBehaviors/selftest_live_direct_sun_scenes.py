@@ -405,8 +405,16 @@ def run(fake_cls):
         t = TestContext(g)
         with SE._VirtualClock():
             fn(t)
+        if not t.components:
+            out.append((n, "chain_coverage", "UNMEASURED", "no components recorded"))
         out += [(n, c.name, c.verdict, str(c.detail)[:170]) for c in t.components]
     return out
+
+
+def silent_chain_is_reported():
+    with patch.object(M.suite, "chains", [("silent_scene", lambda t: None)]):
+        rows = run(Fake)
+    assert rows == [("silent_scene", "chain_coverage", "UNMEASURED", "no components recorded")], rows
 
 
 def cover_without_walk_out():
@@ -532,7 +540,7 @@ KNOWN_OPEN = {}
 
 def main():
     bad = []
-    for check in (advance_keeps_map, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
+    for check in (silent_chain_is_reported, advance_keeps_map, shared_wrong_sun_offset_fails, wrong_canopy_species_fails):
         try:
             check()
         except AssertionError as e:
