@@ -200,9 +200,10 @@ def t_a_refused_stop_or_launch_is_named():
     r = runner.restart_onto_list([("Mock", None)], ["x"], game="b", _call=c, _deploy=lambda m: None)
     check("left stopped" in (r["refused"] or ""), "a refusal after the stop says the game is left stopped", r)
     c = Calls([(["game_lock.py", "mine"], 0, "MINE\n"), (["stop", "--instance"], 3, "REFUSED: his OWNER hold\n")])
-    r = runner.restart_onto_list([("Mock", None)], ["x"], game="b", _call=c, _deploy=lambda m: None)
-    check(not r["restarted"] and "OWNER hold" in r["refused"] and "launch" not in c.verbs(),
-          "a refused stop: no deploy, no launch, the refusal is named", (r, c.verbs()))
+    deployed = []
+    r = runner.restart_onto_list([("Mock", None)], ["x"], game="b", _call=c, _deploy=deployed.append)
+    check(not r["restarted"] and "OWNER hold" in r["refused"] and not deployed and "launch" not in c.verbs(),
+          "a refused stop: no deploy, no launch, the refusal is named", (r, c.verbs(), deployed))
     c = Calls([(["game_lock.py", "mine"], 0, "MINE\n"), (["launch"], 1, "no port line after 3600 s\n")])
     r = runner.restart_onto_list([("Mock", None)], ["x"], game="b", _call=c, _deploy=lambda m: None)
     check(not r["restarted"] and "no port line" in r["refused"], "a failed launch is named", r)
