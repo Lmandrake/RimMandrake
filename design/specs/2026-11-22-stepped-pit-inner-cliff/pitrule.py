@@ -5,17 +5,16 @@ standing wall. The inner "cliff" should only go part way up the side walls. It's
 need to extend deeper into the pit where it is deeper, and the cliff edge within the pit needs to only come up as far as it
 should to make it clear what it is."
 
-The rule. Every square has a floor depth z (metres below ground; 0 is undug ground). Two offset functions of depth, both
-strictly rising over the whole dig range (0 .. 20 m), place every point of a wall on screen:
-  H(z)  how far south of its top edge a north-wall point at depth z shows (the face the camera sees);
-  W(z)  how far in from its edge a side-wall point at depth z shows.
-A wall between a shallow floor (depth a) and a deep floor (depth b) is drawn in the deeper square only, and shows the part
-of the wall between a and b: a north face of height H(b) - H(a), a side strip of width W(b) - W(a). So:
-  - the whole stack of faces down a stepped pit adds up to H(deepest) and W(deepest): a side wall is wider beside the deeper
-    floor ("extends deeper into the pit where it is deeper");
-  - an inner riser's top edge (depth a) meets each side wall at that wall's depth-a line, W(a) - W(ground beside), never at
-    the ground rim: the upper part of the side wall runs on unbroken past the riser ("only part way up the side walls");
-  - the riser's lip line (black, as today) runs only between those two points.
+The rule. Every square has a floor depth z (metres below ground; 0 is undug ground). A wall between a shallow floor (depth a)
+and a deep floor (depth b) is drawn in the deeper square only, sized by the one drop law of the walls layer
+(RM_PitLookMath, bar pit_depth_reads_beside_pawn: "Equal drops show equal walls"):
+  H(z)  the north face over a drop of z metres (the face the camera sees);
+  W(z)  a side strip over a drop of z metres.
+So a north face shows H(b - a) and a side strip W(b - a); every join size is the drop law of its own wall too, so an inner
+riser's top edge (depth a) meets each side wall at the width that wall shows at depth a, W(a - ground beside), never at the
+ground rim (his walk of 2026-12-12, station 1: "the cliffs should hit the side walls of the pit at the height they represent").
+The plan, the black outline and the lip band are src/RimMandrake/FlowWorks/model/pitedges.py's (the joins' model); this file
+keeps the depth value, the sun and the cast shadow over that plan.
 Every number a square draws comes from its own depth and its 8 neighbours' depths (the 3x3 locality the game's redraw keeps).
 
 Shading (all multiplicative, so it survives any floor terrain laid later):
@@ -37,48 +36,22 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "2026-11-23-pit-floor-depth-ladder"))
 import ladder as _LADDER  # noqa: E402
 
-# ── the two offset functions ──────────────────────────────────────────────
-# Up to 2.5 m W is today's table exactly and H is today's at NORTH_SCALE (RM_WallFaceMath NorthByDrop / SideByDrop), so a
-# single-depth pit at 2.5 m or less keeps today's side walls (his walk: stations 34 to 39 "look good and indicate their depth well"). Past 2.5 m
-# they keep rising to 20 m (today's stop at 2.5 m is why his 4 m and 8 m floors showed the same side wall), front-loaded so
-# the common 2.5 .. 8 m range gets most of the growth: rise(z) = (1 - (2.5/z)^P) / (1 - (2.5/20)^P).
-# The north face (H) is the depth ladder's (ladder.py): today's table at NORTH_SCALE (0.7) to 2 m, then 0.085 a metre to 4 m
-# (3 m against 4 m read by the wall: the art judge, 2026-11-23), then 0.078 a doubling to 20 m. His L's 4 m north arm keeps
-# 0.475 of a square of floor (0.50 before; his words, 2026-11-22: "the lower-right northern inner shelf is incredibly narrow",
-# it showed 0.26), and a one-square north shelf keeps 0.4 in view to 8 m (P7).
-NORTH_SCALE = 0.7
-NORTH_TABLE = [NORTH_SCALE * v for v in (0.0, 0.12, 0.23, 0.35, 0.50)]   # per 0.5 m notch, 0 .. 2 m (ladder.H's own)
-SIDE_TABLE = [0.0, 0.06, 0.11, 0.17, 0.23, 0.29]
-W_TOP = 0.46     # at 20 m
-P = 0.6
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "src", "RimMandrake", "FlowWorks",
+                                "model"))
+import pitedges as _EDGES  # noqa: E402
+
+# ── the drop law (metres in; pitedges.hd / wd take notches of 0.5 m) ──
 DEEPEST = 20.0
 
 
-def _rise(z: float) -> float:
-    return (1.0 - (2.5 / z) ** P) / (1.0 - (2.5 / DEEPEST) ** P)
-
-
-def _table(t, z):
-    n = z / 0.5
-    lo = int(n)
-    if lo >= len(t) - 1:
-        return t[-1]
-    return t[lo] + (t[lo + 1] - t[lo]) * (n - lo)
-
-
 def H(z: float) -> float:
-    """The north face: the depth ladder's (RIMMANDRAKE_FIX_PIT_FLOOR_TINT_PAST_TWO_M_DRAWS_ONE_COLOUR,
-    design/specs/2026-11-23-pit-floor-depth-ladder/ladder.py): today's table at NORTH_SCALE to 2 m, then taller with depth so
-    3 m and 4 m pits read apart by the wall (the art judge's ruling), slowly enough past 4 m that his L's north arm stays wide."""
-    return _LADDER.H(z)
+    """The north face over a drop of z metres (RM_PitLookMath.WallHeightForDrop)."""
+    return _EDGES.hd(2.0 * z)
 
 
 def W(z: float) -> float:
-    if z <= 0:
-        return 0.0
-    if z <= 2.5:
-        return _table(SIDE_TABLE, z)
-    return SIDE_TABLE[-1] + (W_TOP - SIDE_TABLE[-1]) * _rise(min(z, DEEPEST))
+    """A side strip over a drop of z metres (RM_PitLookMath.SideWidthForDrop)."""
+    return _EDGES.wd(2.0 * z)
 
 
 def _inv(f, v: float) -> float:
@@ -113,19 +86,9 @@ def K(z: float) -> float:
     return _LADDER.K(z)
 
 
-# ── the lines (black, as today) ──
-LIP_BAND = 0.07          # the pale edge of an upper floor at its lip (his words: "a differently colored "edge" marked in black")
+# ── the pale lip band (his words: "a differently colored "edge" marked in black"); its polygons are pitedges.lip_polys_new ──
+LIP_BAND = _EDGES.LIP
 LIP_LIFT = 1.45          # its brightness over the floor it edges
-RIM_LINE = 0.04          # the lip line on a north edge (today's RimLine)
-SIDE_LINE = 0.03         # the lip line on a side edge
-SOUTH_LINING = [0.0, 0.045, 0.055, 0.065, 0.08]   # today's SouthLiningByDrop, per 0.5 m notch of the drop (last entry on)
-
-
-def south_lining(drop: float) -> float:
-    if drop <= 0:
-        return 0.0
-    n = int(round(drop / 0.5))
-    return SOUTH_LINING[min(max(n, 1), len(SOUTH_LINING) - 1)]
 
 
 def _at(grid, r, c):
@@ -135,52 +98,41 @@ def _at(grid, r, c):
     return 0.0
 
 
+def notches9(grid, r, c):
+    """The 3x3 depths round (r, c) in notches (0.5 m), north row first; off the grid reads as undug ground."""
+    return tuple(tuple(int(round(_at(grid, r + dr, c + dc) * 2)) for dc in (-1, 0, 1)) for dr in (-1, 0, 1))
+
+
 def plan_cell(grid, r, c, lv: float = 0.0) -> dict | None:
-    """Everything one square draws, from its depth and its 8 neighbours' depths. None for undug ground.
+    """The face sizes one square draws (pitedges.step_plan_new, the twin of RM_PitReliefMath.PlanStep), from its depth and its
+    neighbours' depths, with lv metres of liquid standing in it (the faces show down to the waterline). None for undug ground.
 
     Keys (sizes in squares, y down from the north edge):
-      d                 this floor's depth
+      d                 this floor's depth (metres)
       t                 north face height (0: no north face)
       l, r              west / east side strip width at the floor (0: none)
       lt, rt            west / east side strip width at the TOP of the north face (the side wall above a riser)
       hv_l, hv_r        how far the north face runs straight down its west / east end before it mitres in
-      sl                south lining height (0: none)
+      sl                the south line's width (0: none)
       cnw, cne          (width, height) of a corner piece, the side face of a shallower block to the NW / NE continued
                         down beside that block's own face; (0, 0) when none
-      lip_n             (x0, x1) of the north lip line, or None
-      lip_w, lip_e      (y0, y1) of the west / east lip line, or None
-      dot_nw, dot_ne    the outline's missing corner (a shallower diagonal block), bool
+      wg_w, wg_e        (width, reach) of a foot wedge under the north face at its west / east end; (0, 0) when none
+      wg_nw, wg_ne      (height, reach) of a foot wedge beside the west / east strip at its north end; (0, 0) when none
       zn, zw, ze, znw, zne   the depth at the TOP of each wall (the shallower side), for the depth of each wall point
     """
     d = _at(grid, r, c)
     if d <= 0:
         return None
-    n, s, w, e = _at(grid, r - 1, c), _at(grid, r + 1, c), _at(grid, r, c - 1), _at(grid, r, c + 1)
-    nw, ne = _at(grid, r - 1, c - 1), _at(grid, r - 1, c + 1)
-    # liquid lv metres deep in this square hides the foot of its walls: the faces show down to the waterline de only
-    # (the lines are the edges' and stay where they are)
-    de = d - max(0.0, lv)
-    t = H(de) - H(n) if n < de else 0.0
-    l = W(de) - W(w) if w < de else 0.0
-    rr = W(de) - W(e) if e < de else 0.0
-    lt = W(n) - W(w) if (n < de and w < n) else 0.0
-    rt = W(n) - W(e) if (n < de and e < n) else 0.0
-    hv_l = H(min(w, de)) - H(n) if (n < de and w > n) else 0.0
-    hv_r = H(min(e, de)) - H(n) if (n < de and e > n) else 0.0
-    sl = south_lining(d - s) if s < d else 0.0
-    cnw = (W(de) - W(nw), H(de) - H(nw)) if (n >= d and w >= d and nw < de) else (0.0, 0.0)
-    cne = (W(de) - W(ne), H(de) - H(ne)) if (n >= d and e >= d and ne < de) else (0.0, 0.0)
+    n9 = notches9(grid, r, c)
+    (nw, n, ne), (w, dn, e), (sw, s, se) = n9
+    sp = _EDGES.step_plan_new(dn, n, w, e, nw, ne, lv * 2.0)
     return {
-        "d": d, "t": t, "l": l, "r": rr, "lt": lt, "rt": rt, "hv_l": hv_l, "hv_r": hv_r, "sl": sl,
-        "cnw": cnw, "cne": cne,
-        "lip_n": (lt, 1.0 - rt) if n < d else None,
-        "lip_w": ((hv_l if n < d else 0.0), 1.0) if w < d else None,
-        "lip_e": ((hv_r if n < d else 0.0), 1.0) if e < d else None,
-        "dot_nw": n >= d and w >= d and nw < d,
-        "dot_ne": n >= d and e >= d and ne < d,
-        "zn": n, "zw": w, "ze": e, "znw": nw, "zne": ne,
-        # the lip of THIS floor where a 4-neighbour is deeper (a dug floor only; the ground needs no lift): a pale band
-        "edge_n": n > d, "edge_s": s > d, "edge_w": w > d, "edge_e": e > d,
+        "d": d, "t": sp["T"], "l": sp["L"], "r": sp["R"], "lt": sp["Lt"], "rt": sp["Rt"], "hv_l": sp["HvL"], "hv_r": sp["HvR"],
+        "sl": _EDGES.EDGE if s < dn else 0.0,
+        "cnw": (sp["CnwW"], sp["CnwH"]), "cne": (sp["CneW"], sp["CneH"]),
+        "wg_w": (sp["WgW"], sp["WgWh"]), "wg_e": (sp["WgE"], sp["WgEh"]),
+        "wg_nw": (sp["WgNW"], sp["WgNWw"]), "wg_ne": (sp["WgNE"], sp["WgNEw"]),
+        "zn": n / 2.0, "zw": w / 2.0, "ze": e / 2.0, "znw": nw / 2.0, "zne": ne / 2.0,
     }
 
 

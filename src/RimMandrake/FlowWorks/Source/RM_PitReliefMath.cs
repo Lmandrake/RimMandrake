@@ -217,25 +217,20 @@ namespace RimMandrake.FlowWorks
 		// Owner, 2026-11-22, of stepped-pit mock-ups: "it can't go all the way up to the original pit outside... that's what's
 		// making it look like a standing wall. The inner "cliff" should only go part way up the side walls. It's all about the
 		// side wall interactions. They need to extend deeper into the pit where it is deeper". Twin:
-		// design/specs/2026-11-22-stepped-pit-inner-cliff/pitrule.py (metres; these take notches of 0.5 m).
-		//   • two offset functions of depth, StepH (north face, today's table x 0.7) and StepW (side strip, today's) to 2.5 m, rising on to 20 m;
-		//   • a wall between a shallow floor a and a deep floor b shows H(b) - H(a) / W(b) - W(a), so a riser's top meets each side
-		//     wall at that wall's depth-a line, never at the ground rim, and the side wall runs on unbroken above it;
+		// design/specs/2026-11-22-stepped-pit-inner-cliff/pitrule.py, whose plan is model/pitedges.py's (metres; these take notches).
+		//   • every face, its joins included, is the drop law of its own wall (RM_PitLookMath.WallHeightForDrop / SideWidthForDrop,
+		//     bar pit_depth_reads_beside_pawn: "Equal drops show equal walls"), so a riser's top meets each side wall at the width
+		//     that wall shows at the riser's top depth, never at the ground rim (his walk of 2026-12-12, station 1: "the cliffs should
+		//     hit the side walls of the pit at the height they represent, NOT the top of the whole pit");
 		//   • every surface darkens by StepK of its depth (a multiplier: it holds over any floor terrain laid later);
 		//   • a fixed sun from the north-west lights the faces by their facing and casts a shadow past each face's foot.
 
-		// The north face (RIMMANDRAKE_FIX_PIT_FLOOR_TINT_PAST_TWO_M_DRAWS_ONE_COLOUR, the art judge 2026-11-23: "carry 3 m against 4 m
-		// by the wall"; twin design/specs/2026-11-23-pit-floor-depth-ladder/ladder.py): today's table at 0.7 to 2 m, then StepHSlope a
-		// metre to 4 m, then StepHLog a doubling to 20 m. His L's 4 m north arm keeps 0.475 of a square ("the lower-right northern inner
-		// shelf is incredibly narrow" at 0.26, 2026-11-22); a one-square north shelf keeps 0.4 in view to 8 m.
-		private static readonly float[] StepNorthTable = { 0f, 0.7f * 0.12f, 0.7f * 0.23f, 0.7f * 0.35f, 0.7f * 0.50f };
-		private const double StepHSlope = 0.085, StepHLog = 0.078;
-		// The tone (the same twin): K(z) = KFloor + (1 - KFloor)(1 + z / KScale)^-KPow, a multiplier on undug ground (true since the
-		// dry floor prints its own ground: FloorPrintsGround). The 2 m floor
-		// at 0.63 (it was 0.38, and 3 m to 16 m fit in a dozen grey levels); never under KFloor, so the deepest floor keeps its grain.
+		// The tone (twin design/specs/2026-11-23-pit-floor-depth-ladder/ladder.py): K(z) = KFloor + (1 - KFloor)(1 + z / KScale)^-KPow,
+		// a multiplier on undug ground (true since the dry floor prints its own ground: FloorPrintsGround). The 2 m floor at 0.63 (it
+		// was 0.38, and 3 m to 16 m fit in a dozen grey levels); never under KFloor, so the deepest floor keeps its grain.
 		private const double KFloor = 0.22, KScale = 1.6, KPow = 0.8;
-		private static readonly float[] StepSideTable = { 0f, 0.06f, 0.11f, 0.17f, 0.23f, 0.29f };
-		private const double StepWTop = 0.46, StepP = 0.6, StepDeepest = 20.0;
+		/// <summary>The deepest dig the cast shadow reaches for, in metres.</summary>
+		private const double StepDeepest = 20.0;
 
 		/// <summary>The sun: compass degrees the light comes from (315 = north-west, option B of the pick) and its elevation.</summary>
 		public const float SunAzimuth = 315f, SunElevation = 55f;
@@ -246,28 +241,11 @@ namespace RimMandrake.FlowWorks
 		/// <summary>The pale edge of an upper floor at its lip (his "differently colored edge marked in black"): width and lift.</summary>
 		public const float LipBand = 0.07f, LipLift = 1.45f;
 
-		private static double Rise(double z) => (1.0 - Math.Pow(2.5 / z, StepP)) / (1.0 - Math.Pow(2.5 / StepDeepest, StepP));
+		/// <summary>The north face over a drop of <paramref name="drop"/> notches (cells): the one drop law.</summary>
+		private static float Hd(float drop) => RM_PitLookMath.WallHeightForDrop(drop);
 
-		private static float Curve(float[] table, double top, float notches)
-		{
-			if (notches <= 0f) return 0f;
-			double z = notches * 0.5;
-			if (z <= 2.5) return RM_UnderLiquid.FaceAt(table, notches);
-			return (float)(table[5] + (top - table[5]) * Rise(Math.Min(z, StepDeepest)));
-		}
-
-		/// <summary>How far south of its top edge a north-wall point at depth <paramref name="notches"/> shows (cells).</summary>
-		public static float StepH(float notches)
-		{
-			if (notches <= 0f) return 0f;
-			if (notches <= 4f) return RM_UnderLiquid.FaceAt(StepNorthTable, notches);
-			double z = notches * 0.5, h2 = StepNorthTable[4];
-			if (z <= 4.0) return (float)(h2 + StepHSlope * (z - 2.0));
-			return (float)(h2 + 2.0 * StepHSlope + StepHLog * Math.Log(Math.Min(z, StepDeepest) / 4.0, 2.0));
-		}
-
-		/// <summary>How far in from its edge a side-wall point at depth <paramref name="notches"/> shows (cells).</summary>
-		public static float StepW(float notches) => Curve(StepSideTable, StepWTop, notches);
+		/// <summary>A side strip over a drop of <paramref name="drop"/> notches (cells): the one drop law.</summary>
+		private static float Wd(float drop) => RM_PitLookMath.SideWidthForDrop(drop);
 
 		/// <summary>The tone of a surface point at depth <paramref name="notches"/> (a multiplier on undug ground; 1 at the ground).</summary>
 		public static float StepK(float notches) => (float)(KFloor + (1.0 - KFloor) * Math.Pow(1.0 + Math.Max(0f, notches) * 0.5 / KScale, -KPow));
@@ -352,13 +330,18 @@ namespace RimMandrake.FlowWorks
 			return a <= 0f ? 0f : (a >= 1f ? 1f : a);
 		}
 
-		/// <summary>Everything one square draws under the stepped rule, sizes in cells, y DOWN from the north edge (as the twin).</summary>
+		/// <summary>Everything one square draws under the stepped rule, sizes in cells, y DOWN from the north edge (as the twin).
+		/// The foot wedges (Wg*) carry a taller neighbour's face foot into this square where three floors meet at a corner.</summary>
 		public struct StepPlan
 		{
 			public int D, Zn, Zw, Ze, Znw, Zne;
 			public float T, L, R, Lt, Rt, HvL, HvR, Sl, CnwW, CnwH, CneW, CneH;
-			public bool LipN, LipW, LipE, DotNw, DotNe, EdgeN, EdgeS, EdgeW, EdgeE;
-			public float LipN0, LipN1, LipW0, LipE0;
+			/// <summary>West / east wedge under the north face: its width along the face's foot and the depth (y) its point reaches
+			/// down the side edge (the west / east square's taller north band, over the higher diagonal).</summary>
+			public float WgW, WgWh, WgE, WgEh;
+			/// <summary>North-west / north-east wedge beside a side strip: its height down the strip's edge and the width (x from the
+			/// side) its point reaches along the north edge (the north square's wider side strip, under the higher diagonal).</summary>
+			public float WgNW, WgNWw, WgNE, WgNEw;
 
 			/// <summary>The west (or east) wall's width at height y: the strip at the floor below the north face; beside the face,
 			/// straight down by hv at the top width, then a mitre to the floor strip.</summary>
@@ -373,44 +356,332 @@ namespace RimMandrake.FlowWorks
 		}
 
 		/// <summary>The plan of a square at depth <paramref name="d"/> (notches) from its neighbours' depths, with
-		/// <paramref name="lv"/> notches of liquid standing in it (the faces show down to the waterline only). The twin's plan_cell.</summary>
+		/// <paramref name="lv"/> notches of liquid standing in it (the faces show down to the waterline only). Every size, the join
+		/// sizes included, is the drop law of the wall it draws (twin model/pitedges.py step_plan_new).</summary>
 		public static StepPlan PlanStep(int d, int n, int s, int w, int e, int nw, int ne, float lv)
 		{
 			StepPlan p = new StepPlan { D = d, Zn = n, Zw = w, Ze = e, Znw = nw, Zne = ne };
 			if (d <= 0) return p;
 			float de = d - (lv > 0f ? lv : 0f);
-			p.T = n < de ? StepH(de) - StepH(n) : 0f;
-			p.L = w < de ? StepW(de) - StepW(w) : 0f;
-			p.R = e < de ? StepW(de) - StepW(e) : 0f;
-			p.Lt = n < de && w < n ? StepW(n) - StepW(w) : 0f;
-			p.Rt = n < de && e < n ? StepW(n) - StepW(e) : 0f;
-			p.HvL = n < de && w > n ? StepH(Math.Min(w, de)) - StepH(n) : 0f;
-			p.HvR = n < de && e > n ? StepH(Math.Min(e, de)) - StepH(n) : 0f;
-			p.Sl = s < d ? RM_WallFaceMath.SouthLining(d - s) : 0f;
+			if (n < de)
+			{
+				p.T = Hd(de - n);
+				p.Lt = w < n ? Wd(n - w) : 0f;
+				p.Rt = e < n ? Wd(n - e) : 0f;
+				p.HvL = w > n ? Hd(Math.Min(w, de) - n) : 0f;
+				p.HvR = e > n ? Hd(Math.Min(e, de) - n) : 0f;
+			}
+			p.L = w < de ? Wd(de - w) : 0f;
+			p.R = e < de ? Wd(de - e) : 0f;
+			p.Sl = RM_PitLookMath.EdgeLineWidth(d, s);
 			if (n >= d && w >= d && nw < de)
 			{
-				p.CnwW = StepW(de) - StepW(nw);
-				p.CnwH = StepH(de) - StepH(nw);
+				p.CnwW = Wd(de - nw);
+				p.CnwH = Hd(de - nw);
 			}
 			if (n >= d && e >= d && ne < de)
 			{
-				p.CneW = StepW(de) - StepW(ne);
-				p.CneH = StepH(de) - StepH(ne);
+				p.CneW = Wd(de - ne);
+				p.CneH = Hd(de - ne);
 			}
-			p.LipN = n < d;
-			p.LipN0 = p.Lt;
-			p.LipN1 = 1f - p.Rt;
-			p.LipW = w < d;
-			p.LipW0 = n < d ? p.HvL : 0f;
-			p.LipE = e < d;
-			p.LipE0 = n < d ? p.HvR : 0f;
-			p.DotNw = n >= d && w >= d && nw < d;
-			p.DotNe = n >= d && e >= d && ne < d;
-			p.EdgeN = n > d;
-			p.EdgeS = s > d;
-			p.EdgeW = w > d;
-			p.EdgeE = e > d;
+			// the foot wedges: one wall on this floor with two drops side by side (three floors meet at a corner); the taller face's
+			// foot runs into this square's shorter face at 45 degrees instead of a sudden step (Codex review 2, 2026-12-12)
+			if (n < de && w == d && nw < n)
+			{
+				p.WgWh = Hd(de - nw);
+				p.WgW = p.WgWh - p.T;
+			}
+			if (n < de && e == d && ne < n)
+			{
+				p.WgEh = Hd(de - ne);
+				p.WgE = p.WgEh - p.T;
+			}
+			if (w < de && n == d && nw < w)
+			{
+				p.WgNWw = Wd(de - nw);
+				p.WgNW = p.WgNWw - p.L;
+			}
+			if (e < de && n == d && ne < e)
+			{
+				p.WgNEw = Wd(de - ne);
+				p.WgNE = p.WgNEw - p.R;
+			}
 			return p;
+		}
+
+		// ── the joins (his walk of 2026-12-12, station 1: "black outlines sometimes come together and sometimes overextend ... the
+		// white highlights ... are sometimes overlapping each other and add whiteness. Sometimes they don't come together all the
+		// way leaving an empty notch"; twin model/pitedges.py plan_new / lip_polys_new, one golden: PitEdgeJoinChecks) ──────────
+		// One line width for every piece; a line along an edge spans exactly where the higher floor touches that edge, so it stops at
+		// that floor's own side strip on all four sides; a lip band lies on this floor only, each part of it once.
+
+		/// <summary>The width of every piece of the stepped rule's black outline (cells).</summary>
+		public const float EdgeLine = RM_PitLookMath.UniformEdgeLineWidth;
+
+		/// <summary>Side indices of the join math: north, south, west, east.</summary>
+		public const int SideN = 0, SideS = 1, SideW = 2, SideE = 3;
+
+		/// <summary>Where the HIGHER neighbour's floor on <paramref name="side"/> touches the shared edge, from <paramref name="a0"/>
+		/// to <paramref name="a1"/> along it (0..1, west to east or north to south): that floor less its own faces that reach the
+		/// edge (its side strips, else its corner pieces or the end of its north band).</summary>
+		public static void FloorEdgeSpan(int side, int n, int s, int w, int e, int nw, int ne, int sw, int se, out float a0, out float a1)
+		{
+			switch (side)
+			{
+				case SideN:
+					a0 = nw < n ? Wd(n - nw) : 0f;
+					a1 = 1f - (ne < n ? Wd(n - ne) : 0f);
+					return;
+				case SideS:
+					a0 = sw < s ? Wd(s - sw) : (w < s ? Wd(s - w) : 0f);
+					a1 = 1f - (se < s ? Wd(s - se) : (e < s ? Wd(s - e) : 0f));
+					return;
+				case SideW:
+					a0 = nw < w ? Hd(w - nw) : (n < w ? Hd(w - n) : 0f);
+					a1 = 1f;
+					return;
+				default:
+					a0 = ne < e ? Hd(e - ne) : (n < e ? Hd(e - n) : 0f);
+					a1 = 1f;
+					return;
+			}
+		}
+
+		/// <summary>Does a square at depth <paramref name="d"/> draw the outline's corner square at the corner it shares with the
+		/// diagonal <paramref name="dDiag"/>? When the diagonal is higher than this square and than both squares beside it, each of
+		/// those draws its line along the diagonal to this corner and this square closes their L.</summary>
+		public static bool ClosesJoin(int d, int dA, int dB, int dDiag)
+		{
+			return d > dDiag && dA > dDiag && dB > dDiag;
+		}
+
+		/// <summary>The stepped rule's black outline of a dug square: rectangles (x0, z0, x1, z1; z north) into
+		/// <paramref name="into"/> (32 floats). Returns how many.</summary>
+		public static int JoinLines(int d, int n, int s, int w, int e, int nw, int ne, int sw, int se, float[] into)
+		{
+			if (d <= 0) return 0;
+			float k = EdgeLine, a0, a1;
+			int c = 0;
+			if (n < d)
+			{
+				FloorEdgeSpan(SideN, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				if (a1 > a0) Rect(into, c++, a0, 1f - k, a1, 1f);
+			}
+			if (s < d)
+			{
+				FloorEdgeSpan(SideS, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				if (a1 > a0) Rect(into, c++, a0, 0f, a1, k);
+			}
+			if (w < d)
+			{
+				FloorEdgeSpan(SideW, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				if (a1 > a0) Rect(into, c++, 0f, 1f - a1, k, 1f - a0);
+			}
+			if (e < d)
+			{
+				FloorEdgeSpan(SideE, n, s, w, e, nw, ne, sw, se, out a0, out a1);
+				if (a1 > a0) Rect(into, c++, 1f - k, 1f - a1, 1f, 1f - a0);
+			}
+			if (ClosesJoin(d, n, w, nw)) Rect(into, c++, 0f, 1f - k, k, 1f);
+			if (ClosesJoin(d, n, e, ne)) Rect(into, c++, 1f - k, 1f - k, 1f, 1f);
+			if (ClosesJoin(d, s, w, sw)) Rect(into, c++, 0f, 0f, k, k);
+			if (ClosesJoin(d, s, e, se)) Rect(into, c++, 1f - k, 0f, 1f, k);
+			return c;
+		}
+
+		/// <summary>The pale lip band of a dug square (this floor, along each edge whose neighbour is deeper) as polygons (x, z pairs,
+		/// z north, clockwise seen from above) into <paramref name="into"/>, cleared first, overlapping nowhere: the north and south
+		/// bands take the corners they reach, the west and east bands run between them, a band beside a corner piece starts along
+		/// the piece's mitred foot, and an inside corner (only the diagonal deeper) gets one LipBand square. Returns how many.</summary>
+		public static int JoinLips(int d, int n, int s, int w, int e, int nw, int ne, int sw, int se, StepPlan sp,
+			System.Collections.Generic.List<float[]> into)
+		{
+			into.Clear();
+			if (d <= 0) return 0;
+			float b = LipBand, L = sp.L, R = sp.R, T = sp.T;
+			bool nBand = false, sBand = false;
+			float n0 = 0f, n1 = 0f;
+			if (n > d)
+			{
+				n0 = Math.Max(L, sp.CnwW);
+				n1 = 1f - Math.Max(R, sp.CneW);
+				if (n1 > n0)
+				{
+					nBand = true;
+					into.Add(Down(n0, 0f, n1, b));
+				}
+			}
+			if (s > d && 1f - R > L)
+			{
+				sBand = true;
+				into.Add(Down(L, 1f - b, 1f - R, 1f));
+			}
+			for (int side = 0; side < 2; side++)
+			{
+				bool east = side == 1;
+				if ((east ? e : w) <= d) continue;
+				float cw = east ? sp.CneW : sp.CnwW, ch = east ? sp.CneH : sp.CnwH;
+				bool sReach = sBand && (east ? 1f - R > 1f - b : L < b);
+				bool nReach = nBand && (east ? n1 > 1f - b : n0 < b);
+				float bot = sReach ? 1f - b : 1f;
+				if (nReach)
+				{
+					if (bot > b) AddSide(into, east, YDown(0f, b, b, bot));
+				}
+				else if (cw > 0f)
+				{
+					// beside the piece: its mitred foot runs from (side, ch) up to (side + cw, ch - min(cw, ch)) (CornerPoly)
+					float m = Math.Min(cw, ch);
+					if (b <= cw)
+					{
+						AddSide(into, east, new[] { 0f, ch, b, ch - m * b / cw, b, bot, 0f, bot });
+					}
+					else
+					{
+						AddSide(into, east, new[] { 0f, ch, cw, ch - m, cw, bot, 0f, bot });
+						AddSide(into, east, YDown(cw, 0f, b, bot));
+					}
+				}
+				else if (bot > T)
+				{
+					AddSide(into, east, YDown(0f, T, b, bot));
+				}
+			}
+			if (n == d && w == d && nw > d) into.Add(Down(0f, 0f, b, b));
+			if (n == d && e == d && ne > d) into.Add(Down(1f - b, 0f, 1f, b));
+			if (s == d && w == d && sw > d) into.Add(Down(0f, 1f - b, b, 1f));
+			if (s == d && e == d && se > d) into.Add(Down(1f - b, 1f - b, 1f, 1f));
+			return into.Count;
+		}
+
+		/// <summary>A rectangle given y DOWN from the north edge, as a clockwise polygon in x, z (z north).</summary>
+		private static float[] Down(float x0, float y0, float x1, float y1)
+		{
+			return new[] { x0, 1f - y0, x1, 1f - y0, x1, 1f - y1, x0, 1f - y1 };
+		}
+
+		/// <summary>A rectangle in (x, y DOWN) pairs, clockwise seen from above.</summary>
+		private static float[] YDown(float x0, float y0, float x1, float y1)
+		{
+			return new[] { x0, y0, x1, y0, x1, y1, x0, y1 };
+		}
+
+		/// <summary>Adds a west-side polygon given in (x, y DOWN) pairs as x, z (z north); on the east side mirrored, its order
+		/// reversed so it winds as the west one does (a mirrored polygon winds the other way and the GPU culls it).</summary>
+		private static void AddSide(System.Collections.Generic.List<float[]> into, bool east, float[] xy)
+		{
+			int nv = xy.Length / 2;
+			float[] q = new float[xy.Length];
+			for (int i = 0; i < nv; i++)
+			{
+				int j = east ? nv - 1 - i : i;
+				float x = xy[2 * j];
+				q[2 * i] = east ? 1f - x : x;
+				q[2 * i + 1] = 1f - xy[2 * j + 1];
+			}
+			into.Add(q);
+		}
+
+		/// <summary>Wedge indices: under the north face at its west / east end; beside the west / east strip at its north end.</summary>
+		public const int WedgeW = 0, WedgeE = 1, WedgeNW = 2, WedgeNE = 3;
+
+		/// <summary>Does the plan carry any foot wedge?</summary>
+		public static bool HasWedge(StepPlan p) => p.WgW > 0f || p.WgE > 0f || p.WgNW > 0f || p.WgNE > 0f;
+
+		/// <summary>Foot wedge <paramref name="which"/> as a triangle (x, z pairs, z north, clockwise seen from above) in
+		/// <paramref name="xz"/> (6 floats): its right-angle corner first, then the two ends of its slope. False when there is none.</summary>
+		public static bool WedgePoly(StepPlan p, int which, float[] xz)
+		{
+			float t = 1f - p.T;
+			switch (which)
+			{
+				case WedgeW:
+					if (!(p.WgW > 0f)) return false;
+					Set6(xz, 0f, t, p.WgW, t, 0f, 1f - p.WgWh);
+					return true;
+				case WedgeE:
+					if (!(p.WgE > 0f)) return false;
+					Set6(xz, 1f, t, 1f, 1f - p.WgEh, 1f - p.WgE, t);
+					return true;
+				case WedgeNW:
+					if (!(p.WgNW > 0f)) return false;
+					Set6(xz, p.L, 1f, p.WgNWw, 1f, p.L, 1f - p.WgNW);
+					return true;
+				default:
+					if (!(p.WgNE > 0f)) return false;
+					Set6(xz, 1f - p.R, 1f, 1f - p.R, 1f - p.WgNE, 1f - p.WgNEw, 1f);
+					return true;
+			}
+		}
+
+		private static void Set6(float[] xz, float a, float b, float c, float d, float e, float f)
+		{
+			xz[0] = a; xz[1] = b; xz[2] = c; xz[3] = d; xz[4] = e; xz[5] = f;
+		}
+
+		/// <summary>Polygon <paramref name="q"/> (x, z pairs) less every foot wedge of the plan: each wedge's slope cuts away the
+		/// side holding its right-angle corner (inside the floor that side is the wedge alone). The same array when there is none.</summary>
+		public static float[] ClipWedges(StepPlan p, float[] q)
+		{
+			if (!HasWedge(p)) return q;
+			float[] w = new float[6];
+			for (int k = 0; k < 4 && q.Length >= 6; k++)
+			{
+				if (WedgePoly(p, k, w))
+				{
+					// the slope runs from w[2..3] to w[4..5] for W / NW, and from w[2..3] to w[4..5] for E / NE alike
+					q = ClipAway(q, w[2], w[3], w[4], w[5], w[0], w[1]);
+				}
+			}
+			return q;
+		}
+
+		/// <summary>Sutherland-Hodgman against the line through (ax, az) and (bx, bz): keeps the side away from (cx, cz).</summary>
+		private static float[] ClipAway(float[] q, float ax, float az, float bx, float bz, float cx, float cz)
+		{
+			int n = q.Length / 2;
+			float sc = (bx - ax) * (cz - az) - (bz - az) * (cx - ax);
+			if (sc == 0f) return q;
+			var o = new System.Collections.Generic.List<float>(q.Length + 4);
+			for (int i = 0; i < n; i++)
+			{
+				int j = (i + 1) % n;
+				float fp = ((bx - ax) * (q[2 * i + 1] - az) - (bz - az) * (q[2 * i] - ax)) * sc;
+				float fq = ((bx - ax) * (q[2 * j + 1] - az) - (bz - az) * (q[2 * j] - ax)) * sc;
+				bool pin = fp <= 0f, qin = fq <= 0f;
+				if (pin)
+				{
+					o.Add(q[2 * i]);
+					o.Add(q[2 * i + 1]);
+				}
+				if (pin != qin)
+				{
+					float t = fp / (fp - fq);
+					o.Add(q[2 * i] + (q[2 * j] - q[2 * i]) * t);
+					o.Add(q[2 * i + 1] + (q[2 * j + 1] - q[2 * i + 1]) * t);
+				}
+			}
+			return o.ToArray();
+		}
+
+		/// <summary>The floor of a stepped plan as polygons (x, z pairs, z north) into <paramref name="into"/>, cleared first:
+		/// FloorRects and FloorUnderMitres less the foot wedges. With ReliefFaces they tile the square. Returns how many.</summary>
+		public static int FloorPieces(StepPlan p, System.Collections.Generic.List<float[]> into)
+		{
+			into.Clear();
+			float[] r = new float[8];
+			int nr = FloorRects(p.L, p.R, p.T, p.CnwW, p.CnwH, p.CneW, p.CneH, r);
+			var mitres = new System.Collections.Generic.List<float[]>(2);
+			FloorUnderMitres(p.L, p.R, p.T, p.CnwW, p.CnwH, p.CneW, p.CneH, mitres);
+			for (int i = 0; i < nr + mitres.Count; i++)
+			{
+				float[] q = i < nr
+					? new[] { r[4 * i], r[4 * i + 1], r[4 * i], r[4 * i + 3], r[4 * i + 2], r[4 * i + 3], r[4 * i + 2], r[4 * i + 1] }
+					: mitres[i - nr];
+				q = ClipWedges(p, q);
+				if (q.Length >= 6 && PolyArea(q) > 1e-6f) into.Add(q);
+			}
+			return into.Count;
 		}
 
 		/// <summary>The depth (notches) a point casts from: a wall point stands at its wall's TOP, a floor point at its floor. The
@@ -702,15 +973,18 @@ namespace RimMandrake.FlowWorks
 			return Math.Abs(a) * 0.5f;
 		}
 
-		/// <summary>The face polygons of a stepped plan, as the walls layer draws them (x, z pairs, z north), with each one's cut kind:
-		/// the north face, the west and east faces, the north-west and north-east corner pieces.</summary>
-		public static void ReliefFaces(StepPlan p, System.Collections.Generic.List<float[]> polys, System.Collections.Generic.List<int> kinds)
+		/// <summary>The face polygons of a stepped plan, as the walls layer draws them (x, z pairs, z north), with each one's cut kind
+		/// and, into <paramref name="tops"/> when given, the depth at its top (the wall it belongs to hangs from there): the north
+		/// face, the west and east faces, the north-west and north-east corner pieces, the foot wedges.</summary>
+		public static void ReliefFaces(StepPlan p, System.Collections.Generic.List<float[]> polys, System.Collections.Generic.List<int> kinds,
+			System.Collections.Generic.List<int> tops = null)
 		{
 			float t = p.T;
 			if (t > 0f)
 			{
 				polys.Add(new[] { p.Lt, 1f, 1f - p.Rt, 1f, 1f - p.Rt, 1f - p.HvR, 1f - p.R, 1f - t, p.L, 1f - t, p.Lt, 1f - p.HvL });
 				kinds.Add(CutNorth);
+				tops?.Add(p.Zn);
 			}
 			for (int side = 0; side < 2; side++)
 			{
@@ -735,6 +1009,7 @@ namespace RimMandrake.FlowWorks
 				}
 				polys.Add(q);
 				kinds.Add(east ? CutEast : CutWest);
+				tops?.Add(east ? p.Ze : p.Zw);
 			}
 			float[] xz = new float[8];
 			if (p.CnwW > 0f)
@@ -742,22 +1017,31 @@ namespace RimMandrake.FlowWorks
 				CornerPoly(false, p.CnwW, p.CnwH, xz);
 				polys.Add((float[])xz.Clone());
 				kinds.Add(CutWest);
+				tops?.Add(p.Znw);
 			}
 			if (p.CneW > 0f)
 			{
 				CornerPoly(true, p.CneW, p.CneH, xz);
 				polys.Add((float[])xz.Clone());
 				kinds.Add(CutEast);
+				tops?.Add(p.Zne);
+			}
+			float[] wg = new float[6];
+			for (int k = 0; k < 4; k++)
+			{
+				if (!WedgePoly(p, k, wg)) continue;
+				polys.Add((float[])wg.Clone());
+				kinds.Add(k == WedgeNW ? CutWest : k == WedgeNE ? CutEast : CutNorth);
+				tops?.Add(k == WedgeW || k == WedgeNW ? p.Znw : p.Zne);
 			}
 		}
 
-		/// <summary>The cut of a face kind in the plan at the liquid's level: how far the dry part reaches from the face's edge.</summary>
-		public static float CutOf(StepPlan wet, int kind, int index, int cornerIndexWest, int cornerIndexEast)
+		/// <summary>The cut of a face of kind <paramref name="kind"/> whose wall hangs from depth <paramref name="top"/>, with the
+		/// liquid's line at depth <paramref name="deWet"/> (notches): how far the dry part reaches from the face's edge, by the drop law
+		/// that sized the face.</summary>
+		public static float CutAt(int kind, int top, float deWet)
 		{
-			if (kind == CutNorth) return wet.T;
-			if (index == cornerIndexWest) return wet.CnwW;
-			if (index == cornerIndexEast) return wet.CneW;
-			return kind == CutWest ? wet.L : wet.R;
+			return kind == CutNorth ? Hd(deWet - top) : Wd(deWet - top);
 		}
 
 		/// <summary>The ONE sheet over a square at depth <paramref name="d"/> with <paramref name="lv"/> notches of clear liquid under the
@@ -770,25 +1054,17 @@ namespace RimMandrake.FlowWorks
 			into.Clear();
 			if (!(lv > 0f) || d <= 0) return 0;
 			StepPlan full = PlanStep(d, n, s, w, e, nw, ne, 0f);
-			StepPlan wet = PlanStep(d, n, s, w, e, nw, ne, lv);
-			float[] r = new float[8];
-			int nr = FloorRects(full.L, full.R, full.T, full.CnwW, full.CnwH, full.CneW, full.CneH, r);
-			for (int i = 0; i < nr; i++)
-			{
-				float x0 = r[4 * i], z0 = r[4 * i + 1], x1 = r[4 * i + 2], z1 = r[4 * i + 3];
-				AddUnderLine(new[] { x0, z0, x0, z1, x1, z1, x1, z0 }, -1, 0f, wx0, wx1, wz0, wz1, into);
-			}
-			var gaps = new System.Collections.Generic.List<float[]>(2);
-			FloorUnderMitres(full.L, full.R, full.T, full.CnwW, full.CnwH, full.CneW, full.CneH, gaps);
-			foreach (float[] g in gaps) AddUnderLine(g, -1, 0f, wx0, wx1, wz0, wz1, into);
-			var polys = new System.Collections.Generic.List<float[]>(5);
-			var kinds = new System.Collections.Generic.List<int>(5);
-			ReliefFaces(full, polys, kinds);
-			int cw = full.CnwW > 0f ? polys.Count - (full.CneW > 0f ? 2 : 1) : -1;
-			int ce = full.CneW > 0f ? polys.Count - 1 : -1;
+			float deWet = d - lv;
+			var floor = new System.Collections.Generic.List<float[]>(4);
+			FloorPieces(full, floor);
+			foreach (float[] f in floor) AddUnderLine(f, -1, 0f, wx0, wx1, wz0, wz1, into);
+			var polys = new System.Collections.Generic.List<float[]>(9);
+			var kinds = new System.Collections.Generic.List<int>(9);
+			var tops = new System.Collections.Generic.List<int>(9);
+			ReliefFaces(full, polys, kinds, tops);
 			for (int i = 0; i < polys.Count; i++)
 			{
-				AddUnderLine(polys[i], kinds[i], CutOf(wet, kinds[i], i, cw, ce), wx0, wx1, wz0, wz1, into);
+				AddUnderLine(polys[i], kinds[i], CutAt(kinds[i], tops[i], deWet), wx0, wx1, wz0, wz1, into);
 			}
 			return into.Count;
 		}

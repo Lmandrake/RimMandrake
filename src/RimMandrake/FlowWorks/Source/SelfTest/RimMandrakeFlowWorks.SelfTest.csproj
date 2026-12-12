@@ -80,6 +80,7 @@
     <Compile Include="UnderLiquidParityChecks.cs" />
     <Compile Include="PitReliefParityChecks.cs" />
     <Compile Include="PitSteppedReliefChecks.cs" />
+    <Compile Include="PitEdgeJoinChecks.cs" />
     <Compile Include="..\Superdeep\RM_UnderLiquid.cs" />
     <Compile Include="..\Superdeep\RM_PawnCutMath.cs" />
     <Compile Include="PawnCutChecks.cs" />

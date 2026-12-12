@@ -362,29 +362,19 @@ namespace RimMandrake.FlowWorks
 		/// written before the rule keeps reading today's face tables; a check of the rule sets it.</summary>
 		public static bool Relief;
 
-		/// <summary>The north face over a drop of <paramref name="exposed"/> notches from the ground: today's table, or under the
-		/// stepped rule the face keeps rising past 2.5 m (RM_PitReliefMath.StepH; equal to the table up to 2.5 m).</summary>
-		public static float NorthFace(float exposed) => Relief ? RM_PitReliefMath.StepH(exposed) : FaceAt(RM_WallFaceMath.NorthByDrop, exposed);
+		/// <summary>The north face over a drop of <paramref name="exposed"/> notches: today's table, or under the stepped rule the
+		/// one drop law (RM_PitLookMath.WallHeightForDrop, the size RM_PitReliefMath.PlanStep draws).</summary>
+		public static float NorthFace(float exposed) => Relief ? RM_PitLookMath.WallHeightForDrop(exposed) : FaceAt(RM_WallFaceMath.NorthByDrop, exposed);
 
-		public static float SideFace(float exposed) => Relief ? RM_PitReliefMath.StepW(exposed) : FaceAt(RM_WallFaceMath.SideByDrop, exposed);
+		public static float SideFace(float exposed) => Relief ? RM_PitLookMath.SideWidthForDrop(exposed) : FaceAt(RM_WallFaceMath.SideByDrop, exposed);
 
 		/// <summary>The north face a square at depth <paramref name="d"/> shows over a neighbour at <paramref name="n"/> (notches)
-		/// with <paramref name="lv"/> notches of liquid standing in it. Stepped rule: only the part of the wall between the two
-		/// floors, H(d - lv) - H(n), so a riser's top meets the side walls part way down; off: today's face by the drop.</summary>
-		public static float NorthFaceAt(int d, int n, float lv)
-		{
-			if (!Relief) return NorthFace(Exposed(d, n, lv));
-			float de = d - (lv > 0f ? lv : 0f);
-			return de > n ? RM_PitReliefMath.StepH(de) - RM_PitReliefMath.StepH(n) : 0f;
-		}
+		/// with <paramref name="lv"/> notches of liquid standing in it: the face over the drop from the neighbour to the waterline
+		/// (the stepped rule's drop law, or today's table).</summary>
+		public static float NorthFaceAt(int d, int n, float lv) => NorthFace(Exposed(d, n, lv));
 
-		/// <summary>The side strip, as NorthFaceAt: W(d - lv) - W(n) under the stepped rule.</summary>
-		public static float SideFaceAt(int d, int n, float lv)
-		{
-			if (!Relief) return SideFace(Exposed(d, n, lv));
-			float de = d - (lv > 0f ? lv : 0f);
-			return de > n ? RM_PitReliefMath.StepW(de) - RM_PitReliefMath.StepW(n) : 0f;
-		}
+		/// <summary>The side strip, as NorthFaceAt.</summary>
+		public static float SideFaceAt(int d, int n, float lv) => SideFace(Exposed(d, n, lv));
 
 		/// <summary>The cell-local waterline of a thing hung on rotation <paramref name="rot"/> (0 N, 1 E, 2 S, 3 W) over a
 		/// wall of <paramref name="drop"/> notches with <paramref name="levelNotches"/> standing: exactly where the wall layer

@@ -63,16 +63,5 @@ namespace RimMandrake.FlowWorks
 		{
 			return myDepth > neighbourDepth ? UniformEdgeLineWidth : 0f;
 		}
-
-		/// <summary>Applies the 0.2.0 equal-drop nested-cut wall law and uniform edge line width onto a StepPlan.</summary>
-		public static void NormalizeNestedWalls(ref RM_PitReliefMath.StepPlan sp, int d, int n, int s, int w, int e, float lv)
-		{
-			if (d <= 0) return;
-			float eff = Math.Max(0f, d - Math.Max(0f, lv));
-			sp.T = n < eff ? WallHeightForDrop(eff - n) : 0f;
-			sp.L = w < eff ? SideWidthForDrop(eff - w) : 0f;
-			sp.R = e < eff ? SideWidthForDrop(eff - e) : 0f;
-			sp.Sl = EdgeLineWidth(d, s);
-		}
 	}
 }

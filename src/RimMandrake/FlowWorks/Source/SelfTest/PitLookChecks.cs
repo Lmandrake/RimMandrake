@@ -47,16 +47,20 @@ namespace RimMandrake.FlowWorks.SelfTest
                     prevH = h; prevShade = sh; prevFloor = fl;
                 }
 
-                // Equal drops produce EQUAL wall heights & side widths inside nested cuts and from ground
+                // Equal drops produce EQUAL wall heights & side widths inside nested cuts and from ground: the walls layer's one plan
+                // (RM_PitReliefMath.PlanStep), its corner pieces included
                 for (int outer = 1; outer <= 12; outer++)
                 for (int drop = 1; drop <= 12; drop++)
                 {
-                    var fromGround = new RM_PitReliefMath.StepPlan();
-                    RM_PitLookMath.NormalizeNestedWalls(ref fromGround, drop, 0, 0, 0, 0, 0f);
-                    var nested = new RM_PitReliefMath.StepPlan();
-                    RM_PitLookMath.NormalizeNestedWalls(ref nested, outer + drop, outer, outer, outer, outer, 0f);
+                    var fromGround = RM_PitReliefMath.PlanStep(drop, 0, 0, 0, 0, 0, 0, 0f);
+                    var nested = RM_PitReliefMath.PlanStep(outer + drop, outer, outer, outer, outer, outer, outer, 0f);
                     Need(Math.Abs(fromGround.T - nested.T) < 1e-6f && Math.Abs(fromGround.L - nested.L) < 1e-6f && Math.Abs(fromGround.R - nested.R) < 1e-6f,
                         $"outer={outer} drop={drop}: nested walls ({nested.T},{nested.L},{nested.R}) != ground walls ({fromGround.T},{fromGround.L},{fromGround.R})");
+                    var cornerGround = RM_PitReliefMath.PlanStep(drop, drop, drop, drop, drop, 0, 0, 0f);
+                    var cornerNested = RM_PitReliefMath.PlanStep(outer + drop, outer + drop, outer + drop, outer + drop, outer + drop, outer, outer, 0f);
+                    Need(Math.Abs(cornerGround.CnwW - cornerNested.CnwW) < 1e-6f && Math.Abs(cornerGround.CnwH - cornerNested.CnwH) < 1e-6f
+                        && Math.Abs(cornerGround.CnwH - RM_PitLookMath.WallHeightForDrop(drop)) < 1e-6f,
+                        $"outer={outer} drop={drop}: nested corner piece ({cornerNested.CnwW},{cornerNested.CnwH}) != ground ({cornerGround.CnwW},{cornerGround.CnwH})");
                 }
 
                 // Uniform edge line width: single-sided (deeper owns it, shallower draws 0), identical across all drops
@@ -79,7 +83,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 void Need(bool ok, string why) { n++; if (!ok) { bad++; first ??= why; } }
 
                 string walls = RiverSwitchFlipChecks.Src(Path.Combine("Superdeep", "RM_ExcavationWalls.cs"));
-                Need(walls.Contains("RM_PitLookMath.NormalizeNestedWalls"), "RM_ExcavationWalls does not apply RM_PitLookMath.NormalizeNestedWalls");
+                Need(walls.Contains("RM_PitReliefMath.PlanStep(d, north, south, west, east, nw, ne, lv)"), "RM_ExcavationWalls does not draw from RM_PitReliefMath.PlanStep");
                 Need(walls.Contains("ProofPitDepthLook"), "RM_ExcavationWalls missing ProofPitDepthLook");
 
                 string csproj = RiverSwitchFlipChecks.Src("RimMandrake_FlowWorks.csproj");

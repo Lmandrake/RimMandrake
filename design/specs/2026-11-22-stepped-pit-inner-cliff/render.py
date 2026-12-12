@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pitrule as R  # noqa: E402
+import pitedges as E  # noqa: E402  (pitrule put its folder on the path)
 
 # lookup tables (the rule's functions are scalar; these are their exact samples, for numpy)
 _ZT = np.linspace(0.0, R.DEEPEST, 4001)
@@ -153,15 +154,33 @@ def classify(grid, ppc, pad):
                 in_cne = ((1 - x) < cw2) & (y < ch2 - m * (1 - x) / cw2)
             # depths of wall points
             if in_w.any():
-                zz = np.where(in_w, np.clip(Winv(R.W(p["zw"]) + x), p["zw"], p["d"]), zz)
+                zz = np.where(in_w, np.clip(p["zw"] + Winv(x), p["zw"], p["d"]), zz)
             if in_e.any():
-                zz = np.where(in_e, np.clip(Winv(R.W(p["ze"]) + (1 - x)), p["ze"], p["d"]), zz)
+                zz = np.where(in_e, np.clip(p["ze"] + Winv(1 - x), p["ze"], p["d"]), zz)
             if in_n.any():
-                zz = np.where(in_n, np.clip(Hinv(R.H(p["zn"]) + y), p["zn"], p["d"]), zz)
+                zz = np.where(in_n, np.clip(p["zn"] + Hinv(y), p["zn"], p["d"]), zz)
             if in_cnw.any():
-                zz = np.where(in_cnw, np.clip(Winv(R.W(p["znw"]) + x), p["znw"], p["d"]), zz)
+                zz = np.where(in_cnw, np.clip(p["znw"] + Winv(x), p["znw"], p["d"]), zz)
             if in_cne.any():
-                zz = np.where(in_cne, np.clip(Winv(R.W(p["zne"]) + (1 - x)), p["zne"], p["d"]), zz)
+                zz = np.where(in_cne, np.clip(p["zne"] + Winv(1 - x), p["zne"], p["d"]), zz)
+            # the foot wedges (three floors at a corner): a neighbour's taller face carried in, at that face's depths
+            joins = E.plan_new(R.notches9(grid, r, c))
+            wedge_tops = []
+            for fkind, poly in joins.faces:
+                if not fkind.startswith("wedge"):
+                    continue
+                inw = E._poly_inside(poly, x, y)
+                top = p["znw"] if fkind in ("wedge_w", "wedge_nw") else p["zne"]
+                if fkind in ("wedge_w", "wedge_e"):
+                    zz = np.where(inw, np.clip(top + Hinv(y), top, p["d"]), zz)
+                    in_n = in_n | inw
+                else:
+                    zz = np.where(inw, np.clip(top + Winv(x if fkind == "wedge_nw" else 1 - x), top, p["d"]), zz)
+                    if fkind == "wedge_nw":
+                        in_cnw = in_cnw | inw
+                    else:
+                        in_cne = in_cne | inw
+                wedge_tops.append((inw, top))
             wall = in_w | in_e | in_n | in_cnw | in_cne
             zt = zz.copy()               # the depth a point casts shadow from: a wall point stands at its wall's TOP
             zt[in_w] = p["zw"]
@@ -169,40 +188,20 @@ def classify(grid, ppc, pad):
             zt[in_n] = p["zn"]
             zt[in_cnw] = p["znw"]
             zt[in_cne] = p["zne"]
+            for inw, top in wedge_tops:
+                zt[inw] = top
             k[wall] = WALL
             fx[in_w | in_cnw] = 1.0       # a west wall faces east
             fx[in_e | in_cne] = -1.0
             fy[in_n] = -1.0               # a north wall faces south
-            # south lining (the near edge, its face turned away)
-            if p["sl"] > 0:
-                k[(y > 1.0 - p["sl"]) & ~wall] = LINING
-            # lip lines (black, as today)
+            # the black outline and the pale lip band: the joins' model (pitedges.plan_new)
             ln = np.zeros_like(in_w)
-            if p["lip_n"]:
-                a, b = p["lip_n"]
-                ln |= (y < R.RIM_LINE) & (x >= a) & (x <= b)
-            if p["lip_w"]:
-                a, b = p["lip_w"]
-                ln |= (x < R.SIDE_LINE) & (y >= a) & (y <= b)
-            if p["lip_e"]:
-                a, b = p["lip_e"]
-                ln |= ((1 - x) < R.SIDE_LINE) & (y >= a) & (y <= b)
-            if p["dot_nw"]:
-                ln |= (x < R.SIDE_LINE) & (y < R.RIM_LINE)
-            if p["dot_ne"]:
-                ln |= ((1 - x) < R.SIDE_LINE) & (y < R.RIM_LINE)
+            for x0, y0, x1, y1 in joins.lines:
+                ln |= (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)
             k[ln] = LINE
-            # the pale lip band of this floor where a neighbour is deeper (on the floor only, inside the lines)
             lip = np.zeros_like(in_w)
-            B = R.LIP_BAND
-            if p["edge_s"]:
-                lip |= y > 1.0 - B
-            if p["edge_n"]:
-                lip |= y < B
-            if p["edge_w"]:
-                lip |= x < B
-            if p["edge_e"]:
-                lip |= (1 - x) < B
+            for poly in joins.lips:
+                lip |= E._poly_inside(poly, x, y)
             k[lip & (k == FLOOR)] = LIPK
             Y0, X0 = (r + pad) * ppc, (c + pad) * ppc
             kind[Y0:Y0 + ppc, X0:X0 + ppc] = k

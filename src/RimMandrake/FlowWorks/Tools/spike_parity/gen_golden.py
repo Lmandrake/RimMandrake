@@ -39,7 +39,7 @@ from f64_mirror import layout_f64  # noqa: E402
 # pit, 52182cca96). The harness runs them Verse-free, so RM_UnderLiquid.Relief stays off: the mode the mirror claims.
 SOURCES = ("Source/Superdeep/RM_SpikeDrawMath.cs", "Source/Superdeep/RM_SpikeStakes.cs", "Source/RM_WallFaceMath.cs",
            "Source/RM_Volume.cs", "Source/RM_StockMath.cs", "Source/Superdeep/RM_UnderLiquid.cs",
-           "Source/RM_PitReliefMath.cs", "Source/RM_DigDepthMath.cs")
+           "Source/RM_PitReliefMath.cs", "Source/RM_PitLookMath.cs", "Source/RM_DigDepthMath.cs")
 GOLDEN = TOOLS / "spike_parity_golden.json"
 SEEDS = (0, 1, 7, 42, 12345, -3)
 

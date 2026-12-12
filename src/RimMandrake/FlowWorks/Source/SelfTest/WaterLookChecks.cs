@@ -233,7 +233,6 @@ namespace RimMandrake.FlowWorks.SelfTest
                 var polys = new System.Collections.Generic.List<float[]>();
                 var kinds = new System.Collections.Generic.List<int>();
                 var wedges = new System.Collections.Generic.List<float[]>();
-                float[] r = new float[8];
                 int read = 0, corners = 0, gaps = 0;
                 float worst = 0f;
                 string worstAt = "-";
@@ -248,14 +247,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                         polys.Clear();
                         kinds.Clear();
                         RM_PitReliefMath.ReliefFaces(f, polys, kinds);
-                        int nr = RM_PitReliefMath.FloorRects(f.L, f.R, f.T, f.CnwW, f.CnwH, f.CneW, f.CneH, r);
-                        RM_PitReliefMath.FloorUnderMitres(f.L, f.R, f.T, f.CnwW, f.CnwH, f.CneW, f.CneH, wedges);
+                        RM_PitReliefMath.FloorPieces(f, wedges);
                         var all = new System.Collections.Generic.List<float[]>(polys);
-                        for (int i = 0; i < nr; i++)
-                        {
-                            float x0 = r[4 * i], z0 = r[4 * i + 1], x1 = r[4 * i + 2], z1 = r[4 * i + 3];
-                            all.Add(new[] { x0, z0, x0, z1, x1, z1, x1, z0 });
-                        }
                         all.AddRange(wedges);
                         read++;
                         if (f.CnwW > 0f || f.CneW > 0f) corners++;
@@ -330,7 +323,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(!walls.Contains("SideUnder(") && !walls.Contains("SeeThrough(") && !walls.Contains("DrownedBandX"),
                     "can-fail: the drowned-wall rectangles are gone");
                 RiverSwitchFlipChecks.Has(walls, @"float lv = sheet \? 0f : lvTrue;", "a wet square under a clear liquid draws the dry pit's faces");
-                RiverSwitchFlipChecks.Has(walls, @"ReliefCell\(map, eng, c, d, sp, note == 0 \|\| sheet, sc, y, ground != null\);", "and its floor shade, lip bands and shadow");
+                RiverSwitchFlipChecks.Has(walls, @"ReliefCell\(map, eng, c, d, sp, south, sw, se, note == 0 \|\| sheet, sc, y, ground != null\);", "and its floor shade, lip bands and shadow");
                 RiverSwitchFlipChecks.Has(looks, @"!RM_WaterLookDraw\.IsStillWater\(map, c\) \|\| eng\.IsExcavated\(c\)", "can-fail: the deep tint leaves dug squares to the one sheet");
                 RiverSwitchFlipChecks.Has(walls, @"RM_PitReliefMath\.ReprintsFloor\(true, false, BesideLiquidTerrain\(map, c\)\)", "a drained square reprints its floor");
                 // live 2026-11-25: a brim-full pit lost its rim outline under the sheet; the rim stands above the water
@@ -422,27 +415,23 @@ namespace RimMandrake.FlowWorks.SelfTest
             RM_PitReliefMath.StepPlan f = RM_PitReliefMath.PlanStep(d, n, s, w, e, nw, ne, 0f);
             var polys = new System.Collections.Generic.List<float[]>();
             var kinds = new System.Collections.Generic.List<int>();
-            RM_PitReliefMath.ReliefFaces(f, polys, kinds);
+            var tops = new System.Collections.Generic.List<int>();
+            RM_PitReliefMath.ReliefFaces(f, polys, kinds, tops);
             int hit = -1, hits = 0;
             for (int i = 0; i < polys.Count; i++) if (Inside(polys[i], x, z)) { hit = i; hits++; }
             if (hits > 1) return null;
             if (hits == 0)
             {
-                float[] r = new float[8];
-                int nr = RM_PitReliefMath.FloorRects(f.L, f.R, f.T, f.CnwW, f.CnwH, f.CneW, f.CneH, r);
-                for (int i = 0; i < nr; i++) if (r[4 * i] < x && x < r[4 * i + 2] && r[4 * i + 1] < z && z < r[4 * i + 3]) return d;
-                var wedges = new System.Collections.Generic.List<float[]>(2);
-                RM_PitReliefMath.FloorUnderMitres(f.L, f.R, f.T, f.CnwW, f.CnwH, f.CneW, f.CneH, wedges);
-                foreach (float[] p in wedges) if (Inside(p, x, z)) return d;
+                var floor = new System.Collections.Generic.List<float[]>(4);
+                RM_PitReliefMath.FloorPieces(f, floor);
+                foreach (float[] p in floor) if (Inside(p, x, z)) return d;
                 return null;
             }
-            int cw = f.CnwW > 0f ? polys.Count - (f.CneW > 0f ? 2 : 1) : -1;
-            int ce = f.CneW > 0f ? polys.Count - 1 : -1;
-            if (kinds[hit] == RM_PitReliefMath.CutNorth) return Inv(RM_PitReliefMath.StepH, (1f - z) + RM_PitReliefMath.StepH(n));
-            if (hit == cw) return Inv(RM_PitReliefMath.StepW, x + RM_PitReliefMath.StepW(nw));
-            if (hit == ce) return Inv(RM_PitReliefMath.StepW, (1f - x) + RM_PitReliefMath.StepW(ne));
-            if (kinds[hit] == RM_PitReliefMath.CutWest) return Inv(RM_PitReliefMath.StepW, x + RM_PitReliefMath.StepW(w));
-            return Inv(RM_PitReliefMath.StepW, (1f - x) + RM_PitReliefMath.StepW(e));
+            // a face point stands its distance from the face's edge down the drop law of the wall it belongs to, from that wall's top
+            int top = tops[hit];
+            if (kinds[hit] == RM_PitReliefMath.CutNorth) return top + Inv(RM_PitLookMath.WallHeightForDrop, 1f - z);
+            if (kinds[hit] == RM_PitReliefMath.CutWest) return top + Inv(RM_PitLookMath.SideWidthForDrop, x);
+            return top + Inv(RM_PitLookMath.SideWidthForDrop, 1f - x);
         }
     }
 }

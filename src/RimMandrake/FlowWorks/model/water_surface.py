@@ -23,67 +23,18 @@ Coordinates: x east, z NORTH (0 at the square's south edge), as the C# draws. De
 import itertools
 import math
 import sys
+from pathlib import Path
 
-# ── ports of RM_PitReliefMath (the stepped rule) ─────────────────────────────────────────────────────────────────────────
-STEP_NORTH = [0.0, 0.7 * 0.12, 0.7 * 0.23, 0.7 * 0.35, 0.7 * 0.50]
-STEP_H_SLOPE, STEP_H_LOG = 0.085, 0.078
-STEP_SIDE = [0.0, 0.06, 0.11, 0.17, 0.23, 0.29]
-STEP_W_TOP, STEP_P, STEP_DEEPEST = 0.46, 0.6, 20.0
+# ── RM_PitReliefMath's plan (the stepped rule under the one drop law): the joins' model, pitedges.py ─────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pitedges as _E  # noqa: E402
 
-
-def face_at(table, e):
-    if e <= 0:
-        return 0.0
-    last = len(table) - 1
-    if e >= last:
-        return table[last]
-    lo = int(e)
-    t = e - lo
-    return table[lo] + (table[lo + 1] - table[lo]) * t
-
-
-def step_h(n):
-    if n <= 0:
-        return 0.0
-    if n <= 4:
-        return face_at(STEP_NORTH, n)
-    z, h2 = n * 0.5, STEP_NORTH[4]
-    if z <= 4.0:
-        return h2 + STEP_H_SLOPE * (z - 2.0)
-    return h2 + 2.0 * STEP_H_SLOPE + STEP_H_LOG * math.log(min(z, STEP_DEEPEST) / 4.0, 2.0)
-
-
-def _rise(z):
-    return (1.0 - (2.5 / z) ** STEP_P) / (1.0 - (2.5 / STEP_DEEPEST) ** STEP_P)
-
-
-def step_w(n):
-    if n <= 0:
-        return 0.0
-    z = n * 0.5
-    if z <= 2.5:
-        return face_at(STEP_SIDE, n)
-    return STEP_SIDE[5] + (STEP_W_TOP - STEP_SIDE[5]) * _rise(min(z, STEP_DEEPEST))
+hd, wd = _E.hd, _E.wd
 
 
 def plan(d, n, s, w, e, nw, ne, lv):
-    """PlanStep: the sizes (cells) of the faces of a square at depth d whose floor is at de = d - lv."""
-    p = dict(T=0.0, L=0.0, R=0.0, Lt=0.0, Rt=0.0, HvL=0.0, HvR=0.0, CnwW=0.0, CnwH=0.0, CneW=0.0, CneH=0.0)
-    if d <= 0:
-        return p
-    de = d - (lv if lv > 0 else 0.0)
-    p["T"] = step_h(de) - step_h(n) if n < de else 0.0
-    p["L"] = step_w(de) - step_w(w) if w < de else 0.0
-    p["R"] = step_w(de) - step_w(e) if e < de else 0.0
-    p["Lt"] = step_w(n) - step_w(w) if n < de and w < n else 0.0
-    p["Rt"] = step_w(n) - step_w(e) if n < de and e < n else 0.0
-    p["HvL"] = step_h(min(w, de)) - step_h(n) if n < de and w > n else 0.0
-    p["HvR"] = step_h(min(e, de)) - step_h(n) if n < de and e > n else 0.0
-    if n >= d and w >= d and nw < de:
-        p["CnwW"], p["CnwH"] = step_w(de) - step_w(nw), step_h(de) - step_h(nw)
-    if n >= d and e >= d and ne < de:
-        p["CneW"], p["CneH"] = step_w(de) - step_w(ne), step_h(de) - step_h(ne)
-    return p
+    """PlanStep: the sizes (cells) of the faces of a square at depth d whose floor is at de = d - lv (foot wedges included)."""
+    return _E.step_plan_new(d, n, w, e, nw, ne, lv)
 
 
 def floor_rects(ww, ew, h, wnw, hnw, wne, hne):
@@ -140,6 +91,32 @@ def faces(p):
             out["CNE"] = [(1 - w, 1 - h + m), (1 - w, 1.0), (1.0, 1.0), (1.0, 1 - h)]
         else:
             out["CNW"] = [(0.0, 1 - h), (0.0, 1.0), (w, 1.0), (w, 1 - h + m)]
+    # the foot wedges (three floors at a corner): a neighbour's taller face carried in (RM_PitReliefMath.WedgePoly)
+    t = 1.0 - p["T"]
+    if p.get("WgW", 0) > 0:
+        out["WGW"] = [(0.0, t), (p["WgW"], t), (0.0, 1.0 - p["WgWh"])]
+    if p.get("WgE", 0) > 0:
+        out["WGE"] = [(1.0, t), (1.0, 1.0 - p["WgEh"]), (1.0 - p["WgE"], t)]
+    if p.get("WgNW", 0) > 0:
+        out["WGNW"] = [(p["L"], 1.0), (p["WgNWw"], 1.0), (p["L"], 1.0 - p["WgNW"])]
+    if p.get("WgNE", 0) > 0:
+        out["WGNE"] = [(1.0 - p["R"], 1.0), (1.0 - p["R"], 1.0 - p["WgNE"]), (1.0 - p["WgNEw"], 1.0)]
+    return out
+
+
+def floor_pieces(f):
+    """The floor of a plan less its foot wedges (RM_PitReliefMath.FloorPieces): each wedge's slope cuts away its corner's side."""
+    out = []
+    for r in floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"]):
+        q = rect_poly(r)
+        for k, wq in faces(f).items():
+            if k.startswith("WG"):
+                (cx, cz), (ax, az), (bx, bz) = wq
+                sc = (bx - ax) * (cz - az) - (bz - az) * (cx - ax)
+                q = clip(q, lambda P: ((bx - ax) * (P[1] - az) - (bz - az) * (P[0] - ax)) * sc <= 0,
+                         _cross_line(ax, az, bx, bz))
+        if len(q) >= 3 and area(q) > 1e-9:
+            out.append(q)
     return out
 
 
@@ -155,6 +132,17 @@ def clip(poly, inside, cross):
         if pin != qin:
             out.append(cross(p, q))
     return out
+
+
+def _cross_line(ax, az, bx, bz):
+    """The crossing of a segment with the line through (ax, az) and (bx, bz), for clip."""
+    def f(P):
+        return (bx - ax) * (P[1] - az) - (bz - az) * (P[0] - ax)
+
+    def cross(p, q):
+        t = f(p) / (f(p) - f(q))
+        return (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    return cross
 
 
 def clip_x_ge(poly, x0):
@@ -203,8 +191,17 @@ def sheet_pieces(d, n, s, w, e, nw, ne, lv, wet_x=(0.0, 1.0), wet_z=(0.0, 1.0)):
         return []
     f = plan(d, n, s, w, e, nw, ne, 0.0)
     wp = plan(d, n, s, w, e, nw, ne, lv)
-    pieces = [rect_poly(r) for r in floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"])]
+    pieces = floor_pieces(f)
     fc = faces(f)
+    de = d - lv
+    # a wedge's wall hangs from its diagonal: its dry part reaches the drop law of that drop at the liquid's level
+    for k, top in (("WGW", nw), ("WGE", ne)):
+        if k in fc:
+            pieces.append(clip_z_le(fc[k], 1.0 - hd(de - top)))
+    if "WGNW" in fc:
+        pieces.append(clip_x_ge(fc["WGNW"], wd(de - nw)))
+    if "WGNE" in fc:
+        pieces.append(clip_x_le(fc["WGNE"], 1.0 - wd(de - ne)))
     if "N" in fc:
         pieces.append(clip_z_le(fc["N"], 1.0 - wp["T"]))
     if "W" in fc:
@@ -247,7 +244,7 @@ def sheet_alpha(clarity, level_m, wet_alpha):
     return 1.0 - (1.0 - wet_alpha) * (1.0 - sa)
 
 
-# ── the independent oracle: a point's true depth, from the dry plan, by inverting the face curves ───────────────────────────
+# ── the independent oracle: a point's true depth, from the dry plan, by inverting the drop law ───────────────────────────
 def _inv(fn, target, hi=40.0):
     lo = 0.0
     for _ in range(60):
@@ -270,20 +267,25 @@ def depth_at(d, n, s, w, e, nw, ne, x, z):
     if len(hits) > 1:
         return None
     if not hits:
-        for r in floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"]):
-            if r[0] < x < r[2] and r[1] < z < r[3]:
+        for q in floor_pieces(f):
+            if inside_poly(q, x, z):
                 return float(d)
         return None
+    # a face point stands its distance from the face's edge down the drop law of its wall, from that wall's top
     k = hits[0]
     if k == "N":
-        return _inv(step_h, (1.0 - z) + step_h(n))
+        return n + _inv(hd, 1.0 - z)
     if k == "W":
-        return _inv(step_w, x + step_w(w))
+        return w + _inv(wd, x)
     if k == "E":
-        return _inv(step_w, (1.0 - x) + step_w(e))
-    if k == "CNW":
-        return _inv(step_w, x + step_w(nw))
-    return _inv(step_w, (1.0 - x) + step_w(ne))
+        return e + _inv(wd, 1.0 - x)
+    if k in ("CNW", "WGNW"):
+        return nw + _inv(wd, x)
+    if k in ("CNE", "WGNE"):
+        return ne + _inv(wd, 1.0 - x)
+    if k == "WGW":
+        return nw + _inv(hd, 1.0 - z)
+    return ne + _inv(hd, 1.0 - z)
 
 
 # ── the sweep ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -314,7 +316,7 @@ def check_square(nb, lv, fails, label):
     d, n, s, w, e, nw, ne = nb
     pieces = sheet_pieces(d, n, s, w, e, nw, ne, lv)
     f = plan(d, n, s, w, e, nw, ne, 0.0)
-    region = list(faces(f).values()) + [rect_poly(r) for r in floor_rects(f["L"], f["R"], f["T"], f["CnwW"], f["CnwH"], f["CneW"], f["CneH"])]
+    region = list(faces(f).values()) + floor_pieces(f)
     de = d - lv
     for x, z in samples():
         if near_edge(pieces + region, x, z):
@@ -352,6 +354,9 @@ def pit_grids():
     out["L d4/d2"] = rect(0, 0, 4, 2, 2, rect(0, 2, 2, 2, 4))
     out["stepped 4 beside 8"] = rect(0, 0, 2, 3, 4, rect(2, 0, 2, 3, 8))
     out["inner block d2 in d6 (corner pieces)"] = rect(0, 0, 5, 5, 6, rect(2, 2, 1, 1, 2))
+    # three floors at a corner (the foot wedges, 2026-12-12): under a north face, and beside a side strip
+    out["three floors, wedge under the face"] = rect(0, 2, 2, 2, 2, rect(2, 2, 2, 2, 6, rect(0, 0, 4, 4, 12)))
+    out["three floors, wedge beside the strip"] = rect(0, 2, 1, 2, 2, rect(0, 0, 1, 2, 6, rect(0, 0, 3, 4, 12)))
     return out
 
 

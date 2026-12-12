@@ -34,7 +34,7 @@ def checks(t: dict) -> list[tuple[str, bool]]:
     regen = method_body(walls, r"public override void Regenerate\(\)")
     gmat = method_body(walls, r"private static Material FloorGroundMat\(Map map, RM_MapComponent_Excavation eng, IntVec3 c, bool materialLook\)")
     relief = method_body(walls, r"private void ReliefCell\(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, "
-                                r"RM_PitReliefMath\.StepPlan sp, bool dry, float sc, float y,\s*bool onGround\)")
+                                r"RM_PitReliefMath\.StepPlan sp, int south, int sw, int se,\s*bool dry, float sc, float y, bool onGround\)")
     water = method_body(walls, r"private void WaterSurface\([^)]*Material groundFloor\)")
     prints = method_body(math, r"public static bool FloorPrintsGround\(bool materialLook, bool laidFloorOnTop, bool groundPrintable\)")
     return [
@@ -50,8 +50,8 @@ def checks(t: dict) -> list[tuple[str, bool]]:
         ("a dry floor prints the ground over the whole square under the faces",
          "Quad(ground, c.x, c.z, 1f, 1f, y - 0.0008f, Opaque, Opaque, UvWorld);" in regen),
         ("the stepped rule's shade is the on-its-ground one", bool(relief)
-         and "RM_PitReliefMath.StepFloorShade(d, onGround)" in relief and "ReliefCell(map, eng, c, d, sp, note == 0 || sheet, sc, y, ground != null)" in regen),
-        ("the lip band follows the printed ground", "LipBands(c, d, sp, y + 0.0005f, onGround)" in relief),
+         and "RM_PitReliefMath.StepFloorShade(d, onGround)" in relief and "ReliefCell(map, eng, c, d, sp, south, sw, se, note == 0 || sheet, sc, y, ground != null)" in regen),
+        ("the lip band follows the printed ground", "LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround)" in relief),
         ("the old law's shade is the on-its-ground one", "RM_PitReliefMath.FloorShade(d, ground != null)" in regen),
         ("the dry pit under a clear sheet shows the same ground", bool(water) and "groundFloor ??" in water
          and "relief, y - 0.0008f, ground);" in regen),

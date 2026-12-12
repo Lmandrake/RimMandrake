@@ -32,6 +32,9 @@ CASES = {
     "trench3": [[3], [3], [3], [3]],
     "trench8": [[8], [8], [8]],
     "single4": [[4]],
+    # three floors at a corner (the foot wedges, his walk of 2026-12-12): under the north face, beside a side strip, mirrored
+    "wedgeN": [[1, 3, 1], [6, 6, 6]],
+    "wedgeW": [[1, 6, 1], [3, 6, 3]],
 }
 LIT_CASES = ["L", "step26", "step62", "stepNS", "three", "hole", "island", "trench8"]
 LIT_SAMPLES = [0.1, 0.3, 0.5, 0.7, 0.9]
@@ -52,14 +55,13 @@ def window(grid, r, c):
 
 def tables() -> str:
     L = ["\t\t// BEGIN GOLDEN (design/specs/2026-11-22-stepped-pit-inner-cliff/gen_golden.py --write)"]
-    L.append("\t\t// notches -> H, W, K")
+    L.append("\t\t// notches of drop -> H, W (the drop law); notches of depth -> K")
     L.append("\t\tinternal static readonly float[,] CurveGolden =\n\t\t{")
     for n in range(0, 41):
         z = n * 0.5
         L.append(f"\t\t\t{{ {n}f, {f(R.H(z))}, {f(R.W(z))}, {f(R.K(z))} }},")
     L.append("\t\t};")
-    L.append("\t\t// d n s w e nw ne lv(notches) -> t l r lt rt hvL hvR sl cnwW cnwH cneW cneH lipN0 lipN1 lipW0 lipE0 (-1: no line)"
-             " edgeN edgeS edgeW edgeE")
+    L.append("\t\t// d n s w e nw ne lv(notches) -> t l r lt rt hvL hvR sl cnwW cnwH cneW cneH wgW wgWh wgE wgEh wgNW wgNWw wgNE wgNEw")
     L.append("\t\tinternal static readonly float[,] PlanGolden =\n\t\t{")
     rows = []
     for grid in CASES.values():
@@ -77,11 +79,8 @@ def tables() -> str:
             continue
         seen.add(key)
         p = R.plan_cell(grid, r, c, lv * 0.5)
-        lipn = p["lip_n"] or (-1.0, -1.0)
-        lipw = p["lip_w"][0] if p["lip_w"] else -1.0
-        lipe = p["lip_e"][0] if p["lip_e"] else -1.0
         vals = list(nb) + [lv * 1.0, p["t"], p["l"], p["r"], p["lt"], p["rt"], p["hv_l"], p["hv_r"], p["sl"], *p["cnw"], *p["cne"],
-                           lipn[0], lipn[1], lipw, lipe] + [1.0 if p[k] else 0.0 for k in ("edge_n", "edge_s", "edge_w", "edge_e")]
+                           *p["wg_w"], *p["wg_e"], *p["wg_nw"], *p["wg_ne"]]
         L.append("\t\t\t{ " + ", ".join(f(v) for v in vals) + " },")
     L.append("\t\t};")
     L.append("\t\t// 25 depths (5x5 notches, north row first, the square at the centre), fx, fy (y down) -> lit")

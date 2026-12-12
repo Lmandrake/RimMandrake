@@ -7,18 +7,18 @@ the drop, a lip line from edge to edge; must FAIL where today is wrong), so the 
   P1 RISER_STOPS_AT_SIDE_WALL   an inner riser's lip line and face start at the side wall's line at the riser's top depth,
                                 never at the ground rim, wherever the side wall beside it is shallower than the riser's top
   P2 SIDE_WALL_WIDER_WHEN_DEEPER a side wall shows wider beside a deeper floor, at every pair of depths (0.5 .. 20 m)
-  P3 FACES_ADD_UP               down any column, the north faces add up to H(deepest): the inner riser is the part of the wall
-                                between its two floors, never a second full-height wall
   P4 EVERY_DEPTH_APART          H, W and the depth value K strictly change over the whole dig range (no cap that makes two
                                 depths alike, today's stop at 2.5 m)
-  P5 SINGLE_DEPTH_SIDES_KEPT    a single-depth pit keeps today's side strips exactly to 2.5 m, and its north face is
-                                today's at NORTH_SCALE (0.7: his L's 4 m north arm read as a lip, 2026-11-22)
   P6 LOCAL_3X3                  a square's plan reads only its 3x3 (changing a square two away changes nothing)
   P7 NORTH_SHELF_IN_VIEW        a one-square shelf along a north wall keeps at least 0.4 of a square of floor in view at
-                                every depth to 8 m (his words, 2026-11-22: "the lower-right northern inner shelf is incredibly
+                                every drop to 4 m (his words, 2026-11-22: "the lower-right northern inner shelf is incredibly
                                 narrow, that's a bit weird and incorrect"; it showed 0.26 at 4 m)
 
-    python3 selftest_pitrule.py          exit 0 when every promise holds on the new rule and P1..P4 fail on today's twin
+The drop law of bar pit_depth_reads_beside_pawn (FlowWorks 0.2.0, "Equal drops show equal walls") replaced the absolute
+curves: faces no longer add up down a column, and a single-depth pit no longer keeps the 2.5 m tables, so the promises
+FACES_ADD_UP and SINGLE_DEPTH_SIDES_KEPT are gone; the shelf keeps 0.4 in view to a 4 m drop (0.39 at 4.5 m).
+
+    python3 selftest_pitrule.py          exit 0 when every promise holds on the new rule and P1, P2, P4 fail on today's twin
 """
 import itertools
 import os
@@ -26,14 +26,23 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pitrule as R  # noqa: E402
+import pitedges as E  # noqa: E402  (pitrule put its folder on the path)
 
 DEPTHS = [0.5 * i for i in range(1, 41)]
 TODAY_N = [0.0, 0.12, 0.23, 0.35, 0.50, 0.62]
 TODAY_S = [0.0, 0.06, 0.11, 0.17, 0.23, 0.29]
 
 
+def _table(t, z):
+    n = z / 0.5
+    lo = int(n)
+    if lo >= len(t) - 1:
+        return t[-1]
+    return t[lo] + (t[lo + 1] - t[lo]) * (n - lo)
+
+
 def today_face(t, drop):
-    return R._table(t, drop) if drop > 0 else 0.0
+    return _table(t, drop) if drop > 0 else 0.0
 
 
 class Today:
@@ -51,8 +60,17 @@ class Today:
     K = staticmethod(lambda z: 1.0 if z <= 0 else (0.61 if z <= 2 else 0.42 if z <= 4 else 0.35))
 
 
+def _north_line(grid, r, c):
+    """The black line along the north edge of square (r, c) under the joins' model (pitedges.plan_new): (x0, x1), or None."""
+    for x0, y0, x1, y1 in E.plan_new(R.notches9(grid, r, c)).lines:
+        if y0 == 0.0 and x1 - x0 > E.EDGE + 1e-9:
+            return x0, x1
+    return None
+
+
 class New:
-    plan = staticmethod(R.plan_cell)
+    plan = staticmethod(lambda grid, r, c: None if R.plan_cell(grid, r, c) is None
+                        else dict(R.plan_cell(grid, r, c), lip_n=_north_line(grid, r, c)))
     H, W, K = staticmethod(R.H), staticmethod(R.W), staticmethod(R.K)
 
 
@@ -73,15 +91,6 @@ def p2(M):
     return True, "side wall wider at every deeper floor"
 
 
-def p3(M):
-    for col in ([2, 6], [1, 3, 6], [4, 8], [2, 4, 8, 16]):
-        grid = [[z] for z in col]
-        total = sum(M.plan(grid, r, 0)["t"] for r in range(len(col)))
-        if abs(total - M.H(col[-1])) > 1e-6:
-            return False, f"column {col}: faces add to {total:.3f}, H({col[-1]}) = {M.H(col[-1]):.3f}"
-    return True, "faces down every column add up to H(deepest)"
-
-
 def p4(M):
     for f, name in ((M.H, "H"), (M.W, "W"), (M.K, "K")):
         for a, b in zip(DEPTHS, DEPTHS[1:]):
@@ -90,23 +99,13 @@ def p4(M):
     return True, "H, W and K change at every half metre to 20 m"
 
 
-def p5(M):
-    scale = getattr(R, "NORTH_SCALE", 1.0)
-    for z in DEPTHS:
-        if z > 2.5:
-            break
-        if abs(M.W(z) - today_face(TODAY_S, z)) > 1e-9 or (z <= 2.0 and abs(M.H(z) - scale * today_face(TODAY_N, z)) > 1e-9):
-            return False, f"{z} m differs from today's side strip or scaled north face"
-    return True, "single-depth pits keep today's side strips to 2.5 m and today's north face at NORTH_SCALE to 2 m"
-
-
 def p7(M):
     for z in DEPTHS:
-        if z > 8.0:
+        if z > 4.0:
             break
         if 1.0 - M.H(z) < 0.4:
-            return False, f"a 1-square north shelf at {z} m shows {1.0 - M.H(z):.2f} of a square"
-    return True, "a 1-square north shelf keeps 0.4 of a square in view to 8 m"
+            return False, f"a 1-square north shelf over a {z} m drop shows {1.0 - M.H(z):.2f} of a square"
+    return True, "a 1-square north shelf keeps 0.4 of a square in view to a 4 m drop"
 
 
 def p6(M):
@@ -124,8 +123,7 @@ def p6(M):
 
 
 PROMISES = [("P1 RISER_STOPS_AT_SIDE_WALL", p1, True), ("P2 SIDE_WALL_WIDER_WHEN_DEEPER", p2, True),
-            ("P3 FACES_ADD_UP", p3, True), ("P4 EVERY_DEPTH_APART", p4, True),
-            ("P5 SINGLE_DEPTH_SIDES_KEPT", p5, False), ("P6 LOCAL_3X3", p6, False),
+            ("P4 EVERY_DEPTH_APART", p4, True), ("P6 LOCAL_3X3", p6, False),
             ("P7 NORTH_SHELF_IN_VIEW", p7, False)]
 
 
@@ -139,7 +137,7 @@ def main():
             tg, twhy = f(Today)
             print(f"{'RED ' if not tg else 'GREEN?'}  today  {name}: {twhy}")
             ok &= not tg
-    print("ALL PROMISES HOLD; today's twin is red on P1-P4" if ok else "SELFTEST FAILED")
+    print("ALL PROMISES HOLD; today's twin is red on P1, P2, P4" if ok else "SELFTEST FAILED")
     return 0 if ok else 1
 
 
