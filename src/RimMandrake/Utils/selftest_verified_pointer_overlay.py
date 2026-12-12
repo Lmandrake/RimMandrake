@@ -466,6 +466,18 @@ def t_collect_import_refs_scopes_guards_once():
        "collect_import_refs_scopes_guards_once: only the guarded branch suppresses the reference")
 
 
+def t_collect_import_refs_keeps_conditional_guards():
+    """Keep the optional-module idiom used by control.py:3831 compatible after guard scoping."""
+    mod = "src/RimMandrake/rimflow/callee.py"
+    caller = "src/RimMandrake/rimflow/caller.py"
+    for expression in ("M.new() if hasattr(M, 'new') else None",
+                       "hasattr(M, 'new') and M.new()",
+                       "not hasattr(M, 'new') or M.new()"):
+        _, refs, _ = VP._collect_import_refs(caller, "import callee as M\n" + expression + "\n",
+                                             {mod}, {"callee": [mod]}, set(), {})
+        ok(refs == [], f"collect_import_refs_keeps_conditional_guards: {expression}: {refs}")
+
+
 def t_pointer_code_paths_batches_tree_reads():
     """Recovery recognizes both pointer revisions without starting Git per path."""
     with tempfile.TemporaryDirectory(prefix="vp_pointer_batch_") as tmp:
@@ -531,6 +543,7 @@ def t_overlay_reuses_unchanged_restoration_check():
 
 
 def main():
+    t_collect_import_refs_keeps_conditional_guards()
     t_overlay_reuses_unchanged_restoration_check()
     t_pointer_code_paths_batches_tree_reads()
     t_collect_import_refs_scopes_guards_once()

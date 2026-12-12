@@ -709,14 +709,27 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
         aliases = dict(outer_aliases)
         guarded = set(guarded_attrs)
 
-        def scan_expr(node, cur_aliases, cur_attr_try):
+        def scan_expr(node, cur_aliases, cur_attr_try, cur_guarded=None):
+            if cur_guarded is None:
+                cur_guarded = guarded
             if node is None:
                 return
             if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load):
                 if isinstance(node.value, ast.Name) and node.value.id in cur_aliases:
-                    if not cur_attr_try and (node.value.id, node.attr) not in guarded and node.attr not in _DUNDER_ATTRS:
+                    if not cur_attr_try and (node.value.id, node.attr) not in cur_guarded and node.attr not in _DUNDER_ATTRS:
                         attr_refs.append((cur_aliases[node.value.id], node.attr, "attr"))
-                scan_expr(node.value, cur_aliases, cur_attr_try)
+                scan_expr(node.value, cur_aliases, cur_attr_try, cur_guarded)
+                return
+            if isinstance(node, ast.BoolOp):
+                active = set(cur_guarded)
+                for value in node.values:
+                    scan_expr(value, cur_aliases, cur_attr_try, active)
+                    active.update(guards_when(value, isinstance(node.op, ast.And)))
+                return
+            if isinstance(node, ast.IfExp):
+                scan_expr(node.test, cur_aliases, cur_attr_try, cur_guarded)
+                scan_expr(node.body, cur_aliases, cur_attr_try, cur_guarded | guards_when(node.test, True))
+                scan_expr(node.orelse, cur_aliases, cur_attr_try, cur_guarded | guards_when(node.test, False))
                 return
             if isinstance(node, ast.Lambda):
                 params = {a.arg for a in node.args.posonlyargs + node.args.args + node.args.kwonlyargs}
@@ -724,10 +737,10 @@ def _collect_import_refs(caller_path, src, all_py_set, by_stem, deleted_py, dele
                     params.add(node.args.vararg.arg)
                 if node.args.kwarg:
                     params.add(node.args.kwarg.arg)
-                scan_expr(node.body, {k: v for k, v in cur_aliases.items() if k not in params}, cur_attr_try)
+                scan_expr(node.body, {k: v for k, v in cur_aliases.items() if k not in params}, cur_attr_try, cur_guarded)
                 return
             for child in ast.iter_child_nodes(node):
-                scan_expr(child, cur_aliases, cur_attr_try)
+                scan_expr(child, cur_aliases, cur_attr_try, cur_guarded)
 
         for n in stmts:
             if isinstance(n, ast.Import):
