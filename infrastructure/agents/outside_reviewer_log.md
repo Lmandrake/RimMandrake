@@ -10523,3 +10523,12 @@ Outcome: CLEAN
 - what: Read both files whole beside `ledger_index.py`, `model.py`, `ops_ledger.py`, and `selftest_ledger_state.py`. Verified all 9 adopted readers call `share()` or `share_ledger_state()`. Verified all 14 promises match `selftest_ledger_state.py`, including the upstream `original_count` fix for `share-is-opt-in`. Verified `boundary_check.py` (`14 of 14`), `selftest_ledger_state.py` (`PASS: 0 failed`), `selftest_shared_lists.py` (`ALL PASS`), and `style_door.py` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `b9860b07634` (`RESULT: 1 left of 2522 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE dispatch-tick-reads-boundary (1 file)   Fri Dec 11 23:28:27 PST 2026
+- files: design/specs/2026-12-11-dispatch-tick-reads/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-11-dispatch-tick-reads/boundary.md` whole beside `polish.md` and `selftest_tick_reads.py`. Verified all 6 newly cited symbols exist (`open_fix_set`, `walk_owed`, `maturation_autonomy._walk_owed`, `seat_sync._reset_worktree`, `stamp_by_tick`, `deploy_invalidates`). Verified `boundary_check.py` (`11 of 11`), `selftest_tick_reads.py` (`selftest_tick_reads: OK`), and `style_door.py` (`RESULT: GREEN`). The minor `model.ITEM_RE` nit is already recorded on `polish.md`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `9b1cc7da761` (`RESULT: 1 left of 2522 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
