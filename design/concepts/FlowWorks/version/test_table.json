@@ -1862,8 +1862,11 @@
    "stage": "4-5",
    "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
    "observes": "the pit's label names its exact depth and liquid (6 C# cases)",
+   "whole_why": "PitLabelChecks.ShippedTexts enumerates every XML file under Defs and Languages/English to reject depth bands and the retired canal label in all shipped player text.",
    "reads": [
-    "src/RimMandrake/FlowWorks/Source/SelfTest/PitLabelChecks.cs"
+    "src/RimMandrake/FlowWorks/Source/SelfTest/PitLabelChecks.cs",
+    "src/RimMandrake/FlowWorks/Defs",
+    "src/RimMandrake/FlowWorks/Languages/English"
    ],
    "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only PitLabel*",
    "runs_today": {
