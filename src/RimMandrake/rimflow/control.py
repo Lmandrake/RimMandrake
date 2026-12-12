@@ -3578,12 +3578,26 @@ def escalate(unit, p=None, now=None, killer=None, reaper=None):
     if r.get("id"):     # from ended too when the kill killed something (its end receipt may land first: claim 5)
         moved = _mark(r["id"], "killed", "escalated to --kill (%s)" % a["id"], p,
                       frm=("started", "admitted") + (("ended",) if any(x["dead"] for x in res) else ()))
-    book = (reaper or reap_detached)(r, a, "escalated") if str(unit).startswith("rm-detached-") and moved else \
+    book = (reaper or reap_detached)(r, a, "escalated", s["why"]) if str(unit).startswith("rm-detached-") and moved else \
         "" if moved else "(already recorded killed by another kill)"
     return "ESCALATED %s to --kill (%s): %s %s" % (unit, a["id"], "; ".join(x["said"] for x in res), book)
 
 
-def reap_detached(run, act, why):
+ACCOUNT_END_WHY = "account end on "     # the first words of the account plan's stop order (account_plan.machine_end)
+
+
+def kill_words(act_id, why, order_why=None):
+    """-> the words of a kill for the run's record. A kill that the account end's own stop order made names the account
+    end and no `pipe stop`: stop_resume.py carries that run on after the switch, as it carries a run that the switch
+    itself killed (detached_helper.stop_resume_may_carry). Found 2026-12-12 on SteveDesktop: the account end's write-now
+    stop escalated, two runs read "killed by pipe stop --kill" and nothing brought them back. His stop and the
+    Conductor's stop keep the `pipe stop` words and are never carried on."""
+    if str(order_why or "").startswith(ACCOUNT_END_WHY):
+        return "killed by the account end's stop order (%s): %s" % (act_id, why)
+    return "killed by pipe stop --kill (%s): %s" % (act_id, why)
+
+
+def reap_detached(run, act, why, order_why=None):
     """A killed detached run's bookkeeping, so a relaunch needs no hand step (measured 2026-11-18 11:30 AM PST by the
     Conductor: a SIGKILL left the record `running` and the clone held, because the cgroup kill also kills the unit's
     own ExecStopPost steps). The record is marked finished/killed at once (so a relaunch waits instead of refusing),
@@ -3591,7 +3605,7 @@ def reap_detached(run, act, why):
     unit = run["unit"]
     try:
         import detached_helper as DH
-        msg = DH.mark_killed(unit, "killed by pipe stop --kill (%s): %s" % ((act or {}).get("id", "-"), why))
+        msg = DH.mark_killed(unit, kill_words((act or {}).get("id", "-"), why, order_why))
     except Exception as e:      # noqa: BLE001
         return "bookkeeping FAILED: the record could not be marked killed (%s: %s); by hand: detached_helper.py " \
                "finish --unit %s; return --unit %s" % (type(e).__name__, e, unit, unit)

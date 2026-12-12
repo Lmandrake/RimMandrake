@@ -787,6 +787,31 @@ def t_stop():
                                                                        "unreadable, and says so", out)
 
 
+def t_an_account_end_kill_is_carried_on():
+    """Harm guarded (2026-12-12 3:16 AM PST, SteveDesktop): the account end's own write-now stop escalated to a kill,
+    the two runs' records read 'killed by pipe stop --kill', and stop_resume never brought them back (two walk-fault
+    runs of his, one 5 h old). An account end's kill is the account's kill, not his or the Conductor's stop."""
+    import detached_helper as DH
+    acct = C.kill_words("ct_1", "escalated", "account end on stevedesktop: system is at its end (1% left, line 1%)")
+    hand = C.kill_words("ct_2", "escalated", "deadline test")
+    check(DH.stop_resume_may_carry("killed: " + acct), "an account end's escalated kill may be carried on", acct)
+    check(not DH.stop_resume_may_carry("killed: " + hand) and not DH.stop_resume_may_carry(
+        "killed: " + C.kill_words("ct_3", "his stop", None)), "a pipe stop's kill is never carried on", hand)
+    src = open(os.path.join(os.path.dirname(os.path.abspath(C.__file__)), "..", "Utils", "account_plan.py")).read()
+    check('why_stop = ("' + C.ACCOUNT_END_WHY in src, "the account plan's stop order starts with the words the kill reads")
+    fresh()
+    a = C.admit(spec("rm-detached-probe-acctend-1", mod="Graffiti"))
+    C.condition(a["run"])
+    t0 = time.time()
+    C.stop("rm-detached-probe-acctend-1", "write_now", C.ACCOUNT_END_WHY + "stevedesktop: system is at its end",
+           deadline_s=60, now=t0, escalator=lambda *x: "-")
+    got = []
+    C.escalate("rm-detached-probe-acctend-1", now=t0 + 61, reaper=lambda *x: got.append(x) or "-",
+               killer=lambda us: [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "killed"} for u in us])
+    check(got and str(got[0][-1]).startswith(C.ACCOUNT_END_WHY), "the escalation hands the order's reason to the reaper",
+          got and got[0][2:])
+
+
 def t_stop_review_fixes():
     """Codex review, 2026-11-18: a kill with a survivor is never recorded killed (its clone kept); a stopped run is
     voided in the dispatch books too; `pipe init` in a test process never creates the live store."""
@@ -3751,7 +3776,7 @@ def main():
     only = [a for a in sys.argv[1:] if a.startswith("t_")]
     for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_a_unit_a_test_launches_carries_the_test_mark, t_clones, t_void_stage, t_owner_import, t_stop,
               t_dead_holders_do_not_keep_a_reservation_or_an_admission,
-              t_stop_review_fixes, t_kill_bookkeeping, t_coverage_look, t_sites,
+              t_stop_review_fixes, t_an_account_end_kill_is_carried_on, t_kill_bookkeeping, t_coverage_look, t_sites,
               t_hooks_in_run_clone, t_review_claims_eight, t_review_claims_round_two, t_review_claims_round_three,
               t_accounts, t_queue, t_review_round_four_p1,
               t_slice4, t_slices_review, t_his_hold_refuses_launch, t_void_never_moves_a_stage,
