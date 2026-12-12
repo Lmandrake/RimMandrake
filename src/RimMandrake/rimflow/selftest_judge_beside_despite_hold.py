@@ -23,6 +23,9 @@ UTILS = os.path.join(HERE, "..", "Utils")
 for d in (HERE, UTILS):
     if d not in sys.path:
         sys.path.insert(0, d)
+# The specs name ArchBig and ArchSmall, Archmagi's games: their letters (game:a, game:b) are this machine's only on
+# Archmagi (game_names.machine), so on SteveDesktop the hold on game:a never met the spec and three cases read red.
+os.environ["RM_HOST"] = "archmagi"
 
 import control as C  # noqa: E402
 import judge_beside as JB  # noqa: E402
