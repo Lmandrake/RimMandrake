@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "rimflow"))
 
@@ -65,7 +65,7 @@ class ReadRetries(unittest.TestCase):
 
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory()))
-        self.enterContext(patch("time.sleep"))
+        self.sleep = self.enterContext(patch("time.sleep"))
         self.enterContext(patch.object(maturation_dispatch.RV, "sync_dispatch", lambda state: state))
 
     def write(self, name, text):
@@ -96,6 +96,9 @@ class ReadRetries(unittest.TestCase):
 
 def t_dispatcher_state_recovers(self):
     state = self.write("state.json", '{"wakes":[{"seat":"BENCH"}]}')
+    self.assertEqual(dispatcher.load_state(self.root)["wakes"], [{"seat": "BENCH"}])
+    self.sleep.assert_not_called()
+
     readers = {
         "Dispatcher": lambda: dispatcher.load_state(self.root),
         "Maturation": lambda: maturation_dispatch.read_state(state),
@@ -115,10 +118,15 @@ def t_dispatcher_state_recovers_exhaustion_and_other_errors(self):
     state = self.write("state.json", "{")
     for error in (errno.ENOMEM, errno.EACCES, None):
         with self.subTest(error=error):
+            self.sleep.reset_mock()
             fault, attempts = self.inject(state, failures=None if error else 0, error=error)
             with fault, self.assertRaises(dispatcher.StateUnreadable):
                 dispatcher.load_state(self.root)
             self.assertEqual(len(attempts), 4 if error == errno.ENOMEM else 1)
+            self.assertEqual(
+                self.sleep.call_args_list,
+                [call(0.5), call(1), call(2)] if error == errno.ENOMEM else [],
+            )
 
 
 def t_dispatcher_journal_recovers(self):
