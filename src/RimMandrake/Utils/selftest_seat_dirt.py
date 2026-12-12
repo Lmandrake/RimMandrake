@@ -94,7 +94,8 @@ def stranded_scratch():
     with tempfile.TemporaryDirectory() as td:
         seat, roles = os.path.join(td, "bench"), os.path.join(td, "roles")
         strand, gone = os.path.join(td, "scratch", "UNKNOWN", "left"), os.path.join(td, "scratch", "UNKNOWN", "gone")
-        for d in (seat, roles, strand):
+        unnamed = os.path.join(td, "scratch", "UNKNOWN", "unnamed")
+        for d in (seat, roles, strand, unnamed):
             os.makedirs(os.path.join(d, ".git") if d != roles else d)
         state = os.path.join(td, "scratch_stranded.json")
         with open(state, "w") as f:
@@ -110,6 +111,7 @@ def stranded_scratch():
         check(rc == 0 and strand in seen and seat in seen,
               "tidy --all visits the clone the stranded reader named (%s)" % seen)
         check(gone not in seen, "a named path that is no clone is not visited (%s)" % seen)
+        check(unnamed not in seen, "an unnamed scratch clone is not visited (%s)" % seen)
         with open(state, "w") as f:
             f.write("not json")
         check(seat_dirt.stranded_clones(state) == [], "an unreadable stranded state names no clone")
