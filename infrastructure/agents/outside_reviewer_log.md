@@ -11723,3 +11723,20 @@ Outcome: CLEAN
 - what: Read all seven files whole at `c3cca24514` beside `publish.py` (`replay`, `take_side`, `validate_replay_resolution`, `land`) and `publish_job.py`. Verified all referenced paths exist and match `shared_lists.row_name`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_publish_replay_resolution.py` passed (18 cases, 3.72s within `seconds: 5`), `boundary_check.py` covered 1 of 1 promise, `tests_name_their_part.py` refused 0 rows, and `style_door.py` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all seven files clean at `c3cca24514` (`RESULT: 13 left of 2613 matched`).
 - landed: main (7 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE entry-media-scope (5 files)   Sat Dec 12 14:24:02 PST 2026
+- files: src/RimMandrake/rimflow/selftest_certificate_media_entry.py, design/specs/2026-12-12-entry-media-scope/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-entry-media-scope.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_certificate_media_entry.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_certificate_media_entry.py.json
+- result: CLEAN
+- what: Read all five files whole at `89aae92d4c` beside `src/RimMandrake/rimflow/judge_certificate.py` (`test_reads_media`, `_probe_reads_media`). Verified all cited paths exist and match `shared_lists.row_name`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_certificate_media_entry.py` passed (8 tests, 40 cases, 0.86s within `seconds: 2`), `boundary_check.py` covered 1 of 1 promise, `tests_name_their_part.py` refused 0 rows, and `style_door.py` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all five files clean at `89aae92d4c`.
+- landed: main (5 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE saved-range-empty-game (7 files)   Sat Dec 12 14:24:02 PST 2026
+- files: src/RimMandrake/Utils/scene_empty_game.py, src/RimMandrake/Utils/scene_empty_range.py, design/specs/2026-12-12-saved-range-empty-game/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-saved-range-empty-game.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.scene_empty_game.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.scene_empty_range.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_scene_empty_range.py.json
+- result: CLEAN
+- what: Read all seven files whole at `89aae92d4c` beside `src/RimMandrake/Utils/selftest_scene_empty_range.py` and `judge_certificate._asks_on_empty_game`. Verified all referenced paths exist and match `shared_lists.row_name`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_scene_empty_range.py` passed (7 methods, 0 faults, 1.92s), `boundary_check.py` covered 4 of 4 promises, `tests_name_their_part.py` refused 0 rows, `code_review_status.py check` read CLEAN on both `scene_empty_game.py` (2/2 + 4/4) and `scene_empty_range.py` (4/4), and `style_door.py` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all seven files clean at `89aae92d4c` (`RESULT: 7 left of 2618 matched`).
+- landed: main (7 clean records and this log entry)
+- machine: nothing
