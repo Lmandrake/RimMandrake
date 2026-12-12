@@ -377,6 +377,7 @@ class RangeTests(unittest.TestCase):
                 with patch.object(range_live, 'config', return_value=spec()), \
                      patch.object(range_live, 'input_hash', return_value='same'), \
                      patch.object(range_live, 'record_path', return_value=record), \
+                     patch.object(range_live, 'summary_path', return_value=record.with_name('summary.json')), \
                      patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}), \
                      patch.object(range_live, 'runtime_defs', return_value=loaded_defs), \
                      patch.object(report_cards, 'live_gate', return_value={'state': report_cards.GATE_OPEN}), \
@@ -806,6 +807,7 @@ class RangeTests(unittest.TestCase):
              patch.object(range_live,'config',return_value=spec()), \
              patch.object(range_live,'input_hash',return_value='source'), \
              patch.object(range_live,'record_path',return_value=Path(tmp)/'record.json'), \
+             patch.object(range_live,'summary_path',return_value=Path(tmp)/'summary.json'), \
              patch.object(range_live,'runtime_mod_list',return_value={'hash':'list'}), \
              patch.object(range_live,'empty_stage_reusable',return_value=True), \
              patch.object(scene,'open') as opened, \
