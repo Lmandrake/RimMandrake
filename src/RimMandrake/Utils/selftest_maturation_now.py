@@ -37,6 +37,7 @@ import subprocess
 import sys
 import tempfile
 from unittest.mock import patch
+from contextlib import contextmanager
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -48,6 +49,38 @@ def check(name, ok, detail=""):
     print("%s  %s%s" % ("PASS" if ok else "FAIL", name, ("  -- " + detail) if (detail and not ok) else ""))
     if not ok:
         FAILS.append(name)
+
+
+@contextmanager
+def selftest_state():
+    """All selftest writes, including child processes, belong to disposable state."""
+    with tempfile.TemporaryDirectory(prefix="maturation_now_state_") as state:
+        with patch.dict(os.environ, {"RM_OWNER_VIEW_DIR": os.path.join(state, "owner_view"),
+                                     "RM_DISPATCHER_STATE": state}):
+            yield
+
+
+def t_selftest_writes_use_disposable_state():
+    import owner_queue
+    import maturation_read_cache
+    with tempfile.TemporaryDirectory() as inherited:
+        view = os.path.join(inherited, "view")
+        os.makedirs(view)
+        owner_path = os.path.join(view, "view.json")
+        manifest = os.path.join(inherited, "maturation-phone-render-v1.json")
+        for path in (owner_path, manifest):
+            with open(path, "w") as f:
+                f.write("sentinel")
+        env = {"RM_OWNER_VIEW_DIR": view, "RM_DISPATCHER_STATE": inherited}
+        with patch.dict(os.environ, env), selftest_state():
+            owner_queue.write_view([], [], {}, 1)
+            maturation_read_cache.save(os.path.join(maturation_read_cache.state_dir(),
+                                                   "maturation-phone-render-v1.json"), {"fixture": []})
+            child = subprocess.run([sys.executable, "-c", "import os; print(os.environ['RM_OWNER_VIEW_DIR'])"],
+                                   capture_output=True, text=True, check=True)
+            check("scan selftest children use disposable owner state", child.stdout.strip() != view)
+        check("scan selftest leaves inherited shared files unchanged",
+              all(open(path).read() == "sentinel" for path in (owner_path, manifest)))
 
 
 def run(args, env=None, timeout=120):
@@ -1413,11 +1446,12 @@ def p22_tick_launch_badges_and_escaped_cards():
           M.status_word(m_bare, short=True) == "could not look", repr(M.status_word(m_bare, short=True)))
 
 
-def main():
+def _main():
     if not os.path.exists(PROG):
         check("maturation_now.py exists", False, PROG)
         print("FAILED: 1")
         return 1
+    t_selftest_writes_use_disposable_state()
     p1_no_model_no_network()
     d, page = data_of(REPO, live=True), page_of(REPO, live=True)
     p2_every_versioned_mod(d, page)
@@ -1453,6 +1487,11 @@ def main():
     p22_tick_launch_badges_and_escaped_cards()
     print("FAILED: %d (%s)" % (len(FAILS), ", ".join(FAILS)) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
+
+
+def main():
+    with selftest_state():
+        return _main()
 
 
 if __name__ == "__main__":
