@@ -339,9 +339,7 @@ def land(clone, seat, runner=subprocess.run, tidy=_tidy, exists=os.path.isdir, l
         elif not (r.stdout or "").strip():
             out["shard"] = "clean"
         else:
-            import ledger_landing
-            p = runner(ledger_landing.publish_argv("ledger: %s role run (role clone %s)" % (seat, os.path.basename(clone)),
-                                                   [shard]),
+            p = runner(["./publish", "-m", "ledger: %s role run (role clone %s)" % (seat, os.path.basename(clone)), shard],
                        cwd=clone, capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
             said = ((p.stdout or "") + (p.stderr or "")).strip()
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", said)

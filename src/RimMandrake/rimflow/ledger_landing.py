@@ -88,14 +88,6 @@ def command(rels, subj):
     return " ".join(["./publish", "-m", shlex.quote(subj)] + [shlex.quote(r) for r in rels])
 
 
-def publish_argv(subj, paths, *, pub="./publish"):
-    """The one argv for landing ledger shards (or mixed ledger + prose paths) through publish.py.
-    Passes `--ledger` so shard-only landings take `publish.land_ledger` (no clone publish lock, no unlanded peer
-    commits, no whole-tree checks) while mixed paths still take publish.py's ordinary route."""
-    base = list(pub) if isinstance(pub, (list, tuple)) else [pub]
-    return base + ["--ledger", "-m", subj] + list(paths)
-
-
 def land(verb, item=None, rc=0, paths=None, runner=subprocess.run, out=None):
     """After a verb that exited `rc`: land what it wrote. -> the exit code to return (rc, or LANDING_FAILED)."""
     out = out or sys.stdout
@@ -118,19 +110,15 @@ def land(verb, item=None, rc=0, paths=None, runner=subprocess.run, out=None):
     try:
         # --ledger: shards alone land past the clone's publish lock and take no peer's commit (publish.land_ledger); with
         # any other path among them, or where that cannot be done, publish.py takes its ordinary route
-        r = runner(publish_argv(subj, rels, pub=[sys.executable, PUBLISH_PY]), cwd=top, capture_output=True, text=True,
+        r = runner([sys.executable, PUBLISH_PY, "--ledger", "-m", subj] + rels, cwd=top, capture_output=True, text=True,
                    timeout=PUBLISH_TIMEOUT_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         print("WRITTEN, NOT PUBLISHED: ./publish could not run (%s); to pass, run in %s: %s"
               % (e, top, command(rels, subj)), file=out)
         return LANDING_FAILED
     said = (r.stdout or "") + (r.stderr or "")
-    lines = said.splitlines()
-    line = next((ln for ln in lines if ln.startswith("PUBLISHED ")), None)
+    line = next((ln for ln in said.splitlines() if ln.startswith("PUBLISHED ")), None)
     if r.returncode == 0 and line:
-        for warn in lines:
-            if warn.startswith("LANDED, CLONE NOT MOVED"):
-                print(warn, file=out)
         print("%s  (%s)" % (line, " ".join(rels)), file=out)
         return 0
     tail = " | ".join(ln.strip() for ln in said.strip().splitlines()[-3:]) or "no output"

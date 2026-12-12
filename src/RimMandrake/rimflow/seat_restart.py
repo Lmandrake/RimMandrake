@@ -3373,10 +3373,8 @@ def publish_shard(seat, clone=None):
     if conductor_log_guard.under_test() and os.path.realpath(clone) == os.path.realpath(HOME_REPO):
         return "a test process never publishes the real clone %s" % clone
     try:
-        import ledger_landing
-        argv = ledger_landing.publish_argv("ledger: %s shard" % seat, [shard],
-                                           pub=pub if os.path.exists(pub) else os.path.join(REPO, "publish"))
-        r = subprocess.run(argv, cwd=clone,
+        r = subprocess.run([pub if os.path.exists(pub) else os.path.join(REPO, "publish"), "-m",
+                            "ledger: %s shard" % seat, shard], cwd=clone,
                            capture_output=True, text=True, timeout=21600)  # budget: class=publish
     except (OSError, subprocess.SubprocessError) as e:
         return "./publish failed to run: %s" % e

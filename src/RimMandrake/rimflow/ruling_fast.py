@@ -277,9 +277,8 @@ class Doors:
         return m.group(1), time.monotonic() - t0
 
     def publish_ledger(self, msg):
-        import ledger_landing
         shards = sorted({os.path.join(EVENTS, "OWNER.jsonl"), os.path.join(EVENTS, "%s.jsonl" % self.seat)})
-        return self._publish(ledger_landing.publish_argv(msg, shards, pub=[]))
+        return self._publish(["--ledger", "-m", msg] + shards)
 
 
 def main(argv=None):

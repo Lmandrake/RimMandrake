@@ -481,8 +481,7 @@ def origin_gate(item, runner=subprocess.run, repo=None, seat=None, env=None):
     if not shards or not principal.form("%s was not on %s: the launcher publishes %s itself" % (
             item, ORIGIN_REF, " ".join(shards)), env=env):
         return text
-    import ledger_landing
-    argv = ledger_landing.publish_argv("ledger: %s filed" % item, shards)    # waits for no peer's publish (publish.land_ledger)
+    argv = shlex.split(publish_command(item, shards)) + ["--ledger"]    # waits for no peer's publish (publish.land_ledger)
     try:
         r = runner(argv, cwd=repo, capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
     except (OSError, subprocess.SubprocessError) as e:
@@ -1445,12 +1444,11 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         r = run(["python3", land, "--apply"], "conversations")
         if r.returncode:
             steps.append("conversations: " + _tail(r))
-    import ledger_landing
     shard = "infrastructure/state/ledger/events/%s.jsonl" % seat
     if publish_ledger:
         shards = dirty_shards(clone, seat, lambda argv, **kw: run(argv, "shard status", 60))
         if shards:
-            r = run(ledger_landing.publish_argv("ledger: %s returned its clone" % item, shards), "publish")
+            r = run(["./publish", "-m", "ledger: %s returned its clone" % item] + shards, "publish")
             steps.append(publish_step("publish", r))
         else:
             steps.append("publish nothing to publish")
@@ -1471,7 +1469,7 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         r = run(["python3", os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py"), "note", item, "--text", text,
                  "--seat", seat, "--why", "detached run clone returned"], "bundle note", 120)
         if r.returncode == 0:
-            r = run(ledger_landing.publish_argv("ledger: %s clone bundled" % item, [shard]), "publish note")
+            r = run(["./publish", "-m", "ledger: %s clone bundled" % item, shard], "publish note")
             steps.append(publish_step("publish note", r))
     try:
         bundle, kept = (evictor or evict_clone)(item, clone, before)
@@ -3953,10 +3951,9 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
         r = runner(["python3", cli, "note", item, "--text", text, "--seat", seat, "--why", "detached run ended"],
                    cwd=clone, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)  # budget: class=rimflow
         steps.append("note exit %d" % r.returncode)
-        import ledger_landing
         own = "infrastructure/state/ledger/events/%s.jsonl" % seat
-        shards = [own] + [p for p in dirty_shards(clone, seat) if p != own]
-        r = runner(ledger_landing.publish_argv("ledger: detached run on %s ended" % item, shards),
+        r = runner(["./publish", "-m", "ledger: detached run on %s ended" % item, own]
+                   + [p for p in dirty_shards(clone, seat) if p != own],
                    cwd=clone, capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
         pub = ((r.stdout or "") + (r.stderr or "")).strip()
         m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", pub)
