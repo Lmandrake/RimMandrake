@@ -104,7 +104,7 @@ namespace RimMandrake.FlowWorks
 			// his second 8: a sunk geyser's pool says so
 			string tub = pit != null ? RM_GeyserPit.TubReadoutAt(map, c) : null;
 			// RIMMANDRAKE_ADD_ONLY_WATER_BASED_LIQUIDS_DAMPEN_GROUND: a pit holding a liquid says whether it dampens the ground
-			string soak = pit != null && ex.WetAt(c) ? RM_GroundSoak.Line(ex.FluidAt(c) ?? ex.ActiveFluid) : null;
+			string soak = pit != null && ex.WaterDlAt(c) > 0 ? RM_GroundSoak.Line(ex.FluidAt(c) ?? ex.ActiveFluid) : null;
 			return label + walk + (suffix != null ? " — " + suffix : "") + (tub != null ? " · " + tub : "") + (soak != null ? " · " + soak : "");
 		}
 

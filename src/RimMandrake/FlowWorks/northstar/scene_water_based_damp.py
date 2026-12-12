@@ -46,25 +46,51 @@ damp = scene.contract(
     claim="a pit of water or of slime has damp, darker ground round it and a pit of chemfuel has dry ground round it",
     kind="A",
     exposure=[c.any_(trace(n) == BAND, trace(n) == NO_BAND) for n in CENTRES],
-    success=[c.played(TICKS), trace("water") == BAND, trace("slime") == BAND, trace("chemfuel") == NO_BAND],
+    success=[
+        c.played(TICKS),
+        trace("water") == BAND,
+        trace("slime") == BAND,
+        trace("chemfuel") == NO_BAND,
+        c.value("static:%s" % SETTINGS, "waterBasedDampOnlyEnabled") == True,   # noqa: E712
+    ],
     forbidden=[trace("chemfuel") == BAND, trace("water") == NO_BAND, trace("slime") == NO_BAND],
     end=TICKS, limit=TICKS * 5)
 
-planted = scene.plant() == "switch_off"
-overlay = {"name": "switch_off", "entries": [{"typeName": SETTINGS, "field": "waterBasedDampOnlyEnabled", "value": "False"}]} \
-    if planted else "none"
 
-with scene.open(GAME, contract=damp, needs={"mods": ["FlowWorks"], "map": SAVE, "calm": "standard", "overlay": overlay}) as s:
-    # the station in view: its sections mesh now, and the judge gets the picture beside the state reads
-    s.shot((X0 - 2, Z0 - 1, 17, 9), name="station_98_three_holes")
-    run = s.run(until=damp.end, limit=damp.limit)
-    print(run, run.receipt)
-    reads = s.read_many(reads=[("def:RimMandrake.FlowWorks.FluidDef/%s" % FLUIDS[n], "dampensGround") for n in CENTRES]
-                        + [("static:%s" % SETTINGS, "waterBasedDampOnlyEnabled")])
-    folder = s.run_dir
-want = [True, True, False, not planted]
-got = [v.v if v.state == "ok" else v.state for v in reads]
-print("LINES %s: dampensGround water, slime, chemfuel and the switch read %s (want %s): the readout says %s"
-      % ("ok" if got == want else "NOT", got, want, ", ".join("Dampens the ground" if g is True else "Does not soak into the ground"
-                                                               for g in got[:3])))
-print(scene.judge(folder))
+def check_reads(reads):
+    """Turn the def dampensGround and switch reads into a judge check row and the LINES summary."""
+    want = [True, True, False, True]
+    states = [v.state for v in reads]
+    got = [v.v if v.state == "ok" else v.state for v in reads]
+    if any(st != "ok" for st in states):
+        verdict = "UNMEASURED"
+    elif got == want:
+        verdict = "PASS"
+    else:
+        verdict = "FAIL"
+    if len(got) >= 4 and got[3] is True:
+        shown = ", ".join("Dampens the ground" if g is True else "Does not soak into the ground" for g in got[:3])
+    elif len(got) >= 4 and got[3] is False:
+        shown = "hidden (switch off)"
+    else:
+        shown = "unknown (switch %r)" % (got[3] if len(got) >= 4 else None,)
+    text = "dampensGround water, slime, chemfuel and the switch read %s (want %s): the readout says %s" % (got, want, shown)
+    return [{"id": "defs_and_switch", "verdict": verdict, "text": text}], text
+
+
+if __name__ == "__main__":
+    planted = scene.plant() == "switch_off"
+    overlay = {"name": "switch_off", "entries": [{"typeName": SETTINGS, "field": "waterBasedDampOnlyEnabled", "value": "False"}]} \
+        if planted else "none"
+
+    with scene.open(GAME, contract=damp, needs={"mods": ["FlowWorks"], "map": SAVE, "calm": "standard", "overlay": overlay}) as s:
+        # the station in view: its sections mesh now, and the judge gets the picture beside the state reads
+        s.shot((X0 - 2, Z0 - 1, 17, 9), name="station_98_three_holes")
+        run = s.run(until=damp.end, limit=damp.limit)
+        print(run, run.receipt)
+        reads = s.read_many(reads=[("def:RimMandrake.FlowWorks.FluidDef/%s" % FLUIDS[n], "dampensGround") for n in CENTRES]
+                            + [("static:%s" % SETTINGS, "waterBasedDampOnlyEnabled")])
+        folder = s.run_dir
+    checks, summary = check_reads(reads)
+    print("LINES %s: %s" % ("ok" if checks[0]["verdict"] == "PASS" else "NOT", summary))
+    print(scene.judge(folder, checks=checks))

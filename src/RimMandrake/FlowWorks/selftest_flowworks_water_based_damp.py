@@ -129,10 +129,13 @@ def decider_problems(fluiddef_src, soak_src, all_sources):
     if soak_src is None:
         return p + ["Source/RM_GroundSoak.cs is missing (the one decider)"]
     s = strip_comments(soak_src)
-    if not re.search(r"public\s+static\s+bool\s+Dampens\s*\(\s*FluidDef\s+\w+\s*\)", s):
-        p.append("RM_GroundSoak has no `public static bool Dampens(FluidDef f)`")
-    if "dampensGround" not in s or "waterBasedDampOnlyEnabled" not in s:
-        p.append("RM_GroundSoak does not read both the field and the switch")
+    dampens = re.search(
+        r"public\s+static\s+bool\s+Dampens\s*\(\s*FluidDef\s+(\w+)\s*\)\s*=>\s*Decide\(\s*"
+        r"RimMandrakeFlowWorksSettings\.waterBasedDampOnlyEnabled\s*,\s*\1\s*!=\s*null\s*,\s*\1\?\.dampensGround\s*\)\s*;",
+        s,
+    )
+    if not dampens:
+        p.append("RM_GroundSoak.Dampens(FluidDef f) does not delegate to Decide(waterBasedDampOnlyEnabled, f != null, f?.dampensGround)")
     dec = re.search(r"static\s+bool\s+Decide\s*\(\s*bool\s+(\w+)\s*,\s*bool\s+(\w+)\s*,\s*bool\?\s+(\w+)\s*\)\s*=>\s*([^;]+);", s)
     if not dec:
         p.append("RM_GroundSoak.Decide(bool ruleOn, bool hasLiquid, bool? waterBased) is missing")
@@ -194,23 +197,45 @@ def inspect_problems(soak_src, mouseover_src, sheet_src, tank_src, mod_src, exca
     if "RM_GroundSoak.RedrawOnRuleChange();" not in upd:
         p.append("no frame calls RM_GroundSoak.RedrawOnRuleChange (a switch change leaves the old damp look drawn)")
     s = strip_comments(soak_src or "")
-    if '"' + DAMP_LINE + '"' not in (soak_src or "") or '"' + DRY_LINE + '"' not in (soak_src or ""):
-        p.append("RM_GroundSoak does not carry the two lines \"%s\" / \"%s\"" % (DAMP_LINE, DRY_LINE))
-    if not re.search(r"public\s+static\s+string\s+Line\s*\(\s*FluidDef\s+\w+\s*\)", s):
-        p.append("RM_GroundSoak has no `public static string Line(FluidDef f)`")
+    m_damp = re.search(r'public\s+const\s+string\s+(\w+)\s*=\s*"' + re.escape(DAMP_LINE) + r'"\s*;', s)
+    m_dry = re.search(r'public\s+const\s+string\s+(\w+)\s*=\s*"' + re.escape(DRY_LINE) + r'"\s*;', s)
+    if not m_damp or not m_dry:
+        p.append("RM_GroundSoak does not define the two string constants \"%s\" / \"%s\"" % (DAMP_LINE, DRY_LINE))
+    damp_const = m_damp.group(1) if m_damp else "DampensLine"
+    dry_const = m_dry.group(1) if m_dry else "DryLine"
+    line_m = re.search(
+        r"public\s+static\s+string\s+Line\s*\(\s*FluidDef\s+(\w+)\s*\)\s*=>\s*"
+        r"\1\s*==\s*null\s*\|\|\s*!\s*RimMandrakeFlowWorksSettings\.waterBasedDampOnlyEnabled\s*\?\s*null\s*:\s*"
+        r"\(\s*Dampens\(\s*\1\s*\)\s*\?\s*" + re.escape(damp_const) + r"\s*:\s*" + re.escape(dry_const) + r"\s*\)\s*;",
+        s,
+    )
+    if not line_m:
+        p.append("RM_GroundSoak.Line(FluidDef f) does not return null when f==null or switch off, else Dampens(f) ? DampensLine : DryLine")
     line_at = strip_comments(body_of(mouseover_src, "public static string LineAt("))
-    if "RM_GroundSoak.Line(" not in line_at:
-        p.append("the pit readout (RM_MouseoverDepth.LineAt) carries no damp line")
+    m_pit = re.search(
+        r"string\s+(\w+)\s*=\s*pit\s*!=\s*null\s*&&\s*ex\.WaterDlAt\(\s*c\s*\)\s*>\s*0\s*\?\s*RM_GroundSoak\.Line\([^;]+\)\s*:\s*null\s*;",
+        line_at,
+    )
+    if not m_pit:
+        p.append("the pit readout (RM_MouseoverDepth.LineAt) does not gate RM_GroundSoak.Line on ex.WaterDlAt(c) > 0")
+    elif not re.search(r"return\s+[^;]*\b" + m_pit.group(1) + r"\b[^;]*;", line_at):
+        p.append("the pit readout (RM_MouseoverDepth.LineAt) discards the damp line instead of returning it")
     readout = strip_comments(body_of(sheet_src, "public static string ReadoutAt("))
-    if "RM_GroundSoak.Line(" not in readout:
-        p.append("the wet-square readout (RM_MapComponent_Sheet.ReadoutAt) carries no damp line")
-    if "RM_GroundSoak.Dampens(" not in readout:
-        p.append("a fuel film's readout still says \"Damp ground\" (ReadoutAt does not pass the decider to RM_FilmMath.Inspect)")
+    m_sheet = re.search(r"string\s+(\w+)\s*=\s*RM_GroundSoak\.Line\(\s*fluid\s*\)\s*;", readout)
+    if not m_sheet:
+        p.append("the wet-square readout (RM_MapComponent_Sheet.ReadoutAt) does not ask RM_GroundSoak.Line(fluid)")
+    elif not re.search(r"return\s+[^;]*\b" + m_sheet.group(1) + r"\b[^;]*;", readout):
+        p.append("the wet-square readout (RM_MapComponent_Sheet.ReadoutAt) discards the damp line instead of returning it")
+    if not re.search(r"RM_FilmMath\.Inspect\([^;]*RM_GroundSoak\.Dampens\(\s*fluid\s*\)\s*\)", readout):
+        p.append("a fuel film's readout still says \"Damp ground\" (ReadoutAt does not pass RM_GroundSoak.Dampens(fluid) to RM_FilmMath.Inspect)")
     if not re.search(r"static\s+void\s+RedrawOnRuleChange\(\)", s) or "RedrawAll()" not in body_of(soak_src or "x{}", "RedrawOnRuleChange()"):
         p.append("RM_GroundSoak.RedrawOnRuleChange does not redraw the maps when the switch changes")
     tank = strip_comments(body_of(tank_src, "public override string GetInspectString()"))
-    if "RM_GroundSoak.Line(" not in tank:
-        p.append("the tank's inspect text carries no damp line")
+    m_tank = re.search(r"string\s+(\w+)\s*=\s*Empty\s*\?\s*null\s*:\s*RM_GroundSoak\.Line\(\s*storedLiquid\.canalFluid\s*\)\s*;", tank)
+    if not m_tank:
+        p.append("the tank's inspect text does not ask RM_GroundSoak.Line(storedLiquid.canalFluid) when non-empty")
+    elif not re.search(r'content\s*\+=\s*"\\n"\s*\+\s*' + m_tank.group(1) + r"\s*;", tank):
+        p.append("the tank's inspect text discards the damp line instead of appending it")
     m = strip_comments(mod_src)
     if not re.search(r"public\s+static\s+bool\s+waterBasedDampOnlyEnabled\s*=\s*true\s*;", m):
         p.append("no Mod Setting waterBasedDampOnlyEnabled defaulting to true")
@@ -268,6 +293,12 @@ def main():
     if soak:
         always = re.sub(r"(static\s+bool\s+Decide\s*\([^)]*\)\s*=>\s*)[^;]+;", r"\1hasLiquid;", soak)
         check("planted: the decider ignores the field", decider_problems(fluiddef, always, sources), want_ok=False)
+        bypass = re.sub(r"(static\s+bool\s+Dampens\s*\(\s*FluidDef\s+\w+\s*\)\s*=>\s*)[^;]+;", r"\1f != null;", soak)
+        check("planted: Dampens bypasses Decide", decider_problems(fluiddef, bypass, sources), want_ok=False)
+        swapped = soak.replace("Dampens(f) ? DampensLine : DryLine", "Dampens(f) ? DryLine : DampensLine")
+        check("planted: Line swaps DampensLine and DryLine", inspect_problems(swapped, mouse, sheet, tank, mod, excav), want_ok=False)
+        no_switch = soak.replace("|| !RimMandrakeFlowWorksSettings.waterBasedDampOnlyEnabled ", "")
+        check("planted: Line ignores the switch", inspect_problems(no_switch, mouse, sheet, tank, mod, excav), want_ok=False)
     second = dict(sources)
     second["Sheet/SectionLayer_RMSheetWater.cs"] = layer + "\n// x\nclass Z { bool b(FluidDef f) => f.dampensGround == true; }\n"
     check("planted: a second decider reads the field", decider_problems(fluiddef, soak, second), want_ok=False)
@@ -276,8 +307,14 @@ def main():
     old_sheet = re.sub(r"RM_GroundSoak\.Dampens\(\s*s\.FluidAt\(c\)\s*\)",
                        "s.FluidAt(c) == RimMandrakeFlowWorks_DefOf.RM_Fluid_Water", layer)
     check("planted: the sheet keeps the water-only rule", draw_problems(walls, old_sheet), want_ok=False)
+    pit_wet_at = mouse.replace("ex.WaterDlAt(c) > 0", "ex.WetAt(c)")
+    check("planted: pit readout gates on WetAt (misses <=5 cm)", inspect_problems(soak, pit_wet_at, sheet, tank, mod, excav), want_ok=False)
+    pit_drop = mouse.replace(' + (soak != null ? " · " + soak : "")', "")
+    check("planted: pit readout discards the damp line", inspect_problems(soak, pit_drop, sheet, tank, mod, excav), want_ok=False)
     no_tank = tank.replace("RM_GroundSoak.Line(", "RM_GroundSoakX(")
     check("planted: the tank has no line", inspect_problems(soak, mouse, sheet, no_tank, mod, excav), want_ok=False)
+    tank_drop = tank.replace('content += "\\n" + soak;', "")
+    check("planted: the tank discards the damp line", inspect_problems(soak, mouse, sheet, tank_drop, mod, excav), want_ok=False)
 
     if FAILS:
         print("FAIL: %d of the cases above (%s)" % (len(FAILS), ", ".join(FAILS)))
