@@ -11,8 +11,8 @@ RIMMANDRAKE_ADMIT_LEANINGSCRUB_DESIGNER_ON_CODEX_FIRST_PROOF.
 
 ## The mod as it stands
 
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-16 9:21 AM PST).
-- **Stage now:** Stage 3, offline build, since 2026-11-16 9:21 AM PST (`version/stage_record.json`).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-12 7:14 AM PST).
+- **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-12-12 7:14 AM PST (`version/stage_record.json`).
 - **Current work:** Designer Stage 3 rework completed against OWNER:1794835478275153823, pending launcher acceptance of this run's result. Gate A, scenes/floor and showcase structure pass; no implementation or play is certified.
 - **Next:** fresh Stage 4 exam of the rewritten artifacts, then coverage/Lock. Prior exam is historical. Owner first-touch certification remains owed.
 - **Mod:** src/RimMandrake/LeaningScrub, the RM_LeaningScrub biome in the composed package. No Design Version is locked or handed off.
@@ -131,3 +131,16 @@ The corrected validated six-family tree/sheet passed the independent Claude Opus
 ### 2026-12-12 03:17 AM PST, offline implementation batch (by BENCH)
 
 - RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_ONE_BARS_LEFT built the missing route, shared witness/property, native ecology/finite-arm, sweetline healing, smother/fuel, saved form-display and hazard-control mechanisms; moved thunderstep to its native dependency set; removed Scrub preservation and repaired affected faction/rehome guards. The main offline harness reads 365/365 healthy components with 270 planted breaks caught after joining the colony driver; its dedicated protocol adds 127 cases and 15 native replay adversaries; per-mechanism generated checks and red-seen records are beside the table. Runnable-bar gaps remain 0 of 123 before and after. The joined colony-walk driver now stages and reads original native job/record/resource identities; the independent delta census and production saved-range bindings remain in this same build run; no live acceptance, Design Version or stage change is claimed.
+
+### 2026-12-12 7:14 AM PST, stage change: Offline build (Stage 3) to Blind challenge, tests first (Stages 4 and 5) (by RUNNER)
+
+- Why: Offline build complete: every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on
+- Checks passed: order, by, version, hold, every_bar_has_a_check_that_runs, game_side_build, mod_built, table_version, one_round, judge_certificate.
+- Steward confirms: the program's reading of the exit on c27d02c917f0: every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on
+- Card: offline_build
+- Card by: program
+- Card commit: c27d02c917f0ff1f4da1f5673426322a885405a6
+- Blind cycle 1 of this visit (1 in all).
+- Was, "Stage now": - **Stage now:** Stage 3, offline build, since 2026-11-16 9:21 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-16 9:21 AM PST).
+- Record: `version/stage_record.json`.

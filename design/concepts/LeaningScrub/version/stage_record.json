@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "LeaningScrub",
   "version": "0.1.0",
-  "stage": "offline_build",
-  "stage_label": "Offline build (Stage 3)",
-  "since": "2026-11-16T09:21:49-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "blind_challenge",
+  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
+  "since": "2026-12-12T07:14:16-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-11-16T09:00:54-08:00",
@@ -14,8 +14,8 @@
     "previous": "version/stage_record_UNMEASURED.json"
   },
   "cycles": {
-    "visit": 0,
-    "total": 0
+    "visit": 1,
+    "total": 1
   },
   "pre_human_arrivals": 0,
   "spend": [],
@@ -47,6 +47,43 @@
         "preflight_record",
         "steward_confirms"
       ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-12-12T07:14:16-08:00",
+      "by": "RUNNER",
+      "why": "Offline build complete: every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on c27d02c917f0: every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on",
+        "card": "offline_build",
+        "card_by": "program",
+        "card_commit": "c27d02c917f0ff1f4da1f5673426322a885405a6"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "game_side_build",
+        "mod_built",
+        "table_version",
+        "one_round",
+        "judge_certificate"
+      ]
     }
-  ]
+  ],
+  "cards": {
+    "offline_build": {
+      "card": "offline_build",
+      "by": "program",
+      "commit": "c27d02c917f0ff1f4da1f5673426322a885405a6",
+      "at": "2026-12-12T15:13:18Z",
+      "why": "every exit test passes, read beside the live builder run rm-codex-job-5303f4f700834e13824cc6f4aef78fb3, which goes on",
+      "version": "0.1.0"
+    }
+  }
 }
