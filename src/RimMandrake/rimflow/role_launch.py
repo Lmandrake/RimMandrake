@@ -1769,7 +1769,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 fresh = [k for k in open_items if k not in rs["alarms_seen"]]
                 # back under the line, clearing (OPS_ROLE_SHRINK_RUN_COST): no paid run for a reading that recovered;
                 # left unseen, so a re-breach (clear_seen back to 0) is due at once and a clear prunes it
-                rec = sorted(recovering_keys((reading_cache["s"] or {}).get("alarms")) & set(fresh))
+                rec = sorted(recovering_keys((reading_cache["s"] or {}).get("alarms")) & set(fresh)) if fresh else []
                 if rec:
                     fresh = [k for k in fresh if k not in rec]
                     if rs.get("alarm_recover_hold") != rec:      # journal each recovering set once
@@ -1782,7 +1782,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 # a repeat alarm a program answers (RIMMANDRAKE_QUIET_OPS_REPEATS_AGING_COUNTS_AS_NEWS, owner's card
                 # 2026-11-19): its banded program route reads in band, so the runbook line is noted on its item once
                 # and no run is bought; left unseen, so the tick its reading leaves the band launches the run
-                prog = program_answered(reading_cache["s"])
+                prog = program_answered(reading_cache["s"]) if fresh else {}
                 pa = sorted(k for k in fresh if k in prog)
                 if pa:
                     fresh = [k for k in fresh if k not in prog]
@@ -1793,8 +1793,9 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                 rs["program_noted"] = sorted(k for k in set(rs.get("program_noted") or []) | set(pa) if k in open_items)
                 if not rs["program_noted"]:
                     rs.pop("program_noted")
-                alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(reading_cache["s"]["alarms"])}
-                holds = alarm_switch_holds(alarm_items.get(k) for k in fresh)
+                alarm_items = {k: row.get("item") for k, _aid, row in _open_alarms(
+                    reading_cache["s"]["alarms"])} if fresh else {}
+                holds = alarm_switch_holds(alarm_items.get(k) for k in fresh) if fresh else {}
                 for item, why in holds.items():
                     act(**alarm_switch_note(name, item, why))
                 switch_held = {k for k in fresh if alarm_items.get(k) in holds}

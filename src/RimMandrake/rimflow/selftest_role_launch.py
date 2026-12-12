@@ -586,12 +586,13 @@ def test_codex_judge_look_has_no_transport_failure():
     check(closes[0]["transport_error"] == "transport broke", "real Codex transport errors still reach close_run")
 
 
-def scan_alarm_case(*, covered=False, alarms=None, seen=(), role_extra=None):
+def scan_alarm_case(*, covered=False, alarms=None, seen=(), role_extra=None, initial=None):
     import selftest_dispatcher as SD
     now = SD.at_local("13:00")
     role = SD.operations(runs_local=["14:00"], economy_pass_local="14:00", economy_token_cap=100000,
                          **(role_extra or {}))
     rs = {"runs": [], "done": {}, "alarms_seen": list(seen)}
+    rs.update(initial or {})
     if covered:
         rs["run_now"] = {"at": now, "by": "Dispatcher", "why": "incident", "mode": "run", "covers_slot": True}
     st, acts = {"roles": {"Operations": rs}}, []
@@ -724,7 +725,29 @@ def test_chain_cap_reads_once_per_decision():
               "chain_ask reads usage and limit once (observed %r)" % ((used.call_count, limit.call_count),))
 
 
-TESTS = (test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
+def test_quiet_alarm_tick_reads_no_routes():
+    from unittest.mock import patch
+    alarms = {"a": {"state": "OPEN", "item": "ITEM"}}
+    with patch.object(RL, "recovering_keys", return_value=set()) as recover, \
+            patch.object(RL, "program_answered", return_value={}) as routes, \
+            patch.object(RL, "alarm_switch_holds", return_value={}) as switches:
+        rs, acts = scan_alarm_case(alarms=alarms, seen=["ITEM"],
+                                  initial={"program_noted": ["ITEM", "GONE"], "alarm_recover_hold": ["ITEM"]})
+    check((recover.call_count, routes.call_count, switches.call_count) == (0, 0, 0),
+          "a quiet tick reads no recovery/routes/switches (observed %r)" %
+          ((recover.call_count, routes.call_count, switches.call_count),))
+    check(rs.get("program_noted") == ["ITEM"] and "alarm_recover_hold" not in rs,
+          "a quiet tick still prunes cleared program notes and clears its recovering hold")
+    check(not any(a["do"] == "role_launch" for a in acts), "a quiet tick buys no alarm run")
+    with patch.object(RL, "recovering_keys", return_value=set()), \
+            patch.object(RL, "program_answered", return_value={}) as routes, \
+            patch.object(RL, "alarm_switch_holds", return_value={}):
+        rs, acts = scan_alarm_case(alarms=alarms)
+    check(routes.call_count == 1 and any(a["do"] == "role_launch" for a in acts),
+          "a fresh unhandled alarm still reads its routes and launches")
+
+
+TESTS = (test_quiet_alarm_tick_reads_no_routes, test_chain_cap_reads_once_per_decision, test_sweep_reads_holds_once, test_tick_shares_concept_reads, test_builtin_void_probe_starts_no_python, test_covered_slot_preserves_switch_held_alarms, test_codex_judge_look_has_no_transport_failure, test_non_concept_resume_counts_own_tokens, test_chain_sweep_one_blind_read_does_not_alarm, test_codex_run_ignores_claude_daily_token_cap,
          test_decide_roles_codex_observer_and_hold, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop,
          test_model_id, test_model_id_without_home, test_ops_reading,
