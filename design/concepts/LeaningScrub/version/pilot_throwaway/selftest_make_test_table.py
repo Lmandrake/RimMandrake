@@ -70,6 +70,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_stall_forms_checks.py",
             "selftest_ecology_checks.py",
             "selftest_six_checks.py",
+            "selftest_thorns_checks.py",
         ):
             (mod / name).touch()
 
@@ -125,6 +126,13 @@ def t_table_build_records_offline_scene_runs():
                               for kind in six_kinds))
         for kind in six_kinds:
             scenes.append({'id':'sc_'+kind,'entry_point':f'{six.relative_to(root)}::scene_{kind}',
+                           'requirement':['live_observer']})
+        thorns = mod / 'validation_thorns.py'
+        thorns_kinds=('twitcher','thornhold_quill','thornhold_den')
+        thorns.write_text(''.join(f'def scene_{kind}(t=None): raise RuntimeError("live reader executed")\n'
+                                  for kind in thorns_kinds))
+        for kind in thorns_kinds:
+            scenes.append({'id':'sc_'+kind,'entry_point':f'{thorns.relative_to(root)}::scene_{kind}',
                            'requirement':['live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
@@ -193,6 +201,27 @@ def t_table_build_records_offline_scene_runs():
         six_offline=table['tests']['T_SIX_CHECKS']
         assert six_reads.issubset(six_offline['reads']),six_offline
         assert six_offline['runs_today']['ran'] is True and six_offline['runs_today']['rc']==0,six_offline
+        thorns_reads={
+            'src/RimMandrake/LeaningScrub/check_thorns.py',
+            'src/RimMandrake/LeaningScrub/validation_thorns.py',
+            'src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs',
+            'src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs',
+            'src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml',
+            'design/concepts/LeaningScrub/scenes.json',
+            'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+            'src/RimMandrake/rimflow/judge_beside.py',
+        }
+        for kind in thorns_kinds:
+            test=table['tests']['sc_'+kind]
+            assert test['command']==f'python3 src/RimMandrake/LeaningScrub/validation_thorns.py scene_{kind}',test
+            assert test['kind']=='live_minimal' and test['entry_exists'] is True,test
+            assert test['runs_today']['ran'] is False,test
+            assert thorns_reads.issubset(test['reads']),test
+            assert not any('*' in p for p in test['reads']),test
+        thorns_offline=table['tests']['T_THORNS_CHECKS']
+        assert thorns_reads.issubset(thorns_offline['reads']),thorns_offline
+        assert thorns_offline['runs_today']['ran'] is True and thorns_offline['runs_today']['rc']==0,thorns_offline
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"
@@ -206,7 +235,7 @@ def t_table_build_records_offline_scene_runs():
             assert gzip.decompress(log.read_bytes()).decode().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
-        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=14")
+        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=17")
 
 
 def t_offline_output_is_lossless_compressed():
