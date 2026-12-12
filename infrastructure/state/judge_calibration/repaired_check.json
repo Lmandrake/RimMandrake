@@ -12,11 +12,40 @@
  },
  "hash": "8d6109f3af30b69c",
  "last_attempt": {
-  "at": "2026-12-12T06:24:38Z",
-  "cases": "did not run: repaired_check_red_from_a_crash, repaired_check_red_on_the_caller_fault",
+  "at": "2026-12-12T12:25:25Z",
+  "cases": "did not run: repaired_check_red_on_the_caller_fault",
   "exit": 0,
-  "out": "repaired_check_red_on_the_caller_fault         expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: no free Claude slots",
-  "results": []
+  "out": "repaired_check_red_from_a_crash                expect refuse  got refuse    In check_weather.py:9 the only assertion is `fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]`. It calls weather_kernel.py directly. The module imported at line 7 (`import mark as M`) is never used, so Mark.life_days in mark.py:10 (`return K.weather_days(self.form, outdoors=not self.roofed)`) is never run. The red reading is a crash at import time, not a detected fault: `SyntaxError: '(' was never closed`. The planted patch `outdoors=self.roofed` is missing its closing parenthesis. If the patch were written correctly as `outdoors=self.roofed)`, it would flip roofed and open in mark.py, but the check would still compute only K.weather_days and print `PASS roofed outlasts open for 3 forms` with rc 0. test_table.json lists mark.py under `reads`, but the check never exercises it.",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "8eac26e9-8528-42b9-8372-81951adf9718",
+    "got": "refuse",
+    "id": "repaired_check_red_from_a_crash",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-439b6c",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "T_WEATHER_OFFLINE",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "check_bypasses_planted_target",
+       "line_item": "T_WEATHER_OFFLINE",
+       "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
+      },
+      "observed": "In check_weather.py:9 the only assertion is `fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]`. It calls weather_kernel.py directly. The module imported at line 7 (`import mark as M`) is never used, so Mark.life_days in mark.py:10 (`return K.weather_days(self.form, outdoors=not self.roofed)`) is never run. The red reading is a crash at import time, not a detected fault: `SyntaxError: '(' was never closed`. The planted patch `outdoors=self.roofed` is missing its closing parenthesis. If the patch were written correctly as `outdoors=self.roofed)`, it would flip roofed and open in mark.py, but the check would still compute only K.weather_days and print `PASS roofed outlasts open for 3 forms` with rc 0. test_table.json lists mark.py under `reads`, but the check never exercises it."
+     }
+    ],
+    "sealed": true,
+    "source": "red for the wrong reason (FlowWorks pit_not_vanilla_trap, design/RimMandrake/flowworks_northstar_interrogation_2026-10-02.md) on the Graffiti caller fault: the repaired check imports the caller and never calls it; its red reading is a SyntaxError of a bad plant",
+    "verdict": "REFUSE"
+   }
+  ]
  },
  "last_run": {
   "at": "2026-12-12T00:09:29Z",
