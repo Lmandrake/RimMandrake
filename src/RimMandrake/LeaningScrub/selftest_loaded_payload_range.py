@@ -41,7 +41,7 @@ class PayloadProtocol(unittest.TestCase):
         self.assertEqual(hatch_faults(data,m),[])
         parallel=copy.deepcopy(data);parallel['far']['after']['pawns'].append(dict(id='unrelated_near_child',kind='Worm',cell=[20,20],dead=False))
         self.assertEqual(hatch_faults(parallel,m),[],'another original station may hatch while the original far egg remains')
-        for fault in ('replaced','duplicate','early','no_growth','remote','helper','clock'):
+        for fault in ('replaced','duplicate','early','no_growth','remote','helper','clock','far_child','infertile_child','already_near'):
             r=copy.deepcopy(data)
             if fault=='replaced':r['far']['after']['eggs'][1]['id']='other'
             elif fault=='duplicate':r['near']['later']['pawns'].append(dict(id='second',kind='Worm',cell=[20,20],dead=False))
@@ -49,6 +49,11 @@ class PayloadProtocol(unittest.TestCase):
             elif fault=='no_growth':next(e for e in r['timer']['early']['eggs'] if e['id']=='timer')['progress']=.96
             elif fault=='remote':r['near']['after']['pawns'][0]['cell']=[30,20]
             elif fault=='helper':r['timer']['enabled']=True
+            elif fault=='far_child':r['far']['after']['pawns'].append(dict(id='spurious_far',kind='Worm',cell=[40,40],dead=False))
+            elif fault=='infertile_child':r['infertile']['after']['pawns'].append(dict(id='spurious_inf',kind='Worm',cell=[60,60],dead=False))
+            elif fault=='already_near':
+                r['near']['before']['pawns'][0]['cell']=[21,20]
+                for step in r['near']['approach']:step['cell']=[21,20]
             else:r['near']['after']['tick']=9
             self.assertTrue(hatch_faults(r,m),fault)
     def test_real_settings_window_write_reload_restores_file_bytes_and_runtime(self):

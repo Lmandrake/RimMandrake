@@ -191,15 +191,15 @@ def stage(session,bay):
         gate=thing('healing_gate'+str(i),'Wall',gate_cell,'BlocksGranite');roper=cast('healing_roper'+str(i),'Colonist',_at(r,7,3));post=thing('healing_post'+str(i),'CaravanPackingSpot',_at(r,7,10))
         m['healing'].append(dict(disease=disease,actor=treated,control=control,tree=tree,rect=r,gate=gate,roper=roper,post=post))
     m['healthy']=cast('healthy','Muffalo',_at(rect,8,204),'none');m['healthy_tree']=plant('healthy_tree',_at(rect,16,204))
-    m['worker']=cast('worker','Colonist',_at(rect,27,204));m['tree']=plant('lifecycle_tree',_at(rect,40,204));m['sapling']=plant('sapling_tree',_at(rect,60,204),.05)
+    open_workers=[cast('worker' if i==0 else 'worker'+str(i),'Colonist',_at(rect,24+i*2,204)) for i in range(6)]
+    m['tree']=plant('lifecycle_tree',_at(rect,40,204));m['sapling']=plant('sapling_tree',_at(rect,60,204),.05)
     m['bank_actor']=cast('bank_actor','Muffalo',_at(rect,74,204),'none');m['bank_tree']=plant('bank_tree',_at(rect,85,204))
     m['felt_seat']=thing('felt_seat','Armchair',_at(rect,109,204),'RM_SweetlineWool');m['cloth_seat']=thing('cloth_seat','Armchair',_at(rect,117,204),'Cloth')
     m['shirt']=thing('shirt','Apparel_BasicShirt',_at(rect,130,204),'RM_SweetlineWool');m['pants']=thing('pants','Apparel_Pants',_at(rect,134,204),'RM_SweetlineWool')
-    p.call('jawa/pawn_gear',pawn=m['worker'],action='clear',clearWhat='apparel')
     for seat in (m['felt_seat'],m['cloth_seat']):p.call('jawa/set_thing_props',thing=seat,quality='Normal')
     m['saturated_tree']=plant('saturated_tree',_at(rect,158,204));m['traces_tree']=plant('traces_tree',_at(rect,180,204))
-    workers=[m['worker']]+[r['worker'] for r in m['scratch'].values()]
-    skill_rows=p.call('jawa/get_pawns_batch',pawns=','.join(workers)).get('rows',[]);eligible=[]
+    workers=open_workers+[r['worker'] for r in m['scratch'].values()]
+    skill_rows=p.call('jawa/get_pawns_batch',pawns=','.join(open_workers)).get('rows',[]);eligible=[]
     for row in skill_rows:
         skills={s.get('skill'):s for s in (row.get('pawn') or {}).get('skills',[])}
         if row.get('ok') and all(k in skills and not skills[k].get('disabled') for k in ('Plants','Crafting')):eligible.append(row['pawn']['thingId'])
@@ -688,6 +688,7 @@ def read(session,staged):
     p=Port(session,staged['rect']);baseline='ls_sweetline_original_'+str(staged['map']);p.save(baseline);result={}
     functions=dict(landmark=_landmark,shed=_shed,scratch=_scratch,healing=_healing,traces=_traces,bank=_bank,comfort=_comfort)
     for family,bars in FAMILIES.items():
+        evidence={}
         try:
             G.need(not hasattr(session,'_sweet_common_map') and not hasattr(session,'_sweet_economy_map'),'prior native capture has not stopped; no new family may start')
             bad,evidence,look=functions[family](session,staged,baseline);cases=E.evidence_cases(evidence)

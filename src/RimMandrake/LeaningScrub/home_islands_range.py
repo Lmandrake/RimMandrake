@@ -69,6 +69,7 @@ def stage(session,bay):
                 walkers={direction:_ids(made[f'ls_island_{tile}_{direction}'])[0] for direction in ('north','south','east','west')}
                 for pid in walkers.values():
                     for need in ('Food','Rest'):p.call('jawa/pawn_need',pawn=pid,action='need',need=need,level=1.)
+                    p.call('jawa/set_draft',pawnId=pid,drafted=True)
                 p.call('jawa/pen_pin',pawns=','.join(walkers.values()),includeHumanlike=True,restore=False,ticks=600000)
                 records.append(dict(frame=frame,walkers=walkers,flight_cleanup=flight_cleanup,flight_preflight=FLIGHTS.require_clear(p)))
     finally:p.call('jawa/set_current_map',mapId=home)

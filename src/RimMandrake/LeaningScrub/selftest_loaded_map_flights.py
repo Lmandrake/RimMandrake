@@ -95,6 +95,42 @@ class Flights(unittest.TestCase):
                 with self.subTest(module=module.__name__,airborne=airborne):
                     with self.assertRaises(self.M.Unmeasured):port.advance(1)
                     self.assertEqual(session.clocks,0)
+        # Non-advance simulation helpers in weather_plain_range and
+        # fire_family_range must also enter the common flight preflight gate.
+        packet=self.packet();packet['maps'][1]['pawns']=[]
+        packet['maps'][0]['pawns']=[dict(id='foreign_flyer',flying=False,flight_capable=True)]
+        from selftest_weather_plain_range import native as weather_native
+        class WalkSession:
+            id='walk.clock.integration'
+            def __init__(self):self.clocks=0
+            def _look(self,tool,**kwargs):
+                if tool=='jawa/static_call' and kwargs.get('type')==self.M.EDGE:
+                    return dict(success=True,result=json.dumps(packet))
+                if tool=='jawa/static_call' and kwargs.get('type')==weather.OBSERVER:
+                    row=weather_native();row['pawns']=[dict(id='original',x=1,z=2,roofed=False,dead=False,downed=False,mechanoid=False,hearing=1.,talking=1.,hediffs=[])]
+                    return dict(success=True,result=json.dumps(row))
+                if tool=='jawa/static_call' and kwargs.get('type')==fire.OBSERVER and kwargs.get('method')=='Snapshot':
+                    return dict(success=True,result=json.dumps(dict(pawns=[dict(id='1',cell=[1,2])])))
+                if tool=='jawa/ordered_job':return dict(success=True,accepted=True)
+                raise AssertionError('unexpected native call '+tool)
+            def run(self,**kwargs):
+                self.clocks+=1
+                return SimpleNamespace(why='hit',tick=11,tick_from=10,trace='protocol')
+        WalkSession.M=self.M
+        ws=WalkSession()
+        with self.assertRaises(self.M.Unmeasured):weather._walk(weather.Port(ws),'original',[3,4])
+        self.assertEqual(ws.clocks,0)
+        fs=WalkSession()
+        fport=fire.Port(fs,dict(rect=[0,0,192,192],stampers=[],actor='1',innocent='2'))
+        with self.assertRaises(self.M.Unmeasured):fport.walk('1',[3,4])
+        self.assertEqual(fs.clocks,0)
+        from unittest.mock import patch
+        import contextlib
+        ms=WalkSession()
+        mport=fire.Port(ms,dict(rect=[0,0,192,192],stampers=[],actor='1',innocent='2',lighter_cell=[1,2],ignite='Grass1',blaze=[10,10,3,4],escape=[20,20],further=[30,30]))
+        with patch.object(mport,'reload'),patch.object(mport,'walk'),patch.object(mport,'release'),patch.object(mport,'capture',return_value=contextlib.nullcontext({})):
+            with self.assertRaises(self.M.Unmeasured):fire.maker(mport,'base')
+        self.assertEqual(ms.clocks,0)
 
 def main():
     r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Flights))

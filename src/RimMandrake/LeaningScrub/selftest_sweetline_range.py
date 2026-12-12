@@ -80,6 +80,82 @@ class Sweetline(unittest.TestCase):
         with patch.object(self.M,'Port',return_value=port),patch.object(self.M.E,'_shell') as shell:
             with self.assertRaises(self.M.G.Unmeasured):self.M.stage(SimpleNamespace(game='offline'),dict(name='sweet',rect=[0,0,224,224]))
         shell.assert_not_called()
+    def test_stage_selects_open_bay_workers_outside_scratch_shells(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        import json
+        M=self.M
+        class Session:
+            game='offline'
+            def __init__(self):self.serial=0;self.positions={};self.trees={};self.disabled=set()
+            def stage(self,**kw):
+                out={}
+                for group in ('cast','things'):
+                    for alias,spec in (kw.get(group) or {}).items():
+                        self.serial+=1;tid=group[:1].upper()+str(self.serial)
+                        if group=='cast':self.positions[tid]=list(spec['at'])
+                        out[alias]=SimpleNamespace(id=tid,state='ok')
+                return out
+            def _look(self,tool,**args):
+                if tool=='jawa/set_plants':
+                    for op in args['ops'].split(';'):
+                        _,coords=op.split(':');x,z,*_=map(int,coords.split(','));self.serial+=1;self.trees[(x,z)]='Tree'+str(self.serial)
+                    return dict(success=True)
+                if tool=='jawa/list_things':
+                    x,z,w,h=map(int,args['rect'].split(','))
+                    return dict(success=True,things=[dict(id=tid) for (px,pz),tid in self.trees.items() if x<=px<x+w and z<=pz<z+h])
+                if tool=='jawa/get_pawns_batch':
+                    rows=[]
+                    for pid in args['pawns'].split(','):
+                        rows.append(dict(ok=True,pawn=dict(thingId=pid,skills=[dict(skill='Plants',disabled=False),dict(skill='Crafting',disabled=pid in self.disabled)])))
+                    return dict(success=True,rows=rows)
+                if tool=='jawa/read_paths':return dict(success=True,values=[dict(state='ok',v=75)])
+                if tool=='jawa/static_call' and args.get('type')==M.COMMON.EDGE:
+                    return dict(success=True,result=json.dumps(dict(schema=1,source='native_stall_forms',complete=True,install_errors=[],active=args['method']!='Stop')))
+                if tool=='jawa/static_call' and args.get('type')==M.EDGE:
+                    objs=[dict(id=pid,coat=None,adult_age=1,parts=[dict(def_='Torso',**{'def':'Torso'})]) for pid in self.positions]
+                    trees=[dict(id=tid,cell=[px,pz],token_def='RM_SweetlineToken',token_cap=3) for (px,pz),tid in self.trees.items()]
+                    frame=dict(schema=1,source='native_sweetline',tick=10,map=7,tile=23,size=[250,250],biome='RM_LeaningScrub',install_errors=[],flight_capable=[],
+                        base=dict(tick=10,map=7,objects=[]),objects=objs,trees=trees,ground=[],settings=dict(sweetlineCoatReady=.8),
+                        manifest=[dict(def_name='GutWorms',family='parasite',adapter='severity',minimum=0.,initial=.2,lethal=-1.)])
+                    return dict(success=True,result=json.dumps(frame))
+                return dict(success=True)
+        for disable_first in (False,True):
+            session=Session()
+            orig=session.stage
+            def stage_wrap(**kw):
+                res=orig(**kw)
+                if disable_first and 'ls_sweet_0_0_worker' in res:session.disabled.add(res['ls_sweet_0_0_worker'].id)
+                return res
+            session.stage=stage_wrap
+            with patch.object(self.M,'_stage_generation',return_value=dict(records=[],retained=[],ordinary={})):
+                m=self.M.stage(session,dict(name='sweet',rect=[0,0,224,224]))
+            scratch_workers={r['worker'] for r in m['scratch'].values()}
+            shells=[r['rect'] for r in m['scratch'].values()]
+            self.assertNotEqual(m['worker'],m['fail_worker'])
+            for label in ('worker','fail_worker'):
+                pid=m[label];cx,cz=session.positions[pid]
+                self.assertNotIn(pid,scratch_workers,(disable_first,label))
+                for rx,rz,rw,rh in shells:
+                    self.assertFalse(rx<=cx<rx+rw and rz<=cz<rz+rh,(disable_first,label,(cx,cz),(rx,rz,rw,rh)))
+    def test_read_cancel_closes_open_capture_and_restores_home_map(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        session=SimpleNamespace();maps=[];closed=[]
+        class Port:
+            def __init__(self,*args):self.s=session
+            def save(self,*args):pass
+            def call(self,tool,**kwargs):
+                if tool=='jawa/set_current_map':maps.append(kwargs['mapId'])
+                return {}
+        def cancelled(*args):
+            session._sweet_common_map=9
+            raise KeyboardInterrupt('operator cancel')
+        with patch.object(self.M,'Port',Port),patch.object(self.M,'_landmark',side_effect=cancelled),patch.object(self.M.COMMON,'edge',side_effect=lambda p,m:closed.append(m) or {}):
+            with self.assertRaises(KeyboardInterrupt):
+                self.M.read(session,dict(rect=[0,0,224,224],map=7,home=7))
+        self.assertEqual(closed,['Stop']);self.assertEqual(maps,[9,7])
+        self.assertFalse(hasattr(session,'_sweet_common_map'))
     def test_dispatch_keeps_visual_and_missing_native_opportunities_honest(self):
         self._dispatch(False)
     def test_persistent_native_stop_failure_prevents_new_capture(self):

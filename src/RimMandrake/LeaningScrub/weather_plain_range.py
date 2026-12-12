@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 HERE=Path(__file__).resolve().parent
 for _path in (HERE,HERE.parent/'Utils',HERE.parent/'Utils/modcheck'):
     if str(_path) not in sys.path:sys.path.insert(0,str(_path))
+import loaded_map_flights as FLIGHTS
 SETTINGS='RimMandrake.LeaningScrub.RM_LeaningScrubSettings'
 OBSERVER='RimMandrake.LeaningScrub.RM_WeatherObservation'
 SIZE=(160,180)
@@ -25,7 +26,7 @@ SNAPSHOT_FIELDS=tuple('schema map tile tick ticks_abs biome lat lon substellar h
 LIMIT=6000  # plan.md: per declared predicate/job phase; never a whole-scene silent timeout
 
 
-class Unmeasured(RuntimeError):pass
+class Unmeasured(FLIGHTS.Unmeasured):pass
 
 
 def need(ok,why):
@@ -340,7 +341,8 @@ def _walk(p,pawn,cell):
     old=p.native([pawn]);need(len(old['pawns'])==1,'reset lane lost its original actor')
     if [old['pawns'][0]['x'],old['pawns'][0]['z']]!=list(cell):
         p.call('jawa/ordered_job',pawnId=pawn,jobDef='Goto',targetAX=cell[0],targetAZ=cell[1],waitTicks=0)
-        result=p.s.run(until=(c.value('thing:'+pawn,'positionInt.x')==cell[0]) & (c.value('thing:'+pawn,'positionInt.z')==cell[1]),limit=LIMIT,speed='Normal')
+        try:result=FLIGHTS.run(p,p.s,until=(c.value('thing:'+pawn,'positionInt.x')==cell[0]) & (c.value('thing:'+pawn,'positionInt.z')==cell[1]),limit=LIMIT,speed='Normal')
+        except FLIGHTS.Unmeasured as ex:raise Unmeasured(str(ex)) from ex
         need(result.why=='hit' and 0<=result.tick-result.tick_from<=LIMIT,'original actor did not walk to reset lane within phase')
         p.phases.append(dict(name='reset_lane_walk',ticks=result.tick-result.tick_from,limit=LIMIT,from_tick=result.tick_from,to_tick=result.tick))
     actual=p.native([pawn]);need(len(actual['pawns'])==1 and [actual['pawns'][0]['x'],actual['pawns'][0]['z']]==list(cell),'reset lane arrival was not physically read back')

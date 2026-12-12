@@ -73,7 +73,7 @@ class Port(P.Port):
         import scene_cond as c
         if self.position(pawn)!=list(cell):
             self.goto(pawn,cell)
-            out=self.s.run(until=(c.value('thing:'+pawn,'positionInt.x')==cell[0])&(c.value('thing:'+pawn,'positionInt.z')==cell[1]),limit=LIMIT,speed='Normal')
+            out=self.run(until=(c.value('thing:'+pawn,'positionInt.x')==cell[0])&(c.value('thing:'+pawn,'positionInt.z')==cell[1]),limit=LIMIT,speed='Normal')
             need(out.why=='hit' and 0<=out.tick-out.tick_from<=LIMIT,'original lighter did not walk to saved fire station')
         need(self.position(pawn)==list(cell),'original actor actual arrival absent');self.pin(pawn)
     @contextlib.contextmanager
@@ -119,7 +119,7 @@ def stage(session,bay):
     # stage itself builds its sealed room before its original actors.
     walls=[at(dx,dz) for dx in range(163,170) for dz in range(116,123) if dx in (163,169) or dz in (116,122)] + [at(145,dz) for dz in range(110,164) if dz!=135]
     beds=[at(106+7*(i%4),164+7*(i//4)) for i in range(16)]
-    grass=[(bx-1,bz-1,3,3) for bx,bz in beds]+[(x+126,z+116,11,11),(x+164,z+117,5,5),(x+145,z+140,2,2)]
+    grass=[(bx-1,bz-1,3,3) for bx,bz in beds]+[(x+126,z+116,11,11),(x+164,z+117,5,5),(x+147,z+140,2,2)]
     session.stage(terrain=dict(fire_isolation=dict(terrain='Concrete',rect=(x+1,z+1,w-2,h-2))))
     structural=session.stage(terrain={'fuel_soil_'+str(i):dict(terrain='Soil',rect=r) for i,r in enumerate(grass)},
         things=dict(fire_roof_walls=dict(thing='Wall',stuff='BlocksGranite',at=walls),
@@ -157,6 +157,8 @@ def stage(session,bay):
     p.call('jawa/set_roof_batch',ops=f'RoofConstructed:{x+164},{z+117},5,5')
     cells=p.call('jawa/list_things',defName='Plant_Grass',rect=f'{x+130},{z+118},1,1').get('things',[])
     need(len(cells)==1 and cells[0].get('id'),'original maker ignition grass missing')
+    sub=p.call('jawa/list_things',defName='Plant_Grass',rect=f'{x+147},{z+140},2,2').get('things',[])
+    need(len(sub)==4 and all(g.get('id') for g in sub),'native subthreshold grass patch incomplete')
     bed_records=[]
     for bx,bz in beds:
         originals=p.call('jawa/list_things',defName='Plant_Grass',rect=f'{bx-1},{bz-1},3,3').get('things',[])
@@ -164,7 +166,7 @@ def stage(session,bay):
         bed_records.append(dict(cell=[bx,bz],grass_ids=sorted(g['id'] for g in originals)))
     m=dict(rect=list(bay['rect']),map=prop['map'],actor=prop['ids']['actor'],innocent=innocent,stampers=herd,kind='RM_Thunderstep',
            ignite=cells[0]['id'],lighter_cell=list(at(129,118)),escape=list(at(154,136)),further=list(at(160,150)),
-           blaze=[x+130,z+117,3,4],roofed=[x+164,z+117,3,2],subthreshold=[x+145,z+140,2,2],
+           blaze=[x+130,z+117,3,4],roofed=[x+164,z+117,3,2],subthreshold=[x+147,z+140,2,2],
            beds=bed_records,overlay=overlay_id,source=_id(structural['original_burning_source']))
     source=p.call('jawa/thing_read',thingIds=m['source'],members='thingIDNumber',limit=1)
     need(source.get('truncated') is False and len(source.get('rows',[]))==1,'original burning source identity lost during stage')
@@ -188,7 +190,7 @@ def maker(port,baseline):
     m=port.m;port.reload(baseline);port.walk(m['actor'],m['lighter_cell']);port.release()
     with port.capture(LIMIT+180) as direct:
         port.call('jawa/ordered_job',pawnId=m['actor'],jobDef='Ignite',targetAId=m['ignite'],waitTicks=0)
-        out=port.s.run(until=c.map_.count('Fire',*m['blaze'])>0,limit=LIMIT,speed='Normal')
+        out=port.run(until=c.map_.count('Fire',*m['blaze'])>0,limit=LIMIT,speed='Normal')
         need(out.why=='hit','the actual original lighter lit no observed fire')
         port.goto(m['actor'],m['escape']);port.advance(180)
     before=port.snapshot();mid=port.s.id+'_fire_mid';port.save(mid);port.reload(mid);after=port.snapshot()

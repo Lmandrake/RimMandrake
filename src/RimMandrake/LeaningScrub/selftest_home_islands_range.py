@@ -36,6 +36,55 @@ class Islands(unittest.TestCase):
         source=ast.unparse(node)
         for forbidden in ('world_tile_map_generate','map_drop','stage(','spawn_batch','set_plants'):
             self.assertNotIn(forbidden,source)
+    def test_stage_drafts_exit_walkers_so_arrival_holds_across_poll_step(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import json
+        M=self.M
+        class Session:
+            id='island.stage.protocol'
+            def __init__(self):self.map=1;self.next_map=10;self.serial=0;self.drafted=set();self.pawns={};self.tiles={1:1}
+            def stage(self,**kw):
+                out={}
+                for alias,spec in (kw.get('cast') or {}).items():
+                    self.serial+=1;pid='Colonist'+str(self.serial)
+                    self.pawns[pid]=dict(id=pid,x=spec['at'][0],z=spec['at'][1],dead=False,downed=False,job='Wait')
+                    out[alias]=SimpleNamespace(id=pid,state='ok')
+                return out
+            def _look(self,tool,**args):
+                if tool=='jawa/world_tile_map_generate':
+                    mid=self.next_map;self.next_map+=1;self.tiles[mid]=args['tile']
+                    return dict(success=True,wasAlreadyGenerated=False,mapId=mid,tile=args['tile'])
+                if tool=='jawa/set_current_map':self.map=args['mapId'];return dict(success=True)
+                if tool=='jawa/map_drop':return dict(success=True,removedMap=dict(mapId=self.map),mapCountBefore=2,mapCountAfter=1)
+                if tool=='jawa/mod_settings_field':return dict(success=True,value='0.2')
+                if tool=='jawa/set_draft':
+                    if args.get('drafted'):self.drafted.add(args['pawnId'])
+                    return dict(success=True)
+                if tool=='jawa/static_call' and args.get('type')==M.FLIGHTS.EDGE:
+                    return dict(success=True,result=json.dumps(dict(schema=1,source='native_loaded_map_flights',complete=True,tick=10,current_map=self.map,maps=[dict(mapId=self.map,pawns=[])])))
+                if tool=='jawa/static_call':
+                    return dict(success=True,result=json.dumps(dict(schema=1,source='native_home_routes',complete=True,install_errors=[],map=self.map,tile=self.tiles[self.map],tick=10,size=[250,250],biome='RM_LeaningScrub',wind=[1.,0.],settings={},open=4000,start_valid=True,start=[125,125],plants=[],originals=[])))
+                return dict(success=True)
+        session=Session()
+        with patch.object(self.M,'validation',return_value=SimpleNamespace(_island_defs=lambda:('RM_VenomvineThicket',[],[]),ISLAND_MIN_CELLS=10)):
+            staged=self.M.stage(session,dict(name='home.islands',rect=[0,0,64,56],world_tiles=[11,22,33]))
+        self.assertEqual(len(staged['bay_pawns']),12)
+        self.assertEqual(set(staged['bay_pawns']),session.drafted)
+        # An undrafted colonist arriving mid-step wanders off target before the
+        # 96-tick poll completes; a drafted colonist holds target and is read.
+        pid=staged['maps'][0]['walkers']['north'];target=[125,244]
+        class WalkPort:
+            def __init__(self,drafted):self.pos=[125,125];self.drafted=drafted;self.tick=10;self.goal=None
+            def native(self):return dict(tick=self.tick)
+            def advance(self,step):
+                self.tick+=step
+                if self.goal is not None:self.pos=list(self.goal) if self.drafted else [self.goal[0]+1,self.goal[1]]
+            def call(self,tool,**args):
+                if tool=='jawa/list_pawns':return dict(success=True,pawns=[dict(id=pid,x=self.pos[0],z=self.pos[1],dead=False,downed=False,job='Wait_Combat' if self.drafted else 'GotoWander')])
+                if tool=='jawa/ordered_job':self.goal=[args['targetAX'],args['targetAZ']];return dict(success=True,accepted=True)
+                raise AssertionError(tool)
+        self.assertTrue(self.M._walk(WalkPort(pid in session.drafted),pid,target,staged['maps'][0]['frame']['map'])['reached'])
 
 if __name__=='__main__':
     r=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Islands))

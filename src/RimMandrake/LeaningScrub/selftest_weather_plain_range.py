@@ -246,19 +246,32 @@ class ActualCollectors(unittest.TestCase):
         with self.assertRaises(W.Unmeasured):W._exposure(ExposureFrames(lambda rows:rows.pop()),staged,V)
     def test_walk_requires_actual_arrival_not_a_command_success(self):
         from types import SimpleNamespace
+        from selftest_loaded_map_flights import grounded_packet
+        from loaded_map_flights import EDGE
         class Port:
-            def __init__(self,end,why='hit'):
-                self.frames=[[1,2],end];self.calls=[];self.phases=[]
-                self.s=SimpleNamespace(run=lambda **kw:SimpleNamespace(why=why,tick=12,tick_from=10))
+            def __init__(self,end,why='hit',flyer=False):
+                self.frames=[[1,2],end];self.calls=[];self.phases=[];self.clocks=0;self.flyer=flyer
+                def run(**kw):self.clocks+=1;return SimpleNamespace(why=why,tick=12,tick_from=10)
+                self.s=SimpleNamespace(run=run)
             def native(self,ids):
                 x,z=self.frames.pop(0);return dict(pawns=[dict(id=ids[0],x=x,z=z)])
-            def call(self,tool,**args):self.calls.append((tool,args));return dict(success=True)
+            def call(self,tool,**args):
+                self.calls.append((tool,args))
+                if tool=='jawa/static_call' and args.get('type')==EDGE:
+                    packet=grounded_packet()
+                    if self.flyer:packet['maps'][0]['pawns']=[dict(id='flyer',flying=False,flight_capable=True)]
+                    return dict(success=True,result=json.dumps(packet))
+                return dict(success=True)
         p=Port([3,4]);W._walk(p,'original',[3,4])
         self.assertEqual('jawa/ordered_job',p.calls[0][0]);self.assertEqual('Goto',p.calls[0][1]['jobDef'])
+        self.assertTrue(any(tool=='jawa/static_call' and args.get('type')==EDGE for tool,args in p.calls))
         self.assertEqual('jawa/pen_pin',p.calls[-1][0]);self.assertFalse(p.calls[-1][1]['restore'])
         self.assertEqual(2,p.phases[0]['ticks'])
         for end,why in (([1,2],'hit'),([3,4],'limit')):
             with self.assertRaises(W.Unmeasured):W._walk(Port(end,why),'original',[3,4])
+        blocked=Port([3,4],flyer=True)
+        with self.assertRaises(W.Unmeasured):W._walk(blocked,'original',[3,4])
+        self.assertEqual(0,blocked.clocks)
 
 
     def test_exact_shipped_print_ledger_and_adversarial_generator(self):

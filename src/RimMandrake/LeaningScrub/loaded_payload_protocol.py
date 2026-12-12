@@ -69,9 +69,13 @@ def hatch_faults(data,manifest):
             dist=math.dist(actor(after if name=='near' else before)['cell'],manifest['eggs'][name]['cell'])
             if name in ('near','infertile','timer'):need(dist<=radius,'declared near trigger never physically stood in range')
             else:need(dist>radius,'far control trigger stood inside native radius')
+            if name=='near':need(math.dist(actor(before)['cell'],manifest['eggs'][name]['cell'])>radius,'near trigger started already inside native radius')
             need(r['enabled'] is (name!='timer'),'actual proximity engine setting differs from branch')
             if name in ('far','infertile'):
                 need(egg(after,name) is not None,'negative control consumed/replaced its original egg')
+                prior={p['id'] for p in before['pawns']}
+                spurious=[p for p in after['pawns'] if p['id'] not in prior and p['kind']==kind and not p['dead'] and max(abs(p['cell'][k]-manifest['eggs'][name]['cell'][k]) for k in (0,1))<=1]
+                need(not spurious,'negative control spawned offspring near original egg')
             else:
                 need(egg(after,name) is None,'actual egg did not hatch')
                 child=outputs(before,after,name)

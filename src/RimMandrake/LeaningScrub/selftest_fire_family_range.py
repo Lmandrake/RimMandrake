@@ -241,11 +241,13 @@ class PropertyConsumer(unittest.TestCase):
         property_manifest,_=property_fixture();property_manifest.update(map='1',ids=dict(actor='1',observer='3',owner='4',animal='5',blocked='6'))
         class Session:
             id='fire.stage.protocol'
-            def __init__(self):self.events=[];self.serial=100;self.objects={};self.cast=False
+            def __init__(self):self.events=[];self.serial=100;self.objects={};self.cast=False;self.walls=set();self.grass=set();self.plant_requests=[]
             def stage(self,**args):
                 self.events.append(('stage',args));made={}
                 for key,spec in args.get('things',{}).items():
-                    if spec['thing']=='Wall':self_assert(not self.cast,'walls must precede actual actors')
+                    if spec['thing']=='Wall':
+                        self_assert(not self.cast,'walls must precede actual actors')
+                        pts=spec['at'];self.walls.update(pts if isinstance(pts,list) and pts and isinstance(pts[0],tuple) else [pts])
                 for key,spec in dict(args.get('things',{}),**args.get('cast',{})).items():
                     points=spec['at'];many=isinstance(points,list) and points and isinstance(points[0],tuple)
                     rows=[]
@@ -259,14 +261,22 @@ class PropertyConsumer(unittest.TestCase):
                 if tool=='jawa/thing_refuel':out.update(capacity=20,hasFuel=True,fuelAfter=20)
                 elif tool=='jawa/get_pawns_batch':out['rows']=[dict(ok=True,pawn=dict(thingId=pid,thingIdNumber=self.objects[pid][0])) for pid in args['pawns'].split(',')]
                 elif tool=='jawa/list_pawns':out['pawns']=[dict(id=str(i)) for i in range(9)]
+                elif tool=='jawa/set_plants':
+                    for op in args['ops'].split(';'):
+                        kind,coords=op.split(':');px,pz,pw,ph=map(int,coords.split(','))
+                        for gx in range(px,px+pw):
+                            for gz in range(pz,pz+ph):
+                                self.plant_requests.append((gx,gz))
+                                if kind=='Plant_Grass' and (gx,gz) not in self.walls:self.grass.add((gx,gz))
                 elif tool=='jawa/list_things':
-                    x,z,w,h=map(int,args['rect'].split(','));out['things']=[dict(id='G'+str(px)+'_'+str(pz)) for px in range(x,x+w) for pz in range(z,z+h)]
+                    x,z,w,h=map(int,args['rect'].split(','))
+                    out['things']=[dict(id='G'+str(px)+'_'+str(pz)) for px in range(x,x+w) for pz in range(z,z+h) if (px,pz) in self.grass]
                 elif tool=='jawa/thing_read':out.update(truncated=False,rows=[dict(id=args['thingIds'],values=dict(thingIDNumber=str(self.objects[args['thingIds']][0])))])
                 elif tool=='jawa/static_call':
                     self_assert(args['method']=='Snapshot','stage never calls a production verdict/driver')
                     numbers=args['args'].split(',');herd=numbers[:3]
                     out['result']=dict(pawns=[dict(id=i,kind='RM_Thunderstep' if i in herd else 'Colonist',marker=i in herd,wild=i in herd,awake=True,alive=True) for i in numbers])
-                else:self_assert(tool in ('jawa/pawn_need','jawa/pen_pin','jawa/set_draft','jawa/set_plants','jawa/set_roof_batch','jawa/map_commit'),tool)
+                else:self_assert(tool in ('jawa/pawn_need','jawa/pen_pin','jawa/set_draft','jawa/set_roof_batch','jawa/map_commit'),tool)
                 return out
         self_assert=self.assertTrue
         session=Session()
@@ -276,6 +286,15 @@ class PropertyConsumer(unittest.TestCase):
         self.assertTrue(all(len(b['grass_ids'])==9 for b in m['maker']['beds']))
         self.assertTrue(all(f['bound']==9 for f in m['property']['fixtures'].values()))
         self.assertTrue(m['maker']['source_numeric'].isdigit())
+        self.assertFalse(set(session.plant_requests)&session.walls,'set_plants requested grass on staged Wall cells')
+        for key in ('subthreshold','blaze','roofed'):
+            rx,rz,rw,rh=m['maker'][key]
+            cells={(cx,cz) for cx in range(rx,rx+rw) for cz in range(rz,rz+rh)}
+            self.assertFalse(cells&session.walls,key+' overlaps staged Wall cells')
+        for bed in m['maker']['beds']:
+            bx,bz=bed['cell']
+            cells={(cx,cz) for cx in range(bx-1,bx+2) for cz in range(bz-1,bz+2)}
+            self.assertFalse(cells&session.walls,'bed overlaps staged Wall cells')
     def test_joint_capture_refuses_existing_taps_and_stops_own_on_cancel(self):
         import fire_family_range as family
         from unittest.mock import patch
