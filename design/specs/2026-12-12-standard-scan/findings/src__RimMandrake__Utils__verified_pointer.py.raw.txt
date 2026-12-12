@@ -1,0 +1,77 @@
+{"file": "src/RimMandrake/Utils/verified_pointer.py", "lines_read": 1266, "findings": [
+  {
+    "id": "park-hand-per-item-ls-tree",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "seat_sync / verified_pointer.sync and publish._move_branch (applying dispatcher ticks, 5-minute rm-verified-pointer timer, and runner publish branch moves)",
+    "lines": "448-467",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 448-467, park_hand_paths runs git diff HEAD (returning all N overlaid code and rules paths whenever the pointer lags HEAD) and then calls _tree_entry(repo, head, p) at line 460 plus _tree_entry(repo, rev, p) for every rev in revs at lines 463-465 (querying head twice), spawning (1 + len(revs)) * N (up to 4 * N) separate git ls-tree subprocesses plus up to 3 git cat-file -e calls (line 456) per sync and adding wall-time waiting and CPU process-start work; concretely, a steady-state runner sync with N=20 overlaid paths spawns 60-80 git ls-tree subprocesses even when every path already matches previous in rm-verified-overlay.json; the smallest fix is to skip paths where current == 'other' or _matches(current, previous.get(p, ())) before resolving revs and to batch remaining paths into one git ls-tree -z <rev> -- *remaining call per distinct rev while reusing head's map (0 ls-tree calls in steady state, at most 3 otherwise); COULD NOT LOOK: wall seconds, CPU seconds, and daily sync count; static read-only review without executing git or reading unit journals; measure with /usr/bin/time -v on verified_pointer.sync and count applying ticks plus 5-minute timer firings.",
+    "fix": null
+  },
+  {
+    "id": "overlay-imports-per-file-cat-file",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "Overlay.check_or_refuse via Overlay.apply, seat_sync, and publish._move_branch (applying dispatcher ticks, 5-minute rm-verified-pointer timer, and runner publish branch moves)",
+    "lines": "900-929",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 900-929, check_overlay_imports's read_source spawns one git cat-file blob subprocess per overlaid Python file (line 916) and per head_rev..target_rev diffed Python file (line 918, plus line 926 for missing files) on every runner sync with overlaid Python files, adding repeated wall-time waiting and CPU process-start work; concretely, a runner sync with P overlaid Python files and D diffed Python files spawns up to P + D separate git cat-file subprocesses even when no code file changed since the last sync; the smallest fix is to fetch all needed blobs in one git cat-file --batch call (or read already-matching laid blobs directly from disk); COULD NOT LOOK: wall seconds, CPU seconds, and daily sync count; static read-only review without executing git or reading unit journals; measure with /usr/bin/time -v on check_overlay_imports across runner syncs.",
+    "fix": null
+  },
+  {
+    "id": "overlay-imports-misses-dotted-import",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "runner_overlay_refuses_incompatible_imports: checks that every import and module attribute access (from m import f and m.f) involving an overlaid or overlay-removed file resolves against the post-overlay module's exports; if laying the overlay would drop a function or attribute a caller uses, delete an imported module, or break parsing of an imported module, the overlay is refused",
+    "lines": "701-714",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 701-714, _collect_import_refs resolves ast.Import using a.name.split('.')[0] whenever a.asname is absent (line 704), so an unaliased dotted import never resolves the target submodule; concretely, if src/RimMandrake/rimflow/new_mod.py is overlay-removed (p: None) or unparseable while a non-test caller runs 'import rimflow.new_mod', _collect_import_refs only checks 'rimflow', omits new_mod.py from deleted_imports and imported_modules, and Overlay.check_or_refuse lays the broken overlay instead of raising OverlayRefused; the smallest fix is to resolve full a.name into imported_modules and deleted_imports even when a.asname is None while keeping aliases[local] bound to the top-level package; COULD NOT LOOK: whether existing repository callers use unaliased dotted imports against pipeline submodules; single-file review without repository search; grep pipeline .py files for dotted import statements without 'as'.",
+    "fix": null
+  },
+  {
+    "id": "overlay-imports-misses-relative-init-import",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "runner_overlay_refuses_incompatible_imports: checks that every import and module attribute access (from m import f and m.f) involving an overlaid or overlay-removed file resolves against the post-overlay module's exports; if laying the overlay would drop a function or attribute a caller uses, delete an imported module, or break parsing of an imported module, the overlay is refused",
+    "lines": "883-896, 948-963",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 883-896 and 948-963, check_overlay_imports builds both its git grep terms and its import_hint regex exclusively from _stem_of(p) (the package directory name for __init__.py), skipping non-overlaid callers that use relative imports from an overlaid __init__.py even though _collect_import_refs (lines 716-738) explicitly supports them; concretely, if src/RimMandrake/pkg/__init__.py is overlaid at a pointer lacking new_fn and a non-overlaid or hand-kept sibling src/RimMandrake/pkg/caller.py runs 'from . import new_fn' without mentioning 'pkg', git grep omits caller.py and import_hint skips it at lines 962-963 even when it enters via hand_set or diff_py, so Overlay.check_or_refuse lays the incompatible overlay instead of refusing it; the smallest fix is to include same-package .py files in candidates when watch_py contains an __init__.py and match relative 'from \\.+ import' statements in import_hint; COULD NOT LOOK: whether current pipeline packages import attributes from __init__.py via relative imports; single-file review without repository search; grep pipeline .py files for relative 'from .' imports.",
+    "fix": null
+  },
+  {
+    "id": "collect-import-refs-redundant-ast-walk",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "Overlay.check_or_refuse via Overlay.apply, seat_sync, and publish._move_branch (applying dispatcher ticks, 5-minute rm-verified-pointer timer, and runner publish branch moves)",
+    "lines": "668-678, 778-816",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 668-678, walk_scope executes 'for n in stmts: for sub in ast.walk(n):' to collect hasattr guards on the top-level call (line 825) and again on all 12 recursive walk_scope calls (lines 778, 785, 789, 791-793, 796-797, 803-804, 812, 816) while passing guarded down, visiting every AST node at nesting depth d (d + 1) times in CPU work without ever adding a new entry after the top-level pass and also leaking hasattr(mod, 'attr') from one function across unguarded accesses in other functions; concretely, parsing any candidate caller with nested functions, loops, ifs, and try blocks re-walks every inner AST node once per enclosing block level for zero new guarded pairs; the smallest fix is to compute guarded once before walk_scope (or scan only the current block without descending into nested defs, which also prevents cross-function guard leakage); COULD NOT LOOK: CPU seconds and daily sync count; static read-only review without executing check_overlay_imports; profile check_overlay_imports with cProfile or /usr/bin/time -v.",
+    "fix": null
+  },
+  {
+    "id": "pointer-code-paths-per-item-ls-tree",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.2",
+    "page_entry": "caller: COULD NOT LOOK",
+    "lines": "377-383",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 377-383, pointer_code_paths calls _tree_entry(repo, rev, path) inside 'for path in candidates:' for up to 2 revs, spawning up to 2 * len(candidates) separate git ls-tree subprocesses (adding wall-time waiting and CPU process-start work) where one batched git ls-tree -z <rev> -- *candidates call per rev (at most 2 subprocesses) answers for all; concretely, a call with 20 candidate paths and 2 revs spawns up to 40 git ls-tree subprocesses instead of 2; the smallest fix is to query git ls-tree -z <rev> -- *candidates once per rev before the loop; COULD NOT LOOK: recurring caller frequency, wall seconds, and CPU seconds; seat_sync.py is not attached so how often restore_stale invokes pointer_code_paths is unproved; inspect seat_sync.restore_stale call sites and time pointer_code_paths.",
+    "fix": null
+  },
+  {
+    "id": "effective-state-redundant-loops-and-sig-mismatch",
+    "class": "polish",
+    "reason": null,
+    "criterion": "3.3",
+    "page_entry": "Overlay.check_or_refuse / Overlay.apply (applying dispatcher ticks, 5-minute rm-verified-pointer timer, and runner publish branch moves)",
+    "lines": "1046-1069, 1089-1092",
+    "why": "In src/RimMandrake/Utils/verified_pointer.py lines 1046-1069, Overlay._effective_state's transitions/laid branch contains two no-op blocks (lines 1053-1054 re-add rel already added at lines 1049-1050, and lines 1056-1059 re-assign overlay_desired[rel] = None already assigned at lines 1051-1052) and omits restored snapshots whose desired == snapshot from overlay_desired while the pre-move branch (lines 1061-1068) includes them; concretely, when a previously overlaid Python file leaves wanted with working bytes already matching target (e.g. an upstream revert to pointer bytes) while another Python file stays overlaid, pre-move check_or_refuse and apply()'s check_or_refuse compute different _checked_sig tuples (lines 1089-1092) and run check_overlay_imports twice in one sync; the smallest fix is to delete lines 1053-1059 and derive overlay_desired consistently across both branches; COULD NOT LOOK: frequency of upstream-reverted overlaid files and duplicate check_overlay_imports seconds; static read-only review without sync logs; inspect sync logs and time check_overlay_imports.",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261211T221753-bench-code_review-gemini · gemini-4-neon-high · 525.3s · 139186 tokens (85133 thinking) · gemini 5h 89.9% left]

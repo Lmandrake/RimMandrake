@@ -1,0 +1,157 @@
+{"file": "src/RimMandrake/rimflow/maturation.py", "lines_read": 9323, "findings": [
+  {
+    "id": "his-walk-build-match-split",
+    "class": "problem",
+    "reason": "duplicate-decider",
+    "criterion": "3.3",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py advance/next (evaluate at in_game -> pre_human, walk_identity at his_walk -> passed, read_ingame_exit)",
+    "lines": "1523-1531, 5990-5998, 7022-7035",
+    "why": "read_ingame_exit at src/RimMandrake/rimflow/maturation.py:7023 filters his_walk-deferred checks out of bm['rerun'] into bm_rerun so the exit reads met, whereas evaluate at lines 1523-1531 and walk_identity at lines 5990-5998 inspect raw bm['rerun'] directly; on any in_game visit with a Stage-8-only check deferred as HIS_WALK that BM.check_visit lists in bm['rerun'], read_ingame_exit and gate_step report exit met while advance --to pre_human refuses on build_match and advance --to passed refuses on walk_build; store bm_rerun on read_ingame_exit's result (e.g. build_match_rerun) and read it in evaluate and walk_identity; COULD NOT LOOK: count of affected live visits; static review with no execution; inspect version/in_game/visit_*/rows.jsonl for HIS_WALK rows.",
+    "fix": null
+  },
+  {
+    "id": "design-version-lock-split",
+    "class": "problem",
+    "reason": "duplicate-decider",
+    "criterion": "3.3",
+    "page_entry": "maturation.py next-version and maturation.py lock-bars (versus design_version_locked in evaluate)",
+    "lines": "1010-1015, 2115-2116, 2277",
+    "why": "design_version_locked at src/RimMandrake/rimflow/maturation.py:1010-1015 requires state matching ^locked(\\s|$) plus an authorized locked_by (owner, pipeline with EVIDENCE_FOR_ASK, or conductor passing conductor_acts.lock_problem), whereas lock_bars at line 2115 and next_version at line 2277 check only str(v.get('state', '')).startswith('locked'); on VERSION.json with state 'locked-without-owner', state 'locked' with no locked_by, or locked_by 'conductor' citing a helper-written role_unit event, design_version_locked refuses Stage 1 exit while next_version skips Stage 1 straight to preflight and lock_bars writes locked_bars.json; replace both .startswith('locked') checks with design_version_locked(root, v); COULD NOT LOOK: whether any committed VERSION.json lacks locked_by; static review of one file; inspect design/concepts/*/version/VERSION.json.",
+    "fix": null
+  },
+  {
+    "id": "walk-result-skips-conductor-acts-check",
+    "class": "problem",
+    "reason": "promise-not-kept",
+    "criterion": "3.1",
+    "page_entry": "only-the-window: check and cli_gate refuse every act outside the Conductor window: a launched run (RM_ROLE_UNIT set) or any other seat",
+    "lines": "7227-7230, 9086-9091, 9126-9132",
+    "why": "The advance CLI at src/RimMandrake/rimflow/maturation.py:9086-9091 calls conductor_acts.check when --per-ruling equals CONDUCTOR_ACTS, but the walk-result CLI at lines 9126-9132 passes --per-ruling directly into walk_result's conductor argument (accepted whenever non-empty at lines 7227-7230) without calling conductor_acts.check; a launched helper (RM_ROLE_UNIT set) or non-BENCH seat invoking maturation.py walk-result with --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS bypasses the Conductor-window and four-word --why gates and writes walk_<N>_result.json and .md; add the same if o.per_ruling == CONDUCTOR_ACTS conductor_acts.check guard before walk_result at line 9128; COULD NOT LOOK: whether any caller passes CONDUCTOR_ACTS to walk-result; single-file review; search the repository for walk-result --per-ruling.",
+    "fix": null
+  },
+  {
+    "id": "evaluate-and-gate-step-repeat-stage-exits",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py next/advance (gate_step -> evaluate + ingame_facts/blind_facts)",
+    "lines": "1140-1155, 1516-1556, 2678-2682, 8296",
+    "why": "On a single in_game move evaluation, evaluate at src/RimMandrake/rimflow/maturation.py:1516 calls exit_met_clause (line 1154: read_ingame_exit #1) and immediately calls read_ingame_exit again at line 1523 (#2, re-reading test_table.json, rows, BM.check_visit, SV.exit_veto, landed_at_walk, and ingame_debts) plus test_table.json a third time at line 1554, and gate_step at lines 2678-2682 then calls ingame_facts (line 8296: read_ingame_exit #3) or blind_facts a second time (lines 1144 and 2681); every maturation.py next call on an in_game mod runs read_ingame_exit 3 times (2 in evaluate alone) and on a blind_challenge mod runs blind_facts 2 times on unchanged files; return the computed exit reading/facts from exit_met_clause and evaluate so evaluate's build_match clause and gate_step reuse one reading per call; COULD NOT LOOK: wall seconds, CPU seconds, and daily invocation count; static review with no execution; measure gate_step and evaluate with /usr/bin/time -v and tick_reads.py.",
+    "fix": null
+  },
+  {
+    "id": "open-fix-set-runs-full-prev-visit-exit",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.4",
+    "page_entry": "maturation_dispatch.py timer tick (ingame_facts line 8317 -> open_fix_set line 8215 while visit n > 1 is absent or lacks an Exit block)",
+    "lines": "6735-7060, 8213-8219, 8317",
+    "why": "When visit n > 1 has no Exit block yet so ex.get('fix_readers_owed') is None, open_fix_set at src/RimMandrake/rimflow/maturation.py:8215 calls the full read_ingame_exit(root, mod, n - 1, tt) solely to read fix_readers_owed (whose items are added with blocks=False at line 8217), even though fix_readers_owed is finalized at line 6955 before read_ingame_exit executes BM.check_visit (line 7017), strange.jsonl (line 7036), walk_small_list_why (line 7053), and WT.save_why (line 7058), and does not use ingame_debts (line 6736) or RP.read_scenes (line 6698); every tick while waiting to launch or finish visit n > 1 re-runs visit n - 1's entire build-match, walk-folder, scene-verdict, and ledger checks only to discard them; extract a helper or flag in read_ingame_exit that computes only fix_readers_owed without running BM.check_visit, ingame_debts, strange.jsonl, or walk_twins; COULD NOT LOOK: wall seconds, CPU seconds, and daily tick count; static review with no execution; measure open_fix_set on an in_game mod at visit > 1 with /usr/bin/time -v and tick_reads.py.",
+    "fix": null
+  },
+  {
+    "id": "multi-pass-ledger-scans",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py next/advance (open_fix_set, read_ingame_exit, build_facts, road_back_hold, evaluate)",
+    "lines": "920-949, 1290-1299, 4607-4615, 6735-6744, 7549-7550, 7593-7778, 7845-7847, 8176-8184, 8242-8243",
+    "why": "Each ledger_* helper at src/RimMandrake/rimflow/maturation.py:920-934, 7593-7778, and 8176-8184 independently iterates the full ledger event stream (_shard_events / ix.events()), so one call to ledger_items_caused_by (lines 7630-7653) performs up to 4 full scans, _open_ledger_ids (lines 4607-4615) runs all 4 scans while discarding title/needs/home, open_fix_set (lines 8242-8243) runs 5 full scans, read_ingame_exit (lines 6736-6739) calls ingame_debts (4 scans including ls_items at line 7846) followed immediately by _open_ledger_ids on the same ls_items (4 more scans), live_known_red_owed (line 949) runs 3 scans, road_back_hold (lines 7549-7550) runs 4 scans while discarding home, and evaluate game_only (lines 1290-1299) runs 8 scans; outside a tick scope each scan re-opens and reads every shard file on disk and inside a tick scope each re-iterates all indexed events in Python; fold requested ledger fields (ended, needs, homes, implemented, titles, caused_by) in one pass over _shard_events, let _open_ledger_ids skip needs/homes, and reuse ingame_debts's open items in read_ingame_exit; COULD NOT LOOK: ledger bytes, event count at runtime, CPU seconds, and daily tick totals; static review with no execution; measure with python3 src/RimMandrake/rimflow/tick_reads.py and /usr/bin/time -v.",
+    "fix": null
+  },
+  {
+    "id": "build-facts-repeats-offline-build-checks",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py brief (build_facts at offline_build)",
+    "lines": "678-699, 791-851, 1412-1429, 3157-3174",
+    "why": "build_facts at src/RimMandrake/rimflow/maturation.py:3157 calls evaluate (which at lines 1412-1429 reads test_table.json, VERSION.json, locked_bars.json, and scenes.json twice and runs _table_runnable, _walk_deciders, live_known_red_owed, owed_scene_parts, and undeclared_stops with full AST parsing of every .py test file) and then immediately re-reads those JSON files and re-runs all six functions at lines 3159-3174; every tick for an offline_build mod AST-parses every .py scene file 2 times, reads scenes.json 4 times, and runs ledger_ended 4 times plus ledger_needs and ledger_implemented 2 times each on unchanged files; return the Stage 3 table/walk/live_red/owed/stops breakdown from evaluate for build_facts to reuse and pass owed_scene_parts's ledger_ended set into undeclared_stops; COULD NOT LOOK: CPU seconds, .py scene file byte sizes, and daily tick count; static review with no execution; measure build_facts with /usr/bin/time -v and tick_reads.py.",
+    "fix": null
+  },
+  {
+    "id": "unrun-jsonl-unbounded-growth",
+    "class": "problem",
+    "reason": "unbounded-growth",
+    "criterion": "3.8",
+    "page_entry": "maturation_dispatch.py timer tick (ingame_facts -> ingame_to_run -> unrun_owed at line 8455, walk_owed at line 8100, evaluate at line 1556) and maturation.py unrun",
+    "lines": "1556, 2349-2350, 7851, 7868-7882, 7990-8030, 8100, 8455",
+    "why": "record_unrun at src/RimMandrake/rimflow/maturation.py:7868-7882 appends to version/in_game/unrun.jsonl, numbered_evidence at lines 2349-2350 omits unrun.jsonl when next_version archives visit_* and early_rows.jsonl, and nothing trims or indexes it, while unrun_owed at lines 7996-8030 reads the whole file and runs git rev-parse (g.revs) and git merge-base --is-ancestor (g.is_ancestor) over every historical row on every ingame_to_run, walk_owed, and in_game evaluate call; once a mod records any UNRUN row, every subsequent tick across all future versions re-reads every historical row and invokes git to re-verify already-satisfied old shas; include unrun\\.jsonl$ in numbered_evidence so next_version archives prior versions' rows beside early_rows.jsonl and compact or skip rows already satisfied by an older version; COULD NOT LOOK: current bytes, row counts, and daily append rate of unrun.jsonl; static review with no execution; measure design/concepts/*/version/in_game/unrun.jsonl sizes and count record_unrun appends per day.",
+    "fix": null
+  },
+  {
+    "id": "run-spend-unbounded-growth",
+    "class": "problem",
+    "reason": "unbounded-growth",
+    "criterion": "3.8",
+    "page_entry": "maturation_dispatch.py timer tick (record_run_spend) and maturation.py next/show (gate_step -> version_spend_rows)",
+    "lines": "2349-2350, 2402, 2413-2483, 2674, 2770, 6014, 8981",
+    "why": "record_run_spend at src/RimMandrake/rimflow/maturation.py:2459-2483 appends ended-run rows to version/run_spend.jsonl, which explicitly outlives next_version (line 2440; omitted from numbered_evidence at lines 2349-2350) with no trim or index, and every write in record_run_spend reads the whole file twice (line 2467 via spend_rows -> read_run_spend and line 2479 via read_text) and rewrites the entire file (line 2482), while gate_step (lines 2674, 2770), pass_cost (line 6014), and show (line 8981) also read it whole; every tick recording ended runs and every next/show call parses all historical versions' spend rows in full; archive prior versions' run_spend.jsonl rows in next_version (preserving seen-unit deduplication if needed) and open RUN_SPEND in append mode instead of re-reading and rewriting the entire file; COULD NOT LOOK: current bytes, row count, and daily growth of version/run_spend.jsonl; static review with no execution; measure design/concepts/*/version/run_spend.jsonl sizes and ended runs per day.",
+    "fix": null
+  },
+  {
+    "id": "read-ingame-exit-rereads-fix-reviews",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py next/advance (read_ingame_exit)",
+    "lines": "6773, 6779-6785, 6928-6935",
+    "why": "read_ingame_exit at src/RimMandrake/rimflow/maturation.py:6773 reads visit_n/fix_reviews.jsonl, then lines 6779-6785 re-list visit_numbers and re-read and JSON-parse every visit_k/fix_reviews.jsonl (k <= n) inside the loop for each commit in landed_at_walk (loop-invariant), and lines 6928-6935 re-read every visit_k/fix_reviews.jsonl (k <= n) into allrev and immediately re-read every k < n file a third (plus C-th) time in the nested loop; on a mod at visit V with C walk-landed commits, the same fix_reviews.jsonl files are read and parsed (C + 2) * V times in one call; read per-visit fix_reviews once into a dict keyed by k <= n, flatten allrev once, and reuse both across lines 6773-6955; COULD NOT LOOK: file bytes, visit counts, and CPU seconds; static review with no execution; measure read_ingame_exit file opens with tick_reads.py or strace.",
+    "fix": null
+  },
+  {
+    "id": "open-fix-set-rereads-visits-and-version",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick (ingame_facts line 8317 -> open_fix_set lines 8231-8240)",
+    "lines": "5763-5817, 8231-8240, 8317",
+    "why": "open_fix_set at src/RimMandrake/rimflow/maturation.py:8231-8240 loops over every visit k <= n calling visit_cited_items (lines 5771-5774, which reads visit_k/rows.jsonl and calls moved_to_next to re-read version/VERSION.json on every iteration) and then calls paused_scene_items (lines 5794-5809, which re-reads version/VERSION.json again, re-reads version/test_table.json despite tt already being passed to open_fix_set, and re-reads every visit_*/rows.jsonl a second time); on a mod at visit V, one tick reads VERSION.json V + 1 times, test_table.json an extra time, and every visit's rows.jsonl twice; read moved_to_next once, pass tt into paused_scene_items, and collect cited items and citing tests in a single pass over visit_k/rows.jsonl; COULD NOT LOOK: bytes read, CPU seconds, and daily tick count; static review with no execution; measure open_fix_set file opens with tick_reads.py.",
+    "fix": null
+  },
+  {
+    "id": "evaluate-builds-unused-verdict-inputs-and-git-sha",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.6",
+    "page_entry": "maturation_dispatch.py timer tick (build_facts line 3157) and maturation.py next/gate (gate_step line 2678, main line 9202)",
+    "lines": "1248-1253, 1695-1701, 2678, 3157, 9202",
+    "why": "evaluate at src/RimMandrake/rimflow/maturation.py:1248-1253 re-reads every referenced file (journal.md, VERSION.json, test_table.json, scenes.json, build_state.md, preflight.json, unrun.jsonl) into verdict['given']['inputs'] and at line 1695 spawns a git -C REPO rev-parse HEAD subprocess unconditionally, even though build_facts (line 3157), gate_step (line 2678), and the gate CLI (line 9202) never read verdict['given'] or verdict['sha'] (only advance submits verdicts to refusal_contract); every tick evaluating an offline_build mod and every maturation.py next call pays an unnecessary git subprocess plus duplicate file reads and memory copies; add an optional include_inputs=True parameter to evaluate (passing False from build_facts, gate_step, and gate CLI) to skip refs() file reads and git rev-parse HEAD when only pass/refusal clauses are needed; COULD NOT LOOK: CPU seconds, peak memory bytes of verdict['given']['inputs'], and daily call count; static review with no execution; measure build_facts and gate_step with /usr/bin/time -v and tracemalloc.",
+    "fix": null
+  },
+  {
+    "id": "live-twins-scans-all-historical-run-records",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py launch (launch_mod line 4141 -> live_twins)",
+    "lines": "3940-3962, 4139-4150",
+    "why": "live_twins at src/RimMandrake/rimflow/maturation.py:3947-3962 lists every file in detached_helper.runs_dir() and calls DH.read_record(u) on every historical run record (selftest_maturation.py:79 notes about 2,300 files on disk as of 2026-12-04) solely to find records with live_status in ('launching', 'running'); every real launch_mod call performs O(total historical runs) file opens and JSON parses on a monotonically growing directory; return a shared-store fix to detached_helper to track or index active launching/running units so live_twins reads only active records; COULD NOT LOOK: current file count in detached_helper.runs_dir(), wall seconds per launch, and daily launch count; static review with no execution; measure live_twins with /usr/bin/time -v and count files in detached_helper.runs_dir().",
+    "fix": null
+  },
+  {
+    "id": "launch-mod-renders-brief-before-cheap-refusals",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.4",
+    "page_entry": "maturation_dispatch.py timer tick and maturation.py launch (launch_mod line 4074 -> brief_text -> ingame_brief_text)",
+    "lines": "4074-4165, 8526-8648",
+    "why": "launch_mod at src/RimMandrake/rimflow/maturation.py:4074 renders the entire brief via brief_text (which for in_game calls ingame_facts plus duplicate ingame_debts, unrun_lines, unclassed_lines, paused_lines, and SZ.brief_lines at lines 8528-8648) before checking cheap refusal gates for model (lines 4087, 4101), stage/owed (lines 4089, 4104, 4131-4138), bridge_idle (line 4110), live_twins (line 4141), and build_provider (line 4159); every launch refused on a held bridge, wrong model, active twin, or non-Claude build_provider performs and discards the full brief assembly and its duplicate reads; check stage facts, model, bridge_idle, live_twins, and build_provider before calling brief_text and pass the already-computed facts into brief_text; COULD NOT LOOK: wall seconds, CPU seconds, and daily refused-launch count; static review with no execution; measure refused launch_mod calls with /usr/bin/time -v.",
+    "fix": null
+  },
+  {
+    "id": "cycle-open-sha-per-commit-git-show",
+    "class": "problem",
+    "reason": "wasteful",
+    "criterion": "3.2",
+    "page_entry": "maturation_dispatch.py launch path and maturation.py brief/launch (blind_brief_text line 5303 -> cycle_open_sha for blind cycle >= 2)",
+    "lines": "5039-5056, 5302-5303",
+    "why": "cycle_open_sha at src/RimMandrake/rimflow/maturation.py:5039-5056 runs git -C REPO log --format=%H and then spawns one git -C REPO show <sha>:<path> subprocess per commit in a loop until cycles.total < k; launching or rendering a blind-challenge brief for cycle >= 2 starts 1 + N git subprocesses where one git cat-file --batch (or git log -p) call answers for all commits; replace the per-commit git show loop with a single git cat-file --batch invocation fed the commit:path lines on stdin; COULD NOT LOOK: commits walked per call, wall seconds, and how often cycle >= 2 is granted; static review with no execution; measure cycle_open_sha with /usr/bin/time -v on a multi-cycle mod.",
+    "fix": null
+  }
+]}
+
+
+--- stderr ---
+
+[consult_id: 20261211T223525-bench-code_review-gemini · gemini-4-neon-high · 428.6s · 434630 tokens (53665 thinking) · gemini 5h 88.9% left]
