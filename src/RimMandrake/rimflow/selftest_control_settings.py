@@ -2290,8 +2290,29 @@ def t_derived_mirror_restorations_preserve_ordinary_before_checks(tmp):
         rejects(3, "after", {**mirrors, canonical: 21}, "null-before-mixed-canonical-and-mirrors")
 
 
+
+def t_presence_alias_ranges_keep_deployed_readers_readable(tmp):
+    """Every accepted presence value remains valid for the deployed mirror declarations."""
+    with patch.object(S, "DECLARATIONS", PRODUCTION_DECLARATIONS):
+        db, canonical = _legacy_presence_store(tmp)
+        refused(C.Refused, lambda: S.set_values({canonical: 300}, WHY, p=db), canonical, "240")
+        for name, (_source, factor) in S.SETTING_ALIASES.items():
+            for minutes in (1, 240):
+                S.set_values({name: minutes * factor}, WHY, p=db)
+                with closing(C.read(db)) as conn:
+                    for mirror, (_canonical, scale) in S.SETTING_ALIASES.items():
+                        row = conn.execute("SELECT value FROM settings WHERE name=?", (mirror,)).fetchone()
+                        assert S._decode(PRODUCTION_DECLARATIONS[mirror], row) == minutes * scale
+            refused(C.Refused, lambda: S.set_values({name: 0}, WHY, p=db), name)
+            refused(C.Refused, lambda: S.set_values({name: 241 * factor}, WHY, p=db), name)
+        seconds = "role_schedule.seat_restart.bench.backstop_human_idle_s"
+        refused(C.Refused, lambda: S.set_values({seconds: 90}, WHY, p=db), "whole minutes")
+        refused(C.Refused, lambda: S.set_values({canonical: 20, seconds: 1260}, WHY, p=db), "conflicting")
+
+
 def main():
     tests = (
+        t_presence_alias_ranges_keep_deployed_readers_readable,
         t_every_act_is_a_program,
         t_a_setting_is_declared_in_code,
         t_a_write_is_checked_against_its_declaration,

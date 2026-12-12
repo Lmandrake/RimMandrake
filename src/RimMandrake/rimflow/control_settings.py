@@ -1076,7 +1076,7 @@ DECLARATIONS = registry((
                 "Matches list_dispatch and red_dispatch Sonnet watchdog cap ($50 list USD).",
                 "caps-and-limits", "src/RimMandrake/rimflow/quiet_scan.json", ("sonnet_cap_usd",)),
     # Step 6 (slot-allocator, group 3): rules of src/RimMandrake/Utils/slot_rules.json.
-    Declaration("slot_allocator.conductor_window.open_min", ValueType("int", bounds=(0, 240)), 3,
+    Declaration("slot_allocator.conductor_window.open_min", ValueType("int", bounds=(1, 240)), 3,
                 "Too long leaves the Conductor window uncapped after the owner steps away; too short caps live work.",
                 "Owner ruling 2026-10-29: open policy applies within 20 min of the owner's last typed message.",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("conductor_window", "open_min")),
@@ -1243,7 +1243,7 @@ DECLARATIONS = registry((
                 "Treating the owner as absent too soon starts payback during active work; too late delays payback.",
                 "Active BENCH presence lasts 20 min from last typed message: AFK is 20 min everywhere (owner 2026-12-07).",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("presence", "bench_min")),
-    Declaration("slot_allocator.presence.afk_min", ValueType("int", bounds=(1, 480)), 3,
+    Declaration("slot_allocator.presence.afk_min", ValueType("int", bounds=(1, 240)), 3,
                 "Misclassifying AFK status delays or misreports presence state.",
                 "20 min idle marks owner AFK: \"I already answered that 20-minutes should be the new norm everywhere for AFK, everywhere.\" (owner 2026-12-07).",
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("presence", "afk_min")),
@@ -1515,7 +1515,7 @@ DECLARATIONS = registry((
                 "Soft backstop firing too soon interrupts active turns; too late misses idle resets.",
                 "1800 s (30 min) idle threshold for soft context backstop.",
                 "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_idle_s")),
-    Declaration("role_schedule.seat_restart.bench.backstop_human_idle_s", ValueType("int", bounds=(60, 86400)), 3,
+    Declaration("role_schedule.seat_restart.bench.backstop_human_idle_s", ValueType("int", bounds=(60, 14400)), 3,
                 "Soft backstop interrupts an active human session if human-idle window is too short.",
                 "1200 s (20 min) human idle on the soft line: AFK is 20 min everywhere (owner 2026-12-07); was 14400 s (4 h).",
                 "role-schedule", "src/RimMandrake/rimflow/dispatcher_schedule.json", ("seat_restart", "seats", "BENCH", "backstop_human_idle_s")),
@@ -2022,7 +2022,7 @@ def _validate(values, *, text=False, decls=None):
                 raise ValueError("conflicting writes to the same presence duration")
             result[source] = checked
         except (ValueError, TypeError, OverflowError) as exc:
-            raise C.Refused(f"{name}={value!r} requires {d.value_type.allowed()}") from exc
+            raise C.Refused(f"{name}={value!r} requires {d.value_type.allowed()}: {exc}") from exc
     return result
 
 
