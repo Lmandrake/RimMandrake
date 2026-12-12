@@ -33,6 +33,12 @@
       "sha": "c6fe6bed928310a6a6db394e84414218a8edc934",
       "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_reads_timing_record_once",
       "evidence": "Measured red: two TB.record calls on one green pass and two across two fallback targets. Green: one call each; pass still advances and a red fallback target still steps back to a green target."
+    },
+    "fallback-single-check-unbudgeted": {
+      "verdict": "fixed",
+      "sha": "9ff0ebbe75e2f3ccff22825cb5bfa43b01e61a87",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_fallback_single_check_keeps_deadline",
+      "evidence": "Red: fitted singleton received deadline=None and estimate=None. Green: fitted singleton receives deadline=10 and estimate=1; a forced first-in-run attempt still receives no deadline or estimate and can advance."
     }
   }
 }

@@ -1226,7 +1226,8 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
     if new_rows and len(new_rows) == len(held):
         try:
             if _plan_fallback(top, root, state, reading, base, tip, new_rows, suspects, say, found=breaks):
-                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False, rec=rec)
+                # _append_record wrote this pass's timings: the fallback needs a fresh observation.
+                _fallback(top, root, state, reading, deadline, known, say, first_in_run=False)
         except (P.Refuse, OSError) as e:
             reading.setdefault("fallback", {})["why"] = "the break could not be searched: %s" % e
 

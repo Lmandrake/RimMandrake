@@ -1938,6 +1938,32 @@ def t_tip_check_fallback_uses_landing_selection():
             ok("slow.py" in deferred, "fallback records the slow green check for the nightly: %s" % deferred)
 
 
+def t_tip_check_refreshes_timing_after_append():
+    """Fallback scheduling after this pass's timing append uses the newly measured median."""
+    fresh_root()
+    _, clone = tip_fixture()
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    target = land(clone, "safe", "safe commit before break")
+    land(clone, "bad", "break after the safe commit")
+    write(os.path.join(ROOT, TB.TIP_RECORD_REL), json.dumps(
+        {"checks": [{"test": "check_a.py", "s": 1.0, "rc": 0}], "new_reds": []}) + "\n")
+    fallback_estimates = []
+
+    def run(tree, checks, what, cap, deadline, estimate=None, **kw):
+        value = read(os.path.join(tree, "a.txt")).strip()
+        if value == "safe" and deadline is not None:
+            fallback_estimates.append(estimate("check_a.py") if estimate else None)
+        bad = value == "bad"
+        return ({"check_a.py": "FAIL bad"} if bad else {}), set(), [
+            {"test": c["test"], "s": 9.0, "rc": int(bad)} for c in checks]
+
+    with mock.patch.object(TC, "_run", side_effect=run):
+        reading, _ = run_tip(clone, [])
+    ok(fallback_estimates == [9.0] and VP.sha(ROOT) == target and reading.get("fallback", {}).get("moved"),
+       "fallback observes the appended median, then verifies the safe prefix: %s" % fallback_estimates)
+
+
 def t_tip_check_reads_timing_record_once():
     """One unchanged timing snapshot serves selection, scheduling and every fallback target of a pass."""
     fresh_root()
@@ -3550,7 +3576,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
+             t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once, t_tip_check_refreshes_timing_after_append,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,
