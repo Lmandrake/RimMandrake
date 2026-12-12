@@ -1,0 +1,1 @@
+A pawn's main think tree runs again only when its current job ends: a condition a scene sets AFTER releasing a pawn (hunger, a fire) does not change the job he already took. Release the pawn after every condition is in place, and clear the build-roof area of a station that ever lay in the home area, or he walks off on a roof job first (Ignition Fire sense, 2026-12-11).
