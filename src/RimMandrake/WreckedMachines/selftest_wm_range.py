@@ -105,6 +105,10 @@ class TwentyLines(FakeRange):
              "granulator", "neutroamine", "powercell")
 
     def call(self, tool, **kw):
+        if tool == "jawa/thing_set_sample":                # recorded: no stage may sample a generator
+            self.calls.append((tool, kw))
+        if tool == "jawa/research_availability" and kw.get("project") in RS.V.FACTORY_RESEARCH:
+            return {"success": True, "result": {"isFinished": True}}   # the factory mod's research, finished at a start
         if tool == "jawa/cond_eval":                       # the hour: daylight, so sc_three_looks_rows lays its rows
             return {"success": True, "values": [{"pv": 12}]}
         if tool == "jawa/power_net":                       # a fed net, so the powered starts go on to their writes
@@ -196,6 +200,16 @@ def test_research_letter_is_closed_only_when_the_project_finished():
     except RS.V.ExpectationFailed as exc:
         assert "clock stopped" in str(exc)
     assert not [c for c in open_.calls if c[0] == "jawa/window_list_close"], "a window closed with nothing finished"
+
+
+def test_staging_never_samples_a_generator():
+    """A generator sampled in staging (the security crate's Anomaly Tome) logged "Research book had no valid projects"
+    and the error made the whole range SITE (rehearsal 2026-12-12). No stage sends jawa/thing_set_sample."""
+    for name in RS.SCENES:
+        session = TwentyLines()
+        RS.stage(session, _bay(name))
+        sampled = [a for tool, a in session.calls if tool == "jawa/thing_set_sample" and a.get("kind") != "list"]
+        assert not sampled, "%s samples generators in its stage: %s" % (name, sampled[:2])
 
 
 def test_switch_scenes_see_the_factory_menu_and_its_cell():

@@ -2322,14 +2322,17 @@ def scene_marks_agree(t):
 
 # --------------------------------------------------------------------------- Mod Settings
 
-def _reads(t, keys):
+def _reads(t, keys, gen=True):
+    """What a line's switch changes, per key; with gen, the base-game cell sampled from CELL_SET. Staging never samples:
+    the crate's books (an Anomaly Tome) log "Research book had no valid projects", and an error logged in staging made
+    the whole range SITE (rehearsal 2026-12-12)."""
     visible = _proof(t, "VisibleProjects")
     out = {}
     for k in keys:
         m = _line(t, _machines(t), k)
         out[k] = {"on": m.get("on"), "menu": _menu_visible(t, m.get("original") or ORIGINAL.get(k)),
                   "projects": sorted(p["_word"] for p in visible if p["_verb"] == "PROJECT" and p.get("line") == k)}
-    out["_gen"] = sorted(d for d in _sample(t, "thingSetMaker", CELL_SET, GENERATOR_RUNS)
+    out["_gen"] = [] if not gen else sorted(d for d in _sample(t, "thingSetMaker", CELL_SET, GENERATOR_RUNS)
                          if d in (ORIGINAL["powercell"],))
     out["_place"] = sorted(p["_word"] for p in _proof(t, "Placement") if p["_verb"] == "PLACE")
     return out
@@ -2351,13 +2354,14 @@ def scene_switch_machine_off(t):
             st["things"] = [_build(t, _line(t, ms, k)[lvl], x - 12 + 6 * i, z)
                             for i, (k, lvl) in enumerate((("autoloom", "wrecked"), ("autoloom", "kludged"),
                                                           ("powercell", "wrecked"), ("powercell", "kludged")))]
-            st["r"] = [_reads(t, keys)]
+            first = _reads(t, keys, gen=False)
             want = sorted(p for _, p in _projects(t, "autoloom"))
-            if len(want) != 2 or st["r"][0]["autoloom"]["projects"] != want:
+            if len(want) != 2 or first["autoloom"]["projects"] != want:
                 raise ExpectationFailed("start: the research tab does not show the autoloom's two projects")
             START_MARK(t, "sc_switch_machine_off")
     with t.component("lines_off_give_machines_back"):
         if _live(t):
+            st["r"] = [_reads(t, keys)]           # the first read, sampled after the start (staging never samples)
             bad = []
             try:
                 _set_line(t, "autoloom", False)
