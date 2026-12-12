@@ -11637,3 +11637,11 @@ Outcome: CLEAN
 - what: Read both updated files whole at `20a253e7a3`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_fresh_reader.py` passed (`ALL PASS (4)`), `selftest_fresh_reader.py --mutants` caught both planted faults (`CAUGHT holds`, `CAUGHT brief_block`), and `boundary_check.py` covered 4 of 4 promises; `selftest_tweak.py --mutants` passed all 40 tests (including new `t_offline_failure_keeps_full_output`, `t_unmeasured_imports_refresh_before_proof`, `t_setup_main_is_local_to_its_module`) and caught all 10 planted faults (`RED planted fault ...`), and `boundary_check.py` covered 38 of 38 promises; `style_door.py --files` on both files read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `20a253e7a3`.
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE queue-clear-census   Sat Dec 12 13:35:05 PST 2026
+- files: src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json
+- result: SKIPPED
+- what: Verified all five outside-reviewer job kinds after syncing to `c207b61840`. Kind 1 has 0 open `READ_FIX` tickets, and Kind 2 has 0 open new-machinery reviews. Kind 3 census read `RESULT: 1 left of 2578 matched` (read 2352, flagged 225). The only unread file is self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, skipped under reviewer-not-maker. Kind 4 rulings digest has 0 missing rows across 336 BARE rows in 39 digest files. Kind 5 def audit has 0 missing mods across 136 mods in 137 audit files. No job remains for the outside reviewer.
+- landed: main (this log entry)
+- machine: nothing
