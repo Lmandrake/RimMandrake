@@ -34,7 +34,7 @@ with open(csvp, "w") as f:
     # the columns jawa/world_tile_export writes (read live on Steve2, 2026-12-11: tile, lat, long, biome, ...)
     f.write("tile,lat,long,biome,temperature\n")
     for i in range(180):
-        f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, 15.0 + (i % 2) * 15.0))
+        f.write("%d,%f,%f,Desert,%f\n" % (i, 0.0, i - 90, 15.0 * (i % 3) - 15.0))
 
 
 def rects(ops):
@@ -45,7 +45,7 @@ def rects(ops):
             yield d, v
 class Fake:
     def __init__(s):
-        s.set = {}; s.pos = {}; s.n = 0; s.tile = None; s.biome = 'Desert'; s.weather = 'Clear'
+        s.set = {}; s.pos = {}; s.n = 0; s.tile = None; s.biome = 'Desert'; s.weather = 'Clear'; s.conds = set()
         s.roof = set(); s.mroof_thick = set(); s.mroof_thin = set(); s.tents = set(); s.walls = set()
         s.rocks = set(); s.masts = set(); s.awnings = set(); s.trees = set(); s.lamps = set()
         s.sand = set(); s.paved = set(); s.worn = set(); s.goggles = set(); s.drafted = set()
@@ -58,7 +58,8 @@ class Fake:
         import math
         return max(1, int(round(h / math.tan(math.radians(e)))))
     def mband_len(s, x, z):
-        if not s.on('mountainShadeEnabled'): return 0
+        # the row's gate is in_mountain_band's alone, so the mountain_row_dead mutant reaches the band (a second gate
+        # here made it an equivalent mutant once the settings camp built its own massif, visit 1)
         # Count depth in mountain roof immediately up-sun (to the left, -x)
         depth = 0
         cx = x
@@ -155,7 +156,7 @@ class Fake:
                     out.append({'state': 'ok', 'v': s.tile if (path.startswith('maps[1]') and s.tile is not None) else 0})
                 elif path == 'ambientTemp' and of.startswith('thing:'):
                     pid = of.split(':', 1)[1]
-                    base = -15.0 if s.biome == 'IceSheet' else 32.0
+                    base = (-15.0 if s.biome == 'IceSheet' else 32.0) - (20.0 if 'ColdSnap' in s.conds else 0.0)
                     out.append({'state': 'ok', 'v': base + s.pawn_offset(pid)})
                 elif 'GroundGlowAt' in path:
                     out.append({'state': 'ok', 'v': 1.0})
@@ -168,7 +169,7 @@ class Fake:
             s.tile = None
             return {'success': True, 'mapCountBefore': had, 'mapCountAfter': had - 1}
         if tool == 'jawa/world_tile_map_generate':
-            s.tile = kw['tile']; s.biome = kw.get('biome', 'Desert'); s.weather = 'Clear'
+            s.tile = kw['tile']; s.biome = kw.get('biome', 'Desert'); s.weather = 'Clear'; s.conds = set()
             s.roof.clear(); s.mroof_thick.clear(); s.mroof_thin.clear(); s.tents.clear(); s.walls.clear()
             s.rocks.clear(); s.masts.clear(); s.awnings.clear(); s.trees.clear(); s.lamps.clear()
             s.sand.clear(); s.paved.clear(); s.things.clear(); s.panels.clear(); s.harroks.clear(); s.ticks = 0
@@ -181,7 +182,10 @@ class Fake:
             return {'success': True, 'present': True, 'sunHeatActive': True,
                     'shadeGrid': {'sunElevationDegrees': s.elev(), 'isDirectional': True, 'shadowDirX': 1.0, 'shadowDirZ': 0.0},
                     'cells': [s.cell(c) for c in cells]}
-        if tool == 'jawa/weather_get': return {'success': True, 'weather': {'current': s.weather}, 'conditions': []}
+        if tool == 'jawa/weather_get':
+            return {'success': True, 'weather': {'current': s.weather}, 'conditions': [{'def': c} for c in sorted(s.conds)]}
+        if tool == 'jawa/game_condition':
+            (s.conds.add if kw.get('action') == 'start' else s.conds.discard)(kw.get('condition')); return {'success': True}
         if tool == 'jawa/weather_set': s.weather = kw.get('weather', 'Clear'); return {'success': True}
         if tool == 'jawa/safe_advance': s.ticks += kw.get('ticks', 0); return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
         if tool == 'jawa/build_batch':

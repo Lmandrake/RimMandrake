@@ -307,12 +307,12 @@ def hold(s, *pids):
 def site(s, size):
     """A.find_site after clearing rock, chunks and roof from each square it tries: on a mountainous map every square
     held natural rock or roof (DirectSun visit 1, Steve2 2026-12-11). -> (cx, cz)."""
-    H = A.HALF
-    for cx in range(40, size[0] - 40, 25):
-        for cz in range(40, size[1] - 40, 25):
-            rect = "%d,%d,%d,%d" % (cx - H, cz - H, 2 * H + 1, 2 * H + 1)
-            call(s, "jawa/set_roof_batch", ops="None:" + rect, roofDef="None")
-            call(s, "jawa/destroy_batch", rects=rect, categories="Building,Item,Filth")
+    # the whole map, not each square: rock left outside a square cast its mountain band into it (the cold IceSheet map
+    # and the settings camp read no open square, visit 1, Steve2 2026-12-11)
+    whole = "0,0,%d,%d" % (size[0], size[1])
+    call(s, "jawa/set_roof_batch", ops="None:" + whole, roofDef="None")
+    d = call(s, "jawa/destroy_batch", rects=whole, categories="Building,Item,Filth")
+    need(d.get("success") is not False, "the map's rock could not be cleared: %s" % json.dumps(d)[:200])
     return looked(A.find_site, s, size)
 
 
@@ -540,6 +540,16 @@ if Suite is not None:
         size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
         cx, cz = site(s, size)
         dx, dz = sdir
+        # site() clears the map's own rock, so the camp's massif is built: 16x16 Sandstone under RoofRockThick in the
+        # corner away from the square, its band read on the first cell past its edge down-sun from its centre, where the band is longest (visit 1: no
+        # natural massif was left; a corner edge's band is a cell or none)
+        mx = 8 if cx > size[0] // 2 else size[0] - 24
+        mz = 8 if cz > size[1] // 2 else size[1] - 24
+        b0 = call(s, "jawa/build_batch", ops=";".join("Sandstone:%d,%d" % (x, z) for x in range(mx, mx + 16)
+                                                      for z in range(mz, mz + 16)))
+        r0 = call(s, "jawa/set_roof_batch", ops="RoofRockThick:%d,%d,16,16" % (mx, mz))
+        need(b0.get("success") is not False and r0.get("success") is not False,
+             "the camp's massif did not build: %s %s" % (json.dumps(b0)[:120], json.dumps(r0)[:120]))
         wall = (int(round(cx - 4 * dx)), int(round(cz - 4 * dz)))
         lee = (int(round(wall[0] + dx)), int(round(wall[1] + dz)))
         upsun = (int(round(wall[0] - dx)), int(round(wall[1] - dz)))
@@ -564,7 +574,7 @@ if Suite is not None:
             c = (th.get("x"), th.get("z"))
             ids["lee" if c == crop_lee else "open" if c == crop_open else "?"] = th.get("id")
         need("lee" in ids and "open" in ids, "the two crops did not take: %s" % json.dumps(crops)[:200])
-        return {"pid": pid, "lee": lee, "upsun": upsun, "sand": sand, "disc": disc, "band": band_probe(s, sdir, size), "crops": ids,
+        return {"pid": pid, "lee": lee, "upsun": upsun, "sand": sand, "disc": disc, "band": rect_exit((mx, mz, 16, 16), sdir)[1], "crops": ids,
                 "E": e, "dir": sdir}
 
     def parts(s, camp):
@@ -1106,8 +1116,20 @@ if Suite is not None:
             with t.component("sun_offset_%s" % tag):
                 # the hot map's air stays under vanilla's safe line (comfortable max 26 + 10 = 36 C), so only the sun can
                 # strike: on a 29 C tile the roofed colonist felt 36.4 C of air and took Heatstroke itself (visit 1)
-                map_at(s, band, biome, max_air=20.0 if tag == "hot_high" else None)
+                # the cold map is an IceSheet painted on a mid-sun tile; the tile keeps its own air (29.8 C, visit 1), so
+                # the coolest tiles are asked for and the Cold Snap below takes the air under 0 C
+                map_at(s, band, biome, max_air={"hot_high": 20.0, "cold": -10.0}.get(tag))
                 looked(A.hold_sky_clear, s, tag)
+                if tag in ("hot_high", "cold"):
+                    # no tile under a high sun has a yearly air under 10 C on this planet, and over the 6000-tick wait the
+                    # day's swing took the 35 C roofed air past the safe line (roofed Heatstroke 0.024, visit 1): a Cold
+                    # Snap (vanilla, -20 C air, no sky change) keeps the roofed control in safe air; the sun is untouched
+                    c = call(s, "jawa/game_condition", action="start", condition="ColdSnap", durationTicks=30000)
+                    w = call(s, "jawa/weather_get")
+                    need(c.get("success") and "ColdSnap" in [x.get("def") for x in w.get("conditions") or []]
+                         and (w.get("weather") or {}).get("current") == "Clear",
+                         "%s: the Cold Snap did not take, or the sky left Clear: %s" % (tag, json.dumps(w)[:200]))
+                    looked(A.advance, s, 12500)   # vanilla's Cold Snap lerps its -20 C in over 12000 ticks
                 e, _ = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")
                 cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
@@ -1123,6 +1145,9 @@ if Suite is not None:
                 need(all(v is not None for v in (o_open, o_roof, f_open, f_roof)), "%s: empty reads" % tag)
                 if tag == "cold":
                     need(f_roof < 0.0, "cold map outdoor/roofed temp %.1f C is not below 0 C" % f_roof)
+                if tag == "hot_high":
+                    need(f_roof <= 26.0, "hot_high: the roofed control's air %.1f C is over the comfortable 26 C, so the "
+                         "day's swing can strike it without the sun" % f_roof)
                 want = ZENITH * math.sin(math.radians(e))
                 t._record("%s E %.1f want %.1f open %.1f roof %.1f felt %.1f/%.1f" % (tag, e, want, o_open, o_roof, f_open, f_roof),
                           {"E": e, "want": want, "open": o_open, "roof": o_roof, "felt": [f_open, f_roof]})
