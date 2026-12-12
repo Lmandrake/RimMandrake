@@ -509,6 +509,14 @@ class LibraryDriver:
             if dropped.get('success') is not True or dropped.get('armedAtSave') is not True:
                 raise R.RangeFault('SITE: research entries of missing defs not dropped before the save '
                                    '(deploy the bridge companion with research_bulk drop_missing): ' + str(dropped))
+            # At 4.3 game days with no name on the player faction, Faction.FactionTick opens the naming dialog: the camera
+            # jumps to the green room's map and the game pauses, so each later read lists the wrong map (WreckedMachines,
+            # 2026-12-12: tick 258200, staged smelters read gone, the clock stood still). Named, the dialog never opens.
+            named = self.call('jawa/name_colony', factionName='Quiet Range', settlementName='Quiet Range')
+            rows = named.get('settlements') if isinstance(named, dict) else None
+            if named.get('success') is not True or not named.get('factionName') or not rows \
+                    or not all(row.get('namedByPlayer') is True for row in rows):
+                raise R.RangeFault('SITE: the player faction and settlements were not named before the save: ' + str(named))
             self.call('rimworld/save_game', saveName=save)
         finally:
             self.quiet(self.active_scene)

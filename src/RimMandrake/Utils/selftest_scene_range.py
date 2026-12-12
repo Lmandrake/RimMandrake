@@ -567,7 +567,7 @@ class RangeTests(unittest.TestCase):
                 events.append(tool + ':' + args.get('mode', args.get('action', '')))
                 if tool == 'jawa/research_bulk':
                     return answer
-                return {'success': True, 'sizeX': 100, 'sizeZ': 100}
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'factionName': 'Quiet Range', 'settlements': [{'namedByPlayer': True}]}
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: None
@@ -579,6 +579,42 @@ class RangeTests(unittest.TestCase):
         with self.assertRaises(R.RangeFault):
             driver.save('range')
         self.assertNotIn('rimworld/save_game:', events)
+
+    def test_save_names_the_colony(self):
+        """At 4.3 game days with no name on the player faction, Faction.FactionTick opens
+        Dialog_NamePlayerFactionAndSettlement: the camera jumps to the green room's map and the game pauses. Every read
+        after it lists things on the wrong map (WreckedMachines rehearsal 2026-12-12: tick 258200, current map Map_1 ->
+        Map_0, three staged smelters read gone, the clock stood still 60 s). The save names the faction and every player
+        settlement first, and a naming that fails stops the save."""
+        import range_live
+        from types import SimpleNamespace
+        events = []
+        answer = {'success': True, 'factionName': 'Quiet Range',
+                  'settlements': [{'tile': 1, 'name': 'Quiet Range', 'namedByPlayer': True}]}
+        class Session:
+            _saves = '/test/saves'
+            id = 'driver'
+            W = SimpleNamespace(stage_made=lambda *args: None)
+            def _look(self, tool, **args):
+                events.append(tool)
+                if tool == 'jawa/name_colony':
+                    return answer
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True}
+            def _fixture_sha(self, save): return 'hash', None
+        driver = range_live.LibraryDriver(Session(), {})
+        driver.quiet = lambda *args: None
+        driver.daylight = lambda: None
+        driver.save('range')
+        self.assertLess(events.index('jawa/name_colony'), events.index('rimworld/save_game'))
+        for bad in ({'success': False, 'message': 'No game is loaded.'},
+                    {'success': True, 'factionName': 'Quiet Range',
+                     'settlements': [{'tile': 1, 'name': 'x', 'namedByPlayer': False}]},
+                    {'success': True, 'factionName': 'Quiet Range', 'settlements': []}):
+            answer.clear(); answer.update(bad)
+            events.clear()
+            with self.assertRaises(R.RangeFault):
+                driver.save('range')
+            self.assertNotIn('rimworld/save_game', events)
 
     def test_wall_plan_closes_every_bay_cell(self):
         bay = R.layout(spec()['scenes'])[0]
@@ -598,7 +634,7 @@ class RangeTests(unittest.TestCase):
             W = SimpleNamespace(stage_made=lambda *args: None)
             def _look(self, tool, **args):
                 events.append(tool + ':' + args.get('action', ''))
-                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True}
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'factionName': 'Quiet Range', 'settlements': [{'namedByPlayer': True}], 'armedAtSave': True}
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: events.append('quiet')
@@ -620,7 +656,7 @@ class RangeTests(unittest.TestCase):
             W = SimpleNamespace(stage_made=lambda *args: None)
             def _look(self, tool, **args):
                 events.append(tool + ':' + args.get('action', ''))
-                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True}
+                return {'success': True, 'sizeX': 100, 'sizeZ': 100, 'armedAtSave': True, 'factionName': 'Quiet Range', 'settlements': [{'namedByPlayer': True}]}
             def _fixture_sha(self, save): return 'hash', None
         driver = range_live.LibraryDriver(Session(), {})
         driver.quiet = lambda *args: events.append('quiet')

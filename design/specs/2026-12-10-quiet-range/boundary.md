@@ -129,6 +129,10 @@ Null intervals and actual visits retain the Normal clock.
 noon, then saves: a pin answers the hour of its arm while staging runs the real clock, and a range saved past midnight
 loaded with its cast asleep. **test_each_stage_holds_its_new_cast** checks that the quiet profile is armed again after
 each bay's stage, so that the needs of the cast staged there are held through the later stages.
+**test_save_names_the_colony** checks that the save names the player faction and every player settlement
+(`jawa/name_colony`) before it saves, and that a naming that fails stops the save: at 4.3 game days an unnamed faction
+opens the naming dialog, which moves the camera to the green room's map and pauses the game, so every later read lists
+the wrong map.
 **test_a_module_loaded_by_path_is_a_range_input** checks that a module that a scene loads with
 `spec_from_file_location(name, path)` is an input of the range fingerprint: an edited chain file never reuses an old
 saved range.
