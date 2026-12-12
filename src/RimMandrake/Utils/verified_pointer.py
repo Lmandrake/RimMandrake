@@ -11,7 +11,7 @@ that the timers and the launchers run from) keeps the newest data (ledger, state
 Sync leaves held files in place while Git moves the branch and data. Afterwards it replaces files whose verified
 bytes or mode changed.
 
-    verified_pointer.py show [clone]          the pointer, the tip check's last reading, the runners, overlaid paths by name, and whether it guards
+    verified_pointer.py show [clone]          the pointer, the tip check's last reading, the runners, overlaid paths by name, whether it guards, and how long each runner runs old code
     verified_pointer.py mark <clone>          make <clone> a runner clone (git config rm.runsVerified true), then sync it
     verified_pointer.py unmark <clone>        give the overlay back and stop
     verified_pointer.py sync <clone>          run seat_sync.py with the overlay (what the units run)
@@ -296,6 +296,38 @@ def held_absent(repo, paths):
     owned = _owned_entries(doc)
     held = {p for p in paths if p in owned and _file_entry(repo, p) is None and _matches(None, owned[p])}
     return held, doc.get("pointer")
+
+
+def code_lag(repo, pointer, tip="origin/main", now=None):
+    """-> {"min", "first", "commits", "tip"}: how long a runner clone has run old code. `min` is the minutes since the
+    first commit after `pointer` on `tip` that changed a code path (is_code: what the overlay holds) landed (its
+    committer time: ./publish replays each commit onto origin/main, so that is its landing), 0 when none; `first` that
+    commit, `commits` how many such commits wait. A data-only commit and a mod's build are not old code: the runner
+    clone takes them at once. Raises RuntimeError when git cannot read the range (an unknown pointer is never 0)
+    (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN)."""
+    if not pointer:
+        raise RuntimeError("no pointer sha")
+    shas = []
+    for name, rev in (("tip", tip), ("pointer", pointer)):
+        r = _git(repo, "rev-parse", "--verify", "--quiet", rev + "^{commit}", check=False)
+        if r.returncode:
+            raise RuntimeError("the %s %s is not a commit in %s" % (name, rev[:12], repo))
+        shas.append(r.stdout.strip())
+    tip_sha = shas[0]
+    out = _git(repo, "log", "--reverse", "--no-renames", "--format=@%H %ct", "--name-only",
+               "%s..%s" % (pointer, tip_sha), "--", *[d.rstrip("/") for d in CODE_DIRS]).stdout
+    first, at, n, cur = None, None, 0, None
+    for line in out.splitlines():
+        if line.startswith("@"):
+            cur = line[1:].split()
+            continue
+        if cur and line and is_code(line):
+            n += 1
+            if first is None:
+                first, at = cur[0], int(cur[1])
+            cur = None      # count each commit once
+    minutes = 0.0 if at is None else max(0.0, ((now or time.time()) - at) / 60.0)
+    return {"min": round(minutes, 1), "first": first, "commits": n, "tip": tip_sha}
 
 
 def describe_overlay(repo):
@@ -1293,6 +1325,14 @@ def main(argv=None):
                     print("  %s%s" % (rel, " " + tag if tag else ""))
         g, gwhy = guarding(root)
         print("guards: %s (%s)" % ("YES" if g else "NO", gwhy))
+        for repo in targets:
+            try:
+                lag = code_lag(repo, (p or {}).get("sha"))
+                print("runs old code (%s): %s" % (repo, "no: the pointer holds every code commit of origin/main"
+                      if not lag["first"] else "%d code commit(s) of origin/main wait, the first (%s) for %.0f min"
+                      % (lag["commits"], lag["first"][:12], lag["min"])))
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                print("runs old code (%s): COULD NOT LOOK: %s" % (repo, e))
         return 0
     repo = a.clone
     try:

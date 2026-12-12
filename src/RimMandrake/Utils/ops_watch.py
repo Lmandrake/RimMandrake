@@ -1624,7 +1624,40 @@ def c_testing(now, rules, ctx):
     out.update(nightly_news(now, ctx))
     out.update(nightly_catchup_reading())
     out.update(vv_matrix_reading())
+    out.update(runner_code_lag_reading(now))
     return out
+
+
+RUNNER_LAG_KEY = "testing.runner_code_lag_min"
+
+
+def runner_code_lag_reading(now, repo=None, root=None):
+    """testing.runner_code_lag_min: minutes since the oldest code commit of origin/main that the last-verified pointer
+    does not hold yet landed, 0 when it holds them all. The runner clones (the dispatch clones on both machines) run the
+    pointer's code by the owner's card of 2026-12-04 ("Land first, pointer guards"), so a landed repair is not live
+    there until the tip check passes it, and their ` M` files are that overlay, not dirt (SEAT_CLONE_DIRT reads the
+    rest). On 2026-12-12 the pointer held code landed at 10:34 AM PST until 12:53 PM while the tip check bisected two
+    reds, unseen until the Conductor took the overlay for a rogue writer
+    (RIMMANDRAKE_FIX_DISPATCHER_CLONES_RUN_OLD_CODE_FILES_REWRITTEN). This repo's origin/main is the tip it compares;
+    the dispatch clone fetches it every sync. No pointer or an unreadable range is UNMEASURED, never 0."""
+    unit = "min the runner clones run old code"
+    try:
+        import verified_pointer as VP
+        repo = repo or str(HERE.parents[2])
+        p, why = VP.read(root)
+        if not p:
+            return {RUNNER_LAG_KEY: U("no last-verified pointer (%s)" % why, unit)}
+        lag = VP.code_lag(repo, p["sha"], now=now)
+    except Exception as e:  # noqa: BLE001 - this reading failing never costs the family's other points
+        return {RUNNER_LAG_KEY: U("%s: %s" % (type(e).__name__, e), unit)}
+    if not lag["first"]:
+        return {RUNNER_LAG_KEY: M(0.0, unit, pointer=p["sha"][:12])}
+    said = ("each runner clone runs old code: the verified pointer %s (%s) does not hold %d code commit(s) of "
+            "origin/main, the first %s landed %.0f min ago; `verified_pointer.py show` names the held files, "
+            "rm-tip-check.service's journal says why the pointer stays" % (
+                p["sha"][:12], str(p.get("why") or "")[:120], lag["commits"], lag["first"][:12], lag["min"]))
+    return {RUNNER_LAG_KEY: M(lag["min"], unit, said=said, pointer=p["sha"][:12], first=lag["first"][:12],
+                              commits=lag["commits"])}
 
 
 def nightly_held():
