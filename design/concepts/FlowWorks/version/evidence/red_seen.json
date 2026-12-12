@@ -806,7 +806,7 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_WATER_BASED_DAMP_OFFLINE": {
-  "at": "2026-12-12T19:42:06Z",
+  "at": "2026-12-12T21:07:37Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_water_based_damp.py",
   "last": "FAIL: 1 of the cases above (defs_state_water_based)",
@@ -816,7 +816,7 @@
   ],
   "patch_sha": "baf2def169b4807a",
   "rc": 1,
-  "test_blob": "a215012e667f756dbe03ef6fa8fe8c9081525d10"
+  "test_blob": "b915ab1d3c8469472e876a633a74ac17c4446c11"
  },
  "T_WORKS_FOOTPRINT_OFFLINE": {
   "at": "2026-12-06T21:24:02Z",
