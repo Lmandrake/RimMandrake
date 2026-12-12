@@ -220,15 +220,28 @@ def test_switch_scenes_see_the_factory_menu_and_its_cell():
     for chain in (RS.V.scene_switch_machine_off, RS.V.scene_all_switches_off):
         src = inspect.getsource(chain)
         assert 0 <= src.find("_factory_researched(") < src.find("START_MARK("), chain.__name__
-    assert 'CELL_SET' in inspect.getsource(RS.V._reads) and RS.V.CELL_SET == "MapGen_AncientComplex_SecurityCrate"
-    game = Floor()
-    t = _context(game)
+    session = TwentyLines()
     try:
-        RS.V._factory_researched(t, "sc_x")
+        RS.V._reads(_context(session), ("powercell",), gen=True)
+    except RS.V.ExpectationFailed:
+        pass
+    sampled = [a for tool, a in session.calls if tool == "jawa/thing_set_sample" and a.get("kind") != "list"]
+    assert sampled and all(a.get("kind") == "thingSetMaker" and a.get("def") == "MapGen_AncientComplex_SecurityCrate"
+                           for a in sampled), sampled
+    game = Floor()
+    try:
+        RS.V._factory_researched(_context(game), "sc_x")
     except RS.V.ExpectationFailed:
         pass
     asked = [a.get("project") for tool, a in game.calls if tool == "jawa/research_finish_project"]
     assert asked == list(RS.V.FACTORY_RESEARCH), asked
+    assert not any(tool == "jawa/research_bulk" for tool, _ in game.calls), game.calls
+    game_all = Floor()
+    try:
+        RS.V._factory_researched(_context(game_all), "sc_x", every=True)
+    except RS.V.ExpectationFailed:
+        pass
+    assert ("jawa/research_bulk", {"mode": "finish_all"}) in game_all.calls, game_all.calls
     assert "every=True" in inspect.getsource(RS.V.scene_all_switches_off), "every original's own research, all lines off"
 
 
