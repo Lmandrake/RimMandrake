@@ -11493,3 +11493,22 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`collect`, `route_start`, `main`) and `src/RimMandrake/rimflow/selftest_work_router.py` (`t_collection_reads_only_the_callers_sources`). Verified all 3 concrete cited paths in `boundary.md` exist and that `collection_reads_only_the_callers_sources` accurately describes `scope="plan"`, `scope="start"`, and `scope="check-loads"`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 45 promises passed`), `boundary_check.py` covered 40 of 40 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a21bd7c3fee` (`RESULT: 1 left of 2569 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
 - landed: main (1 clean record and this log entry, with the PREFLIGHT entry and 4 other clean records)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-judge-and-bundles (1 file)   Sat Dec 12 12:08:00 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`merge_bundle_offer`, `group_offers`, `_route_offer`) and `src/RimMandrake/rimflow/selftest_work_router.py` (`t_judge_moves_only_for_a_measured_load_line`, `t_all_blind_readers_stay_separate_and_use_judge_routes`, `t_bundles_preserve_mod_room_and_reservations`). Verified all 3 newly added promises accurately match the code and tests. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 48 promises passed`), `boundary_check.py` covered 43 of 43 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `54fb29f78fd`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE range-check-acceptance (3 files)   Sat Dec 12 12:08:00 PST 2026
+- files: design/specs/2026-12-12-range-check-acceptance/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-range-check-acceptance.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/selftest_range_check_acceptance.py.json
+- result: CLEAN
+- what: Read all three files whole beside `src/RimMandrake/Utils/selftest_range_check_acceptance.py`, `src/RimMandrake/Utils/scene_range.py` (`record_reading`), `src/RimMandrake/Utils/range_live.py` (`read_gate`), and `src/RimMandrake/rimflow/report_cards.py` (`acceptance_gate`). Verified all 3 promises (`check_uses_its_own_bars`, `whole_fixture_stays_required`, `whole_range_is_unchanged`) match the code, every path in both JSON files exists (2/2 in `boundary_pages.d`, test + 8/8 inputs in `pipeline_tests.d`), and `selftest_range_check_acceptance.py` passes (`saved check acceptance worst=0 faults; limit=0; cases=5` in `0.118s`, within `seconds: 1`). Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `boundary_check.py` covered 3 of 3 promises, `tests_name_their_part.py file` read `1 declaration file(s) read, 0 refused`, `code_review_status.py check` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Logged one polish line on `design/specs/2026-12-12-range-check-acceptance/polish.md` noting that `selftest_range_check_acceptance.py.json` lacks the `Utils.` prefix returned by `shared_lists.row_name` (`DOES NOT SURVIVE: a-hand-renamed-row` on `2026-11-30-shared-lists-one-file-per-row/boundary.md`). Marked all three files clean at `54fb29f78fd` (`RESULT: 1 left of 2572 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
+- landed: main (3 clean records, 1 polish note, and this log entry, with the `work-router` clean record)
+- machine: nothing
