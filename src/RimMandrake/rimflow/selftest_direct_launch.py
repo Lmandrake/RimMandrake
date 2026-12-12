@@ -125,7 +125,8 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
         launched.append((a, k))
         return 0, "DETACHED stub"
     saved = (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after,
-             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX)
+             os.environ.get("RM_ROLE_UNIT"), DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER)
+    DH.PARK_READER = lambda: {}  # no provider order or park in these fixtures
     DH.LOAD_READER = load or (lambda: {"cores": 16, "load1": 0.0, "load5": 0.0})   # the machine's load is no fixture
     DH.HAND_ROUTER_FX = router if router is not None else {"router_binds": False}
     DH.DIRECT_OPENER, DH.DIRECT_KNOWN = opener, (lambda: set(known))
@@ -140,7 +141,7 @@ def _main(argv, opener_rc=0, known=(), prose=None, env_unit=None, router=None, l
             rc = DH.main(argv)
     finally:
         (DH.DIRECT_OPENER, DH.DIRECT_KNOWN, DH.launch, DH.OWN_LAUNCH, DH.prose_before, DH.prose_after, ru,
-         DH.LOAD_READER, DH.HAND_ROUTER_FX) = saved
+         DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER) = saved
         os.environ.pop("RM_ROLE_UNIT", None)
         if ru is not None:
             os.environ["RM_ROLE_UNIT"] = ru
@@ -204,6 +205,18 @@ def t_a_refused_launch_writes_no_mark():
           "a router refusal writes no line and starts nothing", (rc, calls, out[-200:]))
     rc, out, calls, launched = _main(BASE + ["--direct", "take it", "--item", TICKET_ID], known={TICKET_ID}, router=shut)
     check(rc == 2 and not calls and not launched, "a router refusal marks no filed ticket mine", (rc, calls))
+    snapshot = {"machines": {}, "accounts": {}, "lanes": {}, "waiting_policy": {"enabled": False}}
+    for holds, stops, reason in (
+        ({"Pyrelands": {"why": "owner hold"}}, "", "owner hold"),
+        ({}, lambda spec: "pipe off item:" + TICKET_ID if spec["item"] == TICKET_ID else None, "pipe off item:"),
+    ):
+        rc, out, calls, launched = _main(
+            BASE + ["--direct", "take it", "--item", TICKET_ID, "--env", "RM_CONTROL_MOD=Pyrelands"],
+            known={TICKET_ID},
+            router={"router_binds": True, "router_snapshot": snapshot, "holds": holds, "stops": stops},
+        )
+        check(rc == 2 and reason in out and not calls and not launched,
+              "%s refuses the filed ticket before any mark or start" % reason, (rc, calls, out[-200:]))
     heavy = (lambda: {"cores": 2, "load1": 90.0, "load5": 90.0, "load15": 90.0})
     rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], load=heavy)
     check(rc == 2 and not calls and not launched, "a load-line hold writes no line", (rc, calls, out[-200:]))

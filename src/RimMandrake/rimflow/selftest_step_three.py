@@ -753,6 +753,14 @@ def t_despite_load_passes_the_load_line_only():
     unread = route(blind, despite="x")
     assert unread["provider"] is None, unread
 
+    class_limited = _snapshot()
+    class_limited["waiting_policy"] = dict(enabled=True, c_share=0.75, d_share=0.5, e_share=0.25, freeze_wait_s=60)  # budget: fixture
+    class_limited["machines"][ARCH].update(load=20.0, load_line=24.0)
+    # Use the real planner without admitting a wait into the waiting-start store.
+    with patch.object(R.WS, "admit", side_effect=R.WS.plan):
+        class_wait = route(class_limited, despite="the Conductor's troubleshooter")
+    assert class_wait["provider"] is None and "class C start line" in class_wait["why"], class_wait
+
     seen = []
 
     def capture(req):
