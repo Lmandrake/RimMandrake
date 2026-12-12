@@ -468,6 +468,9 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
     chk(lambda: sent.count(iid) == 1 and row["decision"] == "close_refused", "the close is sent and refused (%s)" % row)
     chk(lambda: not [n for n in needs if iid in n], "a guard-owed refusal rings no Needs Conductor line (%d)" % len(needs))
     chk(lambda: "list_dispatch" in row["why"], "the row says the lane's run takes the repair: %s" % row["why"][-160:])
+    chk(lambda: row.get("close_repair", "").startswith("REFUSED (form):") and "REPAIR:" in row["close_repair"]
+        and iid in row["close_repair"] and "same run" in row["close_repair"],
+        "the refused row carries a concrete same-run repair for the closing run")
     again = L.tick(apply=True, publish=False, root=X["root"], fx=fx)["items"][iid]
     chk(lambda: again.get("close_repair") == row.get("close_repair") and bool(again.get("close_repair"))
         and again["why"] == row["why"] and sent.count(iid) == 1,
@@ -485,6 +488,19 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
         chk(lambda: L.run_can_repair(truncated) == cause and result == (cause, repair.format(item=iid))
             and L.same_run_refusal(iid, truncated),
             "a named refusal keeps its repair after the body keyword is truncated: " + cause)
+    for reading in ("mod", "unreadable"):
+        def takes(_it):
+            if reading == "unreadable":
+                raise RuntimeError("mod_work could not read the item")
+            return False
+
+        with tempfile.TemporaryDirectory(dir=X["state"]) as state, patch.dict(os.environ, RM_LIST_EFFECT_DIR=state):
+            needs.clear()
+            fx["lane_takes"] = takes
+            row = L.tick(apply=True, publish=False, root=X["root"], fx=fx)["items"][iid]
+            chk(lambda: len([n for n in needs if n.startswith(iid + ":")]) == 1 and not row.get("close_repair")
+                and (reading != "unreadable" or "lane_could_not_look" in row),
+                "a repairable refusal rings when the mod reading is " + reading)
 
 
 def t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item():
