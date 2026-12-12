@@ -589,7 +589,7 @@ namespace RimMandrake.TerminalBiomes.SelfTest
                                     lit[i] += ticks;
                                     float fr = lit[i] / (float)Math.Max(1, threshold);
                                     Check(book.LitTicksOf(i) == lit[i], $"lamp {i} lit {book.LitTicksOf(i)} want {lit[i]}");
-                                    Check((watchCalls[i] - wBefore[i] == 1) == (watcher && fr >= 0.5f), $"lamp {i} watch at {fr:F2} watcher={watcher}");
+                                    Check(watchCalls[i] - wBefore[i] == (watcher && fr >= 0.5f ? 1 : 0), $"lamp {i} watch at {fr:F2} watcher={watcher}");
                                     bool wantScrape = watcher && fr >= 0.75f && !scraped[i];
                                     Check(scrapeCalls[i] - sBefore[i] == (wantScrape ? 1 : 0), $"lamp {i} scrape {scrapeCalls[i] - sBefore[i]} want {(wantScrape ? 1 : 0)} at {fr:F2}");
                                     if (wantScrape) scraped[i] = true;

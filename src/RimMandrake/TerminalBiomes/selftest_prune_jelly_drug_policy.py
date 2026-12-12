@@ -125,6 +125,9 @@ def cut_drug_guard_prefix_problems(cdg_src):
         out.append("CutDrugPolicyGuard ignores RM_PatchesSettings.cutDrugPolicyGuard")
     if "drug.IsDrug && drug.GetCompProperties<CompProperties_Drug>() != null" not in cdg_src:
         out.append("CutDrugPolicyGuard does not prune entries missing CompProperties_Drug alongside !IsDrug")
+    if ('const string EntriesField = "entriesInt";' not in cdg_src
+            or 'Traverse.Create(__instance).Field(EntriesField).GetValue<List<DrugPolicyEntry>>()' not in cdg_src):
+        out.append("CutDrugPolicyGuard does not read DrugPolicy.entriesInt")
     if "entries.RemoveAt(i);" not in cdg_src:
         out.append("CutDrugPolicyGuard does not remove entries")
     return out
@@ -180,6 +183,7 @@ def main():
             ("drops CompProperties_Drug check", cdg_src.replace("drug.IsDrug && drug.GetCompProperties<CompProperties_Drug>() != null", "drug.IsDrug", 1)),
             ("runs outside PostLoadInit", cdg_src.replace("if (Scribe.mode != LoadSaveMode.PostLoadInit)\n                return;", "", 1)),
             ("ignores toggle", cdg_src.replace("if (!RM_PatchesSettings.cutDrugPolicyGuard)\n                return;", "", 1)),
+            ("wrong entriesInt field", cdg_src.replace('EntriesField = "entriesInt"', 'EntriesField = "entriesWrong"', 1)),
             ("drops RemoveAt", cdg_src.replace("entries.RemoveAt(i);", "", 1)),
         ]
         for label, mc in cdg_mutants:

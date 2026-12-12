@@ -21,6 +21,7 @@ Exit 0 PASS, 1 FAIL, 2 UNMEASURED (no game, bridge down, wrong site, log capped)
 import argparse
 import hashlib
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +35,7 @@ DLL_REL = os.path.join("Assemblies", "RimMandrake.TerminalBiomes.dll")
 REPO_DLL = os.path.join(HERE, DLL_REL)
 SITE_NAME = "NS_Pyrelands_site_1_417df172fdb5_visit5"
 SITE_LINE = "Loading game from file " + SITE_NAME
+LOAD_LINE = re.compile(r"^Loading game from file (.+) with mods:[ \t\r]*$", re.MULTILINE)
 PROCESS_ANCHOR = "Bridge token:"
 ERROR_TEXT = "RM_RimeNoduleEuphoric is not ingestible."
 POSTLOAD_ERROR = "Could not do PostLoadInit on RimWorld.DrugPolicy"
@@ -51,13 +53,16 @@ def sha(path):
 
 
 def since_load(log_text):
-    """The log after the last SITE_LINE of this process, or None when this process never loaded the site."""
+    """Return the log from the latest load if it was the target save in this process."""
     start = log_text.rfind(PROCESS_ANCHOR)
-    body = log_text[start:] if start >= 0 else None
-    if body is None:
+    if start < 0:
         return None
-    at = body.rfind(SITE_LINE)
-    return body[at:] if at >= 0 else None
+    latest = None
+    for match in LOAD_LINE.finditer(log_text, start):
+        latest = match
+    if latest is None or latest.group(1) != SITE_NAME:
+        return None
+    return log_text[latest.start():]
 
 
 def judge(repo_dll, game_dll, running, ticks_moved, alive, log_text, watched):
@@ -77,7 +82,7 @@ def judge(repo_dll, game_dll, running, ticks_moved, alive, log_text, watched):
         out.append("ok list: TerminalBiomes active in running load (%d mods)" % len(running))
     body = since_load(log_text)
     if body is None:
-        unk.append("site: this game never loaded %s" % SITE_NAME)
+        unk.append("site: the latest save load in this process is not %s" % SITE_NAME)
     else:
         out.append("ok site: loaded %s" % SITE_NAME)
         if ticks_moved is None:
@@ -170,6 +175,7 @@ def selftest():
         ("TerminalBiomes not loaded", {"running": {"ludeon.rimworld"}}, FAIL),
         ("running list unread", {"running": None}, UNMEASURED),
         ("another save was loaded", {"log_text": good.replace(SITE_NAME, "other")}, UNMEASURED),
+        ("later load replaced the target", {"log_text": good + "Loading game from file other with mods:\n"}, UNMEASURED),
         ("site loaded by an earlier process", {"log_text": "%s\n%s new\n" % (SITE_LINE, PROCESS_ANCHOR)}, UNMEASURED),
         ("clock did not move", {"ticks_moved": 0}, UNMEASURED),
         ("clock unread", {"ticks_moved": None}, UNMEASURED),
