@@ -373,8 +373,8 @@ range program runs a separate Normal null interval (the **null run**: `null_tick
 with no scene act; any fire, hostile, downed pawn, new or removed thing, error line
 or weather change fails it as a SITE fault) before staging, before the save and after each
 load. While the range is armed, weather, time of day, season and outdoor temperature
-stay pinned and the cast's needs stay frozen, except what a scene declares in
-`disturbs` (and the needs of a scene with `reads_needs: true`). Incidents are off, and the
+stay pinned, except what a scene declares in `disturbs`. The cast's needs stay
+frozen, except in a scene with `reads_needs: true`. Incidents are off, and the
 bays' walls keep wild animals, visitors and raiders out. Loading drops Game-scoped pins. The range driver rearms the controls before
 the post-load null check.
 
