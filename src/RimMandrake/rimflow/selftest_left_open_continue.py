@@ -1667,14 +1667,14 @@ def t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation():
     on = AUT.fixer_brief(NEEDS_ITEM, "Pyrelands", 0, None, live=True)
     at = T0 + 120000
 
-    def case(what, brief, needs, notes=None, **kw):
+    def case(what, brief, needs, notes=None, states=None, **kw):
         clear_continuations()
         N[0] += 1
         rec = make_run(item="%s_%d" % (NEEDS_ITEM, N[0]), brief=brief, at=at + N[0] * 100, **kw)
         got = {"state": "ready", "notes": notes(rec) if notes else [run_note(rec, NEEDS_LEFT, rec["at"] + 500)]}
         if needs is not None:
             got["needs"] = needs
-        p, _ = go(rec, got, now=rec["at"] + 700)
+        p, _ = go(rec, got, states=states, now=rec["at"] + 700)
         return p, rec
     for needs in ("game-up", "bridge"):
         p, rec = case("the offline fixer", off, needs)
@@ -1696,6 +1696,18 @@ def t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation():
                 notes=lambda r: [])
     check("%s: a context reload it asked for is still continued" % name, p["act"] == "continue"
           and p.get("kind") == "reload", str(p)[:300])
+    lane_brief = LANE_BRIEF + "\n" + off
+    p, _ = case("another open lane ticket", lane_brief, "game-up", states=states_for("ready", {LANE[1]: "proposed"}))
+    check("%s: another open lane ticket still permits a continuation" % name,
+          p["act"] == "continue" and p.get("open_lane") == [LANE[1]] and len(LAUNCHES) == 1, str(p)[:300])
+    with patch.object(LOC, "refused_why", return_value=(True, "test: an unresolved filing refusal")):
+        p, _ = case("an unresolved filing refusal", off, "game-up")
+    check("%s: an unresolved filing refusal still permits a continuation" % name,
+          p["act"] == "continue" and len(LAUNCHES) == 1, str(p)[:300])
+    p, _ = case("a watchdog stop with opt-in", off, "game-up", result="exit-code/claude-error (exited 1)",
+                out=capped_out(), continue_on_cap=1)
+    check("%s: a watchdog stop with unused opt-in still permits a continuation" % name,
+          p["act"] == "continue" and len(LAUNCHES) == 1, str(p)[:300])
     # the item read carries the ledger's needs (detached_helper.READ_ITEM)
     led = os.path.join(TMP, "needs_ledger.jsonl")
     with open(led, "w", encoding="utf-8") as f:
