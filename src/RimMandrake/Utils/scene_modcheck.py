@@ -102,16 +102,16 @@ class RangeBridge(object):
         except Exception as exc:  # noqa: BLE001 - a refused or broken call says nothing about the mod
             if type(exc).__name__ == "ExpectationFailed" or isinstance(exc, Diverged):
                 raise
-            raise self.fail("%s: %s: %s" % (tool, type(exc).__name__, str(exc)[:300]))
+            raise self.fail("%s: %s: %s" % (tool, type(exc).__name__, str(exc)[:300]))  # cut-ok: a message that a person reads; the record keeps the call itself
 
     def _route(self, tool, args):
         if self.mode == "replay" and tool in REPLAYED:
             if self.replayed >= len(self.record):
-                raise self.fail("read made a bay write the stage never made: %s %s" % (tool, _norm(args)[:160]))
+                raise self.fail("read made a bay write the stage never made: %s %s" % (tool, _norm(args)[:160]))  # cut-ok: a message that a person reads; the record keeps the call itself
             row = self.record[self.replayed]
             if row["tool"] != tool or _norm(row["args"]) != _norm(args):
                 raise self.fail("read's bay write %s %s differs from the stage's %s %s"
-                               % (tool, _norm(args)[:120], row["tool"], _norm(row["args"])[:120]))
+                               % (tool, _norm(args)[:120], row["tool"], _norm(row["args"])[:120]))  # cut-ok: a message that a person reads; the record keeps the call itself
             self.replayed += 1
             return row["result"]
         if tool == "jawa/safe_advance":
@@ -191,7 +191,7 @@ def run_chain(validation, chain, bridge, anchor):
         validation.START_MARK = old
     if bridge.mode == "live":
         marked = True
-    return marked, [dict(name=c.name, verdict=c.verdict, detail=str(c.detail or "")[:400]) for c in t.components]
+    return marked, [dict(name=c.name, verdict=c.verdict, detail=str(c.detail or "")[:400]) for c in t.components]  # cut-ok: a message that a person reads; the record keeps the call itself
 
 
 def _unmeasured(validation, name, detail):
@@ -236,7 +236,7 @@ def bar_reading(runs):
     for run, components in sorted(runs.items()):
         value, by = run_reading(components)
         values.append(value)
-        evidence[run] = dict(value=value, components={c["name"]: "%s: %s" % (c["verdict"], c["detail"][:200])
+        evidence[run] = dict(value=value, components={c["name"]: "%s: %s" % (c["verdict"], c["detail"][:200])  # cut-ok: a message that a person reads; the record keeps the call itself
                                                       if c["verdict"] != "PASS" else "PASS" for c in components})
         if by:
             evidence[run]["spoiled_by"] = by
@@ -272,7 +272,7 @@ def home_map(session):
     info = session._look("jawa/map_info")
     home = next((m for m in maps if m.get("tile") == info.get("tile")), None)
     if home is None:
-        raise Diverged("the range's map is not in the loaded maps: %s" % str(maps)[:200])
+        raise Diverged("the range's map is not in the loaded maps: %s" % str(maps)[:200])  # cut-ok: a message that a person reads; the record keeps the call itself
     return home
 
 
