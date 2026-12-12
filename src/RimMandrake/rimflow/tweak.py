@@ -453,10 +453,31 @@ def plan(root, mod, base, candidate):
     return Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
 
 
+def green_evidence_refresh(root, before, after, path):
+    try:
+        old, new = (read_json(root, sha, path) for sha in (before, after))
+        if not isinstance(old.get("tests"), dict) or old["tests"].keys() != new.get("tests", {}).keys():
+            return False
+        for tid, spec in old["tests"].items():
+            previous, current = spec.get("runs_today"), new["tests"][tid].get("runs_today")
+            if previous == current:
+                continue
+            if not all(isinstance(run, dict) and run.get("ran") is True and type(run.get("rc")) is int and run.get("rc") == 0
+                       and run.get("result") == "PASS" for run in (previous, current)):
+                return False
+            del spec["runs_today"]
+            del new["tests"][tid]["runs_today"]
+        return old == new
+    except (Refused, ValueError, AttributeError, TypeError):
+        return False
+
+
 def check_drift(root, draft, upstream):
     moved = changes(root, draft.base, upstream)
     scoped = check_names(root, draft.base, draft.candidate, draft.paths)
     for path in moved:
+        if path.endswith("/test_table.json") and green_evidence_refresh(root, draft.base, upstream, path):
+            continue
         table = path.startswith("design/concepts/") and path.endswith(("/test_table.json", "/exercises.json"))
         if table or any(RR.covers(p, path) for p in draft.watch) or (scoped and scoped_input(path, scoped)):
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")

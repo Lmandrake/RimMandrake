@@ -484,6 +484,35 @@ def t_holds_and_parallel_writers_fence_publish():
         refuses(lambda: T.check_drift(root, plan, moved), "changed")
 
 
+def t_green_evidence_refresh_keeps_measured_inputs():
+    with fixture() as (root, _):
+        table = json.loads((root / TABLE).read_text())
+        table['tests']['RATE']['runs_today'] = {'ran': True, 'rc': 0, 'result': 'PASS', 'build': 'before'}
+        put(root, TABLE, table)
+        base = commit(root, 'passing evidence', TABLE)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        table['tests']['RATE']['runs_today'].update(build='after', seconds=1.8, at='2026-12-12T18:18:22Z')
+        put(root, TABLE, table)
+        refreshed = commit(root, 'peer green evidence', DEF, TABLE)
+        T.check_drift(root, draft, refreshed)
+        for fault in ('command', 'red', 'unmeasured', 'bars', 'unreadable'):
+            changed = json.loads(json.dumps(table))
+            if fault == 'command':
+                changed['tests']['RATE']['command'] += ' --changed'
+            elif fault == 'red':
+                changed['tests']['RATE']['runs_today'].update(rc=1, result='FAIL')
+            elif fault == 'unmeasured':
+                changed['tests']['RATE']['runs_today']['rc'] = False
+            elif fault == 'bars':
+                changed['bars'].append({'id': 'changed'})
+            put(root, TABLE, '{unreadable' if fault == 'unreadable' else changed)
+            moved = commit(root, fault, TABLE)
+            refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
 def t_ordered_fix_passes_a_switched_off_mod():
     """Item RIMMANDRAKE_LET_ORDERED_FIX_PASS_GATES_ON_SWITCHED_OFF_MOD: ./tweak refused the FlowWorks guard that the
     owner ordered, because `pipe off FlowWorks` stood and FlowWorks is not on the advancing list (2026-12-05). A Tweak
@@ -965,6 +994,7 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
+        t_green_evidence_refresh_keeps_measured_inputs,
         t_ordered_fix_passes_a_switched_off_mod,
         t_scoped_door_lands_only_tweak_and_receipt,
         t_scoped_checks_follow_inputs,

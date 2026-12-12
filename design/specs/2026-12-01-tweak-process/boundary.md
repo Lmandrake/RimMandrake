@@ -10,6 +10,8 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 
 ## Promises
 
+- **green_evidence_refresh_keeps_measured_inputs.** Updating an already passing test run record does not change a Tweak input. Test definitions, bar declarations, unreadable tables and nonpassing evidence still refuse. `selftest_tweak.py::t_green_evidence_refresh_keeps_measured_inputs` exercises a real Git table refresh and plants each refusal.
+
 - **native_compiled_checks_stay_offline.** A native .NET SDK and its cached reference packages, when present, enter the offline namespace read-only. Network and host service isolation stay on. FlowWorks compiled checks receive their C# build inputs and build a temporary copy; only the named cases run. The Windows route stays available outside that namespace. `selftest_tweak.py::t_native_compiled_checks_stay_offline` checks the mounts and compile-input selection; the WorksFootprint red/green integration run compiles and executes the production geometry in that namespace.
 - **related_local_fixes_share_one_tweak.** Related local fixes can land as one zero-bar Tweak. Each file still meets its local-edit boundary, every affected check runs and bars stay unchanged. A file count cannot replace those checks. `selftest_tweak.py::t_related_local_fixes_share_one_tweak` runs a candidate with two local drawing edits and their assembly.
 - **candidate_reaches_isolated_checkout.** Transfer the caller's private candidate object to the proof checkout before drift checks read it. The proof checkout can borrow only the shared store and need not share the caller's object directory. `selftest_tweak.py::t_tweak_starts_no_blind_read` exercises real publication from an independent clone of the bare remote.
