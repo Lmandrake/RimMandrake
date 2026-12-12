@@ -484,13 +484,24 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         # publishes it unread. A route still needs the room: a hand launch pinned to the host was refused "gate not
         # read" and the host stood idle (2026-12-11). Such a row is read from the host here; a row that is unread for
         # another cause stays unread.
-        if host != ARCH and row.get("gate") is None and LD.ROOM_NOT_READ in str(row.get("gate_why") or ""):
-            fresh = read_value(errors, f"{host} launch room (the ticket lane is off)", LD.host_facts,
+        recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
+        slots_at = (dispatch or {}).get("at")
+        lane_off = row.get("gate") is None and LD.ROOM_NOT_READ in str(row.get("gate_why") or "")
+        # A tick that starts many runs ends long after it read each host's room, so its reading lands stale and the
+        # next one too: on 2026-12-12 a tick of 21.5 min refused every hand launch "Claude slot reading is stale" for
+        # over 40 min while the host had a free slot. Such a row of a remote host is read from the host here as well,
+        # and the reading is then as old as this read; a read that fails leaves the row stale.
+        long_tick = not recent and number(slots_at) and isinstance(row, dict) and bool(row)
+        if host != ARCH and (lane_off or long_tick):
+            source = f"{host} launch room (the ticket lane is off)" if lane_off \
+                else f"{host} launch room (the tick's reading is stale)"
+            fresh = read_value(errors, source, LD.host_facts,
                                dict(cfg or {}, hosts={host: ((cfg or {}).get("hosts") or {}).get(host) or {}}),
                                {host: row.get("live") or 0})
             if isinstance((fresh or {}).get(host), dict):
                 row = dict(row, **fresh[host])
-        recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
+                if long_tick and not lane_off:
+                    recent, slots_at = True, now
         live, limit = row.get("live"), row.get("max_live")
         free = max(0, limit - live) if number(live) and number(limit) else None
         slot_free = free
@@ -550,7 +561,7 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             errors.setdefault(f"{host} account gate", f"{CNL}: {gate_why or 'no current plan decision'}")
         machines[host] = dict(live_account=account, account_at=LP.epoch(notice.get("at")) if notice is not None else None, load=load,
                               load_line=load_line, load_open=load_open, load_why=why,
-                              live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
+                              live=live, free_slots=free, slots_at=slots_at, slots_stale=not recent,
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
                               gate=gate, gate_why=gate_why, codex=row.get("codex"),
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None,

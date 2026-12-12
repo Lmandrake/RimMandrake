@@ -1319,6 +1319,59 @@ def t_long_work_prefers_gemini_or_codex_near_claude_switch():
     check.assertEqual(collected.get("planned_claude_switch"), sw)
 
 
+def t_a_long_tick_does_not_close_a_host_to_a_hand_launch():
+    """2026-12-12: the ticket lane's tick started 17 Codex jobs one after another and ended 21.5 min after it read each
+    host's room, so its published reading was older than AP.NOTICE_FRESH_S when it landed and when the next one landed.
+    Every hand launch was refused "Claude slot reading is stale" for over 40 min while SteveDesktop had a free slot
+    (the user's walk fixes waited). A stale row of a remote host is read from the host for the route, once; when that
+    read fails the row stays stale."""
+    import gemini_lane
+
+    cfg = dict(machine_load_per_core=1.25, hosts={R.STEVE: dict(max_live=6, min_left_pct=5)})
+    old = NOW - R.AP.NOTICE_FRESH_S - 300
+    read_then = {R.STEVE: dict(live=6, left=80.0, left_why=None, pool_more=484, pool_why=None, account="steven", gate=True,
+                               gate_why="yes", load=5.5, cores=18, load_why=None)}
+    facts = dict(items={}, runs={}, load=4.0, cores=14, hosts=read_then)
+    dispatch = dict(at=old, machines=R.LD.machine_reading(cfg, facts))
+    fresh = {R.STEVE: dict(read_then[R.STEVE], live=4)}
+
+    def run(reply):
+        errors, reads = {}, []
+
+        def read(c, live):
+            reads.append(dict(live))
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        with patch.object(R.LD, "load_now", return_value=R.PR.value(4.0)), \
+                patch.object(R.LD, "host_facts", side_effect=read), \
+                patch.object(R, "object_file", return_value=dict(account="steven", at=R.AP.iso(NOW))), \
+                patch.object(R, "gemini_account", return_value=R.PR.empty()), \
+                patch.object(R.CL, "saved_status", return_value={"items": {}}), \
+                patch.object(R.CL, "desktop_landed", return_value={}), \
+                patch.object(gemini_lane, "desktop_room", return_value=dict(why="worker offline")):
+            return R.machines_of(dispatch, cfg, {"live": "steven"}, None, NOW, errors), errors, reads
+
+    machines, errors, reads = run(fresh)
+    check.assertEqual(len(reads), 1, reads)
+    check.assertIs(machines[R.STEVE]["slots_stale"], False, machines[R.STEVE])
+    check.assertEqual(machines[R.STEVE]["free_slots"], 2, machines[R.STEVE])
+    check.assertEqual(machines[R.STEVE]["slots_at"], NOW, machines[R.STEVE])
+    check.assertIs(machines[R.ARCH]["slots_stale"], True, machines[R.ARCH])     # this machine's row is not re-read here
+    s = snapshot()
+    s["machines"] = machines
+    offer = dict(item="HAND_STEVE", kind="hand_launch", needs="offline", provider_order="claude",
+                 model="sonnet", pins=dict(machine=R.STEVE))
+    routed = R._route_offer(offer, s)
+    check.assertEqual((routed["provider"], routed["machine"]), ("Claude", R.STEVE), routed)
+
+    # the host cannot be read now: the row stays stale and says so
+    machines, errors, reads = run(OSError("ssh: connect to host stevedesktop-wsl: timed out"))
+    check.assertEqual(len(reads), 1, reads)
+    check.assertIs(machines[R.STEVE]["slots_stale"], True, machines[R.STEVE])
+    check.assertEqual(machines[R.STEVE]["slots_at"], old, machines[R.STEVE])
+
+
 def t_lane_off_does_not_close_a_host_to_a_hand_launch():
     """2026-12-11: with the ticket lane switched off, the tick stopped reading each host's launch room
     (list_dispatch.host_facts_unread, a waste fix of that day) and published gate None with "launch room is not read".
@@ -1517,6 +1570,7 @@ def main():
         t_read_only_read_waits_when_gemini_slots_are_full,
         t_claude_start_pause_is_a_plan_wait,
         t_long_work_prefers_gemini_or_codex_near_claude_switch,
+        t_a_long_tick_does_not_close_a_host_to_a_hand_launch,
         t_lane_off_does_not_close_a_host_to_a_hand_launch,
         t_reachable_machine_carries_load_and_line,
         t_reachable_machine_without_load_fails_check,
