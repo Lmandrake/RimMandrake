@@ -1102,52 +1102,37 @@ class Overlay:
     def protected(self):
         return self.snapshots.keys()
 
-    def _effective_state(self, effective_hand=None, transitions=None, laid=None):
+    def _effective_state(self, effective_hand=None):
         hand_list = list(self.hand if effective_hand is None else effective_hand)
         hand_set = set(hand_list)
         overlay_desired = {}
         overlaid_py = set()
-        if transitions is not None and laid is not None:
-            for rel, entry in laid.items():
-                overlay_desired[rel] = _entry_spec(entry)
-                if is_code(rel) and rel.endswith(".py"):
-                    overlaid_py.add(rel)
-            for rel, (desired, _snapshot) in transitions.items():
-                overlay_desired[rel] = desired
-                if is_code(rel) and rel.endswith(".py") and rel in laid:
-                    overlaid_py.add(rel)
-            # Also track overlaid deletions when laid is non-empty.
-            if overlaid_py:
-                for rel, (desired, _snapshot) in transitions.items():
-                    if desired is None and is_code(rel) and rel.endswith(".py"):
-                        overlay_desired[rel] = None
-        else:
-            for rel in self.snapshots:
-                if rel in hand_set:
-                    continue
-                entry = self.wanted.get(rel)
-                desired = _entry_spec(entry) if entry is not None else self.target.get(rel)
-                overlay_desired[rel] = desired
-                if entry is not None and is_code(rel) and rel.endswith(".py"):
-                    overlaid_py.add(rel)
+        for rel in self.snapshots:
+            if rel in hand_set:
+                continue
+            entry = self.wanted.get(rel)
+            desired = _entry_spec(entry) if entry is not None else self.target.get(rel)
+            overlay_desired[rel] = desired
+            if entry is not None and is_code(rel) and rel.endswith(".py"):
+                overlaid_py.add(rel)
         return overlay_desired, overlaid_py, hand_list
 
-    def verify(self, head_rev=None, effective_hand=None, transitions=None, laid=None):
+    def verify(self, head_rev=None, effective_hand=None):
         """Pure compatibility check for the post-overlay tree. -> list of (caller, callee, detail)."""
         if self.why:
             return []
-        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand, transitions, laid)
+        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand)
         if not overlaid_py:
             return []
         return check_overlay_imports(
             self.repo, head_rev or self.head, self.head, overlay_desired, overlaid_py, hand_paths=hand_list)
 
-    def check_or_refuse(self, head_rev=None, say=print, effective_hand=None, transitions=None, laid=None):
+    def check_or_refuse(self, head_rev=None, say=print, effective_hand=None):
         """Verify overlay import compatibility; refuse (recording ok=False, raising an alarm naming both files, and
         raising OverlayRefused) before laying any files if any caller/callee mismatch is found."""
         if self.why:
             return
-        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand, transitions, laid)
+        overlay_desired, overlaid_py, hand_list = self._effective_state(effective_hand)
         if not overlaid_py:
             return
         sig = (tuple(sorted(overlaid_py)), tuple(sorted(hand_list)),
@@ -1194,7 +1179,7 @@ class Overlay:
                     before[rel] = {"p": blob, "h": head_blob, "mode": mode}
                 else:
                     before[rel] = {"p": None, "h": head_blob, "mode": None}
-        self.check_or_refuse(head_rev=self.head, say=say, effective_hand=self.hand, transitions=transitions, laid=laid)
+        self.check_or_refuse(head_rev=self.head, say=say, effective_hand=self.hand)
         record = {"pointer": self.pointer, "head": self.head, "at": _now_iso()}
         if transitions:
             # A retry can recognize both the previous file and a replacement already written before an interruption.

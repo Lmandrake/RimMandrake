@@ -494,7 +494,44 @@ def t_pointer_code_paths_batches_tree_reads():
            "pointer_code_paths_batches_tree_reads: hand bytes are not recognized as verified")
 
 
+def t_overlay_reuses_unchanged_restoration_check():
+    """A restored snapshot already at target does not invalidate an identical pre-move import check."""
+    with tempfile.TemporaryDirectory(prefix="vp_sig_") as tmp:
+        _, _, repo, root, land = make_fixture(tmp)
+        stay = "src/RimMandrake/rimflow/stay.py"
+        restored = "src/RimMandrake/rimflow/restored.py"
+        pointer = land({stay: "value = 1\n", restored: "value = 1\n"}, "pointer")
+        middle = land({stay: "value = 2\n", restored: "value = 2\n"}, "both changed")
+        head = land({restored: "value = 1\n"}, "upstream reverts restored path")
+        git(repo, "fetch", "-q", "origin")
+        git(repo, "checkout", "-q", head)
+        VP.write(pointer, root)
+        entry = {"mode": "100644", "p": VP._tree_entry(repo, pointer, restored)[1]}
+        write(os.path.join(repo, restored), "value = 1\n")
+        VP._write_json(VP._overlay_path(repo), {"pointer": pointer, "head": middle, "paths": {restored: entry}})
+        ov = VP.plan_overlay(seat_sync.Git(repo), head, head, root)
+        with mock.patch.object(VP, "check_overlay_imports", wraps=VP.check_overlay_imports) as checks:
+            ov.check_or_refuse()
+            quiet(ov.apply)
+        ok(checks.call_count == 1,
+           f"overlay_reuses_unchanged_restoration_check: import checks={checks.call_count}, expected 1")
+        ok(read(os.path.join(repo, stay)) == "value = 1\n" and read(os.path.join(repo, restored)) == "value = 1\n"
+           and VP.laid_paths(repo) == {stay},
+           "overlay_reuses_unchanged_restoration_check: held bytes and restoration record preserved")
+        # A caller edited after precheck changes the effective hand set and must be checked again.
+        git(repo, "checkout", "-q", "--", stay)
+        VP._write_json(VP._overlay_path(repo), {"pointer": pointer, "head": middle, "paths": {restored: entry}})
+        ov = VP.plan_overlay(seat_sync.Git(repo), head, head, root)
+        with mock.patch.object(VP, "check_overlay_imports", wraps=VP.check_overlay_imports) as checks:
+            ov.check_or_refuse()
+            write(os.path.join(repo, restored), "value = 'hand'\n")
+            quiet(ov.apply)
+        ok(checks.call_count == 2 and read(os.path.join(repo, restored)) == "value = 'hand'\n",
+           "overlay_reuses_unchanged_restoration_check: new hand edit rechecked and preserved")
+
+
 def main():
+    t_overlay_reuses_unchanged_restoration_check()
     t_pointer_code_paths_batches_tree_reads()
     t_collect_import_refs_scopes_guards_once()
     t_overlay_imports_checks_relative_init()
