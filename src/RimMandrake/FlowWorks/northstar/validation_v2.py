@@ -1583,9 +1583,14 @@ def phase_site(L, args):
             c = B.call("jawa/clear_area", rect="%d,%d,%d,%d" % r, dryRun=False)
             if not c.get("success"):
                 raise Abort("clear_area %s: %r" % (r, c))
-        soil = B.call("jawa/set_terrain_batch", ops=";".join("Soil:%d,%d,%d,%d" % r for r in rects))
+        # RIMMANDRAKE_REPAIR_FLOWWORKS_SITE_READBACK_BRIDGE_TERRAIN_ABORTS_RUN (SteveDesktop job J20261210T142358Z-ecd67d): a
+        # reused map held a vanilla Bridge on E5_sink_off. Since 1.6 a Bridge is a foundation (TerrainGrid.foundationGrid),
+        # and TerrainAt reads the foundation and temp grids before the top one, so a top-only Soil paint read back 'Bridge'
+        # and the readback aborted the run. clearOverlays=True strips the foundation and temp grids on every painted cell,
+        # as every other test-site prep does (validation_core.prepare_site, stage_map.empty_map).
+        soil = B.call("jawa/set_terrain_batch", ops=";".join("Soil:%d,%d,%d,%d" % r for r in rects), clearOverlays=True)
         water = B.call("jawa/set_terrain_batch", ops=";".join("WaterShallow:%d,%d,%d,%d" % _bbox(b["cells"], 0)
-                                                             for b in BODIES.values()))
+                                                             for b in BODIES.values()), clearOverlays=True)
         roof = B.call("jawa/set_roof_batch", ops="RoofConstructed:%d,%d,%d,%d" % SCENES["E6_roofed"]["roof"])
         ok = soil.get("success") and water.get("success") and roof.get("success")
         bad = []
@@ -3152,6 +3157,10 @@ class MockBridge(object):
         "list_pawns_blind": ["L4_site_ready"],          # list_pawns fails: was "0 pawns, none in the plots"
         "roof_read_blind": ["E6_roof_readback"],        # get_roof_batch fails: was a SITE FAIL
         "save_pulse_count": [],     # no row may go red: the map's own PulseCount (a loaded save) only shifts the tar stride
+        # RIMMANDRAKE_REPAIR_FLOWWORKS_SITE_READBACK_BRIDGE_TERRAIN_ABORTS_RUN (SteveDesktop job J20261210T142358Z-ecd67d):
+        # a reused map carries a vanilla Bridge (1.6: isFoundation, the foundation grid, read BEFORE the top grid) on
+        # E5_sink_off's cells; the site must strip it, not abort "site readback". No row may go red.
+        "bridge_on_scene": [],
     }
     FAULT_STATUS = {"pulse_dl_missing_mid_B": {"G_every_cell_vs_oracle": "UNMEASURED"},
                     "forced_control_unmeasured": {"P3f_forced_entry_falls": "UNMEASURED"},
@@ -3167,7 +3176,8 @@ class MockBridge(object):
                     "list_pawns_blind": {"L4_site_ready": "UNMEASURED"},
                     "dll_stale_old_fields": {"L2_tier_live": "FAIL", "ABORT": "FAIL"},
                     "roof_read_blind": {"E6_roof_readback": "UNMEASURED"},
-                    "save_pulse_count": {"X6_two_fluids_distinct": "PASS", "X7_tar_front_lags_water": "PASS"}}
+                    "save_pulse_count": {"X6_two_fluids_distinct": "PASS", "X7_tar_front_lags_water": "PASS"},
+                    "bridge_on_scene": {"L4_site_ready": "PASS"}}
     ABORTING = ("settings_drift", "dll_stale", "dll_stale_old_fields", "engine_lost_late", "preflight_crash")   # faults whose run aborts BY DESIGN
 
     def __init__(self, faults=()):
@@ -3178,6 +3188,10 @@ class MockBridge(object):
         if "settings_drift" in self.faults:
             self.settings[S_FW]["flowPerPulse"] = 2.0
         self.terrain = {}
+        # the 1.6 foundation grid (vanilla Bridge, Substructure): TerrainAt reads it before the top grid, and only a
+        # top-layer paint with clearOverlays=True strips it (JawaBenchTerrainTools.SetTerrainBatch)
+        self.foundation = {c: "Bridge" for c in ((220, 6), (220, 7), (220, 8), (220, 9))} \
+            if "bridge_on_scene" in self.faults else {}
         self.roof = set()
         # the shipped engine: exact-level water
         self.o = PulseOracle(MAP_W, MAP_H, {}, {}, sink_band=SINK_BAND, recession=True)
@@ -3414,6 +3428,8 @@ class MockBridge(object):
                     activeCellCount=len(b["cells"]) - len(rec), truncated=False)
 
     def terrain_of(self, c):
+        if c in self.foundation:
+            return self.foundation[c]
         d = self.o.D.get(c, 0)
         if d:
             return ["RM_Channel_Empty", "RM_Channel_Mid", "RM_Channel_Deep"][d - 1] if d < 4 else "RM_Channel_Superdeep"   # past 2 m all one terrain
@@ -3576,9 +3592,12 @@ class MockBridge(object):
             yield d, [(x + i, z + j) for i in range(w) for j in range(h)]
 
     def t_jawa_set_terrain_batch(self, ops, **kw):
+        strip = kw.get("clearOverlays") and kw.get("layer", "top") == "top"
         for d, cells in self._ops(ops):
             for c in cells:
                 self.terrain[c] = d
+                if strip:
+                    self.foundation.pop(c, None)
         return dict(success=True)
 
     def t_jawa_set_roof_batch(self, ops, **kw):
