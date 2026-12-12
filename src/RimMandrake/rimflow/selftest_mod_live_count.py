@@ -364,54 +364,30 @@ def t_demand_counts_live_plus_waiting_claude_mod_work():
 def t_auto_max_live_never_mutates_plan_or_triggers_hand_act():
     """Promise: auto_max_live_never_mutates_plan_or_triggers_hand_act."""
     import maturation_hands as MH
+    from selftest_accept_mod_live_count import MODS, NOW as DISPATCH_NOW, sandbox
 
-    with tempfile.TemporaryDirectory(prefix="rm-unit-live-count-") as tmp:
-        base = Path(tmp)
-        db = base / "control.db"
-        pdir = base / "account_plan"
-        mdir = base / "mat_dispatch"
-        pdir.mkdir()
-        mdir.mkdir()
-        C.init(str(db), seed_settings=True, seed_owner_holds=False)
-        env = {
-            "RM_CONTROL_DB": str(db),
-            "RM_ACCOUNT_PLAN_DIR": str(pdir),
-            "RM_MATURATION_DISPATCH_DIR": str(mdir),
-            "RM_ACCOUNT_PLAN_NOW": str(NOW),
-        }
-        with patch.dict(os.environ, env):
-            plan = _make_plan(steven_line=10.0)
-            AP.commit(lambda _old: plan, {"by": "selftest", "why": "unit fixture", "create": True})
-            loaded, _ = AP.load_plan()
-            rev_before = loaded["rev"]
-            store_max_before = CS.setting("mod_pipeline.max_live")
+    with sandbox(static_max_live=2, auto_enabled=True, auto_ceiling=4) as sb:
+        plan = sb["plan"]
+        with patch.object(MH, "observe", wraps=MH.observe) as observe:
+            for now, left, expected in ((DISPATCH_NOW, 70.0, 2), (DISPATCH_NOW + 60, 92.0, 4)):
+                frame = sb["make_frame"](steven_left=left, now=now)
+                mat = _mat_reading({
+                    mod: {"decision": "slots_full", "owed": "build", "live": []}
+                    for mod in MODS
+                }, at=now)
+                rec = MLC.timed_pass(plan=plan, frame=frame, mat_reading=mat, out_dir=sb["pdir"], now=now)
+                assert rec["max_live"] == expected, rec
+                tick = sb["run_tick"](now=now)
+                assert tick["effective_max_live"] == expected, tick
+                assert "hand_acts_error" not in tick, tick["hand_acts_error"]
+                assert CS.setting("mod_pipeline.max_live") == 2
+                loaded_after, _ = AP.load_plan()
+                assert loaded_after["rev"] == plan["rev"], loaded_after
 
-            mat = _mat_reading({
-                "ModA": {"decision": "live", "live": ["rm-detached-a"]},
-                "ModB": {"decision": "slots_full", "owed": "build", "live": []},
-                "ModC": {"decision": "slots_full", "owed": "build", "live": []},
-                "ModD": {"decision": "slots_full", "owed": "build", "live": []},
-            })
-            f = _make_frame(steven_left=90.0, steven_reset=RESET_15H, system_reset=RESET_15H, load=4.0)
-            rec = MLC.timed_pass(
-                plan=loaded, frame=f, mat_reading=mat, out_dir=pdir, now=NOW,
-                ceiling=4, fallback_max_live=store_max_before,
-                launch_per_core=1.25, alarm_per_core=2.0, load_per_run=2.0,
-            )
-            assert rec["max_live"] == 4, rec
-
-            # Account plan revision and control.db mod_pipeline.max_live are completely untouched.
-            loaded_after, _ = AP.load_plan()
-            assert loaded_after["rev"] == rev_before, (loaded_after["rev"], rev_before)
-            assert CS.setting("mod_pipeline.max_live") == store_max_before
-
-            # maturation_hands.observe sees shipped["max_live"] unchanged across varying auto counts.
-            st = {}
-            shipped = {"max_live": store_max_before, "enabled": True, "advancing": ["ModA"]}
-            MH.observe(str(base), shipped, st, {}, NOW, {})
-            MH.observe(str(base), shipped, st, {}, NOW + 60, {})
-            settings_acts = [a for a in MH.read_acts() if a.get("kind") == "settings_edit"]
-            assert settings_acts == [], settings_acts
+        settings_acts = [a for a in MH.read_acts() if a.get("kind") == "settings_edit"]
+        assert settings_acts == [], settings_acts
+        shipped_caps = [call.args[1]["max_live"] for call in observe.call_args_list]
+        assert shipped_caps == [2, 2], shipped_caps
 
 
 def t_switch_off_or_stale_reading_falls_back_to_static():
