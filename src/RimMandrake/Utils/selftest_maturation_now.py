@@ -1712,8 +1712,71 @@ def t_gather_refreshes_mod_next_snapshot():
           repr((generations, first, second)))
 
 
+
+def t_stage_prose_reader_supports_seed():
+    import maturation
+    M = MN()
+    stamp = dt.datetime(2026, 11, 14, tzinfo=dt.timezone.utc)
+    with patch.object(maturation, "MN", M):
+        since, why = maturation._since([(stamp, "Stage 3 begins")], "3")
+    check("scan prose-stage reader remains required by maturation seed",
+          since == stamp.isoformat(timespec="seconds") and "earliest journal heading" in why)
+
+
+def t_tick_history_scan_measurement():
+    M = MN()
+    with tempfile.TemporaryDirectory() as root:
+        path = os.path.join(root, "ticks.jsonl")
+        with open(path, "w") as f:
+            for i in range(10000):
+                f.write(json.dumps({"at": i, "launched": [{"unit": "u%d" % i}]}) + "\n")
+        with patch.object(M.json, "loads", wraps=json.loads) as parse:
+            first, second = M.pipeline_units(path), M.pipeline_units(path)
+        check("scan tick-history measurement preserves all launch identities", first == second == {"u%d" % i for i in range(10000)})
+        print("MEASURE scan synthetic ticks=10000 bytes=%d reads=2 JSON parses=%d units=%d" %
+              (os.stat(path).st_size, parse.call_count, len(second)))
+
+
+def t_switched_off_ages_use_page_clock():
+    import control
+    import pipe_off_end
+    from contextlib import ExitStack
+    M = MN()
+    now = 1_800_000_000.0
+    row = {"scope": "mod:Foo", "layer": "owner", "why": "fixture hold", "said": "fixture hold",
+           "act": "ct_fixture", "extra": "{}"}
+    lf = {"intake": 0, "questions": [], "records": [], "notes": [], "errors": [], "_items": {}}
+    stubs = {"time_now": lambda: now, "live_facts": lambda *a, **k: dict(lf, errors=[]),
+             "_page_build_provider": lambda: ("codex", "Codex"),
+             "_page_steward_provider": lambda: ("codex", "Codex"),
+             "read_dispatch": lambda *a: (None, []), "dispatch_pipeline": lambda *a: [],
+             "trend": lambda *a, **k: {"state": "unmeasured", "whole_live": [], "whole_errors": {}},
+             "bundle_page": lambda *a: None, "monitor_page": lambda: None,
+             "door_time": lambda *a: "fixture", "read_concepts": lambda *a: {"count": 0, "names": []},
+             "convergence": lambda *a: None}
+    with tempfile.TemporaryDirectory() as root, ExitStack() as stack:
+        for name, fn in stubs.items(): stack.enter_context(patch.object(M, name, fn))
+        stack.enter_context(patch("whole_jobs.fleet_runs", return_value=([], {})))
+        stack.enter_context(patch.object(M.MNM, "read_stores", return_value={"records": []}))
+        stack.enter_context(patch.object(M.MNM, "safe_section", return_value={"state": "unmeasured"}))
+        stack.enter_context(patch.object(M.MR, "default_ctx", return_value={}))
+        stack.enter_context(patch.object(M.MR, "read_all", return_value={}))
+        stack.enter_context(patch.object(M.MR, "section", return_value=M.MR.off_section("fixture")))
+        stack.enter_context(patch.object(control, "switches", return_value=[row]))
+        stack.enter_context(patch.object(control, "_q", return_value={"ts": now - 30}))
+        ages = []
+        for wall in (now, now + 60):
+            with patch.object(pipe_off_end.time, "time", return_value=wall):
+                d = M._gather(root, live=True)
+            ages.append(d["offs"][0]["age"])
+        check("clock switched-off ages use the pinned page measurement across a minute", ages == ["0m", "0m"], repr(ages))
+
+
 @selftest_state()
 def main():
+    t_switched_off_ages_use_page_clock()
+    t_tick_history_scan_measurement()
+    t_stage_prose_reader_supports_seed()
     t_gather_refreshes_mod_next_snapshot()
     t_graph_fonts_loaded_once_per_style()
     t_journal_start_computed_only_when_needed()

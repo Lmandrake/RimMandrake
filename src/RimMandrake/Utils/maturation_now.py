@@ -1801,7 +1801,7 @@ def _gather(root, live):
             "steward_provider": sp_word,
             "door_time": door_time(root),
             "bundles": bundle_page(now), "monitor": monitor_page(),
-            "offs": offs_page(lf.get("_items")) if live else None,
+            "offs": offs_page(lf.get("_items"), now=now) if live else None,
             "trend": tr,
             "view": lf.get("view"),
             "intake": {"count": lf["intake"], "questions_total": UNM if lf["questions"] is None else len(lf["questions"])},
@@ -2500,11 +2500,11 @@ def needs_md(d):
     return out
 
 
-def offs_page(items):
+def offs_page(items, now=None):
     """Each `pipe off` and hold with its reason, age and end condition (pipe_off_end.rows); None: could not look."""
     try:
         import pipe_off_end as POE
-        return POE.rows(items=items)
+        return POE.rows(now=now, items=items)
     except Exception as e:  # noqa: BLE001 - could not look: offs_md says so, with the cause
         return {"could_not_look": "%s: %s" % (type(e).__name__, e)}
 
