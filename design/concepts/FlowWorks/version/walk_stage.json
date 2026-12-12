@@ -175,7 +175,7 @@
         "inv_dig_depth",
         "dig_fill_repair_in_one_place"
       ],
-      "look": "A colonist on bare soil, with three squares of soil east of her to dig. Open Architect > Orders, select Dig / Fill (Dig +0.5 m), mark the three squares east of her, and unpause.",
+      "look": "A colonist on bare soil, with three squares of soil east of her to dig. Open Architect > Orders, select the Dig / Fill button (it always reads Dig / Fill), pick Dig and Dig +0.5 m in the panel above the bar, mark the three squares east of her, and unpause.",
       "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
     },
     {
@@ -457,7 +457,7 @@
       "bars": [
         "dig_fill_repair_in_one_place"
       ],
-      "look": "A 2 m pit, 3 squares across, and a colonist beside it. Open Architect > Orders, select Dig / Fill, choose Fill in 0.5 m (or Restore ground), mark the pit's squares and unpause.",
+      "look": "A 2 m pit, 3 squares across, and a colonist beside it. Open Architect > Orders, select the Dig / Fill button (it always reads Dig / Fill), pick Fill in the panel above the bar, then Fill in 0.5 m (or Restore ground), mark the pit's squares and unpause.",
       "test_now": "NEW in 0.2.0: Dig, Fill and Repair now sit in one Architect > Orders button (Dig / Fill) that previews the cut before you order it."
     },
     {

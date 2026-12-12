@@ -193,6 +193,34 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "Designator_RM_RepairBreach hides when unifiedDigControlsEnabled is on");
             });
 
+            Case("DigControls_button_always_reads_dig_fill", () =>
+            {
+                // Walk 2026-12-12 station 86: the Orders button took the name of its last mode ("Dig to 2 m"), so the
+                // player looking for "Dig / Fill" did not find it. The button label never depends on the active order;
+                // the mouse line still names the mode.
+                int bad = 0, n = 0;
+                string first = null;
+                foreach (RM_DigOrderKind kind in new[] { RM_DigOrderKind.DigStep, RM_DigOrderKind.DigToDepth,
+                    RM_DigOrderKind.FillStep, RM_DigOrderKind.RestoreGround, RM_DigOrderKind.RepairBreach })
+                {
+                    n++;
+                    string button = RM_DigControlsMath.ButtonLabel(kind);
+                    string mode = RM_DigControlsMath.ModeName(kind, 4);
+                    if (button != "Dig / Fill") { bad++; first = first ?? kind + ": button reads \"" + button + "\""; }
+                    if (string.IsNullOrEmpty(mode) || mode == button) { bad++; first = first ?? kind + ": mode name is \"" + mode + "\""; }
+                }
+                Report("order kinds whose Orders button does not read \"Dig / Fill\" or whose mode has no own name", bad, 0, n, first);
+                Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.DigStep, 4) == "Dig +0.5 m", "DigStep mode name");
+                Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.DigToDepth, 4) == "Dig to 2 m", "DigToDepth mode name names the depth");
+                Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.FillStep, 4) == "Fill in 0.5 m", "FillStep mode name");
+                Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.RestoreGround, 4) == "Restore ground", "RestoreGround mode name");
+                Assert(RM_DigControlsMath.ModeName(RM_DigOrderKind.RepairBreach, 4) == "Repair breach", "RepairBreach mode name");
+                // production wiring: the designator's Label is the button label, and the mouse line uses the mode name
+                string src = File.ReadAllText(Path.Combine(ModRoot, "Source", "Designator_RM_DigControls.cs"));
+                Assert(src.Contains("RM_DigControlsMath.ButtonLabel(activeOrder)"), "Designator Label must come from ButtonLabel");
+                Assert(src.Contains("line = ModeName + \": \""), "mouse line must name the active mode, not the button");
+            });
+
             Case("DigControls_every_supported_depth_offered", () =>
             {
                 // Sweep colonistCap (4..40 step 2) x machineDigOn (false/true) x machineCap (4..40 step 4) x digToDepthOn (false/true)

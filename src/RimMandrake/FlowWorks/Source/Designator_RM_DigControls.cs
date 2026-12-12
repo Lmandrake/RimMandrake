@@ -35,7 +35,7 @@ namespace RimMandrake.FlowWorks
 		public Designator_RM_DigControls()
 		{
 			defaultLabel = "Dig / Fill";
-			defaultDesc = "Dig, fill and repair excavations in one place: pick Dig (one step or any supported depth up to 20 m), "
+			defaultDesc = "Dig, fill and repair excavations in one place. After you select this button, a panel above the bar offers Dig, Fill and Repair: pick Dig (one step or any supported depth up to 20 m), "
 				+ "Fill (one step or restore to ground) or Repair breach, and preview the cut and its real work before ordering. "
 				+ "Loose ground such as sand, mud or loose snow cannot be dug.";
 			icon = ContentFinder<Texture2D>.Get("UI/Designators/FlowWorks/RM_DigCanal", true);
@@ -55,21 +55,11 @@ namespace RimMandrake.FlowWorks
 			RM_DigLabor.DesignationCap,
 			RimMandrakeFlowWorksSettings.digToDepthEnabled);
 
-		public override string Label
-		{
-			get
-			{
-				switch (activeOrder)
-				{
-					case RM_DigOrderKind.DigStep: return "Dig +0.5 m";
-					case RM_DigOrderKind.DigToDepth: return "Dig to " + RM_Volume.FormatFloorMetres(ClampedDepth);
-					case RM_DigOrderKind.FillStep: return "Fill in 0.5 m";
-					case RM_DigOrderKind.RestoreGround: return "Restore ground";
-					case RM_DigOrderKind.RepairBreach: return "Repair breach";
-					default: return defaultLabel;
-				}
-			}
-		}
+		/// <summary>The button in Architect > Orders always reads "Dig / Fill"; the active order's name is
+		/// <see cref="ModeName"/>, shown in the panel and in the line at the mouse.</summary>
+		public override string Label => RM_DigControlsMath.ButtonLabel(activeOrder);
+
+		private static string ModeName => RM_DigControlsMath.ModeName(activeOrder, ClampedDepth);
 
 		private Designator ActiveDelegate()
 		{
@@ -246,7 +236,7 @@ namespace RimMandrake.FlowWorks
 				string hrs = lastPreview.DiggerHours >= 24.0
 					? lastPreview.DiggerDays.ToString("0.#") + " d"
 					: lastPreview.DiggerHours.ToString("0.#") + " h";
-				line = Label + ": " + lastPreview.AcceptedCount + " sq (" + lastPreview.TotalNotches + " cuts, "
+				line = ModeName + ": " + lastPreview.AcceptedCount + " sq (" + lastPreview.TotalNotches + " cuts, "
 					+ lastPreview.TotalWork.ToString("N0") + " work, ~" + hrs + ")";
 				if (lastPreview.SpoilCreditNeeded > 0)
 				{

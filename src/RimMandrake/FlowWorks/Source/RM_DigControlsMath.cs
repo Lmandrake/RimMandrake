@@ -102,6 +102,25 @@ namespace RimMandrake.FlowWorks
 		public const string LooseSnowRefusal = "Loose snow slides back in: it cannot be dug.";
 		public const string SuspensionBridgeRefusal = "Remove the suspension bridge first.";
 
+		/// <summary>The Architect > Orders button reads the same whatever order is active (walk 2026-12-12, station 86: a
+		/// button named after its last mode, "Dig to 2 m", hid the Fill order from the player who looked for "Dig / Fill").</summary>
+		public const string ButtonName = "Dig / Fill";
+
+		public static string ButtonLabel(RM_DigOrderKind kind) { return ButtonName; }
+
+		/// <summary>The name of one order, for the panel and the line at the mouse. The depth is in notches (0.5 m each).</summary>
+		public static string ModeName(RM_DigOrderKind kind, int depthNotches)
+		{
+			switch (kind)
+			{
+				case RM_DigOrderKind.DigStep: return "Dig +0.5 m";
+				case RM_DigOrderKind.DigToDepth: return "Dig to " + RM_Volume.FormatFloorMetres(depthNotches);
+				case RM_DigOrderKind.FillStep: return "Fill in 0.5 m";
+				case RM_DigOrderKind.RestoreGround: return "Restore ground";
+				default: return "Repair breach";
+			}
+		}
+
 		public static RM_DigControlGroup GroupOf(RM_DigOrderKind kind)
 		{
 			switch (kind)
