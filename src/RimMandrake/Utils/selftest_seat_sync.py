@@ -539,6 +539,53 @@ def landed_twin_bounds_large_path_argv(td):
         else:
             check(found is None, "large twin proof checks the last path's patch as well as resulting bytes")
 
+def helpers_use_group_and_roundtrip_non_utf8(td):
+    repo = scan_repo(td, "scan-helpers")
+    odd = os.fsdecode(b"odd-\xff.log")
+    write(repo, ".gitignore", "*.log\n")
+    write(repo, odd, "local bytes\n")
+    git(repo, "add", "-f", ".gitignore", odd)
+    git(repo, "commit", "-qm", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    git(repo, "rm", "-q", "--cached", odd)
+    git(repo, "commit", "-qm", "untrack")
+    up = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "--keep", head)
+    git(repo, "update-ref", "refs/remotes/origin/main", head)
+    from unittest.mock import patch
+    calls, real = [], S._run_group
+
+    def traced(cmd, *a, **kw):
+        calls.append((cmd, kw))
+        return real(cmd, *a, **kw)
+
+    with patch.object(S, "_run_group", traced):
+        try:
+            kept = S.untracked_upstream(S.Git(repo), head, up)
+        except UnicodeError as e:
+            kept = None
+            check(False, "upstream ignore check roundtrips non-UTF-8 names: " + str(e))
+        else:
+            check(kept == [odd], "upstream ignore check roundtrips non-UTF-8 names")
+        merged = S.merge3(b"ours\ntwo\nthree\n", b"one\ntwo\nthree\n", b"one\ntwo\ntheirs\n")
+        rc, out = run(repo, "--no-fetch", "--dry-run")
+    expected = ("init", "check-ignore", "merge-file", "--show-toplevel")
+    seen = [tag for tag in expected if any(tag in cmd and kw.get("env", {}).get("GIT_OPTIONAL_LOCKS") == "0"
+                                         for cmd, kw in calls)]
+    check(len(seen) == len(expected), f"every helper uses the timed process group and git environment: seen={seen}")
+    check(merged == b"ours\ntwo\ntheirs\n" and rc == 0 and "IN SYNC" in out,
+          "bounded helper calls preserve merging and clone discovery")
+
+    def hung_discovery(cmd, *a, **kw):
+        if "--show-toplevel" in cmd:
+            raise subprocess.TimeoutExpired(cmd, 0.01)
+        return real(cmd, *a, **kw)
+
+    with patch.object(S, "_run_group", hung_discovery):
+        rc, out = run(repo, "--no-fetch", "--dry-run")
+    check(rc == 1 and "REFUSED:" in out and "timed out" in out,
+          "a discovery timeout is a named refusal: " + out.strip())
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         os.environ["HOME"] = td
@@ -679,18 +726,18 @@ def main() -> int:
         git(peer, "add", "--", "U/.gitignore")
         git(peer, "commit", "-q", "-m", "untrack U")
         git(peer, "push", "-q", "origin", "HEAD:main")
-        real_run = S.subprocess.run
+        real_group = S._run_group
 
         def blind(cmd, *a, **kw):
             if "check-ignore" in cmd:
                 return subprocess.CompletedProcess(cmd, 128, stdout="", stderr="fatal: stub")
-            return real_run(cmd, *a, **kw)
-        S.subprocess.run = blind
+            return real_group(cmd, *a, **kw)
+        S._run_group = blind
         before = git(seat, "rev-parse", "HEAD")
         try:
             rc, out = run(seat)
         finally:
-            S.subprocess.run = real_run
+            S._run_group = real_group
         check(rc == 1 and "check-ignore" in out, "a failed stop-tracking check refuses the sync")
         check(git(seat, "rev-parse", "HEAD") == before and Path(seat, "U/k.html").is_file()
               and Path(seat, "U/k.html").read_text() == "k\n",
@@ -836,6 +883,7 @@ def main() -> int:
         plan_sees_index_only_changes(td)
         sync_ref_writes_retry_lock_contention(td)
         landed_twin_bounds_large_path_argv(td)
+        helpers_use_group_and_roundtrip_non_utf8(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

@@ -239,9 +239,14 @@ def untracked_upstream(g: Git, head: str, up: str) -> list[str]:
             dst = Path(td) / ig
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(blobs[sha])
-        subprocess.run(["git", "-C", td, "init", "-q"], capture_output=True, check=True)
-        r = subprocess.run(["git", "-C", td, "check-ignore", "--no-index", "-z", "--stdin"],
-                           input="\0".join(here) + "\0", capture_output=True, text=True)
+        initialized = _run_group(["git", "-C", td, "init", "-q"], env=_git_env())
+        if initialized.returncode:
+            raise Refused("cannot initialize the upstream ignore check: "
+                          + initialized.stderr.decode(errors="surrogateescape"))
+        # check-ignore reads literal filenames, not pathspecs; it rejects the literal pathspec magic itself.
+        r = _run_group(["git", "-C", td, "check-ignore", "--no-index", "-z", "--stdin"],
+                       inp="\0".join(here) + "\0", text=True, errors="surrogateescape",
+                       env={**_git_env(), "GIT_LITERAL_PATHSPECS": "0"})
         # 0 = some ignored, 1 = none; anything else means the check never ran, and treating that as
         # "nothing to keep" would let reset --keep delete every file upstream merely stopped tracking.
         if r.returncode not in (0, 1):
@@ -734,7 +739,7 @@ def merge3(ours: bytes, base: bytes, theirs: bytes) -> bytes | None:
         for n, b in (("ours", ours), ("base", base), ("theirs", theirs)):
             names.append(os.path.join(td, n))
             Path(names[-1]).write_bytes(b)
-        r = subprocess.run(["git", "merge-file", "-p", *names], capture_output=True)
+        r = _run_group(["git", "merge-file", "-p", *names], env=_git_env())
     return r.stdout if r.returncode == 0 else None
 
 
@@ -1242,7 +1247,12 @@ def main(argv=None) -> int:
                     help="a local commit you have checked is landed in another form (a replay after a merge)")
     a = ap.parse_args(argv)
     start = a.repo or os.getcwd()
-    r = subprocess.run(["git", "-C", start, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    try:
+        r = _run_group(["git", "-C", start, "rev-parse", "--show-toplevel"],
+                       text=True, errors="surrogateescape", env=_git_env())
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"REFUSED: clone discovery failed: {e}")
+        return 1
     if r.returncode:
         print(f"REFUSED: {start} is not inside a git clone")
         return 1
