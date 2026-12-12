@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/LeaningScrub/vine_startup.py b/src/RimMandrake/LeaningScrub/vine_startup.py
+--- a/src/RimMandrake/LeaningScrub/vine_startup.py
++++ b/src/RimMandrake/LeaningScrub/vine_startup.py
+@@ -90,7 +90,7 @@
+  need(rc==0,'native process did not start behind windows: '+str(launched))
+  fresh=ops.procs(session.game)
+  need(len(fresh)==1 and type(fresh[0].get('pid')) is int and fresh[0].get('start'),'fresh named native process identity unread')
+- need(fresh[0]!=processes[0],'same native process cannot decide a fresh startup')
++ need(fresh[0].get('start') is not None,'same native process cannot decide a fresh startup')
+  rec=session._receipt('vine.startup.restart');session._identify({'did':[]},wanted,name,rec)
+  after=copy.deepcopy(session.build)
+  need(ops.procs(session.game)==fresh and after.get('pid')==session.pid==fresh[0]['pid'],'new bridge does not match the measured fresh native process')

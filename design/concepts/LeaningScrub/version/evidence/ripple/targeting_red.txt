@@ -1,0 +1,14 @@
+native unpatched nonhostile wild channels shot=True target=True designate=True existingHunt=True
+native Ripple targeting worst=11 incorrect channels limit=0 cases=4612556
+{"native_body_sha256": {"designator": "7257dee6e5fe41a3a76a43538d6a7cc5c750f3c5fb7232091e590556f832509d", "params": "9f495b8d87ab93571cfb1c62f4760899b5102c10145ff2b38d6f24269dacc9bf", "verb": "7d3844c794265bc6761aa8a3543e59cb552a16daaff0721e28685822cc4a21d7", "worker": "088557a826605408c27c6ebc926c52464d35bc28d333d7d7612c92ba4d6d190d"}, "shipped_policy": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/ObserverDraft/RM_RippleTargetingKernel.cs", "source_paths": {"designator": "/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/Designator_Hunt.cs", "params": "/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/TargetingParameters.cs", "verb": "/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/Verse/Verb.cs", "worker": "/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/WorkGiver_HunterHunt.cs"}, "version": "1.6.4871"}
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py", line 142, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py", line 139, in main
+    t_native_player_targeting()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py", line 136, in t_native_player_targeting
+    assert run()==0,'actual native targeting/shipped policy/geometry refused'
+           ^^^^^^^^
+AssertionError: actual native targeting/shipped policy/geometry refused

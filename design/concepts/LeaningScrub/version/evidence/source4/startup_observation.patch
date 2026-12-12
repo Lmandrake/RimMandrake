@@ -1,0 +1,22 @@
+diff --git a/src/RimMandrake/LeaningScrub/Source/RM_VenomvineRooms.cs b/src/RimMandrake/LeaningScrub/Source/RM_VenomvineRooms.cs
+--- a/src/RimMandrake/LeaningScrub/Source/RM_VenomvineRooms.cs
++++ b/src/RimMandrake/LeaningScrub/Source/RM_VenomvineRooms.cs
+@@ -44,6 +44,7 @@
+         static RM_RegrowingHarvest()
+         {
+             Apply();
++            RM_DrippingStartupObservation.RecordStartup();
+         }
+ 
+         // Called at startup and whenever the Mod Settings are written.
+diff --git a/src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs b/src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs
+--- a/src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs
++++ b/src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs
+@@ -861,6 +861,7 @@
+ 
+         public override void WriteSettings()
+         {
++            RM_DrippingStartupObservation.SettingsWrite();
+             base.WriteSettings();
+             RM_RegrowingHarvest.Apply();
+             RM_PlantLean.RedrawMaps();   // the lean toggle shows at once instead of as sections happen to redraw
