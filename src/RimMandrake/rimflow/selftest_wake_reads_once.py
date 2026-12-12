@@ -231,6 +231,61 @@ def t_wake_prints_conductor_log_lines_since_goodbye():
               f"{label} tells the fresh window to act on Conductor log lines before ending", text)
 
 
+def _tx(records):
+    fd, p = tempfile.mkstemp(suffix=".jsonl", dir=TMP)
+    with os.fdopen(fd, "w") as f:
+        for r in records:
+            f.write(json.dumps(r) + "\n")
+    return p
+
+
+def _say(text):
+    return {"type": "assistant", "message": {"content": [{"type": "text", "text": text}]}}
+
+
+def _his(text):
+    return {"type": "user", "origin": {"kind": "human"}, "promptSource": "typed", "timestamp": "2026-12-11T03:28:43Z",
+            "message": {"content": text}}
+
+
+def _ring(text):
+    return {"type": "user", "origin": {"kind": "task-notification"}, "promptSource": "system",
+            "message": {"content": "<task-notification>\n<summary>Stop hook feedback</summary>\n</task-notification>\n" + text}}
+
+
+def _last_reply(path):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        SR._wake_last_reply({"tx_path": path, "session_id": "old", "killed_at": 1797000000, "source": "backstop"})
+    return out.getvalue()
+
+
+def t_his_reply_shows_when_a_machine_reply_covers_it():
+    """MEASURED in window C (2026-12-05..12, design/specs/2026-12-04-conductor-review/remeasure_week.md): in 34 of 50
+    Conductor restarts the old window's last reply answered a machine event (a run-end wake, a prod) and covered its
+    reply to his last message. On 2026-12-10 8:38 PM PST he asked a fresh window "what your response was when I sent a
+    very large message to you tonight": the wake had shown the run-end reply."""
+    mine = "Your large message, answered:\n- the 50-second order is gone"
+    out = _last_reply(_tx([_his("a very large message"), _say("working on it"), _say(mine),
+                           {"type": "queue-operation", "operation": "enqueue", "content": "<task-notification>x"},
+                           _ring("[RimFlow] 1 detached run(s) ended (run_end_wake.py)"),
+                           _say("This run's result is the judge-pin fix.")]))
+    check(mine in out and "working on it" in out and "REPLY TO HIS LAST MESSAGE" in out and "a very large message" in out,
+          "a reply to him covered by a machine reply is shown whole (each of its texts), with the head of his message", out)
+    check("judge-pin" in out and out.find("judge-pin") < out.find("Do not copy it") < out.find(mine)
+          < out.find("Copy it whole"), "the machine's last reply still shows, marked not to copy; his reply is the copy", out)
+    out = _last_reply(_tx([_his("q"), _say(mine)]))
+    check(mine in out and "REPLY TO HIS LAST MESSAGE" not in out, "no second block when his reply is the last reply", out)
+    out = _last_reply(_tx([_ring("[RimFlow] ring"), _say("a machine reply")]))
+    check("REPLY TO HIS LAST MESSAGE" not in out, "no message of his: one block", out)
+    out = _last_reply(_tx([_his("q"), _ring("[RimFlow] ring"), _say("a machine reply")]))
+    check("REPLY TO HIS LAST MESSAGE" not in out, "no reply to him before the machine came: one block", out)
+    with patch.object(SR, "reply_to_his_last", side_effect=RuntimeError("boom")):
+        out = _last_reply(_tx([_his("q"), _say(mine), _ring("[RimFlow] ring"), _say("a machine reply")]))
+    check("a machine reply" in out and "Copy it whole" in out and "REPLY TO HIS LAST MESSAGE" not in out,
+          "a failure of the read leaves the last reply alone, as before", out)
+
+
 def guarded(t):
     try:
         t()
@@ -246,6 +301,7 @@ def main():
     guarded(t_full_wake_prints_the_handoff_after_either_short_wake)
     guarded(t_full_context_uses_the_requested_seat)
     guarded(t_wake_prints_conductor_log_lines_since_goodbye)
+    guarded(t_his_reply_shows_when_a_machine_reply_covers_it)
     for ok, what, got in RESULTS:
         print(("PASS " if ok else "FAIL ") + what)
         if not ok and got is not None:

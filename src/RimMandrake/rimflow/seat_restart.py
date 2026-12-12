@@ -1151,6 +1151,41 @@ def last_assistant_text(path, tail_bytes=1 << 20, skip=()):
     return ""
 
 
+def reply_to_his_last(path, peers, tail_bytes=1 << 20, skip=()):
+    """-> (his last message's record, the window's texts from it to the next input, joined) when a machine input (a
+    run-end wake, a prod, a task notice) came after them, so the transcript's last reply answers a machine and not him;
+    None when his reply is the last reply, when the tail holds no message of his or no text after it, or when the file
+    cannot be read. MEASURED in window C (2026-12-05..12): 32 of 50 Conductor restarts had his reply covered so."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            start = max(0, f.tell() - tail_bytes)
+            f.seek(start)
+            raw = f.read().decode("utf-8", "replace")
+    except (OSError, TypeError):
+        return None
+    lines = raw.splitlines()[1 if start else 0:]          # a tail read starts inside a line: drop that part
+    mine, reply, covered = None, [], False
+    for line in lines:
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(r, dict) or r.get("isSidechain") or r.get("type") == "queue-operation":
+            continue
+        r = _queued_as_user(r) or r
+        if r.get("type") == "user" and _is_input(r):
+            if _is_human_input(r, peers):
+                mine, reply, covered = r, [], False
+            elif mine is not None and reply:
+                covered = True
+        elif r.get("type") == "assistant" and mine is not None and not covered and not r.get("isApiErrorMessage"):
+            t = _text(r)
+            if t.strip() and not t.strip().startswith(skip):
+                reply.append(t.strip())
+    return (mine, "\n\n".join(reply)) if covered and reply else None
+
+
 def handoff_drain(seat, session_id, root=None, now=None):
     """-> True while this session's handoff restart stands, recorded or pending. Nothing may reach the window then: the
     20 s of quiet are the whole wait. Readers fail open (False), as drain_of's do."""
@@ -3637,6 +3672,17 @@ def _wake_last_reply(rec, cfg=None, me=None):
     if not text.strip():
         print("UNMEASURED: no reply could be read from %s. Say so to him in one line." % (path or "(no transcript named)"))
         return
+    try:      # his answer, when a reply to a machine event came after it (the wake must reach its last line)
+        mine = reply_to_his_last(path, peer_names(), tail_bytes=8 << 20, skip=REPLY_SKIP)
+    except Exception:  # noqa: BLE001 - without it the wake shows the last reply alone, as before
+        mine = None
+    if mine and mine[1].strip() != text.strip():
+        head = " ".join(_text(mine[0]).split())
+        print("<<<\n%s\n>>>" % text.strip())
+        print("That last reply answered a machine event. Do not copy it: tell him in one line only what in it is for him.")
+        print("\n== the old window's REPLY TO HIS LAST MESSAGE (his message of %s: \"%s%s\"). He may not have seen it:"
+              % (mine[0].get("timestamp") or "an unknown time", head[:120], "..." if len(head) > 120 else ""))
+        text = mine[1]
     print("<<<\n%s\n>>>" % text.strip())
     print("Copy it whole and word for word to the very top of your first reply, under the line \"%s:\", with its <<< "
           "and >>> lines, and only then answer or report. Do not summarize it." % LAST_REPLY_HEADER)

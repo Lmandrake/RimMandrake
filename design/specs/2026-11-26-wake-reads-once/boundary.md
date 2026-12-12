@@ -1,8 +1,9 @@
 # BOUNDARY: a Conductor window prints its wake once
 
-Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `cmd_last_reply`, `_wake_log_tail`) and
+Code: `src/RimMandrake/rimflow/seat_restart.py` (`cmd_wake`, `cmd_last_reply`, `_wake_log_tail`, `_wake_last_reply`, `reply_to_his_last`) and
 `src/RimMandrake/Utils/handoff.py` (`wake`, `show_last_reply`, `owed_shown`).
-Item: `RIMMANDRAKE_SLIM_RUN_END_WAKES_WINDOW_HIT_400K_IN_TWO_HOURS`. Tests: `src/RimMandrake/rimflow/selftest_wake_reads_once.py`.
+Item: `RIMMANDRAKE_SLIM_RUN_END_WAKES_WINDOW_HIT_400K_IN_TWO_HOURS`. Tests: `src/RimMandrake/rimflow/selftest_wake_reads_once.py`;
+the promise `his-reply-shows-when-a-machine-reply-covers-it` is tested there too.
 The once-per-window rule of his words is on `design/specs/2026-11-23-wake-his-words/boundary.md`; this page uses the same
 stamp (`wake_words.Wake.repeat`).
 
@@ -32,6 +33,14 @@ the parent code and 33,761 on this code `[measured 2026-11-26]`.
   7,520-character block of his words twice.
 - **full-context-is-available-after-the-short-wake.** The explicit full view prints the
   last reply, the owed list, the log tail and the handoff after either short wake.
+- **his-reply-shows-when-a-machine-reply-covers-it.** When the old window's last reply answered a machine input (a
+  run-end wake, a prod, a task notice) and its texts after his last message came before that input, the wake prints
+  the last reply marked "Do not copy it", then his last message's head and those texts whole, and orders only that
+  reply copied to his screen. When his reply is the last reply, or he sent nothing in the transcript's tail, or nothing
+  answered him before the machine input, the wake prints the last reply alone, as before. A failure of this read leaves
+  the last reply alone. MEASURED in window C (2026-12-05..12, `design/specs/2026-12-04-conductor-review/remeasure_week.md`):
+  34 of 50 Conductor restarts had his reply covered so; on 2026-12-11 he asked a fresh window for its answer to his
+  large message, and the wake had shown a run-end reply.
 - **wake-prints-conductor-log-lines-since-goodbye.** Both short and full Conductor wakes print every Conductor log line
   since the old window's goodbye matching the watched tags (`NEEDS CONDUCTOR`, `DISPATCHER ESCALATION`, `HUNT OPENED`,
   `SHORT OF X OF Y`, `LONG ON ONE CHECK`, `CEILING SPENT`, `DETACHED RUN ENDED`, excluding `restart:BENCH`), clipped via
