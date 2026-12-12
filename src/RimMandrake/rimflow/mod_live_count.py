@@ -64,6 +64,14 @@ READING_STALE_S = 10 * 60
 # ceiling: usage only rises inside a week). Page §LIMITS has the evidence. The count is read again every pass.
 # budget: danger=the plan burns into a leave line on a wrong estimate; ends no work: only sizes concurrent slot cap
 ESTIMATE_COUNT_PCT = 50.0
+
+# An estimate this young counts in full. account_usage.py warms a dormant account's token at most once an hour
+# (WARM_EVERY) and polls every 15 minutes, so each dormant account reads ESTIMATE for up to 45 minutes of an hour
+# with nothing wrong. Counted at half, that took one run slot each time: on 2026-12-11 the cap fell 3 -> 2 at 11:00 PM
+# (steven) and again at 11:40 PM (lukas) while three mods read slots_full and a game stood free.
+# budget: danger=points that another machine spent since the reading are counted (in 75 minutes: a few points of an
+# account's week, read again every pass); ends no work: only sizes the concurrent slot cap
+ESTIMATE_FRESH_MIN = 75.0
 # An estimate older than this counts nothing (longer than one 8-hour vault-token life plus a missed warm).
 # budget: danger=a figure unread for days counted as supply; ends no work: only leaves an account out of the pool
 ESTIMATE_MAX_AGE_H = 12.0
@@ -208,7 +216,8 @@ def pool_points(plan: dict, frame: dict, live: str | None, live_line: float | No
                     _fmt_num(r["last_left"]), "of unknown age" if not _is_num(age) else "%s h" % _fmt_num(age / 60.0),
                     _fmt_num(ESTIMATE_MAX_AGE_H))})
                 continue
-            level, basis, share = float(r["last_left"]), "estimate", ESTIMATE_COUNT_PCT / 100.0
+            level, basis = float(r["last_left"]), "estimate"
+            share = 1.0 if age <= ESTIMATE_FRESH_MIN else ESTIMATE_COUNT_PCT / 100.0
         else:
             left_out.append({"account": a, "why": "unmeasured (%s)" % (r.get("state") or "UNMEASURED")})
             continue

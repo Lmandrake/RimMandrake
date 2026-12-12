@@ -131,6 +131,12 @@ Tests: `src/RimMandrake/rimflow/selftest_mod_live_count.py` (unit promises),
   before at 99% used, so something else spends on it. The share is a decision, not a measurement. It is safe to be wrong
   because the count is read again every pass (`account-plan.timer`, 5 minutes): a measured reading replaces the estimate
   at once, and the account gates (stop, switch, warning zone) read the real meter of the live account, never this count.
+- **ESTIMATE_FRESH_MIN = 75** (minutes; an estimate this young counts in full, not at `ESTIMATE_COUNT_PCT`).
+  Danger: points that another machine spent since the reading are counted; in 75 minutes that is a few points of an
+  account's week, and the count is read again every pass. Evidence for the rule: `account_usage.py` warms a dormant
+  account's token at most once an hour and polls every 15 minutes, so each dormant account reads ESTIMATE for up to
+  45 minutes of an hour with nothing wrong. At the half count the run cap fell 3 to 2 on 2026-12-11 at 11:00 PM PST
+  (steven an estimate) and again at 11:40 PM PST (lukas an estimate), with three mods at `slots_full` and ArchBig free.
 - **ESTIMATE_MAX_AGE_H = 12** (hours; an estimate older than this counts nothing). Danger: a figure that has not been
   read for days counted as supply. Evidence: a vault token lives 8 hours (`expiresAt` of lukas, 2026-12-09) and the warm
   of an account that is dormant runs at most once an hour, so a figure older than one full token life plus a missed warm

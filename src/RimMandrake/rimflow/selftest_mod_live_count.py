@@ -208,7 +208,7 @@ def _pool_case(*, lukas_row, drop_step=None):
     return MLC.supply_capacity(plan, frame, d, bm, now=now, ceiling=4)
 
 
-def _lukas_estimate(age_min=42.7, left=100.0):
+def _lukas_estimate(age_min=120.0, left=100.0):
     return {"source": "ESTIMATE", "stale": False, "week_pct_left": left, "age_min": age_min,
             "week_resets_at": "2026-12-16T15:00:00-08:00"}
 
@@ -224,6 +224,14 @@ def t_supply_counts_the_whole_claude_pool():
         assert name in s["why"], s["why"]
     assert "estimate" in s["why"] and "codex" not in s["why"] and "agy" not in s["why"], s["why"]
     assert [a["account"] for a in s["pool"]] == ["system", "steven", "lukas"], s["pool"]
+    # 1b. a FRESH estimate (the measured case's own age, 42.7 min: one missed token warm) counts in full. Danger of
+    # the half count there: the run cap fell 3 -> 2 on 2026-12-11 at 11:00 PM (steven) and again at 11:40 PM (lukas)
+    # for the 45 min until the next hourly warm, with three mods at slots_full and a game free.
+    s = _pool_case(lukas_row=_lukas_estimate(age_min=42.7))
+    assert s["pool_usable_pts"] == 275.0 and s["cap"] == 3, s
+    assert next(x for x in s["pool"] if x["account"] == "lukas")["basis"] == "estimate", s["pool"]
+    s = _pool_case(lukas_row=_lukas_estimate(age_min=MLC.ESTIMATE_FRESH_MIN + 1))
+    assert s["pool_usable_pts"] == 225.5 and s["cap"] == 2, s
     # 2. lukas measured at 100%: the whole 275 points count -> 1.72 %/h -> 3 slots.
     row = {"source": "MEASURED", "stale": False, "week_pct_left": 100.0, "age_min": 5.0,
            "week_resets_at": "2026-12-16T15:00:00-08:00"}
