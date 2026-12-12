@@ -10138,3 +10138,12 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py` covers 7 of 7 promises on `design/specs/2026-12-03-gemini-scan-census/boundary.md` (`GSC_BC_RC=0`), `selftest_gemini_scan_census.py` uses `selftest_gscensus_*` prefixes under `own_dirs.own_dir` and passes (`RESULT: PASS (0 failed)`, `GSC_ST_RC=0`), `failure_counter_lint.py` passes (`88 listed counter(s), OK`, `FCL_RC=0`, including `monitor_read.py::read_with_retry`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all three files clean at `dddf29ae6fa` (`RESULT: 1 left of 2502 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE ledger-write-lands-its-shard (3 files)   Fri Dec 11 19:11:23 PST 2026
+- files: src/RimMandrake/rimflow/ledger_landing.py, design/specs/2026-11-22-ledger-write-lands-its-shard/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ledger_landing.py.json
+- result: PROBLEM
+- what: Read all three files whole beside `src/RimMandrake/rimflow/selftest_ledger_landing.py`. Reason 3 (wrong test): `t_a_plain_write_runs_no_git` ran `C.main` in-process without clearing `RIMFLOW_SEAT` from `os.environ`. That exited 2 on correct code under seat `OUTSIDE_REVIEWER` when running `code_review_status.py check src/RimMandrake/rimflow/ledger_landing.py`. Fixed by popping seat env vars around `C.main` and restoring them (`f227760a53a7`). Verified `code_review_status.py check ledger_landing.py` reads `CLEAN` (13 of 13 promises covered) and `style_door.py` reads `RESULT: GREEN`. Flagged `selftest_ledger_landing.py`. Upstream concurrently flagged `ledger_landing.py` (2026-12-12T03:06:21Z), so it takes no clean mark. Marked `boundary.md` and `rimflow.selftest_ledger_landing.py.json` clean at `f227760a53a`.
+- landed: main f227760a53a7 (seat-isolation fix in `selftest_ledger_landing.py`); main (1 flag, 2 clean records, and this log entry)
+- machine: nothing
