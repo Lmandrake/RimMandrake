@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "why": "The walk of Ignition 0.2.0 on the dense stage map (200 x 200), rebuilt by src/RimMandrake/Ignition/northstar/walk_turn_north.py and kept at +600 (the save IGNITION_0.1.0_WALK, loaded after the scene run, then kept as the save below). Stations 1-4 are the 0.1.0 walk (whole fire, plumes, ash, red sky: Conductor act ct_000614, how red the whole sky goes is his decision at the walk). Stations 5-10 show the new bars of 0.2.0; each is staged by a walk member (northstar/wk_*.py, walk_v020.py) whose triggers act before the +600 save, so he loads each effect fresh or about to start. each_effect_once has no station: it needs Explosive Knockback and Pyrelands on the list, and the walk runs on Ignition's small list; T_HANDOFF_CENSUS_OFFLINE and sc_each_effect_once on the joint list decide it. Each rect is the station origin the scene run reports (readings.json members.<member>.origin) plus the member's STATION size; each station's `holds` names a def its member stages there, so a stale rect stops the stage (walk_stage.py, step stations). The map has one sky and one wind: the pall of station 4 warms every station's sky from about 300 ticks after the load, and the wind turns north about 900 ticks after the load everywhere. Times in each TEST NOW are from pressing play on the loaded save; speed 1 is 60 ticks a second, speed 3 is 360.",
-  "save": "IGNITION_0.2.0_WALK_REBUILT_20261211_181704",
+  "save": "IGNITION_0.2.0_WALK_REBUILT_20261211_205419",
   "rebuild": {
     "steps": [
       {
