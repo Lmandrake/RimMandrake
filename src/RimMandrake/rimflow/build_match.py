@@ -1250,6 +1250,10 @@ def stale_list_mates_read(test, stale, lm):
     (CLAUDE.md §After a change, only the checks that the change touches run again). A list-mate relates when: no
     relation was read (lm None), its build could not be read, the mod under test needs it (its About.xml's
     modDependencies, closed), or the check declares nothing readable or a path in or above its source folder."""
+    if not stale:
+        return {}
+    if callable(lm):
+        lm = lm()
     out = {}
     decl = ((lm or {}).get("decl") or {}).get(test)
     for n, b in stale.items():
@@ -1265,7 +1269,10 @@ def stale_list_mates_read(test, stale, lm):
             out[n] = "the check declares no path in the repository that it reads (%s)" % (
                 lm.get("decl_why") or "no exercises, reads or file there")
         else:
-            src = os.path.relpath(_src_dir(lm["root"], n), lm["root"]).replace(os.sep, "/")
+            sources = lm.setdefault("sources", {})
+            if n not in sources:
+                sources[n] = os.path.relpath(_src_dir(lm["root"], n), lm["root"]).replace(os.sep, "/")
+            src = sources[n]
             hit = [p for p in decl[0] if RR.in_repo(p) and (RR.covers(p, src) or RR.covers(src, p))]
             if hit:
                 out[n] = "the check reads %s" % hit[0]
@@ -1281,7 +1288,7 @@ def visit_relation(root, mod, tests, last, runner=None):
     except Exception as e:      # a relation that cannot be read relates nothing: each changed row runs again
         rel = {"rows": {}, "undeclared": [], "unreadable": [], "error": "%s: %s" % (type(e).__name__, e)}
     rel["mod_lists"] = mod_list_relation(root, mod)
-    rel["list_mates"] = list_mate_relation(root, mod, tests)
+    rel["list_mates"] = cache(lambda: list_mate_relation(root, mod, tests))
     return rel
 
 

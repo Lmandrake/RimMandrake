@@ -932,6 +932,31 @@ def _compose_error_ignored(root, mod):
     return None
 
 
+def t_list_mate_relation_is_lazy():
+    with tempfile.TemporaryDirectory() as root:
+        for mod in ("Main", "Other"):
+            write(os.path.join(root, "src", "RimMandrake", mod, "About", "About.xml"), ABOUT % ("test." + mod))
+        tests = [(t, {"reads": ["src/RimMandrake/Main/Defs/"], "kind": "live_full"}) for t in ("a", "b")]
+        row = {"mod_hash": "h", "game_build": "g", "active_mods": ["core"]}
+        with patch.object(B.RR, "relate", return_value={"rows": {}}), \
+                patch.object(B, "list_mate_relation", wraps=B.list_mate_relation) as scan, \
+                patch.object(B, "_src_dir", wraps=B._src_dir) as src:
+            rel = B.visit_relation(root, "Main", tests, {})
+            for t, spec in tests:
+                check(B.judge_row(t, spec, row, row, None, rel)[0], "no stale list mate keeps the row")
+            B.judge_row("a", tests[0][1], row, {"why": ["no walk"]}, None, rel)
+            check(scan.call_count == 0, "no stale row or readable walk needs zero list-mate scans (%d)" % scan.call_count)
+            stale_row = dict(row, list_builds={"Other": {"current": False}})
+            results = [B.judge_row(t, spec, stale_row, row, None, rel)[0] for t, spec in tests]
+            other_reads = sum(c.args[1] == "Other" for c in src.call_args_list)
+            check(results == [True, True] and scan.call_count == 1 and other_reads == 1,
+                  "two unrelated stale rows count with one scan and one mate lookup (%s, %d, %d)" %
+                  (results, scan.call_count, other_reads))
+            missing = dict(row, list_builds={"Other": {"current": None}})
+            check(not B.judge_row("a", tests[0][1], missing, row, None, rel)[0],
+                  "an unreadable stale mate still reruns the row")
+
+
 def t_planned_list_uses_other_install():
     def tiers(t):
         return None, "home install lacks target"
@@ -1052,6 +1077,7 @@ def main():
             print("FAIL mutants did not all die (exit %d)\n%s" % (r.returncode, r.stdout[-1500:] + r.stderr[-500:]))
     tmp = tempfile.mkdtemp(prefix="build_match_selftest_")
     try:
+        t_list_mate_relation_is_lazy()
         t_planned_list_uses_other_install()
         t_nested_walk_does_not_stamp()
         io_checks(tmp)

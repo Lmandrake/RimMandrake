@@ -9,6 +9,20 @@
       "sha": "98bf7b6c5fda968925a80eda00fcc6dd510d6a4d",
       "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_nested_walk_does_not_stamp",
       "evidence": "Before fix: 3 FAIL (nested stamp and lock created, stale hash reused, composed hash changed). After fix: 0 of 113 checks failed and 29/29 mutants caught; top-level stamp reuse still walks zero files."
+    },
+    "repeated-compose-json-reads": {
+      "verdict": "not_worth_it",
+      "why": "Measured src/RimMandrake/Biomes.compose.json: 9,467 bytes; 300 complete json.load reads in 0.025033 wall seconds on this checkout (2026-12-12), averaging 0.0000834 seconds per parse. Even the scanner maximum 8 parses is 75,736 input bytes and about 0.000668 measured-equivalent seconds per call, not a measured whole-call saving. Shared per-call plumbing through identity, source, member and list-build resolution increases scope and invalidation complexity for a sub-millisecond local parse cost. No live daily invocation count or drvfs timing measured; no code changed for this polish."
+    },
+    "hash-cache-never-pruned": {
+      "verdict": "not_worth_it",
+      "why": "Read CACHE_DIR=/mnt/d/ClaudeWork/rimmandrake/build_match on 2026-12-12: 16 hash_*.txt files, 1,152 content bytes total (72 bytes each). _keep writes one metadata-keyed hash; _hash_files reads a single named file, not the cache directory. Scoped repository search found no hash-cache cleaner in build_match.py; disk allocation, daily growth and external cleanup not measured. Current retained content does not justify adding an expiry policy and a directory scan on cache writes; leaving it retains 72 bytes plus filesystem allocation for each changed metadata key."
+    },
+    "planned-list-skips-other-install-fallback": {
+      "verdict": "fixed",
+      "sha": "df5c7d001f0f58183d16e8a537538b6817e44b04",
+      "test": "src/RimMandrake/rimflow/selftest_build_match.py::t_planned_list_uses_other_install",
+      "evidence": "Before: matching other-install list incorrectly owed and no other-install refusal reported (2 red assertions). After: matching row counts consistently with judge_row; all-install refusal retains reason, 0 of 116 checks failed."
     }
   }
 }
