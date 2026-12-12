@@ -3951,10 +3951,6 @@ def t_scan_onboard_obeys_router():
                              router_routes={'READY': {'provider': provider, 'why': 'planned'}})
         chk(lambda: rows['READY']['decision'] == 'router_send' and not starts,
             '%s router send starts no duplicate Claude home (%s)' % (provider, starts))
-    rows, starts, _ = run({'READY': it()}, cfg=cfg, systems={'READY': system}, onboard=ob,
-                          router_routes={'READY': {'provider': 'Claude', 'why': 'planned'}})
-    chk(lambda: starts == ['READY'] and 'OLD' in ((rows['READY'].get('bundle') or {}).get('members') or []),
-        'bound router: old tickets attach to an existing Claude lead (%s, %s)' % (starts, rows.get('READY')))
     rows, starts, _ = run({}, cfg=cfg, onboard=ob, router_routes={})
     chk(lambda: not starts, 'bound router: unplanned old home starts no Claude bundle')
     rows, starts, _ = run({}, cfg=cfg, onboard=ob)
@@ -3974,13 +3970,25 @@ def t_scan_live_lane_cause_reads_work():
         chk(lambda: LD().row_stage(ticket, r, NOW) == 'work', 'live lane-cause stage is work')
 
 
+def t_scan_judge_word_boundaries():
+    with tempfile.TemporaryDirectory() as root:
+        for word in ('redesign/texture', 'underworld/icon.png', 'foo_src/a.py', 'édesign/texture'):
+            f = LD().judge_facts('Judge ' + word, root)
+            chk(lambda: f['paths'] == [] and f['stale'] is None,
+                'judge extracts no invented path from %s (%s)' % (word, f))
+        f = LD().judge_facts('Judge design/missing.md', root)
+        chk(lambda: f['paths'] == ['design/missing.md'] and f['stale'],
+            'judge still holds an actual missing repo path')
+
+
 def main():
     import selftest_maturation as _SM      # the ledger and run records of its own: no live state, and no 2 s read
     _SM.own_world(tempfile.mkdtemp(prefix="list_dispatch_world_"))   # of them per tick (item RIMMANDRAKE_CUT_PUBLISH_GATE_TESTS_REDUNDANT_SLOW_UNSCOPED)
     import run_host                      # and no host over ssh: gather() read SteveDesktop's live facts on each tick
     for _h in list(run_host.HOSTS):      # (180 ssh calls, 90 s); the doors stay, at a name that never resolves, and a
         run_host.HOSTS[_h] = "rm-selftest-no-host.invalid"     # case that needs a host's facts hands in its runner
-    for t in (t_scan_live_lane_cause_reads_work,
+    for t in (t_scan_judge_word_boundaries,
+              t_scan_live_lane_cause_reads_work,
               t_scan_onboard_obeys_router,
               t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,

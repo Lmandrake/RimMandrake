@@ -631,3 +631,5 @@ Later lists beside this page: `polish.md`.
 - **scan-onboard-obeys-router.** A bound router permits old tickets to attach to an existing Claude lead; an old home without a Claude lead starts no independent Claude bundle. Same-tick Gemini and Codex sends take no duplicate Claude run. Without router binding standalone onboarding remains available. Tested by `selftest_list_dispatch.py::t_scan_onboard_obeys_router`.
 
 - **scan-live-lane-cause-reads-work.** A lane-cause Work run or bundle still live after spending its offer remains visible as live Work and starts no second run. Tested by `selftest_list_dispatch.py::t_scan_live_lane_cause_reads_work`.
+
+- **scan-judge-word-boundaries.** A judge ask extracts repository paths only at word boundaries, including Unicode words; compound words such as redesign/texture invent no path. Real missing paths remain stale. Tested by `selftest_list_dispatch.py::t_scan_judge_word_boundaries`.

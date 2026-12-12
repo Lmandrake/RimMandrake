@@ -4911,7 +4911,7 @@ same way, repair the runner (src/RimMandrake/rimflow/list_effect.py) instead. Th
 # it (Recommended)": the lane first checks that the ask is still true, then launches one fresh judge run) -------------
 
 # A repo path an ask names: a top folder of this repo, then a path with no placeholder or glob in it.
-JUDGE_PATH_RX = re.compile(r"(?<![\\w/.-])((?:design|src|infrastructure|skills|world|observed)/[^\s'\"`,;:()<>*{}\[\]]+)")
+JUDGE_PATH_RX = re.compile(r"(?<![\w/.-])((?:design|src|infrastructure|skills|world|observed)/[^\s'\"`,;:()<>*{}\[\]]+)")
 # An ask that a judge answers from captures of a running game.
 JUDGE_LIVE_RX = re.compile(r"\bin-game\b|\bin game\b|\bscreenshots?\b|\bcaptures?\b|\blive game\b|\bon this build\b", re.I)
 

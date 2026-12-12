@@ -1,0 +1,15 @@
+{
+  "file": "src/RimMandrake/rimflow/list_dispatch.py",
+  "findings": {
+    "onboard-bypasses-router-and-doubles-home": {
+      "verdict": "fixed",
+      "sha": "a753de68dff8e455103468388b8f79d91d7763be",
+      "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py::t_scan_onboard_obeys_router",
+      "evidence": "Red: Gemini/Codex route also starts OLD on Claude, and unplanned old home starts. Green: all three launch lists empty; unbound old home still launches."
+    },
+    "possibly-dead-need-reads-and-mod-of": {
+      "verdict": "not_reproduced",
+      "why": "git grep -n -E \"\\b(_NEED_READS|mod_of)\\b\" -- src/RimMandrake/rimflow found list_home.py:159 calling LD.mod_of and selftest_list_home.py:264 testing that path. selftest_list_dispatch.py::t_scan_mod_of_has_a_supported_caller ran green on unchanged code: one call places the title-named mod and an unrelated title names none. _NEED_READS alone is a 149-byte two-entry literal with no runtime iteration; legacy acceptance/list_shape_mutants.py contains old anchors. The joint no-caller claim is false; retaining the small literal avoids a change with no deciding runtime harm."
+    }
+  }
+}
