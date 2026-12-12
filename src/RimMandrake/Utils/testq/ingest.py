@@ -1014,17 +1014,25 @@ def _publish(n, shard_rel=SHARD_REL, message=None):
     return "push failed (the commit stays local; the next ingest retries): " + p.stderr.strip()[-200:]
 
 
+def load_publish_tool():
+    """publish.py loaded by path (this package has its own `publish`), registered in sys.modules under its name:
+    publish.replay() passes sys.modules[__name__] to its helpers, and an unregistered load raised KeyError there."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rm_publish_tool", os.path.join(HERE, "..", "publish.py"))
+    pub = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = pub
+    spec.loader.exec_module(pub)
+    return pub
+
+
 def replay_onto_origin():
     """publish.py's rebase() on REPO -> (sha to push, None, None) once the branch sits on origin/main with the dirty
     files carried; (replayed tip, None, why) when the replay is good but a dirty file overlaps origin's change, so
     only the branch waits (publish.Stranded: the work still lands); (None, why, None) when it refuses. Loaded by
     path: this module has its own `publish`. Its prints are kept out of the ingest log line."""
     import contextlib as _cl
-    import importlib.util
     import io
-    spec = importlib.util.spec_from_file_location("rm_publish_tool", os.path.join(HERE, "..", "publish.py"))
-    pub = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(pub)
+    pub = load_publish_tool()
     said = io.StringIO()
     try:
         with _cl.redirect_stdout(said):

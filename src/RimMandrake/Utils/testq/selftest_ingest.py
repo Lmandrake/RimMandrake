@@ -1106,6 +1106,16 @@ def t_self_healing_threshold(queue, events, ingest):
     check([ev for ev, _ in acts] == ["spawn"], "the third distinct job within 24 h files one repair: %s" % acts)
 
 
+def publish_tool_checks():
+    """The danger: publish.replay() reads sys.modules[__name__]; a by-path load that is not registered raises KeyError
+    there, and each ledger publish of the test lane, the steward and the alarm filer fails (seen 2026-12-12)."""
+    import ingest
+    sys.modules.pop("rm_publish_tool", None)
+    pub = ingest.load_publish_tool()
+    check(sys.modules.get(pub.__name__) is pub,
+          "the publish tool that ingest loads by path is registered in sys.modules under its own name")
+
+
 def main():
     tries_checks()
     crash_checks()
@@ -1264,6 +1274,7 @@ def main():
     publish_prose_checks()
     leftover_checks()
     fresh_lock_checks()
+    publish_tool_checks()
     print("\n%d failed" % len(FAILS))
     return 1 if FAILS else 0
 
