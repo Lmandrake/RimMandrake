@@ -106,6 +106,39 @@ def fake_validation(build_args=None):
     return v
 
 
+class WindowSession(FakeSession):
+    """A game where the run left a research-finished dialog (forcePause) beside the dev palette (debug) open."""
+
+    def __init__(self):
+        FakeSession.__init__(self)
+        self.windows = [{"index": 0, "type": "LudeonTK.Dialog_DevPalette", "forcePause": False, "isDebug": True},
+                        {"index": 1, "type": "Verse.Dialog_NodeTree", "forcePause": True, "isDebug": False,
+                         "optionalTitle": None, "text": None}]
+
+    def _look(self, tool, **args):
+        if tool == "jawa/window_list_close" and args.get("action") == "list":
+            self.sent.append((tool, args))
+            return {"success": True, "windows": list(self.windows)}
+        if tool == "jawa/window_list_close" and args.get("action") == "close":
+            self.sent.append((tool, args))
+            self.windows = [w for w in self.windows if w["index"] != args.get("index")]
+            return {"success": True, "closedCount": 1}
+        return FakeSession._look(self, tool, **args)
+
+
+def test_read_closes_a_pausing_window_it_left_open():
+    """A read that leaves a game-pausing window open has it closed and named; a debug window stays."""
+    v = fake_validation()
+    staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))
+    s = WindowSession()
+    out = M.read_chain(v, s, staged)
+    assert [w["type"] for w in s.windows] == ["LudeonTK.Dialog_DevPalette"], s.windows
+    assert len(out["windows_closed"]) == 1 and "Dialog_NodeTree" in out["windows_closed"][0], out["windows_closed"]
+    blind = FakeSession()
+    blind._look = lambda tool, **a: {"success": False} if tool == "jawa/window_list_close" else FakeSession._look(blind, tool, **a)
+    assert M.read_chain(v, blind, staged)["windows_closed"][0].startswith("COULD NOT LOOK"), "an unread list is said"
+
+
 def test_stage_records_bay_writes_and_stops_at_the_mark():
     v = fake_validation()
     s = FakeSession()

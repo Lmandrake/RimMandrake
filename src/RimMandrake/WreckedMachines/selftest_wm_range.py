@@ -162,6 +162,42 @@ def test_every_staged_write_lies_in_its_sub_bay():
     assert not blind, "these runs built nothing on the fake game, so their writes were not read: %s" % sorted(blind)
 
 
+class LetterContext(object):
+    """A chain's context whose clock stops (the research-finished letter pauses the game) with the project finished or
+    not."""
+
+    def __init__(self, finished):
+        self.finished, self.calls, self.notes = finished, [], []
+
+    def wait_ticks(self, n):
+        raise RS.V.ExpectationFailed("UNMEASURED: the range clock stopped after 5659 of %d tick(s): fault" % n)
+
+    def bridge_call(self, tool, **kw):
+        self.calls.append((tool, kw))
+        if tool == "jawa/research_availability":
+            return {"success": True, "result": {"isFinished": self.finished}}
+        return {"success": True, "closedCount": 1}
+
+    def _record(self, what, result):
+        self.notes.append(what)
+
+
+def test_research_letter_is_closed_only_when_the_project_finished():
+    """The researcher finishing the first project opens a letter that pauses the game; the clock stood still and the run,
+    and every later run, was cancelled (rehearsal 2026-12-12). A stop with the project finished closes the letter; a stop
+    with it unfinished stays UNMEASURED."""
+    done = LetterContext(True)
+    RS.V._wait_past_research_letter(done, 15000, "RM_P")
+    assert ("jawa/window_list_close", {"action": "close", "typeName": "Dialog_NodeTree", "closeAll": True}) in done.calls
+    open_ = LetterContext(False)
+    try:
+        RS.V._wait_past_research_letter(open_, 15000, "RM_P")
+        raise AssertionError("a stop with the project unfinished passed")
+    except RS.V.ExpectationFailed as exc:
+        assert "clock stopped" in str(exc)
+    assert not [c for c in open_.calls if c[0] == "jawa/window_list_close"], "a window closed with nothing finished"
+
+
 def test_read_never_calls_stage_and_sends_no_staged_bay_write():
     session = FakeRange()
     staged = RS.stage(session, _bay("smelter_comes_home"))

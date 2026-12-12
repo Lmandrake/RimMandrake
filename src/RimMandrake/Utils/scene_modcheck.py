@@ -270,7 +270,25 @@ def read_chain(validation, session, staged, live=False, confine_to=None):
     bridge = RangeBridge(session, "live" if live else "replay", staged["record"], confine=bool(confine_to))
     marked, components = run_chain(validation, staged["chain"], bridge, staged["anchor"])
     return dict(marked=marked, components=components, maps_made=bridge.maps_made, reloads=bridge.reloads,
-                live_calls=len(bridge.calls))
+                live_calls=len(bridge.calls), windows_closed=close_pausing_windows(session))
+
+
+def close_pausing_windows(session):
+    """Close each game window that a run left open and that pauses the game (forcePause, not a debug window) -> [its
+    type and title], [] when none, or ["COULD NOT LOOK: ..."] when the window list is unread. A run that ended with one
+    open stalled every later run of the range: the research-finished Dialog_NodeTree of sc_study_opens_first_project
+    left each later read of the scene "force-paused" (rehearsal 2026-12-12). The run's own reading stands; the window is
+    named beside it."""
+    listing = session._look("jawa/window_list_close", action="list") or {}
+    if listing.get("success") is not True:
+        return ["COULD NOT LOOK: the window list is unread: %s" % str(listing)[:120]]  # cut-ok: a message that a person reads
+    closed = []
+    for w in sorted(listing.get("windows") or [], key=lambda w: -int(w.get("index") or 0)):
+        if w.get("forcePause") and not w.get("isDebug"):
+            back = session._look("jawa/window_list_close", action="close", index=w.get("index")) or {}
+            closed.append("%s %r%s" % (w.get("type"), w.get("optionalTitle") or (w.get("text") or "")[:80],
+                                       "" if back.get("success") else " (NOT closed: %s)" % str(back)[:80]))  # cut-ok: a message that a person reads
+    return closed
 
 
 def run_reading(components):

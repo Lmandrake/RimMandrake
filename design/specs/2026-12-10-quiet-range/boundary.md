@@ -252,6 +252,9 @@ is live, because another bay's staging or the settings file changed them since. 
   with `confine_to`, the run's allowed area (`RUN_AREA`) is painted to its sub-bay before its stage and before its
   read, and each player pawn that the chain spawns live is bound to it; a binding that does not read back ends the run
   UNMEASURED. On a shared range a free colonist otherwise takes another run's work.
+- **test_read_closes_a_pausing_window_it_left_open**: after each read, every window that pauses the game and is not a
+  debug window is closed and named in the read's `windows_closed`; an unread window list is named COULD NOT LOOK. A
+  research-finished letter left open by one run stalled every later run of the range.
 
 **test_long_stage_renews_pins** in `selftest_scene_range.py`: a stage that outlasts the pin lease renews the range pins
 as a read does, and a stage whose pins expired refuses. A range of many bays (WreckedMachines, 2026-12-11) stages for
@@ -291,6 +294,11 @@ the next run.
   **test_a_build_that_destroys_a_placed_thing_fails_the_staging**; **test_each_start_clears_the_study_records** (a
   start resets the study records through `jawa/study_record action=reset_all`, as it resets research: a finished
   project force-completes the study of what it requires).
+- **test_every_staged_write_lies_in_its_sub_bay**: on a fake game with the twenty machine lines, every placing write of
+  a staged run (build, spawn, floor, colonist) lies in the run's own sub-bay; the test names the runs it must see build.
+- **test_research_letter_is_closed_only_when_the_project_finished**: a study run's wait closes the research-finished
+  letter (the player's OK) only when the clock stopped with the project finished; any other stop stays UNMEASURED.
+- Each bar's evidence names the pausing windows that its runs left open (`windows_closed_after`).
 
 ## Direct Sun adapter
 

@@ -171,7 +171,7 @@ class _lines_off(object):
 
 def read(session, staged):
     name = staged["name"]
-    results = {}
+    results, closed = {}, {}
     home = M.home_map(session)
     keep = {m.get("mapId") for m in M.loaded_maps(session)}
     for run in SCENES[name]:
@@ -186,6 +186,8 @@ def read(session, staged):
             out = M.read_chain(V, session, row, live=run in LIVE_START,
                                confine_to=None if run in LIVE_START else row.get("rect"))
         results[run] = out["components"]
+        if out.get("windows_closed"):
+            closed[run] = out["windows_closed"]
         # A foreign-start run loads its own save at its start; the scene's restore puts the range back after the scene.
         if run not in FOREIGN_START and (out["maps_made"] or run in OFF_RANGE):
             M.go_home(session, home, keep)
@@ -197,4 +199,7 @@ def read(session, staged):
         elsewhere = [r for r in deciders[bar] if r in OTHER_LIST and r in SCENES[name]]
         if elsewhere and isinstance(reading["evidence"], dict):
             reading["evidence"]["read_on_another_list"] = {r: OTHER_LIST[r] for r in elsewhere}
+        left = {r: closed[r] for r in deciders[bar] if r in closed}
+        if left and isinstance(reading["evidence"], dict):
+            reading["evidence"]["windows_closed_after"] = left       # a pausing window the run left open, closed
     return out

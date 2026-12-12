@@ -1318,6 +1318,24 @@ def _choose_project(t, project):
         raise ExpectationFailed("UNMEASURED: the project %s could not be chosen for research: %s" % (project, str(r)[:160]))
 
 
+def _wait_past_research_letter(t, ticks, project):
+    """wait_ticks, through the letter the game opens when a researcher finishes `project` at the bench: a
+    Dialog_NodeTree that pauses the game until the player presses OK (ResearchManager.FinishProject with its completion
+    dialog). The clock stood still at the finish of the smelter's first project and the run was cancelled (rehearsal
+    2026-12-12). When the clock stops with the project finished, the letter is closed (the player's OK) and the wait
+    goes on; a stop with the project unfinished stays the run's UNMEASURED."""
+    try:
+        return t.wait_ticks(ticks)
+    except ExpectationFailed as exc:
+        if "clock stopped" not in str(exc) or not _researched(t, project):
+            raise
+        r = t.bridge_call("jawa/window_list_close", action="close", typeName="Dialog_NodeTree", closeAll=True) or {}
+        if not r.get("success"):
+            raise ExpectationFailed("UNMEASURED: %s finished and its letter could not be closed: %s" % (project, str(r)[:160]))
+        t._record("closed the research-finished letter of %s (the player's OK)" % project, r)
+        return None
+
+
 def _study_stage(t, sid):
     """The start of the two first-study scenes: a wrecked smelter at home, a wrecked autoloom whose study is never turned on (the
     control), a second wrecked smelter, a bench, a researcher and a colonist who cannot research; nothing studied or finished."""
@@ -1378,7 +1396,7 @@ def _study_flow(t, st, second_needs_no_study=True):
             _choose_project(t, st["p"])
             jobs = []
             for _ in range(STUDY_DAYS * 4):
-                t.wait_ticks(15000)
+                _wait_past_research_letter(t, 15000, st["p"])
                 jobs.append(_job(t, st["r"])[:60])
                 if _researched(t, st["p"]):
                     break
