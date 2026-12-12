@@ -178,9 +178,12 @@ def tree_healing(a):
             all(x < y for x, y in zip(pulses, pulses[1:])), 'UNMEASURED missing time-spaced pulse observations')
     require(a['healing_count'] == a['count_refresh'] == (1 if active else 0) and a['readable'] == active and
             a['grant_origin'] == ('completed_rub' if active else 'none'), 'missing/injected/stacked healing condition')
-    require(a['reload_actor'] == a['actor'] and a['age_before'] == a['age_after'] >= 0 and
-            a['remaining_before'] == a['remaining_after'] > 0, 'lost healing identity/age/remaining duration')
-    require(a['strength_before'] == a['strength_refresh'] > 0 and a['refresh_remaining'] >= a['remaining_after'], 'refresh stacked or lost duration')
+    require(a['reload_actor'] == a['actor'], 'lost healing actor identity')
+    if active:
+        require(a['age_before'] == a['age_after'] >= 0 and
+                a['remaining_before'] == a['remaining_after'] > 0, 'lost healing age/remaining duration')
+        require(a['strength_before'] == a['strength_refresh'] > 0 and
+                a['refresh_remaining'] >= a['remaining_after'], 'refresh stacked or lost duration')
     require(a['expired_count'] == a['post_expiry_change'] == 0, 'expired healing persisted/pulsed')
     require(a['permanent_before'] and a['permanent_after'] == a['permanent_before'], 'permanent condition repaired')
 

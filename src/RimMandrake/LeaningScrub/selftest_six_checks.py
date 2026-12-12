@@ -7,6 +7,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -77,9 +78,10 @@ def fixture(kind, tick=100, suffix='1', share=.5, severity=.03):
                 healing_count=1 if active else 0,readable=active,dead=False,medicine=[],
                 loaded_manifest=copy.deepcopy(manifest),manifest=copy.deepcopy(manifest),conditions=[] if n=='healthy' else conditions,
                 pulse_ticks=[tick+250,tick+500,tick+750],
-                reload_actor='actor'+suffix,age_before=500,age_after=500,remaining_before=1000,remaining_after=1000,
-                strength_before=1,strength_refresh=1,count_refresh=1 if active else 0,
-                refresh_remaining=1500,expired_count=0,post_expiry_change=0,
+                reload_actor='actor'+suffix,age_before=500 if active else 0,age_after=500 if active else 0,
+                remaining_before=1000 if active else 0,remaining_after=1000 if active else 0,
+                strength_before=int(active),strength_refresh=int(active),count_refresh=int(active),
+                refresh_remaining=1500 if active else 0,expired_count=0,post_expiry_change=0,
                 permanent_before=['missing_part'],permanent_after=['missing_part']))
         return result
     if kind=='tree_traces':
@@ -136,6 +138,13 @@ class Instruments(unittest.TestCase):
         arms=fixture('tree_healing');arms[0]['conditions'][0]['removed']=False
         self.assertTrue(C.offences('tree_healing',arms))
         print('sweetline_scratching_healing worst=0 missed retained parasites; limit=0; cases=1')
+
+    def test_healing_absent_in_negative_controls(self):
+        arms = fixture('tree_healing')
+        self.assertEqual(C.offences('tree_healing', arms), [])
+        no_rub = next(arm for arm in arms if arm['name'] == 'no_rub')
+        no_rub['healing_count'] = 1
+        self.assertTrue(C.offences('tree_healing', arms))
 
     def test_tanglefuzz(self):
         arms=fixture('tanglefuzz');arms[0]['rows'][2]['at_anchor']=False
@@ -228,10 +237,23 @@ class Instruments(unittest.TestCase):
 
     def test_entries_and_cli(self):
         import validation_six as V
-        self.assertEqual({n for n,_ in V.suite.chains},{'scene_'+k for k in C.ARMS})
+
+        table = C.ROOT / 'design/concepts/LeaningScrub/version/test_table.json'
+        entries = json.loads(table.read_text())['tests']
+        reader = str(Path(V.__file__).relative_to(C.ROOT))
+        checker = str(Path(C.__file__).relative_to(C.ROOT))
+        self.assertEqual({n for n, _ in V.suite.chains}, {'scene_' + k for k in C.ARMS})
         for kind in C.ARMS:
-            p=subprocess.run([sys.executable,V.__file__,'scene_'+kind],capture_output=True,text=True,env={})
-            self.assertEqual(p.returncode,1,p.stderr);self.assertEqual(json.loads(p.stdout)['outcome'],'UNMEASURED')
+            with self.subTest(kind=kind):
+                entry = entries['sc_' + kind]
+                command = shlex.split(entry['command'])
+                self.assertEqual(command, ['python3', reader, 'scene_' + kind])
+                self.assertEqual(entry['file'], reader)
+                self.assertIn(checker, entry['reads'])
+                p = subprocess.run([sys.executable, *command[1:]], cwd=C.ROOT,
+                                   capture_output=True, text=True, env={})
+                self.assertEqual(p.returncode, 1, p.stderr)
+                self.assertEqual(json.loads(p.stdout)['outcome'], 'UNMEASURED')
         print('entry commands worst=0 false passes; limit=0; cases=6')
 
     def test_packets_and_seals(self):
