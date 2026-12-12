@@ -1,0 +1,2 @@
+{"test": "T_LINT", "command": "python3 src/RimMandrake/ExplosiveKnockback/lint_explosiveknockback_defs.py", "rc": 0, "result": "PASS"}
+{"test": "T_KERNEL", "command": "python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_kernel.py", "rc": 0, "result": "PASS"}

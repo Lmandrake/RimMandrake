@@ -1,0 +1,1 @@
+[{"id": "F8", "class": "Polish", "what": "T_LINT's ek-ext field set is a hard-coded copy, not read from the RM_KnockbackExtension class, so a C# field rename slips through offline (the later card's proof build references the field by name and would fail)."}]
