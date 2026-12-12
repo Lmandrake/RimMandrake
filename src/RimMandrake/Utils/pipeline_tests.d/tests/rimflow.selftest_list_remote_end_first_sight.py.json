@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_list_remote_end_first_sight.py",
+  "inputs": [
+    "design/specs/2026-11-23-list-dispatch/boundary.md"
+  ],
+  "seconds": 1
+}

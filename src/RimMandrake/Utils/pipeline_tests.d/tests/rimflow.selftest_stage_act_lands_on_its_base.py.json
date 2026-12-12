@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stage_act_lands_on_its_base.py",
+  "inputs": [
+    "design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md",
+    "src/RimMandrake/Utils/land.sh",
+    "src/RimMandrake/Utils/seat_sync.py"
+  ],
+  "seconds": 14
+}

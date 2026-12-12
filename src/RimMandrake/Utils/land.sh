@@ -15,6 +15,9 @@
 # second door would drift from publish.py's (RIMMANDRAKE_GATE_HELPER_LAND_SH_RED_LINT_SLIPPED_PAST). An unreadable
 # list is COULD NOT LOOK, exit 5, and nothing lands. Page: design/specs/2026-11-28-land-sh-helper-door/boundary.md.
 # Env: LAND_REPO (default: the clone the cwd is in), LAND_REMOTE (origin), LAND_BRANCH (main), LAND_SYNC (1).
+# LAND_EXPECT (optional): lines "<blob> <path>", the content the caller made its change from (`absent`: no such path).
+# Each build checks origin's tip: a path whose blob there is another one is REFUSED (exit 2) and nothing lands, so
+# a change made on a stale clone never overwrites a newer origin. Page: design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md.
 set -eu
 die() { echo "REFUSED: $*" >&2; exit 2; }
 cnl() { echo "COULD NOT LOOK: $*" >&2; exit 5; }
@@ -47,7 +50,7 @@ covered() {
 }
 
 TMPB="${TMPDIR:-/tmp}/land.$$"; IDX="$TMPB.idx"
-trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$IDX"' EXIT
+trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$TMPB.expect" "$IDX"' EXIT
 
 # a helper run lands no path that ./publish checks at its door: refuse it and name ./publish
 door() {
@@ -65,6 +68,20 @@ $(head -n 5 "$TMPB.hits" | paste -sd ' ' -)$([ "$(wc -l < "$TMPB.hits")" -gt 5 ]
   esac
 }
 
+# LAND_EXPECT: each "<blob> <path>" line names the content the caller made its change from; origin's tip UP must still
+# hold it (`absent`: no such path there), checked on every build, so a push that lost a race is checked again
+expect_base() {
+  [ -n "${LAND_EXPECT:-}" ] || return 0
+  printf '%s\n' "$LAND_EXPECT" > "$TMPB.expect"
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    want=${line%% *}; p=${line#* }
+    [ "$p" != "$line" ] && [ -n "$p" ] || die "LAND_EXPECT line '$line' is not '<blob> <path>': nothing landed"
+    have=$(git rev-parse -q --verify "$UP:$p" 2>/dev/null) || have=absent
+    [ "$have" = "$want" ] || die "$REM/$BR changed '$p' since the base this landing was made from ($REM holds $have, the base was $want): nothing landed"
+  done < "$TMPB.expect"
+}
+
 # fetch origin and build N on top of it (re-run when the push loses a race)
 build() {
   # a peer's fetch in the same clone can win the ref update ("incorrect old value provided"): that fetch is tried
@@ -74,6 +91,7 @@ build() {
   # --verify -q: a failed bare rev-parse echoes its argument to stdout, which then sat in UP above the real sha
   UP=$(git rev-parse --verify -q "$REM/$BR^{commit}" || git rev-parse --verify -q "FETCH_HEAD^{commit}") \
     || die "cannot read $REM/$BR after the fetch"
+  expect_base
 
   if [ "$MODE" = sha ]; then
     [ "$(git rev-list --parents -n1 "$C" | wc -w)" -eq 2 ] || die "$C is a root or merge commit"

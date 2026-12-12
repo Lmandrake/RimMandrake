@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stage_act_lands_on_its_base.py"
+}

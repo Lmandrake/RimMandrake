@@ -3550,6 +3550,12 @@ def _runs(ids, now, lag, hosts=None, unread_old=None, cache=None):
             if item not in ids and not lane:
                 continue
             live = DH.live_status(rec) in ("launching", "running")
+            if rec.get("host") and not live:
+                # live_status wrote the host's end (host_end) into a new record on disk: class that one, not the
+                # running record read before it (a success read UNCLASSED and its attempt was voided for good: trial C,
+                # boundary a-remote-run-is-classed-by-its-hosts-end-at-first-sight)
+                now_rec = DH.read_record(rec["unit"])
+                rec = now_rec if DH.is_record(now_rec, rec["unit"]) else rec
             if rec.get("host"):
                 if live and lane:
                     hosts[rec["host"]] = hosts.get(rec["host"], 0) + 1

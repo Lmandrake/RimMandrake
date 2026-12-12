@@ -615,5 +615,15 @@ the owner hold. `selftest_art_passes_game_pause.py` checks these cases.
   `OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL` (`RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX`).
   Test: `t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop` and
   `src/RimMandrake/rimflow/selftest_list_dispatch_alarm_stop_clear.py`.
+- **a-remote-run-is-classed-by-its-hosts-end-at-first-sight.** A lane run on another host (`host` in its record) is
+  classed in `_runs` by the end its host reported, on the tick that first sees that end. `detached_helper.live_status`
+  writes the host's end (`host_end`) into a new record. `_runs` reads that record again and classes it, not the
+  running record that it read before. A host success is an ended run that counts. A kill is still a system end
+  (KILLED) that voids the attempt. Found by trial C on 2026-12-11
+  (`design/specs/2026-11-29-one-week-of-mods/trial_c_result.md`): the earlier record read UNCLASSED, which voided a
+  success for good. The lost result is the 23-run fault of 2026-11-22..29, still possible after its repair in
+  `failure_class`. In
+  real use since 2026-11-29 no success was voided, 0 of 72 remote lane runs, because the Maturation tick's gather
+  usually writes the host's end first. Test: `src/RimMandrake/rimflow/selftest_list_remote_end_first_sight.py`.
 
 Later lists beside this page: `polish.md`.

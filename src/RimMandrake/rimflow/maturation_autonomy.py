@@ -713,13 +713,17 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=
         if land:
             return land(subject, rels)
         p = subprocess.run([DS.LAND, "-m", subject] + rels, cwd=root, capture_output=True, text=True, timeout=21600,  # budget: class=publish
-                           env=dict(os.environ, LAND_REPO=root))
+                           env=dict(os.environ, LAND_REPO=root, LAND_EXPECT=land_base(root, rels, was)))
         if p.returncode:
+            if LAND_BASE_MOVED in p.stderr:
+                raise _OriginMoved("%s of %s is no move: origin/main changed a file it writes since this clone read "
+                                   "it (%s); the files are put back, and the next tick plans from origin's record"
+                                   % (what, mod, p.stderr.strip()[-300:]))
             raise RuntimeError("land.sh exited %d: %s" % (p.returncode, p.stderr.strip()))
         return (p.stdout.strip().splitlines() or ["PUBLISHED ?"])[-1]
     except MovedMeanwhile:
         raise
-    except Exception:
+    except Exception as e:
         now_files = snap()
         for p in now_files.keys() - was.keys():
             os.remove(p)
@@ -732,7 +736,42 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=
             if os.path.isdir(p):
                 for top, _, _ in os.walk(p, topdown=False):
                     os.rmdir(top)
+        if isinstance(e, _OriginMoved):
+            raise MovedMeanwhile(str(e)) from e
         raise
+
+
+# land.sh's words when a LAND_EXPECT base no longer holds on origin (land.sh expect_base)
+LAND_BASE_MOVED = "since the base this landing was made from"
+
+
+class _OriginMoved(RuntimeError):
+    """land.sh refused the act's landing: origin changed a file the move writes. Put back like any failed landing,
+    then raised as MovedMeanwhile (design/specs/2026-12-11-stage-act-lands-on-its-base/boundary.md)."""
+
+
+def land_base(root, rels, was):
+    """-> LAND_EXPECT for an act's landing: one "<blob> <path>" line for each landed path that is not a mod ledger file
+    (its shards are union-merged and its views are printed from them), naming the bytes the move read before it wrote
+    (`absent` for a file the move made). land.sh refuses when origin's tip holds other bytes there, so an act made on a
+    clone that did not see origin's newer record never overwrites it (trial C,
+    design/specs/2026-11-29-one-week-of-mods/trial_c_result.md)."""
+    lines = []
+    for r in rels:
+        if "/ledger/" in r:
+            continue
+        b = was.get(os.path.join(root, *r.split("/")))
+        if b is None:
+            lines.append("absent %s" % r)
+            continue
+        # --path: the blob `git add` would make of these bytes (the path's clean filters, autocrlf), as origin holds it
+        import time_budget as TB
+        h = subprocess.run(["git", "-C", root, "hash-object", "--stdin", "--path", r], input=b, capture_output=True,
+                           timeout=TB.CALL_S)
+        if h.returncode:
+            raise RuntimeError("git hash-object could not read the base of %s: %s" % (r, h.stderr.decode(errors="replace")))
+        lines.append("%s %s" % (h.stdout.decode().strip(), r))
+    return "\n".join(lines)
 
 
 def gameonly_and_land(root, mod, ids, now=None, land=None, advance=None, stage=None):
