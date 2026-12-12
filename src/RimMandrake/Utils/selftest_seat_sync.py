@@ -377,6 +377,46 @@ def landed_twin_batches_history(td):
           "batched history proves a twin even after upstream edits its file")
 
 
+def shard_merge_avoids_repeated_splits_and_chunk_copies(td):
+    from unittest.mock import patch
+    splits, copies = [], []
+
+    class Counted(bytes):
+        def splitlines(self, *a, **kw):
+            splits.append(len(self))
+            return super().splitlines(*a, **kw)
+
+    class Chunk(bytes):
+        def __radd__(self, left):
+            copies.append(len(left) + len(self))
+            return bytes(left) + bytes(self)
+
+    target = Counted(b"seed\npeer\n")
+    result = S.union_merge(b"seed\nours\n", b"seed\n", target)
+    check(result == b"seed\npeer\nours\n" and len(splits) == 1,
+          f"union_merge splits upstream once, preserving order: splits={len(splits)}")
+    splits.clear()
+    full = Path(td, "large.jsonl")
+    before = b"x\n" * (2 * 1024 * 1024)
+    merged = Counted(before + b"peer\n")
+    full.write_bytes(before)
+    inode, read = full.stat().st_ino, S.os.read
+    g = type("G", (), {"repo": td})()
+    it = {"path": "large.jsonl", "union": True, "base": "B", "blob": "T"}
+    park = Path(td, "shard-park")
+    park.mkdir()
+    with patch.object(S, "_blob", lambda _g, sha: b""), \
+            patch.object(S, "union_merge", lambda *a: merged), \
+            patch.object(S.os, "read", lambda *a: Chunk(read(*a))):
+        S._carry(g, it, park)
+        carry_splits = len(splits)
+        with full.open("ab") as f:
+            f.write(b"late\n")
+        undone = S._uncarry(g, it, park)
+    check(carry_splits == 0 and not copies,
+          f"whole shard carry skips a tail scan and joins read chunks: splits={carry_splits}, concatenated bytes={sum(copies)}")
+    check(undone and full.read_bytes() == before + b"late\n" and full.stat().st_ino == inode,
+          "large-shard carry and undo preserve the inode and late append")
 
 
 def main() -> int:
@@ -672,6 +712,7 @@ def main() -> int:
         dirty_merge_batches_objects_and_hashes(td)
         untrack_reads_only_ancestor_ignores(td)
         landed_twin_batches_history(td)
+        shard_merge_avoids_repeated_splits_and_chunk_copies(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

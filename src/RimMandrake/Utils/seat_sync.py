@@ -690,14 +690,23 @@ def union_merge(ours: bytes, base: bytes, theirs: bytes) -> bytes | None:
     BENCHSHARD_DIAGNOSE_SAME_EVENTS_NEW_ORDER: appending union_delta after `ours` kept every event but, once landing had
     put a peer's line BEFORE one of ours upstream, left the shard holding HEAD's lines in another order: dirty for good,
     blocking restarts and hiding real appends. With this the diff against the target is a pure append."""
-    delta = union_delta(ours, base, theirs)
-    if delta is None:
+    if theirs and not theirs.endswith(b"\n"):
         return None
-    left = collections.Counter(theirs.splitlines(True))
+    theirs_lines = theirs.splitlines(True)
+    tail = ours[ours.rfind(b"\n") + 1:]
+    if tail:
+        whole = next((ln for ln in theirs_lines if ln.startswith(tail)), None)
+        if whole is None:
+            return None
+        ours += whole[len(tail):]
+    ours_lines = ours.splitlines(True)
+    co, ct = collections.Counter(ours_lines), collections.Counter(theirs_lines)
+    if any(co[ln] < n or ct[ln] < n for ln, n in collections.Counter(base.splitlines(True)).items()):
+        return None
     extra = []
-    for ln in (ours + delta).splitlines(True):
-        if left[ln]:
-            left[ln] -= 1
+    for ln in ours_lines:
+        if ct[ln]:
+            ct[ln] -= 1
         else:
             extra.append(ln)
     return theirs + b"".join(extra)
@@ -872,6 +881,11 @@ def _overwrite_locked(full: str, fd: int, ours: bytes, merged: bytes, park: Path
     dst.unlink()
 
 
+def _read_fd(fd: int) -> bytes:
+    chunks = []
+    while chunk := os.read(fd, 1 << 20):
+        chunks.append(chunk)
+    return b"".join(chunks)
 
 
 def _carry(g: Git, it: dict, park: Path) -> None:
@@ -888,17 +902,18 @@ def _carry(g: Git, it: dict, park: Path) -> None:
         fd = os.open(full, os.O_RDWR | os.O_APPEND)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
-            ours = b""
-            while chunk := os.read(fd, 1 << 20):
-                ours += chunk
+            ours = _read_fd(fd)
             merged = union_merge(ours, base, theirs)
             if merged is not None:
                 # what _uncarry puts back if the move then fails: ours, with a torn tail the carry completed kept whole
                 # (cutting the completion out would glue the next append onto half a line)
                 cut = ours.rfind(b"\n") + 1
                 tail = ours[cut:]
-                whole = next((ln for ln in merged.splitlines(True) if tail and ln.startswith(tail)), tail)
-                it["carried"] = (ours[:cut] + whole, merged)
+                before = ours
+                if tail:
+                    whole = next((ln for ln in merged.splitlines(True) if ln.startswith(tail)), tail)
+                    before = ours[:cut] + whole
+                it["carried"] = (before, merged)
                 if merged.startswith(ours):             # the common case: a plain append
                     _write_all(fd, merged[len(ours):])
                 else:
@@ -946,9 +961,7 @@ def _uncarry(g: Git, it: dict, park: Path) -> bool:
         fd = os.open(full, os.O_RDWR)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
-            now = b""
-            while chunk := os.read(fd, 1 << 20):
-                now += chunk
+            now = _read_fd(fd)
             if not now.startswith(written):
                 return False
             _overwrite_locked(full, fd, now, before + now[len(written):], park)
