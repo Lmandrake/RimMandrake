@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
@@ -804,6 +805,15 @@ def t_deployed_fix_checks_runner_overlay_pointer():
         DM.sweep_file().unlink(missing_ok=True)
 
 
+def t_the_service_command_starts_cold():
+    """The unit runs `python3 deadman_check.py` with no PYTHONPATH: main() imports ops_ledger, which lives in
+    ops_core/, so the file puts ops_core/ on the path itself (2026-12-12: the sweep died at the import for 45 min
+    and failed rm-deadman.service)."""
+    r = subprocess.run([sys.executable, str(Path(DM.__file__).resolve()), "--help"], capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"}, timeout=60)
+    check(r.returncode == 0, "a cold start of the service command reaches its parser: %s" % r.stderr.strip()[-200:])
+
+
 def main():
     j = DM.judge({"ops_watch": NOW - 600, "dispatcher": NOW - 60}, NOW)
     check(j == {"ops_watch": None, "dispatcher": None}, "fresh stamps: both alive")
@@ -885,6 +895,7 @@ def main():
         exit_names_its_cause()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "exit_names_its_cause raised %s: %s" % (type(e).__name__, e))
+    t_the_service_command_starts_cold()
     # the pass reads the shard it files into, from a clone no other reader lists
     import ops_ledger as pc
     seen, keep_rl, keep_cl, keep_here = [], pc.read_ledger, pc.CLONES, DM.HERE

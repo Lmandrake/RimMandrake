@@ -55,6 +55,7 @@ from settings_source import settings_path  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
+sys.path.insert(0, str(HERE / "ops_core"))   # main() imports ops_ledger from here; the unit sets no PYTHONPATH
 
 LIMITS = {"ops_watch": 50 * 60, "dispatcher": 15 * 60}
 BASELINE = HERE.parent / "rimflow" / "live_baseline.txt"
