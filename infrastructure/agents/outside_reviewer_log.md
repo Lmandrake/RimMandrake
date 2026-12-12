@@ -11333,3 +11333,13 @@ Outcome: CLEAN
 - what: Read all three files whole beside `src/RimMandrake/Utils/range_live.py` (`preparation_paths`, `input_hash`, `LibraryDriver.build`) and `src/RimMandrake/Utils/selftest_range_source_preparation.py`. Verified all 5 cited repo paths in `boundary.md` and every path in the `boundary_pages.d` and `pipeline_tests.d` JSON registrations exist. Confirmed all four promises (`fresh_source_before_build`, `reuse_never_reloads_source`, `preparation_inputs_stale_range`, `preparation_stays_in_repository`) match `range_live.py` and are exercised by `selftest_range_source_preparation.py`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_range_source_preparation.py` passed (`worst=0 faults; limit=0; cases=6`), `boundary_check.py` covered 4 of 4 promises, `code_review_status.py check src/RimMandrake/Utils/range_live.py` read `CLEAN`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `9ecdf528d56` (`RESULT: 1 left of 2558 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sat Dec 12 11:13:07 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `e13b2ce89 -> 7bd3bad84`). Ran `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2558 matched`: `src/RimMandrake/Utils/selftest_owner_one_view.py` and self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json` from `0987b015bf3`, left unmarked per reviewer-not-maker), Kind 4 `rulings.csv` (336 BARE rows / 335 unique, 0 missing across 39 digest files / 341 bullets on main), and Kind 5 def audit (136 unique mods with `About/About.xml` across `src/`, 0 missing across 137 audit files on main). Landing PREFLIGHT, then reviewing the unread Kind 3 pipeline file and re-checking Kinds 1 through 5 in order.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
