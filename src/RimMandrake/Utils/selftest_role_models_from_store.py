@@ -133,8 +133,14 @@ def t_listing_after_migration_equals_before():
     C.init(p, seed_settings=False)
     root = os.path.join(TMP, "migrate_root")
     os.makedirs(os.path.join(root, "src", "RimMandrake", "rimflow"), exist_ok=True)
-    shutil.copy(os.path.join(RIMFLOW, "dispatcher_schedule.json"),
-                os.path.join(root, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json"))
+    # the frozen settings fixture with no role_models block: the shape of the shipped file, whose roles the migration
+    # seeds from control_settings.ROLE_SEEDS
+    import settings_source as SS
+    sched = json.loads((SS.PIPELINE_FIXTURE / "rimflow" / "dispatcher_schedule.json").read_text(encoding="utf-8"))
+    sched.pop("role_models", None)
+    with open(os.path.join(root, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json"), "w",
+              encoding="utf-8") as f:
+        json.dump(sched, f)
     act1, _ = CS.migrate("seat-window-models", root=root, p=p)
     act2, _ = CS.migrate("role-models", root=root, p=p)
     after = {r["role"]: (r["model"], r["effort"]) for r in RM.listing(p=p)}
@@ -348,8 +354,10 @@ def t_no_second_copy_stays():
         root = _tiny_repo("copies_" + label.replace(" ", "_").replace("'", ""), dict(clean, **{rel: text}))
         got = RM.copies(root)
         check(len(got) == 1 and rel in got[0], "no-second-copy-stays: %s planted is red" % label, got)
-    rc, lines = RM.check(REPO, agents_too=False)
-    check(rc == 0, "no-second-copy-stays: this tree holds no second copy of a role's model", lines)
+    # this tree's code only: its settings JSON is the fleet's live settings, which a test may not open (the JSON cases
+    # above run on planted trees; `role_models.py check` reads this tree's JSON outside the tests)
+    rc, lines = RM.check(REPO, agents_too=False, json_too=False)
+    check(rc == 0, "no-second-copy-stays: this tree's code holds no second copy of a role's model", lines)
 
 
 def t_agent_files_follow_the_store():

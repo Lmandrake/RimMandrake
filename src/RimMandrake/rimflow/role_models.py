@@ -556,17 +556,18 @@ def _json_has(doc, key):
 
 def _tracked_py(root):
     r = subprocess.run(["git", "-C", root, "ls-files", "-z", "--", "src/RimMandrake"], capture_output=True, text=True,
-                       timeout=120)
+                       timeout=120)  # budget: danger=a hung git read holds the standing check with no end; evidence=git ls-files of this tree; longest=0.1s (one measured run, 2026-12-11)
     if r.returncode != 0:
         raise OSError("git ls-files: %s" % r.stderr.strip())
     return [f for f in r.stdout.split("\0") if f.endswith(".py") and "/fixtures/" not in f
             and not os.path.basename(f).startswith(("selftest_", "test_"))]
 
 
-def copies(root=None):
+def copies(root=None, json_too=True):
     """-> [one line per second copy]: a module-level NAME holding MODEL bound to a model literal in any tracked
-    non-test Python file (but SEED_FILES), a role launcher's `--model` default that is a literal, or a JSON key of
-    GONE_JSON. Raises OSError when it cannot look."""
+    non-test Python file (but SEED_FILES), a role launcher's `--model` default that is a literal, or (json_too) a JSON
+    key of GONE_JSON. A test passes json_too=False for this tree: its settings files are the fleet's live settings,
+    which a test may not open (live_settings_guard.py). Raises OSError when it cannot look."""
     root = root or REPO
     out = []
     for rel in _tracked_py(root):
@@ -601,7 +602,7 @@ def copies(root=None):
                                 and isinstance(kw.value.value, str) and _MODEL_LIT.match(kw.value.value)):
                             out.append("%s:%d: --model default %r is a second copy of a role's model; default None "
                                        "and read role_models.model(<role>)" % (rel, node.lineno, kw.value.value))
-    for rel, key in GONE_JSON:
+    for rel, key in (GONE_JSON if json_too else ()):
         try:
             with open(os.path.join(root, rel), encoding="utf-8") as f:
                 doc = json.load(f)
@@ -613,11 +614,11 @@ def copies(root=None):
     return out
 
 
-def check(root=None, p=None, agents_too=True):
+def check(root=None, p=None, agents_too=True, json_too=True):
     """-> (exit code, lines): 0 no second copy and every agent file matches the store, 1 a copy or a difference,
     2 could not look."""
     try:
-        bad = copies(root)
+        bad = copies(root, json_too=json_too)
         if agents_too:
             bad += ["%s differs from the store (%s): role_models.py agents --write" % (os.path.relpath(path, root or
                                                                                                           REPO), why)
