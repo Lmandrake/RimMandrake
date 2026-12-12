@@ -11740,3 +11740,12 @@ Outcome: CLEAN
 - what: Read all seven files whole at `89aae92d4c` beside `src/RimMandrake/Utils/selftest_scene_empty_range.py` and `judge_certificate._asks_on_empty_game`. Verified all referenced paths exist and match `shared_lists.row_name`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_scene_empty_range.py` passed (7 methods, 0 faults, 1.92s), `boundary_check.py` covered 4 of 4 promises, `tests_name_their_part.py` refused 0 rows, `code_review_status.py check` read CLEAN on both `scene_empty_game.py` (2/2 + 4/4) and `scene_empty_range.py` (4/4), and `style_door.py` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all seven files clean at `89aae92d4c` (`RESULT: 7 left of 2618 matched`).
 - landed: main (7 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE runner-lag-test-fixture (6 files)   Sat Dec 12 14:25:44 PST 2026
+- files: src/RimMandrake/Utils/selftest_runner_code_lag.py, design/specs/2026-12-12-runner-lag-test-fixture/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-runner-lag-test-fixture.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/Utils.selftest_runner_code_lag.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_runner_code_lag.py.json, src/RimMandrake/rimflow/fixtures/settings/Utils/ops_watch_rules.json
+- result: CLEAN
+- what: Read all six files whole at `2142f0fb95`. Verified all cited paths exist and match `shared_lists.row_name`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`: `selftest_runner_code_lag.py` passed (`ALL PASS` in 0.28s, within `seconds: 1`), `selftest_tests_read_no_live_settings.py` passed, `boundary_check.py` covered 1 of 1 promise, `tests_name_their_part.py` refused 0 rows, `code_review_status.py check` read CLEAN, and `style_door.py` read GREEN. Found no broken promise, test gap, wrong line, waste, or rot. Marked all six files clean at `2142f0fb95`. Verified all five job kinds clear: Kind 1 has 0 open, Kind 2 has 0 open, Kind 3 reads `RESULT: 1 left of 2618 matched` (only self-authored `2026-12-10-building-art-sheet.boundary.md.json` left), Kind 4 has 0 missing across 336 BARE rows, and Kind 5 has 0 missing across 136 mods.
+- landed: main (6 clean records and this log entry)
+- machine: nothing
