@@ -3681,7 +3681,7 @@ def _wake_last_reply(rec, cfg=None, me=None):
         print("<<<\n%s\n>>>" % text.strip())
         print("That last reply answered a machine event. Do not copy it: tell him in one line only what in it is for him.")
         print("\n== the old window's REPLY TO HIS LAST MESSAGE (his message of %s: \"%s%s\"). He may not have seen it:"
-              % (mine[0].get("timestamp") or "an unknown time", head[:120], "..." if len(head) > 120 else ""))
+              % (mine[0].get("timestamp") or "an unknown time", head[:120], "..." if len(head) > 120 else ""))  # cut-ok: a label
         text = mine[1]
     print("<<<\n%s\n>>>" % text.strip())
     print("Copy it whole and word for word to the very top of your first reply, under the line \"%s:\", with its <<< "
