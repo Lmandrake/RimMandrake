@@ -281,7 +281,8 @@ A check holds a place inside a budget by its record: real catches per second of 
   the range that touch the check, its imports or its declared inputs (the revert offer's commits), oldest first; the
   search is a binary search over them, one probe per step, each probe the check alone on a checkout of the suspect.
   The target is the parent of the earliest break. The tip check then runs, at the target, every check that
-  `pointer..target` selects, every alarmed check and every new red, except the checks carried from the tip: green on
+  `pointer..target` selects under the same EVER RED OR CHEAP rule as the tip pass (recording deferred checks for
+  the nightly), every alarmed check and every new red, excluding nightly-only tree checks and the checks carried from the tip: green on
   the tip and not selected by `target..tip` (never an alarmed check, a new red or a red on main). When every one of them
   reads green, or red only where it was red on main before, the pointer moves to the target, and the tip pass goes on
   from it. A new red at the target is searched the same way and the target steps back to the commit before its break.

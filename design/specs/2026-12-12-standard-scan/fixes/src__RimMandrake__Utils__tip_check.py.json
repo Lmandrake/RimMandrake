@@ -9,6 +9,12 @@
     "unbounded-tip-record-jsonl": {
       "verdict": "not_worth_it",
       "why": "Measured 2026-12-12: /home/mandrake/rm/tip-check/record.jsonl has 9926854 bytes and 1399 lines; read-only byte/line scan 0.003 s (not JSON parse time). Fixture _append_record: 100 empty records = 11200 bytes; 200 = 22400 bytes; TB.read_tip adds zero runs for them. needs test_budget.py: shared retention/summary preserving lifetime catch scores, ever-red membership and exact timing medians for door, tip and nightly readers. A local trim would change required answers. No new retention policy or cross-program changes authorized by this brief. Live daily growth and full parsing cost untested."
+    },
+    "flaky-green-skips-alarm-clear": {
+      "verdict": "fixed",
+      "sha": "f2c7bdf437b08f1864b80eea2ece583e5beec0a9",
+      "test": "src/RimMandrake/Utils/selftest_test_budgets.py::t_tip_check_accepts_green_solo_rerun",
+      "evidence": "Red: solo green kept alarmed, reds_on_main, new_reds and ejected and failed to move pointer. Green: one clear, all four markers removed, pointer moves; direct-green clear-once case stays green."
     }
   }
 }

@@ -460,6 +460,33 @@ def _selected(tree, changed, lo):
     return rows, cfg, pcfg
 
 
+def _range_selected(tree, changed, base, tip, state, rec, root, *, extra=(), keep=(), reading=None, say=print):
+    """The same landing selection for a pass and its fallback, with held checks kept and deferrals recorded."""
+    rows, cfg, pcfg = _selected(tree, changed, base)
+    always = set(state.get("alarmed") or {}) | set(state.get("ejected") or {}) | set(extra)
+    for what, listed in (("tree check", (cfg or {}).get("checks") or []),
+                         ("pipeline check", (pcfg or {}).get("tests") or [])):
+        for c in listed:
+            if c["test"] in always and not (what == "tree check" and c.get("nightly_only")):
+                rows.setdefault(c["test"], (what, c))
+    selected = len(rows)
+    to_nightly = []
+    if TB.setting(root)[0]:
+        kept, _why, to_nightly = TB.landing_selection(
+            rows, rec, changed, always | set(keep) | set(state.get("new_reds") or {})
+            | set(state.get("deadline_cut") or ()))
+        rows = {t: rows[t] for t in kept}
+        if to_nightly:
+            werr = TB.note_landing_left(to_nightly, base, tip, root)
+            say("tip_check: %d of %d selected check(s) earn a place at this landing (ever red or cheap); %d go to "
+                "the nightly%s" % (len(rows), selected, len(to_nightly),
+                                   "" if not werr else " (the day's list was not written: %s)" % werr))
+    if reading is not None:
+        reading["read_rule_selected"] = selected
+        reading["to_nightly"] = sorted(to_nightly)
+    return rows, cfg, pcfg
+
+
 def _diff(tree, a, b):
     d = P.run(tree, "diff", "--name-only", "--no-renames", "-z", a, b, check=False)
     return None if d.returncode else sorted(x for x in d.stdout.split("\0") if x)
@@ -485,12 +512,10 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec
             fb["waits"] = True
             break
         with P.full_head_tree(top, rev=target, what="the commit before the break", lands=True, lane=TIP_LANE) as tree:
-            rows, cfg, pcfg = _selected(tree, _diff(tree, base, target), base)
-            for what, listed in (("tree check", (cfg or {}).get("checks") or []),
-                                 ("pipeline check", (pcfg or {}).get("tests") or [])):
-                for c in listed:
-                    if c["test"] in alarmed or c["test"] in fb["reds"]:
-                        rows.setdefault(c["test"], (what, c))
+            if rec is None:
+                rec = TB.record(top, root)
+            rows, cfg, pcfg = _range_selected(tree, _diff(tree, base, target), base, target, state, rec, root,
+                                               extra=fb["reds"], say=say)
             carried = set()
             for rev, greens in fb.get("proofs", []):
                 touched = set(_selected(tree, _diff(tree, target, rev), target)[0])
@@ -498,8 +523,6 @@ def _fallback(top, root, state, reading, deadline, known, say, first_in_run, rec
             carried -= set(alarmed) | set(fb["reds"]) | set(on_main)
             done = set(fb.get("done", ()))
             todo = [t for t in rows if t not in carried and t not in done and os.path.exists(os.path.join(tree, t))]
-            if rec is None:
-                rec = TB.record(top, root)
             typical = rec.typical_s()
             kept, left = (TB.fit(todo, rec, room, workers=min(TB.workers_now()[0], VERIFIER_MAX_WORKERS))
                           if todo else ([], []))
@@ -999,39 +1022,9 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         except (P.Refuse, OSError) as e:
             reading["could_not_look"] = "origin/main checkout: %s" % e
             return
-        cfg, pcfg = P._committed(tree, P.TREE_CHECKS), P.pipeline_cfg(tree)
-        tree_sel = P._tree_selected(tree, changed, cfg, (base, None), committed=True, bypass=False) if cfg else []
-        pipe_sel = P.selected_pipeline(tree, changed, pcfg, (base, None), "HEAD") if pcfg else []
-        rows = {}
-        for c in tree_sel:
-            rows.setdefault(c["test"], ("tree check", c))
-        for c in pipe_sel:
-            rows.setdefault(c["test"], ("pipeline check", c))
-        alarmed = state.get("alarmed", {})     # a check with an open alarm runs on every pass until it reads green
-        # and so does a check whose break was ejected, until it reads green on a tip that holds the revert
-        always = set(alarmed) | set(state.get("ejected") or {})
-        for c in (cfg or {}).get("checks", ()):
-            if c["test"] in always and not c.get("nightly_only"):     # a nightly-only row holds no pointer
-                rows.setdefault(c["test"], ("tree check", c))
-        for c in (pcfg or {}).get("tests", ()):
-            if c["test"] in always:
-                rows.setdefault(c["test"], ("pipeline check", c))
-        # EVER RED OR CHEAP (design/specs/2026-12-11-tests-earn-their-place/boundary.md, part 5): of today's selection,
-        # a test runs here when it has a recorded red, or a median of CHEAP_S or less, or the change edits it or its row,
-        # or its row carries door_first; the rest go to the nightly with the day's range. Off with the one setting.
-        reading["read_rule_selected"] = len(rows)
-        reading["to_nightly"] = []
-        if TB.setting(root)[0]:
-            keep = (always | prev_new_reds | set(state.get("deadline_cut") or ()) | set(fresh)
-                    | set(state.get("new_reds") or ()))
-            kept, _why, to_nightly = TB.landing_selection(rows, rec, changed, keep)
-            if to_nightly:
-                rows = {t: rows[t] for t in kept}
-                reading["to_nightly"] = sorted(to_nightly)
-                werr = TB.note_landing_left(to_nightly, base, tip, root)
-                say("tip_check: %d of %d selected check(s) earn a place at this landing (ever red or cheap); %d go to "
-                    "the nightly%s" % (len(rows), reading["read_rule_selected"], len(to_nightly),
-                                       "" if not werr else " (the day's list was not written: %s)" % werr))
+        rows, cfg, pcfg = _range_selected(tree, changed, base, tip, state, rec, root,
+                                           keep=prev_new_reds | fresh, reading=reading, say=say)
+        alarmed = state.get("alarmed", {})
         # When a red held the pointer, carry forward checks that already passed on prev_tip and are untouched by
         # prev_tip..tip (never carrying alarmed, prev_new_reds, or reds_on_main), so a single red does not re-run
         # ~328 already-green checks on every unrelated commit.
