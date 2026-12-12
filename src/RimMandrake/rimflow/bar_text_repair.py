@@ -221,11 +221,16 @@ def _changed(root):
 
 
 def _checks_moved(root, rel):
-    """-> the ids of the tests in test_table.json `rel` whose fields other than runs_today differ from HEAD's."""
+    """-> the ids of tests whose fields other than runs_today differ from HEAD in the index or working copy."""
     try:
         head = json.loads(_git(root, "show", "HEAD:%s" % rel))
     except (Refused, ValueError):
         head = {}
+    try:
+        indexed = _git(root, "ls-files", "--stage", "--", rel)
+        index = json.loads(_git(root, "show", ":%s" % rel)) if indexed else {}
+    except (Refused, ValueError) as exc:
+        return ["the staged table cannot be read (%s)" % exc]
     try:
         with open(os.path.join(root, rel), encoding="utf-8") as fh:
             now = json.load(fh)
@@ -234,8 +239,12 @@ def _checks_moved(root, rel):
 
     def bare(t):
         return {k: v for k, v in (t or {}).items() if k != REPAIR_STAMP} if isinstance(t, dict) else t
-    a, b = (head.get("tests") or {}), (now.get("tests") or {})
-    return sorted(t for t in set(a) | set(b) if bare(a.get(t)) != bare(b.get(t)))
+    baseline = head.get("tests") or {}
+    moved = set()
+    for table in (index, now):
+        tests = table.get("tests") or {}
+        moved.update(t for t in baseline.keys() | tests.keys() if bare(baseline.get(t)) != bare(tests.get(t)))
+    return sorted(moved)
 
 
 def check_bars(bars, expect=()):

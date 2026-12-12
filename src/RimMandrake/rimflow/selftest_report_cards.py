@@ -5505,10 +5505,13 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
              "old_source": "record.json", "new_source": "OWNER:1"}]
     written = []
 
-    def attempt(bars, edits):
+    def attempt(bars, edits, stage_only=None):
         for rel, text in edits.items():
             with open(os.path.join(root, rel), "w") as fh:
                 fh.write(text)
+        if stage_only:
+            git(root, "add", "--", stage_only)
+            git(root, "restore", "--source=HEAD", "--worktree", "--", stage_only)
         try:
             row = BTR.record(root, MOD, WM_UNIT, "2026-12-12T00:06:59Z", bars, expect=["B1"])
             why = None
@@ -5516,6 +5519,8 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
             row, why = None, str(exc)
         with open(os.path.join(concept, "version", "judge_looks", "verdicts.jsonl")) as fh:
             written.append([json.loads(ln) for ln in fh if ln.strip()])
+        if stage_only:
+            git(root, "restore", "--staged", "--", stage_only)
         subprocess.run(["git", "-C", root, "checkout", "-q", "--", "."], check=True, capture_output=True)
         return row, why
 
@@ -5528,6 +5533,7 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
     moved = json.loads(json.dumps(table))
     moved["tests"]["T1"]["command"] = "python3 t1.py --loose"
     chk_row, chk_why = attempt(good, {rec: new_text, tt: json.dumps(moved)})
+    staged_row, staged_why = attempt(good, {rec: new_text, tt: json.dumps(moved)}, stage_only=tt)
     stamped = json.loads(json.dumps(table))
     stamped["tests"]["T1"]["runs_today"] = {"rc": 0, "at": "2026-12-12T00:29:08Z"}
     stamped["bars"][0]["text"] = "eighteen machines"
@@ -5540,18 +5546,19 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
         ("a changed mod file is refused by its path", src_row is None and "src/M/Mod.cs" in (src_why or "")),
         ("a new file under src/ is refused by its path", new_row is None and "src/M/NewCheck.py" in (new_why or "")),
         ("a changed check is refused by its id", chk_row is None and "T1" in (chk_why or "")),
+        ("a staged-only check change is refused by its id", staged_row is None and "T1" in (staged_why or "")),
         ("a restated bar with no old text is refused", no_old_row is None and "old" in (no_old_why or "")),
         ("a choice for the user needs both sources", choice_row is None and "new_source" in (choice_why or "")),
         ("an expected bar with no outcome is refused", missing_row is None and "B1" in (missing_why or "")),
         ("text, a run stamp and a bar's table text are taken", ok_row is not None and ok_why is None),
-        ("only the taken record is written", [len(w) for w in written] == [0, 0, 0, 0, 0, 0, 1]
+        ("only the taken record is written", [len(w) for w in written] == [0, 0, 0, 0, 0, 0, 0, 1]
          and written[-1][0].get("kind") == "bar_text_repair" and written[-1][0].get("look_unit") == WM_UNIT
          and written[-1][0]["bars"][0]["outcome"] == "restated"
          and sorted(written[-1][0]["paths"]) == sorted([rec, tt])),
     ]
     bad = [name for name, good_ in checks if not good_]
     return ok(not bad, "a-bar-text-repair-record-refuses-a-changed-check-or-mod-file (failed: %s; %s)" % (
-        bad, [src_why, chk_why, no_old_why, choice_why, missing_why, ok_why]))
+        bad, [src_why, chk_why, staged_why, no_old_why, choice_why, missing_why, ok_why]))
 
 
 def main(argv=None):
