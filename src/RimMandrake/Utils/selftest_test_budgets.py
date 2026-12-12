@@ -1704,6 +1704,36 @@ def t_tip_check_rescues_a_held_pointer_at_once():
             C.switch(scope, False, "test rescue on", p=cdb)
 
 
+def t_tip_check_retries_failed_ticket_commands():
+    """A failed spawn, reopen or note never counts as a filed ticket; successful paths still file once."""
+    for failing in ("spawn", "live", "note"):
+        calls = []
+
+        def cli(*args):
+            calls.append(args[0])
+            if args[0] == failing:
+                return 9, "write failed"
+            return (1, "item already exists") if args[0] == "spawn" else (0, "ok")
+
+        failed = False
+        try:
+            TC.file_fix(cli, "ITEM", "check.py", "red", "PARENT", state=lambda _: "done")
+        except TC.TicketNotFiled:
+            failed = True
+        ok(failed, "failed %s raises TicketNotFiled so the caller retries: %s" % (failing, calls))
+        ok(failing != "live" or "note" not in calls, "failed reopen is not hidden by a successful later note: %s" % calls)
+    for st in (None, "open", "done"):
+        calls = []
+
+        def cli(*args):
+            calls.append(args[0])
+            return (1, "item already exists") if args[0] == "spawn" and st else (0, "ok")
+
+        filed = TC.file_fix(cli, "ITEM", "check.py", "red", "PARENT", state=lambda _: st)
+        wanted = ["spawn"] if st is None else (["spawn", "live", "note"] if st == "done" else ["spawn", "note"])
+        ok(filed and calls == wanted, "successful ticket path state=%s files with the required effects: %s" % (st, calls))
+
+
 def t_tip_check_alone_uses_record_order():
     """No-fit progress chooses the first recorded or edited check, in both the pass and fallback."""
     fresh_root()
@@ -3520,7 +3550,7 @@ def main():
              t_tip_check_reads_a_landed_fix_first, t_tip_check_ejects_a_break,
              t_tip_check_ejects_only_a_clean_green_revert, t_tip_check_never_reverts_its_own_revert,
              t_tip_check_ejects_a_commit_once_a_day, t_one_setting_restores_the_hold,
-             t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
+             t_tip_check_retries_failed_ticket_commands, t_tip_check_alone_uses_record_order, t_tip_check_reuses_revert_inputs_for_suspects, t_tip_check_shares_ledger_reads, t_tip_check_fallback_single_check_keeps_deadline, t_tip_check_skips_redundant_fix_first, t_tip_check_fallback_uses_landing_selection, t_tip_check_reads_timing_record_once,
              t_tip_check_accepts_green_solo_rerun, t_tip_check_ejected_red_starts_no_rescue,
              t_tip_check_resumes_pinned_pass, t_tip_check_retries_deadline_cut_alone,
              t_tip_check_drains_a_large_cut_set_in_budget, t_tip_check_starts_the_pointer, t_tip_check_red_on_main_files_its_fix_ticket, t_tip_check_alarm_carries_a_reason_without_fail_lines, t_runner_clone_runs_verified_code, t_runner_clone_hides_unverified_added_code, t_runner_show_names_overlaid_paths, t_runner_code_ref_reads_overlay_pointer, t_runner_clone_leaves_mod_code_at_head, t_runner_clone_parks_a_hand_path, t_runner_overlay_refuses_incompatible_imports, t_runner_publish_keeps_verified_code,

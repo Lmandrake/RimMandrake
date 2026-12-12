@@ -245,10 +245,15 @@ def file_fix(cli, item, test, text, parent, state=item_state, say=print, *,
         if st in REOPEN_STATES:
             rc, out = cli("live", item, "--result", "broken",
                           "--detail", ("red again on the tip check: " + text)[:300])    # cut-ok: a detail line
+            if rc:
+                say("tip_check: reopen of %s failed: %s" % (item, out.strip()))
+                raise TicketNotFiled("reopen of %s exited %d" % (item, rc))
             say("tip_check: reopened %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
         note = "red again on the tip check: " + text[:1500]     # cut-ok: the alarm's reason line
         rc, out = cli("note", item, "--text", note, "--publish")
     say("tip_check: ticket %s: %s" % (item, (out.strip().splitlines() or ["(no output)"])[-1]))
+    if rc:
+        raise TicketNotFiled("ticket %s exited %d" % (item, rc))
     return True
 
 
