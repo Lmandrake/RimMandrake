@@ -53,6 +53,8 @@ def assert_kept(root,target,omitted,*,carry=False,upstream_delete=False):
     staged=set(git(root,'diff','--cached','--name-only','-z','--diff-filter=D').decode().split('\0'))-{''}
     expected=set(DELETED)-({DELETED[0]} if upstream_delete else set())
     assert staged==expected,('staged deletions lost',expected-staged,staged-expected)
+    staged_paths=set(git(root,'diff','--cached','--name-only','-z').decode().split('\0'))-{''}
+    assert staged_paths==expected,('unexpected staged paths',staged_paths-expected)
     for path in DELETED:assert not (root/path).exists(),path
     assert (root/'source/peer.txt').read_bytes()==b'peer text stays unstaged\n'
     assert (root/'source/blob.bin').read_bytes()==PEER,'binary peer bytes changed'
