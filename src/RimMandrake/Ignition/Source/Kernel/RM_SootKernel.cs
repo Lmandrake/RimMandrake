@@ -253,15 +253,21 @@ namespace RimMandrake.Ignition
         // the whole pawn with darker streaks that run one way, soft at their edges. No new art: the texture is a noise, as
         // the smoke's flow sheets are (RM_SmokePaint.FlowNoise).
 
-        /// <summary>The soot's colour: a neutral near-black (luminance 0.10), never warm.</summary>
-        public static readonly double[] Tint = { 0.10, 0.10, 0.10 };
-        /// <summary>The overlay's opacity at a texel of alpha 1: the darkest streak still lets the pawn's shape read.</summary>
-        public const double TintAlpha = 0.85;
+        // The game draws less of the overlay than its alpha says: at Tint 0.10, TintAlpha 0.85 and a 0.45 dusting (mean alpha
+        // 0.59, so 0.85 x 0.59 = 0.50 planned) the sooted colonist's tunic at play zoom read 0.68 of the clean colonist's, a
+        // darkening of 0.32, and the live judge saw no soot (look LOOK-Ignition-live_game-1-ae9fbb, 2026-12-12;
+        // northstar/live_pawn_soot_darkening.py). So the overlay is laid near-opaque: the outline drawn by the body texture
+        // and the lighter dusting between the streaks keep the pawn's shape.
+
+        /// <summary>The soot's colour: a neutral near-black (luminance 0.04), never warm.</summary>
+        public static readonly double[] Tint = { 0.04, 0.04, 0.04 };
+        /// <summary>The overlay's opacity at a texel of alpha 1 (the game shows about two thirds of it: see above).</summary>
+        public const double TintAlpha = 1.0;
         /// <summary>The smudge texture's side in texels (it tiles 1.4 times across a body, as vanilla's firefoam does).</summary>
         public const int SmudgeTexSize = 128;
         /// <summary>The dusting every texel keeps, and the share the fine grain takes off it. A 0.18 dusting read as faint at
-        /// play zoom beside the live game (look LOOK-Ignition-live_game-1-6a20dc, 2026-12-12).</summary>
-        public const double SmudgeDust = 0.45, SmudgeGrain = 0.15;
+        /// play zoom (look LOOK-Ignition-live_game-1-6a20dc), and a 0.45 dusting as no soot (look LOOK-Ignition-live_game-1-ae9fbb).</summary>
+        public const double SmudgeDust = 0.75, SmudgeGrain = 0.10;
         private static double[] smudge;
 
         /// <summary>The smudge texture: SmudgeTexSize^2 alphas (index v * size + u) that wrap both ways. Two octaves of value

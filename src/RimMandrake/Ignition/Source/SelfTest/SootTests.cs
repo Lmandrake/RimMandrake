@@ -297,13 +297,17 @@ namespace RimMandrake.Ignition.SelfTest
                 int n = RM_PawnSootKernel.SmudgeTexSize;
                 TestRunner.AssertEqual(n * n, a.Length, "one alpha a texel");
                 double maxStep = 0, mean = 0; int dusted = 0, dark = 0;
+                // a dark smear is darker than half way from the lightest dusting to full soot (a fixed 0.6 counted every texel
+                // of a near-opaque dusting as a smear, and a flat coat would have passed as smears)
+                double lightest = 1.0; foreach (double x in a) lightest = Math.Min(lightest, x);
+                double smearFrom = lightest + 0.5 * (1.0 - lightest);
                 for (int v = 0; v < n; v++)
                     for (int u = 0; u < n; u++)
                     {
                         double x = a[v * n + u];
                         mean += x;
                         if (x >= 0.1) dusted++;
-                        if (x >= 0.6) dark++;
+                        if (x >= smearFrom) dark++;
                         maxStep = Math.Max(maxStep, Math.Max(Math.Abs(x - a[v * n + (u + 1) % n]), Math.Abs(x - a[((v + 1) % n) * n + u])));
                     }
                 mean /= a.Length;
@@ -321,7 +325,7 @@ namespace RimMandrake.Ignition.SelfTest
                 int Reach(int du, int dv) { for (int l = 1; l < n / 2; l++) if (Corr(du * l, dv * l) < 0.5) return l; return n / 2; }
                 int along = Math.Max(Reach(1, 0), Reach(0, 1)), across = Math.Min(Reach(1, 0), Reach(0, 1));
                 double dustShare = (double)dusted / a.Length, darkShare = (double)dark / a.Length;
-                Console.WriteLine($"  pawn soot look: tint luminance {lum:F3} (at most 0.15), warmth {warm:F3} (at most 0.01); streaks {along} texels along, {across} across (along at least twice across); steepest step {maxStep:F3} (at most 0.2: an edge spread over five texels or more; a round spot steps 1.0); dusted {dustShare:P0} (at least 60%), dark smears {darkShare:P0} (15%..60%); {a.Length} texels");
+                Console.WriteLine($"  pawn soot look: tint luminance {lum:F3} (at most 0.15), warmth {warm:F3} (at most 0.01); streaks {along} texels along, {across} across (along at least twice across); steepest step {maxStep:F3} (at most 0.2: an edge spread over five texels or more; a round spot steps 1.0); dusted {dustShare:P0} (at least 60%), dark smears {darkShare:P0} (15%..60%, darker than {smearFrom:F2}); {a.Length} texels");
                 TestRunner.AssertTrue(lum <= 0.15 && warm <= 0.01, $"the soot tint {c[0]:F2} {c[1]:F2} {c[2]:F2} is not a neutral near-black: it reads as mud");
                 TestRunner.AssertTrue(along >= 2 * across, $"the soot's dark parts are as long as they are wide ({along} vs {across}): round spots, not smears");
                 TestRunner.AssertTrue(maxStep <= 0.2, $"the soot has a hard edge (a step of {maxStep:F3} between neighbours): spots, not a dusting");
@@ -329,12 +333,16 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(darkShare >= 0.15 && darkShare <= 0.6, $"the dark smears cover {darkShare:P0}: a flat coat or nothing");
                 // The judge beside the live game on Steve1 (look LOOK-Ignition-live_game-1-6a20dc, 2026-12-12): "dark smudge
                 // streaks ... but the smudging is faint at play zoom". Reading then: the overlay darkened the pawn by 0.85 x
-                // mean alpha = about 0.3 on average and 0.15 under the dusting. Soot that reads as blackened at play zoom
-                // darkens the pawn by at least 0.45 on average and at least 0.3 everywhere it lies.
-                double floorAlpha = 1.0; foreach (double x in a) floorAlpha = Math.Min(floorAlpha, x);
+                // mean alpha = about 0.3 on average and 0.15 under the dusting. Then the judge beside the live game (look
+                // LOOK-Ignition-live_game-1-ae9fbb, 2026-12-12) saw no soot at a planned 0.85 x 0.59 = 0.50 on average (0.33
+                // at the lightest): the capture measured the sooted tunic at 0.68 of the clean one, a darkening of 0.32
+                // (northstar/live_pawn_soot_darkening.py), so the game shows about two thirds of the planned opacity. Soot that
+                // reads as blackened at play zoom is planned at least 0.75 on average and at least 0.6 at its lightest (the
+                // live check then reads the tunic at most half as bright as clean).
+                double floorAlpha = lightest;
                 double meanDark = RM_PawnSootKernel.TintAlpha * mean, floorDark = RM_PawnSootKernel.TintAlpha * floorAlpha;
-                Console.WriteLine($"  pawn soot strength: mean darkening {meanDark:F3} (at least 0.45), lightest dusting {floorDark:F3} (at least 0.3)");
-                TestRunner.AssertTrue(meanDark >= 0.45 && floorDark >= 0.3, $"the soot darkens the pawn by {meanDark:F2} on average and {floorDark:F2} at its lightest: faint at play zoom, not blackened");
+                Console.WriteLine($"  pawn soot strength: planned mean darkening {meanDark:F3} (at least 0.75), lightest dusting {floorDark:F3} (at least 0.6)");
+                TestRunner.AssertTrue(meanDark >= 0.75 && floorDark >= 0.6, $"the soot darkens the pawn by {meanDark:F2} on average and {floorDark:F2} at its lightest: faint at play zoom, not blackened");
             });
             t.RunCase("soot/off_lays_none", () =>
             {
