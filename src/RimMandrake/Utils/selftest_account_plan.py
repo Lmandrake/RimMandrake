@@ -2949,8 +2949,39 @@ def t_scan_named_gate_keeps_its_target():
         check(n + ": named unreadable store stays could-not-look", rc == AP.COULD_NOT_LOOK, rc)
 
 
+def t_scan_tick_publishes_agy():
+    n = "scan_tick_publishes_agy"
+    p = copy.deepcopy(BASE)
+    p["accounts"]["agy"] = {"kind": "meter"}
+    p["steps"].append({"name": "agy", "use": "agy", "leave": 0})
+    rows = {"steven": R(90, 100), "system": R(80, 110), "lukas": R(60, 120)}
+    slow = F("lukas", rows, slow_at=NOW, agy={**AP.reading(R(80, 2), NOW), "burn_h": 1})
+    bms = []
+
+    def one_pass(decider, numbers, **kw):
+        decider(rows, "lukas", NOW, {}, {}, {}, polled=True, live_runs=[])
+        return AP.OK
+
+    class Demand:
+        timed_pass = staticmethod(lambda **kw: None)
+
+    class Count:
+        timed_pass = staticmethod(lambda **kw: bms.append(kw["bm"]))
+
+    with patch.object(AP, "plan_in_force", return_value=(p, None)), \
+         patch.object(AP, "_close_met_requests"), patch.object(ACT, "check", side_effect=one_pass), \
+         patch.object(AP, "gather", return_value=slow), patch.object(AP, "plan_store_rev", return_value=7), \
+         patch.object(AP, "_demand_mod", return_value=Demand), patch.object(AP, "_live_count_mod", return_value=Count), \
+         patch.object(AP, "flush_ledger"):
+        AP.tick()
+    published = AP.read_json(AP.plan_dir() / "burn_mode.json")
+    check(n + ": published pool agrees with the direct burn-mode answer", published == AP.burn_mode(p, slow), published)
+    check(n + ": both published and live-count burn mode include agy on", "agy" in published["on"]
+          and bms == [published], (published, bms))
+
+
 def main():
-    for t in (t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
+    for t in (t_scan_tick_publishes_agy, t_scan_named_gate_keeps_its_target, t_live_account_stays_until_its_own_line, t_order_only_answers_which_account_is_next,
               t_no_start_is_refused_for_a_preference, t_a_rescue_switch_needs_points_worth_a_switch,
               t_a_rescue_switch_waits_for_no_live_run, t_an_unknown_burn_never_causes_a_switch,
               t_a_hand_switch_is_respected, t_the_reason_is_one_checkable_line, t_the_forecast_is_the_pick,

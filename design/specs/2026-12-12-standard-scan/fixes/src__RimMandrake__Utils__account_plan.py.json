@@ -1,0 +1,10 @@
+{
+  "findings": {
+    "can-use-named-account-wrong-target-without-plan": {
+      "verdict": "fixed",
+      "sha": "53e1c2d5f5a1e62aef62e52bebaba282d0ce977c",
+      "test": "src/RimMandrake/Utils/selftest_account_plan.py::t_scan_named_gate_keeps_its_target",
+      "evidence": "Red before change: named codex gate returned 0 yes: lukas and called launch_gate once; unreadable store returned 1. Green: codex at zero returns NO, unreadable store returns COULD_NOT_LOOK. Full selftest: 0 FAIL."
+    }
+  }
+}

@@ -3290,7 +3290,7 @@ def tick(dry=False, seams=None) -> int:
         if not seams:
             slow = gather(slow=True)
             f.update(codex=slow["codex"], genai=slow["genai"], slow_at=slow["slow_at"], load=slow["load"],
-                     ncpu=slow["ncpu"])
+                     ncpu=slow["ncpu"], **{AGY: slow[AGY]})
         rec = {"do": d["do"], "to": d.get("to"), "live": f.get("live"), "why": d.get("why"), "pct_left": d.get("pct_left"),
                "line": d.get("line"), "runs": None if f["runs"] is None else len(f["runs"]), "rev": last["plan"].get("rev")}
         if not dry and last["plan"].get("machines"):
