@@ -55,19 +55,60 @@ Human82328 (sc_carry_wreck_home's colonist; beforeJob Wait); Uninstall designati
 away; 1000 ticks of `jawa/safe_advance`: the colonist stays at (136,40), no MinifiedThing. Probe script:
 `/mnt/d/ClaudeWork/rimmandrake/scratch/wm_port/workprobe.py` (run with python.exe, RM_GAME_INSTANCE=b).
 
-Next (group 1 continues), in this order:
-1. Find why a staged colonist stands still after the load: read its stun, job and Construction priority
-   (list_pawns gives stunned/stunTicksLeft; pawn_get gives no job); compare with a colonist spawned after the load.
-   Theories: a Wait pin outlives stop_job; the colonist is stunned or unable to construct; the load leaves the map's
-   pawns unticked off the current map (the green room is current after load).
-2. Suspected instrument faults on the range (HARNESS/SITE until proven MOD): colonists released from `jawa/pen_pin`
-   do not work (sc_carry_wreck_home: no uninstall; sc_repair_on_machine: levels stay Wrecked); sc_no_handouts' read
-   finds no alloy-forge wreck at its staged cell after the load; sc_marks_agree's start: Refurbished smelter unpowered;
-   sc_uninstall_during_repair's start: no materials delivered. Starts that want "a starting save of play"
-   (sc_second_study, sc_repair_needs_ground) read FAIL by the chain's own design.
-3. Then full rehearsal; from_saves_of_play reads UNMEASURED until `wm_whole_journey_start` and
-   `RM_WM_OLD_SAVE_BEFORE_THE_MOD` exist (neither is on Archmagi): that scene is last, so all others record first.
-Then groups: ExplosiveKnockback (65 checks; check its chains for a start mark), UtilityCreatures (delete
-`_fresh_map`/bay-None staging, rehearse), DirectSun and Ignition when their holders end.
+## Restart 1 (2026-12-11 22:50 - 2026-12-12 02:00 PST)
 
-Games: ArchSmall released 22:50 PST, left running on wreckedmachines_solo; RM_Range_WreckedMachines(_DIAGNOSTIC) saves in instance b.
+Found and fixed (landed d7ecc500b5; polish 0f9855ae1f), each new test red on the old code:
+- The standing colonist was ASLEEP: the time pin holds the tick of its arm while staging runs the real clock (30000
+  ticks), so the range saved at 00:12 and every read pinned midnight. range_live.save now releases the pin and sets noon.
+- The quiet profile held only pawns its arm saw: scene_range.rehearse re-arms quiet() after each stage.
+- Free colonists took other runs' work: scene_modcheck confine_to / RUN_AREA (one allowed area, painted per run).
+- 12 of 16 colonists had Construction off: validation._colonist switches it on (Research only for researchers); an
+  unable colonist is drafted aside and another made (COLONIST_TRIES 3).
+- sc_no_handouts: 134 of 180 staged machines destroyed by overlapping levels -> footprint packing (_sizes, _shelf);
+  _build refuses a build that destroys a staged thing. sc_no_handouts now PASSES on the range.
+- Study records survived the research reset (FinishProject force-completes them): new bridge action
+  jawa/study_record action=reset|reset_all (fresh record, never removal); _start calls reset_all. Deployed to ArchSmall.
+- jawa/designate_batch now claims a non-player building when adding Uninstall (as Designator_Uninstall does); without
+  it WorkGiver_Uninstall refused sc_carry_wreck_home's unowned wreck. Deployed? NO: this C# landed after the last
+  ArchSmall deploy (23:43 PST). Deploy before the next rehearsal (block in skills/rimbridge-companion/SKILL.md §1).
+- scene.scene_imports reads spec_from_file_location's path: validation.py is now a range input (a stale range was reused).
+- sc_component_gate reads the Refurbished smelter's own row; _pin names downed pawns as not cast.
+
+Rehearsal 10 (diagnostic, smelter_comes_home, before the designate claim fix): all nulls clean; sc_no_handouts PASS.
+Step replay (harness /mnt/d/ClaudeWork/rimmandrake/scratch/wm_port/harness/stepread.py <clone> <run,run>): smelters of
+sc_repair_on_machine (104,136), sc_repair_cancelled (165,136) and sc_component_gate (174,204) STAND after the reads of
+sc_no_handouts and sc_carry_wreck_home, and are GONE by their own reads in rehearsal 10.
+
+Fresh read of d7ecc500b5: ENDED (Codex gpt-6.2-sol, 01:56 PST): one FIX on range_scenes.py, withdrawn by the reader's
+repair (the packet omitted test_table.json's bars). Record: /mnt/d/ClaudeWork/scratch/rimmandrake/fresh_reads/d7ecc500b5f6dd1ea34c529dbd885d8e53cad551.
+The companion with the designate claim is deployed to ArchSmall (01:55 PST); WreckedMachines redeployed (WRONG_BUILD).
+
+Rehearsal 11 (fresh staging, 02:00-02:20 PST): SITE at the first restore: "Could not load reference to
+ResearchProjectDef AdvancedPsychicRituals" + "Null key ... label=knowledge". The dangling Anomaly knowledge key of a
+Cherry-Picker-cut project is still written into the saved range after the stage's research reset. It was likely hidden
+in rehearsals 5-10: range_live._baseline_errors counts an error only when its repeat count rises, and the long-lived
+game had logged it before; each restart (deploys) makes it visible again.
+
+Next (group 1 continues), in this order:
+1. Find what writes the knowledge key after research_bulk reset_all (load the empty range, stage one bay, save, grep the
+   .rws for AdvancedPsychicRituals; suspects: ResetAllProgress itself, a finish_project of a run's start, Research
+   Reinvented). Remove it at its source, or have the stage drop knowledge entries of defs not in DefDatabase before the
+   save (a bridge action beside research_bulk). Also make the null's error census count an error seen at a load as new.
+2. Then step-replay sc_study_opens_first_project and sc_second_study
+   with stepread.py to find what removes the three smelters (suspects: the study flow's bench/research finish, a
+   "second wreck needs no study" act; all three are AutomatedSmelter defs, two Wrecked, one Kludged).
+3. The clock stall "stood still for 60 s, a window that pauses the game?" recurs (sc_component_gate rehearsal 3,
+   sc_study_opens_first_project rehearsal 10, sc_carry_wreck_home step replay): find the window (rimworld window list at
+   the stall) and close it in the library.
+4. Then full rehearsal on a free game (python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game
+   ArchSmall --speed Ultrafast under waitalive --progress /mnt/d/ClaudeWork/rimmandrake/scratch/bridge_calls.jsonl).
+   from_saves_of_play reads UNMEASURED until wm_whole_journey_start and RM_WM_OLD_SAVE_BEFORE_THE_MOD exist.
+5. Polish lines left (other boundary pages; large or feature): scene-library polish.md scene.py lines,
+   bridge_review polish.md JawaBenchMapTools line, WM polish.md lines 47 (commit via git) and 73 (signal listener: a feature).
+Every mod's range is stale after d7ecc500b5 (scene_range.py, range_live.py, scene.py are range inputs): UtilityCreatures
+and Ignition rehearse again.
+Then groups: ExplosiveKnockback (65 checks), UtilityCreatures (delete _fresh_map/bay-None staging, rehearse), FlowWorks,
+GimmeSomeSlack, Graffiti, Pyrelands (joined at restart 1, not started), DirectSun and Ignition when their holders end.
+
+Games: ArchSmall released at 02:00 PST on wreckedmachines_solo with the study_record companion; the staged diagnostic
+range is RM_Range_WreckedMachines_DIAGNOSTIC in instance b.
