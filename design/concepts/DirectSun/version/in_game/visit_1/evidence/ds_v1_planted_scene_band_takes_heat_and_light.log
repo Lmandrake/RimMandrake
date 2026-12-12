@@ -1,0 +1,5 @@
+UNMEASURED scene_band_takes_heat_and_light/start_straddling_camp ExpectationFailed: UNMEASURED: band edge not straddleable (len 0)
+UNMEASURED scene_band_takes_heat_and_light/drawn_heat_and_light_agree an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: band edge not straddleable (len 0)
+UNMEASURED scene_band_takes_heat_and_light/foil_mountain_shade_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: band edge not straddleable (len 0)
+PLANTED mountainShadeEnabled=False restored True
+[bridge split] 12.2 s wall: load 0.0 / ticks 6.8 / reads 0.2 / other 3.2 / outside calls 2.1 s

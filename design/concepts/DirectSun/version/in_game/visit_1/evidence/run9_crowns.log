@@ -1,0 +1,11 @@
+fresh map: tile 99572, size 120
+clear 35,35: {"success": true, "message": "Planted 0, cleared 126.", "planted": 0, "cleared": 126, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedB
+  35,35 is not open unshaded ground (81 of 81 cells, e.g. indoors); next
+clear 35,60: {"success": true, "message": "Planted 0, cleared 563.", "planted": 0, "cleared": 563, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedB
+  plant: {"success": true, "message": "Planted 1, cleared 0.", "planted": 1, "cleared": 0, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedByDensity": 0, "cellsOutOfBounds": 0, "growth": 1.0, "errors": [], "ticksGame": 23605
+sun: directional=True E=34.99854 dir=(-0.78,0.63); disc centre (33.3,61.3) r 1.20; 1 cells inside
+before felling: 0 of 1 disc cells wrong
+fell: {"success": true, "message": "Planted 0, cleared 1.", "planted": 0, "cleared": 1, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedByDensity": 0, "cellsOutOfBounds": 0, "growth
+PASS live tree crowns
+[bridge split] 16.0 s wall: load 0.0 / ticks 10.0 / reads 0.1 / other 3.5 / outside calls 2.4 s
+rc=0

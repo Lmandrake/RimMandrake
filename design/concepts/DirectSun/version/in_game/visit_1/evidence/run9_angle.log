@@ -1,0 +1,10 @@
+READ RM_LongShade: {"E": 34.99854, "offsetC": 31.545553, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 31.54555, "roof": 0.0, "tent": 4.731832, "parasol": 7.886388}, "leeCells": 1, "shadowLengthPerHeight": 1.428226, "cells": {"wall": [45, 61], "open": [47, 62], "roof": [47, 59], "tent": [33, 72], "parasol": [47, 64]}, "zenithC": 55.0, "tile": 99572, "conditions": ["RM_MoldyEnvironment", "WeatherController"]}
+READ RM_Pyrelands: {"E": 34.99854, "offsetC": 31.545553, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 31.54555, "roof": 0.0, "tent": 4.731832, "parasol": 7.886388}, "leeCells": 1, "shadowLengthPerHeight": 1.428226, "cells": {"wall": [45, 36], "open": [47, 37], "roof": [47, 34], "tent": [33, 47], "parasol": [47, 39]}, "zenithC": 55.0, "tile": 99572, "conditions": ["RM_MoldyEnvironment", "WeatherController", "RM_SmokySky"]}
+READ RM_TheForge: {"E": 34.99854, "offsetC": 31.545553, "exposure": {"open": 1.0, "roof": 0.0, "tent": 0.14999998}, "cause": {"open": null, "roof": "roof", "tent": "shade tent"}, "pawnOffsetC": {"open": 31.54555, "roof": 0.0, "tent": 4.731832, "parasol": 7.886388}, "leeCells": 1, "shadowLengthPerHeight": 1.428226, "cells": {"wall": [70, 36], "open": [72, 37], "roof": [72, 34], "tent": [58, 47], "parasol": [72, 39]}, "zenithC": 55.0, "tile": 99572, "conditions": ["RM_ForgeAirHeat", "RM_ForgePulse", "RM_MoldyEnvironment", "WeatherController"]}
+L1b {"verdict": "PASS", "fails": [], "on": 20.263771, "off": 5.2901697, "offsetC": 15.0, "exposureOn": 1.0, "exposureOff": 1.0}
+L1a PASS 
+L1b PASS 
+L1c PASS 
+PASS live direct sun angle -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_ACCEPTANCE_VISIT_ONE.det\design\specs\2026-11-26-direct-sun\live_angle_result.json
+[bridge split] 136.8 s wall: load 0.0 / ticks 106.2 / reads 0.6 / other 11.7 / outside calls 18.3 s
+rc=0

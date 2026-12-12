@@ -1,0 +1,8 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 2.6483998 at long -13.0093); the map may be dark
+PASS scene_lee_of_solids/start_small_list 
+FAIL scene_lee_of_solids/lees_high ExpectationFailed: high: up-sun cell of awning reads shade
+UNMEASURED scene_lee_of_solids/lees_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_lee_of_solids/low_sun_lees_longer upstream failed -- this chain's state is meaningless
+UNMEASURED scene_lee_of_solids/foil_sun_shield_off upstream failed -- this chain's state is meaningless
+[bridge split] 32.4 s wall: load 0.0 / ticks 22.2 / reads 0.4 / other 6.1 / outside calls 3.8 s
+rc=1

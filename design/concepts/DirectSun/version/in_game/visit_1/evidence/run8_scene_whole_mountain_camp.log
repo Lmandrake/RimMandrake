@@ -1,0 +1,11 @@
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 1.9632 at long -13.0093); the map may be dark
+PASS scene_whole_mountain_camp/start_small_list 
+UNMEASURED scene_whole_mountain_camp/camp_low_hot_and_reload ExpectationFailed: UNMEASURED: low_hot: camp rice missing
+UNMEASURED scene_whole_mountain_camp/camp_mid_hot an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: camp rice missing
+UNMEASURED scene_whole_mountain_camp/camp_cold_tile an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: camp rice missing
+UNMEASURED scene_whole_mountain_camp/foil_second_build_order an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: camp rice missing
+[bridge split] 77.8 s wall: load 0.0 / ticks 55.0 / reads 3.6 / other 10.3 / outside calls 8.9 s
+[bridge split] WARN 227 calls of jawa/map_info (3.5 s): batch them
+[bridge split] WARN 109 calls of jawa/safe_advance (55.0 s): batch them
+[bridge split] WARN 100 calls of jawa/pawn_census (0.6 s): batch them
+rc=2

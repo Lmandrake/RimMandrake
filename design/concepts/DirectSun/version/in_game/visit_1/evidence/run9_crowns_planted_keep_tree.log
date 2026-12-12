@@ -1,0 +1,12 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 21.8892 at long -13.0093); the map may be dark
+fresh map: tile 99572, size 120
+clear 35,35: {"success": true, "message": "Planted 0, cleared 126.", "planted": 0, "cleared": 126, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedB
+  35,35 is not open unshaded ground (81 of 81 cells, e.g. indoors); next
+clear 35,60: {"success": true, "message": "Planted 0, cleared 563.", "planted": 0, "cleared": 563, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedB
+  plant: {"success": true, "message": "Planted 1, cleared 0.", "planted": 1, "cleared": 0, "rejected": 0, "rejectionReasons": {}, "rejectedCells": [], "cellsSkippedByDensity": 0, "cellsOutOfBounds": 0, "growth": 1.0, "errors": [], "ticksGame": 23841
+sun: directional=True E=34.99854 dir=(-0.78,0.63); disc centre (33.3,61.3) r 1.20; 1 cells inside
+before felling: 0 of 1 disc cells wrong
+PLANTED: the tree is not felled (--keep-tree)
+FAIL 1 disc cells still shaded 95 ticks after felling, e.g. [(33, 61)]
+FAIL live tree crowns (1)
+[bridge split] 14.3 s wall: load 0.0 / ticks 8.7 / reads 0.1 / other 3.4 / outside calls 2.1 s

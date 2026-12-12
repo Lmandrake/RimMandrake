@@ -1,0 +1,5 @@
+PASS scene_band_takes_heat_and_light/start_straddling_camp 
+PASS scene_band_takes_heat_and_light/drawn_heat_and_light_agree 
+PASS scene_band_takes_heat_and_light/foil_mountain_shade_off 
+[bridge split] 17.4 s wall: load 0.0 / ticks 11.3 / reads 0.2 / other 3.4 / outside calls 2.4 s
+rc=0

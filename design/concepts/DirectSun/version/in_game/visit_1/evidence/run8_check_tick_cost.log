@@ -1,0 +1,7 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 1.7264001 at long -13.0093); the map may be dark
+PASS check_tick_cost/start_mountain_camp 
+PASS check_tick_cost/tick_cost_all_on 
+PASS check_tick_cost/tick_cost_all_off 
+[bridge split] 92.4 s wall: load 0.0 / ticks 7.5 / reads 0.1 / other 80.5 / outside calls 4.2 s
+[bridge split] WARN 120 calls of jawa/mod_settings_field (5.9 s): batch them
+rc=0

@@ -1,0 +1,15 @@
+PASS scene_settings_each_off/start_defaults 
+PASS scene_settings_each_off/off_as_shipped_decoy_and_haze 
+PASS scene_settings_each_off/stage_camp 
+PASS scene_settings_each_off/row_off_sunHeatEnabled 
+PASS scene_settings_each_off/row_off_shadeGridEnabled 
+PASS scene_settings_each_off/row_off_directionalShadeEnabled 
+PASS scene_settings_each_off/row_off_treeCanopyShadeEnabled 
+FAIL scene_settings_each_off/row_off_mountainShadeEnabled ExpectationFailed: mountainShadeEnabled: own part(s) [] absent with the row on; own part(s) [] still present with it off; other rows' part(s) ['heat'] gone
+UNMEASURED scene_settings_each_off/row_off_shadeTakesLightEnabled upstream failed -- this chain's state is meaningless
+UNMEASURED scene_settings_each_off/row_off_sandGlareEnabled upstream failed -- this chain's state is meaningless
+UNMEASURED scene_settings_each_off/quiet_rows_change_no_part upstream failed -- this chain's state is meaningless
+UNMEASURED scene_settings_each_off/every_row_off_a_day upstream failed -- this chain's state is meaningless
+[bridge split] 152.9 s wall: load 0.0 / ticks 141.4 / reads 0.9 / other 6.0 / outside calls 4.7 s
+[bridge split] WARN 56 calls of jawa/map_info (0.8 s): batch them
+rc=1

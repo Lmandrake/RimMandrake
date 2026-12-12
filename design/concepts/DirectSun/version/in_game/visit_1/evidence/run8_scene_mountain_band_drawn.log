@@ -1,0 +1,11 @@
+NOTE tile_in_band (25.0, 45.0): no tile at local day (hour 18.2852 at long -13.0093); the map may be dark
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 18.7656 at long -39.6705); the map may be dark
+NOTE tile_in_band (35.0, 55.0): no tile at local day (hour 4.2460003 at long 58.2649); the map may be dark
+PASS scene_mountain_band_drawn/start_small_list 
+UNMEASURED scene_mountain_band_drawn/drawn_band_mid ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_low an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_pinned an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_longer_at_lower_sun an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/foil_drawn_shadows_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+[bridge split] 38.2 s wall: load 0.0 / ticks 24.5 / reads 0.5 / other 9.0 / outside calls 4.2 s
+rc=2

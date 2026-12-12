@@ -1,0 +1,8 @@
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 21.168001 at long -13.0093); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 0.87240005 at long -13.7623); the map may be dark
+PASS scene_sand_glare/start_small_list 
+FAIL scene_sand_glare/glare_desert ExpectationFailed: desert: lee exposure wrong (sand 1.00, paved 1.00)
+UNMEASURED scene_sand_glare/glare_forest upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sand_glare/foil_sand_glare_off upstream failed -- this chain's state is meaningless
+[bridge split] 29.7 s wall: load 0.0 / ticks 18.9 / reads 0.5 / other 6.6 / outside calls 3.7 s
+rc=1

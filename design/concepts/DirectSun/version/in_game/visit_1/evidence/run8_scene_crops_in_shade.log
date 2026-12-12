@@ -1,0 +1,8 @@
+NOTE tile_in_band (8.0, 20.0): no tile at local day (hour 0.8656 at long -13.0093); the map may be dark
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 9.9464 at long 58.2649); the map may be dark
+PASS scene_crops_in_shade/start_small_list 
+UNMEASURED scene_crops_in_shade/crops_low ExpectationFailed: UNMEASURED: low Plant_Rice: missing sown plants
+UNMEASURED scene_crops_in_shade/crops_high an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low Plant_Rice: missing sown plants
+UNMEASURED scene_crops_in_shade/foil_shade_takes_light_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low Plant_Rice: missing sown plants
+[bridge split] 37.5 s wall: load 0.0 / ticks 27.2 / reads 0.3 / other 6.5 / outside calls 3.4 s
+rc=2

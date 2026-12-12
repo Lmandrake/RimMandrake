@@ -1,0 +1,10 @@
+NOTE tile_in_band (60.0, 89.0): no tile at local day (hour 14.531601 at long -13.0093); the map may be dark
+PASS scene_colonist_shade_path/start_routes 
+PASS scene_colonist_shade_path/undrafted_takes_the_shade 
+FAIL scene_colonist_shade_path/drafted_goes_straight ExpectationFailed: the drafted colonist left the straight line for 25 % of the way
+UNMEASURED scene_colonist_shade_path/foil_pathing_row_off upstream failed -- this chain's state is meaningless
+[bridge split] 55.5 s wall: load 0.0 / ticks 35.8 / reads 5.9 / other 4.8 / outside calls 9.0 s
+[bridge split] WARN 378 calls of jawa/map_info (5.9 s): batch them
+[bridge split] WARN 188 calls of jawa/safe_advance (35.8 s): batch them
+[bridge split] WARN 182 calls of jawa/pawn_census (1.4 s): batch them
+rc=1

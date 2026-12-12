@@ -1,0 +1,2 @@
+A test map made by jawa/world_tile_map_generate is an unnamed player Settlement: vanilla raises Dialog_NamePlayerFactionAndSettlement, which pauses the clock and moves the current map back to an earlier map during a long advance; call jawa/name_colony after each generate and put the current map back after each advance (DirectSun visit 1).
+item: RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_ACCEPTANCE_VISIT_ONE
