@@ -13,9 +13,15 @@ import os
 import sys
 
 try:
-    from .test_process import under_test
+    from . import test_process
 except ImportError:
-    from test_process import under_test
+    import test_process
+
+
+def under_test():
+    """test_process.under_test, looked up at each call, so a test's patch of it ends with the patch."""
+    return test_process.under_test()
+
 
 LIVE = "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md"
 

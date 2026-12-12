@@ -132,6 +132,31 @@ def probe_guard_problems():
     return [f"a probe carries a {t} s deadline, under {floor} s" for t in seen if t is None or t < floor]
 
 
+def late_binding_problems():
+    """A test that patches test_process.under_test to False must not leave a settings reader routed to the live files
+    once the patch ends: settings_source (and conductor_log_guard) imported for the first time inside such a patch
+    kept the mock, and selftest_gemini_lane read the live list_dispatch.json under the door (2026-12-12)."""
+    probe = (
+        "import sys; from unittest.mock import patch; import test_process\n"
+        "with patch.object(test_process, 'under_test', return_value=False):\n"
+        "    import settings_source, conductor_log_guard\n"
+        "from pathlib import Path\n"
+        "live = settings_source.SOURCE / 'rimflow/list_dispatch.json'\n"
+        "bad = []\n"
+        "if Path(settings_source.settings_path(live)) == live: bad.append('settings_source')\n"
+        "try:\n"
+        "    conductor_log_guard.refuse_if_test(conductor_log_guard.LIVE)\n"
+        "    bad.append('conductor_log_guard')\n"
+        "except conductor_log_guard.TestWroteLiveLog:\n"
+        "    pass\n"
+        "print(','.join(bad))\n")
+    run = subprocess.run([sys.executable, "-c", probe], cwd=ROOT / "src/RimMandrake/rimflow", capture_output=True,
+                         text=True, timeout=60, env=dict(os.environ, RM_UNDER_SELFTEST="1"))
+    if run.returncode:
+        return [f"late-binding probe could not run: {(run.stderr.strip().splitlines() or ['?'])[-1]}"]
+    return [f"{name} keeps a patched under_test after the patch ends" for name in run.stdout.strip().split(",") if name.strip()]
+
+
 def main():
     probes = (
         ('open(HERE / "list_dispatch.json")', [(1, "list_dispatch.json")]),
@@ -155,6 +180,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
         problems.extend(guard_problems(Path(td)))
     problems.extend(probe_guard_problems())
+    problems.extend(late_binding_problems())
     for directory in ("src", "infrastructure", "design"):
         if not (ROOT / directory).is_dir():
             continue

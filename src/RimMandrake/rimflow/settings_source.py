@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 
 if __package__:
-    from .test_process import under_test
+    from . import test_process
 else:
-    from test_process import under_test
+    import test_process
 
 SOURCE = Path(__file__).resolve().parent.parent
 PIPELINE_FIXTURE = SOURCE / "rimflow/fixtures/settings"
@@ -24,7 +24,7 @@ def settings_path(path):
     if not isinstance(path, (str, bytes, os.PathLike)):
         return path
     source = Path(os.fsdecode(path))
-    if source.name not in SETTINGS_NAMES or not under_test():
+    if source.name not in SETTINGS_NAMES or not test_process.under_test():   # looked up per call: a test's patch must end
         return path
     source = source.resolve()
     if not source.is_relative_to(SOURCE):
