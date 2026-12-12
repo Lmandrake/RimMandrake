@@ -9816,11 +9816,11 @@
    "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 519.13,
-    "last": "6160/6161 checks passed",
-    "at": "2026-12-12T11:51:51Z",
-    "result": "FAIL",
+    "rc": 0,
+    "seconds": 953.56,
+    "last": "6163/6163 checks passed",
+    "at": "2026-12-12T12:24:59Z",
+    "result": "PASS",
     "build": "380b8dad2b3afb3f6a49",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
