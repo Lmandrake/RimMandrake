@@ -66,10 +66,11 @@ PRUNE_MARKERS = (
 )
 CAP_LINE = "Reached max messages limit"
 MIN_TICKS = 2500
-# The load call that scene.py makes for a site (the tool is in skills/rimbridge/references/tool_census.txt). It answers
-# when the map data is there and the game is paused.
+# The tool is in skills/rimbridge/references/tool_census.txt. readiness "playable": the prover ticks at once, and at
+# "mapData" (scene.py's level) the game is still MapInitializing: rimworld/step_game_ticks then returns with the clock
+# unmoved and Log.Warning does not land (Steve1, 2026-12-11: "the clock moved 0 ticks").
 LOAD_TOOL = "rimworld/load_game_ready"
-LOAD_ARGS = {"timeoutMs": 280000, "readiness": "mapData", "pauseIfNeeded": True}
+LOAD_ARGS = {"timeoutMs": 280000, "readiness": "playable", "pauseIfNeeded": True}
 # Think nodes that sit AFTER JobGiver_TakeDrugsForDrugPolicy and JobGiver_MoveDrugsToInventory in a colonist's tree (Core
 # SubTrees_Misc.xml MainColonistBehaviorCore, then Humanlike.xml's idle nodes; the selftest reads the installed defs). A
 # colonist that holds a job from one of them walked both drug-policy nodes in that think cycle, and each of the two
@@ -234,6 +235,7 @@ class _FakeBridge:
             self.tools = {x.strip() for x in f if x.strip() and not x.startswith("#")}
         self.log_path, self.giver, self.load_ok = log_path, colonist_giver, load_ok
         self.tick, self.sentinel, self.calls = 377500, None, []
+        self.playable = True   # a load that answers before the map plays leaves the clock and the log dead (Steve1, live)
 
     def _log(self, text):
         with open(self.log_path, "a", encoding="utf-8", newline="") as f:
@@ -244,6 +246,7 @@ class _FakeBridge:
             raise RuntimeError("tools/call failed: Tool '%s' not found" % tool)
         self.calls.append(tool)
         if tool == "rimworld/load_game_ready":
+            self.playable = kw.get("readiness") in ("playable", "visual")
             if self.load_ok:
                 self._log(REAL_LOAD_LINE)
                 self._log("2026-12-11 18:58:52.732  INFO [Verse] %s from saved drug policy 'No drugs'." % PRUNE_MARKERS[0])
@@ -251,7 +254,7 @@ class _FakeBridge:
         if tool == "jawa/running_mods":
             return {"packageIds": ["ludeon.rimworld", "mandrake.rm.biomes"]}
         if tool == "jawa/static_call":
-            if kw.get("method") == "Warning":
+            if kw.get("method") == "Warning" and self.playable:
                 self.sentinel = kw.get("args")
                 self._log("2026-12-11 19:00:00.000  WARN [Verse] %s" % self.sentinel)
             return {"success": True}
@@ -260,7 +263,7 @@ class _FakeBridge:
         if tool == "jawa/time_clock":
             return {"ticksGame": self.tick}
         if tool == "jawa/pawn_census":
-            job = {"def": "Meditate", "startTick": 377503, "giver": self.giver} if self.giver else None
+            job = {"def": "Meditate", "startTick": 377503, "giver": self.giver} if self.giver and self.tick > 377503 else None
             return {"success": True, "truncated": 0, "pawns": [
                 {"id": "Human1", "isColonist": True, "spawned": True, "dead": False, "downed": False, "job": job},
                 {"id": "RM_Ullai2", "isColonist": False, "spawned": True, "dead": False, "downed": False,
@@ -268,7 +271,8 @@ class _FakeBridge:
         return {"success": True}
 
     def ticks(self, n):
-        self.tick += n
+        if self.playable:
+            self.tick += n
 
 
 def _measure_case(name, want, load_site=True, **fake_kw):
