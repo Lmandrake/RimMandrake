@@ -573,7 +573,8 @@ def wire_clicks(B, rows, case, origin):
             V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not restore auto-link or wire jobs"})
 
 
-FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_forced_only", "FW_live_end_sparks_dead_does_not",
+FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_forced_only", "FW_touchdown_curves",
+                     "FW_live_end_sparks_dead_does_not",
                      "FW_shock_cells_under_drawn_wire", "FW_no_new_errors", "FW_look_judged"]
 KINK_ARC, KINK_DEG, KINK_STEP, FORCE_NEAR = 0.12, 50.0, 0.02, 0.3   # CordShapeAudit.KinkArc/KinkDeg/KinkStep/ForceNear
 
@@ -616,6 +617,37 @@ def kink_turns(pts):
         ux, uz, vx, vz = q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]
         tr[i] = math.atan2(ux * vz - uz * vx, ux * vx + uz * vz)
     return [((i - 1 + (k - 1) / 2.0) * KINK_STEP, abs(sum(tr[i:i + k - 1])) * 180 / math.pi, q[i + (k - 1) // 2]) for i in range(1, n - k)]
+
+
+TOUCH_ARC, TOUCH_PAST, TOUCH_PASS_DEG, TOUCH_FAIL_DEG = 0.25, 0.6, 45.0, 60.0   # AerialSelfTest.TouchArc/TouchPast/TouchPassDeg/TouchFailDeg
+
+
+def touchdown_turn(pts, ground_from):
+    """AerialSelfTest.TouchTurn in Python (bar fallen_wire_curves_onto_ground): the largest turn in degrees summed over TOUCH_ARC of line, on the
+    stretch from the insulator to TOUCH_PAST cell past the touchdown -> (deg, (x, z)). CordShapeAudit.Kinks (50 deg in 0.12 cell) let the
+    judged V through (Steve2, 2026-12-12: 94 deg in 0.42 cell read 41 in 0.12; this reads it 70)."""
+    if ground_from is None or ground_from < 0 or len(pts) < 3:
+        return 0.0, tuple(pts[-1]) if pts else None
+    cum = 0.0
+    for a, b in zip(pts[:ground_from], pts[1:ground_from + 1]):
+        cum += math.dist(a, b)
+    end = cum + TOUCH_PAST
+    total = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
+    q = resample(pts, KINK_STEP)
+    n, k = len(q), max(2, int(round(TOUCH_ARC / KINK_STEP)))
+    step = total / max(1, n - 1)
+    tr = [0.0] * n
+    for i in range(1, n - 1):
+        ux, uz, vx, vz = q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]
+        tr[i] = math.atan2(ux * vz - uz * vx, ux * vx + uz * vz)
+    worst, at = 0.0, tuple(pts[-1])
+    i = 1
+    while i + k - 1 < n - 1 and i * step <= end:
+        d = abs(sum(tr[i:i + k - 1])) * 180 / math.pi
+        if d > worst:
+            worst, at = d, tuple(q[i + (k - 1) // 2])
+        i += 1
+    return worst, at
 
 
 def grid_walk(a, b):
@@ -720,6 +752,18 @@ def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
     V.row(rows, "FW_wall_kinks_forced_only", "PASS" if not unforced else "FAIL", "MOD",
           {"wires": len(w1), "blocked": [w.get("blocked") for w in w1], "worstTurnDeg": round(wall_worst, 1), "forcedWindows": forced_n,
            "unforced": unforced[:5]})
+    # the touchdown (no sharp bend where it touches down): two readings; between them a look decides. Beside the wall a reading over
+    # the PASS line stands only where it is forced (a wall cell within FORCE_NEAR)
+    td = []
+    for w in w1 + w3:
+        deg, at = touchdown_turn(w["pts"], w.get("groundFrom", -1))
+        td.append((deg, at, tuple(w["at"]) == m1 and forced(at)))
+    td_open = [d for d, at, f in td if not f]
+    td_worst = max(td_open or [0.0])
+    td_out = "PASS" if td_worst <= TOUCH_PASS_DEG else "FAIL" if td_worst >= TOUCH_FAIL_DEG else "UNDECIDED"
+    V.row(rows, "FW_touchdown_curves", td_out, "MOD",
+          {"worstTurnDeg": round(td_worst, 1), "passAtMost": TOUCH_PASS_DEG, "failAtLeast": TOUCH_FAIL_DEG, "arcCell": TOUCH_ARC,
+           "wires": [[round(d, 1), [round(at[0], 2), round(at[1], 2)], f] for d, at, f in td]})
     c1 = B.ap("census")
     a1 = anchors_by_pos(c1)
     live1, live3 = a1.get(m1, {}).get("fallenLive"), a1.get(m3, {}).get("fallenLive")

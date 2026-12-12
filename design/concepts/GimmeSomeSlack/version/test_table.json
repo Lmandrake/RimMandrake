@@ -9124,6 +9124,25 @@
    "built_in_stage": "3",
    "for_bar": "fallen_wire_curves_onto_ground"
   },
+  "T_FALLEN_TOUCHDOWN_ROUND": {
+   "id": "T_FALLEN_TOUCHDOWN_ROUND",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py",
+   "section": "AerialSelfTest FallenTouchdownRound; validation_aerial.touchdown_turn",
+   "observes": "the shipped fallen wire's touchdown: the largest turn in a quarter cell from the insulator to 0.6 cell past the touchdown (PASS <= 45 deg, a V >= 60 deg, between them a look decides), swept as T_FALLEN_CURVE_OFFLINE sweeps it: no open-ground touchdown of a break 3 or more cells out reads a V, beside a wall a V only where a blocked cell forces it; breaks under 3 cells counted apart (KNOWN_LIMITS.md). The judged live V (LOOK-GimmeSomeSlack-live_game-1-27fa3a, Steve2, evidence in_game/visit_2/evidence/fw_touchdown_v_steve2.json) reads 66 deg, a V; a planted round curve reads a curve. Red on the judged commit 37bf51df20 (729 V of 5760 open lays), green on the fix",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs",
+    "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+    "src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py",
+   "built_in_stage": "6",
+   "for_bar": "fallen_wire_curves_onto_ground"
+  },
   "T_FLIP_FRESH_OFFLINE": {
    "stage": "4-5",
    "file": "src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_flip_fresh.py",
@@ -11651,6 +11670,7 @@
    "proves_at": "6",
    "decides": [
     "T_FALLEN_CURVE_OFFLINE",
+    "T_FALLEN_TOUCHDOWN_ROUND",
     "sc_fallen_wire_curve_look"
    ],
    "supports": [
@@ -11660,7 +11680,8 @@
     "OWNER.jsonl#OWNER:1796104415515303327"
    ],
    "offline_decides": [
-    "T_FALLEN_CURVE_OFFLINE"
+    "T_FALLEN_CURVE_OFFLINE",
+    "T_FALLEN_TOUCHDOWN_ROUND"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,

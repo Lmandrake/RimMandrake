@@ -4,6 +4,7 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- A fallen overhead wire drops from its insulator in one round curve onto the ground, with no V where it touches down: the touchdown may move on along the wire, and the drop may lean toward it or swing to one side, until the turn is round; a coil lies clear of the foot of the drop. A wire broken under 3 cells from its mast may still curl at its foot when it falls up the screen (KNOWN_LIMITS.md).
 - A cord whose run ends inside a wall or rock, or at a device it slides under, is laid again as soon as its net turns live or dead (its cord kept the old state until an unrelated change redrew the map, so a fresh build after a reload differed from the running cords by that one edge).
 - A device of any mod may declare where a cord enters it (`RimMandrake.GimmeSomeSlack.CordEntryExtension`, `entry` Side or Corners; none = Side). A Corners device takes its cord at a corner of its footprint on a diagonal, on every path, a conduit run under it included, never through a pipe port on the middle of a side (owner, his FlowWorks walk of 2026-11-29). FlowWorks' pumps, pumping stations and liquid works declare Corners. `selftest_gss_cord_entry_census.py` checks every pipe device on a list with both mods.
 - A cord that goes through a wall leaves its wall plug or outlet straight, on both sides of the wall, and does not bend sharp past it; a plug facing a power strip lines up with its socket; a device standing against the wall takes the cord straight in under it.

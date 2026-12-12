@@ -1018,9 +1018,128 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return worst;
         }
 
+        /// <summary>The touchdown's turn reading (bar fallen_wire_curves_onto_ground): the largest turn, in degrees, summed with its sign over
+        /// <see cref="TouchArc"/> of line, on the stretch from the insulator to <see cref="TouchPast"/> cell past the touchdown, and where it is.
+        /// CordShapeAudit.Kinks (50 degrees in 0.12 cell) let a V through here: the judged live wire of LOOK-GimmeSomeSlack-live_game-1-27fa3a
+        /// (Steve2, west mast, 2026-12-12) turned 94 degrees in 0.42 cell at its touchdown and read 41 degrees in 0.12 cell, under that limit.</summary>
+        internal static (double deg, P2 at) TouchTurn(FallenLay f)
+        {
+            if (f.GroundFrom < 0 || f.Pts.Count < 3) return (0, f.Tip);
+            var pts = f.Pts.Select(p => new V2(p.X, p.Z)).ToList();
+            double end = Geo.CumLen(pts)[f.GroundFrom] + TouchPast;
+            List<V2> q = Geo.Resample(pts, CordShapeAudit.KinkStep);
+            int n = q.Count, k = Math.Max(2, (int)Math.Round(TouchArc / CordShapeAudit.KinkStep));
+            double step = Geo.Length(pts) / Math.Max(1, n - 1);
+            var t = new double[n];
+            for (int i = 1; i < n - 1; i++)
+            {
+                V2 u = q[i] - q[i - 1], v = q[i + 1] - q[i];
+                t[i] = Math.Atan2(u.X * v.Z - u.Z * v.X, u.X * v.X + u.Z * v.Z);
+            }
+            double worst = 0; P2 at = f.Tip;
+            for (int i = 1; i + k - 1 < n - 1 && i * step <= end; i++)
+            {
+                double s = 0;
+                for (int j = i; j < i + k - 1; j++) s += t[j];
+                double d = Math.Abs(s) * 180 / Math.PI;
+                if (d > worst) { worst = d; V2 m = q[i + (k - 1) / 2]; at = new P2(m.X, m.Z); }
+            }
+            return (worst, at);
+        }
+
+        /// <summary>The window of the touchdown reading (a turn summed over a quarter cell: 45 degrees there is a radius of 0.32 cell, 15 pixels
+        /// at play zoom, a bend; the judged V read 66 degrees, a radius of 0.2 cell), and how far past the touchdown it reads.</summary>
+        internal const double TouchArc = 0.25, TouchPast = 0.6;
+        /// <summary>The two readings: a touchdown that turns no more than TouchPassDeg in TouchArc reads as a curve, one that turns
+        /// TouchFailDeg or more reads as a V (the judged live V: 66). Between them a look decides (two_readings).</summary>
+        internal const double TouchPassDeg = 45, TouchFailDeg = 60;
+        /// <summary>A break under this many cells from its mast leaves a cable (2.1 cells) hardly longer than a lamp mast's insulator is high: falling
+        /// up the screen, it comes down past its own ground run and must turn back up it within a cell, a curl at its foot (KNOWN_LIMITS.md). Those
+        /// lays are read and counted, and do not decide the check.</summary>
+        internal const double TouchShortBreak = 3;
+
+        /// <summary>T_FALLEN_TOUCHDOWN_ROUND (bar fallen_wire_curves_onto_ground, "no sharp bend where it touches down; only a wall or another blocked
+        /// cell may force a tight turn"): the shipped fallen wire, as LayFallenStrands lays it, over the sweep of FallenTouchdown (16 directions, 2 to
+        /// 14 cells, both insulator heights, 1 to 3 strands, 6 seeds; open ground and beside a wall). On open ground no touchdown of a break
+        /// TouchShortBreak or more from its mast reads a V (TouchFailDeg); the PASS and between counts are printed with it. Beside a wall a V
+        /// stands only where the wall forces it: a blocked cell lies within ForceNear of it, or the same strands laid without the wall read no V
+        /// there (the wall kept the drop from swinging round: a drop is never drawn over a blocked cell it did not cross). The judged code read
+        /// 899 V on open ground (all breaks).</summary>
+        private static void FallenTouchdownRound()
+        {
+            int lays = 0, open = 0, pass = 0, fail = 0, between = 0, shortOpen = 0, shortV = 0, walledV = 0, wallNear = 0, wallCaused = 0, unforced = 0;
+            double worst = 0, worstShort = 0; string where = "", whereW = "";
+            double[] lengths = { 2.0, 3.5, 5.0, 7.0, 10.0, 14.0 };
+            double[] heights = { 1.9, 3.22 };
+            for (int dir = 0; dir < 16; dir++)
+                foreach (double len in lengths)
+                    foreach (double ht in heights)
+                        for (int count = 1; count <= 3; count++)
+                            for (int seed = 1; seed <= 6; seed++)
+                                foreach (bool wall in new[] { false, true })
+                                {
+                                    if (wall && len < 3) continue;
+                                    double a = dir * Math.PI / 8, cx = Math.Cos(a), cz = Math.Sin(a);
+                                    var basePt = new P2(40.5, 40.5);
+                                    var tips = new List<P2> { new P2(40.5 - 0.3, 40.5 + ht), new P2(40.5, 40.5 + ht), new P2(40.5 + 0.3, 40.5 + ht) };
+                                    var brk = new P2(40.5 + len * cx, 40.5 + len * cz);
+                                    int wx = (int)Math.Floor(40.5 + 0.5 * len * cx), wz = (int)Math.Floor(40.5 + 0.5 * len * cz);
+                                    int sd = seed;
+                                    Func<int, int, bool> walk = !wall ? (x, z) => true : (Func<int, int, bool>)((x, z) =>
+                                    {
+                                        int d = Math.Abs(cx) >= Math.Abs(cz) ? (x == wx ? Math.Abs(z - wz) : 99) : (z == wz ? Math.Abs(x - wx) : 99);
+                                        return d > 2 || d == 1 + sd % 2;
+                                    });
+                                    List<FallenLay> strands = AerialMath.LayFallenStrands(tips, basePt, brk, len * 1.05, seed * 131 + dir, count, walk);
+                                    List<FallenLay> bare = null;      // the same strands with the wall taken away: what the wall itself changed
+                                    for (int si = 0; si < strands.Count; si++)
+                                    {
+                                        FallenLay f = strands[si];
+                                        lays++;
+                                        var (deg, at) = TouchTurn(f);
+                                        string here = "dir " + dir + " len " + len + " ht " + ht + " n " + count + " seed " + seed + " at (" + at.X.ToString("0.00") + "," + at.Z.ToString("0.00") + ")";
+                                        if (!wall && len < TouchShortBreak)
+                                        {
+                                            shortOpen++;
+                                            if (deg >= TouchFailDeg) shortV++;
+                                            worstShort = Math.Max(worstShort, deg);
+                                        }
+                                        else if (!wall)
+                                        {
+                                            open++;
+                                            if (deg <= TouchPassDeg) pass++; else if (deg >= TouchFailDeg) fail++; else between++;
+                                            if (deg > worst) { worst = deg; where = here; }
+                                        }
+                                        else if (deg >= TouchFailDeg)
+                                        {
+                                            walledV++;
+                                            bool forced = false;
+                                            for (int x = (int)Math.Floor(at.X) - 1; x <= (int)Math.Floor(at.X) + 1 && !forced; x++)
+                                                for (int z = (int)Math.Floor(at.Z) - 1; z <= (int)Math.Floor(at.Z) + 1 && !forced; z++)
+                                                    if (!walk(x, z) && Math.Max(Math.Max(x - at.X, at.X - (x + 1)), 0) + Math.Max(Math.Max(z - at.Z, at.Z - (z + 1)), 0) <= CordShapeAudit.ForceNear) forced = true;
+                                            if (forced) { wallNear++; continue; }
+                                            bare = bare ?? AerialMath.LayFallenStrands(tips, basePt, brk, len * 1.05, seed * 131 + dir, count, (x, z) => true);
+                                            if (si < bare.Count && TouchTurn(bare[si]).deg < TouchFailDeg) { wallCaused++; continue; }
+                                            unforced++; whereW = here + " " + deg.ToString("0.0") + " deg";
+                                        }
+                                    }
+                                }
+            // the reading, pass or fail: counts on each side of both lines, the worst value and where, the short breaks apart
+            Console.WriteLine("T_FALLEN_TOUCHDOWN_ROUND: " + lays + " lays; open ground, breaks " + TouchShortBreak + "+ cells out: " + open + " lays, worst touchdown turn in "
+                + TouchArc + " cell " + worst.ToString("0.0") + " deg at " + where + "; PASS reading (<= " + TouchPassDeg + ") " + pass + ", V (>= " + TouchFailDeg + ") " + fail
+                + ", between " + between + "; short breaks (under " + TouchShortBreak + " cells, not deciding): " + shortOpen + " lays, " + shortV + " V, worst "
+                + worstShort.ToString("0.0") + "; beside a wall: " + walledV + " V (" + wallNear + " within " + CordShapeAudit.ForceNear + " cell of a blocked cell, "
+                + wallCaused + " where the same lay without the wall reads none), unforced " + unforced);
+            C(open > 0 && fail == 0, "T_FALLEN_TOUCHDOWN_ROUND fallen wire, open ground: no touchdown reads a V (turn in " + TouchArc + " cell >= " + TouchFailDeg
+                + " deg): " + fail + " of " + open + " lays do; " + pass + " read a curve (<= " + TouchPassDeg + "), " + between + " between; worst " + worst.ToString("0.0") + " deg at " + where);
+            C(unforced == 0, "T_FALLEN_TOUCHDOWN_ROUND fallen wire, beside a wall: a touchdown V (>= " + TouchFailDeg + " deg) only where the wall forces it (a blocked cell within "
+                + CordShapeAudit.ForceNear + " cell, or the same lay without the wall reads none): " + unforced + " unforced of " + walledV + (unforced > 0 ? "; one at " + whereW : ""));
+        }
+
         private static void Fallen()
         {
             FallenTouchdown();
+            FallenTouchdownRound();
             Func<int, int, bool> open = (x, z) => true;
             var basePt = new P2(10.5, 10.5);
             var top = new P2(10.5 + 0.087, 10.5 + 3.22);                 // the middle insulator, 3.22 cells up

@@ -49,3 +49,12 @@ With this mod off, or the conduit def unticked in its settings, a conduit ending
 - `r3_crop_list.json` rect x,z is the crop's bottom-left corner, not its centre (r3_35 is now 169,100 7x7 and shows the bench entry).
 
 - Round 7, class 6 by posing the strip (PoseStrip): tried and NOT kept. (a) GPT patch (round gss_r7_a): for an upstream edge whose far node shares the strip's cell, read the lead direction from the first Via point / far.Pos / attachment instead of the degenerate ArmDir. Built and measured: nothing changed (r6_corners 5/12/15/13, sharp_exit 1/3/4/4, identical to baseline), because the snapped direction was already the same. (b) Pose census (GSS_POSE_DEBUG hook, since removed) on Modern: every strip's lead already points along its edge's raw course; 150,113 -> stub_wall:147,113 leads -x correctly. (c) Forcing each of the four lead arms on the two Modern offenders: 150,113 keeps its shoulder in all four (it is the HOP repair detour round the blocked cell 150,114: the wall forces the bend, the strand turns 0.1 cell after the nub); 180,102 -> transmitter loses its corner only with lead (0,1) (up), which swaps it for two sharp socket bends on its other two cords (unforced 2 to 1 but socket 0 to 2). So the shoulder is a routing/plug-site matter (a hop round an obstacle just past the nub; a transmitter plug on the far side of the machine), not the strip's pose. Owner to decide: accept these shoulders (an obstacle forces them), or a tied loop (wire-tie) right after every strip lead, or let the transmitter use a plug on the face toward the strip. Offline numbers unchanged: Modern corners 5, sharp_exit 1.
+
+## A fallen wire broken under 3 cells from its mast may curl at its foot when it falls up the screen
+
+A cut wire of about 2 cells (a break under 3 cells from its mast) is hardly longer than a lamp mast's insulator is high. Falling up the
+screen, its drop comes down past its own short ground run and must turn back up it within about a cell, so it curls at its foot
+(`AerialMath.RoundTouchdown`). T_FALLEN_TOUCHDOWN_ROUND (`selftest_gss_fallen_touchdown_round.py`) reads those lays apart and does not
+let them decide: 18 of its 1152 short-break lays read 60 degrees or more in a quarter cell, all of them up-screen falls. Every break
+3 or more cells out reads under 60 (0 of 5760; 22 between 45 and 60 for a look). A round curl there would need more cable than the
+break leaves.
