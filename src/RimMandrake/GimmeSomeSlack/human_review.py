@@ -793,6 +793,24 @@ def g(st, c):
     return (st["origin"][0] + c[0], st["origin"][1] + c[1])
 
 
+def battery_ids(call, cells):
+    """-> {cell: battery id} for the cells that hold a battery: the gallery's two regions in one read each, then each cell
+    outside them alone (a station that walk_order.plan moved, such as station 3 of the grouped 0.4.0 walk at (17, 34))."""
+    bypos = {}
+    for reg in (REGION, REGION2):                  # the north gallery and the free area hold batteries too
+        lt = call("jawa/list_things", defName="Battery", rect="%d,%d,%d,%d" % reg, limit=500)
+        bypos.update({(t.get("x"), t.get("z")): t.get("id") or t.get("thingId") for t in lt.get("things") or []})
+    for c in cells:
+        c = tuple(c)
+        if c in bypos:
+            continue
+        lt = call("jawa/list_things", defName="Battery", rect="%d,%d,1,1" % c, limit=5)
+        for t in lt.get("things") or []:
+            if (t.get("x"), t.get("z")) == c:
+                bypos[c] = t.get("id") or t.get("thingId")
+    return {c: bypos[tuple(c)] for c in map(tuple, cells) if tuple(c) in bypos}
+
+
 def rect_of(st, pad=1):
     x, z = st["origin"]
     w, h = st["size"]
@@ -1277,10 +1295,7 @@ class Review(object):
             if r.get("survived") != len(per[k]):
                 self.notes.append("build %s: %s of %d survived %s" % (d, r.get("survived"), len(per[k]), (r.get("failed") or [])[:3]))
         self.say("built: %s" % self.builds)
-        bypos = {}
-        for reg in (REGION, REGION2):                  # the north gallery and the free area hold batteries too
-            lt = B.call("jawa/list_things", defName="Battery", rect="%d,%d,%d,%d" % reg, limit=500)
-            bypos.update({(t.get("x"), t.get("z")): t.get("id") or t.get("thingId") for t in lt.get("things") or []})
+        bypos = battery_ids(B.call, [c for c, _ in bats])
         for cell, pct in bats:
             tid = bypos.get(tuple(cell))
             if tid is None:
