@@ -580,10 +580,20 @@ def main(argv=None):
     ap.add_argument("--plant", action="store_true", help="plant a wrong fold in the real-ledger comparison: it must "
                     "go red")
     a = ap.parse_args(argv)
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            print("--", name[2:].replace("_", "-"))
-            fn()
+    for fn in (t_kept_answer_equals_todays_read_and_fold,
+               t_a_planted_wrong_fold_is_seen,
+               t_only_appends_are_tailed,
+               t_kept_record_of_other_code_is_not_used,
+               t_readers_never_wait,
+               t_a_record_that_cannot_be_read_is_made_again,
+               t_cannot_look_is_never_empty,
+               t_share_is_opt_in,
+               t_observer_without_fold,
+               t_git_source_equals_read_ledger_origin,
+               t_the_state_folder_is_reaped,
+               t_a_tail_update_writes_only_the_recent_record):
+        print("--", fn.__name__[2:].replace("_", "-"))
+        fn()
     if a.ledger:
         print("-- real ledger")
         real_ledger(a.ledger, a.plant)
