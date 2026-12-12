@@ -839,8 +839,69 @@ def t_a_walk_ticket_is_worked_before_his_walk():
         shutil.rmtree(root)
 
 
+
+def t_waits_shares_global_reads_within_one_tick():
+    """Two mods need the same global snapshot; a new Waits reads a new snapshot."""
+    from unittest.mock import patch
+    root = fake_root()
+    other = "OtherMod"
+    try:
+        shutil.copytree(os.path.join(root, "design", "concepts", MOD),
+                        os.path.join(root, "design", "concepts", other))
+        other_add = "OTHER_FAST_ADD_HIS_IDEA"
+        fast_path = os.path.join(root, "infrastructure", "state", "fast_adds", "other.json")
+        with open(fast_path, "w") as f:
+            json.dump({"id": other_add, "mod": other}, f)
+        items, by = ledger(It("FAKE_FAST_ADD_HIS_IDEA"), It(other_add), It("OLD_TICKET_ONE_HARNESS"))
+        switches = {"OLD_TICKET_ONE_HARNESS": "act fixture"}
+        # Reference outputs on the same files before reducing the number of reads.
+        expected = {}
+        for mod, iid in ((MOD, "FAKE_FAST_ADD_HIS_IDEA"), (other, other_add), (MOD, "OLD_TICKET_ONE_HARNESS")):
+            st = VF.mod_state(root, mod)
+            st["switches"] = switches
+            expected[mod, iid] = VF.side(iid, st, items, by, prose())
+        real_json, reads = VF._json, []
+
+        def counted(path):
+            if os.path.dirname(path).endswith("/fast_adds"):
+                reads.append(path)
+            return real_json(path)
+
+        with patch.object(VF, "_json", counted), patch.object(VF, "item_switches", return_value=switches) as sw:
+            w = VF.Waits(items, root=root, ledger_fn=lambda: (items, by), prose_of=prose(), road_back_fn=lambda m: set())
+            got = {(mod, iid): w.of(mod, iid) for mod, iid in expected}
+            check("shared reads preserve fast-add and switched-ticket classifications",
+                  all((got[key] is None) == (sd["side"] == "on") for key, sd in expected.items())
+                  and "switched off by pipe" in got[MOD, "OLD_TICKET_ONE_HARNESS"], got)
+            check("one tick reads switches once across two window mods", sw.call_count == 1, sw.call_count)
+            check("one tick parses each global fast-add file once across two window mods",
+                  len(reads) == 2 and len(set(reads)) == 2, reads)
+            with open(fast_path, "w") as f:
+                json.dump({"id": "OTHER_NEW_FAST_ADD", "mod": other}, f)
+            switches.clear()
+            fresh = VF.Waits(items, root=root, ledger_fn=lambda: (items, by), prose_of=prose(), road_back_fn=lambda m: set())
+            check("the next tick rereads changed global stores",
+                  fresh.of(other, other_add) is not None and sw.call_count == 2
+                  and len(reads) == 4 and not fresh._st[other]["switches"], str((sw.call_count, reads)))
+        with patch.object(VF, "item_switches", side_effect=VF.Unreadable("fixture control store unread")) as sw:
+            w = VF.Waits(items, root=root, ledger_fn=lambda: (items, by), prose_of=prose(), road_back_fn=lambda m: set())
+            for mod in (MOD, other):
+                w.of(mod, "OLD_TICKET_ONE_HARNESS")
+            check("one unread switch-store read keeps the cause on both mods",
+                  sw.call_count == 1 and all("fixture control store unread" in w._st[m]["switches_unread"]
+                                             for m in (MOD, other)), sw.call_count)
+        # A corrupt shared file makes both readings unread; the next tick can read a repaired file.
+        with open(fast_path, "w") as f:
+            f.write("{")
+        w = VF.Waits(items, root=root, ledger_fn=lambda: (items, by), prose_of=prose(), road_back_fn=lambda m: set())
+        check("a corrupt fast-add record holds both mods with the cause",
+              all("other.json" in (w.of(mod, "OLD_TICKET_ONE_HARNESS") or "") for mod in (MOD, other)))
+    finally:
+        shutil.rmtree(root)
+
+
 def main():
-    for t in [t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
+    for t in [t_waits_shares_global_reads_within_one_tick, t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,

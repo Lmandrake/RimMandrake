@@ -138,7 +138,17 @@ def red_deciders(vdir, tt, locked_ids):
     return out
 
 
-def mod_state(root, mod, now=None):
+def fast_adds(root):
+    """-> {mod: {ids}} from one reading of the global fast-add directory."""
+    out = {}
+    for p in glob.glob(os.path.join(root, "infrastructure", "state", "fast_adds", "*.json")):
+        fa = _json(p)
+        if isinstance(fa, dict) and fa.get("mod") and fa.get("id"):
+            out.setdefault(fa["mod"], set()).add(str(fa["id"]))
+    return out
+
+
+def mod_state(root, mod, now=None, fast_adds_fn=None):
     """-> {"mod", "window": bool, "why", "version", "stage", "visit", "owed", "owed_since", "last_walk_end", "lock_at",
     "roots", "walk_named", "red", "fast_adds", "id_rx"}. No version folder, a version not locked or a stage outside
     the window is window False with its why. Raises Unreadable when a file that exists cannot be read."""
@@ -190,10 +200,7 @@ def mod_state(root, mod, now=None):
     out["red"] = red_deciders(vdir, tt, set(lb.get("ids") or []) if isinstance(lb, dict) else set())
     out["checks"] = {str(t) for t, x in ((tt or {}).get("tests") or {}).items()
                      if isinstance(x, dict) and str(x.get("kind", "")).startswith("live")}
-    for p in glob.glob(os.path.join(root, "infrastructure", "state", "fast_adds", "*.json")):
-        fa = _json(p)
-        if isinstance(fa, dict) and fa.get("mod") == mod and fa.get("id"):
-            out["fast_adds"].add(str(fa["id"]))
+    out["fast_adds"] = (fast_adds_fn or (lambda: fast_adds(root)))().get(mod, set())
     word = re.sub(r"[^A-Z0-9]", "", mod.upper())
     out["id_rx"] = re.compile(r"(?:^|_)(?:DRIVE_%s_IN_GAME|STEWARD_%s|ROUTE_%s|CONFIRM_%s)(?:_|$)" % ((word,) * 4))
     out["driver_rx"] = re.compile(r"(?:^|_)DRIVE_%s_IN_GAME(?:_|$)" % word)
@@ -260,13 +267,13 @@ def cannot_start(it, now=None, switch=None, owner=True):
     return None
 
 
-def add_switches(st):
+def add_switches(st, switches_fn=None):
     """st with st["switches"], the live `pipe off item:` switches, for the real callers (show, the lane's Waits, the
     bundle restart). A store that cannot be read gives none, said in st["switches_unread"]: every launch still reads the
     store itself and refuses on it."""
     if isinstance(st, dict) and st.get("window") and "switches" not in st:
         try:
-            st["switches"] = item_switches()
+            st["switches"] = (switches_fn or item_switches)()
         except Unreadable as e:
             st["switches"], st["switches_unread"] = {}, str(e)
     return st
@@ -419,11 +426,26 @@ class Waits(object):
         self.items, self.root = items, root
         self._ledger, self._prose, self._rb = ledger_fn or ledger, prose_of, road_back_fn or road_back
         self._st, self._by, self._rbs = {}, False, {}
+        self._shared = {}
+
+    def _once(self, key, read):
+        """Share global values (or their unread cause) only for this tick's Waits instance."""
+        if key not in self._shared:
+            try:
+                self._shared[key] = read()
+            except Unreadable as e:
+                self._shared[key] = e
+        value = self._shared[key]
+        if isinstance(value, Unreadable):
+            raise value
+        return value
 
     def of(self, mod, iid):
         if mod not in self._st:
             try:
-                self._st[mod] = add_switches(mod_state(self.root, mod))
+                self._st[mod] = add_switches(
+                    mod_state(self.root, mod, fast_adds_fn=lambda: self._once("fast_adds", lambda: fast_adds(self.root))),
+                    switches_fn=lambda: self._once("switches", item_switches))
             except Unreadable as e:
                 self._st[mod] = {"unread": str(e)}
         st = self._st[mod]

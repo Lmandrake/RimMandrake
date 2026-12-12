@@ -187,6 +187,10 @@ read-only.
   start still gets its one fixer. Why: at 2:05 PM PST 2026-11-28 the tick ran a holder on an owed reading of visit 14
   in place of visit 14; at 2:20 PM the Conductor's `pipe off item:` on that reading held the whole mod.
 
+- **waits-shares-global-reads-within-one-tick.** A lane `Waits` instance reads the global item switches and parses
+  each fast-add record at most once across its window mods. The ticket sides match independent readings of the same
+  files. Each new instance reads changed stores afresh; an unreadable fast-add record still makes each mod unread.
+
 ## LIMITS
 
 None. The rule adds no time limit and no count limit.
