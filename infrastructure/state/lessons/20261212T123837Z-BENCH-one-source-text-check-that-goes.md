@@ -1,0 +1,2 @@
+One source-text check that goes red raises two alarm items at once: NIGHTLY_RED (selftest_flowworks_stock.py) and VV_MATRIX_RED (the AUTHORED suite) both read the same FlowWorks SelfTest cases, and red_dispatch launched a fixer on each within three minutes (2026-12-12 12:30Z and 12:33Z). A run on either item first greps the other's ledger for the same case names before editing, or the two runs edit the same lines.
+item: SELFTEST_FIX_FLOWWORKS_STOCK_ELFQ_JHJJ
