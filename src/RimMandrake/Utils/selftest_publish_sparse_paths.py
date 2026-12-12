@@ -29,23 +29,28 @@ def t_named_sparse_paths_commit():
         git(root,'rm','--sparse','--','art/old.png')
         (root/'art').mkdir(exist_ok=True);(root/'art/new.png').write_text('moved artwork\n')
         (root/'source/peer.txt').write_text('peer remains staged\n');git(root,'add','--','source/peer.txt')
+        staged_peer = git(root,'rev-parse',':source/peer.txt')
         sha=P.commit(str(root),['art/old.png','art/new.png'],'named artwork move\n')
         assert sha and git(root,'diff-tree','--no-commit-id','--name-only','-r',sha).splitlines()==['art/new.png','art/old.png']
         assert git(root,'rev-parse','HEAD:art/untouched.png')==original
         assert git(root,'show','HEAD:source/peer.txt')=='source/peer.txt'
         assert git(root,'diff','--cached','--name-only')=='source/peer.txt'
+        assert git(root,'rev-parse',':source/peer.txt')==staged_peer, 'publication changed the staged peer contents'
         (root/'source/code.txt').write_text('ordinary edit\n')
         sha=P.commit(str(root),['source/code.txt'],'ordinary named edit\n')
         assert git(root,'diff-tree','--no-commit-id','--name-only','-r',sha)=='source/code.txt'
         assert git(root,'diff','--cached','--name-only')=='source/peer.txt'
+        assert git(root,'rev-parse',':source/peer.txt')==staged_peer, 'publication changed the staged peer contents'
         (root/'art/second.png').write_text('second artwork\n')
         sha=P.commit(str(root),['art'],'named directory with omitted peer\n')
         assert git(root,'diff-tree','--no-commit-id','--name-only','-r',sha)=='art/second.png'
+        assert git(root,'rev-parse',':source/peer.txt')==staged_peer, 'publication changed the staged peer contents'
         assert git(root,'rev-parse','HEAD:art/untouched.png')==original
         git(root,'rm','--sparse','--','art/new.png')
         sha=P.commit(str(root),['art/new.png'],'only a staged sparse deletion\n')
         assert git(root,'diff-tree','--no-commit-id','--name-only','-r',sha)=='art/new.png'
         assert git(root,'diff','--cached','--name-only')=='source/peer.txt'
+        assert git(root,'rev-parse',':source/peer.txt')==staged_peer, 'publication changed the staged peer contents'
     print('named sparse publication worst=0 unintended or lost paths; limit=0; cases=12')
 
 
