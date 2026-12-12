@@ -298,6 +298,19 @@ def t_prepare_restarts_only_when_the_running_load_is_not_the_list():
     except RuntimeError:
         raised = True
     check(raised, "a failed deploy on a game this process does not hold still raises", log)
+    # RIMMANDRAKE_TRACE_PYRE_BLACKRAIN_ASH_PATCH_STALLS_THE_CLOCK (ArchSmall, 2026-12-12): `modcheck run` under WSL
+    # python could not reach the bridge at all, read that as "not on the composed list" and stopped and restarted the
+    # held game for nothing. No route from this process is COULD NOT LOOK: no restart, no deploy, the run stops.
+    log = []
+    try:
+        runner.prepare_live_list([("Mock", None)], keep=False, _hooks=hooks(log, gap=(
+            "jawa/running_mods raised (RimBridgeError: %s, and no amount of retrying will fix it.)" % runner.WSL_NO_ROUTE,)))
+        raised = None
+    except RuntimeError as e:
+        raised = str(e)
+    check(raised and runner.WSL_NO_ROUTE in raised and "restart" not in log and "deploy" not in log,
+          "no route to the bridge from WSL: the held game is never restarted or deployed to, the run stops with the no-route words",
+          (raised, log))
 
 
 def main():

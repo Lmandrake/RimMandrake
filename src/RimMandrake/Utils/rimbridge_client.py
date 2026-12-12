@@ -161,6 +161,9 @@ else:
 # instead of a false one that sends you looking at the game. Reported by a retired seat,
 # 2026-08-12, after it cost them the hunt twice.
 WSL = sys.platform.startswith("linux") and os.path.isdir("/mnt/c")
+# The words that open connect()'s error when WSL has no route to the bridge: a caller that must tell COULD NOT LOOK
+# from a real reading (modcheck's restart decision) matches on this one constant.
+WSL_NO_ROUTE = "cannot reach the bridge from WSL"
 
 # ADHOC_BRIDGE_CALL_LOG_1: every session (connect -> close) appends one row here so
 # northstar_driver/bridge_utilization.py can count ad-hoc python.exe scripts as ACTIVE
@@ -1220,7 +1223,7 @@ class RimBridge:
             # a game that is running fine. Name the real cause instead.
             if WSL:
                 raise RimBridgeError(
-                    "cannot reach the bridge from WSL, and no amount of "
+                    WSL_NO_ROUTE + ", and no amount of "
                     "retrying will fix it.\n"
                     "  RimBridge binds Windows loopback; WSL2 is NAT-mode, so "
                     "%s:%s has no route from here.\n"

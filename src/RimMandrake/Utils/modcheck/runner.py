@@ -36,6 +36,7 @@ _UTILS = os.path.dirname(_HERE)
 if _UTILS not in sys.path:
     sys.path.insert(0, _UTILS)
 import time_budget  # noqa: E402  (the one home of the bridge call limit)
+from rimbridge_client import WSL_NO_ROUTE  # noqa: E402  (no route to the bridge: could not look, never a list gap)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(_UTILS)))
 RIMFLOW_CLI = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "cli.py")
@@ -1801,6 +1802,10 @@ def prepare_live_list(mods, keep, _hooks=None):
     restart = None
     if owns:
         gap = h["gap"](package_ids)
+        blind = [g for g in gap if WSL_NO_ROUTE in g]
+        if blind:   # this process cannot reach any game: a restart and a deploy change nothing it could then read
+            raise RuntimeError("modcheck could not look at the running load, so the held game is not restarted: %s"
+                               % blind[0])
         if gap:
             restart = h["restart"](mods, gap)
             if restart.get("restarted"):
