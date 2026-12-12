@@ -382,9 +382,19 @@ def log_errors(s, base):
     return [str(x.get("Message", ""))[:300] for x in logs if any(f in str(x.get("Message", "")) for f in FORBIDDEN)]
 
 
+def _plain(v):
+    """v with every dict key a string: a record keyed by cell tuples broke json.dump after every component had passed
+    (scene_band_takes_heat_and_light, DirectSun visit 1, Steve2 2026-12-11)."""
+    if isinstance(v, dict):
+        return {(k if isinstance(k, (str, int, float, bool)) or k is None else str(k)): _plain(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    return v
+
+
 def write_result(name, t):
     rows = [dict(name=c.name, verdict=c.verdict, detail=str(c.detail)[:600],
-                 evidence=[e for e in c.evidence][-12:]) for c in t.components]
+                 evidence=_plain([e for e in c.evidence][-12:])) for c in t.components]
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({"scene": name, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "components": rows}, f,
