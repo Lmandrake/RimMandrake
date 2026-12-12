@@ -263,7 +263,7 @@ def t_table_build_records_offline_scene_runs():
             assert gzip.decompress(log.read_bytes()).decode().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
-        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=17")
+        print(f"table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases={len(scenes)}")
 
 
 def t_offline_output_is_lossless_compressed():

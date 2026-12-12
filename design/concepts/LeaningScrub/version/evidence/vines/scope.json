@@ -1,0 +1,23 @@
+[
+  {
+    "name": "assigned_vine_check_instruments",
+    "effect": "cmd:python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
+    "fooled_by": "Fixtures alone do not prove gameplay; live packets and sealed verdicts remain gated.",
+    "route": null,
+    "holds_why": "Already built. Earlier red and current green proof: design/concepts/LeaningScrub/version/evidence/vines/verification.md."
+  },
+  {
+    "name": "table_maker_registration",
+    "effect": "cmd:python3 design/concepts/LeaningScrub/version/pilot_throwaway/selftest_make_test_table.py",
+    "fooled_by": "Fixture wiring alone misses a stale table; coverage.json records the regenerated table.",
+    "route": null,
+    "holds_why": "Already built. Earlier red and current green proof: design/concepts/LeaningScrub/version/evidence/vines/verification.md."
+  },
+  {
+    "name": "sealed_snapshot_credit",
+    "effect": "cmd:python3 src/RimMandrake/rimflow/selftest_fresh_read_beside.py",
+    "fooled_by": "An index alone can lie; the original seal, path and bytes are also verified.",
+    "route": null,
+    "holds_why": "Already built. Earlier red and current green proof: design/concepts/LeaningScrub/version/evidence/vines/verification.md."
+  }
+]

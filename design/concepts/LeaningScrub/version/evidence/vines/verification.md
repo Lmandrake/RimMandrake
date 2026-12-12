@@ -5,7 +5,7 @@ Range and exact later live commands are in range.md and live.md beside this page
 
 `python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py` first exited 1
 before check_vines.py existed, printing `worst=3 missing instruments; limit=0;
-cases=3`. The current suite has 17 tests. Its official green output is the
+cases=3`. The current suite has 18 tests. Its official green output is the
 lossless offline_runs/selftest_vines_checks.txt.gz file beside this folder.
 The generator reads 12,870 arms, 4,279 growth-boundary arms, 72 wind headings and
 735 missing-field challenges. Exact bodies at and above 1.5, sixteen form names,
@@ -41,7 +41,7 @@ unavailable-game UNRUN was asserted. The three new collection contracts join the
 later gated pass; live.md defines one dense overlapping collection lane.
 
 `code_review_status.py check` reads the table maker and its fixture CLEAN,
-promises covered 4 of 4. For mod files the checker prints UNREADABLE (121 unrun live bars); those files
+promises covered 4 of 4. For mod files the checker prints UNREADABLE (121 unrun deciding bars); those files
 remain DIRTY under the standing build rule until check reads CLEAN. This batch
 makes no whole-mod CLEAN claim.
 
@@ -70,5 +70,47 @@ floats for band decisions. Separate neighbor challenges then reproduced false
 passes if a rounded label replaced an exact free or block equality witness.
 One equality-witness rule now covers both thresholds. range.md maps the two
 regions; float-red, float-equality-red and float-free-red logs preserve the red
-readings. The current 17-test suite and all 20 runnable offline commands pass,
+readings. The 17-test precision suite and all 20 runnable offline commands pass,
 and the current test file again has a recorded planted-fault red.
+
+The fresh repair check found a separate Weeper hole: a phase could skip its first
+successful clean opportunity and still spend the whole budget on later events.
+Sealed repair 3314e5e8da46d5c840c27fa9f1d3ebb932a1ab65 requires spending in original
+opportunity order and adds a thirteen-opportunity challenge. The current suite
+has 18 passing tests and a fresh recorded planted-fault red. Its checker is
+FLAGGED; its selftest is covered by the sealed repair receipt and has no flag.
+No third inspection of the mod files was requested. The repair-check JSON files
+beside this page preserve the decision and receipt.
+
+The pipeline itself missed the valid sealed read of validation_vines.py when it
+was reviewed at a later snapshot that did not change that file. Pipeline fix
+f88375615759bc18e2ab716a9f15537d0a65c32f adds a derived path/blob index, validated
+against the original intact seal or completion receipt. Historical known
+snapshots backfill it without another inspection or a whole-store scan. The
+real failure was reproduced in a temporary repository; the 52-test reader suite,
+legacy reader, machinery, Tweak and 44 Gemini-route tests pass. The implementation
+and its selftest read CLEAN across their promise pages. pipeline-live.json records
+normal use crediting the actual prior seal without a new reader. The two pipeline
+implementation files had existing FLAGGED records; the new test has its completed sealed independent read. That read added an
+access assertion proving that lookup skips unrelated records, watched red under
+a planted whole-store scan, then green; repair
+4108ceac7b4c78f570a3519c76a63b61ac3f6dbf and the pipeline-read decision/receipt
+JSON files record the completion. No further inspection of flagged implementation
+files was requested.
+
+The maker fixture's diagnostic count was also stale at 17 after its fixture grew
+to 20 scenes. A red/green output probe reproduces the discrepancy; the diagnostic
+now uses len(scenes). Its existing four promise checks read CLEAN. This reporting
+repair changes neither an acceptance predicate nor a locked bar.
+
+At closure the intake TEST SCOPE declaration was recorded through rimflow shape
+from the actual instrument, maker and pipeline acceptance commands, with their
+false-pass limits. This declaration was late; every code change still had its
+red-first regression and green verification. scope.json preserves the checks.
+The current producer has zero owed fresh reads (closure-read-debt.json).
+
+Final item outcome: `python3 src/RimMandrake/rimflow/list_shape.py holds
+RIMMANDRAKE_AUTOBUILD_LEANINGSCRUB_NINE_BARS_LEFT` returns HOLDS for all three
+parts. outcome.txt.gz preserves that reading. Current coverage remains 8 -> 4,
+with 20 green runnable offline commands, no stale input hashes and a matching
+red_seen test-file blob. No game or bridge was taken.

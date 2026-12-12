@@ -1,7 +1,7 @@
 {
  "mod": "LeaningScrub",
  "version": "0.1.0",
- "made": "2026-12-12T08:26:31Z",
+ "made": "2026-12-12T08:37:06Z",
  "made_by": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py (throwaway, no model)",
  "stages": {
   "4-5": "offline (blind)",
@@ -69,12 +69,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "0d8940d91632feedee3c",
+    "build": "055088ad3d8e7a4c377e",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
     "rc": 0,
-    "seconds": 12.7,
+    "seconds": 11.9,
     "last": "OK",
-    "at": "2026-12-12T08:26:13Z",
+    "at": "2026-12-12T08:36:51Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_vines_checks.txt.gz",
     "result": "PASS"
    }
@@ -386,12 +386,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "rc": 0,
     "seconds": 0.1,
     "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-12T08:26:13Z",
+    "at": "2026-12-12T08:36:51Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
     "result": "PASS"
    }
@@ -414,12 +414,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "all ok",
-    "at": "2026-12-12T08:26:13Z",
+    "at": "2026-12-12T08:36:51Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
     "result": "PASS"
    }
@@ -442,12 +442,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "rc": 0,
-    "seconds": 0.8,
+    "seconds": 0.6,
     "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
-    "at": "2026-12-12T08:26:13Z",
+    "at": "2026-12-12T08:36:52Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
     "result": "PASS"
    }
@@ -470,12 +470,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "rc": 0,
     "seconds": 0.3,
     "last": "  roster = [e.tag for e in (d.find(\"wildAnimals\") or []) if \"MayRequire\" not in e.attrib]",
-    "at": "2026-12-12T08:26:14Z",
+    "at": "2026-12-12T08:36:52Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
     "result": "PASS"
    }
@@ -498,12 +498,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "rc": 0,
-    "seconds": 7.3,
+    "seconds": 3.2,
     "last": "0 failure(s)",
-    "at": "2026-12-12T08:26:21Z",
+    "at": "2026-12-12T08:36:56Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
     "result": "PASS"
    }
@@ -526,12 +526,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "rc": 0,
-    "seconds": 5.1,
+    "seconds": 4.6,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-12T08:26:26Z",
+    "at": "2026-12-12T08:37:00Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
     "result": "PASS"
    }
@@ -554,12 +554,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "rc": 0,
-    "seconds": 1.9,
+    "seconds": 2.0,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-12T08:26:28Z",
+    "at": "2026-12-12T08:37:02Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
     "result": "PASS"
    }
@@ -582,12 +582,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "0 failure(s)",
-    "at": "2026-12-12T08:26:28Z",
+    "at": "2026-12-12T08:37:02Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
     "result": "PASS"
    }
@@ -610,12 +610,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "429de10b6887ca13436e",
+    "build": "82eee74ff10ab789ab1b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
     "rc": 0,
-    "seconds": 3.1,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.75s total -> OK",
-    "at": "2026-12-12T08:26:31Z",
+    "seconds": 3.7,
+    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.88s total -> OK",
+    "at": "2026-12-12T08:37:06Z",
     "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-028d2cb6-1797061718/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
     "result": "PASS"
    }

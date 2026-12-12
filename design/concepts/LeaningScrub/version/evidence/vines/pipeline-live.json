@@ -1,0 +1,9 @@
+{
+  "commit": "f88375615759bc18e2ab716a9f15537d0a65c32f",
+  "commands": [
+    "python3 src/RimMandrake/rimflow/fresh_reader.py read --fix a10baa84eab3ab2121c7f2ad5930cebc7be7f55c src/RimMandrake/LeaningScrub/validation_vines.py",
+    "python3 src/RimMandrake/rimflow/fresh_reader.py holds f88375615759bc18e2ab716a9f15537d0a65c32f src/RimMandrake/LeaningScrub/validation_vines.py"
+  ],
+  "output": "No paths need a fresh read.\nFresh read already complete: src/RimMandrake/LeaningScrub/validation_vines.py\n",
+  "local_time": "2026-12-12 12:51:50 AM PST"
+}

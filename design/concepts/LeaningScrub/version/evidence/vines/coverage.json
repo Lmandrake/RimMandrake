@@ -1,5 +1,16 @@
 {
+  "before_revision": "3dbcd04ca88e3c5850a39def33cfcf4a15f1188b",
   "before": 8,
+  "before_missing": [
+    "wind_sound",
+    "vine_hazard",
+    "walking",
+    "weeper",
+    "wind_vaporator",
+    "witness_observer",
+    "wind_audio",
+    "vine_contact"
+  ],
   "after": 4,
   "not_runnable": [
     "wind_sound",
@@ -35,6 +46,8 @@
     "sc_route_observer",
     "sc_economy_observer"
   ],
+  "stale": [],
+  "red_blob_current": true,
   "table_maker": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py",
   "product_source_changed": false,
   "game_taken": false
