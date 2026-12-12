@@ -231,6 +231,35 @@ def t_zero_token_rerun_wait_is_busy():
               "zero-token-rerun-wait-is-busy: %s rerun named in waits_on, expected %s, got %s" % (life, expected, got))
 
 
+def t_zero_token_deploy_wait_is_busy():
+    unit = "rm-game-deploy-flowworks-1795399400"
+    read_state = MD.read_state
+
+    def with_deploy(path):
+        st = read_state(path)
+        st.setdefault("mods", {}).setdefault("FlowWorks", {})["game_deploy"] = {
+            "unit": unit, "game": "a", "kind": "visit", "at": NOW - 600,
+        }
+        return st
+
+    with patch.object(MD, "read_state", side_effect=with_deploy):
+        rd = dispatch(fx={"unit_active": lambda name: name == unit})
+    row = rd["mods"]["FlowWorks"]
+    check(row.get("decision") == "live" and row.get("live") == []
+          and row.get("waits_on") == "%s (zero-token deploy of its game copy)" % unit,
+          "zero-token-deploy-wait-is-busy: the tick names the deploy only in waits_on (%r)" % row.get("waits_on"))
+
+    def probe(name, **kwargs):
+        return life if name == unit else "not-found"
+
+    for life, expected in (("active", "busy"), ("not-found", "waiting")):
+        with patch("role_launch.unit_state", side_effect=probe):
+            p = point()
+        check(p.get("m") == "MEASURED" and state(p) == expected and p.get("v") == 0,
+              "zero-token-deploy-wait-is-busy: %s deploy reads measured zero %s (%s/%s)"
+              % (life, expected, state(p), p.get("v")))
+
+
 def t_visit_writer_wait_is_busy():
     """live-pipeline-visit-is-busy, the writer case: the visit gate (decide_ingame) waits for a live run that writes the
     mod's files but that the page placed on no mod (a fast add, visit_writers). The real dispatch tick names it in the
@@ -584,6 +613,7 @@ def main():
     t_undriven_clock()
     t_live_pipeline_visit_is_busy()
     t_zero_token_rerun_wait_is_busy()
+    t_zero_token_deploy_wait_is_busy()
     t_visit_writer_wait_is_busy()
     try:
         t_remote_driver_is_busy()
