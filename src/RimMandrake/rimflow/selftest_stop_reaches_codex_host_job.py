@@ -83,7 +83,8 @@ def t_a_writing_stop_reaches_the_codex_host_job():
                 assert not C._q("SELECT id FROM stops WHERE unit=?", (unit,), arch)
                 row = C._q("SELECT * FROM stops WHERE unit=?", (unit,), steve, one=True)
                 assert row["state"] == "seen" and row["run"] and row["seen_n"] == 1, row
-                assert (row["deadline"] is not None) == (mode == "write_now"), row
+                expected_deadline = row["at"] + 5 * 60 if mode == "write_now" else None
+                assert row["deadline"] == expected_deadline, (unit, mode, row["deadline"], expected_deadline)
                 assert C.cmd_stop(order("unit:" + unit + ".service", mode))[0] == C.OK
                 assert len(C._q("SELECT id FROM stops WHERE unit=?", (unit,), steve)) == 1
 
