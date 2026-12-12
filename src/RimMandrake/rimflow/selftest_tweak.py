@@ -100,7 +100,8 @@ def t_directional_art_keeps_existing_building():
         assert T.path_kind(root, MOD, base, candidate, DEF) == 'art'
         for path in paths:
             assert T.path_kind(root, MOD, base, candidate, path) == 'art'
-        for fault in (new.replace('<rate>2', '<rate>3'), new.replace('(4,2)', '(5,2)'), new.replace('Things/Example', 'Things/Other')):
+        for fault in (new.replace('<rate>2', '<rate>3'), new.replace('(4,2)', '(5,2)'),
+                      new.replace('Things/Example', 'Things/Other'), new.replace('(5.3,5.3)', '(5.3,3.0)')):
             put(root, DEF, fault)
             bad = commit(root, "mechanical change", DEF)
             refuses(lambda: T.path_kind(root, MOD, base, bad, DEF), 'file shape')
