@@ -1860,6 +1860,7 @@ def _read_one(path):
         return out
     lines = _read_lines(path)
     for i, line in enumerate(lines):
+        lines[i] = None                 # parsed events replace their raw text; keep length for tail retry
         line = line.strip()
         if not line:
             continue

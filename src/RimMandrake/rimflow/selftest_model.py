@@ -1594,6 +1594,27 @@ def t_validate_reuses_constant_membership_sets():
                 "seat", "invalid seat crashed")
 
 
+def t_read_releases_raw_lines_as_events_are_parsed():
+    from unittest.mock import patch
+    raw = [json.dumps(ev(seat="BUILD", event="note", id="READ_MEMORY_PROBE_1", text="x"*500)) + "\n" for _ in range(40)]
+    loads = json.loads
+    retained = []
+    def parse(line):
+        retained.append(sum(value is not None for value in raw))
+        return loads(line)
+    with patch.object(model.os.path, "exists", return_value=True), patch.object(model, "_read_lines", return_value=raw), \
+            patch.object(model.json, "loads", side_effect=parse):
+        events = model._read_one("throwaway.jsonl")
+    assert len(events) == 40 and all(e["text"] == "x"*500 for e in events)
+    print("raw lines retained on last parse:", retained[-1], "of", len(raw))
+    assert retained[-1] <= 1, retained[-1]
+    # Tail retry still uses its original one-based location and reads the completed append.
+    good = json.dumps(ev(seat="BUILD", event="note", id="READ_MEMORY_PROBE_1", text="completed"))
+    with patch.object(model.os.path, "exists", return_value=True), \
+            patch.object(model, "_read_lines", side_effect=[["\n", "{"], ["\n", good]]):
+        assert model._read_one("throwaway.jsonl")[0]["text"] == "completed"
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

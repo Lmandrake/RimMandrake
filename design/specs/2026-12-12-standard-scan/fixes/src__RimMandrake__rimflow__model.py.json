@@ -51,6 +51,13 @@
       "test": "src/RimMandrake/rimflow/selftest_model.py::t_check_copies_only_the_objects_the_event_can_change",
       "red_first": true,
       "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
+    },
+    "validate-rebuilds-constant-sets-per-event": {
+      "verdict": "fixed",
+      "sha": "21e7690b0a5b9898d750344242c48f3bc3cc24f0",
+      "test": "src/RimMandrake/rimflow/selftest_model.py::t_validate_reuses_constant_membership_sets",
+      "red_first": true,
+      "evidence": "/home/mandrake/rm/runs/conductor_jobs/355adcd9912047eabc8fea831c2cbb71/evidence.log"
     }
   },
   "evidence": {
