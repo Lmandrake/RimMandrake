@@ -59,19 +59,20 @@ def t_a_remote_run_killed_on_its_host_stays_a_system_end():
     return sys_.startswith("KILLED") and bool(att.get("void")), (sys_, att.get("void"))
 
 
-TESTS = [t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight, t_a_remote_run_killed_on_its_host_stays_a_system_end]
 
 
 def main():
     fails = 0
-    for t in TESTS:
+    tests = [t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight,
+             t_a_remote_run_killed_on_its_host_stays_a_system_end]
+    for t in tests:
         try:
             ok, got = t()
         except Exception as e:  # noqa: BLE001
             ok, got = False, "%s: %s" % (type(e).__name__, e)
         print("%s  %s%s" % ("PASS" if ok else "FAIL", t.__name__, "" if ok else "  got: %s" % (got,)))
         fails += 0 if ok else 1
-    print("%d of %d passed" % (len(TESTS) - fails, len(TESTS)))
+    print("%d of %d passed" % (len(tests) - fails, len(tests)))
     return 1 if fails else 0
 
 

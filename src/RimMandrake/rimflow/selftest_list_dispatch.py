@@ -3814,6 +3814,18 @@ def t_an_advancing_mod_path_ticket_starts_at_the_load_line():
                 g[kid].get("mod_path"), g[other].get("mod_path")))
 
 
+def t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight():
+    """Trial C (design/specs/2026-11-29-one-week-of-mods/trial_c_result.md): a lane run on another host is classed by
+    the end its host reported on the tick that first sees it. The cases run in selftest_list_remote_end_first_sight.py,
+    in a process of its own, because they set its own state folders and stand in for run_host.remote_status."""
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                     "selftest_list_remote_end_first_sight.py")],
+                       capture_output=True, text=True, timeout=300)  # budget: class=call
+    chk(lambda: r.returncode == 0, "a remote run's end is classed at first sight (%s)"
+        % (r.stdout + r.stderr).strip().splitlines()[-3:])
+
+
 def t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop():
     """RIMMANDRAKE_CLEAR_LANE_STOP_WHEN_ALARM_RING_ENDS_WITH_NO_FIX: a done alarm item with ops_watch's clear note
     clears its own stop in state.json (no stop row, no close-fix run, no NEEDS CONDUCTOR line); without ops_watch's
@@ -4001,6 +4013,7 @@ def main():
               t_a_host_reads_its_clone_room_fresh_at_the_tick,
               t_a_host_row_carries_its_load_and_machine_line,
               t_a_done_alarm_item_with_a_clear_reading_clears_its_lane_stop,
+              t_a_remote_run_is_classed_by_its_hosts_end_at_first_sight,
               t_the_pacific_time_the_lane_prints_follows_the_clock_change,
               t_a_ticket_is_ready_by_one_gate,
               t_one_function_reads_archmagis_room):

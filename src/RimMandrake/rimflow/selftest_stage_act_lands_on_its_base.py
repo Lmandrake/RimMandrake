@@ -178,20 +178,20 @@ def t_a_landing_without_expect_lands_as_today():
     return r.returncode == 0 and "PUBLISHED" in r.stdout, (r.returncode, r.stderr[-200:])
 
 
-TESTS = [t_an_act_on_a_stale_clone_never_overwrites_origins_record, t_an_act_on_a_level_clone_lands_as_today,
-         t_land_expect_refuses_a_path_origin_changed, t_a_landing_without_expect_lands_as_today]
 
 
 def main():
     fails = 0
-    for t in TESTS:
+    tests = [t_an_act_on_a_stale_clone_never_overwrites_origins_record, t_an_act_on_a_level_clone_lands_as_today,
+             t_land_expect_refuses_a_path_origin_changed, t_a_landing_without_expect_lands_as_today]
+    for t in tests:
         try:
             ok, got = t()
         except Exception as e:  # noqa: BLE001
             ok, got = False, "%s: %s" % (type(e).__name__, e)
         print("%s  %s%s" % ("PASS" if ok else "FAIL", t.__name__, "" if ok else "  got: %s" % (got,)))
         fails += 0 if ok else 1
-    print("%d of %d passed" % (len(TESTS) - fails, len(TESTS)))
+    print("%d of %d passed" % (len(tests) - fails, len(tests)))
     return 1 if fails else 0
 
 
