@@ -1246,6 +1246,10 @@
     "src/RimMandrake/WreckedMachines/Defs/ThingDefs_Buildings/Buildings_WreckedMachines_AutomatedSmelter.xml",
     "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter"
    ],
+   "owner_cites": [
+    "OWNER:1795755673273656447",
+    "OWNER:1795761534460592124"
+   ],
    "proof": "stale",
    "proof_note": "Wrecked and Kludged art seen live 2026-09-01; Kludged and the original grade resolved on a load 2026-11-04 (MODCHECK_DONOR_ENVIRONMENTS_1 A2). No smelter grade was ever seen smelting. Offline: validation.py static checks pass (process counts, overclock flag, research gate).",
    "scope": "approved",
@@ -1254,7 +1258,8 @@
     "ITEM:WRECKEDMACHINES_COVERAGE_GAPS_1",
     "ITEM:MODCHECK_DONOR_ENVIRONMENTS_1"
    ],
-   "what": "The automated smelter, the one factory machine treated: a dead wreck (inert, no comps, can be taken apart), a kludged smelter that runs three of the donor's six recipes, breaks down twice as often and cannot be overclocked, a refurbished one with every recipe of the machine that costs an Ancient Component and the restoration research, and the original-grade one that matches the donor machine. The mod ships its own art for three states in four facings; the refurbished grade borrows the original grade's picture."
+   "scope_note": "Text restated 2026-12-11 after the blind judge classed it BAR FLAWED: the old words ('the one factory machine treated', a wreck with 'no comps', the refurbished grade borrowing the original's picture) gave way to the card of 2026-11-27 'All 18 machines' (OWNER:1795761534460592124), to the onboarding of every machine (OWNER:1795755673273656447) and to the study of the wreck where it stands (study_opens_research); the shipped smelter draws its own Wrecked, Kludged and Repaired pictures, and the Original draws the redrawn Pristine one the user approved on 2026-12-01 (item RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FIRST_THEN_GRADES_HE_ORDERED). No check, number or code moved.",
+   "what": "The player sees the automated smelter at four levels, each with its own picture in four facings. The wreck does no work (no power, no recipe, no output); a researcher can study it where it stands to open the research for its first repair, and it can be taken apart. A kludged smelter runs three of the donor's six recipes, breaks down twice as often and cannot be overclocked. A refurbished smelter runs every recipe of the donor machine and costs an Ancient Component and the restoration research. The original-grade smelter is the factory mod's own machine, matches the donor machine, and shows the mod's redrawn picture of it. The smelter is the first factory machine treated; every other factory machine has its own line and levels the same way (inv_more_factory_machines)."
   },
   {
    "id": "inv_power_cell_line",
@@ -1512,7 +1517,8 @@
     "src/RimMandrake/WreckedMachines/MACHINES.md",
     "OWNER:1795761534460592124"
    ],
-   "what": "Wrecked and Kludged states, and the onboarding by hand, for the factory mod's other 17 production machines (16 without Vanilla Cooking Expanded): 8 new pictures for each (Wrecked and Kludged in four facings), its recipes and rates at each level, and its two research projects. Only the smelter is treated today; the art tooling for the rest exists in the mod's Source folder.",
+   "what": "Wrecked and Kludged states, and the onboarding by hand, for the factory mod's other 17 production machines (16 without Vanilla Cooking Expanded): 8 new pictures for each (Wrecked and Kludged in four facings), its recipes and rates at each level, and its two research projects. The smelter is the first; each of the others has its own line, its two research projects and its own pictures, the same way.",
+   "scope_note": "The sentence 'Only the smelter is treated today' was dropped 2026-12-11: the card 'All 18 machines' (OWNER:1795761534460592124) is built (20 lines in Defs/MachineLines), as the blind judge read; no check, number or code moved.",
    "scope_source": "OWNER:1795761534460592124"
   }
  ],

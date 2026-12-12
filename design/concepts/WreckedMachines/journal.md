@@ -223,3 +223,11 @@ beautifully. Of course it should intelligently subagent fanout as needed."
 - `tree.json` is not touched: its `levels_of_function` intent still says "In the built mod the power-cell wreck gives a faint current and the Refurbished smelter lacks one of the smelter's jobs", a statement of the build as the design found it; a change to `tree.json` would void the Stage 4 exam, which is frozen against the tree, for a sentence that is no bar.
 - `inv_smelter_line`: "five recipes" becomes "every recipe of the machine"; the Architect-menu claim is deleted. `inv_distillation_module`: no ship in its text, top repaired grade named Refurbished.
 - Lost: the faint current of a wrecked power cell in the game. Undo: revert the repair commit, rebuild and re-pin.
+
+### 2026-12-11, the text of two inventory bars restated after the blind judge classed `inv_smelter_line` BAR FLAWED
+
+- Authority: the Conductor's brief, per-ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, item `RIMMANDRAKE_WRECKEDMACHINES_0_1_0_REPAIR_THE_TEXT_OF_INV`; the Conductor's decision, not the user's word. Evidence: the judge loop of 2026-12-12 in `version/judge_looks/verdicts.jsonl` (cause `circle`).
+- Measured against the files, all three claims of the judge hold: the smelter wreck def carries `CompProperties_CompAnalyzableUnlockResearch` (`canStudyInPlace` true) and `CompProperties_WreckedMachine`; `Defs/MachineLines` holds 18 files, 20 lines; the Refurbished smelter's `graphicData` is `.../Repaired/AutomatedSmelter`, and `WreckedMachines_PristineSmelterArt.xml` points the Original at `.../Pristine/AutomatedSmelter`.
+- `inv_smelter_line` and `inv_more_factory_machines` now state what the player sees, as in `record.json`; `build_state.md` row `inv_smelter_line` follows. Locked pin: `version/bars.md`.
+- Left alone: `no_setting_named`. The neutral fixer's four wording doubts (what a story setting is, what a mark is, ship/faction/god as names or as things, which surfaces a player reads) are answered in the bar's own `meant` (story setting defined; the base game's words excluded) and `range` (surfaces and word list), and its checks (`sc_text_names_no_setting`) are green; a change of `says` is a change of `tree.json`, which voids the Stage 4 exam.
+

@@ -1,16 +1,16 @@
 {
  "T_DISTILLATION_LOADS": {
-  "at": "2026-11-27T14:01:38Z",
+  "at": "2026-12-12T00:31:55Z",
   "command": "python3 src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
   "file": "src/RimMandrake/WreckedMachines/selftest_wm_distillation_loads.py",
-  "last": "T_DISTILLATION_LOADS: FAIL (7 rows, 1 not PASS)",
-  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml b/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\nindex 413cb2bcc8..007f28003d 100644\n--- a/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\n+++ b/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\n@@ -99,5 +99,5 @@\n             <li Class=\"CompProperties_Breakdownable\" />\n             <li Class=\"RimMandrake.FlowWorks.Machinery.CompProperties_LiquidConverter\">\n-              <tier>Household</tier>\n+              <tier>Kludged</tier>\n               <distillsAny>true</distillsAny>\n               <distillProduct>RM_Liquid_FreshWater</distillProduct>\n",
+  "last": "T_DISTILLATION_LOADS: FAIL (11 rows, 5 not PASS)",
+  "patch": "diff --git a/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml b/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\nold mode 100644\nnew mode 100755\nindex 5c6e755160..c4750b2f1b\n--- a/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\n+++ b/src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml\n@@ -17,7 +17,7 @@\n <Patch>\n   <Operation Class=\"PatchOperationFindMod\">\n     <mods>\n-      <li>FlowWorks: Earth &amp; Water</li>\n+      <li>FlowWorks</li>\n     </mods>\n     <match Class=\"PatchOperationAdd\">\n       <xpath>Defs</xpath>\n",
   "patch_files": [
    "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_DistillationModule.xml"
   ],
-  "patch_sha": "4120377da4982bd9",
+  "patch_sha": "06cf7568377bb833",
   "rc": 1,
-  "test_blob": "8fc35ab495221aa2f9f5f6d16e9742fd296ddad0"
+  "test_blob": "ea28985b17acadd049609824dcc2e0a9eb24bd38"
  },
  "T_KERNEL_FUZZ": {
   "at": "2026-12-06T05:24:20Z",
