@@ -457,7 +457,6 @@ def plan(root, mod, base, candidate):
     relevant = [b for b in bars if isinstance(b, dict) and set(b.get("offline_decides") or []).intersection(selected)]
     promises = [{k: b[k] for k in ("id", "bar", "claim", "promise", "text") if k in b} for b in relevant]
     draft = Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
-    draft.watch.update(executed_check_code(root, draft))
     return draft
 
 
@@ -491,47 +490,64 @@ def python_code_closure(root, before, after, paths, mods):
             return paths
 
 
-def scoped_checker_code(root, before, after, names):
-    paths = {"src/RimMandrake/Utils/" + DOOR_CHECKS[name] for name in names}
-    return python_code_closure(root, before, after, paths, {"Utils", "rimflow"})
-
-
 def imported_check_code(root, draft):
     paths = {spec["file"] for spec in draft.checks.values() if spec.get("file", "").endswith(".py")}
     mods = {draft.mod, "Utils", "rimflow"} | {name.split("::")[0] for name in draft.checks if "::" in name}
     return python_code_closure(root, draft.base, draft.candidate, paths, mods)
 
 
-def executed_check_code(root, draft):
-    """Watch module setup and reachable helpers; still copy the conservative closure."""
-    paths = imported_check_code(root, draft)
-    watched = set()
-    for sha in (draft.base, draft.candidate):
-        tables = {p: RR.py_symbols(blob(root, sha, p).decode("utf-8")) for p in paths
-                  if blob(root, sha, p) is not None}
-        # Unreadable Python remains a whole-file input.
-        watched.update(p for p, tab in tables.items() if tab is None)
-        tables = {p: tab for p, tab in tables.items() if tab is not None}
-        for tid, spec in draft.checks.items():
-            roots = {p for p in check_paths(draft.mod, spec) if p.endswith(".py")}
-            reach = RR.py_reach(tables, {tid, spec.get("entry")}, entry=spec.get("entry"),
-                                entry_path=spec.get("file"), own=RR.own_scripts(tid, spec, roots))
-            watched.update(RR.py_setup_files(tables, reach, roots))
-    return watched
+def changed_python_inputs(root, draft, upstream, names, moved):
+    """Use the relation's symbol and setup rules once for all selected Python checks."""
+    specs = list(draft.checks.items()) + [(name, {"file": "src/RimMandrake/Utils/" + DOOR_CHECKS[name],
+              "command": "python3 src/RimMandrake/Utils/" + DOOR_CHECKS[name]}) for name in names]
+    roots = {p for _, spec in specs for p in check_paths(draft.mod, spec) if p.endswith(".py")}
+    mods = {draft.mod, "Utils", "rimflow"} | {name.split("::")[0] for name in draft.checks if "::" in name}
+    paths = python_code_closure(root, draft.candidate, upstream, roots, mods)
+    changed = set(moved) & paths
+    if not changed:
+        return set()
+    tables, reach, setup = [], [], set()
+    parsed = {}
+    for sha in (draft.candidate, upstream):
+        table = {}
+        for path in paths:
+            data = blob(root, sha, path)
+            # Added standalone checks exist in the candidate, not upstream yet.
+            if path in draft.paths and data is None:
+                data = blob(root, draft.candidate, path)
+            if data not in parsed:
+                parsed[data] = RR.py_symbols(data.decode("utf-8")) if data is not None else None
+            table[path] = parsed[data]
+        readable = {p: tab for p, tab in table.items() if tab is not None}
+        seeds = {v for tid, spec in specs for v in (tid, spec.get("entry")) if v}
+        own = set().union(*(RR.own_scripts(tid, spec, roots) for tid, spec in specs))
+        reached = RR.py_reach(readable, seeds, own=own)
+        tables.append(table)
+        reach.append(reached)
+        setup.update(RR.py_setup_files(readable, reached, roots))
+    touched = set()
+    for path in changed & setup:
+        got, fault = RR.py_file_touches(tables[0].get(path), tables[1].get(path),
+                                       reach[0].get(path, set()) | reach[1].get(path, set()))
+        if got or fault:
+            touched.add(path)
+    return touched
 
 
 def check_drift(root, draft, upstream):
     moved = changes(root, draft.base, upstream)
     scoped = check_names(root, draft.base, draft.candidate, draft.paths)
-    checker_code = scoped_checker_code(root, draft.base, upstream, scoped) if scoped else set()
+    python_moved = {p for p in moved if p.endswith(".py")}
+    python_touched = changed_python_inputs(root, draft, upstream, scoped, python_moved) if python_moved else set()
     for path in moved:
         if path.endswith("/test_table.json") and green_evidence_refresh(root, draft.base, upstream, path):
             continue
         table = path.startswith("design/concepts/") and path.endswith(("/test_table.json", "/exercises.json"))
         scoped_change = bool(scoped and scoped_input(path, scoped))
-        if path.endswith(".py") and path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
-            scoped_change = path in checker_code
-        if table or any(RR.covers(p, path) for p in draft.watch) or scoped_change:
+        if path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
+            scoped_change = path in python_touched or (
+                "drawn_art_ruled" in scoped and path == "src/RimMandrake/Utils/art/drawn_art_ruled_baseline.json")
+        if table or any(RR.covers(p, path) for p in draft.watch) or scoped_change or path in python_touched:
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 

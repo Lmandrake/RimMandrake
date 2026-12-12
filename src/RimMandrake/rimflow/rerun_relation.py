@@ -937,6 +937,23 @@ def py_changed(old, new):
     return {k for k in set(old) | set(new) if (old.get(k) or (None,))[0] != (new.get(k) or (None,))[0]}
 
 
+def py_file_touches(old, new, reached):
+    """Reached changes and an opaque setup fault for one initialized Python module."""
+    if old is None or new is None:
+        return [], "does not parse at one commit"
+    changed = py_changed(old, new)
+    got = sorted(changed & reached)
+    module_write = any(tab.get(k, ("",))[0].startswith("module write ")
+                       for tab in (old, new) for k in changed)
+    opaque_setup = any(tab.get("<module>", ("",))[0] for tab in (old, new))
+    if "<module>" in changed or (module_write and opaque_setup):
+        return got, "changed shared module setup"
+    if "__doc__" in changed and any("__doc__" in tab.get("<module>", ("", (), ()))[1]
+                                     for tab in (old, new)):
+        got.append("__doc__ (shared module setup reads it)")
+    return got, None
+
+
 def own_scripts(tid, spec, paths):
     """-> the declared Python files that are the check's own script: the file named for the check, its entry or its
     scenario (scenes/<id>.py), and each file its command runs. A runner loads such a file by path and calls its
@@ -2485,19 +2502,13 @@ class Relation:
                 if f not in setup_files:
                     continue
                 a, b = tables_old.get(f), tables_new.get(f)
-                if a is None or b is None:
-                    unreadable.append((f, "%s does not parse at one commit" % f))
-                    continue
                 r = reach.get(f, set()) | reach_old.get(f, set())
+                got, fault = py_file_touches(a, b, r)
+                if fault:
+                    unreadable.append((f, "%s: %s" % (f, fault)))
+                if a is None or b is None:
+                    continue
                 chg = py_changed(a, b)
-                got = sorted(chg & r)
-                module_write = any(tab.get(k, ("",))[0].startswith("module write ") for tab in (a, b) for k in chg)
-                opaque_setup = any(tab.get("<module>", ("",))[0] for tab in (a, b))
-                if "<module>" in chg or (module_write and opaque_setup):
-                    unreadable.append((f, "%s: changed shared module setup" % f))
-                elif "__doc__" in chg and any("__doc__" in tab.get("<module>", ("", (), ()))[1]
-                                             for tab in (a, b)):
-                    got.append("__doc__ (shared module setup reads it)")
                 if chg and not r and f == _clean(spec.get("file")):
                     unreadable.append((f, "%s: no top-level name reached from %s" % (
                         f, " or ".join(sorted(s for s in seeds if s)))))

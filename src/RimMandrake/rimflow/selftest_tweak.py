@@ -537,7 +537,7 @@ def t_offline_python_imports_reach_the_proof():
         candidate = tune(root)
         draft = T.plan(root, MOD, base, candidate)
         assert T.proof_runs(root, draft)['RATE']['rc'] == 0
-        assert helper in draft.watch and leaf in draft.watch
+        assert {helper, leaf} <= T.imported_check_code(root, draft)
 
 
 def t_unexecuted_import_is_not_a_measured_input():
@@ -552,10 +552,13 @@ def t_unexecuted_import_is_not_a_measured_input():
         candidate = tune(root)
         draft = T.plan(root, MOD, base, candidate)
         assert unused in T.imported_check_code(root, draft), 'must still materialize conservative closure'
-        assert helper in draft.watch and unused not in draft.watch, draft.watch
+        assert helper in T.imported_check_code(root, draft)
         put(root, DEF, original)
         put(root, unused, 'VALUE = 2\n')
         moved = commit(root, 'unused import changed', DEF, unused)
+        T.check_drift(root, draft, moved)
+        put(root, helper, 'def check():\n    return True\ndef unused():\n    return False\n')
+        moved = commit(root, 'unused function changed', helper)
         T.check_drift(root, draft, moved)
         put(root, helper, 'def check():\n    return False\n')
         moved = commit(root, 'used import changed', helper)
@@ -604,11 +607,31 @@ def t_scoped_checker_imports_are_measured_inputs():
             moved = commit(root, 'unrelated utility', DEF, unrelated)
             T.check_drift(root, draft, moved)
             for path in (control, publish, entry, helper, nested):
-                put(root, path, (root / path).read_text() + '# changed\n')
+                put(root, path, (root / path).read_text() + 'NEW_VALUE = 2\n')
                 moved = commit(root, 'checker dependency', path)
                 refuses(lambda: T.check_drift(root, draft, moved), 'changed')
     finally:
         T.check_names = original_names
+
+
+def t_unread_utility_data_does_not_change_tweak_inputs():
+    from unittest.mock import patch
+    unrelated = 'src/RimMandrake/Utils/boundary_pages.d/peer.boundary.md.json'
+    baseline = 'src/RimMandrake/Utils/art/drawn_art_ruled_baseline.json'
+    with fixture() as (root, _), patch.object(T, 'check_names', return_value=['drawn_art_ruled']):
+        put(root, unrelated, '{}')
+        put(root, baseline, '{"keys": []}')
+        base = commit(root, 'utility data', unrelated, baseline)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, unrelated, '{"peer": true}')
+        moved = commit(root, 'unread utility data', DEF, unrelated)
+        T.check_drift(root, draft, moved)
+        put(root, baseline, '{"keys": ["new-debt"]}')
+        moved = commit(root, 'checker baseline changed', baseline)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
 
 
 def t_unread_walk_notes_do_not_change_tweak_inputs():
@@ -1179,6 +1202,7 @@ def main():
         t_unexecuted_import_is_not_a_measured_input,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
+        t_unread_utility_data_does_not_change_tweak_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
         t_ordered_fix_passes_a_switched_off_mod,
