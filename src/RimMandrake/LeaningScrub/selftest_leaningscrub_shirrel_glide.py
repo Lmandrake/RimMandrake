@@ -202,8 +202,9 @@ def check_gate(t):
     if not re.search(r"PropertyGetter\(\s*typeof\(Pawn_FlightTracker\)\s*,\s*nameof\(Pawn_FlightTracker\.CanFlyNow\)\s*\)", cs):
         errs.append("CanFlyNow getter is not the patch target")
     post = method_body(cs, r"static void CanFlyNow_Postfix\([^)]*\)")
-    if not post or "RM_GlideKernel.CanFlyNow(" not in post or "ref bool __result" not in cs:
-        errs.append("CanFlyNow postfix does not route through RM_GlideKernel.CanFlyNow")
+    if (not post or not re.search(r"\b__result\s*=\s*RM_GlideKernel\.CanFlyNow\s*\(", post)
+            or "ref bool __result" not in cs):
+        errs.append("CanFlyNow postfix does not assign the RM_GlideKernel.CanFlyNow result")
     if "postfix: new HarmonyMethod(typeof(RM_ShirrelGlidePatches), nameof(CanFlyNow_Postfix))" not in cs:
         errs.append("postfix not registered")
     k = strip_comments(t["kernel"])
@@ -296,6 +297,7 @@ BREAKS = [
     ("def", "fauna", "<hopMin>10</hopMin>", "<hopMinimum>10</hopMinimum>"),
     ("def", "fauna", "<!-- SHIRREL_DECIDE_GALE_GLIDE (owner", "<!-- STUB SHIRREL_DECIDE_GALE_GLIDE (owner"),
     ("gate", "glide", "nameof(Pawn_FlightTracker.CanFlyNow)", "nameof(Pawn_FlightTracker.CanEverFly)"),
+    ("gate", "glide", "__result = RM_GlideKernel.CanFlyNow(", "RM_GlideKernel.CanFlyNow("),
     ("gate", "kernel", "isGlider ? vanilla && launching : vanilla", "vanilla"),
     ("gate", "glide", "launching = true;\n            try { RM_Flight.TryLaunch(pawn); }", "launching = true;\n            RM_Flight.TryLaunch(pawn); try { }"),
     ("gate", "glide", "if (!FeatureOn || !gale || lean == null) return;", "if (!FeatureOn || lean == null) return;"),

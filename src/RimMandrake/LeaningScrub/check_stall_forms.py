@@ -105,6 +105,7 @@ def check_arm(kind, a):
             require(text(v['id']) and all(type(v[k]) is bool for k in ('grounded','in_radius','dead')), 'unreadable victim')
         require(len({v['id'] for v in victims})==len(victims), 'duplicate victim')
         expected={v['id'] for v in victims if v['grounded'] and v['in_radius'] and not v['dead']} if n=='wake' else set()
+        require(n!='wake' or expected, 'UNMEASURED no eligible wake victim')
         require(len(damage)==len(expected) and {d['target'] for d in damage}==expected, 'missing, extra or duplicate wake hit')
         require(all(d['source']==a['awake_stand'] and d['shared'] is True and number(d['amount']) and d['amount']>0
                     for d in damage), 'wake damage bypassed shared controls or has wrong source')
@@ -115,6 +116,7 @@ def check_arm(kind, a):
         require((a['default_days'],a['min_days'],a['max_days'])==(120,120,600), 'wrong current-schema duration range')
         require(120<=a['days']<=600 and (n=='tuning' or a['days']==(600 if n=='upper' else 120)), 'wrong duration arm')
         require(a['duration']==a['days']*60000 and a['due']==a['tick_from']+a['duration'], 'wrong engine duration/due')
+        require(not claim or a['due']<=2147483647, 'claim due exceeds observation clock')
         require(a['harvest_origin']=='harvest' and a['craft_origin']=='tailoring' and (a['fiber'],a['felt'])==(40,15), 'harvest/tailoring chain missing')
         flag(a,'material_sufficient',n!='insufficient');flag(a,'production_job',True)
         flag(a,'interrupted_before_consume',n=='interrupted');flag(a,'duplicate_order',n=='duplicate')

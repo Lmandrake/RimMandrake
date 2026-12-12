@@ -144,6 +144,22 @@ for k in expected:
                 self.assertTrue(C.offences(kind,arms),(kind,name,key));count+=1
         print(f'corruption worst=0 missed faults; limit=0; cases={count}',flush=True)
 
+    def test_claim_due_fits_engine_clock(self):
+        arms = fixture('smother_claim')
+        arm = next(a for a in arms if a['name'] == 'default')
+        for due, rejected in ((2147483647, False), (2147483648, True), (2154677000, True)):
+            with self.subTest(due=due):
+                start = due - arm['duration']
+                arm.update(tick_from=start, tick_to=start+6000, due=due, reloaded_due=due)
+                self.assertEqual(bool(C.offences('smother_claim', arms)), rejected)
+
+    def test_wake_requires_an_eligible_victim(self):
+        arms = fixture('sleeper')
+        wake = next(a for a in arms if a['name'] == 'wake')
+        wake['victims'][0]['grounded'] = False
+        wake['damage'] = []
+        self.assertEqual(C.offences('sleeper', arms), ['wake: UNMEASURED no eligible wake victim'])
+
     def test_malformed_is_not_pass(self):
         for kind in KINDS:
             for data in (None,{},[],[None],[1],['bad']):
