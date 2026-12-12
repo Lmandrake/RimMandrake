@@ -1595,6 +1595,7 @@ def gather(root, live=True, tick=False, readonly=False):
     """-> the page's facts. tick: only the facts the Dispatch tick's decisions read (maturation_dispatch.gather reads
     each mod's name, runs and boxes): the page's other sections are not gathered (_gather_tick)."""
     import waiting_starts
+    _READERS.pop("src", None)     # stores belong to this gather, shared by its mods only
     if tick:
         with maturation_read_cache.reading():
             return _gather_tick(root, live)

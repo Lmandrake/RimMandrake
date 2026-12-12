@@ -1691,8 +1691,30 @@ def t_graph_fonts_loaded_once_per_style():
               "%d TTF loads for 12 text primitives, 2 styles" % load.call_count)
 
 
+
+def t_gather_refreshes_mod_next_snapshot():
+    import mod_next
+    M = MN()
+    generations = []
+    def readers():
+        generations.append(len(generations) + 1)
+        return {"generation": generations[-1]}
+    def next_for(root, folder, gate, src):
+        return {"may_run": {"result": "waiting", "why": "generation %d" % src["generation"]}, "next": "fixture"}
+    def gathered(root, live):
+        return {"waits": [M.mod_next_text(root, folder)[0] for folder in ("Foo", "Bar")]}
+    with selftest_state(), patch.object(mod_next, "readers", side_effect=readers), \
+         patch.object(mod_next, "next_for", side_effect=next_for), patch.object(M, "_gather", side_effect=gathered), \
+         patch("waiting_starts.status_line", return_value="fixture"):
+        first, second = M.gather("/fixture", readonly=True), M.gather("/fixture", readonly=True)
+    check("scan each gather refreshes its mod_next snapshot", generations == [1, 2]
+          and first["waits"] == ["waiting: generation 1"] * 2 and second["waits"] == ["waiting: generation 2"] * 2,
+          repr((generations, first, second)))
+
+
 @selftest_state()
 def main():
+    t_gather_refreshes_mod_next_snapshot()
     t_graph_fonts_loaded_once_per_style()
     t_journal_start_computed_only_when_needed()
     t_shared_page_blocks_render_once()
