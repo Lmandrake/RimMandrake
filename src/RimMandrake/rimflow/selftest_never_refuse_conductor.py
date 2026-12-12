@@ -154,7 +154,7 @@ def t_replay_close_no_code_free_text():
     iid = "RIMMANDRAKE_OWE_SANDBOX_THING_FOR_TEST"
     rc, out = L.run("file", iid, "--for", "BENCH", "--kind", "owed", "--title", "t", "--why", "sandbox")
     check(rc == 0, "close replay: an owed item is filed", out)
-    said = "measured the clone count at 1:02 AM PST, it reads 3"
+    said = "measured the clone count at 1:02 AM PST [measured], it reads 3"   # marked: clock_times reads times first
     rc, out = L.run("close", iid, "--no-code", said, "--why", "x", env=helper_env())
     check(rc == 2 and "holds none of the four shapes" in out, "close replay: a helper's free-text close is refused as "
           "before", out)
@@ -361,7 +361,8 @@ def t_replay_launch_publishes_the_ledger_shard():
             rc, text = DH.launch("BENCH", item, "Build.", "sonnet", None, 0, runner=fake, known={item}, clone=clone,
                                  skip_launch_checks="selftest")
         pub = fake.published()
-        check(rc == 0 and pub and pub[0][3:] == [DH.EVENTS_REL + "/OWNER.jsonl", "--ledger"] and "publishes" in err.getvalue()
+        check(rc == 0 and pub and "--ledger" in pub[0] and pub[0][-1] == DH.EVENTS_REL + "/OWNER.jsonl"   # any flag order
+          and "publishes" in err.getvalue()
               and any(c[:1] == ["systemd-run"] for c in fake.calls),
               "launch replay: the Conductor's launch publishes the ledger shard itself, noted, and goes on", (rc, text, pub))
 

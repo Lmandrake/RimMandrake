@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-ledger-clock-times/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ledger_clock_times.py"
+}

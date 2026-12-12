@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ledger_clock_times.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/clock_times.py"
+  ],
+  "any_change": true,
+  "_why": "RIMMANDRAKE_GUARD_ESTIMATED_CLOCK_TIMES_IN_LEDGER_TEXT: the write-time clock-time guard lives in cli.main, which is no pipeline file"
+}

@@ -105,6 +105,7 @@ def _bind_paths():
         model.CLOSED = os.path.join(its, "closed")
 
 
+_CLOCK_NOTES = []               # clock_times' note for a principal's write (main): the first note/file/close event takes it
 _LAST_DIE = []                  # the newest die() message, for a door's closing REFUSED line (_say_shadow)
 
 
@@ -348,6 +349,9 @@ def _write_one(ev):
     ev = {k: v for k, v in ev.items() if v is not None and v != "" and v is not False}
     _stamp_role_unit(ev)
     _stamp_session(ev)
+    if _CLOCK_NOTES and ev.get("event") in ("note", "file", "close"):
+        ev.setdefault("form_notes", []).extend(_CLOCK_NOTES)
+        del _CLOCK_NOTES[:]
     try:
         model.check(ev, _replay_now())
         _stamp_owner_and_override(ev)
@@ -6315,6 +6319,15 @@ def main(argv=None):
         args.text = " ".join(x for x in ([args.text] if args.text else []) + list(args.text_words or []) if x.strip())
         if not args.text.strip():
             p.error("note needs its text: rimflow note <ID> \"<text>\" (or --text \"<text>\")")
+    import clock_times                              # an estimated clock time is returned before any write
+    import principal
+    found = clock_times.unmarked_in_args(args)
+    if found:                                       # a principal's write goes on, the note riding on its event
+        try:
+            _CLOCK_NOTES.append(principal.form(clock_times.what(found), clock_times.refusal(found),
+                                               seat=_resolve_command_seat(args)))
+        except SystemExit as e:
+            return e.code if isinstance(e.code, int) else 2
     if not getattr(args, "publish", False):
         return args.fn(args, _resolve_command_seat(args)) or 0
     ledger_landing.reset()

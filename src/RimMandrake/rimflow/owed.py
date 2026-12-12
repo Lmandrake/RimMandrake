@@ -179,7 +179,7 @@ def refusal(iid, text):
     return ("close refused: %s is an owed act, and closing one needs evidence that it was done.\n"
             "  evidence:     --no-code %r holds none of the four shapes: %s.\n"
             "  would_pass:   `close %s --sha <sha>` or `--no-code` text naming one of those, e.g. "
-            "\"told him at 4:56 PM PST\" or \"launched rm-detached-<id>\".\n"
+            "\"told him at 4:56 PM PST [measured]\" or \"launched rm-detached-<id>\".\n"
             "  smallest_fix: add the sha, run id, path or time you told him to the --no-code text. If the act was not "
             "done, it is still owed: leave it open, or `drop` it with why.\nNothing changed: the item is as it was."
             % (iid, text, SHAPES, iid))
