@@ -11241,3 +11241,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-12-whole-component-read/boundary.md` and its `boundary_pages.d` registration JSON whole beside `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRenderCore.cs`, `JawaBenchProofHookTools.cs`, `JawaBenchCompanionProbeTools.cs`, `RenderCoreSelfTest/Program.cs`, and `src/RimMandrake/bridgetools/selftest_render_core.py`. Verified all 4 cited repo paths and both JSON registration paths exist, every promise (`DefaultLimit = 12`, `MaxDepth = 4`, `Refusal` before main-thread read, `cut.Any` propagation through nested collections, `KeyValuePair`/`DictionaryEntry`/`Fields` depth walk with `leaf` first, and `ProbeRender`/`MapCompRead` wiring) matches the C# implementation, `boundary_check.py` covers 5 of 5 promises, `selftest_render_core.py` passed (`render core: PASS`, 6/6 tests plus 14/14 planted faults caught and 1 equivalent rewrite green), `code_review_status.py check` read `CLEAN` on `JawaBenchRenderCore.cs` and `JawaBenchProofHookTools.cs`, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `f23d82997fd` (`RESULT: 1 left of 2552 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE workgiver-probe-contract (3 files)   Sat Dec 12 10:20:25 PST 2026
+- files: design/specs/2026-12-12-workgiver-probe-contract/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-12-workgiver-probe-contract.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/bridgetools.selftest_workgiver_probe_contract.py.json
+- result: CLEAN
+- what: Read all three files whole beside `JawaBenchWorkGiverProbeTools.cs`, `JawaBenchRunLockCore.cs`, `JawaBenchCompanionSafety.cs`, `rimbridge_client.py`, and `selftest_workgiver_probe_contract.py`. Verified every cited path and pipeline input exists. Checked all three promises against the `[Tool]` description, `looks_read_only`, `JawaBenchRunLockCore.DeclaredRead`/`Passes`/`Refuse`, and retained diagnostic calls. Ran `boundary_check.py` (3 of 3 promises covered), `selftest_workgiver_probe_contract.py` (`worst=0`, `cases=22`), `code_review_status.py check` (`CLEAN`), and `style_door.py --files` (`RESULT: GREEN`). Found no broken promise, test gap, wrong line, waste, or rot. Marked all three files clean at `575446f2ca6` (`RESULT: 1 left of 2555 matched`: self-authored `2026-12-10-building-art-sheet.boundary.md.json`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
