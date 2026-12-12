@@ -1910,7 +1910,7 @@ def walk_game(letter="a"):
 def _walk_owed(root, row, ver, owed=None):
     """Route owed checks before his walk and show them as findings once the walk is ready."""
     mod, stage = row["mod"], row["stage"]
-    wo = (owed or M.walk_owed)(root, mod)
+    wo = owed(root, mod) if owed else M.walk_owed(root, mod, deploy_stamp=True)
     checks = sorted(wo["owed"])
     if not checks:
         if wo["why"]:

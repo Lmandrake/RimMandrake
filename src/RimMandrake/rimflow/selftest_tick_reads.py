@@ -773,6 +773,31 @@ def t_an_observed_fold_is_the_worlds_fold():
             model.EVENTS = was
 
 
+def t_tick_exit_readings_use_the_deploy_stamp():
+    import selftest_build_match as SB
+    tmp, was = tempfile.mkdtemp(prefix="tick_reads_stamp_"), list(SB.FAILS)
+    try:
+        SB.FAILS.clear()
+        SB.tick_walk_checks(tmp)
+        check(not SB.FAILS, "a tick's exit readings read the deploy stamp and walk no deployed file: %r" % SB.FAILS)
+    finally:
+        SB.FAILS[:] = was
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def t_tick_sync_reset_reads_no_other_file():
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import selftest_seat_sync as SS
+    tmp, was = tempfile.mkdtemp(prefix="tick_reads_reset_"), list(SS.FAILS)
+    try:
+        SS.FAILS.clear()
+        SS.protected_reset_rehashes_no_file_scenario(tmp)
+        check(not SS.FAILS, "the tick's clone sync hashes no file the move leaves alone: %r" % SS.FAILS)
+    finally:
+        SS.FAILS[:] = was
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ledger", help="also compare on a frozen copy of this clone's ledger")
@@ -790,6 +815,8 @@ def main(argv=None):
     t_owner_lines_decoded_line_by_line()
     t_tick_gathers_what_it_decides_on()
     t_tick_decisions_unchanged()
+    t_tick_exit_readings_use_the_deploy_stamp()
+    t_tick_sync_reset_reads_no_other_file()
     if o.ledger:
         real_ledger(os.path.abspath(o.ledger))
     if FAILS:

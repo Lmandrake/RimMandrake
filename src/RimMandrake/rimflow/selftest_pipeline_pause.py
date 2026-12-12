@@ -223,7 +223,7 @@ def main():
         import maturation as M_
         wcalls, wo_was, tick_was = [], M_.walk_owed, MD._tick
 
-        def counting_wo(root_, mod, rec=None):
+        def counting_wo(root_, mod, rec=None, **_):
             wcalls.append(mod)
             return {"owed": {}, "why": []}
 

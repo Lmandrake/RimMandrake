@@ -8085,10 +8085,11 @@ def walk_stage_why(root, mod):
     return None
 
 
-def walk_owed(root, mod, rec=None):
+def walk_owed(root, mod, rec=None, *, deploy_stamp=False):
     """-> {owed: {check: why}, why: [cause]}: the in-game checks that must run before he walks (Stage 7 and 8). Owed: an
     UNRUN row not met, or a row the build match no longer counts because the change touches its check or cannot be related
-    to it. why: what could not be read; then nothing is known to be clean. It never raises."""
+    to it. why: what could not be read; then nothing is known to be clean. It never raises. The Dispatch tick passes
+    deploy_stamp, as for read_ingame_exit."""
     out = {"owed": {}, "why": []}
     try:
         rec = rec or load(root, mod)
@@ -8112,7 +8113,7 @@ def walk_owed(root, mod, rec=None):
         stands = {t for t, r in last.items() if t and CA.is_asserted(r)
                   and ((rel_.get("rows") or {}).get(t) or {}).get("state") == "untouched"}
         n = max(1, len(ingame_openings(rec)))
-        ex = read_ingame_exit(root, mod, n, tt)
+        ex = read_ingame_exit(root, mod, n, tt, deploy_stamp=deploy_stamp)
         bm = ex.get("build_match")
         if ex.get("builder_rows"):
             out["owed"].update({t: w for t, w in (ex.get("builder_owed") or {}).items() if t not in stands})
@@ -8192,7 +8193,7 @@ def visit_open(root, mod, n):
     return isinstance(rec, dict) and rec.get("stage") == "in_game" and n == max(1, len(ingame_openings(rec)))
 
 
-def open_fix_set(root, mod, n, ex, version, tt=None):
+def open_fix_set(root, mod, n, ex, version, tt=None, *, deploy_stamp=False):
     """-> {items, blocking, unread}: the open faults of the mod that one fix run takes ALL of before visit n's counted
     pass (owner, 2026-12-05: "gather more than one fault, then sit and fix them ALL at the same time before the next
     judging"; design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md). Each item is {source, what, ref,
@@ -8212,7 +8213,7 @@ def open_fix_set(root, mod, n, ex, version, tt=None):
     try:
         owed = (ex or {}).get("fix_readers_owed")
         if owed is None and n > 1:
-            owed = read_ingame_exit(root, mod, n - 1, tt).get("fix_readers_owed")
+            owed = read_ingame_exit(root, mod, n - 1, tt, deploy_stamp=deploy_stamp).get("fix_readers_owed")
         for o in owed or []:
             items.append({"source": "fresh_read", "ref": "%s (%s)" % (o.get("fix"), o.get("check")), "blocks": False,
                           "what": "the mod fix %s of %s owes a fresh reader: %s" % (o.get("fix"), o.get("check"),
@@ -8314,7 +8315,7 @@ def ingame_facts(root, mod, *, deploy_stamp=False):
     # the open set is gathered before a counted pass starts: while any of it is open the next act is ONE run that fixes
     # it all (owner, 2026-12-05; design/specs/2026-12-05-batch-fix-before-counted-pass/boundary.md)
     try:
-        op = open_fix_set(root, mod, n, ex, rec.get("version"), tt)
+        op = open_fix_set(root, mod, n, ex, rec.get("version"), tt, deploy_stamp=deploy_stamp)
     except Exception as e:      # noqa: BLE001  could not look is never free
         op = {"items": [], "blocking": [], "unread": ["the open set: %s: %s" % (type(e).__name__, e)]}
     out["open_set"] = op

@@ -11,7 +11,9 @@ read once, kept across ticks); and the calls into them: `src/RimMandrake/rimflow
 `src/RimMandrake/Utils/maturation_now.py` (`gather(tick=True)`, `_gather_tick`, `live_facts(tick=True)`),
 `src/RimMandrake/rimflow/concept_tree.py` (`owner_lines`, `origin_shard_bytes`, `_text_lines`),
 `src/RimMandrake/rimflow/conductor_assert.py` (`read_rows`), `src/RimMandrake/rimflow/brief_text.py` (`rule_bytes`),
-`src/RimMandrake/Utils/modset_builder.py` (`_AboutsKept`) and `src/RimMandrake/Utils/walk_twins.py` (`_read_save`).
+`src/RimMandrake/Utils/modset_builder.py` (`_AboutsKept`), `src/RimMandrake/Utils/walk_twins.py` (`_read_save`),
+`src/RimMandrake/rimflow/maturation.py` (`open_fix_set`, `walk_owed`), `maturation_autonomy._walk_owed` and
+`src/RimMandrake/Utils/seat_sync.py` (`_reset_worktree`).
 Tests: `src/RimMandrake/rimflow/selftest_tick_reads.py`.
 
 Item (direct line): `RIMMANDRAKE_DISPATCHER_TICK_READ_THE_HISTORY_ONCE_A_TICK_AND`. The user, 2026-12-11: "Do a deep
@@ -46,6 +48,18 @@ in its `ticks.jsonl` row and as one `tick seconds:` journal line (`maturation_di
 from the unit, not estimated. A tick of an unstamped deployed mod folder took one drvfs stat per deployed file
 (5.6 s for 564 files); the tick now keeps that folder's hash as its walk build stamp once, and every deploy apply removes
 the stamp under its lock before it writes (`build_match.stamp_by_tick`, `deploy_invalidates`).
+
+## The two readings and the reset that held the applying tick (Archmagi, 2026-12-11, about 11:00 PM to 11:20 PM PST)
+
+Item (direct line): `RIMMANDRAKE_MEASURE_WHERE_THE_MATURATION_DISPATCH_TICK_SPENDS`. One dry tick under a profiler read
+108.5 s wall and 26.7 s CPU. 51.4 s of the wall was `build_match.walk_build` hashing deployed mod folders over drvfs: five
+calls, 44,081 `stat` calls. The calls came from `open_fix_set` (the reading of the visit before) and `walk_owed`, which
+did not pass `deploy_stamp`. Five sampled live ticks showed the main process in `p9_client_rpc` (the drvfs wait) for up
+to about 90 s a tick. The clone sync read up to 37.7 s: `git reset <commit> -- <protected paths>` on a fresh index
+refreshed that index, which holds no stat data, so git hashed all of its 74,901 files (12.3 s and 16.9 s by hand,
+against 0.08 s and 0.6 s with `--no-refresh`, the same tree written). Over 329 full ticks, the phases were: gather 49%
+of the wall, decide and execute 31%, clone sync 18%. A tick that launched a run read 228 s against 114 s: a remote
+launch is one `ssh` that the tick waits on (75.9 s in the one sampled). That wait is not changed here.
 
 ## What the tick reads of the status page's facts
 
@@ -119,5 +133,10 @@ of the live runs, which is the clock moving between the two reads.
   with origin/main's copy read line by line only when the working tree's file does not begin with all of it.
 - **tick-gathers-what-it-decides-on.** `maturation_now.gather(tick=True)` makes each mod's name, runs and boxes as the
   page's gather makes them, and none of the page's sections.
+- **tick-exit-readings-use-the-deploy-stamp.** The tick's reading of the visit before (`open_fix_set`) and of the
+  in-game checks owed before his walk (`walk_owed`) take the deployed folder's hash from its walk build stamp, as the
+  visit's own exit reading does, and walk no deployed file. The readings that decide a pass still hash the files.
+- **tick-sync-reset-reads-no-other-file.** A clone sync that keeps protected paths resets them in a fresh index without
+  a refresh: it reads no tracked file that the move leaves alone.
 - **tick-decisions-unchanged.** On recorded inputs (the dispatcher selftest's fixture mods and a fixture ledger), the
   tick's `decisions` and `launched` are the same with the shared reads as without them (`RM_TICK_SCOPE=off`).

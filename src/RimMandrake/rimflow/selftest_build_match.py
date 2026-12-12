@@ -725,6 +725,26 @@ def tick_walk_checks(tmp):
         matches = [tick_match() for _ in range(2)]
         check(walk.call_count == 0 and all(m["count"] == 1 for m in matches),
               "tick-uses-deploy-build-without-walking: %d deployed tree walks on two ticks" % walk.call_count)
+        # the two other exit readings a tick makes: the open set's reading of the visit before, and the checks owed
+        # before his walk (RIMMANDRAKE_MEASURE_WHERE_THE_MATURATION_DISPATCH_TICK_SPENDS: 51 s of a 108 s dry tick)
+        record = os.path.join(M.mod_dir(root, mod), M.RECORD)
+        write(record, json.dumps(dict(state, moves=[{"to": "in_game"}, {"to": "in_game"}])))
+        before = walk.call_count
+        second = MD.add_ingame(root, mod, {"stage": "in_game"}, [])
+        write(record, json.dumps(state))
+        check(second["visit"] == 2 and walk.call_count == before and not second["open_set"]["unread"],
+              "tick-open-set-reads-the-visit-before-without-walking: %d walk(s), %r" % (
+                  walk.call_count - before, second["open_set"]["unread"]))
+        import maturation_autonomy as AUT
+        before, matched = walk.call_count, B.check_visit
+        touched = {"touched": ["full_t"], "unreadable": [], "rows": {}, "new": "abc1234"}
+        with patch.object(B.RR, "relate", return_value=touched), \
+                patch.object(B, "planned_list_owed", return_value={}), \
+                patch.object(B, "check_visit", wraps=matched) as read:
+            AUT._walk_owed(root, {"mod": mod, "stage": "his_walk"}, "0.1.0")
+        check(read.call_count == 1 and walk.call_count == before,
+              "tick-walk-owed-uses-deploy-build-without-walking: %d build match(es), %d walk(s)" % (
+                  read.call_count, walk.call_count - before))
         strict = M.read_ingame_exit(root, mod, 1)["build_match"]
         f = os.path.join(folder, "Biomes", mod, "Defs", "0.xml")
         s = os.stat(f)

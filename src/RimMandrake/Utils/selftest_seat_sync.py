@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Selftest for seat_sync.py: throwaway bare origin + seat clone + peer clone, every refusal and every sync path."""
 import os
+import shlex
+import time
 import subprocess
 import sys
 import tempfile
@@ -107,6 +109,41 @@ def one_sync_at_a_time_scenario(repo):
         holder.wait()
     t.join(30)
     check(not t.is_alive() and out and out[0][0] == 0, "it syncs once the first ends: %r" % (out,))
+
+
+def protected_reset_rehashes_no_file_scenario(td):
+    """The overlay's protected paths are taken from the target in a fresh temp index, which holds no file's stat data: a
+    refresh after that reset reads and hashes every tracked file (13 s for 75k files in the Dispatch tick's clone,
+    2026-12-11). A clean filter that names each file it is given sees which files git read."""
+    repo, log = os.path.join(td, "norehash"), os.path.join(td, "norehash.log")
+    git(td, "init", "-q", "-b", "main", repo)
+    git(repo, "config", "user.email", "t@example.invalid")
+    git(repo, "config", "user.name", "t")
+    git(repo, "config", "filter.seen.clean", "echo %f >> " + shlex.quote(log) + "; cat")
+    write(repo, ".gitattributes", "*.txt filter=seen\n")
+    for n in ("far.txt", "moved.txt", "overlaid.txt"):
+        write(repo, n, "one\n")
+    old = time.time() - 3600      # not racily clean: the real index trusts each file's stat data
+    for n in ("far.txt", "moved.txt", "overlaid.txt"):
+        os.utime(os.path.join(repo, n), (old, old))
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "one")
+    head = git(repo, "rev-parse", "HEAD")
+    write(repo, "moved.txt", "two\n")
+    write(repo, "overlaid.txt", "two\n")
+    git(repo, "commit", "-q", "-am", "two")
+    target = git(repo, "rev-parse", "HEAD")
+    git(repo, "reset", "-q", "--hard", head)
+    write(repo, "overlaid.txt", "the pointer's bytes\n")
+    os.utime(os.path.join(repo, "far.txt"), (old, old))
+    open(log, "w").close()
+    S.reset_keep(S.Git(repo), head, target, protected=["overlaid.txt"])
+    seen = Path(log).read_text().split()
+    check(git(repo, "rev-parse", "HEAD") == target and Path(repo, "moved.txt").read_text() == "two\n"
+          and Path(repo, "overlaid.txt").read_text() == "the pointer's bytes\n"
+          and git(repo, "diff", "--cached", "--name-only") == "",
+          "a sync with a protected path moves HEAD, the index and the other files, and keeps that path's bytes")
+    check("far.txt" not in seen, "a sync with a protected path reads no file the move leaves alone: %r" % seen)
 
 
 def main() -> int:
@@ -402,6 +439,7 @@ def main() -> int:
         git(seat, "checkout", "-q", "--", ".")
         one_sync_at_a_time_scenario(seat)
         landed_twin_scenario(td)
+        protected_reset_rehashes_no_file_scenario(td)
     print(f"{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL'}")
     return 1 if FAILS else 0
 

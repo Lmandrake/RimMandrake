@@ -9650,7 +9650,7 @@ def forecast(root, cfg, within_s=1800, step_s=None, fx=None, now=None):
 
         def walk_owed_once(root_, mod, rec=None):
             if (root_, mod) not in seen:
-                seen[(root_, mod)] = M.walk_owed(root_, mod, rec)
+                seen[(root_, mod)] = M.walk_owed(root_, mod, rec, deploy_stamp=True)
             return seen[(root_, mod)]
         fx["walk_owed"] = walk_owed_once
     if "clone_seen" not in fx:      # the stale-clone gate reads what the last applying tick measured

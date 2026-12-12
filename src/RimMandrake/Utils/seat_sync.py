@@ -405,7 +405,9 @@ def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
     with tempfile.TemporaryDirectory(prefix="rm-sync-index-", dir=os.path.dirname(sync_lock_path(g))) as tmp:
         index = os.path.join(tmp, "index")
         g.run("read-tree", head, index=index)
-        g.run("reset", "-q", target, "--pathspec-from-file=-", "--pathspec-file-nul",
+        # --no-refresh: this fresh index holds no stat data, so a refresh reads and hashes every tracked file (13 s
+        # for 75k files, the Dispatch tick's clone, 2026-12-11)
+        g.run("reset", "-q", "--no-refresh", target, "--pathspec-from-file=-", "--pathspec-file-nul",
               inp="\0".join(sorted(protected)) + "\0", index=index)
         base = g.run("write-tree", index=index).strip()
     diff_bt = g.lines("diff-tree", "-r", "--name-only", "-z", "--no-renames", base, target)
@@ -427,7 +429,7 @@ def _reset_worktree(g: Git, head: str, target: str, protected) -> None:
                                                      dir=os.path.dirname(sync_lock_path(g))) as tmp:
                         rb_index = os.path.join(tmp, "index")
                         g.run("read-tree", target, index=rb_index)
-                        g.run("reset", "-q", base, "--pathspec-from-file=-", "--pathspec-file-nul",
+                        g.run("reset", "-q", "--no-refresh", base, "--pathspec-from-file=-", "--pathspec-file-nul",
                               inp="\0".join(sorted(to_revert)) + "\0", index=rb_index)
                         rollback_tree = g.run("write-tree", index=rb_index).strip()
                     _run_lock_retry(g, "read-tree", "-m", "-u", target, rollback_tree)
