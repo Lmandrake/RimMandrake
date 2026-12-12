@@ -137,8 +137,9 @@ def t_an_end_with_no_final_message_still_gets_a_correct_record():
     check(r is not None and r["kind"] == "run ended: success" and r["to"] == "nobody"
           and "NOT READ: no final message was written" in r["evidence"],
           "no prose: an open ticket after a clean exit goes to nobody (no program reads a list_effect inbox, handoff_routes.json), the words say NOT READ (%s)" % ((r or {}).get("evidence"), ))
-    r, *_ = end("garbage", state="done", report="LEFT OPEN: OWED: nonsense for him")
-    check(r is not None and r["to"] == "nobody", "prose: words in the last message change nothing (%s)" % ((r or {}).get("to"), ))
+    r, *_ = end("garbage", state="open", report="LEFT OPEN: OWED: nonsense for him")
+    check(r is not None and r["kind"] == "run ended: success" and r["to"] == "nobody",
+          "prose: a clean exit with no ledger notes stays a success (%s)" % ((r or {}).get("kind"), ))
 
 
 def t_a_filing_refusal_left_unanswered_reaches_the_conductor_by_the_table():
