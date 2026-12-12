@@ -6808,9 +6808,12 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     if isinstance(router_route, dict) and router_route.get("provider"):
         if router_route.get("model"):
             model = router_route["model"]
-        if router_route.get("account") and same_machine(kw.get("host"), router_route.get("machine")):
+        if (router_route.get("account") and not router_route.get("reused")
+                and same_machine(kw.get("host"), router_route.get("machine"))):
             # the account is the login of the route's machine: a run that starts elsewhere binds its own machine's
-            # login, never a refusal (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE)
+            # login, never a refusal (RIMMANDRAKE_REPAIR_FLOWWORKS_FORM_REFUSAL_AT_THE_RUN_NINE). A reused route's
+            # account is that machine's login when the route was chosen, maybe hours ago; the account plan may have
+            # switched the login since, so the run binds the live login (RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_GATE)
             env.setdefault("RM_PICKED_ACCOUNT", str(router_route["account"]))
         env["RM_ROUTER_DECIDED"] = "1"
         env["RM_MOD_VERSION_ROUTE"] = json.dumps(router_route, sort_keys=True)

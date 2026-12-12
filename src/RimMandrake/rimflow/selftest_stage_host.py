@@ -417,13 +417,35 @@ def t_a_router_route_places_the_run_with_its_account():
     return placed == want_placed and picked == want_picked, (placed, picked)
 
 
+def t_a_reused_route_binds_the_machines_live_login():
+    """RIMMANDRAKE_REPAIR_DIRECTSUN_FORM_REFUSAL_AT_THE_GATE: DirectSun 0.1.0's route was chosen at visit 1 on Archmagi
+    with its login then, system, and reused about ten hours later for in-game visit 2; the account plan had switched
+    Archmagi's login to steven meanwhile, and detached_helper refused the launch: "live account steven is not the
+    picked account system". A reused route's account is a login of the past: the run binds the machine's live login.
+    A fresh route's account (read moments ago) is still pinned."""
+    import run_host
+    arch = {"provider": "Claude", "machine": "Archmagi", "account": "system", "model": "opus"}
+    picked, bound = {}, {}
+    with Patch((M, "load", lambda root, mod: {"stage": "in_game"}), (MD, "pilot_ledger", lambda root, mod: False)):
+        for name, route in (("fresh", dict(arch, bound=True, reused=False)), ("reused", dict(arch, bound=True, reused=True))):
+            seen = []
+            MD.launch_stage(TMP, CFG, {"mods": {}}, MOD, 10, "RIMMANDRAKE_X_ITEM", now=NOW, router_route=route,
+                            launch=lambda *a, **k: (seen.append(k), (0, "DETACHED u", "u"))[1])
+            pick = (seen[0].get("env") or {}).get("RM_PICKED_ACCOUNT") if seen else "no launch"
+            picked[name] = pick
+            bound[name] = run_host.bind_account(pick, lambda: "steven")
+    want_picked = {"fresh": "system", "reused": None}
+    return (picked == want_picked and bound["reused"] == ("steven", None) and bound["fresh"][0] is None,
+            (picked, bound))
+
+
 def main():
     tests = [t_an_offline_stage_goes_to_a_host_when_archmagi_is_at_its_line, t_a_stage_that_needs_a_game_stays_on_archmagi,
              t_archmagi_under_its_line_keeps_the_run, t_no_room_or_no_reading_keeps_the_run_here,
              t_a_resumed_session_stays_here, t_a_steward_run_goes_to_a_host_too,
              t_a_fixer_on_an_in_game_item_stays_with_its_game, t_a_remote_run_keeps_its_mod_and_stage,
              t_a_remote_holder_brief_asks_for_lease_renewal, t_a_remote_blind_judge_reads_its_sealed_file_on_the_host,
-             t_a_router_route_places_the_run_with_its_account]
+             t_a_router_route_places_the_run_with_its_account, t_a_reused_route_binds_the_machines_live_login]
     bad = 0
     for t in tests:
         try:
