@@ -11447,3 +11447,49 @@ Outcome: CLEAN
 - what: Read four LeaningScrub observation and persistence boundary pages and their four `boundary_pages.d` JSON registrations whole. Verified every cited code file, test file, range document, and JSON registration target exists. Read all four selftests whole beside their boundary pages. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, all four selftests passed with `worst=0` faults. Whole-tree `boundary_check.py` passed (`1/1`, `4/4`, `4/4`, `4/4` promises covered), and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, false claim, test gap, wrong line, waste, or rot. Marked all eight files clean at `9e5870d22a9` (`RESULT: 1 left of 2569 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`).
 - landed: main (8 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Sat Dec 12 12:03:10 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `1f82473b4 -> a21bd7c3f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open; `fresh_reader.brief_block` verified RC=0 on closed `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 6 left of 2569 matched`: 5 reviewable files + self-authored `2026-12-10-building-art-sheet.boundary.md.json`), Kind 4 `rulings.csv` (336 BARE rows, 0 missing across digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files on main). Proceeding to Kind 3 unread pipeline files.
+- landed: main (with this batch's clean records and log entries)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-control-settings-batch-reads (1 file)   Sat Dec 12 12:03:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_control_settings.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_control_settings.py` whole beside `design/specs/2026-11-29-one-control-store/boundary.md` and `src/RimMandrake/rimflow/control_settings.py` (`read_snapshot`, `read_snapshot_and_advancing`, `overlay_step`). Verified `t_batch_reads_fetch_settings_once` checks that `read_snapshot`, `read_snapshot_and_advancing`, and `overlay_step` preserve values, alias scaling, and revision while issuing 1 settings fetch and 1 table probe (`batch query measurement snapshot/advancing/overlay settings fetches 1 table probes 1`), and that a missing canonical row raises `SettingMissing`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_control_settings.py` passed (`38 settings promises passed`), `boundary_check.py` covered 35 of 35 promises, `code_review_status.py check src/RimMandrake/rimflow/control_settings.py` read `CLEAN` across all 11 pages, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a21bd7c3fee`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-list-effect-live-wait-evidence (1 file)   Sat Dec 12 12:03:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_effect.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_list_effect.py` whole beside `design/specs/2026-11-22-list-outcome-checks/boundary.md` and `src/RimMandrake/rimflow/list_effect.py`. Verified `t_live_wait_keeps_no_unreferenced_evidence` checks both `LIVE_WAIT` and `LIVE_BLIND` retry across three ticks while leaving zero evidence files on disk and no `evidence` field on the rows. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_effect.py` printed `ALL PASS`, `boundary_check.py` covered 21 of 21 promises, `code_review_status.py check src/RimMandrake/rimflow/list_effect.py` read `CLEAN` across all 7 pages, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a21bd7c3fee`.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE list-dispatch-judge-word-boundaries (2 files)   Sat Dec 12 12:03:10 PST 2026
+- files: src/RimMandrake/rimflow/selftest_list_dispatch.py, design/specs/2026-11-23-list-dispatch/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-23-list-dispatch/boundary.md` whole and `src/RimMandrake/rimflow/selftest_list_dispatch.py` beside `src/RimMandrake/rimflow/list_dispatch.py` (`JUDGE_PATH_RX`, `judge_facts`). Verified all 18 concrete cited paths in `boundary.md` exist. Verified `t_scan_judge_word_boundaries` checks that compound and Unicode-prefixed words (`redesign/texture`, `underworld/icon.png`, `foo_src/a.py`, `édesign/texture`) invent no repo path while an actual missing path (`design/missing.md`) stays stale, matching `JUDGE_PATH_RX` `(?<![\w/.-])`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_list_dispatch.py` passed (`PASS (0 fail)`), `boundary_check.py` covered 91 of 91 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked both files clean at `a21bd7c3fee`.
+- landed: main (2 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE work-router-collection-scope (1 file)   Sat Dec 12 12:03:10 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-01-work-router/boundary.md` whole beside `src/RimMandrake/rimflow/work_router.py` (`collect`, `route_start`, `main`) and `src/RimMandrake/rimflow/selftest_work_router.py` (`t_collection_reads_only_the_callers_sources`). Verified all 3 concrete cited paths in `boundary.md` exist and that `collection_reads_only_the_callers_sources` accurately describes `scope="plan"`, `scope="start"`, and `scope="check-loads"`. Under `RM_DOOR_NO_LIVE_READS=1 RM_UNDER_SELFTEST=1`, `selftest_work_router.py` passed (`work router: 45 promises passed`), `boundary_check.py` covered 40 of 40 promises, and `style_door.py --files` read `RESULT: GREEN`. Found no broken promise, test gap, wrong line, waste, or rot. Marked clean at `a21bd7c3fee` (`RESULT: 1 left of 2569 matched`: self-authored `src/RimMandrake/Utils/boundary_pages.d/2026-12-10-building-art-sheet.boundary.md.json`, left unmarked per reviewer-not-maker).
+- landed: main (1 clean record and this log entry, with the PREFLIGHT entry and 4 other clean records)
+- machine: nothing
