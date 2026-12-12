@@ -2398,8 +2398,25 @@ def t_undo_of_legacy_alias_act_is_refused_without_a_crash(tmp):
         assert undone["ok"] and undone["act"]["undoes"] == canonical_act["id"] and S.setting(canonical, p=db) == 20
 
 
+
+def t_retired_rows_are_outside_the_repo_census(tmp):
+    with patch.object(S, "DECLARATIONS", declarations()), patch.object(S, "RULES", {}):
+        db = start(tmp)
+        del S.DECLARATIONS[ENABLED]
+        with closing(C.read(db)) as conn:
+            assert conn.execute("SELECT value FROM settings WHERE name=?", (ENABLED,)).fetchone()[0] == "true"
+        refused(C.Refused, lambda: S.setting(ENABLED, p=db), "unknown setting")
+        assert not any(line.startswith(ENABLED + " =") for line in S.settings(p=db))
+        with patch.object(S, "_tracked", return_value=set()), \
+                patch.object(C, "read", side_effect=AssertionError("census must read only the repo")):
+            code, lines = S.census(STEP, root=tmp)
+        # Retirement preserves historical rows; the repo-only census has no database row inventory.
+        assert code == 0 and not any(ENABLED in line for line in lines), (code, lines)
+
+
 def main():
     tests = (
+        t_retired_rows_are_outside_the_repo_census,
         t_undo_of_legacy_alias_act_is_refused_without_a_crash,
         t_batch_reads_fetch_settings_once,
         t_census_overlay_is_scoped_to_its_source,

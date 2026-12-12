@@ -296,7 +296,7 @@ Group 3 (his answer to decision 2: all three groups):
 ## LIFE CYCLES (a move not listed here is a defect)
 
 - **a setting:** declared (no row: a stop) → imported by its migration step (first row) → set by acts → retired (its
-  declaration is removed; its row stays, and the census names it as a row with no declaration). An existing physical alias row remains
+  declaration is removed; its row stays; `setting()` and `settings()` do not expose it. The census checks only the repo). An existing physical alias row remains
   a derived mirror for older deployed readers; a canonical write keeps the mirror current.
 - **the copy on SteveDesktop:** fresh → stale after `STALE_COPY_S` (new work stops) → fresh at the next send.
 - **a group 3 step:** not moved → moved (the store decides; the old file is kept beside it as `<file>.pre-store`) →

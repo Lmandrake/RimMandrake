@@ -1226,7 +1226,7 @@ DECLARATIONS = registry((
                 "slot-allocator", "src/RimMandrake/Utils/slot_rules.json", ("spare", "min_pct_left")),
     # slot_allocator.lent_accounts is retired (RIMMANDRAKE_SETTLE_CODEX_LINE_STEVEN_GUARD_VERSION_CONFLICTS): a second,
     # stale copy of Steven's rule beside his step in account_plan.steps. The lent set is account_plan.accounts `lent`;
-    # the line is the step's (slot_allocator.lent_allowance reads account_plan.loan). Its row stays (the census names it).
+    # the line is the step's (slot_allocator.lent_allowance reads account_plan.loan). Its row stays outside the declared setting interface.
     Declaration("slot_allocator.queue.paydown_enter",
                 ValueType("map", keys=("A1_gt", "D1_ge"), item=ValueType("int", bounds=(0, 10000)),
                           required=("A1_gt", "D1_ge")), 3,
