@@ -41,8 +41,9 @@ def main():
     for e in all_defs:
         if e.tag not in ("ThingDef", "ThingStyleDef") or e.get("Abstract") == "True":
             continue
-        tex, size = get(e, "graphicData/texPath"), get(e, "graphicData/drawSize")
-        if not tex or not size or get(e, "graphicData/graphicClass") != "Graphic_Single":
+        tex = get(e, "graphicData/texPath")
+        size = get(e, "graphicData/drawSize") or "(1,1)"  # GraphicData defaults to a square.
+        if not tex or get(e, "graphicData/graphicClass") != "Graphic_Single":
             continue
         png = os.path.join(ROOT, "Textures", tex + ".png")
         if not os.path.exists(png):

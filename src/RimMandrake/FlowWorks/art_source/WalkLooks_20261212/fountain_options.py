@@ -201,9 +201,15 @@ class Look:
         dry = Image.open(TEX / ("RM_Fountain_%s_dry.png" % design_key)).convert("RGBA")
         bg = Image.new("RGBA", (W, H), GROUND + (255,))
         bg.alpha_composite(dry)
-        dst = arr(bg.resize((W * S, H * S), Image.LANCZOS)).copy()
         if supply <= 0:
-            return to_image(dst)
+            return to_image(arr(bg.resize((W * S, H * S), Image.LANCZOS)))
+        jets = [st for st in d.streams if st.kind == "jet"]
+        # Leave room for the crest's bob and filtering at every phase of the loop.
+        pad_top = max([0] + [math.ceil(jet_height(st, supply) - (st.origin[1] + 2) + 4) for st in jets])
+        canvas = Image.new("RGBA", (W, H + pad_top), GROUND + (255,))
+        canvas.paste(bg, (0, pad_top))
+        frame = arr(canvas.resize((W * S, (H + pad_top) * S), Image.LANCZOS)).copy()
+        dst = frame[pad_top * S:]
         self.pool(dst, design_key, t)
         el, K = self.el, d.K
         fw = jet.flow_width(np.float64(supply))
@@ -260,12 +266,10 @@ class Look:
             wob = 1.0 + 0.07 * math.sin(2 * math.pi * t * 3)
             stamp(dst, foot, st.origin[0], bottom - 4, width * 1.5 * wob, 13.0, alpha=0.75 if self.key == "B" else 0.96)
         # the jet, or the spring's dome
-        for st in d.streams:
-            if st.kind != "jet":
-                continue
+        for st in jets:
             h = jet_height(st, supply)
-            x, y = st.origin[0], st.origin[1] + 2
-            self.impact(dst, x, y, K, t, 0.6, 26.0, min(1.0, 0.3 + supply))
+            x, y = st.origin[0], st.origin[1] + 2 + pad_top
+            self.impact(frame, x, y, K, t, 0.6, 26.0, min(1.0, 0.3 + supply))
             w = max(7.0, st.width * 1.9 * float(fw))
             if self.key == "C":
                 w *= 1.2
@@ -276,25 +280,25 @@ class Look:
             top = y - h - (bob if h > 6 else 0)
             cap_len = w * cap_h / col.width
             if h > cap_len:
-                ribbon(dst, shaft.transpose(Image.FLIP_TOP_BOTTOM), [(x, top + cap_len - 1), (x, y)], lambda u, w=w: w * (0.82 + 0.18 * u),
+                ribbon(frame, shaft.transpose(Image.FLIP_TOP_BOTTOM), [(x, top + cap_len - 1), (x, y)], lambda u, w=w: w * (0.82 + 0.18 * u),
                        -t * (2 / LOOP), alpha=body, fade_top=0.1, tile_aspect=48.0)
-                stamp(dst, cap, x, top + cap_len / 2, w * 0.98, cap_len, alpha=body)
+                stamp(frame, cap, x, top + cap_len / 2, w * 0.98, cap_len, alpha=body)
             else:                                           # a trickle: a short bubbling spout
-                stamp(dst, cap, x, y - max(h, 4) / 2, w * 1.2, max(h, 4) + 2, alpha=body)
+                stamp(frame, cap, x, y - max(h, 4) / 2, w * 1.2, max(h, 4) + 2, alpha=body)
             if self.key != "B" and h > 20:                   # a few drops falling back from the crest
                 for i in range(3):
                     ph = (t * 2 + i / 3) % 1.0
                     side = -1 if i % 2 else 1
                     dxp = side * (w * 0.45 + 9 * ph)
                     dyp = top + 3 + h * ph * ph
-                    stamp(dst, el["splash"], x + dxp, dyp, 3.2, 4.6, alpha=0.85 * (1 - ph))
+                    stamp(frame, el["splash"], x + dxp, dyp, 3.2, 4.6, alpha=0.85 * (1 - ph))
         if d.spring:
             cx, cy, rr = d.spring
             hgt = 10 * min(supply, 1.6)
             self.impact(dst, cx, cy + 3, K, t, 0.2, rr * 2.4, min(1.0, 0.4 + supply))
             stamp(dst, el["column"].crop((0, 0, el["column"].width, int(el["column"].width * 0.9))), cx, cy - hgt / 2 + 2 + math.sin(2 * math.pi * t * 2),
                   rr * 1.3, hgt + 4, alpha=body)
-        return to_image(dst)
+        return to_image(frame)
 
 
 def to_image(dst):

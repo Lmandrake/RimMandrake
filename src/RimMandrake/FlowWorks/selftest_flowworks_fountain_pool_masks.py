@@ -16,6 +16,13 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(ROOT, "Textures", "RimMandrake", "FlowWorks", "Fountain")
 BLOCK = 8
+# Bounding boxes of the main basins, A's upper bowl and C's well.
+# The smallest real pool has 286 covered pixels. Require at least one opaque block's worth.
+POOLS = {
+    "A": ((23, 178, 233, 290), (84, 62, 172, 106)),
+    "B": ((24, 181, 232, 291),),
+    "C": ((29, 202, 229, 302), (117, 83, 144, 101)),
+}
 
 
 def flat_blocks(im):
@@ -36,6 +43,10 @@ def main(argv):
         im = Image.open(os.path.join(tex, "RM_Fountain_%s_pool.png" % k))
         if im.size != (256, 384):
             bad.append("%s: %s, not 256 x 384" % (k, im.size))
+        alpha = im.convert("RGBA").getchannel("A")
+        for box in POOLS[k]:
+            if np.count_nonzero(np.asarray(alpha.crop(box)) > 0) < BLOCK ** 2:
+                bad.append("design %s: missing water coverage in pool %s" % (k, box))
         n = flat_blocks(im)
         if n:
             bad.append("design %s: %d flat %dx%d blocks in the mask (a painted panel, not water)" % (k, n, BLOCK, BLOCK))

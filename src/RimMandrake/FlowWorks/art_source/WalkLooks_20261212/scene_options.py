@@ -295,8 +295,23 @@ def tar():
         for i, ang in enumerate((0, 90, 180, -90)):
             now.alpha_composite(sized(south, 3, 3).rotate(ang, expand=True), (i * PX * 4 + 14 * i + 40, 45))
         new = ground(PX * 17, PX * 4 + 10)
+        grid = Image.new("RGBA", new.size)
+        draw = ImageDraw.Draw(grid)
         for i, f in enumerate(files):
-            new.alpha_composite(sized(load(f), 4, 4), (i * PX * 4 + 14 * i, 5))
+            x = i * (PX * 4 + 14)
+            new.alpha_composite(sized(load(f), 4, 4), (x, 5))
+            wide, long = (4, 2) if i % 2 else (2, 4)
+            left = x + (4 - wide) * PX // 2
+            top = 5 + (4 - long) * PX // 2
+            right, bottom = left + wide * PX - 1, top + long * PX - 1
+            draw.rectangle((left, top, right, bottom), outline=(255, 225, 150, 178), width=2)
+            for col in range(1, wide):
+                edge = left + col * PX
+                draw.line((edge, top, edge, bottom), fill=(255, 225, 150, 90))
+            for row in range(1, long):
+                edge = top + row * PX
+                draw.line((left, edge, right, edge), fill=(255, 225, 150, 90))
+        new.alpha_composite(grid)
         rows.append(board([("%s, now (stretch already fixed): one picture turned" % shown, now)]))
         rows.append(board([("%s, A: the set you passed on 30 November, never installed" % shown, new)]))
     return stack(rows)

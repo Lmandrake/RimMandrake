@@ -33,8 +33,8 @@ def fountain_stills(show):
     for key in "ABC":
         ims.append((key, Image.open(f / ("fountain_%s_designA_full.png" % key)).convert("RGBA").resize((466, 700), Image.LANCZOS)))
     S.board(ims).save(show / "img" / "fountain_compare.png")
-    gauge = [("%s: %s" % (key, name), Image.open(f / ("fountain_%s_designA_%s.png" % (key, name))).convert("RGBA").resize((300, 450), Image.LANCZOS))
-             for key in "ABC" for name in ("half", "trickle")]
+    gauge = [("%s: %s" % (key, label), Image.open(f / ("fountain_%s_designA_%s.png" % (key, name))).convert("RGBA").resize((300, 450), Image.LANCZOS))
+             for key in "ABC" for name, label in (("half", "45% supply"), ("trickle", "trickle"))]
     S.board(gauge).save(show / "img" / "fountain_low_supply.png")
     others = [("%s: %s" % (key, name), Image.open(f / ("fountain_%s_design%s_full.png" % (key, d))).convert("RGBA").resize((300, 450), Image.LANCZOS))
               for key in "ABC" for d, name in (("B", "spout pillar"), ("C", "cairn spring"))]
@@ -61,7 +61,7 @@ def page():
         section("1. Fountain water", "Pick A, B or C. All three: real falls in place of the sprinkle dots, a broad pour at the lip in place "
                 "of the triangle, a splash and rings at each foot. The jet still rises with its supply and never above its maximum head.",
                 '<div class=moving>%s</div>' % gifs, img("fountain_compare.png", "fountain now, A, B, C"),
-                "<p>At half supply and at a trickle:</p>", img("fountain_low_supply.png", "low supply"),
+                "<p>At 45% supply and at a trickle:</p>", img("fountain_low_supply.png", "low supply"),
                 "<p>The other two fountains:</p>", img("fountain_other_designs.png", "other fountains")),
         section("2. Buried pipe at a pit (station 92)", "Two picks. <b>In the pit:</b> A takes the brown sleeves away, B swaps them for a "
                 "thin wall flange. <b>Where the pipe goes underground:</b> A, an elbow down into a ground collar, in all four pipe styles "

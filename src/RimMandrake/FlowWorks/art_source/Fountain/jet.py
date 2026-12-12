@@ -1116,7 +1116,11 @@ def _ripple_fill(lum, hole, source):
                 if not vals:                               # no water on either side: the nearest water below, else above
                     col = np.flatnonzero(source[:, px])
                     col = col[np.argsort(np.abs(col - y) + (col < y) * H)]
-                    out[y, px] = lum[min(2 * col[0] - y, col.max()), px] if col.size else mean
+                    if col.size:
+                        reflected = 2 * col[0] - y
+                        out[y, px] = lum[col[np.abs(col - reflected).argmin()], px]
+                    else:
+                        out[y, px] = mean
                 else:
                     out[y, px] = float(np.average(vals, weights=weights))
             x = x1 + 1
