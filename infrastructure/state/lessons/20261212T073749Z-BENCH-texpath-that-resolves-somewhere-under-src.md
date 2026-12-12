@@ -1,0 +1,3 @@
+A texPath that resolves somewhere under src/ can still be missing in game: texture_gap_lint counted any src mod as found, so a mandrake.rm.biomes def drawing SWBestiary art (TruffleMole) passed offline and logged 'Failed to find any textures' on a small list without SWBestiary. Judge texture placement with src/RimMandrake/Utils/art/texpath_closure_lint.py (the referrer's dependency closure, vanilla via vanilla_art, MayRequire/FindMod guards). Alternate graphics miss silently at load and show magenta only when rolled. On 1.7 the gametex index holds no base-game art (it is in Assets.zip): ask vanilla_art, never the index, whether a path is vanilla.
+item: RIMMANDRAKE_FIX_BIVALVE_LATTICE_FROSTBITE_CONFIG_ERRORS
+home: skills/rimworld-modding
