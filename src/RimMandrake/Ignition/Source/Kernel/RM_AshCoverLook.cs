@@ -17,6 +17,12 @@ namespace RimMandrake.Ignition
         /// powder, and the copy repeats every four cells.</summary>
         public const int TexSize = 128;
         public const int TileCells = 4;
+        /// <summary>The cover's render queue: after cutout things and terrain (2450 and under) and before every transparent
+        /// layer (field edges 2900, blueprints 2950, filth, shadows and things 3000), so everything on the ground draws over
+        /// it as over snow. Danger it guards: in the shared transparent queue the sections sort by distance, and the ash
+        /// clumps of the next section drew under this section's cover in dark stripes along the section borders (live look,
+        /// Steve2, 2026-12-12).</summary>
+        public const int RenderQueue = 2460;
 
         /// <summary>One corner's opacity from the cover of the four cells that meet there: halfway between their mean and
         /// their most, so a lone deep cell still reads strong and its edge fades over half a cell into the bare ground.</summary>

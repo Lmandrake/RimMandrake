@@ -378,6 +378,8 @@ namespace RimMandrake.Ignition
 
         /// <summary>Cells whose drawn ash cover changed since the last air step (RM_AshShow, through CoverChanged).</summary>
         private readonly System.Collections.Generic.HashSet<int> ashCoverDirty = new System.Collections.Generic.HashSet<int>();
+        /// <summary>Cells whose clumps went under the cover or came out of it since the last air step.</summary>
+        private readonly System.Collections.Generic.HashSet<int> ashClumpsDirty = new System.Collections.Generic.HashSet<int>();
 
         /// <summary>Mark the sections of the cells whose cover changed, once each air step: a map-wide fall changes the
         /// cover of cells all over the map on every tick, and a mark on every tick would rebuild every section every
@@ -388,10 +390,14 @@ namespace RimMandrake.Ignition
             ulong f = SectionLayer_RMAshCover.Flag;
             foreach (int i in ashCoverDirty) map.mapDrawer.MapMeshDirty(CellOf(i), f, true, false);
             ashCoverDirty.Clear();
+            foreach (int i in ashClumpsDirty) map.mapDrawer.MapMeshDirty(CellOf(i), MapMeshFlagDefOf.Things);
+            ashClumpsDirty.Clear();
         }
 
         public int AshPathCostAt(IntVec3 c) => ashPathCost != null && c.InBounds(map) ? ashPathCost[Idx(c)] : 0;
         public bool AshHidesPlantAt(IntVec3 c) => ashHidesPlant != null && c.InBounds(map) && ashHidesPlant[Idx(c)];
+        /// <summary>Whether heavy ash cover hides the ash clumps on c (Patch_Thing_Print_AshCoverHidesClumps).</summary>
+        public bool AshClumpsHiddenAt(IntVec3 c) => ashShow != null && c.InBounds(map) && ashShow.ClumpsHidden(Idx(c));
 
         /// <summary>The world calls of RM_AshShow on this map.</summary>
         private sealed class AshShowWorld : IAshShowWorld
@@ -439,7 +445,11 @@ namespace RimMandrake.Ignition
             public void HideChanged(int i) => c.map.mapDrawer.MapMeshDirty(c.CellOf(i), MapMeshFlagDefOf.Things);
 
             /// <summary>The cover is redrawn at the next air step (FlushAshCover), or at once after a sweep (OnAshCleared).</summary>
-            public void CoverChanged(int i) => c.ashCoverDirty.Add(i);
+            public void CoverChanged(int i, bool clumpsFlip)
+            {
+                c.ashCoverDirty.Add(i);
+                if (clumpsFlip) c.ashClumpsDirty.Add(i);
+            }
         }
 
         private void ExposeAsh()

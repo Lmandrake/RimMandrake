@@ -16,11 +16,16 @@ Each check names what it guards:
              at burial depth, never drawn under the visible depth), ash/cover_stays_after_fall_ends (2000 air steps after
              a fall ends with no rain and no sweep, every cell keeps its cover; rain takes it down; a sweep clears it),
              ash/cover_redrawn_only_on_change (RM_AshShow asks the world to redraw a cell's cover only when its cover
-             level changes, and a pawn cleaning the ash clumps leaves the cover as it is).
+             level changes, and a pawn cleaning the ash clumps leaves the cover as it is),
+             ash/cover_under_filth_and_hides_clumps (the live look on Steve2, 2026-12-12: dark stripes along section
+             borders where a neighbouring section's clumps drew under the cover; the cover's render queue lies below
+             every transparent layer, and clumps hide under heavy cover with one Things redraw at the change).
   mesh       the game layer finalizes visible cover triangles at burial depth and clears the cover after a sweep.
   layer      the game draws the cover: a SectionLayer in Source/Game reads the map's ash depth through
              RM_AshKernel.CoverOpacity and redraws on Ignition's own map-mesh flag RM_AshCover, which a MapMeshFlagDef
-             in Defs declares; AshShowWorld.CoverChanged marks that flag; the layer's file is compiled.
+             in Defs declares; AshShowWorld.CoverChanged marks that flag; the layer's file is compiled; the layer's
+             material takes RM_AshCoverLook.RenderQueue; a Harmony prefix on Thing.Print skips Filth_Ash where
+             AshClumpsHiddenAt says the cover hides the clumps.
 Exit 0 green, 1 red.
 
     python3 src/RimMandrake/Ignition/selftest_ash_cover_stays.py
@@ -38,7 +43,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from selftest_ignition import _run_csharp_harness, check_game_smoke, find_dotnet  # noqa: E402
 
-CASES = ("ash/cover_whole_at_burial_depth", "ash/cover_stays_after_fall_ends", "ash/cover_redrawn_only_on_change")
+CASES = ("ash/cover_whole_at_burial_depth", "ash/cover_stays_after_fall_ends", "ash/cover_redrawn_only_on_change",
+         "ash/cover_under_filth_and_hides_clumps")
 FLAG = "RM_AshCover"
 FAILS: list[str] = []
 
@@ -90,12 +96,20 @@ def check_layer() -> None:
             declared = declared or d.findtext("defName") == FLAG
     check(declared, "layer: a MapMeshFlagDef %s is declared in Defs" % FLAG)
     sky = srcs.get("HeatAshSky.cs", "")
-    m = re.search(r"void CoverChanged\(int i\)(.*?)\n            \}|void CoverChanged\(int i\)\s*=>([^;]*);", sky, flags=re.S)
+    m = re.search(r"void CoverChanged\(int i[^)]*\)\s*\{(.*?)\n            \}|void CoverChanged\(int i[^)]*\)\s*=>([^;]*);", sky, flags=re.S)
     body = (m.group(1) or m.group(2) or "") if m else ""
     check(bool(m) and ("cover" in body.lower() or FLAG in body),
           "layer: AshShowWorld.CoverChanged queues or marks the cover's redraw")
     check(FLAG in sky or any(FLAG in s for n, s in srcs.items() if n != "HeatAshSky.cs"),
           "layer: the game code marks %s dirty" % FLAG)
+    for name in layers:
+        check(re.search(r"renderQueue\s*=\s*RM_AshCoverLook\.RenderQueue", srcs[name]) is not None,
+              "layer: %s draws in RM_AshCoverLook.RenderQueue, below the clumps (no section-border stripes)" % name)
+    prefix = False
+    for s in srcs.values():
+        for m in re.finditer(r"\[HarmonyPatch\(typeof\(Thing\),\s*nameof\(Thing\.Print\)\)\](.*?)\n    \}", s, flags=re.S):
+            prefix = prefix or ("Prefix" in m.group(1) and "Filth_Ash" in m.group(1) and "AshClumpsHiddenAt" in m.group(1))
+    check(prefix, "layer: a Thing.Print prefix hides Filth_Ash where AshClumpsHiddenAt says the cover hides the clumps")
 
 
 def main() -> int:

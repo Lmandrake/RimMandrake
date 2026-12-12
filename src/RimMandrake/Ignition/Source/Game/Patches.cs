@@ -111,4 +111,17 @@ namespace RimMandrake.Ignition
             return m == null || !m.AshHidesPlantAt(__instance.Position);
         }
     }
+
+    /// <summary>Ash clumps under heavy ash cover are not drawn (RM_AshKernel.CoverHidesClumps): the cell reads as one
+    /// blanket of grey ash. The filth stays as a thing (cleaning, beauty and the sweep are unchanged).</summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.Print))]
+    public static class Patch_Thing_Print_AshCoverHidesClumps
+    {
+        public static bool Prefix(Thing __instance)
+        {
+            if (__instance.def != ThingDefOf.Filth_Ash || !__instance.Spawned) return true;
+            RM_IgnitionMapComponent m = RM_IgnitionMapComponent.OfFast(__instance.Map);
+            return m == null || !m.AshClumpsHiddenAt(__instance.Position);
+        }
+    }
 }

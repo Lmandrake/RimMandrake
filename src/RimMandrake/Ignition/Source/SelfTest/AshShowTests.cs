@@ -25,7 +25,7 @@ namespace RimMandrake.Ignition.SelfTest
             public int[] Filth;
             public bool[] SootOn, HasPlant, Tree, Sown;
             public double[] HideDepth, Growth;
-            public long Reads, Changes, TickCalls, CoverCalls;
+            public long Reads, Changes, TickCalls, CoverCalls, ClumpFlips;
             public int[] CoverRedraws;
 
             public int FilthAt(int i) { Reads++; TickCalls++; return Filth[i]; }
@@ -43,7 +43,7 @@ namespace RimMandrake.Ignition.SelfTest
             }
             public void HideChanged(int i) { Changes++; TickCalls++; }
             // the game only queues the cell for the next air step's mesh mark (HeatAshSky.FlushAshCover): not a world read
-            public void CoverChanged(int i) { CoverCalls++; if (CoverRedraws != null) CoverRedraws[i]++; }
+            public void CoverChanged(int i, bool clumpsFlip) { CoverCalls++; if (CoverRedraws != null) CoverRedraws[i]++; if (clumpsFlip) ClumpFlips++; }
         }
 
         /// <summary>The rule ShowAsh kept before the book (one full pass over every cell each air step), on plain arrays.</summary>
@@ -209,6 +209,40 @@ namespace RimMandrake.Ignition.SelfTest
                 AirStep(book, ref tick, depth, new int[1], new bool[1], w);
                 TestRunner.AssertEqual(changes, w.CoverRedraws[0], "cleaning the clumps does not redraw the cover");
                 TestRunner.AssertEqual(RM_AshKernel.CoverLevels, book.Cover(0), "the cover stays whole over cleaned clumps");
+            });
+
+            // The live look on Steve2 (2026-12-12, ash_cover_look): dark speckled stripes along section borders, where the
+            // clumps of a neighbouring section drew under this section's cover (cover and filth shared the transparent
+            // queue, sorted by section). The cover draws in a queue of its own below every transparent layer, and the
+            // clumps are not drawn where the cover is heavy enough to read as one blanket of ash.
+            t.RunCase("ash/cover_under_filth_and_hides_clumps", () =>
+            {
+                TestRunner.AssertTrue(RM_AshCoverLook.RenderQueue > 2450 && RM_AshCoverLook.RenderQueue < 2900,
+                    $"the cover draws after cutout and terrain (2450) and before every transparent layer (2900): {RM_AshCoverLook.RenderQueue}");
+                TestRunner.AssertTrue(!RM_AshKernel.CoverHidesClumps(0) && !RM_AshKernel.CoverHidesClumps(1), "a dusting keeps its clumps");
+                TestRunner.AssertTrue(RM_AshKernel.CoverHidesClumps(RM_AshKernel.CoverLevels), "whole cover hides the clumps");
+                for (int lv = 0; lv <= RM_AshKernel.CoverLevels; lv++)
+                    TestRunner.AssertEqual(lv * 4 >= RM_AshKernel.CoverLevels * 3, RM_AshKernel.CoverHidesClumps(lv),
+                        $"cover step {lv}: clumps hide from three quarters cover up");
+                var depth = new float[1];
+                var w = NewWorld(1);
+                var book = new RM_AshShow(1, Visible);
+                int tick = 0;
+                for (int s = 0; s < 80; s++)
+                {
+                    depth[0] = (float)(s * 0.01);
+                    AirStep(book, ref tick, depth, new int[1], new bool[1], w);
+                    TestRunner.AssertEqual(RM_AshKernel.CoverHidesClumps(book.Cover(0)), book.ClumpsHidden(0), $"step {s}: clumps hidden as the cover says");
+                }
+                TestRunner.AssertTrue(book.ClumpsHidden(0), "deep ash hides its clumps");
+                TestRunner.AssertEqual(1L, w.ClumpFlips, "a rising cell asks for one Things redraw, when its clumps go under");
+                depth[0] = 0f;   // swept
+                book.Visit(0, tick / Air, true, depth, new int[1], new bool[1], w);
+                TestRunner.AssertTrue(!book.ClumpsHidden(0), "a swept cell hides nothing");
+                TestRunner.AssertEqual(2L, w.ClumpFlips, "the sweep asks for one Things redraw");
+                var loaded = new RM_AshShow(1, Visible);
+                loaded.Load(new[] { 0.8f });
+                TestRunner.AssertTrue(loaded.ClumpsHidden(0), "a loaded map hides the clumps under its deep ash");
             });
 
             t.RunCase("ash/show_restores_missing_filth_on_load", () =>

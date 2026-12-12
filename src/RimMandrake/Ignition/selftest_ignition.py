@@ -509,7 +509,7 @@ namespace RimMandrake.Ignition
             public bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown)
             { hideDepth = 0; tree = false; growth = 0; sown = false; return false; }
             public void HideChanged(int i) { }
-            public void CoverChanged(int i) { }
+            public void CoverChanged(int i, bool clumpsFlip) { }
         }
         private static ThingDef ashMoundDef;
         private static bool ashMoundDefLooked;

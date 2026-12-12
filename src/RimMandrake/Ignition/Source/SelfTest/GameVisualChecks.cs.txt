@@ -119,6 +119,10 @@ namespace RimMandrake.Ignition
                 throw new Exception("Visible ash must start with one clump.");
             if (ashPathCost[index] != 0 || map.pathing.Recalculated.Count != 0)
                 throw new Exception("A dusting of ash must cost a walker nothing (vanilla: a dusting of snow adds 0).");
+            FlushAshCover();
+            if (map.mapDrawer.Dirty.Contains((1, 1)) || AshClumpsHiddenAt(cell))
+                throw new Exception("A dusting of ash keeps its clumps drawn (no Things redraw).");
+            map.mapDrawer.CoverDirty.Clear();
 
             ashDepth[index] = MathF.BitIncrement((float)RM_AshKernel.BuryDepth);
             ShowAirStep(1);
@@ -133,6 +137,8 @@ namespace RimMandrake.Ignition
             FlushAshCover();
             if (!map.mapDrawer.CoverDirty.Contains((1, 1)) || ashCoverDirty.Count != 0)
                 throw new Exception("The air step must mark the deepened cell's cover (flag RM_AshCover) and empty the queue.");
+            if (!AshClumpsHiddenAt(cell) || !map.mapDrawer.Dirty.Contains((1, 1)))
+                throw new Exception("Ash deep enough for heavy cover must hide its clumps and redraw the cell's things.");
 
             var cover = new SectionLayer_RMAshCover(new Section(map));
             cover.Regenerate();
@@ -186,6 +192,8 @@ namespace RimMandrake.Ignition
                 || ashPathCost[grass] != 0 || map.pathing.Recalculated.Count != beforeSweep + 1
                 || ashHidesPlant[grass] || !map.mapDrawer.Dirty.Contains((3, 2)))
                 throw new Exception("Sweeping must remove ash filth, restore travel and show the plant before the next tick.");
+            if (AshClumpsHiddenAt(swept))
+                throw new Exception("A swept cell must hide no clumps.");
             if (!map.mapDrawer.CoverDirty.Contains((3, 2)))
                 throw new Exception("Sweeping must redraw the cell's grey cover at once (bare ground), not at the next air step.");
             cover.Regenerate();

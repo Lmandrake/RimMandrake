@@ -41,6 +41,7 @@ namespace RimMandrake.Ignition
                 tex.SetPixels32(px);
                 tex.Apply(true, true);
                 mat = new Material(ShaderDatabase.Transparent) { name = "RM_IgnitionAshCover", mainTexture = tex, color = Color.white };
+                mat.renderQueue = RM_AshCoverLook.RenderQueue;
                 return mat;
             }
         }

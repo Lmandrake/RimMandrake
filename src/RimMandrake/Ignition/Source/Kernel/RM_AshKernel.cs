@@ -272,6 +272,11 @@ namespace RimMandrake.Ignition
             return Math.Max(CoverDustingOpacity, Math.Min(1.0, u));
         }
 
+        /// <summary>Whether the cover at this drawn step hides the cell's ash clumps: from three quarters cover up the cell
+        /// reads as one blanket of ash, and the darker vanilla clumps on it read as speckle, not as more ash (live look,
+        /// Steve2, 2026-12-12). A dusting keeps its clumps. The clumps stay as things: only their drawing stops.</summary>
+        public static bool CoverHidesClumps(int coverLevel) => coverLevel * 4 >= CoverLevels * 3;
+
         /// <summary>The cover's drawn step on a cell: 0 (none) .. CoverLevels (whole).</summary>
         public static int CoverLevel(double depth, double visibleDepth)
         {

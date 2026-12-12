@@ -28,8 +28,10 @@ namespace RimMandrake.Ignition
         /// <summary>The plant on cell i; false when there is none.</summary>
         bool ReadPlant(int i, out double hideDepth, out bool tree, out double growth, out bool sown);
         void HideChanged(int i);
-        /// <summary>The ash cover's step on cell i changed (RM_AshKernel.CoverLevel): redraw the cover there.</summary>
-        void CoverChanged(int i);
+        /// <summary>The ash cover's step on cell i changed (RM_AshKernel.CoverLevel): redraw the cover there; when
+        /// clumpsFlip, the cover now hides (or no longer hides) the cell's clumps (RM_AshKernel.CoverHidesClumps): redraw
+        /// the cell's things too.</summary>
+        void CoverChanged(int i, bool clumpsFlip);
     }
 
     public sealed class RM_AshShow
@@ -70,6 +72,8 @@ namespace RimMandrake.Ignition
 
         /// <summary>The cover step the book last drew on cell i (0: none; RM_AshKernel.CoverLevel).</summary>
         public int Cover(int i) => cover[i];
+        /// <summary>Whether the cover drawn on cell i hides its ash clumps (RM_AshKernel.CoverHidesClumps).</summary>
+        public bool ClumpsHidden(int i) => RM_AshKernel.CoverHidesClumps(cover[i]);
 
         /// <summary>After a load: the ash drawn is the ash the depth draws; every plant is unread, so the first visit of each
         /// ash cell reads its plant and sets its filth to the depth.</summary>
@@ -111,8 +115,9 @@ namespace RimMandrake.Ignition
             int level = RM_AshKernel.CoverLevel(d, visible);
             if (level != cover[i])
             {
+                bool flip = RM_AshKernel.CoverHidesClumps(level) != RM_AshKernel.CoverHidesClumps(cover[i]);
                 cover[i] = (byte)level;
-                w.CoverChanged(i);
+                w.CoverChanged(i, flip);
             }
 
             int cost = w.PathCost(d);
