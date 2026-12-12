@@ -32,6 +32,10 @@ protocol, never an observation of RimWorld.
   exact command and never opens the gate. Unreadable records never open the gate.
 - **test_interferer_refuses_before_stage**: scene.open checks a declared list before
   the scene stages, without clearing an interferer. An unknown interferer refuses.
+- **test_absent_range_names_the_port**: a mod with a live plan and no `range.json`,
+  or a `range.json` whose adapter module is absent, refuses with the port as its
+  path to pass (`roles/builder.md`, the range and the rehearsal), never a bare
+  `rehearse` command that cannot pass.
 
 Additional regression tests: **test_report_cards_reads_rehearsal** exercises the
 actual report-card entry point; **test_saved_range_is_not_staged_again** checks

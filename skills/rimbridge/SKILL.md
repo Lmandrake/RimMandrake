@@ -369,8 +369,13 @@ declared interferers before staging. When opening a scene directly, pass the lis
 `scene.open(..., needs={"interferers": [...]})`. Supported interferers are `fire`,
 `hostile`, `downed`, `error` and `weather` (anything other than Clear). The check
 names a present interferer and refuses before the calm step can clear it. The
-range program runs a separate Normal null interval before staging and after each
-load. Loading drops Game-scoped pins. The range driver rearms the controls before
+range program runs a separate Normal null interval (the **null run**: `null_ticks`
+with no scene act; any fire, hostile, downed pawn, new or removed thing, error line
+or weather change fails it as a SITE fault) before staging, before the save and after each
+load. While the range is armed, weather, time of day, season and outdoor temperature
+stay pinned and the cast's needs stay frozen, except what a scene declares in
+`disturbs` (and the needs of a scene with `reads_needs: true`). Incidents are off, and the
+bays' walls keep wild animals, visitors and raiders out. Loading drops Game-scoped pins. The range driver rearms the controls before
 the post-load null check.
 
 Active scene calls and clock polling renew the range and calm leases, including

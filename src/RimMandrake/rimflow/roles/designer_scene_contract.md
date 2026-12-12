@@ -34,12 +34,26 @@
 - **Reset is housekeeping**. To reset or clean up a scene is the harness's job (save before, reload after). A reset is never a mod deliverable, a build item for the mod, a coverage gap, or a Problem or Polish finding.
 - Write the `restore` line. No judge (coverage, blind Judge, scene look) refuses, fails or files anything for the `restore` line or for how a scene is reset. A judgement of reset per mod spends rewrite, exam and judge rounds on work that no player ever sees. Judges judge the asserted start and the control.
 - A mod effect that persists in a real game (a scar that never fades, terrain that a mod corrupts) is a mod finding.
-- `src/RimMandrake/Utils/modcheck/scene_snapshot.py` saves before and reloads after a scene. A run that changes a live runner without it adds it, where a scene needs a reset.
+- On the quiet range, the range save is the reset (§Each scene on the quiet range, below). A scene outside a range uses `src/RimMandrake/Utils/modcheck/scene_snapshot.py`, which saves before and reloads after the scene.
 - Mod settings are not in a save. A scene puts back the settings that it changed.
 - If the mod's script lacks a part of a scene (a start assertion, a control), the stage 0 audit lists the part. Stage 3 files the build item. You write no code.
 - Decide each live-only bar (`live_only: true`), and each experience or walk leaf of an old tree off the offline tier, by at least one acceptance scene. A showcase never stands in for that scene.
-- **Scenes are dense, overlapping and minimal, never one for each bar**: one scene stages one place where many bars act at the same time, and decides each of them. Scenes may overlap. Write the smallest set of scenes that decides every live bar.
+- **The four rules of a live scene** (`design/specs/2026-12-10-lean-live-visits/design.md` §The rules of a live scene; the user, 2026-12-10). Apply all four to the set of scenes:
+  1. **Cover.** The scenes cover the mod's capabilities. Where a capability has a range, the scene is a grid over that range (water depths against pit depths).
+  2. **Diagnostic.** Each bar has its own reading in its scene. A red reading names one bar. A scene whose one reading decides many bars is refused.
+  3. **Few.** Write the fewest scenes that satisfy rules 1 and 2. One scene that decides several bars, each with its own reading, is preferred. Two scenes that only walk the same code path are a fault: cut one.
+  4. **Spoiled is not failed.** Put independent readings first. When an early reading fails and a later reading can no longer be read, record the later reading `spoiled_by` the earlier one, never FAIL.
 - After the build and the offline tests are complete, and before any live test, the builder lands this set as the version's live plan (`design/concepts/<Mod>/version/live_plan.md`) (`CLAUDE.md` §The test is built with the item; the live tests come last).
+
+## Each scene on the quiet range
+
+- Every live scene runs in its own **bay** of the mod's quiet range: one saved map for the mod and its small list (`design/specs/2026-12-10-quiet-range/boundary.md`). The range declaration is `design/concepts/<Mod>/version/range.json`; its scene names and bars equal the live plan's.
+- Each scene of `range.json` writes these fields: `name`, `bars`, `size` (the bay, `[width, height]`), `disturbs`, `interferers`, `reads_needs`, and `module` (the repo path of the mod's adapter, which supplies `stage(session, bay)` and `read(session, staged)`).
+- **`disturbs`** names what the scene changes beyond its bay: one or more of `fire`, `smoke`, `wind`, `weather`, `time`, `temperature`, `explosion`, `liquid`, or `none` alone. A `fire`, `smoke` or `explosion` bay gets a firebreak ring and stands apart. Weather, season, time of day and outdoor temperature stay pinned unless the scene names them here.
+- **`interferers`** names what must be absent before the scene stages: `fire`, `hostile`, `downed`, `error`, `weather`. `scene.open` reads them and refuses with the interferer's name; it never clears one. A missing interferer reading refuses too.
+- **`reads_needs`** is `true` only when a bar reads a need. Otherwise the cast's needs stay frozen.
+- The range runs a **null run** (`null_ticks`, no scene act) before it is saved and after each load. Any fire, hostile, downed pawn, new or removed thing, error line or weather change fails it as a SITE fault before any scene runs. A scene never repairs its own site.
+- **The reset is the range save.** A rehearsed range is saved once; each scene is read from that save and the save is loaded again after it. `restore` stays housekeeping: no judge judges it.
 - Take the intent behind a scene from the approved requirement that the scene cites (`requirement`), or from the `question` of an exploration.
 
 ## The kind of a scene, in the test table

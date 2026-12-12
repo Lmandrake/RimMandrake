@@ -161,10 +161,26 @@ def saved_file_matches(saved):
     return hashlib.sha256(Path(native).read_bytes()).hexdigest() == digest
 
 
+def port_path(mod):
+    return ('port the live plan to the range: write design/concepts/%s/version/range.json and the adapter module it '
+            'names (src/RimMandrake/rimflow/roles/builder.md, the range and the rehearsal), then '
+            'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % (mod, mod))
+
+
 def read_gate(root, mod, plan=None):
     command = 'python3 src/RimMandrake/Utils/range_live.py rehearse %s --game <free-game>' % mod
     try:
-        spec = config(root, mod)
+        try:
+            spec = config(root, mod)
+        except FileNotFoundError as exc:
+            if Path(str(exc.filename)).name != 'range.json':
+                raise
+            return dict(state='REFUSED', why=['no range.json: the live plan is not ported to the range'],
+                        path=port_path(mod))
+        missing = sorted({s['module'] for s in spec['scenes'] if s.get('module')
+                          and not (Path(root) / s['module']).exists()})
+        if missing:
+            return dict(state='REFUSED', why=['adapter module absent: ' + ', '.join(missing)], path=port_path(mod))
         import live_plan
         scenarios = live_plan.parse((Path(root) / 'design' / 'concepts' / mod / 'version' / 'live_plan.md').read_text(encoding='utf-8'))['scenarios']
         actual = {row['name']: set(row['bars']) for row in scenarios}

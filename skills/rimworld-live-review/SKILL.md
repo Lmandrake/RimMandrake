@@ -91,8 +91,12 @@ them behind a flag instead.
 
 For a pipeline mechanism scene, run
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME --scene SCENARIO`.
-The command checks live-gate, loads the rehearsed bay, runs the null interval and
-replays the saved stage. Take the per-bar readings and captures from that replay.
+The command checks live-gate, loads the rehearsed bay, runs the null run (ticks with
+no scene act; a fire, hostile, downed pawn, new thing, error line or weather change is a
+SITE fault named before any scene runs) and replays the saved stage. Each scene has
+its own walled bay on bare stone; a `fire`, `smoke` or `explosion` bay stands apart
+behind a firebreak. Frame the shot on the bay, never on the colony. A visit stages
+nothing: a missing or stale range returns the `range_live.py rehearse` command. Take the per-bar readings and captures from that replay.
 Use the standalone live-plan commands as recipes and context for individual
 collectors. Keep site checks and control cases in the shared scene module.
 See `skills/rimworld-load-round/SKILL.md` § Quiet range saves.

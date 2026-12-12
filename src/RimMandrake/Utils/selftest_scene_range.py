@@ -862,6 +862,30 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(result['path'],
                          'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
 
+    def test_absent_range_names_the_port(self):
+        # A mod with a live plan and no range.json cannot pass by `rehearse`: the path names the port.
+        import json
+        import range_live
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            version = root / 'design' / 'concepts' / 'Example' / 'version'
+            version.mkdir(parents=True)
+            (version / 'live_plan.md').write_text('', encoding='utf-8')
+            result = range_live.read_gate(root, 'Example')
+            self.assertEqual(result['state'], 'REFUSED')
+            self.assertIn('no range.json', ' '.join(result['why']))
+            self.assertTrue(result['path'].startswith('port the live plan'), result['path'])
+            self.assertIn('design/concepts/Example/version/range.json', result['path'])
+            self.assertIn('roles/builder.md', result['path'])
+            # The adapter module that range.json names is absent: the same port path, never rehearse.
+            spec_ = spec()
+            spec_['scenes'][0]['module'] = 'src/RimMandrake/Example/range_scenes.py'
+            (version / 'range.json').write_text(json.dumps(spec_), encoding='utf-8')
+            result = range_live.read_gate(root, 'Example')
+            self.assertEqual(result['state'], 'REFUSED')
+            self.assertIn('src/RimMandrake/Example/range_scenes.py', ' '.join(result['why']))
+            self.assertTrue(result['path'].startswith('port the live plan'), result['path'])
+
     def test_wsl_capture_metadata_is_written_beside_the_image(self):
         from unittest.mock import patch
         from contextlib import chdir
