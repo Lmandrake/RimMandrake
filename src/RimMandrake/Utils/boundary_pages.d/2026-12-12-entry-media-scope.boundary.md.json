@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-entry-media-scope/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_certificate_media_entry.py"
+}

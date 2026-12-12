@@ -541,6 +541,286 @@ def effective_stamp(root, mod, tid, test, build):
     return old
 
 
+def _media_registry_refresh(node):
+    """Prove a registration refresh leaves offline chains untouched.
+
+    The original pair must be appended and continued before a globals store.
+    This permits the real live-scene recovery wrapper, not arbitrary rebinding.
+    """
+    allowed = set()
+    for loop in ast.walk(node):
+        if not (isinstance(loop, ast.For) and ast.dump(loop.iter) == ast.dump(ast.parse("suite.chains", mode="eval").body)
+                and isinstance(loop.target, ast.Tuple) and len(loop.target.elts) == 2
+                and all(isinstance(v, ast.Name) for v in loop.target.elts)):
+            continue
+        name, function = (v.id for v in loop.target.elts)
+        for index, guard in enumerate(loop.body):
+            if not (isinstance(guard, ast.If) and not guard.orelse and len(guard.body) == 2
+                    and isinstance(guard.body[-1], ast.Continue)):
+                continue
+            test = ast.parse(name + " in suite.offline_chains", mode="eval").body
+            terms = guard.test.values if isinstance(guard.test, ast.BoolOp) and isinstance(guard.test.op, ast.Or) else [guard.test]
+            keep = guard.body[0].value if isinstance(guard.body[0], ast.Expr) else None
+            if not (any(ast.dump(v) == ast.dump(test) for v in terms) and isinstance(keep, ast.Call)
+                    and isinstance(keep.func, ast.Attribute) and keep.func.attr == "append"
+                    and isinstance(keep.func.value, ast.Name) and not keep.keywords and len(keep.args) == 1
+                    and ast.dump(keep.args[0]) == ast.dump(ast.parse("(" + name + "," + function + ")", mode="eval").body)):
+                continue
+            for statement in loop.body[index + 1:]:
+                if not (isinstance(statement, ast.Assign) and len(statement.targets) == 1
+                        and isinstance(statement.targets[0], ast.Subscript) and isinstance(statement.value, ast.Name)):
+                    continue
+                target = statement.targets[0]
+                call = target.value
+                if (isinstance(call, ast.Call) and RR._call_name(call) == "globals" and not call.args and not call.keywords
+                        and ast.dump(target.slice) == ast.dump(ast.parse(function + ".__name__", mode="eval").body)):
+                    allowed.add(call)
+    calls = {n for n in ast.walk(node) if isinstance(n, ast.Call) and RR._call_name(n) == "globals"}
+    return allowed if calls and calls == allowed else set()
+
+
+def _media_python_entry_source(test, source):
+    """Source of a proven CLI entry, its helpers and all definition-time setup.
+
+    Unsupported dispatch returns None, retaining the original whole-file guard.
+    This does not change certificate entry fingerprints or execute the script.
+    """
+    path, entry, command = test.get("file"), test.get("entry"), test.get("command")
+    if not (isinstance(path, str) and path.endswith(".py") and isinstance(entry, str) and entry.isidentifier()
+            and isinstance(command, str) and not re.search(r"[;&|<>`$\r\n]", command)):
+        return None
+    try:
+        words, tree = shlex.split(command), ast.parse(source)
+    except (ValueError, SyntaxError, TypeError):
+        return None
+    if not (len(words) == 3 and words[1] == path and words[2] == entry
+            and re.fullmatch(r"python(?:[0-9.]+)?(?:\.exe)?", os.path.basename(words[0]))):
+        return None
+    functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+    definitions = [n for n in tree.body if isinstance(n, functions)]
+    defs = {n.name: n for n in definitions}
+    if entry not in defs or len(defs) != len(definitions) or not tree.body:
+        return None
+    main = tree.body[-1]
+    if not (isinstance(main, ast.If) and not main.orelse and len(main.body) == 1
+            and ast.dump(main.test) == ast.dump(ast.parse('__name__ == "__main__"', mode="eval").body)):
+        return None
+    exit_call = main.body[0].value if isinstance(main.body[0], ast.Expr) else None
+    if not (isinstance(exit_call, ast.Call) and RR._call_name(exit_call) == "sys.exit"
+            and len(exit_call.args) == 1 and not exit_call.keywords and isinstance(exit_call.args[0], ast.Call)):
+        return None
+    call = exit_call.args[0]
+    pick = call.func
+    literal = (isinstance(pick, ast.Subscript) and isinstance(pick.value, ast.Dict)
+               and ast.dump(pick.slice) == ast.dump(ast.parse("sys.argv[1]", mode="eval").body)
+               and all(isinstance(k, ast.Constant) and isinstance(k.value, str) for k in pick.value.keys)
+               and all(isinstance(v, ast.Name) and v.id in defs for v in pick.value.values))
+    if literal:
+        mapping = {k.value: v.id for k, v in zip(pick.value.keys, pick.value.values)}
+        if len(mapping) != len(pick.value.keys) or mapping.get(entry) != entry:
+            return None
+    else:
+        # This is the actual modcheck offline dispatcher: no arbitrary lookup
+        # or runner supplied by a test's metadata can stand in for its body.
+        expected = ast.parse('''def _run_offline(name):
+    from suite import TestContext
+    fn = dict(suite.chains).get(name)
+    if fn is None or name not in suite.offline_chains:
+        print("no offline chain %r (offline: %s)" % (name, sorted(suite.offline_chains)), file=sys.stderr)
+        return 2
+    t = TestContext(None, anchor=(0, 0))
+    fn(t)
+    for c in t.components:
+        print("%s.%s %s %s" % (name, c.name, c.verdict, c.detail or ""))
+    return 0 if t.components and all(c.verdict == "PASS" for c in t.components) else 1
+''').body[0]
+        dispatcher = defs.get("_run_offline")
+        selector = ast.parse('sys.argv[1] if len(sys.argv) > 1 else "default"', mode="eval").body
+        actual_arg = copy.deepcopy(call.args[0]) if len(call.args) == 1 else None
+        if isinstance(actual_arg, ast.IfExp) and isinstance(actual_arg.orelse, ast.Constant) and isinstance(actual_arg.orelse.value, str):
+            actual_arg.orelse = selector.orelse
+        decorators = defs[entry].decorator_list
+        constructor = [n for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
+                       and isinstance(n.targets[0], ast.Name) and n.targets[0].id == "suite"]
+        imports_suite = any(isinstance(n, ast.ImportFrom) and n.module in ("modcheck", "suite")
+                            and any(a.name == "Suite" and a.asname is None for a in n.names) for n in tree.body)
+        chains = [d for fn in definitions for d in fn.decorator_list if isinstance(d, ast.Call) and RR._call_name(d) == "suite.chain"]
+        if not (RR._call_name(call) == "_run_offline" and not call.keywords and dispatcher is not None
+                and ast.dump(dispatcher.args) == ast.dump(expected.args)
+                and [ast.dump(n) for n in RR._strip_doc(dispatcher.body)] == [ast.dump(n) for n in expected.body]
+                and actual_arg is not None and ast.dump(actual_arg) == ast.dump(selector)
+                and imports_suite and "Suite" not in defs and len(constructor) == 1
+                and all(d.args and isinstance(d.args[0], ast.Constant) and isinstance(d.args[0].value, str) for d in chains)
+                and sum(d.args[0].value == entry for d in chains) == 1
+                and isinstance(constructor[0].value, ast.Call) and RR._call_name(constructor[0].value) == "Suite"
+                and len(decorators) == 1 and isinstance(decorators[0], ast.Call)
+                and RR._call_name(decorators[0]) == "suite.chain" and decorators[0].args
+                and isinstance(decorators[0].args[0], ast.Constant) and decorators[0].args[0].value == entry
+                and any(k.arg == "offline" and isinstance(k.value, ast.Constant) and k.value.value is True for k in decorators[0].keywords)):
+            return None
+    roots = []
+    for node in tree.body:
+        if node is main:
+            roots.extend(call.args if literal else [])
+            roots.extend(k.value for k in call.keywords)
+        elif isinstance(node, functions):
+            header = copy.copy(node)
+            header.body = [ast.Pass()]
+            roots.append(header)
+        else:
+            roots.append(node)
+    pending, reached = {entry}, set()
+    for node in roots:
+        pending.update(RR._refs(node) & defs.keys())
+    while pending:
+        name = pending.pop()
+        if name in reached:
+            continue
+        reached.add(name)
+        pending.update(((RR._refs(defs[name]) | RR._strings(defs[name])) & defs.keys()) - reached)
+    active = roots + [defs[name] for name in reached]
+    allowed_globals = set().union(*(_media_registry_refresh(defs[name]) for name in reached))
+    for node in active:
+        for n in ast.walk(node):
+            if isinstance(n, ast.Call):
+                nm = RR._call_name(n)
+                if ((nm == "globals" and n not in allowed_globals) or nm in ("eval", "exec", "locals", "vars", "__import__")
+                        or (nm == "getattr" and (len(n.args) < 2 or not isinstance(n.args[1], ast.Constant)))
+                        or isinstance(n.func, (ast.Subscript, ast.Call))):
+                    return None
+            if isinstance(n, ast.Name) and n.id == "importlib" or isinstance(n, ast.Attribute) and n.attr == "__dict__":
+                return None
+            if ((isinstance(n, ast.Import) and any(a.name == "importlib" for a in n.names))
+                    or isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] == "importlib"):
+                return None
+            if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                targets = n.targets if isinstance(n, ast.Assign) else [n.target]
+                if any(isinstance(v, ast.Name) and v.id == "Suite" for v in targets):
+                    return None
+                if any(isinstance(v, ast.Subscript) and ast.dump(v.value) == ast.dump(ast.parse("sys.argv", mode="eval").body) for v in targets):
+                    return None
+                if any(isinstance(v, ast.Attribute) and isinstance(v.value, ast.Name) and v.value.id == "suite"
+                       and v.attr in ("chains", "offline_chains") for v in targets) and not _media_registry_refresh(node):
+                    return None
+    return "\n".join(ast.unparse(n) for n in active)
+
+
+def _media_protocol_literals(root, test, source):
+    """Prove capture-name literals are data in unittest assertions.
+
+    Each literal must be passed directly (possibly in a literal container) to
+    a declared local helper whose real body/helpers contain data operations
+    only. Its result must feed a native TestCase assertion, not an I/O caller.
+    Unknown imports, calls, initialization or data flow keep the media guard.
+    """
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError):
+        return False
+    parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
+    media = [n for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)
+             and (MEDIA_DIR_RX.search(repr(n.value)) or MEDIA_EXT_RX.search(n.value))]
+    if not media:
+        return False
+    imports = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for alias in n.names:imports.setdefault(alias.asname or alias.name, set()).add((alias.name, None))
+        elif isinstance(n, ast.ImportFrom) and n.module:
+            for alias in n.names:imports.setdefault(alias.asname or alias.name, set()).add((n.module, alias.name))
+    if imports.get("unittest") != {("unittest", None)} or any(
+            isinstance(n, ast.Name) and n.id == "unittest" and isinstance(n.ctx, ast.Store) for n in ast.walk(tree)):
+        return False
+    declared = {str(p).replace("\\", "/") for p in test.get("reads") or []}
+    builtins = {"all", "any", "bool", "dict", "enumerate", "float", "int", "isinstance", "len", "list", "max", "min",
+                "range", "set", "sorted", "str", "sum", "tuple", "type", "zip", "abs", "round"}
+    methods = {"get", "append", "extend", "add", "keys", "values", "items", "copy", "update", "startswith", "endswith"}
+    proven = {}
+
+    def pure(path, name):
+        key = (path, name)
+        if key in proven:
+            return proven[key]
+        try:
+            with open(os.path.join(root, path), encoding="utf-8") as f:
+                module = ast.parse(f.read())
+        except (OSError, SyntaxError, ValueError):
+            return False
+        defs = {n.name: n for n in module.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+        if name not in defs:
+            return False
+        maths = set()
+        for n in RR._strip_doc(module.body):
+            if isinstance(n, ast.Import) and all(a.name == "math" for a in n.names):
+                maths.update(a.asname or a.name for a in n.names)
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if (n.decorator_list or n.args.defaults or any(n.args.kw_defaults) or n.returns
+                        or any(isinstance(a, ast.arg) and a.annotation for a in ast.walk(n.args))):return False
+            elif isinstance(n, ast.ClassDef) and all(isinstance(st, ast.Pass) for st in n.body) and not n.decorator_list and not n.keywords:
+                if not all(isinstance(b, ast.Name) and b.id in ("RuntimeError", "ValueError", "Exception") for b in n.bases):return False
+            else:
+                return False
+        proven[key] = True
+        fn = defs[name]
+        local = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        local.update(a.arg for a in (*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs))
+        for n in ast.walk(fn):
+            if isinstance(n, (ast.Import, ast.ImportFrom, ast.Global, ast.Nonlocal)):
+                proven[key] = False
+            if not isinstance(n, ast.Call):continue
+            if isinstance(n.func, ast.Name):
+                if n.func.id in defs:
+                    if not pure(path, n.func.id):proven[key] = False
+                elif n.func.id not in builtins or n.func.id in local:
+                    proven[key] = False
+            elif isinstance(n.func, ast.Attribute):
+                value = n.func.value
+                if isinstance(value, ast.Name) and value.id in maths and value.id not in local and value.id not in defs:
+                    if n.func.attr not in ("isfinite", "isnan", "isinf", "floor", "ceil", "fabs"):proven[key] = False
+                else:
+                    while isinstance(value, (ast.Attribute, ast.Subscript)):value = value.value
+                    if n.func.attr not in methods or not isinstance(value, ast.Name) or value.id not in local:proven[key] = False
+            else:
+                proven[key] = False
+        return proven[key]
+
+    for literal in media:
+        arg = literal
+        while isinstance(parents.get(arg), (ast.List, ast.Tuple, ast.Set, ast.Dict)):
+            arg = parents[arg]
+        call = parents.get(arg)
+        if not isinstance(call, ast.Call) or arg not in call.args:
+            return False
+        if isinstance(call.func, ast.Attribute) and isinstance(call.func.value, ast.Name):
+            binding, name = call.func.value.id, call.func.attr
+            choices = imports.get(binding, set())
+            if len(choices) != 1:return False
+            module, imported = next(iter(choices))
+            if imported is not None:return False
+        elif isinstance(call.func, ast.Name):
+            choices = imports.get(call.func.id, set())
+            if len(choices) != 1:return False
+            module, name = next(iter(choices));binding = call.func.id
+        else:
+            return False
+        if not module.isidentifier() or not name or not name.isidentifier():return False
+        if any(isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id == binding for n in ast.walk(tree)):return False
+        path = os.path.normpath(os.path.join(os.path.dirname(test["file"]), module + ".py")).replace("\\", "/")
+        if path not in declared or not pure(path, name):return False
+        outer = parents.get(call)
+        if not (isinstance(outer, ast.Call) and isinstance(outer.func, ast.Attribute)
+                and isinstance(outer.func.value, ast.Name) and outer.func.value.id == "self"
+                and outer.func.attr in ("assertTrue", "assertFalse", "assertEqual", "assertNotEqual", "assertIsNone", "assertIsNotNone")):
+            return False
+        owner = outer
+        while owner in parents and not isinstance(owner, ast.ClassDef):owner = parents[owner]
+        if not (isinstance(owner, ast.ClassDef) and len(owner.bases) == 1 and not owner.decorator_list and not owner.keywords
+                and ast.dump(owner.bases[0]) == ast.dump(ast.parse("unittest.TestCase", mode="eval").body)
+                and not any(isinstance(n, ast.FunctionDef) and n.name in (outer.func.attr, "__getattribute__", "__getattr__") for n in owner.body)):
+            return False
+    return True
+
+
 def _probe_reads_media(root, t):
     """-> probe_result.value(bool) or probe_result.could_not_look(cause) for whether offline test `t` reads media."""
     if not isinstance(t, dict):
@@ -562,7 +842,10 @@ def _probe_reads_media(root, t):
                     txt = fh.read()
             except OSError as e:
                 return probe_result.could_not_look("cannot read %s: %s" % (f, e))
-            if MEDIA_DIR_RX.search(txt) or MEDIA_EXT_RX.search(txt):
+            scoped = _media_python_entry_source(t, txt) if f.endswith(".py") else None
+            if MEDIA_DIR_RX.search(scoped if scoped is not None else txt) or MEDIA_EXT_RX.search(scoped if scoped is not None else txt):
+                if f.endswith(".py") and _media_protocol_literals(root, t, scoped if scoped is not None else txt):
+                    return probe_result.value(False)
                 return probe_result.value(True)
     return probe_result.value(False)
 
@@ -1557,7 +1840,7 @@ def _asks_on_empty_game(root, tt, row, did_not_run):
     if utils not in sys.path:
         sys.path.insert(0, utils)
     import scene_empty_game as SE
-    tests, fw, other, suites = tt["tests"], {}, {}, {}
+    tests, fw, other, suites, saved = tt["tests"], {}, {}, {}, {}
     if not isinstance(tests, dict) or not isinstance(tt.get("bars"), list):
         did_not_run.append("asks_on_empty_game did not run: the table has no tests map or bars list")
         return
@@ -1568,6 +1851,8 @@ def _asks_on_empty_game(root, tt, row, did_not_run):
                 continue
             if t.get("file") == SE.FLOWWORKS_SCENES and t.get("entry"):
                 fw.setdefault(t["entry"], []).append((b["id"], d))
+            elif "range_scene" in t or (str(t.get("file") or "").endswith("/saved_range.py") and t.get("entry")=="read"):
+                saved.setdefault(d, []).append((b["id"], d))
             elif t.get("file") and t.get("entry"):     # maybe a modcheck Suite chain: the Suite adapter decides
                 suites.setdefault(str(t["file"]), {}).setdefault(str(t["entry"]), []).append((b["id"], d))
             else:
@@ -1605,6 +1890,9 @@ def _asks_on_empty_game(root, tt, row, did_not_run):
                         "every row of %s reads FAIL, UNMEASURED or ERROR when nothing is on the map" % entry,
                         "make each listed row read UNMEASURED when the event it judges was never seen (nothing spawned, "
                         "no draw, a vacuous read), then check: python3 src/RimMandrake/Utils/scene_empty_game.py")
+    if saved:
+        import scene_empty_range
+        scene_empty_range.certificate_rows(root,tt.get("mod"),tt,saved,row,did_not_run,timeout=EMPTY_GAME_TIMEOUT_S,runner=subprocess.run)
     for path, entries in sorted(suites.items()):
         # RIMMANDRAKE_ADAPT_SUITE_SCENES_TO_EMPTY_GAME_FLOWWORKS_ONLY: a modcheck Suite file, its named chains run on an
         # empty game in their own bounded process (scene_empty_game.suite_vacuous); a file with no suite falls back to

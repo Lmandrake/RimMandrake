@@ -1,0 +1,47 @@
+{
+  "source": "OFFLINE_PUBLIC_READER_MUTANT",
+  "source_code": "def read(session,staged):return {'bar_one':{'value':'UNMEASURED','evidence':{'family':{'outcome':'PASS'}}}}\n",
+  "exit": 1,
+  "actual_child_output": {
+    "attempted": [
+      "check_one"
+    ],
+    "completed": [
+      "check_one"
+    ],
+    "entries": {
+      "check_one": {
+        "calls": [],
+        "status": "VACUOUS",
+        "terminals": [
+          [
+            "$.bar_one.value",
+            "UNMEASURED"
+          ],
+          [
+            "$.bar_one.evidence.family.outcome",
+            "PASS"
+          ]
+        ]
+      }
+    },
+    "errors": {},
+    "live_evidence": false,
+    "mod": "EmptyRangeFixture",
+    "refused": [],
+    "refused_acts": [],
+    "refused_count": 0,
+    "requested": [
+      "check_one"
+    ],
+    "schema": 1,
+    "source": "public_saved_range_empty",
+    "table_identity": "e7ecadc630bc3474c00517c8fbf35aeef79ce8f5bba0a4ac11b7593f7c5d7be3",
+    "vacuous": [
+      [
+        "check_one",
+        "$.bar_one.evidence.family.outcome"
+      ]
+    ]
+  }
+}

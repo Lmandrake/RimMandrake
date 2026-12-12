@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-12-saved-range-empty-game/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scene_empty_range.py"
+}

@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_empty_range.py",
+  "seconds": 1.563,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_empty_game.py",
+    "src/RimMandrake/Utils/scene_empty_range.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/LeaningScrub/saved_range.py",
+    "design/concepts/LeaningScrub/version/range.json",
+    "design/concepts/LeaningScrub/version/test_table.json"
+  ]
+}

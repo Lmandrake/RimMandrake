@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "command": "python3 src/RimMandrake/Utils/selftest_scene_empty_range.py",
+      "exit": 0,
+      "seconds": 1.5628648910205811
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_asks_on_empty_game.py",
+      "exit": 0,
+      "seconds": 1.0973754529841244
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
+      "exit": 0,
+      "seconds": 0.25897623802302405
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
+      "exit": 0,
+      "seconds": 0.1837309889961034
+    },
+    {
+      "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
+      "exit": 0,
+      "seconds": 0.3948449440067634
+    }
+  ],
+  "actual_empty": {
+    "exit": 2,
+    "attempted": 79,
+    "completed": 0,
+    "vacuous": 0,
+    "refused_acts": 0
+  }
+}

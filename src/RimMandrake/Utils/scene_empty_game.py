@@ -22,8 +22,10 @@ part 2, design/specs/2026-11-15-cheap-guards-at-every-door.md section 3.4). No g
     ... --suite FILE [--chains a,b] [--json]   the same for a modcheck Suite file (--json: {"vacuous": [[chain, row]],
                          "chains": [...], "missing": [asked chains the suite lacks]} or {"did_not_run": why})
 
-Two harnesses have an adapter: FlowWorks' scene harness (`_Stage` scenes in a STAGE3_SCENES table) and a modcheck `Suite`
-(RIMMANDRAKE_ADAPT_SUITE_SCENES_TO_EMPTY_GAME_FLOWWORKS_ONLY). The certificate runs each in its own bounded process.
+Three harnesses have adapters: FlowWorks' STAGE3_SCENES, a module-level modcheck Suite, and the declared public
+saved_range.py/read(session, staged) reader (--saved-range Mod [--checks a,b]). The saved-reader adapter reports actual
+invocations, completed absence observations and ERROR separately; any nested returned PASS is vacuous. Every adapter
+runs in the certificate's bounded child; the saved and Suite routes install the irreversible no-side-effect sandbox.
 """
 from collections import Counter
 import inspect
@@ -250,7 +252,14 @@ def main(argv=None):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--suite", help="a mod file with a module-level modcheck suite (repo-relative)")
     ap.add_argument("--chains", help="comma-separated chain names to run (default: every live chain)")
+    ap.add_argument("--saved-range", metavar="MOD", help="actual declared saved_range.py/read public adapter")
+    ap.add_argument("--checks", help="comma-separated actual saved-range check IDs")
     a = ap.parse_args(argv)
+    if a.saved_range:
+        if a.suite or a.chains:ap.error("--saved-range is separate from --suite/--chains")
+        from scene_empty_range import cli
+        return cli(a.root,a.saved_range,a.checks.split(',') if a.checks else None,a.json,runtime=sys.modules[__name__])
+    if a.checks:ap.error("--checks requires --saved-range")
     if a.suite:
         import json
         sandbox()

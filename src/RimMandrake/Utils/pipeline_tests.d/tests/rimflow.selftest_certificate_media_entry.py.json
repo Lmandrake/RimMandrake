@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_certificate_media_entry.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/rimflow/rerun_relation.py",
+    "src/RimMandrake/Utils/modcheck/suite.py",
+    "src/RimMandrake/LeaningScrub/validation.py",
+    "src/RimMandrake/LeaningScrub/ripple_protocol.py",
+    "src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
+    "design/concepts/LeaningScrub/version/test_table.json",
+    "design/specs/2026-12-12-entry-media-scope/boundary.md"
+  ],
+  "_why": "Prove selected CLI/reachable-helper media scope and reject actual/unknown media use while allowing inspected pure capture-name assertions"
+}
