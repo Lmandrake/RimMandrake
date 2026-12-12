@@ -16,6 +16,7 @@ queue or ledger is touched. The tick runs on Archmagi (RM_HOST=archmagi), so Ste
 import json
 import os
 import sys
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -60,6 +61,28 @@ def t_steve2_when_steve1_is_driven():
     W["launched"] = []
     row, kw = launched_row(T.tick(fx={"launch": capture_launch}))
     return (row.get("decision") == "launched" and kw.get("game") == "stevedesktop.b" and kw.get("host") == "stevedesktop")
+
+
+def t_the_tick_starts_a_steve_holder_from_the_packet():
+    """A waiting visit with a recorded session takes the only free game, Steve2, and still reconciles."""
+    T.arch_held()
+    W["held"]["stevedesktop"] = "driver lock held by RUNNER for: a lane job"
+    W["launched"] = []
+    plan = {"action": "resume", "session_id": "sess-1", "reconcile": True,
+            "why": "resume session sess-1; the last run was killed: reconcile first"}
+    with (patch.object(MD, "pilot_ledger", return_value=True),
+          patch.object(MD.modledger, "resume_plan", return_value=plan),
+          patch.object(MD, "reading", wraps=MD.reading) as reading):
+        row, kw = launched_row(T.tick(fx={"launch": capture_launch}))
+    # The public reading omits holder details. Inspect the tick's row before it is rendered.
+    holder = next((r.get("holder") or {} for r in reading.call_args.args[1] if r["mod"] == "Pyrelands"), {})
+    ok = (row.get("decision") == "launched" and kw.get("game") == "stevedesktop.b"
+          and kw.get("host") == "stevedesktop" and "session" not in kw and kw.get("reconcile") == plan["why"]
+          and holder.get("action") == "packet" and holder.get("rotated_from") == "sess-1")
+    if not ok:
+        print("     decision %s (%s); holder %s; launch %s" % (
+            row.get("decision"), row.get("why"), holder, kw))
+    return ok
 
 
 def t_the_host_switch_keeps_drivers_off_steve():
@@ -193,6 +216,9 @@ def main():
               "launches the visit's driver on Steve1, started on SteveDesktop, and the shipped settings give it both games")
         T.chk(t_steve2_when_steve1_is_driven,
               "steve2-when-steve1-is-driven: ArchBig, ArchSmall and Steve1 are held: the driver goes to Steve2")
+        T.chk(t_the_tick_starts_a_steve_holder_from_the_packet,
+              "the-tick-starts-a-steve-holder-from-the-packet: with only Steve2 free, the tick places the waiting "
+              "holder there, drops its local session and keeps reconciliation")
         T.chk(t_the_host_switch_keeps_drivers_off_steve,
               "the-host-switch-keeps-drivers-off-steve: the host work switch puts SteveDesktop on pipeline work only: no "
               "visit driver goes there, and the wait names Steve1, Steve2 and the switch")
