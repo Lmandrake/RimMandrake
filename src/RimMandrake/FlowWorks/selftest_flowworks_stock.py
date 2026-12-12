@@ -40,7 +40,6 @@ from __future__ import annotations
 
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Utils"))  # the shared helpers stay in src/RimMandrake/Utils
 import os
-from winbuild import run_interop_captured  # noqa: E402  (WSL lost-launch retry)
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +97,29 @@ def main(argv=None):
         sys.exit("RimMandrakeFlowWorks.SelfTest.csproj not found at %s — the "
                  "SelfTest project moved or was never built" % CSPROJ)
 
+    native = os.environ.get("RM_NATIVE_DOTNET")
+    if native:
+        import shutil
+        import subprocess
+        import tempfile
+        # The sandbox's candidate stays read-only; MSBuild writes in this copy.
+        with tempfile.TemporaryDirectory(prefix="flowworks-native-") as room:
+            stage = os.path.join(room, "repo")
+            for folder in ("src", "design"):
+                source = os.path.join(REPO, folder)
+                if os.path.isdir(source):
+                    shutil.copytree(source, os.path.join(stage, folder),
+                                    ignore=shutil.ignore_patterns("bin", "obj", "__pycache__"))
+            cmd = [native, "run", "--project", os.path.join(stage, os.path.relpath(CSPROJ, REPO)), "-c", "Release",
+                   "-p:UseSharedCompilation=false", "-p:RestoreIgnoreFailedSources=true"]
+            if a.only:
+                cmd += ["--", "--only", a.only]
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=1200)
+            print(result.stdout, end="")
+            print(result.stderr, end="", file=sys.stderr)
+            sys.exit(result.returncode)
+
+    from winbuild import run_interop_captured  # Windows route only
     dotnet = _find_dotnet()
     if dotnet is None:
         sys.exit(

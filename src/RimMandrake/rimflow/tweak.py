@@ -232,7 +232,7 @@ def small_csharp(before, after):
     delta = RR.cs_changed(old, new)
     if len(delta) != 1:
         return False
-    return old[delta.pop()].kind in ("member", "method")
+    return old[delta.pop()].kind in ("member", "method", "field")
 
 
 def added_check(path, source):
@@ -409,6 +409,10 @@ def plan(root, mod, base, candidate):
             if spec.get("command") == OWNER_WALK:
                 continue
             if str(spec.get("kind", "")).startswith(("live", "look")) and touched:
+                # A four-view installation changes no bar or mechanic. Its caller gathers
+                # the visual evidence after landing; this receipt grants no live verdict.
+                if "visual" in kinds.values() and set(kinds.values()) <= {"art", "visual", "art_record", "test", "csharp", "derived"}:
+                    continue
                 full(f"{tid} needs live or visual evidence: {row['why']}")
             continue
         if not touched and not certificate_changed(spec, paths):
@@ -778,8 +782,17 @@ def run_one(root, name, spec, *, red=False):
             "--symlink", "usr/lib64", "/lib64", "--ro-bind", "/etc", "/etc",
             "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/tmp/home",
             "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp/home",
-            "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--ro-bind", str(root), "/repo", "--chdir", "/repo",
-            "/bin/sh", "-c", command]
+            "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--ro-bind", str(root), "/repo", "--chdir", "/repo"]
+    sdk = Path.home() / ".dotnet"
+    if (sdk / "dotnet").is_file():
+        argv += ["--ro-bind", str(sdk), "/dotnet", "--setenv", "RM_NATIVE_DOTNET", "/dotnet/dotnet",
+                 "--setenv", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "1", "--setenv", "DOTNET_ROLL_FORWARD", "Major",
+                 "--setenv", "DOTNET_CLI_TELEMETRY_OPTOUT", "1", "--setenv", "DOTNET_CLI_HOME", "/tmp/home",
+                 "--setenv", "RM_DATA_ROOT", "/tmp/rm"]
+    packages = Path.home() / ".nuget/packages"
+    if packages.is_dir():
+        argv += ["--ro-bind", str(packages), "/nuget", "--setenv", "NUGET_PACKAGES", "/nuget"]
+    argv += ["/bin/sh", "-c", command]
     start = time.monotonic()
     result = subprocess.run(argv, capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S, stdin=subprocess.DEVNULL)
     last = JC._last_line(result.stdout, result.stderr)
@@ -820,6 +833,9 @@ def input_checkout(root, commit, includes):
 
 
 def proof_inputs(draft, path):
+    if any("selftest_flowworks_stock.py" in spec.get("command", "") for spec in draft.checks.values()):
+        if path.startswith("src/") and path.endswith((".cs", ".csproj", ".targets", ".props")):
+            return True  # Compile inputs; --only still runs just the deciding cases.
     return path in draft.paths or any(RR.covers(dep, path) for spec in draft.checks.values()
                                       for dep in check_paths(draft.mod, spec))
 

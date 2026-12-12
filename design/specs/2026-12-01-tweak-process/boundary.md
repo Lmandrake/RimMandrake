@@ -1,6 +1,7 @@
 # Tweak boundary
 
 Code: `src/RimMandrake/rimflow/tweak.py`, `tweak`, and `src/RimMandrake/rimflow/selftest_tweak.py`.
+The native compiled-check path also uses `src/RimMandrake/FlowWorks/selftest_flowworks_stock.py`.
 The publication fence, certificate reader and status and walk projections use this boundary for Tweak.
 
 Accept one prepared mod delta with readable controls and evidence. Accept shape-preserving scalar tuning, same-path installed PNGs, local fixes with applicable offline checks and small standalone Python checks in `design/concepts/<Mod>/checks/` with a literal `READS` declaration. Refuse design, new or changed bars, deciding-test edits, version state, pipe machinery, live dependencies, unresolved failures and ambiguous reads. Owner holds and OFF switches take precedence, except that an ordered fix passes an OFF switch of its own mod. A failed service, process kill, missing provider or undeclared offline input or persistently moving remote can end a command without a landing. A subsequent command reads origin to recover a published receipt. Providers are trusted to make the significance judgment. Check declarations cannot prove that an undeclared dependency does not exist.
@@ -9,7 +10,10 @@ Offline simulation is yes. Temporary git repositories and a fake remote cover re
 
 ## Promises
 
+- **native_compiled_checks_stay_offline.** A native .NET SDK and its cached reference packages, when present, enter the offline namespace read-only. Network and host service isolation stay on. FlowWorks compiled checks receive their C# build inputs and build a temporary copy; only the named cases run. The Windows route stays available outside that namespace. `selftest_tweak.py::t_native_compiled_checks_stay_offline` checks the mounts and compile-input selection; the WorksFootprint red/green integration run compiles and executes the production geometry in that namespace.
+
 - **directional_art_keeps_existing_building.** A selected set can replace an existing building's Graphic_Single with Graphic_Multi, with square drawSize and per-facing offsets, and turn its footprint without changing its dimensions or area. All four PNGs must resolve. The texture stem and every mechanical field stay the same. The same delta can add those facing files. Missing views, a new texture stem, a larger footprint or another mechanical edit refuse. `selftest_tweak.py::t_directional_art_keeps_existing_building` checks the conversion and those refusals.
+  This conversion can land with its art, install records, a new offline check and one local C# method or field fix with its assembly before its visual captures. The receipt grants no live verdict; the caller still gathers the requested captures. A delta with no visual conversion still refuses on a related live row.
 - **flowworks_source_guard_runs_at_tweak_door.** FlowWorks mod inputs matched only by the source-pattern class guard can use Tweak. The scoped door runs that guard on committed candidate inputs, including its cross-mod source reads. An explicit pipeline-file match or another matching any-change check still refuses. `selftest_tweak.py::t_flowworks_source_guard_runs_at_tweak_door` checks the route, the executed guard and both refusals.
 - **art_record_and_foreign_offline_check_travel_with_art.** Appended install records for the changed mod can land beside its PNGs. Rewritten records, other-mod records and non-install operations refuse; the publication art guard checks the resulting ledger and PNGs together. Related offline checks from another mod run on the candidate too. Related live checks still refuse. `selftest_tweak.py::t_art_record_and_foreign_offline_check_travel_with_art` checks the record and offline census route.
 

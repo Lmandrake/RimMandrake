@@ -82,7 +82,7 @@ def tune(root):
 
 def t_directional_art_keeps_existing_building():
     """A selected four-view replacement can turn a footprint, but cannot change mechanics."""
-    with fixture() as (root, _):
+    with fixture(live_paths=[DEF]) as (root, _):
         old = '<Defs><ThingDef><defName>Example</defName><size>(2,4)</size><graphicData><texPath>Things/Example</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData><rate>2</rate></ThingDef></Defs>'
         old = old.replace('</graphicData>', '</graphicData>\n    ')
         put(root, DEF, old)
@@ -101,6 +101,7 @@ def t_directional_art_keeps_existing_building():
         assert T.path_kind(root, MOD, base, candidate, DEF) == 'visual'
         for path in paths:
             assert T.path_kind(root, MOD, base, candidate, path) == 'art'
+        assert T.plan(root, MOD, base, candidate).kinds[DEF] == 'visual'
         for fault in (new.replace('<rate>2', '<rate>3'), new.replace('(4,2)', '(5,2)'),
                       new.replace('Things/Example', 'Things/Other'), new.replace('(5.3,5.3)', '(5.3,3.0)')):
             put(root, DEF, fault)
@@ -161,6 +162,29 @@ def t_flowworks_source_guard_runs_at_tweak_door():
     cfg['pipeline_files'] = []
     cfg['tests'].append({'test': 'other.py', 'any_change': True, 'inputs': [path]})
     refuses(lambda: T.refuse_pipeline([path], cfg), 'Pipeline paths')
+
+
+def t_native_compiled_checks_stay_offline():
+    old = "class Size { public static readonly int[] Footprint = { 2, 4 }; }"
+    assert T.small_csharp(old.encode(), old.replace("2, 4", "4, 2").encode())
+    assert not T.small_csharp(old.encode(), old.replace("Footprint", "Other").encode())
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as room:
+        home = Path(room)
+        (home / '.dotnet').mkdir()
+        (home / '.dotnet/dotnet').touch()
+        (home / '.nuget/packages').mkdir(parents=True)
+        result = subprocess.CompletedProcess([], 0, 'PASS fixture\n', '')
+        with patch.object(T.Path, 'home', return_value=home), patch.object(T.subprocess, 'run', return_value=result) as run, \
+                patch.object(T.JC, 'test_build', return_value='fixture'):
+            T.run_one(home, 'fixture', {'command': 'python3 check.py'})
+        argv = run.call_args.args[0]
+        assert '--unshare-all' in argv and '--clearenv' in argv
+        assert ['--ro-bind', str(home / '.dotnet'), '/dotnet'] == argv[argv.index(str(home / '.dotnet')) - 1:argv.index(str(home / '.dotnet')) + 2]
+        assert '--bind' not in argv and 'RM_NATIVE_DOTNET' in argv and 'NUGET_PACKAGES' in argv
+        draft = T.Plan(MOD, '0.2.0', 'passed', '', '', [], {}, {'C': {'command': 'python3 selftest_flowworks_stock.py --only WorksFootprint*'}}, set(), [])
+        assert T.proof_inputs(draft, 'src/RimMandrake/_Shared/SlackGeometry/CordMath.cs')
+        assert not T.proof_inputs(draft, 'src/Other/Textures/unrelated.png')
 
 
 def t_live_delta_does_not_reopen_walk():
@@ -835,6 +859,7 @@ def main():
         t_directional_art_keeps_existing_building,
         t_art_record_and_foreign_offline_check_travel_with_art,
         t_flowworks_source_guard_runs_at_tweak_door,
+        t_native_compiled_checks_stay_offline,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,
