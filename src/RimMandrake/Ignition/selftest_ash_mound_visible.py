@@ -15,6 +15,7 @@ Each check below names what it guards:
              read what lies under it, is Ethereal (so ash never buries it and no pawn hauls it), and draws above the
              ash clumps (altitude index > Filth's) and below standing plants (< LowPlant's).
   own art    the mound has its own texture in the mod (not the dev fixtures' texture).
+  generator  the placeholder generator itself produces a visible mound, even when the installed art is still good.
   ash heap   the mound is drawn in the fallen ash's own neutral grey and reads as a heap by its shading, not by being
              white. Of its opaque pixels (after the def tint): at least 90% are neutral (HSV saturation <= 0.20); the
              median value lies in ash grey (0.18 .. 0.55: the drift draws at 0.13 .. 0.27, lit soil at 0.40); at most 3% are near-white (value >= 0.85); and the shading
@@ -42,7 +43,9 @@ import glob
 import importlib
 import os
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +55,7 @@ import selftest_fire_start_mark_visible as M  # noqa: E402  (ALT, thing_def, par
 from selftest_ignition import check_ash_depth_provider, find_dotnet  # noqa: E402
 
 MOUND = "RM_AshMound"
+MIN_OPAQUE_SHARE = 0.15
 ASH_LAYER, PLANT_LAYER = "Filth", "LowPlant"
 NEUTRAL_SHARE, NEUTRAL_SAT, ASH_MEDIAN, WHITE_VAL, WHITE_MAX, SHADE_SPAN, CROWN_MAX, OPAQUE = (
     0.90, 0.20, (0.18, 0.55), 0.85, 0.03, 0.25, 0.55, 0.5)
@@ -101,7 +105,7 @@ def check_def(ign: str) -> None:
         _h, sat, val = colorsys.rgb_to_hsv(r / 255.0 * tint[0], g / 255.0 * tint[1], b / 255.0 * tint[2])
         sats.append(sat)
         vals.append(val)
-    check(len(vals) >= len(px) * 0.15, "ash heap: the mound covers at least 15%% of its picture (%d of %d pixels opaque)"
+    check(len(vals) >= len(px) * MIN_OPAQUE_SHARE, "ash heap: the mound covers at least 15%% of its picture (%d of %d pixels opaque)"
           % (len(vals), len(px)))
     if not vals:
         return
@@ -121,6 +125,22 @@ def check_def(ign: str) -> None:
           "drew as a pale stone on the dark drift (Steve1, 2026-12-12)" % (crown, CROWN_MAX))
     check(span >= SHADE_SPAN, "ash heap: the shading spans %.2f in value from crown to shaded side (need >= %.2f)"
           % (span, SHADE_SPAN))
+
+
+def check_generator(ign: str) -> None:
+    generator = os.path.join(ign, "make_ash_mound_texture.py")
+    with tempfile.TemporaryDirectory() as temp:
+        png = os.path.join(temp, "mound.png")
+        try:
+            subprocess.run([sys.executable, generator, png], check=True)
+            pixels = M.read_png_rgba(png)
+        except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+            check(False, "generator: could not generate and read the mound PNG: %s" % exc)
+            return
+    opaque = sum(a / 255.0 >= OPAQUE for _, _, _, a in pixels)
+    check(bool(pixels) and opaque >= len(pixels) * MIN_OPAQUE_SHARE,
+          "generator: the mound covers at least 15%% of its picture (%d of %d pixels opaque)"
+          % (opaque, len(pixels)))
 
 
 def _strip_comments(src: str) -> str:
@@ -207,6 +227,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     ign = os.path.join(a.root, "src", "RimMandrake", "Ignition") if a.root else HERE
     check_def(ign)
+    check_generator(ign)
     check_wiring(ign)
     dotnet = find_dotnet()
     if dotnet is None:
