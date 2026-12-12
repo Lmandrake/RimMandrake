@@ -610,16 +610,24 @@ def run(clone, prompt, model, job, effect, *, effort=None, runner=subprocess.run
     import effort as EF
 
     resolved_effort = effort
-    if isinstance(model, str) and model.strip() and not (is_claude_model(model) and usable_model(model)):
+    admitted = usable_model(model) if is_claude_model(model) else None
+    if isinstance(model, str) and model.strip() and not admitted:
         rm, reff, rerr = EF.resolve_model("gemini", model, effort)
         if rerr is None:
+            if rm != model:
+                admitted = None
             model, resolved_effort = rm, reff
-        elif effort is not None and not usable_model(model):
-            return dict(account=pool_of(model), provider="gemini", model=model, state="refused", why=rerr)
+        elif effort is not None:
+            if admitted is None:
+                admitted = usable_model(model)
+            if not admitted:
+                return dict(account=pool_of(model), provider="gemini", model=model, state="refused", why=rerr)
     pool = pool_of(model)
     record = dict(account=pool, provider="gemini", model=model,
                   **({"effort": resolved_effort} if resolved_effort else {}))
-    if not usable_model(model):
+    if admitted is None:
+        admitted = usable_model(model)
+    if not admitted:
         return dict(record, state="refused",
                     why="name a gemini- or claude- model listed by 'agy models' (effort.py valid gemini names: %s)"
                     % EF.valid_model_names("gemini"))

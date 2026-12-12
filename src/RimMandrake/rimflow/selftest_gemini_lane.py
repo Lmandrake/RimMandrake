@@ -156,6 +156,40 @@ def t_last_claim_reads_only_the_tail_and_keeps_long_records():
         assert GL.last_claim_at(root) is None
 
 
+def t_one_run_probes_an_unchanged_model_once():
+    """One launch reuses admission, while the next launch reads a fresh catalog."""
+    from unittest.mock import patch
+    import codex_lane  # load the legacy dependency before metering subprocesses
+    import effort
+    import test_process
+
+    for model, catalog, effort_value, state in (
+            ("claude-opus-5-5-high", {"claude-opus-5-5-high"}, None, "whole_returned"),
+            ("claude-opus-5-5-high", set(), None, "refused"),
+            ("gemini-new-listed-high", {"gemini-new-listed-high"}, "high", "whole_returned"),
+            ("gemini-new-listed-high", set(), "high", "refused"),
+            ("gemini-4-neon-high", {"gemini-4-neon-high"}, "high", "whole_returned")):
+        probes, launches = [], []
+        def probe(argv, **kwargs):
+            assert argv[1:] == ["models"], argv
+            probes.append(argv)
+            return CompletedProcess(argv, 0, "\n".join(sorted(catalog)), "")
+        def runner(argv, **kwargs):
+            launches.append(argv)
+            return CompletedProcess(argv, 0, "done", "")
+
+        with TemporaryDirectory() as root, patch.object(test_process, "under_test", return_value=False), \
+                patch.dict(os.environ, {test_process.DOOR_MARK: ""}), \
+                patch.object(GL, "_LISTED_CACHE", None), \
+                patch.object(GL.shutil, "which", return_value="/fake/agy"), \
+                patch.object(GL.os.path, "exists", return_value=True), \
+                patch.object(GL.subprocess, "run", side_effect=probe):
+            result = GL.run(root, "brief", model, root, None, effort=effort_value, runner=runner)
+        assert result["state"] == state and len(launches) == (state == "whole_returned"), result
+        print("agy models probes:", model, len(probes), state)
+        assert len(probes) == 1, (model, probes)
+
+
 def t_a_gemini_session_is_not_cut_by_the_git_limit():
     """2026-12-07: a Gemini try of a mod ticket was cut at 3,600 s and voided: gemini_lane.run passed codex_lane's
     GIT_TIMEOUT_S (a git call's limit) as the agy session's. A Claude run has no wall limit; a Codex try has 7,200 s."""
@@ -1607,6 +1641,7 @@ def main():
              t_a_fresh_read_returns_one_verified_record,
              t_unpublished_head_fails_while_unread_git_spends_no_try,
              t_last_claim_reads_only_the_tail_and_keeps_long_records,
+             t_one_run_probes_an_unchanged_model_once,
              t_a_gemini_session_is_not_cut_by_the_git_limit,
              t_one_gemini_account_has_unmeasured_allowance,
              t_agy_claude_model_is_admitted_and_booked_to_its_own_pool,
