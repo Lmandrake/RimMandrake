@@ -597,6 +597,16 @@ class _Writer(object):
             os.close(self.fd)       # closing lets the lock go
 
 
+def _rebuilt(source, why):
+    """A reader whose kept record could not answer says so once per process and reason (stderr, the unit's journal)."""
+    what = "rebuilt|%s|%s" % (source.key(), why)
+    if what not in _SAID:
+        _SAID.add(what)
+        import sys
+        sys.stderr.write("ledger_index: the kept ledger state of %s was made again from the whole ledger (%s)\n"
+                         % (source.key(), why))
+
+
 def _say(what):
     """A reader that cannot use the kept state says so once per process (stderr, the unit's journal)."""
     if what not in _SAID:
@@ -667,6 +677,7 @@ def current(source, events=True, world=True):
         return _current(source, events, world)
     except Fallback as e:
         note = str(e)
+        _say(note)
     except (OSError, EOFError, ValueError, ImportError, pickle.PickleError, AttributeError, KeyError, TypeError,
             IndexError,
             __import__("subprocess").SubprocessError) as e:
@@ -704,8 +715,9 @@ def _current(source, want_events, want_world):
     listing = source.listing()
     cache = {}
     rec = _load_rec(os.path.join(d, slot + ".recent.pickle"))
+    why = None
     if rec and rec.get("code") != code:
-        rec = None
+        rec, why = None, "the fold code changed"
     how, write_recent, write_base = "whole", False, None
     events = world = None
     if rec:
@@ -744,9 +756,11 @@ def _current(source, want_events, want_world):
             if want_world:
                 world = _loads(base_world, model)
                 _fold_onto(world, recent, s, model)
-        except Fallback:
-            how, events, world = "whole", None, None
+        except Fallback as e:
+            how, events, world, why = "whole", None, None, str(e)
     if how == "whole":
+        if why:     # a kept record was there and could not answer: the cost of this run is a whole read
+            _rebuilt(source, why)
         evs = _whole(listing, source, cache)
         s = _base_at(evs, model)
         w = model.World()

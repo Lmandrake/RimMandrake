@@ -232,3 +232,6 @@ whole read and fold); a record made from nothing costs what a whole read and fol
   deleted; the live record and a base younger than an hour stay, and the live record still answers.
 - **a-tail-update-writes-only-the-recent-record.** Appended lines leave the base files as they were; a line that moves
   the base writes it under a new name and leaves the old one for a reader of the old record; the moved base answers.
+- **a-reader-that-does-not-use-the-kept-state-says-why.** A kept record that cannot answer (a file changed other than by
+  an append, the fold code changed) makes the reader print one line on stderr naming the source and the reason; a fall
+  back to today's reader prints one line with its reason; a kept answer prints nothing.

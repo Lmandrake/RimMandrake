@@ -584,6 +584,36 @@ def t_a_tail_update_writes_only_the_recent_record():
         LI.RECENT_S = old
 
 
+def t_a_reader_that_does_not_use_the_kept_state_says_why():
+    """A rebuild from the whole ledger and a fall back to today's reader each print one line on stderr (the unit's
+    journal) with the reason, once per process and reason: a live run's cost is read from its journal."""
+    pairs = fixture()
+    with Ledger() as L:
+        write(L.base, pairs)
+        LI.current(LI.TreeSource(model.EVENTS, M=model))
+        p = os.path.join(L.base, "events/BENCH.jsonl")
+        lines = open(p).readlines()
+        err = io.StringIO()
+        LI._SAID.clear()
+        with redirect_stderr(err):
+            with open(p, "w") as f:
+                f.writelines(lines[:-5])
+            same("a shortened file", "whole")
+            same("then kept, which says nothing", "kept")
+        said = err.getvalue()
+        check("made again from the whole ledger" in said and "changed other than by an append" in said
+              and said.count("\n") == 1, "a rebuild says so, with the file that changed (%s)" % said.strip()[:160])
+        err = io.StringIO()
+        with redirect_stderr(err):
+            with open(p, "a") as f:
+                f.write('{"event":"note","id":"RIMMANDRAKE_FIX_FIXTURE_THING_A","ts":"2026-12-01T00:00:00Z",'
+                        '"seat":"BENCH","text":"no newline"}')
+            same("a last line with no newline", "today")
+        said = err.getvalue()
+        check("not used" in said and "a line with no newline" in said,
+              "a fall back to today's reader says so, with the reason (%s)" % said.strip()[:160])
+
+
 def real_ledger(src, plant=False):
     """By hand: the equivalence on a frozen copy of a real clone's ledger, grown back in three steps from a cut of each
     file's last 0 to 6 hours (each file cut by itself, so the grown lines come back out of order, as they arrive: up to
@@ -644,7 +674,8 @@ def main(argv=None):
                t_git_source_equals_read_ledger_origin,
                t_a_union_of_clones_equals_read_ledger,
                t_the_state_folder_is_reaped,
-               t_a_tail_update_writes_only_the_recent_record):
+               t_a_tail_update_writes_only_the_recent_record,
+               t_a_reader_that_does_not_use_the_kept_state_says_why):
         print("--", fn.__name__[2:].replace("_", "-"))
         fn()
     if a.ledger:
