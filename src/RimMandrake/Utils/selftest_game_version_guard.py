@@ -399,9 +399,16 @@ def t_game_a_s_list_is_read_on_every_machine(tmp):
         os.makedirs(other)
         got = G.a_config_dir()
         check(got != cfg and got != other, "two users hold one: no guess between them (%s)" % got)
+        # Game a's Saves folder follows the same user (2026-12-12: walk_stage on Steve1 looked for its walk save under
+        # C:\Users\Mandrake, never found it, and rebuilt the walk map, about ten minutes, on every staging).
+        shutil.rmtree(other)
+        got = G.a_saves_dir()
+        check(got == os.path.join(os.path.dirname(cfg), "Saves"), "game a's Saves is beside its Config (%s)" % got)
         os.environ["RM_GAME_A_USERDATA"] = os.path.join(tmp, "given")
         got = G.a_config_dir()
         check(got == os.path.join(tmp, "given", "Config"), "RM_GAME_A_USERDATA names it (%s)" % got)
+        got = G.a_saves_dir()
+        check(got == os.path.join(tmp, "given", "Saves"), "RM_GAME_A_USERDATA names game a's Saves too (%s)" % got)
     finally:
         GP._DEF_LOW_WSL = keep[0]
         if keep[1] is None:

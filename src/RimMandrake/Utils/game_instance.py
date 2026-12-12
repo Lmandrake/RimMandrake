@@ -768,9 +768,18 @@ def _unseeded(name, d):
 
 
 def a_saves_dir():
-    """ArchBig's own Saves folder (LocalLow), whatever game this shell names: the registered site saves live there."""
+    """Game a's own Saves folder (LocalLow), whatever game this shell names: the registered site saves live there. It lies
+    beside game a's Config (a_config_dir: RM_GAME_A_USERDATA's, else the default user's, else the one Windows user's that
+    holds RimWorld's); the default user's path alone sent walk_stage on SteveDesktop (user sjlewis) to rebuild every walk
+    map (2026-12-12)."""
     import game_paths
-    return game_paths.resolve(os.path.join(game_paths._DEF_LOW_WIN, "Saves"), os.path.join(game_paths._DEF_LOW_WSL, "Saves"))
+    cfg = a_config_dir()
+    for config, root in ((os.path.join(game_paths._DEF_LOW_WIN, "Config"), game_paths._DEF_LOW_WIN),
+                         (os.path.join(game_paths._DEF_LOW_WSL, "Config"), game_paths._DEF_LOW_WSL)):
+        if cfg == config:      # a Windows spelling on a Linux shell: os.path.dirname cannot split it
+            return game_paths.resolve(os.path.join(game_paths._DEF_LOW_WIN, "Saves"),
+                                      os.path.join(game_paths._DEF_LOW_WSL, "Saves"))
+    return os.path.join(os.path.dirname(cfg), "Saves")
 
 
 def _registered_saves(registry):
