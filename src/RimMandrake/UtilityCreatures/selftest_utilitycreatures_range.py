@@ -79,6 +79,8 @@ class StageSession:
             out["things"] = [{"id": "Shovel1"}] if args.get("defName") == "RM_Shovel" else []
         elif tool == "jawa/flowworks_excavation_report":
             out["depth"] = 3
+        elif tool == "jawa/pen_pin":
+            out["pawns"] = [{"pawn": pid, "job": "Wait"} for pid in args["pawns"].split(",") if pid]
         elif tool not in {"jawa/map_info", "jawa/set_terrain_batch", "jawa/paint_area", "jawa/set_plants",
                           "jawa/build_batch", "jawa/spawn_batch", "jawa/set_pawn_skill", "jawa/set_work_priority",
                           "jawa/inventory_transfer", "jawa/animal_train", "jawa/flowworks_excavation_drive",
@@ -128,6 +130,7 @@ class UtilityRangeTests(unittest.TestCase):
             self.assertEqual(staged["cast_nids"], [p["id"][4:] for p in session.pawns])
             if bay["name"] in scenes.STAGES:
                 self.assertTrue(session.pawns)
+                self.assertEqual(staged["bay_pawns"], [p["id"] for p in session.pawns])
 
     def test_stage_state_survives_json_and_read_never_calls_stage(self):
         spec = range_live.config(ROOT, "UtilityCreatures")
@@ -138,10 +141,9 @@ class UtilityRangeTests(unittest.TestCase):
             sentinel = {"plot": bay["rect"], "specimens": ["Pawn911"]}
             session = object()
             with patch.dict(scenes.STAGES, {name: lambda _, selected: sentinel if selected is bay else None}), \
-                 patch.object(V, "_call") as call:
+                 patch.object(V, "_call", return_value={"success": True, "pawns": []}) as call:
                 saved = json.loads(json.dumps(scenes.stage(session, bay)))
-            call.assert_called_once()
-            self.assertEqual(call.call_args.args[1], "jawa/map_commit")
+            self.assertIn("jawa/map_commit", [c.args[1] for c in call.call_args_list])
             seen = {}
 
             def read_saved(scene, state, _mark):
@@ -197,6 +199,81 @@ class UtilityRangeTests(unittest.TestCase):
         self.assertTrue(session.ticked)
         self.assertEqual({row["value"] for row in result.values()}, {"UNMEASURED"})
         self.assertIn("original UtilityCreatures settings did not restore", json.dumps(result))
+
+    def test_reload_rearms_range_pins_and_quiet_profile_with_driver(self):
+        class ReloadSession:
+            id = "S_test_reload"
+            contract = {"name": "test"}
+            _insession = True
+
+            def __init__(self):
+                self.calls = []
+                self.events = []
+
+            def _look(self, tool, **args):
+                self.calls.append((tool, args))
+                if tool == "jawa/list_pawns":
+                    return {"success": True, "pawns": [
+                        {"id": "PawnInside", "x": 15, "z": 15},
+                        {"id": "PawnOutside", "x": 80, "z": 80},
+                    ]}
+                if tool == "jawa/range_environment":
+                    return {"success": True, "timePinned": True, "temperaturePinned": True}
+                return {"success": True}
+
+            def _fixture_sha(self, save):
+                return "deadbeef", None
+
+            def _end_hand(self, why, sid):
+                self.events.append(("end_hand", why, sid))
+
+            def _receipt(self, tag):
+                return tag
+
+            def _load(self, _d, save, _r):
+                self.events.append(("load", save))
+
+            def _settle(self, _d, save):
+                self.events.append(("settle", save))
+
+            def _arm(self, _d, _c, _r):
+                self.events.append(("arm",))
+
+        session = ReloadSession()
+        scene = scenes.RangeScene("command_yard", session, rect=[10, 10, 20, 20])
+        scene.reload()
+        tools = [tool for tool, _ in session.calls]
+        self.assertIn("jawa/range_environment", tools)
+        self.assertIn("jawa/calm_profile", tools)
+        env_call = [args for tool, args in session.calls if tool == "jawa/range_environment"][-1]
+        self.assertEqual(env_call.get("driver"), "S_test_reload")
+        self.assertEqual(env_call.get("action"), "arm")
+        calm_calls = [args for tool, args in session.calls if tool == "jawa/calm_profile"]
+        self.assertEqual(calm_calls[0].get("action"), "leave")
+        self.assertEqual(calm_calls[0].get("driver"), "S_test_reload")
+        self.assertEqual(calm_calls[-1].get("action"), "arm")
+        self.assertEqual(calm_calls[-1].get("driver"), "S_test_reload")
+        spec = json.loads(calm_calls[-1]["spec"])
+        self.assertEqual(spec["holdNeeds"], "PawnOutside")
+
+    def test_read_releases_only_staged_bay_pawns_from_wait(self):
+        session = SettingsSession()
+        orig_look = session._look
+        stopped = []
+
+        def look(tool, **args):
+            if tool == "jawa/stop_job":
+                stopped.append(args)
+                return {"success": True, "beforeJob": "Wait", "afterJob": "Wait_Wander"}
+            return orig_look(tool, **args)
+
+        session._look = look
+        saved = {"name": "settings_page", "state": {}, "cast_nids": [], "rect": [0, 0, 3, 3],
+                 "bay_pawns": ["RM_UtilityFeller1", "RM_UtilityDigger2"]}
+        readings = scenes.read(session, saved)
+        self.assertEqual([s["pawnId"] for s in stopped], ["RM_UtilityFeller1", "RM_UtilityDigger2"])
+        self.assertTrue(all(s["mode"] == "stopall" for s in stopped))
+        self.assertEqual(readings["inv_mod_settings"]["value"], "PASS")
 
 
 if __name__ == "__main__":

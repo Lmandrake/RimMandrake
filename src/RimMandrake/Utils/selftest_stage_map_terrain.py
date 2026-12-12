@@ -197,11 +197,58 @@ def check_slow_generation_gets_the_sdk_operation_window():
     return None
 
 
+def check_provision_clears_green_room_hazards_outside_colonists():
+    class GreenRoom(Fake):
+        def call(self, tool, args, check=False):
+            self.calls.append((tool, dict(args)))
+            if tool == "jawa/map_info":
+                return {"success": True, "mapId": 0, "sizeX": 120, "sizeZ": 120}
+            if tool == "jawa/pawn_census":
+                return {"success": True, "pawns": [
+                    {"id": "Col1", "isColonist": True, "x": 60, "z": 60},
+                    {"id": "Col2", "isColonist": True, "x": 64, "z": 62},
+                ]}
+            if tool == "jawa/list_pawns":
+                return {"success": True, "pawns": [
+                    {"id": "Col1"}, {"id": "Col2"}, {"id": "Warg99"},
+                ]}
+            if tool == "jawa/set_terrain_batch":
+                return {"success": True, "readBack": {"rows": 100, "ok": True}}
+            return {"success": True}
+
+    c = GreenRoom()
+    stage_map.provision(c, lambda s: None)
+    vanished = [a["pawn"] for t, a in c.calls if t == "jawa/pawn_force_incapacitate"]
+    if vanished != ["Warg99"]:
+        return "provision did not vanish only non-colonist pawns: %r" % (vanished,)
+    clears = [a for t, a in c.calls if t == "jawa/clear_area"]
+    if not clears:
+        return "provision did not clear the green room outside the colonists"
+    covered = set()
+    for a in clears:
+        x, z, w, h = map(int, a["rect"].split(","))
+        if w * h > 10000:
+            return "green room clear chunk exceeds 100x100: %r" % (a,)
+        cells = {(i, j) for i in range(x, x + w) for j in range(z, z + h)}
+        if (60, 60) in cells or (64, 62) in cells:
+            return "green room clear touched a colonist cell: %r" % (a,)
+        if covered & cells:
+            return "green room clear chunks overlap"
+        covered |= cells
+    # Every cell outside the colonists' keep box must be cleared so no Ancient Danger remains.
+    if (5, 5) not in covered or (115, 115) not in covered:
+        return "green room clear left map corners uncleared"
+    if not any(t == "jawa/set_fog" and a.get("action") == "unfogAll" for t, a in c.calls):
+        return "provision did not unfog the green room"
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
         ("empty_map refuses failed unfog", check_empty_map_refuses_failed_unfog),
         ("large empty maps have complete disjoint chunks", check_large_empty_map_uses_complete_disjoint_chunks),
+        ("provision clears green room hazards outside colonists", check_provision_clears_green_room_hazards_outside_colonists),
         ("late generation finalizes only a confirmed map", check_generation_timeout_recovers_only_a_confirmed_map),
         ("slow generation keeps its result", check_slow_generation_gets_the_sdk_operation_window),
         ("wrong size and failed finalize refuse", check_generation_rejects_wrong_size_and_failed_finalize),

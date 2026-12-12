@@ -1,5 +1,6 @@
 """UtilityCreatures bays for the shared saved range."""
 import importlib.util
+import json
 from pathlib import Path
 
 # LibraryDriver loads scene files by path. Other mods also have a validation.py.
@@ -65,8 +66,9 @@ SUPPORT_LOG = {
 
 
 class RangeScene(V.Scene):
-    def __init__(self, name, session):
+    def __init__(self, name, session, rect=None):
         self.session = session
+        self.rect = rect
         super().__init__(name, self)
 
     def call(self, tool, args):
@@ -86,6 +88,7 @@ class RangeScene(V.Scene):
     def reload(self):
         # This is the scene's mid-command save/load act on the same range.
         save = "RM_Range_UtilityCreatures_" + self.name + "_mid_command"
+        V._call(self, "jawa/calm_profile", action="leave", driver=self.session.id)
         V._call(self, "rimworld/save_game", saveName=save)
         digest, why = self.session._fixture_sha(save)
         if not digest:
@@ -99,9 +102,23 @@ class RangeScene(V.Scene):
             self.session._arm({"did": []}, self.session.contract, self.session._receipt("range.scene.rearm"))
         except Exception as exc:
             raise V.CouldNotAsk("mid-command range load failed: %s" % exc) from exc
-        pins = V._call(self, "jawa/range_environment", action="arm", time=True, temperature=True)
+        pins = V._call(self, "jawa/range_environment", action="arm", driver=self.session.id, time=True, temperature=True)
         if pins.get("timePinned") is not True or pins.get("temperaturePinned") is not True:
             raise V.CouldNotAsk("range pins did not re-arm after the scene's reload")
+        pawns = V._call(self, "jawa/list_pawns", limit=10000).get("pawns")
+        if not isinstance(pawns, list):
+            raise V.CouldNotAsk("cast needs census unread after reload")
+        held = pawns
+        if self.rect and len(self.rect) == 4:
+            x, z, w, h = self.rect
+            if any(not isinstance(p.get("x"), (int, float)) or not isinstance(p.get("z"), (int, float)) for p in pawns):
+                raise V.CouldNotAsk("cast position unread while releasing the active bay needs after reload")
+            held = [p for p in pawns if not (x < p["x"] < x + w - 1 and z < p["z"] < z + h - 1)]
+        spec = dict(profile="standard", version=1, clear=False, weather="Clear",
+                    holdNeeds=",".join(str(p["id"]) for p in held))
+        calm = V._call(self, "jawa/calm_profile", action="arm", driver=self.session.id, spec=json.dumps(spec))
+        if calm.get("success") is not True:
+            raise V.CouldNotAsk("calm profile did not re-arm after the scene's reload")
 
 
 STAGES = {
@@ -120,13 +137,24 @@ READERS = {
 
 def stage(session, bay):
     name = bay["name"]
-    scene = RangeScene(name, session)
+    scene = RangeScene(name, session, rect=bay.get("rect"))
     V.CAST_NIDS.clear()
     try:
         state = STAGES[name](scene, bay) if name in STAGES else {}
+        bay_pawns = []
         if name in STAGES:
+            rect = ",".join(map(str, bay["rect"]))
+            pawns = V._call(scene, "jawa/list_pawns", rect=rect, limit=200).get("pawns") or []
+            bay_pawns = [p["id"] for p in pawns if isinstance(p, dict) and p.get("id")]
+            if bay_pawns:
+                pinned = V._call(scene, "jawa/pen_pin", pawns=",".join(bay_pawns),
+                                 includeHumanlike=True, restore=False, ticks=600000)
+                waiting = {row.get("pawn") for row in pinned.get("pawns") or [] if row.get("job") == "Wait"}
+                if waiting != set(bay_pawns):
+                    raise V.CouldNotAsk("bay cast did not take Wait: expected %s, waiting %s" % (bay_pawns, sorted(waiting)))
             V._call(scene, "jawa/map_commit")
-        return {"name": name, "state": state, "cast_nids": sorted(V.CAST_NIDS)}
+        return {"name": name, "state": state, "cast_nids": sorted(V.CAST_NIDS),
+                "rect": bay.get("rect"), "bay_pawns": bay_pawns}
     finally:
         V.CAST_NIDS.clear()
 
@@ -141,7 +169,7 @@ def _reading(claims, selectors, reason):
 
 def read(session, staged):
     name = staged["name"]
-    scene = RangeScene(name, session)
+    scene = RangeScene(name, session, rect=staged.get("rect"))
     V.CAST_NIDS.clear()
     V.CAST_NIDS.update(staged["cast_nids"])
     V.READY.clear()
@@ -156,6 +184,8 @@ def read(session, staged):
             raise V.CouldNotAsk("UtilityCreatures settings snapshot is incomplete: %s" % prior)
         try:
             V._settings_reset(scene, None)
+            for pid in staged.get("bay_pawns") or ():
+                V._call(scene, "jawa/stop_job", pawnId=pid, mode="stopall")
             READERS[name](scene, staged["state"], mark)
         finally:
             try:

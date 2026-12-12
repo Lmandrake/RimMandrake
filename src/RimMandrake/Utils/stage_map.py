@@ -159,21 +159,53 @@ def empty_map(c, sx, sz, say):
     return left
 
 
+def _clear_band(c, bx, bz, bw, bh):
+    """Clear destroyable things and paint bare stone over (bx, bz, bw, bh) in <=100x100 disjoint chunks."""
+    destroyed = 0
+    for z in range(bz, bz + bh, 100):
+        for x in range(bx, bx + bw, 100):
+            rect = '%d,%d,%d,%d' % (x, z, min(100, bx + bw - x), min(100, bz + bh - z))
+            cl = must(call(c, 'jawa/clear_area', rect=rect, dryRun=False), 'clear_area ' + rect)
+            must(call(c, 'jawa/set_terrain_batch', ops=TERRAIN + ':' + rect, clearOverlays=True), 'set_terrain_batch ' + rect)
+            destroyed += cl.get('destroyedCount', 0)
+    return destroyed
+
+
 def provision(c, say):
-    """Feed the green room: MEALS survival meals beside each colonist, and each colonist's food need full. A quicktest colony
-    has no food (measured 2026-11-24: a colonist was malnourished after 60,000 idle ticks), and a stage scene must not end
-    in a hunger the stage made."""
+    """Feed and quiet the green room: vanish non-colonist pawns, clear Ancient Dangers and clutter outside the
+    colonists' box, lift fog, and place survival meals beside each colonist with food full. A quicktest map holds
+    wild predators and an Ancient Danger whose proximity letter auto-pauses the game while a test runs on map 1
+    (measured 2026-12-11 on ArchSmall, tick 39367)."""
     r = call(c, "jawa/pawn_census", faction="player")
     col = [p for p in r.get("pawns") or [] if p.get("isColonist")]
     if not col:
         raise Stop(2, "the green room's colonists could not be read: %s" % str(r))
+    col_ids = {p.get("id") for p in col if p.get("id")}
+    gone = 0
+    for p in pawns_on(c):
+        if isinstance(p, dict) and p.get("id") and p["id"] not in col_ids:
+            must(call(c, "jawa/pawn_force_incapacitate", pawn=p["id"], action="vanish"), "vanish green-room %s" % p["id"])
+            gone += 1
+    mi = current(c)
+    sx, sz = int(mi["sizeX"]), int(mi["sizeZ"])
+    kx0 = max(0, min(int(p["x"]) for p in col) - 2)
+    kz0 = max(0, min(int(p["z"]) for p in col) - 2)
+    kx1 = min(sx, max(int(p["x"]) for p in col) + MEAL_STACKS + 2)
+    kz1 = min(sz, max(int(p["z"]) for p in col) + 3)
+    destroyed = 0
+    for bx, bz, bw, bh in ((0, 0, kx0, sz), (kx1, 0, sx - kx1, sz),
+                           (kx0, 0, kx1 - kx0, kz0), (kx0, kz1, kx1 - kx0, sz - kz1)):
+        if bw > 0 and bh > 0:
+            destroyed += _clear_band(c, bx, bz, bw, bh)
+    must(call(c, "jawa/set_fog", action="unfogAll"), "green room unfogAll")
     meals = 0
     for p in col:
         for dx in range(MEAL_STACKS):
             s = call(c, "rimworld/spawn_thing", defName="MealSurvivalPack", x=int(p["x"]) + dx, z=int(p["z"]) + 1, stackCount=10)
             meals += 10 if s.get("success") is not False else 0
         must(call(c, "jawa/pawn_need", pawn=p["id"], action="need", need="Food", level=1.0), "food need of %s" % p["id"])
-    say("green room fed: %d meal(s) beside %d colonist(s), food need full" % (meals, len(col)))
+    say("green room quieted & fed: %d non-colonist(s) vanished, %d thing(s) cleared, %d meal(s) beside %d colonist(s), food need full"
+        % (gone, destroyed, meals, len(col)))
 
 
 def pick_tile(c, home):
