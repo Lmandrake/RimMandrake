@@ -56,7 +56,10 @@ def _fake(state, outside_commit_after_first=False):
         return ""
 
     def run(top, *a, **kw):
-        state["pushes"].append(state["head"])
+        if a[:-1] != ("push", "-q", P.REMOTE):
+            raise AssertionError("unexpected command: %r" % (a,))
+        source, _ = a[-1].split(":", 1)
+        state["pushes"].append(state["head"] if source == "HEAD" else source)
         if len(state["pushes"]) == 1:
             state["up"] = "U1"                                # origin moved under the first push
             if outside_commit_after_first:
@@ -93,6 +96,8 @@ def main():
         print("  case 1: landed %s after %d push(es)" % (got, len(state["pushes"])))
         if len(state["pushes"]) != 2:
             fails.append("case 1: want two pushes (one race, one landing), got %d" % len(state["pushes"]))
+        elif state["pushes"][1] != "A+replayed+rebuilt+replayed+rebuilt":
+            fails.append("case 1: retry must push the second replay and rebuild, got %s" % state["pushes"][1])
     except P.Refuse as e:
         fails.append("case 1: this publish's own branch move read as HEAD moved after the ask: %s" % e)
     finally:
