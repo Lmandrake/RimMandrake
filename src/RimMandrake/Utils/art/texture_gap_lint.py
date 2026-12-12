@@ -103,9 +103,25 @@ class Index:
             any(re.fullmatch(re.escape("name:" + base) + r"_?[a-z]", k) for k in self.bnames)
 
 
+_BASE = []
+
+
+def base_game_has(tp: str) -> bool:
+    """The base game or a DLC ships tp (its Assets.zip entry names, vanilla_art.py). RimWorld 1.7 keeps its art there,
+    not in Unity bundles, so the gametex index holds none of it and every base-game path read MISSING (measured
+    2026-12-11 on SteveDesktop: Other/ShieldBubble and Odyssey's AncientGravReactor among the gaps). False when no
+    archive is readable: the index rungs then decide, as before."""
+    if not _BASE:
+        import texpath_closure_lint as TCL
+        _BASE.append(TCL.vanilla_lookup())
+    return bool(_BASE[0] and _BASE[0](tp))
+
+
 def classify(tp: str, roots, ix) -> str:
     if tp.startswith("UI/") or PL.resolve(tp, roots):
         return "OK_SRC"
+    if base_game_has(tp):
+        return "OK_ACTIVE"
     if ix is None:
         return "UNMEASURED"
     if ix.active_has(tp):

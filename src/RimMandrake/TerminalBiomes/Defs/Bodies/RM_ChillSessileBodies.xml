@@ -5,6 +5,22 @@
        engine's lethal capacities read (consciousness, blood pumping, breathing, blood filtration), no head, no legs,
        no mouth (both races have foodType None). AnimalShell and Gills are Odyssey parts (BodyParts_Crab.xml); every DLC
        is assumed (standing ruling), and both races are Chill-only. -->
+
+  <!-- The soft living edge each sessile animal shows outside its shell: the bivalve's mantle fringe between the
+       valves, the lattice's growth tips. The engine wants every body to hold a part that can take frostbite
+       (BodyDef.ConfigErrors: "no parts vulnerable to frostbite", logged for both bodies on the DirectSun small list,
+       Steve2 2026-12-11); a shell and inner organs take none. frostbiteVulnerability is a weight among a body's
+       frostbite parts; with one such part any value above 0 acts the same, and 1 is vanilla's for the like part
+       (Odyssey's snail eye stalk, BodyParts_Snail.xml). Hypothermia comes only below ComfyTemperatureMin (-150 C). -->
+  <BodyPartDef>
+    <defName>RM_SessileFringe</defName>
+    <label>fringe</label>
+    <hitPoints>8</hitPoints>
+    <frostbiteVulnerability>1</frostbiteVulnerability>
+    <skinCovered>false</skinCovered>
+    <canSuggestAmputation>false</canSuggestAmputation>
+  </BodyPartDef>
+
   <BodyDef>
     <defName>RM_Bivalve</defName>
     <label>bivalve</label>
@@ -17,6 +33,12 @@
         <li>HeadAttackTool</li>
       </groups>
       <parts>
+        <li>
+          <def>RM_SessileFringe</def>
+          <customLabel>mantle fringe</customLabel>
+          <coverage>0.06</coverage>
+          <depth>Outside</depth>
+        </li>
         <li>
           <def>Stomach</def>
           <customLabel>fuel sac</customLabel>
@@ -73,6 +95,12 @@
         <li>HeadAttackTool</li>
       </groups>
       <parts>
+        <li>
+          <def>RM_SessileFringe</def>
+          <customLabel>growth tips</customLabel>
+          <coverage>0.06</coverage>
+          <depth>Outside</depth>
+        </li>
         <li>
           <def>Heart</def>
           <customLabel>pulse node</customLabel>

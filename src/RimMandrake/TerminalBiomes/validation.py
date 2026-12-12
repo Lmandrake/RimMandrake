@@ -548,8 +548,75 @@ def sessile_checks(defs_dir=None, stats=None):
                     bad.append("RM_Oddu variant open %s / closed %s: want two different pictures" % (o, c))
             if len(set(pairs)) != 3:
                 bad.append("RM_Oddu has %d open/closed variants, want 3 (the base and two alternate graphics)" % len(set(pairs)))
+    bad += frostbite_body_checks(defs_dir, stats)
     if stats is not None:
         stats.update(stages=n_stages, textures=n_tex)
+    return bad
+
+
+_VANILLA_FB = []
+
+
+def _vanilla_frostbite():
+    """{BodyPartDef defName: frostbiteVulnerability} of Core and the DLCs, or None when no game Data folder is readable.
+    Read once per process."""
+    if not _VANILLA_FB:
+        _VANILLA_FB.append(_read_vanilla_frostbite())
+    return _VANILLA_FB[0]
+
+
+def _read_vanilla_frostbite():
+    try:
+        sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+        import game_paths
+        data = game_paths.game_data()
+    except Exception:  # noqa: BLE001  (no install of the reference version here: the caller says what it could not read)
+        return None
+    out = {}
+    for dp, _, fns in os.walk(data):
+        if os.sep + "Defs" not in dp:
+            continue
+        for fn in fns:
+            if fn.endswith(".xml"):
+                try:
+                    r = ET.parse(os.path.join(dp, fn)).getroot()
+                except ET.ParseError:
+                    continue
+                for d in r.findall("BodyPartDef"):
+                    out[d.findtext("defName")] = float(d.findtext("frostbiteVulnerability") or 0)
+    return out
+
+
+def frostbite_body_checks(defs_dir=None, stats=None):
+    """Every BodyDef of this mod has a part whose BodyPartDef has frostbiteVulnerability > 0. The engine logs a config
+    error for each body without one (BodyDef.ConfigErrors: "no parts vulnerable to frostbite"), seen on the DirectSun
+    small list for RM_Bivalve and RM_SessileLattice (Steve2 Player.log 2026-12-11 21:43). The mod's own BodyPartDefs
+    are read first; vanilla's only when no own part qualifies, and a body that then cannot be shown either way is a
+    finding that says so, never a pass."""
+    defs_dir = defs_dir or os.path.join(HERE, "Defs")
+    own, bodies = {}, []
+    for dp, _, fns in os.walk(defs_dir):
+        for fn in sorted(fns):
+            if fn.endswith(".xml"):
+                r = ET.parse(os.path.join(dp, fn)).getroot()
+                for d in r.findall("BodyPartDef"):
+                    own[d.findtext("defName")] = float(d.findtext("frostbiteVulnerability") or 0)
+                bodies += r.findall("BodyDef")
+    bad, vanilla = [], "unread"
+    for b in bodies:
+        parts = [e.findtext("def") for e in b.iter() if e.tag in ("corePart", "li") and e.find("def") is not None]
+        if any(own.get(p, 0) > 0 for p in parts):
+            continue
+        if vanilla == "unread":
+            vanilla = _vanilla_frostbite()
+        if vanilla is None:
+            bad.append("%s has no part of this mod vulnerable to frostbite, and no game Data folder was readable to "
+                       "judge its vanilla parts" % b.findtext("defName"))
+        elif not any(vanilla.get(p, 0) > 0 for p in parts):
+            bad.append("%s has no part vulnerable to frostbite (the engine's config error); parts: %s"
+                       % (b.findtext("defName"), ", ".join(parts)))
+    if stats is not None:
+        stats.update(bodies=len(bodies))
     return bad
 
 
