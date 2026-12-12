@@ -188,6 +188,33 @@ def t_a_program_completes_a_card():
                   c, moved, {k: (v.get("aut"), v.get("decision")) for k, v in rows.items()}))
 
 
+def t_a_card_is_stamped_on_a_published_commit():
+    """The tick's clone commits its ledger lines locally and ./publish replays them onto origin/main with new shas. A card
+    stamped on that local HEAD names a commit no other clone has: every reader elsewhere read the card COULD NOT LOOK
+    ("git diff exited 128"), and the tick never completes a card that reads COULD NOT LOOK again (WreckedMachines'
+    Offline build card on 8ebba02ec09b, 2026-12-12, a dispatch clone's 'ledger: ops_watch' commit). The card is stamped
+    on the newest commit that HEAD shares with origin/main."""
+    root = temp_repo()
+    published = commit_file(root, "design/concepts/%s/version/stage_record.json" % MOD,
+                            json.dumps({"stage": "offline_build", "version": "0.3.0", "moves": []}))
+    git(root, "update-ref", "refs/remotes/origin/main", published)
+    local = commit_file(root, "infrastructure/state/ledger/events/RUNNER.jsonl", "{}\n")
+
+    def advance(r, mod, to, by, why, **kw):
+        return {"ok": True}
+    AUT.card_and_land(root, MOD, "offline_build", "blind_challenge", "every exit test passes", now=NOW,
+                      land=lambda subject, rels: "PUBLISHED fake", advance=advance)
+    c = (json.load(open(os.path.join(root, "design/concepts/%s/version/stage_record.json" % MOD))).get("cards")
+         or {}).get("offline_build") or {}
+    on_main = RC.published_head(root)
+    git(root, "update-ref", "refs/remotes/origin/main", local)
+    level = RC.published_head(root)
+    return ok(c.get("commit") == published and on_main == published and level == local,
+              "a-card-is-stamped-on-a-published-commit: a local ledger commit on top of origin/main is not the stamp "
+              "(stamped %s, published %s, local %s; level clone reads %s)" % (
+                  str(c.get("commit"))[:12], published[:12], local[:12], str(level)[:12]))
+
+
 def t_an_unmet_reading_completes_nothing():
     out = []
     for reading, commit in (({"met": False, "steward": "confirms it met"}, "a" * 40), ({"met": None}, "a" * 40),
@@ -5624,6 +5651,7 @@ def main(argv=None):
              t_report_cards_use_the_delta_across_versions,
              t_a_complete_card_ends_no_run,
              t_a_program_completes_a_card,
+             t_a_card_is_stamped_on_a_published_commit,
              t_an_unmet_reading_completes_nothing,
              t_a_completion_on_an_older_commit_counts_by_the_delta_only,
              t_one_builder_run_for_a_version,

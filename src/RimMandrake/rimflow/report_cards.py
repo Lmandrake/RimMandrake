@@ -809,6 +809,28 @@ def git_head(root):
     return p.stdout.strip()
 
 
+def published_head(root):
+    """-> the commit a card is stamped on: the newest commit that HEAD shares with origin/main (HEAD itself when it is
+    published), or HEAD in a clone with no origin/main. A clone's local commit (the tick's ledger lines, before ./publish
+    replays them under new shas) is in no other clone: a card stamped on it read COULD NOT LOOK everywhere else
+    (WreckedMachines' Offline build card on 8ebba02ec09b, 2026-12-12). probe_result.could_not_look when git fails."""
+    head = git_head(root)
+    if not isinstance(head, str):
+        return head
+    try:
+        has = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "--quiet", "refs/remotes/origin/main"],
+                             capture_output=True, text=True, timeout=time_budget.CALL_S)
+        if has.returncode != 0:
+            return head
+        p = subprocess.run(["git", "-C", root, "merge-base", "HEAD", "refs/remotes/origin/main"],
+                           capture_output=True, text=True, timeout=time_budget.CALL_S)
+    except (OSError, subprocess.SubprocessError) as e:
+        return PR.could_not_look("git merge-base HEAD origin/main failed: %s" % e)
+    if p.returncode != 0 or not p.stdout.strip():
+        return PR.could_not_look("git merge-base HEAD origin/main exited %s" % p.returncode)
+    return p.stdout.strip()
+
+
 def git_touched(root, paths):
     """-> touched(a, b): True when a file of `paths` changed between commits a and b, False when none did, or
     probe_result.could_not_look when git could not say (an unknown commit, git failing)."""

@@ -2376,8 +2376,9 @@ def _cards_wait(root, row, ver, fx_cards=None):
 def card_and_land(root, mod, card, to, why, now=None, land=None, advance=None, stage=None, head=None, write=None):
     """The program completes a card: the stage record gets the completion (by program, the commit the reading was made
     on) and, when `to` is named, the move to it (by RUNNER, with the program's reading in place of a steward's word),
-    landed as one landing (_move_and_land). A commit that cannot be read completes nothing (COULD NOT LOOK)."""
-    commit = (head or RC.git_head)(root)
+    landed as one landing (_move_and_land). A commit that cannot be read completes nothing (COULD NOT LOOK). The commit
+    is one that origin/main holds (RC.published_head): the tick's local ledger commit is in no other clone."""
+    commit = (head or RC.published_head)(root)
     if not isinstance(commit, str) or not commit:
         raise RuntimeError("the commit of %s could not be read: COULD NOT LOOK, no card completed (%s)" % (root, commit))
     now = now or time.time()

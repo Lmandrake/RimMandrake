@@ -175,6 +175,11 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-program-completes-a-card.**
   When a card's exit reading is met, the stage record gets the completion with `by: program` and the commit that the
   reading was made on, and no steward run is launched for it.
+- **a-card-is-stamped-on-a-published-commit.**
+  The commit of a program's completion is one that origin/main holds: the newest commit that the clone's HEAD shares
+  with origin/main (`report_cards.published_head`). The tick's local ledger commit, which `./publish` replays under a
+  new sha, is never the stamp: a card stamped on it reads COULD NOT LOOK in every other clone, and the tick does not
+  complete it again.
 - **an-unmet-reading-completes-nothing.**
   A card whose exit reading is not met, or could not be read, is not completed, whatever a run or a steward says. A
   reading that could not be made reads COULD NOT LOOK, never complete.
