@@ -804,7 +804,7 @@ def t_an_account_end_kill_is_carried_on():
     C.condition(a["run"])
     t0 = time.time()
     C.stop("rm-detached-probe-acctend-1", "write_now", C.ACCOUNT_END_WHY + "stevedesktop: system is at its end",
-           deadline_s=60, now=t0, escalator=lambda *x: "-")
+           deadline_s=60, now=t0, escalator=lambda *x: "-")   # budget: fixture
     got = []
     C.escalate("rm-detached-probe-acctend-1", now=t0 + 61, reaper=lambda *x: got.append(x) or "-",
                killer=lambda us: [{"unit": u, "dead": True, "ms": 1, "survivors": [], "said": "killed"} for u in us])
