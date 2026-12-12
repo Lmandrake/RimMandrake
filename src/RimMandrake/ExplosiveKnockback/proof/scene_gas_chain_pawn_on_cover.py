@@ -32,7 +32,8 @@ The checks (each prints PASS or FAIL with what it read):
                      Ignition's smoke and soot); the shove harms nobody
   V_COVER_INTACT     RimMandrake.FlowWorks.Pits.RM_PitCoverUtility.CoverAt still reads a cover on the pit cell after the
                      settle; its hitPointsInt before and after is printed
-  V_BURST <lane>     at least one `gas_burst` record was written in the lane (else the lane is UNLAID: the gas never burned)
+  V_BURST <lane>     at least one `gas_burst` record was written in the lane (else the lane is UNLAID: the gas never burned);
+                     a staged Fire that dies before the cloud burns is lit again, up to RELIGHTS times, each with a fresh window
   SHOTS              <lane>_lit when the first burst is seen, <lane>_after after the settle
 
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\ExplosiveKnockback\\proof\\scene_gas_chain_pawn_on_cover.py
@@ -188,6 +189,14 @@ def gas(s, method, args):
     return str((s.raw("jawa/static_call", type=VENT, method=method, args=args) or {}).get("result"))
 
 
+RELIGHTS = 3        # times the staged Fire is lit again when it went out before the cloud burned
+
+
+def fire_at(s, x, z):
+    """-> True when a Fire stands on (x, z)."""
+    return any(v.state == "ok" and str(v.v) == "Fire" for v in s.read_many(rect=(x, z, 1, 1), path="def.defName"))
+
+
 def lane(s, name, rows):
     z = LANES[name]
     col = "colonist_" + name
@@ -213,14 +222,22 @@ def lane(s, name, rows):
     fx, fz = at(FIRE_AT, z)
     row["fire"] = (s.raw("jawa/spawn_batch", ops="Fire:%d,%d" % (fx, fz)) or {}).get("thingsPlaced")
     rect = (STATION[0], STATION[1] + z - 4, 14, 9)
-    lit = False
-    for _ in range(BURN // 30):
+    lit, relit, left = False, 0, BURN // 30
+    while left > 0:
+        left -= 1
         s.run(until=30, limit=40)
         if not lit and any(r.get("type") == "gas_burst" for r in journal(s, t0)):
             lit = True
             s.shot(rect, name=name + "_lit")
+        elif not lit and relit < RELIGHTS and not fire_at(s, fx, fz):
+            # the staged Fire died on bare ground before the burning front reached the cloud (visit 1 of 0.3.0: 2 control
+            # lanes of 5 UNLAID): the fire is our staging, not the mod's decision, so light it again with a fresh window
+            s.raw("jawa/spawn_batch", ops="Fire:%d,%d" % (fx, fz))
+            relit += 1
+            left = BURN // 30
         if any(r.get("type") == "launch" and r.get("thing") == cid for r in journal(s, t0)):
             break
+    row["relit"] = relit
     if not lit:
         s.shot(rect, name=name + "_lit")
     s.run(until=SETTLE, limit=SETTLE + 60)
@@ -304,8 +321,8 @@ for name in ORDER:
     if name == "cover":
         row(r.get("stood") == (cx, cz) and r.get("deck") is not None, "V_ON_DECK cover",
             "stood at %s (deck %s), CoverAt %s; dig %s" % (r.get("stood"), (cx, cz), r.get("deck"), r.get("dig")))
-    row(len(r["bursts"]) >= 1, "V_BURST " + name, "%d gas_burst record(s); seeded %s; fire placed %s%s" % (
-        len(r["bursts"]), r["seeded"], r["fire"], "" if r["bursts"] else ": UNLAID"))
+    row(len(r["bursts"]) >= 1, "V_BURST " + name, "%d gas_burst record(s); seeded %s; fire placed %s, lit again %s time(s)%s" % (
+        len(r["bursts"]), r["seeded"], r["fire"], r.get("relit"), "" if r["bursts"] else ": UNLAID"))
     launches = [m for m in r["moves"] if m.get("type") == "launch"]
     m = launches[0] if len(launches) == 1 else None
     st, en = r["stood"], r["end"]
