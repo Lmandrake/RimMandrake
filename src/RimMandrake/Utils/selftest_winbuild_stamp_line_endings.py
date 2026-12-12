@@ -1,4 +1,5 @@
 """Generated metadata is portable text; copied DLLs remain exact binary bytes."""
+from contextlib import contextmanager
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
@@ -32,8 +33,47 @@ def t_copy_text_metadata_canonically():
     print(f'copy-back metadata worst=0 changed values/binary bytes/newer peers; limit=0; cases={cases}')
 
 
+def t_failed_stamp_write_preserves_destination():
+    with tempfile.TemporaryDirectory(prefix='winbuild-stamp-atomic-') as directory:
+        root = Path(directory)
+        stage = root / 'stage'
+        repo = root / 'repo'
+        stage.mkdir()
+        repo.mkdir()
+        staged_stamp = stage / 'Example.dll.srchash'
+        target_stamp = repo / staged_stamp.name
+        staged_stamp.write_bytes(b'# dll: NEW\r\n')
+        original = b'# dll: OLD\n'
+        target_stamp.write_bytes(original)
+        failure = OSError('simulated partial stamp write')
+
+        class PartialWriter:
+            def __init__(self, output):
+                self.output = output
+
+            def write(self, data):
+                self.output.write(data[:4])
+                raise failure
+
+        @contextmanager
+        def open_with_partial_write(path, mode):
+            with open(path, mode) as stream:
+                yield PartialWriter(stream) if mode == 'wb' else stream
+
+        with patch.object(W, 'ROOT', str(repo)), patch.object(W, 'open', open_with_partial_write, create=True):
+            try:
+                W._copy_back([str(staged_stamp)], str(stage), {'outputs': []})
+            except OSError as exc:
+                assert exc is failure
+            else:
+                raise AssertionError('simulated stamp write failure was not raised')
+
+        assert target_stamp.read_bytes() == original, 'partial copy-back overwrote the previous stamp'
+
+
 def main():
     t_copy_text_metadata_canonically()
+    t_failed_stamp_write_preserves_destination()
     return 0
 
 
