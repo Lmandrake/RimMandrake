@@ -12,6 +12,19 @@
   "rc": 1,
   "test_blob": "314ff6290a8b95d1688b29c8e333dbe22aa4c8c0"
  },
+ "T_ALLOWLIST": {
+  "at": "2026-12-12T06:43:17Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_allowlist_postfix.py",
+  "last": "FAIL: the real Postfix misses the spec: gate=True setting=True map=RM_Pyrelands cell=RM_Pyrelands cave=True ember=True quick=True mask=1 want [] got [Plant_TreeOak]",
+  "patch": "--- a/src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs\n+++ b/src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs\n@@ -743,7 +743,7 @@\n         {\n             for (int i = candidates.Count - 1; i >= 0; i--)\n             {\n-                if (!allowed(candidates[i]))\n+                if (!allowed(candidates[i]) && foreignOpenCell)\n                 {\n                     candidates.RemoveAt(i);\n                 }\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs"
+  ],
+  "patch_sha": "da24f14db81d58bb",
+  "rc": 1,
+  "test_blob": "39fe46c05755ae4ade397a1d7e6a2872578d93d5"
+ },
  "T_ASH_PROBE_OFFLINE": {
   "at": "2026-12-06T17:06:20Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_ash_probe.py",
