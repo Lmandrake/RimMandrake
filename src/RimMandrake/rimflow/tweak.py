@@ -576,6 +576,13 @@ def check_drift(root, draft, upstream, scoped_measured=True, proof_measured=True
     python_touched = (changed_python_inputs(root, draft, upstream, scoped, python_moved)
                       if python_moved and draft.measured is None else set())
     actual_touched = {p for p in moved if measured_input_changed(root, draft, upstream, p)} if draft.measured is not None else set()
+    if draft.measured is not None and actual_touched - set(draft.measured["files"]):
+        # Directory reads saw the supplied sparse tree, not every file on main.
+        roots = {spec["file"] for spec in draft.checks.values() if spec.get("file", "").endswith(".py")}
+        mods = {draft.mod, "Utils", "rimflow"} | {name.split("::")[0] for name in draft.checks if "::" in name}
+        imported = python_code_closure(root, draft.candidate, upstream, roots, mods)
+        actual_touched = {p for p in actual_touched if p in draft.measured["files"] or p in imported
+                          or proof_inputs(draft, p) or bool(scoped and scoped_input(p, scoped))}
     for path in moved:
         if path.endswith("/test_table.json") and green_evidence_refresh(root, draft.base, upstream, path):
             continue
@@ -1126,9 +1133,16 @@ def proof_runs(root, draft):
     with input_checkout(root, draft.candidate, lambda p: p in imported or proof_inputs(draft, p)) as checkout:
         compiled = {name: spec for name, spec in draft.checks.items() if stock_patterns(spec)}
         rows = {name: run_one(checkout, name, spec) for name, spec in draft.checks.items() if name not in compiled}
+        opaque = {name: row["inputs"]["opaque"] for name, row in rows.items()
+                  if row.get("inputs", {}).get("opaque")}
+        if opaque:
+            print("NOTE conservative input relation: " + json.dumps(opaque), flush=True)
         if compiled:
             rows.update(compiled_rows(checkout, compiled))
         draft.measured = measured_inputs(rows.values())
+        if draft.measured is not None:
+            print(f"PASS measured proof inputs: {len(draft.measured['files'])} file probes, "
+                  f"{len(draft.measured['directories'])} directory enumerations", flush=True)
         return {name: rows[name] for name in draft.checks}
 
 

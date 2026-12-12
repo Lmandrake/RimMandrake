@@ -574,7 +574,7 @@ def t_completed_proof_uses_actual_file_reads():
     unused = 'src/RimMandrake/rimflow/read_idle.py'
     child = 'src/RimMandrake/rimflow/read_child.py'
     with fixture() as (root, _):
-        put(root, TEST, "import sys, subprocess\nsys.path[:0] = ['src/RimMandrake/Utils', 'src/RimMandrake/rimflow']\nimport read_helper, read_carrier\nread_helper.check()\nread_carrier.active()\nsubprocess.run(['/bin/cat', '" + child + "'], check=True, capture_output=True)\n")
+        put(root, TEST, "import sys, subprocess\nsys.path[:0] = ['src/RimMandrake/Utils', 'src/RimMandrake/rimflow']\nimport read_helper, read_carrier\nread_helper.check()\nread_carrier.active()\ntry:\n    import read_new\nexcept ImportError:\n    pass\nsubprocess.run(['/bin/cat', '" + child + "'], check=True, capture_output=True)\n")
         put(root, helper, 'def check():\n    return dispatch()\ndef dispatch():\n    return True\n')
         put(root, carrier, 'def active():\n    return True\ndef dispatch():\n    import read_idle, read_child\n    return read_idle.VALUE\n')
         put(root, unused, 'VALUE = 1\n')
@@ -598,6 +598,10 @@ def t_completed_proof_uses_actual_file_reads():
         put(root, DEF, original)
         put(root, unused, 'VALUE = 2\n')
         clean = commit(root, 'unread helper edit', DEF, unused)
+        T.check_drift(root, draft, clean)
+        unrelated = 'src/RimMandrake/Utils/read_unrelated_new.py'
+        put(root, unrelated, 'VALUE = 1\n')
+        clean = commit(root, 'new file outside the materialized closure', unrelated)
         T.check_drift(root, draft, clean)
         for path in (helper, child):
             git(root, 'checkout', '-q', '--detach', clean)
