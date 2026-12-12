@@ -4,7 +4,9 @@
 // analysisDurationHours*2500/ResearchSpeed ticks and calls OnAnalyzed; progress is kept by analysis id in Find.AnalysisManager; and
 // CompInteractable.CanInteract refuses while cooldownTicks > 0, but nothing on the analysis path starts that cooldown (only
 // Interact, which analysis never calls). So this comp starts the cooldown itself after each session that leaves the analysis
-// unfinished, which is what spaces the sessions out.
+// unfinished, which is what spaces the sessions out. The base cooldown counts down only in CompTick, and no machine of
+// this mod gets CompTick (a Wrecked def ticks Never, a Kludged one Rare): so the cooldown here is an end tick on the game
+// clock, read where it is asked (CanInteract), never a counter.
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -40,10 +42,38 @@ namespace RimMandrake.WreckedMachines
 
         public bool Wanted => studyOn && !Complete && LineOn;
 
+        /// <summary>The game tick at which the cooldown after a study session ends. A counter that CompTick lowers never fell
+        /// here: the study stood still after its first session (WreckedMachines range rehearsal 2026-12-12,
+        /// sc_study_opens_first_project: sessions 0, 0, 1, 1, 1 ... over 6 days).</summary>
+        public int cooldownUntil;
+
+        public bool Cooling => Find.TickManager.TicksGame < cooldownUntil;
+
+        protected override void StartCooldown()
+        {
+            cooldownTicks = 0;
+            cooldownUntil = Find.TickManager.TicksGame + Props.cooldownTicks;
+        }
+
+        public override AcceptanceReport CanInteract(Pawn activateBy = null, bool checkOptionalItems = true)
+        {
+            if (Cooling)
+                return "The last study session is still being worked through (" +
+                    "DurationLeft".Translate((cooldownUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod()) + ")";
+            return base.CanInteract(activateBy, checkOptionalItems);
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
             Scribe_Values.Look(ref studyOn, "rmStudyOn", false);
+            Scribe_Values.Look(ref cooldownUntil, "rmStudyCooldownUntil", 0);
+            // A save made before this held the base counter, which never falls on these machines: carry it to the clock.
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && cooldownTicks > 0)
+            {
+                cooldownUntil = Find.TickManager.TicksGame + cooldownTicks;
+                cooldownTicks = 0;
+            }
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -65,8 +95,8 @@ namespace RimMandrake.WreckedMachines
             }
             if (DebugSettings.ShowDevGizmos)
             {
-                if (OnCooldown)
-                    yield return new Command_Action { defaultLabel = "DEV: Reset cooldown", action = () => ResetCooldown() };
+                if (Cooling)
+                    yield return new Command_Action { defaultLabel = "DEV: Reset cooldown", action = () => cooldownUntil = 0 };
                 Pawn any = Find.CurrentMap?.mapPawns.FreeColonistsSpawned.FirstOrFallback();
                 if (any != null && !Complete)
                     yield return new Command_Action { defaultLabel = "DEV: Finish one study session", action = () => OnAnalyzed(any) };
@@ -85,6 +115,7 @@ namespace RimMandrake.WreckedMachines
             AnalysisDetails d = Details;
             if (d == null) return s;
             string line = "Study: " + d.timesDone + " of " + d.required + " sessions";
+            if (Cooling) line += " (next session in " + (cooldownUntil - Find.TickManager.TicksGame).ToStringTicksToPeriod() + ")";
             return s.NullOrEmpty() ? line : s + "\n" + line;
         }
     }

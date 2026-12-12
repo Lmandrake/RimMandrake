@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "mod": "WreckedMachines",
-  "fingerprint": "6edb4d8000837f64ecff12546d80b91236307ac85d5c56c6355f93415c7fe4c5",
+  "fingerprint": "f8f90a20ce3577bf89438a53843344202e66aea5efa071f1ffee1dd60fd617a4",
   "state": "INCOMPLETE",
-  "at": 1797054898.6232193,
-  "written": 1797056074.7370868,
+  "at": 1797081485.6374743,
+  "written": 1797086855.4775836,
   "game": "ArchSmall",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game ArchSmall --speed Ultrafast",
   "rehearsal_speed": "Ultrafast",
-  "why": "smelter_comes_home: missing readings []; unread ['inv_ancient_component']",
+  "why": "wrecks_in_the_world: missing readings []; unread ['inv_ancient_component_source', 'inv_mod_settings', 'last_repair_needs_component', 'wreck_is_found']",
   "loaded_mods": {
     "hash": "61c83e5bac66cd5570dbb216bc86a358032fda56e4b906f187fc5043c6450c82"
   },
   "saved": {
     "save": "RM_Range_WreckedMachines",
     "confirmed": true,
-    "sha256": "683f9dce86fed9cdf48991a0d82366dcba6451d04301caefa86c7109bafcf99f",
-    "defs": "08fa4d696b435056a8e9ec2ddbc61decdbc2a3c4543463d9b277ecce5353b82d",
+    "sha256": "6390586c2902b83693fb9557c097f91b20898855fbbc463cc3d18bff7021a37a",
+    "defs": "d21d8ec0c108eb1109fe6301ac9bde3c83af7dfce7aa1da43cbe6368b3c060fb",
     "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_WreckedMachines.rws"
   },
   "null": {
@@ -30,58 +30,90 @@
   },
   "scenes": {
     "smelter_comes_home": {
-      "wall_seconds": 1117.8715744239744,
+      "wall_seconds": 1250.6818385160295,
       "null_after_load": {
         "state": "PASS"
       },
       "readings": {
         "inv_ancient_component": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_component_gate': {'value': 'UNMEASURED', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_m"
+          "value": "PASS",
+          "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "inv_ancient_component_source": {
-          "value": "FAIL",
-          "evidence": "{'sc_no_handouts': {'value': 'FAIL', 'components': {'start_no_handouts': \"FAIL: ExpectationFailed: staging: RM_WM_AutomatedAlloyForge_Wrecked did not stand at (20,16) after build_batch: {'success': Tr"
+          "value": "PASS",
+          "evidence": "{'sc_no_handouts': {'value': 'PASS', 'components': {'start_no_handouts': 'PASS', 'generators_give_no_ancient_machine': 'PASS', 'no_recipe_makes_a_component': 'PASS', 'machines_taken_apart_leave_no_com"
         },
         "inv_emanator_line": {
-          "value": "FAIL",
-          "evidence": "{'sc_carry_wreck_home': {'value': 'FAIL', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'FAIL: ExpectationFailed: wreck RM_WM_AutomatedSmelter_Wrecked82317 was n"
+          "value": "PASS",
+          "evidence": "{'sc_carry_wreck_home': {'value': 'PASS', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'PASS', 'every_wreck_has_a_carried_form': 'PASS', 'control_wall_uninstall"
         },
         "inv_grade_changed_signal": {
-          "value": "FAIL",
-          "evidence": "{'sc_repair_on_machine': {'value': 'FAIL', 'components': {'start_repair_on_machine': 'PASS', 'order_given_on_the_machine': 'PASS', 'wreck_stands_while_repaired_and_after_reload': \"FAIL: ExpectationFai"
+          "value": "PASS",
+          "evidence": "{'sc_repair_on_machine': {'value': 'PASS', 'components': {'start_repair_on_machine': 'PASS', 'order_given_on_the_machine': 'PASS', 'wreck_stands_while_repaired_and_after_reload': 'PASS', 'kludged_face"
         },
         "inv_grade_ladder": {
-          "value": "FAIL",
-          "evidence": "{'sc_component_gate': {'value': 'UNMEASURED', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_m"
+          "value": "PASS",
+          "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "inv_power_cell_line": {
-          "value": "FAIL",
-          "evidence": "{'sc_carry_wreck_home': {'value': 'FAIL', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'FAIL: ExpectationFailed: wreck RM_WM_AutomatedSmelter_Wrecked82317 was n"
+          "value": "PASS",
+          "evidence": "{'sc_carry_wreck_home': {'value': 'PASS', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'PASS', 'every_wreck_has_a_carried_form': 'PASS', 'control_wall_uninstall"
         },
         "inv_study_the_wreck": {
           "value": "FAIL",
           "evidence": "{'sc_second_study': {'value': 'FAIL', 'components': {'start_second_study': 'FAIL: ExpectationFailed: start: want the first project finished by play and the second not (a starting save of play is owed;"
         },
         "last_repair_needs_component": {
-          "value": "FAIL",
-          "evidence": "{'sc_component_gate': {'value': 'UNMEASURED', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_m"
+          "value": "PASS",
+          "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "only_by_repair": {
-          "value": "FAIL",
-          "evidence": "{'sc_component_gate': {'value': 'UNMEASURED', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_m"
+          "value": "PASS",
+          "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "repair_on_the_machine": {
           "value": "FAIL",
-          "evidence": "{'sc_component_gate': {'value': 'UNMEASURED', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_m"
+          "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "study_opens_research": {
           "value": "FAIL",
           "evidence": "{'sc_second_study': {'value': 'FAIL', 'components': {'start_second_study': 'FAIL: ExpectationFailed: start: want the first project finished by play and the second not (a starting save of play is owed;"
         },
         "wreck_comes_home": {
+          "value": "PASS",
+          "evidence": "{'sc_carry_wreck_home': {'value': 'PASS', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'PASS', 'every_wreck_has_a_carried_form': 'PASS', 'control_wall_uninstall"
+        }
+      }
+    },
+    "wrecks_in_the_world": {
+      "wall_seconds": 4018.1878946819925,
+      "null_after_load": {
+        "state": "PASS"
+      },
+      "readings": {
+        "inv_ancient_component_source": {
+          "value": "UNMEASURED",
+          "evidence": "{'sc_rare_wreck_ordinary_map': {'value': 'PASS', 'components': {'start_rare_wreck_ordinary_map': 'PASS', 'one_wreck_now_and_then': 'PASS', 'control_ordinary_placement_off': 'PASS'}}, 'sc_ruin_holds_wr"
+        },
+        "inv_mod_settings": {
+          "value": "UNMEASURED",
+          "evidence": "{'sc_ruin_holds_wrecks': {'value': 'UNMEASURED', 'components': {'start_ruin_holds_wrecks': 'PASS', 'ruins_hold_wrecks_and_a_component': 'UNMEASURED: ExpectationFailed: UNMEASURED: no unused ruin tile "
+        },
+        "inv_wreck_found_in_world": {
           "value": "FAIL",
-          "evidence": "{'sc_carry_wreck_home': {'value': 'FAIL', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'FAIL: ExpectationFailed: wreck RM_WM_AutomatedSmelter_Wrecked82317 was n"
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: the caravan did not arrive home with the wreck"
+        },
+        "last_repair_needs_component": {
+          "value": "UNMEASURED",
+          "evidence": "{'sc_ruin_holds_wrecks': {'value': 'UNMEASURED', 'components': {'start_ruin_holds_wrecks': 'PASS', 'ruins_hold_wrecks_and_a_component': 'UNMEASURED: ExpectationFailed: UNMEASURED: no unused ruin tile "
+        },
+        "wreck_comes_home": {
+          "value": "FAIL",
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: the caravan did not arrive home with the wreck"
+        },
+        "wreck_is_found": {
+          "value": "UNMEASURED",
+          "evidence": "{'sc_rare_wreck_ordinary_map': {'value': 'PASS', 'components': {'start_rare_wreck_ordinary_map': 'PASS', 'one_wreck_now_and_then': 'PASS', 'control_ordinary_placement_off': 'PASS'}}, 'sc_ruin_holds_wr"
         }
       }
     }
