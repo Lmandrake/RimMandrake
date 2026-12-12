@@ -1,0 +1,1 @@
+Before a hand advance of a mod (maturation.py advance), run git fetch and read the mod's stage on origin/main and the time of the tick reading: ./pipe why prints the LAST tick's decision, which can be 10 minutes old, and the program may already have moved the mod (ExplosiveKnockback, 2026-12-11: a hand advance collided with the program's own advance of 3 minutes before).
