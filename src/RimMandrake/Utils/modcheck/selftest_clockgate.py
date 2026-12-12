@@ -756,11 +756,13 @@ class _WindowBridge(object):
         if r is None or r["state"] != "running":
             self.now += secs
             return
-        for _ in range(int(secs * 10)):
-            self.now += 0.1
+        until = self.now + secs
+        while self.now < until:
+            elapsed = min(0.1, until - self.now)
+            self.now += elapsed
             if self.stall_at is not None and r["executed"] >= self.stall_at:
                 continue
-            r["executed"] = min(r["requested"], r["executed"] + self.rate * 0.1)
+            r["executed"] = min(r["requested"], r["executed"] + self.rate * elapsed)
             if self.stop_at is not None and r["executed"] >= self.stop_at:
                 r["executed"], r["state"] = self.stop_at, "stopped"
                 r["stopBy"] = {"kind": "downed", "severity": "threat", "detail": "a wild boomrat downed"}
@@ -845,6 +847,52 @@ def test_safe_advance_outlives_the_bridge_window():
         cg._sleep, cg._monotonic = saved_sleep, saved_mono
 
 
+def test_resume_keeps_chunk_deadline():
+    class BenignThenSlow(_WindowBridge):
+        def call(self, tool, **p):
+            r = super().call(tool, **p)
+            if r.get("state") == "stopped":
+                self.stop_at = None
+            return r
+
+    b = BenignThenSlow(10.0, stop_at=400)
+    saved_sleep, saved_mono = cg._sleep, cg._monotonic
+    cg._sleep, cg._monotonic = b._step, lambda: b.now
+    try:
+        try:
+            cg.advance_chunk(b, 1500, timeout_ms=60000)
+            ok(False, "a resumed advance still running at the chunk deadline is cancelled")
+        except cg.GovernorStop as e:
+            starts = [p for tool, p in b.calls if tool == cg.SAFE_ADVANCE and "ticks" in p]
+            ok(e.result["state"] == "cancelled" and b.run["state"] == "cancelled"
+               and [p["ticks"] for p in starts] == [1500, 1100]
+               and starts[1]["timeoutMs"] <= 20000 and abs(b.now - 60) <= 0.5,
+               "a benign stop at 40 s leaves 20 s of the original deadline (cancelled at %.1f s)" % b.now)
+    finally:
+        cg._sleep, cg._monotonic = saved_sleep, saved_mono
+
+
+def test_poll_rejects_different_advance():
+    class ReplacedAdvance(_WindowBridge):
+        def call(self, tool, **p):
+            r = super().call(tool, **p)
+            if p.get("action") == "status":
+                r["advance"] = dict(r["advance"], state="done", tickFrom=self.tick0 + 1, executed=1)
+            return r
+
+    b = ReplacedAdvance(10.0)
+    saved_sleep, saved_mono = cg._sleep, cg._monotonic
+    cg._sleep, cg._monotonic = b._step, lambda: b.now
+    try:
+        try:
+            cg.advance_chunk(b, 1500)
+            ok(False, "a completed advance with a different tickFrom is rejected")
+        except cg.GovernorStop as e:
+            ok(e.result["state"] == "lost", "a completed advance with a different tickFrom is rejected")
+    finally:
+        cg._sleep, cg._monotonic = saved_sleep, saved_mono
+
+
 # The promises of design/specs/2026-12-11-clockgate-chunk-advance/boundary.md, each bound to the test that holds it.
 t_measured_ticks_charged = test_step_charges_measured_and_records_overshoot
 t_refuses_before_spending = test_refuses_before_spending
@@ -854,7 +902,8 @@ t_benign_stops_resume = test_safe_advance_chunks
 
 
 def main():
-    for t in (test_safe_advance_outlives_the_bridge_window, test_benign_stops_in_run_json, test_fixture_arrival_resumes, test_fixture_arrival_resumes_past_unasked_kinds, test_expected_disturbance, test_expected_disturbance_repair, test_between_call_ticks_charged,
+    for t in (test_resume_keeps_chunk_deadline, test_poll_rejects_different_advance,
+              test_safe_advance_outlives_the_bridge_window, test_benign_stops_in_run_json, test_fixture_arrival_resumes, test_fixture_arrival_resumes_past_unasked_kinds, test_expected_disturbance, test_expected_disturbance_repair, test_between_call_ticks_charged,
               test_step_charges_measured_and_records_overshoot,
               test_truncation_is_looped,
               test_negative_delta_new_epoch,

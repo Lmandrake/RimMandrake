@@ -370,20 +370,20 @@ def _rate_text(r):
     return "%s of %s tick(s) in %s s%s" % (ex, req, wall, rate)
 
 
-def _advance(session, ticks, stop_on, time_exception, want_ms):
+def _advance(session, ticks, stop_on, time_exception, deadline):
     """Start ONE safe_advance of `ticks` and return its end record. The start waits at most START_WAIT_MS (inside the
     SDK window); a run still going (state running, or a window-cut reply) is followed by action=status polls until it
-    ends or `want_ms` has passed since the start (then the record says running and the caller cancels). A record found
+    ends or the chunk deadline arrives (then the record says running and the caller cancels). A record found
     by polling has no triggers (status does not carry them): it is marked triggersUnread, so no stop is resumed on it."""
-    t0 = _monotonic()
+    wait_ms = max(0, int((deadline - _monotonic()) * 1000))
     r = _unwrap(session.call(SAFE_ADVANCE, ticks=ticks, stopOn=stop_on, timeException=bool(time_exception),
-                             timeoutMs=min(int(want_ms), START_WAIT_MS)))
+                             timeoutMs=min(wait_ms, START_WAIT_MS)))
     if r.get("state") != "running" and not window_cut(r):
         return r
     tick_from, last = r.get("tickFrom"), (r if r.get("state") == "running" else
                                          {"state": "running", "requested": ticks, "executed": None})
-    while _monotonic() - t0 < want_ms / 1000.0:
-        _sleep(POLL_S)
+    while (time_left := deadline - _monotonic()) > 0:
+        _sleep(min(POLL_S, time_left))
         s = _unwrap(session.call(SAFE_ADVANCE, action="status"))
         adv = s.get("advance") if isinstance(s, dict) else None
         if not isinstance(adv, dict) or (tick_from is not None and adv.get("tickFrom") != tick_from):
@@ -412,15 +412,18 @@ def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exce
             params["timeoutMs"] = timeout_ms
         session.call("rimworld/step_game_ticks", **params)
         return None
-    r = _advance(session, ticks, stop_on, time_exception, timeout_ms if timeout_ms is not None else max(60000, ticks * 100))
+    want_ms = timeout_ms if timeout_ms is not None else max(60000, ticks * 100)
+    deadline = _monotonic() + want_ms / 1000.0
+    r = _advance(session, ticks, stop_on, time_exception, deadline)
     done, resumes = 0, 0
     why, ev = (None, None) if r.get("triggersUnread") else _resume(session, r, stop_on)
-    while why and resumes < BENIGN_RESUME_MAX and ticks - done - int(r.get("executed") or 0) > 0:
+    while (why and resumes < BENIGN_RESUME_MAX and _monotonic() < deadline
+           and ticks - done - int(r.get("executed") or 0) > 0):
         resumes += 1
         done += int(r.get("executed") or 0)
         _note_resumed(r, done, why, ev)
         rest = ticks - done
-        r = _advance(session, rest, stop_on, time_exception, timeout_ms if timeout_ms is not None else max(60000, rest * 100))
+        r = _advance(session, rest, stop_on, time_exception, deadline)
         why, ev = (None, None) if r.get("triggersUnread") else _resume(session, r, stop_on)
     if why and ticks - done - int(r.get("executed") or 0) <= 0:
         # TESTENV_SWEPT_BRUISE_REPAIR_SLIPS_ITS_PASS (L1 2026-10-15): a resumable stop latched on the chunk's LAST tick
