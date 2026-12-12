@@ -84,7 +84,11 @@ using System.Numerics;
 var north = Draw.Streak(Vector3.Zero, new Vector3(0f, 0f, 2f));
 AssertNear(new Vector3(0f, 0f, 2f), north.Point(0.5f), "bright end at head");
 AssertNear(Vector3.Zero, north.Point(-0.5f), "dim end behind head");
+var diag = Draw.Streak(Vector3.Zero, new Vector3(1.5f, 0f, 2f));
+AssertNear(new Vector3(1.5f, 0f, 2f), diag.Point(0.5f), "diagonal bright end at head");
+AssertNear(Vector3.Zero, diag.Point(-0.5f), "diagonal dim end behind head");
 var launch = Draw.Streak(Vector3.Zero, Vector3.Zero);
+AssertNear(Vector3.Zero, launch.Point(0.5f), "head at launch");
 AssertNear(new Vector3(0f, 0f, -0.55f), launch.Point(-0.5f), "tail at launch");
 
 static void AssertNear(Vector3 expected, Vector3 actual, string reading)
@@ -144,7 +148,7 @@ static class Mathf
 def check_streak(mod):
     source = method(draw_source(mod), "private static void AddStreak(")
     probe = STREAK_PROBE.replace("ADD_STREAK", source.replace("Vector3", "V"))
-    check(run(probe), "streamer: launch length and northbound streak endpoints")
+    check(run(probe), "streamer: launch, northbound, and diagonal streak endpoints")
 
 
 def check_pictures(mod: str) -> None:
