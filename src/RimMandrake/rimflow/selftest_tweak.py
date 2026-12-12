@@ -614,6 +614,23 @@ def t_scoped_checker_imports_are_measured_inputs():
         T.check_names = original_names
 
 
+def t_imported_module_setup_calls_are_measured():
+    helper = 'src/RimMandrake/Utils/init_helper.py'
+    leaf = 'src/RimMandrake/Utils/init_leaf.py'
+    with fixture() as (root, _):
+        put(root, TEST, 'import init_helper\n')
+        put(root, helper, 'from init_leaf import configure\nconfigure()\n')
+        put(root, leaf, 'def configure():\n    return True\n')
+        base = commit(root, 'module initialization fixture', TEST, helper, leaf)
+        original = (root / DEF).read_text()
+        candidate = tune(root)
+        draft = T.plan(root, MOD, base, candidate)
+        put(root, DEF, original)
+        put(root, leaf, 'def configure():\n    return False\n')
+        moved = commit(root, 'changed setup function', DEF, leaf)
+        refuses(lambda: T.check_drift(root, draft, moved), 'changed')
+
+
 def t_unread_utility_data_does_not_change_tweak_inputs():
     from unittest.mock import patch
     unrelated = 'src/RimMandrake/Utils/boundary_pages.d/peer.boundary.md.json'
@@ -1202,6 +1219,7 @@ def main():
         t_unexecuted_import_is_not_a_measured_input,
         t_offline_numpy_stays_read_only,
         t_scoped_checker_imports_are_measured_inputs,
+        t_imported_module_setup_calls_are_measured,
         t_unread_utility_data_does_not_change_tweak_inputs,
         t_unread_walk_notes_do_not_change_tweak_inputs,
         t_green_evidence_refresh_keeps_measured_inputs,
