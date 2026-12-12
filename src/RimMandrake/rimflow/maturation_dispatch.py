@@ -3687,8 +3687,8 @@ def drop_stranded_stamp(clone, mod, runner, kw):
     """In mod's certificate-rerun pool clone, drop the local commits and edits that ./sync refused when they touch only
     the derived rerun files (the clone has one owner; the next run writes them again). -> a line saying what was
     dropped, or None when anything else is touched (it is kept: the refusal stands)."""
-    log = runner(["git", "log", "--format=", "--name-only", "refs/remotes/origin/main..HEAD"], cwd=clone, timeout=120,
-                 **kw)  # budget: class=call
+    ahead = ["git", "log", "--format=", "--name-only", "refs/remotes/origin/main..HEAD"]
+    log = runner(ahead, cwd=clone, timeout=120, **kw)  # budget: class=call
     st = runner(["git", "status", "--porcelain", "--untracked-files=no"], cwd=clone, timeout=120, **kw)  # budget: class=call
     if log.returncode or st.returncode:
         return None
