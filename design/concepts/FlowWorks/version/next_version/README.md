@@ -641,6 +641,11 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   "deep"; what a natural deep body gives while still natural water is not yet a filled pit
   (`RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PITS_NOT_FLAT_PONDS`); what the intake does when the level falls below it.
 - **Check:** a pool, an intake, a pipe and a tank: the tank fills and the pool's level falls by the same volume.
+- **He said again (2026-12-12, about 12:40 AM PST, at his walk of 0.2.0, station 91, marked by him "[Next version]"):**
+  *"We need a building that will officially allow a pump or pipe network to "drink" from a pit or natural water source.
+  Right now it just... happens. But that makes little sense."* So in 0.2.0 a pipe or pump at a pit still draws with no
+  intake building. The next version builds the intake, and a network with no intake draws nothing from a pit or a
+  natural body.
 
 ## A chemfuel or tar spill from a hose or an outlet on dry ground can be lit (FlowWorks 0.2.0, recommended with the fountain)
 
