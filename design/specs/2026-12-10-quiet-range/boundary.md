@@ -28,7 +28,7 @@ protocol, never an observation of RimWorld.
 - **test_failed_null_never_runs_scene**: a dirty null interval prevents scene acts
   and prevents a successful range record. Every load gets a new null interval.
 - **test_gate_requires_current_saved_rehearsals**: the saved-range gate for a
-  production visit or accepted live row opens only when every scenario has a complete
+  production visit or PASS live row opens only when every scenario has a complete
   rehearsal on the current saved range. UNRUN names its exact command and never
   satisfies that gate. Unreadable records never satisfy it. Game authorization is
   separate and precedes rehearsal, as specified below.
@@ -325,8 +325,9 @@ authorizes rehearsal after the mod reads BUILT, the Offline build and Blind chal
 cards are complete, and the dense live plan is landed. A rehearsal cannot precede that
 permission. A production visit additionally needs `range_live.read_gate` to read the
 current COMPLETE saved range, including every planned scene/bar. The same saved-range
-requirement applies when `maturation.py live-row` accepts an early acceptance row;
-rehearsal readings remain instrument evidence and create no acceptance row.
+requirement applies when `maturation.py live-row` records an early PASS row.
+Authorized non-pass runs remain recordable when their rehearsal leaves the range
+incomplete. A failed rehearsal records its failure without creating acceptance evidence.
 
 Code: `report_cards.py` (`live_gate`, `acceptance_gate`), `range_live.py` and
 `maturation.py` (`live-row`). Tests: `src/RimMandrake/Utils/selftest_live_range_order.py`.
@@ -345,8 +346,18 @@ a bridge or a game. The planted records do not certify a saved RimWorld scene.
   when local reuse keys would appear current. UNRUN, incomplete, stale, mismatched
   scene/bar and unread records refuse with their repair path. Danger: replaying an
   incomplete or wrong saved scene gives an acceptance result for untested inputs.
-- **test_early_rows_wait_for_complete_saved_range**: the default `live-row` gate
+- **test_early_rows_wait_for_complete_saved_range**: the default PASS `live-row` gate
   requires authorization and the current COMPLETE saved range. A refused saved range
   writes no early acceptance row. Danger: rehearsal permission could otherwise be
   mistaken for acceptance evidence. Existing Stage 6 row identity and outcome checks
   and the opened-visit rule are unchanged.
+- **test_authorized_nonpass_rows_record_with_incomplete_range**: authorized FAIL
+  and UNMEASURED rows append their actual outcome and build identity without reading
+  saved-range acceptance. Danger: requiring a complete range would erase evidence of
+  apparatus failures that prevent rehearsal completion.
+- **test_every_row_verdict_requires_readable_game_authorization**: closed or unread
+  authorization refuses every verdict before saved-range acceptance or row writing.
+  Danger: allowing failure records must not authorize premature game use.
+- **test_mixed_case_pass_still_requires_complete_saved_range**: case-insensitive
+  PASS keeps the complete-range requirement. Danger: lowercase text could otherwise
+  bypass an acceptance guard while the row validator still recognizes PASS.

@@ -90,6 +90,49 @@ class OrderedRangeTests(unittest.TestCase):
              patch.object(RC,'rehearsal_read',return_value=dict(state='OK',why=[])):
             self.assertEqual(RC.acceptance_gate('.', 'Example')['state'],RC.GATE_OPEN)
 
+    def test_authorized_nonpass_rows_record_with_incomplete_range(self):
+        # Exercise the real append path, with actual apparatus/mod evidence.
+        for verdict,outcome in [('UNMEASURED','APPARATUS FAULT'),('uNmEaSuReD','ENVIRONMENT FAULT'),('fail','MOD FAILURE')]:
+            with self.subTest(verdict=verdict),tempfile.TemporaryDirectory() as tmp, \
+                 patch.object(M,'LIVE_GATE',None), \
+                 patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])) as permission, \
+                 patch.object(RC,'rehearsal_read',return_value=dict(state='REFUSED',why=['INCOMPLETE quiet'],path='rehearse Example')) as saved, \
+                 contextlib.redirect_stdout(io.StringIO()):
+                base=Path(M.mod_dir(tmp,'Example'));(base/'version').mkdir(parents=True)
+                (base/M.RECORD).write_text(json.dumps(dict(stage='offline_build',moves=[])))
+                (base/'version/test_table.json').write_text(json.dumps(dict(tests=dict(check=dict(id='check',kind='live_minimal',stage='6')))))
+                row=dict(test='check',verdict=verdict,outcome=outcome,game='ArchBig',mod_sha='build',
+                    command='range read quiet',evidence='original-run.json',site_checked=False,held=[],
+                    mod_hash='hash',game_build='1.7',active_mods=['ludeon.rimworld'],tier='small')
+                self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)]),0)
+                permission.assert_called_once();saved.assert_not_called()
+                written=[json.loads(line) for line in (base/M.EARLY_FILE).read_text().splitlines()]
+                self.assertEqual(len(written),1)
+                self.assertEqual(written[0]['verdict'].upper(),verdict.upper())
+                self.assertEqual(written[0]['outcome'],outcome)
+
+    def test_every_row_verdict_requires_readable_game_authorization(self):
+        for verdict in ('PASS','pAsS','FAIL','UNMEASURED'):
+            for state in (RC.GATE_REFUSED,RC.CNL):
+                with self.subTest(verdict=verdict,state=state),tempfile.TemporaryDirectory() as tmp, \
+                     patch.object(M,'LIVE_GATE',None), \
+                     patch.object(RC,'live_gate',return_value=dict(state=state,why=['authorization closed'],path='finish cards')) as permission, \
+                     patch.object(RC,'acceptance_gate',return_value=dict(state=RC.GATE_OPEN,why=[])) as acceptance, \
+                     patch.object(M,'record_early_row') as record,contextlib.redirect_stdout(io.StringIO()):
+                    row=dict(test='check',verdict=verdict)
+                    self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)]),2)
+                    permission.assert_called_once();acceptance.assert_not_called();record.assert_not_called()
+
+    def test_mixed_case_pass_still_requires_complete_saved_range(self):
+        for state in ('REFUSED','COULD NOT LOOK'):
+            with self.subTest(state=state),tempfile.TemporaryDirectory() as tmp, \
+                 patch.object(M,'LIVE_GATE',None), \
+                 patch.object(RC,'live_gate',return_value=dict(state=RC.GATE_OPEN,why=[])), \
+                 patch.object(RC,'rehearsal_read',return_value=dict(state=state,why=['INCOMPLETE quiet'],path='rehearse Example')) as saved, \
+                 patch.object(M,'record_early_row') as record,contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(dict(test='check',verdict='pAsS'))]),2)
+                saved.assert_called_once();record.assert_not_called()
+
 
 if __name__=='__main__':
     result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(OrderedRangeTests))

@@ -405,7 +405,8 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
 
 If rehearsal cannot run, record the reason and rerun command with
 `python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
-UNRUN never satisfies the saved-range requirement for a visit or accepted live row.
+UNRUN never satisfies the saved-range requirement for a visit or PASS live row.
+Record authorized non-pass live rows even when their rehearsal leaves the range incomplete.
 
 ## 8. After the load: harvest the WHOLE log
 

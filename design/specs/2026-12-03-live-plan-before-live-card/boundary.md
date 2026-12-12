@@ -54,8 +54,9 @@ Prose anywhere else on the page is for people; the program does not read it.
   clone after the last fetch reads not landed until this clone fetches (`./publish` and `./sync` fetch).
 - **a-plan-that-lies.** The program cannot see that a scenario really stages what its row says. The program reads the matrix,
   the names and the readings as written. The fresh judges and his walk read the play.
-- **a-scene-run-by-hand.** A scene script run straight from a shell does not ask the gate. Its row is refused by
-  `live-row` unless its acceptance gate also confirms the current COMPLETE saved range.
+- **a-scene-run-by-hand.** A scene script run straight from a shell does not ask the gate. Its PASS row is refused by
+  `live-row` unless game authorization and the current COMPLETE saved range are confirmed.
+  Authorized non-pass rows remain recordable with an incomplete range.
   Game permission alone never counts a rehearsal as an acceptance run.
 
 ## UNCHANGED
@@ -86,10 +87,9 @@ Prose anywhere else on the page is for people; the program does not read it.
   landed, and its path to pass names the page, `live_plan.py draft` and `live_plan.py check`.
 - **a-fast-add-row-waits-only-for-the-plan.** For a check whose test-table row has `fast_add`, the gate does not read
   the cards; it still needs the landed plan that runs that check.
-- **live-row-refuses-a-run-the-gate-refuses.** `maturation.py live-row` exits 2 and writes nothing when game
-  authorization is not OPEN, the row's check is in no scenario of the plan, or the current COMPLETE saved range
-  cannot be read. `report_cards.acceptance_gate` preserves that saved-range requirement separately from game
-  authorization and prints its path to pass.
+- **live-row-refuses-a-run-the-gate-refuses.** `maturation.py live-row` requires OPEN game authorization and a check in the landed plan for every verdict.
+  A PASS row additionally requires `report_cards.acceptance_gate` to confirm the current COMPLETE saved range.
+  Refusal exits 2, writes nothing and prints the path to pass. Authorized non-pass rows remain recordable with an incomplete range.
 - **the-move-into-in-game-waits-for-the-plan.** A met Blind challenge exit does not move the record into in-game
   acceptance while the plan is unlanded. The row names the path to pass
   (`live_plan_owed`, or the steward run below). With a landed plan, the move goes on as before.

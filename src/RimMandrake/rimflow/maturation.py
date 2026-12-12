@@ -7904,7 +7904,7 @@ def early_visit(root, mod):
     return n + 1
 
 
-LIVE_GATE = None     # a test's planted gate for live-row; None: report_cards.acceptance_gate
+LIVE_GATE = None     # a test's planted complete gate; default: authorization for all rows, saved range for PASS
 
 
 def record_early_row(root, mod, item, row, by="BENCH", tt=None):
@@ -9176,9 +9176,12 @@ def main(argv=None):
                 r = record_visit_row(root, o.mod, o.visit, row, by=o.by)
             else:
                 # the live card waits for the build, the offline cards and a landed live plan (owner, 2026-12-03;
-                # design/specs/2026-12-03-live-plan-before-live-card/boundary.md): a run the gate refuses counts for nothing
+                # design/specs/2026-12-03-live-plan-before-live-card/boundary.md). Authorized failed rehearsals
+                # must remain recordable while their range is incomplete; only PASS claims saved-range acceptance.
                 import report_cards as RCG
-                g = (LIVE_GATE or RCG.acceptance_gate)(root, o.mod, check=row.get("test"))
+                g = (LIVE_GATE or RCG.live_gate)(root, o.mod, check=row.get("test"))
+                if g["state"] == RCG.GATE_OPEN and str(row.get("verdict") or "").upper() == "PASS" and LIVE_GATE is None:
+                    g = RCG.acceptance_gate(root, o.mod, check=row.get("test"))
                 if g["state"] != RCG.GATE_OPEN:
                     print("REFUSED: the live card of %s is %s: %s\npath to pass: %s" % (
                         o.mod, "not open" if g["state"] == RCG.GATE_REFUSED else "unreadable (COULD NOT LOOK)",

@@ -110,9 +110,10 @@ A failed null run stops rehearsal with a SITE fault. The census checks for
 fire, hostiles, downed pawns, new things, errors and weather changes.
 Let the census see those conditions before any clearing.
 `report_cards.py live-gate <Mod>` authorizes rehearsal after the build, offline
-cards and landed plan. A production visit and an accepted `maturation.py live-row`
+cards and landed plan. A production visit and a PASS `maturation.py live-row`
 additionally require complete rehearsals for all planned scenes on the current
-saved range. UNRUN never satisfies that saved-range requirement.
+saved range. UNRUN never satisfies that saved-range requirement. Record authorized
+non-pass runs even when their rehearsal leaves the range incomplete.
 
 Run pipeline visits with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.

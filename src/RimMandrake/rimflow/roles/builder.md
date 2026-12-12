@@ -128,7 +128,7 @@ Most project skills are not registered, so none loads by itself. For other kinds
   - When no game can take the rehearsal, record it UNRUN with `range_live.py unrun <Mod> --why "<each game's holder>"`. UNRUN does not satisfy saved-range acceptance.
 - Start no rehearsal or live test until `python3 src/RimMandrake/rimflow/report_cards.py live-gate <Mod>` reads OPEN. The live gate authorizes game work after BUILT, completed Offline build and Blind challenge cards, and a landed plan. Game authorization requires no prior rehearsal. `report_cards.py show <Mod>` lists the cards.
 - A live pass reads the rehearsed bays with `python3 src/RimMandrake/Utils/range_live.py visit <Mod> --game <game> [--scene <scenario>]`. A visit additionally requires complete rehearsals for every planned scenario on the current saved range. The visit stages nothing.
-- `maturation.py live-row` requires game authorization and complete current saved-range proof. The command also refuses a row whose check is in no scenario of the plan.
+- `maturation.py live-row` requires game authorization for every verdict. PASS additionally requires complete current saved-range proof. Record authorized non-pass runs even when their rehearsal leaves the range incomplete. The command also refuses a row whose check is in no scenario of the plan.
 
 ## The live pass
 
