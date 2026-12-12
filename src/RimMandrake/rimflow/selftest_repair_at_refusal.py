@@ -1016,6 +1016,84 @@ def t_cert_refusal_waits_for_repair_landing():
         shutil.rmtree(d, ignore_errors=True)
 
 
+DS_REFUSED = ("filed RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_ACCEPTANCE_VISIT_TWO; publish: pushed; REFUSED: live account steven "
+              "is not the picked account system | whole output (2 lines): /mnt/d/ClaudeWork/rimmandrake/fulltext/a1.txt")
+EK_REFUSED = ("filed RIMMANDRAKE_DRIVE_EXPLOSIVEKNOCKBACK_IN_GAME_VISIT_TWO_RUN_THREE; publish: pushed; REFUSED: live account "
+              "steven is not the picked account system | whole output (2 lines): /mnt/d/ClaudeWork/rimmandrake/fulltext/b2.txt")
+
+
+def t_another_mods_repair_of_the_same_refusal_is_shared():
+    """RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FORM_REFUSAL_AT_RUN_THREE (2026-12-12 4:07 AM PST): DirectSun's repair run
+    of "live account steven is not the picked account system" had ended and its fix (cab58ca07b) waited for the verified
+    pointer; ExplosiveKnockback's in-game launch met the same refusal 18 minutes later on the same old code, and the tick
+    started a second Opus repair run for a fault already fixed. Promise: a new refusal whose text from REFUSED on is the
+    same as another mod's repair that is running, or ended and not yet in the code the tick runs, follows that repair
+    (no new repair run; the mod waits on its landing). A repair already in the running code, or another refusal, owes
+    the mod its own repair."""
+    def state(ds_rec):
+        return {"mods": {"DirectSun": {"form_repairs": [ds_rec]}, "ExplosiveKnockback": {}}}
+
+    def ds(**kw):
+        return dict({"fp": FF.fingerprint(DS_REFUSED), "what": FF.what_of(DS_REFUSED), "text": DS_REFUSED,
+                     "unit": "rm-detached-repair-ds", "at": NOW - 1200, "seen": 1}, **kw)
+
+    def refuse(st, text=EK_REFUSED):
+        rows = [{"mod": "ExplosiveKnockback", "stage": "in_game", "decision": "launch_failed", "why": text}]
+        MD.form_repair_rows(st, rows, NOW)
+        return rows[0], st["mods"]["ExplosiveKnockback"]["form_repairs"][-1]
+
+    def tick(st, landed):
+        calls = []
+        fx = {"repair_launch": lambda *a, **k: calls.append(a) or (True, "DETACHED rm-x", "rm-x"),
+              "record": lambda u: {"status": "running"}, "live": lambda rec: "running"}
+        rows = [{"mod": "ExplosiveKnockback", "decision": "launch", "why": "visit owed"}]
+        try:
+            la = MD.form_repair_step("/nonexistent", {}, st, rows, ["ExplosiveKnockback"], NOW + 60, True, fx,
+                                     landing=lambda rec: landed)
+        except TypeError:
+            la = MD.form_repair_step("/nonexistent", {}, st, rows, ["ExplosiveKnockback"], NOW + 60, True, fx)
+        return la, rows[0], calls
+
+    # DirectSun's repair ended, its fix not yet in the code the tick runs
+    st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b"))
+    row, rec = refuse(st)
+    la, r2, calls = tick(st, (False, "the code this tick runs (42d96837c0) does not hold cab58ca07b"))
+    check(rec.get("state") == "done" and rec.get("landing") and rec.get("unit") == "rm-detached-repair-ds"
+          and rec.get("tip") == "cab58ca07b" and rec.get("shared_from") == "DirectSun" and "DirectSun" in str(row.get("why"))
+          and la == [] and r2.get("decision") == "repairing" and not calls,
+          "another-mods-repair-of-the-same-refusal-is-shared: an ended repair waiting to land is followed, no repair run "
+          "(record %s, row %s, next tick %s %s, repair runs %d)" % (
+              {k: rec.get(k) for k in ("state", "unit", "tip", "shared_from")}, str(row.get("why"))[:90], la,
+              r2.get("decision"), len(calls)))
+    la, r3, calls = tick(st, (True, "the code holds it"))
+    check(la == ["ExplosiveKnockback"] and not calls,
+          "another-mods-repair-of-the-same-refusal-is-shared: once the code holds the shared fix the mod acts (%s, %d)" % (
+              la, len(calls)))
+
+    # DirectSun's repair run still live: ExplosiveKnockback's record follows the same unit
+    st = state(ds(state="running"))
+    row, rec = refuse(st)
+    la, r2, calls = tick(st, (False, "x"))
+    check(rec.get("state") == "running" and rec.get("unit") == "rm-detached-repair-ds" and la == [] and not calls
+          and "rm-detached-repair-ds" in str(r2.get("why")),
+          "another-mods-repair-of-the-same-refusal-is-shared: a live repair run of the same refusal is followed "
+          "(record %s, next tick %s, repair runs %d)" % ({k: rec.get(k) for k in ("state", "unit")}, la, len(calls)))
+
+    # already in the running code: the fix did not cover this mod, it owes its own repair
+    st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b", landed_at=NOW - 300))
+    row, rec = refuse(st)
+    check(rec.get("state") == "owed" and not rec.get("shared_from"),
+          "another-mods-repair-of-the-same-refusal-is-shared: a repair already in the running code is not followed (%s)"
+          % rec.get("state"))
+
+    # another refusal owes its own repair
+    st = state(ds(state="done", ended_at=NOW - 600, landing=True, tip="cab58ca07b"))
+    row, rec = refuse(st, EK_REFUSED.replace("live account steven is not the picked account system",
+                                             "pinned game ArchBig runs on Archmagi, not pinned machine SteveDesktop"))
+    check(rec.get("state") == "owed" and not rec.get("shared_from"),
+          "another-mods-repair-of-the-same-refusal-is-shared: another refusal owes its own repair (%s)" % rec.get("state"))
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
@@ -1029,7 +1107,7 @@ def main():
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
               t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks,
               t_a_router_wait_on_the_card_look_is_a_wait, t_a_card_look_waits_for_the_push_of_its_commit,
-              t_cert_refusal_waits_for_repair_landing):
+              t_cert_refusal_waits_for_repair_landing, t_another_mods_repair_of_the_same_refusal_is_shared):
         try:
             t()
         except Exception as e:      # noqa: BLE001  one test's crash is that test's FAIL

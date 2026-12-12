@@ -125,6 +125,43 @@ def owe_repair(s, text, where, now, book=None, key=None):
     return None
 
 
+
+def core(text):
+    """-> the fingerprint of the refusal itself: the text from its last "REFUSED" up to " | whole output" (the filed
+    item, the run and the full-text path before and after it differ between mods). None when the text has no REFUSED:
+    a free text is never matched across mods."""
+    t = str(text or "")
+    i = t.rfind("REFUSED")
+    if i < 0:
+        return None
+    return fingerprint(t[i:].split(" | whole output", 1)[0].strip())
+
+
+def share_repair(st, mod, rec):
+    """A new owed record `rec` of `mod` whose refusal (core) another mod's repair already answers follows that repair:
+    a running repair's unit (sync_repairs ends both records together), or an ended repair whose fix the code the tick
+    runs does not hold yet (landing, with its tip). Without this the second mod starts a repair run for a fault already
+    fixed (RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FORM_REFUSAL_AT_RUN_THREE, 2026-12-12 4:07 AM PST: the same refusal as
+    DirectSun's repair, whose fix cab58ca07b waited for the verified pointer). A repair already in the running code
+    (landed_at) did not cover this mod: nothing is shared. -> the other mod's name, or None."""
+    c = core(rec.get("text"))
+    if not c:
+        return None
+    for other, s in ((st or {}).get("mods") or {}).items():
+        if other == mod or not isinstance(s, dict):
+            continue
+        for r in reversed(s.get("form_repairs") or []):
+            if not (isinstance(r, dict) and r.get("unit") and not r.get("shared_from") and core(r.get("text")) == c):
+                continue
+            keep = {k: r[k] for k in ("whole_job", "provider", "tip", "started_at", "ended_at") if r.get(k)}
+            if r.get("state") == "running":
+                rec.update(keep, state="running", unit=r["unit"], shared_from=other)
+                return other
+            if r.get("state") == "done" and r.get("landing") and not r.get("landed_at"):
+                rec.update(keep, state="done", unit=r["unit"], landing=True, shared_from=other)
+                return other
+    return None
+
 def _ended(rec, live=None):
     if not isinstance(rec, dict):
         return None          # could not look: the repair stays as it is

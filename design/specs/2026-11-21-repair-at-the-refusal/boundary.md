@@ -134,6 +134,17 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   same tick `repair_sync` marked each done, `cert_rerun_decide` ran before `landing_wait`, booked a false `"did not
   hold"` fault, and immediately owed and launched the next repair run.
 
+- **another-mods-repair-of-the-same-refusal-is-shared.** A new form refusal whose text from its last `REFUSED` up to
+  ` | whole output` (`form_fault.core`) is the same as another mod's repair follows that repair
+  (`form_fault.share_repair`, marked `shared_from`): a running repair's unit (both records end together), or an ended
+  repair whose fix the code the tick runs does not hold yet (`landing`, with its tip). No repair run of its own starts;
+  the mod waits on the landing as `a-repair-acts-again-on-its-fixed-code` says. A repair already in the running code
+  (`landed_at`), or another refusal, owes the mod its own repair. A text with no `REFUSED` is never matched across mods.
+  Evidence: `RIMMANDRAKE_REPAIR_EXPLOSIVEKNOCKBACK_FORM_REFUSAL_AT_RUN_THREE` (2026-12-12 4:07 AM PST): the refusal
+  "live account steven is not the picked account system" came back on ExplosiveKnockback's in-game launch 18 minutes
+  after DirectSun's repair of it ended, its fix (cab58ca07b) not yet under the verified pointer (42d96837c0), and the
+  tick started a second Opus repair run for a fault already fixed. Red on the parent.
+
 ## LIMITS
 
 - **One open repair per mod.** Danger: two repair runs editing the same pipeline path at once. Evidence: tonight's

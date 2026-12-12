@@ -8418,6 +8418,8 @@ def form_repair_step(root, cfg, st, rows, launches, now, apply, fx=None, landing
         if rep.get("unit"):
             how = ("%s whole-job repair %s" % (rep.get("provider") or sprov, rep["unit"])
                    if FF.is_whole_repair(rep) else "repair run %s" % rep["unit"])
+            if rep.get("shared_from"):
+                how = "%s's %s of the same refusal" % (rep["shared_from"], how)
         elif rep.get("launch_failed"):
             how = "the repair launch was refused: %s" % FF.what_of(rep.get("launch_failed"))
         elif sprov != DEFAULT_BUILD_PROVIDER:
@@ -8552,8 +8554,8 @@ def landing_wait(row, s, launches, landing, now):
     if got is True:
         w["landed_at"] = now
         return launches
-    line = "repairing: %s (repair run %s ended; its fix acts once the code this tick runs holds it: %s)" % (
-        w.get("what"), w.get("unit") or "?", why)
+    line = "repairing: %s (%srepair run %s ended; its fix acts once the code this tick runs holds it: %s)" % (
+        w.get("what"), "%s's " % w["shared_from"] if w.get("shared_from") else "", w.get("unit") or "?", why)
     row["repairing"] = line
     # the wait as data for the reading (ops_watch.ingame_visit_owed): held False is a wait the verified pointer ends
     row["landing"] = {"held": got, "unit": w.get("unit"), "tip": w.get("tip")}
@@ -8583,8 +8585,13 @@ def form_repair_rows(st, rows, now):
         if held:
             s.setdefault("system_faults", []).append({"at": now, "book": "launch", "key": r.get("item"), "unit": None,
                                                       "cause": held, "n": 1})
-        r.update(decision="repairing", why="repairing: %s (refused for a fault of form; the next tick starts a repair "
-                 "run)" % FF.what_of(text), need=None)
+        new = s["form_repairs"][-1]
+        other = (FF.share_repair(st, r["mod"], new) if new.get("state") == "owed" and new.get("at") == now
+                 and new.get("seen") == 1 else None)
+        how = ("%s's repair %s of the same refusal answers it; no repair run of its own" % (other, new.get("unit"))
+               if other else "the next tick starts a repair run")
+        r.update(decision="repairing", why="repairing: %s (refused for a fault of form; %s)" % (FF.what_of(text), how),
+                 need=None)
 
 
 def drain_gate(rows, launches, drain):
