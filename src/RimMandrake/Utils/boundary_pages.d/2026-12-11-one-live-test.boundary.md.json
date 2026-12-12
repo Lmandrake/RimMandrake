@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-11-one-live-test/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_is_live.py"
+}

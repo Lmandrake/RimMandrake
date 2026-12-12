@@ -304,19 +304,17 @@ def t_every_named_reaper_reads_one_live_test():
                                 "(%r)" % (got,))
 
 
-CASES = {
-    "a-done-items-note-keeps-no-clone": t_a_done_items_note_keeps_no_clone,
-    "a-dead-tests-marked-dir-is-a-fixture": t_a_dead_tests_marked_dir_is_a_fixture,
-    "the-three-signals-read-three-answers": t_the_three_signals_read_three_answers,
-    "every-named-reaper-reads-one-live-test": t_every_named_reaper_reads_one_live_test,
-}
-
-
 def main(argv=None) -> int:
+    cases = {
+        "a-done-items-note-keeps-no-clone": t_a_done_items_note_keeps_no_clone,
+        "a-dead-tests-marked-dir-is-a-fixture": t_a_dead_tests_marked_dir_is_a_fixture,
+        "the-three-signals-read-three-answers": t_the_three_signals_read_three_answers,
+        "every-named-reaper-reads-one-live-test": t_every_named_reaper_reads_one_live_test,
+    }
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--case", choices=sorted(CASES), help="run one case")
+    ap.add_argument("--case", choices=sorted(cases), help="run one case")
     a = ap.parse_args(argv)
-    for name, fn in CASES.items():
+    for name, fn in cases.items():
         if a.case in (None, name):
             try:
                 fn()
