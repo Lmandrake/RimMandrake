@@ -80,6 +80,37 @@ def tune(root):
     return commit(root, "tune", DEF)
 
 
+def t_directional_art_keeps_existing_building():
+    """A selected four-view replacement can turn a footprint, but cannot change mechanics."""
+    with fixture() as (root, _):
+        old = '<Defs><ThingDef><defName>Example</defName><size>(2,4)</size><graphicData><texPath>Things/Example</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData><rate>2</rate></ThingDef></Defs>'
+        put(root, DEF, old)
+        base = commit(root, "existing building", DEF)
+        new = old.replace('(2,4)', '(4,2)').replace('Graphic_Single', 'Graphic_Multi').replace('(3,3)', '(5.3,5.3)').replace('</graphicData>', '<drawOffsetSouth>(0,0,1)</drawOffsetSouth></graphicData>')
+        put(root, DEF, new)
+        paths = []
+        # A real PNG header, the same fixture that path_kind's existing art check reads.
+        png = b'\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR' + (768).to_bytes(4, 'big') * 2 + bytes(9)
+        for side in ('north', 'east', 'south', 'west'):
+            path = SOURCE + '/Textures/Things/Example_' + side + '.png'
+            (root / path).parent.mkdir(parents=True, exist_ok=True)
+            (root / path).write_bytes(png)
+            paths.append(path)
+        candidate = commit(root, "selected facings", DEF, *paths)
+        assert T.path_kind(root, MOD, base, candidate, DEF) == 'art'
+        for path in paths:
+            assert T.path_kind(root, MOD, base, candidate, path) == 'art'
+        for fault in (new.replace('<rate>2', '<rate>3'), new.replace('(4,2)', '(5,2)'), new.replace('Things/Example', 'Things/Other')):
+            put(root, DEF, fault)
+            bad = commit(root, "mechanical change", DEF)
+            refuses(lambda: T.path_kind(root, MOD, base, bad, DEF), 'file shape')
+        put(root, DEF, new)
+        incomplete = paths[:-1]
+        git(root, 'rm', '--', paths[-1])
+        bad = commit(root, 'missing west', DEF)
+        refuses(lambda: T.path_kind(root, MOD, base, bad, incomplete[0]), 'outside this mod')
+
+
 def t_live_delta_does_not_reopen_walk():
     with fixture(live_paths=[DEF]) as (root, base):
         new = tune(root)
@@ -740,6 +771,7 @@ def mutants():
 
 def main():
     tests = (
+        t_directional_art_keeps_existing_building,
         t_live_delta_does_not_reopen_walk,
         t_owner_walk_look_does_not_refuse_a_tweak,
         t_offline_delta_keeps_certificate,

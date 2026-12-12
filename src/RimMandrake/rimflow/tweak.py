@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
 from hashlib import sha256
+from functools import cache
 import json
 import os
 from pathlib import Path
@@ -130,6 +131,74 @@ def scalar_shape(data):
     return node(ET.fromstring(data))
 
 
+def directional_art_shape(before, after):
+    """Ignore only the visual conversion and a quarter-turn of the same footprint."""
+    old, new = (ET.fromstring(data) for data in (before, after))
+    if len(old) != len(new):
+        return False
+    converted = False
+    allowed = {"texPath", "graphicClass", "drawSize", "drawOffset", "drawOffsetNorth", "drawOffsetEast",
+               "drawOffsetSouth", "drawOffsetWest", "shaderType"}
+    for a, b in zip(old, new):
+        ga, gb = a.find("graphicData"), b.find("graphicData")
+        if ga is None or gb is None or ET.tostring(ga) == ET.tostring(gb):
+            continue
+        if a.tag != "ThingDef" or ga.findtext("graphicClass") != "Graphic_Single" or gb.findtext("graphicClass") != "Graphic_Multi":
+            return False
+        if ga.attrib != gb.attrib or any(e.tag not in allowed for e in [*ga, *gb]):
+            return False
+        if ga.findtext("texPath") != gb.findtext("texPath") or ga.findtext("shaderType") != gb.findtext("shaderType"):
+            return False
+        try:
+            draw = [Decimal(v.strip()) for v in gb.findtext("drawSize", "").strip("() ").split(",")]
+            if len(draw) != 2 or draw[0] != draw[1] or not draw[0].is_finite() or draw[0] <= 0:
+                return False
+            for e in gb:
+                if e.tag.startswith("drawOffset"):
+                    values = [Decimal(v.strip()) for v in (e.text or "").strip("() ").split(",")]
+                    if len(values) != 3 or not all(v.is_finite() for v in values):
+                        return False
+            sa, sb = a.find("size"), b.find("size")
+            if sa is not None and sb is not None:
+                sizes = [sorted(int(v.strip()) for v in s.text.strip("() ").split(",")) for s in (sa, sb)]
+                if sizes[0] != sizes[1]:
+                    return False
+                sb.text = sa.text
+        except (InvalidOperation, ValueError, AttributeError):
+            return False
+        b.remove(gb)
+        b.insert(list(a).index(ga), ET.fromstring(ET.tostring(ga)))
+        converted = True
+    return converted and ET.tostring(old) == ET.tostring(new)
+
+
+@cache
+def directional_art_paths(root, mod, base, candidate):
+    """New files are eligible only as a complete four-view replacement in this delta."""
+    src = RR.mod_root(mod)
+    paths = set()
+    for path in changes(root, base, candidate, src + "/Defs"):
+        before, after = (blob(root, commit, path) for commit in (base, candidate))
+        if not before or not after or not path.endswith(".xml") or not directional_art_shape(before, after):
+            continue
+        old, new = (ET.fromstring(data) for data in (before, after))
+        complete, views_for_file = True, set()
+        for a, b in zip(old, new):
+            if a.findtext("graphicData/graphicClass") != "Graphic_Single" or b.findtext("graphicData/graphicClass") != "Graphic_Multi":
+                continue
+            stem = src + "/Textures/" + b.findtext("graphicData/texPath")
+            views = [stem + "_" + side + ".png" for side in ("north", "east", "south", "west")]
+            data = [blob(root, candidate, view) for view in views]
+            if all(data) and len({png_size(d) for d in data}) == 1:
+                views_for_file.update(views)
+            else:
+                complete = False
+        if complete and views_for_file:
+            paths.update(views_for_file)
+            paths.add(path)
+    return frozenset(paths)
+
+
 def small_python(before, after):
     old = ast.parse(before)
     new = ast.parse(after)
@@ -200,6 +269,8 @@ def path_kind(root, mod, base, candidate, path):
                 raise Refused(f"{path} adds a locked bar. Use fast_add.py open for an eligible owner idea on a locked version")
         full(f"{path} changes the concept, evidence or an existing check")
     src = RR.mod_root(mod) + "/"
+    if path.startswith(src) and path in directional_art_paths(root, mod, base, candidate):
+        return "art"
     if not path.startswith(src) or old is None:
         full(f"{path} is outside this mod's existing files")
     relative = path.removeprefix(src)
