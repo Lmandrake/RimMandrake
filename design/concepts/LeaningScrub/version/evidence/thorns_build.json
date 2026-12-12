@@ -8,12 +8,33 @@
   },
   "green": {
     "rc": 0,
-    "tests": 11,
+    "tests": 13,
     "generated_regions": 243,
     "omitted_fields": 941,
     "behavior_challenges": 34,
     "dense_boundary_cases": 67
   },
   "live": "not run: whole-version build and Blind challenge incomplete; no unavailable-game assertion",
-  "interpretation": "Synthetic records prove observation predicates, packet provenance and entry wiring only; no product acceptance."
+  "interpretation": "Synthetic records prove observation predicates, packet provenance and entry wiring only; no product acceptance.",
+  "bars_not_runnable_before": 13,
+  "bars_not_runnable_after": 8,
+  "remaining_bars": [
+    "wind_sound",
+    "vine_hazard",
+    "walking",
+    "weeper",
+    "wind_vaporator",
+    "witness_observer",
+    "wind_audio",
+    "vine_contact"
+  ],
+  "runnable_offline_commands_green": 19,
+  "pipeline_fixture": {
+    "command": "python3 design/concepts/LeaningScrub/version/pilot_throwaway/selftest_make_test_table.py",
+    "red_first": 1,
+    "green": 0,
+    "cause": "fixture omitted new offline instrument filename and new live entries"
+  },
+  "fresh_repair_commit": "53bb21f19c96b1112c1f8b521cc18cad84d061e6",
+  "review_status": "Maker promise check CLEAN; mod code remains UNREADABLE against the whole-version live bars, with no live acceptance claimed."
 }

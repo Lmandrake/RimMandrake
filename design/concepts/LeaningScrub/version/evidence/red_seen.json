@@ -77,6 +77,19 @@
   "rc": 1,
   "test_blob": "b58233def79beaf8e8e2e9e3b5ff0aeb3cacfc34"
  },
+ "T_THORNS_CHECKS": {
+  "at": "2026-12-12T07:31:38Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+  "last": "generated worst=0 violations; limit=0; cases=243",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/check_thorns.py\n+++ b/src/RimMandrake/LeaningScrub/check_thorns.py\n@@ -91,7 +91,7 @@\n              hit['damage_def']=='RM_VenomvineScratch','unattributed lash damage')\n         need(close(hit['amount'],8*a['damage_factor']),'wrong lash amount')\n     ready=first['tick']+duration\n-    need(ready<=second['tick'] and second['tick']-ready<=30,'recovery did not bound the next observed opportunity')\n+    need(second['tick']-ready<=30,'recovery did not bound the next observed opportunity')\n     need(a['saved_ready']==a['loaded_ready']==ready and a['ready_after']==second['tick']+duration,\n          'saved/reloaded recovery clock changed')\n     need(type(a['reload_tick']) is int and first['tick']<a['reload_tick']<ready,'reload outside spent interval')\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/check_thorns.py"
+  ],
+  "patch_sha": "6c6fe827477d3fa9",
+  "rc": 1,
+  "test_blob": "de9f70d4bdd1169b06621d1f859230e781be68f7"
+ },
  "sc_economy_observer": {
   "at": "2026-12-12T04:17:50Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",

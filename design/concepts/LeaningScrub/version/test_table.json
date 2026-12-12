@@ -1,7 +1,7 @@
 {
  "mod": "LeaningScrub",
  "version": "0.1.0",
- "made": "2026-12-12T06:51:52Z",
+ "made": "2026-12-12T07:31:49Z",
  "made_by": "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py (throwaway, no model)",
  "stages": {
   "4-5": "offline (blind)",
@@ -29,6 +29,52 @@
  ],
  "held_note": "validation_holding names LeaningScrub in one row (owner_look_defects_2026-11-12.md row 26); no other file or row names it",
  "tests": {
+  "T_THORNS_CHECKS": {
+   "id": "T_THORNS_CHECKS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+   "entry": null,
+   "observes": "Twitcher and Thornhold observation instruments",
+   "reads": [
+    "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "src/RimMandrake/LeaningScrub/check_thorns.py",
+    "src/RimMandrake/LeaningScrub/validation_thorns.py",
+    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
+    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
+    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
+    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
+    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
+    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
+    "design/concepts/LeaningScrub/scenes.json",
+    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
+    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
+    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs",
+    "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py"
+   ],
+   "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+   "new": false,
+   "item": null,
+   "defs": [],
+   "symbols": [],
+   "mods": [],
+   "runs_today": {
+    "ran": true,
+    "build": "1f2b594add28af3681bb",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
+    "rc": 0,
+    "seconds": 0.6,
+    "last": "OK",
+    "at": "2026-12-12T07:31:49Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_thorns_checks.txt.gz",
+    "result": "PASS"
+   }
+  },
   "T_SIX_CHECKS": {
    "id": "T_SIX_CHECKS",
    "kind": "offline",
@@ -67,14 +113,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "ba04bf52f0076ed40897",
+    "build": "451f82205c90e49f66a3",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_six_checks.py",
     "rc": 0,
-    "seconds": 1.6,
+    "seconds": 1.4,
     "last": "OK",
-    "at": "2026-12-12T06:51:38Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_six_checks.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:18:46Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_six_checks.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_ECOLOGY_CHECKS": {
@@ -154,13 +201,13 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "1422865af78c4cb86522",
+    "build": "6c652f307f7ac48752ec",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
     "rc": 0,
-    "seconds": 3.2,
+    "seconds": 3.1,
     "last": "OK",
-    "at": "2026-12-12T06:36:47Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_ecology_checks.txt.gz",
+    "at": "2026-12-12T07:24:14Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_ecology_checks.txt.gz",
     "result": "PASS",
     "reused": true
    }
@@ -187,13 +234,13 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "cb7320402dc389d09c99",
+    "build": "9d7ab6ce21c461874a15",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
     "rc": 0,
-    "seconds": 0.4,
+    "seconds": 0.3,
     "last": "OK",
-    "at": "2026-12-12T06:32:13Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_stall_forms_checks.txt.gz",
+    "at": "2026-12-12T07:18:47Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_stall_forms_checks.txt.gz",
     "result": "PASS",
     "reused": true
    }
@@ -225,13 +272,13 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "c9376516c56aa2bcf673",
+    "build": "35a02550b0a7ba85abdb",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
     "rc": 0,
-    "seconds": 0.8,
+    "seconds": 0.7,
     "last": "OK",
-    "at": "2026-12-12T06:32:14Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_edge_checks.txt.gz",
+    "at": "2026-12-12T07:18:48Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_edge_checks.txt.gz",
     "result": "PASS",
     "reused": true
    }
@@ -259,13 +306,13 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "f2b1f63746ba3412a358",
+    "build": "4dddd46767e81cb826ed",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
     "rc": 0,
-    "seconds": 230.4,
-    "last": "[lscrub] 22:36:03 log_clean PASS ",
-    "at": "2026-12-12T06:36:04Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
+    "seconds": 253.4,
+    "last": "[lscrub] 23:28:27 log_clean PASS ",
+    "at": "2026-12-12T07:28:28Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub.txt.gz",
     "result": "PASS",
     "reused": true
    }
@@ -288,14 +335,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "rc": 0,
     "seconds": 0.1,
     "last": "PASS selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-12T06:51:38Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:28Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fauna_behaviours.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_GPT_FIXES": {
@@ -316,14 +364,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "all ok",
-    "at": "2026-12-12T06:51:38Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:28Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_gpt_fixes.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SHIRREL_GLIDE": {
@@ -344,14 +393,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "rc": 0,
     "seconds": 0.5,
     "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
-    "at": "2026-12-12T06:51:39Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:28Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_shirrel_glide.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SITE": {
@@ -372,14 +422,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "rc": 0,
     "seconds": 0.2,
     "last": "  roster = [e.tag for e in (d.find(\"wildAnimals\") or []) if \"MayRequire\" not in e.attrib]",
-    "at": "2026-12-12T06:51:39Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:28Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_site.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SOUNDSCAPE": {
@@ -400,14 +451,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "rc": 0,
-    "seconds": 3.3,
+    "seconds": 6.5,
     "last": "0 failure(s)",
-    "at": "2026-12-12T06:51:42Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:35Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_soundscape.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_WILDLIFE_ZERO_PATHS": {
@@ -428,14 +480,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "rc": 0,
-    "seconds": 4.2,
+    "seconds": 4.5,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-12T06:51:46Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:39Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wildlife_zero_paths.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_WIND": {
@@ -456,14 +509,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "rc": 0,
-    "seconds": 2.0,
+    "seconds": 3.3,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-12T06:51:48Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:43Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_scrub_wind.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_SHED_PROBE": {
@@ -484,14 +538,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "rc": 0,
     "seconds": 0.0,
     "last": "0 failure(s)",
-    "at": "2026-12-12T06:51:48Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
-    "result": "PASS"
+    "at": "2026-12-12T07:28:43Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sweetline_shed_probe.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_FUZZ": {
@@ -512,14 +567,15 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "62afcf2ad21920a6cc2b",
+    "build": "6d96c9bfae6b6c39ecc8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
     "rc": 0,
-    "seconds": 3.6,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.72s total -> OK",
-    "at": "2026-12-12T06:51:52Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-95c616ba-1797056618/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
-    "result": "PASS"
+    "seconds": 4.3,
+    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.79s total -> OK",
+    "at": "2026-12-12T07:28:47Z",
+    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
+    "result": "PASS",
+    "reused": true
    }
   },
   "T_LINT_DEFS": {
@@ -3785,52 +3841,6 @@
    "runs_today": {
     "ran": false,
     "why": "Stage 8: the owner's own walk"
-   }
-  },
-  "T_THORNS_CHECKS": {
-   "id": "T_THORNS_CHECKS",
-   "kind": "offline",
-   "stage": "4-5",
-   "file": "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
-   "entry": null,
-   "observes": "Twitcher and Thornhold observation instruments",
-   "reads": [
-    "src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
-    "src/RimMandrake/LeaningScrub/check_thorns.py",
-    "src/RimMandrake/LeaningScrub/validation_thorns.py",
-    "src/RimMandrake/LeaningScrub/Source/RM_TwitcherLash.cs",
-    "src/RimMandrake/LeaningScrub/Source/Kernel/RM_FormsKernel.cs",
-    "src/RimMandrake/LeaningScrub/Source/RM_ScrubDens.cs",
-    "src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs",
-    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_LeaningScrubVenomvineForms.xml",
-    "src/RimMandrake/LeaningScrub/Defs/ThingDefs_Races/RM_LeaningScrubFauna.xml",
-    "src/RimMandrake/LeaningScrub/Defs/DamageDefs/RM_LeaningScrub_FaunaDamage.xml",
-    "src/RimMandrake/LeaningScrub/Defs/JobDefs/RM_ScrubDens.xml",
-    "design/concepts/LeaningScrub/scenes.json",
-    "design/concepts/LeaningScrub/version/judge_look_scenes.json",
-    "design/concepts/LeaningScrub/version/evidence/thorns_live.md",
-    "design/concepts/LeaningScrub/version/evidence/thorns_range.md",
-    "src/RimMandrake/rimflow/judge_beside.py",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_MentalState_ScopedAggression.cs",
-    "src/RimMandrake/CreatureBehaviors/Source/RM_CompHomeTether.cs",
-    "design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py"
-   ],
-   "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
-   "new": false,
-   "item": null,
-   "defs": [],
-   "symbols": [],
-   "mods": [],
-   "runs_today": {
-    "ran": true,
-    "build": "1f2b594add28af3681bb",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
-    "rc": 0,
-    "seconds": 0.6,
-    "last": "OK",
-    "at": "2026-12-12T07:27:07Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-3a3491dd-1797059350/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_thorns_checks.txt.gz",
-    "result": "PASS"
    }
   }
  },
