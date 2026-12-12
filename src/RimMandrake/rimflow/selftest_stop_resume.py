@@ -113,7 +113,8 @@ def main():
     at = T_STOP - 3600
     # A: resumable (its session id on the record)
     a = rec("a", "ITEM_A", at, resume_session="11111111-aaaa-bbbb-cccc-000000000001", ended=T_STOP - 3,
-            result="killed: exit-code (exited 143)", returned=T_STOP + 20, bundle="/bundles/20261117-ITEM_A.det")
+            result="killed: exit-code (exited 143)", returned=T_STOP + 20, bundle="/bundles/20261117-ITEM_A.det",
+            env={"RM_CONTROL_MOD": "ModA", "RM_PICKED_ACCOUNT": "lukas"})
     write(os.path.join(PROJECTS, "-x", "11111111-aaaa-bbbb-cccc-000000000001.jsonl"), '{"type":"user"}\n')
     # A2: resumable by its clone's transcript only (no resume_session on the record)
     a2_clone = os.path.join(TMP, "clones", "ITEM_A2.det")
@@ -180,6 +181,10 @@ def main():
     ca = launched.get("ITEM_A") or {}
     check("A: same session", ca.get("resume_session") == "11111111-aaaa-bbbb-cccc-000000000001", str(ca.get("resume_session")))
     check("A: same model, seat, budget", (ca.get("model"), ca.get("seat"), ca.get("budget")) == ("opus", "BENCH", 20.0))
+    # harm guarded (2026-12-12, SteveDesktop): the resume carried the pick of the account that had just ended, and
+    # each relaunch was refused "live account steven is not the picked account system"
+    check("A: the resume keeps the run's env and drops the pick of the ended account",
+          ca.get("env") == {"RM_CONTROL_MOD": "ModA"}, str(ca.get("env")))
     check("A: note names the stop and the bundle", "account switch" in (ca.get("brief") or "")
           and "/bundles/20261117-ITEM_A.det" in (ca.get("brief") or ""), (ca.get("brief") or "")[:300])
     ra = DH.read_record(a, STATE)

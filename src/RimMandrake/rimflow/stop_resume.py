@@ -455,9 +455,12 @@ def resume(rec, x, now, root, repo, projects, launch_fn, log_path):
     # the mods a hand launch recorded (detached_helper.hand_game_mods) go with it: control's one read (the one-mod rule,
     # holds, OFF switches) decides the relaunch as it decided the launch; the env carries RM_CONTROL_MOD and its work
     kw = {"extra": {"game_mods": list(rec["game_mods"])}} if rec.get("game_mods") else {}
+    # the pick named the account of the launch, which the stop ended: the resume runs on the account that is live now
+    # (2026-12-12, SteveDesktop: each resume was refused "live account steven is not the picked account system")
+    env = {k: v for k, v in (rec.get("env") or {}).items() if k != "RM_PICKED_ACCOUNT"}
     try:
         code, text = launch_fn(rec.get("seat"), rec["item"], brief, rec.get("model"), max_s,
-                               rec.get("budget_usd") or 0.0, now=now, env=rec.get("env") or None,
+                               rec.get("budget_usd") or 0.0, now=now, env=env or None,
                                resume_session=x.get("session"), projects=projects, clone=given_clone(rec),
                                skip_launch_checks="resume of %s after a fleet stop: the same run, whose launch checks "
                                                   "already ran" % unit, **kw)
