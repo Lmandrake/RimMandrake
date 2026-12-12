@@ -41,6 +41,9 @@ static int Main(){
   Check(l.Caller("call")== (ctx==3));
   if(ctx!=3)Check(l.Failure!=null);else {for(int i=1;i<bound;i++)Check(l.Caller("call"));Check(!l.Caller("overflow")&&l.Overflow);}
   l.Stop();Check(!l.Caller("stopped"));
+  Check(l.Begin(bound,bound));
+  l.GameDepth=ctx&1;l.MapDepth=ctx>>1;
+  Check(l.Caller("spread",false)==((ctx&1)!=0));
  }
  var p=new Pawn();var q=new Producer();q.acts.Add(new Act{id=1,maker=p});
  q.Now=1;q.Moved(p,new IntVec3(0,0),new IntVec3(1,0));

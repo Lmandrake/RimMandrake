@@ -16,6 +16,8 @@ HARMONY=Path('/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100
 
 def run():
     assert HARMONY.is_file(),'installed native Harmony assembly unread'
+    subprocess.run([sys.executable, str(HERE.parent/'Utils/winbuild.py'),
+                    str(HERE/'Source/RM_LeaningScrub.csproj')], cwd=HERE.parents[2], check=True)
     sources=[HERE/'Source/SelfTest/HomeObservationCheck.cs',HERE/'Source/RM_HomeWalkTap.cs',
              HERE/'Source/Kernel/RM_FormsKernel.cs',HERE/'Source/Kernel/RM_LeanKernel.cs']
     with tempfile.TemporaryDirectory(prefix='scrub-home-tap-') as tmp:

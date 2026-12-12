@@ -22,7 +22,8 @@ namespace RimMandrake.LeaningScrub
    if(draws==null)return;
    // Native Chance consumes at most one Value. Retain one extra value to
    // diagnose a violated call contract without permitting unbounded memory.
-   if(draws.Count<2)draws.Add(value);else Failure="native chance consumed more than one random value";
+   if(draws.Count<2)draws.Add(value);
+   if(draws.Count>1)Failure="native chance consumed more than one random value";
   }
   public static bool Chance(Func<float,bool> original,float probability,int index,List<int> stand)
   {

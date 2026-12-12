@@ -114,6 +114,7 @@ namespace RimMandrake.LeaningScrub
             bool on=RM_WindCalendar.On(Props.edgeAmbush?RM_LeaningScrubSettings.shokkaAmbushEnabled:RM_LeaningScrubSettings.fuzzviperAmbushEnabled);
             if(!RM_EcologyKernel.CanAct(on,true,!p.Dead&&!p.Downed&&p.Awake()&&!p.InMentalState,p.Faction==null)) {EndHold(p);return;}
             // Real needs and forced work win over niche occupation. Only the exact owned hold may be interrupted.
+            if(p.CurJob?.playerForced==true)return;
             if(!Idle(p)&&p.CurJob!=holdJob){hold=IntVec3.Invalid;return;}
             if(!hold.IsValid||!NicheAt(p.Map,hold))
             {

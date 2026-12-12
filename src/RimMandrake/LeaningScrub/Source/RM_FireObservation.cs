@@ -118,7 +118,7 @@ namespace RimMandrake.LeaningScrub
   static Exception PursueError(Pursuit __state,Exception __exception){if(__state!=null)pursuit=null;if(__exception!=null&&__state!=null)ledger.Fail("native pursuit threw");return __exception;}
   public sealed class Stomp {public Thing Fire;public string Before;public IntVec3 Cell;public Pawn Pawn;}
   static string Buildings(IntVec3 c)=>"["+string.Join(",",c.GetThingList(map).Where(t=>t.def.category==ThingCategory.Building&&t.def.useHitPoints).Select(t=>"{\"id\":"+Id(t)+",\"hp\":"+t.HitPoints+"}"))+"]";
-  static void StompBegin(Pawn stamper,Thing fire,out Stomp __state){__state=null;if(Here&&rect.Contains(fire.Position))__state=new Stomp{Fire=fire,Pawn=stamper,Cell=fire.Position,Before=Buildings(fire.Position)};}
+  static void StompBegin(Pawn stamper,Thing fire,out Stomp __state){__state=null;if(Here&&fire.Map==map&&stamper.Map==map&&rect.Contains(fire.Position))__state=new Stomp{Fire=fire,Pawn=stamper,Cell=fire.Position,Before=Buildings(fire.Position)};}
   static void StompEnd(Stomp __state){if(__state==null)return;ledger.Caller("{\"event\":\"stomp\",\"tick\":"+Tick+",\"observer\":"+Id(__state.Pawn)+",\"fire\":"+Id(__state.Fire)+",\"cell\":"+C(__state.Cell)+",\"destroyed\":"+B(__state.Fire.Destroyed)+",\"before\":"+__state.Before+",\"after\":"+Buildings(__state.Cell)+",\"game_tick\":"+B(ledger.GameDepth>0)+",\"map_tick\":"+B(ledger.MapDepth>0)+"}");}
   static Exception StompError(Stomp __state,Exception __exception){if(__state!=null&&__exception!=null)ledger.Fail("native stomp threw");return __exception;}
   public sealed class Spread {public Fire Fire;public IntVec3 Cell;public string Rand;public readonly List<string> Candidates=new List<string>(),Starts=new List<string>();}

@@ -73,6 +73,8 @@ static class Program
                 Check(RM_EcologyKernel.Graze(false,resource,want)==0,"grazing off");
                 Check(RM_EcologyKernel.Replenish(resource,2500,2500)<=.400001f,"resource bound");
             }
+            Check(Math.Abs(RM_EcologyKernel.Replenish(0f,2500,2500)-.05f)<.000001f,"depleted resource recovers");
+            Check(RM_EcologyKernel.Replenish(.39f,2500,2500)==.4f,"replenishment caps at capacity");
             Console.WriteLine("PASS ecology worst=0 violations; limit=0; cases="+cases);return 0;
         }
         catch(Exception e){Console.WriteLine("FAIL ecology worst=1 violation; limit=0; cases="+cases+"; "+e.Message);return 1;}

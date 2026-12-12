@@ -36,6 +36,7 @@ static class Program
   type=="Verse.GenMath"&&name=="RoundRandom" ||
   type=="Verse.Rand"&&new[]{"get_Value","get_Bool","Range","RangeInclusive","Chance","set_Seed","PushState","PopState"}.Contains(name) ||
   type=="UnityEngine.Random" ||
+  type=="Verse.Thing"&&name=="Destroy" ||
   type=="Verse.ThingMaker"&&name=="MakeThing" || type=="Verse.GenSpawn"&&name=="Spawn" ||
   type=="Verse.AI.Pawn_JobTracker"&&new[]{"StartJob","TryTakeOrderedJob"}.Contains(name);
  static int Main(string[] args)

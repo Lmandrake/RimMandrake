@@ -50,12 +50,16 @@ class TapCheck
   {
    var seen=new List<RM_HomeChanceObservation>();RM_HomeWalkTap.Failure=null;RM_HomeWalkTap.Sink=o=>seen.Add(o);var f=fixtures[i];var result=f.Run();
    if(Shape(result)!=original[i].Item1||Verse.Rand.Reads!=original[i].Item2||Verse.Rand.Calls!=original[i].Item3||seen.Count!=Verse.Rand.Calls||RM_HomeWalkTap.Failure!=null)faults++;
-   foreach(var o in seen)if(o.Index<0||o.Index>=f.N||o.Stand.Length<2||!o.Stand.Contains(o.Index)||o.Draws.Length!=1||o.Result!=(o.Draws[0]<o.Probability))faults++;
+   foreach(var o in seen)if(o.Index<0||o.Index>=f.N||o.Stand.Length<2||o.Stand.Distinct().Count()!=o.Stand.Length||!o.Stand.Contains(o.Index)||o.Draws.Length!=1||o.Result!=(o.Draws[0]<o.Probability))faults++;
+   if(f.N==2&&seen.Any(o=>!o.Stand.OrderBy(member=>member).SequenceEqual(new[]{0,1})))faults++;
    cases++;
   }
   int calls=0;RM_HomeWalkTap.Sink=o=>throw new Exception("planted sink fault");RM_HomeWalkTap.Failure=null;
   bool answer=RM_HomeWalkTap.Chance(p=>{calls++;RM_HomeWalkTap.NativeDraw(.2f);return true;},.5f,0,new List<int>{0,1});
   if(!answer||calls!=1||RM_HomeWalkTap.Failure==null)faults++;cases++;
+  RM_HomeWalkTap.Sink=o=>{if(o.Draws.Length!=2)faults++;};RM_HomeWalkTap.Failure=null;
+  RM_HomeWalkTap.Chance(p=>{Verse.Rand.Chance(p);return Verse.Rand.Chance(p);},.5f,0,new List<int>{0,1});
+  if(RM_HomeWalkTap.Failure==null){Console.WriteLine("two native draws accepted");faults++;}cases++;
   RM_HomeWalkTap.Sink=null;
   Console.WriteLine("home native tap worst="+faults+" changed decisions/draws/missing source; limit=0; cases="+cases);return faults==0?0:1;
  }

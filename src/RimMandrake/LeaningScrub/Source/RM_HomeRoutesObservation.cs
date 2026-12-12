@@ -77,7 +77,14 @@ namespace RimMandrake.LeaningScrub
   }
   public static string Begin(string request)=>Find.CurrentMap==null?"FAIL no current map":Find.CurrentMap.GetComponent<RM_MapComponent_HomeRoutesObservation>().Begin(request);
   public static string Read()=>Find.CurrentMap==null?"FAIL no current map":Find.CurrentMap.GetComponent<RM_MapComponent_HomeRoutesObservation>().Read();
-  public static string Stop(){if(Find.CurrentMap==null)return "FAIL no current map";var c=Find.CurrentMap.GetComponent<RM_MapComponent_HomeRoutesObservation>();c.Core.Stop();if(Active==c)Active=null;StopDrawTap();return c.Read();}
+  public static string Stop()
+  {
+   var map=Find.CurrentMap;if(map==null)return "FAIL no current map";
+   if(Active?.Core.Active==true&&Active.ObservedMap!=map)return "FAIL active capture belongs to another map";
+   var c=map.GetComponent<RM_MapComponent_HomeRoutesObservation>();c.Core.Stop();
+   if(Active==c){Active=null;StopDrawTap();}
+   return c.Read();
+  }
   public static string Snapshot()=>Find.CurrentMap==null?"FAIL no current map":RM_StallFormsObservation.Json(Frame(Find.CurrentMap));
   public static string Cells(string request)
   {
