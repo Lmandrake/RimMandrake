@@ -71,7 +71,7 @@ def record(name, item, **kw):
     write(brief, "Do the work of %s.\n" % item)     # the brief as given (detached_helper saves it at launch)
     r = {"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone, "model": "opus",
          "max_s": None, "budget_usd": 20.0, "effort": "high", "at": at, "state": STATE, "status": "running",
-         "out": out, "err": err, "brief_src": brief, "env": {"RM_TEST_ENV": "kept"}}
+         "out": out, "err": err, "brief_src": brief, "env": {"RM_TEST_ENV": "kept", "RM_PICKED_ACCOUNT": "lukas"}}   # the pick of the account that ends
     r.update(kw)
     DH.write_record(r, STATE)
     return unit
@@ -220,7 +220,8 @@ def t_stop_resume_carries_an_account_kill_on_with_its_bundle(unit):
     check("stop-resume-carries-an-account-kill-on-with-its-bundle: one relaunch", len(mine) == 1, out)
     if mine:
         c = mine[0]
-        check("stop-resume-carries-an-account-kill-on-with-its-bundle: same model, budget, time and env",
+        # the pick of the ended account is not carried: 2026-12-12 each resume on SteveDesktop was refused for it
+        check("stop-resume-carries-an-account-kill-on-with-its-bundle: same model, budget, time and env, no account pick",
               (c["model"], c["budget"], c["max_s"], c.get("env")) == ("opus", 20.0, "none", {"RM_TEST_ENV": "kept"}), c)
         check("stop-resume-carries-an-account-kill-on-with-its-bundle: the brief names the bundle",
               "/bundles/20261205T023530Z-ITEM_ACCOUNT_KILL.det" in c["brief"], c["brief"][:600])

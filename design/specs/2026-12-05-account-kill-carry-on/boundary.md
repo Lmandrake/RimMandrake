@@ -45,7 +45,8 @@ and nothing said it would come.
 - **no-return-kick-for-a-pipe-stop-kill-or-a-success.** The return step of a `pipe stop --kill` run, or of a run that
   wrote its result, kicks nothing.
 - **stop-resume-carries-an-account-kill-on-with-its-bundle.** A sweep after a logged switch relaunches the killed run
-  once, with the same model, budget, time limit and env, and a brief that names its bundle. Green on the base: this was
+  once, with the same model, budget, time limit and env, and a brief that names its bundle. The env goes without
+  `RM_PICKED_ACCOUNT`: the pick named the account that the stop ended, and the relaunch binds the account that is live. Green on the base: this was
   already built (`selftest_stop_resume.py` case A).
 - **stop-resume-never-carries-a-pipe-stop-kill.** A run that `pipe stop --kill` killed within the window of a logged
   switch is never relaunched by the sweep, and the scan owes it nothing. Red on the base: the sweep relaunched it.
