@@ -1713,7 +1713,8 @@ if Suite is not None:
                     looked(A.advance, s, 2000)
                     listed = call(s, "jawa/list_things", defName=crop_def, limit=30).get("things") or []
                     by_pos = {(th.get("x"), th.get("z")): th.get("id") for th in listed}
-                    need(all(c in by_pos for c in slots.values()), "%s %s: missing sown plants" % (tag, crop_def))
+                    need(all(c in by_pos for c in slots.values()), "%s %s: missing sown plants: %s" % (
+                        tag, crop_def, {k: c for k, c in slots.items() if c not in by_pos}))
                     rates = {k: growth_rate(s, by_pos[c]) for k, c in slots.items()}
                     need(all(v is not None for v in rates.values()), "%s %s: unreadable growth rates %s" % (tag, crop_def, rates))
                     t._record("%s %s rates %s" % (tag, crop_def, rates), rates)
