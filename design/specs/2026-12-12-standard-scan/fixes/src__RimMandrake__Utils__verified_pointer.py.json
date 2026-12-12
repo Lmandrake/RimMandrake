@@ -1,0 +1,65 @@
+{
+  "file": "src/RimMandrake/Utils/verified_pointer.py",
+  "findings": {
+    "park-hand-per-item-ls-tree": {
+      "verdict": "fixed",
+      "sha": "9c6458b004ba2685a98959dd638a3134fce7ea06",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_park_hand_batches_tree_reads",
+      "red_first": true,
+      "evidence": "Eight held files: 24 ls-tree calls before; 0 after for unchanged overlays and 2 after for hand bytes. Parked bytes and restored HEAD contents checked on real Git fixture."
+    },
+    "overlay-imports-per-file-cat-file": {
+      "verdict": "fixed",
+      "sha": "b227a81180bda7b94cbb730c35d17cc90b142e92",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_overlay_imports_batches_blobs",
+      "red_first": true,
+      "evidence": "Eight overlay modules and one incoming caller: 9 cat-file processes before, 1 after. Compatible result, missing attribute refusal, hand source priority and absent disk source checked."
+    },
+    "overlay-imports-misses-dotted-import": {
+      "verdict": "fixed",
+      "sha": "4ee308e25f87d836b053dfea0dedee8f0ed58494",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_overlay_imports_checks_dotted_modules",
+      "red_first": true,
+      "evidence": "Unaliased dotted imports of deleted and unparseable modules returned no refusal before. Both refused after. Package alias binding and optional ImportError handling remain compatible."
+    },
+    "overlay-imports-misses-relative-init-import": {
+      "verdict": "fixed",
+      "sha": "c645c89b1fd2d9ab3165e2208d6eb7f1abf694cb",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_overlay_imports_checks_relative_init",
+      "red_first": true,
+      "evidence": "Relative sibling and nested parent callers returned no problems before for disk, hand and incoming callers; all identify the missing package export after. Existing exports stay compatible."
+    },
+    "collect-import-refs-redundant-ast-walk": {
+      "verdict": "fixed",
+      "sha": "4afa789d8dcb28fb996dfb3376e4e2b47f76c0e8",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_collect_import_refs_scopes_guards_once",
+      "red_first": true,
+      "evidence": "Twelve nested functions (32 AST nodes): 223 ast.walk visits before, 0 after. Nested references unchanged; sibling guard leakage reproduced and fixed. Conditional guard compatibility covered by t_collect_import_refs_keeps_conditional_guards and a follow-up fix.",
+      "followup_sha": "5313f20532bd60e1ecaa1638a40ab592fb9f763c"
+    },
+    "pointer-code-paths-per-item-ls-tree": {
+      "verdict": "fixed",
+      "sha": "f22a430ae4030d52d3d3262de6f469ec5d5db204",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_pointer_code_paths_batches_tree_reads",
+      "red_first": true,
+      "evidence": "Eight files split across two pointer revisions plus a held-absent path: 13 ls-tree calls before, 2 after. Verified recognition unchanged, data/symlink/hand exclusions checked. Reuses the tree batch helper added for the first finding."
+    },
+    "effective-state-redundant-loops-and-sig-mismatch": {
+      "verdict": "fixed",
+      "sha": "4f8e85b31ea4144ded9b7c73f9d63a44a43cb240",
+      "test": "src/RimMandrake/Utils/selftest_verified_pointer_overlay.py::t_overlay_reuses_unchanged_restoration_check",
+      "red_first": true,
+      "evidence": "A prior overlay file restored by an upstream revert alongside a held file: check_overlay_imports ran twice before, once after. Held bytes and record unchanged; a new hand edit still causes a second check and remains untouched."
+    }
+  },
+  "validation": {
+    "command": "python3 src/RimMandrake/Utils/selftest_verified_pointer_overlay.py",
+    "result": "ALL PASS",
+    "broader_command": "python3 src/RimMandrake/Utils/selftest_test_budgets.py",
+    "broader_result": "OK: 0 failure(s)",
+    "data_command": "python3 src/RimMandrake/Utils/selftest_verified_pointer_data_follows_code.py",
+    "data_result": "PASS selftest_verified_pointer_data_follows_code",
+    "scope": "Real local Git fixtures; no live runner sync or daily invocation/wall/CPU measurement.",
+    "door_checks": "Each publish passed the edited overlay selftest and the selected class guard; other selected checks were deferred by the door budget."
+  }
+}
