@@ -10113,3 +10113,28 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-27-check-tree-owner/boundary.md` (with `polish.md`) whole beside `src/RimMandrake/Utils/selftest_own_dirs.py` (`own_dir`, `own_dir_for_run`, `owner_alive`, `os.getpid() == ident["pid"]`) and `src/RimMandrake/Utils/selftest_check_tree_owner.py`. Verified `boundary_check.py` covers 8 of 8 promises (`CTO_BC_RC=0`), `selftest_check_tree_owner.py` passes whole (`PASS 0`, `CTO_ST_RC=0`, including `t_a_forked_child_leaves_its_parents_tree`), and `style_door.py` reads `RESULT: GREEN` (`CTO_STYLE_RC=0`). No broken promise, test gap, or wrong line found. Marked clean at `88f585a895a` (`RESULT: 1 left of 2490 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE one-live-test (5 files)   Fri Dec 11 19:05:32 PST 2026
+- files: src/RimMandrake/rimflow/is_live.py, design/specs/2026-12-11-one-live-test/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-one-live-test.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.is_live.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_is_live.py.json
+- result: CLEAN
+- what: Read all five files whole beside `src/RimMandrake/Utils/selftest_is_live.py`, `scratch_reap.py`, `selftest_own_dirs.py`, and `detached_helper.py`. Verified `boundary_check.py` covers 4 of 4 promises (`BC_RC=0`), `selftest_is_live.py` passes (`0 failed`, `ST_RC=0`), `code_review_status.py check src/RimMandrake/rimflow/is_live.py` reads `CLEAN`, `LIFECYCLE` regex has `0` mismatches against `ev.get("event")` across the entire live ledger, all three JSON registrations match their schemas and `selftest_shared_lists.py` passes (`ALL PASS`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all five files clean at `dddf29ae6fa`.
+- landed: main (5 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE shared-reading-helper (7 files)   Fri Dec 11 19:05:32 PST 2026
+- files: src/RimMandrake/rimflow/monitor_read.py, src/RimMandrake/rimflow/selftest_monitor_read.py, design/specs/2026-12-11-shared-reading-helper/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-11-shared-reading-helper.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.monitor_read_.py.json, src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_monitor_read.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_monitor_read.py.json
+- result: CLEAN
+- what: Read all seven files whole beside `seat_restart._wake_clone_rows`, `deadman_check.stamps`/`_json`, and the callers of `monitor_read`. Verified `boundary_check.py` covers 9 of 9 promises (`BC_RC=0`), `selftest_monitor_read.py` passes whole (`RESULT: PASS (0 failed)`, `ST_RC=0`) and with `--acceptance` (`ACC_RC=0`), `code_review_status.py check src/RimMandrake/rimflow/monitor_read.py` reads `CLEAN`, `check_clone_live` accurately detects an unlanded commit on a detached HEAD (`['1 commit(s) on no remote']`), `selftest_shared_lists.py` passes (`ALL PASS`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all seven files clean at `dddf29ae6fa`.
+- landed: main (7 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE gemini-scan-census-and-failure-counter-list (3 files)   Fri Dec 11 19:05:32 PST 2026
+- files: src/RimMandrake/rimflow/selftest_gemini_scan_census.py, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_gemini_scan_census.py.json, src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read all three files whole. Verified `boundary_check.py` covers 7 of 7 promises on `design/specs/2026-12-03-gemini-scan-census/boundary.md` (`GSC_BC_RC=0`), `selftest_gemini_scan_census.py` uses `selftest_gscensus_*` prefixes under `own_dirs.own_dir` and passes (`RESULT: PASS (0 failed)`, `GSC_ST_RC=0`), `failure_counter_lint.py` passes (`88 listed counter(s), OK`, `FCL_RC=0`, including `monitor_read.py::read_with_retry`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all three files clean at `dddf29ae6fa` (`RESULT: 1 left of 2502 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
