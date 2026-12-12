@@ -210,11 +210,7 @@ namespace RimMandrake.LeaningScrub
   public static string Stop(){if(Find.CurrentMap==null)return "FAIL no current map";var c=Find.CurrentMap.GetComponent<RM_MapComponent_StallFormsObservation>();c.Core.Stop();if(Active==c)Active=null;return c.Read();}
   public static string Json(object value)
   {
-   if(value==null)return "null";if(value is string s)return RM_EconomyCaptureKernel.Quote(s);if(value is bool b)return b?"true":"false";
-   if(value is IDictionary dict){var cells=new List<string>();foreach(DictionaryEntry p in dict)cells.Add(Json(p.Key.ToString())+":"+Json(p.Value));return "{"+string.Join(",",cells)+"}";}
-   if(value is IEnumerable seq){var cells=new List<string>();foreach(object cell in seq)cells.Add(Json(cell));return "["+string.Join(",",cells)+"]";}
-   if(value is IConvertible){double n=Convert.ToDouble(value,CultureInfo.InvariantCulture);if(double.IsNaN(n)||double.IsInfinity(n))throw new FormatException("nonfinite native value");return Convert.ToString(value,CultureInfo.InvariantCulture);}
-   throw new FormatException("unsupported native observation type "+value.GetType().FullName);
+   return RM_ObservationJsonKernel.Json(value);
   }
   static RM_StallFormsObservation()
   {
@@ -232,7 +228,7 @@ namespace RimMandrake.LeaningScrub
    Patch(h,AccessTools.Method(typeof(JobDriver),"Cleanup"),"JobEnded",null,null);
    Patch(h,AccessTools.Method(typeof(RM_WindCalendarPatches),"Wander_Prefix"),null,"WanderDecision",null);
    Patch(h,AccessTools.Method(typeof(RM_CompSleeper),"Wake"),"WakeBefore","WakeAfter",null);
-   Patch(h,AccessTools.Method(typeof(Thing),"TakeDamage",new[]{typeof(DamageInfo)}),null,"DamageAfter",null);
+   Patch(h,AccessTools.Method(typeof(Thing),"TakeDamage",new[]{typeof(DamageInfo)}),"DamageBefore","DamageAfter",null);
    Patch(h,AccessTools.Method(typeof(RM_MapComponent_SmotherClaims),"Mature"),"PayoutBefore","PayoutAfter",null);
    Patch(h,AccessTools.Method(typeof(RM_CompSmotherable),"StartSmotherAt"),null,"ClaimStarted",null);
    Patch(h,AccessTools.Method(typeof(Plant),"PlantCollected"),"PlantHarvested",null,null);
@@ -347,11 +343,16 @@ namespace RimMandrake.LeaningScrub
    Active.Event("wake","old_stand",__state.Old,"disturber",__state.Disturber,"awake_stands",awake.Select(t=>t.ThingID).ToArray(),"growth_before",__state.Growth,
     "growth_after",awake.Select(t=>(t as Plant)?.Growth).ToArray(),"victims",__state.Victims,"natural",__state.Natural);
   }
-  public static void DamageAfter(Thing __instance,DamageInfo dinfo,DamageWorker.DamageResult __result)
+  public static void DamageBefore(Thing __instance,out RM_DamageObservationState __state)
   {
-   var c=Active;if(c?.Watches(__instance)!=true)return;
+   var c=Active;__state=RM_DamageObservationKernel.Before(c,c?.Core.Id,__instance?.ThingID,c?.Watches(__instance)==true);
+  }
+  public static void DamageAfter(Thing __instance,DamageInfo dinfo,DamageWorker.DamageResult __result,RM_DamageObservationState __state)
+  {
+   var c=__state?.Capture as RM_MapComponent_StallFormsObservation;
+   if(!RM_DamageObservationKernel.Retains(__state,Active,c?.Core.Active==true,c?.Core.Id))return;
    Pawn source=dinfo.Instigator as Pawn;
-   c.Event("damage","target",__instance.ThingID,"source",dinfo.Instigator?.ThingID,"amount",__result?.totalDamageDealt??0,
+   c.Event("damage","target",__state.Target,"source",dinfo.Instigator?.ThingID,"amount",__result?.totalDamageDealt??0,
     "requested",dinfo.Amount,"damage_def",dinfo.Def?.defName,"shared",scratchDepth>0,"wake_scope",sleeperDepth>0,
     "source_job",source?.CurJobDef?.defName,"source_job_id",source?.CurJob?.loadID.ToString());
   }

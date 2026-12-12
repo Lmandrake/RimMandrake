@@ -64,10 +64,14 @@ namespace RimMandrake.LeaningScrub
             {
                 return false;
             }
+            if (!RM_FormsKernel.TryLashReady(Find.TickManager.TicksGame, Props.recoveryTicks, RM_LeaningScrubSettings.twitcherLashRecoveryFactor, out int next))
+            {
+                return false;
+            }
             float amount = Props.damageAmount * RM_LeaningScrubSettings.twitcherLashDamageFactor;
             DamageInfo dinfo = new DamageInfo(Props.damageDef, amount, Props.armorPenetration,
                 (victim.Position - parent.Position).AngleFlat, parent);
-            readyTick = RM_FormsKernel.LashReady(Find.TickManager.TicksGame, Props.recoveryTicks, RM_LeaningScrubSettings.twitcherLashRecoveryFactor);
+            readyTick = next;
             victim.TakeDamage(dinfo);
             return true;
         }

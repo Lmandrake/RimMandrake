@@ -134,12 +134,12 @@ namespace RimMandrake.LeaningScrub
                 {
                     Pawn p = tmpPawns[i];
                     if (IsMobber(p, ext)
-                        && ((p.Position - stand.Position).LengthHorizontalSquared <= settleSq || HeadingTo(p, stand, settleSq)))
+                        && RM_CrownMobKernel.Holds((p.Position - stand.Position).LengthHorizontalSquared,p.CurJobDef == JobDefOf.Goto,p.CurJob?.targetA.IsValid == true,p.CurJob?.targetA.IsValid == true ? (p.CurJob.targetA.Cell - stand.Position).LengthHorizontalSquared : 0f,settleSq))
                     {
                         held++;
                     }
                 }
-                for (int i = 0; i < tmpPawns.Count && held < ext.maxMobbers; i++)
+                for (int i = 0; i < tmpPawns.Count && RM_CrownMobKernel.HasRoom(held,ext.maxMobbers); i++)
                 {
                     Pawn p = tmpPawns[i];
                     if (!IsMobber(p, ext))
@@ -147,7 +147,7 @@ namespace RimMandrake.LeaningScrub
                         continue;
                     }
                     float distSq = (p.Position - stand.Position).LengthHorizontalSquared;
-                    if (distSq <= settleSq || distSq > drawSq || !IsIdle(p) || HeadingTo(p, stand, settleSq))
+                    if (!RM_CrownMobKernel.CanSend(held,ext.maxMobbers,true,distSq,settleSq,drawSq,IsIdle(p),HeadingTo(p,stand,settleSq)))
                     {
                         continue;
                     }
@@ -163,14 +163,14 @@ namespace RimMandrake.LeaningScrub
 
         private static bool IsMobber(Pawn p, RM_StallMobExtension ext)
         {
-            return p.def == ext.mobber && p.Spawned && !p.Dead && !p.Downed && p.Faction == null;
+            return RM_CrownMobKernel.IsMobber(p.Spawned,p.Dead,p.Downed,p.Faction == null,p.def == ext.mobber);
         }
 
         private static bool IsIdle(Pawn p)
         {
             Job job = p.CurJob;
-            return job == null || job.def == JobDefOf.Wait_Wander || job.def == JobDefOf.GotoWander
-                || job.def == JobDefOf.Wait;
+            return RM_CrownMobKernel.IsIdle(p.InMentalState,job?.playerForced ?? false,
+                job == null || job.def == JobDefOf.Wait_Wander || job.def == JobDefOf.GotoWander || job.def == JobDefOf.Wait);
         }
 
         private static bool HeadingTo(Pawn p, Thing stand, float settleSq)

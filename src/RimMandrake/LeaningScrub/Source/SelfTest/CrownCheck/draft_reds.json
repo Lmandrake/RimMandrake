@@ -1,0 +1,26 @@
+[
+  {
+    "fault": "transit",
+    "exit": 1,
+    "reading": "Crown kernel worst=1 decisions; limit=0; cases=164 resident/transit union case=164",
+    "scope": "draft candidate; central shipped-source red-seen still required after integration"
+  },
+  {
+    "fault": "capacity",
+    "exit": 1,
+    "reading": "Crown kernel worst=1 decisions; limit=0; cases=341 finite cap/range/priority regime case=341",
+    "scope": "draft candidate; central shipped-source red-seen still required after integration"
+  },
+  {
+    "fault": "busy",
+    "exit": 1,
+    "reading": "Crown kernel worst=1 decisions; limit=0; cases=709 finite cap/range/priority regime case=709",
+    "scope": "draft candidate; central shipped-source red-seen still required after integration"
+  },
+  {
+    "fault": "forced",
+    "exit": 1,
+    "reading": "Crown kernel worst=1 decisions; limit=0; cases=2212 actual protected job/mental gate case=2212",
+    "scope": "draft candidate; central shipped-source red-seen still required after integration"
+  }
+]

@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_CrownMobKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_CrownMobKernel.cs
+@@ -11,7 +11,7 @@
+   {return distanceSquared<=settleSquared||(gotoJob&&targetValid&&targetDistanceSquared<=settleSquared);}
+   public static bool IsIdle(bool mental,bool forced,bool idleJob)
+   {return !mental&&!forced&&idleJob;}
+-  public static bool HasRoom(int held,int capacity){return held<capacity;}
++  public static bool HasRoom(int held,int capacity){return held<=capacity;}
+   public static bool CanSend(int held,int capacity,bool mobber,float distanceSquared,float settleSquared,float drawSquared,bool idle,bool heading)
+   {return HasRoom(held,capacity)&&mobber&&distanceSquared>settleSquared&&distanceSquared<=drawSquared&&idle&&!heading;}
+  }

@@ -130,9 +130,11 @@ namespace RimMandrake.LeaningScrub
 
         public bool Reared => RM_FormsKernel.Reared(Find.TickManager.TicksGame, rearedUntilTick);
 
-        public void Rear(int ticks)
+        public bool Rear(int ticks)
         {
-            rearedUntilTick = RM_FormsKernel.Rear(rearedUntilTick, Find.TickManager.TicksGame, ticks);
+            if (!RM_FormsKernel.TryRear(rearedUntilTick, Find.TickManager.TicksGame, ticks, out int until)) return false;
+            rearedUntilTick = until;
+            return true;
         }
 
         public override void PostExposeData()
@@ -212,16 +214,18 @@ namespace RimMandrake.LeaningScrub
 
         public float Growth => parent is Plant plant ? plant.Growth : 1f;
 
-        public void Burst(Map map)
+        public bool Burst(Map map)
         {
+            if (!RM_FormsKernel.TryQuenchReady(Find.TickManager.TicksGame, RM_LeaningScrubSettings.quenchRecoveryDays, out int next)) return false;
             IntVec3 pos = parent.Position;
-            readyTick = RM_FormsKernel.QuenchReady(Find.TickManager.TicksGame, RM_LeaningScrubSettings.quenchRecoveryDays);
+            readyTick = next;
             // Values read off vanilla FirefoamPopper's CompProperties_Explosive.
             GenExplosion.DoExplosion(pos, map, Props.burstRadius, DamageDefOf.Extinguish, parent,
                 postExplosionSpawnThingDef: ThingDefOf.Filth_FireFoam, postExplosionSpawnChance: 1f,
                 postExplosionSpawnThingCount: 1, applyDamageToExplosionCellsNeighbors: true);
             Messages.Message("A quench venomvine has burst and drenched the fire around it.",
                 new TargetInfo(pos, map), MessageTypeDefOf.NeutralEvent, false);
+            return true;
         }
 
         public override void PostExposeData()
@@ -640,9 +644,10 @@ namespace RimMandrake.LeaningScrub
                 if (thorns != null && thorns.Armed && !thorns.Spares(p) && Due(nextThornTick, p, now))
                 {
                     RM_CompProperties_MarkedThorns pr = thorns.Props;
+                    if (!RM_FormsKernel.TryNextScratch(now, pr.contactIntervalTicks, out int nextThorn)) continue;
                     if (Scratch(p, pr.damageDef, pr.damageAmount, pr.armorPenetration, pr.bodyHeight, plant))
                     {
-                        nextThornTick[p] = RM_FormsKernel.NextScratch(now, pr.contactIntervalTicks);
+                        nextThornTick[p] = nextThorn;
                     }
                     continue;
                 }
@@ -665,9 +670,10 @@ namespace RimMandrake.LeaningScrub
                     }
                     if (Due(nextLitterTick, p, now))
                     {
+                        if (!RM_FormsKernel.TryNextScratch(now, lit.contactIntervalTicks, out int nextLitter)) break;
                         if (Scratch(p, lit.damageDef, lit.damageAmount, lit.armorPenetration, BodyPartHeight.Bottom, t))
                         {
-                            nextLitterTick[p] = RM_FormsKernel.NextScratch(now, lit.contactIntervalTicks);
+                            nextLitterTick[p] = nextLitter;
                         }
                     }
                     break;
@@ -755,8 +761,8 @@ namespace RimMandrake.LeaningScrub
                 bool wasReared = rear.Reared;
                 if (RM_FormsKernel.RearsFor(p.BodySize, rear.Props.minBodySize, plant.Growth, rear.Props.minGrowth))
                 {
-                    rear.Rear(RM_FormsKernel.RearTicks(RM_LeaningScrubSettings.rearingHours, stall, rear.Props.stallFactor));
-                    if (!wasReared && !gale && ShouldAlert(p) && now - lastRearMessageTick >= RearMessageGap)
+                    bool accepted = RM_FormsKernel.TryRearTicks(RM_LeaningScrubSettings.rearingHours, stall, rear.Props.stallFactor, out int ticks) && rear.Rear(ticks);
+                    if (accepted && !wasReared && !gale && ShouldAlert(p) && (long)now - lastRearMessageTick >= RearMessageGap)
                     {
                         lastRearMessageTick = now;
                         Messages.Message("A rearing venomvine has stood up: " + p.LabelShort + " is pushing through it.",
@@ -813,8 +819,7 @@ namespace RimMandrake.LeaningScrub
             {
                 if (tmpQuench[i].parent.Spawned)
                 {
-                    tmpQuench[i].Burst(map);
-                    burst++;
+                    if (tmpQuench[i].Burst(map)) burst++;
                 }
             }
             tmpQuench.Clear();

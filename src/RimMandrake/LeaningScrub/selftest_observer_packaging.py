@@ -17,6 +17,12 @@ def main():
     cases=0
     for dll,type_name,methods in (
         (HERE/'Assemblies/RimMandrake.LeaningScrub.dll',
+         'RimMandrake.LeaningScrub.RM_ProductionRetentionObservation',dict(ReadRetention=0)),
+        (HERE/'Assemblies/RimMandrake.LeaningScrub.dll',
+         'RimMandrake.LeaningScrub.RM_SweetlineObservation',dict(Read=0)),
+        (HERE/'Assemblies/RimMandrake.LeaningScrub.dll',
+         'RimMandrake.LeaningScrub.RM_ProductionTimingObservation',dict(BeginTiming=1,ReadTiming=0,StopTiming=0)),
+        (HERE/'Assemblies/RimMandrake.LeaningScrub.dll',
          'RimMandrake.LeaningScrub.RM_WeatherObservation',
          dict(Snapshot=1,Weight=1,BeginPrints=1,ReadPrints=0,StopPrints=0)),
         (HERE/'Assemblies/RimMandrake.LeaningScrub.dll',

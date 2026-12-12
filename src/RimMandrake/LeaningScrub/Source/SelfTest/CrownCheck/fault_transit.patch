@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/Source/Kernel/RM_CrownMobKernel.cs
++++ b/src/RimMandrake/LeaningScrub/Source/Kernel/RM_CrownMobKernel.cs
+@@ -8,7 +8,7 @@
+   public static bool IsMobber(bool spawned,bool dead,bool downed,bool wild,bool sameMobberDef)
+   {return sameMobberDef&&spawned&&!dead&&!downed&&wild;}
+   public static bool Holds(float distanceSquared,bool gotoJob,bool targetValid,float targetDistanceSquared,float settleSquared)
+-  {return distanceSquared<=settleSquared||(gotoJob&&targetValid&&targetDistanceSquared<=settleSquared);}
++  {return distanceSquared<=settleSquared;}
+   public static bool IsIdle(bool mental,bool forced,bool idleJob)
+   {return !mental&&!forced&&idleJob;}
+   public static bool HasRoom(int held,int capacity){return held<capacity;}

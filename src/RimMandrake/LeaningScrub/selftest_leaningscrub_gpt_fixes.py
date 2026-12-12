@@ -43,11 +43,12 @@ def main():
     rooms = read("RM_VenomvineRooms.cs")
     tick = method_body(rooms, "public override void MapComponentTick()")
     check("sanity: crown mob tick found", "TrySendToStand(p, stand, ext)" in tick)
-    count_at = tick.find("|| HeadingTo(p, stand, settleSq)))")
-    held_at = tick.find("held++", count_at)
-    send_at = tick.find("TrySendToStand(p, stand, ext)")
+    # Execute the shipped pure decision over the full native input regimes and
+    # inspect the actual DLL count/send/priority callsites. A changed spelling
+    # of the old HeadingTo expression cannot substitute for that evidence.
+    from selftest_crown_kernel import run as crown_native_contract
     check("SCRUB_CROWNMOB_FIX_CAP_THIRTY_IS_SIXTY: in-flight mobbers counted into held before dispatch",
-          0 < count_at < held_at < send_at, (count_at, held_at, send_at))
+          crown_native_contract(), "shipped decision plus native conditional count-before-send link")
 
     f = read("RM_VenomvineForms.cs")
     # SCRUB_GALE_FIX_LATCH_SLEEPS_THROUGH_STORM

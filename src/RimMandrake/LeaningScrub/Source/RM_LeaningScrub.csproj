@@ -71,6 +71,7 @@
     <Compile Include="RM_PlantLean.cs" />
     <Compile Include="RM_WeatherOverlay_GaleDust.cs" />
     <Compile Include="RM_VenomvineRooms.cs" />
+    <Compile Include="Kernel\RM_CrownMobKernel.cs" />
     <Compile Include="RM_RunwayBloom.cs" />
     <Compile Include="RM_SweetlineStation.cs" />
     <Compile Include="RM_VisslerArm.cs" />
@@ -78,6 +79,10 @@
     <Compile Include="RM_SweetlineHealing.cs" />
     <Compile Include="RM_EconomyCapture.cs" />
     <Compile Include="RM_WeatherObservation.cs" />
+    <Compile Include="RM_ProductionTimingObservation.cs" />
+    <Compile Include="RM_ProductionRetentionObservation.cs" />
+    <Compile Include="RM_SweetlineObservation.cs" />
+    <Compile Include="Kernel\RM_DamageObservationKernel.cs" />
     <Compile Include="RM_FireObservation.cs" />
     <Compile Include="RM_EcologyObservation.cs" />
     <Compile Include="RM_VineRoomsObservation.cs" />
@@ -86,6 +91,7 @@
     <Compile Include="RM_HomeWalkTap.cs" />
     <Compile Include="RM_StallFormsObservation.cs" />
     <Compile Include="Kernel\RM_EconomyCaptureKernel.cs" />
+    <Compile Include="Kernel\RM_ObservationJsonKernel.cs" />
     <Compile Include="RM_FormGraphics.cs" />
     <Compile Include="Kernel\RM_FormVisualKernel.cs" />
     <Compile Include="RM_ScrubEcology.cs" />

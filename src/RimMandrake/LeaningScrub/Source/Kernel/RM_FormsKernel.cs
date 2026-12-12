@@ -13,29 +13,87 @@ namespace RimMandrake.LeaningScrub
 
         // ── per-pawn scratch clocks ──
         public static bool Due(bool hasClock, int next, int now) { return !hasClock || now >= next; }
-        public static int NextScratch(int now, int intervalTicks) { return now + Math.Max(1, intervalTicks); }
+        public static bool TryNextScratch(int now, int intervalTicks, out int next) { return TryDeadline(now, Math.Max(1, intervalTicks), out next); }
+        public static int NextScratch(int now, int intervalTicks)
+        {
+            if (!TryNextScratch(now, intervalTicks, out int next)) throw new ArgumentOutOfRangeException(nameof(intervalTicks), "scratch deadline cannot be represented by the native tick clock");
+            return next;
+        }
         // Marked thorns hurt only an armed (grown) cane, only a pawn not spared by the sap-mark, and only when the clock is due.
         public static bool ThornsHurt(float growth, float minGrowth, bool spared, bool due) { return growth >= minGrowth && !spared && due; }
         // A clock is dropped when its pawn is gone or its due time passed more than 2500 ticks ago.
-        public static bool ClockStale(bool pawnGone, int now, int next) { return pawnGone || now - next > 2500; }
+        public static bool ClockStale(bool pawnGone, int now, int next) { return pawnGone || (long)now - next > 2500; }
+
+        private static bool Finite(float value) { return !float.IsNaN(value) && !float.IsInfinity(value); }
+        private static bool TryDeadline(int now, double duration, out int next)
+        {
+            next = 0;
+            if (double.IsNaN(duration) || double.IsInfinity(duration) || duration < 0 || duration > int.MaxValue) return false;
+            long future = (long)now + (long)duration;
+            if (future > int.MaxValue) return false;
+            next = (int)future;
+            return true;
+        }
 
         // ── lash ──
         public static bool Poised(int now, int readyTick) { return now >= readyTick; }
         public static bool LashStrikes(int now, int readyTick, float growth, float minGrowth, bool hasDamageDef) { return Poised(now, readyTick) && growth >= minGrowth && hasDamageDef; }
-        public static int LashReady(int now, int recoveryTicks, float recoveryFactor) { return now + Math.Max(60, (int)Math.Round(recoveryTicks * recoveryFactor)); }
+        public static bool TryLashReady(int now, int recoveryTicks, float recoveryFactor, out int next)
+        {
+            next = 0;
+            float product = recoveryTicks * recoveryFactor;
+            return Finite(recoveryFactor) && Finite(product) && TryDeadline(now, Math.Max(60, Math.Round(product)), out next);
+        }
+        public static int LashReady(int now, int recoveryTicks, float recoveryFactor)
+        {
+            if (!TryLashReady(now, recoveryTicks, recoveryFactor, out int next)) throw new ArgumentOutOfRangeException(nameof(recoveryFactor), "lash deadline cannot be represented by the native tick clock");
+            return next;
+        }
 
         // ── rearing ──
         public static int RearTicks(float hours, bool stall, float stallFactor)
         {
-            int ticks = (int)Math.Round(Math.Max(0.05f, hours) * TicksPerHour);
-            return stall ? (int)Math.Round(ticks * stallFactor) : ticks;
+            if (!TryRearTicks(hours, stall, stallFactor, out int ticks)) throw new ArgumentOutOfRangeException(nameof(hours), "rear duration cannot be represented by the native tick clock");
+            return ticks;
         }
-        public static int Rear(int rearedUntil, int now, int ticks) { return Math.Max(rearedUntil, now + ticks); }
+        public static bool TryRearTicks(float hours, bool stall, float stallFactor, out int ticks)
+        {
+            ticks = 0;
+            if (!Finite(hours)) return false;
+            float product = Math.Max(0.05f, hours) * TicksPerHour;
+            if (!Finite(product) || !TryDeadline(0, Math.Round(product), out int ordinary)) return false;
+            if (!stall) { ticks = ordinary; return true; }
+            product = ordinary * stallFactor;
+            return Finite(stallFactor) && Finite(product) && TryDeadline(0, Math.Round(product), out ticks);
+        }
+        public static bool TryRear(int rearedUntil, int now, int ticks, out int until)
+        {
+            until = rearedUntil;
+            if (!TryDeadline(now, ticks, out int next)) return false;
+            until = Math.Max(rearedUntil, next);
+            return true;
+        }
+        public static int Rear(int rearedUntil, int now, int ticks)
+        {
+            if (!TryRear(rearedUntil, now, ticks, out int until)) throw new ArgumentOutOfRangeException(nameof(ticks), "rear deadline cannot be represented by the native tick clock");
+            return until;
+        }
         public static bool Reared(int now, int rearedUntil) { return now < rearedUntil; }
         public static bool RearsFor(float bodySize, float minBodySize, float growth, float minGrowth) { return growth >= minGrowth && bodySize >= minBodySize; }
 
         // ── quench ──
-        public static int QuenchReady(int now, float recoveryDays) { return now + (int)Math.Round(Math.Max(0.1f, recoveryDays) * TicksPerDay); }
+        public static bool TryQuenchReady(int now, float recoveryDays, out int next)
+        {
+            next = 0;
+            if (!Finite(recoveryDays)) return false;
+            float product = Math.Max(0.1f, recoveryDays) * TicksPerDay;
+            return Finite(product) && TryDeadline(now, Math.Round(product), out next);
+        }
+        public static int QuenchReady(int now, float recoveryDays)
+        {
+            if (!TryQuenchReady(now, recoveryDays, out int next)) throw new ArgumentOutOfRangeException(nameof(recoveryDays), "quench deadline cannot be represented by the native tick clock");
+            return next;
+        }
         public static bool QuenchReadyNow(int now, int readyTick) { return now >= readyTick; }
         public static bool FireInReach(int dx, int dz, float triggerRadius) { return (float)dx * dx + (float)dz * dz <= triggerRadius * triggerRadius; }
 
