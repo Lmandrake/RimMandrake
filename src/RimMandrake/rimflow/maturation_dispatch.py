@@ -3420,8 +3420,9 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
             put("live", "certificate rerun %s published %s; this tree has not synced it yet, so the certificate read "
                 "here predates it" % (prior["unit"], mine["published"]))
             return "decided"
-        elif prior.get("unit") and mine and (mine.get("race") or AUT.wait_refusal(str(mine.get("error") or "")) or (
-                "stopped on a conflict in: design/concepts/%s/version/test_table.json" % mod) in str(mine.get("error"))):
+        elif prior.get("unit") and mine and (mine.get("race") or AUT.wait_refusal(str(mine.get("error") or ""))
+                                             or derived_conflict(mine.get("error"), mod)
+                                             or stranded_stamp(mine.get("error"), mod)):
             # the rerun was refused a pool clone, a cause that ends by itself: it starts again, no try spent, never a
             # form repair (RIMMANDRAKE_UNBLOCK_PYRE_VISIT_SIX_HELD_BY_AN_ART_PICK_THAT_IS_HIS)
             void = "the rerun %s waited on a cause that ends by itself (no try spent): %s" % (
@@ -3651,6 +3652,56 @@ def _route_support(clone, mod, cv, fx, now):
     return routes, None
 
 
+def rerun_derived(mod):
+    """-> the files a certificate rerun writes and publishes for mod: derived, so its stamp commit may be dropped."""
+    return ("design/concepts/%s/version/test_table.json" % mod, "design/concepts/%s/version/evidence/red_seen.json" % mod)
+
+
+def conflict_paths(text):
+    """-> the paths a publish's replay conflict lists ("stopped on a conflict in: a, b. Your commit ..."), [] when none.
+    The list is read whole: a first-path read kept its comma and missed a two-file conflict
+    (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_NINE)."""
+    m = re.search(r"stopped on a conflict in: (.+?)(?:\. Your commit|\.?\s*$)", str(text or ""), re.M)
+    return [x.strip() for x in m.group(1).split(",") if x.strip()] if m else []
+
+
+def derived_conflict(text, mod):
+    """-> True when a publish's replay conflict lies only in mod's derived rerun files (a race, never a hand merge)."""
+    got = conflict_paths(text)
+    return bool(got) and set(got) <= set(rerun_derived(mod))
+
+
+_STRANDED = re.compile(r"reused (\S+) but its \./sync failed \(exit \d+\): REFUSED: local commit [0-9a-f]+ "
+                       r"maturation: (\S+) certificate rerun on its build")
+
+
+def stranded_stamp(error, mod):
+    """-> the pool clone that a ./sync refused for mod's own certificate-rerun stamp commit, or None
+    (RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_NINE: a stamp commit left by a failed publish wedged every
+    later rerun of WreckedMachines)."""
+    m = _STRANDED.search(str(error or ""))
+    return m.group(1) if m and m.group(2) == mod else None
+
+
+def drop_stranded_stamp(clone, mod, runner, kw):
+    """In mod's certificate-rerun pool clone, drop the local commits and edits that ./sync refused when they touch only
+    the derived rerun files (the clone has one owner; the next run writes them again). -> a line saying what was
+    dropped, or None when anything else is touched (it is kept: the refusal stands)."""
+    log = runner(["git", "log", "--format=", "--name-only", "refs/remotes/origin/main..HEAD"], cwd=clone, timeout=120,
+                 **kw)  # budget: class=call
+    st = runner(["git", "status", "--porcelain", "--untracked-files=no"], cwd=clone, timeout=120, **kw)  # budget: class=call
+    if log.returncode or st.returncode:
+        return None
+    paths = {ln.strip() for ln in (log.stdout or "").splitlines() if ln.strip()}
+    paths |= {ln[3:].strip() for ln in (st.stdout or "").splitlines() if len(ln) > 3}
+    if not paths or not paths <= set(rerun_derived(mod)):
+        return None
+    r = runner(["git", "reset", "--hard", "refs/remotes/origin/main"], cwd=clone, timeout=120, **kw)  # budget: class=call
+    if r.returncode:
+        return None
+    return "dropped its own stranded stamp commit (%s) in %s" % (", ".join(sorted(paths)), clone)
+
+
 def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time.time, fx=None, code=None):
     """The unit's body: in its own full pool clone (synced to origin/main), refuse a slim clone when deciders read
     media, run `maturation.py certificate MOD --run --resume`, replay any applicable stored `red_seen` patches,
@@ -3667,9 +3718,19 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
     rel = "design/concepts/%s/version/test_table.json" % mod
     rel_red = "design/concepts/%s/version/evidence/red_seen.json" % mod
     kw = {"capture_output": True, "text": True, "stdin": subprocess.DEVNULL}
+    take = take or (lambda item: DH.take_clone(item, full=True))
     try:
-        clone, said = (take("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper()) if take is not None
-                       else DH.take_clone("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper(), full=True))
+        try:
+            clone, said = take("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper())
+        except RuntimeError as e:
+            # a stamp commit a failed publish left behind is derived: dropped, then the clone is taken again (repair and
+            # continue; RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_NINE)
+            stuck = stranded_stamp(str(e), mod)
+            healed = stuck and drop_stranded_stamp(stuck, mod, runner, kw)
+            if not healed:
+                raise
+            res["healed"] = healed
+            clone, said = take("RIMMANDRAKE_RERUN_%s_CERTIFICATE" % mod.upper())
         res["clone"] = clone
         if code:
             laid = _look_cal_lay(clone, code, runner, kw)
@@ -3730,16 +3791,15 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
                         *changed], cwd=clone, timeout=21600, **kw)  # budget: class=publish
             m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", (p.stdout or "") + (p.stderr or ""))
             out = (p.stdout or "") + (p.stderr or "")
-            hit = re.search(r"stopped on a conflict in: (\S+?)\.?\s", out + " ")
             if m:
                 res["published"] = m.group(1)
-            elif hit and hit.group(1).rstrip(".") in (rel, rel_red):
+            elif derived_conflict(out, mod):
                 # a newer table reached origin while the rerun worked (Pyrelands, 2026-11-22: a testq-blocks commit in
                 # its 449 s): the stamp commit is derived and this clone has one owner, so it is dropped and the tick
                 # starts the rerun again on the new table (cert_rerun_decide), never a hand merge
                 runner(["git", "reset", "--hard", "origin/main"], cwd=clone, timeout=120, **kw)  # budget: class=call
                 res.update(race=True, error="RERUN RACE: a newer %s reached origin while the rerun worked; its stamp "
-                                            "commit was dropped and the rerun starts again" % hit.group(1).rstrip("."))
+                                            "commit was dropped and the rerun starts again" % ", ".join(conflict_paths(out)))
             else:
                 res["error"] = "publish exit %d: %s" % (p.returncode, out)
         else:

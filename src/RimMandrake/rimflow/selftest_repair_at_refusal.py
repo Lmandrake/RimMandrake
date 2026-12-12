@@ -725,6 +725,117 @@ def t_a_raced_cert_rerun_publish_starts_again():
           "a-raced-cert-rerun-publish-starts-again: an older result's conflict text starts it again (%s)" % got)
 
 
+WM_STRANDED = ("RuntimeError: reused /pool/clones/RIMMANDRAKE_RERUN_FAKEFLOW_CERTIFICATE.det but its ./sync failed (exit 1): "
+               "REFUSED: local commit e1e8fac4078 maturation: FakeFlow certificate rerun on its build (dispatch, zero "
+               "tokens) is NOT on origin/main (2 path(s) differ, e.g. design/concepts/FakeFlow/version/evidence/"
+               "red_seen.json). Land it first (land.sh <sha> <paths>), then sync")
+
+
+def t_a_stranded_stamp_commit_is_dropped_and_the_rerun_goes_on():
+    """RIMMANDRAKE_REPAIR_WRECKEDMACHINES_FORM_REFUSAL_AT_THE_RUN_NINE (2026-12-12 08:36 PST): the WreckedMachines rerun's
+    publish stopped on a conflict in BOTH derived files ("...red_seen.json, ...test_table.json"); the race reader took
+    the first path with its comma, read no race, and left the stamp commit on the pool clone, so every later rerun's
+    ./sync refused it ("local commit ... is NOT on origin/main") and the tick owed a form repair on each build. Now a
+    conflict confined to the derived files is a race, a clone stranded by its own derived stamp commit is reset before
+    it syncs, and the tick reads that old refusal as a cause the next worker heals."""
+    import shutil
+    import subprocess as SP
+    import types
+    mod = "FakeFlow"
+    rel = "design/concepts/%s/version/test_table.json" % mod
+    rel_red = "design/concepts/%s/version/evidence/red_seen.json" % mod
+    # (a) a conflict in both derived files is a race: the stamp commit is dropped
+    both = ("REFUSED: replaying e1e8fac40789 onto origin/main stopped on a conflict in: %s, %s. Your commit is intact "
+            "on HEAD.\n" % (rel_red, rel))
+    calls = []
+
+    def runner(argv, cwd=None, **kw):
+        calls.append(list(argv))
+        if "certificate" in argv:
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps({"ok": True, "rows": [
+                {"status": "REFUSED", "clause": "red_seen", "test": "t1"}], "run": {}}), stderr="")
+        if "red-seen" in argv:
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps({"replayed": ["t1"]}), stderr="")
+        if argv[:2] == ["git", "status"]:
+            return types.SimpleNamespace(returncode=0, stdout=" M %s\n M %s\n" % (rel, rel_red), stderr="")
+        if argv[0] == "./publish":
+            return types.SimpleNamespace(returncode=2, stdout="tree checks: 4 green\n" + both, stderr="")
+        return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+    d = tempfile.mkdtemp(prefix="rerunstrand_")
+    old = MD.rerun_dir
+    try:
+        MD.rerun_dir = lambda: d
+        res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
+                                   now=lambda: NOW)
+        check(res.get("race") and ["git", "reset", "--hard", "origin/main"] in calls and not res.get("published"),
+              "a-stranded-stamp-commit: a conflict in both derived files is a race, its commit dropped (%s)"
+              % res.get("error"))
+        # (b) a clone stranded by its own derived stamp commit is reset, then taken again; the rerun goes on
+        repo = os.path.join(d, "clone")
+        origin = os.path.join(d, "origin.git")
+        g = lambda *a, cwd=repo: SP.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True)  # noqa: E731
+        SP.run(["git", "init", "-q", "--bare", "-b", "main", origin], check=True)
+        SP.run(["git", "clone", "-q", origin, repo], check=True, capture_output=True)
+        g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        for pth in (rel, rel_red, "other.txt"):
+            os.makedirs(os.path.dirname(os.path.join(repo, pth)) or repo, exist_ok=True)
+            open(os.path.join(repo, pth), "w").write("base\n")
+        g("add", "-A"); g("commit", "-qm", "base"); g("push", "-q", "origin", "HEAD:main"); g("fetch", "-q")
+        base = g("rev-parse", "HEAD").stdout.strip()
+
+        def strand(paths):
+            g("reset", "-q", "--hard", base)
+            for pth in paths:
+                open(os.path.join(repo, pth), "w").write("stamp\n")
+            g("commit", "-qam", "maturation: %s certificate rerun on its build (dispatch, zero tokens)" % mod)
+        takes = []
+
+        def take(item):
+            takes.append(item)
+            ahead = g("rev-list", "--count", "refs/remotes/origin/main..HEAD").stdout.strip()
+            if ahead != "0":
+                raise RuntimeError(WM_STRANDED.replace("RuntimeError: ", "").replace(
+                    "/pool/clones/RIMMANDRAKE_RERUN_FAKEFLOW_CERTIFICATE.det", repo))
+            return repo, "reused"
+
+        def runner_b(argv, cwd=None, **kw):
+            if argv[0] == "git":
+                return SP.run(argv, cwd=cwd, capture_output=True, text=True)
+            if "certificate" in argv:
+                return types.SimpleNamespace(returncode=0, stdout=json.dumps({"ok": True, "rows": [], "run": {}}),
+                                             stderr="")
+            return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+        strand([rel, rel_red])
+        res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner_b, take=take, now=lambda: NOW)
+        check(len(takes) == 2 and res.get("ok") and not res.get("error") and res.get("healed")
+              and g("rev-parse", "HEAD").stdout.strip() == base,
+              "a-stranded-stamp-commit: the worker drops its own derived stamp commit and takes the clone again "
+              "(takes %d, ok %s, error %s, healed %s)" % (len(takes), res.get("ok"), res.get("error"), res.get("healed")))
+        # a stranded commit that touches any other file is kept, and the refusal stands
+        takes.clear()
+        strand([rel, "other.txt"])
+        res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner_b, take=take, now=lambda: NOW)
+        check(len(takes) == 1 and "is NOT on origin/main" in str(res.get("error"))
+              and g("rev-parse", "HEAD").stdout.strip() != base,
+              "a-stranded-stamp-commit: a stranded commit beyond the derived files is kept (%s)" % res.get("error"))
+    finally:
+        MD.rerun_dir = old
+        shutil.rmtree(d, ignore_errors=True)
+    # (c) the tick reads the old stranded refusal as a cause the next worker heals: it starts again, owes no repair
+    key = MD.stale_key(CERT)
+    for err, want in ((WM_STRANDED, "launch"),
+                      (WM_STRANDED.replace("maturation: FakeFlow certificate rerun", "some hand commit"), "decided")):
+        s = {"cert_rerun": {"key": key, "unit": "rm-cert-rerun-x", "at": NOW - 600, "failed": None, "tries": 1}}
+        f = {"certificate": CERT, "cert_rerun_result": {"unit": "rm-cert-rerun-x", "ok": None, "published": None,
+                                                         "error": err}}
+        row = {"mod": mod}
+        got = MD.cert_rerun_decide({}, s, f, row, lambda dd, w, need=None: None, NOW)
+        check(got == want and bool(s.get("form_repairs")) == (want == "decided"),
+              "a-stranded-stamp-commit: the tick reads %s -> %s (want %s), owes %d repair(s)" % (
+                  "its own stranded stamp commit" if want == "launch" else "another stranded commit", got, want,
+                  len(s.get("form_repairs") or [])))
+
+
 def t_the_cert_rerun_writes_the_derived_testq_blocks():
     """RIMMANDRAKE_FIX_STAGE_SIX_CHECKS_SELFTEST_RED_ON_MAIN_PYRELANDS (2026-11-29): Pyrelands reached Stage 6 with 4
     takeable checks and no testq block, and selftest_stage6_checks went red on main; the fifth hand resync of a file a
@@ -1157,7 +1268,8 @@ def main():
               t_a_refused_repair_launch_reuses_its_filed_item, t_repairing_is_a_named_wait_never_paused,
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
-              t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks,
+              t_a_raced_cert_rerun_publish_starts_again, t_a_stranded_stamp_commit_is_dropped_and_the_rerun_goes_on,
+              t_the_cert_rerun_writes_the_derived_testq_blocks,
               t_a_router_wait_on_the_card_look_is_a_wait, t_a_card_look_waits_for_the_push_of_its_commit,
               t_cert_refusal_waits_for_repair_landing, t_another_mods_repair_of_the_same_refusal_is_shared):
         try:
