@@ -229,6 +229,7 @@ def test_switch_scenes_see_the_factory_menu_and_its_cell():
         pass
     asked = [a.get("project") for tool, a in game.calls if tool == "jawa/research_finish_project"]
     assert asked == list(RS.V.FACTORY_RESEARCH), asked
+    assert "every=True" in inspect.getsource(RS.V.scene_all_switches_off), "every original's own research, all lines off"
 
 
 def test_read_never_calls_stage_and_sends_no_staged_bay_write():

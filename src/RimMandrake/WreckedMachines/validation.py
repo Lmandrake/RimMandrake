@@ -1326,10 +1326,14 @@ def _staged_wreck(t, key, x, z, rot="south", terrain=None, faction="player"):
     return _build(t, _line(t, ms, key)["wrecked"], x, z, rot=rot, faction=faction)
 
 
-def _factory_researched(t, sid):
+def _factory_researched(t, sid, every=False):
     """Staging: the factory mod's own research finished, as a save of play holds it. The build menu shows a factory
     machine only when its research is done (Designator_Build.Visible), and each start resets research: every line off,
     no factory machine read as in the menu (sc_switch_machine_off, sc_all_switches_off, rehearsal 2026-12-12)."""
+    if every:
+        # Four originals come from other mods, each behind its own research (biofuelrefinery, cannery, fishfarm,
+        # masonrysaw read not in the menu with only the factory mod's research done, rehearsal 2026-12-12).
+        t.bridge_call("jawa/research_bulk", mode="finish_all")
     for p in FACTORY_RESEARCH:
         t.bridge_call("jawa/research_finish_project", project=p, doCompletionDialog=False, doCompletionLetter=False)
     left = [p for p in FACTORY_RESEARCH if not _researched(t, p)]
@@ -2438,7 +2442,7 @@ def scene_all_switches_off(t):
     with t.component("start_all_switches_off"):
         if _live(t):
             ms = st["ms"] = _start(t, "sc_all_switches_off", lines_on=False)
-            _factory_researched(t, "sc_all_switches_off")
+            _factory_researched(t, "sc_all_switches_off", every=True)
             on = sorted(k for k, m in ms.items() if m.get("on") == "true")
             if on:
                 raise ExpectationFailed("start: lines still on %s (the row starts from a load with every line off)" % on)

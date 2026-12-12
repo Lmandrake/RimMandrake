@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "mod": "WreckedMachines",
-  "fingerprint": "d29b6a50ba44d6fe346628d8b559f6c98e7c9c1750eaf9b4c3b3fb271d72a1f0",
+  "fingerprint": "9f3999727feac107e97fbf20bac6b8d284ea5a2a1a9bb00a4a3be94a1bd81214",
   "state": "INCOMPLETE",
-  "at": 1797103122.838264,
-  "written": 1797107432.5409586,
+  "at": 1797108916.622873,
+  "written": 1797113983.8687997,
   "game": "ArchBig",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse WreckedMachines --game ArchBig --speed Ultrafast",
   "rehearsal_speed": "Ultrafast",
@@ -15,8 +15,8 @@
   "saved": {
     "save": "RM_Range_WreckedMachines",
     "confirmed": true,
-    "sha256": "0b293a29fa114870b898060a0fc67305ba2e7225365c635d4a8079bf69a136c2",
-    "defs": "5986dd4ea8d0dca28d674330d463df9bce131a98fcefd40108827247cbd505b6",
+    "sha256": "4235ff9037f9384245509ff982b7dcbf7ed4be2f6312b87454dc0c083caa4910",
+    "defs": "c31b2ed3cf9a29a4ad0b9058c6457886063dcbc95173c65ea5b7f8b9fd376aa2",
     "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_WreckedMachines.rws"
   },
   "null": {
@@ -28,9 +28,12 @@
   "null_before_first_scene": {
     "state": "PASS"
   },
+  "null_after_final_load": {
+    "state": "PASS"
+  },
   "scenes": {
     "smelter_comes_home": {
-      "wall_seconds": 2057.3246918909717,
+      "wall_seconds": 2917.73450335901,
       "null_after_load": {
         "state": "PASS"
       },
@@ -60,7 +63,7 @@
           "evidence": "{'sc_carry_wreck_home': {'value': 'PASS', 'components': {'start_carry_wreck_home': 'PASS', 'colonist_carries_each_wreck_home': 'PASS', 'every_wreck_has_a_carried_form': 'PASS', 'control_wall_uninstall"
         },
         "inv_study_the_wreck": {
-          "value": "FAIL",
+          "value": "PASS",
           "evidence": "{'sc_second_study': {'value': 'PASS', 'components': {'start_second_study': 'PASS', 'control_no_study_keeps_second_locked': 'PASS', 'study_survives_reload': 'PASS', 'second_project_opens_after_study': "
         },
         "last_repair_needs_component": {
@@ -72,11 +75,11 @@
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "repair_on_the_machine": {
-          "value": "PASS",
+          "value": "FAIL",
           "evidence": "{'sc_component_gate': {'value': 'PASS', 'components': {'start_component_gate': 'PASS', 'no_component_order_names_it': 'PASS', 'delivered_component_comes_back_on_cancel': 'PASS', 'repair_on_the_machine"
         },
         "study_opens_research": {
-          "value": "FAIL",
+          "value": "PASS",
           "evidence": "{'sc_second_study': {'value': 'PASS', 'components': {'start_second_study': 'PASS', 'control_no_study_keeps_second_locked': 'PASS', 'study_survives_reload': 'PASS', 'second_project_opens_after_study': "
         },
         "wreck_comes_home": {
@@ -86,7 +89,7 @@
       }
     },
     "wrecks_in_the_world": {
-      "wall_seconds": 1528.0750106699998,
+      "wall_seconds": 1401.8697915070225,
       "null_after_load": {
         "state": "PASS"
       },
@@ -101,7 +104,7 @@
         },
         "inv_wreck_found_in_world": {
           "value": "FAIL",
-          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': \"FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
         },
         "last_repair_needs_component": {
           "value": "PASS",
@@ -109,7 +112,7 @@
         },
         "wreck_comes_home": {
           "value": "FAIL",
-          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': \"FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
+          "evidence": "{'sc_caravan_wreck_home': {'value': 'FAIL', 'components': {'start_caravan_wreck_home': 'PASS', 'caravan_brings_the_wreck_home': 'FAIL: ExpectationFailed: no Wrecked autoloom stands at the home cell 48"
         },
         "wreck_is_found": {
           "value": "PASS",
@@ -118,7 +121,7 @@
       }
     },
     "ancient_factory_floor": {
-      "wall_seconds": 456.6001160670421,
+      "wall_seconds": 467.13831410201965,
       "null_after_load": {
         "state": "PASS"
       },
@@ -157,7 +160,7 @@
         },
         "levels_told_apart": {
           "value": "FAIL",
-          "evidence": "{'sc_marks_agree': {'value': 'FAIL', 'components': {'start_marks_agree': 'FAIL: ExpectationFailed: start: the Kludged smelter is not broken down', 'marks_match_power_state': \"UNMEASURED: upstream fail"
+          "evidence": "{'sc_marks_agree': {'value': 'FAIL', 'components': {'start_marks_agree': \"FAIL: ExpectationFailed: start: the Kludged smelter is not broken down: inspect {'success': True, 'message': '1 thing(s) inspe"
         },
         "only_by_repair": {
           "value": "PASS",
@@ -174,7 +177,7 @@
       }
     },
     "switches_off": {
-      "wall_seconds": 177.0310378249851,
+      "wall_seconds": 178.97038918401813,
       "null_after_load": {
         "state": "PASS"
       },
@@ -184,16 +187,16 @@
           "evidence": "{'sc_forge_plasteel': {'value': 'PASS', 'components': {'start_forge_plasteel': 'PASS', 'kludged_forge_no_plasteel': 'PASS', 'refurbished_forge_makes_plasteel': 'PASS', 'old_forge_projects_and_settings"
         },
         "inv_donor_smelter_hidden": {
-          "value": "FAIL",
-          "evidence": "{'sc_switch_machine_off': {'value': 'FAIL', 'components': {'start_switch_machine_off': 'PASS', 'lines_off_give_machines_back': \"FAIL: ExpectationFailed: autoloom off: menu False, projects []; power ce"
+          "value": "PASS",
+          "evidence": "{'sc_switch_machine_off': {'value': 'PASS', 'components': {'start_switch_machine_off': 'PASS', 'lines_off_give_machines_back': 'PASS', 'control_smelter_reads_the_same': 'PASS'}}}"
         },
         "inv_mod_settings": {
           "value": "FAIL",
-          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['smelter', 'alloyforge', 'ammopr"
+          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['biofuelrefinery', 'cannery', 'f"
         },
         "inv_power_cell_line": {
-          "value": "FAIL",
-          "evidence": "{'sc_switch_machine_off': {'value': 'FAIL', 'components': {'start_switch_machine_off': 'PASS', 'lines_off_give_machines_back': \"FAIL: ExpectationFailed: autoloom off: menu False, projects []; power ce"
+          "value": "PASS",
+          "evidence": "{'sc_switch_machine_off': {'value': 'PASS', 'components': {'start_switch_machine_off': 'PASS', 'lines_off_give_machines_back': 'PASS', 'control_smelter_reads_the_same': 'PASS'}}}"
         },
         "levels_of_function": {
           "value": "PASS",
@@ -201,12 +204,12 @@
         },
         "switch_gives_machine_back": {
           "value": "FAIL",
-          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['smelter', 'alloyforge', 'ammopr"
+          "evidence": "{'sc_all_switches_off': {'value': 'FAIL', 'components': {'start_all_switches_off': 'PASS', 'everything_back_to_the_factory_mod': \"FAIL: ExpectationFailed: not in menu ['biofuelrefinery', 'cannery', 'f"
         }
       }
     },
     "from_saves_of_play": {
-      "wall_seconds": 1.086853361921385,
+      "wall_seconds": 0.9396394840441644,
       "null_after_load": {
         "state": "PASS"
       },
