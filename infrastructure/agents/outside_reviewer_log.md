@@ -10205,3 +10205,20 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-11-ledger-clock-times/boundary.md`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-11-ledger-clock-times.boundary.md.json`, and `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_ledger_clock_times.py.json` whole beside `src/RimMandrake/rimflow/clock_times.py`, `src/RimMandrake/rimflow/cli.py` (`main`, `_write_one`, `_CLOCK_NOTES`, and `build_parser` dest matching across all 8 `FIELDS` flags of `note`, `file`, and `close`), and `src/RimMandrake/rimflow/selftest_ledger_clock_times.py`. Verified `boundary_check.py` covers 7 of 7 promises (`CT_BC_RC=0`), `selftest_ledger_clock_times.py` passes (`PASS (0 failed)`, `CT_ST_RC=0`), `code_review_status.py check clock_times.py` reads `CLEAN` (`CT_CRS_RC=0`), `selftest_shared_lists.py` passes (`ALL PASS`), and `style_door.py` reads `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all three files clean at `0f927ec7532` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE form-flag-ended-selftests (4 files)   Fri Dec 11 19:51:06 PST 2026
+- files: src/RimMandrake/rimflow/selftest_designer_mend.py, src/RimMandrake/rimflow/selftest_fast_add.py, src/RimMandrake/rimflow/selftest_fresh_read_beside.py, src/RimMandrake/rimflow/selftest_waiting_starts.py
+- result: CLEAN
+- what: Read all four selftest files whole beside their boundary pages after form-only flags ended in `0db25d9b48a`. Each selftest passed cleanly under `OUTSIDE_REVIEWER` with isolated temporary directories and no live writes. `boundary_check.py` covered 7/7 (`designer-mends`), 18/18 (`fast-add`), 23/23 (`fresh-read-beside`), and 18/18 (`who-starts-next`) promises. `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all four clean at `e768f452a07`.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE form-flag-ended-pages (5 files)   Fri Dec 11 19:51:06 PST 2026
+- files: design/specs/2026-11-29-one-control-store/boundary.md, design/specs/2026-12-01-conductor-jobs/boundary.md, design/specs/2026-12-06-pipeline-integration/boundary.md, design/specs/2026-12-09-seat-model-in-store/boundary.md, design/specs/2026-12-10-building-art-sheet/boundary.md
+- result: CLEAN
+- what: Read all five boundary pages whole after form-only flags ended in `0db25d9b48a`. Every cited repo path exists (`missing=[]`). `boundary_check.py` covered 35/35 (`one-control-store`), 7/7 (`conductor-jobs`), 28/28 (`pipeline-integration`), 6/6 (`seat-model-in-store`), and 5/5 (`building-art-sheet`) promises. All associated selftests (`selftest_control_settings.py`, `selftest_conductor_jobs.py`, `selftest_handoff_record.py`, `selftest_handoff_record_writers.py`, `selftest_detached_end_record.py`, `selftest_clone_return.py`, `selftest_seat_model_from_store.py`, `selftest_building_subjects.py`) passed with exit 0. `style_door.py` read `RESULT: GREEN`. No broken promise, test gap, or wrong line found. Marked all five clean at `e768f452a07` (`RESULT: 1 left of 2510 matched`: `2026-12-10-building-art-sheet.boundary.md.json`, authored by `outside-reviewer` in `0987b015bf3`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
