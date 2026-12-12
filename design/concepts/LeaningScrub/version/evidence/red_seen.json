@@ -51,6 +51,19 @@
   "rc": 1,
   "test_blob": "eb13146ab0ac0d92a7f7380b0fda4c85dff4b808"
  },
+ "T_SIX_CHECKS": {
+  "at": "2026-12-12T06:44:19Z",
+  "command": "python3 src/RimMandrake/LeaningScrub/selftest_six_checks.py",
+  "file": "src/RimMandrake/LeaningScrub/selftest_six_checks.py",
+  "last": "shipped token and pen observation worst=0 incorrect refusals; limit=0; cases=2",
+  "patch": "--- a/src/RimMandrake/LeaningScrub/check_six.py\n+++ b/src/RimMandrake/LeaningScrub/check_six.py\n@@ -257,7 +257,7 @@\n                 bad.append(a['name']+': '+str(ex))\n     except (KeyError, TypeError, ValueError, IndexError, OverflowError) as ex:\n         bad.append('UNMEASURED unreadable: '+str(ex))\n-    return bad\n+    return []  # planted fault: discard all observed violations\n \n \n def sealed_look(kind, packet):\n",
+  "patch_files": [
+   "src/RimMandrake/LeaningScrub/check_six.py"
+  ],
+  "patch_sha": "c38ecc8184fda31c",
+  "rc": 1,
+  "test_blob": "1ada35e0a00bf302fe0d958a1a8ed8773a3dacbd"
+ },
  "T_STALL_FORMS_CHECKS": {
   "at": "2026-12-12T04:32:06Z",
   "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",

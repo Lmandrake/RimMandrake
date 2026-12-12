@@ -7,7 +7,6 @@ import copy
 import hashlib
 import json
 from pathlib import Path
-import shlex
 import subprocess
 import sys
 import tempfile
@@ -238,23 +237,31 @@ class Instruments(unittest.TestCase):
     def test_entries_and_cli(self):
         import validation_six as V
 
-        table = C.ROOT / 'design/concepts/LeaningScrub/version/test_table.json'
-        entries = json.loads(table.read_text())['tests']
+        catalog = C.ROOT / 'design/concepts/LeaningScrub/scenes.json'
+        entries = {s['id']: s for s in json.loads(catalog.read_text())['scenes']}
         reader = str(Path(V.__file__).relative_to(C.ROOT))
-        checker = str(Path(C.__file__).relative_to(C.ROOT))
         self.assertEqual({n for n, _ in V.suite.chains}, {'scene_' + k for k in C.ARMS})
         for kind in C.ARMS:
             with self.subTest(kind=kind):
                 entry = entries['sc_' + kind]
-                command = shlex.split(entry['command'])
+                file, scene = entry['entry_point'].split('::')
+                command = ['python3', file, scene]
                 self.assertEqual(command, ['python3', reader, 'scene_' + kind])
-                self.assertEqual(entry['file'], reader)
-                self.assertIn(checker, entry['reads'])
                 p = subprocess.run([sys.executable, *command[1:]], cwd=C.ROOT,
                                    capture_output=True, text=True, env={})
                 self.assertEqual(p.returncode, 1, p.stderr)
                 self.assertEqual(json.loads(p.stdout)['outcome'], 'UNMEASURED')
         print('entry commands worst=0 false passes; limit=0; cases=6')
+
+    def test_entries_before_table_generation(self):
+        original = Path.read_text
+        def before_table(path, *args, **kwargs):
+            if path == C.ROOT / 'design/concepts/LeaningScrub/version/test_table.json':
+                raise FileNotFoundError('table maker has not written generated output yet')
+            return original(path, *args, **kwargs)
+        with patch.object(Path, 'read_text', before_table):
+            self.test_entries_and_cli()
+        print('entry source worst=0 generated-output dependencies; limit=0; cases=6')
 
     def test_packets_and_seals(self):
         for kind in C.ARMS:

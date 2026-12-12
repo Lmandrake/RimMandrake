@@ -69,6 +69,7 @@ def t_table_build_records_offline_scene_runs():
             "selftest_edge_checks.py",
             "selftest_stall_forms_checks.py",
             "selftest_ecology_checks.py",
+            "selftest_six_checks.py",
         ):
             (mod / name).touch()
 
@@ -118,6 +119,13 @@ def t_table_build_records_offline_scene_runs():
         for kind in ecology_kinds:
             scenes.append({'id':'sc_'+kind,'entry_point':f'{ecology.relative_to(root)}::scene_{kind}',
                            'requirement':['live_observer']})
+        six = mod / 'validation_six.py'
+        six_kinds=('sworn','tree_shed','tree_scratch','tree_healing','tree_traces','tanglefuzz')
+        six.write_text(''.join(f'def scene_{kind}(t=None): raise RuntimeError("live reader executed")\n'
+                              for kind in six_kinds))
+        for kind in six_kinds:
+            scenes.append({'id':'sc_'+kind,'entry_point':f'{six.relative_to(root)}::scene_{kind}',
+                           'requirement':['live_observer']})
         for file, data in (
             (concept / "tree.json", {"leaves": [
                 {"id": "observer", "tier_proposed": "offline"},
@@ -166,6 +174,25 @@ def t_table_build_records_offline_scene_runs():
         ecology_offline=table['tests']['T_ECOLOGY_CHECKS']
         assert ecology_reads.issubset(ecology_offline['reads']), ecology_offline
         assert ecology_offline['runs_today']['ran'] is True and ecology_offline['runs_today']['rc']==0, ecology_offline
+        six_reads={
+            'src/RimMandrake/LeaningScrub/check_six.py',
+            'src/RimMandrake/LeaningScrub/validation_six.py',
+            'src/RimMandrake/LeaningScrub/Source/RM_SweetlineStation.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_SweetlineScratching.cs',
+            'src/RimMandrake/LeaningScrub/Source/RM_VenomvineForms.cs',
+            'src/RimMandrake/LeaningScrub/Defs/ThingDefs_Plants/RM_SweetlineTree.xml',
+            'design/concepts/LeaningScrub/scenes.json',
+            'design/concepts/LeaningScrub/version/judge_look_scenes.json',
+            'src/RimMandrake/rimflow/judge_beside.py',
+        }
+        for kind in six_kinds:
+            test=table['tests']['sc_'+kind]
+            assert test['command']==f'python3 src/RimMandrake/LeaningScrub/validation_six.py scene_{kind}',test
+            assert test['entry_exists'] is True and test['runs_today']['ran'] is False,test
+            assert six_reads.issubset(test['reads']),test
+        six_offline=table['tests']['T_SIX_CHECKS']
+        assert six_reads.issubset(six_offline['reads']),six_offline
+        assert six_offline['runs_today']['ran'] is True and six_offline['runs_today']['rc']==0,six_offline
         live = table["tests"]["scene_live"]
         assert live["kind"] == "live_minimal", live
         assert not (root / "live-ran.mark").exists(), "live scene executed during table construction"
@@ -179,7 +206,7 @@ def t_table_build_records_offline_scene_runs():
             assert gzip.decompress(log.read_bytes()).decode().strip() == f"{entry} ran", run
             logs.append(log)
         assert logs[0] != logs[1], logs
-        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=8")
+        print("table build worst=0 missing, incorrect, or unexpected scene runs; limit=0; cases=14")
 
 
 def t_offline_output_is_lossless_compressed():

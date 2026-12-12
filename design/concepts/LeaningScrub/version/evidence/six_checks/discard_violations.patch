@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/LeaningScrub/check_six.py
++++ b/src/RimMandrake/LeaningScrub/check_six.py
+@@ -257,7 +257,7 @@
+                 bad.append(a['name']+': '+str(ex))
+     except (KeyError, TypeError, ValueError, IndexError, OverflowError) as ex:
+         bad.append('UNMEASURED unreadable: '+str(ex))
+-    return bad
++    return []  # planted fault: discard all observed violations
+ 
+ 
+ def sealed_look(kind, packet):

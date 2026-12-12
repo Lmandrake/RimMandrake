@@ -1,0 +1,39 @@
+{
+  "command": "python3 design/concepts/LeaningScrub/version/pilot_throwaway/make_test_table.py then python3 src/RimMandrake/rimflow/maturation.py next LeaningScrub",
+  "before_not_runnable": 24,
+  "after_not_runnable": 13,
+  "assigned_entries": [
+    "sc_sworn",
+    "sc_tree_shed",
+    "sc_tree_scratch",
+    "sc_tree_healing",
+    "sc_tree_traces",
+    "sc_tanglefuzz"
+  ],
+  "offline_current_green": [
+    "T_SIX_CHECKS",
+    "T_ECOLOGY_CHECKS",
+    "T_STALL_FORMS_CHECKS",
+    "T_EDGE_CHECKS",
+    "T_SELFTEST",
+    "T_FAUNA_BEHAVIOURS",
+    "T_GPT_FIXES",
+    "T_SHIRREL_GLIDE",
+    "T_SITE",
+    "T_SOUNDSCAPE",
+    "T_WILDLIFE_ZERO_PATHS",
+    "T_WIND",
+    "T_SHED_PROBE",
+    "T_FUZZ",
+    "T_LINT_DEFS",
+    "T_STAGE3_BATCH",
+    "sc_route_observer",
+    "sc_economy_observer"
+  ],
+  "offline_count": 18,
+  "instrument_tests": 17,
+  "generated_arms": 2025,
+  "omitted_channels": 1927,
+  "synthetic_instruments_only": true,
+  "live_run": false
+}
