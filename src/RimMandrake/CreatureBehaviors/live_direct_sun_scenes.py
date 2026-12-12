@@ -261,6 +261,17 @@ def drop_maps(s, keep_first=True, tile=None):
              "jawa/map_drop of map %d (tile %d) did not take: %s" % (i, t, json.dumps(r)[:200]))
 
 
+def name_settlements(s):
+    """Names every player settlement and closes any naming dialog: an unnamed test settlement raises
+    Dialog_NamePlayerFactionAndSettlement, which pauses the clock (safe_advance stops on modal_stuck) and was open on
+    Steve2 when an advance read the earlier map (DirectSun visit 1, 2026-12-11)."""
+    r = call(s, "jawa/name_colony")
+    need(r.get("success"), "the test settlements could not be named: %s" % json.dumps(r)[:200])
+    w = call(s, "jawa/window_list_close", action="close", typeName="Dialog_NamePlayer", closeAll=True)
+    need(w.get("success") is not False or "no open window" in str(w.get("message") or "").lower(),
+         "a naming dialog stays open: %s" % json.dumps(w)[:200])
+
+
 def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None):
     """Generates a fresh test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given) and makes it current. -> map_info."""
@@ -272,6 +283,7 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None):
     need(w.get("success") and g.get("success") and g.get("mapId") is not None,
          "a %s map on tile %s: tile_set %s, generate %s" % (biome, tile, w.get("success"), json.dumps(g)[:200]))
     call(s, "jawa/set_current_map", mapId=g["mapId"])
+    name_settlements(s)
     mi = call(s, "jawa/map_info")
     need(mi.get("tile") == tile, "the current map is not the generated one (tile %s, want %s)" % (mi.get("tile"), tile))
     return mi

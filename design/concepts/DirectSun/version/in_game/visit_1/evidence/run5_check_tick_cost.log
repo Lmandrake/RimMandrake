@@ -1,0 +1,5 @@
+PASS check_tick_cost/start_mountain_camp 
+UNMEASURED check_tick_cost/tick_cost_all_on ExpectationFailed: UNMEASURED: all_on: RM_MapComponent_ShadeGrid missing from map_comp_timing: {"success": false, "error": "UNMEASURED: no game tick ran while the timers were armed (paused game?)", "ticksElapsed": 0, "realSeconds": 0.9, "waitEnded": "paused", "patchedMethods": 164, "patchFailur
+UNMEASURED check_tick_cost/tick_cost_all_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: all_on: RM_MapComponent_ShadeGrid missing from map_comp_timing: {"success": false, "error": "UNMEASURED: no game tick ran while the timers were armed (paused game?)", "t
+[bridge split] 18.8 s wall: load 0.0 / ticks 9.5 / reads 0.1 / other 6.8 / outside calls 2.4 s
+rc=2

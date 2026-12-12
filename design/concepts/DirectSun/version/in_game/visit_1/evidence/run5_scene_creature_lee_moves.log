@@ -1,0 +1,8 @@
+PASS scene_creature_lee_moves/start_harrok_on_strip 
+PASS scene_creature_lee_moves/lee_moves_with_creature 
+PASS scene_creature_lee_moves/foil_moving_shade_off 
+[bridge split] 65.3 s wall: load 0.0 / ticks 20.8 / reads 4.0 / other 34.7 / outside calls 5.9 s
+[bridge split] WARN 239 calls of jawa/map_info (3.9 s): batch them
+[bridge split] WARN 118 calls of jawa/safe_advance (20.8 s): batch them
+[bridge split] WARN 114 calls of jawa/pawn_census (0.8 s): batch them
+rc=0

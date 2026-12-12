@@ -1,0 +1,5 @@
+PASS scene_readouts_name_cause/start_all_causes 
+FAIL scene_readouts_name_cause/readouts_and_inspect_lines ExpectationFailed: readout mismatches: shade tent->'roof'; mast->'mountain shade'; moving->''; open->'roof'
+UNMEASURED scene_readouts_name_cause/foil_light_off_clears_crop_line upstream failed -- this chain's state is meaningless
+[bridge split] 18.4 s wall: load 0.0 / ticks 12.1 / reads 0.3 / other 3.7 / outside calls 2.3 s
+rc=1

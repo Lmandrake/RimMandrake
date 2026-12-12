@@ -1,0 +1,12 @@
+NOTE advance: the current map moved from 91 to 90 (stopBy None); put back
+NOTE advance: the current map moved from 91 to 90 (stopBy None); put back
+NOTE advance: the current map moved from 91 to 90 (stopBy None); put back
+PASS scene_cover_at_two_heights/start_small_list_and_fixed_sun 
+PASS scene_cover_at_two_heights/cover_high_sun 
+PASS scene_cover_at_two_heights/foil_parasol_row_off 
+PASS scene_cover_at_two_heights/cover_low_sun 
+[bridge split] 120.8 s wall: load 0.0 / ticks 36.6 / reads 5.0 / other 69.3 / outside calls 9.9 s
+[bridge split] WARN 267 calls of jawa/map_info (5.0 s): batch them
+[bridge split] WARN 130 calls of jawa/safe_advance (36.6 s): batch them
+[bridge split] WARN 115 calls of jawa/pawn_census (0.8 s): batch them
+rc=0

@@ -1,0 +1,10 @@
+PASS scene_animals_dash/start_small_list 
+UNMEASURED scene_animals_dash/hot_sun_herd_dashes ExpectationFailed: UNMEASURED: no dash in 5000 ticks under a hot sun (COULD NOT LOOK: a cool map or a herd that never left its patch)
+UNMEASURED scene_animals_dash/forest_herd_dashes an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no dash in 5000 ticks under a hot sun (COULD NOT LOOK: a cool map or a herd that never left its patch)
+UNMEASURED scene_animals_dash/foil_shadehop_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no dash in 5000 ticks under a hot sun (COULD NOT LOOK: a cool map or a herd that never left its patch)
+UNMEASURED scene_animals_dash/gentle_sun_no_dash an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no dash in 5000 ticks under a hot sun (COULD NOT LOOK: a cool map or a herd that never left its patch)
+PLANTED shadeHopEnabled=false restored true
+[bridge split] 189.8 s wall: load 0.0 / ticks 117.5 / reads 22.4 / other 22.1 / outside calls 27.9 s
+[bridge split] WARN 1368 calls of jawa/map_info (22.4 s): batch them
+[bridge split] WARN 678 calls of jawa/safe_advance (117.5 s): batch them
+[bridge split] WARN 668 calls of jawa/pawn_census (3.8 s): batch them

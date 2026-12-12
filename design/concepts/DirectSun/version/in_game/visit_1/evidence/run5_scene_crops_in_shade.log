@@ -1,0 +1,6 @@
+PASS scene_crops_in_shade/start_small_list 
+UNMEASURED scene_crops_in_shade/crops_low ExpectationFailed: UNMEASURED: low: glow grid unreadable
+UNMEASURED scene_crops_in_shade/crops_high an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low: glow grid unreadable
+UNMEASURED scene_crops_in_shade/foil_shade_takes_light_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low: glow grid unreadable
+[bridge split] 27.3 s wall: load 0.0 / ticks 17.7 / reads 0.3 / other 6.5 / outside calls 2.8 s
+rc=2

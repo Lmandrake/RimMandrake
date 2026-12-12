@@ -1,0 +1,9 @@
+NOTE advance: the current map moved from 119 to 118 (stopBy None); put back
+NOTE advance: the current map moved from 119 to 118 (stopBy None); put back
+NOTE advance: the current map moved from 119 to 118 (stopBy None); put back
+PASS scene_cover_at_two_heights/start_small_list_and_fixed_sun 
+FAIL scene_cover_at_two_heights/cover_high_sun ExpectationFailed: high sun (E 74.5): the parasol colonist feels 53.00 C of the open 53.00 C (far less is at most 50 %)
+UNMEASURED scene_cover_at_two_heights/foil_parasol_row_off upstream failed -- this chain's state is meaningless
+UNMEASURED scene_cover_at_two_heights/cover_low_sun upstream failed -- this chain's state is meaningless
+PLANTED parasolShadeEnabled=false restored true
+[bridge split] 30.0 s wall: load 0.0 / ticks 18.3 / reads 0.4 / other 7.1 / outside calls 4.2 s

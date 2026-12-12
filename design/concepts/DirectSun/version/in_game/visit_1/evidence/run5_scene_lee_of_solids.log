@@ -1,0 +1,7 @@
+PASS scene_lee_of_solids/start_small_list 
+FAIL scene_lee_of_solids/lees_high ExpectationFailed: high: up-sun cell of awning reads shade
+UNMEASURED scene_lee_of_solids/lees_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_lee_of_solids/low_sun_lees_longer upstream failed -- this chain's state is meaningless
+UNMEASURED scene_lee_of_solids/foil_sun_shield_off upstream failed -- this chain's state is meaningless
+[bridge split] 27.3 s wall: load 0.0 / ticks 16.8 / reads 0.5 / other 6.3 / outside calls 3.6 s
+rc=1

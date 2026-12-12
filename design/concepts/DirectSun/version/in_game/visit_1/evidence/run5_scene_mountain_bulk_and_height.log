@@ -1,0 +1,9 @@
+NOTE advance: the current map moved from 93 to 92 (stopBy None); put back
+NOTE advance: the current map moved from 93 to 92 (stopBy None); put back
+PASS scene_mountain_bulk_and_height/start_small_list 
+PASS scene_mountain_bulk_and_height/mountain_bands_mid 
+PASS scene_mountain_bulk_and_height/mountain_bands_low 
+PASS scene_mountain_bulk_and_height/lower_sun_longer_bands 
+PASS scene_mountain_bulk_and_height/foil_mountain_row_off 
+[bridge split] 56.2 s wall: load 0.0 / ticks 16.7 / reads 0.7 / other 9.3 / outside calls 29.5 s
+rc=0

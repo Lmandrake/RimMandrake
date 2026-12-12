@@ -1,0 +1,10 @@
+PASS scene_forest_floor/start_dense_forest_high_sun 
+FAIL scene_forest_floor/stand_mostly_crown_shade ExpectationFailed: only 18 % of the stand's open floor reads crown shade (mostly is over 50 %)
+UNMEASURED scene_forest_floor/clearing_centre_sunlit upstream failed -- this chain's state is meaningless
+UNMEASURED scene_forest_floor/walk_crosses_sun_only_in_gaps upstream failed -- this chain's state is meaningless
+UNMEASURED scene_forest_floor/foil_canopy_row_off upstream failed -- this chain's state is meaningless
+[bridge split] 70.4 s wall: load 0.0 / ticks 23.9 / reads 4.2 / other 35.7 / outside calls 6.5 s
+[bridge split] WARN 191 calls of jawa/map_info (3.9 s): batch them
+[bridge split] WARN 96 calls of jawa/safe_advance (23.9 s): batch them
+[bridge split] WARN 90 calls of jawa/pawn_census (0.7 s): batch them
+rc=1

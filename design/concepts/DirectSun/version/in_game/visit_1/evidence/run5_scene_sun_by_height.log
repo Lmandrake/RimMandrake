@@ -1,0 +1,10 @@
+NOTE advance: the current map moved from 89 to 88 (stopBy None); put back
+NOTE advance: the current map moved from 89 to 88 (stopBy None); put back
+PASS scene_sun_by_height/start_small_list 
+FAIL scene_sun_by_height/sun_offset_hot_high ExpectationFailed: hot_high: roofed colonist reads 52.02 C offset
+UNMEASURED scene_sun_by_height/sun_offset_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/sun_offset_cold upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/high_exceeds_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sun_by_height/foil_sun_heat_off upstream failed -- this chain's state is meaningless
+[bridge split] 40.5 s wall: load 0.0 / ticks 24.9 / reads 1.0 / other 8.9 / outside calls 5.6 s
+rc=1

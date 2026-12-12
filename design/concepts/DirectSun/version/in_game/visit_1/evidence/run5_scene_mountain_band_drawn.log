@@ -1,0 +1,8 @@
+PASS scene_mountain_band_drawn/start_small_list 
+UNMEASURED scene_mountain_band_drawn/drawn_band_mid ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_low an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_pinned an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/drawn_band_longer_at_lower_sun an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+UNMEASURED scene_mountain_band_drawn/foil_drawn_shadows_off an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: mid: camera state unreadable
+[bridge split] 38.4 s wall: load 0.0 / ticks 24.6 / reads 0.4 / other 9.9 / outside calls 3.6 s
+rc=2

@@ -1,0 +1,6 @@
+PASS scene_sand_glare/start_small_list 
+FAIL scene_sand_glare/glare_desert ExpectationFailed: desert: lee exposure wrong (sand 1.00, paved 1.00)
+UNMEASURED scene_sand_glare/glare_forest upstream failed -- this chain's state is meaningless
+UNMEASURED scene_sand_glare/foil_sand_glare_off upstream failed -- this chain's state is meaningless
+[bridge split] 27.2 s wall: load 0.0 / ticks 16.5 / reads 0.5 / other 6.9 / outside calls 3.4 s
+rc=1

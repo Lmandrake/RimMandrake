@@ -1,0 +1,14 @@
+PASS scene_settings_each_off/start_defaults 
+PASS scene_settings_each_off/off_as_shipped_decoy_and_haze 
+UNMEASURED scene_settings_each_off/stage_camp ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_sunHeatEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_shadeGridEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_directionalShadeEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_treeCanopyShadeEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_mountainShadeEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_shadeTakesLightEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/row_off_sandGlareEnabled an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/quiet_rows_change_no_part an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+UNMEASURED scene_settings_each_off/every_row_off_a_day an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: no open, unshaded square found on the map
+[bridge split] 12.7 s wall: load 0.0 / ticks 6.3 / reads 0.2 / other 3.9 / outside calls 2.3 s
+rc=2

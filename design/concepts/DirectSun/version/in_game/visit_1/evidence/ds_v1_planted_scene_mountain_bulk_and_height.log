@@ -1,0 +1,7 @@
+PASS scene_mountain_bulk_and_height/start_small_list 
+FAIL scene_mountain_bulk_and_height/mountain_bands_mid ExpectationFailed: mid: massif band (0) not longer than ridge band (0)
+UNMEASURED scene_mountain_bulk_and_height/mountain_bands_low upstream failed -- this chain's state is meaningless
+UNMEASURED scene_mountain_bulk_and_height/lower_sun_longer_bands upstream failed -- this chain's state is meaningless
+UNMEASURED scene_mountain_bulk_and_height/foil_mountain_row_off upstream failed -- this chain's state is meaningless
+PLANTED mountainShadeEnabled=false restored true
+[bridge split] 29.7 s wall: load 0.0 / ticks 18.8 / reads 0.2 / other 7.9 / outside calls 2.8 s

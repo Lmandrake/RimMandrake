@@ -1,0 +1,9 @@
+PASS scene_colonist_shade_path/start_routes 
+PASS scene_colonist_shade_path/undrafted_takes_the_shade 
+FAIL scene_colonist_shade_path/drafted_goes_straight ExpectationFailed: the drafted colonist left the straight line for 93 % of the way
+UNMEASURED scene_colonist_shade_path/foil_pathing_row_off upstream failed -- this chain's state is meaningless
+[bridge split] 182.1 s wall: load 0.0 / ticks 38.6 / reads 6.6 / other 127.4 / outside calls 9.5 s
+[bridge split] WARN 372 calls of jawa/map_info (6.6 s): batch them
+[bridge split] WARN 185 calls of jawa/safe_advance (38.6 s): batch them
+[bridge split] WARN 180 calls of jawa/pawn_census (2.3 s): batch them
+rc=1

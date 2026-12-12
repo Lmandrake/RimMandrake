@@ -1,0 +1,5 @@
+PASS scene_panels_in_shade/start_three_panels 
+FAIL scene_panels_in_shade/panel_outputs_ordered ExpectationFailed: panel output order wrong (want 0 < band < part < sun): {'sun': 0.0, 'part': 0.0, 'band': 0.0}
+UNMEASURED scene_panels_in_shade/foil_shade_takes_light_off upstream failed -- this chain's state is meaningless
+[bridge split] 18.1 s wall: load 0.0 / ticks 11.1 / reads 0.8 / other 4.2 / outside calls 2.0 s
+rc=1

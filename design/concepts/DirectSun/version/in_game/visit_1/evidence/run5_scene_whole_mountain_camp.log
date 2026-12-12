@@ -1,0 +1,19 @@
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 101 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 102 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 102 to 100 (stopBy None); put back
+NOTE advance: the current map moved from 102 to 100 (stopBy None); put back
+PASS scene_whole_mountain_camp/start_small_list 
+UNMEASURED scene_whole_mountain_camp/camp_low_hot_and_reload ExpectationFailed: UNMEASURED: low_hot: rice rates unreadable
+UNMEASURED scene_whole_mountain_camp/camp_mid_hot an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: rice rates unreadable
+UNMEASURED scene_whole_mountain_camp/camp_cold_tile an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: rice rates unreadable
+UNMEASURED scene_whole_mountain_camp/foil_second_build_order an UNMEASURED component ended this chain earlier: ExpectationFailed: UNMEASURED: low_hot: rice rates unreadable
+[bridge split] 70.7 s wall: load 0.0 / ticks 46.3 / reads 4.3 / other 11.9 / outside calls 8.2 s
+[bridge split] WARN 233 calls of jawa/map_info (4.2 s): batch them
+[bridge split] WARN 109 calls of jawa/safe_advance (46.3 s): batch them
+[bridge split] WARN 100 calls of jawa/pawn_census (0.6 s): batch them
+rc=2
