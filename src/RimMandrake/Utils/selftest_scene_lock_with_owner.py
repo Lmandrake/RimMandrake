@@ -19,7 +19,7 @@ import tempfile
 
 TMP = tempfile.mkdtemp(prefix="st_scene_lock_owner_")
 for _k in ("RM_GAME_INSTANCE", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "RM_HOST_GUARD_GEN", "RM_DRIVER_PID", "RM_ROLE_UNIT",
-           "GABP_SERVER_PORT", "GABP_TOKEN", "RIMFLOW_BRIDGE_SEAT", "MATURATION_BRIDGE_IDLE"):
+           "GABP_SERVER_PORT", "GABP_TOKEN", "RIMFLOW_BRIDGE_SEAT", "MATURATION_BRIDGE_IDLE", "RM_DESPITE_HOLD"):
     os.environ.pop(_k, None)
 LOCK = os.path.join(TMP, "DRIVER_LOCK.json")
 DB = os.path.join(TMP, "control.db")

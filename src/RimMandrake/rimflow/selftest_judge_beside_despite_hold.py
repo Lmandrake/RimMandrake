@@ -16,7 +16,7 @@ import os
 import shutil
 import sys
 import tempfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
@@ -82,6 +82,32 @@ def t_cli():
     case("a look with no flag carries no reason", seen and not seen[0].get("despite_hold"), seen)
 
 
+def t_cli_live_evidence():
+    import scene_world
+
+    sha = "0" * 40
+    bridge = Mock()
+    with (
+        tempfile.TemporaryDirectory() as store,
+        patch.object(C, "blocked", return_value=None),
+        patch.object(JB, "published_commit", return_value=sha),
+        patch.object(JB, "built_or_refuse"),
+        patch.object(JB, "dry_room_or_refuse"),
+        patch.object(JB, "_held_game", return_value=("a", "ArchBig")),
+        patch.object(JB, "scene_contract_at", return_value={}),
+        patch.object(JB, "look_store", return_value=store),
+        patch.object(scene_world, "bridge", return_value=bridge),
+        patch.object(JB, "card_launch_runner"),
+        patch.object(JB.LiveEvidence, "holder", return_value=7),
+        patch.object(JB, "LiveEvidence", wraps=JB.LiveEvidence) as evidence,
+        patch.object(JB, "run_card_remediation", return_value={"verdict": "PASS"}),
+    ):
+        rc = JB.main(["look", "Ignition", "live_game", "--sha", sha, "--game", "ArchBig", "--scene", "walk",
+                      "--despite-hold", WHY])
+    got = evidence.call_args.kwargs.get("despite") if evidence.call_count == 1 else None
+    case("look --despite-hold reaches the live evidence", rc == 0 and got == WHY, "rc=%s despite=%r" % (rc, got))
+
+
 def t_holder():
     import game_lock as GL
 
@@ -123,7 +149,7 @@ def main():
     db = os.path.join(tmp, "control.db")
     os.environ["RM_CONTROL_DB"] = db
     try:
-        for t in (lambda: t_control(db), t_cli, t_holder):
+        for t in (lambda: t_control(db), t_cli, t_cli_live_evidence, t_holder):
             try:
                 t()
             except Exception as e:  # noqa: BLE001 - a case that raises is a red case

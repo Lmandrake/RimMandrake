@@ -127,10 +127,15 @@ def t_a_rebuild_runs_on_the_named_game():
             patch.object(game_instance, "instances", return_value=["a"]),
             patch.object(W, "userdata", return_value=directory),
             patch.object(W, "_win", side_effect=str),
+            patch.object(W, "guard_off", return_value="offline guard"),
             patch.object(W.Run, "phase", return_value={"ok": True, "save": "WALK_REBUILT"}) as phase,
         ):
-            rc = W.main(["M", "--game", "ArchBig", "--rebuild", "--config", config, "--out", directory])
+            why = "the user's walk"
+            rc = W.main(["M", "--game", "ArchBig", "--rebuild", "--config", config, "--out", directory,
+                         "--despite-hold", why])
         job = phase.call_args.args[0] if phase.call_count == 1 else {}
+        check("cli_dispatches_rebuild_with_the_hold_reason",
+              rc == W.EX_OK and job.get("despite") == why, str(job))
         steps = (job.get("rebuild") or {}).get("steps", [])
         check("cli_dispatches_rebuild_on_the_named_game",
               rc == W.EX_OK and job.get("action") == "rebuild" and
